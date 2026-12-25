@@ -157,7 +157,7 @@ export const EQ_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display: the SOURCE sound goes IN, through the green EQ (EQUALIZER) stage, to OUT. Frequencies turned up (a boost) sound louder, shown bigger on OUT. Turned down (a cut), quieter, shown smaller.',
+        line: 'On the display, the sound goes IN, through the green EQ (EQUALIZER), and OUT. Frequencies turned up (a boost) sound louder, shown bigger on OUT. Turned down (a cut), they sound quieter, shown smaller.',
         introduces: ['display'],
         // A model of whichever SOURCE is picked; the line is true at every
         // setting (at 0 dB nothing is turned up or down).
@@ -200,7 +200,7 @@ export const EQ_WALK: Walk | undefined = {
       id: 'freq',
       anchor: ['lane:freq', 'key:freq', 'bezel:freq', 'eq.graph'],
       title: 'FREQ',
-      line: 'FREQ sets the center frequency, the middle of the band. The band is the group of frequencies the EQ changes. Drag the slider from 100 Hz (hertz) to 8 kHz (k = 1,000 hertz). The dot moves on the graph.',
+      line: 'FREQ sets the center frequency, the middle of the band. The band is the group of frequencies the EQ changes. Drag the slider from 100 Hz to 8 kHz (1 kHz = 1,000 hertz). The dot moves on the graph.',
       introduces: ['lane:freq', 'key:freq'],
       tapTargets: ['lane:freq'],
       requires: [],
@@ -238,7 +238,7 @@ export const EQ_WALK: Walk | undefined = {
       id: 'q',
       anchor: ['lane:q', 'key:q', 'bezel:q', 'eq.graph'],
       title: 'Q',
-      line: 'Q sets how wide the band is. Drag the Q slider from Q 0.7 WIDE to Q 8.0 NARROW. Watch the band around the dot get wider or thinner on the FREQUENCY GRAPH. More or fewer frequencies sound different.',
+      line: 'Q sets how wide the band is. Drag the Q slider from Q 0.7 WIDE to Q 8.0 NARROW. Watch the band around the dot get wider or thinner on the FREQUENCY GRAPH. At WIDE, more frequencies sound different.',
       introduces: ['lane:q', 'key:q'],
       tapTargets: ['lane:q'],
       requires: [NEEDS.bell],
@@ -289,7 +289,7 @@ export const EQ_WALK: Walk | undefined = {
       anchor: ['key:src', 'play', 'lane:q', 'bezel:q', 'eq.center'],
       noticeAnchor: ['eq.graph', 'lane:q'],
     },
-    // 3 · "Keep it playing and drag the FREQ slider from the bottom to the top."
+    // 3 · "Keep it playing and drag the FREQ slider from 100 Hz all the way up to 8 kHz."
     // The ends a hair inside ±4 % (104 Hz, 7,700 Hz); hold − / + lands on
     // 100 Hz / 8,000 Hz. Judged on release, the bottom first. The lane holds Q
     // after step 2: the card adds "Tap FREQ first to put it on the slider."

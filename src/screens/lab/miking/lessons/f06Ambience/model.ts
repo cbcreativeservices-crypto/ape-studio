@@ -83,7 +83,7 @@ export const F06_ZONES: DocumentedZone[] = [
     x1: 1200,
     start: 0,
     label: 'A stereo pair at the listening point',
-    band: 'For a stereo picture, start with the pair at the same spot — about 1.5 m up, 5–7 m back from the water’s edge, facing the scene — its geometry set and written down.',
+    band: 'For a stereo picture, start with the pair at the same spot — about 1.5 m up, 5–7 m back from the water’s edge, facing the scene. Set its spacing and angle, and write them down.',
     tendency: 'The same balance as one mic, spread between the speakers: the stream across the front, the birds placed left and right. Check the middle, the edges and the mono sum.',
     checks: ['The pair’s geometry — spacing and angle — written down', 'Left and right checked with a known sound', 'The mono sum at the start, middle and end'],
     src: 'DPA-STEREO',
@@ -99,7 +99,7 @@ export const F06_ZONES: DocumentedZone[] = [
     start: -6000,
     label: 'A second position, farther from the water',
     band: 'For a comparison, try the same mic at a second permitted spot across the path — about 11–14 m back from the water’s edge — and note what changed.',
-    tendency: 'Less water, more of the birds and the whole wood: a broader picture. Compare it with the first position, one change at a time.',
+    tendency: 'Less water, more of the birds and the woods as a whole: a broader picture. Compare it with the first position, one change at a time.',
     checks: ['The same height and the same mic as the first position', 'The water-to-bird balance against the first take', 'Nothing left on the path between the two'],
     src: 'LESSON-F06',
     quote: 'For a broad site, compare a central stereo position with a second permitted vantage point (L32)',
@@ -129,8 +129,8 @@ export const F06_ZONES: DocumentedZone[] = [
     x1: 1600,
     start: 0,
     label: 'A stereo pair at the listening point',
-    band: 'For a stereo picture, start with the pair at the same spot — about 1.5 m up, 7.5–10.5 m back from the curb, facing the scene — its geometry set and written down.',
-    tendency: 'The same balance as one mic, spread between the speakers: the traffic across the front, the café and the walkway placed left and right. Check the middle, the edges and the mono sum.',
+    band: 'For a stereo picture, start with the pair at the same spot — about 1.5 m up, 7.5–10.5 m back from the curb, facing the scene. Set its spacing and angle, and write them down.',
+    tendency: 'The same balance as one mic, spread between the speakers: the traffic across the front, the café and the walkway both on the left. Check the middle, the edges and the mono sum.',
     checks: ['The pair’s geometry — spacing and angle — written down', 'Left and right checked with a known sound', 'The mono sum at the start, middle and end'],
     src: 'DPA-STEREO',
     quote: 'XY 90° (±45°); ORTF 17 cm; AB 20 cm → ±70° example; M/S L = M + S, R = M − S (÷√2)',
@@ -155,9 +155,9 @@ export const F06_ZONES: DocumentedZone[] = [
 /** The pairs at each listening point, drawn whole (O-8: A/B 600 mm). */
 const pairs = (zone: string, c: Vec3, variant: 'woodland' | 'plaza'): SetupPairData[] => [
   arraySetup({ label: 'ORTF pair at the listening point (17 cm, 110°)', id: 'ortf', zone, c, bearing: 0, typeA: 'arrCard', variants: [variant], line: 'More side-to-side spread than a coincident pair, from both time and level differences — check the low end and transients in mono.' }),
-  arraySetup({ label: 'X/Y pair at the listening point (90°)', id: 'xy', zone, c, bearing: 0, typeA: 'arrCard', variants: [variant], more: true, line: 'Compact and dependable in mono; width is not the same as depth — listen to what lands in the middle and at the edges.' }),
+  arraySetup({ label: 'X/Y pair at the listening point (90°)', id: 'xy', zone, c, bearing: 0, typeA: 'arrCard', variants: [variant], more: true, line: 'Compact and dependable in mono. It gives you width, which is not the same as depth. Listen to what lands in the middle and at the edges.' }),
   arraySetup({ label: 'Spaced omnis, 60 cm apart', id: 'ab', zone, c, bearing: 0, typeA: 'arrOmni', params: { spacing: 600 }, variants: [variant], more: true, line: 'A broad, open sense of space and the low end of the place — time differences can comb in a mono sum, so compare each channel too. Wider spacing is common for ambience — check it in mono.' }),
-  arraySetup({ label: 'M/S pair at the listening point', id: 'ms', zone, c, bearing: 0, typeA: 'arrCard', typeB: 'arrFig8', variants: [variant], more: true, line: 'Width set later in the matrix; summed to mono the Side cancels and the Mid remains. Keep the raw Mid and Side labeled.' }),
+  arraySetup({ label: 'M/S pair at the listening point', id: 'ms', zone, c, bearing: 0, typeA: 'arrCard', typeB: 'arrFig8', variants: [variant], more: true, line: 'Width set later in the matrix; summed to mono, the Side cancels and the Mid remains. Keep the raw Mid and Side labeled.' }),
 ];
 
 export const F06_PAIRS: SetupPairData[] = [...pairs('amb.wood.pair', F06_START.woodland, 'woodland'), ...pairs('amb.plaza.pair', F06_START.plaza, 'plaza')];

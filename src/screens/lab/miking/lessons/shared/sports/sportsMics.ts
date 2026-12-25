@@ -31,7 +31,7 @@ export const SPORTS_MIC_TYPES: Record<string, MicType> = {
     short: 'DISH',
     transducer: 'condenser',
     address: 'end',
-    patterns: [{ id: 'unstated', label: 'narrow only at higher frequencies; little help below about the speed of sound ÷ dish width (a simplified picture)', prov: { kind: 'sourced', src: 'KLOVER-FAQ', quote: 'MiK 26 specifies an omni capsule; reflector gain stronger at high frequencies (parabolic/SOURCES.md §a, §b)' } }],
+    patterns: [{ id: 'unstated', label: 'narrow only at higher frequencies; little help where the sound’s wavelength is longer than the dish is wide (a simplified picture)', prov: { kind: 'sourced', src: 'KLOVER-FAQ', quote: 'MiK 26 specifies an omni capsule; reflector gain stronger at high frequencies (parabolic/SOURCES.md §a, §b)' } }],
     body: {
       length: { mm: L.depth, prov: { kind: 'unknown', needed: 'the bowl’s depth behind the rim — DERIVED 224 mm for a 26-inch dish (parabolic/SOURCES.md §b), a drawing default' }, placeholder: true },
       radius: { mm: L.D / 2, prov: { kind: 'unknown', needed: 'the rim radius — 330 mm, the model number read as the rim diameter (Medium), a drawing default' }, placeholder: true },
@@ -43,6 +43,6 @@ export const SPORTS_MIC_TYPES: Record<string, MicType> = {
       { model: 'a small hand-held parabolic dish (one maker’s 16-inch model)', fact: 'omni or wide cardioid; focal reference 1-1/8 in / 1-1/2 in', src: 'KLOVER-FAQ' },
     ],
     art: 'sdc',
-    blurb: 'A curved bowl that gathers sound arriving along its axis onto a small element at its focus. It narrows and lifts the HIGH frequencies of a distant target; low sound mostly reaches the element directly. Assembled and focused exactly as its maker says — never a shotgun swapped in.',
+    blurb: 'A curved bowl that gathers sound arriving along its axis onto a small element at its focus. At HIGH frequencies it hears only a narrow area and makes a distant target louder; low sound mostly reaches the element directly. Assemble and focus it exactly as its maker says, and never swap in a shotgun mic for its element.',
   },
 };

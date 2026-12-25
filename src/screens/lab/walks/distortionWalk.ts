@@ -130,7 +130,7 @@ export const DISTORTION_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, a sine (a smooth wave with one frequency, one steady pitch) enters at IN, passes the green DRIVE stage and leaves at OUT. The stage can make the wave louder and bend its shape.',
+        line: 'On the display, a sine (a smooth wave with one frequency, one steady pitch) enters at IN, goes through the green DRIVE stage and leaves at OUT. The stage can make the wave louder and bend its shape.',
         introduces: ['display'],
         requires: [DISTORTION_NEEDS.sine],
       },
@@ -171,7 +171,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       id: 'graph',
       anchor: 'distortion.graph',
       title: 'THE FREQUENCY GRAPH',
-      line: 'The FREQUENCY GRAPH draws each frequency at OUT, from 100 to 20,000 Hz (hertz), as an upright line: low (deep) at the left, high (bright) at the right. Marks: 100 Hz, 1k (1,000), 10k (10,000).',
+      line: 'The FREQUENCY GRAPH draws each frequency at OUT, from 100 to 20,000 Hz (hertz), as an upright line: low (deep) at the left, high (bright) at the right. 1k is 1,000 Hz and 10k is 10,000 Hz.',
       requires: [DISTORTION_NEEDS.sine],
     },
     {
@@ -227,7 +227,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'type',
       'key:type',
       'TYPE',
-      'Tap TYPE. A row of settings opens. Pick HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). At OUT the wave is cut flat, rounded off or bent more on top than below, as a tube amplifier does.',
+      'Tap TYPE. A row of settings opens. Pick HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). At OUT the wave is cut flat, rounded off or bent more on top than below, as in a tube amplifier.',
       ['bezel:type', 'distortion.out'],
       ['key:type'],
       [DISTORTION_NEEDS.drive24],
@@ -236,7 +236,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'oversampling',
       'key:oversampling',
       'OVERSAMPLING',
-      'Tap OVERSAMPLING. A row of settings opens. Pick ON (CLEAN) or OFF (ALIASING). ON removes most too-high harmonics before they turn into ALIASES. On this 220 Hz sine, ALIASES reads 0 either way.',
+      'Tap OVERSAMPLING. A row of settings opens. Pick ON (CLEAN) or OFF (ALIASING). ON removes most of the too-high harmonics before they turn into ALIASES. On this 220 Hz sine, ALIASES reads 0 either way.',
       ['distortion.counts'],
       ['key:oversampling'],
       // "On this 220 Hz sine, ALIASES reads 0 either way": SINE 220 Hz draws no alias at any setting.
@@ -266,7 +266,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       id: 'noise',
       anchor: ['distortion.in', 'distortion.graph'],
       title: 'PINK NOISE',
-      line: 'PINK NOISE has every frequency at once, so the FREQUENCY GRAPH draws no lines for it. The wave is still drawn as a sine, labeled NOISE · SINE DRAWN, so you can see the bend, and hear it in the hiss.',
+      line: 'PINK NOISE has every frequency at once, so the FREQUENCY GRAPH draws no lines for it. The wave is still drawn as a sine, labeled NOISE · SINE DRAWN, so you can see the bend. You hear it in the hiss.',
       requires: [],
     },
     controlCard(

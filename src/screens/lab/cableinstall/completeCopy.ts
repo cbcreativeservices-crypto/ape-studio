@@ -71,8 +71,8 @@ export function ciLeftLead(state: CiSaveState, o: { unbanked: number; replayOnly
     return `${n} stage${n === 1 ? '' : 's'} still to go.`;
   }
   return unbanked > 0
-    ? `${unbanked} stage${unbanked === 1 ? '' : 's'} still to finish before this lab counts toward your credit. Everything you have done so far is saved — pick up wherever you like.${replayOnly > 0 ? ` ${replayOnly} more not replayed this run — already credited.` : ''}`
-    : `${replayOnly} stage${replayOnly === 1 ? '' : 's'} not replayed this run. Your credit for every stage is already banked — replay them or leave them; nothing is lost.`;
+    ? `${unbanked} stage${unbanked === 1 ? '' : 's'} still to finish before this lab counts toward your credit. Everything you have done so far is saved — pick up wherever you like.${replayOnly > 0 ? ` You already have credit for ${replayOnly} more stage${replayOnly === 1 ? '' : 's'} that you did not replay this run.` : ''}`
+    : `${replayOnly} stage${replayOnly === 1 ? '' : 's'} not replayed this run. Your credit for every stage is already saved, so replaying is up to you. You will not lose anything.`;
 }
 
 export type CiSaveNotice = {

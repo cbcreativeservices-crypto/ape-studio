@@ -59,7 +59,7 @@ export function HarmonicComparison({
   // reserved for a failure to close (comma / wolf), never for "not 5/4".
   const gapRole = Math.abs(diffCents) < 8 ? ROLE.near : ROLE.far;
   const rowY = [46, 108];
-  const summary = `Harmonic ladders. Root ${rootLabel} harmonic ${rootHarmonic} at ${pa.toFixed(2)} hertz; ${upperLabel} harmonic ${upperHarmonic} at ${pb.toFixed(2)} hertz; ${aligned ? 'same frequency, exact alignment' : `difference ${diffHz.toFixed(2)} hertz, ${diffCents.toFixed(2)} cents`}.`;
+  const summary = `Harmonic ladders: ${rootLabel} harmonic ${rootHarmonic} at ${pa.toFixed(2)} hertz; ${upperLabel} harmonic ${upperHarmonic} at ${pb.toFixed(2)} hertz; ${aligned ? 'same frequency, exact alignment' : `difference ${diffHz.toFixed(2)} hertz, ${diffCents.toFixed(2)} cents`}.`;
   return (
     <View style={{ gap: 6 }} accessible accessibilityLabel={summary}>
       <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width="100%" height={fit ? undefined : H} style={fit ? { aspectRatio: W / H } : undefined} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={fit ? 'xMidYMid meet' : 'none'}>
@@ -143,7 +143,7 @@ export function BeatingModel({ diffHz, fit, note = true }: { diffHz: number; /**
       </Svg>
       {note ? (
       <Text style={styles.note}>
-        Explanatory model, not a measurement: two partials {d < 0.01 ? 'at the same frequency stay in step — a steady envelope.' : `${d.toFixed(2)} Hz apart drift in and out of step, so their sum swells and fades about ${d.toFixed(2)} times per second.`}
+        Explanatory model, not a measurement: two partials {d < 0.01 ? 'at the same frequency stay in step, so the loudness stays steady.' : `${d.toFixed(2)} Hz apart drift in and out of step, so their sum swells and fades about ${d.toFixed(2)} times per second.`}
       </Text>
       ) : null}
     </View>

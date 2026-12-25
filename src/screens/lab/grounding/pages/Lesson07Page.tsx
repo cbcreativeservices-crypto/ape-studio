@@ -84,7 +84,7 @@ export function Lesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const shield = view === 'b_one_end' ? 'ONE END' : view === 'p_open_pin1' ? 'BROKEN' : view === 'c_transformer' || view === 'p_transformer' ? 'EACH SIDE' : 'BOTH ENDS';
   const pin1 = view === 'p_normal' ? 'DC RETURN' : view === 'p_open_pin1' ? 'OPEN' : 'SHIELD';
   const bezel: BezelItem[] = [
-    { k: 'SHIELD', v: shield, tint: view === 'b_one_end' || view === 'p_open_pin1' ? colors.orange : colors.amber, caption: 'how it ends' },
+    { k: 'SHIELD', v: shield, tint: view === 'b_one_end' || view === 'p_open_pin1' ? colors.orange : colors.amber, caption: 'its connection' },
     { k: 'PIN 1', v: pin1, tint: view === 'p_open_pin1' ? '#ff6b5e' : colors.amber, caption: 'its job here' },
     phantom
       ? { k: 'PHANTOM', v: powered ? 'POWERED' : 'NO POWER', vA11y: powered ? 'Phantom: the mic is powered' : 'Phantom: the mic gets no power', tint: powered ? colors.green : '#ff6b5e', caption: 'mic power' }

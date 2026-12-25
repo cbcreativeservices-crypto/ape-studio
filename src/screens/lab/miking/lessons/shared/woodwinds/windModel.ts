@@ -121,7 +121,7 @@ export function playerParts(L: Layout, w: WindPartWords): Part[] {
   }
   if (L.peg) {
     parts.push({ id: 'ww.peg', label: 'the floor peg', short: 'peg', role: 'A metal rod from the bow to the floor carries the instrument’s weight. Keep stand bases and cables off it — a knock on the peg reaches the mic as a thump.', prov: ill('the peg: a drawing default'), solid: cap(L.peg.a, L.peg.b, 7) });
-    parts.push({ id: 'ww.pegFoot', label: 'the floor peg', short: 'peg', role: 'A keep-out around the peg’s foot.', prov: ill('a 120 mm keep-out around the peg’s foot (drawing default)'), listIn: [], solid: cap(L.peg.b, L.peg.b, 120) });
+    parts.push({ id: 'ww.pegFoot', label: 'the floor peg', short: 'peg', role: 'Keep the area around the peg’s foot clear.', prov: ill('a 120 mm keep-out around the peg’s foot (drawing default)'), listIn: [], solid: cap(L.peg.b, L.peg.b, 120) });
   }
   return parts;
 }
@@ -182,7 +182,7 @@ export function windRegions(L: Layout, words: { holes: string; end: string; exci
   const endAt = frameAt(L, spec.end).p;
   const out: RadiatingRegion[] = [
     { id: 'r.holes', partId: 'ww.keys', label: 'the open tone holes', anchor: holesAt, prov: ill('the middle of the hole field'), note: words.holes },
-    { id: 'r.end', partId: spec.family === 'edge' ? `ww.${spec.pieces[spec.pieces.length - 1].id}` : 'ww.bell', label: spec.family === 'edge' ? 'the open foot' : 'the bell', anchor: endAt, prov: spec.length.prov, note: words.end },
+    { id: 'r.end', partId: spec.family === 'edge' ? `ww.${spec.pieces[spec.pieces.length - 1].id}` : 'ww.bell', label: spec.family === 'edge' ? (spec.id === 'piccolo' ? 'the open end' : 'the open foot') : 'the bell', anchor: endAt, prov: spec.length.prov, note: words.end },
   ];
   if (words.exciter) out.push({ id: 'r.exciter', partId: 'ww.exciter', label: spec.family === 'edge' ? 'the embouchure hole' : 'the reed', anchor: frameAt(L, 0).p, prov: ill('the player’s end'), note: words.exciter });
   return out;

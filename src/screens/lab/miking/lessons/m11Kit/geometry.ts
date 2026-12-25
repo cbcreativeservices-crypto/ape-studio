@@ -23,7 +23,7 @@ export const M11_MODEL = kitModel({
   name: '5-piece drum kit, every channel',
   variants: [
     { id: 'studio', label: 'STUDIO', blurb: 'A studio: separate tracks for later decisions, and a room that may help.' },
-    { id: 'live', label: 'LIVE STAGE', blurb: 'A stage: open mics hear the monitors and the PA; use the channels the audience needs.' },
+    { id: 'live', label: 'LIVE STAGE', blurb: 'A stage: open mics hear the monitors and the PA, so use only the channels the audience needs.' },
   ],
   defaultVariant: 'studio',
   views: M11_VIEWS,
@@ -35,7 +35,7 @@ export const M11_MODEL = kitModel({
     'kit.tom1': 'A rack tom: one mic per tom, or a shared one where the coverage and the bleed allow.',
     'kit.tom2': 'A rack tom: its fills may already be clear in the overheads — check before adding a mic.',
     'kit.floor': 'The floor tom: a spot of its own, or left to the overheads.',
-    'cym.hihat': 'A spot only if its pattern needs its own balance — away from the air that puffs out as it closes.',
+    'cym.hihat': 'The hi-hat: a spot mic only if its pattern needs its own level, kept away from the air that puffs out as it closes.',
     'cym.crash1': 'Crashes: listen to the overheads first, and add a dedicated mic only for a clear need.',
     'cym.crash2': 'Crashes: listen to the overheads first, and add a dedicated mic only for a clear need.',
     'cym.ride': 'The ride: a spot if the pattern must be balanced on its own; otherwise the overheads.',
@@ -46,7 +46,7 @@ export const M11_MODEL = kitModel({
 const KICK_OUT: DocumentedZone = {
   id: 'kit.kick.out',
   label: 'Just outside the kick’s front head, toward its edge',
-  band: 'Start about 2–15 cm (1–6 in) outside the front head, toward its edge, facing it — one of the kick lesson’s starting points.',
+  band: 'Start about 2–15 cm (0.8–6 in) outside the front head, toward its edge, facing it — one of the kick lesson’s starting points.',
   kind: 'sourced',
   src: 'DPA-KICK',
   quote: 'Sometimes placing a kick drum mic just outside the drum, on the edge of the resonator head, gives more impact.',

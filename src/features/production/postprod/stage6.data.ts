@@ -20,8 +20,8 @@ export const STAGE6_MIX: StageDef = {
   stageId: "mix",
   num: 6,
   title: "Prepare, Mix and Print",
-  intro: "Get the session into a state you can mix in, balance it, move what needs to move, and print the versions the delivery asks for — proving as you go that the stems still add up to the mix.",
-  whyItMatters: "Most mix problems are routing problems wearing a disguise. A send with no return, a bus processed twice, a group that does not reach the print — none of these sound like faults, they sound like a mix that is not working, and hours get spent on the balance instead. Printing is where the same thing happens at the end: stems that do not recombine into the approved mix are discovered by the client, in the deliverable, after everyone has gone home.",
+  intro: "Get the session ready to mix, set the balance, automate the parts that need to change over time, and print (export) the versions the delivery asks for. As you go, check that the stems still add up to the mix.",
+  whyItMatters: "Many mix problems are really routing problems. A send with no return, a bus processed twice, a group that does not reach the print — none of these sounds like a fault. They sound like a mix that is not working, so hours get spent on the balance instead. The same thing can happen at the end, when you print. If the stems do not add up to the approved mix, the client is the one who finds out, after the work has been delivered.",
   notices: [
     {
       kind: "safety",
@@ -36,9 +36,9 @@ export const STAGE6_MIX: StageDef = {
       fields: [
         {
           fieldId: "edits_confirmed",
-          label: "Is the edit locked",
+          label: "Is the edit locked?",
           kind: "choice",
-          help: "Mixing against material that can still change means balancing something twice.",
+          help: "If you mix material that can still change, you may have to balance the same thing twice.",
           required: true,
           options: [
             { value: "locked", label: "Yes — edit approved and locked" },
@@ -48,7 +48,7 @@ export const STAGE6_MIX: StageDef = {
         },
         {
           fieldId: "mix_version_created",
-          label: "Was a new session version made for the mix",
+          label: "Was a new session version made for the mix?",
           kind: "choice",
           help: "The edit session is the thing you go back to when a mix decision turns out to be wrong.",
           required: true,
@@ -61,7 +61,7 @@ export const STAGE6_MIX: StageDef = {
           fieldId: "session_tidied",
           label: "Session preparation done",
           kind: "multiChoice",
-          help: "Unglamorous and load-bearing. Each one of these prevents a specific kind of lost hour.",
+          help: "These jobs are not exciting, but they matter. Each one prevents a problem that could cost you an hour of work later.",
           options: [
             { value: "unused_hidden", label: "Unused material hidden, not deleted" },
             { value: "alternates_kept", label: "Alternates preserved" },
@@ -70,22 +70,22 @@ export const STAGE6_MIX: StageDef = {
             { value: "sync_checked", label: "Synchronization re-checked" },
             { value: "labelled", label: "Tracks labeled" },
             { value: "routing_verified", label: "Routing verified" },
-            { value: "plugins_available", label: "Processing available on this machine" }
+            { value: "plugins_available", label: "Needed plug-ins available on this computer" }
           ]
         },
         {
           fieldId: "monitoring",
           label: "What you are listening on",
           kind: "longText",
-          help: "The main system, and what you cross-check on. A mix judged on one system is a mix that works on one system.",
+          help: "Name the main system and anything you cross-check on. If you judge a mix on only one system, you only know that it works on that one.",
           required: true,
           placeholder: "e.g. Main monitors in the room; cross-checked on headphones and a phone speaker"
         },
         {
           fieldId: "monitoring_level_fixed",
-          label: "Is the monitoring level consistent",
+          label: "Is the monitoring level consistent?",
           kind: "choice",
-          help: "Balance judgments change with level. A moving reference makes every comparison unreliable, including the ones with yourself an hour ago.",
+          help: "Balance judgments change with level. If the monitoring level keeps changing, no comparison is reliable, not even one with your own work from an hour ago.",
           options: [
             { value: "calibrated", label: "Calibrated and kept there" },
             { value: "consistent", label: "Not calibrated, but kept consistent" },
@@ -96,18 +96,18 @@ export const STAGE6_MIX: StageDef = {
           fieldId: "reference_material",
           label: "Reference material used",
           kind: "text",
-          help: "Something finished, in the same style, to check against. Level-matched, or it will only tell you which is louder.",
+          help: "Use a finished production in the same style to check your mix against. Set both to the same loudness first, or you will only find out which one is louder.",
           allowNa: true
         },
         {
           fieldId: "delay_compensation",
-          label: "Is delay compensation confirmed working",
+          label: "Is delay compensation confirmed working?",
           kind: "choice",
-          help: "A few milliseconds of uncompensated latency on a parallel path is heard as a thin or hollow sound rather than as a delay, which is why it gets mixed around instead of fixed.",
+          help: "Delay compensation keeps parallel paths lined up in time. If one path is a few milliseconds late, you hear a thin or hollow sound, not a delay. That is why people often try to work around it in the mix instead of fixing the timing.",
           options: [
             { value: "yes", label: "Yes" },
             { value: "unknown", label: "Not checked" },
-            { value: "partial", label: "Some paths are outside it" }
+            { value: "partial", label: "Some paths are not compensated" }
           ]
         }
       ]
@@ -115,13 +115,13 @@ export const STAGE6_MIX: StageDef = {
     {
       sectionId: "architecture",
       title: "Mix Architecture",
-      intro: "What routes to what. This is the section that prevents the most wasted hours.",
+      intro: "Record what feeds what. A clear plan here can save you hours of problem-solving later.",
       fields: [
         {
           fieldId: "bus_structure",
           label: "Bus and routing structure",
           kind: "table",
-          help: "One row per bus, group, send or print path. The destination column is where double routing becomes visible.",
+          help: "One row per bus, group, send or print path. Check the Feeds column to see if anything is routed twice.",
           required: true,
           columns: [
             { columnId: "bs_name", label: "Bus or path", kind: "text" },
@@ -180,7 +180,7 @@ export const STAGE6_MIX: StageDef = {
           fieldId: "headroom_plan",
           label: "Gain structure and headroom",
           kind: "longText",
-          help: "Where the level sits at each stage, and how much room is left on the master. Deciding it beats discovering it.",
+          help: "Write down where the level sits at each stage and how much room is left on the master. Decide this now, so you do not find out later that there is no room left.",
           required: true,
           placeholder: "e.g. clip gain to roughly −18 dBFS average, groups peaking near −10, master around −6 before finishing"
         },
@@ -188,7 +188,7 @@ export const STAGE6_MIX: StageDef = {
           fieldId: "master_processing",
           label: "Processing on the master bus",
           kind: "choice",
-          help: "Mix-bus processing is a legitimate choice. It is a problem when the stems are printed under it and summed without it, or when stems printed through it are summed through it again.",
+          help: "Processing on the master bus is a valid choice. It becomes a problem when the stems are printed before it and then added together without it, or when stems printed through it are sent through it a second time.",
           options: [
             { value: "none", label: "None" },
             { value: "light", label: "Light — printed into the stems consistently" },
@@ -205,9 +205,9 @@ export const STAGE6_MIX: StageDef = {
       fields: [
         {
           fieldId: "balance_first",
-          label: "Was a static balance established before processing",
+          label: "Was a static balance established before processing?",
           kind: "choice",
-          help: "Levels, panning and mutes. Processing applied to a balance that does not work yet is processing aimed at the wrong problem.",
+          help: "A static balance is just levels, panning and mutes. If it does not work yet, processing is aimed at the wrong problem.",
           required: true,
           options: [
             { value: "yes", label: "Yes" },
@@ -217,12 +217,12 @@ export const STAGE6_MIX: StageDef = {
         },
         {
           fieldId: "priority",
-          label: "What has priority in this mix",
+          label: "What has priority in this mix?",
           kind: "longText",
           help: "What the listener must hear at every moment, and what gives way to it. This is the sentence that settles most balance arguments.",
           required: true,
           helpBy: {
-            podcast: "Usually speech intelligibility, almost everywhere. Say so if it is, and name any places where something else comes first."
+            podcast: "In a podcast, this is usually the speech, which must stay easy to understand. If that is true here, write it down, and name any places where something else comes first."
           }
         },
         {
@@ -247,9 +247,9 @@ export const STAGE6_MIX: StageDef = {
         },
         {
           fieldId: "level_matched_comparisons",
-          label: "Are processing comparisons level-matched",
+          label: "Are processing comparisons level-matched?",
           kind: "choice",
-          help: "Anything that raises the level sounds better. Without matching, every comparison in this stage silently chooses the louder option.",
+          help: "A louder version usually sounds better, even when it is not. If you do not match the levels first, you will tend to pick the louder option without noticing.",
           required: true,
           options: [
             { value: "yes", label: "Yes" },
@@ -292,7 +292,7 @@ export const STAGE6_MIX: StageDef = {
     {
       sectionId: "automation",
       title: "Automation",
-      intro: "Following the program rather than finding one setting and hoping.",
+      intro: "Make the mix follow the program instead of finding one setting and hoping it works all the way through.",
       fields: [
         {
           fieldId: "automation_used",
@@ -324,12 +324,12 @@ export const STAGE6_MIX: StageDef = {
             { value: "mutes_return", label: "Muted elements returning" },
             { value: "send_no_return", label: "Send automation without a matching return" },
             { value: "pumping", label: "Unnatural pumping" },
-            { value: "out_of_range", label: "Automation outside the program" }
+            { value: "out_of_range", label: "Automation before the start or after the end" }
           ]
         },
         {
           fieldId: "static_or_dynamic",
-          label: "Does the mix follow the program",
+          label: "Does the mix follow the program?",
           kind: "choice",
           help: "One setting that is a compromise everywhere is usually worse than a moving one that is right in each place.",
           options: [
@@ -343,7 +343,7 @@ export const STAGE6_MIX: StageDef = {
     {
       sectionId: "spatial",
       title: "Format and Translation",
-      intro: "What the mix is in, and what happens to it when somebody listens in something else.",
+      intro: "The format of your mix, and what happens when somebody listens in a different format.",
       fields: [
         {
           fieldId: "mix_format",
@@ -363,7 +363,7 @@ export const STAGE6_MIX: StageDef = {
           fieldId: "fold_down_checked",
           label: "Fold-down and compatibility checked",
           kind: "multiChoice",
-          help: "Many listeners will not hear the format you mixed in. What they hear is the fold-down.",
+          help: "Many listeners will not hear the format you mixed in. What they hear is the fold-down: your mix combined into fewer channels.",
           options: [
             { value: "stereo_fold", label: "Stereo fold-down" },
             { value: "mono", label: "Mono compatibility" },
@@ -379,10 +379,10 @@ export const STAGE6_MIX: StageDef = {
           fieldId: "lfe_policy",
           label: "Low-frequency handling",
           kind: "choice",
-          help: "The LFE channel is an effects channel, not a bass channel. Routing all low frequencies to it is a common and expensive misunderstanding.",
+          help: "The LFE (low-frequency effects) channel is for effects, not for all of the bass. Routing all the low frequencies to it is a common mistake that can be expensive to fix.",
           onlyFor: ["live"],
           options: [
-            { value: "main_bass", label: "Bass stays in the main channels; LFE used for effect" },
+            { value: "main_bass", label: "Bass stays in the main channels; LFE used for effects" },
             { value: "managed", label: "Bass management handles playback" },
             { value: "all_to_lfe", label: "Low frequencies routed to LFE" },
             { value: "na", label: "Not a multichannel mix" }
@@ -393,13 +393,13 @@ export const STAGE6_MIX: StageDef = {
     {
       sectionId: "prints",
       title: "Prints and Stems",
-      intro: "The files the mix becomes, and the proof that they are what they claim to be.",
+      intro: "The files you print from the mix, and the checks that prove each one is right.",
       fields: [
         {
           fieldId: "prints_made",
           label: "Prints made",
           kind: "table",
-          help: "One row per printed file. The verified column is the one that matters.",
+          help: "One row per printed file. The Checked column is the one that matters most.",
           columns: [
             { columnId: "pr_name", label: "Print", kind: "text" },
             {
@@ -434,9 +434,9 @@ export const STAGE6_MIX: StageDef = {
         },
         {
           fieldId: "recombination_test",
-          label: "Do the stems recombine into the mix",
+          label: "Do the stems recombine into the mix?",
           kind: "choice",
-          help: "Sum the stems and null them against the full mix. If it does not cancel, something is processed twice, missing, or out of phase — or a master compressor or limiter worked on each stem on its own. Find out which before the client does.",
+          help: "Sum the stems and do a null test: flip the polarity of the full mix and play the two together. If they do not cancel, something is processed twice, missing, or out of phase — or a master compressor or limiter worked on each stem on its own. Find out which before the client does.",
           required: true,
           options: [
             { value: "nulls", label: "Yes — tested and it cancels" },
@@ -448,10 +448,10 @@ export const STAGE6_MIX: StageDef = {
         },
         {
           fieldId: "recombination_difference",
-          label: "If they do not match, what is different",
+          label: "If they do not match, what is different?",
           kind: "longText",
           showWhen: { field: "recombination_test", equals: ["close", "differs"] },
-          help: "Level, missing shared effects, duplicated processing, missing automation, phase. Knowing which one it is takes minutes; guessing takes days.",
+          help: "It may be level, missing shared effects, duplicated processing, missing automation, or phase. Finding out which one takes minutes. Guessing can take days.",
           allowNa: true
         },
         {
@@ -479,7 +479,7 @@ export const STAGE6_MIX: StageDef = {
       watches: ["mix.edits_confirmed", "edit.assembly_state"],
       severity: "attention",
       kind: "unrealistic",
-      title: "Mixing against an edit that can still change",
+      title: "Mixing an edit that can still change",
       detail: "The edit is not locked. Any balance, automation move or processing decision tied to a specific moment may have to be made again when that moment moves.",
       fixHint: "Lock the edit, or mix only what survives a re-cut — overall tone and static balance — until it is locked.",
       needsLogic: true,
@@ -502,8 +502,8 @@ export const STAGE6_MIX: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Processing before the balance works",
-      detail: "Processing is in use and no static balance was established first. Many problems people reach for EQ and compression to solve are level and panning problems, and they stay that way underneath the processing.",
-      fixHint: "Mute everything, bring it up on faders and pan alone, and see how far that gets. It is usually further than expected.",
+      detail: "Processing is in use and no static balance was established first. People often reach for EQ and compression to solve what are really level and panning problems. Those problems are still there underneath the processing.",
+      fixHint: "Mute everything, then bring the tracks back using only the faders and pan, and see how far that gets you. It is usually further than you expect.",
       needsLogic: true,
       logicIntent: "Fire when balance_first is no, or when it is partly and processing_used has four or more entries.",
       learnMore: { route: "GainLabHome" }
@@ -514,7 +514,7 @@ export const STAGE6_MIX: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "Comparisons that are not level-matched",
-      detail: "Processing is being judged without matching levels. Anything that raises the level sounds better in an A/B, so every comparison quietly picks the louder option — which is how a mix ends up processed far past where it stopped improving.",
+      detail: "Processing is being judged without matching levels. A louder version usually sounds better when you switch between two versions, so you keep picking the louder one without noticing. That is how a mix ends up processed far past the point where it stopped improving.",
       fixHint: "Match the output level before switching. Saturation and compression especially cannot be judged honestly any other way.",
       needsLogic: true,
       logicIntent: "Fire when processing_used is non-empty and level_matched_comparisons is no or sometimes.",
@@ -527,7 +527,7 @@ export const STAGE6_MIX: StageDef = {
       kind: "missing",
       title: "Nothing recorded as having priority. Is that intended?",
       detail: "Without a stated priority, every balance decision is argued over again from scratch and the mix ends up as an average of the last few opinions.",
-      fixHint: "One sentence: what the listener must hear at all times, and what gives way to it.",
+      fixHint: "Write one sentence that says what the listener must hear at all times, and what gives way to it.",
       needsLogic: true,
       logicIntent: "Fire when priority is empty."
     },
@@ -537,7 +537,7 @@ export const STAGE6_MIX: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "No gain structure recorded. Is that intended?",
-      detail: "With no plan for where level sits at each stage, headroom is whatever is left over, and the finishing stage inherits a master with nowhere to go.",
+      detail: "With no plan for where level sits at each stage, headroom is whatever is left over, and the finishing stage gets a master with no room left to work in.",
       fixHint: "Decide the average level at the clip, the group and the master, and leave the master enough room for the finishing work.",
       needsLogic: true,
       logicIntent: "Fire when headroom_plan is empty.",
@@ -549,8 +549,8 @@ export const STAGE6_MIX: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "The monitoring level moves while you judge",
-      detail: "Perceived balance changes with level — bass and top especially. A reference that moves makes every comparison unreliable, including comparisons with your own work from an hour ago.",
-      fixHint: "Pick a level you can work at all day and leave it. Check quietly and loudly deliberately, not accidentally.",
+      detail: "The balance you hear changes with level, especially in the bass and the high frequencies. A reference that moves makes every comparison unreliable, including comparisons with your own work from an hour ago.",
+      fixHint: "Pick a level you can work at all day and leave it. If you check at a quieter or louder level, do it on purpose, not by accident.",
       needsLogic: true,
       logicIntent: "Fire when monitoring_level_fixed is varies."
     },
@@ -560,8 +560,8 @@ export const STAGE6_MIX: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "The mix has only been heard on one system",
-      detail: "Nothing is recorded as a cross-check. A mix judged only on the main system is a mix that is known to work on the main system.",
-      fixHint: "Headphones, a small speaker and a phone catch different faults. Mono catches the ones that matter most.",
+      detail: "Nothing is recorded as a cross-check. If you judge a mix only on the main system, you do not know how it sounds anywhere else.",
+      fixHint: "Headphones, a small speaker and a phone catch different faults. Checking in mono also shows you sounds that cancel when the left and right channels are combined.",
       needsLogic: true,
       logicIntent: "Fire when cross_checked is empty."
     },
@@ -570,9 +570,9 @@ export const STAGE6_MIX: StageDef = {
       watches: ["mix.bus_structure"],
       severity: "attention",
       kind: "conflict",
-      title: "A send with nowhere to arrive",
-      detail: "An auxiliary send in the routing table has no matching return. It will look like it is working, use processing, and contribute nothing — which is normally diagnosed as the effect \"not being strong enough\".",
-      fixHint: "Every effect send needs a return that reaches the master and the stems. Check the destination column against the return rows.",
+      title: "A send with no return",
+      detail: "An auxiliary send in the routing table has no matching return. It will look as if it is working and use up processing power, but it will add nothing to the mix. People often blame the effect for \"not being strong enough\".",
+      fixHint: "Every effect send needs a return that reaches the master and the stems. Check the Feeds column against the return rows.",
       needsLogic: true,
       logicIntent: "Fire when bus_structure contains an aux row and no return row, or when an aux row's bs_feeds names nothing that matches another row's bs_name."
     },
@@ -583,7 +583,7 @@ export const STAGE6_MIX: StageDef = {
       kind: "conflict",
       title: "Something in the mix does not reach the stems",
       detail: "A group, return or bus is marked as not reaching the stems. Those stems cannot reconstruct the approved mix, and every version built from them — the instrumental, the clean version, the M&E — will be missing the same thing.",
-      fixHint: "Route it into the appropriate stem, or record deliberately why it is excluded and check that no delivered version depends on it.",
+      fixHint: "Route it into the appropriate stem, or leave it out on purpose, write down why, and check that no delivered version depends on it.",
       needsLogic: true,
       logicIntent: "Fire when any bus_structure row has bs_in_stems no and bs_kind is group, vca, return or aux."
     },
@@ -594,7 +594,7 @@ export const STAGE6_MIX: StageDef = {
       kind: "conflict",
       title: "The stems do not add up to the mix",
       detail: "Summed, the stems do not reconstruct the approved mix. Whatever the difference is, it is in every deliverable built from them, and it is the client who finds it.",
-      fixHint: "Null the sum against the full mix and listen to what is left. Level, a shared effect that only reaches one stem, processing applied twice, or missing automation — the residual usually says which.",
+      fixHint: "Play the summed stems against the full mix with its polarity flipped, and listen to what is left. It usually tells you the cause: a level difference, a shared effect that only reaches one stem, processing applied twice, or missing automation.",
       needsLogic: true,
       logicIntent: "Fire when recombination_test is differs. Also fire when it is close and recombination_difference is empty, since an accepted difference nobody has described is an untested one."
     },
@@ -614,8 +614,8 @@ export const STAGE6_MIX: StageDef = {
       watches: ["mix.master_processing", "mix.recombination_test"],
       severity: "attention",
       kind: "conflict",
-      title: "Heavy master processing with stems underneath it",
-      detail: "Substantial processing sits on the master bus while stems are printed from below it. Summed without that chain, the stems leave the processing out; stems printed through it and summed through it again get it twice — either way the two versions will not match.",
+      title: "Heavy master processing, and stems that may not match the mix",
+      detail: "There is heavy processing on the master bus. Stems printed before that processing do not include it. Stems printed through it and then summed through it again get it twice. Either way, the stems will not match the full mix.",
       fixHint: "Move the master processing to the finishing stage, where it is applied once to a finished mix. Or print the stems through it — but a compressor or limiter fed one stem at a time acts differently, so the stems will sum close to the mix, not exactly. Test it and note the difference.",
       needsLogic: true,
       logicIntent: "Fire when master_processing is heavy and recombination_test is not nulls and not no_stems."
@@ -627,7 +627,7 @@ export const STAGE6_MIX: StageDef = {
       kind: "missing",
       title: "A required version has no stem to come from. Is that intended?",
       detail: "The brief asks for a version that is made by muting part of the mix — an instrumental, an a cappella, an M&E or a clean version — and no matching stem structure exists to build it from.",
-      fixHint: "Add the stems those versions come out of before printing anything. Reverse-engineering them afterwards means re-mixing.",
+      fixHint: "Before you print anything, add the stems those versions are made from. Rebuilding them afterwards means mixing again.",
       needsLogic: true,
       logicIntent: "Fire when brief.required_versions includes instrumental, acappella, me or clean, and stem_structure lacks a plausible counterpart — no music or instruments stem for an instrumental, no lead_vocal for an a cappella, no dialogue or narration for an M&E."
     },
@@ -637,8 +637,8 @@ export const STAGE6_MIX: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Automation written and never checked. Is that intended?",
-      detail: "Automation exists and none of the usual faults have been checked for. Stray written data and mutes that return are silent in the session and audible in the print.",
-      fixHint: "Play the program through watching the automation, and specifically look for data outside the program and sends whose returns do not follow them.",
+      detail: "Automation exists and none of the usual faults have been checked for. Stray automation data and muted parts that come back are easy to miss in the session, but you will hear them in the print.",
+      fixHint: "Play the whole program and watch the automation. Look for data before the start or after the end, and for automated sends with no matching return.",
       needsLogic: true,
       logicIntent: "Fire when automation_used is non-empty and does not contain only none, AND automation_checked is empty."
     },
@@ -648,8 +648,8 @@ export const STAGE6_MIX: StageDef = {
       severity: "info",
       kind: "mismatch",
       title: "One setting for the whole program",
-      detail: "Nothing follows the program. A single compromise balance across scenes or sections is normally solving the loudest moment and abandoning the quietest.",
-      fixHint: "Ride the thing with priority — dialogue, lead vocal — rather than compressing it harder until it survives everywhere.",
+      detail: "Nothing follows the program. One fixed balance for every scene or section usually suits the loudest moment and fails the quietest.",
+      fixHint: "Ride the level of whatever has priority, such as the dialogue or lead vocal, instead of compressing it harder until it can be heard everywhere.",
       needsLogic: true,
       logicIntent: "Fire when static_or_dynamic is static, or when automation_used contains only none."
     },
@@ -658,9 +658,9 @@ export const STAGE6_MIX: StageDef = {
       watches: ["mix.mix_format", "mix.fold_down_checked"],
       severity: "attention",
       kind: "missing",
-      title: "A multichannel mix nobody has folded down. Is that intended?",
+      title: "A mix nobody has checked in other formats. Is that intended?",
       detail: "The mix is in a format most listeners will not hear directly, and the fold-down has not been checked. Center-channel speech buried under the folded-in music and effects is the classic result.",
-      fixHint: "Check the stereo fold-down and mono, listening specifically to whether the speech survives.",
+      fixHint: "Check the stereo fold-down and mono, and listen for whether the speech is still clear.",
       needsLogic: true,
       logicIntent: "Fire when mix_format is 5_1, 7_1, immersive or binaural, and fold_down_checked is empty."
     },
@@ -671,7 +671,7 @@ export const STAGE6_MIX: StageDef = {
       kind: "mismatch",
       title: "Low frequencies routed to the LFE channel",
       detail: "LFE is a separate effects channel, not the mix's bass channel. Playback systems apply their own bass management to the main channels, and a mix whose low end lives only in LFE loses it wherever LFE is attenuated or absent — which includes most fold-downs.",
-      fixHint: "Keep the bass in the main channels and use LFE for deliberate low-frequency effect.",
+      fixHint: "Keep the bass in the main channels and use the LFE channel for deliberate low-frequency effects.",
       needsLogic: true,
       logicIntent: "Fire when lfe_policy is all_to_lfe.",
       onlyFor: ["live"]
@@ -682,7 +682,7 @@ export const STAGE6_MIX: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A print nobody has listened to. Is that intended?",
-      detail: "Printed files are marked as unchecked. A print is a new file made by a process that can fail quietly — a muted track, a missed automation pass, a wrong start point.",
+      detail: "Some printed files are marked “Not checked”, or nothing is selected under “Prints checked for”. A print is a new file made by a process that can fail quietly — a muted track, a missed automation pass, a wrong start point.",
       fixHint: "Listen to each print, at least at the head, the tail and one point in the middle. Check the duration and the channel count while you are there.",
       needsLogic: true,
       logicIntent: "Fire for each prints_made row with pr_checked not_checked, or when prints_made has rows and print_verification is empty."
@@ -730,6 +730,6 @@ export const STAGE6_MIX: StageDef = {
     },
     onlyFor: ["music", "live"],
     passWhen: "The guitars and keys group reaches the stems; the vocal plate send has a matching return in the routing table; the stems recombine into the mix, or the remaining difference is described; the master processing is no longer heavy with stems printed beneath it; every print has been checked and a print verification list exists; a separate mix version has been made; a gain structure is recorded; the mix has been cross-checked on at least one other system; comparisons are level-matched; and the monitoring level no longer varies.",
-    debrief: "The client was right, and the balance was never the problem. There were three structural faults, and none of them makes a sound. First, a whole group never reached the stems. That is why the instrumental was missing the guitars and keys. Second, a reverb send had no return in the table. The plate was doing nothing, and somebody had pushed the vocal forward to make up for it. Third, heavy master-bus processing sat over stems printed from underneath it. Summing them could never rebuild what the client approved. Notice what the null test would have done here. Two minutes, at the point of printing, and the missing group and the master processing would have shown up as a residual instead of as an email. That is why the recombination test is the one required question under Prints and Stems. It cannot catch everything: the dead plate is missing from the approved mix too, so only the routing table shows it."
+    debrief: "The client was right, and the balance was never the problem. There were three structural faults, and none of them sounded like a fault in the full mix. First, a whole group never reached the stems. That is why the instrumental was missing the guitars and keys. Second, a reverb send had no return in the table. The plate was doing nothing, and somebody had pushed the vocal forward to make up for it. Third, there was heavy processing on the master bus, but the stems were printed before it. Summing them could never rebuild what the client approved. Notice what the null test would have done here. It takes two minutes. If someone had run it at the point of printing, the missing group and the master processing would have shown up before the client heard anything. That is why the recombination test is the one required question under Prints and Stems. It cannot catch everything: the dead plate is missing from the approved mix too, so only the routing table shows it."
   }
 };

@@ -22,6 +22,8 @@
  *   G2-A-005  Card lessons 2, 5, 9, 11, 12: the guide's end card never says "every part of this page".
  *
  * Not pinned (ruled HOLD): G2-C-009 and the Route titles (the owner's stage plan and wording).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -168,7 +170,7 @@ describe('G2-C-004 / X2-004 / G2-C-005 · Lesson 9: the model’s words come wit
   });
   it('the screen guide promises the words after the right answer, and names the one exception', () => {
     assert.ok(g.intro.start.endsWith('Answer it correctly, then read the RISK LABEL.'));
-    assert.ok(g.control.includes('Answer the open card to see the reason for your choice. WHAT THE ROUTING MODEL SAYS appears once the card is answered correctly.'));
+    assert.ok(g.control.includes('Answer the open card to see why your choice is right or wrong. WHAT THE ROUTING MODEL SAYS appears once the card is answered correctly.'));
     assert.ok(g.tryThis[0].startsWith('Open Route A, then Route B, answering each correctly: the RISK LABEL goes from HIGHER RISK to LOWER RISK'));
     assert.ok(g.changes[1].startsWith('Once its card is answered correctly, the RISK LABEL shows the model’s words:'));
     assert.ok(g.changes[1].endsWith(' On “A long line from the stage”, the RISK LABEL and WHAT THE ROUTING MODEL SAYS show the result of the option you picked.'));

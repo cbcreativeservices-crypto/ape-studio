@@ -27,7 +27,7 @@ const parts: Part[] = [
   { id: 'djembe.bowl', label: 'bowl', short: 'BOWL', role: 'The carved bowl under the head. With the narrow waist and the open foot below it, the air inside sets the deep bass note.', prov: src('MEINL-HDJ500', 'Siam Oak'), solid: { kind: 'frustum', a: { x: 0, y: HEAD_Y - ring.rise, z: 0 }, b: { x: 0, y: BELLY.y, z: 0 }, ra: R + ring.t, rb: BELLY.r } },
   { id: 'djembe.bowlLow', label: 'bowl', short: 'BOWL', role: 'The carved bowl under the head.', prov: D.bowlDepth.prov, solid: { kind: 'frustum', a: { x: 0, y: BELLY.y, z: 0 }, b: { x: 0, y: WAIST_Y, z: 0 }, ra: BELLY.r, rb: R_WAIST } },
   { id: 'djembe.foot', label: 'foot', short: 'FOOT', role: 'The flaring foot below the waist, open at the bottom: a lot of the bass leaves here.', prov: D.footD.prov, solid: { kind: 'frustum', a: { x: 0, y: WAIST_Y, z: 0 }, b: { x: 0, y: 0, z: 0 }, ra: R_WAIST, rb: R_FOOT } },
-  { id: 'djembe.ropes', label: 'rope tuning', short: 'ROPES', role: 'Ropes laced between two rings pull the head tight: the tuning. Clamp nothing to them.', prov: src('MEINL-HDJ500', 'Pre-stretched nylon PP ropes') },
+  { id: 'djembe.ropes', label: 'rope tuning', short: 'ROPES', role: 'Ropes laced between two rings pull the head tight. That is how the drum is tuned. Clamp nothing to them.', prov: src('MEINL-HDJ500', 'Pre-stretched nylon PP ropes') },
   ...BLOCKS.map<Part>((b, i) => ({ id: `djembe.block${i + 1}`, label: 'foam support', short: 'SUPPORT', role: 'Four foam blocks lift the drum so its opening is clear of the floor — room for a mic beside or under it. Keep the stand and cable off them.', variants: ['raised'], prov: { kind: 'sourced', src: 'COPPINGER', quote: 'we set the djembe on four pieces of foam' }, solid: b })),
 ];
 
@@ -90,9 +90,9 @@ export const DJ_WORDS: HandWords = {
   },
   viewTag: { side: 'SIDE · FROM THE PLAYER’S RIGHT', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { label: 'FRONT–BACK', blurb: 'Toward the audience (front) or toward the player (back), measured from the drum’s center (x).', plus: 'front of', minus: 'behind', from: 'centre' },
-    y: { label: 'HEIGHT', blurb: 'Up or down, measured from the drum’s foot. Distances in the readouts are measured from the surface the zone names.', plus: 'below', minus: 'above', from: 'the foot' },
-    z: { label: 'ACROSS', blurb: 'Toward the player’s left or right.', plus: 'right of', minus: 'left of', from: 'centre' },
+    x: { label: 'FRONT–BACK', blurb: 'Toward the audience (front) or toward the player (back), measured from the drum’s center.', plus: 'in front of', minus: 'behind', from: 'center' },
+    y: { label: 'HEIGHT', blurb: 'Up or down, measured from the drum’s foot. The distances you read on the screen are measured from the surface named in the zone.', plus: 'below', minus: 'above', from: 'the foot' },
+    z: { label: 'ACROSS', blurb: 'Toward the player’s left or right.', plus: 'right of', minus: 'left of', from: 'center' },
   },
   where: { inside: 'inside the drum', outside: 'outside the drum' },
 };

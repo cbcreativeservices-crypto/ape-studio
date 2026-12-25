@@ -134,7 +134,7 @@ export function keepOutWords(kos: readonly KeepOut[]): string {
   const names = (l: readonly KeepOut[]) => [...new Set(l.map((k) => k.short.toLowerCase()))].join(', ');
   const ok = kos.filter((k) => k.approval);
   const never = kos.filter((k) => !k.approval);
-  return `${ok.length ? ` A mic only with the athlete’s and the team’s approval on: ${names(ok)}.` : ''}${never.length ? ` Never mount on: ${names(never)}.` : ''}`;
+  return `${ok.length ? ` Mount a mic on these only with the athlete’s and the team’s approval: ${names(ok)}.` : ''}${never.length ? ` Never mount on: ${names(never)}.` : ''}`;
 }
 
 export function keepOutsOf(w: Wearer): KeepOut[] {

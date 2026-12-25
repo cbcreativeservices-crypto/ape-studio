@@ -12,6 +12,6 @@ export function envelopeSweep(totalMs: number): { sweepMs: number; label: string
   const total = Math.max(1, totalMs);
   const sweepMs = Math.round(Math.max(1600, total, Math.min(4000, total * 4)));
   const slow = sweepMs / total;
-  const label = slow >= 1.5 ? `×${slow < 10 ? slow.toFixed(1) : slow.toFixed(0)} slower than real time` : 'about real time';
+  const label = slow >= 1.5 ? `${slow < 10 ? slow.toFixed(1) : slow.toFixed(0)} times slower than real time` : 'about real time';
   return { sweepMs, label };
 }

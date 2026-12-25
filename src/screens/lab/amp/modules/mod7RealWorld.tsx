@@ -212,15 +212,15 @@ export function Mod7RealWorld() {
                 {gainRead}
                 <Body>
                   {gs.firstClip === 'source'
-                    ? 'The source is already flat-topped. Turning the mixer or amplifier down makes it quieter distortion — fix it at the source.'
+                    ? 'The source is already flat-topped. Turning the mixer or amplifier down only makes the distortion quieter. Fix it at the source.'
                     : gs.firstClip === 'mixer'
                       ? 'The mixer clips before the amplifier sees anything. The amplifier’s CLIP light stays dark while the sound is harsh — the classic upstream-clipping trap.'
                       : gs.firstClip === 'amp'
-                        ? 'Upstream is clean; the amplifier is being asked to swing past its rails. Reduce the amplifier input setting or the level feeding it.'
+                        ? 'The earlier stages are clean; the amplifier is being asked to swing past its rails. Reduce the amplifier input setting or the level feeding it.'
                         : gs.silent
                           ? 'Nothing reaches the speakers: a stage is turned all the way down. Bring it up to a healthy level.'
                           : gs.starved === 'amp'
-                            ? 'The amplifier output is so low that the speakers get almost nothing and most of the amplifier goes unused. To be heard, a stage gets pushed toward clipping. Bring AMP IN up, or the level feeding it.'
+                            ? 'The amplifier output is so low that the speakers get almost nothing and most of the amplifier goes unused. To make up for it, you would have to push an earlier stage toward clipping. Bring AMP IN up, or the level feeding it.'
                             : gs.starved
                               ? 'A stage is sending almost nothing, so the next stage must add gain — and adds noise with it. Bring every stage to a healthy nominal level.'
                               : 'Each stage sits comfortably below its ceiling with headroom for peaks.'}
@@ -246,7 +246,7 @@ export function Mod7RealWorld() {
                 value={topology}
                 onChange={setTopology}
               />
-              <Body>Add cabinets and watch the total. The amplifier here is rated {MIN_STEREO_Z} Ω per channel — find the point where one more cabinet takes you below it.</Body>
+              <Body>Add cabinets and watch the total. The amplifier here needs a load of at least {MIN_STEREO_Z} Ω per channel. Find the point where one more cabinet takes you below that.</Body>
               <View style={styles.chipRow}>
                 {[16, 8, 4].map((z) => (
                   <Pressable
@@ -257,7 +257,7 @@ export function Mod7RealWorld() {
                     accessibilityRole="button"
                     accessibilityState={{ disabled: atCap }}
                     aria-disabled={atCap}
-                    accessibilityLabel={atCap ? `Add a ${z} ohm speaker — rack full at ${MAX_SPEAKERS}, clear first` : `Add a ${z} ohm speaker`}
+                    accessibilityLabel={atCap ? `Add one ${z} ohm speaker — full at ${MAX_SPEAKERS} speakers, clear them first` : `Add one ${z} ohm speaker`}
                   >
                     <Text style={[styles.addChipText, atCap && { color: colors.textMuted }]}>+ {z} Ω</Text>
                   </Pressable>
@@ -266,7 +266,7 @@ export function Mod7RealWorld() {
                   <Text style={styles.addChipText}>CLEAR</Text>
                 </Pressable>
               </View>
-              {atCap ? <Text style={styles.note}>{MAX_SPEAKERS} cabinets per channel is the limit of this builder — CLEAR to start again.</Text> : null}
+              {atCap ? <Text style={styles.note}>{MAX_SPEAKERS} cabinets per channel is the limit of this builder. Tap CLEAR to start again.</Text> : null}
               <Card tone="accent">
                 <Text style={styles.loadList}>
                   {speakers.length ? speakers.map((z) => `${z} Ω`).join(topology === 'parallel' ? '  ∥  ' : '  +  ') : 'No speakers connected'}
@@ -278,9 +278,9 @@ export function Mod7RealWorld() {
                   {topology === 'parallel' ? '1/Ztotal = 1/Z1 + 1/Z2 + …' : 'Ztotal = Z1 + Z2 + …'} · Nominal calculation: real loudspeaker impedance varies with frequency.
                 </Text>
                 {belowMin ? (
-                  <Text style={styles.warn}>⚠ Below the amplifier’s {MIN_STEREO_Z} Ω per-channel minimum. Expect protection, limiting, or heat at level.</Text>
+                  <Text style={styles.warn}>⚠ Below the amplifier’s {MIN_STEREO_Z} Ω per-channel minimum. At loud levels, expect the amplifier to overheat, limit its output, or shut down to protect itself.</Text>
                 ) : zTotal != null ? (
-                  <Text style={styles.ok}>✓ Within the {MIN_STEREO_Z} Ω per-channel minimum.</Text>
+                  <Text style={styles.ok}>✓ Meets the {MIN_STEREO_Z} Ω per-channel minimum.</Text>
                 ) : null}
               </Card>
               <MisconceptionCard m={misc('always-8-ohms')} />
@@ -289,7 +289,7 @@ export function Mod7RealWorld() {
               {/* ── power & current ── */}
               <SectionTitle>3 · POWER AND CURRENT</SectionTitle>
               <SegRow<8 | 4 | 2>
-                label={`Load at ${V_RMS_EXAMPLE} Vrms output (resistive teaching example)`}
+                label={`Load at ${V_RMS_EXAMPLE} Vrms output (simple example: a plain resistor)`}
                 options={[
                   { key: 8, label: '8 Ω' },
                   { key: 4, label: '4 Ω' },
@@ -305,7 +305,7 @@ export function Mod7RealWorld() {
                   `P = V² / R = ${V_RMS_EXAMPLE}² / ${loadZ} = ${pEx.toFixed(0)} W`,
                   `P = I² R = ${iEx.toFixed(2)}² × ${loadZ} = ${(iEx * iEx * loadZ).toFixed(0)} W`,
                 ]}
-                note="Halve the impedance and the current doubles for the same voltage — which is why lower loads run amplifiers hotter and why minimum-load ratings exist. A real loudspeaker is reactive and frequency-dependent; treat these as the resistive teaching case."
+                note="Halve the impedance and the current doubles for the same voltage — which is why lower loads run amplifiers hotter and why minimum-load ratings exist. A real loudspeaker is reactive: its impedance changes with frequency. These figures treat it as a plain resistor to keep the example simple."
               />
 
               {/* ── bridged ── */}
@@ -344,8 +344,7 @@ export function Mod7RealWorld() {
                     <Body>
                       The two channels drive opposite ends of the load with opposite-polarity signals, so the load sees the
                       DIFFERENCE — up to twice one channel’s voltage. The price: each channel works into what looks like half the
-                      load. Bridging must be explicitly supported, wired exactly as documented, and output negatives must never be
-                      assumed common.
+                      load. Bridge only an amplifier whose manual explicitly says it supports bridging, and wire it exactly as the manual shows. Never assume the output negatives are common (connected together).
                     </Body>
                   </>
                 ) : (
@@ -383,7 +382,7 @@ export function Mod7RealWorld() {
               <SectionTitle>6 · CLIPPING AND LOUDSPEAKER RISK</SectionTitle>
               <Body>
                 A clipped waveform spends more time near maximum level, so its average power rises, and the flattened peaks add
-                harmonic energy up the band. That is the mechanism — not “clipping turns audio into DC.” An underpowered
+                harmonic energy at higher frequencies. That is how clipping can harm a loudspeaker. Clipping does not turn the audio into DC. An underpowered
                 amplifier does not damage a loudspeaker merely because its rating is lower; risk depends on the actual signal,
                 how hard and how long it clips, its frequency content, the driver’s limits, and any limiting or protection.
               </Body>
@@ -391,7 +390,7 @@ export function Mod7RealWorld() {
               <MisconceptionCard m={misc('watt-match')} />
 
               {/* ── rack inspection ── */}
-              <SectionTitle>7 · OPERATING-PRACTICE INSPECTION</SectionTitle>
+              <SectionTitle>7 · RACK INSPECTION</SectionTitle>
               <Body>Inspect each virtual rack. Some have a fault; some are simply fine.</Body>
               <SegRow<number>
                 options={RACK_SCENARIOS.map((s, i) => ({ key: i, label: s.title }))}
@@ -438,7 +437,7 @@ export function Mod7RealWorld() {
 
               {/* ── spec decoder ── */}
               <SectionTitle>8 · SPECIFICATION DECODER</SectionTitle>
-              <Body>A power rating is only as good as its test conditions. Which conditions is each sheet missing?</Body>
+              <Body>A power rating is only as good as its test conditions. Which conditions, if any, is each sheet missing?</Body>
               <SegRow<number>
                 options={SPEC_SHEETS.map((_, i) => ({ key: i, label: `Sheet ${i + 1}` }))}
                 value={sheetIdx}
@@ -495,8 +494,7 @@ export function Mod7RealWorld() {
               ) : null}
               <LearnMore title="READING THE REST OF THE SHEET">
                 <Body>
-                  THD+N compares unwanted harmonic and noise energy with the wanted signal under stated conditions — on its own, one
-                  number does not predict perceived quality.
+                  THD+N (total harmonic distortion plus noise) compares the unwanted harmonics and noise with the wanted signal under stated conditions. On its own, one number cannot tell you how good an amplifier will sound.
                 </Body>
                 <Body>
                   Signal-to-noise ratio means something only with its reference level, bandwidth, weighting, and conditions
@@ -505,11 +503,11 @@ export function Mod7RealWorld() {
                 <FormulaCard
                   title="Damping factor (simplified)"
                   lines={['DF = Zload / Zout(amp)']}
-                  note="Varies with frequency; speaker-cable resistance sits in series with the amplifier’s output impedance, so the practical figure is a system property. Not a universal sound-quality score."
+                  note="This figure varies with frequency. The speaker cable’s resistance adds to the amplifier’s output impedance, so the real figure depends on the whole system. It is not an overall score for sound quality."
                 />
                 <Body>
                   Gain is the ratio between output and input. Input sensitivity is the input level required to reach a specified
-                  output. Related, not interchangeable.
+                  output. The two are related, but one cannot stand in for the other.
                 </Body>
               </LearnMore>
               <MisconceptionCard m={misc('peak-continuous')} />

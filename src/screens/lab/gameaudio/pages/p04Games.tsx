@@ -66,7 +66,7 @@ function GamesTray({ genre, onPick }: { genre: GaGenreId | null; onPick: (id: Ga
       <View style={styles.line} accessibilityLiveRegion="polite">
         <Text style={styles.lineText}>
           <Text style={styles.lineName}>{card ? `${card.label}: ` : 'PICK A KIND: '}</Text>
-          {card ? card.demo.line : 'The scene starts again and shows one thing that kind of game cares about.'}
+          {card ? card.demo.line : 'The scene starts again and shows one thing that matters in that kind of game.'}
         </Text>
       </View>
       <ChATrayGrid label="Twelve kinds of game" cols={4} chips={GA_GENRES.map((g) => ({ label: g.label, mark: true, on: g.id === genre, onPress: () => onPick(g.id) }))} />
@@ -101,7 +101,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
     label: 'GAMES',
     // a count, not a second name for the kind (walk audit W1 F18)
     valueLabel: gaSeenWord(opened.length),
-    valueA11y: card ? `${card.name}; ${opened.length} kinds seen on this visit` : 'no kind of game chosen yet',
+    valueA11y: card ? `${card.name}; kinds seen on this visit: ${opened.length}` : 'no kind of game chosen yet',
     render: () => <GamesTray genre={genre} onPick={pickGenre} />,
   };
 
@@ -131,12 +131,12 @@ function Page({ ctx }: { ctx: PageCtx }) {
             </ChARow>
           ))}
         </ChACard>
-        <P>Each kind of game puts different sounds first, built from the same parts.</P>
+        <P>Every game builds its sound from the same parts, but each kind of game puts different sounds first.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do parts={['Open GAMES and pick a kind of game.', 'Watch the picture, then read its card here.', 'Pick two more.']} />
-        <P>Each pick starts the scene again and shows one thing that kind of game cares about.</P>
+        <P>Each pick starts the scene again and shows one thing that matters in that kind of game.</P>
         {card ? (
           <ChACard eyebrow="KIND OF GAME" title={card.name.toUpperCase()} sub={card.why}>
             <ChARow label="SOUNDS IT OFTEN PUTS FIRST">
@@ -151,8 +151,8 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <Do>After each pick, read the line at the top of the GAMES tray, then the activity log.</Do>
         <P>The line says what the picture now shows. The log lists what the game asked for and what the audio side answered.</P>
         <ActivityLog state={s} lines={4} />
-        <Note tone="mistake">Reading a kind of game as a rule for its sound. A card shows a typical emphasis, not a rule. Many games combine several kinds.</Note>
-        <P>One thing changes with the perspective: where the game puts its listener. The next page is about that.</P>
+        <Note tone="mistake">Thinking that a kind of game must always sound one way. A card shows what is typical, not a rule. Many games combine several kinds.</Note>
+        <P>The perspective is where the camera is. When it changes, one thing changes for the sound: where the game puts its listener. The next page is about that.</P>
       </Step>
       <Step n={4}>
         <P>Do each of these once. Each one is marked done when it really happens in the scene.</P>

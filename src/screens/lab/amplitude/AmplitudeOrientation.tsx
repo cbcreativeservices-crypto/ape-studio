@@ -103,7 +103,7 @@ const CONVENTION_BODY =
 // Checker fix: "what you chose", since this page also gates the tools (SPL
 // Meter, RTA, Signal Generator…: RootNavigator's withAmplitudeOrientation).
 const GATE_INTRO =
-  'A one-time stop, about a minute: the color language our audio visualizers use. What you chose opens right after.';
+  'A one-time stop, about a minute: learn the color language our audio visualizers use, and then the screen you chose opens.';
 
 const HONESTY_LINE = 'Illustrative training graphics — not live measurements.';
 
@@ -746,16 +746,16 @@ function GradientBar() {
 const CHECK_TITLE = 'CHECK YOURSELF — THREE QUICK READS';
 const CHECK_QS = [
   'Which shows MORE level?',
-  'Same rule, new display. Where is the signal hotter?',
+  'Same rule, new display. Which grid shows MORE level?',
   'One of these breaks the Academy color rule. Which one?',
 ] as const;
 const CHECK_WRONG = [
-  'Read it from the ramp: warmer is more.',
-  'The display changed — the rule did not. Warmer is more.',
+  'Compare each color with the color bar: warmer means more.',
+  'This is a new display, but the same rule applies: warmer means more.',
   'Color follows level, never frequency. A loud band is never blue, and a quiet band is never red.',
 ] as const;
 const CHECK_PASSED_LINE =
-  'You just read three displays — one you had never seen. That is the skill.';
+  'You just read the level on three displays, and one of them was new to you.';
 
 /** A tappable colour swatch at a fixed ramp level (Q1). */
 function CheckSwatch({ level, label, onPress }: { level: number; label: string; onPress: () => void }) {
@@ -951,13 +951,13 @@ export function AmplitudeColorBody({
           title="WAVEFORM"
           caption="Amplitude over time"
           lookFor="taller = louder; the tall spot is the burst"
-          a11y="Waveform example: signal amplitude drawn over time; taller bars are hotter colors"
+          a11y="Waveform example: signal amplitude drawn over time; taller bars have warmer colors"
         >
           <WaveformCard />
         </VizCard>
         <VizCard
           title="OSCILLOSCOPE"
-          caption="Instantaneous amplitude"
+          caption="Amplitude at each instant"
           lookFor="warmer at every crest, top and bottom"
           a11y="Oscilloscope example: the waveform trace; far from the zero line the trace turns hotter"
         >
@@ -973,7 +973,7 @@ export function AmplitudeColorBody({
         </VizCard>
         <VizCard
           title="SPL METER"
-          caption="Sound-pressure level (illustrative)"
+          caption="Sound pressure level (illustrative)"
           lookFor="78 dB, yet green-yellow: its own scale"
           a11y="SPL meter example: a horizontal sound pressure level bar reading 78 dB SPL"
         >

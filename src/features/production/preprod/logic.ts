@@ -764,7 +764,7 @@ registerActivityChecks({
     },
     {
       id: 'single-authority',
-      label: 'No authority field names more than one person',
+      label: 'Each approver field has only one name in it',
       met: (c) =>
         !namesMoreThanOne(str(c.get('people', 'cost_approver'))) &&
         !namesMoreThanOne(str(c.get('people', 'schedule_approver'))) &&
@@ -810,7 +810,7 @@ registerActivityChecks({
   'save-the-production': [
     {
       id: 'day-has-the-missing-blocks',
-      label: 'Setup, a line check, changeovers, a break, verification and a backup are all on the day',
+      label: 'Setup, a line check, changeovers, a break, verification and a backup are all on the production-day schedule',
       met: (c) => {
         const types = rows(c.get('schedule', 'day_schedule')).map((b) => cell(b, 'blk_type'));
         const need = ['setup', 'line_check', 'changeover', 'break', 'file_verification', 'backup'];
@@ -856,7 +856,7 @@ registerActivityChecks({
     },
     {
       id: 'budget-balances',
-      label: 'The budget has a contingency and does not exceed the total',
+      label: 'The budget has a contingency line, and all the lines add up to no more than the total budget',
       met: (c) => {
         const lines = rows(c.get('schedule', 'budget_lines'));
         const total = num(c.get('schedule', 'budget_total'));
@@ -877,7 +877,7 @@ registerActivityChecks({
     },
     {
       id: 'recording-survives',
-      label: 'The live recording is still in the services',
+      label: 'The live recording is still one of the included services',
       met: (c) => many(c.get('define', 'services')).includes('live_recording'),
     },
   ],

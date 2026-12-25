@@ -87,7 +87,7 @@ const pairZone = (id: string, label: string, mid: Vec3, variant: 'two' | 'four',
   requires: { variant, micTypeIds: BOTH },
   drawn: { side: { u0: -300, u1: 300, v0: HEAD_Y - SPOT - 150, v1: HEAD_Y - SPOT + 150 }, top: { u0: -300, u1: 300, v0: mid.z - 260, v1: mid.z + 260 } },
   start: { p: { x: 0, y: HEAD_Y - SPOT, z: mid.z }, az: 0, el: -50 },
-  tendency: 'Some extra attack and definition for both drums, added to what the main pickup already gives. Check both drums, every mallet, every pedal change: one drum should not win just because it is nearer.',
+  tendency: 'Some extra attack and definition for both drums, added to what the main pickup already gives. Check both drums, every mallet and every pedal change: one drum should not sound louder just because it is nearer the mic.',
   checks: ['The mallets’ whole reach and the player’s sightline to the conductor', 'Both drums, soft and loud, and every pedal change', 'Overhead obstructions and the stand’s stability'],
 });
 
@@ -113,7 +113,7 @@ export const TIMP_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: BOTH },
     drawn: { side: { u0: R29, u1: R29 + 320, v0: HEAD_Y - 600, v1: HEAD_Y - 150 }, top: { u0: R29, u1: R29 + 320, v0: -TIMP_DIMS.pairZ.mm - 260, v1: -TIMP_DIMS.pairZ.mm + 260 } },
     start: { p: { x: R29 + 100, y: HEAD_Y - 300, z: -TIMP_DIMS.pairZ.mm }, az: 0, el: -33 },
-    tendency: 'More of one drum’s attack and of a smaller part of its large head, less room — it may not carry the note’s full bloom you hear from farther away.',
+    tendency: 'More of one drum’s attack, a smaller part of its large head, and less of the room. It may miss the full bloom of the note that you hear from farther away.',
     checks: ['The mallets and the player’s arms, through the whole passage', 'The note’s bloom against the attack', 'How it sits with the main pickup'],
   },
 ];

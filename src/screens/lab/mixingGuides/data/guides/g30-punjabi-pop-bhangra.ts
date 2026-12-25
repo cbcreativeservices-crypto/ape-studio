@@ -11,24 +11,24 @@ export const GUIDE: MixingGuide = {
   "id": "punjabi-pop-bhangra",
   "num": 30,
   "title": "Punjabi Pop / Bhangra",
-  "expects": "Listeners expect a chest-thumping dhol (big two-headed barrel drum), a ringing tumbi (one-string plucked lute) hook, and a singer whose Punjabi words and “hoi/balle balle” calls are clear and proud.",
+  "expects": "Listeners expect a dhol (big two-headed barrel drum) they can feel in their chests, a ringing tumbi (one-string plucked lute) hook, and a singer whose Punjabi words and “hoi/balle balle” calls are clear and proud.",
   "glance": {
-    "origin": "Punjab (India/Pakistan) harvest and wedding folk; staged bhangra from the 1950s; electrified by UK diaspora bands (Birmingham, Coventry, Bradford, Southall) in the 1980s; reshaped by Canadian (Brampton, Surrey) and Indian Punjabi pop/hip-hop since the 2010s",
-    "tempo": "90–110 BPM for most modern Punjabi pop and trap-leaning tracks; classic bhangra/chaal grooves 150–180 BPM (often felt in half time); ballads 70–85",
+    "origin": "Punjab (India/Pakistan) harvest and wedding folk music; staged bhangra from the 1950s; electrified by UK diaspora bands (Birmingham, Coventry, Bradford, Southall) in the 1980s; reshaped by Canadian (Brampton, Surrey) and Indian Punjabi pop/hip-hop since the 2010s",
+    "tempo": "90–110 BPM for most modern Punjabi pop and trap-leaning tracks; classic bhangra/chaal (bouncing bhangra rhythm) grooves 150–180 BPM (often felt in half time); ballads 70–85",
     "ensemble": "Wedding/club: singer + dhol (big two-headed barrel drum) player + DJ or tracks. Touring pop: lead singer, 1–2 dhol, tumbi (one-string plucked lute)/guitar/keys, drummer, bass, 2–3 backing vocals plus timecoded playback (40–60 inputs)",
-    "priority": "Dhol-driven groove locked to the low end (808 or bass), with the Punjabi lead vocal riding clearly on top",
+    "priority": "A groove driven by the dhol (big barrel drum) and locked to the low end (808 or bass), with the Punjabi lead vocal riding clearly on top",
     "liveSpl": "98–104 dBA LAeq,15min at arena/stadium shows, peaks regularly past 108 dBA; 115–122 dBC LCeq; weddings and banquet halls 92–100 dBA",
     "studioLoudness": "Masters commonly −9 to −6 LUFS-I (older bhangra catalog around −11 to −9); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Bhangra began as harvest-season dance music in rural Punjab, tied to Vaisakhi (the spring harvest festival), weddings and village fairs, and that purpose has never left it: it exists to make people dance, shout and celebrate together. In the diaspora it became a badge of identity, from 1980s UK “daytimer” parties to today’s sold-out O2 and Canadian arena shows, and every wedding sangeet (pre-wedding music night) and baraat (groom’s wedding procession) still runs on it. Listeners expect a chest-thumping dhol (big two-headed barrel drum), a ringing tumbi (one-string plucked lute) hook, and a singer whose Punjabi words and “hoi/balle balle” calls are clear and proud. They will say “that sounded wrong” if the dhol is thin or buried under an 808, the tumbi is shrill and painful, the vocal is lost in reverb, or the drop lands without impact. Expect the crowd to sing every word, so leave space for them."
+      "text": "Bhangra began as harvest-season dance music in rural Punjab, tied to Vaisakhi (the spring harvest festival), weddings and village fairs, and that purpose has never left it: it exists to make people dance, shout and celebrate together. In the diaspora it became a badge of identity, from 1980s UK “daytimer” parties (held in the daytime) to today’s sold-out shows at London’s O2 and in Canadian arenas, and every wedding sangeet (pre-wedding music night) and baraat (groom’s wedding procession) still runs on it. Listeners expect a dhol (big two-headed barrel drum) they can feel in their chests, a ringing tumbi (one-string plucked lute) hook, and a singer whose Punjabi words and “hoi/balle balle” calls are clear and proud. They will say “that sounded wrong” if the dhol is thin or buried under an 808, the tumbi is shrill and painful, the vocal is lost in reverb, or the drop lands without impact. Expect the crowd to sing every word, so leave space for them."
     }
   ],
   "instruments": [
     {
       "label": "Dhol:",
-      "text": "wooden barrel drum, two heads. The thick bass head (struck with the bent dagga stick) gives a booming, pitched low note; the thin treble head, played with the flexible teeli (thin cane stick), gives a crackling slap. It is the genre’s identity and is loud enough to be heard across a field unamplified.",
+      "text": "wooden barrel drum, two heads. The thick bass head (struck with the bent dagga stick) gives a booming, pitched low note; the thin treble head, played with the flexible teeli (thin cane stick), gives a crackling slap. The dhol is the genre’s signature instrument, and it is loud enough to be heard across a field without a PA.",
       "bullet": true
     },
     {
@@ -43,7 +43,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Chimta:",
-      "text": "iron tongs with jingles, accenting downbeats; dholki (smaller hand drum used by women at weddings); sarangi (bowed fiddle) and harmonium in folk settings.",
+      "text": "iron tongs with jingles, accenting downbeats. Other folk instruments you may hear are the dholki (smaller hand drum used by women at weddings), the sarangi (bowed fiddle) and the harmonium.",
       "bullet": true
     },
     {
@@ -54,17 +54,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "At weddings the dholi (dhol player) stands by the DJ or roams the crowd; on tour, one or two dhol (big two-headed barrel drum) players sit downstage, with band and singers upstage. The dhol plays the core chaal (bhangra’s bouncing rhythm) and kaharva-type eight-beat grooves, often doubled by a kick/clap pattern; the 808 or bass carries the root; tumbi (one-string plucked lute) or algoza (paired folk flutes) answers the vocal with short hooks between lines. Typical form: tumbi or vocal intro — often a free-time alaap (improvised vocal opening) or a shouted boli (folk couplet) — then a verse with sparse beat, a pre-hook build of dhol rolls, then the hook with the full dhol, claps and crowd shout. Breakdowns strip everything back to dhol and voice before the last hook; this “dhol-only” moment is a highlight and must hit hard."
+      "text": "At weddings the dholi (dhol player) stands by the DJ or roams the crowd; on tour, one or two dhol (big two-headed barrel drum) players stand downstage, with band and singers upstage. The dhol plays the core chaal (bhangra’s bouncing rhythm) and kaharva-type eight-beat grooves, often doubled by a kick/clap pattern; the 808 or bass carries the root; tumbi (one-string plucked lute) or algoza (paired folk flutes) answers the vocal with short hooks between lines. Typical form: tumbi or vocal intro — often a free-time alaap (improvised vocal opening) or a shouted boli (folk couplet) — then a verse with a sparse beat, a pre-hook build of dhol rolls, then the hook with the full dhol, claps and crowd shout. Breakdowns strip everything back to dhol and voice before the last hook; this moment is a highlight and must hit hard."
     }
   ],
   "dynamics": [
     {
-      "text": "The music is mostly high-energy with moderate macro-dynamics: about 6–9 dB between a sparse verse and a full hook, and big contrast at intros, breakdowns and a cappella boliyan (folk couplets). Micro-dynamics are extreme on the dhol (big two-headed barrel drum): the dagga (bass-head stick) stroke can peak 15–20 dB above its average. Preserve the attack (the slap is the excitement) but control the bass head’s boom so it doesn’t swamp the PA. Ride the vocal through the free-time intros, which are often sung softer and higher. Live, leave about 6 dB of headroom for the final hook and the drop."
+      "text": "The music is mostly high-energy with moderate macro-dynamics: about 6–9 dB between a sparse verse and a full hook, and big contrast at intros, breakdowns and a cappella boliyan (folk couplets). Micro-dynamics are extreme on the dhol (big two-headed barrel drum): the dagga (bass-head stick) stroke can peak 15–20 dB above its average. Preserve the attack (much of the excitement comes from the slap) but control the bass head’s boom so it doesn’t swamp the PA. Ride the vocal through the free-time intros, which are often sung softer and higher. Live, leave about 6 dB of headroom for the final hook and the drop."
     }
   ],
   "balance": [
     {
-      "text": "Loudest to quietest: lead vocal and dhol (big two-headed barrel drum; roughly equal, dhol slap just under the vocal), kick/808 or bass, claps/snare, tumbi (one-string plucked lute) or algoza (paired folk flutes) hook (pushed up in its spots), backing vocals and crowd-response shouts, keys and pads, overheads and FX returns. Low end: decide who owns the bottom. In trap-leaning tracks the 808 owns 40–70 Hz and the dhol bass head sits at 80–150 Hz; in classic bhangra the dhol bass head can own 70–120 Hz with the bass guitar tucked above or below. Sidechain or dynamic EQ helps keep them apart. Vocal, dhol, kick, 808 and snare sit center. Pan a second dhol 30–50% if there are two players; tumbi slightly off-center (15–30%) opposite keys or guitar; backing vocals and response shouts wide."
+      "text": "Loudest to quietest: lead vocal and dhol (big two-headed barrel drum; its slap just under the vocal), kick/808 or bass, claps/snare, tumbi (one-string plucked lute) or algoza (paired folk flutes) hook (pushed up in its spots), backing vocals and crowd-response shouts, keys and pads, overheads and FX returns. Low end: decide who owns the bottom. In trap-leaning tracks the 808 owns 40–70 Hz and the dhol bass head sits at 80–150 Hz; in classic bhangra the dhol bass head can own 70–120 Hz with the bass guitar tucked above or below. Sidechain or dynamic EQ helps keep them apart. Vocal, dhol, kick, 808 and snare sit center. Pan a second dhol 30–50% if there are two players; tumbi slightly off-center (15–30%) opposite keys or guitar; backing vocals and response shouts wide."
     }
   ],
   "eq": {
@@ -73,7 +73,7 @@ export const GUIDE: MixingGuide = {
         "source": "Dhol (big two-headed barrel drum) bass head",
         "cut": "HPF 40–50 Hz; −3 to −5 dB at 250–400 Hz (boxiness)",
         "boost": "+2–4 dB at 80–120 Hz (find the pitched boom); +2 dB at 2–3 kHz for stick definition",
-        "notes": "Mic 10–20 cm off the head; tuning changes the fundamental, so sweep per player"
+        "notes": "Mic 10–20 cm off the head; tuning changes the fundamental, so sweep the EQ to find it for each player"
       },
       {
         "source": "Dhol treble head",
@@ -103,7 +103,7 @@ export const GUIDE: MixingGuide = {
         "source": "Tumbi (one-string plucked lute)",
         "cut": "HPF 200–250 Hz; −2–4 dB narrow at 2.5–4 kHz if piercing",
         "boost": "+1–2 dB at 800 Hz–1.2 kHz (body); gentle shelf at 8 kHz",
-        "notes": "The hook must cut, not sting; dynamic EQ on 3 kHz works well"
+        "notes": "The hook must stand out without being piercing; dynamic EQ on 3 kHz works well"
       },
       {
         "source": "Algoza (paired folk flutes) / flute",
@@ -115,7 +115,7 @@ export const GUIDE: MixingGuide = {
         "source": "Chimta (jingling fire tongs)",
         "cut": "HPF 400–500 Hz",
         "boost": "+1–2 dB at 6–8 kHz",
-        "notes": "Small level; it’s an accent"
+        "notes": "Keep the level low; it’s an accent"
       },
       {
         "source": "Lead vocal",
@@ -172,7 +172,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1 + sidechain from kick",
         "attackRelease": "10 ms / 60–100 ms",
         "gainReduction": "3–5 dB; ducking 2–4 dB",
-        "notes": "Low threshold, fast release on the duck"
+        "notes": "Low threshold and a fast release for the ducking"
       },
       {
         "source": "Tumbi (one-string plucked lute)",
@@ -180,7 +180,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1",
         "attackRelease": "5–10 ms / 80 ms",
         "gainReduction": "3–5 dB",
-        "notes": "Evens finger flicks so the hook stays consistent"
+        "notes": "Evens out the finger flicks so the hook stays consistent"
       },
       {
         "source": "Drum/percussion bus",
@@ -201,7 +201,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Parallel compression on the dhol (8:1, 8–12 dB reduction, blended 20–30%) adds weight without killing the slap. Gate the dhol mics lightly live only if spill is severe; usually a downward expander (2:1, −10 dB range) is safer because rolls and ghost strokes matter. De-ess the lead at 5–8 kHz for 2–4 dB. A soft clipper on the percussion bus (1–2 dB) helps modern masters get loud without pumping."
+        "text": "Parallel compression on the dhol (8:1, 8–12 dB reduction, blended 20–30%) adds weight without killing the slap. In a live mix, gate the dhol mics lightly, and only if spill is severe; usually a downward expander (2:1, −10 dB range) is safer because rolls and ghost strokes matter. De-ess the lead at 5–8 kHz for 2–4 dB. A soft clipper on the percussion bus (1–2 dB) helps modern masters get loud without pumping."
       }
     ]
   },
@@ -229,7 +229,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Short room",
         "appliedTo": "Dhol (big two-headed barrel drum), claps",
         "setting": "0.5–0.9 s decay",
-        "amount": "Subtle; gives the dhol a “space” without blurring"
+        "amount": "Subtle; gives the dhol some space without blurring it"
       },
       {
         "effect": "Slap / short delay",
@@ -254,17 +254,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The Punjabi lead is the star and sits clearly in front, about 2–4 dB above the dhol (big two-headed barrel drum) by perceived level, more forward than in rock. Traditional singers (in the line of Kuldeep Manak’s high, powerful kali (Punjabi folk-ballad song form) style) project hard in the upper midrange, so the engineer’s job is to keep that power from turning harsh: dynamic EQ around 3–4 kHz, gentle de-essing, and serial compression. Keep consonants clear; the audience follows every line. Modern Canadian-style Punjabi pop and hip-hop (AP Dhillon, Karan Aujla, Shubh) uses tighter, R&B-like processing with doubles, stylized tuning and darker reverbs; folk-leaning singers want lighter correction that preserves ornaments (murki) and slides. Backing vocals and crowd shouts are tucked 6–10 dB under and panned wide. Live, a rugged dynamic mic handles the high SPL, and a supercardioid pattern helps reject dhol spill; give the singer a strong in-ear mix with plenty of dhol so they stay in time."
+      "text": "The Punjabi lead is the star and sits clearly in front, about 2–4 dB above the dhol (big two-headed barrel drum) by perceived level, more forward than in rock. Traditional singers, following Kuldeep Manak’s high, powerful style of kali (a Punjabi folk-ballad form), project hard in the upper midrange, so the engineer’s job is to keep that power from turning harsh: dynamic EQ around 3–4 kHz, gentle de-essing, and serial compression. Keep consonants clear; the audience follows every line. Modern Canadian-style Punjabi pop and hip-hop (AP Dhillon, Karan Aujla, Shubh) uses tighter, R&B-like processing with doubles, stylized tuning and darker reverbs; folk-leaning singers want lighter correction that preserves ornaments (murki) and slides. Backing vocals and crowd shouts are tucked 6–10 dB under and panned wide. Live, a rugged dynamic mic handles the high SPL, and a supercardioid pattern helps reject dhol spill; give the singer a strong in-ear mix with plenty of dhol so they stay in time."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Arena and stadium Punjabi pop shows run hot. On big Punjabi stadium tours, peaks often pass 108 dBA, and stadium shows in India now use large flown and ground-stacked sub arrays for crowds of 75,000 or more. As a sensible target, run 98–104 dBA LAeq,15min at FOH with C-weighted LCeq of 115–122 dBC; a C-minus-A gap of over 20 dB means too much sub. Weddings, banquet halls and venues beside a gurdwara (Sikh temple) are smaller, reflective rooms: 92–100 dBA is plenty, and the dhol (big two-headed barrel drum) alone can exceed 105 dBA at a meter, so you may barely need to amplify it. UK workplace rules set action values of 80 and 85 dBA daily exposure for staff; earplugs for crew, dholis (dhol players) and family members dancing next to the subs are strongly advised."
+      "text": "Arena and stadium Punjabi pop shows run hot. On big Punjabi stadium tours, peaks often pass 108 dBA, and stadium shows in India now use large flown and ground-stacked sub arrays for crowds of 75,000 or more. As a sensible target, run 98–104 dBA LAeq,15min at FOH with C-weighted LCeq of 115–122 dBC; a dBC reading more than 20 dB above the dBA reading means too much sub. Wedding and banquet halls, and venues beside a gurdwara (Sikh temple), are smaller, reflective rooms: 92–100 dBA is plenty, and the dhol (big two-headed barrel drum) alone can exceed 105 dBA from one meter away, so you may barely need to amplify it. UK workplace rules set action values of 80 and 85 dBA daily exposure for staff; earplugs for crew, dholis (dhol players) and family members dancing next to the subs are strongly advised."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Modern Punjabi pop masters commonly land at −9 to −6 LUFS-I with true peak at −1 dBTP (or −2 dBTP when louder than −14, a common streaming guideline). Most streaming services normalize to about −14 LUFS, some to −16, so extreme loudness costs dhol transients for no gain. For more punch, aim for a PLR (peak-to-loudness ratio) of about 8–10 dB (about −10 to −12 LUFS-I at −2 dBTP, quieter than the range above)."
+      "text": "Modern Punjabi pop masters commonly land at −9 to −6 LUFS-I with true peak at −2 dBTP (a common streaming guideline for masters louder than −14 LUFS). Most streaming services normalize to about −14 LUFS, some to −16, so extreme loudness flattens the dhol’s transients and wins you nothing. For more punch, aim for a PLR (peak-to-loudness ratio) of about 8–10 dB (about −10 to −12 LUFS-I at −2 dBTP, quieter than the range above)."
     }
   ],
   "liveStudio": {
@@ -281,17 +281,17 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Vocals",
-        "live": "Gain-before-feedback limits; dynamic mics, short FX chain, tap delays",
+        "live": "Gain-before-feedback limits; dynamic mics, short FX chain, tap-tempo delays",
         "studio": "Comping, tuning, doubles, detailed rides on every line"
       },
       {
         "area": "Playback",
-        "live": "Timecoded tracks; balance live dhol vs track dhol so they don’t flam",
+        "live": "Timecoded tracks; line up the live dhol with the track dhol so they don’t flam (sound like two separate hits)",
         "studio": "Everything is one session; samples timed exactly"
       },
       {
         "area": "Effects",
-        "live": "One or two reverbs, tapped delay, snapshot recalls per song",
+        "live": "One or two reverbs, one tap-tempo delay, snapshot recalls per song",
         "studio": "Multiple automated reverbs/delays per section"
       },
       {
@@ -309,7 +309,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Talk to the dholi (dhol player) before the show: ask which songs get solos and rolls, and where they will stand. Mic the bass head from 10–20 cm away, slightly off-axis, with a dynamic kick or tom mic and the treble head with a standard instrument dynamic or small condenser; a wireless clip-on is useful for players who move through the crowd.",
+      "text": "Talk to the dholi (dhol player) before the show: ask which songs get solos and rolls, and where they will stand. Mic the bass head from 10–20 cm away, slightly off-axis, with a dynamic kick or tom mic. Mic the treble head with a standard instrument dynamic or small condenser; a wireless clip-on is useful for players who move through the crowd.",
       "bullet": true
     },
     {

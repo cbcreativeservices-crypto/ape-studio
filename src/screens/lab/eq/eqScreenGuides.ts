@@ -48,9 +48,9 @@ export const EQ_HOME_GUIDE: ScreenGuide = {
   ],
   changes: [
     'Modules 1–3 show what EQ is for, what frequency content looks like, and the three kinds of EQ.',
-    'Modules 4–8: frequency, gain and Q, then filter shapes, slopes, and graphic against parametric EQ.',
+    'Modules 4–8: frequency, gain and Q, then filter shapes, slopes, and graphic versus parametric EQ.',
     'Modules 9–11 run many bands at once, show what a graphic EQ really does, and draw EQ over your room’s sound.',
-    'Modules 12–15 put it to work: find the frequency, match the curve, fix the signal, then boost against cut.',
+    'Modules 12–15 are practice: find the frequency, match the curve, fix the signal, then compare boost and cut.',
   ],
   teaches: [
     'EQ changes the balance of frequency content: where (frequency), how much (gain), how wide (Q).',
@@ -69,7 +69,7 @@ export const EQ_HOME_GUIDE: ScreenGuide = {
 export const EQ_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A review of how the EQ Lab’s ideas connect: what EQ is for and seeing frequency content, then where, how much and how wide, then filter shapes, then diagnosing real problems.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'WHAT’S LEFT lists the EQ Lab modules whose goal is not met yet. The CHECK row, for the lab’s questions, is last on the list. You see LAB COMPLETE once every module is done and the check is passed.',
@@ -86,7 +86,7 @@ export const EQ_END_GUIDE: ScreenGuide = {
   ],
   teaches: [
     'EQ knowledge builds in layers: first seeing frequency content, then the controls and filter shapes, then using them to diagnose problems.',
-    'A diagnosis is a method — where, how much, how wide — so it works on any fresh problem, not only on one answer you remember.',
+    'A diagnosis is a method — where, how much, how wide — so it works on a problem you have never seen, not only on one you remember.',
   ],
   tryThis: [
     'Tap a module still listed to open it, or REVIEW ▾ to reopen one you have done.',
@@ -102,10 +102,10 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
       start: 'The microphone stays off until you tap MIC. Then look at the bars left of the dashed line at 100 Hz, and slide LOW CUT up to watch them drop.',
     },
     seeing: [
-      'Each bar is a 1/3-octave slice of your room’s sound, live from the phone mic, lows left. Height is dBFS (dB below full scale), 0 to −90.',
-      'Color runs blue quiet to red loud; a light mark holds each recent peak. Gray slots can’t be resolved.',
-      'LOW CUT off: a dashed amber line marks 100 Hz. On: an amber curve shows the filter.',
-      'Read HPF (the LOW CUT), SLOPE 12/OCT, RES 1/3 OCT (bar width), MIC (OFF, LIVE, PAUSED).',
+      'Each bar is a 1/3-octave slice of your room’s sound, live from the phone mic, lows on the left. Height shows level, 0 to −90 dBFS (dB below full scale).',
+      'Blue is quiet, red is loud; light marks hold the peaks. Gray slots are too narrow to measure.',
+      'A dashed line marks 100 Hz until LOW CUT is on; then an amber curve shows the filter.',
+      'The frame shows HPF (LOW CUT), SLOPE 12/OCT, RES 1/3 OCT (bar width) and MIC.',
     ],
     control: [
       'Slide the LOW CUT fader from OFF through 20, 40, 60, 80, 100, 120 or 160 Hz; it snaps to those steps. It’s a high-pass filter (HPF): it lets the highs pass and cuts the lows.',
@@ -121,7 +121,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     teaches: [
       'A room that seems quiet still carries low-frequency energy.',
       'A low-cut (high-pass) filter removes rumble below its cutoff, which is why mics, consoles, preamps and channel strips have one.',
-      'Remove UNWANTED low end, keep useful content — low frequencies are not bad.',
+      'Remove only the UNWANTED low end. Low frequencies are not bad in themselves.',
       'A phone mic is uncalibrated: its levels are relative to each other, not a measured sound level. Many phone mics also roll off the deepest bass.',
     ],
     tryThis: [
@@ -139,7 +139,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     },
     seeing: [
       'EQ RESPONSE draws one EQ band as a curve, lows on the left and highs on the right. Above the center line is a boost; below it is a cut.',
-      'Top right reads the region and the gain, such as 1.00 kHz · +6.0 dB.',
+      'The top right shows the region’s frequency and gain, such as 1.00 kHz · +6.0 dB.',
       'The line under the graph names the move: BOOST, CUT / ATTENUATION or FLAT.',
       'The curve is what the band is set to do, worked out from the filter’s math. No sound plays and no microphone listens.',
     ],
@@ -162,19 +162,19 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     tryThis: [
       'At the start — MID, +6.0 dB — the line under the graph reads BOOST.',
-      'Drag GAIN to −6.0 dB: the bell flips below the center line and the verdict reads CUT / ATTENUATION.',
-      'Set GAIN to 0.0 dB: the curve lies flat and the verdict reads FLAT.',
+      'Drag GAIN to −6.0 dB: the bell flips below the center line, and the line under the graph reads CUT / ATTENUATION.',
+      'Set GAIN to 0.0 dB: the curve lies flat, and the line under the graph reads FLAT.',
     ],
   },
 
   // ── 3 ─────────────────────────────────────────────────────────────────────
   camera: {
     intro: {
-      learning: 'Fixed, semi-parametric and fully parametric EQ differ in the controls they give you: moving the camera is frequency, zooming it is Q, the band’s width.',
+      learning: 'Fixed, semi-parametric and fully parametric EQ differ in the controls they give you. Picture a camera: moving it is like changing the frequency, and zooming it is like changing Q, the band’s width.',
       start: 'On FIXED, tap PAN to see why it’s LOCKED. Switch EQ TYPE to SEMI-PARAMETRIC and slide PAN, then to FULLY PARAMETRIC and slide ZOOM.',
     },
     seeing: [
-      'At the top is a room — window, chair, person, lamp, speaker on a stand — with a camera whose amber view points into it.',
+      'At the top is a room — window, chair, person, lamp, speaker on a stand — with a camera aimed into it. The amber area shows what the camera sees.',
       'Below it, the EQ curve shares the same frequency axis, so the bell sits right under what the camera sees. Its boost is fixed at +9 dB.',
       'On the frame, watch EQ TYPE (FIXED, SEMI or FULL), FREQ, Q and WIDTH in octaves.',
     ],
@@ -185,15 +185,15 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
       'Tap a LOCKED key to read why it is locked.',
     ],
     changes: [
-      'FIXED: the camera is bolted on the lamp — the EQ works only at 2.00 kHz; Q and WIDTH read FIXED.',
+      'FIXED: the camera is bolted in place, aimed at the lamp. The EQ works only at 2.00 kHz; Q and WIDTH read FIXED.',
       'SEMI-PARAMETRIC: PAN moves camera and bell together; the width stays the same.',
-      'FULLY PARAMETRIC: ZOOM too. Zoom in, see less of the room — a narrower band, a HIGHER Q.',
-      'Gain is not part of this analogy — it is the next module.',
+      'FULLY PARAMETRIC: ZOOM works too. Zoom in and you see less of the room: a narrower band, a HIGHER Q.',
+      'Gain is not part of this analogy — it comes in the next module.',
     ],
     teaches: [
       'Fixed, semi-parametric and fully parametric EQ differ in the controls they give you.',
       'MOVE THE CAMERA = FREQUENCY · ZOOM THE CAMERA = Q / BANDWIDTH.',
-      'Q works opposite the apparent width: higher Q, narrower band.',
+      'Q and width move in opposite directions: the higher the Q, the narrower the band.',
       'Each step from FIXED to FULLY PARAMETRIC adds one control: first where the band sits, then how wide it is.',
     ],
     tryThis: [
@@ -227,7 +227,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     teaches: [
       'The three parametric controls: frequency = where, gain = how much, Q = how wide.',
-      'Q and bandwidth in octaves describe the same width in two vocabularies.',
+      'Q and bandwidth in octaves are two ways to describe the same width.',
       'Q = center frequency ÷ bandwidth, so one Q setting covers the same number of octaves wherever FREQ sits.',
     ],
     tryThis: [
@@ -241,12 +241,12 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
   qband: {
     intro: {
       learning: 'HIGH Q = NARROW · LOW Q = WIDE. Q = center frequency ÷ bandwidth, so a bigger Q number covers a smaller range of frequencies.',
-      start: 'Slide the Q fader down until the bell lies on the wide Q 0.5 ghost, then up until it lies on the narrow Q 8 ghost. Watch BW in octaves as you go.',
+      start: 'Slide the Q fader down until the bell lies on the wide dashed curve (the Q 0.5 ghost), then up until it lies on the narrow one (the Q 8 ghost). Watch BW in octaves as you go.',
     },
     seeing: [
       'You’re looking at a +9 dB boost at 1 kHz, with two dashed ghosts to compare against: Q 0.5 (wide) and Q 8 (narrow).',
       'Q and BW change as you move. FREQ (1.00 kHz) and GAIN (+9.0 dB) are grayed: frozen, so width is the only thing that moves.',
-      'The banner below: HIGH Q = NARROW · LOW Q = WIDE.',
+      'The banner below reads: HIGH Q = NARROW · LOW Q = WIDE.',
     ],
     control: [
       'You have one control: slide the Q fader from 0.3 to 12. Its lane reads Q and bandwidth in octaves together, Q 2.00 · 0.71 oct at the start.',
@@ -259,7 +259,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
       'Low Q gives a broad, musical rise; high Q a narrow spike that targets one frequency.',
     ],
     teaches: [
-      'HIGH Q = NARROW · LOW Q = WIDE — the part that trips almost everyone once.',
+      'HIGH Q = NARROW · LOW Q = WIDE — the part that trips up almost everyone at first.',
       'Q and bandwidth in octaves are two names for one width.',
       'Wide bells suit gentle, broad changes; narrow ones suit a single problem frequency, such as a ring or resonance.',
     ],
@@ -274,7 +274,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
   shapes: {
     intro: {
       learning: 'The EQ filter family — bell, low and high shelf, high-pass, low-pass and notch — and the job each one does to the sound.',
-      start: 'Tap SHAPE and pick LOW SHELF, then raise GAIN. Then pick HIGH-PASS / LOW-CUT and watch GAIN and Q turn to — while the lows fall away.',
+      start: 'Tap SHAPE and pick LOW SHELF, then raise GAIN. Then pick HIGH-PASS / LOW-CUT and watch GAIN and Q each turn to a dash (—) while the lows fall away.',
     },
     seeing: [
       'One filter drawn as a curve from 20 Hz to 20 kHz, boost above the center line, cut below. Watch its outline change with each shape.',
@@ -298,7 +298,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     tryThis: [
       'Pick LOW SHELF with GAIN at +6.0 dB: everything well below FREQ rises by 6 dB — a shelf, not a bump.',
-      'Pick HIGH-PASS / LOW-CUT: GAIN and Q read —, the fader becomes CUTOFF, and the lows fall away.',
+      'Pick HIGH-PASS / LOW-CUT: GAIN and Q each read a dash (—), the fader becomes CUTOFF, and the lows fall away.',
       'Pick NOTCH and slide Q from 1.0 up to 12.0: the wide dip shrinks to a thin cut at one frequency.',
     ],
   },
@@ -321,13 +321,13 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     changes: [
       'Each extra 6 dB/OCT makes the skirt, the falling part below 80 Hz, steeper.',
-      'The −3 dB point stays at 80 Hz at every slope; only how fast the cut grows past it changes. Crossovers (splitting sound between drivers) often sit at −6 dB there.',
+      'The −3 dB point stays at 80 Hz at every slope; only how fast the cut grows past it changes. Crossovers, which split sound between speaker drivers, are often 6 dB down at their cutoff.',
       'Steeper slopes carve harder but shift timing (phase) more near the corner. Gentle slopes are common on channel low-cuts, steep ones in crossovers.',
     ],
     teaches: [
       'Slope is a RATE: how fast the cut grows beyond the cutoff, in dB per octave.',
       'Slope is not width: a pass filter’s Q shapes its corner, not its rate per octave.',
-      'One cutoff can sound very different: at 40 Hz, 6 dB/OCT cuts about 7 dB, but 48 dB/OCT about 48 dB.',
+      'The same 80 Hz cutoff can sound very different as the slope changes: at 40 Hz, 6 dB/OCT cuts about 7 dB, but 48 dB/OCT cuts about 48 dB.',
     ],
     tryThis: [
       'At 12 dB/OCT: @40 Hz reads −12.3 dB and @20 Hz −24.1 dB — about 12 dB more per octave.',
@@ -373,7 +373,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
   multiband: {
     intro: {
       learning: 'Real EQs run several filters at once, and they interact: overlapping boosts add, a cut inside a boost partly cancels it, and the combined curve is what the signal gets.',
-      start: 'Drag the LMF node up to +6 dB and watch its thin curve and the bold COMBINED curve. Then drag the HMF node next to it, also to +6 dB.',
+      start: 'Drag the LMF node (the low-mids dot) up to +6 dB and watch its thin curve and the bold COMBINED curve. Then drag the HMF node (high mids) up to +6 dB too, and slide it close to the LMF node.',
     },
     seeing: [
       'A six-band EQ: HPF (low cut), LOW, LMF (low mids), HMF (high mids), HIGH and LPF (high cut). Each band that’s on is a dot (node); the selected one is larger.',
@@ -388,7 +388,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     changes: [
       'Overlapping boosts add: the combined curve rises higher than either band alone.',
-      'A cut inside a boost’s skirt partly cancels it.',
+      'A cut on a boost’s skirt (its sloped side) partly cancels the boost.',
       'HPF and LPF here are fixed 12 dB/octave filters that remove the extreme lows or highs.',
       'BYP flattens the output; a dim line still shows the combined curve you’d get.',
     ],
@@ -399,7 +399,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     tryThis: [
       'At the start EQ reads 4 ACTIVE and only the flat bold curve shows. Drag the LMF node up to +6 dB: its own thin curve appears and the bold one rises with it.',
-      'Drag the HMF node next to it, also at +6 dB: where they overlap the combined curve climbs toward +12 dB.',
+      'Drag the HMF node up to +6 dB too, then sideways until it sits close to the LMF node: where the two bells overlap, the combined curve climbs toward +12 dB.',
       'Tap BYP: EQ reads BYPASS, the output line lies flat and the combined curve stays as a dim line.',
     ],
   },
@@ -411,7 +411,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
       start: 'Tap EXAMPLE and compare the dim line joining the caps with the bold ACTUAL curve. Then turn FILTERS on to see the three bells that add up to it.',
     },
     seeing: [
-      'A 10-band graphic EQ (31 Hz to 16k) with two curves: a dim line joining the fader caps — what the eye imagines — and the bold ACTUAL response.',
+      'A 10-band graphic EQ (31 Hz to 16k) with two curves: a dim line joining the fader caps — the response you might expect — and the bold ACTUAL response.',
       'THE SLIDERS ARE NOT THE RESPONSE: watch the gap between those two lines.',
       'On the frame, watch VIEW (MAG or PHASE ±180°), FILTERS (SHOWN or HIDDEN), and BAND and LEVEL for the fader under your finger.',
     ],
@@ -423,7 +423,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     changes: [
       'Each band is a real bell with width, so neighbors overlap and their dB add: the actual curve can rise above the highest cap.',
-      'In PHASE view a boost pushes phase ahead on one side of its band and behind on the other, shifting those frequencies in time. The dim 0° line is what the sliders imply.',
+      'In PHASE view a boost pushes phase ahead on one side of its band and behind on the other, shifting those frequencies in time. With no shift, the curve sits on the dim 0° line.',
       'A conventional (minimum-phase) EQ never changes only the level: where it changes level, it shifts phase too.',
     ],
     teaches: [
@@ -434,7 +434,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     tryThis: [
       'Tap EXAMPLE: the caps top out at +6 dB at 250 Hz, but the actual curve peaks at about +7.1 dB.',
       'Turn FILTERS on: three colored bells appear, and the combined curve is their sum.',
-      'With EXAMPLE set, switch VIEW to PHASE: a small but real swing, about ±24° on a ±180° scale, around the 0° line near those bands.',
+      'With EXAMPLE set, switch VIEW to PHASE: the curve swings a little around the 0° line near those bands, about ±24° on a ±180° scale.',
     ],
   },
 
@@ -442,11 +442,11 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
   liveEq: {
     intro: {
       learning: 'How an EQ curve lines up with real frequency content: a low cut, its slope and a parametric band, drawn over your room’s live spectrum.',
-      start: 'Tap LOW CUT and pick 80 Hz: the low bars drop under the amber curve. Then touch GAIN and ride FREQ to see which bars your band sits over.',
+      start: 'Tap the display to start the microphone. Then tap LOW CUT and pick 80 Hz: the low bars drop under the amber curve. Next, raise GAIN and slide FREQ to see which bars your band sits over.',
     },
     seeing: [
       'Your room’s live 1/3-octave spectrum from the phone microphone, with your EQ drawn over it as an amber curve once you touch a band fader or pick a LOW CUT.',
-      'Bars: dB below full scale (0 to −90), blue quiet to red loud, with peak marks. Gray slots: too narrow to measure.',
+      'Bars show 0 to −90 dBFS, blue for quiet and red for loud, with peak marks. Gray slots are too narrow to measure.',
       'With no EQ set, the line below names the uncalibrated phone mic as the source.',
       'Watch VIEW, LOW CUT, BAND (its frequency, or OFF) and MIC.',
     ],
@@ -470,7 +470,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     tryThis: [
       'Open LOW CUT and pick 80 Hz: LOW CUT reads 80Hz·12 (80 Hz at 12 dB/OCT) and the low bars drop under the amber curve.',
       'Keep 80 Hz and pick SLOPE 48 dB/OCT: the curve falls far more steeply below 80 Hz.',
-      'Set GAIN to +8.0 dB and Q high, then ride FREQ: BAND follows it, and the amber bump shows which bars it sits over.',
+      'Set GAIN to +8.0 dB and Q high, then slide FREQ: BAND follows it, and the amber bump shows which bars it sits over.',
     ],
   },
 
@@ -489,11 +489,11 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
       'FREQ, GAIN (−18 to +18 dB) and Q (0.3–12) set your correction band. Double-tap the GAIN lane for 0 dB.',
       'Tap LEVEL to pick LEVEL 1 to LEVEL 5; NEW SIGNAL in the same tray deals a fresh problem at this level.',
       'Tap CHECK to have your move judged. On level 5 a BAND key switches between your two bands.',
-      'HEAR IT, when shown below, plays the problem plus your fix through PINK NOISE or SWEEP.',
+      'HEAR IT, when shown below, plays PINK NOISE or SWEEP through the problem plus your fix.',
     ],
     changes: [
       'Your band adds to the signal: cut a boost, fill a hole, and the bold curve settles back onto the reference.',
-      'CHECK passes within a third of an octave of the problem, with your gain canceling it to within 3 dB; on LEVEL 3 your Q must be at least 4.',
+      'CHECK passes when your FREQ is within a third of an octave of the problem and your GAIN cancels it to within 3 dB. On LEVEL 3 your Q must also be at least 4.',
       'The result reads Target, Your selection and Difference, and says what is still wrong. Moving a fader clears it.',
     ],
     teaches: [
@@ -532,7 +532,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     teaches: [
       'Reading a curve as frequency, gain and Q — no hearing needed.',
-      'An order of work: WHERE, then HOW MUCH, then HOW WIDE.',
+      'A good order to work in: WHERE, then HOW MUCH, then HOW WIDE.',
       'Two bells close together blend into one shape, so a two-band target can look like a single odd-shaped bump.',
     ],
     tryThis: [
@@ -545,11 +545,11 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
   // ── 14 ────────────────────────────────────────────────────────────────────
   fixSignal: {
     intro: {
-      learning: 'Everyday complaints — boomy, harsh, rumble, honky, sibilant — point to frequency regions. Real problems don’t announce their frequency: read the complaint, look, then decide.',
+      learning: 'Everyday complaints — boomy, harsh, rumbly, honky, sibilant — point to frequency regions. Real problems don’t announce their frequency: read the complaint, look, then decide.',
       start: 'Tap SCENARIO and pick BOOMY KICK. Read the complaint, find where the bold SIGNAL bulges above the dim REFERENCE, then set FREQ, GAIN and Q and tap CHECK.',
     },
     seeing: [
-      'A made-up spectrum again, not a recording: the dim REFERENCE, and the bold SIGNAL carrying the problem from a real-world story.',
+      'A made-up spectrum, not a recording: the dim REFERENCE is healthy; the bold SIGNAL has a problem taken from a real-world story.',
       'Below the display you read the CASE name and the complaint, but no frequency until you tap CHECK.',
       'Watch CASE, SCENARIO and RESULT (—, FIXED or NOT YET) on the frame as you work.',
     ],
@@ -559,18 +559,18 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
       'Tap CHECK to have your fix judged. HEAR IT, when shown below, plays the problem plus your fix.',
     ],
     changes: [
-      'Cut where the signal bulges above the reference and it settles back onto it.',
-      'CHECK passes within a third of an octave of the problem, with your cut canceling it to within 3 dB.',
+      'Cut where the signal bulges above the reference, and the signal settles back onto the reference.',
+      'CHECK passes when your FREQ is within a third of an octave of the problem and your cut cancels it to within 3 dB.',
       'The result names where the problem was and why that region sounds that way. Moving a fader clears it.',
     ],
     teaches: [
-      'Everyday complaints — boomy, harsh, rumble, honky, sibilant — point to frequency regions.',
+      'Everyday complaints — boomy, harsh, rumbly, honky, sibilant — point to frequency regions.',
       'Real problems don’t announce their frequency: read the complaint, look, then decide.',
       'Each of these complaints is too much of one region, so the fix is a cut where the signal bulges, not a boost everywhere else.',
     ],
     tryThis: [
       'Read the complaint, then find where the bold SIGNAL bulges above the dim REFERENCE — before you touch a fader.',
-      'BOOMY KICK: put FREQ under that bulge, cut by about the same amount, then tap CHECK: RESULT reads FIXED.',
+      'BOOMY KICK: put FREQ under that bulge, cut by about as much as it bulges, then tap CHECK. RESULT reads FIXED.',
       'Pick STAGE RUMBLE: the bulge sits very low — the classic low-cut situation.',
     ],
   },
@@ -578,12 +578,12 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
   // ── 15 ────────────────────────────────────────────────────────────────────
   challenges: {
     intro: {
-      learning: 'Cutting a problem and boosting around it can both improve the balance, but boosting raises the overall level and uses up headroom into the next stage.',
-      start: 'Tap PROBLEM ONLY to see the extra 250 Hz. Then tap CUT THE PROBLEM and BOOST AROUND IT in turn, and read the overall shift top right each time.',
+      learning: 'Cutting a problem and boosting around it can both improve the balance, but boosting raises the overall level and uses up headroom, the space left before the next stage clips.',
+      start: 'Tap PROBLEM ONLY to see the extra 250 Hz. Then tap CUT THE PROBLEM and BOOST AROUND IT in turn, and read the overall shift at the top right each time.',
     },
     seeing: [
       'A made-up spectrum with too much 250 Hz: the dim line is the healthy reference, the bold line the signal.',
-      'The panel title names what you’re looking at: THE PROBLEM, STRATEGY: CUT or STRATEGY: BOOST AROUND. Top right reads 250 Hz +6 dB, or the overall shift.',
+      'The panel title names what you’re looking at: THE PROBLEM, STRATEGY: CUT or STRATEGY: BOOST AROUND. The top right shows 250 Hz +6 dB, or the overall shift.',
       'Below: two columns comparing the strategies, CUT −6 @ 250 Hz and BOOST +6 AROUND IT.',
     ],
     control: [

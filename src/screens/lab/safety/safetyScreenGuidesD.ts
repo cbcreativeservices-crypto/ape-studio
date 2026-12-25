@@ -21,25 +21,25 @@ export const SAFETY_SCREEN_GUIDES_D: Readonly<Record<GroupDGuideKey, ScreenGuide
   // ── Lesson 15 · Safety Inspector ─────────────────────────────────────────
   s15_inspector: {
     intro: {
-      learning: 'How a site inspection works, step by step: telling hazards from normal items, who could be harmed, choosing controls, and deciding to proceed, correct, hold or call an emergency.',
+      learning: 'How a site inspection works, step by step: telling hazards from normal items, seeing who could be harmed, choosing controls, and deciding to proceed, correct, hold or call an emergency.',
       start: 'Read THE DRAWING and its KEY, open each of the PRACTICE CARDS, then under CHOOSE A SITE pick the Recording Studio and inspect every object on the plan or in the list.',
     },
     seeing: [
       'THE DRAWING shows the nine workflow steps, from SITE to DEBRIEF, and an object card with its status tags and the four decisions. The KEY inside the frame names each part.',
-      'Each site’s plan letters every object. In GUIDED PRACTICE a diamond ! marks each hazard and the box above the plan gives the count.',
+      'Each site’s plan gives every object a letter. In GUIDED PRACTICE a diamond with an exclamation point marks each hazard and the box above the plan gives the count.',
     ],
     control: [
       'PRACTICE CARDS · OPEN ONE: three cards about the workflow. Tap an answer to see why it is right or wrong.',
       'CHOOSE A SITE: eight sites. The Recording Studio and Touring Load-In and Load-Out are required for this lesson; the rest are open practice.',
-      'Tap a letter on the plan or a row under OBJECTS · OPEN ONE TO INSPECT IT. Classify it, pick who could be harmed and how badly, then CONTROLS · CHOOSE ONE OR MORE and a DECISION.',
+      'Tap a letter on the plan or a row under OBJECTS · OPEN ONE TO INSPECT IT. Classify it, pick who could be harmed and how badly, then pick from CONTROLS · CHOOSE ONE OR MORE and pick a DECISION.',
       'RECORD THIS OBJECT keeps your choices; CHANGE MY ANSWERS reopens them. FINISH AND SEE THE DEBRIEF scores the site.',
     ],
     changes: [
-      'After you record an object, SIMULATED STATE shows where your choices lead: simulated controls addressed, held pending qualified confirmation, not addressed, or stop when an unsafe action was chosen. A normal item left in normal use reads no apparent hazard, kept in normal use.',
+      'After you record an object, SIMULATED STATE shows where your choices lead: “Hazard addressed in this exercise”, “Held: pending qualified confirmation”, “Not addressed” or “Stop: an unsafe action was chosen”. A normal item left alone reads “No apparent hazard: kept in normal use”.',
       'A critical hazard left unaddressed, or an unsafe action on a normal item, opens a STOP WORK box with the lesson that teaches it.',
     ],
     teaches: [
-      'Inspected is not corrected: a hazard counts only once a fitting control is chosen and the decision fits: never Proceed, and an emergency needs Emergency.',
+      'Inspecting a hazard does not correct it. A hazard counts as addressed only when you choose a fitting control and a fitting decision. Proceed never fits a hazard, and an emergency needs Emergency.',
       'Some controls belong to a qualified person, so they stay pending until that person confirms them.',
       'Normal items need no action, and PPE alone never clears a major hazard.',
     ],
@@ -52,7 +52,7 @@ export const SAFETY_SCREEN_GUIDES_D: Readonly<Record<GroupDGuideKey, ScreenGuide
   // ── Final practical assessment ───────────────────────────────────────────
   assessment: {
     intro: {
-      learning: 'The final assessment: eighteen scenario decisions and one final inspection with nothing marked. Each is its own gate; together they show how you recognize hazards and choose responses.',
+      learning: 'The final assessment: eighteen scenario decisions and one final inspection with nothing marked. You must pass both parts; together they show how you recognize hazards and choose responses.',
       start: 'Read the disclaimer and HOW IT COUNTS, answer every decision under PART 1 · THE DECISIONS, then tap SUBMIT MY DECISIONS. After that, START THE FINAL INSPECTION.',
     },
     seeing: [
@@ -61,15 +61,15 @@ export const SAFETY_SCREEN_GUIDES_D: Readonly<Record<GroupDGuideKey, ScreenGuide
     ],
     control: [
       'Pick one answer per decision; you can change it until you tap SUBMIT MY DECISIONS. Any decision left open is named before scoring.',
-      'START THE FINAL INSPECTION draws one site. Open each object, record your choices, then FINISH THE INSPECTION.',
-      'TAKE THE DECISIONS AGAIN and TRY A NEW FINAL INSPECTION start fresh attempts, as often as you like. There is no timer.',
+      'START THE FINAL INSPECTION picks one site for you at random. Open each object, record your choices, then FINISH THE INSPECTION.',
+      'MAKE THE DECISIONS AGAIN and TRY A NEW FINAL INSPECTION start fresh attempts, as often as you like. There is no timer.',
     ],
     changes: [
-      'A wrong critical decision stops the attempt and shows your answer’s reason and the lesson that teaches it, under TO REVIEW.',
+      'If you get a critical decision wrong, the attempt does not pass. TO REVIEW then shows your answer, why it was wrong and the lesson that teaches it.',
       'The final inspection gives no feedback until you finish; then its debrief names anything missed. With both parts passed, FINAL ASSESSMENT PASSED appears.',
     ],
     teaches: [
-      'Every critical decision must be right; a high score elsewhere never makes up for one.',
+      'Every critical decision must be right; a high score elsewhere never makes up for a wrong one.',
       'The final inspection needs every critical hazard addressed, every other hazard handled as well, and no unsafe action on a normal item.',
       'Passing never certifies a real site or authorizes qualified work.',
     ],

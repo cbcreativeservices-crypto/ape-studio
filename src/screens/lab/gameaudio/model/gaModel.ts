@@ -708,7 +708,7 @@ function setDuckOwners(c: Ctx): void {
   const was = c.s.duckOwners;
   c.s.duckOwners = n;
   if ((was > 0) === (n > 0)) return;
-  if (c.s.options.duck) log(c, 'mix', n > 0 ? 'DUCK on: a line is speaking. Music, ambience and effects turn down' : 'DUCK off: the last line ended. The mix comes back', { bus: 'dialogue' });
+  if (c.s.options.duck) log(c, 'mix', n > 0 ? 'DUCK on: a line is being spoken. Music, ambience and effects turn down' : 'DUCK off: the last line ended. The mix comes back', { bus: 'dialogue' });
   if (n > 0 && c.s.options.duck) fact(c, 'duck');
   syncBuses(c, n > 0 ? GA_DUCK_ATTACK_S : GA_DUCK_RELEASE_S);
 }
@@ -777,10 +777,10 @@ function takeVoice(c: Ctx, victim: GaVoice, lead: string, tail: string, counted:
     victim.stolen = true;
     victim.slot = undefined;
     fact(c, 'loopMadeVirtual');
-    log(c, 'stop', `${lead} ${name} (${victim.inst})${tail}. It is a loop: VIRTUAL until a voice is free`, { inst: victim.inst, owner: vi?.owner, bus: victim.bus });
+    log(c, 'stop', `${lead} ${name} (${victim.inst})${tail}. ${name} is a loop: VIRTUAL until a voice is free`, { inst: victim.inst, owner: vi?.owner, bus: victim.bus });
     return;
   }
-  log(c, 'stop', `${lead} ${name} (${victim.inst})${tail}. It is a one-shot: it stops`, { inst: victim.inst, owner: vi?.owner, bus: victim.bus });
+  log(c, 'stop', `${lead} ${name} (${victim.inst})${tail}. ${name} is a one-shot: it stops`, { inst: victim.inst, owner: vi?.owner, bus: victim.bus });
   dropVoice(c, victim, 0.02);
   endInstanceIfEmpty(c, victim.inst, 'its voice was stolen', true);
 }
@@ -808,7 +808,7 @@ function allocate(c: Ctx, priority: number, label: string, inst?: string, layerL
     return false;
   }
   open.sort((a, b) => a.priority - b.priority || a.born - b.born);
-  takeVoice(c, open[0], 'Voice STOLEN from', `, the least important and oldest voice, to play ${label}`, 'stolen');
+  takeVoice(c, open[0], 'Voice STOLEN from', `, the oldest of the least important voices, to play ${label}`, 'stolen');
   return true;
 }
 
@@ -860,7 +860,7 @@ function post(c: Ctx, event: GaEventId, owner: string, pos: GaPoint | null, opts
   if (def.retrigger === 'ignore') {
     const already = c.s.inst.find((i) => i.event === event && i.owner === owner);
     if (already) {
-      log(c, 'note', `${def.label} is already playing${pos ? ` on ${who}` : ''}: the event is ignored, no second copy starts`, { inst: already.id, owner });
+      log(c, 'note', `${def.label} is already playing${pos ? ` on ${who}` : ''}: the event is ignored, and no second copy starts`, { inst: already.id, owner });
       fact(c, 'ignoredRetrigger');
       return already;
     }
@@ -871,7 +871,7 @@ function post(c: Ctx, event: GaEventId, owner: string, pos: GaPoint | null, opts
     const speaking = c.s.inst.find((i) => GA_EVENTS[i.event].bus === 'dialogue');
     if (speaking) {
       if (GA_EVENTS[speaking.event].priority > def.priority) {
-        log(c, 'refused', `${def.label} REFUSED: a more important line is speaking`, { owner, bus });
+        log(c, 'refused', `${def.label} REFUSED: a more important line is being spoken`, { owner, bus });
         fact(c, 'lineRefused');
         return null;
       }
@@ -1120,7 +1120,7 @@ function respatialize(c: Ctx, ramp = 0.06): void {
       if (c.s.soundOn) c.cmds.push({ t: 'stop', v: v.v, fade: 0.05 });
       v.state = 'virtual';
       v.slot = undefined;
-      if (!said.has(i.id)) log(c, 'state', `${def.label} left its maximum distance: VIRTUAL (tracked, not played)`, { inst: i.id, owner: i.owner });
+      if (!said.has(i.id)) log(c, 'state', `${def.label} is now beyond its maximum distance: VIRTUAL (tracked, not played)`, { inst: i.id, owner: i.owner });
       said.add(i.id);
       fact(c, 'virtual');
       continue;
@@ -1278,7 +1278,7 @@ function beginStinger(c: Ctx): void {
   const inst: GaInstance = { id: nextId(c, 'i'), event: 'stinger', owner: 'music', pos: null, loop: false, born: s.t, chose: [GA_STINGER_ASSET] };
   s.inst.push(inst);
   s.voices.push({ v: st.req, inst: inst.id, asset: GA_STINGER_ASSET, layer: def.layers[0].id, bus: 'music', priority: def.priority, protected: false, born: s.t, loop: false, base: GA_STINGER_GAIN, rate: 1, state: 'playing', delayS: 0, music: true });
-  log(c, 'music', `STINGER played ${BOUNDARY_LANDED[st.boundary]}${st.boundary === 'now' ? '' : ' (its hit lands on the line)'} → ${GA_BUS_NAME.music} bus${s.soundOn ? '' : ' (not heard: sound is off)'}`, { bus: 'music', inst: inst.id, owner: 'music' });
+  log(c, 'music', `STINGER played ${BOUNDARY_LANDED[st.boundary]}${st.boundary === 'now' ? '' : ' (its hit lands right there)'} → ${GA_BUS_NAME.music} bus${s.soundOn ? '' : ' (not heard: sound is off)'}`, { bus: 'music', inst: inst.id, owner: 'music' });
   fact(c, 'stingerPlayed');
   // one that waited for a beat, bar or phrase line (not NOW): page 14's goal
   // (round-2 bug test 2026-11-13, R2-GA2-04)
@@ -1475,7 +1475,7 @@ export function gaReduce(prev: GaState, a: GaAction, now?: number): { state: GaS
       const i = s.inst.find((x) => x.event === 'generator' && x.owner === m.id);
       const pctNow = `${Math.round(value * 100)}%`;
       const which = gaOwnerName(m.id);
-      const text = i ? `PARAMETER speed = ${pctNow} on ${which}: the SAME instance ${i.id} changes, nothing restarts` : `PARAMETER speed = ${pctNow} on ${which} (it is not running)`;
+      const text = i ? `PARAMETER speed = ${pctNow} on ${which}: the SAME instance ${i.id} changes, and nothing restarts` : `PARAMETER speed = ${pctNow} on ${which} (it is not running)`;
       // one drag is a RUN of values: it is one line, updated, so the lines
       // around it (the START to count) stay on screen (walk audit W1 F07)
       const last = s.log[s.log.length - 1];
@@ -1596,7 +1596,7 @@ export function gaReduce(prev: GaState, a: GaAction, now?: number): { state: GaS
       }
       // one stinger waits at a time: a second press before it lands is not a second stinger
       if (s.music.stinger) {
-        logOnce(c, 'note', 'A STINGER is already waiting for its line: this request is ignored', { bus: 'music' });
+        logOnce(c, 'note', 'A STINGER is already waiting for its beat, bar or phrase: this request is ignored', { bus: 'music' });
         fact(c, 'stingerIgnored');
         break;
       }
@@ -1669,7 +1669,7 @@ export function gaReduce(prev: GaState, a: GaAction, now?: number): { state: GaS
         // below the number of them sounding: the count never passes the limit
         const guarded = sounding(s).filter((v) => v.protected).length;
         if (s.voiceLimit && s.voiceLimit < guarded) {
-          log(c, 'mix', `BUDGET: ${s.voiceLimit} asked, but ${guarded} protected ${guarded === 1 ? 'voice is' : 'voices are'} sounding. The budget stays at ${guarded}`, {});
+          log(c, 'mix', `BUDGET: you asked for ${s.voiceLimit}, but ${guarded} protected ${guarded === 1 ? 'voice is' : 'voices are'} sounding. The budget stays at ${guarded}`, {});
           fact(c, 'limitHeldByProtected');
           s.voiceLimit = guarded;
         }
@@ -1712,7 +1712,7 @@ export function gaReduce(prev: GaState, a: GaAction, now?: number): { state: GaS
         if (s.options[k] === before[k]) continue;
         fact(c, `option:${k}:${String(s.options[k])}`);
         if (!a.quiet) log(c, 'mix', `SETTING ${OPTION_WORD[k]}: ${optionValueWord(k, s.options[k])}`, {});
-        if (k === 'reverb' && s.options.reverb && !s.reverbAvailable && !a.quiet) log(c, 'note', 'REVERB cannot be heard on this device: it could not load the room reverb, so the workshop stays dry', {});
+        if (k === 'reverb' && s.options.reverb && !s.reverbAvailable && !a.quiet) log(c, 'note', 'REVERB cannot be heard on this device: the room reverb could not be loaded, so the workshop stays dry', {});
       }
       if (a.patch.duck != null || a.patch.reverb != null) {
         syncBuses(c);
@@ -2005,7 +2005,7 @@ function onEngine(c: Ctx, e: GaEvt): void {
       if (e.ok === s.reverbAvailable) break;
       s.reverbAvailable = e.ok;
       if (!e.ok) {
-        log(c, 'note', 'REVERB is not available on this device: it could not load the room reverb, so the workshop sounds dry', {});
+        log(c, 'note', 'REVERB is not available on this device: the room reverb could not be loaded, so the workshop sounds dry', {});
         fact(c, 'reverbUnavailable');
       }
       respatialize(c, 0.2);

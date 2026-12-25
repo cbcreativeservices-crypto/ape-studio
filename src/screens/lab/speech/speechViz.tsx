@@ -52,7 +52,7 @@ export function VocalFolds({ voiced, reduceMotion, controls }: { voiced: boolean
     <ExpandableFigure aspect={VF_W / VF_H} title="FOLDS" controls={controls} render={(w, h) => (
     <View accessible accessibilityLabel={voiced
       ? `Looking down the larynx, front at the top: the two white vocal folds are together and vibrating, opening and closing the gap between them, shown about ${VF_SLOWDOWN} times slower than a typical voice. Each opening lets a puff of air through, producing a buzz with a pitch.`
-      : 'Looking down the larynx, front at the top: the two white vocal folds are held apart in a V by the arytenoid cartilages at the back. Air rises freely through the open gap, producing only breath noise, no pitch.'} style={{ width: w, height: h }}>
+      : 'Looking down the larynx, front at the top: the two white vocal folds are held apart in a V by the arytenoid cartilages at the back. Air rises freely through the open gap, so there is no buzz and no pitch. The noise is made higher up, in the mouth.'} style={{ width: w, height: h }}>
       <VocalFoldsSvg voiced={voiced} reduceMotion={reduceMotion} w={w} h={h} />
     </View>
     )} />

@@ -39,7 +39,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     ],
     construction: 'balanced_shielded',
     constructionNote:
-      'Conventional microphone cable is a shielded twisted pair — two conductors for the balanced pair, plus an overall shield. The connector does not guarantee the construction: an AES3 digital XLR cable is built as 110-ohm digital cable, and an unknown cable must be verified, not assumed.',
+      'Conventional microphone cable is a shielded twisted pair — two conductors for the balanced pair, plus an overall shield. The connector does not guarantee this build: an AES3 digital XLR cable is built as 110-ohm digital cable, so check an unknown cable before you trust it.',
     pinouts: [
       {
         id: 'balanced_analog',
@@ -68,7 +68,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     channels: 'varies',
     locking: {
       method: 'latch',
-      howToConfirm: 'Push in until the latch clicks. A locked plug will not pull free without pressing the release tab.',
+      howToConfirm: 'Push in until the latch clicks. A locked plug will not pull free until you press the release tab.',
     },
     directionality:
       'By convention, outputs are male (pins) and inputs are female (sockets) — the signal flows out of pins, into sockets. Phantom power travels the opposite direction: the mixer or interface input supplies it, and it flows back up the cable to the microphone.',
@@ -99,13 +99,13 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         otherName: 'XLR AES3 digital cable',
         why: 'Same connector, different cable: AES3 digital audio is specified for 110-ohm balanced digital cable, not analog microphone cable.',
         consequence:
-          'An analog mic cable on a long AES3 run can drop out intermittently or fail to lock (the receiver can’t sync) — a reliability failure, not equipment damage.',
+          'With an analog mic cable on a long AES3 run, the signal can drop out now and then, or the receiver may fail to lock (it can’t sync). The link is unreliable, but no equipment is damaged.',
       },
       {
-        otherName: 'DMX lighting control run (XLR-shell use)',
+        otherName: 'DMX lighting control cable with XLR connectors',
         why: 'Lighting control (DMX512) specifies 120-ohm data cable and 5-pin XLR. Many fixtures use 3-pin XLR anyway, though the standard forbids it, so audio and lighting lines can physically mate.',
         consequence:
-          'Microphone cable in a DMX line invites flickering and erratic fixture behavior. Patching audio gear into a control line fails to work and can disrupt the control network — and if the audio line carries +48 V phantom power, it can damage lighting-control electronics. Verify what a line carries before connecting.',
+          'Microphone cable in a DMX line can make the lights flicker or behave erratically. Audio gear patched into a control line will not work and can disrupt the control network — and if the audio line carries +48 V phantom power, it can damage lighting-control electronics. Verify what a line carries before connecting.',
       },
     ],
     inspectionPoints: [
@@ -155,7 +155,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     ],
     construction: 'instrument_unbalanced',
     constructionNote:
-      'Conventional instrument cable is a single small-gauge conductor inside a shield, built to move a tiny high-impedance signal quietly. A speaker cable wearing the identical TS plug is two heavier unshielded conductors built to move amplifier current. The plug does not tell you which one you are holding — the jacket printing and the construction do.',
+      'Conventional instrument cable is a single small-gauge conductor inside a shield, built to carry a tiny high-impedance signal without picking up much noise. A speaker cable with the same TS plug has two heavier unshielded conductors, built to carry amplifier current. The plug does not tell you which one you are holding — the jacket printing and the construction do.',
     pinouts: [
       {
         id: 'unbalanced_mono',
@@ -172,7 +172,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     channels: 'mono',
     locking: {
       method: 'friction',
-      howToConfirm: 'Fully seated is a firm push to a positive stop. There is no lock — the plug relies on jack spring tension alone.',
+      howToConfirm: 'Push the plug in firmly until it stops. There is no lock — only the spring inside the jack holds it.',
     },
     hotPlug: {
       policy: 'mute_first',
@@ -181,17 +181,17 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     },
     advantages: [
       'Rugged, inexpensive, and easy to repair',
-      'The universal instrument-world connector, found on a huge amount of gear',
+      'The standard connector for electric instruments, found on a huge amount of gear',
       'Simple two-contact construction is easy to test and re-solder',
     ],
     limitations: [
       'Unbalanced: picks up more interference as runs get longer',
-      'Friction retention only — pulls out under foot traffic',
+      'Held in by friction only, so it pulls out if someone trips on the cable',
       'The identical plug appears on instrument cables and speaker cables that must not be swapped',
       'The tip bridges contacts during insertion, so live connections pop',
     ],
     commonMistakes: [
-      'Grabbing any cable with 1/4-inch plugs for speaker duty because it fits',
+      'Grabbing any cable with 1/4-inch plugs to connect a speaker, just because it fits',
       'Using a speaker cable for an instrument and blaming the instrument for the hum',
       'Assuming a 1/4-inch jack is an instrument input without checking what it actually is',
       'Pulling cables out by the cord instead of the plug',
@@ -202,14 +202,14 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         otherName: 'Speaker cable with 1/4-inch TS plugs',
         why: 'Same plug, different cable: instrument cable is a shielded small-gauge conductor for tiny signals; speaker cable is two heavier unshielded conductors for amplifier current. Many amplifiers and cabinets use TS jacks for the speaker link — most guitar and bass amps still do — so both cables turn up in the field.',
         consequence:
-          'An instrument cable on a speaker run loses power in its small conductor and can heat at higher power — a reliability problem that can become cable failure and put the amplifier at risk. A speaker cable used for an instrument has no shield, so it hums and buzzes — noise, not damage.',
+          'An instrument cable used for a speaker loses power in its small conductor and can heat up at higher power. The cable can fail and put the amplifier at risk. A speaker cable used for an instrument has no shield, so it hums and buzzes, but it does no damage.',
       },
       {
         otherId: 'trs_quarter',
         otherName: '1/4-inch TRS',
         why: 'A TS plug seats in a TRS jack and shorts the ring contact to the sleeve.',
         consequence:
-          'Into a balanced input this usually passes signal but gives up the noise rejection. Into a stereo output jack it shorts one channel to ground: that side of the program is missing, and the shorted output is working into a dead short — poor practice even when nothing fails.',
+          'Into a balanced input this usually passes signal but gives up the noise rejection. Into a stereo output jack it shorts one channel to ground: that side of the stereo sound is missing, and the output has to drive a dead short, which is poor practice even when nothing fails.',
       },
     ],
     inspectionPoints: [
@@ -219,11 +219,11 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Corrosion or grime on the plug body',
     ],
     basicTest:
-      'Continuity tip→tip and sleeve→sleeve with no tip↔sleeve short. Flex the cable at each plug while watching the reading — an intermittent drop means a failing joint. A continuity test cannot tell instrument cable from speaker cable; read the jacket and construction for that.',
+      'A good cable shows continuity from tip to tip and from sleeve to sleeve, with no short between tip and sleeve. Flex the cable at each plug while watching the reading — an intermittent drop means a failing joint. A continuity test cannot tell instrument cable from speaker cable; read the jacket printing and look at the construction for that.',
     safety: {
       level: 'signal',
       cautions: [
-        'The plug fitting a jack does not confirm the level behind it. Many amplifier speaker outputs use 1/4-inch TS jacks too — most guitar and bass amps and cabinets do — so verify what a jack carries before patching. Speaker connections follow a different rule: power the amplifier off before connecting or disconnecting a speaker cable. A tube amplifier driven without a speaker load can damage its output transformer and tubes — turning the volume down is not enough.',
+        'A plug that fits a jack does not tell you what signal level the jack carries. Many amplifier speaker outputs use 1/4-inch TS jacks too — most guitar and bass amps and cabinets do — so verify what a jack carries before patching. Always power the amplifier off before connecting or disconnecting a speaker cable. A tube amplifier driven without a speaker load can damage its output transformer and tubes — turning the volume down is not enough.',
       ],
     },
     glossary: ['TS Connector (Tip-Sleeve)', 'DI box (direct injection)'],
@@ -257,7 +257,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     ],
     construction: 'balanced_shielded',
     constructionNote:
-      'Balanced use conventionally rides a shielded twisted pair — two conductors plus shield. Unbalanced stereo use rides the same two-conductors-plus-shield construction with the conductors carrying left and right instead of + and −. The construction cannot tell you which job the cable is doing; the equipment on each end decides.',
+      'A balanced signal normally travels on a shielded twisted pair: two conductors plus a shield. An unbalanced stereo connection uses the same construction, but the two conductors carry left and right instead of + and −. The construction cannot tell you which job the cable is doing; the equipment on each end decides.',
     pinouts: [
       {
         id: 'balanced_mono',
@@ -276,7 +276,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         carried: ['headphone_level', 'line_level'],
         contacts: [
           { label: 'Tip', role: 'Left channel', ink: 'signalPos' },
-          { label: 'Ring', role: 'Right channel', ink: 'signalPos', note: 'An ordinary unbalanced signal here — not an inverting leg.' },
+          { label: 'Ring', role: 'Right channel', ink: 'signalPos', note: 'An ordinary unbalanced signal here — not the inverted copy of a balanced signal.' },
           { label: 'Sleeve', role: 'Common return / shield', ink: 'shield' },
         ],
         confidence: 'standard',
@@ -292,56 +292,56 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         ],
         confidence: 'equipment-dependent',
         verifyAgainst:
-          'The console’s documentation. Tip-send/ring-return is used on most consoles, but some (such as some older large-format consoles) use the opposite; a reversed insert cable leaves the channel silent or the processor out of the path.',
+          'The console’s documentation. Tip-send/ring-return is used on most consoles, but others, including some older large-format consoles, use the opposite; a reversed insert cable leaves the channel silent or the processor out of the path.',
       },
     ],
     balanced: 'either',
     channels: 'varies',
     locking: {
       method: 'friction',
-      howToConfirm: 'A firm push to a positive stop; there is no lock. On insert jacks, a half-seated plug touches the wrong contacts (some engineers do this on purpose to grab a copy of the send) — for a normal insert, seat it fully.',
+      howToConfirm: 'Push the plug in firmly until it stops; there is no lock. On insert jacks, a half-seated plug touches the wrong contacts (some engineers do this on purpose to grab a copy of the send) — for a normal insert, seat it fully.',
     },
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'The contacts bridge on the way in and out, popping through the system. Mute the channel first — especially at insert jacks, where partial insertion interrupts the channel path.',
+        'As the plug goes in or out, it briefly connects contacts that should be separate, and that sends a pop through the system. Mute the channel first — especially at insert jacks, where partial insertion interrupts the channel path.',
     },
     advantages: [
-      'One connector serves balanced mono, unbalanced stereo, and insert duty',
-      'Balanced use gains interference rejection over distance',
-      'More compact than XLR; suits dense jack fields',
+      'One connector works for balanced mono, unbalanced stereo, and console inserts',
+      'A balanced connection rejects interference over long cable runs',
+      'More compact than XLR, so more jacks fit on one panel',
     ],
     limitations: [
-      'Three contacts do not tell you which of its three jobs a jack performs',
-      'Friction retention only — no latch',
+      'Seeing three contacts does not tell you which of the three jobs a jack does',
+      'Held in by friction only; there is no latch',
       'Insert send/return assignment varies by manufacturer',
-      'Partially inserted plugs bridge contacts and misroute signal briefly',
+      'A partly inserted plug touches the wrong contacts and sends the signal to the wrong place',
     ],
     commonMistakes: [
       'Assuming a TRS plug means the connection is stereo',
       'Assuming a TRS plug means the connection is balanced',
-      'Patching a balanced source into an insert jack and expecting a line input',
+      'Patching a balanced source into an insert jack and expecting it to act as a line input',
       'Wiring an insert cable tip-send without checking the console’s convention',
     ],
     notInterchangeableWith: [
       {
         otherId: 'ts_quarter',
         otherName: '1/4-inch TS',
-        why: 'TS and TRS plugs mate with each other’s jacks, so mixed connections happen silently; what results depends on the circuits at both ends.',
+        why: 'TS and TRS plugs mate with each other’s jacks, so it is easy to mix them without noticing; what results depends on the circuits at both ends.',
         consequence:
-          'Commonly the connection works but becomes unbalanced without announcing it. With some output designs, grounding the inverting leg raises distortion or shifts level, and a minority of electronically balanced outputs can’t safely work with that leg grounded at all. Check the documentation rather than trusting the fit.',
+          'The connection usually works, but it becomes unbalanced and nothing warns you. With some output designs, grounding the inverting (−) contact raises distortion or shifts level, and a minority of electronically balanced outputs can’t safely work with that contact grounded at all. Check the documentation rather than trusting the fit.',
       },
       {
         otherName: 'Console insert point (send/return on one TRS jack)',
         why: 'An insert jack looks identical to a balanced line jack, but the console expects send on one contact and return on the other.',
         consequence:
-          'A balanced source patched into an insert lands on a send/return pair instead of an input: the channel goes silent or routes wrongly. A routing failure, not damage.',
+          'A balanced source patched into an insert lands on a send/return pair instead of an input: the channel goes silent or the signal ends up in the wrong place. Nothing is damaged.',
       },
       {
         otherName: 'Stereo TRS source into a balanced mono TRS input',
-        why: 'Left lands on the + leg and right on the − leg, and a balanced input amplifies the difference between its legs.',
+        why: 'The left channel lands on the + contact and the right channel on the − contact, and a balanced input amplifies the difference between the two.',
         consequence:
-          'The input hears left-minus-right, so center-panned content largely cancels: thin, hollow audio with vocals and bass nearly missing. Wrong connection, no damage.',
+          'The input receives left minus right, so sounds panned to the center mostly cancel. The audio is thin and hollow, with vocals and bass nearly missing. The connection is wrong, but nothing is damaged.',
       },
     ],
     inspectionPoints: [
@@ -351,11 +351,11 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Strain relief and jacket condition at the plug',
     ],
     basicTest:
-      'Tip→tip, ring→ring, sleeve→sleeve straight through, with no continuity between different contacts. Bridged or crossed contacts misroute signal: a tip↔ring short merges a stereo pair into mono or shorts a balanced pair to near-silence.',
+      'A good cable connects tip to tip, ring to ring and sleeve to sleeve, with no continuity between different contacts. Bridged or crossed contacts misroute signal: a short between tip and ring merges a stereo pair into mono or shorts a balanced pair to near-silence.',
     safety: {
       level: 'signal',
       cautions: [
-        'A TRS jack may be a balanced input, a stereo output, or an insert point — the contact count does not tell you which. Identify the jack’s job before patching; fit proves nothing.',
+        'A TRS jack may be a balanced input, a stereo output, or an insert point — the contact count does not tell you which. Identify the jack’s job before patching; a plug that fits proves nothing.',
       ],
     },
     glossary: ['TRS Connector (Tip-Ring-Sleeve)', 'TS Connector (Tip-Sleeve)', 'Balanced signaling', 'Insert Cable', 'Patchbay'],
@@ -383,7 +383,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     typicalDestinations: [
       'Headphones and earbuds',
       'Powered desktop monitor aux inputs',
-      'Mixer aux/media inputs (often via adaptation to 1/4-inch or RCA)',
+      'Mixer aux/media inputs (often through an adapter to 1/4-inch or RCA)',
       'Camera and portable recorder inputs (equipment-dependent)',
     ],
     // No `construction` tag (as trrs_35): the common build is stereo on a
@@ -397,7 +397,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         carried: ['headphone_level', 'line_level'],
         contacts: [
           { label: 'Tip', role: 'Left channel', ink: 'signalPos' },
-          { label: 'Ring', role: 'Right channel', ink: 'signalPos', note: 'An ordinary unbalanced signal — not an inverting leg.' },
+          { label: 'Ring', role: 'Right channel', ink: 'signalPos', note: 'An ordinary unbalanced signal — not the inverted copy that a balanced signal uses.' },
           { label: 'Sleeve', role: 'Common return / shield', ink: 'shield' },
         ],
         confidence: 'standard',
@@ -420,12 +420,12 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     channels: 'varies',
     locking: {
       method: 'friction',
-      howToConfirm: 'A light click as the jack’s spring catches the plug; there is no lock. Cable strain unseats it easily.',
+      howToConfirm: 'You feel a light click as the jack’s spring catches the plug; there is no lock. A pull on the cable unseats it easily.',
     },
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Connections into live systems pop as the contacts bridge — mute or turn the level down first. When plugging in headphones, start with the volume low to protect your hearing.',
+        'Plugging into a live system makes a pop, because the plug briefly connects contacts that should be separate. Mute or turn the level down first. When plugging in headphones, start with the volume low to protect your hearing.',
     },
     advantages: [
       'Extremely common on consumer and portable devices',
@@ -434,39 +434,39 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     ],
     limitations: [
       'Small contacts and thin cables fail sooner than 1/4-inch equivalents',
-      'Mostly unbalanced — limited run length before noise intrudes',
-      'Friction-only retention; easily unseated by cable strain',
+      'Mostly unbalanced, so long runs pick up noise',
+      'Held in by friction only; a pull on the cable unseats it easily',
       'The identical plug may be stereo unbalanced or balanced mono depending on the equipment',
     ],
     commonMistakes: [
       'Assuming every 3.5 mm TRS connection is stereo',
       'Running long unbalanced 3.5 mm cables and accepting the hum',
       'Plugging a TRS-only plug into a TRRS headset jack and expecting a microphone path',
-      'Ignoring the manual on equipment that uses 3.5 mm jacks for balanced or non-obvious purposes',
+      'Ignoring the manual on equipment that uses 3.5 mm jacks for balanced audio or other unusual purposes',
     ],
     notInterchangeableWith: [
       {
         otherId: 'trrs_35',
         otherName: '3.5 mm TRRS (headset)',
-        why: 'The plugs mate physically — a TRS plug seats in a TRRS jack and bridges the fourth contact to the third.',
+        why: 'The plug fits — a TRS plug seats in a TRRS jack and connects the jack’s fourth contact to its third.',
         consequence:
-          'Playback usually works; the microphone path simply does not exist on a TRS plug, so headset functions are missing. No damage — a capability mismatch.',
+          'Playback usually works, but a TRS plug has no microphone contact, so no microphone signal reaches the device. Nothing is damaged.',
       },
       {
         otherName: 'Balanced mono 3.5 mm connection on compact equipment',
-        why: 'The same plug serves stereo unbalanced and balanced mono duty, and nothing on the plug distinguishes them.',
+        why: 'The same plug is used for unbalanced stereo and for balanced mono, and nothing on the plug tells you which.',
         consequence:
-          'A stereo source into a balanced mono input arrives as left-minus-right and center content cancels; a balanced output into a stereo input often puts an inverted copy on one side. Odd, thin audio — no damage.',
+          'A stereo source into a balanced mono input arrives as left minus right, so sounds in the center cancel. A balanced output into a stereo input often puts an inverted copy on one side. The audio sounds odd and thin, but nothing is damaged.',
       },
     ],
     inspectionPoints: [
-      'Bent plug shaft (common on pocketed devices)',
+      'Bent plug shaft (common when the device is carried in a pocket)',
       'Cracked or worn insulator rings between contacts',
       'Audio cutting in and out when the plug is wiggled',
       'Fraying where the cable enters the plug',
     ],
     basicTest:
-      'The same three-path check as 1/4-inch TRS: each contact straight through, none bridged. Miniature plugs most often fail at the strain relief — flex the cable there while testing.',
+      'Check three paths, as with 1/4-inch TRS: each contact should connect straight through, and no two should be bridged. Miniature plugs most often fail at the strain relief — flex the cable there while testing.',
     safety: {
       level: 'signal',
       cautions: [
@@ -526,28 +526,28 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         ],
         confidence: 'convention',
         verifyAgainst:
-          'The device documentation. OMTP swaps the microphone and ground contacts relative to CTIA — the same plug fits both kinds of jack, so fit proves nothing.',
+          'The device documentation. OMTP swaps the microphone and ground contacts relative to CTIA — the same plug fits both kinds of jack, so a good fit does not prove a match.',
       },
     ],
     balanced: 'unbalanced',
     channels: 'varies',
     locking: {
       method: 'friction',
-      howToConfirm: 'A light click as the jack’s spring catches the plug; there is no lock.',
+      howToConfirm: 'You feel a light click as the jack’s spring catches the plug; there is no lock.',
     },
     hotPlug: {
       policy: 'normally_fine',
       rationale:
-        'Consumer headset jacks are designed for connection during operation and detect the plug on insertion. Keep playback level low when connecting headphones; when feeding a sound system from a headset jack, mute the destination channel first.',
+        'Consumer headset jacks are made to be plugged into while the device is on, and they detect the plug as it goes in. Keep playback level low when connecting headphones; when feeding a sound system from a headset jack, mute the destination channel first.',
     },
     advantages: [
       'Stereo audio plus a microphone through one compact plug',
-      'Ubiquitous on phones, laptops and portable recorders',
+      'Common on laptops, portable recorders and many older phones',
     ],
     limitations: [
       'Two contact orders (CTIA and OMTP) exist — a headset can be incompatible with a jack it fits perfectly',
       'Small contacts and fine conductors are fragile',
-      'Not intended for professional interconnect distances',
+      'Not made for the long cable runs in professional systems',
       'Adapters between TRRS and separate mic/headphone plugs must match the wiring scheme in use',
     ],
     commonMistakes: [
@@ -562,13 +562,13 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         otherName: '3.5 mm TRS',
         why: 'A TRRS headset plug seats in a three-contact TRS jack, but the jack has no fourth contact for the microphone.',
         consequence:
-          'Playback commonly works; the microphone is unavailable, and on some combinations audio is weak or one-sided because the ground lands on the wrong contact. No damage — a wiring mismatch.',
+          'Playback commonly works; the microphone is unavailable, and on some combinations audio is weak or one-sided because the ground lands on the wrong contact. The wiring does not match, but nothing is damaged.',
       },
       {
-        otherName: 'CTIA-wired jack ↔ OMTP-wired headset (and vice versa)',
+        otherName: 'A jack or headset with the other wiring scheme (CTIA or OMTP)',
         why: 'The two schemes swap the microphone and ground contacts; the plugs are physically identical.',
         consequence:
-          'Very quiet, hollow or distorted audio and a dead microphone. Passive crossover adapters (which swap those two contacts) exist. Annoying, not damaging.',
+          'The audio is very quiet, hollow or distorted, and the microphone is dead. You can get passive crossover adapters that swap those two contacts. The mismatch is annoying, but it damages nothing.',
       },
     ],
     inspectionPoints: [
@@ -578,7 +578,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Debris packed into the device jack — a common cause of a “broken” headset',
     ],
     basicTest:
-      'Four contact paths, each straight through, none bridged. On adapters, a continuity map also reveals which scheme (CTIA or OMTP) the adapter implements — useful when the labeling is silent.',
+      'Check four contact paths: each should connect straight through, and no two should be bridged. On an adapter, a continuity test also shows which scheme (CTIA or OMTP) it uses, which helps when the label does not say.',
     safety: {
       level: 'signal',
       cautions: [
@@ -605,7 +605,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Mixer tape/record outputs',
       'DJ equipment outputs',
       'Turntables (traditionally phono level, requiring a phono stage — many current models have a built-in switchable preamp with a PHONO/LINE switch; check the switch and the manual before choosing the input)',
-      'Coaxial S/PDIF digital outputs (75-ohm application)',
+      'Coaxial S/PDIF digital outputs (these need 75-ohm cable)',
     ],
     typicalDestinations: [
       'Consumer amplifier and receiver inputs',
@@ -615,7 +615,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     ],
     construction: 'coax',
     constructionNote:
-      'Analog RCA interconnects are coaxial in form — a center conductor inside a shield — but are not impedance-controlled. Coaxial S/PDIF digital requires genuine 75-ohm coaxial cable. Identical plugs, different cable specification: the connector does not certify the cable behind it.',
+      'Analog RCA interconnects are coaxial in form — a center conductor inside a shield — but are not built to a set impedance. Coaxial S/PDIF digital requires genuine 75-ohm coaxial cable. The plugs are identical, but the cables are not, so the plug cannot tell you which cable is behind it.',
     pinouts: [
       {
         id: 'analog_line',
@@ -627,11 +627,11 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         ],
         confidence: 'convention',
         verifyAgainst:
-          'The color code (red = right, white or black = left) and the equipment labeling, which set the channel; the connector does not. Center carries signal, shell carries the return — universal consumer-audio practice.',
+          'The color code (red = right, white or black = left) and the equipment labeling, which tell you the channel; the connector itself does not. The center carries the signal and the shell carries the return, which is universal on consumer audio gear.',
       },
       {
         id: 'spdif_coax',
-        application: 'Coaxial S/PDIF digital audio — same shell, 75-ohm digital application',
+        application: 'Coaxial S/PDIF digital audio — same shell, needs 75-ohm cable',
         carried: ['digital_audio'],
         contacts: [
           { label: 'Center', role: 'Digital audio data', ink: 'dataA' },
@@ -658,7 +658,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     ],
     limitations: [
       'Unbalanced only — keep runs short',
-      'No retention beyond the shell’s friction grip',
+      'Nothing holds the plug except the shell’s friction grip',
       'The center pin can make contact before the shell during insertion (loud buzz when live)',
       'The same connector serves analog audio, S/PDIF digital and legacy video — the shell does not identify the signal',
     ],
@@ -666,20 +666,20 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Grabbing any RCA cable for a coaxial digital connection because it fits',
       'Plugging a turntable into the wrong input for its output — phono-level output into a line input, or a line-switched turntable into a phono stage — instead of checking the PHONO/LINE switch',
       'Connecting and disconnecting live and accepting the buzz',
-      'Judging a cable by its plug color — the color code is for humans; the construction is what matters',
+      'Judging a cable by its plug color — the color only marks the channel; the construction is what matters',
     ],
     notInterchangeableWith: [
       {
         otherName: 'Coaxial S/PDIF digital connection (same RCA shell)',
-        why: 'S/PDIF is specified as a 75-ohm digital interface; ordinary analog interconnects are not impedance-controlled.',
+        why: 'S/PDIF is specified as a 75-ohm digital interface; ordinary analog interconnects are not built to a set impedance.',
         consequence:
-          'Short analog cables often appear to work; longer or marginal runs drop out or fail to lock (the receiver can’t sync). A reliability failure, not damage — use a true 75-ohm cable for digital.',
+          'Short analog cables often appear to work; on longer or borderline runs, the signal drops out or the receiver fails to lock (it can’t sync). The link is unreliable, but nothing is damaged. Use a true 75-ohm cable for digital.',
       },
       {
         otherName: 'Turntable phono output (same connectors, very different level)',
         why: 'A magnetic cartridge outputs millivolts with RIAA pre-emphasis (bass cut, treble boost); line level is far higher and flat.',
         consequence:
-          'Phono into a line input is faint and thin; line into a phono input is grossly loud and distorted. A level and equalization mismatch, not damage — route through the correct phono stage.',
+          'A phono signal into a line input sounds faint and thin; a line signal into a phono input sounds far too loud and distorted. The level and equalization do not match, but nothing is damaged. Send phono level to a phono input and line level to a line input.',
       },
     ],
     inspectionPoints: [
@@ -689,7 +689,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Jacket cracking where the cable meets the plug',
     ],
     basicTest:
-      'Center→center and shell→shell continuity with no center↔shell short. A continuity test cannot show characteristic impedance — it cannot tell an ordinary analog interconnect from a 75-ohm digital cable.',
+      'A good cable shows continuity from center to center and from shell to shell, with no short between center and shell. A continuity test cannot show characteristic impedance — it cannot tell an ordinary analog interconnect from a 75-ohm digital cable.',
     safety: {
       level: 'signal',
       cautions: [
@@ -725,7 +725,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Powered loudspeaker input panels',
     ],
     constructionNote:
-      'A panel receptacle has no cable of its own — the construction question belongs to whatever cable arrives. The XLR path conventionally receives shielded twisted-pair microphone cable; the 1/4-inch path receives balanced shielded or instrument cable. The receptacle accepting a plug says nothing about whether that cable suits the job.',
+      'A panel receptacle has no cable of its own, so check the construction of the cable you plug in. The XLR path normally takes shielded twisted-pair microphone cable; the 1/4-inch path takes balanced shielded cable or instrument cable. A plug that fits does not tell you whether its cable suits the job.',
     pinouts: [
       {
         id: 'xlr_path',
@@ -763,7 +763,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
         'On latching models an inserted XLR clicks in and will not pull free without pressing the release tab. Many combo receptacles — including those on common compact interfaces — have no XLR latch, and the 1/4-inch path is always friction-only. Check the one in front of you.',
     },
     directionality:
-      'A combo receptacle is an input on equipment: the center takes a 1/4-inch plug and the XLR contacts sit in the ring around it (a male XLR plugs in over them). One receptacle, two electrical paths — the host equipment defines what each path expects.',
+      'A combo receptacle is an input on equipment: the center takes a 1/4-inch plug and the XLR contacts sit in a circle around it (the pins of a male XLR go into them). One receptacle holds two electrical paths, and the host equipment defines what each path expects.',
     hotPlug: {
       policy: 'mute_first',
       rationale:
@@ -772,12 +772,12 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     advantages: [
       'One panel hole accepts both XLR and 1/4-inch sources',
       'Saves space on compact interfaces and mixers',
-      'Lets one channel serve mic, line and instrument sources — as the equipment defines',
+      'Lets one channel take mic, line and instrument sources, if the equipment supports them',
     ],
     limitations: [
       'The receptacle cannot tell you what each path expects — gain, impedance and phantom routing are equipment-defined',
       'The 1/4-inch path has no latch',
-      'The convenient fit invites patching before reading the manual',
+      'Because both plugs fit, it is tempting to patch before reading the manual',
     ],
     commonMistakes: [
       'Assuming the XLR and 1/4-inch paths are electrically identical',
@@ -787,10 +787,10 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
     ],
     notInterchangeableWith: [
       {
-        otherName: 'Mic path vs line/instrument path within the same receptacle',
+        otherName: 'The other path in the same receptacle (mic vs line/instrument)',
         why: 'The two paths usually feed different input stages with different gain and impedance; the equipment documentation defines which path expects what.',
         consequence:
-          'A line source forced into the mic-gain path distorts; an instrument into a line-only path sounds weak and dull. The wrong input stage — a signal problem, not damage.',
+          'A line source forced into the mic-gain path distorts; an instrument into a line-only path sounds weak and dull. The signal is in the wrong input stage, but nothing is damaged.',
       },
       {
         otherId: 'ts_speaker_legacy',
@@ -807,7 +807,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Debris in the 1/4-inch bore',
     ],
     basicTest:
-      'Check the receptacle by eye, then plug in a known-good cable with the equipment powered off: a bent or recessed contact shows as a missing connection on that pin. Test the mating cables as their own connector types.',
+      'With the equipment powered off, look for bent or recessed contacts. Then power up with phantom power off and the channel muted, connect a known-good cable and dynamic mic (or a line source for the 1/4-inch path), unmute and raise the level slowly. A bad contact gives no sound, weak sound, hum or crackle. Test each cable separately, using the basic test for its own connector type.',
     safety: {
       level: 'signal',
       cautions: [

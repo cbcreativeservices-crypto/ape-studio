@@ -52,7 +52,7 @@ function PageGate({ ctx }: { ctx: PageCtx }) {
   const bmlPagesDone = bmlMarks == null ? null : beginningPagesDone(bmlMarks, banked);
   const bmlDone = bmlPagesDone == null ? null : bmlPagesDone >= BML_PAGE_COUNT;
   const unlocked = bmlDone === true || passed >= 3;
-  const goals = [{ label: bmlDone ? 'Beginning Mixing complete' : 'Prove the foundations (3 checks)', hit: unlocked }];
+  const goals = [{ label: bmlDone ? 'Beginning Mixing complete' : 'Show you know the basics (3 checks)', hit: unlocked }];
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
@@ -63,9 +63,9 @@ function PageGate({ ctx }: { ctx: PageCtx }) {
           boundary rule and the foundations follow as plain lines instead of
           one dense bold block. */}
       <ProNoteButton />
-      <Lead>The same five mix questions as Beginning Mixing, asked of a bigger, busier session.</Lead>
-      <Body>The five dimensions still rule: balance, frequency, pan and width, depth, movement. Beginning asked “can you make a clear, balanced stereo mix?” Advanced asks “can you manage, refine, troubleshoot and DELIVER a complex one?”</Body>
-      <Body>This lab assumes the Beginning lab’s foundations: the channel path, level-matched judgment, the six routing terms.</Body>
+      <Lead>This lab uses the same five mix dimensions as Beginning Mixing, on a bigger, busier session.</Lead>
+      <Body>Those five dimensions are balance, frequency, pan and width, depth, and movement. Beginning Mixing asked, “Can you make a clear, balanced stereo mix?” Advanced Mixing asks, “Can you manage, refine, troubleshoot and DELIVER a complex one?”</Body>
+      <Body>This lab builds on three things from Beginning Mixing: the channel path, comparing mixes at matched levels, and the six routing terms.</Body>
       {bmlDone === true ? (
         <Card tone="ok">
           <Eyebrow>PREREQUISITE MET</Eyebrow>
@@ -77,47 +77,47 @@ function PageGate({ ctx }: { ctx: PageCtx }) {
             <Eyebrow>TWO WAYS IN</Eyebrow>
             <Body>
               {bmlPagesDone
-                ? 'You have started Beginning Mixing, and some of its pages still have goals open on this device (its WHAT’S LEFT screen names them). Finish those pages (suggested — this lab leans on them constantly), or prove the foundations right here with three checks.'
-                : 'Finish the Beginning Mixing lab (suggested — this lab leans on it constantly), or prove the foundations right here with three checks.'}
+                ? 'You have started Beginning Mixing, and some of its pages still have goals open on this device (its WHAT’S LEFT screen names them). Finish those pages (suggested — this lab leans on them constantly), or show that you know the basics right here with three checks.'
+                : 'Finish the Beginning Mixing lab (suggested — this lab leans on it constantly), or show that you know the basics right here with three checks.'}
             </Body>
             <OpenLabLink route="BeginningMixingLab" label="OPEN BEGINNING MIXING" />
           </Card>
           <UnderstandingCheck
             question="A post-fader send to a reverb: what happens to the reverb when you pull the channel fader down?"
-            options={['Nothing — sends are independent of faders', 'It falls with the fader — post-fader copies follow the mix', 'It gets louder to compensate automatically', 'The reverb switches itself to the next channel']}
+            options={['Nothing — sends are independent of faders', 'It falls too — the send is taken after the fader', 'It gets louder to compensate automatically', 'The reverb switches itself to the next channel']}
             correct={1}
-            explain="Post-fader means tapped AFTER the fader — the copy follows every mix move. That is why effects usually ride post and cue feeds usually ride pre."
+            explain="Post-fader means the copy is taken AFTER the fader, so it follows every fader move. That is why effects sends are usually post-fader and cue (headphone) sends are usually pre-fader."
             wrong={[
-              'So pulling the fader down would leave its reverb playing on its own — mix one show and this theory dies fast.',
+              'If that were true, the reverb would keep playing on its own after you pulled the fader down. Only a pre-fader send works that way.',
               undefined,
-              'No console volunteers gain. Nothing in a send path compensates for anything.',
-              'Signals do not migrate between channels — routing only goes where it is patched.',
+              'A mixer does not add gain on its own. Nothing in a send path makes up for a fader move.',
+              'Signals do not move to another channel on their own. They go only where you route them.',
             ]}
             onCorrect={() => setPassed((n) => n + 1)}
           />
           <UnderstandingCheck
-            question="Comparing a processed mix against bypass, the processed one is 2 dB louder. The comparison is…"
-            options={['Fine — the processing earned the level', 'Invalid until the two are level-matched', 'Fine if the processing is subtle', 'Better done on headphones']}
+            question="You compare a processed mix with the bypassed mix, and the processed one is 2 dB louder. The comparison is…"
+            options={['Fine — the processing made it louder', 'Invalid until the two are level-matched', 'Fine if the processing is subtle', 'Better done on headphones']}
             correct={1}
-            explain="Louder usually reads as better, to almost everyone. Match the loudness, then judge — the foundation rule this whole lab stands on."
+            explain="Louder usually sounds better to almost everyone. Match the loudness first, then judge. This whole lab depends on that rule."
             wrong={[
-              'Louder usually grades better — that is the bias at work, not a verdict.',
+              'Louder usually sounds better. That is the loudness bias at work, not proof that the processing helped.',
               undefined,
               'Subtle processing is exactly where the loudness bias does the most damage.',
-              'Headphones change the speakers, not the bias.',
+              'Headphones do not fix this. The louder mix will still sound better on them.',
             ]}
             onCorrect={() => setPassed((n) => n + 1)}
           />
           <UnderstandingCheck
             question="One compressor should squeeze the whole drum kit as a unit. You need…"
-            options={['A VCA controlling all the drum channels', 'A subgroup the drums’ audio sums through', 'A control group linking the drum faders', 'Higher ratios on each drum’s own compressor']}
+            options={['A VCA controlling all the drum channels', 'A subgroup that sums the drums’ audio', 'A control group linking the drum faders', 'Higher ratios on each drum’s own compressor']}
             correct={1}
             explain="Shared processing needs a shared AUDIO path — a subgroup. VCAs and control groups move controls; no summed signal exists for a compressor to grab."
             wrong={[
               'That moves the faders together — but what would the one compressor be inserted ON?',
               undefined,
               'Linked CONTROLS are not merged AUDIO.',
-              'Separate compressors each react to their own drum, so they do not share one envelope unless you link them.',
+              'Separate compressors each react to their own drum, so the kit is not squeezed as one unit unless you link them.',
             ]}
             onCorrect={() => setPassed((n) => n + 1)}
           />
@@ -131,11 +131,11 @@ function PageGate({ ctx }: { ctx: PageCtx }) {
 /* ════ 2 · ADVANCED MIX PLANNING ══════════════════════════════════════════ */
 
 const PLANNING = [
-  { id: 'priorities', name: 'Priorities first', blurb: 'Write the three things THIS mix must do before touching a fader — everything else negotiates around them.' },
-  { id: 'refs', name: 'Reference analysis', blurb: 'Two references, studied: where does their vocal sit? How wide? How much low end? Steal decisions, not sounds.' },
-  { id: 'genre', name: 'Genre expectations', blurb: 'A drill mix and a folk mix are different CONTRACTS with the listener. Know which one you signed.' },
-  { id: 'strategy', name: 'Processing strategy', blurb: 'Decide bus architecture and shared spaces BEFORE the session sprawls — retrofitting routing mid-mix breeds errors.' },
-  { id: 'revisions', name: 'Revision planning', blurb: 'Mixes get notes. Version names, saved snapshots, and a recall path are part of the mix, not an afterthought.' },
+  { id: 'priorities', name: 'Priorities first', blurb: 'Before you touch a fader, write down the three things THIS mix must do. Every other decision works around them.' },
+  { id: 'refs', name: 'Reference analysis', blurb: 'Study two reference mixes. Where does the vocal sit? How wide is the mix? How much low end does it have? Borrow the decisions, not the sounds.' },
+  { id: 'genre', name: 'Genre expectations', blurb: 'Listeners expect different things from a drill (hip-hop) mix and a folk mix. Know what your genre’s listeners expect before you start.' },
+  { id: 'strategy', name: 'Processing strategy', blurb: 'Decide on your buses and shared reverbs BEFORE the session grows. Changing the routing in the middle of a mix is an easy way to make mistakes.' },
+  { id: 'revisions', name: 'Revision planning', blurb: 'People will ask for changes to your mix. Plan for them from the start with version names, saved snapshots, and a way to recall old settings.' },
 ] as const;
 
 export const PRIORITY_CHOICES = [
@@ -162,14 +162,14 @@ function PagePlanning({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Professional mixes start at a DECISION LIST — before the first fader, even before the kick drum — because on a 60-track session, taste without a plan is just wandering.</Lead>
+      <Lead>Professional mixes start with a DECISION LIST, made before any fader moves, even the kick drum’s. On a 60-track session, good taste without a plan is not enough.</Lead>
       <Card>
         <Eyebrow>THE PLAN, BEFORE THE FADERS</Eyebrow>
         <ConceptList items={PLANNING.map((p) => ({ id: p.id, name: p.name, blurb: p.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
       </Card>
       <Card>
         <Eyebrow>COMMIT — YOUR THREE PRIORITIES</Eyebrow>
-        <Prompt>Not a quiz: a contract with yourself. Pick the THREE things this lab’s session must do — page 20, the final repair, puts them in front of you before you start it.</Prompt>
+        <Prompt>This is a contract with yourself, not a quiz. Pick the THREE things this lab’s session must do. Page 20, the final repair, shows them to you again before you start.</Prompt>
         <Row>
           {PRIORITY_CHOICES.map((p) => {
             const on = priorities.includes(p.id);
@@ -184,17 +184,17 @@ function PagePlanning({ ctx }: { ctx: PageCtx }) {
             return <Btn key={p.id} label={on ? `✓ ${p.name}` : p.name} tone={on ? 'primary' : 'plain'} selected={on} onPress={press} a11y={`${on ? 'Remove' : 'Choose'} priority ${p.name}`} />;
           })}
         </Row>
-        <Body>{priorities.length === 3 ? (overPick ? 'Three is the limit. Tap one of your three to drop it, then pick the new one.' : '✓ Three named. Every decision from here negotiates around these.') : `${3 - priorities.length} more to choose — a priority list longer than three is a wish list.`}</Body>
+        <Body>{priorities.length === 3 ? (overPick ? 'Three is the limit. Tap one of your three to drop it, then pick the new one.' : '✓ Three chosen. Every decision from here on should serve these three.') : `${3 - priorities.length} more to choose — a priority list longer than three is a wish list.`}</Body>
       </Card>
       <UnderstandingCheck
-        question="Halfway through a dense mix you realize the drums, percussion and two loops all need the same treatment. The planning lesson:"
+        question="Halfway through a dense mix, you realize that nine tracks (drums, percussion and two loops) all need the same treatment. What should you do?"
         options={['Copy the same plugin and settings onto all nine tracks now', 'Build one shared bus for them now — the plan should have had it', 'Mix the nine tracks quieter so the problem is less audible', 'Bounce everything to audio and start a new session']}
         correct={1}
-        explain="Nine copies of one plugin is nine chances to drift apart. The shared-path decision belongs at the planning stage — and when you missed it, the fix is still routing, retrofitted deliberately."
+        explain="Nine copies of one plugin can easily end up with different settings. Choosing a shared bus belongs in the planning stage. If you missed it then, adding the bus now is still the right fix."
         wrong={[
-          'Nine copies drift: one gets tweaked, eight don’t. The problem is architecture, not plugin count.',
+          'Nine copies drift apart: one gets tweaked and the other eight don’t. The real problem is how the tracks are routed.',
           undefined,
-          'Quieter drums are still nine unlinked treatments — and now they’re also quiet.',
+          'Turning the tracks down does not treat them. They still need the same processing, and now they are also too quiet.',
           'A restart costs the whole session to fix one missing bus — there is a cheaper repair.',
         ]}
         onCorrect={() => setCheckDone(true)}
@@ -207,11 +207,11 @@ function PagePlanning({ ctx }: { ctx: PageCtx }) {
 /* ════ 3 · COMPLEX SESSION MANAGEMENT ═════════════════════════════════════ */
 
 const SESSION_MGMT = [
-  { id: 'templates', name: 'Templates', blurb: 'Your routing, buses, shared effects and naming — pre-built. Every mix starts at minute twenty, not minute zero.' },
-  { id: 'folders', name: 'Folders & visibility', blurb: 'Drums folded into one lane until they need attention. What you cannot see cannot distract you.' },
-  { id: 'maps', name: 'Routing maps', blurb: 'On big sessions, write the signal flow down. The map catches the double-route your ears will miss at 1 a.m.' },
-  { id: 'order', name: 'Processing order', blurb: 'Know WHY each insert sits where it sits — EQ into compressor and compressor into EQ are different sounds.' },
-  { id: 'cpu', name: 'Resource management', blurb: 'Freeze, commit or bounce heavy chains. A stuttering session makes bad listening decisions for you.' },
+  { id: 'templates', name: 'Templates', blurb: 'A template saves your routing, buses, shared effects and track names, so every mix starts with the setup already done.' },
+  { id: 'folders', name: 'Folders & visibility', blurb: 'Fold the drums into one lane until they need attention. What you cannot see cannot distract you.' },
+  { id: 'maps', name: 'Routing maps', blurb: 'On big sessions, write the signal flow down. The map helps you catch a track that reaches the mix by two paths, which tired ears can miss late at night.' },
+  { id: 'order', name: 'Processing order', blurb: 'Know WHY each insert sits where it does. EQ into a compressor sounds different from a compressor into EQ.' },
+  { id: 'cpu', name: 'Resource management', blurb: 'Freeze, commit or bounce heavy plugin chains (turn them into plain audio). When playback stutters, it is hard to judge what you hear.' },
 ] as const;
 
 function PageSessionMgmt({ ctx }: { ctx: PageCtx }) {
@@ -224,28 +224,28 @@ function PageSessionMgmt({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>A complex session is an instrument of its own. The mixes that survive 80 tracks are the ones where the SESSION was mixed first: organized, mapped, and light enough to run.</Lead>
+      <Lead>A mix with 80 tracks goes much better when you get the SESSION ready first: organized, mapped, and light enough for your computer to run.</Lead>
       <Card>
         <Eyebrow>THE PRACTICES</Eyebrow>
         <ConceptList items={SESSION_MGMT.map((p) => ({ id: p.id, name: p.name, blurb: p.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
       </Card>
       <Card>
         <Eyebrow>THIS SESSION’S ROUTING MAP</Eyebrow>
-        <Body>The map for the 8-track session you will repair on the final page — channels into family buses, buses into the mix. On a real 80-track session this drawing is the difference between routing and archaeology.</Body>
+        <Body>This is the map for the 8-track session you will repair on the final page. Channels feed the family buses, and those buses feed the mix. On a real 80-track session, a map like this saves you from digging through tracks to find where a signal goes.</Body>
         {/* Art fix 2026-10-16: drawn as the mixer itself — strips, group and
             master faders, every wire on its own pin (advFigures). */}
         <RoutingMapArt />
       </Card>
       <UnderstandingCheck
-        question="EQ before the compressor, or after? The advanced answer:"
+        question="Should EQ go before the compressor or after it?"
         options={['Always EQ first — that is the professional standard', 'Always compressor first — it protects the EQ from peaks', 'It depends: EQ first changes what the compressor hears', 'The insert order makes no audible difference at all']}
         correct={2}
-        explain="A cut before the compressor removes energy from its detector — the low rumble stops pumping it. The same cut after only reshapes the output. Both are legitimate; the ORDER is a decision, and knowing why is the advanced skill."
+        explain="A cut before the compressor changes what its detector hears, so low rumble stops making the compressor pump. The same cut placed after the compressor only reshapes the output. Both can be right. The ORDER is your decision, and knowing why you chose it is the advanced skill."
         wrong={[
-          '“Always” is the tell — no insert order is a law. What decides it?',
-          'Same tell, other direction. There is no protected order — there are two different results.',
+          'Be careful with the word “always.” No insert order is a law. What decides the order?',
+          'Be careful with the word “always.” Neither order is the only right one. Each order gives a different result.',
           undefined,
-          'It is one of the most audible order decisions in a chain — feed a compressor rumble and listen.',
+          'The order is easy to hear. Send a sound with low rumble into a compressor. Try the EQ before it, then after it, and listen.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -285,11 +285,11 @@ function PageGroupsDeep({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>You met the six terms. Now hear the one difference that decides real routing: SHARED processing needs a shared audio path — and a compressor across a summed kit behaves unlike the same compressor cloned onto each drum.</Lead>
+      <Lead>You met the six routing terms in Beginning Mixing. Now hear the difference that matters most in real routing: SHARED processing needs a shared audio path. One compressor across a summed kit does not behave like the same compressor copied onto each drum.</Lead>
       <Card>
         <Eyebrow>GLUE, HEARD</Eyebrow>
-        <Prompt>Drums only, three ways, level-matched. In ONE BUS COMP the whole kit breathes as a unit — the kick’s hit pulls the hat down with it (one shared envelope). In PER-TRACK COMP each drum is squeezed privately: controlled, but never glued.</Prompt>
-        <AbPlayer pb={pb} variants={busVariants} onPick={(id) => setComp(id as GroupComp)} note="This is why “drum subgroup + one compressor” is a sound, and “the same compressor on every drum” is only a setting." />
+        <Prompt>Drums only, three ways, level-matched. In ONE BUS COMP the whole kit moves as a unit: when the kick hits, the compressor turns the hi-hat (on PERC) down too. In PER-TRACK COMP each drum is squeezed on its own, so the drums are controlled but not glued together.</Prompt>
+        <AbPlayer pb={pb} variants={busVariants} onPick={(id) => setComp(id as GroupComp)} note="This is why one compressor on a drum subgroup makes the kit sound like one unit, and the same compressor on every drum does not." />
       </Card>
       <Card>
         <Eyebrow>WHERE THE COMPRESSOR SITS — AND WHERE A PULL ACTS</Eyebrow>
@@ -320,15 +320,15 @@ function PageGroupsDeep({ ctx }: { ctx: PageCtx }) {
         <Body>CONTROL GROUP: linked controls for editing convenience.</Body>
       </Card>
       <UnderstandingCheck
-        question="You pull a VCA down 6 dB versus pulling a drum subgroup’s fader down 6 dB. One difference that matters:"
-        options={['Nothing: they are identical in every audible way', 'The VCA also lowers each channel’s post-fader sends', 'The subgroup version always sounds cleaner and tighter', 'The VCA version changes the tone of the drums']}
+        question="You can pull a VCA down 6 dB, or pull a drum subgroup’s fader down 6 dB. What is one difference that matters?"
+        options={['None: they are identical in every audible way', 'The VCA also lowers each channel’s post-fader sends', 'The subgroup version always sounds cleaner and tighter', 'The VCA version changes the tone of the drums']}
         correct={1}
         explain="A VCA turns the CHANNELS down — so everything post-fader on each channel, sends included, follows. A subgroup fader turns down the summed result AFTER the subgroup’s processing — the channels (and their sends) keep feeding as before."
         wrong={[
-          'Route a reverb send through both setups and listen — identical is not what you will hear.',
+          'Put a reverb send on each drum channel, try both moves, and listen. You will hear a difference.',
           undefined,
-          '“Cleaner” is not the axis — WHERE the gain happens is.',
-          'On its own a VCA is pure gain — it changes tone only by feeding processing further down, such as a subgroup compressor, less hard.',
+          'Neither one is cleaner. What differs is WHERE the gain changes.',
+          'On its own, a VCA only changes level. The tone can change only when less level reaches a processor after it, such as a subgroup compressor.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -340,14 +340,14 @@ function PageGroupsDeep({ ctx }: { ctx: PageCtx }) {
 /* ════ 5 · ADVANCED AUXILIARY ROUTING ═════════════════════════════════════ */
 
 const AUX_TOPICS = [
-  { id: 'returns', name: 'Multiple returns', blurb: 'Separate reverbs for drums and vocals; a tempo delay; a parallel path — each its own return, each mixable and mutable alone.' },
-  { id: 'cue', name: 'Cue mixes', blurb: 'Pre-fader feeds per performer. Your fader moves never reach their ears; their balance never limits yours.' },
+  { id: 'returns', name: 'Multiple returns', blurb: 'You might use one reverb for drums, another for vocals, a tempo delay and a parallel path. Give each one its own return, so you can set its level or mute it alone.' },
+  { id: 'cue', name: 'Cue mixes', blurb: 'Give each performer a headphone mix from pre-fader sends. Your fader moves never reach their ears, and the balance they want does not limit yours.' },
   { id: 'sidechain', name: 'Sidechain feeds', blurb: 'A send can feed a DETECTOR instead of an effect — the kick telling the bass compressor when to duck.' },
-  { id: 'solosafe', name: 'Solo-safe returns', blurb: 'Solo a track and its reverb return stays audible — returns marked solo-safe are exempt from the solo cut.' },
+  { id: 'solosafe', name: 'Solo-safe returns', blurb: 'Soloing a track mutes the other channels and the returns. A return marked solo-safe is not muted, so the track’s reverb stays audible.' },
   { id: 'feedback', name: 'Feedback prevention', // ⛔ A RETURN DOES OUTPUT TO THE MIX — routing.ts declares `out: 'mix'`,
     //    and it is how every reverb in this lab is heard. What it has no
     //    default of is a SEND of its own, which is the actual point.
-    blurb: 'A return that feeds a path which feeds it back will run away. A return outputs to the mix; what it does NOT have by default is a send of its own — so a loop only exists if you create one. Check before you patch, and pull monitors down while you do.' },
+    blurb: 'If a return feeds a path that leads back into the same return, the signal loops and builds into loud feedback. A return outputs to the mix, but by default it does NOT have a send of its own, so a loop only exists if you create one. Check before you patch, and pull the monitors down while you do.' },
 ] as const;
 
 function PageAuxAdvanced({ ctx }: { ctx: PageCtx }) {
@@ -360,7 +360,7 @@ function PageAuxAdvanced({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>The aux system is the mixer’s nervous system: copies of anything, sent anywhere, at any level. Advanced mixing is largely knowing which copies exist and where every one of them ends up.</Lead>
+      <Lead>The aux system can send a copy of any signal anywhere, at any level. A big part of advanced mixing is knowing which copies exist and where each one ends up.</Lead>
       <Card>
         <Eyebrow>THE TOOLS</Eyebrow>
         <Prompt>Open a tool — the drawing lights its path (every tool you have opened stays lit).</Prompt>
@@ -368,15 +368,15 @@ function PageAuxAdvanced({ ctx }: { ctx: PageCtx }) {
         <ConceptList items={AUX_TOPICS.map((p) => ({ id: p.id, name: p.name, blurb: p.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
       </Card>
       <UnderstandingCheck
-        question="You solo the lead vocal and its lush reverb vanishes with everything else. The professional fix:"
-        options={['Mix with everything un-soloed forever', 'Mark the reverb RETURN solo-safe', 'Print the reverb onto the vocal track', 'Turn the reverb into an insert on the vocal']}
+        question="You solo the lead vocal and its lush reverb vanishes with everything else. What is the professional fix?"
+        options={['Never use solo while you mix', 'Mark the reverb RETURN solo-safe', 'Print the reverb onto the vocal track', 'Turn the reverb into an insert on the vocal']}
         correct={1}
-        explain="Solo-safe exempts the return from the solo cut — solo the vocal and you hear vocal + its space, which is the sound you are actually mixing."
+        explain="A solo-safe return is not muted when you solo a track. Solo the vocal and you hear it with its reverb, which is the sound you are actually mixing."
         wrong={[
-          'Solo is too useful to abandon — the fix is one flag on the return.',
+          'Solo is too useful to give up. The fix is one setting on the return.',
           undefined,
-          'Printing commits you to today’s reverb forever. The routing flag costs nothing.',
-          'An insert processes the WHOLE vocal and abandons the shared-space architecture for everyone else.',
+          'Printing locks today’s reverb onto the track for good. There is a simpler fix, and you can undo it at any time.',
+          'An insert runs the WHOLE vocal through the reverb, and the other tracks can no longer share it.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />

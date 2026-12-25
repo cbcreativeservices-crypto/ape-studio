@@ -198,9 +198,9 @@ function PageFaders({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={3}>
         <P>Listen as the CROWD while you move across: on BLEND the level holds steady; switch to CUT and the middle gets louder, because both tracks are at full level together.</P>
-        <P>Now the summing demonstration (SETUP → the same track on both decks, aligned; it sets CUT with the crossfader in the middle, so both sides are at full level). Pull CH2 to 0 (FADERS → CH2), bring it back to 85 %, then read TWO COPIES on the readout strip. Two identical copies add up to TWICE the amplitude: +6.02 dB on the mix bus. Two different tracks at equal level add about +3 dB of average power instead.</P>
-        <Note>Those numbers are for these exact conditions. Real copies are rarely sample-aligned: a few milliseconds apart they comb filter — some frequencies cancel and others rise (a hollow sound that turns jet-like as the gap drifts). Real songs vary, so watch the mix bus meter rather than counting on a rule of thumb.</Note>
-        <Note>Deck B’s tempo has been matched to deck A for you — Screen 10 shows how — and the trims are matched by their average level (Screen 6).</Note>
+        <P>Now try the summing demonstration. Open SETUP and press PUT THE SAME TRACK ON BOTH DECKS, ALIGNED. It also sets CUT and puts the crossfader in the middle, so both sides are at full level. Pull CH2 to 0 (FADERS → CH2), bring it back to 85 %, then read TWO COPIES on the readout strip. Two identical copies add up to TWICE the amplitude: +6.02 dB on the mix bus. Two different tracks at equal level add about +3 dB of average power instead.</P>
+        <Note>Those numbers are for these exact conditions. Real copies rarely line up exactly. A few milliseconds apart, they cause comb filtering: some frequencies cancel and others rise (a hollow sound that turns jet-like as the gap drifts). Real songs vary, so watch the mix bus meter rather than counting on a rule of thumb.</Note>
+        <Note>Deck B’s tempo has been matched to deck A for you — Screen 10 shows how — and the trims are set so both tracks have the same average level (Screen 6).</Note>
       </Step>
       <Step n={4}>
         <Do>Assign the sides, blend slowly from A to B on BLEND, cut to one side on CUT, then measure two aligned copies on CUT: CH2 down, then back up — TWO COPIES reads about +6 dB.</Do>
@@ -210,11 +210,11 @@ function PageFaders({ ctx }: { ctx: PageCtx }) {
       <Step n={5}>
         <UnderstandingCheck
           eyebrow="CHECK YOURSELF"
-          question="Two different tracks at matched average levels (as set up here), CUT, crossfader in the middle. Pull CH2 down, then bring it level with CH1: about how much does ADDED on the readout strip read? Try it."
+          question="Two different tracks play at matched average levels (as set up here), with the curve on CUT and the crossfader in the middle. Pull CH2 down, then bring it level with CH1. Roughly what does ADDED on the readout strip read? Try it."
           options={['About +3 dB on average', 'Exactly +6 dB', '0 dB — CUT keeps the level steady', '+10 dB — twice as loud to the ear']}
           correct={0}
           explain="Two unrelated signals of equal level add about 3 dB in average power. +6 dB happens only for two identical, aligned copies. CUT keeps both sides at full level in the middle, so the sum is louder there."
-          wrong={[undefined, 'Only two identical, perfectly aligned copies add exactly +6 dB.', 'That is BLEND’s job; CUT keeps both sides at full level in the middle.', 'About 10 dB is roughly "twice as loud" to the ear — far more than two tracks add.']}
+          wrong={[undefined, 'Only two identical, perfectly aligned copies add exactly +6 dB.', 'That is BLEND’s job; CUT keeps both sides at full level in the middle.', '+10 dB sounds roughly “twice as loud” to the ear — far more than two tracks add.']}
           onCorrect={() => setCheck(true)}
         />
         <FaultCard

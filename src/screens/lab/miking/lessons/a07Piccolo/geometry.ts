@@ -55,11 +55,11 @@ const rims: Rim[] = [{ id: 'clip.ear', label: 'a headset over the left ear', c: 
 export const WORDS: WindPartWords = {
   roles: {
     headjoint: 'The head joint, often silver: the lip plate with its small embouchure hole. The player blows across the hole; its far edge splits the air jet.',
-    body: 'The body — here wood, with silver keys; piccolos are also made of plastic or metal. About half a flute’s length, with small tone holes under padded keys. There is no separate foot joint.',
+    body: 'The body — here wood, with silver keys; piccolos are also made of plastic or metal. The body has small tone holes under padded keys. There is no separate foot joint. The whole piccolo is about half a flute’s length.',
   },
-  keys: 'Small tone holes under padded keys, close together. As the player fingers each note, the first open hole moves — and much of the sound leaves there, with the embouchure hole.',
+  keys: 'Small tone holes under padded keys, close together. As the player fingers each note, the first open hole moves. Much of the sound leaves from that hole and from the embouchure hole.',
   exciter: { label: 'lip plate and embouchure hole', short: 'embouchure', role: 'The air jet crosses the small embouchure hole and strikes its edge. The hole radiates for every note — and the jet blows straight out past it.' },
-  hands: 'Both hands close together on the short body, the left near the head joint. Nothing may sit in the fingers’ way.',
+  hands: 'Both hands sit close together on the short body, the left one near the head joint. Nothing may sit in the fingers’ way.',
   player: 'The piccolo player, standing or seated. The piccolo sits right by their right ear — and moves with the head.',
   head: 'The player’s head, the lips at the embouchure — and the right ear close to the loud piccolo. Keep a boom clear of a turning head.',
 };
@@ -74,12 +74,12 @@ function model(Lt: Layout): InstrumentModel {
     rims,
     regions: windRegions(Lt, {
       holes: 'Much of each note leaves from the first open hole, which moves as the fingering changes.',
-      end: 'The open end: the lowest notes — every hole closed — leave here too.',
-      exciter: 'The embouchure hole radiates for every note — and the air jet’s breath starts here.',
+      end: 'The open end: with every hole closed, the lowest note leaves here too.',
+      exciter: 'The embouchure hole radiates for every note — and the breath noise of the air jet starts here.',
     }),
     variants: [
       { id: 'standing', label: 'STANDING', blurb: 'The piccolo player stands, as for a solo: the piccolo at the lips, out to the right.' },
-      { id: 'seated', label: 'SEATED', blurb: 'The player sits at the end of the flutes, as in an orchestra or a band: the same hold, the floor closer.' },
+      { id: 'seated', label: 'SEATED', blurb: 'The player sits at the end of the flute row, as in an orchestra or a band. The hold is the same, but the floor is closer.' },
     ],
   });
 }

@@ -202,7 +202,7 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
 
       <Section title={fiAttempt > 1 ? `PART 2 · THE FINAL INSPECTION · ATTEMPT ${fiAttempt}` : 'PART 2 · THE FINAL INSPECTION'}>
         <Text style={cardStyles.p}>
-          One site you inspect without help: nothing is marked, there is no count of hazards, and nothing is scored until you finish. It is a separate gate from the decisions. A new attempt draws a fresh version of a site.
+          You inspect one site without help: nothing is marked, there is no count of hazards, and nothing is scored until you finish. You must pass this part as well as the decisions. Each new attempt gives you a fresh version of a site.
         </Text>
         {fi ? (
           <View ref={finalRef} collapsable={false} style={styles.final}>
@@ -242,7 +242,7 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
 function Disclaimer() {
   return (
     <View style={styles.disclaimer}>
-      <Text style={styles.disclaimerHead}>BEFORE YOU START · AND AFTER</Text>
+      <Text style={styles.disclaimerHead}>READ THIS BEFORE AND AFTER</Text>
       <Text style={styles.disclaimerText}>{ASSESSMENT_DISCLAIMER}</Text>
     </View>
   );
@@ -329,10 +329,10 @@ function DecisionsResultBlock({
           {stopped ? <StopGlyph size={20} /> : null}
           <Text style={[styles.verdictHead, { color: passed ? colors.green : stopped ? STOP_RED : colors.orange }]}>{passed ? 'DECISIONS PASSED' : stopped ? 'STOPPED · A CRITICAL DECISION WAS MISSED' : 'NOT PASSED YET'}</Text>
         </View>
-        {stopped ? <Text style={styles.verdictLine}>A wrong critical decision stops the attempt, whatever the rest of the score. Read why below, review the lesson, then take the decisions again as a fresh attempt.</Text> : null}
+        {stopped ? <Text style={styles.verdictLine}>If you get a critical decision wrong, the attempt does not pass, whatever the rest of your score is. Read why below, review the lesson, then make the decisions again as a fresh attempt.</Text> : null}
         <Text style={styles.verdictLine}>{`Correct decisions: ${result.correct}. A pass needs at least ${ASSESSMENT_PASS_MIN_CORRECT}.`}</Text>
         <Text style={[styles.verdictLine, !result.criticalAllCorrect && { color: '#ffb3a8' }]}>
-          {result.criticalAllCorrect ? 'Critical decisions: every one correct.' : `Critical decisions missed: ${result.wrongCritical.join(', ')}. A pass needs every one.`}
+          {result.criticalAllCorrect ? 'Critical decisions: every one correct.' : `Critical decisions missed: ${result.wrongCritical.join(', ')}. A pass needs every one correct.`}
         </Text>
         {passed ? <Text style={styles.verdictLine}>Part 1 is passed. It stays passed for this visit to the lab, whatever happens on a later attempt.</Text> : <Text style={styles.verdictLine}>{OWN_PICKS_LINE}</Text>}
       </View>
@@ -379,8 +379,8 @@ function DecisionsResultBlock({
         </View>
       ) : null}
 
-      <Pressable onPress={onRetake} accessibilityRole="button" accessibilityLabel="Take the decisions again" style={({ pressed }) => [styles.button, styles.buttonAlt, pressed && cardStyles.choicePressed]}>
-        <Text style={[styles.buttonText, { color: colors.amber }]}>TAKE THE DECISIONS AGAIN</Text>
+      <Pressable onPress={onRetake} accessibilityRole="button" accessibilityLabel="Make the decisions again" style={({ pressed }) => [styles.button, styles.buttonAlt, pressed && cardStyles.choicePressed]}>
+        <Text style={[styles.buttonText, { color: colors.amber }]}>MAKE THE DECISIONS AGAIN</Text>
       </Pressable>
     </View>
   );

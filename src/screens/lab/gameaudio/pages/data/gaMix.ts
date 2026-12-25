@@ -32,7 +32,7 @@ export const MIX_BUSES: readonly MixBus[] = [
   { id: 'dialogue', label: GA_BUS_NAME.dialogue, code: 'DIAL', readout: 'DIAL', carries: 'The guide’s spoken lines feed this bus. A line here is what starts the duck.' },
   { id: 'music', label: GA_BUS_NAME.music, code: 'MUSIC', readout: 'MUSIC', carries: 'The music layers feed this bus.' },
   { id: 'ui', label: GA_BUS_NAME.ui, code: 'UI', readout: 'UI', carries: 'Short cues for menus and messages feed this bus. Its readout is labeled UI, for user interface.' },
-  { id: 'chat', label: GA_BUS_NAME.chat, code: 'CHAT', readout: 'CHAT', carries: 'A stand-in voice for other players talking feeds this bus. It is not ducked here.' },
+  { id: 'chat', label: GA_BUS_NAME.chat, code: 'CHAT', readout: 'CHAT', carries: 'A stand-in voice feeds this bus in place of other players talking. It is not ducked here.' },
 ];
 
 export const mixBus = (id: GaBus): MixBus => MIX_BUSES.find((b) => b.id === id) ?? MIX_BUSES[0];

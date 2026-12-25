@@ -28,6 +28,7 @@
  *     off; only step 1, whose DO says to press play, needs ▶;
  *   • section 10 re-runs the truth sheet: every number the words quote.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -178,7 +179,7 @@ describe('0. the page, read from the source', () => {
   });
   it('the page’s own lines that changed with the display (soundOffLine, the caption, the CHECK YOURSELF hints)', () => {
     assert.match(FL, /soundOffLine: 'Sound off\? OUT shows the dips you would hear: drag the CENTER slider and watch them spread apart or move closer together\.',/);
-    assert.match(FL, /exploreCaption:\s*'Display: two frequency graphs\. IN is the noise going in; OUT is the noise coming out\. The dotted line on OUT is IN LEVEL, ' \+\s*'for comparison\. Each dip is a frequency the late copy cancels\. The dips are evenly spaced, and they squeeze together and ' \+\s*'stretch apart as the copy’s delay swings: that movement is the jet\. The COPY DELAY graph shows the delay over the last 10 seconds\.',/);
+    assert.match(FL, /exploreCaption:\s*'Display: two frequency graphs\. IN is the noise going in; OUT is the noise coming out\. The dotted line on OUT is IN LEVEL, ' \+\s*'for comparison\. Each dip is a frequency the late copy cancels\. The dips are evenly spaced, and they squeeze together and ' \+\s*'stretch apart as the copy’s delay swings: that movement makes the jet sound, a whoosh like a passing jet plane\. The COPY DELAY graph shows the delay over the last 10 seconds\.',/);
     assert.match(FL, /2: 'FDBK feeds the copy back in, which adds energy rather than taking it away\. Compare OUT with the dotted IN LEVEL line\.',/);
     assert.match(FL, /wrongHint: 'Step FDBK from 0% to 70% METALLIC and watch the peaks between the notches on OUT rise above the dotted IN LEVEL line\.',/);
     assert.doesNotMatch(FL, /dotted input line/);
@@ -365,7 +366,7 @@ describe('2. budgets and wording', () => {
     }
     assert.match(tour('src').line, /Noise has every frequency, so the whole comb is heard and shown\.$/);
     assert.match(tour('depth').line, /On 90% the COPY DELAY line swings farthest, and the sweep sounds biggest\.$/);
-    assert.match(step('flanger.rate').notice, /At RATE 0\.2 Hz JET, one swing takes 5 seconds: heard as a long whoosh\.$/);
+    assert.match(step('flanger.rate').notice, /At RATE 0\.2 Hz JET, one swing takes 5 seconds: you hear a long whoosh\.$/);
   });
   it('rule 56: no location words for a part the card lights ("on the right", "at the top of the graph", "below"); a level against the dotted line is not a location', () => {
     const WHERE = /\b(on the (left|right)|at the (top|bottom)|above|below|underneath)\b/i;
@@ -502,7 +503,7 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
   });
   it('rule 55: the reference point before the change: the graphs, then their scales, then the copy, then IN LEVEL, then the dips read against it; the delay, its range, the spacing, then the movement', () => {
     for (const [a, b] of [['display', 'scales'], ['scales', 'copy'], ['copy', 'inlevel'], ['inlevel', 'dips'], ['dips', 'comb'], ['graph', 'range'], ['range', 'dipsevery'], ['dipsevery', 'moves']]) assert.ok(at(a) < at(b), `${a} before ${b}`);
-    assert.equal(tour('display').line, 'On the display, noise (a steady hiss) goes IN, through the FLANGER and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.');
+    assert.equal(tour('display').line, 'On the display, noise (a steady hiss) goes IN, through the FLANGER, and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.');
     assert.match(tour('graph').line, /how late the copy is, in ms, over the last 10 seconds\. Higher means later\./);
     // The dips card reads the bold line against IN LEVEL: the dotted line is named first.
     assert.ok(walk.tour.slice(0, at('dips')).some((c) => /\bIN LEVEL\b/.test(c.line)));
@@ -522,7 +523,7 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
   it('rule 54: the cards say the sound AND the picture', () => {
     assert.match(tour('copy').line, /The bold line on OUT shows the original sound and the copy added together\./);
     assert.match(tour('dips').line, /At some frequencies the late copy is exactly opposite the original sound: one pushes as the other pulls\. There the two cancel, and the bold line on OUT dips\./);
-    assert.match(tour('inlevel').line, /Where the bold line is under IN LEVEL, the flanger made that frequency quieter\. Above IN LEVEL, louder\./);
+    assert.match(tour('inlevel').line, /Where the bold line is under IN LEVEL, that frequency is now quieter\. Above IN LEVEL, it is louder\./);
     assert.match(tour('stereo').line, /the two delays swing at different moments\. So the two ears’ dips are mostly at different frequencies\./);
     assert.equal(tour('moves').line, 'As the delay swings, the dips move: a longer delay pulls them closer together, a shorter one spreads them apart. So the whole comb on OUT squeezes and stretches again and again, and the sound sweeps.');
   });
@@ -1020,7 +1021,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.equal(walk.walkIntro!.learn, 'How a very short delay makes quiet dips in a sound, and how moving them sounds like a jet.');
     assert.equal(tour('copy').line, 'The flanger makes a copy of the sound and plays it a tiny bit late: a few ms (milliseconds: thousandths of a second). The bold line on OUT shows the original sound and the copy added together.');
     assert.equal(tour('stereo').line, 'This flanger is stereo: each ear gets its own copy, and the two delays swing at different moments. So the two ears’ dips are mostly at different frequencies. The display draws the left ear’s sound.');
-    assert.equal(tour('hollow').line, '−70% HOLLOW flips the copy upside down each trip through the delay. On MIX 50% EVEN the bold line is almost flat: shallow dips sit where the tops were. On MIX 100% tall tops stand where the dips were.');
+    assert.equal(tour('hollow').line, '−70% HOLLOW flips the copy upside down each trip through the delay. On MIX 50% EVEN the bold line is almost flat: shallow dips sit where the tops were. On MIX 100%, tall tops sit where the dips were.');
     assert.equal(tour('hollow').title, 'FDBK: −70% HOLLOW');
     for (const t of allTexts()) assert.doesNotMatch(t.text, /comes back|\becho/i, `${t.id}: a flanger is not a delay that repeats`);
   });
@@ -1028,7 +1029,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     const at = (id: string) => walk.tour.findIndex((c) => c.id === id);
     assert.equal(at('hollow'), at('mix') + 1);
     assert.ok(at('fdbk') < at('mix'));
-    assert.match(tour('hollow').line, /On MIX 50% EVEN .* On MIX 100% /);
+    assert.match(tour('hollow').line, /On MIX 50% EVEN .* On MIX 100%, /);
   });
   it('the PLAY card says the display is the MODEL: worked out from the settings, not measured, so it moves with the sound on or off', () => {
     assert.equal(tour('play').line, 'Tap the play button at the top to hear the flanger; tap it again to stop. The display is a model: it is worked out from the settings, not measured, so it moves with the sound on or off.');
@@ -1046,7 +1047,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
     assert.equal(`${learn} ${next}`.split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length, 2);
     assert.doesNotMatch(`${learn} ${next}`, PARTS);
     assert.doesNotMatch(`${learn} ${next}`, /\byour\b/i);
-    assert.equal(next, 'You’ll set how the delay moves yourself, and see each change as it happens.');
+    assert.equal(next, 'You’ll set how the delay moves, and see each change as it happens.');
   });
   const map = walk.abbreviations ?? {};
   // "ms" counts wherever it stands ("a few ms (milliseconds: …)" on the copy card is its first use).
@@ -1135,7 +1136,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'On DEPTH 30%, the delay swings from 1.49 to 2.51 ms: the comb and the sound change only a little. On DEPTH 90%, the delay swings from 0.47 to 3.53 ms: the comb moves far, and the jet sounds bigger.',
       'At MIX 100%, the bold line lies on the dotted IN LEVEL line: on headphones, nothing is canceled. At MIX 50% EVEN, the dips are back, and each dip reaches the bottom: those frequencies cancel fully.',
       'On FDBK 70% METALLIC, the tops between the dips rise above the dotted IN LEVEL line, narrow like spikes, and ring like metal. No dip reaches the bottom. On FDBK 40%, the tops are lower and wider.',
-      'At RATE 5 Hz WARBLE, the COPY DELAY swings are close together, and the comb on OUT moves too fast to follow: heard as a wobble. At RATE 0.2 Hz JET, one swing takes 5 seconds: heard as a long whoosh.',
+      'At RATE 5 Hz WARBLE, the COPY DELAY swings are close together, and the comb on OUT moves too fast to follow: you hear a wobble. At RATE 0.2 Hz JET, one swing takes 5 seconds: you hear a long whoosh.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {
@@ -1143,9 +1144,9 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'Each dip is a frequency where the late copy is exactly opposite the original sound, so the two cancel. The copy’s delay keeps changing, so the dips keep moving. That slow whoosh is called the jet.',
       'In Hz, the dips are 1000 ÷ the delay in ms apart. A short delay spreads the dips far apart. A long delay puts the dips close together. CENTER sets the delay that the swing moves around.',
       'DEPTH sets how far the delay swings each way from CENTER. A wider swing moves every dip farther, so the jet sounds bigger. A small swing changes the sound only gently: the dips barely move.',
-      'A dip is the copy canceling the original sound. At MIX 100% each ear gets only the copy, with nothing to cancel: hear the copy alone on headphones. Phone speakers mix the two ears’ copies, and those cancel each other in places.',
+      'A dip is the copy canceling the original sound. At MIX 100% each ear gets only the copy, so nothing cancels. Use headphones to hear this. Phone speakers mix the two ears’ copies, and those copies cancel each other in places.',
       'FDBK (FEEDBACK) sends the copy around again and again. At the frequencies between the dips, each trip lines up with the one before and adds to it. Those frequencies build up, and the sound rings like struck metal.',
-      'RATE sets how many times each second the delay swings. A slow swing moves the dips slowly through the sound, and the ear hears a long whoosh: the jet. A fast swing is heard as a wobble: a warble.',
+      'RATE sets how many times each second the delay swings. A slow swing moves the dips slowly through the sound, and you hear a long whoosh, called the jet. A fast swing makes a quick wobble, called a warble.',
     ]);
   });
   it('no step needs sound, none sends the learner to LAB NOTES', () => {
@@ -1159,7 +1160,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(Object.keys(rows), ['display', 'rate', 'depth', 'manual', 'feedback', 'mix', 'other_controls']);
     assert.equal(rows.display.definition, 'A model of the flanger at work. IN and OUT are frequency graphs: low frequencies at the left, high at the right, up to 4000 Hz, and height is how loud each frequency is. On OUT, the bold line is the noise coming out, and the dotted line is IN LEVEL: the level going in. Each dip is a frequency the late copy cancels. The dips are evenly spaced, and they squeeze together and stretch apart as the copy’s delay swings.');
     assert.equal(rows.display.practical, 'The COPY DELAY graph shows how late the copy is over the last 10 seconds. The two blue numbers are the shortest and the longest delay. DIPS EVERY shows how far apart the dips are over that swing: 1000 ÷ the delay in ms. Loudness here is counted in each octave (each doubling of frequency), so PINK NOISE draws flat and WHITE NOISE rises to the right. This flanger is stereo; the display draws the left ear’s sound. All of it is worked out from the settings, so it shows with the sound off. LAB NOTES draws the same comb as a curve under DESIGNED RESPONSE.');
-    assert.equal(rows.feedback.definition, 'Feeds the delayed copy back into the delay. Positive values make the frequencies between the notches build up each time the copy goes round; −70% HOLLOW sounds hollow only at MIX 100%.');
+    assert.equal(rows.feedback.definition, 'Feeds the delayed copy back into the delay. Positive values make the frequencies between the notches build up each time the copy goes around; −70% HOLLOW sounds hollow only at MIX 100%.');
     // "up to 4000 Hz" and "the last 10 seconds" are the drawing's own scale and span; WHITE NOISE rises 10·log10(f / 1 kHz) dB (3 dB per octave).
     assert.equal(C.FLANGER_F_MAX, 4000);
     assert.equal(C.FLANGER_GRAPH_SPAN_MS, 10000);
@@ -1168,7 +1169,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.doesNotMatch(FLANGER_LESSON, /amber trace|dotted line is the input/);
   });
   it('COMMON MISTAKES 3 (the FDBK myth) is the model’s truth: positive FDBK makes the notches SHALLOWER at 50% EVEN', () => {
-    assert.equal(LAB_LESSONS.flanger.commonMistakes[2], '“More feedback makes deeper notches.” At 50% EVEN it does the opposite: the notches get shallower, while the frequencies between them build up each time the copy goes round. Pushed far, that turns metallic and tires the ear.');
+    assert.equal(LAB_LESSONS.flanger.commonMistakes[2], '“More feedback makes deeper notches.” At 50% EVEN it does the opposite: the notches get shallower, while the frequencies between them build up each time the copy goes around. Pushed far, that turns metallic and tires the ear.');
     assert.ok(dipDb(0.5, 0) < dipDb(0.5, 0.4) && dipDb(0.5, 0.4) < dipDb(0.5, 0.7), 'shallower');
     assert.ok(Math.max(...C.flangerExtremesDb(0.5, 0)) < Math.max(...C.flangerExtremesDb(0.5, 0.4)) && Math.max(...C.flangerExtremesDb(0.5, 0.4)) < Math.max(...C.flangerExtremesDb(0.5, 0.7)), 'the frequencies between build up');
   });
@@ -1338,7 +1339,7 @@ describe('10. the truth sheet: what a flanger does, and every number the words q
     assert.equal(1 / 0.2, 5);
     assert.equal(C.FLANGER_GRAPH_SPAN_MS / 1000 / (1 / 0.2), 2);
     // rule 74 (owner 2026-12-06): the NOTICE now says what is heard ("a long whoosh"); the two-swings arithmetic above still holds for the graph.
-    assert.match(step('flanger.rate').notice, new RegExp(`At RATE 0\\.2 Hz JET, one swing takes ${1 / 0.2} seconds: heard as a long whoosh\\.$`));
+    assert.match(step('flanger.rate').notice, new RegExp(`At RATE 0\\.2 Hz JET, one swing takes ${1 / 0.2} seconds: you hear a long whoosh\\.$`));
     assert.deepEqual([0.1, 0.2, 1, 5].map((r) => (C.FLANGER_GRAPH_SPAN_MS / 1000) * r), [1, 2, 10, 50]);
     assert.match(tour('graph').line, new RegExp(`over the last ${C.FLANGER_GRAPH_SPAN_MS / 1000} seconds`));
     // At 5 Hz WARBLE each swing still has 10 recorded points (one every 20 ms).
@@ -1402,7 +1403,7 @@ describe('10. the truth sheet: what a flanger does, and every number the words q
       if (dt > 0 && 0.5 / dt < C.FLANGER_F_MAX) cancels++;
     }
     assert.ok(cancels / 360 > 0.5, `${cancels}`);
-    assert.match(step('flanger.wet').why, /Phone speakers mix the two ears’ copies, and those cancel each other in places\.$/);
+    assert.match(step('flanger.wet').why, /Phone speakers mix the two ears’ copies, and those copies cancel each other in places\.$/);
   });
 });
 

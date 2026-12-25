@@ -2,6 +2,8 @@
  * Toddler bug-test pass 1, area labsSound (2026-12-01 night). Each fix is
  * pinned here: behaviour where the code is pure, the source line otherwise.
  * Sources are read with CRLF normalised (Windows checkouts).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -158,7 +160,7 @@ describe('Amp, Meter', () => {
   });
   it('Meter home guide quotes the current SNARE numbers (−3.1 / −24.5)', () => {
     const s = read(`${LAB}/meter/meterScreenGuides.ts`);
-    assert.match(s, /PEAK −3\.1, yet NDL MAX \(the needle’s highest\) only −24\.5\./);
+    assert.match(s, /PEAK reads −3\.1, yet NDL MAX \(the needle’s highest reading\) is only −24\.5\./);
     assert.doesNotMatch(s, /−23\.0/);
   });
 });

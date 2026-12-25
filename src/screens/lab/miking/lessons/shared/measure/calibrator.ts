@@ -71,10 +71,10 @@ export function runCheck(s: CalScenario, seat: Seat): CalOutcome {
   const pre = verdict(s.stated, preR, s.tolerance);
   const post = verdict(s.stated, s.post, s.tolerance);
   if (!pre.stable) {
-    return { pre, post, drift: null, pass: false, action: s.capsule === 'quarter' && seat === 'noAdapter' ? 'No stable reading: a 1/4 in capsule needs the calibrator’s adapter. Fit it as the manuals direct, then check again.' : 'No stable reading: check the seat, the battery and the cable before anything else.' };
+    return { pre, post, drift: null, pass: false, action: s.capsule === 'quarter' && seat === 'noAdapter' ? 'A 1/4 in capsule needs the calibrator’s adapter. Fit it as the manuals direct, then check again.' : 'No stable reading: check the seat, the battery and the cable before anything else.' };
   }
   if (!pre.within) {
-    return { pre, post, drift: null, pass: false, action: 'The reading before the run is off: re-seat the calibrator, check the adapter, the battery and the level setting. If it is still off, adjust the meter to the stated level only as the maker and the method allow, and log the change. A large offset means a fault: find it, do not hide it with the gain.' };
+    return { pre, post, drift: null, pass: false, action: 'The reading before the run is off: re-seat the calibrator, then check the adapter, the battery and the level setting. If it is still off, adjust the meter to the stated level only as the maker and the method allow, and log the change. A large offset means a fault: find the fault, and do not hide it with the gain.' };
   }
   const d = drift(preR as number, s.post);
   const ok = post.within && Math.abs(d) <= s.tolerance + 1e-9;
@@ -83,7 +83,7 @@ export function runCheck(s: CalScenario, seat: Seat): CalOutcome {
     post,
     drift: d,
     pass: ok,
-    action: ok ? 'Both checks inside the method’s tolerance: log the stated level, both readings and the drift with the data.' : 'Outside the method’s tolerance: keep the data and the unadjusted value, and mark the run for investigation under the method’s rule — never force the display back.',
+    action: ok ? 'Both checks are inside the method’s tolerance: log the stated level, both readings and the drift with the data.' : 'This is outside the method’s tolerance: keep the data and the unadjusted value, and mark the run for investigation under the method’s rule. Never force the display back to the stated level.',
   };
 }
 

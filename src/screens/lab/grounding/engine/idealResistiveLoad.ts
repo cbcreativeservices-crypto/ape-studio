@@ -100,7 +100,7 @@ export function shortCircuitDemo(): { stateId: 'short'; currentLimited: true; sh
     currentLimited: true,
     showsNumber: false,
     message:
-      'A short circuit bypasses the load. This virtual source is current-limited, so the display shows a warning instead of a number.',
+      'A short circuit bypasses the load. This virtual source limits the current, so a number here would not show how much current a real short can draw. The display shows a warning instead.',
   };
 }
 

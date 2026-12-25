@@ -11,18 +11,18 @@ export const GUIDE: MixingGuide = {
   "id": "bachata",
   "num": 39,
   "title": "Bachata",
-  "expects": "Audiences expect a steady, dance-ready pulse with the tap on counts 4 and 8, plus an intimate, exposed voice telling a story of love and betrayal.",
+  "expects": "Audiences expect a steady, dance-ready pulse with the dancers’ tap on counts 4 and 8, plus an intimate, exposed voice telling a story of love and betrayal.",
   "glance": {
     "origin": "Dominican Republic, early 1960s (first recording 1962), from rural bolero (slow romantic song) and son (Cuban roots song style) traditions played in working-class bars; electrified in the 1980s; “urban bachata” grew among Dominican-Americans in New York from the late 1990s",
     "tempo": "120–140 BPM for dance tracks (romantic ballads 110–120; fast mambo-heavy or merengue-tinged tracks up to 150+)",
     "ensemble": "Classic quintet of requinto (lead guitar), segunda (rhythm guitar), bass, bongó (small hand drums) and güira (metal scraper), plus lead vocal; urban and arena acts add keys, programmed drums, 1–2 backing vocals and playback",
-    "priority": "The lead vocal and the requinto trading phrases on top of a steady güira and bass pulse that dancers can feel",
+    "priority": "The lead vocal and the requinto (lead guitar) trading phrases on top of a steady pulse of güira (metal scraper) and bass that dancers can feel",
     "liveSpl": "95–100 dBA LAeq,15min in clubs and dance socials; 98–102 dBA in arenas; roughly 110–118 dBC",
     "studioLoudness": "Modern urban masters commonly −10 to −8 LUFS-I, traditional and acoustic releases around −12 to −10; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Bachata is partner-dance music and music of heartbreak. It began as the “amargue” (bitterness) of rural migrants in Santo Domingo’s barrios (neighborhoods), played in bars and colmados (corner-store bars), and was looked down on for decades before Juan Luis Guerra, Aventura and Romeo Santos made it a national symbol (UNESCO heritage, 2019). Audiences expect a steady, dance-ready pulse with the tap on counts 4 and 8, plus an intimate, exposed voice telling a story of love and betrayal. Arena crowds sing every word. Listeners say “that sounded wrong” if the requinto (lead guitar) disappears, the güira (metal scraper) is harsh or missing, the vocal is buried or robotically tuned, or the bass is so heavy the guitars lose their sparkle."
+      "text": "Bachata is partner-dance music and music of heartbreak. It began as the “amargue” (bitterness) of rural migrants in Santo Domingo’s barrios (neighborhoods), played in bars and colmados (corner-store bars), and was looked down on for decades before Juan Luis Guerra, Aventura and Romeo Santos made it a national symbol (UNESCO heritage, 2019). Audiences expect a steady, dance-ready pulse with the dancers’ tap on counts 4 and 8, plus an intimate, exposed voice telling a story of love and betrayal. Arena crowds sing every word. Listeners say “that sounded wrong” if the requinto (lead guitar) disappears, the güira (metal scraper) is harsh or missing, the vocal is buried or robotically tuned, or the bass is so heavy the guitars lose their sparkle."
     }
   ],
   "instruments": [
@@ -43,7 +43,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Bongó:",
-      "text": "plays through most of the song (martillo (“hammer”) pattern in verses), with fills that push choruses and mambos (instrumental guitar breaks). Many players switch to a tumba (low conga) or floor tom for the majao (marked chorus feel).",
+      "text": "plays through most of the song, using the martillo (“hammer”) pattern in verses, with fills that push choruses and mambos (instrumental guitar breaks). Many players switch to a tumba (low conga) or floor tom for the majao (chorus feel with stronger beats).",
       "bullet": true
     },
     {
@@ -59,17 +59,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "The singer stands front center, requinto (lead guitar) and segunda (rhythm guitar) on either side, bass by the percussion riser, bongó (small pair of hand drums) and güira (metal scraper) together. Songs move through three feels: derecho (verse, steady), majao (chorus, more marked beats, low drum added) and mambo (instrumental break, most energetic, requinto in front). Typical form: requinto intro, verse, chorus, mambo, verse, chorus, extended mambo outro. The requinto acts as a second singer, filling every vocal gap without doubling the melody. Urban arrangements add spoken intros, R&B breakdowns and drops to voice and guitar."
+      "text": "The singer stands front center, requinto (lead guitar) and segunda (rhythm guitar) on either side, bass by the percussion riser, bongó (small pair of hand drums) and güira (metal scraper) together. Songs move through three feels: derecho (verse, steady), majao (chorus, stronger beats, low drum added) and mambo (instrumental break, most energetic, requinto in front). Typical form: requinto intro, verse, chorus, mambo, verse, chorus, extended mambo outro. The requinto acts as a second singer, filling every vocal gap without doubling the melody. Urban arrangements add spoken intros, R&B breakdowns and drops to voice and guitar."
     }
   ],
   "dynamics": [
     {
-      "text": "Bachata has modest dynamic range, about 4–8 dB from derecho (steady verse feel) to mambo (instrumental guitar break), because dancers need a constant pulse; lift comes from density and percussion changes more than level. Preserve the step from derecho to majao (marked chorus feel) to mambo. Firmly control micro-dynamics such as güira peaks, bongó (small pair of hand drums) slaps and requinto (lead guitar) pick spikes, and ride the vocal from whispers to falsetto belts. Voice-and-guitar breakdowns should feel truly quiet."
+      "text": "Bachata has a modest dynamic range, about 4–8 dB from derecho (steady verse feel) to mambo (instrumental guitar break), because dancers need a constant pulse; lift comes more from density and percussion changes than from level. Preserve the step from derecho to majao (chorus feel with stronger beats) to mambo. Firmly control micro-dynamics such as güira peaks, bongó (small pair of hand drums) slaps and requinto (lead guitar) pick spikes, and ride the vocal from whispers to high falsetto lines. Voice-and-guitar breakdowns should feel truly quiet."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal, requinto (lead guitar; near vocal level in fills, 3–5 dB under the vocal lines), bass, güira (metal scraper), bongó (small pair of hand drums), segunda (rhythm guitar), keys/pads, backing vocals, effects returns. The bass owns 50–200 Hz; traditional groups have no kick, so bass and tumba (low conga) strokes carry the floor. With a programmed kick, keep it short and tuned (50–60 Hz) under sustained bass. Vocal and bass sit center; in the studio pan requinto 10–30% one side, segunda 30–50% the other, bongó and güira split, pads wide. Live, keep the requinto near center."
+      "text": "Hierarchy, loudest to quietest: lead vocal, requinto (lead guitar; near vocal level in fills, 3–5 dB under the vocal lines), bass, güira (metal scraper), bongó (small pair of hand drums), segunda (rhythm guitar), keys/pads, backing vocals, effects returns. The bass owns 50–200 Hz; traditional groups have no kick, so bass and tumba (low conga) strokes carry the low end. With a programmed kick, keep it short and tuned (50–60 Hz) under sustained bass. Vocal and bass sit center; in the studio, pan the requinto 10–30% to one side and the segunda 30–50% to the other, put the bongó and güira on opposite sides, and pan the pads wide. Live, keep the requinto near center."
     }
   ],
   "eq": {
@@ -145,7 +145,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "5–10 ms / 60–120 ms (or auto)",
         "gainReduction": "3–6 dB",
-        "notes": "Studio: a FET compressor for peaks, then an opto compressor for smoothness; whispers to belts need riding too"
+        "notes": "Studio: a FET compressor for peaks, then an opto compressor for smoothness; ride the fader too, from whispers to belts"
       },
       {
         "source": "Requinto (lead guitar)",
@@ -249,23 +249,23 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Share one vocal reverb and one instrument space; the requinto’s own pedal effects are usually part of the artist’s sound, so ask before stacking more."
+        "text": "Use one shared reverb for the vocals and another for the instruments; the requinto’s own pedal effects are usually part of the artist’s sound, so ask before stacking more."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The lead vocal sits about 2–4 dB above the band by perceived level, with every Spanish (or Spanglish) word clear, since the crowd sings along. The tone is intimate, with audible breath; urban singers like Romeo Santos use a light, high tenor and falsetto that needs presence without harshness. Pitch correction is accepted in urban bachata (tight but natural) and kept light in traditional styles. Doubles and harmonies sit 6–10 dB under on choruses; spoken intros and ad-libs take heavier effects. Live, use a dynamic or handheld condenser; singers often work the mic very close, so tame proximity boom with dynamic EQ at 150–250 Hz. Keep the vocal reverb on a fader for ballads."
+      "text": "The lead vocal sits about 2–4 dB above the band by perceived level, with every Spanish (or Spanglish) word clear, since the crowd sings along. The tone is intimate, with audible breath; urban singers like Romeo Santos use a light, high tenor and falsetto that need presence without harshness. Pitch correction is accepted in urban bachata (tight but natural) and kept light in traditional styles. Doubles and harmonies sit 6–10 dB under the lead in choruses; spoken intros and ad-libs take heavier effects. Live, use a dynamic or handheld condenser; singers often work the mic very close, so tame proximity boom with dynamic EQ at 150–250 Hz. Keep the vocal reverb on a fader for ballads."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Dance socials, clubs and festivals usually run 95–100 dBA LAeq,15min at FOH, with arena concerts at 98–102 dBA and peaks around 108–112 dBA during mambos (instrumental guitar breaks) and crowd singalongs. Bachata needs warm low end but not EDM-level sub: aim for a C-minus-A difference of about 12–18 dB (roughly 110–118 dBC); 20 dB or more means too much sub. Crowd singalongs can add several dB to the reading; for dance events, even floor coverage matters more than raw level. NIOSH advises no more than about 15 minutes a day at 100 dBA, so offer earplugs and protect your own ears."
+      "text": "Dance socials, clubs and festivals usually run 95–100 dBA LAeq,15min at FOH, with arena concerts at 98–102 dBA and peaks around 108–112 dBA during mambos (instrumental guitar breaks) and crowd singalongs. Bachata needs warm low end but not EDM-level sub: aim for a dBC reading about 12–18 dB above the dBA reading (roughly 110–118 dBC); a gap of 20 dB or more means too much sub. Crowd singalongs can add several dB to the reading. For dance events, covering the whole floor evenly matters more than raw level. NIOSH advises no more than about 15 minutes a day at 100 dBA, so offer earplugs and protect your own ears."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Urban bachata masters typically land at −10 to −8 LUFS-I, traditional and acoustic bachata nearer −12 to −10, with true peak at −1 dBTP (−2 dBTP for masters louder than −14 LUFS). Most streaming services normalize to about −14 LUFS, some to −16, so very loud masters gain nothing and lose the requinto’s (lead guitar’s) transient detail. A PLR of about 9–12 dB and a loudness range of 4–7 LU suit the style; at −2 dBTP that PLR means about −11 LUFS-I or quieter, a bit quieter than the urban range."
+      "text": "Urban bachata masters typically land at −10 to −8 LUFS-I, traditional and acoustic bachata nearer −12 to −10, with true peak at −2 dBTP for masters louder than −14 LUFS (−1 dBTP is enough for quieter masters). Most streaming services normalize to about −14 LUFS, some to −16, so very loud masters gain nothing and lose the transient detail of the requinto (lead guitar). A PLR of about 9–12 dB and a loudness range of 4–7 LU suit the style; at −2 dBTP that PLR means about −11 LUFS-I or quieter, a bit quieter than the urban range."
     }
   ],
   "liveStudio": {
@@ -282,12 +282,12 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Percussion",
-        "live": "Clip or dynamic mics on bongó (small pair of hand drums), switch-ready tumba (low conga) mic for majao (marked chorus feel)",
+        "live": "Clip or dynamic mics on bongó (small pair of hand drums), plus a tumba (low conga) mic ready for majao (chorus feel with stronger beats)",
         "studio": "Mic 6–24 in. away for natural tone; light room"
       },
       {
         "area": "Vocals",
-        "live": "Gain before feedback limits close-whisper EQ; dynamic EQ on proximity boom",
+        "live": "Feedback risk limits how much you can boost close whispers with EQ; dynamic EQ on proximity boom",
         "studio": "Comping, tuning, doubles, detailed rides through each phrase"
       },
       {
@@ -297,7 +297,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "Tapped delays, one vocal reverb, artist’s own guitar FX",
+        "live": "Tap-tempo delays, one vocal reverb, artist’s own guitar FX",
         "studio": "Several reverbs and throws automated by section"
       },
       {
@@ -318,7 +318,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Be ready on the tumba (low conga)/floor tom fader when the bongó (small pair of hand drums) player switches on choruses.",
+      "text": "Be ready on the tumba (low conga)/floor tom fader when the bongó (small pair of hand drums) player moves to that drum for the choruses.",
       "bullet": true
     },
     {

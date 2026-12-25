@@ -548,10 +548,10 @@ export function dailyLimitLabel(levelDbSpl: number): string {
  *  reading is a few dB higher than the A-weighted one the limit is quoted
  *  in, so this scale errs on the safe side. */
 export function monitoringAdvice(levelDbSpl: number): { tone: 'low' | 'sensible' | 'hot' | 'unsafe'; note: string } {
-  if (levelDbSpl < 70) return { tone: 'low', note: 'Quiet: a useful check for what survives at low level — but make tonal decisions at your reference level, because a quiet listen reads thin.' };
+  if (levelDbSpl < 70) return { tone: 'low', note: 'Quiet: a useful check for what survives at low level — but make tonal decisions at your reference level, because music sounds thin when you play it quietly.' };
   if (levelDbSpl <= 83) return { tone: 'sensible', note: 'A sensible, repeatable working level, under the NIOSH recommended exposure limit: comparisons mean something, and a full working day stays within the limit.' };
   if (levelDbSpl <= 88) return { tone: 'hot', note: 'Hot: the NIOSH recommended exposure limit is 85 dBA for 8 hours, halving the time for every 3 dB above; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Everything sounds bigger here and fatigue sets in within the hour. Turn it down for decisions.' };
-  return { tone: 'unsafe', note: 'Unsafe for working: about three hours or less a day at this level (NIOSH), and the hearing damage risk rises quickly. Nothing in mastering needs this level.' };
+  return { tone: 'unsafe', note: 'Unsafe for working: the NIOSH limit at this level is about three hours a day or less, and the risk of hearing damage rises quickly. Nothing in mastering needs this level.' };
 }
 
 /* ── monitoring path (Module 3) ──────────────────────────────────────────── */
@@ -610,7 +610,7 @@ export function checkMonitorPath(chain: readonly PathDevice[]): { ok: boolean; g
   // chain that works without one is MINIMAL (level set in software).
   const grade: PathGrade = !works ? 'fail' : jobs >= 4 && has('monitorCtl') ? 'complete' : 'minimal';
   const reason = grade === 'complete'
-    ? (has('dac') ? 'Every job in order — real systems vary in how boxes share them.' : 'Every job covered — the controller converts inside itself.')
+    ? (has('dac') ? 'Every job in order — real systems vary in how boxes share them.' : 'Every job covered — the controller has a converter built in.')
     : grade === 'minimal'
       ? 'Works, but no controller: level set in software, nothing calibrated.'
       : (notes.find((n) => !soft(n)) ?? notes[0] ?? '');

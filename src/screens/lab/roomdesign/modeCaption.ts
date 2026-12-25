@@ -6,7 +6,7 @@
  * NOT EXCITATION": acoustician shorthand a beginner cannot read. Now it says which
  * bass note the map shows, in which direction, and what red and blue mean:
  *   "Lowest front-to-back bass note (34.3 Hz)"
- *   "At ear height: red piles up, blue vanishes (shape only)"
+ *   "At ear height: strong in red, faint in blue (shape only)"
  * "(shape only)" keeps the old disclosure: the map draws the note's shape, not how
  * hard the speakers drive it. The frequency is the model's own value, unchanged.
  *
@@ -34,5 +34,5 @@ export function modeCaptionLines(m: ModeForCaption): [string, string] {
   } else {
     lead = 'Bass note between all six surfaces';
   }
-  return [`${lead} (${hz})`, 'At ear height: red piles up, blue vanishes (shape only)'];
+  return [`${lead} (${hz})`, 'At ear height: strong in red, faint in blue (shape only)'];
 }

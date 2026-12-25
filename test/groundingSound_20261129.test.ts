@@ -13,6 +13,7 @@
  *      plays in an effect or on a SOUND / REGION / A-B change (a change only
  *      stops); a declined gate says so in one line and never locks progress.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -192,7 +193,7 @@ describe('3. the page', () => {
     assert.doesNotMatch(setters, /play|startListen|\blisten:/);
   });
   it('a declined gate (or a failed load) says so in one line; progress never depends on sound', () => {
-    assert.match(p, /export const SOUND_OFF_NOTE = 'Sound is off\. The written symptom and the spectrum carry the same information\.';/);
+    assert.match(p, /export const SOUND_OFF_NOTE = 'Sound is off\. The written symptom and the spectrum give the same information as the sound\.';/);
     assert.match(p, /\{hum\.declined \? SOUND_OFF_NOTE : SOUND_FAILED_NOTE\}/);
     assert.doesNotMatch(p, /markDone|locked:|LISTEN_LOCKED/, 'the page never marks done or locks on sound');
     assert.doesNotMatch(p, /hum\.(playing|declined|failed)[^\n]*LessonEnd/);

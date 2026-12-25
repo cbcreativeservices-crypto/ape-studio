@@ -35,7 +35,7 @@ export const GUITAR_V: GVariant = {
   posture: 'seated',
 };
 export const GUITAR_INFO: Variant = { id: 'guitar', label: GUITAR_V.label, blurb: GUITAR_V.blurb, phrase: GUITAR_V.phrase };
-export const PIANO_INFO: Variant = { id: 'piano', label: 'GRAND PIANO', blurb: 'A singer at a grand piano, the lid on the full stick: the mouth above the keys, the strings and the soundboard in front of them.', phrase: 'a singer at a grand piano' };
+export const PIANO_INFO: Variant = { id: 'piano', label: 'GRAND PIANO', blurb: 'A singer at a grand piano, the lid on the full stick: the mouth above the keys, with the strings and the soundboard farther ahead.', phrase: 'a singer at a grand piano' };
 
 /** The guitar host, before its views are framed (the scene and the player). */
 export const GUITAR_RAW: BuiltGuitarModel = buildGuitarModel({ id: 'singerWithInstrument', name: 'singer with guitar or piano', variants: [GUITAR_V], defaultVariant: 'guitar' });

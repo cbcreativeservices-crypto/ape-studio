@@ -57,7 +57,7 @@ export const LOUDNESS_TARGETS: readonly { who: string; loudness: string; truePea
 ];
 /** The one-line honesty note under the table. */
 export const LOUDNESS_TARGETS_NOTE =
-  'As published by each platform; they change — check the platform’s current spec. A streaming platform’s level is the level it normalizes playback to, not a mastering requirement: a louder master is simply turned down. Broadcast figures are delivery requirements.';
+  'Each figure comes from the source listed beside it. Platforms change their figures, so check the platform’s current spec. A streaming platform’s level is the level it normalizes playback to, not a mastering requirement: a louder master is simply turned down. Broadcast figures are delivery requirements.';
 
 const LOUDNORM: Workspace = {
   id: 'loudnorm',
@@ -66,13 +66,13 @@ const LOUDNORM: Workspace = {
   section: 'levels',
   reportPrefix: 'LUFS',
   intro:
-    'Streaming and broadcast normalize everything to a loudness target in LUFS. This finds the gain ' +
+    'Streaming services and broadcasters each set a loudness target in LUFS. This tool finds the gain ' +
     'change to hit a target from your measured integrated loudness, then checks whether that move ' +
     'pushes your true peak past a safe ceiling.',
   whyItMatters:
-    'Master too loud and the platform turns you DOWN (and your dynamics were crushed for nothing); ' +
-    'too quiet and some platforms turn you up, often only as far as your peaks allow, while others leave you quieter than the tracks around you. Normalization is level, not tone — ' +
-    'the goal is to land on target with peaks under the ceiling so no limiter fires on playback.',
+    'If your master is too loud, the platform turns it DOWN, so you crushed its dynamics for nothing. ' +
+    'If it is too quiet, some platforms turn it up, often only as far as its peaks allow, while others leave it quieter than the tracks around it. Normalization changes the level, not the tone. ' +
+    'The goal is to land on target with peaks under the ceiling, so no limiter has to step in on playback.',
   example:
     'A master at −9 LUFS aimed at Spotify’s −14 LUFS will be turned down 5 dB at playback, so its −0.5 dBTP peak plays back at −5.5 dBTP. ' +
     'But Spotify turns it down in the player, not in your file: a master louder than −14 LUFS should itself peak below −2 dBTP to avoid distortion when it is encoded, ' +
@@ -104,7 +104,7 @@ const LOUDNORM: Workspace = {
       plainFormula:
         'The gain change equals the target loudness minus your measured loudness; the new true peak equals the old true peak plus that same gain.',
       explain:
-        'Streaming and broadcast normalize everything to a loudness target in LUFS, where one LU equals one dB. This finds the gain change needed to reach the target from your measured integrated loudness, then adds that same change to your true peak to check whether it stays under the ceiling. It changes level, not tone.',
+        'Streaming services and broadcasters each set a loudness target in LUFS. One loudness unit (LU) equals one dB. This finds the gain change needed to reach the target from your measured integrated loudness, then adds that same change to your true peak to check whether it stays under the ceiling. It changes level, not tone.',
       keySymbols: ['−'],
       compute: (v) => {
         const gain = n(v.target) - n(v.measured);
@@ -130,10 +130,10 @@ const LOUDNORM: Workspace = {
         const newTP = n(v.truePeak) + gain;
         const m = ceilingMargin(n(v.ceiling) - newTP);
         return [
-          `Gain = ${fmt(n(v.target))} − (${fmt(n(v.measured))}) = ${fmt(gain)} dB (${gain >= 0 ? 'turn up' : 'turn down'}).`,
-          `True peak moves to ${fmt(n(v.truePeak))} + ${fmt(gain)} = ${fmt(newTP)} dBTP.`,
+          `Gain = ${fmt(n(v.target))} − (${fmt(n(v.measured))}) = ${fmt(gain)} dB (${gain > 0 ? 'turn up' : gain < 0 ? 'turn down' : 'no change'}).`,
+          `True peak moves to ${fmt(n(v.truePeak))} + (${fmt(gain)}) = ${fmt(newTP)} dBTP.`,
           m.label === 'OVER CEILING BY'
-            ? `That is ${fmt(m.value)} dB OVER the ${fmt(n(v.ceiling))} dBTP ceiling — limit or lower before export.`
+            ? `That is ${fmt(m.value)} dB OVER the ${fmt(n(v.ceiling))} dBTP ceiling — limit the peaks or lower the level before export.`
             : `That leaves ${fmt(m.value)} dB under the ${fmt(n(v.ceiling))} dBTP ceiling — safe.`,
         ];
       },
@@ -149,10 +149,10 @@ const LOUDTP: Workspace = {
   reportPrefix: 'BS1770',
   intro:
     'ITU-R BS.1770-5 defines how loudness is actually measured: K-weighting, gating, and fixed ' +
-    'time windows, with true peak found by oversampling. This workspace makes the mechanics ' +
-    'concrete — window sizes, what an LU difference means, and how much margin true peak needs.',
+    'time windows, with true peak found by oversampling. This workspace shows how that works ' +
+    'in practice: window sizes, what a difference in loudness units (LU) means, and how much margin true peak needs.',
   whyItMatters:
-    'Understanding the measurement stops the guesswork: why momentary and short-term meters react at ' +
+    'Once you understand the measurement, you can see why momentary and short-term meters react at ' +
     'different speeds, why 10 LU sounds roughly twice as loud, and why a track that reads −0.1 dBFS ' +
     'on a sample meter can still read over on the true-peak meter and clip a converter or codec.',
   example:
@@ -161,10 +161,10 @@ const LOUDTP: Workspace = {
   mistakes: [
     'Trusting a sample-peak meter for delivery — inter-sample peaks often sit about 1 dB above the sample peaks, and 3 dB or more on some hot material; only a true-peak (oversampled) meter catches them.',
     'Treating momentary, short-term, and integrated readings as one number — they use different windows and gating and answer different questions.',
-    'Assuming +6 dB is "twice as loud" — the rough psychoacoustic doubling is about +10 LU, not +6.',
+    'Assuming +6 dB is "twice as loud" — as a rough guide, it takes about +10 LU to sound twice as loud, not +6.',
   ],
   warnings:
-    'Teaching mechanics only. Window lengths: momentary 400 ms, short-term 3 s; integrated loudness uses 400 ms blocks with 75% overlap. ' +
+    'This workspace only teaches how the measurement works; it does not measure audio. Window lengths: momentary 400 ms, short-term 3 s; integrated loudness uses 400 ms blocks with 75% overlap. ' +
     'Perceived-loudness doubling ≈ +10 LU is a psychoacoustic rule of thumb. Real BS.1770 loudness ' +
     'requires the full gated K-weighted algorithm on the audio; true peak requires oversampling to at least 192 kHz (4× at 48 kHz).',
   glossary: ['LUFS', 'True Peak', 'K-weighting', 'Loudness', 'Gating'],
@@ -238,7 +238,7 @@ const LOUDTP: Workspace = {
         const r = Math.pow(2, d / 10);
         return [
           `ΔLU = ${fmt(n(v.lufsA))} − (${fmt(n(v.lufsB))}) = ${fmt(d)} LU (1 LU = 1 dB).`,
-          `Rough perceived ratio of A to B ≈ 2^(${fmt(d)}/10) = ${fmt(r)}× — the +10 LU ≈ twice-as-loud rule of thumb. ${louderText(d, r)}`,
+          `Rough perceived ratio of A to B ≈ 2^(${fmt(d)}/10) = ${fmt(r)}× — by the rule of thumb that +10 LU sounds about twice as loud. ${louderText(d, r)}`,
         ];
       },
     },
@@ -265,8 +265,8 @@ const LOUDTP: Workspace = {
         const ceiling = n(v.lossy) >= 1 ? -2 : -1;
         const cm = ceilingMargin(ceiling - n(v.samplePeak));
         return [
-          `${n(v.lossy) >= 1 ? 'Lossy' : 'Lossless'} delivery → suggested true-peak ceiling ${fmt(ceiling)} dBTP (a commonly quoted ceiling — check the destination’s current spec).`,
-          `Your sample peak of ${fmt(n(v.samplePeak))} dBFS is ${fmt(-n(v.samplePeak))} dB below full scale — but true peak can sit higher, sometimes by 3 dB or more.`,
+          `${n(v.lossy) >= 1 ? 'Lossy' : 'Lossless'} delivery: the suggested true-peak ceiling is ${fmt(ceiling)} dBTP (a commonly quoted ceiling — check the destination’s current spec).`,
+          `Your sample peak of ${fmt(n(v.samplePeak))} dBFS is ${fmt(Math.abs(n(v.samplePeak)))} dB ${n(v.samplePeak) > 0 ? 'above' : 'below'} full scale — but true peak can sit higher, sometimes by 3 dB or more.`,
           cm.label === 'OVER CEILING BY'
             ? `Sample peak − ceiling = ${fmt(n(v.samplePeak))} − (${fmt(ceiling)}) = ${fmt(cm.value)} dB OVER the ceiling — lower the level or limit before export; measure true peak with an oversampling meter to be sure.`
             : `Margin from sample peak to the ceiling = ${fmt(cm.value)} dB; measure true peak with an oversampling meter to be sure.`,

@@ -88,10 +88,10 @@ export type QuizOutcome = 'full_pass' | 'partial_pass' | 'no_pass' | 'voided' | 
  */
 export const QUIZ_OUTCOME_COPY: Record<QuizOutcome, string> = {
   full_pass: 'You passed. This topic is complete.',
-  partial_pass: 'You passed the required sections. Some sections still need work.',
+  partial_pass: 'You passed the quiz for this topic.',
   no_pass: 'You did not pass this time. You can retake the quiz from your Study Dashboard.',
   voided:
-    'This attempt was not counted because the app was left during the quiz. The quiz locks for 15 minutes after that; then you can start a new attempt from your Study Dashboard.',
+    'This attempt was not counted because you left the app during the quiz. The quiz locks for 15 minutes after that; then you can start a new attempt from your Study Dashboard.',
   timed_out:
     'Time ran out before this attempt was finished. You can start a new attempt from your Study Dashboard.',
 };
@@ -122,7 +122,7 @@ export const CUSTOM_LIST_QUIZ_OUTCOME_COPY: Record<QuizOutcome, string> = {
   partial_pass: 'Practice on My Custom List: not counted toward anything.',
   no_pass: 'Practice on My Custom List: not counted toward anything. You can quiz your list again from your Study Dashboard.',
   voided:
-    'This attempt was not counted because the app was left during the quiz. The list quiz locks for 15 minutes after that.',
+    'This attempt was not counted because you left the app during the quiz. The list quiz locks for 15 minutes after that.',
   timed_out: 'Time ran out before this attempt was finished. You can quiz your list again from your Study Dashboard.',
 };
 
@@ -188,7 +188,7 @@ export const QUIZ_START_ERROR_COPY: Record<QuizStartError, string> = {
   safety_prerequisite_incomplete:
     'Pass the Pro Audio Safety topic quiz before taking quizzes in other topics.',
   study_gate_unmet:
-    'Study requirements are not yet met for this topic. Tap Back and check the TOPIC QUIZ panel for what remains.',
+    'You have not finished the study steps for this topic yet. Tap Back and check the TOPIC QUIZ panel to see what is left.',
   academy_required:
     'Academy membership is required for this topic’s quiz. Your progress is saved — tap Back, then Membership on the Academy screen.',
   under_lockout: 'This quiz is locked for a short while because the last attempt wasn’t counted. Try again when the wait ends.',
@@ -205,7 +205,7 @@ export const QUIZ_START_ERROR_COPY: Record<QuizStartError, string> = {
     'None of the terms in your list have quiz questions yet. Tap Back and add other terms from the Glossary.',
   custom_list_unreadable:
     'My Custom List couldn’t be read on this device just now. Nothing has been removed — try again in a moment.',
-  offline: 'Quiz start requires a connection. Reconnect and try again.',
+  offline: 'You need an internet connection to start the quiz. Reconnect and try again.',
   unknown: 'Could not start the quiz. Try again.',
 };
 

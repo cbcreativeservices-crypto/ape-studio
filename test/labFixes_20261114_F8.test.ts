@@ -6,6 +6,7 @@
  * Every test here fails on the code as it was before the fix
  * (docs/labs/novice_audit_2026_11_14/fixes/F8_REPORT.md lists each item).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
@@ -69,7 +70,7 @@ describe('Drum Tuning · chapter 2 checklist', () => {
     assert.equal(DC.prepResultLine(r), 'You found 1 fault and missed 1 — no credit yet.');
     const extra = DC.prepResult(new Set(['loose', 'debris']), new Set(['loose']));
     assert.deepEqual(extra, { found: 1, missed: 0, extra: 1, perfect: false });
-    assert.equal(DC.prepResultLine(extra), 'You found 1 fault and flagged 1 line that was not there — no credit yet.');
+    assert.equal(DC.prepResultLine(extra), 'You found 1 fault and flagged 1 fault that was not there — no credit yet.');
     const none = DC.prepResult(new Set(), new Set(['worn', 'uneven']));
     assert.equal(DC.prepResultLine(none), 'You found 0 faults and missed 2 — no credit yet.');
     const ok = DC.prepResult(new Set(['worn']), new Set(['worn']));
@@ -195,8 +196,8 @@ describe('Speech and Envelope · small copy and feedback bugs', () => {
   });
   it('a GOT IT › that has been tapped leaves a done line, never nothing', () => {
     // Phase 3, owner 2026-11-14: one unit noun per lab ("module" in Envelope and Speech).
-    assert.match(read(`${LAB}/envelope/EnvelopeLabScreen.tsx`), /markDone\} \/> : <Text style=\{styles\.loaded\}>✓ THIS MODULE IS DONE · NEXT MOVES ON<\/Text>\}/);
-    assert.match(read(`${LAB}/speech/speechPagesB.tsx`), /markDone\} \/> : <Text style=\{styles\.doneLine\}>✓ THIS MODULE IS DONE · NEXT MOVES ON<\/Text>\}/);
+    assert.match(read(`${LAB}/envelope/EnvelopeLabScreen.tsx`), /markDone\} \/> : <Text style=\{styles\.loaded\}>✓ THIS MODULE IS DONE · TAP NEXT TO MOVE ON<\/Text>\}/);
+    assert.match(read(`${LAB}/speech/speechPagesB.tsx`), /markDone\} \/> : <Text style=\{styles\.doneLine\}>✓ THIS MODULE IS DONE · TAP NEXT TO MOVE ON<\/Text>\}/);
   });
 });
 
@@ -253,7 +254,7 @@ describe('Phase 2 · CHECK guide lines no longer promise the explanation on a wr
 });
 
 describe('Phase 2 · end-screen guides start state-neutral', () => {
-  const S = 'Read WHERE TO START at the top: it names the next thing to do from where you are.';
+  const S = 'Read WHERE TO START at the top: it tells you what to do next.';
   for (const p of ['cymatics/cymaticsScreenGuides.ts', 'eartraining/earTrainingScreenGuides.ts', 'drumtuning/drumScreenGuides.ts', 'fmScreenGuides.ts', 'envelope/envelopeScreenGuides.ts', 'tuning/tuningScreenGuides.ts', 'speech/speechScreenGuides.ts']) {
     it(p, () => assert.ok(read(`${LAB}/${p}`).includes(`start: '${S}`), p));
   }
@@ -472,7 +473,7 @@ describe('Phase 3 · owner decision 4: Ear Training plays first', () => {
   it('with sound off the line says plainly it needs sound and offers a way on', () => {
     const off = EAR.earPlayFirstLine(true);
     assert.match(off, /needs sound/);
-    assert.match(off, /go to the drill list; nothing here is lost/);
+    assert.match(off, /go back to the module list; nothing here is lost/);
     assert.match(EAR.earPlayFirstLine(false), /^Play every clip first\./);
   });
   it('the drill screen gates the chips and the answer handler, and BACK never blocks', () => {
@@ -480,7 +481,7 @@ describe('Phase 3 · owner decision 4: Ear Training plays first', () => {
     assert.match(s, /const unlocked = earAnswersUnlocked\(plays\);/);
     assert.match(s, /\|\| !earAnswersUnlocked\(plays\)/);
     assert.match(s, /disabled=\{phase !== 'answering' \|\| !unlocked\}/);
-    assert.match(s, /TO THE DRILL LIST ›/);
+    assert.match(s, /TO THE MODULE LIST ›/);
     assert.doesNotMatch(s, /‹ BACK/); // a retired navigation word (labNavLaw)
     assert.match(s, /safeGoBack\(navigation\)/);
   });

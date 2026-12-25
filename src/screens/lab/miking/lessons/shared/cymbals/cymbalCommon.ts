@@ -14,7 +14,7 @@ const stage = (reason: string) => ({ kind: 'illustrative', reason }) as const;
 /** The drummer's fill beside the throne and a downstage wedge (M01's places). */
 export function stageWedges(fillNote: string, downNote: string): Wedge[] {
   return [
-    { id: 'fill', label: 'the drummer’s own fill, on the floor beside the throne', short: 'DRUM FILL', p: { x: KIT_FILL.x, y: KIT_FLOOR_Y, z: KIT_FILL.z }, lift: 150, faces: KIT_FILL.faces, note: fillNote, prov: stage('a typical stage layout (the kick lesson’s same monitor); no source gives the position') },
+    { id: 'fill', label: 'the drummer’s own fill monitor, on the floor beside the throne', short: 'DRUM FILL', p: { x: KIT_FILL.x, y: KIT_FLOOR_Y, z: KIT_FILL.z }, lift: 150, faces: KIT_FILL.faces, note: fillNote, prov: stage('a typical stage layout (the kick lesson’s same monitor); no source gives the position') },
     { id: 'downstage', label: 'a floor wedge for another player, downstage of the drums, facing upstage', short: 'DOWNSTAGE', p: { x: KICK_GEOM.L + 900, y: KIT_FLOOR_Y, z: -450 }, lift: 150, faces: { x: -1, y: 0, z: 0 }, note: downNote, prov: stage('a typical stage layout (the kick lesson’s same monitor); no source gives the position') },
   ];
 }
@@ -24,7 +24,7 @@ export function stageItems(name: string): SettingItem[] {
   return [
     { id: 'fill', label: 'the drummer’s fill (monitor)', short: 'DRUM FILL', note: 'A floor monitor beside the throne so the drummer can hear the band — loud, and low on the floor.', prov: stage('a typical stage layout'), tag: 'MONITOR', scene: 'stage' },
     { id: 'downstage', label: 'a downstage wedge (another player’s monitor)', short: 'WEDGE', note: 'Out on the audience side, facing back toward the stage.', prov: stage('a typical stage layout'), tag: 'MONITOR', scene: 'stage' },
-    { id: 'audience', label: 'audience and the PA', short: 'AUDIENCE · PA', note: `Live, the audience already hears the acoustic ${name}; the PA adds what the room needs.`, prov: stage('direction only'), tag: 'FRONT SIDE', scene: 'stage' },
+    { id: 'audience', label: 'the audience and the PA', short: 'AUDIENCE · PA', note: `Live, the audience already hears the ${name} straight from the kit; the PA adds what the room needs.`, prov: stage('direction only'), tag: 'FRONT SIDE', scene: 'stage' },
     { id: 'room', label: 'the room', short: 'THE ROOM', note: `In a studio there are no wedges on the floor, and the overheads and the room often carry the ${name}.`, prov: stage('a generic room'), tag: 'ROOM SOUND', scene: 'studio' },
   ];
 }
@@ -33,13 +33,13 @@ export const THRONE_ITEM = (note: string): SettingItem => ({ id: 'throne', label
 
 export function stageWords(name: string): Pick<Lesson['setting'], 'stage' | 'studio'> {
   return {
-    stage: `LIVE: monitors feed the players, the PA faces the audience, and every open mic hears the whole loud kit. Spill and the gain available before feedback push toward close, aimed pickup — with as few open mics as the music needs.`,
-    studio: `STUDIO: no wedges on the floor, repeated trials are practical when the drummer stops, and the overheads may already carry the ${name}.`,
+    stage: `LIVE: monitors feed the players, the PA faces the audience, and every open mic hears the whole loud kit. Spill and the risk of feedback are good reasons to keep mics close and well aimed, and to open only as many as the music needs.`,
+    studio: `STUDIO: there are no wedges on the floor, and the overheads may already carry the ${name}. You can try many placements, stopping the drummer before each move.`,
   };
 }
 
 export function accuracyDetail(what: string): string {
-  return `ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every cymbal, player and room is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: a typical 5-piece kit, ${what}, the swing and the stick’s path as drawn keep-outs, mic patterns as textbook shapes, and motion drawn larger so you can see it. Distances are rounded to about 5 mm and measured to the mic’s front. Place real mics with the drummer stopped.`;
+  return `ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every cymbal, player and room is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: a typical 5-piece kit, with ${what}. The cymbal’s swing and the stick’s path are drawn as areas to keep clear, mic patterns are textbook shapes, and motion is drawn larger so you can see it. Distances are rounded to about 5 mm and measured to the mic’s front. Place real mics with the drummer stopped.`;
 }
 
 export function practiceSheet(name: string, plans: readonly string[], aimWords: string): Lesson['practice']['fields'] {
@@ -48,9 +48,9 @@ export function practiceSheet(name: string, plans: readonly string[], aimWords: 
     { id: 'plan', label: 'Plan', kind: 'choice', choices: [...plans] },
     { id: 'mic', label: 'Mic type', kind: 'choice', choices: ['small condenser', 'small dynamic', 'clip-on condenser', 'other'] },
     { id: 'zone', label: 'Starting position you tried', kind: 'text' },
-    { id: 'distance', label: 'Distance, from which face of the cymbal', kind: 'text' },
+    { id: 'distance', label: 'Distance, and the cymbal face you measured from', kind: 'text' },
     { id: 'aim', label: aimWords, kind: 'text' },
-    { id: 'notes', label: 'What you heard (tendencies, in words)', kind: 'text' },
+    { id: 'notes', label: 'What you heard (in your own words)', kind: 'text' },
   ];
 }
 

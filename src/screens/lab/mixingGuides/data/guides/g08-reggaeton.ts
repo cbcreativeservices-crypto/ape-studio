@@ -11,24 +11,24 @@ export const GUIDE: MixingGuide = {
   "id": "reggaeton",
   "num": 8,
   "title": "Reggaeton",
-  "expects": "Crowds expect to feel the dembow (reggaeton's core drum pattern) in their body, hear every word clearly enough to shout along, and get a drop or “beat switch” that sends the floor up.",
+  "expects": "Crowds expect to feel the dembow (reggaeton's core drum pattern) in their bodies, hear every word clearly enough to shout along, and get a drop or a “beat switch” (a sudden change of beat) that makes the whole floor jump.",
   "glance": {
     "origin": "Panama’s Spanish-language reggae (late 1980s) and Puerto Rico’s “underground” scene (early–mid 1990s), built on the Jamaican Dem Bow riddim (instrumental backing track); global from 2004, with Latin trap growing out of Puerto Rico from the mid-2000s and breaking through in the mid-2010s",
-    "tempo": "Reggaeton 88–100 BPM (classic perreo (close, hip-led dance) 90–96; “romántico” (slow romantic style) 80–90; Dominican dembow (a separate, faster style from the Dominican Republic) 110–130); Latin trap 60–80 BPM, often felt in double time (120–160)",
+    "tempo": "Most reggaeton 88–100 BPM; classic perreo (close, hip-led dance) 90–96; “romántico” (slow romantic style) 80–90; Dominican dembow (a separate, faster style from the Dominican Republic) 110–130; Latin trap 60–80 BPM, often felt in double time (120–160)",
     "ensemble": "Solo artist or duo + DJ and full playback; arena tours add a drummer/percussionist, keys, guitar, 2–4 backing vocalists and dancers",
-    "priority": "The dembow (reggaeton's core drum pattern) pulse of kick, sub and snare/timbal, locked and huge, with a clear, upfront Spanish lead vocal riding on it",
+    "priority": "The dembow, reggaeton’s core drum pattern: a pulse of kick, sub and snare/timbal, locked and huge, with a clear, upfront Spanish lead vocal riding on it",
     "liveSpl": "98–103 dBA LAeq,15min in clubs and arenas; 116–125 dBC; dBC often 18–22 dB above dBA",
     "studioLoudness": "Masters commonly −8 to −5 LUFS-I (Latin trap −9 to −6); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Reggaeton is dance music first: perreo, the close, hip-led dance that grew out of Caribbean and Afro-diasporic social dance, is the point of a reggaeton night. It also carries identity and pride for Puerto Rican, Panamanian, Dominican, Colombian and wider Latin audiences; it began as marginalized “underground” cassette music that authorities tried to censor, and its stars now headline stadiums. Crowds expect to feel the dembow (reggaeton's core drum pattern) in their body, hear every word clearly enough to shout along, and get a drop or “beat switch” that sends the floor up. Listeners say “that sounded wrong” when the boom of the kick is weak or blurred with the bass, the snare pattern is buried (the groove disappears), the vocal is muddy or masked, or the sub is so loud it feels like rumble with no pitch. Latin trap fans expect the 808 to be felt as notes, with the vocal dark, close and heavily tuned."
+      "text": "Reggaeton is dance music first: perreo, the close, hip-led dance that grew out of Caribbean and Afro-diasporic social dance, is the point of a reggaeton night. It also carries identity and pride for Puerto Rican, Panamanian, Dominican, Colombian and wider Latin audiences; it began as marginalized “underground” cassette music that authorities tried to censor, and its stars now headline stadiums. Crowds expect to feel the dembow (reggaeton's core drum pattern) in their bodies, hear every word clearly enough to shout along, and get a drop or a “beat switch” (a sudden change of beat) that makes the whole floor jump. Listeners say “that sounded wrong” when the boom of the kick is weak or blurred with the bass, the snare pattern is buried (the groove disappears), the vocal is muddy or masked, or the sub is so loud it feels like rumble with no pitch. Latin trap fans expect the 808 to be felt as notes, with the vocal dark, close and heavily tuned."
     }
   ],
   "instruments": [
     {
       "label": "Dembow drums:",
-      "text": "a short, round, low kick on every quarter note; snare/clap or the “timbal” (timbale-drum sound) hits on the “3+3+2” offbeats; hi-hats and shakers driving 8ths and 16ths; machine-gun rolls and pitched fills into sections. Usually programmed and sample-based.",
+      "text": "a short, round, low kick on every quarter note; snare/clap or the “timbal” (timbale-drum sound) hits on the offbeats of a “3+3+2” count (groups of 3, 3 and 2 sixteenth notes); hi-hats and shakers driving 8ths and 16ths; machine-gun rolls and pitched fills leading into new sections. Usually programmed and sample-based.",
       "bullet": true
     },
     {
@@ -48,7 +48,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Caribbean and Latin color:",
-      "text": "congas, bongos, güiro (scraped gourd), timbales (two metal-shelled drums with cymbal and cowbells), plena panderos (hand frame drums), bomba barriles (barrel drums), cuatro (Puerto Rican ten-string guitar), marimba and ukulele, which have all appeared on major records.",
+      "text": "congas, bongos, güiro (scraped gourd), timbales (two metal-shelled drums with a cymbal and cowbells), plena panderos (hand frame drums), bomba barriles (barrel drums), cuatro (Puerto Rican ten-string guitar), marimba and ukulele, which have all appeared on major records.",
       "bullet": true
     },
     {
@@ -59,25 +59,25 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Most shows are artist plus DJ and tracks, often on a thrust or B-stage; tours add a drummer and percussionist upstage, keys and guitar to the sides, backing vocalists stage left or right, and frequent guest vocalists. The drums and sub own the groove, synths and guitar give harmony and hooks, and the lead vocal carries melody and rhythm (fast rap flows as well as sung coros (choruses)). Arrangements are loop-based: an intro with filtered or no drums, a verse with the full dembow, a pre-coro (pre-chorus) that strips back or adds risers, and a coro (chorus) that adds layers, doubles and ad-libs. Breakdowns drop the kick entirely before a big return; many modern productions switch the beat pattern or tempo partway through, and Latin trap sections can sit inside a reggaeton song."
+      "text": "Most shows are artist plus DJ and tracks, often on a thrust (a stage that runs out into the crowd) or a B-stage (a small second stage); tours add a drummer and percussionist upstage, keys and guitar to the sides, backing vocalists stage left or right, and frequent guest vocalists. The drums and sub own the groove, synths and guitar give harmony and hooks, and the lead vocal carries melody and rhythm, in fast rap flows as well as sung coros (choruses). Arrangements are loop-based: an intro with filtered or no drums, a verse with the full dembow, a pre-coro (pre-chorus) that strips back or adds risers, and a coro (chorus) that adds layers, doubles and ad-libs. Breakdowns drop the kick entirely before a big return; many modern productions switch the beat pattern or tempo partway through, and Latin trap sections can sit inside a reggaeton song."
     }
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics come from arrangement drops (kick and sub removed, then back) rather than from playing softer; a breakdown can sit 6–10 dB below a full coro (chorus). Micro-dynamics are tightly controlled: the dembow (reggaeton's core drum pattern) should be relentless and even. Preserve the drop contrast, since that is where the crowd reacts, while keeping the vocal and kick consistent. Live, playback stems arrive already mastered-sounding, so the engineer’s job is mostly balance, vocal control and riding the drops, not adding density."
+      "text": "Macro-dynamics come from arrangement drops (kick and sub removed, then back) rather than from playing softer; a breakdown can sit 6–10 dB below a full coro (chorus). Micro-dynamics are tightly controlled: the dembow (reggaeton's core drum pattern) should be relentless and even. Preserve the drop contrast, since that is where the crowd reacts, while keeping the vocal and kick consistent. Live, playback stems already sound mastered when they arrive, so the engineer’s job is mostly balance, vocal control and riding the drops, not adding density."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal and kick (near equal), sub/808, snare/timbal pattern, ad-libs and doubles, hi-hats and percussion, synth/guitar hooks, pads and effects. The low end is a kick-versus-sub negotiation: the kick should own a short punch around 50–70 Hz and the sub fills the space between hits. Sidechain or dynamic EQ (ducking the bass by 2–4 dB around 60 Hz when the kick hits) keeps the boom readable; on 808-led trap songs the 808 often doubles as the kick and gets a click layer on top. Keep kick, sub, snare and lead vocal mono and centered. Hats, shakers and percussion spread 20–50% left and right; doubles split wide; ad-libs go off-center or bounce between sides with panning delays. Synth pads and chorus layers can be wide, but check mono for club and phone playback."
+      "text": "Hierarchy, loudest to quietest: lead vocal and kick (near equal), sub/808, snare/timbal pattern, ad-libs and doubles, hi-hats and percussion, synth/guitar hooks, pads and effects. In the low end, the kick and the sub have to share the space: the kick should own a short punch around 50–70 Hz, and the sub fills the space between hits. Sidechain or dynamic EQ (ducking the bass by 2–4 dB around 60 Hz when the kick hits) keeps the kick’s boom clear; on 808-led trap songs the 808 often doubles as the kick and gets a click layer on top. Keep kick, sub, snare and lead vocal mono and centered. Hats, shakers and percussion spread 20–50% left and right; doubles split wide; ad-libs go off-center or bounce between sides with panning delays. Synth pads and chorus layers can be wide, but check mono for club and phone playback."
     }
   ],
   "eq": {
     "rows": [
       {
-        "source": "Dembow (reggaeton's core drum pattern) kick",
+        "source": "Kick in the dembow (reggaeton's core drum pattern)",
         "cut": "HPF 25–30 Hz; −3 to −5 dB at 200–400 Hz",
-        "boost": "+2–3 dB at 50–70 Hz (thump); +1–2 dB at 2–4 kHz if it needs to read on small speakers",
+        "boost": "+2–3 dB at 50–70 Hz (thump); +1–2 dB at 2–4 kHz if it needs to be heard on small speakers",
         "notes": "Choose short, tight kicks; avoid long tails that collide with the sub"
       },
       {
@@ -90,7 +90,7 @@ export const GUIDE: MixingGuide = {
         "source": "Snare / clap / timbal (timbale-drum sound)",
         "cut": "HPF 120–200 Hz; notch ring if any",
         "boost": "+2–3 dB at 200–400 Hz (the boxy reggaeton body); +2 dB at 1–3 kHz for snap",
-        "notes": "The pattern carries the genre identity — make it audible but not piercing"
+        "notes": "The pattern carries the genre’s identity — make it audible but not piercing"
       },
       {
         "source": "Hi-hats / shakers",
@@ -120,7 +120,7 @@ export const GUIDE: MixingGuide = {
         "source": "Lead vocal",
         "cut": "HPF 80–120 Hz; −2–3 dB at 250–400 Hz; dynamic cut 600–700 Hz if boxy",
         "boost": "+2–3 dB at 3–5 kHz; +2 dB shelf at 10–12 kHz",
-        "notes": "Spanish consonants (s, r, ch) need presence without sibilance"
+        "notes": "Spanish consonants (s, r, ch) need presence without harsh sibilance"
       },
       {
         "source": "Ad-libs / doubles",
@@ -179,7 +179,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1–6:1",
         "attackRelease": "5–10 ms / auto",
         "gainReduction": "5–8 dB",
-        "notes": "Denser than the lead, sits behind"
+        "notes": "Compress these more than the lead so they sit behind it"
       },
       {
         "source": "Drum / beat bus",
@@ -187,7 +187,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–4:1",
         "attackRelease": "10–30 ms / auto",
         "gainReduction": "2–3 dB",
-        "notes": "Keep release short so the dembow (reggaeton's core drum pattern) doesn’t pump"
+        "notes": "If you set the release by hand, keep it short so the dembow (reggaeton's core drum pattern) doesn’t pump"
       },
       {
         "source": "Mix bus",
@@ -200,7 +200,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Avoid overcompressing drums: dembow depends on short, crisp tails. On live vocals, an expander (about 4 dB range, threshold just under the singer’s quietest line) turns down wedge and stage spill between lines. It helps most when artists run around and use wedges instead of in-ear monitors. De-ess at 5–8 kHz for 3–5 dB; Spanish “s” sounds are frequent. Mastering commonly uses soft clipping plus 3–5 dB of limiting."
+        "text": "Avoid overcompressing drums: dembow depends on short, crisp tails. On live vocals, an expander (about 4 dB range, threshold just under the singer’s quietest line) turns down spill from the stage and the wedges (floor monitors) whenever the singer pauses. It helps most when artists run around and use wedges instead of in-ear monitors. De-ess at 5–8 kHz for 3–5 dB; Spanish “s” sounds are frequent. Mastering commonly uses soft clipping plus 3–5 dB of limiting."
       }
     ]
   },
@@ -253,13 +253,13 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal is loud and forward, closer to pop and hip-hop than to rock: roughly 2–4 dB above the beat by perceived level, with every syllable intelligible because the audience sings along and fast Spanish flows lose meaning quickly when masked. Tone is bright and close, with controlled 200–400 Hz and strong 3–5 kHz presence; Latin trap vocals sit darker and more intimate. Pitch correction (real-time or graphical) is standard and often audible as a stylistic choice, especially in Latin trap and modern romántico (slow romantic style); set retune speed fast for the effect, slower for natural singers. Hooks are stacked with doubles 6–10 dB under the lead and harmonies; ad-libs (“yeh”, producer and artist tags) are short, often filtered and placed off-center. Live, artists use handheld wireless dynamic or condenser capsules; expect rapping off-mic, crowd shouting and multiple guest vocalists, so build snapshots for each guest and keep the lead on a VCA for fast rides. Many artists sing over a lead guide or vocal stem: confirm with the playback tech which parts are live so you can balance the stem against the live mic."
+      "text": "The lead vocal is loud and forward, closer to pop and hip-hop than to rock: roughly 2–4 dB above the beat by perceived level, with every syllable intelligible because the audience sings along and fast Spanish flows lose meaning quickly when masked. Tone is bright and close, with controlled 200–400 Hz and strong 3–5 kHz presence; Latin trap vocals sit darker and more intimate. Pitch correction (real-time or graphical) is standard and often audible as a stylistic choice, especially in Latin trap and modern romántico (slow romantic style); set the retune speed fast for the effect, slower for singers who want a natural sound. Hooks are stacked with harmonies and with doubles 6–10 dB under the lead; ad-libs (“yeh”, producer and artist tags) are short, often filtered and placed off-center. Live, artists use handheld wireless mics with dynamic or condenser capsules; expect rapping off-mic, crowd shouting and multiple guest vocalists, so build snapshots for each guest and keep the lead on a VCA for fast rides. Many artists sing over a lead guide or vocal stem: confirm with the playback tech which parts are live so you can balance the stem against the live mic."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Club and arena reggaeton runs about 98–103 dBA LAeq,15min at FOH, with peaks at drops of 108–112 dBA and C-weighted levels of 116–125 dBC; the genre’s sub expectations sit between hip-hop and EDM. A dBC reading more than 20 dB above dBA at 100+ dBA signals sub-heavy exposure and is worth tracking. Large tours use cardioid sub arrays (flown and ground-stacked) to deliver musical, pitched low end to the audience and keep it off a thrust stage. HPF the subs around 30 Hz to save headroom. NIOSH advises no more than about 15 minutes a day at 100 dBA; offer earplugs, respect venue limits (often 100 dBA over 60 minutes or 102–103 dBA LAeq,15min at festivals) and protect your own ears across long sets."
+      "text": "Club and arena reggaeton runs about 98–103 dBA LAeq,15min at FOH, with peaks of 108–112 dBA at the drops and C-weighted levels of 116–125 dBC; the amount of sub that fans expect sits between hip-hop and EDM. A dBC reading more than 20 dB above dBA at 100+ dBA signals sub-heavy exposure and is worth tracking. Large tours use cardioid sub arrays (flown and ground-stacked) to deliver musical, pitched low end to the audience and keep it off a thrust stage. HPF the subs around 30 Hz to save headroom. NIOSH advises no more than about 15 minutes a day at 100 dBA; offer earplugs, respect venue limits (often 100 dBA over 60 minutes or 102–103 dBA LAeq,15min at festivals) and protect your own ears across long sets."
     },
     {
       "label": "Studio / streaming:",
@@ -285,7 +285,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "Tapped delays and one or two reverbs; throws on hooks",
+        "live": "Tap-tempo delays and one or two reverbs; throws on hooks",
         "studio": "Many automated delays, filters and risers per section"
       },
       {
@@ -295,7 +295,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Mix approach",
-        "live": "Small touches, keep PA tonality consistent across a large thrust and bowl",
+        "live": "Small touches; keep the PA’s tone consistent across a large thrust stage and seating bowl",
         "studio": "Commercial, loud, club-ready balance"
       },
       {
@@ -316,11 +316,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t let 808 or synth-bass harmonics mask the vocal in the 150–400 Hz range; saturate for small-speaker translation instead of boosting lows.",
+      "text": "Don’t let 808 or synth-bass harmonics mask the vocal in the 150–400 Hz range; to help the bass come through on small speakers, add saturation instead of boosting the lows.",
       "bullet": true
     },
     {
-      "text": "Tuning is expected, but don’t let a fast retune garble fast Spanish consonants; intelligibility wins.",
+      "text": "Tuning is expected, but don’t let a fast retune speed garble quick Spanish consonants; the words must stay clear.",
       "bullet": true
     },
     {

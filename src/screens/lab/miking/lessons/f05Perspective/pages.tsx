@@ -49,9 +49,9 @@ export function F05TwoMic({ lesson, answers, onAnswered, onInteractive, interact
     key: 'closeRoom',
     words: {
       title: 'Close + room on a moving action',
-      badge: 'Straight path, free field · the time between the two mics from the drawn distances · a simplified picture',
+      badge: 'Straight path, free field · the time difference between the two mics, worked out from the drawn distances · a simplified picture',
       looking: 'The stage from above · the keys carried across the marked path',
-      prompt: 'Drag SOURCE to carry the keys across. Watch Δt between the close and the room mic — then switch MIC to read each one.',
+      prompt: 'Drag SOURCE to carry the keys across. Watch Δt, the time difference between the close and the room mic. Then switch MIC to read each one.',
       after: 'The room mic always hears the keys later — but by an amount that changes as they move. A delay that lines the two up at one point is wrong at the next: choose the blend by listening over the whole action, in mono.',
       start: 'START',
       end: 'END',
@@ -64,7 +64,7 @@ export function F05TwoMic({ lesson, answers, onAnswered, onInteractive, interact
     Token: Keys,
     showPitch: false,
     endLabelDx: 350,
-    pair: { a: 'close', b: 'room', note: 'Summed, the two comb.', key: 'Δt CLOSE–ROOM' },
+    pair: { a: 'close', b: 'room', note: 'When the two mics are added together, some frequencies of the sound cancel: this is comb filtering.', key: 'Δt CLOSE–ROOM' },
     prediction: lesson.predictions.twoMic,
   });
   const image = useImageStep({
@@ -74,7 +74,7 @@ export function F05TwoMic({ lesson, answers, onAnswered, onInteractive, interact
       badge: 'Textbook patterns, free field · the image from level and time is a simplified picture',
       looking: 'A pair facing the path, about 1.5 m out',
       prompt: 'Drag SOURCE to carry the keys across with each PAIR — then choose ONE MIC and drag again.',
-      after: 'A pair at one place maps the keys’ travel across the image; one mono mic keeps them in one place for the mix to move. Close + room is two distances, not left and right.',
+      after: 'A pair at one place lets you hear the keys move across the image. One mono mic keeps them in one spot, and you can move them later in the mix. Close + room is two distances, not left and right.',
     },
     arrays: ['xy', 'ortf', 'ms'],
     place: { c: around(v3(0, 0, 0), 1500, 0, 8), bearing: 180 },
@@ -99,8 +99,8 @@ export function F05TwoMic({ lesson, answers, onAnswered, onInteractive, interact
         <>
           <Card>
             <Point title="TWO DISTANCES">A close mic and a room mic are two perspectives of one action — select one, or blend them in mono. Do not hard-pan them left and right just because there are two tracks: that pulls a centered picture apart.</Point>
-            <Point title="ONE PLACE, LEFT AND RIGHT">An X/Y pair at one place maps movement across its angle, without two distances. ORTF widens it with time differences; M/S sets the width later. Use them only when the action’s travel is worth recording.</Point>
-            <Point title="POLARITY AND DELAY">A polarity switch flips the sign — it never makes two arrival times coincide. A fixed delay aligns one moment of a moving action; the rest of the move drifts out of line. Solo each mic, then the sum in mono, over the whole movement.</Point>
+            <Point title="ONE PLACE, LEFT AND RIGHT">An X/Y pair hears the movement from one place, not from two distances, and spreads it from left to right. ORTF widens the image with time differences; M/S sets the width later. Use a pair only when the movement across the picture is worth recording.</Point>
+            <Point title="POLARITY AND DELAY">A polarity switch turns the signal upside down. It never makes two arrival times coincide. A fixed delay aligns one moment of a moving action; the rest of the move drifts out of line. Solo each mic, then check the sum in mono, over the whole movement.</Point>
           </Card>
           <Note>For ORTF the 110° is the angle between the two capsules’ axes — 55° each side — with the capsules 17 cm apart. Never eyeball a wide pair and call it ORTF.</Note>
         </>

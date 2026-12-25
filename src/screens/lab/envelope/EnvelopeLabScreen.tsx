@@ -139,9 +139,9 @@ function PageExplorer({ ctx }: { ctx: PageCtx }) {
         {explorerRead}
         {/* NEW COPY — live worked example for rise time */}
         <Body>{adsr.attackMs <= 0
-          ? 'An attack of 0 ms is an ideal instant step — no real source manages it, and there is nothing left to measure a rise time on: both gold markers sit on the straight-up edge at the left. Raise ATTACK and watch them spread apart along the climb.'
+          ? 'An attack of 0 ms is an instant jump that no real source can make. There is no climb to measure, so the rise time is 0, and both gold dots sit on the straight-up edge at the left. Raise ATTACK and watch them spread apart along the climb.'
           : `Rise time (${rise.toFixed(1)} ms) is shorter than the attack (${fmtMs(adsr.attackMs)}) because it skips the first and last 10 % of the climb${snap ? ' — and a snap attack does most of its climbing early, so its rise time is shorter still' : ''}.`}</Body>
-        <Body>{adsr.attackMs < 15 ? 'A fast attack like this IS a transient: the onset is over before the ear can follow it.' : adsr.attackMs < 120 ? 'A medium attack — the onset is audible as a shape, not a click.' : 'A slow attack has no real transient; the sound swells in.'} {adsr.sustain === 0 ? 'With zero sustain the sound is percussive: it can only decay.' : 'With sustain above zero the sound holds as long as energy keeps coming.'}</Body>
+        <Body>{adsr.attackMs < 15 ? 'A fast attack like this IS a transient: the onset is over before the ear can follow it.' : adsr.attackMs < 120 ? 'A medium attack sounds like a quick rise, not a click.' : 'A slow attack has no real transient; the sound swells in.'} {adsr.sustain === 0 ? 'With zero sustain the sound is percussive: it can only decay.' : adsr.holdMs === 0 ? 'Hold is at 0 ms, so the sound never stays at the sustain level: the release starts as soon as the decay ends.' : 'With sustain above zero the sound holds as long as energy keeps coming.'}</Body>
       </Card>
       <Words title="THE WORDS · THE FOUR STAGES" items={WORDS_ADSR} />
     </View>
@@ -188,8 +188,8 @@ function PageGallery({ ctx }: { ctx: PageCtx }) {
         <>
           <SpeechChart />
           <Card>
-            <Body>Spoken language is a sequence of changing transients and sustained sounds: many consonants are short bursts and stops, vowels are the sustained parts. Each syllable has its own small envelope, with near-silence between many of them — which is why speech needs its onsets intact to stay intelligible.</Body>
-            <Body>Notice the gaps: a listener separates words by those near-silences and the sharp onsets that follow them. Squash or smear the onsets — a fast, heavy compressor, a boomy room — and the words run together.</Body>{/* NEW COPY */}
+            <Body>Spoken language is a sequence of changing transients and sustained sounds: many consonants are short bursts and stops, and vowels are the sustained parts. Each syllable has its own small envelope, with near-silence between many of them — which is why speech needs its onsets intact to stay intelligible.</Body>
+            <Body>Notice the gaps: those near-silences, and the sharp onsets that follow them, help a listener understand the words. If a fast, heavy compressor squashes the onsets, or a boomy room smears them, the words run together.</Body>{/* NEW COPY */}
             <Text style={styles.read}>{SPEECH_SYLLABLES.map((s) => s.label).join(' · ')} — {SPEECH_SYLLABLES.length} syllable envelopes</Text>
           </Card>
         </>
@@ -231,9 +231,9 @@ function SpeechChart() {
 /* ── page 3: transients ─────────────────────────────────────────────────── */
 
 const WHY: [string, string][] = [
-  ['Percussion', 'a drum IS its transient — remove the onset and a snare becomes a burst of noise with no hit'],
+  ['Percussion', 'the transient is the hit itself; remove the onset and a snare becomes a burst of noise with no hit'],
   ['Speech intelligibility', 'many consonants are transients; when they are lost or smeared, words blur together'],
-  ['Instrument identification', 'the first tens of milliseconds tell you piano vs guitar more than the sustained tone does'],
+  ['Instrument identification', 'the first tens of milliseconds help you tell a piano from a guitar more than the rest of the note does'],
   ['Compression', 'a compressor’s attack time decides whether the transient passes through or gets flattened'],
   ['Limiters', 'peak limiters exist because transients are where the peaks are'],
   ['Loudspeaker performance', 'reproducing a transient cleanly needs a driver that starts and stops fast — and an amplifier with the current to do it'],
@@ -252,7 +252,7 @@ function PageTransients({ ctx }: { ctx: PageCtx }) {
   );
   return (
     <View style={{ gap: 12 }}>
-      <Lead>The transient is the onset — the first few milliseconds. It carries more information than its size suggests.</Lead>
+      <Lead>The transient is the onset — the first moments of a sound, often only a few milliseconds. Short as it is, it tells your ear a lot about what made the sound.</Lead>
       <Prompt>Step through the three onsets and watch the rise-time readout jump from about a millisecond to hundreds. Same peak each time; the onset is the big change, though each also settles to a different level.</Prompt>{/* NEW COPY */}
       {onsets}
       <EnvelopeChart adsr={t.adsr} showRise sweep reduceMotion={ctx.reduceMotion} title={`${t.name.toUpperCase()} · TEACHING SHAPE`} fullTitle="TRANSIENT" controls={onsets} readout={riseRead} />
@@ -292,8 +292,8 @@ function PageDuration({ ctx }: { ctx: PageCtx }) {
   );
   return (
     <View style={{ gap: 12 }}>
-      <Lead>From an impulse to a continuous tone — sound durations span four orders of magnitude, so the timeline is logarithmic.</Lead>
-      <Prompt>Tap a numbered marker, or its button. Notice how far apart 12 ms and 12 s sit: each equal step along the axis is ten times longer.</Prompt>{/* NEW COPY */}
+      <Lead>Sounds last from a few milliseconds to many seconds. To fit them all on one line, the timeline is logarithmic.</Lead>
+      <Prompt>Tap a numbered marker, or its button. Notice how far apart 12 ms and 12 s sit: each equal step to the right along the axis multiplies the time by ten.</Prompt>{/* NEW COPY */}
       <View style={{ gap: 4 }}>
         <Text style={styles.chartTitle}>DURATION · IMPULSE → CONTINUOUS · LOG TIME</Text>
         <ExpandableFigure aspect={W / H} title="DURATION" badge="Typical values, for illustration, not measured." controls={<View style={styles.dock}>{picks}</View>} render={(w, h) => (
@@ -342,13 +342,13 @@ function PageDuration({ ctx }: { ctx: PageCtx }) {
         {chosen ? (
           <>
             <Eyebrow>{chosen.name.toUpperCase()} · {chosen.category.toUpperCase()}</Eyebrow>
-            <Body>About {fmtMs(chosen.ms)} — {DURATION_BANDS.find((b) => b.category === chosen.category)!.label}. {chosen.category === 'continuous' ? 'It lasts as long as energy is supplied; its envelope is all sustain.' : chosen.category === 'impulse' ? 'Over before the ear can follow it — an impulse is almost pure transient.' : 'Long enough to have a clear onset, body and tail.'}</Body>
+            <Body>About {fmtMs(chosen.ms)} — {DURATION_BANDS.find((b) => b.category === chosen.category)!.label}. {chosen.category === 'continuous' ? 'Its envelope is all sustain.' : chosen.category === 'impulse' ? 'Over before the ear can follow it — an impulse is almost pure transient.' : 'Long enough to have a clear onset, body and tail.'}</Body>
           </>
         ) : (
           <Body>Tap an example to place it on the timeline. Typical values — real sounds vary.</Body>
         )}
         {/* NEW COPY */}
-        <Body>Why duration matters: the shorter a sound, the less time any processor has to react — an impulse is over before a slow compressor notices it, which is why many digital limiters look ahead. The longer a sound, the more its body, not its onset, sets what a meter reads as its level.</Body>
+        <Body>Why duration matters: the shorter a sound, the less time any processor has to react — an impulse is over before a slow compressor can turn it down, which is why many digital limiters look ahead. The longer a sound lasts, the more the meter reading depends on its body, not its onset.</Body>
       </Card>
     </View>
   );
@@ -378,7 +378,7 @@ function PagePeakAverage({ ctx }: { ctx: PageCtx }) {
   );
   return (
     <View style={{ gap: 12 }}>
-      <Lead>Two meters can disagree about the same sound: a peak meter follows the transient, an average meter follows the body.</Lead>
+      <Lead>Two meters can disagree about the same sound: a peak meter follows the transient, and an average meter follows the body.</Lead>
       <Prompt>Switch between the two shapes and watch the gap between the PEAK line and the AVERAGE line. That gap is the crest factor.</Prompt>{/* NEW COPY */}
       {shapes}
       {/* ENV-01 (owner 2026-11-15, "build waves 1 thru 3"): the plain meaning comes BEFORE the dB
@@ -394,15 +394,15 @@ function PagePeakAverage({ ctx }: { ctx: PageCtx }) {
       <Card>
         <Eyebrow>WORKED EXAMPLE · TWO LEVELS, TWO SPANS</Eyebrow>
         {/* NEW COPY — dynamic range was a single clause before; the brief lists it as an objective */}
-        <Body><Text style={styles.term}>Peak</Text> — the highest instant. Here {fmtDb(toDb(pk))}.</Body>
-        <Body><Text style={styles.term}>Average (RMS)</Text> — what the body of the sound works out to. Here {fmtDb(toDb(av))}.</Body>
+        <Body><Text style={styles.term}>Peak</Text> — the highest level the sound reaches. Here {fmtDb(toDb(pk))}.</Body>
+        <Body><Text style={styles.term}>Average (RMS)</Text> — a kind of average level over the whole sound. Here {fmtDb(toDb(av))}.</Body>
         <Body><Text style={styles.term}>Crest factor</Text> = peak − average = {crest.toFixed(1)} dB. It belongs to ONE sound.</Body>
-        <Body><Text style={styles.term}>Dynamic range</Text> = loudest − quietest. It belongs to a whole performance (a whisper at −50 dB against a shout at 0 dB is 50 dB of dynamic range) or to a system (its clipping point down to its noise floor). Crest factor and dynamic range are different spans — a transient-rich signal needs more of a system’s range because its peaks sit so far above its average.</Body>
+        <Body><Text style={styles.term}>Dynamic range</Text> = loudest − quietest. It belongs to a whole performance (a whisper at −50 dB against a shout at 0 dB is 50 dB of dynamic range) or to a system (its clipping point down to its noise floor). Crest factor and dynamic range are different spans, but they are connected: a signal with strong transients needs more of a system’s range, because its peaks sit so far above its average.</Body>
       </Card>
       <Card>
         <Eyebrow>WHY IT MATTERS</Eyebrow>
         {/* NEW COPY */}
-        <Body>Peak limiters watch peaks, because that is where clipping happens. Loudness targets and VU-style meters watch averages, because that is closer to what the ear calls loud. Set a gain structure by the average alone and the transients clip; set it by the peaks alone and the program sounds quiet.</Body>
+        <Body>Peak limiters watch peaks, because that is where clipping happens. Loudness targets and VU-style meters watch averages, because that is closer to what the ear calls loud. If you set your levels by the average alone, the transients can clip. If you set them by the peaks alone, the program can sound quiet.</Body>
       </Card>
     </View>
   );
@@ -413,7 +413,7 @@ function PagePeakAverage({ ctx }: { ctx: PageCtx }) {
 function PageScope({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
-      <Lead>Two ideas that are easy to blur, kept apart on purpose.</Lead>
+      <Lead>These two ideas are easy to mix up, so this module keeps them apart.</Lead>
       <Card>
         <Eyebrow>SOUND ENVELOPE · THIS LAB</Eyebrow>
         <Body>How a sound changes over time AT ITS SOURCE: attack, transient, decay, sustain, release, duration, peak versus average level.</Body>
@@ -422,11 +422,11 @@ function PageScope({ ctx }: { ctx: PageCtx }) {
         <Eyebrow>WAVE PROPAGATION · THE WAVE PHYSICS LAB</Eyebrow>
         <Body>How sound travels through a medium and meets the environment: speed of sound, distance, reflection, absorption, diffraction, refraction, coverage.</Body>
       </Card>
-      <Body>ADSR does not describe propagation. A snare’s envelope at the source is the same whether you stand at one meter or twenty — what changes with distance and the room is propagation, the Wave Physics Laboratory’s subject, in Audio Fundamentals.</Body>
-      <Body>The classic mix-up: a long reverb tail is NOT a long release. Release is the source stopping; the tail is the room still returning energy after it has.</Body>{/* NEW COPY */}
+      <Body>ADSR does not describe propagation. A snare’s envelope at the source is the same whether you stand at one meter or twenty — what changes with distance and the room is propagation. You can study that in the Wave Physics Laboratory, in Audio Fundamentals.</Body>
+      <Body>The classic mix-up: a long reverb tail is NOT a long release. Release is the source stopping; the tail is the room still sending back energy after the source has stopped.</Body>{/* NEW COPY */}
       {/* The button used to vanish with no word of what it did (novice audit
           2026-11-14): the page now says it is done. */}
-      {!ctx.isDone ? <Btn label="GOT IT ›" tone="primary" onPress={ctx.markDone} /> : <Text style={styles.loaded}>✓ THIS MODULE IS DONE · NEXT MOVES ON</Text>}
+      {!ctx.isDone ? <Btn label="GOT IT ›" tone="primary" onPress={ctx.markDone} /> : <Text style={styles.loaded}>✓ THIS MODULE IS DONE · TAP NEXT TO MOVE ON</Text>}
     </View>
   );
 }
@@ -446,7 +446,7 @@ const CHECKS: { q: string; options: string[]; correct: number; explain: string; 
     wrong: ['The sustain is the held part, where little changes. On the Transient Explorer, where does the shape change fastest?', 'The release is the fade at the end, after the energy stops. Look at the other end of the shape.', undefined, 'Silence has no sound to place or identify. Look for the part of the shape that changes fastest.'],
   },
   {
-    q: 'A piano note has a fast attack, a natural decay and…',
+    q: 'Which of these describes a piano note?',
     options: ['No true sustain — it can only decay', 'A long, true sustain', 'No decay at all', 'A slow, swelling attack'], // NEW COPY (rebalanced)
     correct: 0,
     explain: 'A struck string can only lose energy. The pedal lets that decay run longer, but nothing keeps supplying energy the way a bow does.', // NEW COPY
@@ -456,7 +456,7 @@ const CHECKS: { q: string; options: string[]; correct: number; explain: string; 
   {
     // NEW COPY — rise time objective
     q: 'A drawn attack takes 40 ms from silence to peak. Its rise time (10→90 %) is…',
-    options: ['Zero — rise time only applies to percussion', 'Less than 40 ms — it skips the slow start and the final approach', 'Exactly 40 ms — rise time and attack time are the same thing', 'More than 40 ms — it includes the decay as well'],
+    options: ['Zero — rise time only applies to percussion', 'Less than 40 ms — it skips the first and last 10 % of the climb', 'Exactly 40 ms — rise time and attack time are the same thing', 'More than 40 ms — it includes the decay as well'],
     correct: 1,
     explain: 'Rise time is measured between the 10 % and 90 % crossings, so it is always shorter than the attack: about 32 ms for a linear 40 ms attack, shorter still for a snap. Attack time and rise time are related but not the same.',
     // Fix round 2026-11-14 (S2 rule): a reason per wrong option; never the answer.
@@ -483,9 +483,9 @@ const CHECKS: { q: string; options: string[]; correct: number; explain: string; 
     q: 'Does ADSR describe how sound travels through a room?',
     options: ['Only for percussive sounds, where the room matters most', 'Yes — the release stage is the room’s decay, which is why long halls sound sustained', 'No — ADSR describes the source over time; travel through space is propagation', 'Only outdoors, where there are no reflections to shape it'], // NEW COPY (rebalanced)
     correct: 2,
-    explain: 'ADSR, transients and duration describe the sound at its source. The room’s decay is reverberation — propagation, the Wave Physics lab’s subject. A snare’s release at the source is the same in any room.', // NEW COPY
+    explain: 'ADSR, transients and duration describe the sound at its source. The room’s decay is reverberation. That is part of propagation, the subject of the Wave Physics lab. A snare’s release at the source is the same in any room.', // NEW COPY
     // Fix round 2026-11-14 (S2 rule): a reason per wrong option; never the answer.
-    wrong: ['Percussive or not, ADSR is drawn at the source. The Envelope vs Propagation module keeps the two subjects apart.', 'A hall’s long ring comes after the source has stopped. Reread Envelope vs Propagation.', undefined, 'Reflections or none, an envelope belongs to the sound where it starts. Reread Envelope vs Propagation for the other subject.'],
+    wrong: ['Percussive or not, ADSR describes the sound at its source. The Envelope vs Propagation module keeps the two subjects apart.', 'A hall’s long ring comes after the source has stopped. Reread Envelope vs Propagation.', undefined, 'With or without reflections, an envelope describes the sound at its source. Reread Envelope vs Propagation to see what an envelope leaves out.'],
   },
 ];
 
@@ -500,7 +500,7 @@ function PageChecks({ ctx }: { ctx: PageCtx }) {
   };
   return (
     <View style={{ gap: 12 }}>
-      <Lead>Six checks — one per idea in this lab. A wrong pick explains itself and lets you try again.</Lead>{/* NEW COPY */}
+      <Lead>Six checks — one per idea in this lab. If you pick a wrong answer, you get a hint and can try again.</Lead>{/* NEW COPY */}
       <Card tone={complete ? 'ok' : 'plain'}>
         <Eyebrow>{n >= CHECKS.length ? 'ALL CORRECT' : `${CHECKS.length - n} STILL TO GET RIGHT`}</Eyebrow>
         <Body>{complete ? (ctx.isDone && n < CHECKS.length ? 'This module is already complete — answer again for practice.' : 'All six — this module is complete.') : 'This module completes when all six are answered correctly.'}</Body>{/* NEW COPY — evening hunt 1 (2026-10-02): FINISH is never locked and records nothing (kit/PagedLab: the what's-left screen lists this page until it is done); the old lines said FINISH "unlocks" and "records it", and called the LAB complete when only this page was. */}

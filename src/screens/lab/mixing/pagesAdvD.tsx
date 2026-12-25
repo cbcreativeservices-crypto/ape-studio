@@ -58,7 +58,7 @@ function PageTranslation({ ctx }: { ctx: PageCtx }) {
       const tp = truePeakDbFast(m.stereo);
       setMeasured({ lufs, tp, masterDb });
       // iOS VoiceOver never hears LiveRegion lines — announce (design P1-4).
-      AccessibilityInfo.announceForAccessibility?.(`Loudness ${lufs.toFixed(1)} LUFS. True peak ${tp.toFixed(1)} dB true peak.`);
+      AccessibilityInfo.announceForAccessibility?.(`Loudness ${lufs.toFixed(1)} LUFS. True peak ${tp.toFixed(1)} dB.`);
     } finally {
       guard.release();
       if (guard.alive()) setMeasuring(false);
@@ -72,13 +72,13 @@ function PageTranslation({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Translation is the only verdict that counts: does the mix survive OTHER systems, other volumes, other formats? Measurement is part of it — LUFS and true peak are the delivery world’s shared ruler, not an artistic target.</Lead>
+      <Lead>Translation means the mix still works on OTHER systems, at other volumes and in other formats. Measuring is part of checking that. LUFS (loudness) and true peak are the standard measurements for delivery. They are not artistic targets.</Lead>
       <Card>
         {/* AM-02 (owner 2026-11-15: "build waves 1 thru 3", D62): the plain
             idea leads; the standard's name moves under it, on its own line. */}
         <Eyebrow>MEASURE — LOUDNESS AND TRUE PEAK</Eyebrow>
         <Prompt>Set a master trim, then measure how loud the whole session is (its integrated loudness) and its highest peak (its true peak).</Prompt>
-        <Text style={styles.statUnit}>These are on-device estimates of the ITU-R BS.1770 procedure: teaching numbers, not certified metering.</Text>
+        <Text style={styles.statUnit}>Your device estimates these numbers with the ITU-R BS.1770 loudness method. They are for learning, not certified meter readings.</Text>
         <Row>
           {[-6, -3, 0].map((db) => (
             <Btn key={db} label={`TRIM ${`${db}`.replace('-', '−')} dB`} tone={masterDb === db ? 'primary' : 'plain'} selected={masterDb === db} onPress={() => setMasterDb(db)} a11y={`Master trim ${db} dB`} />
@@ -92,32 +92,32 @@ function PageTranslation({ ctx }: { ctx: PageCtx }) {
             <View style={styles.statTile} accessible accessibilityLabel={`Loudness ${measured.lufs.toFixed(1)} LUFS at ${measured.masterDb} dB trim`}>
               <Text style={styles.statEyebrow}>LOUDNESS</Text>
               <Text style={styles.statValue}>{measured.lufs.toFixed(1)}</Text>
-              <Text style={styles.statUnit}>LUFS · @ {measured.masterDb === 0 ? '0' : measured.masterDb} dB</Text>
+              <Text style={styles.statUnit}>LUFS at {measured.masterDb === 0 ? '0' : measured.masterDb} dB trim</Text>
             </View>
-            <View style={styles.statTile} accessible accessibilityLabel={`True peak ${measured.tp.toFixed(1)} dB true peak${measured.tp <= -1 ? ', within the common ceiling' : ', hot'}`}>
+            <View style={styles.statTile} accessible accessibilityLabel={`True peak ${measured.tp.toFixed(1)} dB${measured.tp <= -1 ? ', within the common −1 dB ceiling' : ', above the common −1 dB ceiling'}`}>
               <Text style={styles.statEyebrow}>TRUE PEAK</Text>
               <Text style={[styles.statValue, { color: measured.tp <= -1 ? colors.green : PEAK_RED }]}>{measured.tp.toFixed(1)}</Text>
               <Text style={styles.statUnit}>dBTP {measured.tp <= -1 ? '· clear of −1' : '· above −1'}</Text>
             </View>
           </View>
         ) : null}
-        {measured ? <Body>Move the trim and re-measure: loudness follows the gain one-for-one — which is exactly why a NUMBER is not a mix decision. On normalized playback, platforms turn loud masters DOWN to their level; what survives is the mix, not the number.</Body> : null}
+        {measured ? <Body>Move the trim and re-measure: loudness follows the gain one-for-one. A higher NUMBER does not mean a better mix; you only moved the trim. On normalized playback, platforms turn loud masters DOWN to their own level, so listeners hear the mix, not the extra loudness.</Body> : null}
       </Card>
       <Card>
         <Eyebrow>THE TRANSLATION CHECKS</Eyebrow>
-        <Body>Multiple systems (each lies differently — truth is the overlap) · LOW volume (balance shows itself) · mono (below) · low-end on small speakers (does the bass line survive as pitch, not just weight?) · a lossy-codec audition before release (bright, wide mixes fizz first).</Body>
-        <AbPlayer pb={pb} variants={variants} note="The fold, matched — the QC habit from the Beginning lab, now one check among several." />
+        <Body>Several systems (each one colors the sound differently, so trust what they agree on) · LOW volume (balance problems stand out) · mono (below) · small speakers (can you still follow the notes of the bass line, not just its weight?) · a lossy format such as MP3 before release (bright, wide mixes turn fizzy first).</Body>
+        <AbPlayer pb={pb} variants={variants} note="The same mix folded to mono, level-matched. You met this quality check in the Beginning lab. Here it is one of several." />
       </Card>
       <UnderstandingCheck
-        question="A client demands the mix “hit −8 LUFS because streaming”. The professionally honest answer:"
-        options={['Comply — platform numbers are hard requirements for mixes', 'Explain normalization: deliver dynamics, plus a loud reference', 'Refuse to discuss loudness targets with clients at all', 'Quietly deliver whatever loudness you personally prefer']}
+        question="A client demands that the mix “hit −8 LUFS for streaming”. What is the honest, professional answer?"
+        options={['Comply — platform numbers are hard requirements for mixes', 'Explain normalization; send a dynamic mix plus a loud reference', 'Refuse to discuss loudness targets with clients at all', 'Quietly deliver whatever loudness you personally prefer']}
         correct={1}
-        explain="On normalized playback, streaming services turn masters down to their own loudness — a crushed −8 LUFS master plays at about the SAME volume as a dynamic one near the target, minus the life. Measurement informs; it does not conduct. The loud reference is an extra, louder copy so the client can compare."
+        explain="On normalized playback, streaming services turn masters down to their own loudness — a crushed −8 LUFS master plays at about the SAME volume as a dynamic one near the target, but with less life. Measurement informs; it does not conduct. The loud reference is an extra, louder copy so the client can compare."
         wrong={[
           'Check what the platforms actually do to delivered masters before treating a number as a spec.',
           undefined,
           'Loudness is worth discussing — with the facts on the table.',
-          'Silent disobedience burns trust. The facts are persuasive enough on their own.',
+          'If you ignore the request without saying so, the client stops trusting you. Explain the facts instead.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -129,11 +129,11 @@ function PageTranslation({ ctx }: { ctx: PageCtx }) {
 /* ════ 16 · STEMS & ALTERNATE MIXES ═══════════════════════════════════════ */
 
 const DELIVERABLES = [
-  { id: 'tracks', name: 'Tracks vs multitracks vs stems', blurb: 'Tracks: the raw recordings. Multitracks: all of them, delivered. STEMS: rendered SUBMIXES (drums, music, vocals…) that sum back to the mix.' },
-  { id: 'alts', name: 'Alternate mixes', blurb: 'Instrumental · a cappella · TV mix (everything minus lead vocal) · clean (no explicit lyrics) · performance mix (for singing live over it, with most of the lead vocal taken out). Same mix, planned subtractions.' },
-  { id: 'sets', name: 'Standard stem sets', blurb: 'A common ask: drums · bass · music · vocals · FX. Agree on the SET before bouncing — “stems” without a list is a guaranteed redo.' },
+  { id: 'tracks', name: 'Tracks vs multitracks vs stems', blurb: 'Tracks: the raw recordings. Multitracks: all of those tracks, delivered together. STEMS: rendered SUBMIXES (drums, music, vocals…) that sum back to the mix.' },
+  { id: 'alts', name: 'Alternate mixes', blurb: 'Instrumental · a cappella · TV mix (everything minus lead vocal) · clean (no explicit lyrics) · performance mix (for singing live over it, with most of the lead vocal taken out). Each one is the same mix with some parts left out on purpose.' },
+  { id: 'sets', name: 'Standard stem sets', blurb: 'A common request: drums · bass · music · vocals · FX. Agree on the SET before bouncing. If you send “stems” without an agreed list, expect to do them again.' },
   { id: 'align', name: 'Identical starts & lengths', blurb: 'Every stem and alternate starts at the same timestamp and runs the same length — drop them on a timeline and they line up, no questions.' },
-  { id: 'naming', name: 'Names & versions', blurb: 'Song_StemName_v3_2026-09-11.wav. The filename answers what, which version, when — forever.' },
+  { id: 'naming', name: 'Names & versions', blurb: 'Song_StemName_v3_2026-09-11.wav. The filename says what the file is, which version it is, and when it was made, even years later.' },
 ] as const;
 
 function PageStems({ ctx }: { ctx: PageCtx }) {
@@ -147,10 +147,10 @@ function PageStems({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>After “the mix is approved” comes the real product: the deliverables. Stems, alternates, and files whose names still make sense in five years — this is where professional and almost-professional part ways.</Lead>
+      <Lead>After the mix is approved, you make the deliverables: the files the client receives. These are stems, alternate mixes, and files whose names still make sense in five years. Doing this well is part of being a professional.</Lead>
       <Card>
         <Eyebrow>THE DELIVERABLES VOCABULARY</Eyebrow>
-        <Prompt>A five-stem delivery, as it lands on the receiving engineer’s timeline. Open a card — the drawing marks what it is about.</Prompt>
+        <Prompt>A five-stem delivery, as it lands on the receiving engineer’s timeline. Open a card. For most cards, the drawing marks what the card is about.</Prompt>
         <StemsTimeline focus={focus} />
         <ConceptList
           items={DELIVERABLES.map((c) => ({ id: c.id, name: c.name, blurb: c.blurb }))}
@@ -162,14 +162,14 @@ function PageStems({ ctx }: { ctx: PageCtx }) {
         />
       </Card>
       <UnderstandingCheck
-        question="The label asks for “the stems”. Before bouncing anything, the professional question is:"
-        options={['Which DAW and which session the bounces should come from', 'WHICH stem set: how many, split how, with or without bus FX?', 'What loudness each of the stems should hit', 'Whether MP3 stems are acceptable for delivery']}
+        question="The label asks for “the stems”. Before bouncing anything, what should you ask first?"
+        options={['Which DAW and which session the bounces should come from', 'Which stem set: how many, which parts, with or without bus FX', 'What loudness each of the stems should hit', 'Whether MP3 stems are acceptable for delivery']}
         correct={1}
         explain="“Stems” names a CATEGORY, not a list. Five music-video stems, eight remix stems, and a TV-mix split are all “stems” — bounce before agreeing on the set and you will bounce twice."
         wrong={[
-          'The DAW is invisible in a WAV — and this answer still leaves you not knowing what to bounce.',
+          'A WAV file does not depend on the DAW it came from, and this answer still does not tell you what to bounce.',
           undefined,
-          'Stems match the MIX’s level story — per-stem loudness targets would break their sum.',
+          'Stems keep the levels they have in the MIX. With a loudness target for each stem, they would no longer add up to the mix.',
           'Delivery format matters, but it is question two, not question one.',
         ]}
         onCorrect={() => setCheckDone(true)}
@@ -271,12 +271,12 @@ function PageReconstruction({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>The stem contract: summed back together, the stems must REBUILD the approved mix. The proof is a null test — flip the polarity of one version, sum, and listen to (or measure) what refuses to disappear.</Lead>
+      <Lead>This is the stem contract: added back together, the stems must REBUILD the approved mix. A null test proves it. Flip the polarity of one version, add the two together, and listen to (or measure) whatever is left.</Lead>
       <Card>
-        <Eyebrow>RUN IT — REAL MATH ON THE REAL SESSION</Eyebrow>
-        <Prompt>Two stems (rhythm · everything else — music and vocals) are rendered and summed, then measured against the full mix — first with a clean mix bus, then with a bus compressor on the FULL mix only.</Prompt>
+        <Eyebrow>RUN THE NULL TEST ON THIS SESSION</Eyebrow>
+        <Prompt>Two stems are rendered and added together: one for the rhythm parts, one for music and vocals. The sum is measured against the full mix, first with a clean mix bus, then with a bus compressor on the FULL mix only.</Prompt>
         <NullTestArt result={result} />
-        <Btn label={running ? stage || 'RENDERING & MEASURING…' : 'RUN THE NULL TEST'} tone="primary" disabled={running} onPress={() => void runNull()} a11y={running ? `Rendering, please wait. ${stage}` : 'Run the stem null test'} />
+        <Btn label={running ? stage || 'RENDERING & MEASURING…' : 'RUN THE NULL TEST'} tone="primary" disabled={running} onPress={() => void runNull()} a11y={running ? `Please wait. ${stage}` : 'Run the stem null test'} />
         {result ? (
           <View style={styles.nullRows}>
             <View style={styles.nullRow}>
@@ -296,19 +296,19 @@ function PageReconstruction({ ctx }: { ctx: PageCtx }) {
           </View>
         ) : null}
         {result ? (
-          <Body>The linear sum nulls to silence: stems + summing = the mix, exactly. Add ONE nonlinear stage (the bus compressor) to the full mix and the stems can no longer rebuild it — the compressor reacted to the WHOLE mix, something no separate stem experienced. This is why stem specs must state what happens with mix-bus processing: printed onto each stem (compromise), delivered separately, or documented as unreconstructable.</Body>
+          <Body>With a clean bus, the test nulls to silence: added together, the stems are exactly the mix. Add ONE nonlinear stage (the bus compressor) to the full mix, and the stems can no longer rebuild it. The compressor reacted to the WHOLE mix, and no single stem contains that. This is why stem specs must say what happens to the mix-bus processing: printed onto each stem (a compromise), delivered separately, or noted as something the stems cannot rebuild.</Body>
         ) : null}
       </Card>
       <UnderstandingCheck
         question="Your stems sum back 1.5 dB louder and “thicker” than the approved mix. The most likely cause:"
         options={['WAV files simply gain a little level when copied around', 'The mix-bus chain ran on each stem alone, compressing each one less', 'Stems always sound a bit different; nobody expects a null', 'The sample rate silently changed during the stem bounce']}
         correct={1}
-        explain="Bounce each stem through the bus chain and every stem meets the compressor alone — less level across the same threshold, less gain reduction — so the stems sum hotter and denser than the mix that was compressed as a whole. Decide the policy, write it in the delivery notes."
+        explain="If you bounce each stem through the bus chain, the compressor works on one stem at a time. Less level goes over the threshold, so there is less gain reduction, and the stems add up louder and denser than the mix that was compressed as a whole. Decide how to handle the bus chain, and write it in the delivery notes."
         wrong={[
-          'Digital copies are bit-identical — files do not grow level.',
+          'A digital copy is identical to the original, so copying a file does not change its level.',
           undefined,
-          'The null IS the professional expectation for linear paths — that is the stem contract.',
-          'A rate change breaks timing, not summed loudness by 1.5 dB with added thickness.',
+          'Engineers DO expect a null when nothing nonlinear, such as a compressor, is on the mix bus. That is the stem contract.',
+          'A sample-rate change breaks the timing. It does not make the stems 1.5 dB louder and thicker.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -320,9 +320,9 @@ function PageReconstruction({ ctx }: { ctx: PageCtx }) {
 /* ════ 18 · PROFESSIONAL DELIVERY ═════════════════════════════════════════ */
 
 const DELIVERY = [
-  { id: 'versions', name: 'Version control', blurb: 'v1, v2, v3 — never “final”. The approved one gets tagged APPROVED and frozen; notes ride in a text file beside it.' },
-  { id: 'metadata', name: 'Metadata & documentation', blurb: 'Sample rate, bit depth, tempo, key, what the bus chain was, who to call. The session six months from now is a stranger — write to them.' },
-  { id: 'archive', name: 'Archive & recall', blurb: 'The full session, its samples, and a rendered safety copy of everything — stored so a recall in a year is an open, not an archaeology dig.' },
+  { id: 'versions', name: 'Version control', blurb: 'v1, v2, v3 — never “final”. Tag the approved one APPROVED and do not change it again. Keep your notes in a text file beside it.' },
+  { id: 'metadata', name: 'Metadata & documentation', blurb: 'Sample rate, bit depth, tempo, key, what the bus chain was, who to call. In six months you will have forgotten the details, so write them down as if for a stranger.' },
+  { id: 'archive', name: 'Archive & recall', blurb: 'Store the full session, its samples, and a rendered safety copy of everything. Then, if you need to recall the mix in a year, you can just open it.' },
 ] as const;
 
 /** The checklist ENACTED (design pass P2-5): "ticked, not remembered" — so
@@ -348,7 +348,7 @@ function PageDelivery({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Delivery is a craft with its own failure modes — and its own reputation. The engineer whose files are named right, aligned right, and documented right gets called again.</Lead>
+      <Lead>Many things can go wrong when you deliver a mix. The engineer whose files are clearly named, lined up and documented gets called again.</Lead>
       <Card>
         <Eyebrow>THE PRACTICES</Eyebrow>
         <ConceptList items={DELIVERY.map((c) => ({ id: c.id, name: c.name, blurb: c.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
@@ -371,15 +371,15 @@ function PageDelivery({ ctx }: { ctx: PageCtx }) {
         })}
       </Card>
       <UnderstandingCheck
-        question="A year later: “small lyric change, can you recall the mix?” What decided, a year AGO, whether this is an hour or a disaster?"
+        question="A year later, the client asks: “small lyric change, can you recall the mix?” What decided, a year AGO, whether this takes an hour or turns into a disaster?"
         options={['How good the mix itself was, back when it was approved', 'A complete archive: session, samples and documented chain', 'Which DAW version was in fashion that year', 'Whether the label paid its invoice on time']}
         correct={1}
-        explain="Recalls are won at delivery time. A complete archive — session, every sample it references, the notes that explain it — turns “a year later” into “open, change, bounce”."
+        explain="An easy recall starts at delivery time. With a complete archive (the session, every sample it uses, and the notes that explain it), you can open the session, make the change and bounce, even a year later."
         wrong={[
-          'A great mix in a lost session is a great memory.',
+          'However good the mix was, you cannot change it if the session is lost.',
           undefined,
-          'DAW fashion is not what strands old sessions — think about what a session file points AT.',
-          'Payment history opens no session files.',
+          'DAW fashion is not what makes an old session unusable. Think about the files a session needs when it opens.',
+          'A paid invoice does not help you open an old session.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -400,8 +400,8 @@ const CASES: { id: string; name: string; symptom: string; flawed: MixSettings; f
     options: ['Too much treble stacking up everywhere at once', 'Low-mid buildup — several parts stacking energy near 250 Hz', 'The whole mix is simply too quiet and needs level', 'Not enough reverb to smooth the rough edges over'],
     correct: 1,
     // NEW COPY — owner review (2026-10-16 keyboard low-end pass): "non-bass" now means the part, not the instrument.
-    explain: 'Mud is almost always ACCUMULATED low-mids — each part harmless alone, oppressive summed. The repair: high-pass the parts that carry no bass line and carve the buildup, not “more of anything”. Here the keys are a sustained pad; a piano that doubles the bass keeps its lows.',
-    wrong: ['Treble is the one range NOT crowded here — listen low.', undefined, 'Level changes move the mud with everything else.', 'Reverb ADDS energy to the crowd — the opposite direction.'],
+    explain: 'Mud is almost always low-mids that have ACCUMULATED. Each part is harmless alone, but together they are too much. The repair is to take away, not to add: high-pass the parts that carry no bass line, and cut the buildup. Here the keys are a sustained pad, so you can high-pass them. A piano that doubles the bass keeps its lows.',
+    wrong: ['Treble is the one range NOT crowded here — listen low.', undefined, 'Turning the mix up turns the mud up with it.', 'Reverb ADDS energy to the buildup, which is the opposite of what you need.'],
   },
   {
     id: 'harsh',
@@ -409,10 +409,10 @@ const CASES: { id: string; name: string; symptom: string; flawed: MixSettings; f
     symptom: 'Loud playback hurts; everything fights to be bright.',
     flawed: { lead: { eq: { hz: 3200, gainDb: 6, q: 1.2 } }, gtr: { eq: { hz: 3000, gainDb: 5, q: 1.2 } }, perc: { faderDb: 4 } },
     fixed: { lead: { eq: { hz: 3200, gainDb: 1, q: 1.2 } }, gtr: { eq: { hz: 3000, gainDb: 0, q: 1.2 } }, perc: { faderDb: -2 } },
-    options: ['Presence-range pileup — several parts boosted with bells into the same 2–4 kHz band', 'The mix needs more low end to balance it', 'The sample rate is too low', 'The room’s acoustics are harsh, not the mix'],
+    options: ['Presence-range pileup — two parts boosted in the same 2–4 kHz band', 'The mix needs more low end to balance it', 'The sample rate is too low', 'The room’s acoustics are harsh, not the mix'],
     correct: 0,
     explain: 'Harshness concentrates where the ear is most sensitive (2–4 kHz). Two parts boosted in the same band, with the percussion turned up on top, is a pileup — undo the stacked boosts and lower the percussion; brightness returns as clarity instead of pain.',
-    wrong: [undefined, 'Adding low end just makes a harsh mix LOUD and harsh.', 'Harshness is spectral balance, not resolution.', 'A real possibility in life — but here the boosts are printed in the session.'],
+    wrong: [undefined, 'Adding low end just makes a harsh mix LOUD and harsh.', 'Harshness comes from the balance of frequencies, not from the sample rate.', 'That can happen in a real room, but here the boosts are in the session itself.'],
   },
   {
     id: 'buried',
@@ -420,10 +420,10 @@ const CASES: { id: string; name: string; symptom: string; flawed: MixSettings; f
     symptom: 'The lead is technically loud enough on the meter, yet you cannot follow it.',
     flawed: { gtr: { faderDb: 5 }, keys: { faderDb: 4 }, lead: { verbSendDb: 0 } },
     fixed: { gtr: { faderDb: -1 }, keys: { faderDb: -2 }, lead: { verbSendDb: -14 } },
-    options: ['The vocal fader simply needs another +6 dB, done', 'Competitors at full level in its range, plus heavy reverb setting it back', 'The vocalist needs to re-record the take louder', 'Add a vocal widener so it stands out from the band'],
+    options: ['The vocal fader simply needs another 6 dB', 'Other parts too loud in the vocal’s range, plus heavy reverb pushing it back', 'The vocalist needs to re-record the take louder', 'Add a vocal widener so it stands out from the band'],
     correct: 1,
-    explain: 'A buried vocal is usually a CROWD problem plus a DEPTH problem: the space around it is occupied, and drowning it in reverb pushes it behind the band. Lower the competitors, dry the voice forward.',
-    wrong: ['The meter already says it is loud enough — the fader was never the story.', undefined, 'The recording is fine; the mix seated it badly.', 'Width spreads it sideways, not FORWARD — and costs level in mono.'],
+    explain: 'A buried vocal is usually a CROWD problem plus a DEPTH problem: other parts fill its range, and too much reverb pushes it behind the band. Lower those parts, and use less reverb so the voice comes forward.',
+    wrong: ['The meter already says it is loud enough — the vocal fader is not the problem.', undefined, 'The recording is fine. The problem is how the vocal sits in the mix.', 'Width spreads it sideways, not FORWARD — and costs level in mono.'],
   },
 ];
 
@@ -447,7 +447,7 @@ function PageDiagnosis({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Diagnosis is the skill that makes every other skill usable: hear a SYMPTOM, name the CAUSE, choose the smallest repair. Three classic complaints, each with the flawed audio and its repair.</Lead>
+      <Lead>Before you can fix a mix, you have to know what is wrong with it. Hear the SYMPTOM, name the CAUSE, then choose the smallest repair. Here are three classic complaints, each with the flawed audio and its repair.</Lead>
       {CASES.map((c) => (
         <Card key={c.id}>
           <Eyebrow>{c.name}</Eyebrow>
@@ -456,7 +456,7 @@ function PageDiagnosis({ ctx }: { ctx: PageCtx }) {
             pb={pb}
             variants={caseVariants.filter((v) => v.id.startsWith(c.id))}
             onPick={(id) => setCaseView((v) => ({ ...v, [c.id]: id.endsWith('-fix') }))}
-            note="Flawed and repaired, level-matched — diagnose from the FLAWED one before peeking via the repair."
+            note="The two versions are level-matched. Make your diagnosis from the FLAWED one before you play the repair."
           />
           <CaseArt id={c.id} fixed={!!caseView[c.id]} reveal={solved.has(c.id) || pb.heard.includes(`${c.id}-fix`)} />
           <UnderstandingCheck
@@ -532,10 +532,10 @@ const FINAL_ADV_STEPS = [
   { id: 'diagnose', name: '1 · Diagnose', blurb: 'Listen to the handoff and name its problems (the check at the top of this page).', verified: true },
   { id: 'balance', name: '2 · Rebuild the balance', blurb: 'LEAD at −2 dB or higher, GTR at +1 dB or lower, at least four channels changed.', verified: true },
   { id: 'masking', name: '3 · Clear the mud', blurb: 'Tap HIGH-PASS THE KEYS under the console to clear their low-mid buildup.', verified: true },
-  { id: 'space', name: '4 · Rescue the depth', blurb: 'Rein in the drowned sends (YOUR REPAIR dries the space as you balance).', verified: true },
-  { id: 'bus', name: '5 · Conservative bus', blurb: 'YOUR REPAIR carries gentle glue (2:1, slow) — hear that it holds hands without pumping.', verified: true },
+  { id: 'space', name: '4 · Rescue the depth', blurb: 'The reverb sends are too high. YOUR REPAIR lowers them for you. Play it to hear the difference.', verified: true },
+  { id: 'bus', name: '5 · Conservative bus', blurb: 'YOUR REPAIR adds gentle bus compression (2:1, slow attack). Listen for a mix that sounds glued together but does not pump.', verified: true },
   { id: 'translate', name: '6 · Translation check', blurb: 'Fold your repair to mono.', verified: true },
-  { id: 'deliver', name: '7 · Deliver', blurb: 'Version name, aligned bounces, notes. (On your honor — your DAW, your files.)', verified: false },
+  { id: 'deliver', name: '7 · Deliver', blurb: 'Name the version, line up the bounces, and write the notes. (You do this in your own DAW, so mark it done on your honor.)', verified: false },
 ] as const;
 
 function PageAdvFinal({ ctx }: { ctx: PageCtx }) {
@@ -593,7 +593,7 @@ function PageAdvFinal({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={styles.page}>
       <MixMantra />
-      <Lead>The handoff from hell: a mix someone else abandoned — vocal buried, guitar hot and centered, keys muddy, everything drowned. Repair it, check it, deliver it. This is the job.</Lead>
+      <Lead>This handoff is a mix that someone else abandoned. The vocal is buried, the guitar is too loud and centered, the keys are muddy, and everything is drowned in reverb. Repair it, check it, and deliver it.</Lead>
       {/* Page 2's promise, kept BEFORE the work (novice audit G4, 2026-11-14:
           the priorities appeared only in DELIVERED, after all seven steps). */}
       {priorities.length === 3 ? (
@@ -608,13 +608,13 @@ function PageAdvFinal({ ctx }: { ctx: PageCtx }) {
         <UnderstandingCheck
           eyebrow="THE HANDOFF — YOUR DIAGNOSIS"
           question="Name the handoff’s problems (pick the complete diagnosis):"
-          options={['Harsh cymbals + over-wide keys + thin bass + a clicky kick', 'Buried lead + hot centered guitar + low-mid mud + drowned space', 'Dull top end + weak snare + drowned guitar + a hot lead', 'A clean mix that only needs mastering-stage loudness']}
+          options={['Harsh cymbals + over-wide keys + thin bass + a clicky kick', 'Buried lead + hot centered guitar + low-mid mud + too much reverb', 'Dull top end + weak snare + drowned guitar + a hot lead', 'A clean mix that only needs mastering-stage loudness']}
           correct={1}
-          explain="Four named problems, four repairs — that specificity IS the diagnosis. Everything else on this page executes it."
+          explain="You named four problems, and each one points to its own repair. A good diagnosis is that specific. On the rest of this page you make those repairs."
           wrong={[
             'Listen again — the cymbals and kick are among the few HEALTHY things here.',
             undefined,
-            'Half-right lists are the diagnostic trap — check each claim against what you actually hear.',
+            'Check each claim against what you actually hear. Which one is too loud here, the lead or the guitar?',
             'Louder would make every one of its problems louder.',
           ]}
           onCorrect={() => setDiagnosed(true)}
@@ -635,7 +635,7 @@ function PageAdvFinal({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>LISTEN — HANDOFF VS YOUR REPAIR</Eyebrow>
-        <AbPlayer pb={pb} variants={variants} note="Level-matched. YOUR REPAIR carries your console decisions, tamed sends, and a conservative bus chain (≈2 dB of linked glue); the fold is the last word." />
+        <AbPlayer pb={pb} variants={variants} note="Level-matched. YOUR REPAIR plays your console settings with lower reverb sends and a gentle bus compressor (about 2 dB of linked gain reduction). REPAIR, MONO is the last check." />
       </Card>
       <Card>
         <Eyebrow>THE STEPS — VERIFIED AS YOU WORK</Eyebrow>
@@ -663,9 +663,9 @@ function PageAdvFinal({ ctx }: { ctx: PageCtx }) {
         <Card tone="ok">
           <Eyebrow>DELIVERED</Eyebrow>
           <Body>
-            You diagnosed, repaired, glued, translated and shipped a mix you did not start — the advanced skill in one sentence.
-            {priorities.length === 3 ? ` And your page-2 contract — ${priorities.join(', ')} — did the repair honor it? That question, asked at the end of every mix, is the habit that keeps improving you.` : ''}{' '}
-            This repair used ideas from both mixing labs; the deep-dive labs (EQ, dynamics, de-esser, ear training, analyzers) sharpen every edge you just used.
+            You diagnosed, repaired, glued, checked and delivered a mix you did not start. That is advanced mixing in one sentence.
+            {priorities.length === 3 ? ` Now look back at your page-2 contract: ${priorities.join(', ')}. Did the repair honor it? Ask that at the end of every mix, and you will keep improving.` : ''}{' '}
+            This repair used ideas from both mixing labs; the deep-dive labs (EQ, dynamics, de-esser, ear training, analyzers) build on every skill you just used.
           </Body>
         </Card>
       ) : null}

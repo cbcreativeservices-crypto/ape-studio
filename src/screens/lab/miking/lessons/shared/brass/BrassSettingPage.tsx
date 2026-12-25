@@ -315,7 +315,7 @@ export function makeBrassSettingPage(cfg: BrassSettingConfig): (p: PageProps) =>
     };
     const bezel = (sel: SettingItem | undefined, extra?: BezelItem): BezelItem[] => [
       { k: 'ITEM', v: sel ? sel.short : 'TAP ONE', flex: 1.4 },
-      { k: `FOR A ${lesson.noun.one.toUpperCase()} MIC`, v: sel ? sel.tag : '—', flex: 1.5 },
+      { k: `FOR THE ${lesson.noun.one.toUpperCase()} MIC`, v: sel ? sel.tag : '—', flex: 1.5 },
       ...(extra ? [extra] : []),
     ];
     const card = (it: SettingItem | undefined, prompt: string) =>
@@ -380,7 +380,7 @@ export function makeBrassSettingPage(cfg: BrassSettingConfig): (p: PageProps) =>
         },
         well: (
           <>
-            <Landing looking={where === 'stage' ? 'Plan · on a stage' : 'Plan · in a studio'} prompt="Switch STAGE / STUDIO, and tap what is new around the player." />
+            <Landing looking={where === 'stage' ? 'Plan · on a stage' : 'Plan · in a studio'} prompt="Switch between STAGE and STUDIO, and tap what is new around the player." />
             <Body>{where === 'stage' ? lesson.setting.stage : lesson.setting.studio}</Body>
             {card(wideSelItem, where === 'stage' ? cfg.stageIdle : cfg.studioIdle)}
           </>

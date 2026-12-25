@@ -60,7 +60,7 @@ function PageDirection({ ctx }: { ctx: PageCtx }) {
       <Card tone="math">
         <Text style={local.hill}>Signal falls downhill. Top → Bottom.</Text>
         <Body>
-          Hold that picture for the whole lab. Every vertical pair of patch points asks the same four questions: What is the
+          Keep that picture in mind for the whole lab. For every vertical pair of jacks, ask the same four questions: What is the
           source? What is the destination? Where does the signal travel with no patch cord inserted? And exactly what changes
           when I plug into the top or bottom jack?
         </Body>
@@ -93,8 +93,7 @@ function PagePair({ ctx }: { ctx: PageCtx }) {
     >
       <Lead>
         This is ONE vertical pair — the smallest unit of any patchbay. You will always see it two ways at once: the physical
-        front panel on top (your pair is the outlined column), and the signal path underneath. Learning to translate between
-        them is the whole game.
+        front panel on top (your pair is the outlined column), and the signal path underneath. The main thing to learn is how the two pictures match.
       </Lead>
       <PairStatus
         state={state}
@@ -104,7 +103,7 @@ function PagePair({ ctx }: { ctx: PageCtx }) {
       />
       <Prompt>Tap the TOP and BOTTOM jacks and just watch what changes — panel above, path below. No wrong moves here.</Prompt>
       <Body>
-        The visual language you just read stays identical through the whole lab: it never changes meaning between pages.
+        These dashes, dots and colors mean the same thing on every page of the lab.
       </Body>
     </PatchbayRack>
   );
@@ -151,8 +150,7 @@ function PageThru({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Lead>
-        We start with the simplest wiring: THRU. Top rear connects only to the top front. Bottom rear connects only to the
-        bottom front. There is NO internal path between them.
+        We start with the simplest wiring: THRU. On the back of the bay, the top connection goes only to the top front jack, and the bottom connection goes only to the bottom front jack. There is NO internal path between top and bottom.
       </Lead>
       <PairStatus state={state} sourceLabel={SRC} destLabel={DST} />
       {chips}
@@ -161,8 +159,7 @@ function PageThru({ ctx }: { ctx: PageCtx }) {
         signal go now? Then patch the bottom too and connect the two by cable.
       </Prompt>
       <Body>
-        A thru pair is honest and dumb: if the engineer does nothing, nothing is connected — a patch cord is the ONLY way from
-        top to bottom. Remember that feeling; the next page changes it.
+        A thru pair never makes a connection by itself: if the engineer does nothing, nothing is connected. A patch cord is the ONLY way from top to bottom. Remember that, because the next page changes it.
       </Body>
     </PatchbayRack>
   );
@@ -193,7 +190,7 @@ function PageNormal({ ctx }: { ctx: PageCtx }) {
         </Body>
       </Card>
       <UnderstandingCheck
-        question="With NO patch cord inserted anywhere, where does this console output travel?"
+        question="With NO patch cord inserted anywhere, where does the signal from this console output go?"
         options={[
           'Nowhere — patch cords make every connection',
           'Down the internal normal, top to bottom, into Interface In 1',
@@ -201,11 +198,11 @@ function PageNormal({ ctx }: { ctx: PageCtx }) {
           'Back into the console',
         ]}
         correct={1}
-        explain="The internal normal contacts carry it top → bottom. The default route exists before any cord does."
+        explain="The internal normal contacts carry it from top to bottom. The default route is there before you plug in any cord."
         wrong={[
-          'That was the THRU pair on the last page. A normalled pair ships with its default route already connected.',
+          'That was the THRU pair on the last page. A normalled pair has its default route already connected.',
           undefined,
-          'A normal joins ONE vertical pair — this source to this destination, not the whole wall.',
+          'A normal joins ONE vertical pair — this source to this destination, not the whole bay.',
           'Nothing reflects it backward — the normal carries it downhill to the destination below.',
         ]}
         onCorrect={() => {
@@ -248,17 +245,15 @@ function PageContact({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Lead>
-        Why does plugging in change the routing? Because a normal is not software. It is a spring contact — and the plug
-        physically moves it. Drive the plug in slowly and watch the metal.
+        Why does plugging in change the routing? Because a normal is a spring contact inside the jack, and the plug physically moves it. Drive the plug in slowly and watch the metal.
       </Lead>
       {chips}
       <Body>
         At rest, the tip spring presses on the normal contact and the source flows to the destination. As the plug seats, its
-        tip wedges under the spring and lifts it off — the normal is BROKEN, and the spring now touches the plug instead: the
-        source rides your patch cord. It isn’t magic and it isn’t a menu setting. A switch opened.
+        tip wedges under the spring and lifts it off — the normal is BROKEN, and the spring now touches the plug instead, so the signal goes out on your patch cord. The plug has opened a switch.
       </Body>
       <Body>
-        This cutaway is a breaking jack on the source side — the top jack of a full-normal pair, for example. On the common
+        This cutaway shows a jack that breaks the normal on the source side — the top jack of a full-normal pair, for example. On the common
         half-normal bay this switch sits in the bottom (input) jack instead, so there your plug takes over the destination.
       </Body>
     </PatchbayRack>
@@ -282,12 +277,12 @@ function PageFullStates({ ctx }: { ctx: PageCtx }) {
   // paragraph below).
   const stateCaption =
     !state.topPlugged && !state.bottomPlugged
-      ? 'A — the normal carries source → destination. No cords required.'
+      ? 'A — the normal carries signal from the source to the destination. No cords required.'
       : state.topPlugged && !state.bottomPlugged
-        ? 'B — the top insertion broke the normal: the destination went silent, and the source rides your cord.'
+        ? 'B — the top insertion broke the normal: the destination went silent, and the signal goes out on your cord.'
         : !state.topPlugged && state.bottomPlugged
-          ? 'C — the bottom insertion broke it the other way: your patch replaced the source, which now dead-ends at its jack.'
-          : 'D — both patched: the pair no longer behaves as a pair. Two independent reroutes.';
+          ? 'C — the bottom insertion broke the normal too: your patch replaced the source, which now dead-ends at its jack.'
+          : 'D — both patched: the source feeds your top cord, and your bottom cord feeds the destination. The two routes are separate.';
   const chips = <GoalChips goals={goals} latched={latched} />;
   return (
     <PatchbayRack
@@ -352,7 +347,7 @@ function PageHalfSurprise({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Lead>
-        Same untouched starting picture as full-normal: source flowing to destination through the normal. But this bay is
+        This starts out looking just like full-normal: signal flows from the source to the destination through the normal. But this bay is
         HALF-NORMALLED. So — what’s different? Commit to a prediction before you touch anything.
       </Lead>
       <PredictCheck
@@ -389,8 +384,7 @@ function PageHalfSurprise({ ctx }: { ctx: PageCtx }) {
         <>
           <Card tone="ok">
             <Body>
-              There it is. The source still feeds its destination AND your cable. Where full-normal breaks, half-normal
-              shares. The next pages show why that is so useful — and where half-normal still breaks.
+              There it is. The source still feeds its destination AND your cable. The top jack of a full-normal pair would have cut the destination off; this one shares the signal. The next pages show why that is so useful — and where half-normal still breaks.
             </Body>
           </Card>
           <MantraCard />

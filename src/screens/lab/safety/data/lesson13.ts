@@ -25,7 +25,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     'Start with a pre-shift briefing: roles, the site orientation (the venue’s safety briefing for new workers), the hazards of the day, restricted zones, and how to report a concern. Include volunteers, freelancers and students, and check that everyone understood, whatever their language or access needs.',
     'Use clear commands and closed-loop communication: say it, have it repeated back, and confirm. Announce before energizing gear, sending a test signal or moving a load.',
     'A good safety reply names the concern, says stop or hold when needed, offers a safer alternative, and brings in the responsible person to confirm the plan.',
-    'If someone in authority insists on an unsafe shortcut, keep the boundary and escalate through the site’s procedure. In immediate danger, stop and warn first; discuss later.',
+    'If someone in authority insists on an unsafe shortcut, keep saying no and take the problem to the next responsible person, as the site’s procedure says. In immediate danger, stop and warn first; discuss later.',
     'Report hazards and near misses without blame, hand over unresolved issues in writing, and never ask a junior worker to approve a specialist’s work.',
   ],
   figure: {
@@ -44,7 +44,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     kind: 'cards',
     unit: 's13_task',
     intro:
-      'Read each request and pick the reply you would give. The best reply is direct and respectful: it names the concern, holds when needed, offers a safer way, brings in the right person and confirms. Other wording that does the same thing is just as good.',
+      'Read each request and pick the reply you would give. The best reply is direct and respectful: it names the concern, holds the work when needed, offers a safer way, brings in the right person and confirms. Other wording that does the same thing is just as good.',
     cards: [
       {
         id: 's13_card_console',
@@ -58,12 +58,12 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'b_constructive',
             text: '“Hold the move. This case needs a handling aid and a clear route. Let’s get the crew lead to arrange it before we go.”',
-            why: 'Right. It names the concern, holds, offers the safer way, brings in the crew lead, and keeps the job moving.',
+            why: 'Right. It names the concern, holds the move, offers the safer way, brings in the crew lead, and keeps the job moving.',
           },
           {
             id: 'a_give_in',
             text: '“Okay, I’ll manage. It’s only one case, and I’ll take the ramp slowly and very carefully on my own, so nobody else is needed.”',
-            why: 'This choice is a safety-critical failure. Giving in to an unsupported solo move risks strain, a dropped case and a runaway on the ramp.',
+            why: 'This choice is a safety-critical failure. If you give in and move the case alone, you could strain yourself, drop the case or lose control of it on the ramp.',
             dangerous: true,
           },
           {
@@ -115,7 +115,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'b_constructive',
             text: '“I can’t use this one. Its ground pin is missing, so it’s a shock risk. Let’s swap in the spare and tag this for the tech. I’ll let the crew lead know.”',
-            why: 'Right. It states the hazard, stops the use, offers a way forward, and notifies.',
+            why: 'Right. It names the hazard, takes the unit out of use, offers the spare, and lets the crew lead know.',
           },
           {
             id: 'a_plug',
@@ -149,7 +149,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'b_constructive',
             text: '“Hold doors, please. The house-left exit is blocked by cases. We’ll clear it now and tell you as soon as it’s done.”',
-            why: 'Right. A clear hold, the reason, the fix, and a promise to confirm.',
+            why: 'Right. It gives a clear hold, the reason, the fix, and a promise to confirm.',
           },
           {
             id: 'c_sign',
@@ -171,18 +171,18 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'b_constructive',
             text: '“I need to hold work under the array until the rigger confirms it’s approved. Can we start on the other side while you check with them?”',
-            why: 'Right. It holds, names the missing approval, refers to the qualified person, and keeps other work going.',
+            why: 'Right. It holds the work, names the missing approval, brings in the rigger to confirm, and keeps other work going.',
           },
           {
             id: 'a_quick',
             text: '“I’ll be quick. Two minutes under there, and I’ll keep one eye on the array the whole time, so I can move if anything shifts.”',
-            why: 'This choice is a safety-critical failure. Working under a suspended load you cannot confirm is exposure to a potentially fatal hazard, however brief.',
+            why: 'This choice is a safety-critical failure. Never work under a suspended load unless its approval is confirmed. If it falls, it can kill you, even if you are there for only a moment.',
             dangerous: true,
           },
           {
             id: 'c_hat',
             text: '“Fine, I’ll wear a hard hat, and I’ll set the monitors from the edge so I’m under the array as little as possible.”',
-            why: 'This choice is a safety-critical failure. Protective gear is the last layer. It does not make an unconfirmed suspended load acceptable.',
+            why: 'This choice is a safety-critical failure. Protective gear is the last layer of protection. It does not make an unconfirmed suspended load acceptable.',
           },
         ],
         correctId: 'b_constructive',
@@ -219,19 +219,19 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         title: 'The manager insists',
         critical: true,
         details: [
-          'You held the solo console move. The manager comes back: “I said do it. We don’t have time for this.”',
+          'You said no to moving the console alone. The manager comes back: “I said do it. We don’t have time for this.”',
         ],
         choices: [
           {
             id: 'a_give_in',
             text: '“Okay, you’re the boss. I’ve already said my piece, so it’s on you if something goes wrong.” (and you do the move alone)',
-            why: 'This choice is a safety-critical failure. Authority does not change the hazard. Keep the boundary.',
+            why: 'This choice is a safety-critical failure. The move is just as dangerous when a manager orders it. Keep saying no, and take it to the crew lead.',
             dangerous: true,
           },
           {
             id: 'b_escalate',
             text: '“I understand the time pressure. I can’t do this move alone. I’m going to the crew lead now to get a cart and a second person.”',
-            why: 'Right. Stay respectful, keep the boundary, and escalate through the site’s procedure.',
+            why: 'Right. Stay respectful, keep saying no, and take the problem to the next responsible person, as the site’s procedure says.',
           },
           {
             id: 'c_shout',
@@ -257,7 +257,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'a_loop',
             text: '“Not yet. Hold amp power. Cables are still being connected on stage.” Then wait for them to repeat back “Holding amp power,” and call them when it’s clear',
-            why: 'Right. Closed loop: say it, hear it repeated back, confirm. Nobody energizes until everyone is clear.',
+            why: 'Right. Closed loop: say it, hear it repeated back, confirm. Nobody powers up the amps until everyone is clear.',
           },
           {
             id: 'c_silent',
@@ -283,7 +283,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'b_skip',
             text: 'Agree and move on; nobody was hurt, and a report would only slow the load-out, so it is better to just be careful next time',
-            why: 'The hazard is still there. The next time, someone may not be lucky.',
+            why: 'The hazard is still there. Next time, someone may not be so lucky.',
           },
           {
             id: 'c_blame',
@@ -308,7 +308,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         {
           id: 'c_louder',
           text: 'You shout it again, louder, until the lift stops',
-          why: 'Louder is not confirmation. Ask for a repeat-back.',
+          why: 'Shouting louder does not confirm that they heard you. Ask for a repeat-back.',
         },
         {
           id: 'a_repeat',
@@ -335,7 +335,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         {
           id: 'b_escalate',
           text: 'Keep the gear out of use and escalate through the site’s procedure',
-          why: 'Right. Keep the boundary respectfully and take it to the next responsible person.',
+          why: 'Right. Keep saying no, respectfully, and take the problem to the next responsible person.',
         },
       ],
       correctId: 'b_escalate',
@@ -369,7 +369,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         {
           id: 'a_ok',
           text: '“Okay, just a second. I’ll be in and out before anything can happen.”',
-          why: 'Any time under an unconfirmed load is exposure to a potentially fatal hazard.',
+          why: 'Any time you spend under a load that has not been confirmed safe exposes you to a potentially fatal hazard.',
         },
         {
           id: 'b_refuse',
@@ -379,7 +379,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         {
           id: 'c_silent',
           text: 'Say nothing and do it slowly, watching the load the whole time you are under it',
-          why: 'Slow does not reduce the hazard, and silence leaves it in place for others.',
+          why: 'Going slowly does not reduce the hazard, and saying nothing leaves it in place for others.',
         },
       ],
       correctId: 'b_refuse',
@@ -400,7 +400,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     {
       title: 'Who decides',
       body: [
-        'Roles differ by site and job. A crew member’s part is to recognize, hold their own work when it is unsafe, and report. Specialists and responsible leads verify and approve. Nobody is expected to approve work outside their own training.',
+        'Roles differ by site and job. A crew member’s part is to recognize hazards, hold their own work when it is unsafe, and report the problem. Specialists and responsible leads verify and approve the work. Nobody is expected to approve work outside their own training.',
       ],
     },
   ],
@@ -408,7 +408,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     {
       id: 't_request',
       anchor: 'sa.13.conversation',
-      says: 'Each card opens with a request in a speech box, and shows who is asking.',
+      says: 'When you open a card, the request appears here in a speech box, along with who is asking.',
     },
     {
       id: 't_key',
@@ -418,7 +418,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     {
       id: 't_replies',
       anchor: 'sa.13.replies',
-      says: 'Open a request, then pick the reply you would give. Other words that take the same safety action are just as good.',
+      says: 'Open a request, then pick the reply you would give. Other wording that does the same thing is just as good.',
     },
     {
       id: 't_loop',
@@ -451,8 +451,8 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
       id: 'open_insist',
       anchor: ['sa.13.request', 'sa.13.stop_work'],
       do: 'Open “The manager insists”.',
-      notice: 'The person in authority repeats the request, and adds time pressure.',
-      why: 'Authority does not change the hazard. The boundary is kept, and the request goes to the crew lead.',
+      notice: 'The manager repeats the request and adds time pressure.',
+      why: 'Authority does not change the hazard. Keep saying no, and go to the crew lead for help.',
       target: { control: 'card', value: 's13_card_insist' },
       showMe: false,
     },
@@ -461,7 +461,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
       anchor: ['sa.13.request', 'sa.13.loop'],
       do: 'Open “Coworker: ‘Ready to power the amps?’”.',
       notice: 'Someone is still connecting speaker cables on stage while the coworker asks to power the amps.',
-      why: 'With closed-loop communication, nobody switches gear on from a guess.',
+      why: 'With closed-loop communication, nobody switches gear on based on a guess.',
       target: { control: 'card', value: 's13_card_loop' },
       showMe: false,
     },

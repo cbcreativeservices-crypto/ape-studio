@@ -20,6 +20,7 @@
  *      quotes is on that screen, and each fact (progress mode, the buttons,
  *      what makes a page count) is pinned against the code that renders it.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -161,7 +162,7 @@ describe('3. each guide quotes its page’s real names', () => {
     p3: ['LOOKING DOWN THE LARYNX · FRONT AT TOP', 'epiglottis', 'false fold', 'vocal fold', 'glottis', 'arytenoid', 'WHAT COMES OUT', 'WHAT THE MIC HEARS', 'THE PAIRS · SAME SHAPE, FOLDS OFF / ON', 'pulses → pitch + harmonics', 'SLOW MOTION · ABOUT', 'FULL SCREEN'],
     p4: ['FRONT', 'BACK', 'HIGH', 'LOW', 'F1', 'F2', 'F3', 'nearly closed', 'half open', 'rounded', 'FULL SCREEN'],
     p5: ['blue → red = quiet → loud', 'closure', 'release', 'hiss', 'nasal hum', 'vowel', 'Energy', 'At the microphone', 'UNDERSTANDING CHECK', 'FULL SCREEN'],
-    p6: ['NO FILTER', 'WITH A POP FILTER', '● air', ') sound', 'pop filter', 'capsule', 'AT THE CAPSULE', 'full scale', 'the loudest a recorder takes', 'WHY THE MESH WORKS', '100 times faster', 'FULL SCREEN'],
+    p6: ['NO FILTER', 'WITH A POP FILTER', '● air', ') sound', 'pop filter', 'capsule', 'AT THE CAPSULE', 'full scale', 'the loudest a recorder can take', 'WHY THE MESH WORKS', '100 times faster', 'FULL SCREEN'],
     p7: ['VOWEL · AH', '"S"', 'S LIVES HERE', '0 dB = loudest band', 'WHY IT EXISTS', 'WHY IT GETS WORSE', 'WHAT TO DO', 'FULL SCREEN'],
     p8: ['Direct voice', 'Room (reflections)', 'Plosive air', 'Proximity bass', 'Voice over noise', 'lips', 'UNDERSTANDING CHECK', 'FULL SCREEN'],
     p9: ['Typical adult male', 'Typical adult female', 'Typical child', 'typical, not fixed', 'TYPICAL, NOT FIXED', 'formants F1–F3', 'GOT IT ›', 'FULL SCREEN'],
@@ -349,7 +350,7 @@ describe('6. review findings 2026-10-31 — each vetted against the code before 
   });
   it('p10 + check: two FIXes start with the talker, so no guide says every first fix is "at the microphone"', () => {
     const fix = (id: string) => M.PROBLEMS.find((p: { id: string }) => p.id === id).fix as string;
-    assert.match(fix('clicks'), /^Water before the take/);
+    assert.match(fix('clicks'), /^Drink water before the take/);
     assert.match(fix('breath'), /^Turn the head slightly/);
     assert.ok(g('p10', 'changes').includes('Every FIX starts before any processing'));
     for (const id of ['p10', 'check']) assert.doesNotMatch(textOf(GUIDES[id]), /fix(es)? (starts )?at the microphone/i, id);
@@ -367,7 +368,7 @@ describe('6. review findings 2026-10-31 — each vetted against the code before 
     assert.equal(d12.plosiveDb, 0);
     assert.equal(d12.proximityDb.toFixed(0), '2');
     assert.doesNotMatch(g('p8', 'changes'), /Every bar is relative/);
-    assert.ok(g('p8', 'changes').includes('Plosive air to the puff at 12"') && g('p8', 'changes').includes('Proximity bass is the lift'));
+    assert.ok(g('p8', 'changes').includes('Plosive air with the puff at 12"') && g('p8', 'changes').includes('Proximity bass, a directional mic’s close-up lift'));
     // the full-screen readout may wrap to two lines
     assert.match(B, /<Text style=\{styles\.readout\} numberOfLines=\{2\}>\n\s*\{inches\}"/);
     assert.doesNotMatch(g('p8', 'control'), /one-line/);
@@ -530,13 +531,13 @@ describe('7. the what’s-left END screen guide (SPEECH_END_GUIDE)', () => {
     assert.match(B, /if \(n >= PASS_MARK && !isDone\) markDone\(\);/);
     // Fix round 2026-11-14 (owner: "Begin fixing all bugs found and do obvious … fixes"):
     // once tapped, the page says it is done instead of the button vanishing.
-    assert.match(B, /\{!ctx\.isDone \? <Btn label="GOT IT ›" tone="primary" onPress=\{ctx\.markDone\} \/> : <Text style=\{styles\.doneLine\}>✓ THIS MODULE IS DONE · NEXT MOVES ON<\/Text>\}/); // Phase 3, owner 2026-11-14 (decision 3, one name per unit of progress): Envelope/Speech say "module", as their strip does.
+    assert.match(B, /\{!ctx\.isDone \? <Btn label="GOT IT ›" tone="primary" onPress=\{ctx\.markDone\} \/> : <Text style=\{styles\.doneLine\}>✓ THIS MODULE IS DONE · TAP NEXT TO MOVE ON<\/Text>\}/); // Phase 3, owner 2026-11-14 (decision 3, one name per unit of progress): Envelope/Speech say "module", as their strip does.
     // goTo (a row tap / CONTENTS jump) never marks a page
     const goTo = PAGED.match(/const goTo = useCallback\([\s\S]*?\n  \}, \[/)![0];
     assert.doesNotMatch(goTo, /markDone/);
     const ch = END.changes.join(' ');
     // Phase 3, owner 2026-11-14 (decision 1, "a page counts when its own goal or check is met, not when opened"): hands-on modules are manualDone; Voices Differ is reading.
-    assert.ok(ch.includes('A module counts once you tap one of its main keys; NEXT › alone moves on without counting it') && ch.includes('counts with GOT IT › or NEXT ›') && ch.includes('Opening a module from a list counts nothing'));
+    assert.ok(ch.includes('A module counts once you tap one of its main keys; NEXT › alone moves on without counting it') && ch.includes('counts with GOT IT › or NEXT ›') && ch.includes('Just opening a module from a list does not count'));
     assert.ok(ch.includes('Check Yourself counts only at five right in one visit'));
     assert.ok(ch.includes('only once all four are right'));
     const blk = code('src/features/lab/understandingChecks.ts').match(/const SPEECH: readonly Q\[\] = \[([\s\S]*?)\n\];/);

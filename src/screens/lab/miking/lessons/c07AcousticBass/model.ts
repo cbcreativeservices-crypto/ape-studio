@@ -44,7 +44,7 @@ export function c07ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 130, prov: AIMED },
       micTypeIds: STAND,
       start: { d: 300, dx: -40, aimAt: { x: g.edge - 70, y: 0, z: 0 } },
-      tendency: 'Pitch, finger attack and some body together — a balanced first view. Too far toward the neck can turn it all string and finger; check the lowest notes, too.',
+      tendency: 'Pitch, finger attack and some body together — a balanced place to begin. Too far toward the neck, the mic may hear mostly strings and fingers; check the lowest notes, too.',
       checks: ['Clear of the fretting hand and the long neck’s path', 'The lowest string, across its whole range', 'How it changes as the player moves'],
     },
     {
@@ -61,7 +61,7 @@ export function c07ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 130, prov: AIMED },
       micTypeIds: STAND,
       start: { d: 300 },
-      tendency: 'A broader view of the top with less of the hole — a guitar starting point, worth trying here. If the low end booms, turn a little away from the sound hole.',
+      tendency: 'More of the whole top and less of the sound hole. This starting point is borrowed from the acoustic guitar, and it is worth trying here. If the low end booms, turn a little away from the sound hole.',
       checks: ['The fretting hand around the cutaway', 'Boom on the low notes: turn away from the hole', 'Compare with the neck-joint start at matched levels'],
     },
     {

@@ -27,15 +27,15 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "hip-hop-rap",
     "num": 2,
     "title": "Hip-Hop / Rap",
-    "line": "Lead vocal intelligibility riding on a kick/808 low end that hits hard but stays clean",
-    "origin": "The Bronx, New York, 1973 (DJ Kool Herc’s breakbeat parties); now global, with major regional scenes in Atlanta, LA, Houston, Chicago, London"
+    "line": "A clear lead vocal riding on a kick/808 low end that hits hard but stays clean",
+    "origin": "The Bronx, New York, 1973 (DJ Kool Herc’s breakbeat parties); now global, with major regional scenes in Atlanta, LA, Houston, Chicago and London"
   },
   {
     "id": "rock",
     "num": 3,
     "title": "Rock",
     "line": "The drums-and-bass engine with the lead vocal riding clearly on top",
-    "origin": "United States, mid-1950s (rock and roll from R&B and country); reshaped by British bands in the 1960s and into “classic rock” through the 1970s"
+    "origin": "United States, mid-1950s (rock and roll from R&B and country); reshaped by British bands in the 1960s; grew into “classic rock” through the 1970s"
   },
   {
     "id": "contemporary-rnb",
@@ -48,7 +48,7 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "edm-festival-electronic",
     "num": 5,
     "title": "EDM / Festival Electronic",
-    "line": "Kick-and-sub relationship: a short, tuned, punchy kick that the bass ducks around, translating to a massive sub array without mud",
+    "line": "Kick-and-sub relationship: a short, tuned, punchy kick that the bass ducks around, so the low end stays clear on a massive sub array",
     "origin": "Europe (Netherlands, Sweden, Belgium, UK) and US festival circuit, late 2000s–2010s; big-room and electro peaked around 2012–2016 and the sound persists in festival-pop crossovers"
   },
   {
@@ -62,29 +62,29 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "latin-pop",
     "num": 7,
     "title": "Latin Pop",
-    "line": "A clear, warm, emotionally forward lead vocal in which every Spanish or Portuguese word is understood",
+    "line": "A clear, warm, emotional lead vocal, up front in the mix, with every Spanish or Portuguese word understood",
     "origin": "Spain and Latin America from the 1960s–70s (balada romántica, Brazilian pop); Miami became the production hub in the 1980s–90s, followed by the global crossover boom from 1999 onward"
   },
   {
     "id": "reggaeton",
     "num": 8,
     "title": "Reggaeton",
-    "line": "The dembow (reggaeton's core drum pattern) pulse of kick, sub and snare/timbal, locked and huge, with a clear, upfront Spanish lead vocal riding on it",
+    "line": "The dembow, reggaeton’s core drum pattern: a pulse of kick, sub and snare/timbal, locked and huge, with a clear, upfront Spanish lead vocal riding on it",
     "origin": "Panama’s Spanish-language reggae (late 1980s) and Puerto Rico’s “underground” scene (early–mid 1990s), built on the Jamaican Dem Bow riddim (instrumental backing track); global from 2004, with Latin trap growing out of Puerto Rico from the mid-2000s and breaking through in the mid-2010s"
   },
   {
     "id": "regional-mexican",
     "num": 9,
     "title": "Regional Mexican",
-    "line": "The lead singer’s words and emotion on top of a firmly locked low end (tuba, tololoche (upright bass), guitarrón (large acoustic bass) or bass)",
-    "origin": "Mexico and the US borderlands: banda (Mexican brass band) from Sinaloa (1880s onward), mariachi from Jalisco and western Mexico (19th century, standardized by the 1950s), norteño (northern Mexican accordion music) from Nuevo León/Texas (late 1800s–1930s), corridos tumbados (laid-back, trap-flavored corridos) from Sinaloa, Sonora and Los Angeles (late 2010s)"
+    "line": "The lead singer’s words and emotion on top of a firmly locked low end: tuba, tololoche (upright bass), guitarrón (large acoustic bass) or electric bass",
+    "origin": "Mexico and the US borderlands: banda (Mexican brass band) from Sinaloa (1880s onward), mariachi from Jalisco and western Mexico (19th century, standardized by the 1950s), norteño (northern Mexican accordion music) from Nuevo León/Texas (late 1800s–1930s), corridos tumbados (laid-back, trap-flavored story songs) from Sinaloa, Sonora and Los Angeles (late 2010s)"
   },
   {
     "id": "k-pop",
     "num": 10,
     "title": "K-pop",
     "line": "Every member’s voice identifiable and on top of a hard, bright, fully produced track, with the low end punching underneath",
-    "origin": "South Korea (Seoul); modern form from Seo Taiji and Boys (1992) and the agency “idol” system of SM, YG and JYP from the mid-1990s; “Hallyu” (Korean pop-culture) wave across Asia from the late 1990s, going global in the 2010s"
+    "origin": "South Korea (Seoul); modern form from Seo Taiji and Boys (1992) and the agency “idol” system of SM, YG and JYP from the mid-1990s; then the “Hallyu” (Korean pop culture) wave across Asia from the late 1990s, going global in the 2010s"
   },
   {
     "id": "alternative-indie-rock",
@@ -111,7 +111,7 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "afrobeats",
     "num": 14,
     "title": "Afrobeats",
-    "line": "The percussion groove — rimshot, shakers and the clave (a one- or two-bar rhythm key) pattern — bright and forward, with the lead vocal hook riding on it",
+    "line": "The percussion groove — rimshot, shakers and the clave (a one- or two-bar rhythm that guides the groove) — bright and forward, with the lead vocal hook riding on it",
     "origin": "Lagos, Accra and the London diaspora, 2000s–2010s; the umbrella term “Afrobeats” was popularized by UK DJ Abrantee around 2011. Related to, but not the same as, Fela Kuti’s 1970s Afrobeat"
   },
   {
@@ -126,7 +126,7 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "num": 16,
     "title": "Film & Video Game Score",
     "line": "Serving the picture: clarity of the main theme without masking dialogue, and stems (separate group mixes) that the film’s final mix or the game engine can actually use",
-    "origin": "Hollywood studio orchestras from the 1930s; hybrid orchestra-plus-synth scoring grew out of Los Angeles and London from the 1980s–2000s; game scores went orchestral from the late 1990s"
+    "origin": "Hollywood studio orchestras from the 1930s; hybrid orchestra-plus-synth scoring grew out of Los Angeles and London from the 1980s to the 2000s; game scores went orchestral from the late 1990s"
   },
   {
     "id": "trap",
@@ -174,7 +174,7 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "hard-rock",
     "num": 23,
     "title": "Hard Rock",
-    "line": "The riff: big, mid-forward guitars locked to kick, snare and bass, with a lead vocal that cuts through without being buried",
+    "line": "The riff: big, mid-forward guitars locked to kick, snare and bass, with a lead vocal that still cuts through clearly",
     "origin": "UK and USA, mid-to-late 1960s (from blues rock, garage and psychedelia); arena rock peak in the 1970s–80s; post-grunge and “active rock” radio from the mid-1990s on"
   },
   {
@@ -195,21 +195,21 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "indie-pop",
     "num": 26,
     "title": "Indie Pop",
-    "line": "An intimate, close lead vocal that feels like one person talking to you, sitting inside (not above) a soft, textured bed",
-    "origin": "UK and US, mid-1980s: C86 jangle/twee (Sarah Records, K Records) and 4AD dream pop (Cocteau Twins); revived as bedroom pop online from about 2015 (Clairo, girl in red, Cuco, Rex Orange County)"
+    "line": "An intimate, close lead vocal that feels like one person talking to you, set only a little above a soft, textured bed of instruments",
+    "origin": "UK and US, mid-1980s: jangly, gentle guitar pop, called C86 or twee (Sarah Records, K Records), and dream pop on the 4AD label (Cocteau Twins); revived as bedroom pop online from about 2015 (Clairo, girl in red, Cuco, Rex Orange County)"
   },
   {
     "id": "punk-pop-punk",
     "num": 27,
     "title": "Punk / Pop-Punk",
-    "line": "A tight, driving drums-guitars wall with the lead vocal and its hooks always intelligible on top",
+    "line": "A tight, driving wall of drums and guitars, with the lead vocal and its hooks always clear on top",
     "origin": "New York and London, 1975–80 (Ramones, Sex Pistols, The Clash); US hardcore from 1979–81 (DC, Southern California); pop-punk from the Bay Area and SoCal scenes into the 1990s mainstream; emo-pop and the Warped Tour era 1995–2010s"
   },
   {
     "id": "reggae",
     "num": 28,
     "title": "Reggae",
-    "line": "Drum and bass: a deep, round, melodic bass line locked to a dry one-drop kick, with the lead vocal clear on top",
+    "line": "Bass and drums: a deep, round, melodic bass line locked to a dry one-drop kick (on beat three), with the lead vocal clear on top",
     "origin": "Kingston, Jamaica, late 1960s (out of ska and rocksteady); roots and dub (echo-heavy remix style) through the 1970s; UK sound systems in London from the mid-1950s and lovers rock there from the mid-1970s"
   },
   {
@@ -217,34 +217,34 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "num": 29,
     "title": "Sertanejo",
     "line": "The two lead voices in tight, intelligible harmony on top of a crowd that sings every word",
-    "origin": "Brazilian interior (São Paulo, Minas Gerais, Goiás, Paraná, Mato Grosso do Sul), from 1920s música caipira (rural folk music); electrified in the late 1960s, romantic-pop in the 1980s–90s, “sertanejo universitário” (“college” sertanejo) from the mid-2000s"
+    "origin": "Brazilian interior (São Paulo, Minas Gerais, Goiás, Paraná, Mato Grosso do Sul), from 1920s música caipira (rural folk music); electrified in the late 1960s, romantic pop in the 1980s–90s, “sertanejo universitário” (“college” sertanejo) from the mid-2000s"
   },
   {
     "id": "punjabi-pop-bhangra",
     "num": 30,
     "title": "Punjabi Pop / Bhangra",
-    "line": "Dhol-driven groove locked to the low end (808 or bass), with the Punjabi lead vocal riding clearly on top",
-    "origin": "Punjab (India/Pakistan) harvest and wedding folk; staged bhangra from the 1950s; electrified by UK diaspora bands (Birmingham, Coventry, Bradford, Southall) in the 1980s; reshaped by Canadian (Brampton, Surrey) and Indian Punjabi pop/hip-hop since the 2010s"
+    "line": "A groove driven by the dhol (big barrel drum) and locked to the low end (808 or bass), with the Punjabi lead vocal riding clearly on top",
+    "origin": "Punjab (India/Pakistan) harvest and wedding folk music; staged bhangra from the 1950s; electrified by UK diaspora bands (Birmingham, Coventry, Bradford, Southall) in the 1980s; reshaped by Canadian (Brampton, Surrey) and Indian Punjabi pop/hip-hop since the 2010s"
   },
   {
     "id": "blues",
     "num": 31,
     "title": "Blues",
-    "line": "The singer’s voice and the lead instrument (guitar or harp) in conversation, riding on a loose, swinging rhythm section",
+    "line": "The singer’s voice and the lead instrument (guitar or harmonica) in conversation, riding on a loose, swinging rhythm section",
     "origin": "Mississippi Delta and the U.S. South, early 1900s (first Delta recordings late 1920s); electrified in Chicago in the late 1940s–1950s via the Great Migration; blues-rock from 1960s Britain and Texas"
   },
   {
     "id": "funk",
     "num": 32,
     "title": "Funk",
-    "line": "The interlocking groove: kick, snare/ghost notes, hi-hat and bass landing hard on “the one,” with every rhythm part audible as its own voice",
+    "line": "The interlocking groove: kick, snare/ghost notes, hi-hat and bass landing hard on “the one” (the first beat of the bar), with every rhythm part audible as its own voice",
     "origin": "United States, mid-1960s: James Brown’s band, Sly & the Family Stone (Bay Area), the Meters (New Orleans); P-Funk (Detroit/New Jersey) and big-band funk (Earth, Wind & Fire, Tower of Power, Kool & the Gang) in the 1970s; electro-funk, go-go and modern revival funk followed"
   },
   {
     "id": "techno",
     "num": 33,
     "title": "Techno",
-    "line": "The kick and the low end: a mono, solid, physical four-on-the-floor that never distorts over hours",
+    "line": "The kick and the low end: a solid, physical kick on every beat (four-on-the-floor), in mono, that stays free of distortion for hours",
     "origin": "Detroit, USA, mid-1980s (Juan Atkins, Derrick May, Kevin Saunderson); Berlin after the Wall fell in 1989 (Hard Wax, Tresor 1991, Ostgut, Berghain 2004)"
   },
   {
@@ -258,71 +258,71 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "brazilian-funk",
     "num": 35,
     "title": "Brazilian Funk (Baile Funk)",
-    "line": "The beat’s low end — kick, surdo-like tamborzão hits and 808 — hitting hard and clean in mono, with the MC’s hook clear on top",
+    "line": "The beat’s low end — kick, the deep drums of the tamborzão (the funk drum-machine beat) and 808 — hitting hard and clean in mono, with the MC’s hook clear on top",
     "origin": "Rio de Janeiro favelas (hillside working-class neighborhoods) and subúrbios (outer working-class suburbs), mid/late 1980s, when Miami bass and electro filled sound-system bailes (dance parties); Portuguese-language from 1989; tamborzão (the funk drum-machine beat) from 1998; funk paulista (São Paulo funk), ostentação (flashy “bling” funk) and mandelão (stripped, distorted São Paulo funk) from the late 2000s–2010s"
   },
   {
     "id": "dancehall",
     "num": 36,
     "title": "Dancehall",
-    "line": "The riddim’s (backing track’s) kick-and-bass weight with the deejay’s (chanting MC’s) voice cutting through clearly on top",
+    "line": "The kick-and-bass weight of the riddim (backing track), with the voice of the deejay (chanting MC) cutting through clearly on top",
     "origin": "Kingston, Jamaica, late 1970s (out of reggae and sound system culture); went digital with “Sleng Teng” in 1985; global pop crossover from the early 1990s, peaking in the 2000s"
   },
   {
     "id": "amapiano",
     "num": 37,
     "title": "Amapiano",
-    "line": "The log drum: weighty in the sub, woody and pitched in the mids, landing between the kicks without masking them",
+    "line": "The log drum (amapiano’s main bass sound): weighty in the sub, woody and pitched in the mids, landing between the kicks without masking them",
     "origin": "Gauteng townships, South Africa (Mamelodi, Atteridgeville, Soweto, Alexandra, Katlehong), roughly 2012–2016; rooted in kwaito (South African township house), deep house, Bacardi (Pretoria township house) and jazz; national breakout 2019"
   },
   {
     "id": "salsa",
     "num": 38,
     "title": "Salsa",
-    "line": "The rhythm-section lock of piano montuno (the piano's repeating syncopated pattern), bass tumbao (the bass's repeating rhythm pattern), congas and bells, with the sonero (lead improvising singer) and coro clearly on top",
-    "origin": "New York City, mid-1960s–1970s (Fania era), rooted in Cuban son montuno (Cuban son built on a vamp), mambo (1940s–50s Cuban big-band dance style) and guaracha (fast, playful Cuban song style) with Puerto Rican players and arrangers; later centers in Puerto Rico, Colombia (Cali), Venezuela and Miami. Salsa romántica (smooth romantic salsa) from the mid-1980s"
+    "line": "A tight lock between piano montuno (the piano's repeating syncopated pattern), bass tumbao (the bass's repeating rhythm pattern), congas and bells, with the sonero (lead improvising singer) and coro (vocal chorus) clearly on top",
+    "origin": "New York City, mid-1960s–1970s (Fania era), rooted in Cuban son montuno (Cuban son built on a short repeating pattern), mambo (1940s–50s Cuban big-band dance style) and guaracha (fast, playful Cuban song style) with Puerto Rican players and arrangers; later centers in Puerto Rico, Colombia (Cali), Venezuela and Miami. Salsa romántica (smooth romantic salsa) from the mid-1980s"
   },
   {
     "id": "bachata",
     "num": 39,
     "title": "Bachata",
-    "line": "The lead vocal and the requinto trading phrases on top of a steady güira and bass pulse that dancers can feel",
+    "line": "The lead vocal and the requinto (lead guitar) trading phrases on top of a steady pulse of güira (metal scraper) and bass that dancers can feel",
     "origin": "Dominican Republic, early 1960s (first recording 1962), from rural bolero (slow romantic song) and son (Cuban roots song style) traditions played in working-class bars; electrified in the 1980s; “urban bachata” grew among Dominican-Americans in New York from the late 1990s"
   },
   {
     "id": "cumbia",
     "num": 40,
     "title": "Cumbia",
-    "line": "The bass-and-güiro groove: the bass on 1, 2 and the “and” of 2, with the scraper’s steady chop always audible",
-    "origin": "Caribbean coast of Colombia (Magdalena River basin, Depresión Momposina), documented by the early 1800s; urbanized by Discos Fuentes-era orchestras in the 1940s–60s, then spread into Mexican sonidera (Mexican sound-system style) and tecnocumbia (keyboard-driven cumbia), Peruvian chicha (psychedelic cumbia, late 1960s) and Argentine villera (shantytown cumbia, 1999)"
+    "line": "The groove of bass and güiro (scraped gourd): the bass on 1, 2 and the “and” of 2, with the güiro’s steady scrape always audible",
+    "origin": "Caribbean coast of Colombia (Magdalena River basin, Depresión Momposina), documented by the early 1800s; urbanized by Discos Fuentes-era orchestras in the 1940s–60s, then spread into Mexican sonidera (sound-system style) and tecnocumbia (keyboard-driven cumbia), Peruvian chicha (psychedelic cumbia, late 1960s) and Argentine villera (shantytown cumbia, 1999)"
   },
   {
     "id": "arabic-pop",
     "num": 41,
     "title": "Arabic Pop",
-    "line": "The lead vocal, with every ornament, microtone and word clear, riding on a locked darbuka (goblet drum)/kick groove",
+    "line": "The lead vocal, with every ornament, microtone and word clear, riding on a locked groove of darbuka (goblet drum) and kick",
     "origin": "Cairo and Beirut from the 1970s (out of Egyptian film music and the firqa orchestra tradition); Gulf “Khaleeji” pop rising strongly since about 2000"
   },
   {
     "id": "turkish-pop",
     "num": 42,
     "title": "Turkish Pop",
-    "line": "The lead vocal, with every ornament and word clear, riding over a darbuka-and-kick groove that makes people dance",
+    "line": "The lead vocal, with every ornament and word clear, riding over a groove of darbuka (goblet drum) and kick that makes people dance",
     "origin": "Turkey (Istanbul studios and stages), from late-1950s Western covers and the 1960s–70s aranjman (Turkish-lyric cover songs) era; reshaped by arabesk (melancholic Arab-influenced style, late 1960s–80s) and the 1990s pop boom led by Sezen Aksu and Tarkan"
   },
   {
     "id": "dangdut",
     "num": 43,
     "title": "Dangdut",
-    "line": "The kendang: the low “dhut” and the crisp “tak” must punch through with the lead vocal riding on top",
-    "origin": "Indonesia: grew from Orkes Melayu (Malay orchestra) in Jakarta and Surabaya (1950s–60s) into dangdut in the late 1960s–70s; dangdut koplo (fast East-Java style) developed in East Java (Surabaya/Sidoarjo area) in the late 1990s–2000s"
+    "line": "The kendang (hand drums): the low “dhut” and the crisp “tak” must punch through, with the lead vocal riding on top",
+    "origin": "Indonesia: grew from Orkes Melayu (Malay orchestra) in Jakarta and Surabaya (1950s–60s) into dangdut in the late 1960s–70s; dangdut koplo (faster dangdut style) developed in East Java (Surabaya/Sidoarjo area) in the late 1990s–2000s"
   },
   {
     "id": "mpb-bossa-nova",
     "num": 44,
     "title": "MPB / Bossa Nova",
     "line": "The voice and the nylon-string guitar as an equal, intimate pair, with every word of Portuguese clear",
-    "origin": "Rio de Janeiro’s Zona Sul (Copacabana, Ipanema), late 1950s for bossa nova; MPB (Música Popular Brasileira, Brazilian popular music) grows out of it from the mid-1960s across Brazil; pagode (informal party samba) rose from samba circles in Rio’s subúrbios (working-class suburbs; Cacique de Ramos, late 1970s)"
+    "origin": "Rio de Janeiro’s Zona Sul (Copacabana, Ipanema), late 1950s for bossa nova; MPB (Música Popular Brasileira, Brazilian popular music) grew out of it from the mid-1960s across Brazil; pagode (informal party samba) rose from samba circles in Rio’s subúrbios (working-class suburbs; Cacique de Ramos, late 1970s)"
   },
   {
     "id": "drum-and-bass",
@@ -336,21 +336,21 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "num": 46,
     "title": "Lo-fi / Chillhop",
     "line": "The warm, swung drum-and-keys pocket: a soft, round kick and dusty snare under a mellow, filtered chord loop, with nothing harsh",
-    "origin": "Instrumental hip-hop beat scenes of the late 1990s–2000s (J Dilla and Madlib in the US, Nujabes in Tokyo); grew into a streaming genre from about 2013–2017, driven by a French 24/7 livestream and a Rotterdam label"
+    "origin": "Instrumental hip-hop beat scenes of the late 1990s–2000s (J Dilla and Madlib in the US, Nujabes in Tokyo); grew into a streaming genre from about 2013–2017, driven by the French 24/7 livestream now called Lofi Girl and the Rotterdam label Chillhop Music"
   },
   {
     "id": "bluegrass-americana",
     "num": 47,
     "title": "Bluegrass / Americana",
-    "line": "Vocal harmony and lyric intelligibility over a clear, uncluttered acoustic ensemble that still sounds like real wood and strings",
-    "origin": "Bluegrass: Appalachian roots, crystallized by Bill Monroe’s Blue Grass Boys on the Grand Ole Opry, Nashville, December 1945. Americana: U.S. roots umbrella named in the mid-1990s; Americana Music Association founded 1999"
+    "line": "Vocal harmony, with every word easy to understand, over a clear, uncluttered acoustic ensemble that still sounds like real wood and strings",
+    "origin": "Bluegrass: Appalachian roots, crystallized by Bill Monroe’s Blue Grass Boys on the Grand Ole Opry, Nashville, December 1945. Americana: an umbrella name for U.S. roots music, in use since the mid-1990s; Americana Music Association founded 1999"
   },
   {
     "id": "musical-theatre",
     "num": 48,
     "title": "Musical Theater",
     "line": "Every word intelligible — lyrics and dialogue carry the story — with voices that seem to come from the actor, not the speakers",
-    "origin": "Broadway (New York) and London’s West End, from operetta and vaudeville roots in the early 1900s; radio-mic’d “megamusical” sound from the 1980s; now worldwide touring and resident productions"
+    "origin": "Broadway (New York) and London’s West End, from operetta and vaudeville roots in the early 1900s; wireless-mic “megamusical” sound from the 1980s; now worldwide touring and resident productions"
   },
   {
     "id": "disco-nu-disco",
@@ -364,6 +364,6 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "num": 50,
     "title": "French Variété / Chanson",
     "line": "The lead vocal and every word of the French text — clear, natural, and in front",
-    "origin": "France (Paris above all), with Belgium, Switzerland and Québec; roots in 19th-century cafés-concerts (music cafés) and Montmartre cabarets, the 1950s Left Bank singer-songwriters (Brassens, Brel, Ferré, Barbara), 1960s yé-yé (1960s French teen pop) and TV variété, to today’s French pop (Stromae, Angèle, Clara Luciani)"
+    "origin": "France (Paris above all), with Belgium, Switzerland and Québec; roots in 19th-century cafés-concerts (music cafés) and Montmartre cabarets, the 1950s Left Bank singer-songwriters (Brassens, Brel, Ferré, Barbara), 1960s yé-yé (French teen pop) and TV variété; today, French-language pop (Stromae, Angèle, Clara Luciani)"
   }
 ];

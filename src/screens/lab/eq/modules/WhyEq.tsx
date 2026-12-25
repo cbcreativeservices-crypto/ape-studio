@@ -149,8 +149,8 @@ export function WhyEqModule(p: EqModuleComponentProps) {
       {controls}
 
       <Text style={styles.caption}>
-        Boosting and cutting are both legitimate tools — sometimes lowering the unwanted region is
-        more effective than raising everything around it, but boosting is not inherently wrong.
+        Boosting and cutting are both legitimate tools. Sometimes lowering the unwanted region is
+        more effective than raising everything around it.
       </Text>
 
       {/* Work done (phase 3, owner's decision 1): this module counts when its check is answered right. */}

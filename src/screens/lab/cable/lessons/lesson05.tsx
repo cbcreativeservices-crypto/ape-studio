@@ -98,8 +98,7 @@ export function Lesson05Body() {
 
       <Eyebrow text="THE FOUR DIFFERENT CONNECTIONS" />
       <Text style={s.body}>
-        “Hooking up a loudspeaker” is four different connections, none interchangeable. Powered = the amplifier is
-        inside the box; passive = the amplifier is a separate box.
+        “Hooking up a loudspeaker” can mean four different connections, and none can replace another. A powered loudspeaker has its amplifier inside the cabinet; a passive one needs a separate amplifier.
       </Text>
       {FOUR_CONNECTIONS.map((c) => (
         <DetailCard key={c.id}>
@@ -114,8 +113,7 @@ export function Lesson05Body() {
 
       <Eyebrow text="THE LOUDSPEAKER CONNECTORS" />
       <Text style={s.body}>
-        Tap each family that carries amplifier output to a passive loudspeaker — including the legacy plug that looks
-        exactly like an instrument plug.
+        Each of these carries amplifier output to a passive loudspeaker — even the older plug that looks exactly like an instrument plug. Tap each one.
       </Text>
       <View style={s.chipWrap}>
         {SPEAKER_CONNECTORS.map((c) => (
@@ -166,7 +164,7 @@ export function Lesson05Body() {
           <DetailCard>
             <Text style={s.cardTitle}>{`${scen.from}  →  ${scen.to}`}</Text>
             <Text style={s.hint}>
-              Pick the connection type and cable that make this link. Wrong picks stay open — keep trying.
+              Pick the connection type and cable that make this link. If a pick is wrong, try again.
             </Text>
             <View style={s.chipWrap}>
               {scenOptions.map((opt) => (

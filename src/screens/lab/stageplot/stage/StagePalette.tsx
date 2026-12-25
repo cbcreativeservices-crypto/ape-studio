@@ -310,7 +310,7 @@ export function StagePalette({
         <Text style={styles.heading} accessibilityRole="header">
           A NEW MONITOR DEVICE
         </Text>
-        <Button label="ADD IT TO THE MONITOR PLAN TOO ›" onPress={() => openDevice(item)} a11yLabel="Add a new monitor device with this symbol. The next step shows the choices first." />
+        <Button label="ADD IT TO THE MONITOR PLAN TOO ›" onPress={() => openDevice(item)} a11yLabel="Add a new monitor device with this symbol. The next step shows the choices before anything is added." />
         <Text style={styles.heading}>OR</Text>
         <Button label="ONLY A DRAWING" a11yLabel="Only a drawing: it is not in the monitor plan" onPress={() => done(kind, item.name, (q, at) => stageAddDrawing(q, kind, at, { visualOnly: true }))} />
         <Button label="GO TO MONITORS ›" onPress={onGoMonitors} a11yLabel="Go to the Monitors area. Nothing is added." />
@@ -333,7 +333,7 @@ export function StagePalette({
       {kind === 'choir' ? (
         <>
           <Text style={styles.heading} accessibilityRole="header">
-            HOW BIG IS THE CHOIR
+            HOW BIG THE CHOIR IS
           </Text>
           <ChoirSize value={choir} onChange={(c) => setChoir(spChoirClean(c))} />
         </>

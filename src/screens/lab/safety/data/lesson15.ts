@@ -22,10 +22,10 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
   points: [
     'The workflow: choose a site, read the brief (your role, the task, the site rules and what resources you have), inspect each zone and object, then classify what you found.',
     'For each hazard, name who could be harmed (crew, performers, the public, yourself) and how badly: minor, serious, or potentially fatal or life-altering.',
-    'Choose one or more controls, strongest kind first (removing the hazard before guarding it, with PPE last), and the decision: proceed, correct, hold, or emergency. PPE never turns an uncontrolled major hazard into an approved state.',
-    'Inspected is not corrected. Some controls need another authorized person, so they show “pending qualified confirmation” until that person acts, never an instant repair.',
+    'Choose one or more controls, strongest kind first (removing the hazard before guarding it, with PPE last), and the decision: proceed, correct, hold, or emergency. PPE never makes an uncontrolled major hazard acceptable.',
+    'Inspected is not corrected. Some controls need another authorized person, so they show “pending qualified confirmation” until that person acts. Choosing the control is never an instant repair.',
     'Some objects are normal, acceptable items. Mark them as no apparent hazard when the facts given show none, and do not take an unsafe action on them.',
-    'The result is a simulated state, then a debrief that walks through anything you missed so you can try again. It is never a certificate that a real site has no hazards.',
+    'The result is a simulated state: it shows which hazards you addressed in this exercise. A debrief then walks through anything you missed so you can try again. The result is never a certificate that a real site has no hazards.',
   ],
   figure: {
     caption:
@@ -36,7 +36,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
       'Object card',
       'Status: inspected',
       'Status: held, pending qualified confirmation',
-      'Status: simulated controls addressed',
+      'Status: hazard addressed in this exercise',
       'Decision: proceed, correct, hold, emergency',
       'Stop-work symbol',
     ],
@@ -45,7 +45,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
     kind: 'cards',
     unit: 's15_task',
     intro:
-      'Before you start an inspection, three short practice cards about how the workflow works. Then choose a site and inspect it.',
+      'Before you start an inspection, answer three short practice cards about the workflow. Then choose a site and inspect it.',
     cards: [
       {
         id: 's15_card_inspected',
@@ -116,12 +116,12 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
           {
             id: 'b_adapter',
             text: 'Classify it as a hazard and fit a three-pin adapter to ground it',
-            why: 'Taking an unsafe or needless action on a normal item counts against you. Read the label before deciding.',
+            why: 'The label says this supply is double-insulated, so it needs no ground pin and no adapter. An unsafe or needless action on a normal item counts against you, so read the label before deciding.',
           },
           {
             id: 'c_unknown',
             text: 'Classify it as a hazard to be careful, since two pins mean no ground',
-            why: 'Calling a normal item a hazard is not the careful choice: false hazards hide the real ones. Here the label and the plug tell you what you need.',
+            why: 'Calling a normal item a hazard is not the careful choice: false hazards hide the real ones. Here the label and the plug tell you what you need to know.',
           },
         ],
         correctId: 'a_normal',
@@ -136,7 +136,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
         {
           id: 'b_no',
           text: 'No, it needs a control and a decision, and is addressed only once the control is in place',
-          why: 'Right. Inspected is not corrected.',
+          why: 'Right. Inspecting an object does not correct the hazard.',
         },
         {
           id: 'a_yes',
@@ -163,7 +163,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
         {
           id: 'c_cert',
           text: '“Certified”, once you add a hard hat and a warning sign below it',
-          why: 'PPE never turns an uncontrolled major hazard into an approved state, and the simulation never certifies a site.',
+          why: 'PPE never makes an uncontrolled major hazard acceptable, and the simulation never certifies a site.',
         },
         {
           id: 'a_pending',
@@ -185,7 +185,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
         {
           id: 'b_real',
           text: 'Real workplaces still need site-specific checks and qualified approvals',
-          why: 'Right. Simulated controls addressed is not the same as a real site with no hazards.',
+          why: 'Right. Addressing the hazards in a simulation does not mean a real site has no hazards.',
         },
         {
           id: 'c_qualified',
@@ -206,13 +206,13 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
     {
       title: 'Guided practice and the final inspection',
       body: [
-        'In guided practice, hazards are marked to help you learn. In the final inspection, nothing is marked and there is no count of hazards to find. The list view gives the same information as the drawing and never gives away the answers.',
+        'In guided practice, hazards are marked to help you learn. In the final inspection, nothing is marked and there is no count of hazards to find. In both, the list gives the same information as the drawing and adds no extra hints.',
       ],
     },
     {
       title: 'Why some decisions are critical',
       body: [
-        'A critical object is a must-get-right decision: an imminent danger, or a serious hazard whose safety cannot be established. Missing one, or taking an unsafe action, means the inspection is retried, however many others you got right.',
+        'A critical object is one you must get right: an imminent danger, or something that could cause serious harm and cannot be confirmed safe. If you miss one, or take an unsafe action, you must retry the inspection, however many others you got right.',
       ],
     },
   ],
@@ -225,7 +225,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
     {
       id: 't_key',
       anchor: 'sa.15.key',
-      says: 'The key names each workflow step, the brief, the object card, its status tags and the four decisions.',
+      says: 'The key names the marks for a workflow step, the brief, the object card, its status tags, the four decisions and the stop-work symbol.',
     },
     {
       id: 't_status',
@@ -287,7 +287,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
     {
       id: 'read_debrief',
       anchor: 'sa.15.debrief',
-      do: 'Look at the foot of the site: the debrief appears there.',
+      do: 'Look below the site’s list of objects: the debrief appears there.',
       notice: 'The debrief appears here when the inspection is finished: what was addressed, anything missed and why, and a retry.',
       why: 'The debrief explains each missed item, so the next try can get it right.',
     },

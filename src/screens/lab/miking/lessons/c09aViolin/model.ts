@@ -37,7 +37,7 @@ const start = (z: Omit<DocumentedZone, 'start'>, gen: Iterable<DocumentedZone['s
 const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   id: 'vn.front',
   label: 'In front of the violin, a little above it',
-  band: 'Try about 0.5–1.2 m (about 1.6–3.9 ft) from the bridge, in front of the player and a little above the violin, aimed at the bridge and top — a modest place to begin.',
+  band: 'Try about 0.5–1.2 m (about 1.6–3.9 ft) from the bridge, in front of the player and a little above the violin, aimed at the bridge and top — a suggested place to begin.',
   kind: 'trial',
   src: 'LESSON',
   quote: 'begin with one mic in front and somewhat above the violin, looking toward the bridge/top region while remaining well outside the bow’s full sweep … A practical solo trial is approximately 0.5–1.2 m (1.5–4 ft) (L9)',
@@ -49,8 +49,8 @@ const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 25, prov: ill('aimed at the bridge and top: within 25° (the lab’s tolerance)') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.bridgeTop, FRONT, 35, 500, 1200),
-  tendency: 'The whole violin blended — strings, body and some room. More of the room and the neighbors comes with it. A modest place to begin; move it and listen.',
-  checks: ['The bow’s full sweep and the bow arm stay clear of the mic and stand', 'Quiet bow starts, string changes and the loudest passage', 'How much room and how many neighbors it hears'],
+  tendency: 'The whole violin blended — strings, body and some room. You also hear more of the room and the neighbors than with a closer mic. This is a suggested place to begin; move the mic and listen.',
+  checks: ['The bow’s full sweep and the bow arm stay clear of the mic and stand', 'Quiet bow starts, string changes and the loudest passage', 'How much of the room and the neighboring players the mic hears'],
 };
 
 const CLOSE_Z: Omit<DocumentedZone, 'start'> = {
@@ -87,7 +87,7 @@ const SIDE_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 40, prov: ill('aimed at the body: within 40°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(RIB_T, ax.y, 50, 50, 100),
-  tendency: 'Separation on a busy stage, with a closer, more local color. The player must stay with it: mark the spot.',
+  tendency: 'Separation on a busy stage, with a closer sound that favors one part of the violin. The player must stay in place at the mic: mark the spot.',
   checks: ['The bow arm at the frog and at the tip', 'The player’s movement away from the mic', 'Feedback with the monitors on'],
 };
 
@@ -106,8 +106,8 @@ const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 50, prov: ill('aimed at the bridge and top, away from the head: within 50°') },
   requires: { micTypeIds: ['strMini'] },
   draw: { side: zoneDisc('side', add(A.bridgeFoot, scale(norm(add(ax.z, scale(ax.y, -1))), 50)), 30), top: zoneDisc('top', add(A.bridgeFoot, scale(norm(add(ax.z, scale(ax.y, -1))), 50)), 30) },
-  tendency: 'A steady close sound as the player moves — aimed at the bridge it is brighter; toward an f-hole, more level and a little duller. A narrower, more colored picture than a stand mic.',
-  checks: ['A clip made for this violin, fitted to its depth, with the player’s agreement', 'Nothing touches the bridge or the varnish; the bow never meets the gooseneck', 'Chin rest, shoulder rest and the full bow, then the cable'],
+  tendency: 'A steady close sound as the player moves — aimed at the bridge it is brighter; toward an f-hole, more level and a little duller. It gives a narrower, more colored sound than a stand mic.',
+  checks: ['A clip made for this violin, fitted to its depth, with the player’s agreement', 'Nothing touches the bridge or the varnish; the bow never meets the gooseneck', 'Clearance from the chin rest, the shoulder rest and the bow’s full sweep, then the cable'],
 };
 
 const HOLDER_Z: Omit<DocumentedZone, 'start'> = {
@@ -123,8 +123,8 @@ const HOLDER_Z: Omit<DocumentedZone, 'start'> = {
   distance: { min: 0, max: 22 },
   requires: { micTypeIds: ['strMini'] },
   draw: { side: zoneDisc('side', BEHIND, 22), top: zoneDisc('top', BEHIND, 22) },
-  tendency: 'Strings and top together with a lot of bite — it can sound harsh; compare under and over the strings. It moves with the violin.',
-  checks: ['The holder made for this, gripping two strings, with the player’s agreement', 'Contact and cable noise as the player moves', 'Harshness: compare under and over the strings'],
+  tendency: 'Strings and top together with a lot of bite — it can sound harsh; compare the sound under and over the strings. It moves with the violin.',
+  checks: ['A holder made for the violin, gripping two strings, with the player’s agreement', 'Contact and cable noise as the player moves', 'Harshness: compare under and over the strings'],
 };
 
 const fwdSide = norm(sub({ x: 0, y: 0, z: 1 }, scale(FRONT, FRONT.z)));

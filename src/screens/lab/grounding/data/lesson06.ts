@@ -21,13 +21,13 @@ export const LESSON_06: LessonDef = {
   num: 6,
   title: 'Balanced and unbalanced connections',
   purpose:
-    'Choosing the right cable and connection is the first defense against hum and noise. This lesson shows what “balanced” really means, and why a connector’s shape cannot tell you.',
+    'Choosing the right cable and connection is the first defense against hum and noise. This lesson shows what “balanced” really means, and why a connector’s shape cannot tell you whether a line is balanced.',
   points: [
     'A balanced line has two signal conductors whose impedances to the reference (the shared 0 V point) are matched. Impedance is opposition to alternating current, in ohms. Equal and opposite voltages are not what makes a line balanced. A differential receiver (a differential input) listens to the difference between the two conductors and rejects whatever they share.',
-    'That rejection, called common-mode rejection, has a limit. It depends on how well the source, cable and receiver impedances match, and on frequency.',
+    'That rejection, called common-mode rejection, has a limit. It depends on frequency, and on how closely the impedances of the two conductors match at the source, along the cable and at the receiver.',
     'Conventional 3-pin analog XLR: pin 1 shield, pin 2 positive (non-inverting), pin 3 negative (inverting). Here + and − are audio polarity, not power terminals or DC positive and negative.',
-    'The same TRS plug can be balanced mono (tip +, ring −, sleeve shield) or stereo (tip left, ring right, sleeve common). TS (tip-sleeve) and RCA are usually unbalanced, and their shield carries the signal return. Connector shape never establishes level, balance, protocol or power rating.',
-    'Mic, instrument, line and speaker levels are different jobs. Speaker cable carries amplifier power, not a line signal. On some amplifiers neither speaker terminal is connected to the chassis (a floating output), or two channels are joined so both terminals carry signal (a bridged output). Never connect a speaker negative to the chassis or to a shared ground unless the maker’s manual explicitly allows it.',
+    'The same TRS plug can be balanced mono (tip +, ring −, sleeve shield) or stereo (tip left, ring right, sleeve common). TS (tip-sleeve) and RCA are usually unbalanced, and their shield carries the signal return. A connector’s shape never tells you the level, the protocol or the power rating, or whether the line is balanced.',
+    'Mic, instrument, line and speaker levels are for different jobs. Speaker cable carries amplifier power, not a line signal. On some amplifiers neither speaker terminal is connected to the chassis (a floating output), or two channels are joined so both terminals carry signal (a bridged output). Never connect a speaker negative to the chassis or to a shared ground unless the maker’s manual explicitly allows it.',
   ],
   figure: {
     caption:
@@ -49,7 +49,7 @@ export const LESSON_06: LessonDef = {
     kind: 'simulator',
     unit: 'l06_sim',
     intro:
-      'Two input traces feed a differential receiver. Add noise, add a small mismatch, and switch the source type to see what the receiver rejects. Then open the cable picker for five real jobs. Mute before plugging or unplugging cables in real life, and keep signal cables and speaker power apart: they are different jobs.',
+      'Two input traces feed a differential receiver. Add noise, add a small mismatch, and switch the source type to see what the receiver rejects. Then open the cable picker for five real jobs. Mute before plugging or unplugging cables in real life, and keep signal cables and speaker power apart: they do different jobs.',
     controls: [
       {
         id: 'noise',
@@ -66,7 +66,7 @@ export const LESSON_06: LessonDef = {
       {
         id: 'source',
         label: 'SOURCE',
-        note: 'Tap key: DIFFERENTIAL, IMPEDANCE-BALANCED or UNBALANCED.',
+        note: 'Tap to choose DIFFERENTIAL, IMPEDANCE-BALANCED or UNBALANCED.',
       },
       {
         id: 'job',
@@ -154,7 +154,7 @@ export const LESSON_06: LessonDef = {
         {
           id: 'd_line',
           text: 'It carries line level, not mic level',
-          why: 'Shape never establishes level either. TRS plugs carry balanced line signals, insert send-and-return signals and headphone signals.',
+          why: 'The shape never tells you the level either. TRS plugs carry balanced line signals, insert send-and-return signals and headphone signals.',
         },
       ],
       correctId: 'c_either',
@@ -301,7 +301,7 @@ export const LESSON_06: LessonDef = {
       id: 'pick_guitar_cable',
       anchor: ['ge.06.job', 'ge.06.answer'],
       do: 'Tap CABLE PICKER, pick JOB 2, the passive guitar, and pick its cable.',
-      notice: 'The answer goes from the guitar through an instrument cable to a DI (direct injection) box, then through a balanced XLR cable to the mixer.',
+      notice: 'In the answer, the signal goes from the guitar through an instrument cable to a DI (direct injection) box, then through a balanced XLR cable to the mixer.',
       why: 'The DI box gives the guitar the high input impedance it needs, so its high frequencies are not dulled, and it turns the long cable run into a balanced line.',
       target: { control: 'job', value: 'job_guitar' },
       showMe: false,

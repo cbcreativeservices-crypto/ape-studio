@@ -128,17 +128,17 @@ export function problemWords(plan: RoutingPlan, p: RouteProblem): string {
   const name = (id: string) => plan.sources.find((s) => s.id === id)?.label ?? id;
   switch (p.code) {
     case 'echo':
-      return `${name(p.source)} is sent back in their own ${p.dest === 'ifb' ? 'earpiece' : 'return'}: they hear their own voice late. Give them the program MINUS their own voice.`;
+      return `${name(p.source)} gets their voice back in their own ${p.dest === 'ifb' ? 'earpiece' : 'return'}, and it arrives late. Give them the program MINUS their own voice.`;
     case 'speakerLoop':
       return `${name(p.source)} plays on ${DESTINATIONS[p.dest].label} next to an open mic: the mic picks it up again. Use headphones or an earpiece.`;
     case 'missing':
-      return `${name(p.source)} does not reach ${DESTINATIONS[p.dest].label}: those listeners never hear it, even if the room did.`;
+      return `${name(p.source)} should also be sent to ${DESTINATIONS[p.dest].label}. Right now, anyone who listens to that feed never hears this sound, even if the room does.`;
     case 'ambienceInPa':
-      return `${name(p.source)} goes to the PA: an ambience mic is for the broadcast and the recording, not the room’s loudspeakers.`;
+      return `${name(p.source)} should not go to the PA: an ambience mic is for the broadcast and the recording, not the room’s loudspeakers.`;
     case 'talkbackOnAir':
       return `The producer’s talkback reaches ${DESTINATIONS[p.dest].label}: talkback is for the talent and the crew, kept off the air.`;
     case 'doubleMic':
-      return `${name(p.a)} and ${name(p.b)} are both open on the same talker into ${DESTINATIONS[p.dest].label}: one voice arrives twice, a little apart — a hollow, combed sound. Choose one for that feed; mute the other or keep it on its own recorder track.`;
+      return `${name(p.a)} and ${name(p.b).toLowerCase()} both pick up the same talker, and both go to ${DESTINATIONS[p.dest].label}: one voice arrives twice, a little apart — a hollow, combed sound. Choose one for that feed; mute the other or keep it on its own recorder track.`;
   }
 }
 
@@ -163,5 +163,5 @@ export function connect(out: Level, input: Level): 'ok' | 'overload' | 'tooQuiet
 export const CONNECT_WORDS: Readonly<Record<'ok' | 'overload' | 'tooQuiet', string>> = {
   ok: 'Matched: the recorder’s input is set for the level the port gives.',
   overload: 'A line-level feed into a mic input: far too hot — it distorts. Set the input for line, or use a mic-level port.',
-  tooQuiet: 'A mic-level feed into a line input: far too quiet — the noise comes up with it. Set the input for mic.',
+  tooQuiet: 'A mic-level feed into a line input: far too quiet, and turning it up brings up the noise too. Set the input for mic.',
 };

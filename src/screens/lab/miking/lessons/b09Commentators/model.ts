@@ -51,8 +51,8 @@ const HEADSET: VoiceZoneSpec = {
   mount: 'clip',
   variants: ['booth', 'open', 'studio'],
   start: { d: [Math.hypot(HF, HS), 38, 40, 34, 44], deg: (Math.atan2(HS, HF) * 180) / Math.PI, spread: 12, at: 'mouth' },
-  tendency: 'One steady distance however the head follows the play — the voice close and ahead of the crowd. Beside the mouth it hears a little less breath and fewer pops than a mic straight in front.',
-  checks: ['P and B on an excited call', 'The tone as the head turns to the partner and back', 'Glasses, a scarf or notes rubbing the boom; the cable’s strain'],
+  tendency: 'One steady distance however the head follows the play — the voice stays close, and louder than the crowd. Beside the mouth it hears a little less breath and fewer pops than a mic straight in front.',
+  checks: ['P and B on an excited call', 'The tone as the head turns to the partner and back', 'Glasses, a scarf or notes rubbing the boom; any strain on the cable'],
 };
 
 const { variants: _bothPlaces, ...HEADSET_ONE } = HEADSET;
@@ -60,17 +60,17 @@ const ANALYST_HS: VoiceZoneSpec = {
   ...HEADSET_ONE,
   id: 'b9.analyst',
   label: 'The analyst’s own headset, at their mouth corner',
-  band: 'Each commentator on their own mic, the two booms mirrored: each boom at the outside corner of the mouth on the side toward the partner, and each voice on its own labeled channel.',
+  band: 'Give each commentator their own mic, with the two booms mirrored: each boom at the outside corner of the mouth on the side toward the partner, and each voice on its own labeled channel.',
   off: { ...HEADSET_ONE.off, toward: 'left', prov: ill('beside the mouth on the commentator’s side: 45–100° off the axis (the lab’s drawing, mirrored)') },
   variant: 'booth',
-  tendency: 'Each voice strongest in its own mic; the other voice later and much lower. A boom on the side away from the partner hears them more.',
-  checks: ['Each channel alone while the other speaks', 'An overlap: does the sum sound hollow?', 'Mirrored: each boom on the side toward the partner'],
+  tendency: 'Each voice is strongest in its own mic; the other voice arrives later and at a much lower level. A boom on the side away from the partner hears the partner more.',
+  checks: ['Each channel alone while the other person speaks', 'An overlap: does the sum sound hollow?', 'Mirrored: each boom on the side toward the partner'],
 };
 
 const LIP: VoiceZoneSpec = {
   id: 'b9.lip',
   label: 'A lip ribbon, its guard against the upper lip',
-  band: 'At an open position, an idea to try: a lip ribbon held to the mouth, its guard resting on the upper lip — the guard sets the same distance every time. Use the guard the mic was made with; never copy that contact to a different mic.',
+  band: 'At an open position, an idea to try: a lip ribbon held to the mouth, its guard resting on the upper lip — the guard sets the same distance every time. Use the guard the mic was made with; never rest a different mic on the lip this way.',
   kind: 'trial',
   src: 'LESSON-B09',
   quote: 'Use the model’s designed positioning bars/guard to establish a repeatable mouth distance (L15); use the specified lip reference to keep distance consistent (L26)',
@@ -82,8 +82,8 @@ const LIP: VoiceZoneSpec = {
   mount: 'clip',
   variant: 'open',
   start: { d: [16, 14, 18, 20, 12, 24], spread: 4, at: 'mouth' },
-  tendency: 'A close, repeatable voice with much of the stadium held back — less at the sides, where its pattern is least sensitive. Its rear still hears the crowd and a neighbor’s voice: never claim total cancellation.',
-  checks: ['The guard where the maker says, against the upper lip', 'The rear and the sides: the crowd and the PA with the venue live', 'Wind, hand noise, and a hygiene barrier if it is shared'],
+  tendency: 'A close voice at the same distance every time, with much of the stadium held back. The mic hears least at its sides. Its rear still hears the crowd and a neighbor’s voice: never claim total cancellation.',
+  checks: ['The guard where the maker says, against the upper lip', 'What the rear and the sides pick up once the crowd is in and the PA is on', 'Wind, hand noise, and a hygiene barrier if it is shared'],
 };
 
 const ARM: VoiceZoneSpec = {

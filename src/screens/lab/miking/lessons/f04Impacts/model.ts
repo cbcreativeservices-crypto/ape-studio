@@ -40,8 +40,8 @@ export const F04_ZONES: DocumentedZone[] = [
     variants: ['water'],
     micTypeIds: ['scSupercard', 'shotgunShort'],
     bandProv: ill('outside the illustrative splash envelope (2.5 × the basin’s radius) by 300 mm: a drawing default; "off to one side" is sourced'),
-    tendency: 'The entry and the splash with the basin’s ring, the mic out of the spray. Listen for whether the water still reads, and for the drip tail.',
-    checks: ['The stand, its feet and the cable outside the splash', 'No water reaching the capsule or the windshield', 'The tail: let the drips finish'],
+    tendency: 'The entry and the splash with the basin’s ring, heard from outside the spray. Listen for whether it still sounds like water, and for the drip tail.',
+    checks: ['The stand, its feet and the cable outside the splash', 'No water reaching the capsule or the windscreen', 'The tail: let the drips finish'],
   }),
   foleyZone({
     id: 'f04.contact',
@@ -59,7 +59,7 @@ export const F04_ZONES: DocumentedZone[] = [
     micTypeIds: ['scSupercard', 'smallDynCard'],
     bandProv: DD,
     tendency: 'A sharp contact, the attack forward — and maybe less of the table’s body. Set the gain on the strongest planned hit. On a live stage the close mic also keeps more of the PA out.',
-    checks: ['Peak attack against the body and decay', 'The block’s travel and the hand clear', 'Table and stand vibration'],
+    checks: ['Peak attack against the body and decay', 'The block’s travel and the hand clear of the mic', 'Table and stand vibration'],
   }),
   foleyZone({
     id: 'f04.room',
@@ -76,7 +76,7 @@ export const F04_ZONES: DocumentedZone[] = [
     variants: ['impact', 'water', 'texture'],
     micTypeIds: ['scSupercard', 'shotgunShort'],
     bandProv: DD,
-    tendency: 'The source and the room joined, the decay or the drip tail with them — farther from splash and air bursts, at the cost of more room noise.',
+    tendency: 'The source and the room heard together, with the decay or the drip tail — farther from splash and air bursts, at the cost of more room noise.',
     checks: ['Room noise under the soft parts', 'The tail heard to its end', 'Both mics together in mono, if you use two'],
   }),
   foleyZone({

@@ -89,7 +89,7 @@ export function stabilityBezel(s: StabState, r: StabilityResult): BezelItem[] {
       v: PLACEMENT_LABEL[r.placement],
       tint: placementTint(r),
       flex: 1.3,
-      vA11y: `The projection is ${PLACEMENT_LABEL[r.placement].toLowerCase()} the base in this idealized model`,
+      vA11y: `In this idealized model, the projection reads ${PLACEMENT_LABEL[r.placement].toLowerCase()}`,
       caption: 'model only',
     },
     statusItem(s, r),
@@ -108,7 +108,7 @@ export function modelLine(s: StabState, r: StabilityResult): string {
       ? ` The projection is INSIDE the base in this idealized model, ${fmtM(r.margin)} from the edge. Inside never means approved.`
       : r.placement === 'threshold'
         ? ` The projection sits exactly on the edge: THRESHOLD. ${STATE.threshold?.alert ?? ''}`
-        : ` The projection is OUTSIDE, ${fmtM(-r.margin)} beyond the edge: the ideal body would tip about that edge. ${STATE.outside?.alert ?? ''}`;
+        : ` The projection is OUTSIDE, ${fmtM(-r.margin)} beyond the edge: the ideal object would tip over that edge. ${STATE.outside?.alert ?? ''}`;
   return `${head}${where}${r.hold ? ` HOLD: ${CONDITION_LABEL[r.condition].toLowerCase()} overrides the ideal result.` : ''}`;
 }
 
@@ -139,7 +139,7 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
   const { height: winH } = useWindowDimensions();
   const sceneHazard = !!s.scene && HAZARD_SCENES.includes(s.scene);
 
-  const stageState: StabilityStageState = { s, result, keyItems: L.figure.key, summary: `A side view. ${modelLine(s, result)}${holdOn(s) ? ' HOLD.' : ''}` };
+  const stageState: StabilityStageState = { s, result, keyItems: L.figure.key, summary: `A side view. ${modelLine(s, result)}${holdOn(s) ? ' STATUS reads HOLD.' : ''}` };
 
   // ── the dock (every control) ───────────────────────────────────────────
   const params: DockParam[] = [

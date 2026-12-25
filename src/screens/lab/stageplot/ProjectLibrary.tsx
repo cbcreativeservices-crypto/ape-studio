@@ -72,9 +72,9 @@ export function spNotSavedLine(tier: Tier, wording: { guest: boolean; account?: 
 }
 
 /** How to type a date so it can be read one way only. */
-export const DATE_HOW = 'Type the year first, like 2026-12-05, or write the month as a word, like Dec 5, 2026. A date such as 5/12/2026 is not read, because it can mean two days.';
+export const DATE_HOW = 'Type the year first, like 2026-12-05, or write the month as a word, like Dec 5, 2026. A date such as 5/12/2026 is not read, because it can mean two different dates.';
 
-const CAP_LINE = `This device keeps ${SP_MAX_PROJECTS} stage plots, and it is full. Delete one you no longer need, then start another.`;
+const CAP_LINE = `This device keeps up to ${SP_MAX_PROJECTS} stage plots, and your list is full. Delete one you no longer need, then start another.`;
 
 export function ProjectLibrary({ onOpen }: { onOpen: (project: SpProject, saveState: SpSaveState) => void }) {
   const projects = useSpProjects();
@@ -226,7 +226,7 @@ export function ProjectLibrary({ onOpen }: { onOpen: (project: SpProject, saveSt
             // the learning path is the ONE marked start: its line says so, and
             // only its START is filled; an example's START is outlined (PLOT-08)
             subtitle={t.id === 'blank' ? SP_BLANK_LEARN_LINE : `Assumes: ${t.assumes}`}
-            right={<Button label="START" tone={t.id === 'blank' ? 'primary' : 'plain'} disabled={full} onPress={() => start(t.id)} a11yLabel={t.id === 'blank' ? `Start from ${t.name}: recommended for learning, it completes this lab` : `Start from ${t.name}`} />}
+            right={<Button label="START" tone={t.id === 'blank' ? 'primary' : 'plain'} disabled={full} onPress={() => start(t.id)} a11yLabel={t.id === 'blank' ? `Start from ${t.name}: recommended for learning, and it completes this lab` : `Start from ${t.name}`} />}
           />
         ))}
       </Section>

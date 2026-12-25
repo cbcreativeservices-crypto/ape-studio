@@ -31,12 +31,12 @@ import { SkipOptional } from './skipOptional';
 
 const TERMS = [
   { term: 'Stem', def: 'One part of a track on its own — drums, bass, chords, melody (or vocals) — that the player can mute or turn down while the rest plays.' },
-  { term: 'Original stems', def: 'Parts that were recorded or made separately (the multitrack). In this lab they add up to exactly the track; real stem files come very close. One muted is truly gone.' },
+  { term: 'Original stems', def: 'Parts that were recorded or made separately (the multitrack). In this lab they add up to exactly the track; real stem files come very close. A muted part is truly gone.' },
   { term: 'Separation', def: 'Software that guesses the parts from the finished mix. Fast and handy — but where parts overlap it guesses wrong.' },
   { term: 'Leakage', def: 'Pieces of one part left in another: a ghost of the melody after you mute it, hi-hats inside the melody stem.' },
 ] as const;
 
-export const GOALS_STEMS = ['Mute the melody (original)', 'Hear the ghost (separated)', 'Swap drums and bass: A out, B in', 'A bed of drums and bass', 'Fix the thin mix', 'Find where a muted melody is gone'] as const;
+export const GOALS_STEMS = ['Mute the melody (original)', 'Hear the ghost (separated)', 'Swap drums and bass: A out, B in', 'A bed of drums and bass', 'Fix the thin mix', 'Find where a muted melody is truly gone'] as const;
 
 const gainsOf = (b: Booth, d: DeckId): StemGains => b.decks[d].stems ?? ALL_STEMS;
 /** A deck's stems in WORDS (learning review 2, p15 #2): "ALL 4", the one
@@ -231,27 +231,27 @@ function PageStems({ ctx }: { ctx: PageCtx }) {
       <Step n={1}>
         <Look>{`You are looking at ${A.playing && B.playing ? 'both decks’ stems side by side' : `deck ${sel}’s four stems`}, each part as its own waveform — drums, bass, chords and melody — under one playhead, with each part’s pad lit while it plays and a muted part hatched.`}</Look>
         <P>A stem player mutes or turns down one part of a track while the rest plays. ORIGINAL stems are the real parts; SEPARATED stems are software’s guess from the finished mix (here, a labeled simulation).</P>
-        <P>While both decks play, both decks’ stems show, each with its channel’s level going to the mix.</P>
+        <P>While both decks play, you see the stems of both. The slim bar beside each set shows how much that channel sends to the mix.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
-        <Do>Open DECKS and play deck A (it is in the drop — the busiest, fullest part: every part playing). Open STEMS and tap MELODY off: the green lane is hatched MUTED and the hook (the catchy melody) is gone.</Do>
+        <Do>Open DECKS and play deck A (it is in the drop, the busiest and fullest section, with every stem playing). Open STEMS and tap MELODY off: the green lane is hatched MUTED and the hook (the catchy melody) is gone.</Do>
         <P>Bring it back, then try DRUMS off: the groove disappears and the chords and bass carry on, in time.</P>
       </Step>
       <Step n={3}>
-        <P>Now switch SOURCE to SEPARATED (SIMULATED) and mute the MELODY again. A ghost of it stays — drawn as a bright thin trace with its level, LEFT IN, and read on MELODY LEFT — and the hi-hats lose a little sparkle, because some of them had been put in the melody stem. Unmute it and look at the melody lane: you can see hats leaking into it.</P>
-        <Note>Separated stems are a great tool; the lesson is to listen before you trust a muted part to be truly gone. Supported stem controls vary from player to player.</Note>
+        <P>Now switch SOURCE to SEPARATED (SIMULATED) and mute the MELODY again. A ghost of it stays. The lane shows it as a thin, bright trace labeled LEFT IN with its level, and MELODY LEFT on the strip shows the same level. The hi-hats also lose a little sparkle, because some of them had been put in the melody stem. Unmute it and look at the melody lane: you can see hats leaking into it.</P>
+        <Note>Separated stems are a great tool; the lesson is to listen before you trust a muted part to be truly gone. The stem controls you get vary from player to player.</Note>
       </Step>
       <Step n={4}>
-        <Do>Mute the melody on the ORIGINAL stems, then hear the ghost on SEPARATED. Then a stem blend: play both decks and bring deck B in (FADER 2 up, it is matched in tempo) with deck A’s DRUMS and BASS off and deck B’s drums and bass on — A’s chords and melody over B’s groove.</Do>
-        <P>Swap the bass together with the drums: two bass lines at once clash (Screen 9). Swapping drums and bass between two tracks is one way to blend with stems; there are many. Starting points, not rules.</P>
+        <Do>Mute the melody on the ORIGINAL stems, then hear the ghost on SEPARATED. Then a stem blend: play both decks and bring deck B in (FADER 2 up; deck B’s tempo already matches) with deck A’s DRUMS and BASS off and deck B’s drums and bass on — A’s chords and melody over B’s groove.</Do>
+        <P>Swap the bass together with the drums: two bass lines at once clash (Screen 9). Swapping drums and bass between two tracks is one way to blend with stems; there are many others. These are starting points, not rules.</P>
         <GoalChips goals={goals.slice(0, 3)} latched={latched.slice(0, 3)} />
         <Note>Deck B’s tempo has been matched to deck A for you, with key lock on — Screens 10 and 14 show how.</Note>
       </Step>
       <Step n={5}>
         <Do>On your own: turn deck A into a bed of just drums and bass.</Do>
         <EvidenceCheck
-          task="Deck B on SEPARATED, its MELODY muted: read MELODY LEFT — a ghost stays. Now find the SOURCE where a muted melody is truly gone, with deck B still playing and its melody still muted."
+          task="Deck B is on SEPARATED with its MELODY muted. Read MELODY LEFT: a ghost stays. Now find the SOURCE where a muted melody is truly gone, with deck B still playing and its melody still muted."
           onSetup={() => {
             void audio.requestSound();
             h.current.sepSeen = false;

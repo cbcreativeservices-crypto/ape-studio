@@ -4,6 +4,7 @@
  * each title. Each assertion fails if the wrong wording, logic or geometry
  * comes back. Data modules are imported; RN / Skia modules are source-read.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -21,10 +22,10 @@ const flat = (s: string) => s.replace(/\s+/g, ' ');
 const scen = (id: string) => SCENARIOS.find((s) => s.id === id)!;
 
 describe('Cable & Connector Fundamentals', () => {
-  it('R3-CB-01 8-pole speakON: no speakON-style connector is rated to break a driven load', () => {
+  it('R3-CB-01 8-pole speakON: no speakON-style connector is rated to be unplugged while the amps are driving it', () => {
     const r = getConnector('speakon_nl8' as never)!;
     assert.doesNotMatch(r.hotPlug.rationale, /designed to make and break/);
-    assert.match(r.hotPlug.rationale, /No speakON-style connector is rated to break a driven load; mute or power the amps down first\./);
+    assert.match(r.hotPlug.rationale, /No speakON-style connector is rated to be unplugged while the amps are driving it; mute or power the amps down first\./);
   });
 
   it('R3-CB-02 a digital/data cable does the analog job one way only — answer stays NO', () => {
@@ -41,11 +42,11 @@ describe('Cable & Connector Fundamentals', () => {
     assert.match(screen, /verdict === 'correct' \? correctText\(comp\) : wrongHint\(picked, comp\)/);
   });
 
-  it('R3-CB-03 the amp→monitor screens agree: speakON/¼-inch combo outputs, older plain TS', () => {
+  it('R3-CB-03 the amp→monitor screens agree: combo outputs that take speakON or 1/4-inch plugs, older plain TS', () => {
     const s = lab('cable/data/lesson11.ts');
     assert.doesNotMatch(s, /older amplifiers and cabinets use exactly this 1\/4-inch TS jack/);
-    assert.match(s, /Many amps use speakON\/¼-inch combo outputs; older ones a plain ¼-inch TS jack\./);
-    assert.match(s, /many amps use speakON\/¼-inch combo outputs, and older amps and cabinets a plain ¼-inch TS jack/);
+    assert.match(s, /Many amps have combo outputs that take speakON or 1\/4-inch plugs, and older ones have a plain 1\/4-inch TS jack\./);
+    assert.match(s, /many amps have combo outputs that take speakON or 1\/4-inch plugs, and older amps and cabinets have a plain 1\/4-inch TS jack/);
   });
 
   it('R3-CB-04 combo card hedges its latch: "(on some models)"', () => {
@@ -117,7 +118,7 @@ describe('Connector Selection', () => {
   });
 
   it('R3-CS-02 insert wiring: most consoles tip = send, ring = return, with the exception named', () => {
-    const want = /On most consoles tip = send, ring = return; some older large-format desks reverse it — check the manual\./;
+    const want = /On most consoles tip = send, ring = return; some older large-format consoles reverse it — check the manual\./;
     const insert = JOB_MATRIX.find((e) => e.connector === 'trs_quarter')!.jobs.find((j) => j.id === 'insert')!;
     assert.match(insert.explain, want);
     assert.doesNotMatch(insert.explain, /equipment-defined/);

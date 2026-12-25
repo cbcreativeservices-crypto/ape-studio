@@ -51,7 +51,7 @@ export const ITEMS: readonly EquipCard[] = [
   { cardId: 's05_card_console', name: 'CONSOLE CASE', lines: ['HANDLES: SHALLOW', 'ROLLS: NO'], grip: 'poor', rolls: false },
   { cardId: 's05_card_sub', name: 'POWERED SUB', lines: ['HANDLES: TWO RATED', 'BACK PANEL: NOT A GRIP'], grip: 'ok', rolls: false },
   { cardId: 's05_card_rack', name: 'ROLLING RACK', lines: ['ROLLS: YES', 'CASTERS: RATED'], grip: 'none', rolls: true },
-  { cardId: 's05_card_transport', name: 'TRANSPORT CASE', lines: ['ROLLS: NO', 'CART: RATED BELOW IT'], grip: 'none', rolls: false },
+  { cardId: 's05_card_transport', name: 'TRANSPORT CASE', lines: ['ROLLS: NO', 'CART: RATED TOO LOW'], grip: 'none', rolls: false },
 ];
 export function itemBox(i: number): Box {
   return { x: 6 + (i % 3) * 118, y: 210 + Math.floor(i / 3) * 74, w: 112, h: 68 };
@@ -99,7 +99,7 @@ export const LABELS: readonly FigLabel[] = [
   // border; inside the riser there is no room clear of the two cases (S-ART2-032).
   { x: STAGE.x - 4, y: RISER.y + RISER.h / 2 - 6, text: 'RISER', fs: 9, color: SA_INK.muted, align: 'right', w: 60 },
   { x: PINCH.x, y: RISER.y - 12, text: 'PINCH', fs: 9, color: SA_INK.stop, align: 'center', w: 40, face: 'bold' },
-  { x: NOTE_BOX.x + NOTE_BOX.w / 2, y: NOTE_BOX.y + 16, text: 'EVERY MASS HERE IS ILLUSTRATIVE', fs: 9, color: SA_INK.muted, align: 'center', w: NOTE_BOX.w - 12 },
+  { x: NOTE_BOX.x + NOTE_BOX.w / 2, y: NOTE_BOX.y + 16, text: 'EVERY MASS HERE IS AN EXAMPLE', fs: 9, color: SA_INK.muted, align: 'center', w: NOTE_BOX.w - 12 },
 ];
 
 /** One swatch per figure.key line, in the lesson's order. */

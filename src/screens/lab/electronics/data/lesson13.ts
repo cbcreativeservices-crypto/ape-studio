@@ -58,12 +58,12 @@ export const LESSON_13: ElectronicsLessonDef = {
   section: 'D',
   title: 'Transistors: switch and amplifier',
   purpose:
-    'A transistor lets a small control signal set a much larger current. You’ll see how one transistor can work as a switch or as an amplifier, and why the resting point it is given decides how much signal it can carry before the wave flattens.',
+    'A transistor lets a small control signal set a much larger current. You’ll see how one transistor can work as a switch or as an amplifier, and why its resting point (its current with no signal) decides how much signal it can carry before the wave flattens.',
   points: [
     'A bipolar transistor (BJT) has three legs: the base, which controls it, and the collector and emitter, which carry the controlled current. A MOSFET (a transistor controlled by the voltage on its gate) has a gate, a drain and a source. Which leg is which changes from part to part, so it is read from the maker’s data sheet (the printed facts for that exact part), never guessed.',
     'NPN transistors and N-channel MOSFETs turn on when the base or gate is made more positive than the emitter or source. PNP and P-channel parts work with every polarity the other way around. On a circuit drawing, the arrow on an NPN emitter points out; on a PNP emitter it points in.',
     'Here the collector connects to a 5 V supply through a 1 kΩ resistor, so the collector voltage is 5 V minus the current × 1 kΩ. At 0 mA the collector sits at 5 V and the transistor is off, which is called cutoff (for a transistor the word means fully off; it is not a filter’s cutoff frequency). At 4.8 mA it sits at 200 mV and the transistor is fully on (saturation). In between is the active region, where it amplifies.',
-    'The resting current with no signal is the bias point, also called the operating point. Rested at 2.5 mA, the collector sits at 2.5 V, with 2.5 V of room (headroom) up to 5 V and 2.3 V down to 200 mV, so a signal can swing both ways. Rested near 5 V or near 200 mV, one side of the wave runs out of room and flattens first. That flattening is clipping, and it is heard as distortion (a harsher sound).',
+    'The resting current with no signal is the bias point, also called the operating point. With a resting current of 2.5 mA, the collector sits at 2.5 V, with 2.5 V of room (headroom) up to 5 V and 2.3 V down to 200 mV, so a signal can swing both ways. If the collector rests near 5 V or near 200 mV, one side of the wave runs out of room and flattens first. That flattening is clipping, and it is heard as distortion (a harsher sound).',
     'A switch is fully off or fully on, never resting in between. A MOSFET switch is controlled by the voltage from its gate to its source. The threshold voltage on its data sheet is where it starts to let current through, not where it is fully on. The names cutoff, active region and saturation describe the BJT. A MOSFET’s regions are named differently: for a MOSFET, saturation is the region where it amplifies, and fully on is called the linear region.',
     'Vacuum tubes do these same jobs in some amplifiers. Vacuum Tube Fundamentals covers them.',
   ],
@@ -156,13 +156,13 @@ export const LESSON_13: ElectronicsLessonDef = {
         id: 'e13_clip_top',
         label: 'Signal at 0 mA: the top flattens',
         caption:
-          'Rested at 0 mA, the current cannot fall any lower, so for half of each cycle the collector stays at 5 V and the top of the wave is flat. The other half dips to 4 V with SIGNAL SMALL, or to 3 V with SIGNAL LARGE. The base current cannot fall below zero either, so IB PEAK shows only how far it rises.',
+          'When the current rests at 0 mA, it cannot fall any lower, so for half of each cycle the collector stays at 5 V and the top of the wave is flat. The other half dips to 4 V with SIGNAL SMALL, or to 3 V with SIGNAL LARGE. The base current cannot fall below zero either, so IB PEAK shows only how far it rises.',
       },
       {
         id: 'e13_clip_bottom',
         label: 'Signal at 4.8 mA: the bottom flattens',
         caption:
-          'Rested at 4.8 mA, the collector is already at its 200 mV floor, so for half of each cycle it cannot go lower and the bottom of the wave is flat. The other half rises to 1.2 V with SIGNAL SMALL, or to 2.2 V with SIGNAL LARGE.',
+          'With a resting current of 4.8 mA, the collector is already at its 200 mV floor, so for half of each cycle it cannot go lower and the bottom of the wave is flat. The other half rises to 1.2 V with SIGNAL SMALL, or to 2.2 V with SIGNAL LARGE.',
       },
       {
         id: 'e13_switch_off',
@@ -214,11 +214,11 @@ export const LESSON_13: ElectronicsLessonDef = {
         {
           id: 'b_top_flat',
           text: 'The top of the wave flattens at 5 V.',
-          why: 'The collector reaches 5 V only when the current falls all the way to 0 mA. Rested at 200 mV it has 4.8 V of room above it, so the top has room and the bottom has none.',
+          why: 'The collector reaches 5 V only when the current falls all the way to 0 mA. Resting at 200 mV, the collector has 4.8 V of room above it, so the top has room and the bottom has none.',
         },
         {
           id: 'c_no_change',
-          text: 'Neither side flattens, because the signal is small.',
+          text: 'Neither side flattens, as long as the signal is small.',
           why: 'Even a small signal needs room on both sides of the bias point. At 200 mV the collector has no room left below it.',
         },
       ],
@@ -256,8 +256,8 @@ export const LESSON_13: ElectronicsLessonDef = {
     {
       title: 'Why the base current matters in a real circuit',
       body: [
-        'In a real circuit, a small current into the base sets the collector current. The ratio between the two is the current gain, and it changes from one transistor to the next, even between parts with the same name, and it changes with temperature.',
-        'So real amplifier stages add resistors that hold the bias point steady instead of trusting one transistor’s current gain. This bench leaves those resistors out and sets the collector current directly.',
+        'In a real circuit, a small current into the base sets the collector current. The ratio between the two is the current gain. It changes from one transistor to the next, even between parts with the same name, and it also changes with temperature.',
+        'So real amplifier stages add resistors that hold the bias point steady, so it does not depend on one transistor’s current gain. This bench leaves those resistors out and sets the collector current directly.',
       ],
     },
   ],
@@ -314,7 +314,7 @@ export const LESSON_13: ElectronicsLessonDef = {
       do: 'Tap CURRENT and pick 2.5 mA.',
       notice:
         'The collector reads 2.5 V: 2.5 mA × 1 kΩ = 2.5 V lost, 2.5 V left. From there it has 2.5 V of room up to 5 V and 2.3 V down to 200 mV. IB, the base current, reads 25 µA.',
-      why: 'This resting point is the bias point. Between cutoff and saturation, a small change in the base current makes a much larger change in the collector current: this middle region is where it amplifies.',
+      why: 'This resting point is the bias point. Between cutoff and saturation, a small change in the base current makes a much larger change in the collector current: this middle region is where the transistor amplifies.',
       target: { control: 'current', value: '2_5_ma' },
     },
     {
@@ -323,7 +323,7 @@ export const LESSON_13: ElectronicsLessonDef = {
       do: 'Tap SIGNAL and pick SMALL.',
       notice:
         'IB SWING reads 10 µA: the base current moves only 10 µA above and below its resting value. Yet HIGH reads 3.5 V and LOW 1.5 V: the collector voltage swings 1 V each side of 2.5 V.',
-      why: 'This is amplifying: a 10 µA change in the base current makes a 1 mA change in the collector current, 100 times larger in this model, and RC turns that 1 mA change into the 1 V swing of the collector voltage.',
+      why: 'This is amplification: a 10 µA change in the base current makes a 1 mA change in the collector current, 100 times larger in this model, and RC turns that 1 mA change into the 1 V swing of the collector voltage.',
       target: { control: 'signal', value: 'small' },
     },
     {
@@ -331,7 +331,7 @@ export const LESSON_13: ElectronicsLessonDef = {
       anchor: ['ew.13.signal', 'ew.13.drawing'],
       do: 'Tap SIGNAL and pick LARGE.',
       notice:
-        'The collector swings from 500 mV to 4.5 V, 2 V each side of 2.5 V. Both halves of the wave keep their round shape: the wave fits in the room.',
+        'The collector swings from 500 mV to 4.5 V, 2 V each side of 2.5 V. Both halves of the wave keep their round shape: the wave fits between 200 mV and 5 V.',
       why: 'This stage turns the signal upside down: when the current rises, more voltage is lost across the resistor, so the collector voltage falls. On the graph, V RC (the current × 1 kΩ) peaks just where VC dips.',
       target: { control: 'signal', value: 'large' },
     },
@@ -340,7 +340,7 @@ export const LESSON_13: ElectronicsLessonDef = {
       anchor: ['ew.13.current', 'ew.13.drawing'],
       do: 'Tap CURRENT and pick 4.8 mA.',
       notice:
-        'The bottom of the wave is now flat at 200 mV, while the top still rises to 2.2 V. Rested at 200 mV, the wave has no room below, so one side flattens first: clipping.',
+        'The bottom of the wave is now flat at 200 mV, while the top still rises to 2.2 V. With the collector resting at 200 mV, the wave has no room below, so one side flattens first: clipping.',
       why: 'Clipping changes the shape of the wave, which adds frequencies that were not in the signal: you hear it as distortion. A bias point in the middle gives the most room before either side flattens.',
       target: { control: 'current', value: '4_8_ma' },
     },
@@ -359,7 +359,7 @@ export const LESSON_13: ElectronicsLessonDef = {
       do: 'Tap GATE and pick 5 V.',
       notice:
         'The LED lights. The MOSFET is fully on and acts like a closed switch: current flows from the 5 V supply through the resistor and the LED. The resistor sets how much.',
-      why: 'A data sheet’s threshold voltage is where a MOSFET only starts to let current through. Fully on takes more gate voltage, also given on the data sheet. In this model, 5 V turns it fully on.',
+      why: 'A data sheet’s threshold voltage is where a MOSFET only starts to let current through. Turning it fully on takes more gate voltage, also given on the data sheet. In this model, 5 V turns it fully on.',
       target: { control: 'gate', value: '5_v' },
     },
   ],

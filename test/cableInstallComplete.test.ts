@@ -6,6 +6,7 @@
  * Pure copy (completeCopy.ts, imported directly) + source guards on the
  * screen's wiring.
  */
+// wording updated 2026-12-24, text audit
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -84,11 +85,11 @@ describe('signed-in branch is unchanged; members see no offer', () => {
     );
     assert.equal(
       ciLeftLead('saved', { unbanked: 1, replayOnly: 2, total: 13 }),
-      '1 stage still to finish before this lab counts toward your credit. Everything you have done so far is saved — pick up wherever you like. 2 more not replayed this run — already credited.',
+      '1 stage still to finish before this lab counts toward your credit. Everything you have done so far is saved — pick up wherever you like. You already have credit for 2 more stages that you did not replay this run.',
     );
     assert.equal(
       ciLeftLead('saved', { unbanked: 0, replayOnly: 4, total: 13 }),
-      '4 stages not replayed this run. Your credit for every stage is already banked — replay them or leave them; nothing is lost.',
+      '4 stages not replayed this run. Your credit for every stage is already saved, so replaying is up to you. You will not lose anything.',
     );
   });
   it('a saved learner (and so every member) gets no notice and no offer', () => {

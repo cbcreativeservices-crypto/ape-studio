@@ -4,6 +4,7 @@
  * (05-9/05-11, 10-7/10-8) and the quiz rewordings (06-13 … 12-18), B13
  * "sideline", to match B10 and B12 (12-65). The non-miking items are pinned in
  * textReviewSkippedFixes_D98_20261220.test.ts.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -89,7 +90,7 @@ describe('D98 remainder · quiz rewordings (item rules kept)', () => {
   const cases: [string, string, string, RegExp][] = [
     ['06-13', 'm11Kit/lesson.ts', 'Nothing — a clamp is safer than a floor stand', /in each and all cases/],
     ['07-39', 'i12Gong/lesson.ts', 'One mic on the front and one on the back of the gong', /Two mics on either face/],
-    ['08-5', 'shared/freereed/freeReedItems.ts', 'Lower the input gain or use a pad its manual allows; re-check', /or a pad its manual allows, and/],
+    ['08-5', 'shared/freereed/freeReedItems.ts', 'Lower the input gain or use a pad the manual allows; re-check', /or a pad its manual allows, and/],
     ['08-32', 'a11Accordion/lesson.ts', 'To move the air through the reeds', /'It moves the air through the reeds'/],
     ['09-13', 'c05bMandolin/lesson.ts', 'Yes: the f-holes are what make a mandolin bright', /in each case/],
     ['09-23', 'c10Harp/lesson.ts', 'The soundbox’s back, which a mic should not face', /must not be looked at by a mic/],
@@ -99,7 +100,7 @@ describe('D98 remainder · quiz rewordings (item rules kept)', () => {
     ['11-52', 'f13RoomAcoustics/lesson.ts', 'A feature of the room to put in the report', /A strength of the room to be reported/],
     ['11-57', 'f15Machinery/lesson.ts', 'Authorized people, power locked off', /'Authorized people, isolated'/],
     ['12-16', 'b03FieldReporter/lesson.ts', 'Lower it, then move the mic closer and re-aim it', /close and re-aim the mic/],
-    ['12-18', 'b03FieldReporter/lesson.ts', 'The guest’s voice reaches the handheld later, too', /'It reaches the handheld later, too'/],
+    ['12-18', 'b03FieldReporter/lesson.ts', 'The handheld hears the guest too, but later', /'It reaches the handheld later, too'/],
   ];
   for (const [id, f, now, old] of cases)
     it(`${id}: ${now}`, () => {

@@ -41,24 +41,24 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
   // ── 0 · Welcome and Listening Setup ───────────────────────────────────────
   {
     intro: {
-      learning: 'Every tuning system keeps the octave at exactly 2:1, then has to decide where the notes inside it go. That choice is what this lab is about.',
+      learning: 'Every tuning system here keeps the octave at exactly 2:1, then has to decide where the notes inside it go. That choice is what this lab is about.',
       // A first step that needs no sound (novice audit 2026-11-14), then the sound.
-      start: 'Read ROOT and OCTAVE: the octave is exactly double the root. Then turn your volume down and press HEAR IT: the root C sounds, then its octave. Tap SCOPE ⓘ before BEGIN LAB ›.',
+      start: 'Read ROOT and OCTAVE: the octave is exactly double the root. Then turn your volume down and press HEAR IT: the root C sounds, then its octave. Tap ABOUT THIS LAB ⓘ before BEGIN LAB ›.',
     },
     seeing: [
-      'The pitch rail runs from the root C (1:1) on the left to its octave (2:1) on the right. The eleven faint marks between are the notes still to be placed; after HEAR IT they turn to question marks.',
+      'The pitch rail runs from the root C (1:1) on the left to its octave (2:1) on the right. The eleven faint marks in between are the notes still to be placed; after HEAR IT they turn into question marks.',
       'ROOT reads 261.63 Hz and OCTAVE 523.25 Hz. SOUND says ♪ PLAYING or STOPPED.',
-      'Below: what the chapter is about with its To finish: line, a volume note, SCOPE ⓘ and BEGIN LAB ›.',
+      'Below are the chapter’s goal, its “To finish:” line, a volume note, ABOUT THIS LAB ⓘ and BEGIN LAB ›.',
     ],
     control: [
       'Press HEAR IT to hear the root, then its octave; the rail lights each one as it sounds. ■ STOP silences it.',
-      'Tap SCOPE ⓘ to see what this lab covers: several influential Western tuning approaches, not every musical culture.',
+      'Tap ABOUT THIS LAB ⓘ to see what this lab covers: several influential Western tuning approaches, not every musical culture.',
       'BEGIN LAB › marks this chapter done.',
       'Switch BASIC / MATH (top right) to MATH to see the working-out under the display, in the chapters that have it.',
       'Use ‹ PREV and NEXT › in the strip to move between chapters, or tap its middle for the chapter list. Tap ⓘ on any chapter to have its screen explained.',
     ],
     changes: [
-      'Every system in this lab keeps the octave at exactly ×2: 261.63 × 2 ≈ 523.25 Hz. The hertz are rounded to two decimals, so the last digit can look one off.',
+      'Every system in this lab keeps the octave at exactly ×2: 261.63 × 2 ≈ 523.25 Hz. The hertz are rounded to two decimals, so the last digit can look off by one.',
       'Where the notes in between go is a choice. Each tuning system answers it differently, keeping some relationships pure and bending others.',
       'Acoustic pianos may stretch the octave slightly wider than 2:1; the Tradeoffs chapter returns to this.',
     ],
@@ -69,7 +69,7 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     ],
     tryThis: [
       'Keep the volume low and press HEAR IT: the root lights, then the octave — the same note name at twice the frequency.',
-      'Tap SCOPE ⓘ and read what this lab does — and does not — cover before you begin.',
+      'Tap ABOUT THIS LAB ⓘ and read what this lab does — and does not — cover before you begin.',
     ],
   },
 
@@ -87,12 +87,12 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     control: [
       'Ride the UPPER fader or drag the marker, 0 to 1200 ¢. It snaps gently onto the named ratios.',
       'Use the PLAY tray to hear ROOT, UPPER NOTE or TOGETHER. Once you reach the octave, C3–C4 and C4–C5 join them.',
-      'SHOW ME slides the marker to the octave. ■ STOP silences.',
+      'SHOW ME slides the marker to the octave. ■ STOP silences the sound.',
     ],
     changes: [
       'RATIO, CENTS and INTERVAL all come from one value: cents = 1200 × log₂(ratio).',
       'Cents turn equal ratios into equal distances, so every octave is 1200 ¢, whatever the hertz.',
-      'C3→C4 is 130.81 Hz apart and C4→C5 261.63 Hz — both still 2:1.',
+      'C3 and C4 are 130.81 Hz apart, and C4 and C5 are 261.63 Hz apart, but both pairs are still 2:1.',
     ],
     teaches: [
       'An interval is a frequency ratio, not a fixed gap in hertz.',
@@ -101,7 +101,7 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     ],
     tryThis: [
       'Ride UPPER until INTERVAL reads fifth: RATIO 3/2, CENTS 701.96 ¢.',
-      'Tap SHOW ME, then PLAY C3–C4 and C4–C5: the hertz gap doubles (130.81 → 261.63) but both are 2:1, 1200 ¢.',
+      'Tap SHOW ME, then PLAY C3–C4 and C4–C5: the hertz gap doubles, from 130.81 to 261.63 Hz, but both are 2:1, 1200 ¢.',
       'Switch to MATH and ride UPPER: the line c = 1200 · log₂(r) updates as you move.',
     ],
   },
@@ -120,7 +120,7 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     control: [
       'Ride RATIO through 6/5, 5/4, 4/3, 3/2 and 2: each one lands on the rail. Tap RATIO for the list.',
       'Ride the MARKER fader, or drag the blue marker, to place a 3:2 on the rail. It snaps gently near a landmark.',
-      'PLAY sounds the chosen ratio; once you’ve solved the challenge, 3:2 · YOUR ANSWER joins it. SHOW ME slides the marker to 3:2. ■ STOP silences.',
+      'PLAY sounds the chosen ratio; once you’ve solved the challenge, 3:2 · YOUR ANSWER joins it. SHOW ME slides the marker to 3:2. ■ STOP silences the sound.',
     ],
     changes: [
       'Each landmark is a small whole-number ratio: while the lower note makes 2 cycles, a 3:2 upper note makes 3.',
@@ -158,13 +158,13 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     ],
     teaches: [
       'Octave normalization: any ratio folds into one octave with ×2 and ÷2.',
-      'Folding moves octaves only, never the note.',
+      'Folding changes only the octave, never the note’s name.',
       'Notes built by stacking intervals, such as fifths, climb out of the octave. Folding brings them back so they can be compared on one rail.',
     ],
     tryThis: [
       'Demo A: SHOW OP, then MOVE ÷2 — 9/4 (VALUE 2.2500, ABOVE) becomes 9/8 (1.1250, INSIDE).',
       'Your turn starts on 9/4. Fold it, then press NEXT: 27/8 › in LAB NOTES. 27/8 arrives (VALUE 3.3750); one ÷2 gives 27/16, VALUE 1.6875, REGION INSIDE.',
-      'On 3/4, press ÷2 once to feel the wrong way: 3/8 drops further BELOW. RESET, then ×2.',
+      'On 3/4, press ÷2 once to see what the wrong move does: the ratio drops to 3/8, further BELOW. Press RESET, then ×2.',
     ],
   },
 
@@ -176,12 +176,12 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     },
     seeing: [
       'Two harmonic ladders on a LOG-FREQUENCY AXIS: the root C and a major third E. Each rung is a partial, a tone at a whole-number multiple of the note’s frequency. Watch the root’s 5th harmonic and the third’s 4th.',
-      'The alignment meter under them shows the third’s cents from 5/4. THIRD, FROM 5/4, PARTIALS Δ (the gap between that pair) and SOUND read it out.',
+      'The alignment meter under them shows how many cents the third is from 5/4. THIRD, FROM 5/4 and PARTIALS Δ (the gap between the two partials you compare) give the numbers. SOUND shows what’s playing.',
     ],
     control: [
       'Tap THIRD for Just 5/4, Equal-tempered 2^(1/3) or Pythagorean 81/64. Or ride the lane to set the third yourself, 380–410 ¢ in 0.1 ¢ steps, with a gentle snap onto 5/4.',
       'Set LISTEN to Full tones or Isolated partials (the other rungs fade). ▶ PLAY sounds your pick.',
-      'SHOW ME lands the third on 5/4. ■ STOP silences. LAB NOTES hold the BEATING MODEL, which has its own full screen.',
+      'SHOW ME lands the third on 5/4. ■ STOP silences the sound. LAB NOTES hold the BEATING MODEL, which has its own full screen.',
     ],
     changes: [
       'At 5/4 the two partials meet: 4 × 5/4 = 5. PARTIALS Δ reads 0 Hz — no beating.',
@@ -214,7 +214,7 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
       'Press ADD FIFTH to build the next note: ×3/2, every ÷2 it needs, then where it lands.',
       'Ride the FIFTHS fader back to undo or replay, or forward to fill the rest at once. The lane shows the exact fraction.',
       'Turn on BY PITCH to drop the step numbers and re-sort the path from low to high.',
-      '▶ C+(newest) plays C with the newest note. ■ STOP silences.',
+      '▶ C+(newest) plays C with the newest note. ■ STOP silences the sound.',
     ],
     changes: [
       'One rule, applied again and again: × 3/2, then fold into the octave.',
@@ -240,12 +240,12 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
       start: 'Read EXPECTED C, ACTUAL B♯ and GAP. Then play A → B in the HEAR tray, and finally TOGETHER to hear the two notes beat.',
     },
     seeing: [
-      'The fifth spiral winds twelve fifths out from C and ends at B♯, outside C’s spot. Its center reads the gap: EXPECTED C · ACTUAL B♯ and PYTHAGOREAN COMMA. The spiral isn’t to scale; the gap is exact.',
-      'EXPECTED C, ACTUAL B♯, GAP and SOUND give the same comparison in numbers.',
+      'The fifth spiral winds twelve fifths out from C and ends at B♯, outside C’s spot. Its center gives the gap in cents, above EXPECTED C · ACTUAL B♯ and PYTHAGOREAN COMMA. The spiral isn’t to scale; the gap is exact.',
+      'EXPECTED C, ACTUAL B♯ and GAP give the same comparison in numbers. SOUND shows what’s playing.',
     ],
     control: [
       'Use the HEAR tray: A · EXPECTED C, B · ACTUAL B♯, A → B or TOGETHER. The note sounding is circled on the spiral.',
-      '■ STOP silences. LAB NOTES hold the two paths, the derivation and a question to think about.',
+      '■ STOP silences the sound. LAB NOTES hold the two paths, the derivation and a question to think about.',
     ],
     changes: [
       'Twelve pure fifths should land where seven octaves do: (3/2)¹² against 2⁷.',
@@ -266,17 +266,17 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
   // ── 7 · Build Harmony With Just Intonation ────────────────────────────────
   {
     intro: {
-      learning: 'Just intonation tunes one key with small whole-number ratios, so its chords are pure, and that same set of pitches falls out of tune in another key.',
+      learning: 'Just intonation tunes one key with small whole-number ratios, so its main chords are pure, but that same set of pitches falls out of tune in another key.',
       start: 'Ride NOTES to reveal the C-major scale a note at a time, and play CHORD 4:5:6. With all eight notes out, set TONIC to D and read IMPURE.',
     },
     seeing: [
-      'The cents rail shows one common Just C-major mapping, revealed a note at a time. In RETUNE, a lower lane shows the scale rebuilt in the new key.',
-      'First NOTE, CENTS, Hz and SOUND describe the newest note. Later the readouts become TONIC, MODE (KEEP or RETUNE), IMPURE or MOVED, and SOUND.',
+      'The cents rail shows one common Just tuning of the C-major scale, revealed a note at a time. In RETUNE, a lower lane shows the scale rebuilt in the new key.',
+      'First NOTE, CENTS, Hz and SOUND describe the newest note. Once all eight notes are out, the readouts become TONIC, MODE (KEEP or RETUNE), IMPURE or MOVED, and SOUND.',
     ],
     control: [
-      'Ride the NOTES fader to reveal the mapping one note at a time.',
-      'The PLAY key reads 2 notes, dimmed, until a second note is out. Then it plays C with the newest note. From G it adds C, E 5/4, G 3/2, CHORD 4:5:6 and ALIGNED PARTIALS, then each pure third you reveal.',
-      'TONIC (C, F, G, D) and RETUNE read all 8, dimmed, until all eight notes are out. RETUNE rebuilds the set around the tonic. ■ STOP silences.',
+      'Ride the NOTES fader to reveal the scale one note at a time.',
+      'The PLAY key is dimmed and says “2 notes” until a second note is out. Then it plays C with the newest note. Once G is out, it adds C, E 5/4, G 3/2, CHORD 4:5:6 and ALIGNED PARTIALS, then each pure third you reveal.',
+      'TONIC (C, F, G, D) and RETUNE are dimmed and say “all 8” until all eight notes are out. RETUNE rebuilds the set around the tonic. ■ STOP silences the sound.',
     ],
     changes: [
       'Small ratios give pure chords: C, E, G = 4 : 5 : 6.',
@@ -303,13 +303,13 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     },
     seeing: [
       'A two-lane rail. At first you see only note names: both scales read C D E F G A B in the readouts.',
-      'After RATIOS, the Pythagorean notes sit on the top lane and the Just E, A and B below, with a bracket measuring the split. PYTH, JUST, 81/80 and SOUND read it out.',
+      'After RATIOS, the Pythagorean notes sit on the top lane and the Just E, A and B below, with a bracket measuring the split. PYTH, JUST and 81/80 give the numbers. SOUND shows what’s playing.',
     ],
     control: [
       'Press RATIOS to reveal the ratios and the split.',
       'Then ride NOTE through E, A and B (the bracket follows), or tap a marker on the rail.',
       'Pick an EXAMPLE: C–E major third, C–E–G triad, F–A major third, G–B major third or C-major phrase. Its notes stay lit.',
-      'Use the A / B tray: A · PYTHAGOREAN, B · JUST, A → B. ■ STOP silences.',
+      'Use the A / B tray: A · PYTHAGOREAN, B · JUST, A → B. ■ STOP silences the sound.',
     ],
     changes: [
       'C, D, F and G match: both scales build them from 2 and 3 alone.',
@@ -335,13 +335,13 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
       start: 'Ride PART from A to E. In Part C, double-tap the FIFTH lane for 700 ¢, then tap SHOW ME and watch FROM PURE reach 0 ¢. In Part E, play the wolf.',
     },
     seeing: [
-      'You build meantone in five short parts; the display follows PART: the C·D·E rail (A), four fifths on the rail (B), harmonic ladders with a meter (C), the scale (D), the twelve-note chain with the wolf’s two ends in red (E).',
+      'You build meantone in five short parts; the display follows PART: the C·D·E rail (A), four fifths on the rail (B), harmonic ladders with a meter (C), the scale (D) and the twelve-note chain with the wolf’s two ends in red (E).',
       'The readouts change with the part: FIFTH, THIRD and FROM PURE in Part C; WOLF, NORMAL and WIDER BY in Part E. MATH (top right) adds the algebra.',
     ],
     control: [
       'Ride PART from A to E, or tap it for the list.',
       'In B, PLAY the pure fifth 3/2 or the meantone fifth.',
-      'In C, ride the FIFTH fader, 690–705 ¢. It snaps gently near the meantone fifth; double-tap the lane for 700 ¢. SHOW ME lands it; ▶ C–E–G plays the triad.',
+      'In C, ride the FIFTH fader, 690–705 ¢. It snaps gently near the meantone fifth; double-tap the lane for 700 ¢. SHOW ME sets the exact meantone fifth, and ▶ C–E–G plays the triad.',
       'In D, NOTES reveals the scale and ▶ SCALE plays it. In E, PLAY a normal fifth or the wolf. ■ STOP works in every part.',
     ],
     changes: [
@@ -350,9 +350,9 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
       'The circle still has to close, so the leftover gathers in one closing fifth: the wolf, 41.06 ¢ wider than the others.',
     ],
     teaches: [
-      'Quarter-comma meantone: pure major thirds bought with narrowed fifths.',
-      'A tuning error can be moved, never removed — here into the wolf.',
-      'Chords that avoid the wolf sound sweet, with pure thirds; any chord that uses the wolf fifth sounds harsh.',
+      'Quarter-comma meantone: pure major thirds, made by narrowing the fifths.',
+      'The gap left in the circle of fifths can’t be removed, only moved. In meantone it goes into the wolf.',
+      'Most major chords that avoid the wolf sound sweet, with pure thirds; any chord that uses the wolf fifth sounds harsh.',
     ],
     tryThis: [
       'Part A: D reads 193.16 ¢, halfway to E 5/4 by ratio, not by hertz.',
@@ -374,7 +374,7 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     control: [
       'Press ADD ×r to build the next equal step. OCTAVE ✓ appears when all twelve are built.',
       'Ride the STEPS fader back to start over, or forward to build them all.',
-      'Use the A / B tray: A · PATTERN IN C, B · STARTING ON F, A → B. ■ STOP silences.',
+      'Use the A / B tray: A · PATTERN IN C, B · STARTING ON F, A → B. ■ STOP silences the sound.',
     ],
     changes: [
       'Every step multiplies by the same r = 2^(1/12) ≈ 1.059463 — exactly 100 cents.',
@@ -407,11 +407,11 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
       'Flip SYSTEM through Pythagorean, Just, meantone and Equal: every bar moves.',
       'Pick a NOTE, or tap a bar or a key, to inspect one degree of the scale.',
       'REF sets A4 = 440, 442 or 432: the reference pitch for the whole lab.',
-      'In A / B, pick an EXAMPLE and SYSTEM B, then ▶ A, ▶ B or A → B. HEAR THE SAME NOTE MOVE plays E over a fixed C in three systems. ■ STOP silences.',
+      'In A / B, pick an EXAMPLE and SYSTEM B, then ▶ A, ▶ B or A → B. HEAR THE SAME NOTE MOVE plays E over a fixed C in three systems. ■ STOP silences the sound.',
     ],
     changes: [
       'Same C, same keys, same instrument tone: only the ratio given to each note changes.',
-      'REF moves every hertz together, but the ratios and the VS EQUAL bars stay put: VS EQUAL is in cents, which measure ratios.',
+      'REF moves every frequency together, but the ratios and the VS EQUAL bars stay put: VS EQUAL is in cents, which measure ratios.',
     ],
     teaches: [
       'How four systems place the same notes, side by side.',
@@ -428,7 +428,7 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
   // ── 12 · Tradeoffs, Musical Use, and Misconceptions (reading page) ────────
   {
     intro: {
-      learning: 'Every tuning system keeps some intervals pure and gives others up: choices, not winners. Several common beliefs about tuning turn out to be wrong.',
+      learning: 'Every tuning system keeps some intervals pure and gives others up, so there is no single winner. Several common beliefs about tuning turn out to be wrong.',
       start: 'Read the four system cards first. Then, before you open each claim under MISCONCEPTIONS, decide if it’s true. Open at least three to light UNDERSTOOD ›.',
     },
     seeing: [
@@ -444,12 +444,12 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
       'Nothing plays here: the page gathers what the earlier chapters let you hear and measure.',
     ],
     teaches: [
-      'What each system keeps pure and what it gives up — choices, not winners.',
+      'What each system keeps pure, what it gives up, and why there is no single winner.',
       'Several common beliefs about tuning don’t hold up once you know the ratios and conventions behind them.',
       'Where tuning meets audio work: pitch correction targets, synth tuning tables, choirs and strings, historical keyboards and piano octave stretch.',
     ],
     tryThis: [
-      'Before opening “A4 = 440 Hz is a law of nature.”, decide: true or false? Then tap it.',
+      'Decide if this claim is true or false: “A4 = 440 Hz is a law of nature.” Then tap it.',
       'Read the TWELVE-TONE EQUAL TEMPERAMENT card: fifths −1.96 ¢, major thirds +13.69 ¢ — the numbers from Harmonic Alignment and Divide the Octave.',
     ],
   },
@@ -462,12 +462,12 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
     },
     seeing: [
       'Six challenges; three of them use the display. FIGURE picks which: the Octave Elevator (1), the harmonic ladders with a meter (4) or the rail of three E’s over a fixed C (6).',
-      'Readouts per figure (for example RATIO, VALUE, REGION); LEFT (still to do) shows on FOLD (1) and THIRD (4), and E MOVES (6) shows the three E’s and SOUND. Below, do challenge 2 (match the rule) and answer the questions for 3, 5 and 6.',
+      'The readouts change with the figure. FOLD (1) and THIRD (4) include LEFT, the challenges still to do. E MOVES (6) shows the three E’s and SOUND. Below, do challenge 2 (match the rule) and answer the questions for 3, 5 and 6.',
     ],
     control: [
       'FIGURE: 1 · Normalize 9/4, 4 · Align the third, 6 · Hear E move.',
       'FOLD gives you ×2, ÷2 and RESET. THIRD gives you the THIRD fader (370–430 ¢, snapping onto 5/4; double-tap for 400 ¢) and SHOW ME. E MOVES gives you the PLAY tray.',
-      'Below the display, tap a system for each rule (challenge 2) and answer the questions (3, 5, 6). ■ STOP silences.',
+      'Below the display, tap a system for each rule (challenge 2) and answer the questions (3, 5, 6). ■ STOP silences the sound.',
       'This is the lab’s last chapter; the Drum Tuning Lab comes next in Pitch & Tuning.',
     ],
     changes: [
@@ -475,11 +475,11 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
       'Then WHAT YOU KEEP lists the six ideas, and RETRY THE CHALLENGES runs them again.',
     ],
     teaches: [
-      'The lab’s ideas used on purpose: folding a ratio, each system’s rule, the comma, aligning a third, the equal step and a note that moves between systems.',
+      'The lab’s ideas put to use: folding a ratio, each system’s rule, the comma, aligning a third, the equal step and a note that moves between systems.',
     ],
     tryThis: [
       'FOLD: press ÷2 once — 9/4 becomes 9/8, VALUE 1.1250, REGION INSIDE.',
-      'THIRD: tap SHOW ME — THIRD 386.31 ¢ and 4 × RATIO reads 5.0000.',
+      'THIRD: tap SHOW ME, and THIRD reads 386.31 ¢ while 4 × RATIO reads 5.0000.',
       'E MOVES: PLAY each E — JUST E 386.31 ¢, EQUAL E 400.00 ¢, PYTHAGOREAN E 407.82 ¢, over the same C.',
     ],
   },
@@ -489,7 +489,7 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
 export const TUNING_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'How the lab’s ideas fit together: intervals are ratios, pure fifths don’t close the circle, and each tuning system decides where that leftover goes.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. Each row still listed says what finishes it.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. Each row still listed says what finishes it.',
   },
   seeing: [
     'WHAT’S LEFT lists one row per chapter still to do, with its number. When every chapter is done, it reads LAB COMPLETE.',
@@ -504,7 +504,7 @@ export const TUNING_END_GUIDE: ScreenGuide = {
     'START OVER (PRACTICE) at the foot of the chapter list clears the check marks for a fresh run; your completed lab stays complete.',
   ],
   teaches: [
-    'The lab’s through-line: intervals are ratios, twelve pure fifths overshoot seven octaves, and every system decides where that comma goes.',
+    'The lab’s main idea: intervals are ratios, twelve pure fifths overshoot seven octaves by a comma, and every system decides where that comma goes.',
     'Each system keeps different intervals pure and pays for it somewhere else; Compare Tuning Systems and Tradeoffs show where.',
   ],
   tryThis: [

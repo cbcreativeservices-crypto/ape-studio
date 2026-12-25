@@ -15,7 +15,7 @@ export const STAGE5_TECHNICAL: StageDef = {
   stageId: "technical",
   num: 5,
   title: "Prepare the Creative and Technical Plan",
-  intro: "Everything between knowing what you are making and knowing exactly how you will capture it: the content, the room, every source, every microphone, every cable and every file. This is the stage the crew works from on the day.",
+  intro: "Everything between knowing what you are making and knowing exactly how you will capture it: the content, the room, every source, every microphone, every cable and every file. On the production day, the crew works from this plan.",
   whyItMatters: "A production can have the right brief, the right people and the right budget and still fail at the patch bay, because a stereo pair was given one channel, a condenser was left without phantom power, or the click the drummer needed had no way to reach them. None of those are hard problems. They are only expensive when they are found with the clock running.",
   notices: [
     {
@@ -33,7 +33,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "content_list",
           label: "Content list",
           kind: "table",
-          help: "One row per piece, with its state. The column you cannot fill is the question to ask the artist or host this week.",
+          help: "One row per piece, with its state. Any column you cannot fill in is something to ask the artist or host about this week.",
           required: true,
           labelBy: {
             music: "Song list",
@@ -42,7 +42,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           },
           helpBy: {
             music: "One row per song. Key, tempo and whether a click is used decide the tracking plan; write them down even if they are provisional.",
-            podcast: "One row per segment, in order. Duration and whether it is scripted decide how much editing time exists afterwards.",
+            podcast: "One row per segment, in order. Its duration, and whether it is scripted, decide how much editing you will need to do afterwards.",
             live: "One row per song, item or cue, in running order. Duration and anything unusual in it, such as a guest, a video or a costume change, decide the changeovers."
           },
           columns: [
@@ -157,7 +157,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "click_playback",
           label: "Is a click track or playback needed?",
           kind: "choice",
-          help: "Anything performers must play or speak along to. It needs an input, a cue mix to hear it on, and a person to run it.",
+          help: "Anything performers must play or speak along to. It needs an input, a cue mix (the mix a performer hears) to carry it, and a person to run it.",
           required: false,
           labelBy: {
             music: "Will performers play to a click or to tracks?",
@@ -260,7 +260,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "control_position",
           label: "Where is the mix or record position?",
           kind: "text",
-          help: "Where the engineer sits and what they can hear and see from there. A position that cannot hear the room or see the performers is a position that finds problems late.",
+          help: "Where the engineer sits and what they can hear and see from there. An engineer who cannot hear the room or see the performers from there will find problems late.",
           required: false,
           labelBy: {
             music: "Where is the control room or record position?",
@@ -272,7 +272,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "power_and_cabling",
           label: "Power outlets, cable routes and crossings",
           kind: "longText",
-          help: "Where the power is relative to the setup, how cables get from stage to control, and where they cross walkways or doors. Name who confirmed the power.",
+          help: "Where the power is relative to the setup, how cables get from the stage to the engineer's position, and where they cross walkways or doors. Name who confirmed the power.",
           required: false
         },
         {
@@ -290,7 +290,7 @@ export const STAGE5_TECHNICAL: StageDef = {
     {
       sectionId: "inputs",
       title: "Sources and Inputs",
-      intro: "Every source, how it is captured, and where it lands. This list is the document the crew patches from, so it has to be right, not roughly right.",
+      intro: "Every source, how it is captured, and where it lands. The crew patches from this list, so every row has to be correct.",
       fields: [
         {
           fieldId: "input_list",
@@ -480,7 +480,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "input_notes",
           label: "Anything unusual about the inputs",
           kind: "longText",
-          help: "Sources that share a stand, instruments that switch mid-set, a guest microphone that only exists for one item.",
+          help: "Sources that share a stand, instruments that switch mid-set, a guest microphone that is only used for one item.",
           required: false
         }
       ]
@@ -546,7 +546,7 @@ export const STAGE5_TECHNICAL: StageDef = {
                 },
                 {
                   value: "other",
-                  label: "Other, in placement notes"
+                  label: "Other, in Placement intent"
                 }
               ]
             },
@@ -596,13 +596,13 @@ export const STAGE5_TECHNICAL: StageDef = {
     {
       sectionId: "signal",
       title: "Signal Flow and Routing",
-      intro: "Source to destination, with every device in between. A path that is not written down is a path that gets patched differently by two people.",
+      intro: "Source to destination, with every device in between. If a path is not written down, two people will patch it in two different ways.",
       fields: [
         {
           fieldId: "signal_path",
           label: "Signal paths",
           kind: "table",
-          help: "One row per hop: what leaves where, at what level, and arrives where. Every destination that must receive audio, such as the recorder, the stream encoder or the monitors, should appear as an arrival. A guitar into its own pedals or amp is instrument level by design; a straight run into a mic, console or stage-box input usually needs a DI, unless it is a short run into an instrument (Hi-Z) input.",
+          help: "One row per connection: where the signal leaves, at what level, and where it arrives. Every destination that must receive audio, such as the recorder, the stream encoder or the monitors, should appear in the To column. A guitar into its own pedals or amp is instrument level by design; a straight run into a mic, console or stage-box input usually needs a DI, unless it is a short run into an instrument (Hi-Z) input.",
           required: false,
           columns: [
             {
@@ -741,14 +741,14 @@ export const STAGE5_TECHNICAL: StageDef = {
           labelBy: {
             music: "What does the engineer monitor on?",
             podcast: "What does the engineer monitor on?",
-            live: "What is the front-of-house reference, and where?"
+            live: "What does the front-of-house engineer listen on, and where?"
           }
         },
         {
           fieldId: "cue_mixes",
           label: "Performer cue mixes",
           kind: "table",
-          help: "One row per performer or group who needs their own mix. Each row needs an output to exist on; check the count against what the console can provide.",
+          help: "One row per performer or group who needs their own mix. Each separate mix needs its own console output, so count the mixes and check that the console has enough.",
           required: false,
           columns: [
             {
@@ -832,7 +832,7 @@ export const STAGE5_TECHNICAL: StageDef = {
     {
       sectionId: "sync",
       title: "Synchronization",
-      intro: "One clock, one sample rate, and a plan for anything that must line up with picture. Simple when it is decided; expensive when it is discovered.",
+      intro: "One clock, one sample rate, and a plan for anything that must line up with picture. This is simple to decide now and expensive to fix later.",
       fields: [
         {
           fieldId: "clock_master",
@@ -901,7 +901,7 @@ export const STAGE5_TECHNICAL: StageDef = {
             },
             {
               value: "several_free",
-              label: "Several, free-running"
+              label: "Several, each on its own clock"
             }
           ]
         },
@@ -910,7 +910,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           label: "Timecode and picture sync plan",
           kind: "longText",
           showWhen: { field: "deliver.timecode_required", notEquals: ["no"] },
-          help: "Needed whenever stage 2 says timecode or sync is required: to picture, or to another system that follows timecode, such as lighting, video or playback. Who provides timecode, the frame rate agreed with the picture or show-control side, and how sync is confirmed before the day.",
+          help: "Needed whenever stage 2 says timecode or sync is required, either to picture or to another system that follows timecode, such as lighting, video or playback. Write down who provides timecode, the frame rate agreed with the picture or show-control side, and how sync will be confirmed before the day.",
           required: false
         }
       ]
@@ -945,7 +945,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "naming_convention",
           label: "File and take naming convention",
           kind: "text",
-          help: "Write the pattern, not an example: the parts every name contains and their order. A convention that needs a person to interpret it is not a convention.",
+          help: "Write the pattern, not an example: the parts every name contains and their order. Anyone should be able to read a file name without asking what it means.",
           required: true
         },
         {
@@ -965,7 +965,7 @@ export const STAGE5_TECHNICAL: StageDef = {
         },
         {
           fieldId: "verification_method",
-          label: "How are the files verified before strike?",
+          label: "How are the files verified before strike (packing up)?",
           kind: "choice",
           help: "Opening every file is the minimum. A checksum is a fingerprint of a file’s data: if both copies give the same one, the backup matches the original. Listening cannot prove that.",
           required: false,
@@ -1015,7 +1015,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "A stereo source has been given one channel",
-      detail: "A stereo pair needs two inputs: two mono console channels or one stereo channel, and two mono recorder tracks or one stereo track. On a single mono channel, half of it is either missing or summed to mono by whoever notices, and the recording cannot be un-summed later.",
+      detail: "A stereo pair needs two inputs: two mono console channels or one stereo channel, and two mono recorder tracks or one stereo track. On a single mono channel, either one side is missing or both sides are summed to mono, and the recording cannot be split back into stereo later.",
       fixHint: "Give every stereo source two mono channels or a stereo channel (ST 1), and two tracks or a stereo track, or record in the notes that it is deliberately captured in mono.",
       needsLogic: true,
       logicIntent: "Fire for each input_list row where in_channels is 2 and either in_console or in_track names a single mono channel or track rather than two. Detect a single number or a single name; treat a range or two comma-separated entries as two, and a stereo entry (ST 1, stereo, interleaved) as a correct home for the pair. Nudge only; do not fire when the console or track columns are empty."
@@ -1028,7 +1028,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Phantom power does not match the source",
-      detail: "Most condenser microphones and active ribbon microphones need phantom power and are silent without it. Phantom sent to a passive ribbon microphone, a line output or a playback device can damage some of them, and should be a deliberate decision rather than a default left on.",
+      detail: "Most condenser microphones and active ribbon microphones need phantom power and are silent without it. Phantom power can damage some passive ribbon microphones, line outputs and playback devices, so keep it off for all three.",
       fixHint: "Set phantom on for the condensers, active ribbons and other active devices that need it (a tube condenser has its own supply). Leave it off for line and playback sources, and check each ribbon's needs before the day.",
       needsLogic: true,
       logicIntent: "Fire for each input_list row where in_capture is condenser_mic or active_ribbon_mic and in_phantom is off, or where in_capture is ribbon_mic (passive), line or playback and in_phantom is on. Do not fire when in_phantom is empty or na, and do not fire for di or wireless rows, since those vary by device.",
@@ -1044,7 +1044,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A microphone has been chosen without a stated reason. Is that intended?",
-      detail: "A microphone with no reason cannot be substituted when it is not available, and cannot be argued for when the artist asks why. The reason is what the next engineer works from; the model number is not.",
+      detail: "If no reason is written down, nobody can pick a good substitute when the microphone is not available, or explain the choice when the artist asks why. The next engineer needs the reason more than the model number.",
       fixHint: "Select at least one reason for each microphone, and write a short placement intent.",
       needsLogic: true,
       logicIntent: "Fire for each mic_choices row where mc_mic is filled and mc_reason is empty. Do not fire when the table is empty.",
@@ -1062,7 +1062,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A signal path ends nowhere, or a destination is fed by nothing",
-      detail: "A row with no destination is a cable with only one end plugged in. A recorder, stream encoder or monitor system that never appears as an arrival is a destination that receives nothing until someone improvises a feed with the audience in.",
+      detail: "A row with no destination is a cable with only one end plugged in. A recorder, stream encoder or monitor system that never appears in the To column receives nothing until someone improvises a feed on the day.",
       fixHint: "Give every row a destination, and add a row that feeds each destination the plan depends on: recorder, stream, monitors.",
       needsLogic: true,
       logicIntent: "Fire when any signal_path row has sp_from filled and sp_to empty. Also fire when live_recording or recording is among the stage 1 services and no row's sp_to mentions a recorder or interface, or when livestream_feed is among the services or livestream among the platforms and no row's sp_to mentions a stream or encoder. Match words loosely and do not fire when signal_path is empty.",
@@ -1079,7 +1079,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "A level or format conflict in the signal path",
-      detail: "An instrument plugged straight into a mic, console or stage-box input (not its own pedals or amp, which are made for it), a speaker-level output wired into a console or recorder input, or an unbalanced jack on a long run to the stage box each work badly in a way that is blamed on something else. The DI that was missing is the usual cause.",
+      detail: "An instrument plugged straight into a mic, console or stage-box input (not its own pedals or amp, which are made for it), a speaker-level output wired into a console or recorder input (which can also damage that input), or an unbalanced jack on a long run to the stage box will work badly, and something else usually gets the blame. A missing DI is the usual cause.",
       fixHint: "Put a DI between instrument-level sources and the console, send speaker-level outputs only to loudspeakers (or through a DI or load box made for speaker level), match line outputs to line inputs, and check each row's leaving level against what the destination expects.",
       needsLogic: true,
       logicIntent: "Fire when a signal_path row has sp_level instrument, sp_to names a mic, console or stage-box input (mic, console, mixer, desk, stage box, snake, channel, preamp, XLR), and neither sp_via nor sp_to mentions a DI, direct box or instrument input. Never fire when sp_to is an amp, pedal or effects unit, since those are made for instrument level. Also fire when a signal_path row has sp_level speaker and sp_to names an input-side device (console, mixer, input, interface, preamp, recorder, stage box) with no DI or load box in sp_via or sp_to. Also fire when an input_list row has in_capture line or playback with in_connection ts, since that is an unbalanced source on what is usually a long run. Match words loosely; nudge only.",
@@ -1097,7 +1097,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "The sources that cannot be repeated have no backup capture",
-      detail: "A performance or an interview happens once. A single microphone on a single track is one bad cable away from that moment not existing. A second microphone, a safety track at lower gain or a second recorder costs an input; losing the take costs the production.",
+      detail: "A performance or an interview happens once. With a single microphone on a single track, one bad cable can lose that moment for good. A second microphone, a safety track at lower gain or a second recorder costs an input; losing the take costs the production.",
       fixHint: "Choose a backup capture for each unrepeatable source, and write down which sources those are.",
       needsLogic: true,
       logicIntent: "Fire when live_recording is among the stage 1 services, or the pathway is podcast or live, and every mic_choices row has mc_backup set to none or empty, and unrepeatable_sources is empty. Do not fire when mic_choices is empty."
@@ -1193,7 +1193,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       ],
       severity: "attention",
       kind: "unrealistic",
-      title: "The naming convention is not a convention",
+      title: "The naming convention has no clear pattern",
       detail: "Names like ‘final’, ‘final2’ and ‘use this one’ leave the next person who opens the folder to guess which file is right. A convention has fixed parts in a fixed order, so the right file can be found without asking.",
       fixHint: "Write the pattern: the elements every name contains, such as project, item, take and date, and their order.",
       needsLogic: true,
@@ -1434,7 +1434,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           in_phantom: "off",
           in_channels: "1",
           in_connection: "xlr",
-          in_stand: "Desk",
+          in_stand: "Desk stand",
           in_console: "16",
           in_track: "",
           in_notes: ""
@@ -1456,6 +1456,6 @@ export const STAGE5_TECHNICAL: StageDef = {
       "technical.cue_mixes": []
     },
     passWhen: "Every stereo source has two console inputs (two mono channels or one stereo channel) and two recorder tracks (or one stereo track); every condenser in this list has phantom on and no line or playback row has phantom on; the bass and the acoustic guitar pickup reach the console through a DI on an XLR or balanced connection; the summed channel count is no more than the sixteen available, achieved by removing, combining or deliberately monoing sources with the change noted; and at least one cue mix exists that carries the click.",
-    debrief: "The first list looked complete. It had seventeen rows asking for nineteen channels on a sixteen-channel system, and seven of the rows were quietly wrong. The overheads, keys and playback had only one console channel for a stereo source, the hi-hat and lead vocal condensers had no phantom power, and the bass and acoustic guitar had no DI. Notice that every fix was a decision, not a purchase: what to sum, what to drop, where the DI goes, who hears the click. The input list is the one document on a production that has to be exactly right, because everything downstream is patched from it and nobody re-checks it once the cables are in."
+    debrief: "The first list looked complete. It had seventeen rows asking for nineteen channels on a sixteen-channel system, and seven of the rows had mistakes that were easy to miss. The overheads, keys and playback had only one console channel for a stereo source, the playback also had phantom power switched on when it should be off, the hi-hat and lead vocal condensers had no phantom power, and the bass and acoustic guitar had no DI. Notice that you fixed the list with decisions, not with new gear: what to sum, what to drop, where the DI goes, and who hears the click. The input list is the one document on a production that has to be exactly right, because everything downstream is patched from it and nobody re-checks it once the cables are in."
   }
 };

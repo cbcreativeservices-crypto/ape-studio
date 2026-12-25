@@ -10,6 +10,7 @@
  *      mounts on protective gear, instrument bridges, riders/horses and goal
  *      nets only with the approval of the athlete / team / owner / competition.
  * Ledger: LEDGER_RA_A1_miking.json (scratchpad of the parent session).
+ * wording updated 2026-12-24, text audit.
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -32,24 +33,24 @@ const PINS: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'R039851', file: 'a12Organ/lesson.ts', now: 'A Figure-8 (Bidirectional) pair, facing the two side walls', gone: 'figure-eight' },
   { id: 'R002113', file: 'b02NewsAnchor/lesson.ts', now: "'The need to aim it at the mouth'", gone: 'The camera’s frame and its edges' },
   { id: 'R013767', file: 'b03FieldReporter/lesson.ts', now: "'Leave it all to the automatic level'", gone: "'The automatic level switched on'" },
-  { id: 'R001230', file: 'b04BoomCamera/lesson.ts', now: 'keep every pole away from power lines, whatever it is made of', gone: 'no conductive pole near power lines;' },
+  { id: 'R001230', file: 'b04BoomCamera/lesson.ts', now: 'Keep every pole away from power lines, whatever it is made of', gone: 'no conductive pole near power lines;' },
   { id: 'R001532', file: 'b04BoomCamera/copy.ts', now: 'held steady and clear of every head', gone: 'nothing above anyone’s head' },
   { id: 'R003063', file: 'b05Lavalier/lesson.ts', now: 'about 110–125° off its front', gone: 'a little off to the rear sides' },
   { id: 'R008604', file: 'b07Voiceover/lesson.ts', now: 'from 30 cm to 15 cm', gone: 'from 25 cm to 12 cm' },
   { id: 'R008837', file: 'b07Voiceover/model.ts', now: 'The reader looks under the mic to the script', gone: 'looks over the mic' },
-  { id: 'R011067', file: 'b08Audience/pages.tsx', now: 'hung by a qualified rigger', gone: 'qualified crew' },
+  { id: 'R011067', file: 'b08Audience/pages.tsx', now: 'A qualified rigger must hang the mic there.', gone: 'qualified crew' },
   { id: 'R005255', file: 'b09Commentators/lesson.ts', now: 'Turn the return down, fit each headset', gone: 'start the return level low' },
   { id: 'R036477', file: 'b12Parabolic/pages.tsx', now: 'Flip the POLARITY of the second mic, the fixed shotgun at F', gone: 'Flip mic B’s POLARITY' },
   { id: 'R028644', file: 'b13FieldDiamond/lesson.ts', now: "correct: 'Only with the competition’s approval'", gone: 'no mic, no camera' },
   { id: 'R040142', file: 'b14CourtIce/lesson.ts', now: 'Use a true boundary mic instead', gone: 'or raise it' },
   { id: 'R036601', file: 'b15TrackGymCombat/lesson.ts', now: 'In the practice, a gentle clap peaks at −30 dBFS.', gone: 'the event will be much louder' },
-  { id: 'R024843', file: 'b16MotorHorseWater/lesson.ts', now: 'only as a system made for it, approved by the event, the rider and the vet', gone: 'no mic on a horse, its tack or its rider' },
+  { id: 'R024843', file: 'b16MotorHorseWater/lesson.ts', now: 'Never put a mic on a horse, its tack or its rider unless it is a system made for that use and the event, the rider and the vet approve it.', gone: 'no mic on a horse, its tack or its rider' },
   { id: 'R007234', file: 'b17CrowdComplete/lesson.ts', now: "'The working side, still sent as stereo'", gone: 'The one side, panned to centre' },
   { id: 'R008920', file: 'c01Guitar/lesson.ts', now: "correct: 'Their voice, from just above, in front of the mic'", gone: 'from just above and behind it' },
   { id: 'R018686', file: 'c02GuitarAmp/lesson.ts', now: 'the notches move, but the delay does not. Only moving a mic, or a channel delay', gone: 'arrives: the notches move, the delay does not' },
   { id: 'R013353', file: 'c06bBassBowed/lesson.ts', now: 'should never have a mic or clip clamped to it?', gone: 'clamped to it unless the owner approves?' },
   { id: 'R019704', file: 'c10Harp/lesson.ts', now: 'Distant mics hear less of the room than close spots do', gone: 'far less of the harpist’s fingers' },
-  { id: 'F035165', file: 'c10Harp/lesson.ts', now: 'This miniature is a condenser. On a cable, it needs phantom power.', gone: 'Miniatures like this are condensers' },
+  { id: 'F035165', file: 'c10Harp/lesson.ts', now: 'This miniature is a condenser. When it is connected by a cable, it needs phantom power.', gone: 'Miniatures like this are condensers' },
   { id: 'R002725', file: 'c12Clavinet/soundArt.tsx', now: 'DI OR HI-Z INPUT', gone: 'DI OR LINE INPUT' },
 ];
 

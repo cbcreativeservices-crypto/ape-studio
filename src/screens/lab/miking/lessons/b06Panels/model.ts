@@ -36,8 +36,8 @@ const ill = (reason: string): Provenance => ({ kind: 'illustrative', reason });
 
 const GOOSE: VoiceZoneSpec = {
   id: 'b6.goose',
-  label: 'A gooseneck about 20–30 cm, below the mouth',
-  band: 'After our research, here is where we suggest you begin: a gooseneck in front of each panelist, its capsule about 20–30 cm (8–12 in) from the lips and a little below the mouth’s line, aimed across their normal speaking arc — the base away from the papers.',
+  label: 'A gooseneck about 20–30 cm away, below the mouth',
+  band: 'After our research, here is where we suggest you begin: a gooseneck in front of each panelist, its capsule about 20–30 cm (8–12 in) from the lips and a little below the mouth’s line, aimed to cover their normal head turns. Keep the base away from the papers.',
   kind: 'trial',
   src: 'LESSON-B06',
   quote: 'One per seated talker where practical; bring the capsule toward the mouth, aim across the normal speaking arc, keep the base away from page turning and knocks (the lesson L12; PRACTICE)',
@@ -50,12 +50,12 @@ const GOOSE: VoiceZoneSpec = {
   variant: 'panel',
   start: { d: [250, 240, 260, 230, 270], deg: 20, at: 'mouth' },
   tendency: 'Each panelist close and clear on their own channel — the best control for soft or overlapping talkers. A gooseneck can block a camera’s view, and a speaker who leans back leaves it behind.',
-  checks: ['The panelist facing forward and turning to a neighbor', 'Paper, hands and knocks through the base', 'The camera’s view past the neck'],
+  checks: ['The panelist facing forward and turning to a neighbor', 'Paper, hands and knocks through the base', 'The camera’s view past the gooseneck'],
 };
 
 const LECTERN: VoiceZoneSpec = {
   id: 'b6.lectern',
-  label: 'The lectern gooseneck, about 25–36 cm, a little off the mouth',
+  label: 'The lectern gooseneck, about 25–36 cm away, a little off the mouth',
   band: 'At a lectern, try the gooseneck’s capsule about 25–36 cm (10–14 in) from the lips, a little off the mouth’s line and below it, out of the presenter’s sight line and the paper’s path.',
   kind: 'sourced',
   src: 'S-CHURCH',
@@ -68,8 +68,8 @@ const LECTERN: VoiceZoneSpec = {
   mount: 'clip',
   variant: 'lectern',
   start: { d: [300, 290, 310, 280, 320], deg: 25, at: 'mouth' },
-  tendency: 'A clear voice that allows modest head turns, with fewer breath bursts off the mouth’s line. A short or tall presenter, or one who steps back, changes it — rehearse the handoff.',
-  checks: ['A short and a tall presenter at the same gooseneck', 'Breath and pops on the loudest lines', 'The paper and the sight line clear'],
+  tendency: 'A clear voice, even with modest head turns, and fewer breath bursts because the mic is off the mouth’s line. A short or tall presenter, or one who steps back, changes the sound, so rehearse with each presenter.',
+  checks: ['A short and a tall presenter at the same gooseneck', 'Breath and pops on the loudest lines', 'The mic clear of the paper and the sight line'],
 };
 
 export const B06_ZONES: DocumentedZone[] = [
@@ -89,10 +89,10 @@ export const B06_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 75, prov: ill('a boundary lies flat: its front faces the talkers, the mouth well above it (the lab’s tolerance)') },
     requires: { variant: 'panel', micTypeIds: ['bcBoundary'], mount: 'surface' },
     start: { p: { x: BOUNDARY_AT.x, y: TABLE.min.y - 2 * MIC_TYPES.bcBoundary.body.radius.mm, z: BOUNDARY_AT.z }, az: 0, el: 0 },
-    tendency: 'One small mic for two people: less to see and to set up — but farther from each mouth, so more room, more of the table and more of each head turn.',
+    tendency: 'One small mic for two people: less to see and to set up — but it is farther from each mouth, so it hears more of the room and the table, and a voice that turns away sinks into them more easily.',
     checks: ['Papers, laptops and hands kept off it', 'Both talkers turning to each other', 'Not for a loud room with a PA'],
   },
   voiceZone(B06_MODEL, FRAME_V, LECTERN, MIC_TYPES),
-  voiceZone(B06_MODEL, FRAME_V, headsetRow({ id: 'b6.headset', variant: 'lectern', micTypeIds: ['vocHeadset'], label: 'A headset for a presenter who walks', band: 'For a presenter who leaves the lectern, a headset holds one distance: the capsule where its maker says, near the corner of the mouth, out of the breath — and someone ready to mute the lectern.', tendency: 'One steady distance as the presenter walks and turns. With the lectern mic also open on the same voice, the two copies comb: plan who mutes which.', checks: ['Who mutes the lectern when the headset is live', 'The capsule out of the breath', 'The bodypack and cable secured'] }), MIC_TYPES),
-  voiceZone(B06_MODEL, V_ASKER, stageRow({ id: 'b6.question', variant: 'lectern', micTypeIds: ['vocDynCard'], label: 'The aisle question mic, within about 10 cm', band: 'For audience questions, a fixed mic on a stand in the aisle: the questioner within about 10 cm (4 in) of it, coached to stay close for the whole question.', tendency: 'The question clear in the stream and the press feed — if it is routed there. Off the mic, or with an interruption, the question disappears from the feed even when the room heard it.', checks: ['The question reaching the stream and the press feed', 'A short and a tall questioner', 'The stand’s base and cable out of the aisle’s path'] }), MIC_TYPES, { surface: IDS_ASK.surface }),
+  voiceZone(B06_MODEL, FRAME_V, headsetRow({ id: 'b6.headset', variant: 'lectern', micTypeIds: ['vocHeadset'], label: 'A headset for a presenter who walks', band: 'For a presenter who leaves the lectern, a headset keeps one distance. Put the capsule where its maker says, near the corner of the mouth and out of the breath, and have someone ready to mute the lectern mic.', tendency: 'One steady distance as the presenter walks and turns. If the lectern mic is also open on the same voice, the two copies cancel at some frequencies (comb filtering), so plan who mutes which mic.', checks: ['Who mutes the lectern mic when the headset is live', 'The capsule out of the breath', 'The bodypack and cable secured'] }), MIC_TYPES),
+  voiceZone(B06_MODEL, V_ASKER, stageRow({ id: 'b6.question', variant: 'lectern', micTypeIds: ['vocDynCard'], label: 'The aisle question mic, within about 10 cm', band: 'For audience questions, try a fixed mic on a stand in the aisle, with the questioner within about 10 cm (4 in) of it and coached to stay close for the whole question.', tendency: 'The question clear in the stream and the press feed — if it is routed there. If the questioner moves off the mic, or someone interrupts without a mic, those words are missing from the feed even when the room heard them.', checks: ['The question reaching the stream and the press feed', 'A short and a tall questioner', 'The stand’s base and cable out of the walking path'] }), MIC_TYPES, { surface: IDS_ASK.surface }),
 ];

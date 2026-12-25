@@ -17,6 +17,7 @@
  *   all   the sibling-distractor giveaways the review rewrote stay gone
  *   B17   the M/S width words do not claim the rear lobe appears only when wide
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -49,7 +50,7 @@ describe('Lab 7b review (2026-10-08)', () => {
   it('B15–B17: the practice gain key is the loudest safe peak, never the gentle clap itself', () => {
     for (const [id, qid] of [['B15', 'tg.prac.gain'], ['B16', 'mo.prac.gain'], ['B17', 'cc.prac.gain']] as const) {
       const q = item(id, qid);
-      assert.match(q.correct, /^The loudest safe peak near −12 dBFS$/, id);
+      assert.match(q.correct, /^Set the loudest safe peak near −12 dBFS$/, id);
       assert.match(q.explain, /loudest safe peak is (your|the) strongest repeatable gentle clap/, id);
       assert.doesNotMatch(JSON.stringify(q.why), /Set on a (gentle|quiet) clap/, id);
     }
@@ -79,19 +80,19 @@ describe('Lab 7b review (2026-10-08)', () => {
       const goal = pageOf(L, 'meet').goal;
       assert.doesNotMatch(goal, /\b(what it is|its sound|hear it)\b/, `${id}: ${goal}`);
     }
-    // An instrument keeps the old words.
-    assert.match(journeyIntro({ one: 'kick', many: 'kicks' }), /the kick itself and where its sound leaves/);
+    // An instrument is "it": its own sentence, "meet the kick and see where its sound leaves".
+    assert.match(journeyIntro({ one: 'kick', many: 'kicks' }), /you briefly meet the kick and see where its sound leaves/);
     const kit = src('engine/journeyKit.tsx');
-    assert.doesNotMatch(kit, /the instrument and where its sound leaves/);
+    assert.doesNotMatch(kit, /the instrument and (see )?where its sound leaves/);
   });
 
   it('every practice mixes the cards its intro names', () => {
     const want: Record<string, RegExp> = {
       B10: /a shotgun from the stands, the radio frequencies, and polarity versus delay/,
       B11: /the stop conditions, the radio frequencies, and polarity versus delay/,
-      B14: /the floor, two mics in time, and the glass/,
-      B15: /surfaces, two mics in time, and the music feed/,
-      B17: /the mono sum, two mics in time, and a failed side of the pair/,
+      B14: /the floor, the delay between two mics, and the glass/,
+      B15: /the surface under a boundary mic, the delay between two mics, and the music feed/,
+      B17: /the mono sum, the delay between two mics, and a pair with one failed side/,
     };
     for (const [id, re] of Object.entries(want)) assert.match(String(lesson(id).copy?.practice?.mixedIntro), re, id);
   });

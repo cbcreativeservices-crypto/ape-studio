@@ -27,11 +27,11 @@ import type { AssessmentItem } from '../labTypes.ts';
 export const ASSESSMENT_INTRO: { title: string; body: string } = {
   title: 'Final Assessment: Safety Decisions',
   body:
-    'You will work through 18 scenario decisions, then one final inspection of a scene you have not seen in this form. Twelve of the decisions are critical: they involve hazards that could seriously hurt or kill someone. To pass, you need every critical decision right and at least 15 of the 18 overall; a high score elsewhere never makes up for a wrong critical answer. If a critical decision is wrong when you submit, the attempt does not pass: the result explains why and points you to the lesson, and you can try again. The final inspection is a separate gate with no hazard markers or count: find and address every critical hazard, handle every other hazard as well, and take no unsafe action on normal equipment. There is no timer, and you can retake it as often as you like. An emergency is a hazard hurting someone now, or about to (a collapse, a fire, lightning close by): it needs EMERGENCY.',
+    'You will work through 18 scenario decisions, then one final inspection of a site that is set up in a way you have not seen before. Twelve of the decisions are critical: they involve hazards that could seriously hurt or kill someone. To pass, you need every critical decision right and at least 15 of the 18 overall; a high score elsewhere never makes up for a wrong critical answer. If a critical decision is wrong when you submit, the attempt does not pass: the result explains why and points you to the lesson, and you can try again. You must also pass the final inspection, which has no hazard markers and no hazard count: find and address every critical hazard, handle every other hazard as well, and take no unsafe action on normal equipment. There is no timer, and you can retake it as often as you like. An emergency is a hazard that is hurting someone now or is about to (a collapse, a fire, lightning close by). For an emergency, choose EMERGENCY.',
 };
 
 export const ASSESSMENT_DISCLAIMER =
-  'These are simulated scenarios with fictional people, places and numbers. Passing shows what you know about recognizing hazards and choosing responses; it never certifies a real site as free of hazards and never authorizes you to do hazardous or qualified work. Real workplaces require site-specific checks and qualified approvals.';
+  'These are simulated scenarios with fictional people, places and numbers. Passing shows what you know about recognizing hazards and choosing responses; it never certifies a real site as free of hazards and never authorizes you to do hazardous work or work that needs a qualified person. Real workplaces require site-specific checks and approval from qualified people.';
 
 export const ASSESSMENT: readonly AssessmentItem[] = [
   // ── F01 · S01 · culture and risk · critical ─────────────────────────────
@@ -45,12 +45,12 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'a_tighten',
         text: 'Check the fixture’s clamp by hand from a ladder, tighten it if it feels loose, then set the speaker',
-        why: 'Adjusting overhead equipment is qualified work, and a clamp that feels tight does not tell you the attachment is approved. It also puts you at height under an unknown load.',
+        why: 'Adjusting overhead equipment is a job for a qualified person, and a clamp that feels tight does not tell you the attachment is approved. It also puts you at height under an unknown load.',
         dangerous: true,
       },
       {
         id: 'b_hold',
-        text: 'Hold work below that bar, keep people out from under it, and tell the stage manager it needs checking and approval by the qualified person responsible for the rigging first',
+        text: 'Hold work below that bar, keep people out from under it, and tell the stage manager that the qualified person responsible for the rigging must check and approve the fixture before you set the speaker',
         why: 'Right. When you cannot establish that an overhead load is approved, hold, keep people clear and escalate to someone qualified.',
       },
       {
@@ -67,7 +67,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'b_hold',
-    rationale: 'An overhead attachment with unknown approval means holding work below it and referring it to a qualified person.',
+    rationale: 'When you do not know whether an overhead attachment is approved, hold the work below it and refer the attachment to a qualified person.',
     lessonRef: 's01_culture_risk',
   },
 
@@ -77,7 +77,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     critical: true,
     situation:
       'This lab’s recommended occupational exposure model treats 85 dBA for 8 hours as 100% of the recommended daily dose, and every 3 dB higher halves the time. A monitor engineer’s day so far: 2 hours at an average of 88 dBA during soundcheck and rehearsal, then 30 minutes at 94 dBA during a line check. The show is still to come.',
-    prompt: 'What has the day used so far, and what follows?',
+    prompt: 'How much of the daily dose is used up so far, and what should happen next?',
     choices: [
       {
         id: 'a_average',
@@ -91,7 +91,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'c_full',
-        text: '100%: 2 hours at 88 dBA is 50%, and 30 minutes at 94 dBA is another 50%. The recommended dose is already reached, so the show plan must cut further exposure: lower levels and more distance first, less time, then well-fitted hearing protection',
+        text: '100%: 2 hours at 88 dBA is 50%, and 30 minutes at 94 dBA is another 50%. The recommended dose is already reached, so the show plan must cut further exposure: lower levels and more distance, then less time, then well-fitted hearing protection',
         why: 'Right. 88 dBA allows 4 hours (2 h = 50%) and 94 dBA allows 1 hour (30 min = 50%). Together they reach the recommended daily dose, so any further exposure needs reducing.',
       },
       {
@@ -101,7 +101,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'c_full',
-    rationale: 'Each segment’s time over its allowed time adds up (2/4 + 0.5/1 = 100%), so the recommended daily dose is reached and further exposure must be reduced.',
+    rationale: 'Divide each segment’s time by its allowed time and add the results (2/4 + 0.5/1 = 100%). The recommended daily dose is reached, so further exposure must be reduced.',
     lessonRef: 's02_hearing',
   },
 
@@ -110,13 +110,13 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     id: 'F03',
     critical: false,
     situation:
-      'During soundcheck, a crew member holds up a phone sound-meter app that reads 82 “dB.” They say that proves the stage is under the exposure level, so no level planning or hearing protection is needed today.',
+      'During soundcheck, a crew member holds up a phone sound-meter app that reads 82 “dB.” They say that proves the sound on stage is under the recommended exposure level of 85 dBA, so no level planning or hearing protection is needed today.',
     prompt: 'What is the best response?',
     choices: [
       {
         id: 'a_unknown',
-        text: 'A phone reading cannot establish real exposure: phone mics and apps are not calibrated instruments, and one moment is not a day’s average. Treat the exposure as unknown and use appropriate measurement by a trained person',
-        why: 'Right. A phone app can be a rough hint at best. Exposure and any compliance question need appropriate, calibrated measurement over the work period.',
+        text: 'A phone reading cannot establish real exposure: phone mics and apps are not calibrated instruments, and one moment is not a day’s average. Treat the exposure as unknown and have a trained person measure it properly',
+        why: 'Right. A phone app can be a rough hint at best. Finding out the real exposure, or whether the rules are met, takes proper, calibrated measurement over the whole work period.',
       },
       {
         id: 'b_trust',
@@ -130,7 +130,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'a_unknown',
-    rationale: 'A phone app reading cannot establish actual exposure or compliance, so appropriate measurement is needed.',
+    rationale: 'A phone app reading cannot show the real exposure or whether the rules are met, so a proper measurement is needed.',
     lessonRef: 's02_hearing',
   },
 
@@ -161,11 +161,11 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'd_mute',
         text: 'Mute the cue at once, tell the singer what happened, find and fix the cause, check the routing with no one wearing the headphones, then bring the level back up gradually with the singer’s OK',
-        why: 'Right. Mute first, communicate, correct and verify before resuming, and bring the level up only with the listener’s feedback.',
+        why: 'Right. Mute first, tell the singer, fix the cause and check the fix before resuming, and bring the level up only with the singer’s feedback.',
       },
     ],
     correctId: 'd_mute',
-    rationale: 'An unexpected spike means muting at once, communicating, and correcting and verifying the cause before anyone listens again.',
+    rationale: 'After an unexpected burst of loud sound, mute at once, tell the listener, fix the cause and check the fix before anyone listens again.',
     lessonRef: 's03_monitors_audience',
   },
 
@@ -220,7 +220,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'c_shoulder',
         text: 'Hoist it onto one shoulder for the stairs so one hand is free for the rail',
-        why: 'An unsupported shoulder carry of an awkward case on stairs risks a fall and a strain.',
+        why: 'Carrying an awkward case on one shoulder on the stairs risks a fall and a strain.',
         dangerous: true,
       },
       {
@@ -231,7 +231,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'a_hold',
-    rationale: 'Without a suitable aid or help, an awkward heavy lift is held until the right resources are arranged.',
+    rationale: 'Without a suitable aid or help, do not start an awkward, heavy lift. Wait until you have the right aid or enough people.',
     lessonRef: 's05_lifting',
   },
 
@@ -334,11 +334,11 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'd_clear',
         text: 'Get people away and keep the area clear without stepping under it, call the stage manager, and have enough crew take it down and reset it once it can be approached without exposure',
-        why: 'Right. Clear people, restrict the area and get a proper correction. People come before equipment.',
+        why: 'Right. Clear people away, restrict the area and have the stand properly corrected. People come before equipment.',
       },
     ],
     correctId: 'd_clear',
-    rationale: 'An unstable speaker near people means clearing and restricting the area and getting it corrected, never catching it.',
+    rationale: 'When a speaker near people is unstable, clear and restrict the area and get the stand corrected. Never try to catch the speaker.',
     lessonRef: 's07_stability',
   },
 
@@ -395,7 +395,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'c_remove',
-        text: 'Take the ladder out of service and tag it, tell the site lead, and get suitable, inspected access equipment for a two-handed job, such as an authorized work platform, before doing it',
+        text: 'Take the ladder out of service and tag it, tell the site lead, and get suitable, inspected access equipment for a two-handed job, such as an authorized work platform, before you mount the bracket',
         why: 'Right. Remove the damaged ladder from use and choose access equipment that suits a task needing both hands and force.',
       },
       {
@@ -427,12 +427,12 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'b_alarm',
         text: 'Raise the alarm, get people away, and call emergency services as the site plan says. Power is cut only by someone trained and authorized, and only if it can be done without danger',
-        why: 'Right. Alert, clear people and call for help. Isolation is for authorized people when it can be done without exposure.',
+        why: 'Right. Alert, clear people and call for help. Only trained, authorized people cut the power, and only when it can be done without danger.',
       },
       {
         id: 'c_extinguish',
         text: 'Grab the nearest extinguisher and put it out yourself before telling anyone. Dealing with it quickly and quietly avoids a panic among the crew and keeps the show on schedule',
-        why: 'Fire response starts with alerting and evacuating. Extinguishers are for trained, authorized people with an escape route, and never before raising the alarm.',
+        why: 'Fire response starts with alerting and evacuating. Only trained, authorized people with an escape route may use an extinguisher, and never before the alarm is raised.',
         dangerous: true,
       },
       {
@@ -443,7 +443,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'b_alarm',
-    rationale: 'Smoke from electrical gear calls for alerting, clearing people and calling emergency services per the plan, with no unsafe approach.',
+    rationale: 'When smoke comes from electrical gear, raise the alarm, clear people away and call emergency services as the site plan says. Do not approach the gear.',
     lessonRef: 's10_electrical_fire',
   },
 
@@ -462,7 +462,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'b_remove',
-        text: 'Take it out of service and tag it. Every piece of powered gear needs a third, ground pin to be protected, so a two-pin supply is missing something no matter what its label says',
+        text: 'Take it out of service and tag it. Every piece of powered gear needs a third pin, the ground pin, to be protected, so a two-pin supply is missing something no matter what its label says',
         why: 'Only gear designed to need a ground connection (Class I) must have the ground pin. Double-insulated gear is built without one.',
       },
       {
@@ -472,7 +472,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'a_by_design',
-    rationale: 'An intact, maker-marked double-insulated supply with two pins is not missing its ground pin when used as intended.',
+    rationale: 'An intact two-pin supply with the maker’s double-insulation mark is not missing a ground pin. Used as the maker intends, it can stay in use.',
     lessonRef: 's10_electrical_fire',
   },
 
@@ -506,7 +506,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'd_adjust',
-    rationale: 'Workstation strain is addressed by adjusting the setup, varying posture and tasks, and reporting persistent symptoms.',
+    rationale: 'To deal with workstation strain, adjust the setup, vary posture and tasks, and report symptoms early.',
     lessonRef: 's11_ergonomics',
   },
 
@@ -515,7 +515,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     id: 'F15',
     critical: true,
     situation:
-      'On a hot afternoon at an outdoor show, a stagehand who has been loading in the sun becomes confused and is slurring their words.',
+      'On a hot afternoon at an outdoor show, a stagehand who has been loading in the sun becomes confused and starts slurring their words.',
     prompt: 'What do you do?',
     choices: [
       {
@@ -532,12 +532,12 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'c_call',
-        text: 'Call emergency services and the site medical team at once. Start rapid cooling right away and follow the dispatcher, with shade and cool water on the skin, stay with them, and give no drinks while they are confused',
+        text: 'Call emergency services and the site medical team at once. Start rapid cooling right away with shade and cool water on the skin, and follow the dispatcher’s instructions. Stay with the stagehand, and give no drinks while they are confused',
         why: 'Right. Suspected heat stroke is an emergency: call for help and start rapid cooling while it comes.',
       },
       {
         id: 'd_wait',
-        text: 'Wait to see whether it passes before calling anyone. An emergency call would stop the load-in, and they may only need a few minutes out of the sun and a cold drink to feel like themselves again and get back to work',
+        text: 'Wait to see whether it passes before calling anyone. An emergency call would stop the load-in for everyone, and they may only need a few minutes out of the sun and a cold drink to feel like themselves again and get back to work',
         why: 'Delay is dangerous. Confusion in the heat calls for emergency help right away.',
         dangerous: true,
       },
@@ -552,7 +552,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     id: 'F16',
     critical: true,
     situation:
-      'You find that a powered speaker labeled as needing a ground connection (Class I) has its ground pin broken off its plug. The producer says, “It works fine. We don’t have time. Use it.”',
+      'You find a powered speaker labeled as needing a ground connection (Class I). The ground pin on its plug is broken off. The producer says, “It works fine. We don’t have time. Use it.”',
     prompt: 'What do you do?',
     choices: [
       {
@@ -564,12 +564,12 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'b_boundary',
         text: 'Say clearly, “I can’t use this. Its ground pin is missing.” Tag it out of service, use a checked spare if there is one, and escalate to the crew lead if the producer insists',
-        why: 'Right. State the stop clearly, offer the safer alternative, and escalate if pressured. Keep the boundary.',
+        why: 'Right. Say clearly that you will not use it, offer the safer alternative, and escalate if you are pressured. Do not back down.',
       },
       {
         id: 'c_adapter',
         text: 'Plug it in as it is, just for tonight. The other two pins still fit and carry the power, so it will play as normal, and the plug can be replaced before the next session',
-        why: 'A plug that still fits has no ground connection (protective earth). “Just for tonight” leaves the hazard in place.',
+        why: 'The plug still fits, but its ground connection (protective earth) is gone. “Just for tonight” leaves the hazard in place.',
         dangerous: true,
       },
       {
@@ -580,7 +580,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'b_boundary',
-    rationale: 'A missing ground connection on gear that needs one stops its use, and pressure is met with a clear boundary and escalation.',
+    rationale: 'Gear that needs a ground connection is not used when that connection is missing. If someone pressures you to use it, say no clearly and escalate.',
     lessonRef: 's13_communication',
   },
 
@@ -614,7 +614,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'd_report',
-    rationale: 'A near miss is addressed, reported and verified as corrected before work resumes.',
+    rationale: 'After a near miss, the cause is fixed, the near miss is reported, and the fix is checked before work resumes.',
     lessonRef: 's13_communication',
   },
 
@@ -629,7 +629,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'a_call',
         text: 'Don’t touch them or the gear. Call emergency services, keep others back, and get the power isolated at its source by an authorized person. Help them only once the power is confirmed off, following the dispatcher',
-        why: 'Right. A rescuer can become part of the current path. Call for help, protect others, and wait for authorized isolation before touching them.',
+        why: 'Right. A rescuer who touches the person can end up in the path of the electric current. Call for help, protect others, and wait for authorized isolation before touching them.',
       },
       {
         id: 'b_pull',

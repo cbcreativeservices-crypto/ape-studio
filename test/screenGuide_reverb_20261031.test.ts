@@ -21,6 +21,7 @@
  *      does not yet forward `guide` / `accuracy` to LabShell; the test
  *      switches on by itself the moment it does.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -143,7 +144,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     ],
     // CONTROLS names = the on-screen labels (decision 1, 2026-11-08): RT60 (decay time) / Pre-delay /
     // HF damping / Mix became RT60 / PRE-DLY (PRE-DELAY) / DAMP (HF DAMPING) / MIX.
-    learn: ['LEARN', 'EXPLORE', 'CHECK', 'CONTROLS', 'COMMON MISTAKES', 'PRO TIPS', 'FORMULA / CONCEPT', 'GUIDED LESSON', 'LAB NOTES', 'RT60', 'PRE-DELAY', 'HF DAMPING', 'DAMP', 'MIX', 'Sabine', 'PRE-DLY', 'DESIGNED RESPONSE', 'No pre-delay: the wash starts with the dry hit', '▶'],
+    learn: ['LEARN', 'EXPLORE', 'CHECK', 'CONTROLS', 'COMMON MISTAKES', 'PRO TIPS', 'FORMULA / CONCEPT', 'GUIDED LESSON', 'LAB NOTES', 'RT60', 'PRE-DELAY', 'HF DAMPING', 'DAMP', 'MIX', 'Sabine', 'PRE-DLY', 'DESIGNED RESPONSE', 'No pre-delay: the wash starts right after the dry hit', '▶'],
     // 'DESIGNED RESPONSE' dropped: the CHECK no longer walks to the RT60 marker on the −60 line (decision 6).
     check: ['CHECK YOUR UNDERSTANDING', 'CORRECT', 'NOT QUITE — TRY ANOTHER', 'HF DAMPING', 'RT60', 'PRE-DELAY', 'MIX', '✓', 'EXPLORE', 'LEARN', 'OUT', 'FORMULA / CONCEPT'],
   };
@@ -312,7 +313,7 @@ describe('4. the TRY THIS numbers are what the screen draws', () => {
     assert.equal(val(p3 + 0.004), 3);
     // the dot is on the −60 line; its label sits at the bottom edge, on the time axis
     assert.match(VIZ, /<SvgText x=\{rtX\} y=\{H - 2\} fill=\{AMBER\}[^>]*>\s*\{`RT60 \$\{fmt2sig\(rt60\)\} s`\}/);
-    assert.match(REVERB_SCREEN_GUIDES.learn.tryThis[0], /slide RT60 to 3\.0 s: in DESIGNED RESPONSE the dot sits where the slope meets the dashed −60 line, labeled RT60 3\.0 s on the time axis below/);
+    assert.match(REVERB_SCREEN_GUIDES.learn.tryThis[0], /slide RT60 to 3\.0 s: in DESIGNED RESPONSE the dot sits where the slope meets the dashed −60 line, and its label on the time axis below reads RT60 3\.0 s\./);
   });
   it('CHECK 2 (D41 fix 2026-11-01): a FIXED 7.5 s axis — the RT60 marker slides from near the left (0.40 s) to near the right (6.0 s)', () => {
     assert.match(VIZ, /export const DECAY_SPAN_S = 7\.5;/);
@@ -341,17 +342,17 @@ describe('4. the TRY THIS numbers are what the screen draws', () => {
     // owner 2026-11-21: 'Build all 40' (collapsed-sections proposal): the LEARN block starts closed, so the guide says open it.
     assert.match(ck.tryThis[1], /For the RT60 question, open FORMULA \/ CONCEPT on LEARN/);
   });
-  it('LEARN 2: PRE-DLY 0 ms → the caption opens "No pre-delay: the wash starts with the dry hit…" (no "0 ms … separates")', () => {
-    assert.match(REVERB, /v\[P\.preDelayMs\] === 0\s*\? `No pre-delay: the wash starts with the dry hit, gluing the source to the tail\. Then the tail falls 60 dB in \$\{v\[P\.rt60\]\} s\.`\s*: `\$\{v\[P\.preDelayMs\]\} ms pre-delay separates the dry hit from the wash/);
+  it('LEARN 2: PRE-DLY 0 ms → the caption opens "No pre-delay: the wash starts right after the dry hit…" (no "0 ms … separates")', () => {
+    assert.match(REVERB, /v\[P\.preDelayMs\] === 0\s*\? `No pre-delay: the wash starts right after the dry hit, so the two blend together\. Then the tail falls 60 dB in \$\{v\[P\.rt60\]\} s\.`\s*: `\$\{v\[P\.preDelayMs\]\} ms pre-delay separates the dry hit from the wash/);
     assert.doesNotMatch(REVERB, /' No pre-delay glues the source to the tail\.'/);
-    assert.match(REVERB_SCREEN_GUIDES.learn.tryThis[1], /PRE-DLY 0 ms: the caption under DESIGNED RESPONSE now opens “No pre-delay: the wash starts with the dry hit…”/);
+    assert.match(REVERB_SCREEN_GUIDES.learn.tryThis[1], /PRE-DLY 0 ms: the caption under DESIGNED RESPONSE now opens “No pre-delay: the wash starts right after the dry hit…”/);
   });
   it('EXPLORE changes: MIX 100% WET leaves only the wash (no dry stub on OUT)', () => {
     assert.match(ANIM, /const ldry = mix >= 0\.999 \? -200 : 20 \* Math\.log10\(1 - mix\);/);
     assert.equal(lib.revCol(50000, COL, 0, 1000, 20, decay(1.5, 5500), 1)[0], -200);
     assert.match(REVERB_SCREEN_GUIDES.explore.changes.join(' '), /At MIX 100% WET, only the wash is left/);
     // Moved (2026-12-04, Reverb guide version 2): the 31 ms is named as on the glass, REFLECTION (before: "about 31 ms the reverb needs for its first echo").
-    assert.match(REVERB_SCREEN_GUIDES.explore.changes.join(' '), /the 31 ms the reverb needs for its first reflection \(REFLECTION\)/);
+    assert.match(REVERB_SCREEN_GUIDES.explore.changes.join(' '), /the 31 ms the first reflection takes \(shown as REFLECTION\)/);
   });
 });
 

@@ -3,6 +3,7 @@
  * because a test pinned the old wording or a length budget, applied
  * 2026-12-20. Logic is pinned by behavior; wording by the source text (line
  * endings normalised: Windows checkouts are CRLF).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -36,7 +37,7 @@ describe('D98 Room Design (16-1/2/3, 16-6, 16-10)', async () => {
     assert.ok(g, 'review guide found');
     const seeing = g.seeing.join(' ');
     assert.match(seeing, /^A report on your design\. No score, on purpose\. SUGGESTED NEXT STEPS comes first\. GO DEEPER opens ROOM AND LAYOUT \(CALCULATED\)/);
-    assert.ok(seeing.includes('And LIKELY ACOUSTIC BEHAVIOR (ESTIMATED; mode frequencies CALCULATED for a rectangle): THE PLAN AS REVIEWED'));
+    assert.ok(seeing.includes('It also opens LIKELY ACOUSTIC BEHAVIOR (ESTIMATED; modes CALCULATED for a rectangle): THE PLAN AS REVIEWED'));
     assert.ok(seeing.includes('Below GO DEEPER: MEASURE VERSUS ESTIMATE and SAVED DESIGNS — BEFORE AND AFTER.'));
     assert.doesNotMatch(seeing, /Then SUGGESTED NEXT STEPS/);
     assert.ok(seeing.length <= 410, `seeing is ${seeing.length} > 410`);
@@ -153,9 +154,9 @@ describe('D98 Production (13-10, 13-22, 13-24)', () => {
     assert.ok(s.includes('the problems you will hit. The process\n              underneath stays the same.'));
     assert.doesNotMatch(s, /The planning\s+process underneath/);
   });
-  it('13-24: the debrief warning says “what is wrong in it”, which fits a project as well as a plan', () => {
+  it('13-24: the debrief warning says “what needs fixing”, which fits a project as well as a plan', () => {
     const s = read('src/screens/lab/production/ProductionActivityScreen.tsx');
-    assert.ok(s.includes('This explains what the exercise is testing, including what is wrong in it. Read'));
+    assert.ok(s.includes('This gives the answer away. It explains what the exercise tests and what needs fixing. Read'));
     assert.ok(!s.includes('what is wrong with the plan'));
   });
   it('13-10: equipment is rented, not hired (US)', () => {
@@ -168,6 +169,6 @@ describe('D98 Production (13-10, 13-22, 13-24)', () => {
 describe('D98 Miking calibrator card (11-62 follow-on)', () => {
   it('after the run, the BEFORE THE RUN card no longer tells the learner to press RUN, READ AFTER', () => {
     const s = read('src/screens/lab/miking/lessons/shared/measure/CalibratorCheck.tsx');
-    assert.ok(s.includes("${preOk ? (post === undefined ? 'Inside the method’s tolerance: log this reading, then press RUN, READ AFTER.' : 'Inside the method’s tolerance: it was logged, and the run went ahead.') : out.action}"));
+    assert.ok(s.includes("${preOk ? (post === undefined ? 'That is inside the method’s tolerance: log this reading, then press RUN, READ AFTER.' : 'That is inside the method’s tolerance: it was logged, and the run went ahead.') : out.action}"));
   });
 });

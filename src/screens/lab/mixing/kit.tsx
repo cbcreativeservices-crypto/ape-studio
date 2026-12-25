@@ -1007,7 +1007,7 @@ function Strip({
           engaged={!!value.polarity}
           ledColor={colors.amber}
           onPress={() => onChange(id, { polarity: !value.polarity })}
-          a11y={`${t.name} polarity ${value.polarity ? 'back to normal' : 'invert'}`}
+          a11y={`${t.name}: ${value.polarity ? 'set polarity back to normal' : 'invert polarity'}`}
         />
       ) : null}
       {show.pan ? (

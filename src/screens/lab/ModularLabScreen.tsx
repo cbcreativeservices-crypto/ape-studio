@@ -61,9 +61,9 @@ const STATUS_MS = 100; // live env/step poll while running (10 Hz)
 // feed the filter harmonics to carve (owner 2026-08-28).
 const SHAPES = [
   { v: 0, label: 'SAW', blurb: 'Every harmonic — the richest raw material. The filter has the most to carve; sweeps sound biggest here.' },
-  { v: 1, label: 'SQUARE', blurb: 'Odd harmonics only: hollow and woody. The filter still has plenty to grab.' },
+  { v: 1, label: 'SQUARE', blurb: 'Odd harmonics only: hollow and woody. The filter still has plenty to remove.' },
   { v: 2, label: 'TRI', blurb: 'Weak, fast-fading harmonics — the filter has little to remove, so sweeps are subtle.' },
-  { v: 3, label: 'SINE', blurb: 'One harmonic only: the fundamental, with no overtones. The filter can only change its level, not its tone — sweep and the brightness never changes. That IS the lesson.' },
+  { v: 3, label: 'SINE', blurb: 'One harmonic only: the fundamental, with no overtones. The filter can only change its level, not its tone: sweep CUTOFF and the sound never gets brighter or darker.' },
 ] as const;
 // CUTOFF is the dock's pre-bound fader (2026-08-23): a LOG sweep 250 Hz →
 // 8 kHz replacing the old discrete chips — the native cutoff target ramps, so
@@ -141,38 +141,38 @@ const PATCH_IDEAS: { key: string; label: string; why: string; patch: Patch }[] =
   {
     key: 'drone',
     label: 'RAW DRONE',
-    why: 'Just VCO → open VCF → VCA: the unshaped starting point every patch carves from.',
+    why: 'Just the VCO, a wide-open VCF and the VCA: the plain starting point that every other patch builds on.',
     patch: { ...DEFAULT_PATCH, cutoff: 8000, envKey: 'organ' },
   },
   {
     key: 'bass',
     label: 'ACID BASS',
-    why: 'Env → cutoff with a fast decay: every sequencer note opens bright and slams shut — the squelch is the filter envelope, not the oscillator.',
+    why: 'Env → cutoff with a fast decay: every sequencer note starts bright and darkens fast. The squelchy sound comes from the filter envelope, not the oscillator.',
     patch: { ...DEFAULT_PATCH, cutoff: 800, res: 1, envKey: 'pluck', envToCut: 1, seqOn: true, seqRate: 8 },
   },
   {
     key: 'wobble',
     label: 'WOBBLE',
-    why: 'LFO → cutoff: the filter sweeps rhythmically while pitch holds still — movement without melody.',
+    why: 'LFO → cutoff: the filter sweeps in rhythm while the pitch holds still, so the sound moves without a melody.',
     patch: { ...DEFAULT_PATCH, cutoff: 800, res: 0.5, lfoRate: 2, lfoDepth: 1, lfoDest: 2 },
   },
   {
     key: 'vibrato',
     label: 'VIBRATO LEAD',
-    why: 'LFO → pitch: a deliberately wide vibrato, about 3½ semitones up and down six times a second (far wider than a singer’s, so it is easy to hear) — the SAME LFO that wobbles the filter, just re-routed.',
+    why: 'LFO → pitch: a deliberately wide vibrato, about 3½ semitones up and down six times a second (far wider than a singer’s, so it is easy to hear). It is the same LFO that wobbles the filter, now sent to the pitch.',
     patch: { ...DEFAULT_PATCH, shape: 2, cutoff: 8000, lfoRate: 6, lfoDepth: 0.5, lfoDest: 1 },
   },
   {
     key: 'tremolo',
     label: 'TREMOLO',
-    why: 'LFO → amp: loudness pulses while pitch and tone stay put — the third classic destination.',
+    why: 'LFO → amp: loudness pulses while pitch and tone stay put. It is the LFO’s third classic destination, after pitch and cutoff.',
     patch: { ...DEFAULT_PATCH, shape: 2, cutoff: 8000, lfoRate: 6, lfoDepth: 1, lfoDest: 3 },
   },
 ];
 
 const INTRO =
   'One oscillator, one filter, one amplifier — and three modulators that automate them. ' +
-  'Every classic synth sound is a routing decision: what modulates what. The case below is ' +
+  'Most classic synth sounds come down to one choice: what modulates what. The case above is ' +
   'patched exactly as you hear it: every cable you see is a live routing.';
 
 export function ModularLabScreen() {
@@ -355,7 +355,7 @@ export function ModularLabScreen() {
       accuracy={false}
       // MOD-02 (owner 2026-11-15, "build waves 1 thru 3"): the line under the case says the boxes open
       // their own help (it replaces the old caption, so no line is added).
-      exploreCaption="Tap any box to learn what it does. The case is patched exactly like the sound you hear."
+      exploreCaption="Tap any box to learn what it does. The cables in the case match the sound you hear."
       checkEnd={<ModularLabEnd onOpen={stop} />}
       headerAction={
         <HeaderPlayButton
@@ -500,7 +500,7 @@ export function ModularLabScreen() {
                     />
                   ))}
                 </View>
-                <Text style={styles.sectionHead}>ENVELOPE (ADSR) — VCA + OPTIONAL → CUTOFF</Text>
+                <Text style={styles.sectionHead}>ENVELOPE (ADSR) — VCA ALWAYS, CUTOFF OPTIONAL</Text>
                 <View style={styles.chipRow}>
                   {ENV_PRESETS.map((e) => (
                     <LabChip
@@ -527,7 +527,7 @@ export function ModularLabScreen() {
                     destination with a vanished cable and no explanation. */}
                 <Text style={styles.caption}>
                   {patch.lfoDepth <= 0 || patch.lfoDest === 0
-                    ? 'Routing OFF — a routing is live only with DEPTH above zero AND a destination. A cable in the case is the proof.'
+                    ? 'Routing OFF — the LFO works only with DEPTH above zero AND a destination. When it is live, you see its blue cable in the case.'
                     : `LIVE: LFO ${patch.lfoRate} Hz ${LFO_DESTS.find((d) => d.v === patch.lfoDest)?.label ?? ''} — the blue cable in the case confirms it.`}
                 </Text>
                 <View style={styles.chipRow}>
@@ -620,7 +620,7 @@ export function ModularLabScreen() {
                   // falls silent (owner ruling 2026-12-02, labsSound [LEAD]).
                   <Text style={styles.caption}>
                     {env.s > 0
-                      ? 'Sequencer OFF — the voice is a steady drone. Tap a rate to turn it on at that speed.'
+                      ? 'Sequencer OFF — the voice is a steady drone. Tap a rate to turn the sequencer on at that speed.'
                       : 'Sequencer OFF with PLUCK — ▶ plucks the note once, then it falls silent: PLUCK has no sustain, so a held note dies away. Pick PAD or ORGAN for a steady drone, or tap a rate to turn the sequencer on.'}
                   </Text>
                 ) : null}
@@ -628,7 +628,7 @@ export function ModularLabScreen() {
                   Steps are semitone offsets from {BASE_FREQ} Hz; each active step retunes the VCO
                   and retriggers the envelope (the SEQ’s CV and GATE cables). The lit step (in
                   the tray AND on the SEQ module’s step
-                  LEDs) is the sequencer’s REAL position.
+                  LEDs) is the one playing now.
                 </Text>
               </View>
             ),
@@ -646,7 +646,7 @@ export function ModularLabScreen() {
           Each bar is one harmonic of the {BASE_FREQ} Hz note — taller is louder. Gray shows
           what the VCF removed; drag CUTOFF and watch the bars right of the line turn gray.
           Calculated from your patch with this synth’s own filter formula: the steady note at the
-          CUTOFF setting, before the envelope or LFO move it and before the output stage’s soft
+          CUTOFF setting, before the envelope or LFO moves it and before the output stage’s soft
           saturation. Learn here; measure real gear with a calibrated analyzer.
         </Text>
         {/* AUDIO — engine-gated ≥ v7, honest below. RUN/PLAY lives in the
@@ -659,8 +659,8 @@ export function ModularLabScreen() {
                 uncalibrated. The output stage saturates softly at high resonance, like analog
                 gear.{' '}
                 {env.s > 0
-                  ? 'Sequencer off = a sustained drone so every knob is explorable.'
-                  : 'Sequencer off with PLUCK = one pluck, then silence (PLUCK has no sustain); PAD or ORGAN hold a steady drone.'}
+                  ? 'With the sequencer off, the drone keeps sounding, so you can try every knob.'
+                  : 'With the sequencer off, PLUCK gives one pluck, then silence (PLUCK has no sustain); PAD or ORGAN holds a steady drone.'}
               </Text>
               {genError ? <Text style={styles.error}>{genError}</Text> : null}
             </>
@@ -684,8 +684,8 @@ export function ModularLabScreen() {
           other cable is a routing you choose.
         </Text>
         <Text style={styles.caption}>
-          Every cable is a live routing — nothing decorative. While the voice runs, the ENV light
-          glows with the real envelope level, the lit SEQ step button is the real sequencer step
+          Every cable is a live routing. None is there just for show. While the voice runs, the ENV light
+          follows the envelope level, the lit SEQ step button marks the step that is playing
           and OUT’s ON light is lit.
         </Text>
         {/* MOD-01 / MOD-03 (owner 2026-11-15): the jack-by-jack legend folds under GO DEEPER, nothing
@@ -713,11 +713,11 @@ export function ModularLabScreen() {
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
             1: 'Vibrato wobbles the pitch, and here the pitch holds. Which module sets the loudness?',
-            2: 'ENV → CUTOFF changes brightness once per note, not a steady pulse in loudness. Follow the blue LFO cable.',
+            2: 'ENV → CUTOFF changes the brightness once per note; it does not pulse the loudness. Follow the blue LFO cable.',
           },
           reveal:
-            'A slow modulator into the AMPLIFIER wobbles volume — tremolo. Into PITCH it wobbles frequency — vibrato. Same LFO, different destination: the destination IS the effect.',
-          wrongHint: 'Patch LFO → AMP and watch which cable lights.',
+            'An LFO sent to the AMPLIFIER wobbles the volume: that is tremolo. The same LFO sent to PITCH wobbles the pitch: that is vibrato. Where you send the LFO decides the effect.',
+          wrongHint: 'Patch LFO → AMP and watch where the blue cable goes.',
         }}
       />
       <CheckQuestion
@@ -727,11 +727,11 @@ export function ModularLabScreen() {
           correctIdx: 0,
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
-            1: 'An LFO repeats on its own clock; it does not follow each note’s decay. Look at the ENV cable in PLUCK.',
-            2: 'Resonance adds a peak at the cutoff but does not move it over time. Try MOD → PLUCK with ENV→VCF.',
+            1: 'An LFO repeats on its own clock; it does not follow each note’s decay. Tap PATCH, pick ACID BASS and see where the green cables go.',
+            2: 'Resonance adds a peak at the cutoff but does not move it over time. In MOD, try PLUCK with ENV→VCF at +100%.',
           },
           reveal:
-            'ENV → CUTOFF sweeps the filter open at the attack and closes it through the decay — brightness that follows the note\u2019s shape. That one routing is most of what people mean by "synth bass".',
+            'ENV → CUTOFF sweeps the filter open at the attack and closes it through the decay — brightness that follows the note\u2019s shape. Many classic synth bass sounds use that one routing.',
           wrongHint: 'In MOD pick PLUCK and ENV→VCF +100%, turn SEQ ON, then press ▶. Or tap the ACID BASS patch idea.',
         }}
       />
@@ -755,7 +755,7 @@ const MODULAR_END_UNITS: LabEndUnit[] = [
   {
     id: UNDERSTANDING_UNIT,
     label: 'Understanding check',
-    detail: 'The CHECK tab at the top of this lab — every answer correct, retry until you are.',
+    detail: 'The CHECK tab at the top of this lab. Get every answer right; you can retry until you do.',
     kind: 'check',
   },
 ];

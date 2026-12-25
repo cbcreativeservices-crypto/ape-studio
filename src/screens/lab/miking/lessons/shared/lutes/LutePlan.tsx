@@ -547,7 +547,7 @@ export function makeLutePlanPage(built: BuiltLute, spec: LutePlanSpec) {
         },
         well: (
           <>
-            <Landing looking="Plan · the player from above · the audience is down the screen" prompt={C.setting.kitLanding} />
+            <Landing looking="Plan · the player from above · the audience is toward the bottom of the screen" prompt={C.setting.kitLanding} />
             {card(nearItem, C.setting.kitIdle)}
             <Note>{C.setting.leftHanded}</Note>
           </>
@@ -585,7 +585,7 @@ export function makeLutePlanPage(built: BuiltLute, spec: LutePlanSpec) {
         },
         well: (
           <>
-            <Landing looking={where === 'stage' ? 'Plan · a small stage' : 'Plan · a studio room'} prompt="Switch STAGE / STUDIO, and tap what is new around the player." />
+            <Landing looking={where === 'stage' ? 'Plan · a small stage' : 'Plan · a studio room'} prompt="Switch between STAGE and STUDIO, and tap what is new around the player." />
             <Body>{where === 'stage' ? lesson.setting.stage : lesson.setting.studio}</Body>
             {card(wideItem, where === 'stage' ? C.setting.stageIdle : C.setting.studioIdle)}
           </>

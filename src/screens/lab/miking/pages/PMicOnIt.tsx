@@ -81,7 +81,7 @@ export function PMicOnIt({ lesson, art, variant, startFrom }: PageProps) {
       kind: 'options',
       id: 'pattern',
       label: 'PATTERN',
-      valueLabel: (isModelled(pat) ? pat : patternReadout(t, pat)).toUpperCase().slice(0, 10),
+      valueLabel: (isModelled(pat) ? pat : patternReadout(t, pat)).toUpperCase().replace('FIGURE8', 'FIGURE-8'),
       selectedId: pat,
       onSelect: (id) => setPattern(id as MicPattern),
       sticky: true,

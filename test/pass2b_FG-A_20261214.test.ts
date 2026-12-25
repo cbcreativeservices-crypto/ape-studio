@@ -18,6 +18,7 @@
  *              "shows in a red STOP WORK box" (it is not "explained in full").
  *
  * Not pinned (ruled HOLD): G2-A-002, G2-A-007 (d) (lesson01.ts, owner pilot).
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -130,7 +131,7 @@ describe('G2-A-006: Lesson 4, the well does not say STOP WORK twice in a row', (
   it('the page strips that head for the box, which is headed ⚠ STOP WORK', () => {
     const src = code(PAGE04);
     assert.ok(
-      src.includes("<NowBox shown={shownState ? [{ ...shownState, alert: shownState.alert?.replace(/^STOP WORK\\.\\s+/, '') }] : []} alertHead=\"⚠ STOP WORK\" stop={result.stopWork} />"),
+      src.includes("<NowBox shown={shownState ? [{ ...shownState, alert: shownState.alert?.replace(/^STOP WORK\\.\\s+/, '') }] : []} alertHead=\"⚠ STOP WORK\" stop={!!shownState?.alert} />"),
     );
     assert.ok(!src.includes('<NowBox shown={shownState ? [shownState] : []}'), 'the old line is gone');
   });
@@ -145,7 +146,7 @@ describe('G2-A-006: Lesson 4, the well does not say STOP WORK twice in a row', (
 describe('G2-A-007 (a) (b) (c): no long dash as sentence punctuation', () => {
   const rows: readonly [string, unknown, string, string][] = [
     ['(a) Lesson 2, the cards’ intro', LESSON_02, 'Read every line on each card (voltage, frequency, AC or DC, polarity, current and connector) before you choose.', 'Read every line of both labels —'],
-    ['(b) Lesson 2, the takeaway', LESSON_02, 'Read the whole label on both ends: voltage, frequency, AC or DC, polarity, current and connector.', 'Read the whole label on both ends —'],
+    ['(b) Lesson 2, the takeaway', LESSON_02, 'Read the whole label on both the device and the supply: voltage, frequency, AC or DC, polarity, current and connector.', 'Read the whole label on both ends'],
     ['(c) Lesson 3, the takeaway', LESSON_03, 'Plan power from real nameplate currents and verified distribution (circuit, feed and strip), never from free outlets or assumptions.', 'verified distribution —'],
   ];
   for (const [name, L, now, old] of rows) {

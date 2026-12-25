@@ -45,9 +45,9 @@ type R = RouteProp<RootStackParamList, 'ProductionStage'>;
  * project is no longer there, with plenty of space free.
  */
 const SAVE_FAILED_BANNER =
-  '⚠ THIS DEVICE COULD NOT SAVE YOUR LAST ANSWER. What you see here has not been written down. Re-enter it before you rely on this plan or export the packet; if it keeps happening, close the app and open it again.';
+  '⚠ THIS DEVICE COULD NOT SAVE YOUR LAST ANSWER. The answer you see here is not saved. Enter it again before you rely on this project or export the packet; if it keeps happening, close the app and open it again.';
 const SAVE_FAILED_SPOKEN =
-  'This device could not save your last answer. What you see has not been written down. Re-enter it; if it keeps happening, close the app and open it again.';
+  'This device could not save your last answer. The answer you see is not saved. Enter it again. If this keeps happening, close the app and open it again.';
 
 export function ProductionStageScreen() {
   const insets = useSafeAreaInsets();
@@ -377,12 +377,12 @@ export function ProductionStageScreen() {
           <Text style={styles.emptyText}>
             {project
               ? authored
-                ? 'This stage could not be worked out from the saved answers just now. Your answers are unchanged — go back and open it again.'
+                ? 'This stage could not be loaded from your saved answers just now. Your answers are unchanged — go back and open it again.'
                 : 'This stage is not available. Go back and open another stage.'
               : loadState === 'unreadable'
                 ? 'This project could not be read on this device just now. Go back and open it again.'
               : loadState === 'missing'
-                ? 'This project is not on this device. Production projects are saved on the device that created them — open it there, or start a new one from the lab home. If you made it on this device, go back to the lab home and open it from there.'
+                ? 'This project could not be found on this device. Production projects are saved on the device that created them. If you made it on another device, open it there. If you made it on this one, go back to the lab home and open it from there, or start a new one.'
                 : 'Opening the project…'}
           </Text>
         </View>
@@ -519,7 +519,7 @@ export function ProductionStageScreen() {
                         style={styles.moreKey}
                         accessibilityRole="button"
                         accessibilityState={{ expanded: moreOpen }}
-                        accessibilityLabel={moreOpen ? `Fold the ${optional.length} optional questions in ${section.title}` : `Show ${optional.length} more optional questions in ${section.title}`}
+                        accessibilityLabel={moreOpen ? `Fold the optional questions in ${section.title}` : `Show ${optional.length} more optional question${optional.length === 1 ? '' : 's'} in ${section.title}`}
                       >
                         <Text style={styles.moreKeyText}>
                           {moreOpen ? 'FOLD THE OPTIONAL QUESTIONS ▴' : `${optional.length} MORE QUESTION${optional.length === 1 ? '' : 'S'} · OPTIONAL · GO DEEPER ▾`}
@@ -569,7 +569,7 @@ export function ProductionStageScreen() {
             // and packet → stage → packet → stage… grew without end.
             onPress={() => navigation.navigate('ProductionPacket', { lab, projectId: project.id }, { pop: true })}
             accessibilityRole="button"
-            accessibilityLabel={`See what is left in the whole plan, and the ${labDef(lab)?.packetName ?? 'packet'}`}
+            accessibilityLabel={`See what is left in the whole ${lab === 'postprod' ? 'project' : 'plan'}, and the ${labDef(lab)?.packetName ?? 'packet'}`}
           >
             <Text style={styles.leftLinkText}>{`${lab === 'postprod' ? "WHAT'S LEFT IN THE WHOLE PROJECT" : "WHAT'S LEFT IN THE WHOLE PLAN"} · ${(labDef(lab)?.packetName ?? 'packet').toUpperCase()} ›`}</Text>
           </Pressable>
@@ -613,7 +613,7 @@ function StageNotices({ notices: all }: { notices: readonly NoticeDef[] }) {
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
-        accessibilityLabel={`${notices.length === 1 ? 'A note' : `${notices.length} notes`} for this stage: ${NOTICE_ORDER.filter((k) => notices.some((n) => n.kind === k)).map((k) => noticeHead(k).toLowerCase()).join(', ')}. ${open ? 'Fold them' : 'Open them'}`}
+        accessibilityLabel={`${notices.length === 1 ? 'A note' : `${notices.length} notes`} for this stage: ${NOTICE_ORDER.filter((k) => notices.some((n) => n.kind === k)).map((k) => noticeHead(k).toLowerCase()).join(', ')}. ${open ? 'Fold' : 'Open'} ${notices.length === 1 ? 'it' : 'them'}`}
       >
         <Text style={[styles.noticeHead, styles.noticeLineText, { color: tint }]}>{stageNoticesLine(notices, open)}</Text>
       </Pressable>

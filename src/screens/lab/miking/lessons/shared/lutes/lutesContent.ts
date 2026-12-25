@@ -22,7 +22,7 @@ export function oudWedges(sc: LuteScene): Wedge[] {
       p: v(150, sc.floorY, 1200),
       lift: 150,
       faces: v(0, 0, -1),
-      note: 'In front of the player on the floor, facing back at them. A mic aimed at the oud has it behind and below — where a pattern’s rejection can help.',
+      note: 'On the floor in front of the player, facing back at them. For a mic aimed at the oud, the wedge is behind and below — where a pattern’s rejection can help.',
       prov: STAGE,
     },
     {
@@ -32,7 +32,7 @@ export function oudWedges(sc: LuteScene): Wedge[] {
       p: sc.fit.mouth,
       lift: 0,
       faces: v(0, 0, 1),
-      note: 'Above the oud, on the side the oud mic faces: in the front half of a cardioid or supercardioid aimed at the oud, so its null cannot reach it. Plan the balance instead.',
+      note: 'Above the oud, on the side the oud mic faces: in the front half of a cardioid or supercardioid aimed at the oud, so the mic’s null cannot reach the voice. Plan the balance instead.',
       prov: STAGE,
       glyph: 'none',
     },
@@ -49,7 +49,7 @@ export function sitarWedges(sc: LuteScene): Wedge[] {
       p: v(120, sc.floorY, 1150),
       lift: 150,
       faces: v(0, 0, -1),
-      note: 'In front of the player on the floor, facing back at them. A mic aimed at the board has it behind and below — where a pattern’s rejection can help.',
+      note: 'On the floor in front of the player, facing back at them. For a mic aimed at the board, the wedge is behind and below — where a pattern’s rejection can help.',
       prov: STAGE,
     },
     {
@@ -76,7 +76,7 @@ export function veenaWedges(sc: LuteScene): Wedge[] {
       p: v(-1500, sc.floorY, 250),
       lift: 850,
       faces: v(1, 0, -0.2),
-      note: 'On a stand at the player’s right, its box about head height, facing in. A mic looking down at the veena has its rear toward the ceiling and that side — where a pattern’s rejection can reach.',
+      note: 'On a stand at the player’s right, its box about head height, facing in. When a mic looks down at the veena, its rear faces the ceiling and this side, so a pattern’s rejection can reach the side-fill.',
       prov: STAGE,
       glyph: 'none',
     },
@@ -87,7 +87,7 @@ export function veenaWedges(sc: LuteScene): Wedge[] {
       p: v(60, sc.floorY, 850),
       lift: 150,
       faces: v(0, 0, -1),
-      note: 'Low and in front. A mic looking DOWN at the veena has this wedge off to its side and front — no null of this pattern reaches it. Keep its level down, or use the side-fill.',
+      note: 'Low and in front. A mic looking DOWN at the veena has this wedge off to its side and front, where a cardioid’s or supercardioid’s null cannot reach it. Keep its level down, or use the side-fill.',
       prov: STAGE,
     },
   ];
@@ -167,4 +167,4 @@ export function veenaPlan(sc: LuteScene): LutePlanObject[] {
 
 /** The plain hearing line (the research's "add the hearing line" fix, C13–C15). */
 export const LUTE_HEARING =
-  'Protect your hearing during soundcheck and long sessions. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens — not a microphone’s rating. Monitors and a percussion section reach far higher than the instrument alone: keep levels and time down, and use hearing protection.';
+  'Protect your hearing during soundcheck and long sessions. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens — not a microphone’s rating. Monitors and a percussion section reach far higher levels than the instrument alone: keep levels and time down, and use hearing protection.';

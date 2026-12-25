@@ -44,7 +44,7 @@ export const CI_MODULES: CiModuleDef[] = [
     id: 'why',
     tag: 'STAGE 1 · WHY',
     title: 'Why Cable Dressing Matters',
-    intro: 'Cable management is not appearance. Six consequences ride on every run — and the neatest install is not automatically the right one.',
+    intro: 'Cable management is not about looks. Six things depend on how you install each run — and the neatest install is not automatically the right one.',
     unit: 'm_why',
   },
   {
@@ -58,42 +58,42 @@ export const CI_MODULES: CiModuleDef[] = [
     id: 'route',
     tag: 'STAGE 3 · PLAN',
     title: 'Plan the Route',
-    intro: 'The shortest route is not always the best route. Judge candidate routes on safety, protection, pathway quality and the next technician.',
+    intro: 'The shortest route is not always the best route. Judge each possible route on safety, protection, pathway quality and access for the next technician.',
     unit: 'm_route',
   },
   {
     id: 'mech',
     tag: 'STAGE 4 · PROTECT',
     title: 'Mechanical Cable Protection',
-    intro: 'Bends, tension and restraints all have limits — and the limits belong to the specific cable. Check the specification: that IS the skill.',
+    intro: 'Bends, tension and restraints all have limits — and those limits belong to the specific cable. Always check its specification first.',
     unit: 'm_mech',
   },
   {
     id: 'supports',
     tag: 'STAGE 5 · SUPPORT',
     title: 'Cable Supports & Pathways',
-    intro: 'Support carries weight. Pathway defines the route. Protection blocks damage. Management organizes for service. Choose hardware by the job.',
+    intro: 'Supports carry the weight, pathways define the route, protection blocks damage, and managers keep cable organized for service. Choose hardware by the job it must do.',
     unit: 'm_supports',
   },
   {
     id: 'rack',
     tag: 'STAGE 6 · DRESS',
     title: 'Rack Cable Dressing',
-    intro: 'The professional audio heart of the lab: find what\'s wrong with a bad rack, dress it right, then prove it with a service call.',
+    intro: 'Find what\'s wrong with a bad rack, dress it right, then prove it with a service call.',
     unit: 'm_rack',
   },
   {
     id: 'walls',
     tag: 'STAGE 7 · WALLS',
     title: 'Wall & Surface Installations',
-    intro: 'Raceway, penetrations, doorways and raw edges — and the one question that must be answered before any drill touches a wall.',
+    intro: 'Raceway, penetrations (holes through walls), doorways and raw edges — and the one question that must be answered before any drill touches a wall.',
     unit: 'm_walls',
   },
   {
     id: 'ceiling',
     tag: 'STAGE 8 · OVERHEAD',
     title: 'Ceiling & Overhead Installations',
-    intro: 'Above the tiles is other people\'s infrastructure. Find the violations, then install a run with its own supports — to the given system\'s spec.',
+    intro: 'The space above the tiles is full of other people\'s systems. Find the violations, then install a run with its own supports, following the spec you are given.',
     unit: 'm_ceiling',
   },
   {
@@ -107,7 +107,7 @@ export const CI_MODULES: CiModuleDef[] = [
     id: 'emi',
     tag: 'STAGE 10 · SIGNAL',
     title: 'Power, Signal & Interference',
-    intro: 'No folklore: coupling depends on level, balancing, shielding, current, distance and geometry. Manage exposure — don\'t recite a number.',
+    intro: 'How much noise jumps from one cable into another (coupling) depends on level, balancing, shielding, current, distance and geometry. No single distance fits every job.',
     unit: 'm_emi',
   },
   {
@@ -122,7 +122,7 @@ export const CI_MODULES: CiModuleDef[] = [
     id: 'label',
     tag: 'STAGE 12 · IDENTIFY',
     title: 'Labeling, Serviceability & Documentation',
-    intro: 'Troubleshoot an unlabeled system once and you\'ll never skip labels again. Identity, records and intentional slack make systems serviceable.',
+    intro: 'Troubleshoot an unlabeled system once and you\'ll never skip labels again. Clear labels, good records and planned slack make a system easy to service.',
     unit: 'm_label',
   },
   {
@@ -186,7 +186,7 @@ export const CI_OBJECTIVES = [
 ] as const;
 
 export const CI_GOVERN_NOTE =
-  'Local electrical, fire, building and workplace regulations always govern. U.S. regulatory material is labeled; permanent electrical wiring is installed by appropriately qualified personnel.';
+  'Local electrical, fire, building and workplace regulations always govern. Rules that come from the U.S. are labeled. Permanent electrical wiring must be installed by appropriately qualified personnel.';
 
 /** The field-checklist reward (spec §44) — a training summary, not a
  *  substitute for project documents or code. */
@@ -207,19 +207,19 @@ export const CI_FIELD_CHECK: { title: string; items: string[] }[] = [
       'Protect cable from edges, pinches and traffic',
       'Control pull force — never force a snag',
       'Maintain the specified bend radius everywhere',
-      'Support to the support system\'s criteria',
-      'Restrain to hold, never to crush',
+      'Support the cable the way the support system\'s spec says',
+      'Secure cable to hold it, never to crush it',
       'Keep terminations strain-free',
     ],
   },
   {
     title: 'DRESSING',
     items: [
-      'Organize intentionally — by class, by plan',
+      'Group cables by what they carry, following the plan',
       'Preserve service access to every device',
       'Preserve equipment airflow',
       'Manage slack deliberately, where hands can reach it',
-      'Maintain the planned power/signal relationships',
+      'Keep power and signal cables where the plan puts them',
     ],
   },
   {

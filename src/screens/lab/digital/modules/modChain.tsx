@@ -37,7 +37,7 @@ import type { AdcBlockKey } from '../vizChain';
 function LessonRow({ onPress }: { onPress: () => void }) {
   return (
     <Pressable style={styles.lessonRow} onPress={onPress} accessibilityRole="button" accessibilityLabel="Open the guided lesson">
-      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
     </Pressable>
   );
 }
@@ -53,37 +53,37 @@ const BLOCK_INFO: Record<AdcBlockKey, BlockInfo> = {
     title: 'MICROPHONE',
     purpose: 'Turns air-pressure changes into a tiny analog voltage — the last acoustic step.',
     io: 'IN acoustic wave → OUT mic-level voltage (millivolts)',
-    failure: 'A damaged capsule sounds dull, thin or crunchy — distortion born entirely in the analog world, before any converter.',
+    failure: 'A damaged capsule sounds dull, thin or crunchy. The fault is already in the analog signal, before any converter.',
   },
   preamp: {
     title: 'PREAMP (analog gain)',
-    purpose: 'Raises mic level to line level. THE gain decision of the whole chain happens here.',
+    purpose: 'Raises mic level to line level. This is where you set the gain for the whole chain.',
     io: 'IN mic-level → OUT line-level voltage',
-    failure: 'Pushed too hard it saturates: rounded, thickening distortion. That is an ANALOG clip — a separate event from digital full scale. Which limit is reached first depends on the design: on most interfaces the converter reaches 0 dBFS before the analog stage clips; this lab’s model lets the preamp saturate a little first so you can see both.',
+    failure: 'Pushed too hard, it saturates: the peaks are rounded off and the sound thickens. That is an ANALOG clip, separate from digital clipping at full scale. Which limit is reached first depends on the design: on most interfaces the converter reaches 0 dBFS before the analog stage clips; this lab’s model lets the preamp saturate a little first so you can see both.',
   },
   filter: {
     title: 'ANTI-ALIASING FILTER',
     purpose: 'Removes content above half the sample rate so it cannot fold back as aliases. Drawn here as one analog block, the classic model; most modern (delta-sigma) converters keep only a gentle analog filter, oversample, and do the steep filtering digitally.',
     io: 'IN line signal → OUT band-limited signal',
-    failure: 'Without it, ultrasonic content folds into the audio band as inharmonic alias tones that no later stage can remove.',
+    failure: 'Without it, ultrasonic content folds into the audio band as alias tones that do not fit the music, and no later stage can remove them.',
   },
   sh: {
     title: 'SAMPLE & HOLD',
-    purpose: 'Freezes the instantaneous voltage at each clock tick long enough for the quantizer to measure it. A CONVERTER operation — not what the DAC outputs.',
+    purpose: 'Freezes the instantaneous voltage at each clock tick long enough for the quantizer to measure it. This happens inside the ADC. It is not what the DAC outputs.',
     io: 'IN band-limited voltage → OUT one held voltage per sample period',
-    failure: 'Droop or clock jitter in the hold smears the measurement — heard as added noise and distortion.',
+    failure: 'If the held voltage sags (droop) or the clock wobbles (jitter), the measurement is off. You hear added noise and distortion.',
   },
   quant: {
     title: 'QUANTIZER',
     purpose: 'Snaps each held voltage to the nearest of 2ᴺ discrete levels (N = bit depth).',
     io: 'IN held voltage → OUT level number',
-    failure: 'Too few bits and the rounding error becomes audible — noise, or grit riding quiet fades.',
+    failure: 'With too few bits, you can hear the rounding error as noise, or as grit in quiet fades.',
   },
   encoder: {
     title: 'ENCODER',
     purpose: 'Packs the level numbers into fixed-format binary words (PCM: pulse-code modulation).',
     io: 'IN level numbers → OUT PCM words',
-    failure: 'Framing or clock errors here sound like clicks, dropouts or bursts of garbage — data faults, not tone faults.',
+    failure: 'Framing or clock errors here sound like clicks, dropouts or bursts of noise. The data is damaged, not the tone.',
   },
   pcm: {
     title: 'PCM STREAM',
@@ -125,7 +125,7 @@ function gainReadouts(driveDb: number) {
 
 const ADC_CHECK: CheckSpec = {
   question:
-    'A take comes back with gently ROUNDED peaks, and the DAW meter never touched 0 dBFS. Which clip happened?',
+    'A take comes back with gently ROUNDED peaks, and the DAW meter never touched 0 dBFS. Which kind of clipping happened?',
   options: [
     'Digital full-scale clipping — the converter ran out of numbers',
     'Analog clipping at the preamp — before the converter ever saw the signal',
@@ -133,11 +133,11 @@ const ADC_CHECK: CheckSpec = {
   ],
   correctIdx: 1,
   why: {
-    0: 'Digital clipping is flat and sheared, and the meter would hit 0 dBFS. Here the peaks are rounded.',
+    0: 'Digital clipping cuts the peaks off flat, and the meter would hit 0 dBFS. Here the peaks are rounded.',
     2: 'Rounded tops mean something saturated. A healthy wave keeps its true shape.',
   },
   reveal:
-    'Rounded (not flat-topped) peaks with the digital meter never reaching 0 dBFS is the analog stage saturating — a separate event, earlier in the chain, at the preamp. Digital full-scale clipping cuts hard, flat tops exactly at 0 dBFS. Either way, the flattened information is gone before it is ever stored.',
+    'The peaks are rounded, not flat-topped, and the digital meter never reached 0 dBFS. That means the analog stage saturated earlier in the chain, at the preamp. Digital full-scale clipping cuts hard, flat tops exactly at 0 dBFS. Either way, the true shape of those peaks is lost before it is ever stored.',
   wrongHint: 'Look at the SHAPE of the peaks and where the digital meter topped out.',
 };
 
@@ -218,9 +218,9 @@ export function AdcModule({ width, focused, help }: DigitalModuleProps) {
         </Text>
         <Text style={dstyles.caption}>
           {r.zone === 'TOO LOW'
-            ? 'TOO LOW: the signal lives just above the noise floor. Every dB of makeup gain later lifts that noise with it — poor SNR is baked in at capture.'
+            ? 'TOO LOW: the signal lives just above the noise floor. Every dB of gain you add later raises that noise too, so the poor SNR stays in the recording.'
             : r.zone === 'RIGHT'
-              ? 'RIGHT: peaks around −18…−10 dBFS. Healthy SNR, real headroom for surprises — the modern converter sweet spot.'
+              ? 'RIGHT: peaks land around −18 to −10 dBFS. The SNR is healthy, and there is headroom left for surprises. This is a good range for a modern converter.'
               : r.analogClip || r.digitalOver
                 ? 'TOO HIGH: the peaks are flattened — analog saturation rounds them, digital full scale shears them. Either way, that information is gone forever. No float format can bring it back, and repair plugins can only guess at it.'
                 : 'TOO HIGH: peaks are hot. A transient louder than expected will clip — in this lab’s model analog first (rounded), then digital full scale (flat-topped).'}
@@ -233,7 +233,7 @@ export function AdcModule({ width, focused, help }: DigitalModuleProps) {
           <PanelCard>
             <Text style={dstyles.eyebrow}>THE CONVERSION CHAIN</Text>
             <Text style={dstyles.body}>
-              Every digital recording rides this train once, left to right. Tap any block to open it up
+              Every digital recording goes through this chain once, from left to right. Tap any block to open it up
               — X-RAY adds what is happening along the path itself.
             </Text>
             <ModeChips mode={mode} onMode={setMode} />
@@ -271,8 +271,7 @@ export function AdcModule({ width, focused, help }: DigitalModuleProps) {
             <Text style={dstyles.body}>
               The switch closes for an instant at each clock tick, the capacitor freezes that voltage
               (the flat amber steps) while the quantizer decides, and the finished code is released
-              (green). This staircase is a CONVERTER operation — it is NOT what a DAC&apos;s analog
-              output looks like. Module 7 shows why the reconstructed output is smooth.
+              (green). This staircase is made inside the ADC. It is NOT what a DAC&apos;s analog output looks like. Module 7 shows why the reconstructed output is smooth.
             </Text>
           </PanelCard>
         </CollapsibleSection>
@@ -333,7 +332,7 @@ function GainViz({
 
 const FLOAT_CHECK: CheckSpec = {
   question:
-    'Your float master bus peaks at +4 dBFS. You render straight to a 24-bit fixed file WITHOUT trimming. What is in the file?',
+    'Your float master bus peaks at +4 dBFS. You render straight to a 24-bit fixed-point file WITHOUT trimming. What is in the file?',
   options: [
     'The intact mix — the file remembers it was float',
     'A mix clipped flat at 0 dBFS — the excess is sheared off',
@@ -345,7 +344,7 @@ const FLOAT_CHECK: CheckSpec = {
     2: 'Nothing turns it down unless you do. That is what TRIM is for.',
   },
   reveal:
-    'Fixed point has no numbers above full scale, so everything over 0 dBFS is sheared flat at the render. The float headroom was real INSIDE the mix path — but it has to be trimmed below 0 dBFS BEFORE meeting any fixed-point stage (renders, converters, most outputs), or it clips there.',
+    'Fixed point has no numbers above full scale, so everything over 0 dBFS is sheared flat at the render. The float headroom was real INSIDE the mix path, but the mix has to be trimmed below 0 dBFS BEFORE it meets any fixed-point stage (renders, converters, most outputs), or it clips there.',
   wrongHint: 'Fixed point simply has no way to write a number bigger than full scale.',
 };
 
@@ -456,8 +455,7 @@ export function ProcessingModule({ width, focused, help }: DigitalModuleProps) {
       <View style={{ gap: 12 }}>
         {/* ── Gain above zero (the star — its bus is pinned above) ── */}
         <Text style={dstyles.body}>
-          The same bus, two fates. Slide the GAIN fader, then hit TRIM and watch what each path
-          gives back.
+          The same bus goes down two paths: float and fixed point. Slide the GAIN fader, then tap TRIM and watch what comes out of each path.
         </Text>
         <ReadoutGrid
           help={help}
@@ -471,10 +469,9 @@ export function ProcessingModule({ width, focused, help }: DigitalModuleProps) {
         />
         <Text style={dstyles.caption}>
           Float headroom is real INSIDE the processing path: over-zero peaks are just bigger
-          numbers, and TRIM −{gainDb.toFixed(1)} brings the wave back untouched. The output
+          numbers, and TRIM −{gainDb.toFixed(1)} dB brings the wave back untouched. The output
           stage and any fixed-point render still clip at 0 dBFS — trimming AFTER a fixed-point
-          clip only makes a quieter clipped wave. And none of this restores what the ADC clipped:
-          float preserves headroom, it never resurrects information.
+          clip only makes a quieter clipped wave. None of this restores what the ADC clipped. Float keeps headroom, but it cannot bring back lost information.
         </Text>
         <GoalCheck spec={FLOAT_CHECK} />
 
@@ -488,7 +485,7 @@ export function ProcessingModule({ width, focused, help }: DigitalModuleProps) {
             <Text style={dstyles.body}>
               Fixed-point formats (16/24/32-bit int) end HARD at full scale — there is simply no
               number above 0 dBFS. Floating point trades some fine precision for an enormous range;
-              the whole strip below barely dents it.
+              the whole strip below shows only a small part of that range.
             </Text>
             {viz ? <viz.IntFloatRangeView width={width} /> : <VizUnavailableCard />}
             <Badge text="A conceptual scale in dB; the float bar runs far past both edges (about ±770 dB for 32-bit float)." />
@@ -503,7 +500,7 @@ export function ProcessingModule({ width, focused, help }: DigitalModuleProps) {
             {viz ? <viz.FloatView width={width} value01={value01} /> : <VizUnavailableCard />}
             <Badge text="Simplified: decimal decades for teaching, not the real IEEE-754 fields (1 sign, 8 exponent and 23 mantissa bits)." />
             <Text style={dstyles.caption}>
-              Slide the VALUE fader in the dock through zero and watch the SIGN flip; sweep the magnitude and the EXPONENT steps decade to decade while the MANTISSA slides smoothly between steps. The exponent is why float can represent both whispers and explosions: the ruler itself rescales.
+              Slide the VALUE fader in the dock through zero and watch the SIGN flip; then move it further from zero. The EXPONENT steps from decade to decade, while the MANTISSA slides smoothly between steps. The exponent is why float can hold both tiny and huge values: it changes the size of the whole scale.
             </Text>
           </PanelCard>
         </CollapsibleSection>

@@ -11,6 +11,7 @@
  *   S2  R5-MET-01  −1 dBTP is "many platforms", broadcast (ATSC A/85) −2
  *   S3  CALC-02..05, MET-02, MET-03, SC-01, FX-01, FX-02, MOD-01, GAIN-01, GAIN-02, PROD-01
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -73,7 +74,7 @@ describe('S2 R5-AMP-01 — Rack 1 states the amplifier rating', () => {
   it('the Mode readout says rated to 4 Ω and the explanation uses that rating', () => {
     const r = RACK_SCENARIOS.find((x) => x.id === 'rk-parallel')!;
     assert.equal(r.readout.find((x) => x.label === 'Mode')!.value, 'Stereo, amplifier rated to 4 Ω');
-    assert.match(r.explain, /below the 4 Ω this amplifier is rated to in stereo/);
+    assert.match(r.explain, /below the 4 Ω minimum this amplifier is rated for in stereo/);
     assert.doesNotMatch(r.explain, /typical 4 Ω stereo minimum/);
   });
 });
@@ -85,7 +86,7 @@ describe('S2 R5-MAST-01 — dither is consistent: float → 24-bit is a reductio
     assert.ok(st.confirm.some((c) => /^That 24-bit files are dithered too: going from the DAW’s 32-bit float to 24-bit is a reduction$/.test(c)));
     const p = read('src/screens/lab/mastering/modules/mod8Project.tsx');
     assert.doesNotMatch(p, /No dither on the 24-bit/);
-    assert.match(p, /float to 24-bit is still a reduction\. Most mastering engineers do, though it matters far less than at 16-bit\./);
+    assert.match(p, /going from floating point to 24-bit still reduces the bit depth\. Most mastering engineers do, though it matters far less than at 16-bit\./);
   });
 });
 
@@ -96,8 +97,8 @@ describe('S2 R5-MET-01 — −1 dBTP is not universal', () => {
     assert.doesNotMatch(s, /ask for a −1 dBTP ceiling/);
     assert.doesNotMatch(s, /park the true peak at −1 dBTP/);
     assert.doesNotMatch(s, /THE −1 dBTP CEILING/);
-    assert.match(s, /many platforms ask −1 dBTP; broadcast under ATSC A\/85, −2/);
-    assert.match(s, /many platforms ask −1 dBTP; broadcast \(ATSC A\/85\) −2/);
+    assert.match(s, /many platforms ask for −1 dBTP; broadcast under ATSC A\/85 asks for −2/);
+    assert.match(s, /Many platforms ask for −1 dBTP; broadcast \(ATSC A\/85\) asks for −2/);
     assert.match(s, /Many platforms ask for a true peak of −1 dBTP \(broadcast under ATSC A\/85: −2\)/);
     assert.match(s, /THE TRUE-PEAK CEILING — MIND THE GAP/);
   });
@@ -112,7 +113,7 @@ describe('S3 Calculator — pointers, names, the limiter example, whole bits', (
   it('CALC-03: the mic sensitivity pointer uses the real workspace name', () => {
     const s = read('src/screens/lab/calc/workspaces/splSafety.ts');
     assert.doesNotMatch(s, /Mic Sensitivity & Output/);
-    assert.match(s, /convert it first in Mic Sensitivity Converter/);
+    assert.match(s, /convert it first in the Mic Sensitivity Converter/);
     assert.ok(WORKSPACES.some((w) => w.name === 'Mic Sensitivity Converter'));
   });
   it('CALC-04: 6.2 dBu is the speaker rated level at the processor, not a clip point', () => {
@@ -141,7 +142,7 @@ describe('S3 Meter / Signal Chain / FX / Modular — guided-lesson and catalog t
     const cat = read('src/screens/lab/labCatalog.ts');
     // Owner 2026-11-22: "the gate is usually before any eq and compression. Low Cut as well (not shown currently)";
     // LOW CUT joined the rack as its first unit, so the order now starts Generator → Low Cut → EQ and counts ten units.
-    assert.match(cat, /blurb: 'This rack’s fixed order: Generator → Low Cut → EQ → Comp → Gate/);
+    assert.match(cat, /blurb: 'The rack in this lab runs in a fixed order: Generator → Low Cut → EQ → Comp → Gate/);
     assert.match(LAB_LESSONS.chain!.whatItIs, /ten units sit in this rack’s fixed order: SRC, then LOW CUT, EQ, COMP, GATE/);
   });
   it('FX-01: the Equalizer blurb matches the one-band lab', () => {

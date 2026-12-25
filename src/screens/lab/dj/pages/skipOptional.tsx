@@ -19,9 +19,9 @@ import { SKIP_LABEL, skipToMic } from './skipTarget';
 export function SkipOptional({ ctx, here }: { ctx: PageCtx; here: 15 | 16 | 17 | 18 }) {
   const text =
     here === 15
-      ? 'Next come three OPTIONAL equipment screens: 16 a laptop rig, 17 turntables, 18 a digital vinyl system. On a standalone or media-player rig you can skip all three — nothing from Screen 19 (Microphones) on needs them.'
+      ? 'Next come three OPTIONAL equipment screens: a laptop rig (16), turntables (17) and a digital vinyl system (18). On a standalone or media-player rig you can skip all three — Screen 19 (Microphones) and the screens after it do not need them.'
       : here === 18
-        ? 'An optional screen, for a digital vinyl system. It builds on Screen 16 (laptop audio) and 17 (turntables) — do those first if you can. Without one, go on to the next screen (19, Microphones).'
+        ? 'An optional screen, for a digital vinyl system. It builds on Screens 16 (laptop audio) and 17 (turntables) — do those first if you can. If you have no digital vinyl system, go on to the next screen (19, Microphones).'
         : `An optional screen, for ${here === 16 ? 'a laptop rig' : 'turntables'}. Screens 16–18 are all optional equipment paths: on a standalone or media-player rig, skip to Screen 19 (Microphones) — nothing after 18 needs them.`;
   return (
     <View style={{ gap: 8 }}>

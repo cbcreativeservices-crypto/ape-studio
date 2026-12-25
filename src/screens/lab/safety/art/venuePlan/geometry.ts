@@ -107,7 +107,7 @@ export function labelsFor(view: View): FigLabel[] {
     { x: 313, y: 28, text: 'WINGS', fs: 9, color: SA_INK.muted, align: 'center', w: 60 },
     { x: 313, y: 48, text: after ? 'STEP · LIT' : 'STEP · DARK', fs: 9, color: after ? SA_INK.edge : SA_INK.muted, align: 'center', w: 62 },
     { x: 130, y: 236, text: 'AISLE', fs: 9, color: '#9fbede', align: 'center', w: 40 },
-    { x: DESK.x + DESK.w / 2, y: DESK.y + 5, text: 'MIX DESK', fs: 9, color: SA_INK.text, align: 'center', w: 60 },
+    { x: DESK.x + DESK.w / 2, y: DESK.y + 5, text: 'MIXER', fs: 9, color: SA_INK.text, align: 'center', w: 60 },
     { x: 60, y: 174, text: 'EXIT PATH', fs: 9, color: SA_INK.exit, align: 'left', w: 50 },
     { x: 14, y: 188, text: 'EXIT', fs: 9.5, color: SA_INK.exit, align: 'left', w: 40, face: 'bold' },
     { x: 180, y: 300, text: 'PUBLIC CORRIDOR', fs: 9, color: SA_INK.muted, align: 'center', w: 100 },

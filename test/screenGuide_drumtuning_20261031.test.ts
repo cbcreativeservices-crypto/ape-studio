@@ -13,6 +13,7 @@
  *      ScreenGuideHost wraps the content, keyed by chapter and step;
  *   6. CHIP DECISION: a modelled-drum concept lab drops the header
  *      AccuracyNote; the stage badges keep saying MODEL / SYNTHESIZED.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -151,7 +152,7 @@ describe('3. each guide quotes its step’s real names', () => {
     whole: [
       ['THE AIR', 'TWO HEADS, ONE INSTRUMENT', 'None of these is the correct one', 'Resonant higher than batter', 'Both heads equal', 'Batter higher than resonant'],
       ['BATTER', 'RESO', 'REL', 'SUSTAIN', 'LATE SOUND', 'SET', 'RESO ↑', 'EQUAL', 'BATTER ↑', 'VIEW', 'WAVE', 'PITCH', 'VIBRATE', '▶ STRIKE', 'WHICH ONE RANG LONGEST?'],
-      ['IT DEPENDS — AND HERE IS ON WHAT', 'Size', 'Construction', 'Head choice', 'Playing style'],
+      ['WHAT THE SOUND DEPENDS ON', 'Size', 'Construction', 'Head choice', 'Playing style'],
       DECK,
       REVIEW,
     ],
@@ -265,7 +266,7 @@ describe('4. TRY THIS numbers are what the steps print at their defaults', () =>
     assert.deepEqual(E.STAR_ORDER[8].map((i: number) => i + 1), [1, 5, 3, 7, 2, 6, 4, 8]);
     assert.deepEqual(E.STAR_ORDER[6].map((i: number) => i + 1), [1, 4, 2, 5, 3, 6]);
     assert.match(code(`${DIR}/modules/ch2Prepare.tsx`), /const \[lugs, setLugs\] = useState<LugCount>\(8\);/);
-    for (const s of ['THIS ROD reads #1, NEXT #5 — then 3, 7, 2, 6, 4, 8', '1 → 4 → 2 → 5 → 3 → 6']) assert.ok(tt('prepare', 2).includes(s), s);
+    for (const s of ['THIS ROD reads #1, NEXT #5 — then 3, 7, 2, 6, 4, 8', 'three opposite pairs, 1 and 4, then 2 and 5, then 3 and 6']) assert.ok(tt('prepare', 2).includes(s), s);
   });
   it('prepare.3 known condition: EVEN step 8 → 0 ¢ / 156 Hz; RANDOM step 8 → 880 ¢ / 137 Hz', () => {
     // The chapter's knownSequence, re-run (KNOWN_T 1200, floor tom, 8 lugs).
@@ -295,7 +296,7 @@ describe('4. TRY THIS numbers are what the steps print at their defaults', () =>
     assert.equal(c.indexOf(Math.max(...c)) + 1, 2);
     assert.equal(E.spreadCents(h).toFixed(0), '195');
     assert.match(code(`${DIR}/modules/ch3Method.tsx`), /useState<HeadState>\(\(\) => randomUnevenHead\(2400, SPEC\.lugs, 0x51ab, 0\.5\)\)/);
-    for (const x of ['The map shows which lug was highest, and SPREAD 195 ¢', 'lug 6']) assert.ok(tt('method', 1).includes(x), x);
+    for (const x of ['The map shows which lug was highest, and SPREAD reads 195 ¢', 'lug 6']) assert.ok(tt('method', 1).includes(x), x);
   });
   it('whole.1 SET: RESO ↑ → 226 Hz (+3.0 st); BATTER ↑ → 160 Hz', () => {
     const up = Math.round(190 * Math.pow(2, 3 / 12));

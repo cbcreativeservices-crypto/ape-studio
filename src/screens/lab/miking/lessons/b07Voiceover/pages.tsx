@@ -58,12 +58,12 @@ function useTools() {
     side: () => <B07Scene view="side" variant="booth" />,
     box: { u0: -380, u1: 720, v0: -360, v1: 860 },
     words: {
-      title: 'The script answers back',
+      title: 'The stand reflects the voice',
       looking: 'Side view · the reader, the script stand, the mic · white = direct, amber = off the stand',
-      prompt: 'Move the mic: in front, low toward the script, above at eye level — and nearer or farther. Where does the stand’s copy reach the mic?',
+      prompt: 'Move the mic: in front, low toward the script, above at eye level — and nearer or farther. In which places does the voice reflected off the stand reach the mic?',
       surface: 'the script stand',
       subject: 'a reader at a script stand with a mic',
-      done: 'A hard stand near the mouth sends a second, later copy of the voice to a mic in front of it. Keeping the mic close to the mouth makes that copy weaker against the voice; tilting the stand, or raising the mic well above the script, can make it miss the mic.',
+      done: 'A hard stand near the mouth sends a second, later copy of the voice to a mic in front of it. Keeping the mic close to the mouth makes that copy weaker compared with the voice; tilting the stand, or raising the mic well above the script, can make it miss the mic.',
     },
   });
   return [turn, stand];
@@ -72,7 +72,7 @@ function useTools() {
 const B07Sound = makeBroadcastSound({
   v2: V2,
   useTools,
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a reader who looks down at the page drifts off a mic in front and sounds duller. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: a reader who looks down at the page drifts off a mic in front and sounds duller. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real reader sounds depends on the voice, the mic, the script and the room. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -122,11 +122,11 @@ const B07Setting = makeBroadcastSetting({
       words: {
         looking: 'A signal-flow drawing · the sources, the mixer, where each one goes',
         prompt: 'TRACE the remote guest, then the producer. Try REMOTE RETURN and TALKBACK the other way, and read what goes wrong.',
-        done: 'The remote guest hears the program without their own voice, the producer reaches the talent only, and every voice is in the program and the recorder: a clean plan.',
+        done: 'The remote guest hears the program without their own voice, the producer reaches the talent only, and every on-air voice is in the program and the recorder: a clean plan.',
       },
       points: [
-        { title: 'THE RETURN WITHOUT THEIR OWN VOICE', text: 'A remote guest needs a return that leaves out their own delayed voice (mix-minus) where the system needs it. It is a support task: it does not replace choosing and checking their mic.' },
-        { title: 'THE GUEST’S REAL INPUT', text: 'A good external mic does nothing if the laptop’s own mic is the active input. Confirm the chosen input and monitor device with the guest, in their normal posture.' },
+        { title: 'THE RETURN WITHOUT THEIR OWN VOICE', text: 'If the system would send a remote guest’s own voice back to them late, they need a return that leaves it out (mix-minus). Setting that up does not replace choosing and checking their mic.' },
+        { title: 'THE GUEST’S REAL INPUT', text: 'A good external mic does nothing if the laptop’s own mic is the active input. Have the guest sit as they normally do, then confirm with them which input and which headphones are in use.' },
       ],
     }),
 });

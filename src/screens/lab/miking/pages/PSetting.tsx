@@ -101,7 +101,7 @@ export function PSetting({ lesson, art, answers, onAnswered, variant }: PageProp
   ];
   const bezel = (sel: SettingItem | undefined, extra?: BezelItem): BezelItem[] => [
     { k: 'ITEM', v: sel ? sel.short : 'TAP ONE', flex: 1.4 },
-    { k: `FOR A ${lesson.noun.one.toUpperCase()} MIC`, v: sel ? sel.tag : '—', flex: 1.4 },
+    { k: `FOR THE ${lesson.noun.one.toUpperCase()} MIC`, v: sel ? sel.tag : '—', flex: 1.4 },
     ...(extra ? [extra] : []),
   ];
   const kitSelItem = byId(kitSel);
@@ -150,7 +150,7 @@ export function PSetting({ lesson, art, answers, onAnswered, variant }: PageProp
       },
       well: (
         <>
-          <Landing looking={where === 'stage' ? PW?.stageLooking ?? 'Plan · the kit on a stage' : PW?.studioLooking ?? 'Plan · the kit in a studio'} prompt={PW?.widePrompt ?? 'Switch STAGE / STUDIO, and tap what is new around the kit.'} />
+          <Landing looking={where === 'stage' ? PW?.stageLooking ?? 'Plan · the kit on a stage' : PW?.studioLooking ?? 'Plan · the kit in a studio'} prompt={PW?.widePrompt ?? 'Switch between STAGE and STUDIO, and tap what is new around the kit.'} />
           <Body>{where === 'stage' ? lesson.setting.stage : lesson.setting.studio}</Body>
           {card(wideSelItem, where === 'stage' ? C.setting.stageIdle : C.setting.studioIdle)}
         </>
@@ -170,7 +170,7 @@ export function PSetting({ lesson, art, answers, onAnswered, variant }: PageProp
               </Point>
             ))}
           </Card>
-          <Note tone="warn">Protect your hearing during repeated hits and soundcheck. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens. They have nothing to do with a microphone’s maximum SPL rating, and a mic inside a drum is not a hearing meter. Keep levels and repetitions down, and use hearing protection.</Note>
+          <Note tone="warn">Protect your hearing during repeated hits and soundcheck. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens. They have nothing to do with a microphone’s maximum SPL rating, and a mic inside a drum cannot tell you how loud the sound is at your ears. Keep levels and repetitions down, and use hearing protection.</Note>
           <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'setting')} answers={answers} onAnswered={onAnswered} />
         </>
       ),

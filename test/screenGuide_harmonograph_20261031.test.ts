@@ -9,6 +9,7 @@
  *   4. the TRY THIS numbers re-derived from the screen's own rules;
  *   5. wiring + the accuracy-chip decision (a CONCEPT lab: chip off, ⓘ on).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -161,7 +162,7 @@ describe('3. each guide quotes the screen’s real names', () => {
     const block = lesson.slice(at, lesson.indexOf('\n  },', at));
     assert.match(block, /name: ["']OSC 1 \/ OSC 2["']/);
     assert.doesNotMatch(block, /f₁–f₄|sums two circular motions|petal count/);
-    assert.match(block, /name: ["']Amplitude["'], definition: ["'](An idea, not a key here: this machine keeps the swing size fixed\.|There is no amplitude key here: each arm always swings the same size\.)/);
+    assert.match(block, /name: ["']Amplitude["'], definition: ["']There is no amplitude key here: each pendulum always starts with a swing of the same size\./);
     assert.match(block, /PLAT moves the paper around a small circle at its own speed \(it never spins\)|PLAT, a third pendulum that moves the paper in a small circle/);
     // the screen really has no amplitude key, and the swing is a fixed constant
     assert.doesNotMatch(SRC, /label: 'AMP|id: 'amp/);
@@ -189,7 +190,7 @@ describe('4. the numbers in the guide are the screen’s own', () => {
     assert.match(SRC, /useState<\(typeof DAMPINGS\)\[number\]\['key'\]>\('medium'\)/);
     assert.match(SRC, /const \[rotary, setRotary\] = useState\(true\);/);
     assert.match(SRC, /useState<\(typeof DETUNES\)\[number\]\['key'\]>\(0\.01\)/);
-    assert.match(textOf(GUIDES.explore), /It opens at OSC 1 1\.5 Hz, OSC 2 1\.0 Hz, PLAT 1\.0 Hz, ROTARY, detuned \+1%/);
+    assert.match(textOf(GUIDES.explore), /It opens with OSC 1 at 1\.5 Hz, OSC 2 and PLAT at 1\.0 Hz, in ROTARY, detuned \+1%/);
   });
   it('the opening pair reads 3:2 PERFECT 5TH (the ratio match ignores detune), so LOCKED RATIO closes the 3:2 figure', () => {
     const RATIOS = [[1, 1, '1:1', 'UNISON'], [2, 1, '2:1', 'OCTAVE'], [3, 2, '3:2', 'PERFECT 5TH'], [4, 3, '4:3', 'PERFECT 4TH'], [5, 4, '5:4', 'MAJOR 3RD']] as const;
@@ -276,7 +277,7 @@ describe('4. the numbers in the guide are the screen’s own', () => {
     assert.equal(platOk(true, 0, 1.0), true, 'PLAT OFF: the platform is still');
     assert.equal(platOk(true, 1.0, 0.75), true, '2:1 chip from 1.5 Hz: PLAT 1.0 : 0.75 = 4:3');
     assert.equal(platOk(false, 1.07, 1.0), true, 'LATERAL ignores PLAT');
-    assert.match(SRC, /: ratioExact && !platSimple\s*\? `A clean \$\{ratio\.label\} ratio between the arms, but PLAT is only in a complex ratio with OSC 2 — the figure takes many swings to repeat/);
+    assert.match(SRC, /: ratioExact && !platSimple\s*\? `A clean \$\{ratio\.label\} ratio between the arms, but PLAT and OSC 2 are not in a simple ratio — the figure takes many swings to repeat/);
     assert.match(SRC, /: matched\s*\? `Near \$\{ratio\.label\} \(\$\{ratio\.interval\.toLowerCase\(\)\}\) but not exact — the figure slowly precesses/);
     assert.match(textOf(GUIDES.explore), /The figure closes only on an exact simple ratio: a RATIO chip, DETUNE on LOCKED RATIO and, in ROTARY, PLAT OFF or on a simple ratio too\.[\s\S]*Detuned or off an exact ratio, it slowly turns \(precesses\), never closing/);
   });
@@ -307,7 +308,7 @@ describe('D42 · THE INTERVAL, AS SOUND says BEATING only for tones a few Hz apa
     assert.match(SRC, /const BEAT_MAX_HZ = 20;/);
     assert.match(SRC, /const beatNear = !!soundNow && detune !== 0 && !rotary && Math\.abs\(soundNow\.fL - soundNow\.fR\) < BEAT_MAX_HZ;/);
     assert.match(SRC, /const beatGapHz = soundNow \? Math\.abs\(Number\(soundNow\.fL\.toFixed\(1\)\) - Number\(soundNow\.fR\.toFixed\(1\)\)\)\.toFixed\(1\) : '';/);
-    assert.match(SRC, /\? beatNear\s*\? `, detune included: the two tones sit \$\{beatGapHz\} Hz apart, so the wah-wah you hear is BEATING — the same drift the figure shows as precession\.`/);
+    assert.match(SRC, /\? beatNear\s*\? `, detune included: the two tones sit \$\{beatGapHz\} Hz apart\. When speakers mix them in the air, the wah-wah you hear is BEATING — the same drift the figure shows as precession\. On headphones each ear gets only one tone, so the beating is much fainter\.`/);
     assert.doesNotMatch(SRC, /slow wah-wah/);
   });
   it('a detuned named interval is "out of tune" (not "slightly"); a custom ratio drifts and never quite closes', () => {

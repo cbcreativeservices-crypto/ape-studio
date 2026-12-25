@@ -48,12 +48,12 @@ export const NOISE_SCREEN_GUIDES: Record<NoiseScreenId, ScreenGuide> = {
     seeing: [
       'Level per hertz against frequency: 20 Hz at the left, 20k at the right, rumble to hiss; up is louder. Five straight lines, one per color, cross at the dot at 1 kHz.',
       'The selected line is bright; a faint trace on it shimmers while noise plays.',
-      'Readouts: COLOR, SLOPE (tilt, dB per octave), OUT (level sent, dBFS). Under the display: idealized slopes, not measured; with SPKR, the 150 Hz high-pass filter.',
+      'Readouts: COLOR, SLOPE (tilt, dB per octave), OUT (level sent, dBFS). Note under the display: idealized slopes, not measured; with SPKR, the 150 Hz high-pass filter.',
     ],
     control: [
       '▶ in the header plays the selected noise; ■ stops it. A tap on the chart does the same.',
       'Tap COLOR for WHITE, PINK, BROWN, BLUE or VIOLET, each chip in its own color with a line on its character. The tray stays open while noise plays. Long-press a chip for its lesson entry.',
-      'Tap SPKR to get the selected color as the phone speaker gets it, after a 150 Hz high-pass (faint amber line) that cuts deep lows. The five lines dim; a bright curve is the filtered color. The key lights while it’s on.',
+      'Tap SPKR to see the selected color as the phone speaker gets it, after a 150 Hz high-pass (faint amber line) that cuts deep lows. The five lines dim; a bright curve is the filtered color. The key lights while it’s on.',
       'Below the rack, LAB NOTES: WHAT YOU’RE SEEING, the speaker filter, OUTPUT LEVEL, two CHECK YOURSELF questions and the ⓘ GUIDED LESSON. ▴ HIDE DISPLAY gives them room; ⤢ FULL SCREEN enlarges the chart.',
     ],
     changes: [
@@ -82,7 +82,7 @@ export const NOISE_SCREEN_GUIDES: Record<NoiseScreenId, ScreenGuide> = {
       start: 'Open COMMON MISTAKES and CONTROLS: read the first mistake and the BROWN entry. Then open EXPLORE, play WHITE, switch to PINK and hear which sounds more even.',
     },
     seeing: [
-      'You’re on the LEARN tab: this lab’s guided lesson as one page to read. Nothing here plays.',
+      'You’re on the LEARN tab: this lab’s guided lesson as one page to read. Only ▶ in the header plays or stops the sound.',
       'First, what the lab is. Then CONTROLS: the display, the five colors from WHITE to VIOLET, Gray, and real-world noises such as HVAC (heating, ventilation, air conditioning), hum and buzz.',
       'Then COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT — slope, SNR (signal-to-noise ratio) and masking.',
     ],
@@ -120,7 +120,7 @@ export const NOISE_SCREEN_GUIDES: Record<NoiseScreenId, ScreenGuide> = {
     control: [
       'Tap an answer. Right: it turns green, its number turns to ✓ and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
       'The tabs under the title go to LEARN or EXPLORE.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: the check’s status and the way back to labs.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows the check’s status and the way back to labs.',
     ],
     changes: [
       'Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one is right starts the check over.',
@@ -131,8 +131,8 @@ export const NOISE_SCREEN_GUIDES: Record<NoiseScreenId, ScreenGuide> = {
       'One number, the slope in dB per octave, defines each color and decides where its energy sits.',
     ],
     tryThis: [
-      'Before you start, unsure what a slope is? On EXPLORE tap COLOR, then VIOLET: SLOPE reads +6 dB/OCT and the line climbs. Each color has its own slope, taught in LEARN.',
-      'Before you start, for the white-noise question: play WHITE then PINK on EXPLORE and listen to where the hiss sits.',
+      'Unsure what a slope is? Before you start, go to EXPLORE and tap COLOR, then VIOLET: SLOPE reads +6 dB/OCT and the line climbs. Each color has its own slope, taught in LEARN.',
+      'For the white-noise question, play WHITE and then PINK on EXPLORE and listen to where the hiss sits.',
     ],
   },
 };

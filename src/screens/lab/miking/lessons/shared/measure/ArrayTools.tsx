@@ -86,14 +86,14 @@ export function useBaselineStep({ words, baseline, centre, side, third }: { word
     ] },
     { kind: 'toggle', id: 'third', label: 'THIRD', value: withThird, onToggle: () => setWithThird((v) => !v) },
   ];
-  const order = withThird ? [['L', tL], ['R', tR], ['B', tB]].sort((a, b) => (a[1] as number) - (b[1] as number)).map((x) => x[0]).join(' → ') : '';
+  const order = withThird ? [...(first === 'both' ? [['L + R', tL]] : [['L', tL], ['R', tR]]), ['B', tB]].sort((a, b) => (a[1] as number) - (b[1] as number)).map((x) => x[0]).join(', ') : '';
   const bezel: BezelItem[] = [
     { k: 'L', v: tL.toFixed(2), sub: 'ms', flex: 0.8 },
     { k: 'R', v: tR.toFixed(2), sub: 'ms', flex: 0.8 },
     { k: 'R − L', v: `${dt >= 0 ? '+' : '−'}${Math.abs(dt).toFixed(3)}`, sub: 'ms', tint: AMBER, flex: 1 },
     withThird ? { k: 'ORDER', v: order, tint: GREEN, flex: 1.3 } : { k: 'FIRST', v: first === 'both' ? 'TOGETHER' : first, flex: 1 },
   ];
-  const a11y = `From above: two omni elements ${fmtMetres(baseline)} apart on the baseline axis${withThird ? ', a third behind the origin' : ''}, and the source at ${SRC[src].label}. It reaches L after ${tL.toFixed(2)} milliseconds and R after ${tR.toFixed(2)}: R minus L is ${dt.toFixed(3)} milliseconds.${withThird ? ` The order: ${order}.` : ''}`;
+  const a11y = `From above: two omni elements ${fmtMetres(baseline)} apart on the baseline axis${withThird ? ', a third behind the origin' : ''}, and the source at ${SRC[src].label}. The click reaches L after ${tL.toFixed(2)} milliseconds and R after ${tR.toFixed(2)}: R minus L is ${dt.toFixed(3)} milliseconds.${withThird ? ` ${first === 'both' ? 'L and R hear the click together, then B.' : `The order: ${order}.`}` : ''}`;
   const sideDt = baselineDt(caps, side);
   return {
     key: 'baseline',
@@ -115,12 +115,12 @@ export function useBaselineStep({ words, baseline, centre, side, third }: { word
             {src === 'centre'
               ? 'Straight in front, the two paths are the same length: both elements hear the click together.'
               : src === 'side'
-                ? `Nearer the right element: R hears it ${Math.abs(dt).toFixed(3)} ms before L. The order says which side — not yet the angle or the range.`
-                : `Behind the array, the pair hears exactly what it heard from the side point in front (${sideDt.toFixed(3)} ms): a straight baseline cannot tell front from back.`}
+                ? `The source is nearer the right element, so R hears the click ${Math.abs(dt).toFixed(3)} ms before L. The order tells you which side the source is on, but not yet its angle or its distance.`
+                : `With the source behind the array, the pair hears exactly what it heard from the side point in front (${sideDt.toFixed(3)} ms): a straight baseline cannot tell front from back.`}
           </Point>
-          <Point title="ONE CLOCK">Both elements on one synchronized recorder. Two recorders started by hand drift and start apart — the time between their tracks is not the sound’s.</Point>
+          <Point title="ONE CLOCK">Record both elements on one synchronized recorder. Two recorders started by hand start at different moments and then drift apart, so the time between their tracks is not the sound’s real time difference.</Point>
         </Card>
-        {withThird ? <Note tone="ok">{`A third element off the line breaks the mirror: here the order is ${order}. A source in front reaches it later than its mirror behind would.`}</Note> : <Note>Turn on THIRD to add an element behind the origin, off the line.</Note>}
+        {withThird ? <Note tone="ok">{`A third element off the line breaks the mirror: here ${first === 'both' ? 'L and R hear the click together, then B hears it' : `the order is ${order}`}. Sound from a source in front reaches this third element later than sound from the mirror point behind would.`}</Note> : <Note>Turn on THIRD to add an element behind the origin, off the line.</Note>}
       </>
     ),
   };
@@ -224,9 +224,9 @@ export function useLineArrayStep({ words, onDone }: { words: LineArrayWords; onD
               ? `At ${d} mm the line keeps clear of ambiguous lobes up to about ${fmtHz(fmax)} — above your top frequency of ${fmtHz(top)}.`
               : `At ${d} mm ambiguous lobes appear above about ${fmtHz(fmax)} — below your top frequency of ${fmtHz(top)}: a direction there could be read in more than one place.`}
           </Point>
-          <Point title="A DESIGN PRINCIPLE, NOT ONE SPACING">For a simple uniform line, keep the spacing at or below half a wavelength of the highest frequency you need; a wider aperture (the array’s overall width) sharpens the angle at a given wavelength. Practical arrays use irregular spacing and processing with limits of their own — their maker states the usable band.</Point>
+          <Point title="A DESIGN PRINCIPLE, NOT ONE SPACING">For a simple uniform line, keep the spacing at or below half a wavelength of the highest frequency you need; a wider aperture (the array’s overall width) sharpens the angle at a given wavelength. Practical arrays use irregular spacing and signal processing, and they have limits of their own. The maker of each array states its usable band.</Point>
         </Card>
-        <Note>{`Looked at: a spacing that keeps clear ${seen.ok ? '✓' : '○'} · one that aliases below the top ${seen.bad ? '✓' : '○'}.`}</Note>
+        <Note>{`Looked at: a spacing with no aliasing up to your top frequency ${seen.ok ? '✓' : '○'} · one with aliasing below it ${seen.bad ? '✓' : '○'}.`}</Note>
       </>
     ),
   };
@@ -290,14 +290,14 @@ export function useProbeStep({ words, onDone }: { words: ProbeWords; onDone: () 
   }, [seen.along, seen.across, seen.back, onDone]);
   const params: DockParam[] = [
     { kind: 'fader', id: 'angle', label: 'ANGLE', value: deg / 180, onChange: (v) => setDeg(Math.round(v * 36) * 5), format: () => `the probe’s axis ${deg}° from the outward normal`, formatShort: () => `${deg}°` },
-    { kind: 'options', id: 'spacer', label: 'SPACER', valueLabel: `${spacer} MM`, selectedId: String(spacer), onSelect: (id) => setSpacer(Number(id)), options: SPACERS_MM.map((s) => ({ id: String(s), label: `${s} mm spacer`, blurb: s === 50 ? 'The widest: toward the lows.' : s === 12 ? 'The narrowest: toward the highs.' : 'The middle of the set.' })) },
+    { kind: 'options', id: 'spacer', label: 'SPACER', valueLabel: `${spacer} MM`, selectedId: String(spacer), onSelect: (id) => setSpacer(Number(id)), options: SPACERS_MM.map((s) => ({ id: String(s), label: `${s} mm spacer`, blurb: s === 50 ? 'The widest spacer, for the lower frequencies.' : s === 12 ? 'The narrowest spacer, for the higher frequencies.' : 'The middle of the set.' })) },
   ];
   const bezel: BezelItem[] = [
     { k: 'ANGLE', v: `${deg}°`, sub: 'off the normal', flex: 0.9 },
     { k: 'ALONG THE AXIS', v: `${share >= 0 ? '' : '−'}${Math.abs(Math.round(share * 100))} %`, sub: 'cos θ', tint: Math.abs(share) < 0.05 ? RED : share > 0 ? GREEN : AMBER, flex: 1.1 },
-    { k: 'PRESSURE', v: 'UNCHANGED', sub: 'scalar', flex: 1 },
+    { k: 'PRESSURE', v: 'UNCHANGED', sub: 'no direction', flex: 1 },
   ];
-  const a11y = `From above: a small device inside a dashed enclosing surface with outward normals; a pressure–pressure intensity probe on one normal, its ${spacer} millimeter spacer between two capsules, its axis ${deg} degrees from the normal. It reads ${Math.round(share * 100)} percent of the flow along its axis; the pressure it sees is the same.`;
+  const a11y = `From above: a small device inside a dashed enclosing surface with outward normals; a pressure–pressure intensity probe on one normal, its ${spacer} millimeter spacer between two capsules, its axis ${deg} degrees from the normal. It reads ${Math.round(share * 100)} percent of the flow along its axis; the pressure stays the same at every angle.`;
   return {
     key: 'probe',
     title: words.title,
@@ -318,12 +318,12 @@ export function useProbeStep({ words, onDone }: { words: ProbeWords; onDone: () 
             {deg === 90
               ? 'Turned 90° to the flow, the probe reads almost nothing along its axis — even though the pressure is the same. Pressure has no direction; intensity has one.'
               : deg > 90
-                ? 'Turned past 90°, the flow runs against the probe’s positive direction: the reading turns negative. Follow the maker’s positive direction and the surface’s outward normal.'
-                : `It reads the component of the flow along its axis: ${Math.round(share * 100)} % at ${deg}°.`}
+                ? 'With the probe turned past 90°, the flow runs against the probe’s positive direction, so the reading turns negative. When you measure, point the positive direction marked by the maker along the surface’s outward normal.'
+                : `The probe reads only the part of the flow that runs along its axis: ${Math.round(share * 100)} % at ${deg}° from the outward normal.`}
           </Point>
-          <Point title="THE SPACER AND THE CHECKS">The spacer and the calibration set the probe’s usable band — a wider spacer toward the lows, a narrower one toward the highs; its data gives each one’s range. Check the pressure and phase calibration and the residual intensity as its procedure says.</Point>
+          <Point title="THE SPACER AND THE CHECKS">The spacer and the calibration set the probe’s usable band. A wider spacer suits lower frequencies and a narrower one suits higher frequencies; the probe’s data gives the range for each. Check the pressure and phase calibration, and the residual intensity (a small false reading left by a mismatch between the probe’s two channels), as the probe’s procedure says.</Point>
         </Card>
-        <Note>{`On paper only; real use needs a qualified operator — looked at ${seen.along ? '✓' : '○'} along the normal · ${seen.across ? '✓' : '○'} across it · ${seen.back ? '✓' : '○'} against it.`}</Note>
+        <Note>{`This is on paper only; real use needs a qualified operator. Looked at: ${seen.along ? '✓' : '○'} along the normal · ${seen.across ? '✓' : '○'} across it · ${seen.back ? '✓' : '○'} against it.`}</Note>
       </>
     ),
   };
@@ -410,7 +410,7 @@ export function UnitsCard() {
     <Card>
       <Point title="AIR · dB re 20 µPa">Airborne sound pressure levels are usually given against 20 micropascals.</Point>
       <Point title="WATER · dB re 1 µPa">Underwater levels are usually given against 1 micropascal. The references alone are {WATER_AIR.refGapDb.toFixed(0)} dB apart — and the same sound intensity in water and in air gives levels about {WATER_AIR.equalIntensityDb} dB apart in all, because water and air carry sound differently.</Point>
-      <Point title="NOT COMPARABLE BY SUBTRACTING">So an underwater number and an airborne number are not directly comparable, and no fixed amount subtracted makes them so. Report each with its medium and its reference.</Point>
+      <Point title="NOT COMPARABLE BY SUBTRACTING">So an underwater number and an airborne number are not directly comparable, and subtracting a fixed amount does not make them comparable. Report each with its medium and its reference.</Point>
     </Card>
   );
 }
@@ -431,13 +431,13 @@ export function useKitStep({ words, onDone }: { words: KitWords; onDone: () => v
   const keeps = nyquistOk(rate, fTop);
   const params: DockParam[] = [
     { kind: 'options', id: 'kit', label: 'GEAR', valueLabel: kit === 'camera' ? 'CAMERA' : kit === 'ultra' ? 'ULTRASONIC' : 'HYDROPHONE', selectedId: kit, onSelect: (id) => setKit(id as Kit), sticky: true, options: [
-      { id: 'camera', label: 'An acoustic camera', blurb: 'A planar array around a lens: a map of where sound seems to come from.' },
+      { id: 'camera', label: 'An acoustic camera', blurb: 'A flat array of mics around a camera lens. It makes a map of where sound seems to come from.' },
       { id: 'ultra', label: 'An ultrasonic detector', blurb: 'A detector and mic for sound above the audible band.' },
       { id: 'hydro', label: 'A hydrophone on its mooring', blurb: 'An underwater pressure sensor, rated and calibrated for its deployment.' },
     ] },
     ...(kit === 'ultra'
       ? ([
-          { kind: 'options', id: 'rate', label: 'RATE', valueLabel: `${rate / 1000} kHz`, selectedId: String(rate), onSelect: (id: string) => setRate(Number(id)), options: RATES.map((r) => ({ id: String(r), label: `${r / 1000} kHz sample rate`, blurb: `Keeps a band only below ${r / 2000} kHz.` })) },
+          { kind: 'options', id: 'rate', label: 'RATE', valueLabel: `${rate / 1000} kHz`, selectedId: String(rate), onSelect: (id: string) => setRate(Number(id)), options: RATES.map((r) => ({ id: String(r), label: `${r / 1000} kHz sample rate`, blurb: `Keeps only frequencies below ${r / 2000} kHz.` })) },
           { kind: 'fader', id: 'top', label: 'TOP', value: (topK - 10) / 140, onChange: (v: number) => setTopK(Math.round(10 + v * 140)), format: () => `the band you need reaches ${topK} kHz`, formatShort: () => `${topK} kHz` },
         ] as DockParam[])
       : []),
@@ -463,7 +463,7 @@ export function useKitStep({ words, onDone }: { words: KitWords; onDone: () => v
     kit === 'camera'
       ? 'An acoustic camera: a ring of capsules around a lens on a mount, facing a small device; a colored patch on the device marks where the map puts the sound — an estimate, not a photograph of sound.'
       : kit === 'ultra'
-        ? `A handheld ultrasonic detector. At a ${rate / 1000} kilohertz sample rate a band is kept only below ${rate / 2000} kilohertz; the band you need reaches ${topK} kilohertz, so it is ${keeps ? 'kept' : 'not kept'}.`
+        ? `A handheld ultrasonic detector. At a ${rate / 1000} kilohertz sample rate only frequencies below ${rate / 2000} kilohertz are kept; the band you need reaches ${topK} kilohertz, so it is ${keeps ? 'kept' : 'not kept'}.`
         : 'Under water, from the side: the surface, a buoy, a mooring line to an anchor on the bottom, and a hydrophone hanging on its cable partway down. Underwater levels use a reference of 1 micropascal.';
   return {
     key: 'kit',
@@ -482,13 +482,13 @@ export function useKitStep({ words, onDone }: { words: KitWords; onDone: () => v
         <Landing looking={`${words.looking} · ${kit === 'camera' ? 'an acoustic camera' : kit === 'ultra' ? 'an ultrasonic detector' : 'a hydrophone'}`} prompt={words.prompt} />
         {kit === 'camera' ? (
           <Card>
-            <Point title="A HOT SPOT IS AN ESTIMATE">The map is produced by a model from synchronized channels: its peak can be a real source, a reflection, a sidelobe or an artifact. Check with a known stationary source at a modest level, repeat from another viewpoint, and compare with a single-mic look before calling anything a fault.</Point>
-            <Point title="WHAT SETS THE PICTURE">The band, the dynamic range, the processing, the array’s size and the distance. Save the raw channels with the map, and note the range and threshold you displayed.</Point>
+            <Point title="A HOT SPOT IS AN ESTIMATE">Software works out the map from the array’s synchronized mics, so the map’s peak can be a real source, a reflection, a sidelobe (a ghost spot made by the array itself) or an artifact. Check with a known stationary source at a modest level, repeat from another viewpoint, and compare with a single-mic measurement before calling anything a fault.</Point>
+            <Point title="WHAT SETS THE PICTURE">The picture depends on the band, the dynamic range, the processing, the array’s size and the distance. Save the raw channels with the map, and note the level range and threshold it was shown with.</Point>
           </Card>
         ) : kit === 'ultra' ? (
           <Card>
             <Point title={keeps ? 'THE RATE KEEPS THE BAND' : 'THE RATE IS TOO LOW'}>{`A sample rate must be more than twice the highest frequency kept: ${rate / 1000} kHz keeps a band below ${rate / 2000} kHz. ${keeps ? 'Your band fits — if the mic and the filter reach it too.' : 'Your band does not fit.'}`}</Point>
-            <Point title="A LABEL IS NOT A RESPONSE">A sample-rate label alone does not prove the mic hears that high: the transducer’s band and the anti-alias filter must reach it too. Detecting calls is not counting animals — that needs a survey design. Never emit unverified ultrasound; inaudible is not harmless.</Point>
+            <Point title="A LABEL IS NOT A RESPONSE">A sample-rate label alone does not prove the mic hears that high: the transducer’s band and the anti-alias filter must reach it too. Detecting animal calls is not the same as counting animals: a count needs its own survey design. Never emit unverified ultrasound; inaudible is not harmless.</Point>
           </Card>
         ) : (
           <>
@@ -498,7 +498,7 @@ export function useKitStep({ words, onDone }: { words: KitWords; onDone: () => v
             <UnitsCard />
           </>
         )}
-        <Note>{`Shown as drawings; the real devices are for a qualified operator — looked at: camera ${seen.has('camera') ? '✓' : '○'} · ultrasonic ${seen.has('ultra') ? '✓' : '○'} · hydrophone ${seen.has('hydro') ? '✓' : '○'}.`}</Note>
+        <Note>{`These are drawings; the real devices are for a qualified operator. Looked at: camera ${seen.has('camera') ? '✓' : '○'} · ultrasonic ${seen.has('ultra') ? '✓' : '○'} · hydrophone ${seen.has('hydro') ? '✓' : '○'}.`}</Note>
       </>
     ),
   };

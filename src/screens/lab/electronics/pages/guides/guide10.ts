@@ -23,7 +23,7 @@ import type { EwGuide } from '../ewWalk';
 /** pages/electronicsGuides.ts EW_END_NEXT and EW_FREE_PLAY, word for word (the test pins the match); copied, not
  *  imported, to keep the import graph free of a cycle once the lead registers GUIDE_10. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
@@ -102,7 +102,7 @@ export const GUIDE_10: EwGuide = {
   screen: {
     intro: {
       learning: 'How an inductor’s opposition grows with frequency, and how a 2 to 1 transformer halves the voltage, doubles the current and passes no steady DC.',
-      start: 'Tap POWER and pick ON: at 1 kHz REACTANCE reads 62.83 Ω and I 15.92 mA. Then tap FREQ and pick 100 Hz.',
+      start: 'Tap POWER and pick ON: at 1 kHz REACTANCE reads 62.83 Ω and I reads 15.92 mA. Then tap FREQ and pick 100 Hz.',
     },
     seeing: [
       'The circuit: the 1 V source, AC or STEADY DC, feeding the 10 mH inductor or the 2:1 transformer with its load RL.',
@@ -117,16 +117,16 @@ export const GUIDE_10: EwGuide = {
     changes: [
       'A coil opposes change: REACTANCE grows with frequency, so I falls as FREQ rises.',
       'A 2:1 transformer halves the voltage and doubles the current; power in equals power out.',
-      'On STEADY DC the current stops changing after switch-on, so SEC reads 0 V; the current limit holds the primary current, and this ideal bench shows no reading for PRI.',
+      'On STEADY DC the current stops changing after switch-on, so SEC reads 0 V. The source’s current limit holds the primary current, and this ideal bench shows no reading for PRI.',
     ],
     teaches: [
       'An inductor’s reactance is 2π × frequency × inductance.',
-      'A transformer joins its two sides only through the changing field in its core.',
+      'A transformer joins its two sides only through the changing magnetic field in its core.',
       'The load seen from the primary is the turns ratio squared times the load: 4 × 600 Ω = 2.4 kΩ.',
     ],
     tryThis: [
-      'PART INDUCTOR, POWER ON: at 1 kHz REACTANCE reads 62.83 Ω and I 15.92 mA; at 100 Hz, 6.283 Ω and 159.2 mA.',
-      'PART TRANSFORMER, POWER ON, LOAD 600 Ω: PRI reads 1 V and 416.7 µA, SEC 500 mV and 833.3 µA, Z IN 2.4 kΩ.',
+      'PART INDUCTOR, POWER ON: at 1 kHz REACTANCE reads 62.83 Ω and I reads 15.92 mA; at 100 Hz they read 6.283 Ω and 159.2 mA.',
+      'PART TRANSFORMER, POWER ON, LOAD 600 Ω: PRI reads 1 V and 416.7 µA, SEC reads 500 mV and 833.3 µA, and Z IN reads 2.4 kΩ.',
       'With LOAD OPEN, SEC still reads 500 mV but no current flows, and Z IN shows no reading.',
     ],
   },

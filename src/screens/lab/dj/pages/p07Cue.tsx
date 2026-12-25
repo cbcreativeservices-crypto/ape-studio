@@ -33,7 +33,7 @@ import { dbStr, levelKnobGain, type Booth } from '../model/djModel';
 import { peakDb, peakShort, useBoothKit } from './shared';
 
 const TERMS = [
-  { term: 'Headphone cue (PFL)', def: 'Pressing a channel’s CUE sends that channel to your headphones — taken BEFORE its fader (on this mixer after trim, EQ and filter; real mixers vary), so you can hear it with the fader down and the crowd hearing nothing of it.' },
+  { term: 'Headphone cue (PFL)', def: 'Pressing a channel’s CUE sends that channel to your headphones — taken BEFORE its fader (on this mixer after trim, EQ and filter; real mixers vary), so you can hear it with the fader down while the crowd hears none of it.' },
   { term: 'Cue / master blend', def: 'One knob that fades your headphones from the cue (left end) to the master mix (right end), so you can hear the next track against what the room hears.' },
   { term: 'Split cue', def: 'Cue in one ear, master in the other, each in mono. Some DJs like it for beatmatching; others prefer the blend.' },
   { term: 'Booth level', def: 'The booth monitors’ own level, separate from the MASTER that feeds the crowd. Turn the booth down and the room stays the same.' },
@@ -472,17 +472,17 @@ function PageCue({ ctx }: { ctx: PageCtx }) {
     >
       <Step n={1}>
         <Look>{LOOK}</Look>
-        <P>The crowd hears the MASTER; you hear the next track first, privately, by pressing that channel’s CUE, which is taken before the channel fader — so the fader stays down and the crowd hears nothing of it.</P>
-        <P>A phone has one headphone output, so here you switch what it plays (PHONES, CROWD or BOOTH), and split cue is heard as left and right inside the headphone feed.</P>
+        <P>The crowd hears the MASTER. You hear the next track first, in private, by pressing that channel’s CUE. The cue signal is taken before the channel fader, so the fader can stay down and the crowd hears none of the track.</P>
+        <P>A phone has one headphone output, so here you switch what it plays (PHONES, CROWD or BOOTH), and split cue puts the cue in your left ear and the master in your right.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do>Open CUE and play both decks. Press CUE 2 — deck B is now in your headphones while its fader stays down.</Do>
-        <P>Watch the headphones on the stage: each cup lights amber for cue and blue for master, from what that ear really carries.</P>
-        <P>Still in CUE: bring the CH2 FADER UP — the CROWD meter jumps, the room hears B. Back DOWN: only your headphones carry B. That is what “before the fader” means.</P>
+        <P>Watch the headphones in the drawing: each cup lights amber for cue and blue for master, to show which signal that ear is getting.</P>
+        <P>Still in CUE: bring the CH2 FADER UP. The CROWD meter jumps and the room hears B. Bring the fader back DOWN, and only your headphones carry B. That is what “before the fader” means.</P>
       </Step>
       <Step n={3}>
-        <P>Slide BLEND (the cue ↔ master knob) from CUE to MASTER and back. Then turn SPLIT on: deck B in your left ear, the room’s mix in your right, each in mono. Some DJs love split cue; others prefer the blend — a suggested starting point, not a rule.</P>
+        <P>Slide BLEND (the cue ↔ master knob) from CUE to MASTER and back. Then turn SPLIT on: deck B in your left ear, the room’s mix in your right, each in mono. Some DJs love split cue, and others prefer the blend. Try both and use the one that works for you.</P>
         <Note>In a big room the PA reaches you late — about 3 ms for every meter. Match the next track against your headphones and the booth monitors, not against the sound coming back off the floor.</Note>
         <Note tone="safety">Headphones are often the loudest thing in a DJ’s day. Start PHONES low, bring it up slowly, and lift one cup off when you can. Turning the headphones up to beat a loud booth is how ears get hurt — turn the BOOTH down instead.</Note>
       </Step>

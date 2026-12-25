@@ -56,13 +56,13 @@ export const LESSON_10: ElectronicsLessonDef = {
   points: [
     'An inductor is a coil of wire. Current through it builds a magnetic field, which stores energy: E = ½ × L × I². Inductance (L) is measured in henries; audio parts often use millihenries (mH).',
     'The field pushes back against any change in current. That push-back is the inductor’s reactance: the opposition a coil or a capacitor gives to alternating current (AC), which changes with frequency. For a coil it is 2π × frequency × L, so it rises with frequency. A capacitor’s reactance does the reverse and falls as the frequency rises.',
-    'A transformer is two windings (coils) on one core (a shared block of magnetic material). The turns ratio (turns on the primary to turns on the secondary) sets the voltage: 2 to 1 turns gives half the voltage and twice the current. In the ideal model, power in equals power out.',
-    'A load on the secondary looks larger from the primary side by the turns ratio squared: 600 Ω × 4 = 2.4 kΩ.',
-    'Only a changing signal passes from one winding to the other, and no wire joins them. That isolates the signal path. Isolating it can also break a ground path (a path through the shared 0 V wiring) that carries hum. Isolation is not a statement about electrical safety. A direct box (DI) often uses an audio transformer this way, and its turns ratio also makes an instrument’s high output impedance look low to the mixer. Grounding & Electrical Fundamentals teaches shields and hum.',
+    'A transformer is two windings (coils) on one core (a shared block of magnetic material): the primary, which the source feeds, and the secondary, which feeds the load. The turns ratio (turns on the primary to turns on the secondary) sets the voltage: 2 to 1 turns gives half the voltage and twice the current. In the ideal model, power in equals power out.',
+    'Seen from the primary, a load on the secondary looks larger by the turns ratio squared. For 2 to 1 turns that is 2 × 2 = 4, so a 600 Ω load looks like 600 Ω × 4 = 2.4 kΩ.',
+    'Only a changing signal passes from one winding to the other, and no wire joins them. That isolates the signal path. Isolating it can also break a ground path (a path through the shared 0 V wiring) that carries hum. Isolating the signal path does not make the equipment electrically safe. A direct box (DI) often uses an audio transformer this way, and its turns ratio also makes an instrument’s high output impedance look low to the mixer. Grounding & Electrical Fundamentals teaches shields and hum.',
   ],
   figure: {
     caption:
-      'A 1 V RMS (root mean square, the signal’s effective level) source with a current limit feeds either a 10 mH inductor or a 2 to 1 audio transformer. The transformer is drawn as two coils, the primary and the secondary, beside a core, with no wire between them, and a 600 Ω load on the secondary. With PART TRANSFORMER, a small scope below shows the secondary voltage over time.',
+      'A 1 V RMS (root mean square, the signal’s effective level) source with a current limit feeds either a 10 mH inductor or a 2 to 1 audio transformer. The transformer is drawn as two coils, the primary and the secondary, with the core between them and no wire joining them. A 600 Ω load sits on the secondary. With PART TRANSFORMER, a small scope below shows the secondary voltage over time.',
     key: [
       'Circle with a wave: the AC source; circle with + and −: the steady DC source',
       'Row of loops: a coil (the inductor, or one winding of the transformer)',
@@ -88,7 +88,7 @@ export const LESSON_10: ElectronicsLessonDef = {
         id: 'part',
         label: 'PART',
         range: 'INDUCTOR / TRANSFORMER',
-        note: 'Which part the source feeds: a 10 mH inductor or a 2 to 1 audio transformer. Refused while POWER is ON.',
+        note: 'Which part the source feeds: a 10 mH inductor or a 2 to 1 audio transformer. You can change it only with POWER OFF.',
       },
       { id: 'freq', label: 'FREQ', range: '100 Hz / 1 kHz', note: 'The frequency of the AC source.' },
       {
@@ -101,7 +101,7 @@ export const LESSON_10: ElectronicsLessonDef = {
         id: 'load',
         label: 'LOAD',
         range: 'OPEN / 600 Ω',
-        note: 'What sits on the transformer’s secondary. It acts only with PART TRANSFORMER. Refused while POWER is ON.',
+        note: 'What sits on the transformer’s secondary. It works only with PART TRANSFORMER. You can change it only with POWER OFF.',
       },
     ],
     states: [
@@ -122,7 +122,7 @@ export const LESSON_10: ElectronicsLessonDef = {
         label: 'Inductor on steady DC',
         caption:
           'To steady DC an ideal inductor is a plain wire with 0 Ω of reactance. The source is shorted, so its current limit holds the current and the bench shows a warning instead of a number.',
-        alert: 'Short circuit across the source: the current limit is holding it. Pick SOURCE AC, or turn POWER OFF.',
+        alert: 'Short circuit across the source: the current limit is holding the current down. Pick SOURCE AC, or turn POWER OFF.',
       },
       {
         id: 'e10_transformer_open',
@@ -134,20 +134,20 @@ export const LESSON_10: ElectronicsLessonDef = {
         id: 'e10_transformer_600',
         label: 'Transformer with a 600 Ω load',
         caption:
-          'SEC reads 500 mV and 833.3 µA; PRI reads 1 V and 416.7 µA. Half the voltage comes with twice the current, 416.7 µW on each side. Z IN reads 2.4 kΩ: 4 × 600 Ω.',
+          'SEC reads 500 mV and 833.3 µA; PRI reads 1 V and 416.7 µA. Half the voltage comes with twice the current, so the power is the same on both sides: 416.7 µW. Z IN reads 2.4 kΩ: 4 × 600 Ω.',
       },
       {
         id: 'e10_transformer_freq',
         label: 'Transformer at either frequency',
         caption:
-          'In the ideal model FREQ makes no difference to the transformer. A real audio transformer passes well only the band of frequencies it was built for.',
+          'In the ideal model FREQ makes no difference to the transformer. A real audio transformer works well only over the band of frequencies it was built for.',
       },
       {
         id: 'e10_transformer_dc',
         label: 'Transformer on steady DC',
         caption:
           'SEC shows one short pulse as the DC switches on, then reads 0 V: once the current stops changing, the field in the core stops changing and passes nothing. To steady DC the primary is only a coil of wire, close to a short circuit, so the current limit holds its current. The source cannot keep 1 V across the winding: a real meter there would read close to 0 V, set by the winding’s small resistance. This ideal bench leaves that resistance out, so PRI shows no reading.',
-        alert: 'The primary is close to a short circuit on steady DC: the current limit is holding it. Pick SOURCE AC, or turn POWER OFF.',
+        alert: 'The primary is close to a short circuit on steady DC: the current limit is holding the current down. Pick SOURCE AC, or turn POWER OFF.',
       },
       {
         id: 'e10_refused_power_on',
@@ -164,7 +164,7 @@ export const LESSON_10: ElectronicsLessonDef = {
         {
           id: 'a_more',
           text: '628.3 Ω, ten times more.',
-          why: 'That is the way a capacitor goes. An inductor’s opposition is 2π × frequency × L, so one tenth of the frequency gives one tenth of the opposition.',
+          why: 'That is how a capacitor behaves. An inductor’s opposition is 2π × frequency × L, so one tenth of the frequency gives one tenth of the opposition.',
         },
         {
           id: 'b_less',
@@ -185,12 +185,12 @@ export const LESSON_10: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_300',
-          text: '300 Ω: the load looks half as large, as the voltage does.',
+          text: '300 Ω: the load looks half as large, just as the voltage is halved.',
           why: 'Seen from the primary of this 2 to 1 transformer, a load looks larger, not smaller, and it scales by the turns ratio squared: 4 × 600 Ω = 2.4 kΩ.',
         },
         {
           id: 'b_1200',
-          text: '1.2 kΩ: the load is multiplied by the 2 to 1 ratio, twice as large.',
+          text: '1.2 kΩ: the 2 to 1 ratio makes the load look twice as large.',
           why: 'That uses the turns ratio once. Impedance scales by the turns ratio squared, 2 × 2 = 4, so the load looks like 2.4 kΩ.',
         },
         {
@@ -232,7 +232,7 @@ export const LESSON_10: ElectronicsLessonDef = {
     {
       title: 'Limits of a real transformer',
       body: [
-        'A real transformer’s windings have resistance, so some power turns into heat. Its core can carry only so much magnetic field; past that it saturates, which happens first at low frequencies and high levels, and the signal distorts. It also passes well only a certain band of frequencies.',
+        'A real transformer’s windings have resistance, so some power turns into heat. Its core can carry only so much magnetic field; past that it saturates, which happens first at low frequencies and high levels, and the signal distorts. It also passes only a certain band of frequencies well.',
         'This bench leaves all three out.',
       ],
     },
@@ -245,8 +245,8 @@ export const LESSON_10: ElectronicsLessonDef = {
     {
       title: 'Steady DC and the switch-on pulse',
       body: [
-        'A transformer responds only to change. When a steady DC switches on, that sudden change makes one short pulse on the secondary; once the current is steady, the field stops changing and the secondary reads 0 V.',
-        'To steady DC the primary is only a coil of wire with little resistance, so a steady DC source can drive heavy current through it. On this bench the current limit holds it.',
+        'A transformer responds only to change. When steady DC is switched on, that sudden change makes one short pulse on the secondary; once the current is steady, the field stops changing and the secondary reads 0 V.',
+        'For steady DC, the primary is only a coil of wire with little resistance, so a steady DC source can drive heavy current through it. On this bench the current limit holds that current down.',
       ],
     },
     {
@@ -316,8 +316,8 @@ export const LESSON_10: ElectronicsLessonDef = {
       id: 'source_dc',
       anchor: ['ew.10.source', 'ew.10.drawing', 'ew.10.readouts'],
       do: 'Tap SOURCE and pick STEADY DC.',
-      notice: 'SEC reads 0 V after one short pulse at switch-on. PRI shows no reading: the bench warns that its current limit is holding the primary current.',
-      why: 'Only a changing current makes a changing field, and only a changing field makes a voltage in the secondary. To steady DC the primary is only a coil of wire with little resistance, so it would draw heavy current without the limit.',
+      notice: 'SEC reads 0 V after one short pulse at switch-on. PRI shows no reading: the bench warns that its current limit is holding the primary current down.',
+      why: 'Only a changing current makes a changing field, and only a changing field makes a voltage in the secondary. For steady DC, the primary is only a coil of wire with little resistance, so it would draw heavy current without the limit.',
       target: { control: 'source', value: 'dc' },
     },
   ],

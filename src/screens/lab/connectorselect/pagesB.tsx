@@ -75,7 +75,7 @@ function JobQuiz({ entry, onSolved }: { entry: JobMatrixEntry; onSolved: () => v
       onSolved();
       AccessibilityInfo.announceForAccessibility?.('Correct. Every job matched.');
     } else {
-      AccessibilityInfo.announceForAccessibility?.('Some marks are wrong — the marked-wrong rows are highlighted. Adjust and check again.');
+      AccessibilityInfo.announceForAccessibility?.('Some marks are wrong. Each wrong row now reads “judged wrong”. Note which rows they are, press the try again button, change them, then check again.');
     }
   };
   return (
@@ -110,7 +110,7 @@ function JobQuiz({ entry, onSolved }: { entry: JobMatrixEntry; onSolved: () => v
       {!checked ? (
         <Btn label="CHECK MY MARKS" tone="primary" onPress={check} a11y="Check the marked jobs" />
       ) : allRight ? (
-        <Text style={[styles.jobNote, { color: colors.green }]}>✓ Every job matched — this family is yours.</Text>
+        <Text style={[styles.jobNote, { color: colors.green }]}>✓ Every job matched. Now you know what this connector family can do.</Text>
       ) : (
         <>
           {/* A failed check says in words what the red rows mean (beginner
@@ -119,10 +119,10 @@ function JobQuiz({ entry, onSolved }: { entry: JobMatrixEntry; onSolved: () => v
           <Text style={[styles.jobNote, { color: colors.gold }]}>
             {(() => {
               const n = entry.jobs.filter((j) => j.can !== marked.has(j.id)).length;
-              return `${n} ${n === 1 ? 'row is' : 'rows are'} red: each is either a real job you left unmarked or an impostor you marked. Change ${n === 1 ? 'it' : 'them'}, then check again. Every reason shows once the set is right.`;
+              return `${n} ${n === 1 ? 'row is' : 'rows are'} red. A red row is either a real job you left unmarked or an impostor you marked. Note what is red, then tap TRY AGAIN, which clears the red. Change ${n === 1 ? 'it' : 'them'}, then check again. You will see the reasons once every row is right.`;
             })()}
           </Text>
-          <Btn label="TRY AGAIN" onPress={() => setChecked(false)} a11y="Clear the judgment and try again" />
+          <Btn label="TRY AGAIN" onPress={() => setChecked(false)} a11y="Unlock the rows and try again" />
         </>
       )}
     </View>
@@ -139,7 +139,7 @@ function PageJobsMatrix({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 10 }}>
       <StationTag>STATION 3 · SAME CONNECTOR, DIFFERENT JOB</StationTag>
-      <Lead>This is the heart of the lab. Pick a connector, then decide which jobs it genuinely does — and which it only looks like it does.</Lead>
+      <Lead>This is the heart of the lab. Pick a connector, then decide which jobs it really does and which ones it only seems to do.</Lead>
       <Card tone="note">
         <Body>{MATRIX_RULE}</Body>
       </Card>
@@ -194,11 +194,11 @@ const DECLARES: readonly Declare[] = [
     cableQ: 'And so the cable must be…',
     cables: ['110-ohm AES/digital XLR cable', 'Ordinary analog microphone cable', 'Heavy speaker cable with XLR ends'],
     correctCable: 0,
-    verdict: 'COMPATIBLE — because you declared the signal first. The label said AES3; the cable is built for it. An analog mic cable in this run might work on a short patch and drop out on a long one.',
+    verdict: 'COMPATIBLE — the label said AES OUT, so the signal is AES3 digital audio, and this cable is built for it. An analog mic cable might work here over a short distance and drop out over a long one.',
   },
   {
     id: 'coax_digital',
-    setup: 'A CD player’s jack labeled “COAXIAL DIGITAL OUT” — an RCA, identical to its analog jacks — must reach a DAC.',
+    setup: 'A CD player’s jack labeled “COAXIAL DIGITAL OUT” — an RCA, identical to its analog jacks — must reach a DAC (digital-to-analog converter).',
     image: 'rca',
     imageName: 'RCA connector',
     signalQ: 'What does this jack put on the cable?',
@@ -207,11 +207,11 @@ const DECLARES: readonly Declare[] = [
     cableQ: 'And so the cable must be…',
     cables: ['A true 75-ohm coaxial cable', 'Any RCA interconnect that fits', 'A shielded twisted-pair cable'],
     correctCable: 0,
-    verdict: 'COMPATIBLE — S/PDIF is specified for 75-ohm cable. The analog interconnect FITS the same jack; on longer or marginal runs it drops out, and nothing on the plug warns you.',
+    verdict: 'COMPATIBLE — S/PDIF is specified for 75-ohm cable. An analog RCA cable FITS the same jack, but on a longer run the signal can drop out, and nothing on the plug warns you.',
   },
   {
     id: 'insert_jack',
-    setup: 'A console jack labeled “CH 5 INSERT” — a 1/4-inch TRS, identical to the line inputs beside it — and a compressor that should process channel 5.',
+    setup: 'A console jack labeled “CH 5 INSERT” — a 1/4-inch TRS, identical to the line inputs beside it — must connect to a compressor that will process channel 5.',
     image: 'trs_quarter',
     imageName: 'quarter-inch TRS connector',
     signalQ: 'What does this jack actually do?',
@@ -220,7 +220,7 @@ const DECLARES: readonly Declare[] = [
     cableQ: 'And so the cable must be…',
     cables: ['An insert cable: TRS to two plugs', 'One ordinary TRS line cable', 'A stereo headphone extension'],
     correctCable: 0,
-    verdict: 'COMPATIBLE — the insert cable splits send and return to the processor. A balanced source or plain line cable patched into an insert lands on a send/return pair instead of an input: the channel goes silent or routes wrongly. On most consoles tip = send, ring = return; some older large-format desks reverse it — check the manual.',
+    verdict: 'COMPATIBLE — the insert cable splits send and return to the processor. A balanced source or plain line cable patched into an insert lands on a send/return pair instead of an input: the channel goes silent or the signal ends up in the wrong place. On most consoles tip = send, ring = return; some older large-format consoles reverse it — check the manual.',
   },
 ];
 
@@ -273,7 +273,7 @@ function DeclareCard({ d, onSolved }: { d: Declare; onSolved: () => void }) {
           {cab != null && !cabRight ? <Text style={styles.declareWrong}>The construction must match the signal you just declared.</Text> : null}
         </View>
       ) : (
-        <Text style={styles.declareGate}>The app will not judge compatibility until you declare the signal. That is the point.</Text>
+        <Text style={styles.declareGate}>Declare the signal first. Then you can choose the cable.</Text>
       )}
       {done ? <Text style={styles.declareVerdict}>✓ {d.verdict}</Text> : null}
     </Card>
@@ -287,7 +287,7 @@ function PageDeclare({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 10 }}>
       <StationTag>STATION 3 · DECLARE BEFORE YOU CONNECT</StationTag>
-      <Lead>A professional names the signal BEFORE plugging. Each connection below stays unjudged until you declare what the equipment expects — then the cable choice gets its verdict.</Lead>
+      <Lead>A professional names the signal BEFORE plugging anything in. For each connection below, first declare the signal the equipment expects. Then choose the cable and see if it is right.</Lead>
       {DECLARES.map((d) => (
         <DeclareCard key={d.id} d={d} onSolved={() => setSolved((prev) => new Set(prev).add(d.id))} />
       ))}
@@ -353,14 +353,14 @@ function PageInside({ ctx }: { ctx: PageCtx }) {
         <Text style={styles.jobLine}>BUILT FOR: {section.job}</Text>
       </Card>
       <Card tone="warn">
-        <Eyebrow>THE REQUIRED COMPARISON</Eyebrow>
+        <Eyebrow>INSTRUMENT CABLE VS. SPEAKER CABLE</Eyebrow>
         <Body>{INSTRUMENT_VS_SPEAKER}</Body>
       </Card>
       <Card tone="note">
         <Body>{AES_VS_MIC}</Body>
       </Card>
       <UnderstandingCheck
-        question="Two cables on the bench both wear 1/4-inch TS plugs. What reliably tells the instrument cable from the speaker cable?"
+        question="Two cables on the bench both have 1/4-inch TS plugs. What reliably tells the instrument cable from the speaker cable?"
         options={[
           'The jacket printing and the construction inside',
           'A continuity test across both ends',
@@ -368,7 +368,7 @@ function PageInside({ ctx }: { ctx: PageCtx }) {
           'Whichever one is thicker is the speaker cable',
         ]}
         correct={0}
-        explain="Only the declared construction can be trusted: read the jacket, and when in doubt look at what is inside. The plug is identical on both."
+        explain="Trust only the way the cable is built: read the printing on the jacket, and when in doubt, look at what is inside. The plugs on both cables are identical."
         wrong={[
           undefined,
           'Both cables PASS a continuity test identically — the tester is blind to gauge and shielding.',
@@ -384,7 +384,7 @@ function PageInside({ ctx }: { ctx: PageCtx }) {
 
 export const CONNECTOR_PAGES_B: PageDef[] = [
   { title: 'The bench: digital & MIDI', short: 'Bench 3', Component: PageBenchDigital, manualDone: true },
-  { title: 'Same connector, different job', short: 'The matrix', Component: PageJobsMatrix, manualDone: true },
+  { title: 'Same connector, different job', short: 'Which jobs', Component: PageJobsMatrix, manualDone: true },
   { title: 'Declare before you connect', short: 'Declare', Component: PageDeclare, manualDone: true },
   { title: 'Inside the cable', short: 'Cross-sections', Component: PageInside, manualDone: true },
 ];

@@ -254,7 +254,7 @@ export const FieldRow = memo(
           // truth and a confident wrong answer is the worst thing they can do —
           // but refusing in silence just looks broken. Name the problem.
           <Text style={styles.warnText}>
-            ⚠ Check this value — enter digits only (a thousands separator like 10,000 is fine; set the unit with the
+            ⚠ Check this value — enter a number only (a comma, as in 10,000, is fine; set the unit with the
             button beside the box).
           </Text>
         ) : null}

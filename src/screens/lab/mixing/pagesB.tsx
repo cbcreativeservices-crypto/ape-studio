@@ -45,18 +45,18 @@ function PageStaticMix({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>This is the BALANCE dimension, answered directly: faders, pan, mute, polarity — before any plugin exists. If a mix cannot stand on those four, no processor will save it.</Lead>
+      <Lead>This page works on the BALANCE dimension, using only faders, pan, mute and polarity, with no plugins yet. If a mix does not work with those four controls, no plugin will save it.</Lead>
       <Card>
         <Eyebrow>STEP 1 — HEAR THE PROBLEM</Eyebrow>
-        <Prompt>Every track at the same level is not a mix — it is a wall. Play it and notice you can hear everything and listen to nothing.</Prompt>
-        <AbPlayer pb={pb} variants={variants} note="MY MIX is level-matched to the wall, so any improvement you hear is decisions — not loudness." />
+        <Prompt>When every track is at the same level, you hear a solid wall of sound instead of a mix. Play it and notice that you can hear every part, but nothing stands out.</Prompt>
+        <AbPlayer pb={pb} variants={variants} note="MY MIX is level-matched to the wall, so any improvement you hear comes from your decisions, not from loudness." />
       </Card>
       <Card>
         <Eyebrow>STEP 2 — COMMIT TO AN ANCHOR</Eyebrow>
         <Body>
           {focalName
-            ? `Your focal point was “${focalName}” — that suggests ${track(suggested).name} as the anchor, but the commitment is yours.`
-            : `You haven’t chosen a focal point yet (page 1), so ${track(suggested).name} is suggested as the anchor, but the commitment is yours.`}
+            ? `Your focal point was “${focalName}” — that suggests ${track(suggested).name} as the anchor, the track you build the mix around. The choice is yours.`
+            : `You haven’t chosen a focal point yet (page 1), so ${track(suggested).name} is suggested as the anchor, the track you build the mix around. The choice is yours.`}
         </Body>
         <Row>
           {SESSION_TRACKS.map((t) => (
@@ -74,7 +74,7 @@ function PageStaticMix({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card tone="note">
         <Eyebrow>CHECK IT LIKE A MIXER</Eyebrow>
-        <Body>Two habits, from today onward: compare against where you started (play THE WALL again), and check your balance at LOW volume — if the anchor still leads when the mix is quiet, the balance is real.</Body>
+        <Body>Two habits, from today onward: compare against where you started (play THE WALL again), and check your balance at LOW volume — if the anchor still leads when the mix is quiet, your balance is working.</Body>
       </Card>
       <GoalChips goals={goals} latched={latched} />
     </View>
@@ -96,9 +96,9 @@ const SCENARIO: {
   verdicts: {
     arrangement: { ok: true, note: 'Muting one sustaining layer for the chorus instantly opens space — often the single strongest move.' },
     level: { ok: true, note: 'Lowering the competitors keeps their color and clears the lead — without pushing the lead into the ceiling.' },
-    frequency: { ok: true, note: 'A cut where the pads overlap the lead clears the collision while everything keeps playing.' },
-    processing: { ok: false, note: 'Nothing here says a plugin is misbehaving — this smear is arrangement and balance, not processing.' },
-    space: { ok: true, note: 'If those sustains carry reverb, drying them tightens the section noticeably.' },
+    frequency: { ok: true, note: 'A cut where the other parts overlap the lead clears the collision while everything keeps playing.' },
+    processing: { ok: false, note: 'Nothing here points to a plugin problem. This smear comes from the arrangement and the balance, not from processing.' },
+    space: { ok: true, note: 'Each of those long, held parts has reverb on it. Taking the reverb off makes the section noticeably tighter.' },
     automation: { ok: false, note: 'Removing an element to make its RETURN hit harder is a movement trick — it does not un-crowd this chorus while it plays.' },
   },
 };
@@ -136,7 +136,7 @@ function PageSubtractive({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>When a mix fights you, the strongest question is rarely “what do I ADD?” It is “what can I take away?” Subtraction is a decision philosophy — and each move works on one of the five dimensions — for example, level on balance, frequency on frequency, space on depth, automation on movement.</Lead>
+      <Lead>When a mix isn’t working, ask “what can I take away?” before you ask “what do I ADD?” Each kind of subtraction works on one of the five dimensions. For example, lowering a level changes balance, an EQ cut changes frequency, less reverb changes depth, and automation changes movement.</Lead>
       <Card>
         <Eyebrow>SIX WAYS TO SUBTRACT</Eyebrow>
         <ConceptList
@@ -173,19 +173,19 @@ function PageSubtractive({ ctx }: { ctx: PageCtx }) {
         })}
       </Card>
       <Card tone="note">
-        <Eyebrow>THE HONEST CORRECTION</Eyebrow>
-        <Body>Subtractive EQ is NOT automatically better than additive EQ — both are legitimate tools. The discipline is the order: identify the actual problem first, then make the SMALLEST change that solves it. Sometimes that is a cut. Sometimes it is a boost. Often it is a fader.</Body>
+        <Eyebrow>CUTTING IS NOT ALWAYS BETTER</Eyebrow>
+        <Body>Subtractive EQ is NOT automatically better than additive EQ — both are legitimate tools. What matters is the order: find the actual problem first, then make the SMALLEST change that solves it. That can be a cut or a boost, and often it is just a fader move.</Body>
       </Card>
       <UnderstandingCheck
-        question="The vocal feels buried. You have already raised it twice this hour. The subtractive instinct says:"
+        question="The vocal feels buried. You have already raised it twice this hour. What is the subtractive move here?"
         options={['Raise it a third time, a little more', 'Lower what competes with it instead', 'Add a brighter EQ boost so it cuts', 'Compress it harder so it stays on top']}
         correct={1}
-        explain="Raising the focal sound again and again is how mixes spiral upward into the ceiling. Lowering the competition clears the same space — headroom untouched, color intact."
+        explain="If you keep raising the vocal, the whole mix climbs toward the ceiling. Lowering the parts that compete with it clears space, keeps your headroom, and leaves the vocal’s tone alone."
         wrong={[
-          'A third raise buys the same three dB the first two bought — briefly. The spiral is the tell.',
+          'A third raise helps only for a moment, just as the first two did. Needing it again and again is a sign that something else is covering the vocal.',
           undefined,
-          'Brightness can help a vocal cut, but it treats a balance problem as a tone problem — and the crowd is still there.',
-          'Harder compression changes the vocal’s shape, not the crowd around it. The crowd is the problem.',
+          'Brightness can help a vocal cut, but it treats a balance problem as a tone problem. The parts that compete with the vocal are still there.',
+          'Harder compression changes the vocal, but the parts that compete with it stay just as loud. Those parts are the problem.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -221,17 +221,17 @@ function PagePanning({ ctx }: { ctx: PageCtx }) {
   }, [riskKey]);
   const [checkDone, setCheckDone] = useState(false);
   const goals = [
-    { label: 'Place three supports off-center', hit: offCentre >= 3 && badRisks.length === 0 },
+    { label: 'Place three supporting parts off-center', hit: offCentre >= 3 && badRisks.length === 0 },
     { label: 'Hear the mono fold', hit: pb.heard.includes('mono') },
     { label: 'Pass the check', hit: checkDone },
   ];
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Pan answers one of the five questions: WHERE does each sound live? The stereo field is real estate — spend the sides on supporting parts, and keep the mix’s spine at center.</Lead>
+      <Lead>Pan answers one of the five questions: WHERE does each sound appear? A good starting point is to use the sides for supporting parts and keep the main parts of the mix at center.</Lead>
       <Card>
         <Eyebrow>PLACE THE SESSION</Eyebrow>
-        <Body>Convention, not law — but a strong default: kick, bass and the focal element live at or near center; supporting parts earn the sides. Mirror-place similar parts (guitar left, keys right) for balance.</Body>
+        <Body>This is common practice, not a rule, but it is a strong place to start: kick, bass and the focal part sit at or near center, and supporting parts go toward the sides. Put similar parts on opposite sides (guitar left, keys right) for balance.</Body>
         <MixMapArt settings={mix} mono={view === 'mono'} title={view === 'mono' ? 'YOUR PLACEMENT · FOLDED TO MONO' : 'YOUR PLACEMENT'} state={view === 'mono' ? 'MONO FOLD' : 'STEREO'} />
         <MiniConsole tracks={TRACK_IDS} value={mix} onChange={setMix} show={{ fader: false, pan: true, mute: true }} focus="gtr" />
         {badRisks.length > 0 ? (
@@ -239,8 +239,8 @@ function PagePanning({ ctx }: { ctx: PageCtx }) {
             {badRisks
               .map((r) =>
                 r.risk === 'lowEndOffCentre'
-                  ? `${track(r.id).name}: low frequencies far off-center unbalance the sides, and its level shifts when the mix folds to mono.`
-                  : `${track(r.id).name}: the focal anchor drifting off-center destabilizes the whole image.`,
+                  ? `${track(r.id).name}: low frequencies far off-center make one side too heavy, and this track’s level shifts when the mix folds to mono.`
+                  : `${track(r.id).name}: this is the main part, and panning it far off-center makes the whole mix feel lopsided.`,
               )
               .join(' ')}
           </Text>
@@ -248,19 +248,19 @@ function PagePanning({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>THE MONO TEST</Eyebrow>
-        <Prompt>Clubs, phones, corridor speakers: much of the world hears your mix in mono. Fold your placement down — does anything vanish or collapse?</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={(id) => setView(id === 'mono' ? 'mono' : 'stereo')} note="The fold is level-matched. Wide placement should survive it: if a part disappears in mono, its width was doing load-bearing work. The picture above folds with it: dashed = where each part sat in stereo." />
+        <Prompt>Many clubs, phones and hallway speakers play your mix in mono. Play MONO FOLD, which adds left and right together. Does any part vanish or get much quieter?</Prompt>
+        <AbPlayer pb={pb} variants={variants} onPick={(id) => setView(id === 'mono' ? 'mono' : 'stereo')} note="The fold is level-matched. Wide placement should survive it: if a part disappears in mono, it depended too much on its width. The picture above folds with it: dashed = where each part sat in stereo." />
       </Card>
       <UnderstandingCheck
         question="Why do kick and bass conventionally sit at (or very near) center?"
-        options={['Tradition — old consoles could not pan low end this way', 'Low end carries most of the energy — split it and the image tilts', 'Low frequencies cannot be panned at all by a pan pot', 'Because the lead vocal needs the sides kept free']}
+        options={['Tradition — old consoles could not pan low end this way', 'Low end carries most of the energy — pan it and the image tilts', 'Low frequencies cannot be panned at all by a pan pot', 'Because the lead vocal needs the sides kept free']}
         correct={1}
-        explain="Low frequencies carry most of a mix’s energy. Push that energy to one side and the whole image leans; fold to mono and off-center low end shifts level. Center keeps the spine stable everywhere."
+        explain="Low frequencies carry most of a mix’s energy. Push that energy to one side and the whole image leans; when you fold to mono, off-center low end also changes level. Keeping kick and bass at center keeps the mix steady on any system."
         wrong={[
-          'Consoles could pan low end fine; the real old reason was vinyl, where bass on one side could make the cutting stylus jump. The reason still holds in every modern DAW — it is physics and playback, not nostalgia.',
+          'Consoles could pan low end fine; one old reason was vinyl, where bass on one side could make the cutting stylus jump. A DAW has no stylus, but the habit still makes sense because of how low end behaves on speakers and in mono.',
           undefined,
-          'They CAN be panned — pan is just level between speakers. It is a bad idea for the spine, not an impossibility.',
-          'The vocal sits at center WITH them — the sides are for supports, not for the spine.',
+          'They CAN be panned — pan is just level between speakers. For kick and bass it is usually a bad idea, but it is not impossible.',
+          'The vocal sits at center WITH them — the sides are mostly for supporting parts.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />

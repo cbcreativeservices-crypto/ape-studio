@@ -43,7 +43,7 @@ export const CROSS_SECTIONS: readonly CrossSection[] = [
     id: 'instrument',
     name: 'Unbalanced instrument / coaxial audio',
     layers: ['Jacket', 'Shield', 'One small conductor'],
-    blurb: 'A single small-gauge conductor inside a shield, built to move a tiny high-impedance signal quietly — not current.',
+    blurb: 'A single small-gauge conductor inside a shield, built to carry a tiny high-impedance signal without picking up much noise — not the heavy current from an amplifier.',
     job: 'Guitar and unbalanced line connections (TS, RCA analog).',
   },
   {
@@ -85,14 +85,14 @@ export const CROSS_SECTIONS: readonly CrossSection[] = [
     id: 'multiconductor',
     name: 'USB / HDMI multi-conductor cable',
     layers: ['Jacket', 'Overall shield', 'Multiple shielded pairs + power conductors'],
-    blurb: 'Many conductors doing different jobs at once — shielded high-speed pairs, power, control — built to the interface’s certification.',
+    blurb: 'Many conductors doing different jobs at once — shielded high-speed pairs, power, control — built to meet the USB or HDMI certification.',
     job: 'USB and HDMI connections; capability is set by the certification, not the shape.',
   },
 ];
 
 /** The station's REQUIRED comparison (owner brief, load-bearing). */
 export const INSTRUMENT_VS_SPEAKER =
-  'Instrument cable and speaker cable may use identical 1/4-inch connectors, but they are not interchangeable: one is a shielded small conductor for tiny signals, the other is two heavy unshielded conductors for amplifier current.';
+  'Instrument cable and speaker cable may use identical 1/4-inch connectors, but they are not interchangeable: one is a small shielded conductor for tiny signals, the other is two heavy unshielded conductors for amplifier current.';
 
 /** The look-identical impedance lesson (verified in the xlr3 record). */
 export const AES_VS_MIC =
@@ -110,7 +110,7 @@ export const SAFETY_RULES: readonly SafetyRule[] = [
   {
     id: 'mute_first',
     rule: 'Mute the system before connecting or disconnecting equipment.',
-    why: 'Contacts bridge as plugs seat, and each pop goes through the system at whatever gain it is set to — the monitors and the audience hear every one.',
+    why: 'As a plug goes in or out, its contacts make a pop. Each pop goes through the system at whatever gain it is set to, and the performers and the audience hear every one.',
   },
   {
     id: 'amps_last',
@@ -120,12 +120,12 @@ export const SAFETY_RULES: readonly SafetyRule[] = [
   {
     id: 'no_speaker_into_input',
     rule: 'Never connect an amplifier’s speaker output to a microphone or line input.',
-    why: 'Speaker-level voltage into an input can overdrive and damage the input circuitry — one of the few cable mistakes that harms equipment.',
+    why: 'Speaker-level voltage into an input can overdrive and damage the input circuitry — one of the few cable mistakes that harm equipment.',
   },
   {
     id: 'no_instrument_for_speaker',
     rule: 'Never substitute an instrument cable for a speaker cable.',
-    why: 'The small shielded conductor loses power and can heat and fail on amplifier duty, putting the amplifier at risk — a failure hiding behind an identical plug.',
+    why: 'The small shielded conductor loses power and can heat and fail on amplifier duty, putting the amplifier at risk. The plugs look identical, so read the jacket to be sure.',
   },
   {
     id: 'no_ground_defeat',
@@ -135,7 +135,7 @@ export const SAFETY_RULES: readonly SafetyRule[] = [
   {
     id: 'adapters_dont_convert',
     rule: 'A plain wired adapter does not convert level, impedance, balance or digital protocol.',
-    why: 'A plain wired adapter changes only the SHAPE of a connection — it can preserve or degrade what is already there, never upgrade it, and everything wrong with the connection comes through with it. A pad, a matching transformer or a DI is a different part that does convert, chosen for that job.',
+    why: 'A plain wired adapter changes only the SHAPE of a connection — it can preserve or degrade what is already there, never upgrade it, and anything wrong with the connection is still wrong afterward. A pad, a matching transformer or a DI is a different part that does convert, chosen for that job.',
   },
   {
     id: 'no_y_outputs',
@@ -145,11 +145,11 @@ export const SAFETY_RULES: readonly SafetyRule[] = [
   {
     id: 'inspect',
     rule: 'Inspect connectors for exposed conductors, burns, corrosion, loose shells and damaged strain relief.',
-    why: 'Almost every cable failure announces itself at the connector first. Ten seconds of looking beats an hour of mid-show hunting.',
+    why: 'Most cable failures happen at or near the connector, where you can often see them. Ten seconds of looking beats an hour of mid-show hunting.',
   },
   {
     id: 'power_separate',
-    rule: 'Keep power connectors visually and conceptually separate from audio connectors.',
+    rule: 'Keep power connectors and audio connectors apart as two separate families, and never mix them up.',
     why: 'AC power has its own connectors, its own rules and its own lesson. The habit of separating the two families is itself a safety practice.',
   },
 ];

@@ -102,7 +102,7 @@ const ROLE_CARDS: { key: string; title: string; body: string; icon: string; tint
   { key: 'support', title: 'SUPPORT', body: 'Carries the cable’s weight — anchored to structure, rated for the load.', icon: 'jhook', tint: colors.amber },
   { key: 'pathway', title: 'PATHWAY', body: 'Defines the route the cable follows through the building.', icon: 'tray', tint: '#4fd0e0' },
   { key: 'protection', title: 'PROTECTION', body: 'Blocks physical damage — edges, crush, traffic.', icon: 'conduit', tint: colors.green },
-  { key: 'management', title: 'MANAGEMENT', body: 'Organizes for service — trace it, swap it, no surgery.', icon: 'vmgr', tint: colors.purple },
+  { key: 'management', title: 'MANAGEMENT', body: 'Keeps cables organized, so each one is easy to trace or swap.', icon: 'vmgr', tint: colors.purple },
 ];
 
 const ROLE_TINTS: Record<string, string> = {
@@ -422,7 +422,7 @@ const SpanArt = memo(function SpanArt({ w, placed }: { w: number; placed: Set<nu
       width={w}
       height={h}
       viewBox="0 0 360 132"
-      accessibilityLabel={`Twelve-unit span. Supports placed at ${placedUnits.length ? placedUnits.join(' and ') + ' units' : 'no positions'}. ${anyStrained ? 'At least one span sags past the limit.' : 'All spans are inside the sag limit.'}`}
+      accessibilityLabel={`Twelve-unit span. ${placedUnits.length ? 'Supports placed at ' + placedUnits.join(', ') + ' units' : 'No supports placed'}. ${anyStrained ? 'At least one span sags past the limit.' : 'All spans are inside the sag limit.'}`}
     >
       <Rect x={0} y={0} width={360} height={132} rx={10} fill="#0f1014" />
       {/* structure the supports anchor to: a concrete soffit, a wall at each
@@ -548,7 +548,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
   const [placed, setPlaced] = useState<Set<number>>(() => new Set(completed ? CORRECT_POS : []));
   const [spacingVerdict, setSpacingVerdict] = useState<'good' | 'bad' | null>(completed ? 'good' : null);
   const [spacingMsg, setSpacingMsg] = useState(
-    completed ? 'Supports at 4 and 8 — the documented every-4-unit design, sag inside the limit.' : '',
+    completed ? 'Supports at 4 and 8 meet the spec: no span is longer than 4 units, and the sag stays inside the limit.' : '',
   );
   const [spacingPassed, setSpacingPassed] = useState(completed);
   const [checkNonce, setCheckNonce] = useState(0);
@@ -674,7 +674,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
     if (exact || maxGap <= SPEC_EVERY) {
       setSpacingVerdict('good');
       const msg = exact
-        ? 'Supports at 4 and 8 — the documented every-4-unit design, sag inside the limit.'
+        ? 'Supports at 4 and 8 meet the spec: no span is longer than 4 units, and the sag stays inside the limit.'
         : 'That meets the 4-unit maximum. It uses more hardware than the design needs — more cost and labor, but not a fault.';
       setSpacingMsg(msg);
       setSpacingPassed(true);
@@ -755,10 +755,10 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
       </CiSection>
 
       {/* ── B · THE SORT ────────────────────────────────────────────────── */}
-      <CiSection title="B · THE SORT — WOULD YOU HANG CABLE ON THIS?">
+      <CiSection title="B · THE SORT — WOULD YOU USE THIS FOR CABLE?">
         <Text style={styles.lead}>
-          One piece of hardware at a time. Approve only purpose-built, rated cable hardware — "it happens to be there"
-          is not a support. Passing score: {passNeeded} right (80%).
+          You will see one piece of hardware at a time. Approve only purpose-built, rated cable hardware. Something that just
+          happens to be there is not a support. Passing score: {passNeeded} right (80%).
         </Text>
         <Text style={styles.progressLine} accessibilityLiveRegion="polite">
           {sortPassed ? '✓ ' : ''}
@@ -783,7 +783,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
                       onPress={() => onPick(true)}
                       disabled={pick != null}
                       accessibilityRole="button"
-                      accessibilityLabel={`Approve — yes, hang cable on ${item.name}`}
+                      accessibilityLabel={`Approve — yes, use ${item.name} to hold, route, protect or organize cable`}
                     >
                       <Text style={[styles.pickText, { color: colors.green }]}>APPROVE</Text>
                     </Pressable>
@@ -792,7 +792,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
                       onPress={() => onPick(false)}
                       disabled={pick != null}
                       accessibilityRole="button"
-                      accessibilityLabel={`Reject — do not hang cable on ${item.name}`}
+                      accessibilityLabel={`Reject — do not use ${item.name} to hold, route, protect or organize cable`}
                     >
                       <Text style={[styles.pickText, { color: '#ff9b8f' }]}>REJECT</Text>
                     </Pressable>
@@ -800,7 +800,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
                 }
               />
             </Appear>
-            <Text style={styles.question}>Would you hang cable on this?</Text>
+            <Text style={styles.question}>Would you use this to hold, route, protect or organize cable?</Text>
             <View style={styles.pickRow}>
               <Pressable
                 style={[styles.pickBtn, styles.pickApprove, pick === true && styles.pickChosen]}
@@ -810,7 +810,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
                 accessibilityState={{ selected: pick === true, disabled: pick != null }}
                 aria-pressed={pick === true}
                 aria-disabled={pick != null}
-                accessibilityLabel={`Approve — yes, hang cable on ${item.name}`}
+                accessibilityLabel={`Approve — yes, use ${item.name} to hold, route, protect or organize cable`}
               >
                 <Text style={[styles.pickText, { color: colors.green }]}>APPROVE</Text>
               </Pressable>
@@ -822,7 +822,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
                 accessibilityState={{ selected: pick === false, disabled: pick != null }}
                 aria-pressed={pick === false}
                 aria-disabled={pick != null}
-                accessibilityLabel={`Reject — do not hang cable on ${item.name}`}
+                accessibilityLabel={`Reject — do not use ${item.name} to hold, route, protect or organize cable`}
               >
                 <Text style={[styles.pickText, { color: '#ff9b8f' }]}>REJECT</Text>
               </Pressable>
@@ -845,7 +845,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
                   <RuleFeedback
                     ruleId={item.ruleId}
                     verdict={matched ? 'good' : 'bad'}
-                    short={`${matched ? 'Correct — ' : 'Not quite — '}${item.ok ? 'this IS proper cable hardware. ' : 'not rated cable hardware, so do not hang cable on this. '}${item.why}`}
+                    short={`${matched ? 'Correct — ' : 'Not quite — '}${item.ok ? 'this IS proper cable hardware. ' : 'this is not rated cable hardware, so do not hang cable on it. '}${item.why}`}
                     openSources={openSources}
                   />
                   {item.ok && item.roles ? (
@@ -893,8 +893,8 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
       <CiSection title="C · SUPPORT SPACING — INSTALL TO THE GIVEN SPEC">
         <SpecCard text={CI_SUPPORT_SPACING_SPEC} />
         <Text style={styles.lead}>
-          A 12-unit span, five candidate positions. Place supports to the system's documented criteria — the cable sags
-          live between whatever you give it.
+          This span is 12 units long, with five places for a support. Place supports to meet the system's documented spec.
+          The drawing shows how the cable sags as you add or remove them.
         </Text>
         <ExpandableFigure
           width={artW}
@@ -919,7 +919,7 @@ export function SupportsScene({ width, completed, onComplete, openSources }: CiM
       <Text style={[styles.progressLine, fired && { color: colors.green }]} accessibilityLiveRegion="polite">
         {fired
           ? '✓ Stage 5 complete — keep experimenting freely.'
-          : `To complete: pass the sort at ${passNeeded}/${N} · place the span's supports to its documented spec.`}
+          : `To complete: pass the sort at ${passNeeded}/${N} · place the span's supports to meet the documented spec.`}
       </Text>
     </View>
   );

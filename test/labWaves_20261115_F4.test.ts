@@ -6,6 +6,7 @@
  * lab ends this round CALMER, not bigger. Each test here would have failed
  * before its change.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -120,7 +121,7 @@ describe('MA-01 · Mastering LISTEN steps lead with the habit; the mechanics fol
     assert.ok(fold > 0);
     assert.ok(w.indexOf('title="The habit"') < fold, 'habit before the fold');
     assert.ok(w.indexOf('title="Before you switch MATCH off"') < fold, 'the MATCH warning stays in view');
-    for (const inFold of ['output trim', 'Measured: BYPASS', 'title="The faceplate on the glass"']) assert.ok(w.indexOf(inFold) > fold, inFold);
+    for (const inFold of ['output trim', 'Measured: BYPASS', 'title="The faceplate on the display"']) assert.ok(w.indexOf(inFold) > fold, inFold);
     assert.equal(w.split('title="The habit"').length - 1, 1, 'the habit is said once');
   });
   it('Module 6 step 2: the no-fixed-target line first; BS.1770, the measured line and the limiter notes inside the fold', () => {
@@ -129,7 +130,7 @@ describe('MA-01 · Mastering LISTEN steps lead with the habit; the mechanics fol
     assert.ok(fold > 0);
     assert.ok(w.indexOf('title="There is no fixed target in this lab"') < fold);
     assert.ok(w.indexOf('so what remains is the dynamics') < fold);
-    for (const inFold of ['BS.1770-style', 'max GR', 'title="The faceplate on the glass"', 'title="This lab\'s limiter, honestly"']) assert.ok(w.indexOf(inFold) > fold, inFold);
+    for (const inFold of ['BS.1770-style', 'max GR', 'title="The faceplate on the display"', 'title="What this lab\'s limiter leaves out"']) assert.ok(w.indexOf(inFold) > fold, inFold);
     assert.equal(w.split('There is no fixed target').length - 1, 1);
   });
 });
@@ -208,7 +209,7 @@ describe('PP-04 / PO-06 · the production labs’ start screens say what the lab
     const b = LABS.postprod.blurb;
     assert.match(b, /handed a folder of recordings/);
     for (const c of LABS.postprod.chapters!) assert.ok(b.includes(c.title), c.title);
-    assert.match(b, /follow NEXT OUTSTANDING/);
+    assert.match(b, /NEXT OUTSTANDING shows you what to do next/);
   });
   it('a line in, a line out: Pre-Production replaces its paragraph (+10%); Post-Production adds at most one short line', () => {
     // The replaced paragraphs were 184 and 180 characters.
@@ -348,9 +349,9 @@ describe('PO-03 · an exercise names its own setting when the project type diffe
 describe('PO-01 · Post-Production stages 3 and 7 show the Stage 1 values they are checked against', async () => {
   const B = await import('../src/screens/lab/production/stageBriefLine.ts');
   it('stage 3 (session): delivery rate and depth, read from Stage 1', () => {
-    assert.equal(B.stageBriefLine('postprod', 'session', { 'brief.target_sample_rate': '48000', 'brief.target_bit_depth': '24' }), 'FROM STAGE 1 · delivery 48 kHz, 24-bit');
-    assert.equal(B.stageBriefLine('postprod', 'session', { 'brief.target_sample_rate': '44100', 'brief.target_bit_depth': '32f' }), 'FROM STAGE 1 · delivery 44.1 kHz, 32-bit float');
-    assert.equal(B.stageBriefLine('postprod', 'session', {}), 'FROM STAGE 1 · delivery not set, not set');
+    assert.equal(B.stageBriefLine('postprod', 'session', { 'brief.target_sample_rate': '48000', 'brief.target_bit_depth': '24' }), 'FROM STAGE 1 · delivery sample rate 48 kHz, bit depth 24-bit');
+    assert.equal(B.stageBriefLine('postprod', 'session', { 'brief.target_sample_rate': '44100', 'brief.target_bit_depth': '32f' }), 'FROM STAGE 1 · delivery sample rate 44.1 kHz, bit depth 32-bit float');
+    assert.equal(B.stageBriefLine('postprod', 'session', {}), 'FROM STAGE 1 · delivery sample rate not set, bit depth not set');
   });
   it('stage 7 (finish): loudness target ± tolerance and the true-peak ceiling, never converted', () => {
     assert.equal(B.stageBriefLine('postprod', 'finish', { 'brief.loudness_target': -16, 'brief.loudness_tolerance': 1, 'brief.true_peak_max': -1 }), 'FROM STAGE 1 · loudness target −16 LUFS ±1 LU · true-peak ceiling −1 dBTP');
@@ -372,7 +373,7 @@ describe('PO-01 · Post-Production stages 3 and 7 show the Stage 1 values they a
 describe('AM-02 · Advanced Mixing: one plain sentence first; asides on their own lines; standards under the idea', () => {
   it('page 1 opens on a short plain Lead; the boundary rule and foundations follow as plain lines', () => {
     const p = fn(code(`${MX}/pagesAdvA.tsx`), 'PageGate');
-    assert.match(p, /<Lead>The same five mix questions as Beginning Mixing, asked of a bigger, busier session\.<\/Lead>/);
+    assert.match(p, /<Lead>This lab uses the same five mix dimensions as Beginning Mixing, on a bigger, busier session\.<\/Lead>/);
     const lead = p.match(/<Lead>([^<]*)<\/Lead>/)![1];
     assert.ok(lead.length < 100, 'the bold line is short');
   });
@@ -386,7 +387,7 @@ describe('AM-02 · Advanced Mixing: one plain sentence first; asides on their ow
   it('page 15: the eyebrow names the plain idea; ITU-R BS.1770 sits on its own line under it', () => {
     const d = code(`${MX}/pagesAdvD.tsx`);
     assert.match(d, /<Eyebrow>MEASURE — LOUDNESS AND TRUE PEAK<\/Eyebrow>/);
-    assert.ok(d.indexOf('LOUDNESS AND TRUE PEAK</Eyebrow>') < d.indexOf('ITU-R BS.1770 procedure'));
+    assert.ok(d.indexOf('LOUDNESS AND TRUE PEAK</Eyebrow>') < d.indexOf('ITU-R BS.1770 loudness method'));
     assert.doesNotMatch(d, /BS\.1770-STYLE ESTIMATES/);
   });
   it('page 14 THE MASTERING BORDER opens with one plain sentence', () => {
@@ -402,7 +403,7 @@ describe('BM-01 · Beginning Mixing heavy pages open with one plain line, and re
     ['pagesC.tsx', 'PageEqContext', 'EQ means turning up or down only some frequencies of one sound', 195], // D98: frequencies, not pitches
     ['pagesC.tsx', 'PageReverbDelay', 'Reverb is the sound of a room; delay is a distinct echo.', 158],
     ['pagesC.tsx', 'PageSixTerms', 'Routing means where each sound goes after its channel.', 146],
-    ['pagesD.tsx', 'PageExport', 'The export is the product. Sample rate is how many snapshots of the sound per second; bit depth, how finely each is measured.', 153],
+    ['pagesD.tsx', 'PageExport', 'The exported file is what other people hear. Sample rate is how many snapshots of the sound are taken each second; bit depth is how finely each is measured.', 153],
   ];
   for (const [f, name, first, was] of CASES) {
     it(`${name}: opens "${first.slice(0, 40)}…"`, () => {

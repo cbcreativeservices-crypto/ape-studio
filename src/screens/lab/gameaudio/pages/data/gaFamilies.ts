@@ -41,13 +41,13 @@ export type GaFamily = {
 export const GA_FAMILIES: readonly GaFamily[] = [
   { id: 'bed', name: 'Ambience bed', what: 'A broad background with no single place.', event: 'bed_yard', key: 'SCENE', here: 'Here: the courtyard wind and the workshop’s room tone.' },
   { id: 'local', name: 'Local environment', what: 'A sound that has a place in the scene. It gets quieter as the listener moves away.', event: 'fountain', key: 'SCENE', here: 'Here: the fountain, and a bird that calls now and then.' },
-  { id: 'movement', name: 'Movement', what: 'What a body does as it moves: steps, clothing, equipment.', event: 'footstep', key: 'STEP', here: 'Here: your footsteps.' },
+  { id: 'movement', name: 'Movement', what: 'The sounds a body makes as it moves: steps, clothing, equipment.', event: 'footstep', key: 'STEP', here: 'Here: your footsteps.' },
   { id: 'action', name: 'Actions', what: 'One thing that happens once: a door, a switch, a pickup.', event: 'door_open', key: 'OPEN DOOR', here: 'Here: the door, then its loose latch.' },
   { id: 'impact', name: 'Impacts and secondary detail', what: 'A hit, and the smaller sounds that follow it.', event: 'crate_impact', key: 'CRATE', here: 'Here: the crate, then its debris.' },
   { id: 'dialogue', name: 'Dialogue', what: 'Words from a character or a narrator.', event: 'vo_greeting', key: 'GUIDE LINE', here: 'Here: the guide’s greeting.' },
   { id: 'interface', name: 'Interface', what: 'Feedback for the player, outside the world of the scene.', event: 'ui_confirm', key: 'INTERFACE', here: 'Here: a confirm cue.' },
   { id: 'music', name: 'Music', what: 'The score. It keeps its own beat and bars.', event: null, key: null, here: 'It has its own page later in this lab.' },
-  { id: 'chat', name: 'Voice chat', what: 'Other people speaking live.', event: null, key: null, here: 'It has its own page later in this lab.' },
+  { id: 'chat', name: 'Voice chat', what: 'Other people speaking live.', event: null, key: null, here: 'It comes back later in this lab.' },
 ];
 
 /** THE PLAY TRAY, key by key, as the model action each one dispatches.

@@ -200,12 +200,12 @@ const num = (v: number): string => (Math.round(v * 10) / 10).toString();
 export function spChoirWords(c: SpChoir): string {
   const lay = spChoirLayout(c);
   const who = `${lay.singers} singers in ${lay.rows === 1 ? 'one row' : `${lay.rows} rows`}`;
-  if (!lay.riser) return `${who}, standing on the floor (${num(lay.w)} m wide)`;
+  if (!lay.riser) return `${who}, standing on the floor (about ${num(lay.w)} m, or ${Math.round(lay.w * 3.281)} ft, wide)`;
   const step = ['', 'one-step', 'two-step', 'three-step', 'four-step'][lay.rows] ?? `${lay.rows}-step`;
   // (a count in words: "3 6 ft" would read as one number)
   const count = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][lay.units - 1] ?? String(lay.units);
   const units = lay.units === 1 ? `one 6 ft ${step} riser unit` : `${count} 6 ft ${step} riser units side by side`;
-  return `${who}, on ${units} (${num(lay.w)} m wide, ${num(lay.h)} m deep)`;
+  return `${who}, on ${units} (about ${num(lay.w)} m wide and ${num(lay.h)} m deep, or ${Math.round(lay.w * 3.281)} ft by ${Math.round(lay.h * 3.281)} ft)`;
 }
 
 /** A choir's size as the packet prints it after its name (round 3,
@@ -226,12 +226,12 @@ export function spChoirRiserNote(c: SpChoir): string {
   const step = ['', 'one-step', 'two-step', 'three-step', 'four-step'][lay.rows] ?? `${lay.rows}-step`;
   // shoulder room: 3 a row on a unit, the rows in the gaps one fewer
   const roomy = 3 * lay.rows - Math.floor(lay.rows / 2);
-  return `Choral risers: ${lay.units} × 6 ft (1.83 m) ${step} riser ${lay.units === 1 ? 'unit' : 'units'}, ${lay.rows} rows. Drawn at about 4 singers a row on each unit (about 0.45 m, 18 in, a singer, staggered). An adult choir that wants shoulder room needs 3 a row: about one riser unit for every ${roomy} singers.`;
+  return `Choral risers: ${lay.units} × 6 ft (1.83 m) ${step} riser ${lay.units === 1 ? 'unit' : 'units'}, ${lay.rows} rows. The drawing puts about 4 singers in each row of a unit, with about 18 in (0.45 m) for each singer and the rows staggered. For shoulder room, an adult choir puts 3 singers in each row of a unit: about one riser unit for every ${roomy} singers.`;
 }
 
 /** The placement words every area-microphone package prints. */
 export const SP_CHOIR_MIC_HOW =
-  'About one microphone for every 2.5 m of choir width (each covers 15 to 20 voices), on tall stands 0.6 to 0.9 m in front of the front row and 0.3 to 0.6 m above the back row’s heads, aimed at the back row. Keep the microphones at least three times as far from each other as each one is from the front row, and use as few as cover the choir: every open microphone makes feedback more likely. Leave about 0.9 m of clear floor in front of the choir for the stands.';
+  'About one microphone for every 8 ft (2.5 m) of choir width (each covers 15 to 20 voices), on tall stands 2 to 3 ft (0.6 to 0.9 m) in front of the front row and 1 to 2 ft (0.3 to 0.6 m) above the back row’s heads, aimed at the back row. Keep the microphones at least three times as far from each other as each one is from the front row, and use only as many as you need to cover the choir: every open microphone makes feedback more likely. Leave about 3 ft (0.9 m) of clear floor in front of the choir for the stands.';
 
 /** The names of `n` area microphones, stage right to stage left. */
 export function spChoirMicNames(n: number): string[] {

@@ -157,7 +157,7 @@ export function EqLabHomeScreen() {
         </View>
         <Text style={styles.caption}>
           The full RTA tool, the audible Equalizer effect lab, and the Q ↔︎ bandwidth calculator
-          live alongside this lab — everything here links back to the glossary.
+          are separate from this lab. Terms in the lessons link to the glossary.
         </Text>
       </ScrollView>
       )}

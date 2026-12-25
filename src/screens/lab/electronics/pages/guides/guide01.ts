@@ -47,17 +47,17 @@ const FINISH: GuideFinish = {
     next: 'You’ll answer decision cards and see the reason behind each answer.',
   },
   endNext: 'Next: the QUICK CHECKS have three questions on what you learned.',
-  freePlay: 'You’ve done every guided step. Try anything on this page freely.',
+  freePlay: 'You’ve done every guided step. Now try anything you like on this page.',
   steps: {
     pick_supply: { doneLine: 'You picked the current-limited bench supply.' },
     pick_signal: { doneLine: 'You picked the oscilloscope to see the wave.' },
     pick_routine: { doneLine: 'You picked the full bench routine.' },
-    pick_part_swap: { doneLine: 'You picked supply off before changing the part.' },
+    pick_part_swap: { doneLine: 'You chose to turn the supply off before changing the part.' },
     pick_solder: { doneLine: 'You set up the extractor and moved the food.' },
     pick_stored_charge: { doneLine: 'You treated the capacitor as charged.' },
-    pick_exposed_supply: { doneLine: 'You stopped and reported the open supply.' },
+    pick_exposed_supply: { doneLine: 'You stopped and reported the exposed power supply.' },
     pick_fault_returns: { doneLine: 'You stopped after the second blown fuse.' },
-    pick_tube_amp: { doneLine: 'You kept the chassis closed and reported it.' },
+    pick_tube_amp: { doneLine: 'You kept the chassis closed and reported the crackle.' },
   },
 };
 
@@ -79,13 +79,13 @@ const SCREEN: ScreenGuide = {
   changes: [
     'A right pick puts ✓ before the card’s title, and its reason says why it fits.',
     'A wrong pick explains what would go wrong and never locks the card: pick again.',
-    'On a STOP-WORK DECISION card, each choice is explained, not just marked.',
+    'On a STOP-WORK DECISION card, a wrong pick shows STOP WORK and explains the danger.',
     'When every card is right, “Every card is answered correctly.” shows under the cards.',
   ],
   teaches: [
-    'Which instrument does which job: the supply powers a circuit, the meter and the scope measure it, the generator feeds it a test signal.',
+    'Which instrument does which job: the supply powers a circuit, the meter and the scope measure it, and the generator feeds it a test signal.',
     'The bench routine: predict before power-on, change parts only with the supply off, and check every fix with a new measurement.',
-    'Wall power, tube amplifiers and stored charge are work for a qualified technician: on this bench the answer is stop and report.',
+    'Wall power, tube amplifiers and stored charge are work for a qualified technician: on this bench the answer is to stop and report.',
     'A fault that comes back after a repair, such as a second blown fuse, means stop: the unit stays off until a qualified technician finds the cause.',
   ],
   tryThis: [

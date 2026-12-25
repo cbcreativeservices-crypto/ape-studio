@@ -165,7 +165,7 @@ export const AMPACITY_SCOPE =
   'This is a code-table figure for learning and planning. The installation must follow the electrical code your area has adopted and the authority having jurisdiction (the inspector), and the work must be done by a licensed electrician.';
 /** NEC is the US method — said plainly, no metric conversion offered. */
 export const AMPACITY_METRIC_NOTE =
-  'This is the NEC (US) method. Elsewhere follow your local code — BS 7671 in the UK, IEC 60364-5-52 in many other countries — which use their own tables and methods; do not convert these figures to mm².';
+  'This is the NEC (US) method. Elsewhere follow your local code, such as BS 7671 in the UK or IEC 60364-5-52 in many other countries. Those codes use their own tables and methods; do not convert these figures to mm².';
 
 const SIZES_AWG_TEXT = '14, 12, 10, 8, 6, 4, 3, 2, 1, 1/0, 2/0, 3/0 or 4/0 AWG';
 const SIZES_KCMIL_TEXT = [...NEC_310_16_CU_KCMIL.keys()].join(', ');
@@ -221,7 +221,7 @@ function termRating(x: number): 60 | 75 | Refusal {
     label: 'NO SUCH TERMINATION RATING',
     why:
       `Equipment terminals are rated 60 °C or 75 °C for this check (NEC 110.14(C)(1)) — not ${fmt(x)} °C. ` +
-      'Enter 60 or 75 from the equipment marking. If it is not marked: 60 for circuits of 100 A or less or 14–1 AWG conductors, 75 above that.',
+      'Enter 60 or 75 from the equipment marking. If it is not marked, enter 60 for circuits of 100 A or less or for 14–1 AWG conductors, and 75 above that.',
   };
 }
 
@@ -235,7 +235,7 @@ function ambientFactor(tC: number, insul: Col): { row: string; factor: number; r
       label: 'AMBIENT ABOVE THE INSULATION RATING',
       why:
         `An ambient of ${fmt(tC)} °C is hotter than the ${insul} °C insulation rating: the conductor would be past its rating before it carried any current. ` +
-        'There is no ampacity here. Choose a higher-rated insulation or a cooler route.',
+        'The conductor has no ampacity at that temperature. Choose a higher-rated insulation or a cooler route.',
     };
   }
   const readAs = Math.ceil(snapWhole(tC));
@@ -371,7 +371,7 @@ function stepsOf(e: Ok | Refusal): string[] {
     `0.8 × ${e.bmax} A = ${fmt(0.8 * e.bmax)} A (limit from the largest breaker)`,
   ];
   s.push(
-    `A continuous load (3 hours or more) is sized at 125% for the conductor and its breaker (210.19, 210.20), so the most it may be is the smallest of ${parts.join(', ')}: ${fmt(e.continuous)} A.`,
+    `The conductor and its breaker are sized at 125% of a continuous load, one that runs 3 hours or more (210.19, 210.20). So the largest continuous load allowed is the smallest of ${parts.join(', ')}: ${fmt(e.continuous)} A.`,
   );
   return s;
 }
@@ -438,7 +438,7 @@ const FIELDS: Workspace['fields'] = [
     signed: true,
     range: [-40, 150],
     placeholder: '30',
-    help: 'The air temperature around the conductor along its run — the hottest part (a hot stage, an attic, a sunny truck roof). The table is based on 30 °C (86 °F).',
+    help: 'The air temperature around the conductor. Use the temperature at the hottest part of its run (a hot stage, an attic, a sunny truck roof). The table is based on 30 °C (86 °F).',
   },
   {
     key: 'ccc',
@@ -512,9 +512,9 @@ const evalFactors = (v: CalcValues): Factors | Refusal => {
   return { ok: true, insul: ins, ambientC: n(v.ambient), readAs: amb.readAs, row: amb.row, ca: amb.factor, ccc: n(v.ccc), adjRow: adj.row, adj: adj.factor };
 };
 
-const FORMULA = 'I = min(I table × Ca × Cn, I term); continuous ≤ 0.8 × min(I term, breaker)';
+const FORMULA = 'I = min(I table × Ca × Cn, I term); continuous ≤ min(I table × Ca × Cn, 0.8 × I term, 0.8 × breaker)';
 const PLAIN =
-  'The table ampacity times the ambient correction factor times the conductor-count adjustment factor gives the corrected ampacity; the allowable ampacity is the smaller of that and the table value at the termination temperature; a continuous load may be at most 80% of the termination value (and of the largest breaker allowed).';
+  'The table ampacity times the ambient correction factor times the conductor-count adjustment factor gives the corrected ampacity. The allowable ampacity is the smaller of the corrected ampacity and the table value at the termination temperature. A continuous load may be at most 80% of that termination value, at most 80% of the largest breaker allowed, and never more than the corrected ampacity.';
 
 export const AMPACITY: Workspace = {
   id: 'ampacity',
@@ -538,7 +538,7 @@ export const AMPACITY: Workspace = {
     'Forgetting 240.4(D): 14 AWG copper is protected at 15 A, 12 AWG at 20 A, 10 AWG at 30 A, even where the table shows more.',
     'Applying these building-wire numbers to SO/SJO/SOOW cord — flexible cord has its own table (NEC Table 400.5(A)(1)).',
     'Not counting conductors — a full conduit of circuits derates every conductor in it (Table 310.15(C)(1)).',
-    'NM-B (Romex) cable uses the 60 °C column for its final ampacity (334.80), even though its conductors are rated 90 °C.',
+    'Taking the final ampacity of NM-B (Romex) cable from the 90 °C column — it must come from the 60 °C column (334.80), even though its conductors are rated 90 °C.',
   ],
   warnings:
     'NEC (NFPA 70) 2023: Table 310.16 (copper, ≤ 2000 V, not more than three current-carrying conductors in raceway, cable or earth, 30 °C ambient); ' +
@@ -546,7 +546,7 @@ export const AMPACITY: Workspace = {
     'current-carrying conductors (also for cables bundled more than 600 mm / 24 in without spacing; not for raceway nipples of 600 mm or less); ' +
     '110.14(C)(1) terminal limits; 240.4(D) small-conductor protection; 210.19 and 210.20 continuous loads at 125% (the 80% figure — equipment listed for 100% operation is the exception). ' +
     'Copper only — aluminum is not covered. Not modeled: rooftop raceways in sunlight (310.15(B)(2)), underground and Table 310.17–310.21 installations, ' +
-    'and voltage drop (use the Voltage Drop calculator; the larger conductor wins). ' +
+    'and voltage drop (use the Voltage Drop calculator, and use the larger of the two conductor sizes). ' +
     CORD_REFUSAL +
     ' ' +
     AMPACITY_METRIC_NOTE +
@@ -564,7 +564,7 @@ export const AMPACITY: Workspace = {
       plainFormula: PLAIN,
       explain:
         'Starts from the NEC Table 310.16 copper ampacity for the size and insulation, multiplies by the ambient correction factor and the conductor-count adjustment, ' +
-        'then holds the result to the terminal temperature column (110.14(C)), the small-conductor breaker limits (240.4(D)) and the 125% continuous-load rule. ' +
+        'then holds the result to the terminal temperature column (110.14(C)), the small-conductor breaker limits (240.4(D)) and the 80% continuous-load rule. ' +
         'Building wire only — not flexible cord.',
       keySymbols: ['×', '·', '≥  ≤', '%'],
       note: AMPACITY_SCOPE,
@@ -581,7 +581,7 @@ export const AMPACITY: Workspace = {
       plainFormula: PLAIN,
       explain:
         'The same NEC method for the large sizes used on feeders and services: Table 310.16 copper ampacity, ambient correction, conductor-count adjustment, ' +
-        'the terminal temperature column and the 125% continuous-load rule. Building wire only — not flexible cord.',
+        'the terminal temperature column and the 80% continuous-load rule. Building wire only — not flexible cord.',
       keySymbols: ['×', '·', '≥  ≤', '%'],
       note: AMPACITY_SCOPE,
       primaryResultLabel: 'ALLOWABLE AMPACITY',

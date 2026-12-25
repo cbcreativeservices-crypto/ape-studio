@@ -50,10 +50,10 @@ const CHECK: CheckSpec = {
   ],
   correctIdx: 1,
   reveal:
-    'An EQ slider is a CONTROL, not a drawing of the result. Each band is a real filter with finite bandwidth; their responses overlap and combine — and minimum-phase filters also shift phase around the regions they touch.',
+    'An EQ slider is a CONTROL, not a drawing of the result. Each band is a real filter that also acts on nearby frequencies, so the bands overlap and combine. Like the filters in most EQs (minimum-phase filters), they also shift phase around the regions they touch.',
   // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
   why: {
-    0: 'If the sliders were the response, this lesson would not exist. Compare the line through the caps with the bold curve.',
+    0: 'Set a few sliders to different levels, then compare the line through the caps with the bold curve.',
     2: 'PHASE is its own VIEW; the line through the slider caps is not drawn from phase.',
   },
   wrongHint: 'If the sliders WERE the response, this lesson wouldn’t exist.',
@@ -193,31 +193,31 @@ export function GraphicTruthModule(p: EqModuleComponentProps) {
           <Text style={styles.bannerText}>THE SLIDERS ARE NOT THE RESPONSE</Text>
         </View>
         <GlossaryText style={styles.body}>
-          Your eye connects the slider caps into a smooth line. But every band is a real filter with
-          finite bandwidth — their responses overlap and COMBINE. Set the innocent-looking preset and
+          Your eye connects the slider caps into a smooth line. But every band is a real filter that also
+          acts on nearby frequencies, so the bands overlap and COMBINE. Tap EXAMPLE and
           compare the line you imagined (dim) with what the filters actually do (bold).
         </GlossaryText>
 
         <Text style={styles.caption}>
-          EXAMPLE sets the sliders to a gentle-looking 125 Hz +3, 250 Hz +6, 500 Hz +3 dB — exactly
-          the innocent move whose real response surprises people. CLEAR returns every slider to 0 dB.
+          EXAMPLE sets the sliders to a gentle-looking 125 Hz +3, 250 Hz +6, 500 Hz +3 dB. The
+          real response surprises many people. CLEAR returns every slider to 0 dB.
           FILTERS reveals every band’s own bell under the combined curve.
         </Text>
         <Text style={styles.caption}>
           Switch the VIEW between MAGNITUDE and PHASE to compare the two results: MAGNITUDE shows how
           far the real response departs from the smooth line the sliders imply (dim); PHASE shows the
-          phase shift the same filters apply — which the sliders don’t reveal at all. The point is
-          the gap between what you SEE on the board and what actually happens to the signal.
+          phase shift the same filters apply — which the sliders don’t reveal at all. What you
+          SEE on the board is not exactly what happens to the signal.
         </Text>
 
         {/* The spec's memorable challenge — sliders look smooth, response says otherwise. */}
         <View style={styles.challenge}>
           <Text style={styles.challengeHead}>CHALLENGE — FLAT → SMOOTH → JAGGED</Text>
           <Text style={styles.caption}>
-            Reset the board, then build what LOOKS like a beautiful smooth +6 dB rise from 125 Hz to
+            Tap CLEAR, then build what LOOKS like a beautiful smooth +6 dB rise from 125 Hz to
             1 kHz using only the sliders. Now look at the bold curve — and the phase view. Then try
             the same target with one parametric band in the Parametric Controls module: where, how
-            much, how wide. That’s the precision argument in one move.
+            much, how wide. That shows how much more precise a parametric band is.
           </Text>
         </View>
 

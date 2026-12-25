@@ -18,6 +18,7 @@
  *      effect labs and does not yet forward `guide` / `accuracy` to LabShell;
  *      that wiring is pending a coordinated change, and the test switches on
  *      by itself the moment FxLabScreen forwards them.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -135,7 +136,7 @@ describe('3. each guide quotes its screen’s real names', () => {
       // the rack, the header and LAB NOTES
       '▶', '■', 'ⓘ', 'HIDE DISPLAY', 'FULL SCREEN', 'LAB NOTES', 'DESIGNED RESPONSE', 'THE AUDIO PATH', 'CHECK YOURSELF', 'GUIDED LESSON',
       // the caption the TRY THIS quotes
-      'a quarter-note at',
+      'a quarter note at',
     ],
     // LEARN control names = the on-screen labels (decision 1, 2026-11-08): the old lesson names
     // (Delay time, Feedback, Wet / Dry, Ping-pong, Repeat damping) became TIME, FEEDBACK, MIX, PING-PONG, REPEAT DAMPING.
@@ -212,19 +213,19 @@ describe('4. the TRY THIS numbers are what the screen draws', () => {
     const t = DELAY_SCREEN_GUIDES.explore.tryThis[1];
     assert.match(t, /Keep TIME at 500 ms and MIX at 50%/);
     assert.match(t, /FDBK to 25%: DESIGNED RESPONSE shows 3 stems/);
-    assert.match(t, /At 75%: 6, and the trail runs past the 3250 ms edge/);
+    assert.match(t, /At 75% it shows 6, and the trail runs past the 3250 ms edge/);
   });
-  it('EXPLORE + LEARN: TIME 500 ms → the caption names a quarter-note at 120 BPM (FDBK under 75%)', () => {
+  it('EXPLORE + LEARN: TIME 500 ms → the caption names a quarter note at 120 BPM (FDBK under 75%)', () => {
     // A BPM only from TIME 250 ms up (≤ 240 BPM); slapback / short TIMEs name no tempo.
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item DL-02): the tempo line moved into delayTempoPhrase,
     // which names the CLICK's own note values at 120 BPM and keeps the quarter-note law for every other TIME.
     // owner 2026-11-25, click tempo: the phrase takes the CLICK's LIVE tempo (DELAY_BPM when unmoved); test/fxClickTempo_20261125 runs it at 90 and 120.
-    assert.match(DELAY, /\(v\[P\.delayFeedback\] >= 0\.75 \? 'High feedback — a long trail; runaway starts near 100%\.'\s*: v\[P\.timeMs\] <= 150 \? 'Slapback range[^']*not tied to the tempo\.'\s*: v\[P\.timeMs\] < 250 \? 'A short echo[^']*'\s*: delayTempoPhrase\(v\[P\.timeMs\], ctx\?\.clickBpm\)\)/);
+    assert.match(DELAY, /\(v\[P\.delayFeedback\] >= 0\.75 \? 'High feedback makes a long trail\. Near 100%, the repeats hardly fade and can build up \(runaway\)\.'\s*: v\[P\.timeMs\] <= 150 \? 'Slapback range[^']*not tied to the tempo\.'\s*: v\[P\.timeMs\] < 250 \? 'A short echo[^']*'\s*: delayTempoPhrase\(v\[P\.timeMs\], ctx\?\.clickBpm\)\)/);
     assert.match(CONFIGS, /function delayTempoPhrase\(timeMs: number, clickBpm: number = DELAY_BPM\): string \{/);
-    assert.match(CONFIGS, /return bpm === clickBpm\s*\? `That spacing = a quarter-note at \$\{bpm\} BPM, the CLICK’s tempo: each repeat lands on the next click\.`\s*: `That spacing = a quarter-note at \$\{bpm\} BPM/);
+    assert.match(CONFIGS, /return bpm === clickBpm\s*\? `That spacing = a quarter note at \$\{bpm\} BPM, the CLICK’s tempo: each repeat lands on the next click\.`\s*: `That spacing = a quarter note at \$\{bpm\} BPM/);
     assert.ok(60000 / 250 <= 240 && 60000 / 249 > 240, 'the 250 ms cut keeps every named BPM at 240 or under');
     assert.equal(Math.round(60000 / 500), 120);
-    assert.match(DELAY_SCREEN_GUIDES.explore.tryThis[0], /slide TIME to the top: 500 ms[\s\S]*quarter-note at 120 BPM \(60,000 ÷ 500\)/);
+    assert.match(DELAY_SCREEN_GUIDES.explore.tryThis[0], /slide TIME to the top: 500 ms[\s\S]*quarter note at 120 BPM \(60,000 ÷ 500\)/);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item DL-03): LEARN puts the formula last, so its BPM step is TRY THIS 2.
     assert.match(DELAY_SCREEN_GUIDES.learn.tryThis[1], /slide TIME to 500 ms: the caption under DESIGNED RESPONSE names 120 BPM/);
     // At FDBK 75% the caption swaps the BPM for "a long trail", and the
@@ -284,7 +285,7 @@ describe('4. the TRY THIS numbers are what the screen draws', () => {
     assert.match(ENGINE, /bufL_\[w_\] = static_cast<float>\(inL \+ lpL_ \* fb\);/);
     const ch = DELAY_SCREEN_GUIDES.explore.changes.join(' ');
     assert.match(ch, /at 100% WET the gray dry click drops out of OUT/);
-    assert.match(ch, /REPEAT DAMPING darkens each pass after the first/);
+    assert.match(ch, /REPEAT DAMPING darkens each repeat after the first/);
     assert.match(ch, /at 50% each is half the one before \(6 dB down\)/);
     // steady sources: the glass note
     assert.match(ANIM, /'STEADY SINE · TRY CLICK' : 'STEADY NOISE · TRY CLICK'/);

@@ -17,6 +17,7 @@
  *      mic, no measured numbers) — the chip is gone, the ⓘ takes its spot,
  *      and the chip's "teaching models, not measurements" point is carried by
  *      the guides that show those drawings.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -113,14 +114,14 @@ describe('2. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, [string, string[]]> = {
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item MS-04): the grid is
     // split into HOW IT WORKS INSIDE / SHAPE OR JOB, which the card's class line now reads too.
-    types: [SRC, ['COMPARE', 'COMPARING', 'Moving-Coil Dynamic', 'Condenser', 'Shotgun / Interference-Tube', 'Contact', 'HOW IT WORKS INSIDE', 'SHAPE OR JOB', 'WHAT IT IS', 'MAJOR CHARACTERISTICS', 'TYPICAL APPLICATIONS', 'IMPORTANT LIMITATION', 'not equivalent categories', '⤢', '‹']],
-    chars: [SRC, [/* MS-01 */ 'HOW IT HEARS', 'LEVEL AND NOISE', 'POWER AND CABLE', 'SIZE AND BUILD', 'Polar pattern', 'Environmental suitability', 'Sensitivity', 'Maximum SPL', 'Self-noise', 'Signal-to-noise ratio', 'Equivalent noise level', 'Weight', 'Flat is not synonymous with better.']],
-    patterns: [SRC, ['Omni', 'Cardioid', 'Supercardioid', 'Hypercardioid', 'Figure-8', 'Singer · wanted', 'Drum kit', 'Audience', 'Wedge monitor', 'Reflective wall', 'HVAC vent', /* owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item SH-38) */ 'Top view · directions only, not to scale', 'WHY DID YOU CHOOSE', '✓ picked up', '△ partial', '⚠ picked up', '⚠ missed', '✓ rejected', 'Need equal pickup in all directions']],
-    curves: [SRC, ['20 Hz', '20 kHz', 'Relatively flat', 'Presence rise (3–6 kHz)', 'Low-frequency rolloff', 'Extended high-frequency response', 'Strongly shaped (application-voiced)', 'EMPHASIZES', 'ATTENUATES', 'WHERE THAT IS USEFUL', 'CHECK YOURSELF', 'fictional but realistic', 'SHAPE', '▾']],
+    types: [SRC, ['COMPARE', 'COMPARING', 'Moving-Coil Dynamic', 'Condenser', 'Shotgun / Interference-Tube', 'Contact', 'HOW IT WORKS INSIDE', 'SHAPE OR JOB', 'WHAT IT IS', 'MAJOR CHARACTERISTICS', 'TYPICAL APPLICATIONS', 'IMPORTANT LIMITATION', '⤢', '‹']],
+    chars: [SRC, [/* MS-01 */ 'HOW IT HEARS', 'LEVEL AND NOISE', 'POWER AND CABLE', 'SIZE AND BUILD', 'Polar pattern', 'Environmental suitability', 'Sensitivity', 'Maximum SPL', 'Self-noise', 'Signal-to-noise ratio', 'Equivalent noise level', 'Weight', 'Flat does not automatically mean better.']],
+    patterns: [SRC, ['Omni', 'Cardioid', 'Supercardioid', 'Hypercardioid', 'Figure-8', 'Singer · wanted', 'Drum kit', 'Audience', 'Wedge monitor', 'Reflective wall', 'HVAC vent', /* owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item SH-38) */ 'Top view · directions only, not to scale', 'WHY WOULD YOU CHOOSE', '✓ picked up', '△ partial', '⚠ picked up', '⚠ missed', '✓ rejected', 'Pick up sound equally from all directions']],
+    curves: [SRC, ['20 Hz', '20 kHz', 'Relatively flat', 'Presence rise (3–6 kHz)', 'Low-frequency rolloff', 'Extended high-frequency response', 'Strongly shaped (voiced for one job)', 'EMPHASIZES', 'ATTENUATES', 'WHERE THAT IS USEFUL', 'CHECK YOURSELF', 'fictional but realistic', 'SHAPE', '▾']],
     spl: [SRC, ['Studio condenser', 'Moving-coil dynamic', 'Electret lavalier', 'THE SOURCE SCALE', 'Very quiet', 'Quiet', 'Moderate', 'Loud', 'Extremely loud', '✓ good match', '△ depends', '⚠ caution']],
     power: [SRC, ['PREAMP', '48 V', 'Passive moving-coil', 'Passive ribbon', 'Condenser']],
     form: [SRC, ['Handheld', 'Lavalier', 'Headworn', 'Shotgun', 'Boundary', 'Pencil / SDC', 'Large-diaphragm studio', 'Theater', '⤢']],
-    env: [SRC, ['A · Controlled recording studio', 'B · Loud concert stage', 'C · Outdoor interview', 'PRIORITIES', 'Feedback rejection (pattern!)', 'Wind protection']],
+    env: [SRC, ['A · Controlled recording studio', 'B · Loud concert stage', 'C · Outdoor interview', 'PRIORITIES', 'Feedback rejection (from the polar pattern)', 'Wind protection']],
     jobs: [SRC, ['Voice', 'Instruments', 'Production / AV', 'Live vocal', 'Studio vocal', 'Voiceover', 'Kick', 'Strings', 'Measurement', 'WHICH MICROPHONE CHARACTERISTICS SATISFY THESE REQUIREMENTS?', 'CHECK YOURSELF', 'Feedback rejection', 'Ruggedness', 'Tonal detail', 'Self-noise', 'Max SPL', 'Voicing']],
     challenge: [SRC, ['Outdoor interview', 'One speaker', 'Moderate traffic noise', 'Wind', 'Camera must stay several feet away', 'Boom operator available', 'CHOOSE THE MICROPHONE', 'WHY? SELECT THE FACTORS THAT DROVE YOUR CHOICE', 'CHECK MY REASONING', 'CHANGE ONE VARIABLE', 'Original brief', 'CHECK', 'A defensible professional choice', 'Also defensible', 'Not the strongest choice', 'Microphone B', 'Microphone D', 'Microphone A', 'Directionality', 'Working distance / application', 'Wind protection']],
     locker: [SRC, ['SLOTS USED', 'JOBS COVERED', 'THIS WEEK’S JOBS', '✓ covered', 'Kick drum', 'Snare', 'Live vocal', 'Choir', 'Large-diaphragm condenser', 'Second large-diaphragm condenser', 'FINISH · SEE WHAT’S LEFT ›']],
@@ -141,6 +142,11 @@ describe('2. each guide quotes its screen’s real names', () => {
       }
     });
   }
+  it('types: one mic can be in both groups, said on the screen AND in the guide (each in its own words)', () => {
+    assert.match(D.CLASS_NOTE, /^The two groups describe different things, so one microphone can be in both: a shotgun is usually a condenser inside/);
+    assert.match(s, /<LessonBanner text=\{CLASS_NOTE\} \/>/);
+    assert.match(textOf(G.types), /The banner under the card explains that one mic can be in both groups: a shotgun is usually a condenser inside\./);
+  });
   it('every "NEXT: … ›" the guides quote is the shared label for the next step', () => {
     assert.match(code('src/screens/lab/kit/labNav.ts'), /return nextTitle \? `NEXT: \$\{nextTitle\.toUpperCase\(\)\} ›` : 'FINISH · SEE WHAT’S LEFT ›';/);
     STEPS.forEach((st, i) => {
@@ -153,7 +159,7 @@ describe('2. each guide quotes its screen’s real names', () => {
   it('chip labels the guides quote are derived exactly as the screen derives them', () => {
     // curves: the part after "·"; environment: the letter before "·"
     assert.match(s, /label=\{\(x\.name\.split\('·'\)\[1\] \?\? x\.name\)\.trim\(\)\}/);
-    assert.deepEqual(D.CURVES.map((c: { name: string }) => (c.name.split('·')[1] ?? c.name).trim()), ['Relatively flat', 'Presence rise (3–6 kHz)', 'Low-frequency rolloff', 'Extended high-frequency response', 'Strongly shaped (application-voiced)']);
+    assert.deepEqual(D.CURVES.map((c: { name: string }) => (c.name.split('·')[1] ?? c.name).trim()), ['Relatively flat', 'Presence rise (3–6 kHz)', 'Low-frequency rolloff', 'Extended high-frequency response', 'Strongly shaped (voiced for one job)']);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item MS-03): the
     // environment chips carry a letter AND a place, from their own `chip` field.
     assert.match(s, /label=\{s\.chip\}/);
@@ -188,7 +194,7 @@ describe('3. every verdict and count a TRY THIS quotes is what the screen comput
     assert.match(G.chars.seeing[0], /^Sixteen characteristic chips/);
     const shotgun = D.MIC_TYPES.find((m: { key: string }) => m.key === 'shotgun');
     assert.equal(shotgun.klass, 'form');
-    assert.match(shotgun.what, /\(condenser\) capsule/);
+    assert.match(shotgun.what, /in front of the capsule \(usually a condenser\)/);
     // COMPARE: a third pick replaces the older of the two
     assert.match(s, /\[\.\.\.p\.slice\(-1\), key\]/);
   });
@@ -215,12 +221,12 @@ describe('3. every verdict and count a TRY THIS quotes is what the screen comput
     assert.equal(verdict('hyper', 'drums'), '✓ rejected');
     for (const k of ['audience', 'drums', 'monitor', 'wall', 'hvac']) assert.equal(verdict('omni', k), '⚠ picked up');
     assert.equal(verdict('omni', 'source'), '✓ picked up');
-    const reason = D.PATTERN_REASONS.find((r: { text: string }) => r.text === 'Need equal pickup in all directions');
+    const reason = D.PATTERN_REASONS.find((r: { text: string }) => r.text === 'Pick up sound equally from all directions');
     assert.deepEqual(reason.goodFor, ['omni']);
     const t = G.patterns.tryThis;
     assert.match(t[0], /On Cardioid, the Wedge monitor straight behind reads ✓ rejected\. On Hypercardioid it reads △ partial: that’s its rear lobe\. On Figure-8: ⚠ picked up\./);
     assert.match(t[1], /△ partial on Cardioid but ✓ rejected on Hypercardioid/);
-    assert.match(t[2], /every unwanted neighbor reads ⚠ picked up, and only the Singer stays ✓/);
+    assert.match(t[2], /every unwanted source reads ⚠ picked up, and only the Singer stays ✓/);
     // the wedge really is straight behind, the drums really off to the side
     assert.equal(D.STAGE_SOURCES.find((x: { key: string }) => x.key === 'monitor').angleDeg, 180);
     assert.equal(D.STAGE_SOURCES.find((x: { key: string }) => x.key === 'drums').angleDeg, 96);
@@ -236,7 +242,7 @@ describe('3. every verdict and count a TRY THIS quotes is what the screen comput
     const hz = 20 * 10 ** (peak[0] * 3);
     assert.ok(hz >= 3000 && hz <= 6000, `${hz.toFixed(0)} Hz`);
     const e = D.CURVES.find((x: { key: string }) => x.key === 'e');
-    assert.match(e.useful, /kick-drum-style voicing/);
+    assert.match(e.useful, /^Close on a kick drum: the EQ is already built into the microphone\.$/);
   });
 
   it('Lesson 4: the "1 kHz" tick sits at log10(1000/20)/3 ≈ 0.566 of the log axis, not the centre (632 Hz)', () => {
@@ -280,9 +286,9 @@ describe('3. every verdict and count a TRY THIS quotes is what the screen comput
     assert.equal(D.FORM_FACTORS.length, 7);
   });
 
-  it('Lesson 8: B tops with Feedback rejection (pattern!), C with Wind protection', () => {
+  it('Lesson 8: B tops with Feedback rejection (from the polar pattern), C with Wind protection', () => {
     const env = Object.fromEntries(D.ENV_SCENARIOS.map((e: { key: string; priorities: string[] }) => [e.key, e.priorities]));
-    assert.equal(env.stage[0], 'Feedback rejection (pattern!)');
+    assert.equal(env.stage[0], 'Feedback rejection (from the polar pattern)');
     assert.equal(env.outdoor[0], 'Wind protection');
   });
 
@@ -364,7 +370,7 @@ describe('5. the accuracy-chip decision', () => {
     assert.doesNotMatch(s, /ApeDsp|useMicrophone|getUserMedia|AudioRecorder|requestRecordingPermissions/);
   });
   it('the chip’s honesty point is carried where the drawings are', () => {
-    assert.match(G.patterns.seeing.join(' '), /teaching shapes, not a real mic’s chart/);
+    assert.match(G.patterns.seeing.join(' '), /these are teaching shapes, not a real chart/);
     assert.match(G.curves.seeing.join(' '), /fictional but realistic/);
     // …and both are still said on the screens themselves
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item SH-38): the note is one plain line, no longer all caps.
@@ -408,11 +414,11 @@ describe('guide fixes vetted against the screen (2026-10-31 review round)', () =
   });
   it('the locker row is labelled Optional but still counts toward LAB COMPLETE (owner ruling 2026-10-31)', () => {
     // Changed on purpose (lab fix round 2026-11-14, F9 phase 2): each row names its own missing
-    // piece, the locker's says "Optional, still counts". Owner, 2026-11-14: "Begin fixing all bugs
+    // piece, the locker's says "Optional, but it still counts toward LAB COMPLETE". Owner, 2026-11-14: "Begin fixing all bugs
     // found and do obvious (my decision is not required) fixes as you suggestted in the report."
     assert.match(s, /detail: MICSEL_MISSING\[st\.key\]/);
     // Owner decision 1 (2026-11-14, "Done" = work done): the rows come from MICSEL_GOALS.
-    assert.match(s, /k === 'locker' \? 'Optional, still counts\. ' : ''\}Still to do: \$\{g\}\./);
+    assert.match(s, /k === 'locker' \? 'Optional, but it still counts toward LAB COMPLETE\. ' : ''\}Still to do: \$\{g\}\./);
     assert.doesNotMatch(s, /optional: st\.tag === 'OPTIONAL'/);
   });
   it('opened lessons sit under the collapsed REVIEW ▾, so the end TRY THIS says so', () => {

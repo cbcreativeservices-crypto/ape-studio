@@ -45,7 +45,7 @@ export function LabRecapNext({ labId, complete, beforeLeave }: { labId: string; 
           onPress={openNext}
           style={styles.next}
           accessibilityRole="button"
-          accessibilityLabel={`${nextHead}: ${next.title}${next.why ? `, ${next.why}` : ''}. Leaves this lab and opens it.`}
+          accessibilityLabel={`${nextHead}: ${next.title}${next.why ? `, ${next.why}` : ''}. Leaves this lab and opens the next one.`}
         >
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={styles.sectionHead}>{nextHead}</Text>

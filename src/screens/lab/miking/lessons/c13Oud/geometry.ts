@@ -12,11 +12,11 @@ const WORDS: Record<string, PartWords> = {
   roseMain: { label: 'main rosette', short: 'main rose', role: 'The large carved rosette under the strings. The air inside the bowl breathes through it — a big part of the warm, low bloom.' },
   roseSmall: { label: 'small rosettes', short: 'small roses', role: 'Two small carved rosettes low on the face, on either side of the strings: more openings for the bowl’s air.' },
   bridge: { label: 'bridge', short: 'bridge', role: 'Glued low on the face; the strings are tied to it. They pull on it and it rocks with them, driving the face.' },
-  strings: { label: 'strings (courses)', short: 'strings', role: 'Usually paired strings in courses, plucked with the risha. On their own they move very little air.' },
+  strings: { label: 'strings (courses)', short: 'strings', role: 'The strings are grouped in courses, usually pairs, and plucked with the risha. On their own they move very little air.' },
   board: { label: 'fingerboard (fretless)', short: 'fingerboard', role: 'No frets: the left hand slides between notes, including the notes between the semitones. Those slides and the fingers are part of the sound.' },
   neck: { label: 'neck', short: 'neck', role: 'A short neck; the left hand moves along it.' },
   pegbox: { label: 'pegbox and pegs', short: 'pegbox', role: 'Bent sharply back from the neck; the pegs hold and tune the strings. It swings as the player moves — keep a mic well clear.' },
-  bowl: { label: 'bowl (back)', short: 'bowl', role: 'The deep rounded back, built of many thin staves. It closes in the air the face and the rosettes work with, and rests against the player.' },
+  bowl: { label: 'bowl (back)', short: 'bowl', role: 'The deep rounded back, built of many thin staves. It holds the air that moves with the face and through the rosettes, and it rests against the player.' },
 };
 
 export const C13_BUILT = buildLute('oud', WORDS, 'oud');

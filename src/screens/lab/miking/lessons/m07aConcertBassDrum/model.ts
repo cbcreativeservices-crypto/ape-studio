@@ -87,7 +87,7 @@ export const CBD_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: BOTH },
     drawn: { side: { u0: 120, u1: 230, v0: -440, v1: -230 }, top: { u0: 120, u1: 230, v0: -220, v1: 220 } },
     start: { p: { x: 180, y: -330, z: 0 }, az: 0, el: -61 },
-    tendency: 'More of the drum against the stage and the PA — and more of the exact spot on the head and the mallet. Usable gain before feedback is the reason to come closer.',
-    checks: ['The mallet, the rolls and the damping hand — closer means tighter', 'Feedback with the real PA and monitors, with the operator', 'Peak headroom for the loudest hit'],
+    tendency: 'More of the drum and less of the stage and the PA, plus more of the mallet and of the small area of the head the mic points at. Usable gain before feedback is the reason to come closer.',
+    checks: ['The mallet, the rolls and the damping hand — a closer mic leaves them less room', 'Feedback with the real PA and monitors on, checked with the operator', 'Peak headroom for the loudest hit'],
   },
 ];

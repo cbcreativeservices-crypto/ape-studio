@@ -216,7 +216,7 @@ export function WaveModuleScreen() {
             accessibilityRole="button"
             accessibilityLabel="Open the guided lesson"
           >
-            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
           </Pressable>
           {/* The in-flow NEXT at the end of the reading (a rack well gets it from RackUnit). */}
           <LabNextButton />

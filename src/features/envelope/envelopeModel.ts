@@ -217,14 +217,14 @@ export const PRESETS: SoundPreset[] = [
   {
     id: 'snare', name: 'Snare drum', kind: 'percussive',
     adsr: { attackMs: 2, decayMs: 120, sustain: 0, releaseMs: 0, holdMs: 0, attackShape: 'exponential', decayShape: 'exponential' },
-    bullets: ['Instant attack', 'Short decay — the whole sound IS the decay', 'No sustain, so nothing is left to release', 'Two sources in one hit: the drum shell’s tone and the snare wires’ noise — the ragged edge on the waveform'], // NEW COPY
-    notice: 'Notice there is no S or R region at all: the sound is over in about an eighth of a second, and every part of it is falling.', // NEW COPY
+    bullets: ['Very fast attack', 'Short decay — the whole sound IS the decay', 'No sustain, so nothing is left to release', 'Two sources in one hit: the drum shell’s tone and the snare wires’ noise — the ragged edge on the waveform'], // NEW COPY
+    notice: 'Notice there is no S or R region at all: the sound is over in about an eighth of a second, and after the hit it only falls.', // NEW COPY
   },
   {
     id: 'kick', name: 'Kick drum', kind: 'percussive',
     adsr: { attackMs: 6, decayMs: 300, sustain: 0, releaseMs: 0, holdMs: 0, attackShape: 'exponential', decayShape: 'exponential' },
     bullets: ['Fast attack', 'Longer low-frequency decay', 'No sustain'],
-    notice: 'Notice the decay is more than twice the snare’s — the low-tuned shell keeps moving longer — but the shape is the same family.', // NEW COPY
+    notice: 'Notice the decay is more than twice the snare’s — the low-tuned drum keeps vibrating longer — but the shape belongs to the same family.', // NEW COPY
   },
   {
     id: 'piano', name: 'Piano', kind: 'percussive',
@@ -242,12 +242,12 @@ export const PRESETS: SoundPreset[] = [
     id: 'trumpet', name: 'Trumpet', kind: 'sustained',
     adsr: { attackMs: 60, decayMs: 80, sustain: 0.9, releaseMs: 120, holdMs: 900, attackShape: 'linear', decayShape: 'linear' },
     bullets: ['Medium attack (tongue and breath)', 'Continuous sustain', 'Controlled release'],
-    notice: 'Notice the sound sits near its peak almost the whole time: that is why the peak and average meters sit close together — far closer than on a drum hit.', // NEW COPY
+    notice: 'Notice the sound sits near its peak almost the whole time: that is why a peak meter and an average meter read close together on a trumpet note. On a drum hit they read far apart.', // NEW COPY
   },
   {
     id: 'cymbal', name: 'Cymbal', kind: 'percussive',
     adsr: { attackMs: 3, decayMs: 2600, sustain: 0.06, releaseMs: 1400, holdMs: 0, attackShape: 'exponential', decayShape: 'exponential' },
-    bullets: ['Fast transient', 'Very long decay', 'Long release (the hand or a choke ends it)'], // NEW COPY
+    bullets: ['Fast transient', 'Very long decay', 'Long release (grabbing the cymbal by hand, called a choke, cuts it short)'], // NEW COPY
     notice: 'Notice the attack is a hairline at the left edge — a few milliseconds against four seconds of ring.', // NEW COPY
   },
 ];
@@ -293,7 +293,7 @@ export type TransientKind = 'sharp' | 'soft' | 'none';
 
 export const TRANSIENTS: Record<TransientKind, { name: string; adsr: Adsr; note: string }> = {
   sharp: { name: 'Sharp transient', adsr: { attackMs: 2, decayMs: 90, sustain: 0.35, releaseMs: 200, holdMs: 500, attackShape: 'exponential', decayShape: 'exponential' }, note: 'A near-instant rise with an overshoot that settles — the "click" or "snap" the ear uses to locate and identify a sound.' },
-  soft: { name: 'Soft transient', adsr: { attackMs: 60, decayMs: 80, sustain: 0.6, releaseMs: 200, holdMs: 500 }, note: 'A rounded onset over tens of milliseconds — present, but gentle. Bowed strings and breathy brass live here.' },
+  soft: { name: 'Soft transient', adsr: { attackMs: 60, decayMs: 80, sustain: 0.6, releaseMs: 200, holdMs: 500 }, note: 'A rounded onset over tens of milliseconds — present, but gentle. Bowed strings and breathy brass often start this way.' },
   none: { name: 'No transient', adsr: { attackMs: 400, decayMs: 0, sustain: 1, releaseMs: 200, holdMs: 400 }, note: 'A slow swell with no distinct onset — pads, reversed sounds, a fade-in. Hard to place in time.' },
 };
 

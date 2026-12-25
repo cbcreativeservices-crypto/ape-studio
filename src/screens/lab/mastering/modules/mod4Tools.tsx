@@ -39,7 +39,7 @@ function amountText(view: ToolView, a: number): string {
 /** A second readout only where it adds a number the AMOUNT cell lacks. */
 function secondReadout(view: ToolView, a: number, loud: LoudnessHistory | null): { k: string; v: string; caption?: string } | null {
   switch (view) {
-    case 'dyn': return { k: 'OUT AT 0 IN', v: `${dynamicsLawDb(0, -12, 1 + Math.max(0, a) * 19).toFixed(1)} dB`, caption: 'loud hit out' };
+    case 'dyn': return { k: 'OUT AT 0 IN', v: `${dynamicsLawDb(0, -12, 1 + Math.max(0, a) * 19).toFixed(1)} dB`, caption: 'output level' };
     case 'stereo': return { k: 'CORRELATION', v: widthCorrelation(Math.max(0, a) * 2).toFixed(2), caption: 'mono safety' };
     case 'meters': return { k: 'LUFS (I)', v: loud ? shiftHistory(loud, meterGainDb(a)).integrated.toFixed(1) : '—', caption: 'how loud' };
     default: return null;
@@ -75,7 +75,7 @@ export function Mod4Tools({ onAnswered }: ModuleProps) {
           key: 'groups', title: 'Tools by the decision they serve', kind: 'LEARN', layout: 'read',
           body: (
             <>
-              <Body>There is no required chain. Order and equipment vary by engineer, by room and by project; what stays constant is the set of DECISIONS a mastering session makes. Group the tools by those.</Body>
+              <Body>There is no required chain. Order and equipment vary by engineer, by room and by project; what stays constant is the set of DECISIONS you make in a mastering session. The tools below are grouped by those decisions.</Body>
               {TOOL_GROUPS.map((g) => (
                 <Card key={g.id}>
                   <Point title={`${g.title} — ${g.decision}`}>{g.items.join(' · ')}</Point>
@@ -106,7 +106,7 @@ export function Mod4Tools({ onAnswered }: ModuleProps) {
           },
           well: (
             <>
-              <Body>Pick a TOOL group, then ride {AMOUNT_LABEL[view]}: every group draws the display a mastering engineer actually looks at for that decision, and the control changes the picture. The groups are a shelf, not a chain.</Body>
+              <Body>Pick a TOOL group, then ride {AMOUNT_LABEL[view]}: every group draws the display a mastering engineer actually looks at for that decision, and the control changes the picture. The groups are not a chain, so you can open them in any order.</Body>
               {needsProgramme ? (
                 <Card tone="accent">
                   <Point title="This view draws the program">Press ▶ DRAW MIX in the dock: the lab renders the client's mix once (no sound, nothing plays) and the EDITING and METERS views fill in.</Point>
@@ -116,10 +116,10 @@ export function Mod4Tools({ onAnswered }: ModuleProps) {
                 <Point title={group.title}>{group.decision}. {group.items.join(' · ')}.</Point>
               </Card>
               <Card>
-                <Point title="EQ">Broad tonal shaping (shelves, tilt) and problem correction (narrow). Compared at matched level — a shelf changes loudness as well as tone.</Point>
-                <Point title="Dynamics">Compression for density and shape, limiting for a peak ceiling, other dynamics tools where a goal asks for them. The curve on the display is static, so it cannot show attack or release; it is drawn with a hard knee.</Point>
-                <Point title="Stereo">Width or channel balance — always with a mono-compatibility check, because width that only lives in the sides vanishes in a fold.</Point>
-                <Point title="Meters">Peak and true-peak, loudness (the BS.1770 family), phase correlation, spectrum. They verify a decision made by listening; they do not make it. The meter on the display reads the client's mix through LEVEL (a plain gain): short-term and integrated loudness and true peak are measured from the render, and true peak over the −1 dBTP line reads red.</Point>
+                <Point title="EQ">Broad tonal shaping (shelves, tilt) and problem correction (narrow). Compare at matched level, because a shelf changes loudness as well as tone.</Point>
+                <Point title="Dynamics">Compression for density and shape, limiting for a peak ceiling, and other dynamics tools when the job needs them. The curve on the display is static, so it cannot show attack or release; it is drawn with a hard knee.</Point>
+                <Point title="Stereo">Width or channel balance — always with a mono-compatibility check, because sound that is only in the sides disappears when left and right are summed to mono.</Point>
+                <Point title="Meters">Peak and true-peak, loudness (the BS.1770 family), phase correlation, spectrum. They verify a decision made by listening; they do not make it. The meter on the display reads the client's mix through LEVEL (a plain gain): short-term and integrated loudness and true peak are measured from the render, and a true peak over the −1 dBTP line turns red.</Point>
               </Card>
             </>
           ),
@@ -130,9 +130,9 @@ export function Mod4Tools({ onAnswered }: ModuleProps) {
             <>
               <SectionTitle>ANALOG EQUIPMENT (OPTIONAL)</SectionTitle>
               <Card>
-                <Point title="What it is">Optional EQs, compressors, converters and routing in the analog domain, inserted around the digital session.</Point>
-                <Point title="What it is not">A requirement, or a mark of quality. Excellent masters are made entirely in the box and entirely out of it.</Point>
-                <Point title="How to compare honestly">The same way as everything else: the same goal, matched level, a bypass, a second system. Neither analog nor digital is superior; they are different tools with different conveniences — recall, precision, workflow, color.</Point>
+                <Point title="What it is">Analog EQs, compressors, converters and routing that you can add to a digital session.</Point>
+                <Point title="What it is not">It is not a requirement or a mark of quality. Some excellent masters are made entirely in software, and some entirely on analog gear.</Point>
+                <Point title="How to compare honestly">The same way as everything else: the same goal, matched level, a bypass, a second system. Neither analog nor digital is superior; they are different tools with different strengths, such as recall, precision, workflow and color.</Point>
               </Card>
             </>
           ),
@@ -140,7 +140,7 @@ export function Mod4Tools({ onAnswered }: ModuleProps) {
         {
           key: 'practice', title: 'Choose a tool for the job', kind: 'PRACTICE', layout: 'read',
           body: (
-            <ScenarioDeck scenarios={TOOL_SCENARIOS} keepOrder compact onAnswered={onAnswered} intro="A listening goal → which tool, or which next CHECK, might help. The feedback emphasizes listening and verification; there are no preset answers in a real session either." />
+            <ScenarioDeck scenarios={TOOL_SCENARIOS} keepOrder compact onAnswered={onAnswered} intro="Each card gives you a listening goal. Choose the tool, or the next CHECK, that might help. A real session has no preset answers, so the feedback is about listening and checking." />
           ),
         },
         {

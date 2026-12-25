@@ -15,10 +15,10 @@ export const C02_SPEC: AmpPagesSpec = {
   shows: [{ id: 'guitar', label: 'ELECTRIC GUITAR, FACE-ON', blurb: 'A solid-body electric guitar. On its own it is very quiet: the pickups turn the strings’ motion into a small signal for the amp.' }],
   instParts: [
     { id: 'el.strings', title: 'STRINGS', text: 'Steel strings, stretched between the nut and the bridge. Picked or plucked, they vibrate — but a solid-body guitar barely sounds in the air. Their motion is what the pickups sense.' },
-    { id: 'el.pickups', title: 'PICKUPS', text: 'Magnets wound with fine wire, under the strings. A steel string moving over one makes a small electrical signal. Each pickup senses its own spot on the strings: the neck pickup rounder, the bridge pickup brighter.' },
+    { id: 'el.pickups', title: 'PICKUPS', text: 'Magnets wound with fine wire, under the strings. A steel string moving over one makes a small electrical signal. Each pickup senses its own spot on the strings: the neck pickup sounds rounder, and the bridge pickup sounds brighter.' },
     { id: 'el.controls', title: 'VOLUME, TONE AND SELECTOR', text: 'The player chooses the pickups and shapes the tone here. These settings are part of their sound — ask, and leave them as set while you place the mic.' },
     { id: 'el.jack', title: 'OUTPUT JACK', text: 'The instrument cable starts here, to the pedals and the amp. The signal is small: it needs the amp to drive a speaker.' },
-    { id: 'el.bridge', title: 'BRIDGE', text: 'One fixed end of the vibrating string. The pickup nearest it sits where the note itself barely moves the string.' },
+    { id: 'el.bridge', title: 'BRIDGE', text: 'One fixed end of the vibrating string. The pickup nearest it sits where the string moves very little at its lowest frequency (the fundamental).' },
     { id: 'el.neck', title: 'NECK AND FRETS', text: 'Pressing a string against a fret shortens the part that vibrates — and raises the note.' },
     { id: 'el.head', title: 'HEADSTOCK AND TUNERS', text: 'The tuners set each string’s tension, and so its pitch.' },
     { id: 'el.body', title: 'BODY', text: 'Solid wood that holds the pickups, the bridge and the controls. It shapes how the strings sustain, but it is not what you mic.' },
@@ -33,8 +33,8 @@ export const C02_SPEC: AmpPagesSpec = {
   micDefault: 'instDynCard',
   pairs: ['rear', 'di'],
   mic: {
-    intro: 'No brand is required. Choose by what the job needs: the pattern, the power it needs, its size and how it mounts, and the level it is rated for. Dynamics are common close up, especially live; a condenser — or a ribbon, where its maker allows — can be tried when its rating, mounting and power suit the amp and the room. Compare by ear on the amp in front of you.',
-    mountLine: (m) => (m.address === 'side' ? 'Mount: a stand in front of the speaker, its marked front side facing the cone' : 'Mount: a stable stand in front of the speaker, kept off the grille cloth'),
+    intro: 'No brand is required. Choose a mic by what the job needs: its pattern, the power it needs, its size, how it mounts, and the level it is rated for. Dynamics are common close up, especially live; a condenser — or a ribbon, where its maker allows — can be tried when its rating, mounting and power suit the amp and the room. Compare by ear on the amp in front of you.',
+    mountLine: (m) => (m.address === 'side' ? 'Mount: a stand in front of the speaker, with the mic’s marked front side facing the cone' : 'Mount: a stable stand in front of the speaker, kept off the grille cloth'),
   },
   practice: {
     orderNote: 'A one-mic guitar-amp setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
@@ -42,11 +42,11 @@ export const C02_SPEC: AmpPagesSpec = {
     secondId: 'eg.prac.3',
     mixIds: ['eg.mix.1', 'eg.mix.2', 'eg.mix.3'],
     mixIntro: 'Three cards from earlier modules, mixed: what to measure from, when to stop for an electrical fault, and polarity versus delay.',
-    sheetNote: 'For a real amp, with the player’s agreement and the amp off or muted while anything moves. Write tendencies in words — what you heard, not a promised result.',
+    sheetNote: 'Use this sheet with a real amp. Get the player’s agreement first, and keep the amp off or muted while anything is being moved. Write down what you heard in your own words. Treat it as a tendency, not a promised result.',
   },
   notes: {
-    beam: 'Most guitar amps use 10 in or 12 in speakers: a 12 in cone, as drawn here, beams a little sooner than a 10 in as the frequency rises. Off the axis, the highs fall away first.',
-    spots: 'On a guitar amp, the dust cap’s edge is a common first aim. Toward the center tends to add brightness and pick attack — and fizz on a driven tone; toward the edge tends to be smoother and darker. Speakers vary: check by ear.',
+    beam: 'Most guitar amps use 10 in or 12 in speakers. As the frequency rises, a 12 in cone, as drawn here, narrows its sound into a beam a little sooner than a 10 in cone. Off the axis, the highs fall away first.',
+    spots: 'On a guitar amp, the dust cap’s edge is a common first aim. A mic toward the center tends to add brightness and pick attack — and fizz on a driven tone; a mic toward the cone’s edge tends to sound smoother and darker. Speakers vary: check by ear.',
     place: 'This combo’s speaker sits off-center under the controls — the zones sit on the speaker, not on the middle of the grille. The open back’s zone (behind the amp) starts outside the clear air space the amp needs behind it.',
     context: 'A close mic on a stable stand gives isolation and repeatability on stage; the PA then adds what the stage sound lacks, rather than doubling it.',
   },

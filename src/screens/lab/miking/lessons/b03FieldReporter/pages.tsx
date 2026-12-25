@@ -43,14 +43,14 @@ function useTools(): MikingStep[] {
     words: {
       looking: 'From above · a reporter and a guest, one handheld between them · a side view in the corner',
       prompt: 'Slide MIC AT from the reporter, through the shared place at chest height, to the guest. Change WHO SPEAKS, the MIC, its AIM, and where the LOUD SOURCE is.',
-      done: 'The shared omni is an easy start in a quiet place — it favors neither voice and needs no rushed aiming. When the street is loud, move it to whoever is speaking, just before they start. A directional handheld needs to point at the speaking mouth, close: pointed between two people, it serves neither.',
+      done: 'The shared omni is an easy start in a quiet place — it favors neither voice and needs no rushed aiming. When the street is loud, move it to whoever is speaking, just before they start. A directional handheld needs to be close to the speaking mouth and pointed at it. Pointed between two people, it serves neither.',
     },
   });
   const wind = useReporterWindStep({
     words: {
       looking: 'The reporter’s handheld, close up',
       prompt: 'Add a layer with COVER, then change PLACE. Read what reaches the capsule.',
-      done: 'Check the wind at the capsule, not the forecast: a fitted foam for light air, a fitted fur for stronger wind — and when even that buffets, turn the pair or move to a sheltered, permitted spot. No layer makes a mic immune, and none is waterproof.',
+      done: 'Check the wind at the capsule, not in the forecast: use a fitted foam for light wind and a fitted fur for stronger wind. If the wind still buffets the mic, have the two people turn or move to a sheltered, permitted spot. No layer makes a mic immune, and none is waterproof.',
     },
   });
   return [interview, wind];
@@ -61,7 +61,7 @@ const B03Sound = makeBroadcastSound({
   // (the cut-away: the talker at frame V's lips — the guest)
   who: 'talker.guest',
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a guest who turns toward the camera or an interpreter drifts off a directional handheld’s front and sounds duller — the reporter re-aims. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: a guest who turns toward the camera or an interpreter drifts off a directional handheld’s front and sounds duller — the reporter re-aims. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real interview sounds depends on the voices, the mic, the wind and the street. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -101,7 +101,7 @@ const B03Setting = makeBroadcastSetting({
           id: 'cue',
           label: 'CUES',
           options: [
-            { id: 'ifb', label: 'Earpiece', blurb: 'The producer’s cues to the reporter’s earpiece.', sends: { prod: ['ifb'] } },
+            { id: 'ifb', label: 'Earpiece', blurb: 'The producer’s cues go to the reporter’s earpiece only.', sends: { prod: ['ifb'] } },
             { id: 'air', label: 'On air', blurb: 'The producer’s cues end up in the program.', sends: { prod: ['ifb', 'program'] } },
           ],
         },
@@ -117,12 +117,12 @@ const B03Setting = makeBroadcastSetting({
       words: {
         looking: 'A signal-flow drawing · the handheld, the camera’s mic, the return and the cues',
         prompt: 'TRACE each source. Then send the RETURN to a loudspeaker, put the CUES on air, and feed the LIVE EVENT’s PA — and read what each one changes.',
-        done: 'The handheld on the program and the recorder, the camera’s mic recorded as a reference, the return and the cues only in the reporter’s earpiece: a clean plan. Mute the paths you are not using — on purpose.',
+        done: 'The handheld feeds the program and the recorder, the camera’s mic is recorded as a reference, and the return and the cues go only to the reporter’s earpiece. That is a clean plan. Mute every path you are not using.',
       },
       points: [
-        { title: 'CHECK THE PROGRAM, NOT A METER', text: 'Monitor the actual program channel in comfortable headphones: clipping, a low level, an unexpected mute, a switching fault. A clean meter at setup is not proof through a moving crowd.' },
-        { title: 'A LOCAL PA', text: 'At a live event the handheld may also feed a loudspeaker. Two things decide how close the mic gets to feedback: what goes to it, and where a directional mic’s rejection is aimed. An omni held close may suit the broadcast and need a different plan for loud local speakers.' },
-        { title: 'THE FALLBACK', text: 'A cabled mic, a coordinated spare wireless channel, or a sheltered position nearby — tested before going live. The radio channels and the range are checked with the responsible technician.' },
+        { title: 'CHECK THE PROGRAM, NOT A METER', text: 'Monitor the actual program channel in comfortable headphones. Listen for clipping, a low level, an unexpected mute or a switching fault. A good meter reading at setup does not prove that the signal will hold once a crowd is moving around you.' },
+        { title: 'A LOCAL PA', text: 'At a live event the handheld may also feed a loudspeaker. Two things decide how close the mic gets to feedback: what is sent to the loudspeaker, and where a directional mic’s rejection is aimed. An omni held close may suit the broadcast but still need a different plan for loud local speakers.' },
+        { title: 'THE FALLBACK', text: 'Have a fallback ready: a cabled mic, a coordinated spare wireless channel, or a sheltered position nearby. Test it before going live. Check the radio channels and the range with the responsible technician.' },
       ],
     }),
 });

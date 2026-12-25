@@ -137,9 +137,9 @@ export type AmpPagesSpec = {
 };
 
 const AXES: AxisWords = {
-  x: { label: 'OUT FROM THE GRILLE', short: 'OUT', blurb: 'Toward or away from the amp (x). Distances are read from the grille.', fmt: (v) => `${fmtLen(Math.abs(v - G))} ${v >= G ? 'in front of' : 'behind'} the grille` },
-  y: { label: 'UP–DOWN', short: 'HEIGHT', blurb: 'Up or down across the speaker (y). Height above the floor is not shown.', fmt: (v) => `${fmtLen(Math.abs(v))} ${v <= 0 ? 'above' : 'below'} the cone axis` },
-  z: { label: 'ACROSS', short: 'ACROSS', blurb: 'Left or right across the speaker (z).', fmt: (v) => `${fmtLen(Math.abs(v))} to the ${v >= 0 ? 'right' : 'left'} of the axis` },
+  x: { label: 'OUT FROM THE GRILLE', short: 'OUT', blurb: 'Toward or away from the amp. Distances are read from the grille.', fmt: (v) => `${fmtLen(Math.abs(v - G))} ${v >= G ? 'in front of' : 'behind'} the grille` },
+  y: { label: 'UP–DOWN', short: 'HEIGHT', blurb: 'Up or down across the speaker. Height above the floor is not shown.', fmt: (v) => `${fmtLen(Math.abs(v))} ${v <= 0 ? 'above' : 'below'} the cone axis` },
+  z: { label: 'ACROSS', short: 'ACROSS', blurb: 'Left or right across the speaker.', fmt: (v) => `${fmtLen(Math.abs(v))} to the ${v >= 0 ? 'right' : 'left'} of the axis` },
 };
 const AIM_WORDS = { az: 'Swing the front left or right (seen from above).', el: 'Tilt the front up or down (seen from the side).' };
 const now = (rig: Rig, slots: MicSlot[]) => slots.map((s) => micSentence(rig, s, { outside: 'outside the amp' })).join(' ');
@@ -171,7 +171,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
     const aIdx = Math.max(0, aParts.findIndex((p) => p.id === aPart));
     const extras = useMemo(() => ampExtras(spec.rig, aPart), [aPart]);
     const viewOpts = [
-      { id: 'front', label: 'FROM THE FRONT', blurb: 'As you meet it, with its grille cloth — switch the cloth off to find the speaker behind it.' },
+      { id: 'front', label: 'FROM THE FRONT', blurb: 'As you first see it, with its grille cloth on. Switch the cloth off to find the speaker behind it.' },
       { id: 'side', label: 'CUT, FROM THE SIDE', blurb: 'Cut through the miked speaker’s middle: the cone, the magnet, the box and the back.' },
       { id: 'top', label: 'CUT, FROM ABOVE', blurb: 'The same cut seen from above.' },
       { id: 'face', label: 'ONE SPEAKER, FACE-ON', blurb: 'One speaker up close: dust cap, cone, surround and frame.' },
@@ -188,7 +188,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         kind: 'TRY',
         layout: 'rack',
         rack: {
-          render: (w, h) => <ElectricExplorer w={w} h={h} show={show} highlight={shown?.id ?? null} pickupLit={null} onTapPart={pick} accessibilityLabel={`${showMeta.label.toLowerCase()}.${shown ? ` Highlighted: the ${shown.title.toLowerCase()}.` : ''}`} />,
+          render: (w, h) => <ElectricExplorer w={w} h={h} show={show} highlight={shown?.id ?? null} pickupLit={null} onTapPart={pick} accessibilityLabel={`${showMeta.label.toLowerCase()}.${shown ? ` Highlighted: ${shown.title.toLowerCase()}.` : ''}`} />,
           badge: parts.length > 1 ? 'A simplified drawing with typical proportions · tap a part' : 'A simplified drawing with typical proportions',
           bezel: [
             { k: 'PART', v: shown ? shown.title.split(' ')[0] : 'TAP ONE', flex: 1.4 },
@@ -251,7 +251,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
               highlight={aPart}
               onTapPart={aPick}
               extras={extras}
-              accessibilityLabel={`${CABINETS[kind].label}, ${viewOpts.find((v) => v.id === view)!.label.toLowerCase()}.${aShown ? ` Highlighted: the ${aShown.label}.` : ''} The miked speaker is ringed.`}
+              accessibilityLabel={`${CABINETS[kind].label}, ${viewOpts.find((v) => v.id === view)!.label.toLowerCase()}.${aShown ? ` Highlighted: the ${aShown.label}.` : ''}${view === 'front' ? ' The miked speaker is ringed.' : ''}`}
             />
           ),
           badge: view === 'front' ? (cloth ? 'From the front · the miked speaker ringed in amber · its dust cap marked through the cloth' : 'The grille cloth taken away IN THE DRAWING only — never on a real amp') : view === 'face' ? 'One speaker face-on · tap a part' : 'Cut through the speaker’s middle · tap a part',
@@ -293,7 +293,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
             ) : (
               <Note>{`The instrument makes a small electrical signal; the amplifier turns it into the power that moves a speaker cone; the cone pushes the air; the mic hears the air. The grille cloth hides the speaker — find it before you place a mic.`}</Note>
             )}
-            {spec.rig === 'bass' ? <Note>In a cabinet with several speakers, close in, a mic hears mostly the one it faces, and the middle of the grille may fall between two of them. Ask which speaker the player likes best, and mark it from outside with the amp off or muted.</Note> : <Note>The combo’s speaker sits off-center, under the controls: the middle of the grille is not the middle of the speaker. Find the speaker itself.</Note>}
+            {spec.rig === 'bass' ? <Note>In a cabinet with several speakers, a close mic hears mostly the speaker it faces, and the middle of the grille may fall between two of them. Ask which speaker the player likes best, and mark it from outside with the amp off or muted.</Note> : <Note>The combo’s speaker sits off-center, under the controls: the middle of the grille is not the middle of the speaker. Find the speaker itself.</Note>}
             <Note tone="warn">Never open an amp’s chassis or change its speaker wiring to place a mic: the inside is hot and carries dangerous voltages.</Note>
           </>
         ),
@@ -451,7 +451,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
               swing={swing}
               pickups={st.spec.pickups}
               lit={pu}
-              accessibilityLabel={`${st.name}, vibrating in harmonic ${harm} at ${fmtHz(harm * f)}, drawn larger than it moves. The ${puShort.toLowerCase()} pickup ${still ? 'sits at a still point of this shape and senses almost none of it' : `senses ${Math.round(weight * 100)} percent of this harmonic’s peak`}.`}
+              accessibilityLabel={`${st.name}, vibrating in harmonic ${harm} at ${fmtHz(harm * f)}, with the movement drawn larger than it really is. The ${puShort.toLowerCase()} pickup ${still ? 'sits at a still point of this shape and senses almost none of it' : `senses ${Math.round(weight * 100)} percent of this harmonic’s peak`}.`}
             />
           ),
           badge: 'An ideal string · motion drawn much larger · silent · blue dots = still points',
@@ -491,7 +491,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
             { k: 'EVENT', v: `${shown}`, flex: 0.8 },
             { k: 'CONE', v: shown >= 2 ? 'FORWARD' : 'AT REST', flex: 1.1 },
             { k: 'FRONT AIR', v: shown >= 3 ? 'PUSHED' : '—', flex: 1.1 },
-            { k: 'BACK AIR', v: shown >= 3 ? (coneBack === 'open' ? 'PULLED · OUT' : 'PULLED · IN BOX') : '—', flex: 1.4 },
+            { k: 'BACK AIR', v: shown >= 3 ? (coneBack === 'open' ? 'PULLED · OPEN' : 'PULLED · IN BOX') : '—', flex: 1.4 },
           ],
           params: [
             tapsWhenFew({ kind: 'fader', id: 'step', label: 'EVENT', value: (shown - 1) / Math.max(1, n - 1), onChange: (v) => goTo(1 + Math.round(v * (n - 1))), format: () => `${stage.title.toLowerCase()}`, formatShort: () => `${shown}` }, n, shown - 1, (i) => `${i + 1} · ${S.stages[i].title}`, (i) => goTo(i + 1)),
@@ -504,7 +504,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
               selectedId: coneBack,
               onSelect: (id) => setConeBack(id as Back),
               options: [
-                { id: 'open', label: 'OPEN BACK', blurb: 'As on many guitar combos: the back of the cone sounds out behind, opposite in polarity.' },
+                { id: 'open', label: 'OPEN BACK', blurb: 'As on many guitar combos: the sound from the back of the cone comes out behind the cabinet, opposite in polarity.' },
                 { id: 'closed', label: 'CLOSED BACK', blurb: 'As on a sealed cabinet: the sound from the back of the cone stays in the box.' },
               ],
             },
@@ -513,7 +513,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         },
         well: (
           <>
-            <Landing looking={`Side view · a speaker cut open · ${coneBack} back`} prompt="Go EVENT by EVENT through the four events, or PLAY ONCE — it stops at the end." />
+            <Landing looking={`Side view · a speaker cut open · ${coneBack} back`} prompt="Use EVENT to go through the four events one at a time, or tap PLAY ONCE — it stops at the end." />
             <Card>
               <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stageText(shown - 1)}</Point>
             </Card>
@@ -527,8 +527,8 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         kind: 'COMPARE',
         layout: 'rack',
         rack: {
-          render: (w, h) => <BeamDisplay w={w} h={h} fHz={fHz} micDeg={micDeg} accessibilityLabel={`How a 12 inch speaker spreads its sound at ${fmtHz(fHz)}, a simplified picture. A mic ${micDeg} degrees off the speaker's axis is ${atMic <= -39.5 ? 'in a deep dip' : fmtDb(atMic)} from on-axis.`} />,
-          badge: 'A simplified picture: a rigid disc the size of a 12 in cone, in an endless wall, far away',
+          render: (w, h) => <BeamDisplay w={w} h={h} fHz={fHz} micDeg={micDeg} accessibilityLabel={`How a 12 inch speaker spreads its sound at ${fmtHz(fHz)}, a simplified picture. A mic ${micDeg} degrees off the speaker's axis is ${atMic <= -39.5 ? 'in a deep dip' : `${fmtDb(atMic)} compared with the level on axis`}.`} />,
+          badge: 'A simplified picture: a rigid disc the size of a 12 in cone, in an endless wall, heard from far away',
           bezel: [
             { k: 'PITCH', v: fmtHz(fHz), flex: 1 },
             { k: 'MIC OFF AXIS', v: `${micDeg}°`, flex: 1.1 },
@@ -543,12 +543,12 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         },
         well: (
           <>
-            <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide PITCH from low to high and watch the spread narrow. Then move the MIC off the axis." />
+            <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide PITCH from low to high and watch the spread narrow. Then use MIC ANGLE to move the mic off the axis." />
             <Card>
               <Point title={half == null ? 'LOW FREQUENCIES: IT SPREADS WIDE' : 'HIGHER FREQUENCIES: IT BEAMS'}>{half == null ? 'At low frequencies the cone is small next to the wavelength, so the sound spreads to the sides almost as strongly as straight ahead.' : `Here the cone is large next to the wavelength, so the sound narrows into a beam: half the level (−6 dB) by about ±${Math.round(half)}° off the axis. A mic off to the side hears less of these highs.`}</Point>
             </Card>
             <Note>{spec.notes.beam}</Note>
-            <Note>{`This beam is a far-field picture: at ${fmtHz(fHz)} it applies from about ${fmtLen(farFrom)} out. A close mic sits in the speaker’s near field, where the spot it faces on the cone matters more — the next step.`}</Note>
+            <Note>{`This picture shows how the speaker spreads its sound far away (its far field). At ${fmtHz(fHz)} it applies from ${fmtLen(farFrom)} out. A close mic sits in the speaker’s near field, where the spot it faces on the cone matters more. The next step shows this.`}</Note>
           </>
         ),
       },
@@ -571,7 +571,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         },
         well: (
           <>
-            <Landing looking="One speaker, face-on" prompt="Tap SPOT and pick one: the center, the dust-cap edge or toward the edge. Each is a place to aim a close mic." />
+            <Landing looking="One speaker, face-on" prompt="Tap SPOT and pick one: the center, the dust-cap edge or a spot toward the edge. Each is a place to aim a close mic." />
             <Card>
               <Point title={SPOT_WORDS[spot].title}>{SPOT_WORDS[spot].text}</Point>
             </Card>
@@ -591,7 +591,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
               <Point title="THE HELD TONE">{S.body}</Point>
             </Card>
             <Note>A mic on the amp hears AIR — the speaker, the box and the room. A DI or the amp’s direct output is a separate electrical signal, taken earlier in the chain: it does not carry the speaker, the box or the room (unless it imitates one). Label each as its own source.</Note>
-            {!reached || stringOwed ? <Note tone="warn">{`Still to do for this page’s credit: ${stringOwed ? (st.steel ? 'step through three harmonics and move the bar' : 'step through three harmonics and try two pickups') : ''}${stringOwed && !reached ? ', and ' : ''}${!reached ? 'step the cone through to the end' : ''}.`}</Note> : null}
+            {!reached || stringOwed ? <Note tone="warn">{`Still to do for this page’s credit: ${stringOwed ? (st.steel ? 'step through three harmonics and move the bar' : 'step through three harmonics and try two pickups') : ''}${stringOwed && !reached ? ', and ' : ''}${!reached ? 'go through all four events of the speaker cone' : ''}.`}</Note> : null}
             <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'sound')} answers={answers} onAnswered={onAnswered} />
           </>
         ),
@@ -616,7 +616,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
             ...it,
             label: 'the volume pedal',
             short: 'VOL PEDAL', // ≤ 9 characters: the dock readout's short form keeps it whole
-            note: 'The cable leaves the output jack on the steel’s body, like any electric guitar, and runs through the volume pedal — a separate box on the floor — to the DI and the amp. The pitch pedals and knee levers only move rods to the changer: no signal goes through them.',
+            note: 'The cable leaves the output jack on the steel’s body, as on any electric guitar, and runs through the volume pedal — a separate box on the floor — to the DI and the amp. The pitch pedals and knee levers only move rods to the changer: no signal goes through them.',
           }
         : it;
     };
@@ -657,14 +657,14 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
               onTap={pickC}
               shortOf={pathShortOf}
               badPatch={patch === 'desk'}
-              accessibilityLabel={`The signal path. Top, the air path: ${chainItems.filter((i) => !['dibox', 'ampdi'].includes(i.id)).map((i) => i.label).join(', then ')}. Below, drawn apart: ${spec.chain.diBox ? (diLast ? 'a DI box after the volume pedal and before the amp, its output to the desk' : 'a DI box between the instrument and the amp, its output to the desk') : ''}${spec.chain.diBox && spec.chain.ampDirect ? '; and ' : ''}${spec.chain.ampDirect ? 'the amp’s own direct output to the desk' : ''} — separate electrical sources.${patch === 'desk' ? ' Shown struck out in red: a speaker output patched into the mixer, which is never done.' : ''}${cs ? ` Highlighted: ${cs.label}.` : ''}`}
+              accessibilityLabel={`The signal path. Top, the air path: ${chainItems.filter((i) => !['dibox', 'ampdi'].includes(i.id)).map((i) => i.label).join(', then ')}. Below, drawn apart: ${spec.chain.diBox ? (diLast ? 'a DI box after the volume pedal and before the amp, its output to the mixer' : 'a DI box between the instrument and the amp, its output to the mixer') : ''}${spec.chain.diBox && spec.chain.ampDirect ? '; and ' : ''}${spec.chain.ampDirect ? 'the amp’s own direct output to the mixer' : ''} — separate electrical sources.${patch === 'desk' ? ' Shown struck out in red: a speaker output patched into the mixer. Never do this.' : ''}${cs ? ` Highlighted: ${cs.label}.` : ''}`}
             />
           ),
           badge: 'Blue = the air a mic hears · amber dashes = a separate electrical path · brown = speaker cable',
           bezel: [
             { k: 'ITEM', v: cs ? cs.short : 'TAP ONE', flex: 1.4 },
             { k: 'FOR A MIC', v: cs ? cs.tag : '—', flex: 1.3 },
-            { k: 'SPEAKER OUT →', v: patch === 'cab' ? 'CABINET' : 'DESK', sub: verdict === 'ok' ? 'correct' : 'never', tint: verdict === 'ok' ? '#5bff85' : '#ff5a48', flex: 1.3 },
+            { k: 'SPEAKER OUT →', v: patch === 'cab' ? 'CABINET' : 'MIXER', sub: verdict === 'ok' ? 'correct' : 'never', tint: verdict === 'ok' ? '#5bff85' : '#ff5a48', flex: 1.3 },
           ],
           params: [
             tapsWhenFew(
@@ -689,12 +689,12 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
               kind: 'options',
               id: 'patch',
               label: 'PATCH',
-              valueLabel: patch === 'cab' ? 'TO CAB' : 'TO DESK',
+              valueLabel: patch === 'cab' ? 'TO CAB' : 'TO MIXER',
               selectedId: patch,
               onSelect: (id) => setPatch(id as 'cab' | 'desk'),
               options: [
                 { id: 'cab', label: 'SPEAKER OUT → THE CABINET', blurb: 'By a speaker cable, as the amp’s manual says — to a speaker, or to a load box or DI made for speaker level.' },
-                { id: 'desk', label: 'SPEAKER OUT → A DESK INPUT', blurb: 'Shown so you can recognize it — never do it: a speaker output carries high power.' },
+                { id: 'desk', label: 'SPEAKER OUT → A MIXER INPUT', blurb: 'Shown so you can recognize it — never do it: a speaker output carries high power.' },
               ],
             },
           ],
@@ -702,15 +702,15 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         },
         well: (
           <>
-            <Landing looking="From the strings to the desk" prompt="Tap each link — or step through ITEM. Which path is the air, and which are wires?" />
+            <Landing looking="From the strings to the mixer" prompt="Tap each link — or step through ITEM. Which path is the air, and which are wires?" />
             {cs ? (
               <Card>
                 <Point title={cs.label.toUpperCase()}>{cs.note}</Point>
               </Card>
             ) : (
-              <Note>The mic hears the air the speaker moves. A DI or the amp’s direct output is an electrical copy taken earlier in the chain: its own source, not a copy of the mic.</Note>
+              <Note>The mic hears the air the speaker moves. A DI or the amp’s direct output is a separate electrical signal, taken earlier in the chain. It is a source of its own, not the sound the mic hears.</Note>
             )}
-            {patch === 'desk' ? <Note tone="warn">Never patch a speaker output into a mic input, a line input or an ordinary DI: it carries high power and can damage the desk, the amp and hearing. Speaker outputs go to a speaker, by a speaker cable — and some amps must never run without their speaker connected. Read the amp’s own manual; when unsure, stop and ask a qualified technician.</Note> : null}
+            {patch === 'desk' ? <Note tone="warn">Never patch a speaker output into a mic input, a line input or an ordinary DI: it carries high power and can damage the mixer, the amp and your hearing. Speaker outputs go to a speaker, by a speaker cable — and some amps must never run without their speaker connected. Read the amp’s own manual; when unsure, stop and ask a qualified technician.</Note> : null}
           </>
         ),
       },
@@ -720,7 +720,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         kind: 'LEARN',
         layout: 'rack',
         rack: {
-          render: (w, h) => <BacklinePlan v2={BACKLINE_V2} w={w} h={h} who={spec.who} scene={scene} wedges={lesson.live.wedges} highlight={sel} onTap={setSel} shortOf={(id) => planItems.find((i) => i.id === id)?.short ?? shortOf(id)} accessibilityLabel={`${scene === 'stage' ? 'A stage' : 'A studio room'} from above: the amp, the player and their keep-clear space, a DI box, the other amp${scene === 'stage' ? ', the monitor wedge, the drum kit, the PA and the audience' : ''}.${ps ? ` Highlighted: ${ps.label}.` : ''}`} />,
+          render: (w, h) => <BacklinePlan v2={BACKLINE_V2} w={w} h={h} who={spec.who} scene={scene} wedges={lesson.live.wedges} highlight={sel} onTap={setSel} shortOf={(id) => planItems.find((i) => i.id === id)?.short ?? shortOf(id)} accessibilityLabel={`${scene === 'stage' ? 'A stage' : 'A studio room'} from above: the amp, the player and their keep-clear space, a DI box and the other amp${scene === 'stage' ? ', with the monitor wedge, the drum kit, the PA and the audience' : ''}.${ps ? ` Highlighted: ${ps.label}.` : ''}`} />,
           badge: scene === 'stage' ? 'From above · a typical layout · gray dashes = the player’s space, keep clear' : 'From above · a typical studio room',
           bezel: [
             { k: 'ITEM', v: ps ? ps.short : 'TAP ONE', flex: 1.4 },
@@ -785,9 +785,9 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         body: (
           <>
             <Card>
-              <Point title="ASK THE PLAYER FIRST">{spec.who === 'steel' ? 'Which neck and pickup, the volume-pedal range, the effects and the amp settings that make their sound. Then listen from a safe spot while they play the real passage — quiet swells and the strongest attacks — at its real level.' : 'The instrument, the pickups, the pedals, the amp channel and the level they will really play at. Then listen from a safe spot while they play the real part — the quietest and the strongest passages.'}</Point>
+              <Point title="ASK THE PLAYER FIRST">{spec.who === 'steel' ? 'Ask which neck and pickup they use, and about the volume-pedal range, the effects and the amp settings that make their sound. Then listen from a safe spot while they play the real passage — quiet swells and the strongest attacks — at its real level.' : 'Ask about the instrument, the pickups, the pedals, the amp channel and the level they will really play at. Then listen from a safe spot while they play the real part — the quietest and the strongest passages.'}</Point>
               <Point title="WORK WITH THE AMP AS IT IS">The amp’s settings and its speaker are the player’s sound. Keep them as set while you compare positions; mic the amp they bring.</Point>
-              <Point title="ELECTRICAL SAFETY">Do not open a chassis, defeat a safety ground (the power plug’s ground pin), change speaker wiring or block an amp’s vents for a miking exercise. A DI’s ground-lift switch is different: it lifts only the audio ground at its XLR, a normal control — use it as its manual says. Follow the amp’s own manual for its speaker load and direct outputs. Stop for hum from a damaged cable, a hot smell, smoke or any shock, and involve a qualified technician.</Point>
+              <Point title="ELECTRICAL SAFETY">Do not open a chassis, defeat a safety ground (the power plug’s ground pin), change speaker wiring or block an amp’s vents for a miking exercise. A DI’s ground-lift switch is different: it lifts only the audio ground at its XLR, a normal control — use it as its manual says. Follow the amp’s own manual for its speaker load and direct outputs. Stop if a damaged cable hums, if you notice a hot or burning smell or smoke, or if anyone gets a shock of any kind, and involve a qualified technician.</Point>
             </Card>
             <Note tone="warn">Protect your hearing at soundcheck. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Staying below them is not a promise of safety. These are limits for PEOPLE, measured where a person listens, and they have nothing to do with a microphone’s maximum SPL rating. Keep levels and repetitions down, and use hearing protection.</Note>
             <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'setting')} answers={answers} onAnswered={onAnswered} />
@@ -811,12 +811,12 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
     const [exStep, setExStep] = useState(0);
     const exShown = ex.shown('A');
     const worked: { title: string; text: string; cell: number }[] = [
-      { title: 'WHERE TO BEGIN', text: `${exZone.label}. After our research, this is one place we suggest you begin — a starting point, not a rule, and not a promise of a sound.`, cell: 3 },
-      { title: 'THE SPEAKER', text: spec.worked?.speaker ?? `In front of the speaker that is really sounding — found from outside the grille with the amp off or muted. ${spec.rig === 'combo' ? 'On this combo it sits off-center, under the controls.' : 'On this cabinet, one woofer — not the gap between two.'}`, cell: 1 },
+      { title: 'WHERE TO BEGIN', text: `${exZone.label}. After our research, this is one place we suggest you begin — a starting point, not a rule, and not a promise of a certain sound.`, cell: 3 },
+      { title: 'THE SPEAKER', text: spec.worked?.speaker ?? `In front of the speaker that is really making the sound. Find that speaker from outside the grille, with the amp off or muted. ${spec.rig === 'combo' ? 'On this combo it sits off-center, under the controls.' : 'On this cabinet, aim at one woofer, not at the gap between two.'}`, cell: 1 },
       { title: 'THE DISTANCE', text: `${exZone.band} The readout measures from the grille cloth to the mic’s FRONT, rounded to ≈ 5 mm.`, cell: 0 },
       { title: 'ACROSS THE CONE', text: spec.worked?.across ?? 'Off the cone axis by about the dust cap’s radius: aimed at the line where the dust cap meets the cone. The readouts show how far off the axis the mic sits.', cell: 1 },
-      { title: 'THE AIM', text: `Facing the speaker — the lab counts anything within ±${exZone.aim?.maxOffAxis ?? 20}°. Distance, the spot across the cone and the angle are separate things to try, one at a time.`, cell: 2 },
-      { title: 'CLEARANCE', text: spec.worked?.clearance ?? `Off the grille cloth — never touching it — on a stable stand, the cable routed away from the player’s ${spec.who === 'steel' ? 'pedals, knee levers and volume pedal' : 'feet and pedalboard'} and from the amp’s hot vents.`, cell: 3 },
+      { title: 'THE AIM', text: `The mic faces the speaker. The lab counts any angle within ±${exZone.aim?.maxOffAxis ?? 20}° as facing it. Distance, the spot across the cone and the angle are separate things to try, one at a time.`, cell: 2 },
+      { title: 'CLEARANCE', text: spec.worked?.clearance ?? `Keep the mic off the grille cloth, never touching it, and on a stable stand. Route the cable away from the player’s ${spec.who === 'steel' ? 'pedals, knee levers and volume pedal' : 'feet and pedalboard'} and from the amp’s hot vents.`, cell: 3 },
     ];
     const wk = worked[exStep];
     const partShort = stopShortOf(lesson.model);
@@ -938,11 +938,11 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         },
         well: (
           <>
-            <Landing looking={`Worked example · ${micType(spec.micDefault).label.toLowerCase()} · ${spec.ampNoun}`} prompt="Step through how this starting point is read, piece by piece. The lit readout and the mark on the drawing show the piece being read." />
+            <Landing looking={`Worked example · ${micType(spec.micDefault).label.toLowerCase()} · ${spec.ampNoun}`} prompt="Use PIECE to read this starting point one piece at a time. The lit readout and the mark on the drawing show the piece being read." />
             <Card>
               <Point title={`${exStep + 1} · ${wk.title}`}>{wk.text}</Point>
             </Card>
-            {exStep === worked.length - 1 ? <Note tone="ok">That is the whole reading: where to begin, the speaker, the distance, across the cone, the aim, clearance. Next you place the mic yourself.</Note> : null}
+            {exStep === worked.length - 1 ? <Note tone="ok">That is how to read a starting point: where to begin, the speaker, the distance, the spot across the cone, the aim and the clearance. Next you place the mic yourself.</Note> : null}
           </>
         ),
       },
@@ -963,10 +963,10 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
             <Landing looking={`${t.short} · ${spec.ampNoun}`} prompt="Drag the mic (or use POSITION and AIM; drag the amber ring to turn it). Rest it in two different blue zones — then move it across the cone and away from it, one change at a time." />
             <NowLine text={now(rig, ['A'])} />
-            {shown.blocked ? <Note tone="warn">{`It would touch the ${shown.blocked.label.replace(/^the /, '')} — the mic stops there.`}</Note> : null}
+            {shown.blocked ? <Note tone="warn">{`The mic would touch the ${shown.blocked.label.replace(/^the /, '')}, so it stops there.`}</Note> : null}
             {zone ? <ZoneCard z={zone} /> : <Body>{`Not at a suggested starting point. Starting points for this mic: ${available.map((z) => z.label).join('; ')}.`}</Body>}
             <Body>{zoneActivityLine([...visited].map((id) => rig.lesson.zones.find((z) => z.id === id)?.label ?? id))}</Body>
-            {tried ? <Note tone="ok">{`You predicted “${predicted}”. Across the cone at the same distance, toward the edge most often sounds smoother and darker — and speakers vary, so “it depends on this speaker” is fair too.`}</Note> : null}
+            {tried ? <Note tone="ok">{`You predicted “${predicted}”. At the same distance, a mic moved toward the edge of the cone most often sounds smoother and darker. Speakers vary, so “it depends on this speaker” is a fair answer too.`}</Note> : null}
             <Note>{spec.notes.place}</Note>
           </>
         ),
@@ -978,10 +978,10 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         layout: 'read',
         body: (
           <>
-            <Body>What you just did, in words. After our research, each blue zone is where we suggest you begin, measured from the grille in front of the speaker that is really sounding. They are starting points, not rules: move from there and listen — there is no single right answer, and every speaker, amp and player is different.</Body>
+            <Body>What you just did, in words. After our research, each blue zone is where we suggest you begin, measured from the grille in front of the speaker that is making the sound. They are starting points, not rules: move from there and listen — there is no single right answer, and every speaker, amp and player is different.</Body>
             <Body>Change one thing at a time. Keep the distance and slide across the cone — center, dust-cap edge, toward the edge — or keep the spot and move away from the grille, or keep both and change only the angle. A mic farther back hears more of the cabinet and the room, and more of the stage. Distances are measured to the mic’s FRONT and rounded to ≈ 5 mm.</Body>
-            <Body>Compare at matched level, on the same passage — louder almost always sounds “better” at first. Then write down where you ended: the speaker, the spot, the distance, the angle, and the player’s settings.</Body>
-            <Note tone="warn">Clearance comes first: off the grille cloth, the stand steady, the cable away from the player and the walkway, nothing against the amp’s vents.</Note>
+            <Body>Compare at matched level, on the same passage — louder almost always sounds “better” at first. Then write down where you ended up: the speaker, the spot, the distance, the angle, and the player’s settings.</Body>
+            <Note tone="warn">Clearance comes first. Keep the mic off the grille cloth, the stand steady, the cable away from the player and the walkway, and everything clear of the amp’s vents.</Note>
           </>
         ),
       },
@@ -1117,7 +1117,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
               {(sceneW) => <SteadyScene rig={rig} art={art} view={view} w={sceneW} h={h} slots={['A']} showZones={false} interactive={false} boxOverride={view === 'top' ? PLAN : SIDE} wedge={wedgeArt} showLabels={false} accessibilityLabel={label} />}
             </PatternInset>
           ),
-          badge: live ? `${patternInsetBadge(true)} · counts within ±${NULL_TOL}° of a null · monitors where a stage often puts them` : patternInsetBadge(false),
+          badge: live ? `${patternInsetBadge(true)} · IN NULL = within ±${NULL_TOL}° of a null · monitors where a stage often puts them` : patternInsetBadge(false),
           bezel,
           params,
           initialParam: 'aim',
@@ -1125,18 +1125,18 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         well: live ? (
           <>
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-            <Landing looking={`Top view · a mic in front of the speaker · ${wedge.short.toLowerCase()}`} prompt={`The monitor stays where the player needs it. Turn the MIC (AIM) or change its PATTERN until ${first.label.split(',')[0]} sits in the rejection.`} />
-            <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? 'done — the monitor sat in a null by your aim or pattern' : 'not yet'}.`}</Body>
+            <Landing looking={`A mic in front of the speaker · ${wedge.short.toLowerCase()}`} prompt={`The monitor stays where the player needs it. Turn the MIC (AIM) or change its PATTERN until ${first.label.split(',')[0]} sits where the mic rejects the most sound.`} />
+            <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? 'done — your aim or pattern put the monitor in a null' : 'not yet'}.`}</Body>
             {wedge.id !== first.id ? <Note tone="warn">{wedge.note}</Note> : null}
-            {isDeepNull(db) ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.</Note> : null}
-            {tried ? (pattern === 'cardioid' ? <Note tone="ok">What you just saw: a cardioid rejects most directly behind (180°). A super- or hypercardioid rejects most off to each side of the rear, and still picks up straight behind — a hypercardioid only about 6 dB down on the ideal pattern — so “put the monitor directly behind it” suits a cardioid, not every pattern.</Note> : <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but OFF the axis — and picks up a little directly behind (${fmtDb(gainDb(pattern, 180))}). Aim by the mic’s real pattern, not by a rule.`}</Note>) : null}
+            {isDeepNull(db) ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to help you aim the mic, but do not expect silence.</Note> : null}
+            {tried ? (pattern === 'cardioid' ? <Note tone="ok">What you just saw: a cardioid rejects the most sound from directly behind it (180°). A super- or hypercardioid rejects most off to each side of the rear, and still picks up some sound straight behind. On the ideal pattern, a hypercardioid is only about 6 dB down there. So “put the monitor directly behind it” suits a cardioid, not every pattern.</Note> : <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but off to the sides — and still picks up some sound directly behind (${fmtDb(gainDb(pattern, 180))}). Aim by the mic’s real pattern, not by a rule.`}</Note>) : null}
             <Note>{spec.notes.context}</Note>
           </>
         ) : (
           <>
-            <Landing looking="Studio · no monitor" prompt="A studio session has no wedge to reject. The decision changes: what is the room worth?" />
+            <Landing looking="Studio · no monitor" prompt="A studio session has no wedge to reject. Now the question is different: how much of the room do you want to hear?" />
             <ScenarioList items={studioCard} answers={answers} onAnswered={onAnswered} />
-            <Note>In a studio you have time to compare positions with the player; a farther mic can add a useful room. Switch back to LIVE for the monitor exercise.</Note>
+            <Note>In a studio you have time to compare positions with the player; a mic farther back can add some useful room sound. Switch back to LIVE for the monitor exercise.</Note>
           </>
         ),
       },
@@ -1147,7 +1147,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         layout: 'read',
         body: (
           <>
-            <Body>These are scenario-based comparisons, not restrictions.</Body>
+            <Body>These are examples to compare, not rules.</Body>
             <Card>
               {spec.liveCards.map((c) => (
                 <Point key={c.title} title={c.title}>
@@ -1155,7 +1155,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
                 </Point>
               ))}
             </Card>
-            <Note tone="warn">No mic position alone prevents feedback: the monitors and PA, the gain, the room and the open mics all matter. Feedback is made on purpose only to ring out a system — by its operator, at a controlled level. If it starts, lower the level first, then revisit the geometry.</Note>
+            <Note tone="warn">No mic position alone prevents feedback: the monitors and PA, the gain, the room and the open mics all matter. Feedback is made on purpose only to ring out a system (to find the frequencies that feed back and turn them down), and only by the system’s operator, at a controlled level. If feedback starts, lower the level first, then move or re-aim the mic or the monitor.</Note>
           </>
         ),
       },
@@ -1267,18 +1267,18 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
             <Landing looking={rearMode ? 'An open-backed combo · mic A in front, mic B behind' : `${spec.ampNoun} · a mic in front, blended with a DI`} prompt={`Flip ${rearMode ? 'REAR' : 'DI'} POLARITY both ways, then move a mic. Watch which readout each action changes.`} />
             <Text style={styles.activity} accessibilityLabel={`Activity: polarity to minus ${flips.toInv ? 'done' : 'not yet'}, back to plus ${flips.toNorm ? 'done' : 'not yet'}, mic moved ${moved ? 'done' : 'not yet'}.`}>
-              {`Activity: polarity → − ${tick(flips.toInv)} · back to + ${tick(flips.toNorm)} · mic moved ${tick(moved)}`}
+              {`Activity: polarity to − ${tick(flips.toInv)} · back to + ${tick(flips.toNorm)} · mic moved ${tick(moved)}`}
             </Text>
             <NowLine text={now(rig, rearMode ? ['A', 'B'] : ['A'])} />
             <View onLayout={(e) => setWellW(Math.round(e.nativeEvent.layout.width))}>{wellW > 0 ? <PairComb w={wellW} h={150} dtMs={dt} gA={gA} gB={gB} sEff={sEff} label={combLabel} /> : null}</View>
             {rearMode ? (
-              <Body>{switchB === 1 ? 'With the rear switch at +, the two arrive OPPOSED: the back of the cone is the same motion, inverted. The lows cancel most — thin.' : 'With the rear switch at −, the inversion is undone: the two arrive in step, and only the delay is left — its notches sit higher up.'}</Body>
+              <Body>{switchB === 1 ? 'With the rear switch at +, the two mics’ signals arrive OPPOSED: the back of the cone makes the same motion, inverted. The lows cancel most, so the sum sounds thin.' : 'With the rear switch at −, the inversion is undone: the two mics’ signals arrive in step and the lows stop canceling. Only the delay is left, and its notches sit above the lows.'}</Body>
             ) : (
-              <Body>{`The DI reaches the desk at once; the mic hears the speaker only after the sound crosses the air — about ${fmtMs(dt).replace('≈ ', '')} here. Every centimeter the mic moves back adds about 0.03 ms. Flipping the DI's polarity changes where the notches fall, not that delay.`}</Body>
+              <Body>{`The DI reaches the mixer at once; the mic hears the speaker only after the sound crosses the air — about ${fmtMs(dt).replace('≈ ', '')} here. Every centimeter the mic moves back adds about 0.03 ms. Flipping the DI's polarity changes where the notches fall, not that delay.`}</Body>
             )}
-            {predicted != null && (flips.toInv || flips.toNorm) ? <Note tone="ok">{`You predicted “${predicted}”. Δt did not change when you flipped polarity — only moving a mic changes it. Polarity flips the sign: the notches and peaks swap places, but the delay stays.`}</Note> : null}
+            {predicted != null && (flips.toInv || flips.toNorm) ? <Note tone="ok">{`You predicted “${predicted}”. The delay did not change when you flipped polarity — only moving a mic changes it. Flipping polarity turns the signal upside down: the notches and peaks swap places, but the delay stays.`}</Note> : null}
             {!rearMode ? <Note>This lab cannot tell whether your amp and speaker flip the signal — so try BOTH polarity settings by ear, in mono, and keep the fuller one. In a fixed studio setup the DI can also be delayed to line up; no single delay or polarity fixes every frequency.</Note> : null}
-            <Note tone="warn">{rearMode ? 'Each mic really hears its own side of the cone AND the room, so this graph shows only the shared part. Judge it by ear, in mono, at matched levels.' : 'A real DI and mic differ in more than delay: the amp, the speaker and the room shape the mic’s sound. This graph shows only the shared part — judge the blend by ear, in mono, at matched levels.'}</Note>
+            <Note tone="warn">{rearMode ? 'Each mic really hears its own side of the cone AND the room, so this graph shows only the sound the two mics share. Judge the blend by ear, in mono, at matched levels.' : 'A real DI and mic differ in more than delay: the amp, the speaker and the room shape the mic’s sound. This graph shows only the sound the mic and the DI share, so judge the blend by ear, in mono, at matched levels.'}</Note>
           </>
         ),
       },

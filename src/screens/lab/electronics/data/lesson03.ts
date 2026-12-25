@@ -53,7 +53,7 @@ export const LESSON_03: ElectronicsLessonDef = {
   points: [
     'Ohm’s law links voltage, current and resistance: current I = V ÷ R. 12 V across 1 kΩ drives 12 mA (milliamps, thousandths of an amp); 12 V across 100 Ω drives 120 mA.',
     'A resistor turns power into heat. P = V × I = I² × R = V² ÷ R, and all three give the same answer: 12 V × 12 mA = 144 mW (milliwatts).',
-    'A power rating is the most heat a part is built to handle: a limit to stay under, not a goal to reach. A real part’s limit drops as the air around it gets hotter, and the part’s data sheet (the maker’s document of its ratings) says by how much. No one amount of room below the limit fits every part.',
+    'A power rating is the most heat a part is built to handle: a limit to stay under, not a goal to reach. A real part’s limit drops as the air around it gets hotter, and the part’s data sheet (the maker’s document of its ratings) says by how much. How much room to leave below the limit is different for each part.',
     'Tolerance is a different number: how far the real resistance may sit from the marked value. Color bands brown, black, red, gold mean 1 kΩ ±5 %, so a good part measures between 950 Ω and 1.05 kΩ (1050 Ω).',
     'A bench supply works in one of two modes. In CV (constant voltage) it holds its set voltage. If the load (the part the supply powers) tries to draw more current than the LIMIT, the supply changes to CC (constant current): it holds the current at the limit and lets its voltage fall.',
   ],
@@ -87,19 +87,19 @@ export const LESSON_03: ElectronicsLessonDef = {
         id: 'load',
         label: 'LOAD',
         range: '100 Ω / 1 kΩ',
-        note: 'The value of the load resistor. A circuit change, so POWER must be OFF.',
+        note: 'The value of the load resistor. Changing this setting changes the circuit, so POWER must be OFF.',
       },
       {
         id: 'part',
         label: 'PART',
         range: '¼ W / 2 W',
-        note: 'The resistor’s power rating: the most power the part is built to turn into heat. A circuit change, so POWER must be OFF.',
+        note: 'The resistor’s power rating: the most power the part is built to turn into heat. Changing this setting changes the circuit, so POWER must be OFF.',
       },
       {
         id: 'limit',
         label: 'LIMIT',
         range: 'OFF / 20 mA',
-        note: 'The most current the supply will deliver. OFF stands for the knob turned fully up: a real supply always keeps some limit, usually far above the 120 mA the 100 Ω load can draw. This bench applies no limit on OFF. Works with POWER ON, like the knob on a real supply.',
+        note: 'The most current the supply will deliver. OFF stands for the knob turned fully up: a real supply always keeps some limit, usually far above the 120 mA the 100 Ω load can draw. With LIMIT at OFF, this bench applies no limit. Works with POWER ON, like the knob on a real supply.',
       },
       {
         id: 'view',
@@ -124,7 +124,7 @@ export const LESSON_03: ElectronicsLessonDef = {
         id: 'e03_r1k_quarter',
         label: '1 kΩ on a ¼ W part',
         caption:
-          'CV at 12 V. 12 mA flows (12 V ÷ 1 kΩ) and the resistor takes 144 mW (12 V × 12 mA): RATING reads INSIDE for a ¼ W (250 mW) part. A real part’s limit drops as the air around it gets hotter, so the data sheet decides before real use.',
+          'CV at 12 V. 12 mA flows (12 V ÷ 1 kΩ) and the resistor takes 144 mW (12 V × 12 mA): RATING reads INSIDE for a ¼ W (250 mW) part. A real part’s limit drops as the air around it gets hotter, so check the data sheet before you use a real part.',
       },
       {
         id: 'e03_r1k_two',
@@ -298,7 +298,7 @@ export const LESSON_03: ElectronicsLessonDef = {
       do: 'Tap VIEW and pick COLOR BANDS.',
       notice:
         'The bands read brown, black, red, gold: 1 and 0, then two zeros, so 1 kΩ. Gold means ±5 %, so a good part measures 950 Ω to 1.05 kΩ.',
-      why: 'Bands carry the value because most resistors are too small for printed numbers. Tolerance says how close the real part sits to its marked value, and nothing about power.',
+      why: 'Small round resistors like this one use color bands because printed numbers would be hard to read. Tolerance says how close the real part sits to its marked value, and nothing about power.',
       target: { control: 'view', value: 'bands' },
     },
     {
@@ -315,7 +315,7 @@ export const LESSON_03: ElectronicsLessonDef = {
       do: 'Tap POWER and pick ON.',
       notice:
         'The supply shows CV at 12 V. 12 mA flows, and the resistor takes 144 mW (milliwatts): inside the ¼ W (250 mW) rating of the part.',
-      why: 'Current I = 12 V ÷ 1 kΩ = 12 mA, and power P = 12 V × 12 mA = 144 mW. A real part’s limit drops as the air around it gets hotter, so its data sheet has the final word before real use.',
+      why: 'Current I = 12 V ÷ 1 kΩ = 12 mA, and power P = 12 V × 12 mA = 144 mW. A real part’s limit drops as the air around it gets hotter, so check the data sheet before you use a real part.',
       target: { control: 'power', value: 'on' },
     },
     {

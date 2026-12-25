@@ -140,7 +140,7 @@ export function MTwoMic({ lesson, art, answers, onAnswered, onInteractive, inter
         if (next !== B.polarity) rig.setPolarity('B', next);
       },
       options: [
-        { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes as wired.' },
+        { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes through unchanged.' },
         { id: 'inverted', label: '− INVERTED', blurb: 'Mic B’s signal is turned upside down. Δt does not change.' },
       ],
     },
@@ -154,7 +154,7 @@ export function MTwoMic({ lesson, art, answers, onAnswered, onInteractive, inter
     { k: '1ST NOTCH', v: equal ? eqCell : first == null ? 'OVER 20 kHz' : `≈ ${fmtHz(first)}`, flex: 1.1 },
   ];
   const [wellW, setWellW] = useState(0);
-  const label = `Ideal two-mic sum for the ${noteName(bar.key)} bar: ${equal ? (sEff === 1 ? 'no path difference, no comb' : eqCell === 'CANCELS' ? 'no path difference, and the sum acts as inverted, so the bar cancels' : `no path difference, and the sum acts as inverted, so the bar partly cancels, about ${partDb} dB down`) : `path difference ${fmtLen(Math.abs(dMm))}, delay ${fmtMs(dt)}, first notch about ${first == null ? 'above 20 kHz' : fmtHz(first)}`}; level difference ${Math.abs(lvl).toFixed(1)} dB.`;
+  const label = `Simplified two-mic sum for the ${noteName(bar.key)} bar: ${equal ? (sEff === 1 ? 'no path difference, no comb' : eqCell === 'CANCELS' ? 'no path difference, but the two copies are in opposite polarity, so the bar cancels' : `no path difference, but the two copies are in opposite polarity, so the bar partly cancels, about ${partDb} dB down`) : `path difference ${fmtLen(Math.abs(dMm))}, delay ${fmtMs(dt)}, first notch ${first == null ? 'above 20 kHz' : `about ${fmtHz(first)}`}`}; level difference ${Math.abs(lvl).toFixed(1)} dB.`;
   const labelFor = (x: ViewId) => sceneLabel(rig, x, ['A', 'B'], `${preset.label}. The paths from the ${noteName(bar.key)} bar are drawn over the picture.`);
   const pred = lesson.predictions.twoMic;
   const tick = (on: boolean) => (on ? '✓' : '○');
@@ -162,7 +162,7 @@ export function MTwoMic({ lesson, art, answers, onAnswered, onInteractive, inter
   const steps: MikingStep[] = [
     {
       key: 'pair',
-      title: 'Spaced or coincident',
+      title: 'Compare the mic pairs',
       kind: 'PAIR',
       layout: 'rack',
       rack: {
@@ -184,10 +184,10 @@ export function MTwoMic({ lesson, art, answers, onAnswered, onInteractive, inter
           <View onLayout={(e) => setWellW(Math.round(e.nativeEvent.layout.width))}>{wellW > 0 ? <CombPanel rig={rig} source={src} w={wellW} h={150} label={label} /> : null}</View>
           <Body>
             {equal
-              ? `The ${noteName(bar.key)} bar reaches both mics at the same instant${sEff === 1 ? ': no comb when they are summed' : eqCell === 'CANCELS' ? ' in opposite polarity: summed, it cancels at every frequency, as far as the two levels match' : ` in opposite polarity: summed, it only partly cancels, about ${partDb} dB down at every frequency`}. Any difference between them is LEVEL — ${Math.abs(lvl) < 0.5 ? 'here about the same in both' : `here about ${Math.abs(lvl).toFixed(1)} dB more in mic ${lvl > 0 ? 'A' : 'B'}`}.`
-              : `The ${noteName(bar.key)} bar reaches mic B ${fmtMs(dt)} ${dt >= 0 ? 'after' : 'before'} mic A. Summed in mono, that delay cuts notches${first == null ? ' above the audible range' : `, the first near ${fmtHz(first)}`}.`}
+              ? `The sound of the ${noteName(bar.key)} bar reaches both mics at the same instant${sEff === 1 ? ': no comb when they are summed' : eqCell === 'CANCELS' ? ' in opposite polarity: summed, it cancels at every frequency, as far as the two levels match' : ` in opposite polarity: summed, it only partly cancels, about ${partDb} dB down at every frequency`}. Any difference between them is LEVEL — ${Math.abs(lvl) < 0.5 ? 'here about the same in both' : `here about ${Math.abs(lvl).toFixed(1)} dB more in mic ${lvl > 0 ? 'A' : 'B'}`}.`
+              : `The sound of the ${noteName(bar.key)} bar reaches mic B ${fmtMs(dt)} ${dt >= 0 ? 'after' : 'before'} mic A. In the mono sum, that delay cuts notches${first == null ? ' above the audible range' : `, the first near ${fmtHz(first)}`}.`}
           </Body>
-          {predicted != null && done ? <Note tone="ok">{`You predicted “${predicted}”. ${presets.some((p) => p.coincident) ? `With the grilles together, no bar has a path difference — the coincident pair’s picture is made by level, and its mono sum ${sEff === 1 ? 'has no comb' : `${equal && eqCell === 'PARTIAL' ? 'partly ' : ''}cancels with the sum inverted, rather than combing`}. The spaced pair gives an end bar two arrival times.` : 'Close together, the near-coincident pair gives an end bar only a small time difference; the spaced pair a larger one.'}`}</Note> : null}
+          {predicted != null && done ? <Note tone="ok">{`You predicted “${predicted}”. ${presets.some((p) => p.coincident) ? `With the grilles together, no bar has a path difference — the coincident pair’s picture is made by level, and its mono sum ${sEff === 1 ? 'has no comb' : `${equal && eqCell === 'PARTIAL' ? 'partly ' : ''}cancels because the two copies are in opposite polarity; it has no comb`}. The spaced pair gives an end bar two arrival times.` : 'Close together, the near-coincident pair gives an end bar only a small time difference; the spaced pair a larger one.'}`}</Note> : null}
           <Note tone="warn">{T.warn}</Note>
         </>
       ),
@@ -202,7 +202,7 @@ export function MTwoMic({ lesson, art, answers, onAnswered, onInteractive, inter
           {T.learn.map((t) => (
             <Body key={t.slice(0, 24)}>{t}</Body>
           ))}
-          <Note>What you just saw: a bar reaches two spaced mics at different times; summed, the late copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late — comb notches. Grilles together, the times match for every bar, and the two mics differ only in level. Polarity flips the sign — the notches and peaks swap places; it does not remove a delay.</Note>
+          <Note>What you just saw: the sound of a bar reaches two spaced mics at different times. When the two mics are summed, the late copy cancels at each frequency where it is half a period late, or 1½ or 2½ periods late, and so on. Those are the comb notches. When two mics have their grilles together, the times match for every bar, and the mics differ only in level. Flipping polarity turns the signal upside down, so the notches and peaks swap places; it does not remove a delay.</Note>
         </>
       ),
     },

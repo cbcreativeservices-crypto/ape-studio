@@ -28,7 +28,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_11, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   hp: { rule: { param: 'type', eq: 'high_pass' }, hint: 'First, tap TYPE and pick HIGH-PASS.' },
@@ -107,7 +107,7 @@ export const GUIDE_11: EwGuide = {
     control: [
       'TYPE: LOW-PASS takes the output across the capacitor, HIGH-PASS across the resistor.',
       'FREQ: 20 Hz to 20 kHz on a log scale, with a stop at the cutoff.',
-      'R and C: 1 kΩ or 10 kΩ, 10 nF or 100 nF. LOAD: OPEN, or a 10 kΩ input across the output.',
+      'R and C: 1 kΩ or 10 kΩ, 10 nF or 100 nF. LOAD: OPEN, or 10 kΩ across the output, like the input of the next device.',
       'VIEW: CIRCUIT or WAVES over the graph. It changes no reading.',
     ],
     changes: [

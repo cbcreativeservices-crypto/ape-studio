@@ -65,7 +65,7 @@ function LessonRow({ onPress }: { onPress: () => void }) {
       accessibilityRole="button"
       accessibilityLabel="Open the guided lesson"
     >
-      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
     </Pressable>
   );
 }
@@ -100,12 +100,12 @@ function ZoneCaptions({ corr }: { corr: number }) {
 function monoVerdict(corr: number, foldDb: number): string {
   const d = `${foldDb >= 0 ? '+' : ''}${foldDb.toFixed(1)} dB`;
   if (corr >= 0.5)
-    return `MONO-FOLD VERDICT: SAFE — summed to one speaker this signal keeps its body (${d} vs the stereo channels).`;
+    return `MONO-FOLD VERDICT: SAFE — summed to one speaker, this signal keeps its body (${d} vs the stereo channels).`;
   if (corr >= 0.1)
     return `MONO-FOLD VERDICT: SURVIVES — the wide content thins when summed (${d}); centered elements hold their level.`;
   if (corr >= -0.35)
-    return `MONO-FOLD VERDICT: RISKY — near zero correlation the sides partially cancel (${d}); check this mix on a single speaker.`;
-  return `MONO-FOLD VERDICT: CANCELLATION — near −1 the channels are polarity-opposite; the mono sum collapses toward silence (${d}).`;
+    return `MONO-FOLD VERDICT: RISKY — with correlation near zero, the two sides partly cancel (${d}); check this mix on a single speaker.`;
+  return `MONO-FOLD VERDICT: CANCELLATION — the channels are mostly opposite in polarity, so the mono sum drops toward silence (${d}).`;
 }
 
 const CHECK_PHASE_PA: CheckSpec = {
@@ -119,14 +119,14 @@ const CHECK_PHASE_PA: CheckSpec = {
   ],
   correctIdx: 1,
   why: {
-    0: 'At −1 the two channels are opposites. Summed together, opposites do not add up.',
+    0: 'At −1 the two channels are opposites. Think about what is left when you add a push and an equal pull.',
     2: 'Correlation near −1 is about the whole mix, dry parts too, not only the reverb.',
     3: 'Two channels add up louder only when they agree. At −1 they disagree completely.',
   },
   reveal:
     '−1 means the right channel is the polarity-opposite of the left: every push in L is a pull in R. ' +
     'Sum them and they subtract — at equal levels the mix collapses toward silence. That is why you read this meter ' +
-    'BEFORE the mono bus (or a phone speaker) bites.',
+    'BEFORE the mix plays through a mono system (or a phone speaker).',
   wrongHint: 'At −1, what is R doing at the exact instant L pushes forward?',
 };
 
@@ -146,7 +146,7 @@ const CHECK_PHASE_HEALTHY: CheckSpec = {
   },
   reveal:
     'Healthy stereo lives in the positive zone: mostly shared content, some width. Pinned at +1 means ' +
-    'pure mono (no width at all); long visits below 0 mean cancellation is waiting on any mono sum.',
+    'pure mono (no width at all). Long stretches below 0 mean parts of the mix will cancel when it is summed to mono.',
   wrongHint: 'Stereo needs SOME difference between the channels — but not opposition.',
 };
 
@@ -245,7 +245,7 @@ export function PhaseModule(p: MeterModuleProps) {
 
         <CollapsibleSection title="THE DOT CLOUD (GONIOMETER)">
           <Text style={dstyles.body}>
-            The picture attached to the number: every instant of the stereo signal lands as one dot. A
+            This picture goes with the number: every instant of the stereo signal lands as one dot. A
             vertical line is mono, a fat ball is wide, and a HORIZONTAL line is pure anti-phase — the
             shape the correlation meter summarizes as −1. A lean to one side means channel imbalance.
           </Text>
@@ -256,7 +256,7 @@ export function PhaseModule(p: MeterModuleProps) {
         <CollapsibleSection title="MYTH vs REALITY" startOpen={false}>
           <MythReality
             myth="Out-of-phase tricks just make a mix sound wider — the width is free."
-            reality="The width is borrowed against mono compatibility. Drag PHASE toward 180° and watch: the image gets huge while the correlation dives to −1 — then read the MONO FOLD number. Any mono playback (club PA, phone, smart speaker) collects that debt."
+            reality="That width has a price: the mix can lose parts when it plays in mono. Drag PHASE toward 180° and watch the dot cloud spread sideways while the correlation dives to −1. Then read the MONO FOLD number: that is how far the level drops on any mono playback (club PA, phone, smart speaker)."
           />
         </CollapsibleSection>
         <GoalCheck spec={CHECK_PHASE_PA} />
@@ -287,7 +287,7 @@ const STEREO_PRESETS: { key: StereoPreset; label: string; mid: string; side: str
     mid: '≈85 %',
     side: '≈15 %',
     caption:
-      'Mostly shared content with a little difference: a focused center with a hint of air around it — typical of lead vocals and dialog beds.',
+      'Mostly shared content with a little difference: a focused center with a hint of air around it — typical of lead vocals and spoken dialog.',
   },
   {
     key: 'wide',
@@ -295,7 +295,7 @@ const STEREO_PRESETS: { key: StereoPreset; label: string; mid: string; side: str
     mid: '≈55 %',
     side: '≈45 %',
     caption:
-      'Side energy rivals Mid: the image spreads toward the speakers. Impressive on headphones — and the first thing to shrink when a mono sum arrives.',
+      'Side energy rivals Mid: the image spreads toward the speakers. It sounds impressive on headphones, but the extra width is gone when the mix plays in mono.',
   },
   {
     key: 'hardlr',
@@ -303,7 +303,7 @@ const STEREO_PRESETS: { key: StereoPreset; label: string; mid: string; side: str
     mid: '≈50 %',
     side: '≈50 %',
     caption:
-      'Two different signals, one per speaker, nothing shared: maximum separation with a hole in the middle — the classic 1960s mix layout.',
+      'Two different signals, one per speaker: maximum separation with a hole in the middle — the classic 1960s mix layout. MID and SIDE read ≈50 % each because a sound in only one speaker counts as half Mid, half Side.',
   },
   {
     key: 'midside',
@@ -311,7 +311,7 @@ const STEREO_PRESETS: { key: StereoPreset; label: string; mid: string; side: str
     mid: 'shared',
     side: 'difference',
     caption:
-      'The same stereo signal DESCRIBED differently: Mid = what both speakers share, Side = what they disagree about. Every width move you will ever make is a change to this ratio.',
+      'The same stereo signal DESCRIBED differently: Mid = what both speakers share, Side = what they disagree about. Making a sound wider or narrower changes the balance between Mid and Side.',
   },
 ];
 
@@ -331,7 +331,7 @@ const CHECK_MS: CheckSpec = {
   },
   reveal:
     'Side = L − R: only what the channels disagree about. Mid = what they share. Width is not a ' +
-    'separate ingredient you sprinkle on — it IS the ratio of Side to Mid, and this display makes ' +
+    'separate effect. It is the ratio of Side to Mid, and this display makes ' +
     'that ratio visible.',
   wrongHint: 'Mid is the shared part. Side is what remains when you subtract one channel from the other.',
 };
@@ -424,7 +424,7 @@ export function StereoModule(p: MeterModuleProps) {
             WIDTH is not a separate effect — it is simply how loud Side is compared to Mid. Turn Side
             UP and the image spreads (more size, less focus); turn it DOWN toward zero and everything
             pulls back to the center (mono). That is why a mono fold-down — which throws the Side away
-            and keeps only the Mid — reveals exactly what was hiding in the difference signal.
+            and keeps only the Mid — shows you what was in the Side: it is whatever goes missing.
           </Text>
         </CollapsibleSection>
 
@@ -432,7 +432,7 @@ export function StereoModule(p: MeterModuleProps) {
         <CollapsibleSection title="MYTH vs REALITY" startOpen={false}>
           <MythReality
             myth="Wider is always better — push every element to the sides."
-            reality="Width is a position, not a quality. Compare WIDE and HARD L-R with MONO: what the sides gain in size, the center loses in focus — and everything in Side vanishes from a mono sum. Great mixes SPEND width on a few elements and keep the anchors in the Mid."
+            reality="Width by itself does not make a mix better. Compare WIDE and HARD L-R with MONO: what the sides gain in size, the center loses in focus — and everything in Side vanishes from a mono sum. Many good mixes make only a few elements wide and keep the main ones (lead vocal, bass, kick, snare) in the Mid."
           />
         </CollapsibleSection>
         <GoalCheck spec={CHECK_MS} />
@@ -472,8 +472,8 @@ const CHECK_SCOPE_SQUARE: CheckSpec = {
   },
   reveal:
     'The scope is the raw voltage picture. A sine bends smoothly through every level; a square SITS ' +
-    'at two levels and jumps between them. That same eye is your clipping detector: when a wave ' +
-    'grows flat tops it was not born with, it is slamming into a ceiling right there.',
+    'at two levels and jumps between them. You can spot clipping the same way: when a wave ' +
+    'has flat tops that were not in the original sound, it has clipped at this point or earlier in the chain.',
   wrongHint: 'Think about the SHAPE the voltage traces over time, not its size or speed.',
 };
 
@@ -499,10 +499,10 @@ const CHECK_LISSAJOUS_LINE: CheckSpec = {
     // (vizMeters.tsx:1854) so mono is the diagonal. Two modules apart in the
     // SAME lab, one said mono is vertical and the other said mono is at 45°.
     'Left drives X, right drives Y. Identical channels mean X always equals Y, so every dot lands on ' +
-    'the 45° diagonal — mono. The OPPOSITE diagonal is the danger picture (R always the negative of ' +
-    'L: anti-phase), and a cloud between them is real stereo. Watch the convention: a studio ' +
-    'goniometer ROTATES this same plot 45° so mono stands upright — a plain scope does not. Same ' +
-    'data, two conventions.',
+    'the 45° diagonal — mono. The OPPOSITE diagonal warns of cancellation in mono (R is always the negative of ' +
+    'L: anti-phase), and a cloud between them is real stereo. One thing to know: a studio ' +
+    'goniometer ROTATES this same plot 45° so mono stands upright, and a plain scope does not. Both ' +
+    'show the same signal.',
   wrongHint: 'X = left, Y = right. If the dot never leaves x = y, what is R doing relative to L?',
 };
 
@@ -649,15 +649,15 @@ export function ScopeModule(p: MeterModuleProps) {
       <View style={styles.well}>
         <Text style={dstyles.caption}>
           {xy
-            ? 'Left drives X, right drives Y: a thin 45° line = MONO (L and R identical). The OPPOSITE diagonal = anti-phase — the mono-death picture. A cloud between them is real stereo. A studio goniometer rotates this plot 45°, so there mono stands upright instead. The X-Y key switches this view on and off (WIDTH and PHASE work only here); picking a SIGNAL goes back to TIME.'
+            ? 'Left drives X, right drives Y: a thin 45° line = MONO (L and R identical). The OPPOSITE diagonal = anti-phase: in mono, the two channels cancel. A cloud between them is real stereo. A studio goniometer rotates this plot 45°, so there mono stands upright instead. The X-Y key switches this view on and off (WIDTH and PHASE work only here); picking a SIGNAL goes back to TIME.'
             : 'Reading flat-tops: when the trace slams into a ceiling and flattens, the signal has clipped RIGHT THERE or earlier — whatever the meters further down the chain claim.'}
         </Text>
 
         {/* Starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal): extra reading, one tap away. */}
         <CollapsibleSection title="THE RAWEST VIEW" startOpen={false}>
           <Text style={dstyles.body}>
-            The oscilloscope draws the voltage itself against time — no averaging, no ballistics, no
-            weighting. Sine = one smooth curve, square = shelves with fast edges, saw = ramps, speech =
+            The oscilloscope draws the voltage itself against time. Nothing is averaged, slowed down or
+            filtered first. Sine = one smooth curve, square = shelves with fast edges, saw = ramps, speech =
             bursts with gaps. It answers one question no other meter answers as directly: what is the
             signal actually DOING right now?
           </Text>
@@ -847,7 +847,7 @@ const CASES: DetectiveCase[] = [
         3: 'Phase needs two channels. This display shows one trace.',
       },
       reveal:
-        'The shape itself is healthy — but the whole trace is shifted upward. Its average is not zero: it spends more of its life above the line than below it.',
+        'The shape itself is healthy — but the whole trace is shifted upward. Its average is not zero: the wave spends more time above the line than below it.',
       wrongHint: 'Compare where the wave is centered against where the zero line is.',
     },
     problem: {
@@ -855,12 +855,12 @@ const CASES: DetectiveCase[] = [
       options: ['Aliasing', 'AC hum', 'Phase cancellation', 'DC offset'],
       correctIdx: 3,
       why: {
-        0: 'Aliasing is a wrong frequency, not a wave lifted off center.',
+        0: 'Aliasing adds wrong frequencies. It does not lift a wave off center.',
         1: 'Hum is an added tone at 50 or 60 Hz. Here the whole wave has moved up.',
         2: 'Phase cancellation needs two channels. One trace cannot cancel itself.',
       },
       reveal:
-        'A constant (0 Hz) component rides under the audio. It eats headroom asymmetrically — the top clips early while the bottom has room to spare — parks speaker cones off-center, and makes edits click.',
+        'This is DC offset: a constant (0 Hz) signal sits under the audio and shifts the whole wave. It wastes headroom, because the top clips early while the bottom still has room to spare. It also holds speaker cones off-center and makes edits click.',
       wrongHint: 'What frequency is a constant shift upward? (Hint: it never oscillates.)',
     },
     fix: {
@@ -874,11 +874,11 @@ const CASES: DetectiveCase[] = [
       correctIdx: 1,
       why: {
         0: 'A compressor changes level, not the wave’s center line.',
-        2: 'A widener works on stereo; this problem is in one signal’s center.',
+        2: 'A widener works on stereo. This problem is one signal sitting off center.',
         3: 'A de-esser tames harsh “s” sounds, not an offset under the whole wave.',
       },
       reveal:
-        'A DC-removal filter (a high-pass at a few Hz) passes all the audio and blocks the constant — the wave recenters on zero and the symmetric headroom comes back. Compression would just squash the already-shifted signal.',
+        'A DC-removal filter (a high-pass at a few Hz) passes all the audio and blocks the constant — the wave centers on zero again, with equal headroom above and below. Compression would just squash the already-shifted signal.',
       wrongHint: 'The fault lives BELOW the audio band. Which processor removes only that?',
     },
   },
@@ -913,7 +913,7 @@ const CASES: DetectiveCase[] = [
         3: 'Width needs a stereo display. These bars show each channel’s level.',
       },
       reveal:
-        'The bar keeps slamming the top of the scale and the lit OVER says full scale has already been hit at least once. Peak meters answer exactly one question: how close are the biggest instants to 0 dBFS?',
+        'The bar keeps slamming the top of the scale and the lit OVER says full scale has already been hit at least once. A peak meter answers one question: how close do the highest peaks come to 0 dBFS?',
       wrongHint: 'This ladder reads instants, not averages — and its warning lamp has tripped.',
     },
     problem: {
@@ -928,7 +928,7 @@ const CASES: DetectiveCase[] = [
       why: {
         1: 'This meter has no pitch axis, so it cannot tell you about bass.',
         2: 'Look at the OVER lamp: a healthy meter keeps it dark.',
-        3: 'Feedback is a pitch problem, seen on a spectrum, not on a peak meter.',
+        3: 'Feedback is one frequency ringing. You look for it on a spectrum, not on a peak meter.',
       },
       reveal:
         'Hitting full scale means the converter has run out of numbers: the waveform is flat-topped and the distortion is already recorded. The OVER lamp exists so you catch it even if you looked away.',
@@ -949,7 +949,7 @@ const CASES: DetectiveCase[] = [
         2: 'Reverb adds sound. It cannot take away the level that is clipping.',
       },
       reveal:
-        'Turn the SIGNAL down at its source (input gain / trim), not your speakers — monitor volume changes what you hear, never what gets recorded. Leave honest headroom and the OVER lamp stays dark.',
+        'Turn the SIGNAL down at its source (input gain / trim), not your speakers — monitor volume changes what you hear, never what gets recorded. Leave enough headroom and the OVER lamp stays dark.',
       wrongHint: 'The problem is the recorded level itself. Which knob changes THAT?',
     },
   },
@@ -962,11 +962,11 @@ const CASES: DetectiveCase[] = [
       correctIdx: 0,
       why: {
         1: 'A waveform runs time across with a center zero line. This shows pitch across.',
-        2: 'A waterfall is a 3-D picture with slices stepping forward. This is one flat curve.',
+        2: 'A waterfall is a 3-D picture with slices stepping forward. This is a single curve with no slices behind it.',
         3: 'A phase meter compares two channels. This shows energy at each pitch.',
       },
       reveal:
-        'Level on the vertical axis, frequency on a log horizontal axis, one snapshot in time — the display that answers WHAT frequencies the signal is made of.',
+        'Level on the vertical axis, frequency on a log horizontal axis, one snapshot in time — the display that shows WHICH frequencies the signal is made of.',
       wrongHint: 'The horizontal axis here is FREQUENCY, not time.',
     },
     shows: {
@@ -999,11 +999,11 @@ const CASES: DetectiveCase[] = [
       why: {
         0: 'Feedback is ONE spike that grows. Here several spikes hold steady.',
         2: 'DC offset sits at 0 Hz, a shift of the whole wave, not a row of spikes.',
-        3: 'Aliasing makes stray tones; it does not line them up at power-line multiples.',
+        3: 'Aliasing makes stray frequencies; it does not line them up at power-line multiples.',
       },
       reveal:
-        'The power-line comb (60 Hz here; 50 Hz in most other countries) is the electrical fingerprint of the power line riding on your audio — classically a ground loop between two powered devices, or an unbalanced cable running beside power.',
-      wrongHint: 'What in every studio oscillates at the power-line frequency, forever?',
+        'This row of spikes (multiples of 60 Hz here; of 50 Hz in most other countries) is AC hum: the power line leaking into your audio. The usual cause is a ground loop between two powered devices, or an unbalanced cable running beside a power cable.',
+      wrongHint: 'What flows through the wiring of every studio at 60 Hz (50 Hz in most other countries), all day long?',
     },
     fix: {
       question: 'WHAT PROCESSOR/ACTION FIXES IT?',
@@ -1020,8 +1020,8 @@ const CASES: DetectiveCase[] = [
         2: 'Width does nothing about a tone leaking in from the power wiring.',
       },
       reveal:
-        'Cure the electrical cause first: break the ground loop (one ground path, proper balanced connections, reroute cables away from power — never by lifting the safety ground). Notch filters at the power-line frequency and its multiples (60/120/180 Hz here; 50/100/150 Hz in most other countries) are the mop-up for whatever tiny residue remains — not the primary fix.',
-      wrongHint: 'The hum enters through the WIRING. Where does the real fix live?',
+        'Cure the electrical cause first: break the ground loop with one ground path and proper balanced connections, and move audio cables away from power cables. NEVER lift (disconnect) the safety ground to do it. Notch filters at the power-line frequency and its multiples (60/120/180 Hz here; 50/100/150 Hz in most other countries) only clean up the little hum that is left. They are not the main fix.',
+      wrongHint: 'The hum enters through the WIRING. So where should you fix it first?',
     },
   },
   {
@@ -1073,7 +1073,7 @@ const CASES: DetectiveCase[] = [
         3: 'A dropped channel shows as nothing at all, not one bright line.',
       },
       reveal:
-        'The mic hears the speaker, the speaker replays the mic, and at one frequency the loop gain has passed 1 — so that frequency circles and GROWS. Seconds later it is the scream everyone knows.',
+        'The mic hears the speaker, the speaker replays the mic, and at one frequency the loop gain has passed 1: each trip around the loop comes back louder than the last. So that frequency GROWS, and seconds later it is the scream everyone knows.',
       wrongHint: 'What loop makes one frequency feed itself louder and louder?',
     },
     fix: {
@@ -1091,7 +1091,7 @@ const CASES: DetectiveCase[] = [
         3: 'More reverb adds more ringing, not less.',
       },
       reveal:
-        'First pull the gain down until the ring stops. Then fix the GEOMETRY — mic behind the speakers, a tighter pickup pattern, and the mic closer to the source so it needs less gain. Then a narrow notch at the ringing frequency (ringing out) drops the loop gain below 1 there, for a little more margin. A notch adds margin; it does not cure a bad layout.',
+        'First pull the gain down until the ring stops. Then fix the GEOMETRY — mic behind the speakers, a tighter pickup pattern, and the mic closer to the source so it needs less gain. After that, a narrow notch at the ringing frequency (engineers call this ringing out) drops the loop gain below 1 there, for a little more margin. A notch adds margin; it does not cure a bad layout.',
       wrongHint: 'You must break the LOOP: stop the ring with the fader, fix the layout that feeds it, then notch what is left.',
     },
   },
@@ -1115,7 +1115,7 @@ const CASES: DetectiveCase[] = [
         2: 'A goniometer draws a cloud in a circle, not a 3-D landscape.',
       },
       reveal:
-        'The pseudo-3D mountain range: frequency across, amplitude up, and TIME stepping toward you — the start (t = 0) stands at the back, and each slice nearer the front is the spectrum a moment later. Built to show how each frequency DECAYS.',
+        'A mountain range drawn in 3-D: frequency across, amplitude up, and TIME stepping toward you — the start (t = 0) stands at the back, and each slice nearer the front is the spectrum a moment later. Built to show how each frequency DECAYS.',
       wrongHint: 'Three axes, drawn as a mountain range collapsing toward you.',
     },
     shows: {
@@ -1133,7 +1133,7 @@ const CASES: DetectiveCase[] = [
         3: 'Cancellation needs two channels; a waterfall shows one signal’s decay.',
       },
       reveal:
-        'Most of the range collapses quickly, near the back of the picture — but one narrow ridge around 250 Hz keeps standing all the way toward the front, far along the time axis. One frequency refuses to die.',
+        'Most of the range collapses quickly, near the back of the picture — but one narrow ridge around 250 Hz keeps standing all the way toward the front, far along the time axis. That one frequency keeps ringing.',
       wrongHint: 'Compare how far toward the front (later in TIME) each part of the mountain survives.',
     },
     problem: {
@@ -1169,7 +1169,7 @@ const CASES: DetectiveCase[] = [
         3: 'A brighter speaker adds treble. The ring is in the room at 250 Hz.',
       },
       reveal:
-        'The classic trap: EQ shapes LEVEL, but the ridge is a TIME problem — cut 250 Hz and the ring is quieter, yet across the room it rings about as long. Only absorbing the stored energy (tuned traps, thick porous absorption) shortens the decay everywhere. Watch the ridge on this display shrink as treatment goes in.',
+        'The classic trap: EQ shapes LEVEL, but the ridge is a TIME problem — cut 250 Hz and the ring is quieter, yet in most of the room it still lasts about as long. Only absorbing the stored energy (tuned traps, thick porous absorption) shortens the decay everywhere. On a waterfall, you would see that ridge get shorter as treatment goes in.',
       wrongHint: 'Can an equalizer change how LONG a room stores energy?',
     },
   },
@@ -1192,7 +1192,7 @@ const CASES: DetectiveCase[] = [
       },
       reveal:
         'The −1…+1 correlation scale plus the dot cloud (goniometer): the pair of displays that read the RELATIONSHIP between left and right rather than either channel alone.',
-      wrongHint: 'The scale runs from −1 to +1 — what quantity lives on that scale?',
+      wrongHint: 'The scale runs from −1 to +1 — what does that scale measure?',
     },
     shows: {
       question: 'WHAT DOES IT SHOW?',
@@ -1206,10 +1206,10 @@ const CASES: DetectiveCase[] = [
       why: {
         1: 'Mono parks the bar at the +1 end. Look at which end it sits near.',
         2: 'A healthy mix hovers on the positive side. This bar is on the other side.',
-        3: 'This display compares the channels’ shape, not which one is louder.',
+        3: 'A level imbalance would make the dot cloud lean to one side. It would not move the needle to this end of the scale.',
       },
       reveal:
-        'The needle lives at the far left of the scale and the cloud has collapsed toward the anti-phase diagonal: whatever left does, right does the OPPOSITE, nearly all the time.',
+        'The needle sits at the far left of the scale and the cloud has collapsed toward the horizontal anti-phase line: whatever left does, right does the OPPOSITE, nearly all the time.',
       wrongHint: 'Which END of the −1…+1 scale is the reading pinned against?',
     },
     problem: {
@@ -1227,7 +1227,7 @@ const CASES: DetectiveCase[] = [
         2: 'Hum is a tone; this display compares the two channels.',
       },
       reveal:
-        'Near −1 the two channels fight: summed to mono (club PA, phone speaker, broadcast fold-down) they subtract and the mix collapses. On speakers it may even sound impressively huge — the meter is the early warning.',
+        'Near −1 the two channels fight: summed to mono (club PA, phone speaker, broadcast fold-down) they subtract and the mix collapses. On stereo speakers it may even sound impressively huge, so the meter is your early warning.',
       wrongHint: 'Think about what L + R equals when R ≈ −L.',
     },
     fix: {
@@ -1245,7 +1245,7 @@ const CASES: DetectiveCase[] = [
         3: 'Louder monitors make the cancellation louder too.',
       },
       reveal:
-        'Find the cause and undo it: a polarity flip (Ø) on the inverted side, a cable with hot and cold (its two signal wires) swapped, a plugin inverting one channel, or misaligned mics that need time alignment. Watch this meter swing from −1 toward +1 as the fix lands.',
+        'Find the cause and undo it: a polarity flip (Ø) on the inverted side, a cable with hot and cold (its two signal wires) swapped, a plugin inverting one channel, or misaligned mics that need time alignment. Once it is fixed, this meter swings from −1 toward +1.',
       wrongHint: 'One channel is upside-down. Which one-button fix turns it right-side up?',
     },
   },
@@ -1267,7 +1267,7 @@ const CASES: DetectiveCase[] = [
         3: 'A Lissajous display draws a figure from two channels. This is a needle.',
       },
       reveal:
-        'The cream face, the −20…+3 arc, the red zone, the swinging needle — the classic VU, here paired with the fast peak LED that traditionally guards it.',
+        'The cream face, the −20…+3 arc, the red zone, the swinging needle — the classic VU, here with the fast peak LED that is traditionally paired with it.',
       wrongHint: 'A needle on an arc scale, plus one small fast lamp beside it.',
     },
     shows: {
@@ -1294,17 +1294,17 @@ const CASES: DetectiveCase[] = [
         'The meter is broken — the needle and the LED disagree',
         'The channel is clipping',
         'Phase cancellation',
-        'Nothing — high crest factor, both meters honest',
+        'Nothing — high crest factor, and both meters are right',
       ],
       correctIdx: 3,
       why: {
-        0: 'The needle shows the average; the LED shows the peaks. Two questions, two honest answers.',
-        1: 'Clipping lights a peak meter’s OVER. Here the peaks are flagged, but nothing says over full scale.',
+        0: 'The needle shows the average; the LED shows the peaks. Each one is right about what it measures.',
+        1: 'Clipping lights a peak meter’s OVER. Here the LED flags the peaks, but nothing shows them going over full scale.',
         2: 'Phase needs two channels. This is one meter on one signal.',
       },
       reveal:
-        'This is normal transient material. The VU integrates ~300 ms BY DESIGN — it reads average, like your ears read loudness — so a short snare crack barely moves it while the peak LED catches every spike. The disagreement IS the information: it is the crest factor made visible.',
-      wrongHint: 'Is either indicator actually lying? What does each one measure?',
+        'This is normal transient material. The VU averages the signal over about 300 ms BY DESIGN, close to the way your ears judge loudness, so a short snare crack barely moves it while the peak LED catches every spike. The gap between the two readings shows you the crest factor: how far the peaks rise above the average.',
+      wrongHint: 'Is either indicator actually wrong? What does each one measure?',
     },
     fix: {
       question: 'WHAT PROCESSOR/ACTION FIXES IT?',
@@ -1316,12 +1316,12 @@ const CASES: DetectiveCase[] = [
       ],
       correctIdx: 1,
       why: {
-        0: 'Forcing them to agree crushes the drum’s life. They measure different things.',
-        2: 'A faster needle would stop being a VU; its slowness is the point.',
+        0: 'Forcing them to agree crushes the life out of the drum. They measure different things.',
+        2: 'A faster needle would no longer be a VU. The VU is slow on purpose.',
         3: 'There is no low rumble here to remove.',
       },
       reveal:
-        'Not every reading is a problem. The pair is telling you the signal is peaky — useful truth, no fault. Compressing merely to make two meters agree would trade the snare’s crack for a meter aesthetic. Know your meter, trust your ears.',
+        'Not every reading is a problem. The pair is telling you the signal is peaky, which is useful to know and not a fault. If you compressed it only to make two meters agree, you would lose the snare’s crack for nothing. Know what each meter measures, then trust your ears.',
       wrongHint: 'First decide: is anything actually WRONG with the audio here?',
     },
   },
@@ -1502,18 +1502,14 @@ export function DetectiveModule(p: MeterModuleProps) {
 
         <CollapsibleSection title="THE GRADUATION EXERCISE">
           <Text style={dstyles.body}>
-            An unlabeled display, configured with a real-world fault. Work each case in order: name the
-            meter, read what it shows, spot the problem, prescribe the fix. Everything you learned in
-            modules 1–10 is in this deck.
+            Each case shows an unlabeled display with a signal you could meet in real audio work. Answer its questions in order: name the meter, read what it shows, spot the problem and pick the fix. The cases draw on what you learned in Modules 1–10.
           </Text>
         </CollapsibleSection>
 
         {/* Starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal): extra reading, one tap away. */}
         <CollapsibleSection title="WHY IT WORKS" startOpen={false}>
           <Text style={dstyles.caption}>
-            Wrong guesses teach as much as right ones — every reveal explains WHY the answer is what it
-            is. Cycle the deck until naming the meter, reading the story, spotting the fault and
-            prescribing the fix is automatic. That reflex is the whole lab.
+            A wrong guess teaches you as much as a right one, because the explanation tells you WHY the right answer is right. Go through the cases until you can name the meter, read what it shows, spot the problem and pick the fix without stopping to think. That is what this lab is for.
           </Text>
         </CollapsibleSection>
         <LessonRow onPress={() => p.help()} />

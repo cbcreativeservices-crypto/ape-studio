@@ -12,6 +12,7 @@
  * The last block pins the screen files to the house rules a node test can
  * read from source (accessibility, no cut-off values, the monitor-only mark).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -305,7 +306,7 @@ describe('the list, row by row', () => {
     assert.equal(oh.where, 'Upstage center');
     assert.equal(oh.capture, 'Microphone · Condenser microphone');
     assert.equal(oh.stand, 'Tall boom stand');
-    assert.equal(oh.supplier, 'Venue brings it');
+    assert.equal(oh.supplier, 'The venue brings it');
     assert.equal(oh.monitorOnly, false);
     // a source named like its input is not said twice; a DI is not "DI · DI"
     assert.equal(rows[10].who, 'Sam');
@@ -313,7 +314,7 @@ describe('the list, row by row', () => {
     assert.equal(rows[6].stand, 'No stand');
     // the same words for a screen reader, the dot marks read as pauses
     for (const r of rows) for (const part of [r.label, r.who, r.where, r.capture, r.stand]) assert.ok(r.a11y.includes(part.replace(/ · /g, ', ')), `${r.label}: the screen reader hears "${part}"`);
-    assert.equal(oh.a11y, 'Channel 5. Overhead L, left side of a stereo pair with Overhead R. Drum kit, Maya. Upstage center. Microphone, Condenser microphone. Tall boom stand. Venue brings it. Audience mix.');
+    assert.equal(oh.a11y, 'Channel 5. Overhead L, left side of a stereo pair with Overhead R. Drum kit, Maya. Upstage center. Microphone, Condenser microphone. Tall boom stand. The venue brings it. Audience mix.');
   });
 
   it('the click is the one MONITOR ONLY row; thirteen go to the audience mix', () => {
@@ -511,8 +512,8 @@ describe('DI channels and DI devices are separate', () => {
     assert.equal(t.channels, 3);
     assert.equal(t.devices, 2);
     const [bass, keys] = p.diDevices;
-    assert.equal(spDiDeviceLine(p, bass), 'Mono: 1 channel · Passive · Band brings it · Carries Bass DI');
-    assert.equal(spDiDeviceLine(p, keys), 'Stereo: 2 channels · Passive or active: to be confirmed · Venue brings it · Carries Keys L and Keys R');
+    assert.equal(spDiDeviceLine(p, bass), 'Mono: 1 channel · Passive · The band brings it · Carries Bass DI');
+    assert.equal(spDiDeviceLine(p, keys), 'Stereo: 2 channels · Passive or active: to be confirmed · The venue brings it · Carries Keys L and Keys R');
   });
 
   it('a device sees every DI channel: on it, on another device, or still to confirm', () => {
@@ -617,17 +618,17 @@ describe('the equipment and responsibility summary', () => {
     let p = four();
     for (const label of ['Keys L', 'Keys R']) p = spUpdateInput(p, idOf(p, label), { supplier: 'band' });
     const rows = spRowBlocks(p, 'house').flatMap((b) => b.rows);
-    for (const label of ['Keys L', 'Keys R']) assert.equal(rows.find((r) => r.label === label)?.supplier, 'Venue brings it', `${label}: the device's answer`);
+    for (const label of ['Keys L', 'Keys R']) assert.equal(rows.find((r) => r.label === label)?.supplier, 'The venue brings it', `${label}: the device's answer`);
     const by = Object.fromEntries(spResponsibility(p).map((r) => [r.supplier, r.lines]));
     assert.ok(by.venue.includes('1 × Keys stereo DI (stereo DI device)'));
     assert.equal(by.band.filter((l) => /Keys/.test(l)).length, 0, 'the band is not also listed for the same DI');
     // changing the DEVICE changes every channel on it, and nothing else
     p = spUpdateDiDevice(p, p.diDevices[1].id, { supplier: 'other' });
-    assert.equal(spRowBlocks(p, 'house').flatMap((b) => b.rows).find((r) => r.label === 'Keys L')?.supplier, 'Other provider brings it');
-    assert.equal(spRowBlocks(p, 'house').flatMap((b) => b.rows).find((r) => r.label === 'Bass DI')?.supplier, 'Band brings it');
+    assert.equal(spRowBlocks(p, 'house').flatMap((b) => b.rows).find((r) => r.label === 'Keys L')?.supplier, 'Another provider brings it');
+    assert.equal(spRowBlocks(p, 'house').flatMap((b) => b.rows).find((r) => r.label === 'Bass DI')?.supplier, 'The band brings it');
     // a DI channel with no device keeps its own answer
     p = spDiToggle(p, p.diDevices[1].id, idOf(p, 'Keys L'));
-    assert.equal(spRowBlocks(p, 'house').flatMap((b) => b.rows).find((r) => r.label === 'Keys L')?.supplier, 'Band brings it');
+    assert.equal(spRowBlocks(p, 'house').flatMap((b) => b.rows).find((r) => r.label === 'Keys L')?.supplier, 'The band brings it');
     assert.ok(spResponsibility(p).find((r) => r.supplier === 'band')?.lines.includes('1 × DI channel with no DI device (DI box) yet (Keys L)'));
     assert.equal(spBringsWord('tbc'), 'Who brings it: to be confirmed');
     assert.equal(spListWords(['Keys L', 'Keys R', 'Keys (Jo) L']), 'Keys L, Keys R and Keys (Jo) L');
@@ -685,7 +686,7 @@ describe('the equipment and responsibility summary', () => {
     const g = Object.fromEntries(spEquipmentGroups(p).map((x) => [x.id, x.lines]));
     assert.equal(g.channels[0], 'House system: 15 inputs. 14 for the audience mix, 1 monitor only (Click).');
     assert.equal(g.channels[2], 'Band monitor rig: 1 input, shared with the house system through the split.');
-    assert.ok(g.channels.includes('An input in both lists is one source that feeds two systems. It is one source, not two.'));
+    assert.ok(g.channels.includes('An input in both lists feeds two systems, but it is still one input, not two.'));
     assert.ok(g.channels.includes('1 source on the stage needs no sound system connection, and is not counted as an input.'));
     assert.deepEqual(g.wireless, ['1 × Wireless handheld microphone and receiver — to be confirmed', '1 wireless receiver output: radio frequency coordination needed.']);
     assert.equal(spWirelessNote(2), '2 wireless receiver outputs: radio frequency coordination needed.');
@@ -828,14 +829,14 @@ describe('review 2: count lines read as sentences, and words are true', () => {
     p = spAddPackage(p, 'vocal').p;
     assert.equal(groups(p).channels[0], 'House system: 1 input, for the audience mix.');
     p = spUpdateInput(p, p.inputs[0].id, { audience: 'tbc' });
-    assert.equal(groups(p).channels[0], 'House system: 1 input, with who hears it to be confirmed.');
+    assert.equal(groups(p).channels[0], 'House system: 1 input, with no answer yet for “Who hears it”.');
   });
 
   it('the band monitor rig feeds no audience: its line says what it shares and what goes to it alone', () => {
     const playback = spFromTemplate('playback', { id: 'p-play', now: NOW });
     const g = groups(playback);
     assert.equal(g.channels[0], 'House system: 10 inputs, all for the audience mix.');
-    assert.equal(g.channels[2], 'Band monitor rig: 11 inputs. 10 are shared with the house system through the split, 1 goes to the band monitor rig only (Click).');
+    assert.equal(g.channels[2], 'Band monitor rig: 11 inputs. 10 are shared with the house system through the split, and 1 goes to the band monitor rig only (Click).');
     assert.ok(!g.channels.some((l) => /^Band monitor rig:.*audience mix/.test(l)), 'never "for the audience mix" for the band monitor rig');
     assert.match(g.channels[3], /^Band monitor rig by group: /);
     // every input for the band monitor rig alone, and one alone
@@ -878,7 +879,7 @@ describe('review 2: count lines read as sentences, and words are true', () => {
   });
 
   it('"to be confirmed" is said to be printed as a question only when that is true', () => {
-    assert.equal(SP_TBC_PRINTED, 'To be confirmed is printed as a question when your band or another provider brings the item. For an item the venue brings, the venue already knows.');
+    assert.equal(SP_TBC_PRINTED, 'To be confirmed is printed as a question when your band or another provider brings the item. For an item the venue brings, the venue already knows the answer.');
     assert.ok(SP_PHANTOM_HINT.endsWith(SP_TBC_PRINTED));
     assert.match(SP_PHANTOM_HINT, /Not required: it does not need phantom power\. Do not apply: phantom power could damage it or cause noise/);
     // and it IS true: the venue's unknown is not asked, the band's is
@@ -889,7 +890,7 @@ describe('review 2: count lines read as sentences, and words are true', () => {
   });
 
   it('backline means the instruments and amplifiers on the stage, whoever brings them', () => {
-    assert.match(SP_EXTRAS_HINT, /Backline: the instruments and amplifiers on the stage, such as the drum kit, the amplifiers and the keyboards\. Say who brings each\./);
+    assert.match(SP_EXTRAS_HINT, /Backline: the instruments and amplifiers on the stage, such as the drum kit, the guitar amplifiers and the keyboards\. Say who brings each\./);
     assert.ok(!/supplied for you/.test(SP_EXTRAS_HINT));
   });
 
@@ -1015,15 +1016,15 @@ describe('the Inputs screens keep the house rules', () => {
     assert.match(code(`${DIR}/inputs/InputRow.tsx`), /accessibilityState=\{\{ selected \}\}\s*aria-selected=\{selected\}/);
     assert.match(code(`${DIR}/inputs/bits.tsx`), /accessibilityState=\{\{ checked \}\} aria-checked=\{checked\}/);
     // the reserved channels line says what the switch does in BOTH positions
-    assert.match(code(`${DIR}/inputs/OrderPanel.tsx`), /They are not kept free while this is off\./);
+    assert.match(code(`${DIR}/inputs/OrderPanel.tsx`), /Nothing is kept free while this is off\./);
     // glossary links stay unwired until entry names are verified
     assert.ok(!/<HelpTip[^>]*\bterm=/.test(src));
   });
 
-  it('the usual order is offered as a convenience, never as a standard', () => {
+  it('the usual order is offered as a common one, never as a rule', () => {
     const src = ALL.map((x) => x.src).join('\n');
     assert.match(src, /label="SORT IN THE USUAL ORDER"/);
-    assert.match(src, /convenience, not a house standard/);
+    assert.match(src, /This is a common order, not a rule: a venue may use another one\./);
     assert.match(src, /label="RENUMBER"/);
     assert.match(src, /Keep reserved channels free/);
     assert.match(src, /label=\{object \? 'LOCATE ON THE STAGE' : 'PLACE ON THE STAGE'\}/);

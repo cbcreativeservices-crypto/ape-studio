@@ -135,7 +135,7 @@ export function GoalChips({ goals, latched }: { goals: Goal[]; latched: VisitLat
   const counts = gaGoalsNote(all, latched.doneBefore === true);
   return (
     <View style={styles.goals}>
-      {again ? <Text style={styles.goalsNote}>You finished this page before, and that is kept. These marks are for this visit.</Text> : null}
+      {again ? <Text style={styles.goalsNote}>You finished this page before, and your credit for it is kept. These marks are for this visit.</Text> : null}
       <View style={styles.chips} accessibilityRole="list">
         {goals.map((g, i) => (
           <View key={g.label} style={[styles.chip, latched[i] && styles.chipDone]} accessible accessibilityLabel={`${g.label}: ${latched[i] ? 'done' : 'not yet'}`}>

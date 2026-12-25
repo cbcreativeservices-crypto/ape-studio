@@ -11,9 +11,9 @@ export const B12_COPY: Partial<LessonCopy> = {
   sceneSubject: { field: 'a practice field, the dish operator at M' },
   viewTag: { side: 'SIDE · ALONG THE SIDELINE', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { plus: 'along the sideline to the right', minus: 'along the sideline to the left', label: 'ALONG', blurb: 'Along the sideline (x).' },
-    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Heights are read from the ground.' },
-    z: { plus: 'back from the field', minus: 'toward the field', label: 'OUT · IN', blurb: 'Back from the sideline or toward the play (z).' },
+    x: { plus: 'along the sideline to the right', minus: 'along the sideline to the left', label: 'ALONG', blurb: 'Along the sideline.' },
+    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down. Heights are read from the ground.' },
+    z: { plus: 'back from the field', minus: 'toward the field', label: 'OUT · IN', blurb: 'Back from the sideline or toward the play.' },
   },
   instrument: {
     figureBadge: 'The dish, cut along its axis',
@@ -26,7 +26,7 @@ export const B12_COPY: Partial<LessonCopy> = {
   placement: {
     workedZone: { field: 'pb.dish.A' },
     workedLine: 'This starting point also reads how far the dish is from the sideline.',
-    workedAim: 'Put the dish’s axis on the target — the lab counts it within about {tol}°.',
+    workedAim: 'Put the dish’s axis on the target — the lab accepts an aim within about {tol}°.',
     workedClear: 'In the approved operating place, turning only inside the arc.',
     blocked: {},
     reveal: '',
@@ -41,7 +41,7 @@ export const B12_COPY: Partial<LessonCopy> = {
       intro: 'After our research, each starting point is where we suggest you begin — the dish’s axis on a chosen target from an approved place. Starting points, not rules. Experimentation is encouraged.',
       separate: 'The target, the aim and the focus are separate decisions; change one at a time.',
       clearance: 'The approved place only; never into play, run-off or a route.',
-      tendencies: 'On the axis and in focus tends to bring the most high-frequency detail; off either, the target dulls first. Tendencies, to check by ear.',
+      tendencies: 'With the target on the axis and the dish in focus, you tend to get the most high-frequency detail. If either one is off, the first thing you hear is a duller target. These are tendencies to check by ear.',
     },
   },
   twoMic: {
@@ -56,8 +56,8 @@ export const B12_COPY: Partial<LessonCopy> = {
   terms: {
     instrument: 'the dish',
     aimRef: 'the target',
-    startIntro: 'This lesson is about the parabolic dish and tracked action: what the bowl does and does not do, how it is assembled and focused, how it is aimed and handed off.',
-    startNew: 'Good — NEXT takes you through the dish first. You can change how you started here at any time.',
+    startIntro: 'This lesson is about the parabolic dish and tracked action: what the bowl does and does not do, how the dish is assembled, focused and aimed, and how the action is handed off to another mic.',
+    startNew: 'Good — NEXT takes you through the dish first. You can change this choice here at any time.',
     refTitle: 'MEASURED TO',
     otherRef: 'Ranges are read from the dish to the source, at the source’s height.',
     noAim: 'This starting point gives no aim: aim at the chosen target.',
@@ -65,6 +65,6 @@ export const B12_COPY: Partial<LessonCopy> = {
     standMount: 'Mount: hand-held on its grip, or the maker’s approved support',
     inPath: 'in the way',
     facing: 'facing the target',
-    observation: 'For a real, approved practice: write the dish, its focus check, the aim errors you tried and what changed — observations, not predictions.',
+    observation: 'For a real, approved practice: write down the dish, its focus check, the aim errors you tried and what changed — observations, not predictions.',
   },
 };

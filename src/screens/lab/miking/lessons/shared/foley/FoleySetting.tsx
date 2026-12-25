@@ -71,7 +71,7 @@ export function makeFoleySetting(spec: FoleySettingSpec): PageFn {
               ))}
             </Card>
             <Note tone="warn">{spec.hearing}</Note>
-            <Body>Then the checks.</Body>
+            <Body>Now answer the checks.</Body>
             <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'setting')} answers={answers} onAnswered={onAnswered} />
           </>
         ),

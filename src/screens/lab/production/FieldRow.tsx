@@ -67,7 +67,7 @@ export function FieldRow({
             }}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel={`Undo not applicable for ${field.label}`}
+            accessibilityLabel={`Undo: mark ${field.label} as applicable again`}
           >
             <Text style={styles.naUndo}>UNDO</Text>
           </Pressable>
@@ -626,8 +626,8 @@ function NumberField({
     </View>
     {unreadable ? (
       <Text style={styles.unreadable}>
-        ⚠ Not recorded — enter digits with at most one decimal separator (a thousands separator like
-        12,000 is fine).
+        ⚠ Not recorded. Use digits and no more than one decimal point. A comma for thousands, as in
+        12,000, is fine.
       </Text>
     ) : null}
     </View>

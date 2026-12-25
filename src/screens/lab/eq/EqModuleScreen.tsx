@@ -204,7 +204,7 @@ export function EqModuleScreen() {
       <LabHeader
         title={meta.title.toUpperCase()}
         subtitle="EQ Lab"
-        right={MIC_MODULES.has(meta.id) && !ending ? <AccuracyNote compact detail="This lab can use your phone’s UNCALIBRATED microphone — read the analysis as relative, for learning. For accurate levels use a calibrated SPL meter or measurement mic." /> : undefined}
+        right={MIC_MODULES.has(meta.id) && !ending ? <AccuracyNote compact detail="This lab can use your phone’s UNCALIBRATED microphone. Compare its levels with each other, for learning; do not take them as true levels. For accurate levels use a calibrated SPL meter or measurement mic." /> : undefined}
         guide={ending ? EQ_END_GUIDE : EQ_SCREEN_GUIDES[meta.id]}
         guideTitle={ending ? 'WHAT’S LEFT' : undefined}
       />

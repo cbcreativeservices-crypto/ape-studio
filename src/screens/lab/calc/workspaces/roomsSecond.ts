@@ -31,13 +31,13 @@ const CRITICAL_DISTANCE: Workspace = {
     'room. It sets how far a mic or a listener can be before the room takes over.',
   whyItMatters:
     'Beyond Dc, moving farther barely changes level (the reverberant field is roughly uniform) ' +
-    'but clarity keeps falling. Gain-before-feedback, intelligibility, and mic distance all live ' +
-    'or die by where Dc sits — a live-sound rig fights a small Dc; a dry studio enjoys a large one.',
+    'but clarity keeps falling. Gain-before-feedback, intelligibility, and mic distance all depend ' +
+    'on Dc. A small Dc makes live sound harder; a dry studio has a larger Dc, which makes miking easier.',
   example:
     'A 300 m³ room with RT60 = 0.8 s and an omni source (Q = 1): Dc = 0.0566·√(1·300/0.8) ≈ 1.1 m. ' +
-    'A cardioid pointing at the listener (Q ≈ 3) pushes Dc to ≈ 1.9 m — directivity buys distance.',
+    'A cardioid source pointing at the listener (Q ≈ 3) pushes Dc out to ≈ 1.9 m. A more directional source has a larger Dc.',
   mistakes: [
-    'Treating Dc as a hard wall — it is the crossover point, not a cliff; the direct field keeps falling 6 dB per doubling on both sides of it.',
+    'Treating Dc as a hard wall — the change from direct sound to room sound is gradual; the direct sound keeps falling 6 dB per doubling of distance on both sides of Dc.',
     'Ignoring directivity Q: a horn (Q = 10+) has a far larger Dc than an omni in the SAME room.',
     'Assuming a bigger room always means a smaller Dc — Dc grows with volume; it shrinks with reverberation (RT60).',
   ],
@@ -45,7 +45,7 @@ const CRITICAL_DISTANCE: Workspace = {
     'Diffuse-field model: Dc = √(Q·A/16π) with Sabine’s A = 0.161·V/RT60, i.e. Dc = 0.0566·√(Q·V / RT60) ' +
     '(metric; often rounded to 0.057). It assumes a reasonably ' +
     'diffuse reverberant field and a single directivity factor — real rooms and real polar ' +
-    'patterns vary with frequency. Formal room acoustics is the domain of ISO 3382.',
+    'patterns vary with frequency. ISO 3382 covers formal room-acoustics measurements.',
   glossary: ['Critical distance', 'Reverberation Time', 'RT60', 'Directivity', 'Q factor', 'Reverberation'],
   fields: [
     { key: 'vol', name: 'ROOM VOLUME', quantity: 'volume', placeholder: '300', help: 'Length × width × height of the room.', positive: true, warn: { test: (x) => x <= 0, msg: 'Volume must be greater than zero.' } },
@@ -104,7 +104,7 @@ const CRITICAL_DISTANCE: Workspace = {
         return [
           `Dc = ${fmt(dc)} m for this room and directivity.`,
           `At ${fmt(n(v.r))} m: D/R = 20·log₁₀(${fmt(dc)} ÷ ${fmt(n(v.r))}) = ${fmt(drr)} dB.`,
-          drr > 0 ? `The listener is inside Dc — direct sound still leads by ${fmt(drr)} dB.` : `The listener is beyond Dc — the reverberant field leads by ${fmt(-drr)} dB, so clarity, not level, is what you lose moving farther.`,
+          Math.abs(drr) < 0.01 ? 'The listener is right at Dc — direct sound and room sound are equally strong.' : drr > 0 ? `The listener is inside Dc — direct sound still leads by ${fmt(drr)} dB.` : `The listener is beyond Dc — the reverberant field leads by ${fmt(-drr)} dB, so clarity, not level, is what you lose moving farther.`,
         ];
       },
     },
@@ -114,7 +114,7 @@ const CRITICAL_DISTANCE: Workspace = {
 const SCHROEDER: Workspace = {
   id: 'schroeder',
   name: 'Schroeder Frequency',
-  tagline: 'Where a room stops behaving modally',
+  tagline: 'Where a room’s separate resonances blend together',
   section: 'rooms',
   reportPrefix: 'SCH',
   intro:
@@ -122,15 +122,15 @@ const SCHROEDER: Workspace = {
     'the response is a sparse set of resonant modes you can count; ABOVE it the modes overlap ' +
     'into a dense, statistical field better described by reverberation than by individual peaks.',
   whyItMatters:
-    'It tells you which toolset applies. Below Schroeder you fight specific room modes (placement, ' +
+    'It tells you which toolset applies. Below the Schroeder frequency you treat specific room modes (placement, ' +
     'bass traps, EQ of individual peaks); above it you manage diffusion and absorption statistically. ' +
-    'Small rooms push Schroeder high — which is why small control rooms are a low-frequency battle.',
+    'Small rooms have a high Schroeder frequency, which is why the lows are hard to control in a small control room.',
   example:
     'A 50 m³ control room with RT60 = 0.4 s: fₛ = 2000·√(0.4/50) ≈ 179 Hz. Everything below ~180 Hz ' +
     'is modal (treat modes individually); above it, treat the room statistically.',
   mistakes: [
-    'Trying to EQ away a "room mode" above the Schroeder frequency — up there the modes overlap and move with position; broadband treatment wins, not a notch.',
-    'Forgetting Schroeder rises as the room shrinks — a bedroom studio is modal well into the low mids.',
+    'Trying to EQ away a "room mode" above the Schroeder frequency — up there the modes overlap, and the peaks and dips change as you move around the room. Broadband treatment works better than a notch.',
+    'Forgetting that the Schroeder frequency rises as the room shrinks — a bedroom studio is modal well into the low mids.',
     'Reading the Schroeder frequency as exact; it marks the middle of a gradual transition band, not a single line.',
   ],
   warnings:
@@ -152,7 +152,7 @@ const SCHROEDER: Workspace = {
       plainFormula:
         'The Schroeder frequency equals 2000 times the square root of the reverberation time divided by the room volume.',
       explain:
-        'Marks the transition between a room’s two behaviors: below it, sparse resonant modes you can count and treat individually; above it, the modes overlap into a dense field managed statistically with diffusion and absorption. Small rooms push it high — which is why small control rooms are a low-frequency battle.',
+        'Marks the transition between a room’s two behaviors: below it, sparse resonant modes you can count and treat individually; above it, the modes overlap into a dense field managed statistically with diffusion and absorption. Small rooms push it high, which is why the lows are hard to control in a small control room.',
       keySymbols: ['·', '√', '/'],
       compute: (v) => {
         const fs = 2000 * Math.sqrt(n(v.rt60) / n(v.vol));
@@ -207,9 +207,9 @@ const BOUNDARY: Workspace = {
   intro:
     'A speaker near a wall, floor, or console sends a reflection to the listener along with its direct sound. The direct and reflected ' +
     'sound comb-filter: cancellations where the round trip puts the reflection a half wavelength out of phase, ' +
-    'reinforcements where it is in phase. This is SBIR — the dip that plagues near-wall monitors.',
+    'reinforcements where it is in phase. This is SBIR, short for speaker-boundary interference response: the dip that plagues near-wall monitors.',
   whyItMatters:
-    'The first, deepest cancellation is the one you feel: a suck-out in the low mids set ' +
+    'The first, deepest cancellation is the one you notice most: a loss in the low mids, set ' +
     'purely by how far the driver sits from the boundary. You cannot EQ a true cancellation back ' +
     '(a boost feeds the reflection too, so the dip stays) — you move the speaker, or you treat the boundary.',
   example:
@@ -268,7 +268,7 @@ const BOUNDARY: Workspace = {
       formula: 'd = c / (4 · f(null))',
       plainFormula: 'The boundary distance equals the speed of sound divided by four times the target null frequency.',
       explain:
-        'Where to place the driver so its first cancellation lands on — or, more usefully, clears — a chosen frequency. In practice you move the null out of your working range rather than onto it, by changing how far the driver sits from the boundary.',
+        'Where to place the driver so its first cancellation lands on — or, more usefully, clears — a chosen frequency. In practice you change how far the driver sits from the boundary to move the null out of your working range, not into it.',
       keySymbols: ['c', '/', '·'],
       note: 'Where to place the driver so its FIRST cancellation lands on (or clears) a given frequency.',
       compute: (v) => {
@@ -284,7 +284,7 @@ const BOUNDARY: Workspace = {
         const d = c / (4 * n(v.fNull));
         return [
           `d = ${fmt(c)} ÷ (4 × ${fmt(n(v.fNull))}) = ${fmt(d)} m (${fmt(d / 0.0254)} in).`,
-          `Placing the driver this far from the boundary puts the first null at ${fmt(n(v.fNull))} Hz — usually you move the null OUT of your working range, not onto it.`,
+          `Placing the driver this far from the boundary puts the first null at ${fmt(n(v.fNull))} Hz — usually you move the null OUT of your working range, not into it.`,
         ];
       },
     },
@@ -295,11 +295,11 @@ const BOUNDARY: Workspace = {
  *  shorter than the straight line (triangle inequality). Words, or null. */
 function reflectionShorter(direct: number, reflected: number): string | null {
   return reflected < direct
-    ? `The reflected path (${fmt(reflected)} m) is shorter than the direct path (${fmt(direct)} m). A reflection goes source → surface → listener, so it can never arrive by a shorter route than the straight line — check which distance is which.`
+    ? `The reflected path (${fmt(reflected)} m) is shorter than the direct path (${fmt(direct)} m). A reflection goes from the source to the surface to the listener, so it can never arrive by a shorter route than the straight line — check which distance is which.`
     : null;
 }
 const NO_PATH_DIFFERENCE =
-  'No path difference → no comb-filter nulls: the reflection arrives in step with the direct sound and simply adds to it.';
+  'With no path difference, there are no comb-filter nulls: the reflection arrives in step with the direct sound and simply adds to it.';
 
 const REFLECTION: Workspace = {
   id: 'reflection',
@@ -309,7 +309,7 @@ const REFLECTION: Workspace = {
   reportPrefix: 'REFL',
   intro:
     'When a delayed copy of a sound arrives — off a floor, a desk, a wall — it combs with the ' +
-    'direct sound. The comb’s spacing is set entirely by the extra distance the reflection travels. ' +
+    'direct sound: some frequencies cancel and others get louder, evenly spaced like the teeth of a comb. The comb’s spacing is set entirely by the extra distance the reflection travels. ' +
     'Enter the direct and reflected path lengths and read the interference pattern.',
   whyItMatters:
     'Early reflections color every mic and every mix position. The path DIFFERENCE sets the first ' +
@@ -343,7 +343,7 @@ const REFLECTION: Workspace = {
       plainFormula:
         'The path difference equals the reflected path minus the direct path; the delay equals that difference over the speed of sound; the comb teeth are spaced by the speed of sound over the path difference; and the first null sits at half that spacing.',
       explain:
-        'When a delayed copy of a sound bounces off a floor, desk, or wall, it combs with the direct sound. The extra distance the reflection travels sets everything — a longer difference packs more, closer-spaced notches. This is the physics behind desk-bounce dips and the 3:1 mic rule.',
+        'When a sound bounces off a floor, desk, or wall, the delayed copy interferes with the direct sound and cuts evenly spaced notches in what you hear (comb filtering). The extra distance the reflection travels sets their spacing — a longer difference packs in more notches, closer together. This is the physics behind desk-bounce dips and the 3:1 mic rule.',
       keySymbols: ['Δ', '−', '/', 'c', 'x₁'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));

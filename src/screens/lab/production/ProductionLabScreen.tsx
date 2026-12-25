@@ -213,7 +213,7 @@ export function ProductionLabScreen() {
     setChoosingType(false);
     await reload();
     setOpenId(copy.id);
-    setDupNote(hadConditions ? { id: copy.id, text: 'Accepted conditions were not copied — review them on this project.' } : null);
+    setDupNote(hadConditions ? { id: copy.id, text: 'Accepted conditions were not copied. In this project, fix each one or accept it again.' } : null);
   });
 
   /** Where this project was last worked on, if that stage still exists. */
@@ -361,7 +361,7 @@ export function ProductionLabScreen() {
           <View style={styles.startBlock}>
             <Text style={styles.sectionTitle}>START A PROJECT</Text>
             <Text style={styles.sectionIntro}>
-              What you are making changes the questions, the documents and the problems you will hit. The process
+              The type of project you pick changes the questions, the documents and the problems you will hit. The process
               underneath stays the same.
             </Text>
             {pathwayRows}
@@ -406,7 +406,7 @@ export function ProductionLabScreen() {
             {choosingType ? (
               <View style={styles.startBlock}>
                 <Text style={styles.sectionIntro}>
-                  Pick a type for the new project. What you are making changes the questions. This project stays saved:
+                  Pick a type for the new project. The type you pick changes the questions. This project stays saved:
                   once the new one starts, tap this project’s chip at the top to switch back.
                 </Text>
                 {pathwayRows}
@@ -572,7 +572,7 @@ export function ProductionLabScreen() {
                 that are not there. Filtered here rather than hidden later. */}
             <Text style={styles.sectionTitle}>EXERCISES</Text>
             <Text style={styles.sectionIntro}>
-              A plan that has already gone wrong, for you to repair. Each one checks your work decision by
+              Each exercise gives you a job that has already gone wrong. You repair it, and the exercise checks your work decision by
               decision and tells you what is still outstanding.
             </Text>
             {def.stages
@@ -606,8 +606,8 @@ export function ProductionLabScreen() {
 
             <Text style={styles.sectionTitle}>{def.packetName.toUpperCase()}</Text>
             <Text style={styles.sectionIntro}>
-              Everything decided so far, as one document, with the gaps and any accepted conditions printed rather
-              than hidden — and what is still left, stage by stage.
+              This document holds everything decided so far. It also shows the gaps, any accepted conditions
+              and what is still left, stage by stage.
             </Text>
             <Pressable
               style={styles.packetBtn}

@@ -3,6 +3,7 @@
  * agreed item): the 31 code-shaped items and the follow-ons of five items
  * already applied by the coordinator. Logic is pinned by behavior; wording by
  * the source text (line endings normalised: Windows checkouts are CRLF).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -57,7 +58,7 @@ describe('D98 Mastering (03-10 … 03-45)', async () => {
   });
   it('03-14: the k5 card names the mono sum, not the client’s phones', () => {
     const k5 = C.TOOL_SCENARIOS.find((s: { id: string }) => s.id === 'k5')!;
-    assert.equal(k5.prompt, 'Goal: the mix feels wide and exciting in the room; find out what is lost when left and right are summed into one channel.');
+    assert.equal(k5.prompt, 'Goal: find out what is lost when left and right are summed into one channel. The mix feels wide and exciting in the room.');
   });
   it('03-34: "Tide Table" is about 7 LU under "Night Signal", the quietest of the four', () => {
     const t = C.PROJECT_TRACKS.find((x: { title: string }) => x.title === 'Tide Table')!;
@@ -78,7 +79,7 @@ describe('D98 Mastering (03-10 … 03-45)', async () => {
   });
   it('03-45: Module 8 says the numbers are the approved v8, not the v7 inspected in Module 5', () => {
     const m = read(`${MA}/modules/mod8Project.tsx`);
-    assert.ok(m.includes('true peaks of the approved mixes (tinted against 0 dBTP). "Night Signal" is now v8, not the v7 you inspected in Module 5.'));
+    assert.ok(m.includes('the estimated integrated loudness and the true peak of each approved mix. The color of the true-peak number shows how close it is to 0 dBTP. "Night Signal" is now v8, not the v7 you inspected in Module 5.'));
     assert.ok(read(`${MA}/masteringContent.ts`).includes("{ field: 'Approved version (email)', value: 'v8'"));
   });
 });
@@ -95,13 +96,13 @@ describe('D98 Miking (06-41 … 12-36)', async () => {
   });
   it('06-53: THE AIM gives the djembe’s 40–60° window when the zone has a smallest angle', () => {
     const s = read(`${MK}/shared/handdrums/pages/HPlacement.tsx`);
-    assert.ok(s.includes('the lab counts ${exZone.aim.minOffAxis != null ? `${exZone.aim.minOffAxis}–${exZone.aim.maxOffAxis}° from straight down` : `anything within ±${exZone.aim.maxOffAxis}°`}.'));
+    assert.ok(s.includes('The lab counts your aim as on target while the mic points ${exZone.aim.minOffAxis != null ? `${exZone.aim.minOffAxis}–${exZone.aim.maxOffAxis}° from straight down` : `within ${exZone.aim.maxOffAxis}° of straight down`}.'));
   });
   it('08-37: the reply to the player’s-end option says the exciter stays put and each note leaves at its hole', async () => {
     const { firstHoleCheck } = await import('../src/screens/lab/miking/lessons/shared/woodwinds/windItems.ts');
     const flute = firstHoleCheck('t', { noun: 'flute', player: 'flutist', end: 'the foot', exciter: 'the embouchure hole' } as never);
     const ex = (flute.options as string[])[0];
-    assert.equal((flute.why as Record<string, string>)[ex], 'The embouchure hole starts the vibration but stays in one place. Each new note opens a different hole, and sound leaves there.');
+    assert.equal((flute.why as Record<string, string>)[ex], 'The embouchure hole starts the vibration but stays in one place. Each new note opens a different hole, and sound leaves there too.');
     // 08-41 (applied earlier)
     assert.ok(flute.explain.includes('each note up opens a hole nearer the player’s end of the tube'));
   });
@@ -114,7 +115,7 @@ describe('D98 Miking (06-41 … 12-36)', async () => {
   });
   it('11-62: a good first calibrator reading says to log it and run, not the after-run verdict', () => {
     const s = read(`${MK}/shared/measure/CalibratorCheck.tsx`);
-    assert.ok(s.includes("{`${fmtDb(pre)} against ${sc.stated} dB stated. ${preOk ? (post === undefined ? 'Inside the method’s tolerance: log this reading, then press RUN, READ AFTER.' : 'Inside the method’s tolerance: it was logged, and the run went ahead.') : out.action}`}"));
+    assert.ok(s.includes("{`The meter shows ${fmtDb(pre)} against the stated ${sc.stated} dB. ${preOk ? (post === undefined ? 'That is inside the method’s tolerance: log this reading, then press RUN, READ AFTER.' : 'That is inside the method’s tolerance: it was logged, and the run went ahead.') : out.action}`}"));
     assert.match(s, /const preOk = out\.pre\.stable && out\.pre\.within;/);
   });
   it('11-67: the decay text names the fitted range: 10, 20 or 30 dB', async () => {
@@ -144,14 +145,14 @@ describe('D98 Miking (06-41 … 12-36)', async () => {
     const c = read(`${MK}/f04Impacts/copy.ts`);
     assert.ok(c.includes("air: { plus: 'SHARP · BRIEF', minus: 'SHARP · BRIEF', rest: '—' }"));
     assert.doesNotMatch(c, /SHARP · LOUD/);
-    assert.ok(c.includes("coupledNote: 'The same pour has a sharp start and a long, quiet end: set the gain on its loudest part, and let the tail finish — a later fader cannot undo an overload.'"));
+    assert.ok(c.includes("coupledNote: 'The same pour has a sharp start and a long, quiet end: set the gain on its loudest part, and let the tail finish — turning a fader down later cannot undo an overload.'"));
     assert.ok(read(`${MK}/f04Impacts/soundArt.tsx`).includes("hitMode ? 'SHARP · BRIEF' :"));
     assert.doesNotMatch(read(`${MK}/f04Impacts/soundArt.tsx`), /LOUDEST/);
-    assert.ok(read(`${MK}/f04Impacts/lesson.ts`).includes("water: 'The water enters the surface: the entry and the splash — the first, sharp moment.'"));
+    assert.ok(read(`${MK}/f04Impacts/lesson.ts`).includes("water: 'The water hits the surface. The entry and the splash are the attack, the first sharp moment.'"));
   });
-  it('12-36: moved toward the wrong mouth, the omni verdict says BELOW, never "-16 dB above"', () => {
+  it('12-36: held nearer the wrong mouth, the omni verdict says BELOW, never "-16 dB above"', () => {
     const s = read(`${MK}/shared/broadcast/reporterPages.tsx`);
-    assert.ok(s.includes('`Moved ${where}: ${R.distDb >= 0 ? `the speaker is ${Math.round(R.distDb)} dB above the other voice by distance alone, and closer than the street.` : `the speaker is ${Math.round(-R.distDb)} dB BELOW the other voice: the mic is nearer the wrong mouth.`} The pattern adds nothing: an omni hears all around.`'));
+    assert.ok(s.includes('`Held ${where}: ${R.distDb >= 0 ? `the speaker’s voice is ${Math.round(R.distDb)} dB above the other voice by distance alone, and the mic is closer to the speaking mouth than to the loud source.` : `the speaker’s voice is ${Math.round(-R.distDb)} dB BELOW the other voice: the mic is nearer the wrong mouth.`} The pattern adds nothing: an omni hears all around.`'));
   });
 });
 
@@ -174,7 +175,7 @@ describe('D98 Production (13-28 … 14-27)', async () => {
     assert.match(read('src/features/production/packet.ts'), /rows: \(raw as Record<string, unknown>\[\]\)\.map\(\(r\) => cols\.map\(\(c\) => tableCellText\(c, r\?\.\[c\.columnId\]\)\)\),/);
   });
   it('13-45, 13-49, 13-51: the three rewritten Pre-Production lines', () => {
-    assert.ok(read('src/features/production/preprod/stage1.data.ts').includes('Every round beyond the number you priced takes unpaid time away from your next project.'));
+    assert.ok(read('src/features/production/preprod/stage1.data.ts').includes('Every round beyond the number you priced is unpaid work, and it takes time away from your next project.'));
     assert.ok(read('src/features/production/preprod/stage5.data.ts').includes('help: "Talkback is how the engineer speaks to the performers without walking over to them. Choose the method now, and test it at line check."'));
     const s4 = read('src/features/production/preprod/stage4.data.ts');
     assert.ok(s4.includes('Nobody plans to skip the line check, the break, the changeover or the backup. They simply are not on the sheet, so the time goes to something else. Then a fault is found with the audience already in, or the only copy of the recording goes home in one bag.'));

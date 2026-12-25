@@ -18,10 +18,10 @@ export const LESSON_09: LessonDef = {
     'Where a cable runs changes what it picks up. This lesson is about keeping interference out of the signal, not about how neat the cables look.',
   points: [
     'Power cables carrying current, motors, dimmers, LED drivers, transformers, switching power supplies and radio transmitters all create electric and magnetic fields around them, and those fields can leak into nearby audio cables (this is called coupling).',
-    'Coupling happens three ways: through electric fields from a nearby voltage (capacitive coupling), through magnetic fields from a nearby current (inductive coupling), and through radio waves. Low-level and high-impedance signals, like mics and passive guitars, pick up the most.',
+    'Coupling happens three ways: through electric fields from a nearby voltage (capacitive coupling), through magnetic fields from a nearby current (inductive coupling), and through radio waves. Low-level and high-impedance signals, like those from mics and passive guitars, pick up the most.',
     'Twisting the two signal wires together makes both pick up almost the same magnetic interference, so a balanced input can cancel it. A shield mainly blocks electric fields and radio. A shield alone does not stop low-frequency magnetic pickup. Against magnetic pickup, distance and twisting do more than a shield.',
     'Keep signal and power apart where practical and avoid long, close parallel runs. When they must meet, a short crossing near a right angle is usually better. No single spacing distance works everywhere.',
-    'Permanent installations need an approved design that meets the rules for separation, pathways and fire rating. The choices in this lesson do not approve sharing an enclosed wiring channel (a raceway) or an open cable tray with power.',
+    'Permanent installations need an approved design that meets the rules for separation, pathways and fire rating. Nothing in this lesson gives permission to run audio cables together with power in an enclosed wiring channel (a raceway) or an open cable tray.',
   ],
   figure: {
     caption:
@@ -103,7 +103,7 @@ export const LESSON_09: LessonDef = {
         title: 'Route C: one short crossing',
         details: [
           'Route C goes straight toward the mixer and crosses the lighting feeder once.',
-          'The plan crosses it near a right angle, then moves away from it.',
+          'The route crosses the feeder near a right angle, then moves away from it.',
         ],
         choices: [
           {
@@ -214,7 +214,7 @@ export const LESSON_09: LessonDef = {
           {
             id: 'a_audio',
             text: 'The coiled audio cable: coils always create hum, so it must be laid out straight along its whole length before the show',
-            why: 'A myth. A neatly coiled audio cable does not, by itself, create hum.',
+            why: 'That is a myth. A neatly coiled audio cable does not, by itself, create hum.',
           },
           {
             id: 'b_reel',
@@ -249,7 +249,7 @@ export const LESSON_09: LessonDef = {
         {
           id: 'c_either',
           text: 'Either one; angle and length make no difference',
-          why: 'Both matter. Parallel length and closeness are among the biggest factors in pickup.',
+          why: 'Both matter. A long, close run beside the feeder picks up the most, and a crossing near a right angle picks up far less.',
         },
       ],
       correctId: 'b_cross',
@@ -293,7 +293,7 @@ export const LESSON_09: LessonDef = {
         {
           id: 'c_design',
           text: 'An approved design that meets the rules for separation, pathways and fire rating',
-          why: 'Right. Fixed wiring needs approved design and compliance, not on-the-day choices.',
+          why: 'Right. Fixed wiring needs an approved design that follows the rules, not choices made on the day.',
         },
       ],
       correctId: 'c_design',
@@ -375,7 +375,7 @@ export const LESSON_09: LessonDef = {
       anchor: ['ge.09.list', 'ge.09.card'],
       do: 'In the ROUTES list, open “A long line from the stage: balanced or unbalanced?”.',
       notice: 'The card compares one long unbalanced instrument cable with a DI (direct injection) box and a balanced mic line.',
-      why: 'A long unbalanced line picks up interference easily. A balanced line rejects much of it, and distance from power deals with the rest.',
+      why: 'A long unbalanced line picks up interference easily. A balanced line rejects much of it, and distance from power helps with the rest.',
       target: { control: 'card', value: 'l09_card_balance' },
       showMe: false,
     },
@@ -384,7 +384,7 @@ export const LESSON_09: LessonDef = {
       anchor: ['ge.09.list', 'ge.09.card'],
       do: 'In the ROUTES list, open “No allowed route”.',
       notice: 'The only open path is a tray that carries power, and the venue’s rules do not allow audio cables in it.',
-      why: 'When no route is allowed, the answer is to stop and ask the venue’s responsible person. A route is never forced.',
+      why: 'When no route is allowed, the answer is to stop and ask the venue’s responsible person. Never force a route.',
       target: { control: 'card', value: 'l09_card_no_route' },
       showMe: false,
     },

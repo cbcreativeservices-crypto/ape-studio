@@ -49,7 +49,7 @@ export function getWorkspace(id: string): Workspace | undefined {
 }
 
 export const SECTION_META: { id: CalcSectionId; title: string; note: string }[] = [
-  { id: 'waves', title: 'WAVES & TIME', note: 'Frequency, wavelength, delay, phase — the physics under everything.' },
+  { id: 'waves', title: 'WAVES & TIME', note: 'Frequency, wavelength, delay and phase: the basic physics of sound.' },
   { id: 'levels', title: 'LEVELS & DECIBELS', note: 'dB, references, ratios, gain structure.' },
   { id: 'spl', title: 'SPL & HEARING SAFETY', note: 'Sound pressure, source addition, exposure.' },
   { id: 'speakers', title: 'SPEAKERS & POWER', note: 'Sensitivity, amplifier power, impedance, cable, 70 V.' },

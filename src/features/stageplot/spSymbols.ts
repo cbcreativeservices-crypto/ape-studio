@@ -893,7 +893,7 @@ const KEY_NAME: Record<SpObjectKind, string> = {
   timpani: 'Timpani (set of four)',
   flute: 'Flute',
   harmonium: 'Hand harmonium (on a floor rug)',
-  harmonica: 'Harmonica (its microphone and harmonica case)',
+  harmonica: 'Harmonica (with its microphone and case)',
   di: 'DI',
   wedge: 'Wedge monitor (wide side faces the performer)',
   iem: 'In-ear monitor equipment',

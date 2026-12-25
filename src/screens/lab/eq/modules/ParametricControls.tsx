@@ -36,7 +36,7 @@ const CHECK: CheckSpec = {
   options: ['Frequency', 'Gain', 'Q'],
   correctIdx: 0,
   reveal:
-    'Frequency = WHERE the EQ operates. Gain = HOW MUCH you boost or cut. Q/bandwidth = HOW WIDE or NARROW the affected region is. Three controls — full parametric command.',
+    'Frequency = WHERE the EQ operates. Gain = HOW MUCH you boost or cut. Q/bandwidth = HOW WIDE or NARROW the affected region is. A fully parametric band gives you all three.',
   // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
   why: {
     1: 'GAIN decides how much, not where.',

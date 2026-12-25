@@ -87,7 +87,7 @@ export const SPORT_SPEECH_MIC_TYPES = {
     clip: { reach: HEADSET_BOOM.reach },
     examples: [{ model: 'Shure SM2 class (closed-ear broadcast headset, dynamic boom)', fact: 'S-SM2: "Dynamic, Close-Talking"; "Cardioid (unidirectional)"; boom "pivots through 155°", adjusts through an 89 mm range; "as close as possible to the outside corner of the mouth (not directly in front.)"; "enclosed ear receivers block out room noise".', src: 'S-SM2' }],
     art: 'headsetBoom',
-    blurb: 'Closed headphones with a short boom from the ear: its small dynamic capsule sits at the outside corner of the mouth, just out of the breath, and follows every turn of the head. Close and directional, so the voice stays ahead of the crowd. Needs no power.',
+    blurb: 'Closed headphones with a short boom from the ear: its small dynamic capsule sits at the outside corner of the mouth, just out of the breath, and follows every turn of the head. Close and directional, so the voice comes through louder than the crowd. Needs no power.',
   },
   bcHeadsetSuper: {
     id: 'bcHeadsetSuper',
@@ -117,7 +117,7 @@ export const SPORT_SPEECH_MIC_TYPES = {
     clip: HELD,
     examples: [{ model: 'Coles 4104 class (lip-guarded noise-canceling ribbon)', fact: 'COLES-4104: "bi-directional"; usable in wind "up to 20 mph (32 km)" without notable difference, "up to 40 mph (64 km) or more" with its windshield. COLES-SPEC is image-only: the guard depth is UNKNOWN (D7-7).', src: 'COLES-4104' }],
     art: 'lipRibbon',
-    blurb: 'A ribbon mic held to the mouth, its guard bar resting on the upper lip so the distance is the same every time. Figure-8: it hears the front and the back, and least at the sides — no mic cancels the whole crowd. A passive ribbon: protect it from air blasts and from careless phantom power.',
+    blurb: 'A ribbon mic held to the mouth, its guard bar resting on the upper lip so the distance is the same every time. Figure-8: it hears the front and the back, and it hears least at the sides, but no mic cancels the whole crowd. It is a passive ribbon: protect it from air blasts and from phantom power switched on by mistake.',
   },
   bcFlagOmni: {
     id: 'bcFlagOmni',
@@ -147,7 +147,7 @@ export const SPORT_SPEECH_MIC_TYPES = {
     clip: HELD,
     examples: FLAG_EX,
     art: 'flagHandheld',
-    blurb: 'The same handheld, cardioid: less of the side and rear crowd — if the reporter keeps its front on the speaking mouth. A mouth off its front is a duller, quieter voice.',
+    blurb: 'The same handheld, cardioid: less of the side and rear crowd — if the reporter keeps its front on the speaking mouth. A voice off the mic’s front sounds duller and quieter.',
   },
   bcFlagSuper: {
     id: 'bcFlagSuper',

@@ -134,10 +134,10 @@ export function patternReadout(state: PatternState): PatternReadout {
       { k: 'Support', v: spec.support ? `clamp at ${pos(plateDrivePoint(spec, spec.support))}` : 'center post' },
       { k: 'Damping', v: `${Math.round(spec.damping * 100)} % (Q ≈ ${Math.round(Q)})` },
       { k: 'Drive', v: `${formatHz(state.hz)} · ${noteStr}${ratio ? ` + second tone ×${Math.round(ratio * 100) / 100}` : ''}` },
-      { k: 'Resonance', v: `${leadIsB && ratio ? `tone B (${formatHz(state.hz * ratio)}) · ` : ''}${lead.state.toUpperCase()}${lead.dominant ? ` · mode ${lead.dominant.label}` : ''} · strength ${Math.round(lead.strength * 100)} %` },
+      { k: 'Resonance', v: `${leadIsB && ratio ? `second tone (${formatHz(state.hz * ratio)}) · ` : ''}${lead.state.toUpperCase()}${lead.dominant ? ` · mode ${lead.dominant.label}` : ''} · strength ${Math.round(lead.strength * 100)} %` },
       { k: 'Level', v: `${Math.round(state.amplitude * 100)} %` },
     ];
-    if (mat.texture === 'grain') rows.splice(2, 0, { k: 'Grain', v: `${spec.grainDeg}° from x` });
+    if (mat.texture === 'grain') rows.splice(2, 0, { k: 'Grain', v: `${spec.grainDeg}° from the x-axis` });
     return { title: `${mat.label} ${Math.round(spec.sizeMm)} mm ${shape} · ${formatHz(state.hz)} (${noteStr})`, hz: state.hz, note, rows, studioLabel: 'CHLADNI PLATE' };
   }
   if (state.studio === 'membrane') {
@@ -150,7 +150,7 @@ export function patternReadout(state: PatternState): PatternReadout {
       { k: 'Head', v: `${head.label} · Ø ${mm(spec.diameterMm)}${spec.kettle ? ' · timpani kettle' : ''}` },
       { k: 'Tension', v: `${Math.round(spec.tensionNpm)} N/m` },
       { k: 'Fundamental', v: formatHz(fundamentalHz(spec)) },
-      { k: 'Strike', v: `${Math.round(spec.strike.r * 100)} % of radius at ${Math.round(spec.strike.thetaDeg)}°` },
+      { k: 'Strike', v: `${Math.round(spec.strike.r * 100)} % of the radius from the center, at ${Math.round(spec.strike.thetaDeg)}°` },
       { k: 'Damping', v: `${Math.round(spec.damping * 100)} % (Q ≈ ${Math.round(Q)})` },
       { k: 'Drive', v: `${formatHz(state.hz)} · ${noteStr}` },
       { k: 'Response', v: `${st.dominant ? `mode ${st.dominant.label}` : '—'} · strength ${Math.round(st.strength * 100)} %` },
@@ -174,7 +174,7 @@ export function patternReadout(state: PatternState): PatternReadout {
     { k: 'Liquid', v: `${liquid.label} · ${mm(spec.depthMm)} deep · ${spec.tempC} °C` },
     { k: 'Dish', v: `${dish} · ${spec.bottom} bottom · ${spec.contact} rim · wall ${mm(spec.wallMm)}` },
     { k: 'Drive', v: `${formatHz(state.hz)} ${spec.waveform} · ${noteStr}${spec.dualRatio ? ` + second tone ×${Math.round(spec.dualRatio * 100) / 100}` : ''}` },
-    { k: 'Shake', v: `${state.accelG.toFixed(2)} g · onset ≈ ${fr.thresholdG > 2.5 ? 'out of range' : `${fr.thresholdG.toFixed(2)} g`} · a/a꜀ ${st.ratio.toFixed(2)}` },
+    { k: 'Shake', v: `${state.accelG.toFixed(2)} g · onset ${fr.thresholdG > 2.5 ? 'out of range' : `≈ ${fr.thresholdG.toFixed(2)} g`} · ${st.ratio.toFixed(2)}× the shake needed` },
     { k: 'Response', v: `${st.subharmonic ? formatHz(fr.responseHz) : `${formatHz(state.hz)} (not yet subharmonic)`} · λ ${fr.lambdaMm.toFixed(1)} mm` },
     { k: 'Stage', v: `${STAGE_LABEL[st.stage]} · ${FAMILY_LABEL[st.family]}` },
   ];
@@ -185,9 +185,9 @@ export function patternReadout(state: PatternState): PatternReadout {
 export function defaultPatternName(state: PatternState): string {
   if (state.studio === 'plate') {
     const mat = MATERIAL_BY_ID[state.spec.material];
-    const shape = isLibraryShape(state.spec.shape) ? loadLibraryShape(state.spec.shape).info.label.toLowerCase() : state.spec.shape === 'circle' ? 'disc' : state.spec.shape;
+    const shape = isLibraryShape(state.spec.shape) ? loadLibraryShape(state.spec.shape).info.label.toLowerCase() : state.spec.shape === 'circle' ? 'disc' : state.spec.shape === 'rect' ? 'rectangle' : state.spec.shape;
     return `${mat.label} ${Math.round(state.spec.sizeMm)} mm ${shape} · ${formatHz(state.hz)}`;
   }
-  if (state.studio === 'membrane') return `${HEAD_BY_ID[state.spec.head].label} Ø ${Math.round(state.spec.diameterMm)} · ${formatHz(state.hz)}`;
-  return `${LIQUID_BY_ID[state.spec.liquid].label} Ø ${Math.round(state.spec.sizeMm)} · ${formatHz(state.hz)}`;
+  if (state.studio === 'membrane') return `${HEAD_BY_ID[state.spec.head].label} Ø ${Math.round(state.spec.diameterMm)} mm · ${formatHz(state.hz)}`;
+  return `${LIQUID_BY_ID[state.spec.liquid].label} ${Math.round(state.spec.sizeMm)} mm · ${formatHz(state.hz)}`;
 }

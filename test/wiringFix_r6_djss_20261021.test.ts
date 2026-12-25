@@ -11,6 +11,8 @@
  *   R5-SS-02  The twin-cable plates printed AUX 10 left of AUX 9. They now
  *             read in output order, each leader landing on its own cable's
  *             long leg, between other runs, never crossing its twin's.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import './_mikingTsxLoader.ts';
 import { describe, it } from 'node:test';
@@ -118,7 +120,7 @@ describe('R5-SS-01 — the processor → in-ear reason offers mono and stereo', 
   it('Aux 8 on one cable, or for stereo Aux 9 and Aux 10 on two cables', () => {
     assert.equal(
       IEM_FROM_PROCESSOR_WHY,
-      'The in-ear transmitter is fed from the loudspeaker processor — that carries the house mix with its EQ, delay and limiting for the PA, not the performer’s in-ear mix. Feed it from the stagebox: Aux 8 on one cable, or for stereo Aux 9 and Aux 10 on two cables.',
+      'Your in-ear transmitter is connected to the loudspeaker processor. The processor carries the house mix, not the performer’s in-ear mix, and its EQ, delay and limiting are set for the PA. Feed it from the stagebox: Aux 8 on one cable, or for stereo Aux 9 and Aux 10 on two cables.',
     );
   });
 });

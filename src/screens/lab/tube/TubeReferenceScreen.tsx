@@ -102,7 +102,7 @@ export function TubeReferenceScreen() {
         {/* The ratings on these cards are the kind of number someone wires a
             high-voltage circuit from. VacuumTubeLabScreen carries the note;
             the reference library that shows the actual figures did not. */}
-        <AccuracyNote compact variant="about" label="ABOUT THESE CARDS" detail="These cards are a STUDY REFERENCE, not a datasheet. Plate voltages, dissipation limits and substitutions vary by manufacturer and by production run, and tube circuits carry lethal voltages. Work from the manufacturer's own datasheet for anything you build, service or power up." />
+        <AccuracyNote compact variant="about" label="ABOUT THESE CARDS" detail="These cards are a STUDY REFERENCE, not a data sheet. Plate voltages, dissipation limits and substitutions vary by manufacturer and by production run, and tube circuits carry lethal voltages. Work from the manufacturer's own data sheet for anything you build, service or power up." />
         {/* The chip STAYS (owner rule 2026-10-31: real-world numbers — these
             cards carry published data-sheet ratings); the ⓘ sits beside it. */}
         <ScreenGuideKey title="TUBE REFERENCE" guide={TUBE_REFERENCE_GUIDE} />
@@ -141,9 +141,7 @@ export function TubeReferenceScreen() {
             <Text style={styles.lockEyebrow}>ACADEMY MEMBERS</Text>
             <Text style={styles.lockTitle}>The Tube Reference Library</Text>
             <Text style={styles.lockBody}>
-              Forty full-screen reference cards — internal structure, pin layout and functions, key
-              ratings, safe substitutions, and what to watch for — for the tubes behind most of
-              recorded music. An Academy membership unlocks every card.
+              Forty full-screen reference cards cover the tubes behind much of recorded music. Each one shows the internal structure, the pin layout and what each pin does, key ratings, safe substitutions, and what to watch for. An Academy membership unlocks every card.
             </Text>
             <View style={{ marginTop: 6 }}>
               <GlassButton label="UPGRADE TO ACADEMY" tint="gold" height={48} fontSize={14} onPress={() => navigation.navigate('Paywall')} />

@@ -15,6 +15,7 @@
  *   R7-MIX-01  TermsArt: the sends leave at the send knob, below the VCA row.
  *   R7-MIX-02  the depth vocabulary: a send-fed return runs 100 % wet.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -155,6 +156,6 @@ describe('R7-MIX-01 / R7-MIX-02: Mixing', () => {
     assert.match(a, /let cy = y \+ 5;[\s\S]*?VCA \$\{p\.vca\}[\s\S]*?cy \+= 15;[\s\S]*?cy=\{cy \+ 6\.5\}/);
   });
   it('the depth vocabulary: a send-fed return runs 100 % wet', () => {
-    assert.match(read('src/screens/lab/mixing/pagesC.tsx'), /On a send-fed return, set the reverb 100 % wet; the send sets how much room\./);
+    assert.match(read('src/screens/lab/mixing/pagesC.tsx'), /On a return fed by sends, set the reverb 100 % wet; the send sets how much reverb you hear\./);
   });
 });

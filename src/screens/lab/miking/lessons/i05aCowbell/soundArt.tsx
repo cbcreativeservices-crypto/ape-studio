@@ -110,7 +110,7 @@ export function CowbellStrike({ w, h, shown, accessibilityLabel }: { w: number; 
   if (shown >= 1) labels.push({ id: 's1', text: '① THE STICK STRIKES THE TOP', short: '① STRIKE', u: -134, v: -98, align: 'left', tone: 'amber' });
   if (shown >= 2) labels.push({ id: 's2', text: '② THE WALLS FLEX', short: '② FLEX', u: -134, v: -80, align: 'left', tone: 'blue' });
   if (shown >= 3) labels.push({ id: 's3', text: '③ THE BODY RINGS ON', short: '③ RINGS', u: -134, v: 88, align: 'left', tone: 'blue' });
-  if (shown >= 4) labels.push({ id: 's4', text: '④ FROM THE WALLS AND THE MOUTH', short: '④ ALL OF IT', u: 144, v: 88, align: 'right', tone: 'blue' });
+  if (shown >= 4) labels.push({ id: 's4', text: '④ FROM THE WALLS AND THE MOUTH', short: '④ WHOLE BODY', u: 144, v: 88, align: 'right', tone: 'blue' });
   labels.push({ id: 'ex', text: 'MOTION DRAWN LARGER', short: 'LARGER', u: 144, v: -98, align: 'right', tone: 'illustrative' });
   return (
     <SoundCanvas w={w} h={h} box={SOUND_BOX} label={accessibilityLabel} labels={labels}>

@@ -718,7 +718,7 @@ export function MembraneView(p: MembraneViewProps) {
     <View
       style={{ width: boxW, height: boxH }}
       accessible
-      accessibilityLabel={`${isSpeaker ? 'Loudspeaker' : 'Drum head'} display, ${MEMBRANE_VIEW_LABELS[view].toLowerCase()} view, response ${Math.round(p.strength * 100)} percent`}
+      accessibilityLabel={`${isSpeaker ? 'Loudspeaker' : 'Drum head'} display, view: ${MEMBRANE_VIEW_LABELS[view].toLowerCase()}, response ${isSpeaker && p.cone ? `${Math.round(p.cone.read.excursion * 100)} percent of the cone’s peak movement` : `${Math.round(p.strength * 100)} percent`}`}
       {...pan.panHandlers}
     >
       {/* Android gesture nav: a drag that starts at the screen edge must not
@@ -868,8 +868,8 @@ export function MembraneView(p: MembraneViewProps) {
           <Text numberOfLines={1} style={[styles.lbl, { left: 10, top: 6 }]}>CUTAWAY · {p.cone.driver.label.toUpperCase()}</Text>
           <Text numberOfLines={1} style={[styles.lbl, { left: spk.fx - spk.fR - 10, top: 6, width: spk.fR * 2 + 20, textAlign: 'center' }]}>CONE FROM THE FRONT</Text>
           <Text {...fitValue(12)} style={[styles.lbl, { left: 10, top: height - 18, color: colors.textSub }]}>
-            excursion {Math.round(p.cone.read.excursion * 100)} % of resonance · ka {p.cone.read.ka.toFixed(2)}
-            {p.cone.read.beamDeg != null ? ` · beam ≈ ${p.cone.read.beamDeg}°` : ' · omnidirectional'}
+            excursion {Math.round(p.cone.read.excursion * 100)} % of its peak · ka {p.cone.read.ka.toFixed(2)}
+            {p.cone.read.beamDeg != null ? (p.cone.read.beamDeg >= 180 ? ' · beam very wide' : ` · beam ≈ ${p.cone.read.beamDeg}°`) : ' · omnidirectional'}
           </Text>
         </View>
       ) : null}

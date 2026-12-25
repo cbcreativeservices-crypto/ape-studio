@@ -149,7 +149,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
     >
       <Step n={1}>
         <Look>The amber wedge on YOU marks the listener: the game’s ears. Until now the listener has been on YOU.</Look>
-        <P>One thing changes with the perspective: where the game puts its listener.</P>
+        <P>The perspective is where the camera is. When it changes, one thing changes for the sound: where the game puts its listener.</P>
         <P>Level follows the listener too: for the camera, each sound’s level depends on its distance from the middle of the scene, not from YOU.</P>
         <Terms items={TERMS} />
       </Step>
@@ -160,7 +160,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       <Step n={3}>
         <Do>Now move FACING. Then choose YOUR EARS again.</Do>
         <P>With the camera listening, YOU turn, and GEN PAN stays still. The character is not the listener.</P>
-        <Note tone="mistake">Placing every sound on the visible player character in every camera mode. The team chooses where the listener goes.</Note>
+        <Note tone="mistake">Putting the listener on the visible player character in every camera mode. The team chooses where the listener goes.</Note>
         <ActivityLog state={s} lines={4} />
       </Step>
       <Step n={4}>
@@ -172,16 +172,16 @@ function Page({ ctx }: { ctx: PageCtx }) {
           eyebrow=""
           question="You move the listener from the player to the overhead camera. The generator has not moved. Why does its pan change?"
           options={[
-            'Direction is measured from the listener, and it has moved',
+            'Direction is measured from the listener, which has moved',
             'The generator’s sound file was replaced by an overhead version',
             'In an overhead view, every sound is placed in the center',
             'Pan follows the visible player character, and the character turned',
           ]}
           correct={0}
-          explain="The game measures every sound against the listener. Move the listener and each sound’s direction and distance change, with nothing restarted."
+          explain="The game measures every sound against the listener. When the listener moves, each sound’s direction and distance change. No sound has to restart."
           wrong={[
             undefined,
-            'No file changed. The same sound kept playing; only the place it is measured from moved.',
+            'No file changed. The same sound kept playing, and only the listener moved.',
             'Sounds still sit to the left or the right of the camera, as the picture shows them. Their pan is now measured from the camera, not from YOU.',
             'That is the common mistake. The character did not turn, and with the camera listening, turning the character changes nothing.',
           ]}

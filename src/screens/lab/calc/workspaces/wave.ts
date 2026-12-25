@@ -14,22 +14,22 @@ export const WS_WAVE: Workspace = {
   tagline: 'Frequency · period · wavelength · speed of sound',
   section: 'waves',
   intro:
-    'The four quantities every audio calculation eventually touches. Pick what you are trying ' +
+    'These four quantities come up again and again in audio work. Pick what you are trying ' +
     'to determine, enter what you know, and the lab shows the result, the worked steps, and why ' +
     'you would care on a real job.',
   whyItMatters:
-    'Wavelength is the bridge between electrical audio and physical space: it decides room-mode ' +
+    'Wavelength connects a sound’s frequency to real distances: it decides room-mode ' +
     'frequencies, speaker spacing, mic-placement interference, and absorber depth. Period is the ' +
-    'bridge between frequency and time: delays, LFOs, and DSP all measure time in it.',
+    'time one cycle takes: it helps you work with delays, LFOs (slow control waves), and digital processing.',
   example:
     'A 100 Hz tone at 20 °C: speed of sound ≈ 343 m/s, so λ = 343 ÷ 100 ≈ 3.43 m (11.3 ft). Its ' +
     'quarter wavelength ≈ 0.86 m — that is why a porous absorber needs roughly that depth (or an ' +
-    'air gap) to reach down to 100 Hz, and why a mic 0.86 m from a wall notches near 100 Hz.',
+    'air gap) to reach down to 100 Hz, and why a mic 0.86 m from a wall picks up a dip near 100 Hz.',
   mistakes: [
     'Using 1130 ft/s and 343 m/s interchangeably without tracking units — keep one system per calculation.',
     'Forgetting temperature: from a cold morning load-in (10 °C) to a hot show (30 °C), the speed of sound changes ~3.5% — enough to throw off alignment.',
-    'Confusing period (time of ONE cycle) with wavelength (distance of one cycle) — same wave, different axes.',
-    'Quoting a room-mode frequency from λ = room length; at the fundamental axial mode, the room length is HALF a wavelength (f = c ÷ 2L).',
+    'Confusing period (time of ONE cycle) with wavelength (LENGTH of one cycle) — both belong to the same wave, but one is a time and the other is a length.',
+    'Working out the lowest room mode as if the room length were one full wavelength — in that mode (the first axial mode), the room length is HALF a wavelength (f = c ÷ 2L).',
   ],
   warnings:
     'Speed of sound here is the classroom dry-air model c = 331.3·√(1 + T/273.15). Humidity and ' +
@@ -84,7 +84,7 @@ export const WS_WAVE: Workspace = {
       plainFormula:
         'Frequency equals one divided by the period; angular frequency equals two pi times the frequency.',
       explain:
-        'The reverse of the period calculation: from the length of one cycle you recover how many cycles fit in a second. It also gives angular frequency (ω) — the same rate in radians per second, the form used in filter, phase, and reactance math, where one full cycle is 2π radians.',
+        'This is the period calculation in reverse: from the time one cycle takes, you get how many cycles fit in a second. It also gives angular frequency (ω) — the same rate in radians per second, the form used in filter, phase, and reactance math, where one full cycle is 2π radians.',
       keySymbols: ['ω', 'π', '·', '/', 'T', 'f'],
       compute: (v) => {
         const f = 1 / n(v.t);
@@ -139,7 +139,7 @@ export const WS_WAVE: Workspace = {
       formula: 'λ = c / f',
       plainFormula: 'Wavelength equals the speed of sound divided by the frequency.',
       explain:
-        'Wavelength (λ) is the physical length of one cycle in air — low notes are long, high notes are short. It ties electrical audio to real space: room-mode frequencies, speaker spacing, mic-to-boundary interference, and how deep an absorber must be to affect a given frequency.',
+        'Wavelength (λ) is the physical length of one cycle in air — low notes have long waves, and high notes have short waves. It ties electrical audio to real space: room-mode frequencies, speaker spacing, mic-to-boundary interference, and how deep an absorber must be to affect a given frequency.',
       keySymbols: ['λ', '/', 'c', 'f'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -163,22 +163,22 @@ export const WS_WAVE: Workspace = {
     },
     {
       key: 'distToFreq',
-      name: 'Frequencies hiding in a distance (reverse)',
+      name: 'Frequencies that fit a distance (reverse)',
       inputs: ['dist', 'temp'],
       formula: 'f = c / λ — with λ, λ/2, λ/4 read as the distance',
       plainFormula:
         'Frequency equals the speed of sound divided by the wavelength — reading a given distance as a full, half, or quarter wavelength.',
       explain:
-        'A placement-oriented reverse of the wavelength calculation: instead of asking how long a frequency’s wave is, it asks at which frequencies THIS distance is a whole, half, or quarter wave — the frequencies most affected by a boundary gap, driver spacing, or room dimension.',
+        'This is the wavelength calculation in reverse. Instead of asking how long a frequency’s wave is, it asks at which frequencies THIS distance is a full, half, or quarter wave. Those are the frequencies most affected by a boundary gap, driver spacing, or room dimension.',
       keySymbols: ['λ', '/', 'c', 'f'],
-      note: 'Placement-oriented reverse solve: at which frequencies THIS distance is a full, half, or quarter wave.',
+      note: 'Shows the frequencies at which THIS distance is a full, half, or quarter wave.',
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
         const d = n(v.dist);
         return [
           { label: 'FULL-WAVE FREQUENCY', value: c / d, quantity: 'frequency', meaning: 'frequency:point' },
           { label: 'HALF-WAVE FREQUENCY (room-mode f₁ for this dimension)', value: c / (2 * d), quantity: 'frequency', meaning: 'frequency:point' },
-          { label: 'QUARTER-WAVE FREQUENCY (boundary cancel region)', value: c / (4 * d), quantity: 'frequency', meaning: 'frequency:point' },
+          { label: 'QUARTER-WAVE FREQUENCY (boundary cancellation)', value: c / (4 * d), quantity: 'frequency', meaning: 'frequency:point' },
         ];
       },
       steps: (v) => {
@@ -186,7 +186,7 @@ export const WS_WAVE: Workspace = {
         const d = n(v.dist);
         return [
           `c = ${fmt(c)} m/s at ${fmt(n(v.temp))} °C.`,
-          `This distance is one FULL wave of ${fmt(c / d)} Hz, a HALF wave of ${fmt(c / (2 * d))} Hz (a room ${fmt(d)} m long has its first axial mode there), and a QUARTER wave of ${fmt(c / (4 * d))} Hz (a source or mic this far from a boundary interferes worst near odd multiples of it).`,
+          `This distance is one FULL wave of ${fmt(c / d)} Hz, a HALF wave of ${fmt(c / (2 * d))} Hz (a room ${fmt(d)} m long has its first axial mode there), and a QUARTER wave of ${fmt(c / (4 * d))} Hz (with a source or mic this far from a boundary, the reflection cancels the direct sound most near this frequency and its odd multiples).`,
         ];
       },
     },
@@ -220,7 +220,7 @@ export const WS_WAVE: Workspace = {
         const cycles = n(v.dist) / lam;
         return [
           `λ = ${fmt(c)} ÷ ${fmt(f)} = ${fmt(lam)} m.`,
-          `${fmt(n(v.dist))} m ÷ ${fmt(lam)} m = ${fmt(cycles)} cycles; the fraction left over (${fmt((snapWhole(cycles) - Math.floor(snapWhole(cycles))) * 360)}°) is the phase offset a second arrival from this path difference carries at ${fmt(f)} Hz.`,
+          `${fmt(n(v.dist))} m ÷ ${fmt(lam)} m = ${fmt(cycles)} cycles; the fraction left over (${fmt((snapWhole(cycles) - Math.floor(snapWhole(cycles))) * 360)}°) is the phase offset between two arrivals with this path difference at ${fmt(f)} Hz.`,
         ];
       },
     },

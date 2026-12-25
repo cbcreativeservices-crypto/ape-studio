@@ -33,7 +33,7 @@ export function KeyStripEW({
 }) {
   // True once the key has been scrolled to its last line (only used when the key scrolls).
   const [atEnd, setAtEnd] = useState(false);
-  const label = `Key: ${items.join('; ')}.`;
+  const label = `Key: ${items.map((t) => t.replace(/\.$/, '')).join('; ')}.`;
   // A line the layout gave n lines may shrink a little before it would ever be cut, never under 9 pt.
   const shrink = Math.min(1, Math.ceil((MIN_DISPLAY_PT / layout.fs) * 1000) / 1000);
   const body = (

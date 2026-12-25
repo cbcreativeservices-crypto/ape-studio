@@ -33,6 +33,6 @@ export const G24: ScreenGuide = {
   ],
   tryThis: [
     'Choose RAW CUT and count with the strip: you see the jump come back every 10 seconds, as often as the file repeats.',
-    'With RAW CUT playing, press ■ STOP, then switch SCENE on again. The count of JUMPS starts from the new start of the bed.',
+    'With RAW CUT playing, press ■ STOP, then switch SCENE on again. The bed starts from its beginning, so JUMPS counts again from zero.',
   ],
 };

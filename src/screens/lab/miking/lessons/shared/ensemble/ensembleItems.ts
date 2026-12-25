@@ -19,9 +19,9 @@ export function ensembleWords(noun: string): FamilyWords {
     axis: 'the line toward the players',
     facing: 'facing the players',
     shield: 'players in path',
-    mountStand: 'Mount: a tall stand with a wide base, or a boom stand, clear of the players, their bows and the conductor — never in a walkway; anything flown is the venue’s rigging',
-    mountClip: 'Mount: an instrument mount only with the player’s agreement, and the cable dressed clear of the bow and the hands',
-    sheet: 'For a real ensemble, with the players’, the conductor’s and the venue’s agreement. Write tendencies in words — what you heard, not a promised result.',
+    mountStand: 'Mount: a tall stand with a wide base, or a boom stand, clear of the players, their bows and the conductor — never in a walkway; anything hung overhead is a job for the venue only',
+    mountClip: 'Mount: an instrument mount only with the player’s agreement, and the cable kept clear of the bow and the hands',
+    sheet: 'Use this sheet with a real ensemble. Get the players’, the conductor’s and the venue’s agreement first. Write down what you heard in your own words. Treat it as a tendency, not a promised result.',
     viewSide: 'From the hall,',
     viewTop: 'From above,',
   };
@@ -32,12 +32,12 @@ export const ortfFixed = (p: string, page: SourcePageId): MikingScenario => ({
   id: `${p}.ortf`,
   page,
   prompt: 'The 17 cm, 110° pair sounds a little narrow. What do you change first?',
-  options: ['Move or turn the whole pair', 'Widen the spacing to 30 cm', 'Splay just one of the mics farther out'],
-  correct: 'Move or turn the whole pair',
+  options: ['Move the whole pair closer', 'Widen the spacing to 30 cm', 'Splay just one of the mics farther out'],
+  correct: 'Move the whole pair closer',
   explain: 'That pair is defined by its 17 cm and 110°. Change its position and height as a unit; a different spacing or angle is a different near-coincident pair, chosen on purpose.',
   why: {
-    'Widen the spacing to 30 cm': 'Then it is no longer the 17 cm pair — a different method with its own behavior.',
-    'Splay just one of the mics farther out': 'One mic turned out unbalances the image; the pair moves as a unit.',
+    'Widen the spacing to 30 cm': 'Then it is no longer the 17 cm pair. It becomes a different method with its own behavior.',
+    'Splay just one of the mics farther out': 'Turning only one mic outward unbalances the image; the pair moves as a unit.',
   },
 });
 
@@ -51,7 +51,7 @@ export const noThreeToOne = (p: string, page: SourcePageId): MikingScenario => (
   explain: 'The 3-to-1 guideline reduces combing between SEPARATE mics on separate sources. A stereo pair is meant to hear the same ensemble in both mics; its spacing comes from the method, the room and your ears.',
   why: {
     'The 3-to-1 rule: three times the distance': 'That guideline keeps separate mics apart; at 3 m from the players it would put the pair 9 m apart. Both mics of a pair hear one ensemble on purpose.',
-    'The 3-to-1 rule, unless they are cardioids': 'The pattern does not change it: 3-to-1 is not a rule for one array.',
+    'The 3-to-1 rule, unless they are cardioids': 'Cardioids make no difference here: 3-to-1 is not a rule for the two mics of one stereo pair.',
   },
 });
 
@@ -65,7 +65,7 @@ export const msMono = (p: string, page: SourcePageId): MikingScenario => ({
   explain: 'Left = Mid + Side and Right = Mid − Side, so L + R = 2 × Mid: the Side cancels. Width is set by the Side’s level; the mono sum is the Mid.',
   why: {
     'The Side mic only': 'It is the other way around: the Side is what cancels.',
-    'Both, a little quieter': 'The Side appears with opposite signs in the two sides, so it sums to nothing.',
+    'Both, a little quieter': 'The Side has opposite signs in the left and right channels, so in mono it adds up to nothing.',
   },
 });
 
@@ -73,12 +73,12 @@ export const msMono = (p: string, page: SourcePageId): MikingScenario => ({
 export const abHole = (p: string, page: SourcePageId): MikingScenario => ({
   id: `${p}.hole`,
   page,
-  prompt: 'You spread the spaced pair to 2 m and the middle goes thin. Likely why?',
+  prompt: 'You spread the spaced pair to 2 m and the middle goes thin. What is the likely cause?',
   options: ['Too wide: a hole opens in the middle', 'Omnis cannot capture a center image', 'The mics are now too far from the floor'],
   correct: 'Too wide: a hole opens in the middle',
   explain: 'Past about 1 m a spaced pair tends to lose its center. Bring the spacing back toward 40–60 cm, or try a third, center mic — and check the mono sum.',
   why: {
-    'Omnis cannot capture a center image': 'A spaced omni pair at its usual 40–60 cm images a center well.',
+    'Omnis cannot capture a center image': 'A spaced omni pair at its usual 40–60 cm gives a good center image.',
     'The mics are now too far from the floor': 'The spacing changed, not the height.',
   },
 });
@@ -92,8 +92,8 @@ export const treeCentre = (p: string, page: SourcePageId): MikingScenario => ({
   correct: 'Into both sides, a few dB down',
   explain: 'Left goes left, right goes right, and the center is fed equally into both, a few dB down — one example uses 4–5 dB. Raise it from silence until the middle is filled, not past it.',
   why: {
-    'Into the center channel only, full level': 'In stereo there is no center channel: it is split into both sides, and lower.',
-    'Hard left, opposite the left mic': 'That would pull the image sideways; it feeds both sides equally.',
+    'Into the center channel only, full level': 'In stereo there is no center channel: the center mic feeds both sides equally, a few dB down.',
+    'Hard left, opposite the left mic': 'That would pull the image sideways; the center mic feeds both sides equally.',
   },
 });
 
@@ -101,13 +101,13 @@ export const treeCentre = (p: string, page: SourcePageId): MikingScenario => ({
 export const supportNeed = (p: string, page: SourcePageId, what = 'an inner line'): MikingScenario => ({
   id: `${p}.need`,
   page,
-  prompt: 'When does a section support earn its place under the main pair?',
-  options: [`When ${what} is missing in the pair`, 'Whenever a spare channel on the mixer is unused', 'One for each desk (stand) of players, as a rule'],
-  correct: `When ${what} is missing in the pair`,
-  explain: 'Set the main image first. Add a support only for a named need, bring it up from silence just until the line is clearer, and check the image and the mono sum again.',
+  prompt: 'When is a section support worth adding under the main pair?',
+  options: [`When ${what} is missing from the main pair`, 'Whenever the mixer has a spare channel', 'Whenever a desk (stand) of players has no mic'],
+  correct: `When ${what} is missing from the main pair`,
+  explain: 'Set the main image first. Add a support only where something is missing, bring it up from silence just until the line is clearer, and check the image and the mono sum again.',
   why: {
-    'Whenever a spare channel on the mixer is unused': 'A spare channel is not a reason; every support adds overlap and timing to judge.',
-    'One for each desk (stand) of players, as a rule': 'One mic per desk (stand) is not needed: a support covers three or four players.',
+    'Whenever the mixer has a spare channel': 'A spare channel is not a reason; every support adds overlap and timing to judge.',
+    'Whenever a desk (stand) of players has no mic': 'One mic per desk (stand) is not needed: a support covers three or four players.',
   },
 });
 
@@ -118,9 +118,9 @@ export const supportFirst = (p: string, page: SourcePageId): MikingScenario => (
   prompt: 'A support is 5 m closer to the woodwinds than the main pair. What happens?',
   options: ['It hears them about 15 ms earlier', 'Both mics hear them at the same time', 'The main pair hears them earlier'],
   correct: 'It hears them about 15 ms earlier',
-  explain: 'Sound travels about 1 m in 2.9 ms, so 5 m is about 15 ms. Summed, the early support can change the depth and color; compare main alone, support alone and both — a delay is a trial, never set by distance alone.',
+  explain: 'Sound travels about 1 m in 2.9 ms, so 5 m is about 15 ms. When the two are mixed, the early support can change the depth and color. Compare the main pair alone, the support alone and both together. A delay on the support is something to try and judge by ear, never to set by distance alone.',
   why: {
-    'Both mics hear them at the same time': 'They are at different distances, so the arrivals differ.',
+    'Both mics hear them at the same time': 'The mics are at different distances, so the sound reaches each one at a different time.',
     'The main pair hears them earlier': 'The support is closer, so it hears them first.',
   },
 });
@@ -130,13 +130,13 @@ export const riggingDiag = (p: string): DiagnosticItem => ({
   id: `${p}.q.rig`,
   covers: 'setups',
   critical: true,
-  prompt: 'The best place for the pair needs it hung above the stage. What do you do?',
-  options: ['Ask the venue: its crew, its rated plan', 'Tie it to a lighting bar yourself', 'Use a boom stand at its full extension over them'],
-  correct: 'Ask the venue: its crew, its rated plan',
-  explain: 'Anything flown, attached to the building or reached over players is the venue’s: an approved rigging plan, rated hardware and a qualified rigger. Otherwise choose a safe floor position.',
+  prompt: 'The pair would sound best hung above the stage. What do you do?',
+  options: ['Let the venue hang it, using an approved plan', 'Tie it to a lighting bar yourself', 'Use a boom stand at full extension over the players'],
+  correct: 'Let the venue hang it, using an approved plan',
+  explain: 'Anything hung overhead, attached to the building or reaching over the players is a job for the venue only. It needs an approved rigging plan, rated hardware and a qualified rigger. Otherwise choose a safe floor position.',
   why: {
-    'Tie it to a lighting bar yourself': 'An unapproved attachment over players is never yours to make.',
-    'Use a boom stand at its full extension over them': 'Over the players an overextended boom is a hazard; choose a safe position instead.',
+    'Tie it to a lighting bar yourself': 'Never attach anything over players yourself. That is the venue’s job, with an approved plan and a qualified rigger.',
+    'Use a boom stand at full extension over the players': 'A boom stand stretched that far over the players is a hazard; choose a safe position instead.',
   },
 });
 
@@ -144,8 +144,8 @@ export const riggingCheck = (p: string, page: SourcePageId): MikingScenario => (
   id: `${p}.rig`,
   page,
   prompt: 'The tree would sound best hung over the strings. Who puts it up?',
-  options: ['The venue’s crew, to a rated plan', 'You, carefully, with good cable ties', 'A player, during the rehearsal break'],
-  correct: 'The venue’s crew, to a rated plan',
+  options: ['The venue’s crew, using an approved plan', 'You, carefully, with good cable ties', 'A player, during the rehearsal break'],
+  correct: 'The venue’s crew, using an approved plan',
   explain: 'Flying an array, attaching to the structure or reaching over players needs the venue’s approved rigging plan, rated hardware and a qualified rigger. Otherwise use a safe floor stand.',
   why: {
     'You, carefully, with good cable ties': 'Cable ties and signal cable are not suspension hardware, and it is not your call.',
@@ -162,12 +162,12 @@ export const hearingCheck = (p: string, page: SourcePageId, loud = 'brass and pe
   explain: 'NIOSH advises no more than 85 dBA averaged over 8 hours, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Both are limits for people, measured where they listen. Keep monitoring sensible and take breaks.',
   why: {
     'The maximum SPL rating of the mics': 'That is about the microphone, not your ears.',
-    'Turning up to hear the detail': 'Louder raises your exposure; detail comes from placement, not level.',
+    'Turning up to hear the detail': 'Turning up raises your exposure; detail comes from placement, not level.',
   },
 });
 
 export const PAIR_REASON: SetupReason = { id: 'r.main', label: 'A main pair or array first, for the whole perspective', role: 'required', feedback: 'Say why it comes first: it hears the ensemble and the hall as one picture.' };
 export const SAFE_REASON: SetupReason = { id: 'r.safe', label: 'Stands clear of players, bows, sightlines and walkways', role: 'required', feedback: 'Safe placement is part of every passing setup.' };
 export const POWER_REASON: SetupReason = { id: 'r.power', label: 'Phantom power is on for the condensers', role: 'optional', feedback: 'A fair reason: these condensers need phantom power.' };
-export const BRAND_REASON: SetupReason = { id: 'r.brand', label: 'It is the brand most orchestras are recorded with', role: 'wrong', feedback: 'A brand is not part of passing: choose by the method and the room.' };
-export const SPOTS_REASON: SetupReason = { id: 'r.spots', label: 'A close mic on every desk (music stand) gives the most control', role: 'wrong', feedback: 'Spots everywhere lose the shared picture and add overlap; supports only for a named need.' };
+export const BRAND_REASON: SetupReason = { id: 'r.brand', label: 'It is the brand most orchestras are recorded with', role: 'wrong', feedback: 'The brand does not count here: choose by the method and the room.' };
+export const SPOTS_REASON: SetupReason = { id: 'r.spots', label: 'A close mic on every desk (music stand) gives the most control', role: 'wrong', feedback: 'Spots everywhere lose the shared picture and add overlap. Add a support mic only where something is missing.' };

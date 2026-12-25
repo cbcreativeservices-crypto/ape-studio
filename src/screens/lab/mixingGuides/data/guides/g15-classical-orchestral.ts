@@ -23,11 +23,11 @@ export const GUIDE: MixingGuide = {
     "ensemble": "Chamber groups of 2–10; chamber orchestra 15–40; full symphony orchestra 60–100+, sometimes plus chorus and soloists",
     "priority": "A natural, believable picture of the ensemble in its hall: the conductor’s balance, true timbre and full dynamic range",
     "liveSpl": "Unamplified halls: about 75–80 dBA Leq across a concert (quiet stretches 60–70), fortissimo (very loud) peaks near 95–100 dBA. Amplified outdoor concerts: usually 75–88 dBA Leq, kept close to acoustic level",
-    "studioLoudness": "Masters commonly −23 to −16 LUFS-I with peaks at −1 dBTP; loudness range often 15–25 LU. Most streaming services normalize to about −14 LUFS, some to −16, and may turn quiet albums up, so album mode matters"
+    "studioLoudness": "Masters commonly −23 to −16 LUFS-I with peaks at −1 dBTP; loudness range often 15–25 LU. Most streaming services normalize to about −14 LUFS, some to −16, and may turn quiet albums up, so it matters whether the service normalizes the whole album or each track"
   },
   "purpose": [
     {
-      "text": "Orchestral and chamber music is for concentrated listening. The audience is silent, follows the score and the conductor, and often knows the piece from many recordings. They expect the sound of real acoustic instruments in a real room: rich strings, woodwinds placed behind them, brass and timpani with weight but not glare. The building matters as much as the players. What they listen for is the conductor’s balance, so the engineer records and reproduces it rather than making a new one. Classical listeners will hear something wrong right away if a solo violin or oboe sounds close-up and larger than life, if the hall sounds like a plug-in, if pianissimo (very soft) passages are lifted or fortissimos (very loud passages) squashed, if any processing pumps or rings, or if amplification makes the sound appear to come from loudspeakers instead of the stage."
+      "text": "Orchestral and chamber music is for concentrated listening. The audience is silent, follows the score and the conductor, and often knows the piece from many recordings. They expect the sound of real acoustic instruments in a real room: rich strings, woodwinds placed behind them, brass and timpani with weight but not glare. The building matters as much as the players. What the audience listens for is the conductor’s balance, so the engineer records and reproduces it rather than making a new one. Classical listeners will hear something wrong right away if a solo violin or oboe sounds close-up and larger than life, if the hall sounds like a plug-in, if pianissimo (very soft) passages are lifted or fortissimos (very loud passages) squashed, if any processing pumps or rings, or if amplification makes the sound appear to come from loudspeakers instead of the stage."
     }
   ],
   "instruments": [
@@ -48,7 +48,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Percussion:",
-      "text": "timpani first; then bass drum, cymbals, snare and mallets, all with short transients and very high peaks. The harp, a plucked string instrument, often sits nearby.",
+      "text": "timpani first; then bass drum, cymbals, snare and mallet instruments, all with short transients and very high peaks. The harp, a plucked string instrument, often sits nearby.",
       "bullet": true
     },
     {
@@ -58,23 +58,23 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Electronics:",
-      "text": "almost none. Contemporary works and film-music concerts may use playback or click, but the acoustic sound is always the reference.",
+      "text": "almost none. Contemporary works and film-music concerts may use playback or a click track, but the acoustic sound is always the reference.",
       "bullet": true
     }
   ],
   "arrangement": [
     {
-      "text": "The standard American seating places violins I and II to the conductor’s left, then violas and cellos toward the right, with basses behind them on the right. European or “antiphonal” seating splits violins I left and II right, with basses at the back left. Woodwinds sit center behind the strings (flutes and oboes in front, clarinets and bassoons behind), horns usually left or center, trumpets and trombones farther back, and timpani and percussion upstage. The composer’s orchestration, not the engineer, sets the balance. Melody passes between sections, tuttis (full-orchestra passages) fill the space, and quiet passages may be one instrument. Chamber music works the same way on a smaller scale: a string quartet sits in a semicircle (most often violin I, violin II, viola, cello from left to right; some swap the viola and cello) and every player gets the same weight."
+      "text": "The standard American seating places violins I and II to the conductor’s left, then violas and cellos toward the right, with basses behind them on the right. European or “antiphonal” seating puts violins I on the left and violins II on the right, with basses at the back left. Woodwinds sit center behind the strings (flutes and oboes in front, clarinets and bassoons behind), horns usually left or center, trumpets and trombones farther back, and timpani and percussion upstage. The composer’s orchestration, not the engineer, sets the balance. Melody passes between sections, tuttis (full-orchestra passages) fill the space, and quiet passages may be played by just one instrument. Chamber music works the same way on a smaller scale: a string quartet sits in a semicircle (most often violin I, violin II, viola, cello from left to right; some swap the viola and cello) and every player gets the same weight."
     }
   ],
   "dynamics": [
     {
-      "text": "This is the widest dynamic range of any style in this series. A solo flute at ppp (as soft as possible) to a full tutti (full ensemble) with brass and bass drum can cover 40–60 dB in the hall. Mahler, Bruckner, Stravinsky and Shostakovich routinely span more than 40 dB. Musical meaning depends on this contrast, so preserve almost all of it. The engineer’s control is gentle, slow manual gain riding across whole movements: a few dB brought in over many bars, never fast moves inside a phrase. In editing, the room tone between movements and the natural decay after the final chord are part of the performance and must be kept. Some reduction (perhaps 6–12 dB of macro-range) is only justified for broadcast, in-car or background listening, and even then it is done with slow rides, not a fast compressor."
+      "text": "Orchestral music has the widest dynamic range of any style in these guides. The span from a solo flute at ppp (as soft as possible) to a tutti (full ensemble) with brass and bass drum can reach 40–60 dB in the hall. Mahler, Bruckner, Stravinsky and Shostakovich routinely span more than 40 dB. Musical meaning depends on this contrast, so preserve almost all of it. The engineer’s control is gentle, slow manual gain riding across whole movements: a few dB brought in over many bars, never fast moves inside a phrase. In editing, the room tone between movements and the natural decay after the final chord are part of the performance and must be kept. Some reduction of the overall range (perhaps 6–12 dB) is only justified for broadcast, in-car or background listening, and even then it is done with slow rides, not a fast compressor."
     }
   ],
   "balance": [
     {
-      "text": "There is no fixed hierarchy. The aim is the balance heard from a good seat. The main array is the set of mics above and in front of the orchestra: a tree (three omni mics on a T-shaped bar), a spaced pair of omnis (AB), or sometimes ORTF (two cardioids 17 cm apart, angled 110°). It gives most of the sound, often 70–90% of what you hear. Spots (mics close to one section) add only clarity. Usually string spots sit well below the main, perhaps 10–20 dB down when soloed against it, just enough to clarify inner voices. Woodwind spots go slightly higher, because winds tend to sound distant; concerto soloists get more, but never so much they jump forward. Low end comes from cellos, basses, tuba, contrabassoon, timpani and bass drum, kept natural rather than hyped. HPF only below the instruments’ range (around 20–30 Hz for rumble). Panning follows the seating: tree left/right hard, center in the middle, outriggers hard, and each spot panned to the position where the main array places that section, so the image stays consistent. Never stretch the width beyond the real stage."
+      "text": "There is no fixed hierarchy. The aim is the balance heard from a good seat. The main array is the set of mics above and in front of the orchestra: a tree (three omni mics on a T-shaped bar), a spaced pair of omnis (AB), or sometimes ORTF (two cardioids 17 cm apart, angled 110°). It gives most of the sound, often 70–90% of what you hear. Spots (mics close to one section) add only clarity. Usually string spots sit well below the main, perhaps 10–20 dB lower in level, just enough to clarify inner voices. Woodwind spots go slightly higher, because winds tend to sound distant; concerto soloists get more, but never so much they jump forward. Low end comes from cellos, basses, tuba, contrabassoon, timpani and bass drum, kept natural rather than hyped. Use an HPF only below the instruments’ range (around 20–30 Hz, to remove rumble). Panning follows the seating. Pan the tree’s left and right mics hard left and right, its center mic to the middle, and the outriggers (extra mics placed far out to each side) hard left and right. Pan each spot to the position where the main array places that section, so the image stays consistent. Never stretch the width beyond the real stage."
     }
   ],
   "eq": {
@@ -88,7 +88,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Outriggers",
         "cut": "HPF 30–40 Hz",
-        "boost": "None typical",
+        "boost": "Usually none",
         "notes": "Width for the strings; match their tone to the tree"
       },
       {
@@ -100,7 +100,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Viola / cello spots",
         "cut": "HPF 40–60 Hz; −2 dB at 250–400 Hz if chesty",
-        "boost": "None typical",
+        "boost": "Usually none",
         "notes": "Just for inner-voice clarity"
       },
       {
@@ -113,11 +113,11 @@ export const GUIDE: MixingGuide = {
         "source": "Woodwind spots",
         "cut": "HPF 100–150 Hz (bassoon and bass clarinet about 40–50 Hz); −2 dB at 3–5 kHz if key or breath noise intrudes",
         "boost": "+1 dB at 1–2 kHz for presence if needed",
-        "notes": "Most likely spots to need help coming forward"
+        "notes": "The spots most likely to need help coming forward"
       },
       {
         "source": "Brass spots",
-        "cut": "HPF 60–100 Hz (tuba and bass trombone about 30–40 Hz); −2–3 dB at 1.5–3 kHz if blatty",
+        "cut": "HPF 60–100 Hz (tuba and bass trombone about 30–40 Hz); −2–3 dB at 1.5–3 kHz if blatty (blaring)",
         "boost": "None",
         "notes": "Usually used for control, rarely pushed up"
       },
@@ -153,11 +153,11 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "String / woodwind spots",
-        "use": "No (rarely)",
+        "use": "Rarely",
         "ratio": "1.5:1–2:1 if used",
         "attackRelease": "20–30 ms / 300 ms+",
         "gainReduction": "0–2 dB",
-        "notes": "Only to stop a spot jumping out on accents"
+        "notes": "Only to stop a spot from jumping out on accents"
       },
       {
         "source": "Brass / percussion spots",
@@ -173,7 +173,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1",
         "attackRelease": "10–20 ms / auto",
         "gainReduction": "1–3 dB",
-        "notes": "Live, to hold gain-before-feedback; studio uses rides"
+        "notes": "Live, to even out loud peaks; studio uses fader rides"
       },
       {
         "source": "Broadcast / stream bus",
@@ -181,7 +181,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "1.5:1–2:1, very low threshold",
         "attackRelease": "50–100 ms / 1–3 s",
         "gainReduction": "2–4 dB",
-        "notes": "Slow “upward” leveler for TV or radio only"
+        "notes": "Slow “upward” leveler for TV, radio or live streams only"
       },
       {
         "source": "Master limiter",
@@ -216,7 +216,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Spot-mic delay (time alignment)",
         "appliedTo": "Every spot mic",
         "setting": "Delay each spot to its distance from the main (about 2.9 ms per meter); some add 10–25% extra so the main arrives first",
-        "amount": "Essential, not a “sound”"
+        "amount": "Essential; a timing fix, not an effect you hear"
       },
       {
         "effect": "Natural hall",
@@ -251,13 +251,13 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "Voices appear as concert soloists (oratorio, opera in concert, Mahler songs) and chorus. Operatic soloists already project above the orchestra, so keep their spot just high enough for clarity of words, maybe 3–6 dB over a natural main-array balance, with no pitch correction and no audible compression. Use high-quality condensers, small-diaphragm cardioids or omnis at 1–2 m, never a handheld dynamic held close. A chorus is recorded with two to four spaced cardioids or omnis above and in front of the singers, kept in proportion with the orchestra. Text clarity, consonant alignment and blend are edited, not processed. Live, the vocal soloist is the one source that may need careful reinforcement (often a hanging or stand condenser and a small delay to the stage position) so the voice still appears to come from the singer."
+      "text": "Voices appear as concert soloists (oratorio, opera in concert, Mahler songs) and chorus. Operatic soloists already project above the orchestra, so keep their spot just high enough for clarity of words, maybe 3–6 dB over a natural main-array balance, with no pitch correction and no audible compression. Use high-quality condensers (small-diaphragm cardioids or omnis) at 1–2 m, never a handheld dynamic held close. A chorus is recorded with two to four spaced cardioids or omnis above and in front of the singers, kept in proportion with the orchestra. Use editing, not processing, to fix unclear words, uneven blend and consonants that do not land together. Live, the vocal soloist is the one source that may need careful reinforcement (often a condenser that hangs or sits on a stand, with a small delay that matches the singer’s position on stage) so the voice still appears to come from the singer."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "In an unamplified hall, the audience typically hears about 75–80 dBA Leq across a concert, with long stretches around 60–70 dBA and fortissimo (very loud) peaks of 95–100 dBA. Musicians on stage hear more, around 84–92 dBA Leq, with peaks above 120 dBC near timpani, percussion and brass, so hearing protection is a real occupational issue for players. When an orchestra is amplified outdoors, match acoustic levels instead of exceeding them: about 75–88 dBA Leq at FOH, peaks under about 100 dBA, C-weighted readings roughly 10–15 dB above A-weighted. Subwoofers are often left out entirely; a well-designed system needs very little reinforcement below about 50 Hz. Large outdoor orchestral venues use delay-matrix imaging systems rather than volume to make the orchestra feel present."
+      "text": "In an unamplified hall, the audience typically hears about 75–80 dBA Leq across a concert, with long stretches around 60–70 dBA and fortissimo (very loud) peaks of 95–100 dBA. Musicians on stage hear more, around 84–92 dBA Leq, with peaks above 120 dBC near timpani, percussion and brass, so hearing protection is a real occupational issue for players. When an orchestra is amplified outdoors, match acoustic levels instead of exceeding them: about 75–88 dBA Leq at FOH, peaks under about 100 dBA, C-weighted readings roughly 10–15 dB above A-weighted. Subwoofers are often left out entirely; a well-designed system needs very little reinforcement below about 50 Hz. Large outdoor orchestral venues use delay-matrix imaging systems (many speakers, each delayed so the sound seems to come from the stage) rather than volume to make the orchestra feel present."
     },
     {
       "label": "Studio / streaming:",
@@ -306,11 +306,11 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Spend most of your time on the main array’s position and height; it makes 80% of the sound.",
+      "text": "Spend most of your time on the main array’s position and height; the array gives about 80% of the sound.",
       "bullet": true
     },
     {
-      "text": "Mix and edit from the score, with a producer if possible; mark solos and balance moments in advance.",
+      "text": "Mix and edit from the score, with a producer if possible; mark solos and important balance changes in advance.",
       "bullet": true
     },
     {

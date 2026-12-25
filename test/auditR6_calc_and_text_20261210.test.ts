@@ -1,6 +1,7 @@
 /**
  * Audit R6 (Comp B, returned 2026-12-10): the calculator and app text findings
  * that held up against the code. The calculators are RUN, not read.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -51,7 +52,7 @@ describe('audit R6: calculators', () => {
   });
   it('the dominance verdict follows the half-dB rule it states', async () => {
     const at = async (lb: number) => (await run('splSafety.ts', 'spladd', 'dominance', { la: 100, lb })).out[1].text as string;
-    assert.match(await at(90), /adds only 0\.4139 dB \(<0\.5 dB\)/);
+    assert.match(await at(90), /adds only 0\.4139 dB, which is under half a dB\./);
     assert.match(await at(91), /both matter/);
   });
   it('steps read correctly at the values that broke them', async () => {

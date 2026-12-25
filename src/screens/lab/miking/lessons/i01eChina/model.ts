@@ -54,7 +54,7 @@ function topZone(id: string, v: 'upright' | 'inverted'): DocumentedZone {
   return {
     id,
     label: v === 'upright' ? 'Above the China, away from the player' : 'Above the turned-over China',
-    band: 'Start about 20–30 cm (8–12 in) above the China on the side away from the player, aimed at the shoulder — a place to begin; there is no set number for a China.',
+    band: 'Start about 20–30 cm (8–12 in) above the China on the side away from the player, aimed at the shoulder — a place to begin; there is no set distance for a China.',
     kind: 'trial',
     src: 'LESSON',
     quote: 'above the plate, 200–300, aimed at the bow/shoulder (drawing default)',
@@ -68,8 +68,8 @@ function topZone(id: string, v: 'upright' | 'inverted'): DocumentedZone {
     requires: { variant: v, micTypeIds: ['sdcCard', 'smallDynCard'] },
     drawn: bandDrawn(p, b),
     start: poseToward(bandMid(p, b, { r: 0.55, h: 0.45 }), at(p, R * 0.6, far, 0)),
-    tendency: 'The China’s bite and trash on its own channel — it cuts through anyway. Toward the lip tends to bring more of the trashy edge; toward the cup a harder, more focused tone.',
-    checks: ['Above the stick and the player’s arm', 'Clear of the swing after the hardest crash', 'Does it add what the overheads are missing?'],
+    tendency: 'This puts the China’s bite and trashy sound on its own channel, though a China cuts through anyway. Aiming toward the lip tends to bring more of the trashy edge; toward the cup, a harder, more focused tone.',
+    checks: ['Clear of the stick and the player’s arm', 'Clear of the swing after the hardest crash', 'Does it add what the overheads are missing?'],
   };
 }
 
@@ -80,8 +80,8 @@ function underZone(id: string, v: 'upright' | 'inverted'): DocumentedZone {
     id,
     label: v === 'upright' ? 'Underneath, below the valley' : 'Underneath, below the cup',
     band: v === 'upright'
-      ? 'Start about 8–15 cm (3–6 in) under the plate’s lowest point — the valley — on the side away from the player, aimed up: below its downward travel.'
-      : 'Start about 8–15 cm (3–6 in) under the plate’s lowest point — the turned-down cup — on the side away from the player, aimed up: below its downward travel.',
+      ? 'Start about 8–15 cm (3–6 in) under the plate’s lowest point — the valley — on the side away from the player, aimed up. Keep the mic below the plate’s downward travel.'
+      : 'Start about 8–15 cm (3–6 in) under the plate’s lowest point — the turned-down cup — on the side away from the player, aimed up. Keep the mic below the plate’s downward travel.',
     kind: 'trial',
     src: 'S-B181',
     quote: UNDER_QUOTE,
@@ -95,8 +95,8 @@ function underZone(id: string, v: 'upright' | 'inverted'): DocumentedZone {
     requires: { variant: v, micTypeIds: ['sdcCard'] },
     drawn: bandDrawn(p, b),
     start: poseToward(bandMid(p, b, { r: 0.45, h: 0.5 }), at(p, 60, -22, 0)),
-    tendency: 'A very direct China sound, out of the stick’s way, its rear toward the floor. From below there tends to be less stick and more of the plate’s roar — and a side-address mic can do this job too.',
-    checks: ['Below the plate’s downward travel after the hardest crash', 'Clear of the China’s boom and the tom below', 'Its rear faces the floor: good for the monitors'],
+    tendency: 'A very direct China sound, with less of the stick and more of the plate’s roar than a mic above tends to hear. The mic sits out of the stick’s way, with its rear toward the floor. A side-address mic can do this job too.',
+    checks: ['Below the plate’s downward travel after the hardest crash', 'Clear of the China’s boom and the tom below', 'Its rear faces the floor, which helps reject the monitors'],
   };
 }
 

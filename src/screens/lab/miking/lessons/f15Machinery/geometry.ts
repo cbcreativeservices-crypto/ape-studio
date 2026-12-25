@@ -46,17 +46,17 @@ const ROOM = ill('drawing default: a small table and the wall behind it');
 const solids = exclusionSolids(EXCL);
 
 const PARTS: Part[] = [
-  { id: 'fan.guard', label: 'the guard', short: 'guard', role: 'The wire cage around the blades. It stays on, always: nothing — a mic, a stand, a finger — reaches through it.', solid: { kind: 'cyl', a: { x: FAN.guardBack, y: HUB.y, z: 0 }, b: { x: FAN.guardFront, y: HUB.y, z: 0 }, r: FAN.guardR }, prov: FANP },
+  { id: 'fan.guard', label: 'the guard', short: 'guard', role: 'The wire cage around the blades. It always stays on. Never let anything reach through it: no mic, no stand, no finger.', solid: { kind: 'cyl', a: { x: FAN.guardBack, y: HUB.y, z: 0 }, b: { x: FAN.guardFront, y: HUB.y, z: 0 }, r: FAN.guardR }, prov: FANP },
   { id: 'fan.blades', label: 'the blades', short: 'blades', role: 'The spinning blades push the air forward — and make the fan’s whoosh and its blade tone.', prov: FANP },
   { id: 'fan.motor', label: 'the motor housing', short: 'motor', role: 'The motor behind the blades: its hum, and a rattle if a part works loose. A close mic beside it hears more of it than a mic farther out.', solid: { kind: 'cyl', a: { x: FAN.guardBack, y: HUB.y, z: 0 }, b: { x: FAN.motorBack, y: HUB.y, z: 0 }, r: FAN.motorR }, prov: FANP },
   { id: 'fan.vent', label: 'the rear vent', short: 'rear vent', role: 'Slots at the back of the motor where it draws cooling air: sound leaves here too.', prov: FANP },
   { id: 'fan.base', label: 'the base', short: 'base', role: 'The base and column on the table: the fan’s vibration reaches the table top through them.', solid: { kind: 'cyl', a: { x: 0, y: 0, z: 0 }, b: { x: 0, y: -FAN.baseH, z: 0 }, r: FAN.baseR }, prov: FANP },
-  { id: 'sensor', label: 'the contact sensor', short: 'contact sensor', role: 'A contact sensor on the motor housing, fixed on by a qualified person while the fan was off and unplugged: the housing’s vibration, in its own units, on its own channel — not airborne sound.', prov: FANP },
+  { id: 'sensor', label: 'the contact sensor', short: 'contact sensor', role: 'A contact sensor on the motor housing, fixed on by a qualified person while the fan was off and unplugged. It reads the housing’s vibration, in its own units, on its own channel — not airborne sound.', prov: FANP },
   { id: 'zone', label: 'the exclusion zone', short: 'exclusion zone', role: 'The guard’s reach plus a margin: no mic, no stand, no cable, no hand inside it while the fan runs. If a position cannot be reached from outside it, leave that position out.', solid: solids.zone, prov: ill('drawing default: 0.3 m beyond the guard (machinery_sound/GEOMETRY_PROPOSAL.md §2)') },
-  { id: 'airflow', label: 'the airflow', short: 'airflow', role: 'The air the fan pushes forward. A capsule in it reads wind noise over the fan: keep the mics beside the stream.', solid: solids.airflow, prov: ill('drawing default: a 30° cone, 2 m long, from the guard’s face') },
+  { id: 'airflow', label: 'the airflow', short: 'airflow', role: 'The air the fan pushes forward. A mic capsule in it picks up wind noise along with the fan’s sound: keep the mics beside the stream.', solid: solids.airflow, prov: ill('drawing default: a 30° cone, 2 m long, from the guard’s face') },
   { id: 'table', label: 'the table', short: 'table', role: 'The small table the fan stands on: a reflecting surface close to the fan, and a path for its vibration.', solid: { kind: 'box', min: { x: -TABLE.half, y: TABLE.top, z: -TABLE.half }, max: { x: TABLE.half, y: TABLE.floor, z: TABLE.half } }, prov: ROOM },
   { id: 'wall', label: 'the wall behind', short: 'wall', role: 'A hard wall behind the fan: its reflection reaches each position by a different path.', listIn: [], solid: { kind: 'box', min: { x: WALL_X - 200, y: -1050, z: -1700 }, max: { x: WALL_X, y: TABLE.floor, z: 1700 } }, prov: ROOM },
-  operatorPart(OP15.x, OP15.z, TABLE.floor, 'You, standing back outside the exclusion zone while the fan runs — and out of the paths to the mics.'),
+  operatorPart(OP15.x, OP15.z, TABLE.floor, 'You, standing back outside the exclusion zone while the fan runs — and out of the sound’s path to each mic.'),
 ];
 
 export const F15_SURFACES: ReferenceSurface[] = [
@@ -80,7 +80,7 @@ export const F15_MODEL: InstrumentModel = measureModel({
   ],
   surfaces: F15_SURFACES,
   lines: F15_LINES,
-  variants: [{ id: 'fan', label: 'GUARDED DESK FAN', blurb: 'A low-risk device under its own instructions: guards on, an exclusion zone around it, the mics outside it.', phrase: 'on a small table' }],
+  variants: [{ id: 'fan', label: 'GUARDED DESK FAN', blurb: 'A low-risk device, used as its instructions say: guards on, an exclusion zone around it, the mics outside it.', phrase: 'on a small table' }],
   defaultVariant: 'fan',
   views: F15_VIEWS,
   viewTags: { side: 'SIDE', top: 'FROM ABOVE' },

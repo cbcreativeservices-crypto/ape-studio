@@ -11,7 +11,7 @@ export const GUIDE: MixingGuide = {
   "id": "drum-and-bass",
   "num": 45,
   "title": "Drum & Bass",
-  "expects": "Drum & bass is dance music for sound systems: raves, clubs and festival tents where the crowd comes to feel sub bass physically and move to breakbeats running twice as fast as the bassline.",
+  "expects": "Drum & bass is dance music made for big sound systems at raves, clubs and festival tents, where the crowd comes to feel sub bass physically and move to breakbeats running twice as fast as the bassline.",
   "glance": {
     "origin": "UK (London, Bristol, West Midlands), early 1990s; breakbeat hardcore (1989–93) became jungle, then drum & bass by about 1995–96, rooted in Caribbean sound-system and dub (echo-heavy remix style) culture",
     "tempo": "170–175 BPM (174 is the modern default; early jungle 155–165; half-time sections feel like 87)",
@@ -22,7 +22,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Drum & bass is dance music for sound systems: raves, clubs and festival tents where the crowd comes to feel sub bass physically and move to breakbeats running twice as fast as the bassline. It inherits Jamaican sound-system culture (bass weight, dubplates (exclusive one-off recordings), the MC as host) and the UK pirate-radio era. The payoff is the drop, and the crowd’s highest compliment is calling for a “rewind,” when the DJ spins the record back to replay it. Subgenres differ: jungle wants chopped Amen breaks and ragga (digital dancehall) vocals; liquid wants warmth, soul vocals and pianos; neurofunk wants surgical, aggressive bass design; jump-up wants bouncy basslines and maximum energy. Audiences say “that sounded wrong” when the sub is weak or boomy, the snare is buried, the MC is unintelligible or feeding back, or the system distorts as the drop lands."
+      "text": "Drum & bass is dance music made for big sound systems at raves, clubs and festival tents, where the crowd comes to feel sub bass physically and move to breakbeats running twice as fast as the bassline. It inherits Jamaican sound-system culture (bass weight, exclusive one-off recordings called dubplates, and the MC as host) and the UK pirate-radio era. The payoff is the drop, and the crowd’s highest compliment is calling for a “rewind,” when the DJ spins the record back to replay it. Subgenres differ: jungle uses chopped Amen breaks and ragga (digital dancehall) vocals; liquid is warm, with soul vocals and pianos; neurofunk is built on precise, aggressive bass design; jump-up has bouncy basslines and maximum energy. Audiences say “that sounded wrong” when the sub is weak or boomy, the snare is buried, the MC is unintelligible or feeding back, or the system distorts as the drop lands."
     }
   ],
   "instruments": [
@@ -53,7 +53,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Vocals and MC:",
-      "text": "sung toplines, ragga (digital dancehall)/dancehall samples (jungle), live MC hosting.",
+      "text": "sung toplines, dancehall and ragga (digital dancehall) samples in jungle, live MC hosting.",
       "bullet": true
     },
     {
@@ -64,17 +64,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "The usual “ensemble” is a DJ with two or more media players and a mixer with one or two MCs; FOH receives a stereo DJ feed plus MC mics. Live-band shows put drums center upstage, keys and guitar to the sides, vocalist and MC front, with redundant playback for sub, synths and FX. Tracks are built for DJs: a 16–32 bar mix-in intro, a build with risers and filtered breaks, the drop (full sub, bass and drums), a breakdown (pads, vocal, often half-time drums), a second drop, and a 16–32 bar outro. Drums and sub carry rhythm; mid-bass or vocal carries the hook; pads and pianos hold harmony. During DJ blends two subs can stack and clash unless the DJ cuts lows on one channel."
+      "text": "The usual “ensemble” is a DJ with two or more media players and a mixer, plus one or two MCs; FOH receives a stereo DJ feed plus MC mics. Live-band shows put drums center upstage, keys and guitar to the sides, vocalist and MC front, with redundant playback for sub, synths and FX. Tracks are built for DJs: a 16–32 bar mix-in intro, a build with risers and filtered breaks, the drop (full sub, bass and drums), a breakdown (pads, vocal, often half-time drums), a second drop, and a 16–32 bar outro. Drums and sub carry rhythm; mid-bass or vocal carries the hook; pads and pianos hold harmony. During DJ blends two subs can stack and clash unless the DJ cuts lows on one channel."
     }
   ],
   "dynamics": [
     {
-      "text": "Micro-dynamics are tightly controlled: drums are transient-shaped, saturated and sidechained against the bass. Macro-dynamics live in the arrangement: a breakdown can sit 6–10 dB below the drop, and that contrast makes the drop hit, so do not let bus compression or a FOH limiter flatten it. Live, the tracks are already mastered loud; the engineer’s job is gain structure (DJ mixer output not clipping the console input), system protection and riding the MC. Leave 3–6 dB of system headroom for the biggest drops and DJ blends."
+      "text": "Micro-dynamics are tightly controlled: drums are transient-shaped and saturated, and the bass is sidechained to the drums. Macro-dynamics live in the arrangement: a breakdown can sit 6–10 dB below the drop, and that contrast makes the drop hit, so do not let bus compression or an FOH limiter flatten it. Live, the tracks are already mastered loud; the engineer’s job is gain structure (DJ mixer output not clipping the console input), system protection and riding the MC’s level. Leave 3–6 dB of system headroom for the biggest drops and DJ blends."
     }
   ],
   "balance": [
     {
-      "text": "Loudest to quietest in a drop: sub and snare (roughly equal impact), kick, mid/Reese bass, vocal or hook, hats and ride, pads, FX returns. The D&B kick is short and high-passed (often 35–50 Hz, up to 85 Hz on 909-style kicks) so the sub owns 30–90 Hz while the kick owns attack at 2–5 kHz plus a small thump. Sidechain sub and mid-bass to kick and snare for 3–6 dB of ducking. Sub, kick, snare and vocal stay center and mono below 100–150 Hz; mid-bass widens above 200–300 Hz; hats, percussion and pads are panned or widened. Liquid pushes vocals and pianos forward; in neurofunk the mid-bass sits almost level with the snare."
+      "text": "Loudest to quietest in a drop: sub and snare (roughly equal impact), kick, mid/Reese bass, vocal or hook, hats and ride, pads, FX returns. The D&B kick is short and high-passed (often 35–50 Hz, up to 85 Hz on 909-style kicks) so the sub owns 30–90 Hz while the kick owns attack at 2–5 kHz plus a small thump. Sidechain sub and mid-bass to kick and snare for 3–6 dB of ducking. Sub, kick, snare and vocal stay in the center, and everything below 100–150 Hz stays mono; mid-bass widens above 200–300 Hz; hats, percussion and pads are panned or widened. Liquid pushes vocals and pianos forward; in neurofunk the mid-bass sits almost level with the snare."
     }
   ],
   "eq": {
@@ -83,7 +83,7 @@ export const GUIDE: MixingGuide = {
         "source": "Kick (one-shot)",
         "cut": "HPF 35–50 Hz (some go to 85 Hz on 909-style); −2–4 dB at 250–400 Hz",
         "boost": "+2–3 dB at 60–100 Hz (thump); +2–4 dB at 3–5 kHz (click)",
-        "notes": "Keep it short; tune it to the track key or leave it untuned and tiny"
+        "notes": "Keep it short; tune it to the track’s key, or leave it untuned with only a small thump"
       },
       {
         "source": "Snare (layered)",
@@ -171,7 +171,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Drum bus (parallel)",
         "use": "Yes",
-        "ratio": "8:1–20:1 (FET style, all ratio buttons pressed in)",
+        "ratio": "8:1–20:1, or all ratio buttons pressed in on a FET compressor",
         "attackRelease": "1–5 ms / 50–100 ms",
         "gainReduction": "8–15 dB, blended 20–40%",
         "notes": "Adds density; saturation on the bus blends breaks with one-shots"
@@ -236,7 +236,7 @@ export const GUIDE: MixingGuide = {
         "amount": "Subtle, automated as throws"
       },
       {
-        "effect": "Dub (echo-heavy remix style) delay / spring",
+        "effect": "Dub delay (echo-heavy remix style) / spring reverb",
         "appliedTo": "Jungle vocal stabs, ragga (digital dancehall) samples",
         "setting": "1/4 note (≈ 345 ms), 40–60% feedback, filtered",
         "amount": "Moderate, ridden live"
@@ -245,7 +245,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Bitcrusher / saturation",
         "appliedTo": "Ride, breaks, mid-bass",
         "setting": "Light sample-rate reduction; tape or tube drive",
-        "amount": "As part of the tone"
+        "amount": "Enough to be part of the tone"
       },
       {
         "effect": "Filter sweeps / risers",
@@ -264,17 +264,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "In liquid and crossover D&B the sung vocal sits on top like a pop vocal: bright, heavily compressed, doubled or tripled on hooks, with tempo delays and big reverbs in breakdowns and drier treatment in drops; moderate pitch correction is accepted. Jungle uses sampled ragga (digital dancehall) and dancehall phrases with dub (echo-heavy remix style) delay. The MC hosts: hyping drops, calling rewinds, chatting over intros and breakdowns. Give MCs a rugged dynamic, capsule close to the mouth, no cupped grille, wedges in the mic’s null, and ring the mic out at soundcheck. Pull the MC down slightly during crowd call-and-response; aim for roughly 3–6 dB above the music’s midrange by perceived level, never overpowering the drop. A monitor mix heavy on their own voice stops them pushing into feedback. Studio tracking typically uses a large-diaphragm condenser and a clean take, with character added later."
+      "text": "In liquid and crossover D&B the sung vocal sits on top like a pop vocal: bright, heavily compressed, doubled or tripled on hooks, with tempo delays and big reverbs in breakdowns and drier treatment in drops; moderate pitch correction is accepted. Jungle uses sampled phrases from dancehall and ragga (digital dancehall), with echo-heavy dub delay. The MC hosts: hyping drops, calling rewinds, chatting over intros and breakdowns. Give MCs a rugged dynamic mic, held close to the mouth without cupping the grille. Place the wedges in the mic’s null, and ring the mic out at soundcheck. Pull the MC down slightly during crowd call-and-response; aim for roughly 3–6 dB above the music’s midrange by perceived level, never overpowering the drop. A monitor mix with plenty of their own voice keeps them from shouting to hear themselves. Studio tracking typically uses a large-diaphragm condenser and a clean take, with character added later."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Club and arena D&B typically runs 100–105 dBA LAeq,15min at FOH, with peaks to about 106–110 dBA; long all-night arena events often average nearer 102 dBA, with peaks near 106 dBA. Large sub arrays reach roughly 120–130 dBC LCeq; in D&B a C-minus-A gap of about 20–25 dB is normal, and a wider gap means the sub is out of balance. Cardioid or end-fire sub arrays cut rear spill by about 10–15 dB, helping neighbors and MC stage clarity. Expect dBA and dBC caps at late-night or residential venues. Offer earplugs; NIOSH advises no more than about 15 minutes a day at 100 dBA unprotected."
+      "text": "Club and arena D&B typically runs 100–105 dBA LAeq,15min at FOH, with peaks to about 106–110 dBA; long all-night arena events often average nearer 102 dBA, with peaks near 106 dBA. Large sub arrays reach roughly 120–130 dBC LCeq; in D&B a C-minus-A gap of about 20–25 dB is normal (the dBC reading is that far above the dBA reading), and a wider gap means the sub is out of balance. Cardioid or end-fire sub arrays cut rear spill by about 10–15 dB, which helps the neighbors and keeps the stage sound clearer for the MC. Expect dBA and dBC caps at late-night or residential venues. Offer earplugs; NIOSH advises no more than about 15 minutes a day at 100 dBA unprotected."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Club masters typically land at −7 to −5 LUFS-I, with drops about 1–2 dB louder short-term (some liquid nearer −9 to −8). Most streaming services normalize to about −14 LUFS, some to −16; use a −1 dBTP ceiling, or −2 dBTP for masters louder than −14. Leave 3–6 dB of mix headroom before mastering. D&B tolerates a very low PLR in drops (at −2 dBTP, a −7 to −5 LUFS-I master leaves only 3–5 dB) but needs breakdown-to-drop contrast."
+      "text": "Club masters typically land at −7 to −5 LUFS-I, with drops about 1–2 dB louder short-term (some liquid nearer −9 to −8). Most streaming services normalize to about −14 LUFS, some to −16; use a −1 dBTP ceiling, or −2 dBTP for masters louder than −14. Leave 3–6 dB of mix headroom before mastering. D&B tolerates a very low PLR (peak-to-loudness ratio) in drops (at −2 dBTP, a −7 to −5 LUFS-I master leaves only 3–5 dB) but needs breakdown-to-drop contrast."
     }
   ],
   "liveStudio": {
@@ -291,7 +291,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Vocals",
-        "live": "MC on a dynamic mic, feedback-limited, ridden by hand",
+        "live": "MC on a dynamic mic; feedback limits the level; ride the fader by hand",
         "studio": "Comped, doubled, heavily compressed, automated FX"
       },
       {
@@ -318,7 +318,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Keep sub and kick mono and walk the floor; sub arrays null in surprising places, and the desk position can feel thin.",
+      "text": "Keep sub and kick mono and walk the floor; sub arrays have nulls (weak spots) in surprising places, and the bass can feel thin at the mixer position.",
       "bullet": true
     },
     {

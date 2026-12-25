@@ -36,7 +36,7 @@ const PARTS: Part[] = [
     id: 'spk.box',
     label: 'the test loudspeaker',
     short: 'loudspeaker',
-    role: 'The source under test: a small two-way loudspeaker. Its reference point — here, on the front baffle between the drivers — is where every distance is measured from, and it is written down.',
+    role: 'The source under test: a small two-way loudspeaker. Its reference point — here, on the front baffle between the drivers — is where every distance is measured from, so write down where it is.',
     solid: { kind: 'box', min: { x: -F11_SPK.depth, y: F11_SPK.top, z: -F11_SPK.half }, max: { x: 14, y: F11_SPK.bottom, z: F11_SPK.half } },
     prov: SPK_PROV,
   },
@@ -51,7 +51,7 @@ const PARTS: Part[] = [
     id: 'spk.tweeter',
     label: 'the tweeter',
     short: 'tweeter',
-    role: 'The small driver: the highs leave from its dome. Above the woofer, so a mic too high or too low hears the two at different distances.',
+    role: 'The small driver: the highs leave from its dome. It sits above the woofer, so a mic that is too high or too low is closer to one driver than to the other.',
     prov: SPK_PROV,
   },
   {

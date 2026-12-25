@@ -125,7 +125,7 @@ export function Mod1What() {
     faulted: sim.clipping,
     a11ySummary: sim.clipping
       ? `Input ${Math.round(level * 100)} percent. Output is clipping at the supply rails. Supply draw and heat are high.`
-      : `Input ${Math.round(level * 100)} percent. Output is clean and follows the input at ${GAIN} times. Supply draw rises with output.`,
+      : `Input ${Math.round(level * 100)} percent. Output is clean and follows the input at ${GAIN} times its size. Supply draw rises with output.`,
   };
 
   return (
@@ -154,7 +154,7 @@ export function Mod1What() {
               {/* AMPL-06: the guess-first prompt is the first thing in the well;
                   the steer-and-pay paragraph follows it. */}
               <SectionTitle>PREDICT, THEN TRY</SectionTitle>
-              <Body>The output can only swing as far as the supply rails allow. What happens when you push the input past that point? Pick one, then ride LEVEL on the fader below the display.</Body>
+              <Body>The output can only swing as far as the supply rails: the highest and lowest voltages the power supply provides. What happens when you push the input past that point? Pick one, then raise LEVEL with the fader below the display.</Body>
               <SegRow<string>
                 options={[
                   { key: 'grow', label: 'Output keeps growing' },
@@ -169,7 +169,7 @@ export function Mod1What() {
                 An amplifier does not enlarge the input signal, and it does not create energy. The input
                 signal <Text style={{ color: AMP_COLORS.input }}>steers</Text>; the power supply{' '}
                 <Text style={{ color: AMP_COLORS.supply }}>pays</Text>; the output stage hands that energy
-                to the load in the shape the input asked for. Its voltage gain is how many times bigger: the output
+                to the load in the shape the input asked for. The amplifier’s voltage gain is how many times bigger the output is than the input: the output
                 volts divided by the input volts.
               </Body>
 
@@ -189,10 +189,10 @@ export function Mod1What() {
                       : prediction === 'grow'
                         ? 'Not this time — nothing lets the output exceed its rails. '
                         : prediction === 'quiet'
-                          ? 'The input is unaffected — the limit lives at the OUTPUT. '
-                          : 'You skipped the prediction — commit to one next time; a guess you had to defend is what makes the answer stick. '}
+                          ? 'The input is unaffected — the limit is at the OUTPUT. '
+                          : 'You skipped the prediction. Make one next time: guessing first helps you remember the answer. '}
                     Past about {Math.round(limitLevel * 100)}% input, the requested output ({GAIN}× the input) exceeds the
-                    ±{RAIL} rail limit, so the peaks flatten. The output stopped following the input the moment the supply
+                    rail limit (±{RAIL} on this lab’s scale), so the peaks flatten. The output stopped following the input the moment the supply
                     could not deliver more voltage. Supply draw is now at its ceiling, and the flattened peaks carry
                     harmonic energy the original signal never had.
                   </Body>
@@ -248,14 +248,14 @@ export function Mod1What() {
                 <FormulaCard
                   title="Three kinds of gain"
                   lines={['Voltage gain   Av = Vout / Vin', 'Current gain   Ai = Iout / Iin', 'Power gain     Ap = Pout / Pin']}
-                  note="In decibels: voltage/current gain use 20·log10(ratio); power gain uses 10·log10(ratio). A power amplifier delivers current gain and power gain, not just bigger volts."
+                  note="In decibels: voltage/current gain use 20·log10(ratio); power gain uses 10·log10(ratio). A power amplifier delivers current gain and power gain as well as voltage gain."
                 />
                 <Body>
                   The watts above, worked out (8 Ω resistive teaching load): P = Vrms²/R. Line out: {lineVrms.toFixed(2)}² ÷ 8 ≈{' '}
                   {linePower.toFixed(3)} W. Power amp: {ampVrms.toFixed(1)}² ÷ 8 = {ampPower.toFixed(0)} W.
                 </Body>
                 <Body>
-                  Voltage gain alone is not amplification in the power sense: a step-up transformer gives voltage gain
+                  Voltage gain alone does not mean more power: a step-up transformer gives voltage gain
                   while its available current drops. Real amplification means the output can deliver MORE power than the
                   input carried — and that extra power has exactly one source, the supply.
                 </Body>

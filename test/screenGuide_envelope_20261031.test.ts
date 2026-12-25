@@ -15,6 +15,7 @@
  *   6. the what's-left END guide (ENVELOPE_END_GUIDE, PagedLab `endGuide`):
  *      shape, budget, copy rules, and every fact it states pinned against
  *      LabEndScreen / labEnd / PagedLab / this lab's own marking code.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -243,7 +244,7 @@ describe('4. every number TRY THIS quotes is what the page prints', () => {
     assert.equal(piano.name, 'Piano note');
     assert.equal(fmt(piano.ms), '2.5 s');
     assert.equal(piano.category, 'long');
-    assert.match(GUIDES.p4.tryThis[0], /About 12 ms against About 12 s\. That’s a thousand times longer, three steps apart/);
+    assert.match(GUIDES.p4.tryThis[0], /The card says “About 12 ms”, then “About 12 s”\. That’s a thousand times longer, three steps apart/);
     assert.match(GUIDES.p4.tryThis[1], /5 · Piano note: About 2\.5 s, in the LONG band — long enough to have a clear onset, body and tail/);
     assert.match(s, /'Long enough to have a clear onset, body and tail\.'/);
   });
@@ -301,7 +302,7 @@ describe('4. every number TRY THIS quotes is what the page prints', () => {
   });
   it('vetted: the envelope is the same AT THE SOURCE (the screen’s qualifier is kept)', () => {
     assert.match(s, /A snare’s envelope at the source is the same whether you stand at one meter or twenty/);
-    assert.match(GUIDES.p6.teaches[0], /envelope at the source is the same whether you stand 1 meter away or 20; farther away, the room adds more of its own tail/);
+    assert.match(GUIDES.p6.teaches[0], /envelope at the source is the same whether you stand 1 meter away or 20; farther away, you hear more of the room’s tail compared with the direct sound\./);
   });
 });
 
@@ -416,7 +417,7 @@ describe('6. the what’s-left END guide is complete and true for this lab', () 
     assert.match(END.control.join(' '), /PRACTICE AGAIN FROM THE START reopens The Envelope Explorer and clears nothing\. DONE · BACK TO LABS leaves the lab\./);
     // D41 K2: PagedLab's START OVER clears ticks, so its end screen's note says so (endNote).
     assert.match(PAGED_END, /\bstartOver\b/);
-    assert.match(LAB_END, /'PRACTICE AGAIN and reviewing clear nothing\. START OVER \(PRACTICE\) clears the check marks for a fresh run\.'/);
+    assert.match(LAB_END, /'PRACTICE AGAIN and reviewing do not clear anything\. START OVER \(PRACTICE\) clears the check marks for a fresh run\.'/);
     // …but START OVER (PRACTICE) at the foot of CONTENTS DOES clear the page
     // ticks: no creditLabKey / pageCreditKeys here, so only the banked check
     // survives doReset. The guide must never say "nothing is taken away".
@@ -446,7 +447,7 @@ describe('6. the what’s-left END guide is complete and true for this lab', () 
     // REVIEW ▾ exists only once something is done; the ✓ is read in CONTENTS
     assert.match(END_SCREEN, /\{w\.credited\.length > 0 \? \(/);
     assert.match(PAGED, /done: endCleared\.has\(String\(i\)\),/);
-    assert.match(END.tryThis[2], /^Done Peak vs Average Level\? Tap REVIEW ▾, reopen it and switch between snare and trumpet again\. Then tap MODULE ▾: its ✓ is still there\.$/);
+    assert.match(END.tryThis[2], /^Already finished Peak vs Average Level\? Tap REVIEW ▾, reopen it and switch between snare and trumpet again\. Then tap MODULE ▾: its ✓ is still there\.$/);
     // labels quoted with the straight ' the screen draws
     assert.doesNotMatch(t, /WHAT’S/);
   });
@@ -459,11 +460,11 @@ describe('6. the what’s-left END guide is complete and true for this lab', () 
     assert.match(s, /const pick = \(i: number\) => \{ setSel\(i\); touch\(\); \};/);
     assert.match(s, /<G key=\{e\.name\} onPress=\{\(\) => pick\(i\)\}>/); // page 4's numbered markers
     // Phase 3, owner 2026-11-14 (decision 1, "a page counts when its own goal or check is met, not when opened"): modules 1–5 are manualDone, so NEXT alone no longer counts them.
-    assert.match(END.changes[0], /^Modules 1–5 count as done once you move a slider, tap a choice button or numbered marker; NEXT › alone does not count them/);
+    assert.match(END.changes[0], /^Modules 1–5 count as done once you move a slider or tap a choice button or numbered marker; NEXT › alone does not count them/);
     // page 6: GOT IT › or NEXT
     // Fix round 2026-11-14 (owner: "Begin fixing all bugs found and do obvious … fixes"):
     // once tapped, the page says it is done instead of the button vanishing.
-    assert.match(s, /\{!ctx\.isDone \? <Btn label="GOT IT ›" tone="primary" onPress=\{ctx\.markDone\} \/> : <Text style=\{styles\.loaded\}>✓ THIS MODULE IS DONE · NEXT MOVES ON<\/Text>\}/); // Phase 3, owner 2026-11-14 (decision 3, one name per unit of progress): Envelope/Speech say "module", as their strip does.
+    assert.match(s, /\{!ctx\.isDone \? <Btn label="GOT IT ›" tone="primary" onPress=\{ctx\.markDone\} \/> : <Text style=\{styles\.loaded\}>✓ THIS MODULE IS DONE · TAP NEXT TO MOVE ON<\/Text>\}/); // Phase 3, owner 2026-11-14 (decision 3, one name per unit of progress): Envelope/Speech say "module", as their strip does.
     assert.match(END.changes[0], /Envelope vs Propagation counts with GOT IT › or NEXT ›/);
     // page 7 (manualDone): all six; the check (manualDone): all four
     assert.match(s, /\{ title: 'Check Yourself', short: 'Check', Component: PageChecks, manualDone: true \}/);
@@ -471,7 +472,7 @@ describe('6. the what’s-left END guide is complete and true for this lab', () 
     assert.equal((s.match(/^\s{4}q: '/gm) ?? []).length, 6);
     const env = code('src/features/lab/understandingChecks.ts').match(/const ENVELOPE: readonly Q\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? '';
     assert.equal((env.match(/^\s{4}id: '/gm) ?? []).length, 4);
-    assert.match(END.changes[1], /Check Yourself counts once all six are right, Check your understanding once all four are/);
+    assert.match(END.changes[1], /Check Yourself counts once all six are right; Check your understanding, once all four are/);
     // a jump (row / CONTENTS) never marks: goTo sets the page only
     assert.match(PAGED, /const goTo = useCallback\(\(i: number\) => \{\s*const idx = [^\n]*\n\s*navigatedRef\.current = true;\s*setEnding\(false\);\s*setPage\(idx\);/);
     assert.match(END.changes[1], /Jumping to a module never marks it\./);

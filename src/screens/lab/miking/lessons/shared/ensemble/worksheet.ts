@@ -33,9 +33,9 @@ export const COMPARE_ROWS: readonly { id: string; label: string }[] = [
   { id: 'change', label: 'The one variable you changed' },
   { id: 'blend', label: 'Articulation and blend' },
   { id: 'spill', label: 'Spill and how much room' },
-  { id: 'peak', label: 'Full peak and headroom check' },
+  { id: 'peak', label: 'Loudest peak and headroom check' },
   { id: 'mono', label: 'Mono, with any support mic in' },
-  { id: 'clear', label: 'Player clearance and live margin' },
+  { id: 'clear', label: 'Player clearance and feedback margin' },
 ];
 
 /** The seating as words: rows from the front (downstage), each left to right
@@ -72,7 +72,7 @@ export function lab5Worksheet(o: { seating: Seating; noun: string }): SheetField
     { id: 'goal', label: 'What it is for', kind: 'choice', choices: ['recording', 'reinforcement', 'both'] },
     { id: 'listener', label: 'The goal and the listener: who hears it, where', kind: 'text' },
     { id: 'ref', label: 'Reference passage and its musical role', kind: 'text' },
-    { id: 'sketch', label: `Seating sketch — as drawn here: ${seatingSketch(o.seating)}. Your ${o.noun}’s, as the conductor faces it:`, kind: 'text' },
+    { id: 'sketch', label: `Seating sketch, as drawn here — ${seatingSketch(o.seating)}. Now describe how your own ${o.noun} is set up, as seen from the front:`, kind: 'text' },
     { id: 'moves', label: 'Doubles, mutes, solos and movement checked', kind: 'text' },
     ...(['a', 'b'] as const).flatMap((p) => COMPARE_ROWS.map((r) => ({ id: `${p}.${r.id}`, label: `POSITION ${p.toUpperCase()} · ${r.label}`, kind: 'text' as const }))),
     { id: 'choice', label: 'The approach you chose, and why', kind: 'text' },

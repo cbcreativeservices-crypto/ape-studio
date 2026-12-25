@@ -44,7 +44,7 @@ export function stageBriefLine(lab: string, stageId: string, values: Readonly<Re
   if (lab !== 'postprod') return undefined;
   const b = (f: string) => values[valueKey('brief', f)];
   if (stageId === 'session') {
-    return `FROM STAGE 1 · delivery ${rate(b('target_sample_rate'))}, ${depth(b('target_bit_depth'))}`;
+    return `FROM STAGE 1 · delivery sample rate ${rate(b('target_sample_rate'))}, bit depth ${depth(b('target_bit_depth'))}`;
   }
   if (stageId === 'finish') {
     const tol = str(b('loudness_tolerance'));

@@ -28,6 +28,6 @@ export const CYMBAL_MIC_TYPES = {
     clip: { reach: placeholder(200, 'the clip’s gooseneck reach from the stand to the capsule') },
     examples: [{ model: 'DPA 4099 on the U-CLIP', fact: 'supercardioid miniature; the hi-hat page: "can be mounted underneath the hi-hat using the universal U-CLIP Universal Microphone Clip".', src: 'DPA-HH' }],
     art: 'gooseneck',
-    blurb: 'A tiny condenser on a short gooseneck, clamped to the stand under the cymbal: out of the stick’s path. Needs phantom power. Check the clip holds, and keep the cable away from the pedal and the player’s feet.',
+    blurb: 'A tiny condenser on a short gooseneck, clamped to the stand under the cymbal, out of the stick’s path. Needs phantom power. Check the clip holds, and keep the cable away from the pedal and the player’s feet.',
   },
 } satisfies Record<string, MicType>;

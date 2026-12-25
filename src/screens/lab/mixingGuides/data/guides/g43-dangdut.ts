@@ -15,22 +15,22 @@ export const GUIDE: MixingGuide = {
   "title": "Dangdut",
   "expects": "Audiences want to feel the kendang (hand drums) in the body, follow every word (they sing along and know the cengkok, the vocal ornaments), and hear suling (bamboo flute) and keyboard hooks answer the singer.",
   "glance": {
-    "origin": "Indonesia: grew from Orkes Melayu (Malay orchestra) in Jakarta and Surabaya (1950s–60s) into dangdut in the late 1960s–70s; dangdut koplo (fast East-Java style) developed in East Java (Surabaya/Sidoarjo area) in the late 1990s–2000s",
+    "origin": "Indonesia: grew from Orkes Melayu (Malay orchestra) in Jakarta and Surabaya (1950s–60s) into dangdut in the late 1960s–70s; dangdut koplo (faster dangdut style) developed in East Java (Surabaya/Sidoarjo area) in the late 1990s–2000s",
     "tempo": "Classic dangdut 120–140 BPM; koplo runs faster (130–160 BPM) and feels busier because the kendang (hand drums) packs in more strokes per bar; slow ballads 70–90 BPM",
     "ensemble": "Orkes Melayu (OM, “Malay orchestra”): 7–12 players — kendang (hand drums), suling (bamboo flute), 1–2 keyboards, 2 electric guitars, bass, mandolin, drum kit or tambourine, plus 2–6 rotating singers; or the smaller “organ tunggal” (one-keyboardist band): keyboardist, kendang and singer",
-    "priority": "The kendang: the low “dhut” and the crisp “tak” must punch through with the lead vocal riding on top",
+    "priority": "The kendang (hand drums): the low “dhut” and the crisp “tak” must punch through, with the lead vocal riding on top",
     "liveSpl": "96–102 dBA LAeq,15min for village stages and festivals; 112–120 dBC LCeq; East Java caps static systems at 120 dBA (2025 rule)",
     "studioLoudness": "Masters commonly −10 to −7 LUFS-I (video uploads often louder); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Dangdut is dance music for crowds. Joget (free dancing) in front of the stage is the point, and koplo (fast East-Java style) shows add saweran: fans hand money to the singer mid-song. Born among the urban working class and turned into a national sound by Rhoma Irama, it now plays at weddings, circumcision feasts, Independence Day stages, election rallies, TV shows and stadiums. Audiences want to feel the kendang (hand drums) in the body, follow every word (they sing along and know the cengkok, the vocal ornaments), and hear suling (bamboo flute) and keyboard hooks answer the singer. It “sounds wrong” when the kendang is buried under the kit, the sub turns the dhut to mush, the vocal is harsh or unclear, or the band sounds timid. Koplo “jos” breaks and fills are cue points where the dancing jumps."
+      "text": "Dangdut is dance music for crowds. Joget (free dancing) in front of the stage is the point, and koplo (faster dangdut style) shows add saweran: fans hand money to the singer mid-song. Born among the urban working class and turned into a national sound by Rhoma Irama, it now plays at weddings, circumcision feasts, Independence Day stages, election rallies, TV shows and stadiums. Audiences want to feel the kendang (hand drums) in the body, follow every word (they sing along and know the cengkok, the vocal ornaments), and hear suling (bamboo flute) and keyboard hooks answer the singer. It “sounds wrong” when the kendang is buried under the kit, the sub turns the dhut to mush, the vocal is harsh or unclear, or the band sounds timid. Koplo “jos” breaks and fills (“jos” is a shout from the singer and crowd) are the cues that make the crowd dance harder."
     }
   ],
   "instruments": [
     {
       "label": "Kendang / gendang (ketipung):",
-      "text": "paired hand drums, wood or PVC. The larger head (~20 cm) gives the low, pitch-bent “dhut,” much like a tabla bayan (the bass tabla drum); the small head (~15 cm) gives the sharp “tak.” East Java koplo (fast East-Java style) may add bem and sabet drums. This is the lead rhythm voice.",
+      "text": "paired hand drums, wood or PVC. The larger head (~20 cm) gives the low, pitch-bent “dhut,” much like a tabla bayan (the bass tabla drum); the small head (~15 cm) gives the sharp “tak.” East Java koplo (faster dangdut style) may add bem and sabet drums. This is the lead rhythm voice.",
       "bullet": true
     },
     {
@@ -40,7 +40,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Keyboards:",
-      "text": "arranger keyboards (a signature dangdut sound) for strings, brass, organ, melodic leads and sometimes drum/bass patterns; in organ tunggal (one-keyboardist band) one keyboardist covers everything.",
+      "text": "arranger keyboards (a signature dangdut sound) for strings, brass, organ, melodic leads and sometimes drum/bass patterns; in an organ tunggal (one-keyboardist band), the keyboardist covers all of these parts.",
       "bullet": true
     },
     {
@@ -71,17 +71,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "On a typical OM stage the kendang (hand drums) sits center on a riser near the front, keyboards to one side, guitars and bass on the other, suling (bamboo flute) near the singers, who take turns at center front. The kendang player is the real band leader: his fills cue starts, breaks, tempo shifts and endings. Classic dangdut runs intro (suling or guitar), a slower sung opening, then the full groove, with “dang” on beat 4 and “dhut” on beat 1. Koplo (fast East-Java style) fills each bar with five or more strokes, and adds a “reff” (chorus) where the drums double up and the crowd sings. Guitar or suling solos come between verses. Harmony: keyboards and rhythm guitar; melody: vocal, suling, keyboard lead, lead guitar; rhythm: kendang, bass, kit."
+      "text": "On a typical OM stage the kendang (hand drums) sits center on a riser near the front, keyboards to one side, guitars and bass on the other, suling (bamboo flute) near the singers, who take turns at center front. The kendang player is the real band leader: his fills cue starts, breaks, tempo shifts and endings. Classic dangdut starts with an intro (suling or guitar) and a slower sung opening, then moves to the full groove, with the kendang’s “dang” stroke on beat 4 and its low “dhut” on beat 1. Koplo (faster dangdut style) fills each bar with five or more strokes, and adds a “reff” (chorus) where the drums double up and the crowd sings. Guitar or suling solos come between verses. Harmony: keyboards and rhythm guitar; melody: vocal, suling, keyboard lead, lead guitar; rhythm: kendang, bass, kit."
     }
   ],
   "dynamics": [
     {
-      "text": "The slow intro can sit 8–12 dB below the full groove, with the koplo (fast East-Java style) double-time reff (chorus) as the peak. Kendang (paired hand drums) slaps and fills can jump 10–15 dB above the pattern. Indonesian studio practice favors fader automation over heavy compression. Preserve the intro-to-groove jump and reff lift; control kendang peaks and the level swings between rotating singers; ride the suling (bamboo flute) up for fills."
+      "text": "The slow intro can sit 8–12 dB below the full groove, with the koplo (faster dangdut style) double-time reff (chorus) as the peak. Kendang (paired hand drums) slaps and fills can jump 10–15 dB above the pattern. Indonesian studio practice favors fader automation over heavy compression. Preserve the intro-to-groove jump and reff lift; control kendang peaks and the level swings between rotating singers; ride the suling (bamboo flute) up for fills."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal and kendang (hand drums; roughly equal; the dhut is often the loudest low element), bass, suling (bamboo flute) and keyboard lead in their fills, lead guitar in solos, kick and hats, rhythm guitar and pads, mandolin, backing vocals, effects returns. Low end: the dhut lives around 80–150 Hz with a pitch bend, so the bass sits under it (40–90 Hz); keep the kit kick short and never let sub mask the kendang. Panning: vocal, kendang, suling, bass, kick and lead guitar center; keyboards and rhythm guitar left/right; mandolin, tambourine and backing vocals wide, with keyboard lows kept mono."
+      "text": "Hierarchy, loudest to quietest: lead vocal and kendang (hand drums) at roughly equal level, with the dhut often the loudest low sound; then bass, suling (bamboo flute) and keyboard lead in their fills, lead guitar in solos, kick and hats, rhythm guitar and pads, mandolin, backing vocals, effects returns. Low end: the dhut lives around 80–150 Hz with a pitch bend, so the bass sits under it (40–90 Hz); keep the kit kick short and never let sub mask the kendang. Panning: vocal, kendang, suling, bass, kick and lead guitar center; keyboards and rhythm guitar left/right; mandolin, tambourine and backing vocals wide, with keyboard lows kept mono."
     }
   ],
   "eq": {
@@ -107,14 +107,14 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Keyboard (strings/brass/organ)",
         "cut": "HPF 100–150 Hz; −2 dB at 300–500 Hz",
-        "boost": "+1–2 dB at 6–8 kHz shelf for strings",
+        "boost": "+1–2 dB shelf at 6–8 kHz for strings",
         "notes": "Arranger patches are already bright and stereo; cut more than boost"
       },
       {
         "source": "Lead guitar",
         "cut": "HPF 100–120 Hz; dip 3–4 kHz if fizzy",
         "boost": "+2 dB at 1–1.5 kHz to push forward",
-        "notes": "Fast runs need mid clarity, not top"
+        "notes": "Fast runs need clear mids, not extra highs"
       },
       {
         "source": "Rhythm guitar",
@@ -194,7 +194,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–20 ms / 100 ms",
         "gainReduction": "3–6 dB",
-        "notes": "Even notes under the moving kendang"
+        "notes": "Keeps bass notes even under the busy kendang"
       },
       {
         "source": "Keyboard bus",
@@ -229,7 +229,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "effect": "Tempo delay",
-        "appliedTo": "Vocal phrase ends, cengkok (vocal ornaments) tails",
+        "appliedTo": "Vocal phrase ends, tails of cengkok (vocal ornaments)",
         "setting": "1/4 or dotted 1/8, 20–30% feedback, LPF 5 kHz",
         "amount": "Subtle–moderate, more in slow intros"
       },
@@ -260,23 +260,23 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "On big stages, pull vocal reverb back about a third in the koplo (fast East-Java style) reff (chorus)."
+        "text": "On big stages, pull vocal reverb back about a third in the koplo (faster dangdut style) reff (chorus)."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The singer is the star: about 3–5 dB above the band by feel, every word clear. Audiences judge the cengkok (vocal ornaments) — slides, slow vibrato, rapid turns and, in modern koplo (fast East-Java style), Arabic-style throat ornaments — so compress gently enough that ornaments survive. Pitch correction is light and slow; hard tuning destroys cengkok (except in deliberate remix styles). Tone is bright and forward, often slightly nasal, with a generous reverb tail. Backing and crowd-answer vocals sit wide, 6–10 dB under. Male/female duets are common; match levels and EQ beforehand. Live, use a rugged dynamic, wired or wireless. Singers roam into the crowd during saweran (fans tipping the singer), so pick a high-rejection capsule, ring out the monitors (find and cut their feedback frequencies) and watch the front fills. Lyrics are mostly Indonesian or Javanese; clear consonants (2–4 kHz) matter more than air."
+      "text": "The singer is the star: about 3–5 dB above the band by feel, every word clear. Audiences judge the cengkok (vocal ornaments) — slides, slow vibrato, rapid turns and, in modern koplo (faster dangdut style), Arabic-style throat ornaments — so compress gently enough that ornaments survive. Pitch correction is light and slow; hard tuning destroys cengkok (except in deliberate remix styles). Tone is bright and forward, often slightly nasal, with a generous reverb tail. Backing and crowd-answer vocals sit wide, 6–10 dB under. Male/female duets are common; match levels and EQ beforehand. Live, use a rugged dynamic, wired or wireless. Singers roam into the crowd during saweran (fans tipping the singer), so pick a high-rejection capsule, ring out the monitors (find and cut their feedback frequencies) and watch the front fills. Lyrics are mostly Indonesian or Javanese; clear consonants (2–4 kHz) matter more than air."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Village stages, kampung (village) festivals and touring OM shows usually run 96–102 dBA LAeq,15min at FOH, peaks 110–115 dBA, C-weighted LCeq around 112–120 dBC. East Java’s “sound horeg” speaker-truck events, often playing koplo (fast East-Java style) remixes, have measured 120–130 dB; in August 2025 the province capped stationary systems at 120 dBA and moving units at 85 dBA. The 120 dBA cap is a legal limit, not a safe listening level. A C-minus-A gap of 20 dB or more at 100 dBA signals excessive sub; dangdut needs controlled low-mids for the dhut, not EDM sub. NIOSH advises no more than about 15 minutes a day at 100 dBA, and outdoor shows run 3–5 hours, so offer earplugs and protect your own hearing."
+      "text": "Village stages, kampung (village) festivals and touring OM shows usually run 96–102 dBA LAeq,15min at FOH, peaks 110–115 dBA, C-weighted LCeq around 112–120 dBC. East Java’s “sound horeg” speaker-truck events, often playing koplo (faster dangdut style) remixes, have measured 120–130 dB; in August 2025 the province capped stationary systems at 120 dBA and moving units at 85 dBA. The 120 dBA cap is a legal limit, not a safe listening level. At 100 dBA, a dBC reading 20 dB or more above the dBA reading signals excessive sub; dangdut needs controlled bass around 80–150 Hz for the dhut, not EDM sub. NIOSH advises no more than about 15 minutes a day at 100 dBA, and outdoor shows run 3–5 hours, so offer earplugs and protect your own hearing."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Masters typically land at −10 to −7 LUFS-I, true peak −1 dBTP (−2 dBTP when hotter than −14). Most listening is video streaming on phones, and most streaming services normalize to about −14 LUFS, some to −16, so very loud masters just lose kendang (hand drums) punch. A PLR of 8–11 dB (about −10 to −13 LUFS-I at −2 dBTP, at or below the quiet end of the usual range) and an LRA of 5–8 LU keep the intro-to-groove jump. On phone speakers the dhut must still read through its 2–3 kHz slap."
+      "text": "Masters typically land at −10 to −7 LUFS-I, true peak −1 dBTP (−2 dBTP when hotter than −14). Most listening is video streaming on phones, and most streaming services normalize to about −14 LUFS, some to −16, so very loud masters just lose kendang (hand drums) punch. A peak-to-loudness ratio (PLR) of 8–11 dB (about −10 to −13 LUFS-I at −2 dBTP, at or below the quiet end of the usual range) and a loudness range (LRA) of 5–8 LU keep the intro-to-groove jump. On phone speakers the dhut must still be heard through its 2–3 kHz slap."
     }
   ],
   "liveStudio": {
@@ -299,7 +299,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Keyboards",
         "live": "Stereo DI from arranger; level swings between patches — ride constantly",
-        "studio": "Patches printed, cleaned and layered"
+        "studio": "Patches recorded as audio, cleaned and layered"
       },
       {
         "area": "Effects",
@@ -349,7 +349,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Leave headroom: koplo (fast East-Java style) sets build for hours as the crowd joins in.",
+      "text": "Leave headroom: koplo (faster dangdut style) sets build for hours as the crowd joins in.",
       "bullet": true
     }
   ],

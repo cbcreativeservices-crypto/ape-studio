@@ -269,7 +269,7 @@ export function FindFrequencyModule(p: EqModuleComponentProps) {
       <View style={styles.well}>
         <Text style={styles.brief}>{LEVEL_BRIEF[level]}</Text>
         <Text style={styles.body}>
-          Something is wrong with this signal. Ride the FREQ / GAIN / Q lanes to match the bold
+          Something is wrong with this signal. Ride the FREQ / GAIN / Q lanes to bring the bold
           spectrum back onto the dim reference — then CHECK.
           {bands.length > 1 ? ' Tap the BAND key to switch bands.' : ''}
         </Text>

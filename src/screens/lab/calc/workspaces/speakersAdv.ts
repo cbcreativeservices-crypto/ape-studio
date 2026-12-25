@@ -41,7 +41,7 @@ export function pistonNearField(sd: number, f: number, r: number, c: number): st
  *  (its inertance rises as tan(kL)/kL — about 10% at λ/12), so the box tunes
  *  LOWER than the Helmholtz figure. Said beside the answer, not hidden. */
 const portLongText = (leff: number, lambda: number) =>
-  `This port’s acoustic length (${fmt(leff * 100)} cm) is more than a twelfth of a wavelength at the tuning (λ/12 = ${fmt((lambda / 12) * 100)} cm). The lumped Helmholtz model assumes a short port; this one starts to act as a pipe, so the box will tune somewhat LOWER than the target — measure the built tuning.`;
+  `This port’s acoustic length (${fmt(leff * 100)} cm) is more than a twelfth of a wavelength at the tuning (λ/12 = ${fmt((lambda / 12) * 100)} cm). The lumped Helmholtz model assumes a short port; this one starts to act as a pipe, so the box will tune somewhat LOWER than the target — measure the tuning once the box is built.`;
 
 const CROSSOVER: Workspace = {
   id: 'crossover',
@@ -54,14 +54,14 @@ const CROSSOVER: Workspace = {
     'crossover frequency and the driver impedance and get the component values for a first-order ' +
     '(6 dB/oct) and a second-order Butterworth (12 dB/oct) network.',
   whyItMatters:
-    'The right L and C send highs to the tweeter and lows to the woofer while protecting each from ' +
+    'The right inductor (L) and capacitor (C) values send highs to the tweeter and lows to the woofer while protecting each from ' +
     'the band it can’t handle. Order sets the steepness (and the phase behavior) — first-order is ' +
     'gentle and phase-coherent; second-order is steeper, but the tweeter has to be wired with its polarity reversed.',
   example:
     'A 2.5 kHz crossover into 8 Ω. First-order: C = 0.1592/(2500·8) ≈ 7.96 µF, L = 0.1592·8/2500 ≈ ' +
     '0.51 mH. Second-order Butterworth: C ≈ 5.63 µF, L ≈ 0.72 mH.',
   mistakes: [
-    'Designing against the nominal impedance while the driver’s real impedance swings with frequency — a Zobel/impedance-flattening network is often needed first.',
+    'Designing from the nominal impedance when the driver’s real impedance swings with frequency — a network that flattens the impedance (a Zobel network) is often needed first.',
     'Forgetting that a second-order tweeter needs its polarity reversed: wired with normal polarity, the sum drops into a deep notch at the crossover frequency. Even reversed, a Butterworth pair sums about 3 dB high there; a flat sum needs a second-order Linkwitz-Riley (Q = 0.5).',
     'Treating a driver as a resistor — these idealized values are a starting point; real crossovers are tuned by measurement.',
   ],
@@ -115,7 +115,7 @@ const CROSSOVER: Workspace = {
       explain:
         'A second-order Butterworth (12 dB/octave) crossover is steeper than a first-order one and uses a capacitor and an inductor in each filter, at a Q of 0.707. Each filter on its own is maximally flat, but the two do not add up flat. Wired with normal polarity, they cancel in a deep notch at the crossover frequency, so the tweeter is wired with reversed polarity. Even then, a Butterworth pair sums about 3 dB high at the crossover. For a flat summed response, most designers use a second-order Linkwitz-Riley crossover (Q = 0.5, different part values) with the tweeter reversed.',
       keySymbols: ['/', '·', 'R', 'f'],
-      note: 'Butterworth (Q = 0.707) alignment. Reverse the tweeter’s polarity or the sum notches at the crossover; reversed, it sums about +3 dB there. A flat sum needs Linkwitz-Riley (Q = 0.5).',
+      note: 'Butterworth (Q = 0.707) alignment. Reverse the tweeter’s polarity, or the two drivers cancel in a deep notch at the crossover. With the tweeter reversed, they sum about 3 dB high there. A flat sum needs Linkwitz-Riley (Q = 0.5).',
       compute: (v) => {
         const f = n(v.fx);
         const R = n(v.z);
@@ -130,7 +130,7 @@ const CROSSOVER: Workspace = {
         return [
           `C = 0.1125 ÷ (${fmt(f)} × ${fmt(R)}) = ${fmt((K2C / (f * R)) * 1e6)} µF.`,
           `L = 0.2251 × ${fmt(R)} ÷ ${fmt(f)} = ${fmt(((K2L * R) / f) * 1e3)} mH.`,
-          `Each filter uses one L and one C. Reverse the tweeter’s polarity (with normal polarity, the sum notches at ${fmt(f)} Hz); even reversed, this Butterworth pair sums about +3 dB at ${fmt(f)} Hz.`,
+          `Each filter uses one L and one C. Reverse the tweeter’s polarity (with normal polarity, the two drivers cancel in a deep notch at ${fmt(f)} Hz); even reversed, this Butterworth pair sums about +3 dB at ${fmt(f)} Hz.`,
         ];
       },
     },
@@ -150,10 +150,10 @@ const LINEARRAY: Workspace = {
   whyItMatters:
     'These numbers decide whether an array throws to the back row without deafening the front, and ' +
     'whether it beams cleanly or sprays comb-filtered lobes. Array length buys low-frequency ' +
-    'pattern control; tight element spacing buys high-frequency cleanliness.',
+    'pattern control; tight element spacing keeps the high frequencies clean.',
   example:
     'A 2 m array (20 °C): it controls directivity from about c/L = 343/2 ≈ 172 Hz, tightly above ' +
-    '~343 Hz. Elements spaced 0.25 m alias above c/spacing ≈ 1.37 kHz — beyond that, side lobes.',
+    '~343 Hz. Elements spaced 0.25 m alias above c/spacing ≈ 1.37 kHz, and side lobes appear beyond that.',
   mistakes: [
     'Expecting low-frequency directivity from a short array — pattern control only reaches down to roughly where the array is one wavelength long.',
     'Spacing elements too far apart — above c/spacing the array produces grating lobes, spraying energy off-axis.',
@@ -170,7 +170,7 @@ const LINEARRAY: Workspace = {
     { key: 'temp', name: 'AIR TEMPERATURE', quantity: 'temperature', signed: true, ...AIR_TEMP_FIELD, placeholder: '20', help: 'Sets the speed of sound.' },
     { key: 'splRef', name: 'SPL AT REFERENCE', quantity: 'spl', meaning: 'spl:level', signed: true, ...SPL_INPUT_RANGE, placeholder: '100', help: 'Measured SPL at the reference distance.' },
     { key: 'refDist', name: 'REFERENCE DISTANCE', quantity: 'length', meaning: 'length:path', placeholder: '4', help: 'Distance where the reference SPL was measured.', positive: true, warn: { test: (x) => x <= 0, msg: 'Distance must be greater than zero.' } },
-    { key: 'farDist', name: 'LISTENER DISTANCE', quantity: 'length', meaning: 'length:path', placeholder: '16', help: 'Distance to evaluate the SPL at.', positive: true, warn: { test: (x) => x <= 0, msg: 'Distance must be greater than zero.' } },
+    { key: 'farDist', name: 'LISTENER DISTANCE', quantity: 'length', meaning: 'length:path', placeholder: '16', help: 'The distance where you want to know the SPL.', positive: true, warn: { test: (x) => x <= 0, msg: 'Distance must be greater than zero.' } },
   ],
   functions: [
     {
@@ -181,7 +181,7 @@ const LINEARRAY: Workspace = {
       plainFormula:
         'Directivity control begins around the speed of sound divided by the array length, and becomes tight around twice that.',
       explain:
-        'A line array controls its vertical pattern only down to about where it is one wavelength long — the speed of sound over the array length — and tightly once it is two wavelengths. Below that onset the array is effectively omnidirectional. Longer arrays buy lower-frequency pattern control.',
+        'A line array starts to control its vertical pattern at about the frequency where the array is one wavelength long (the speed of sound divided by the array length). Control becomes tight at about twice that frequency, where the array is two wavelengths long. Below the starting frequency the array is effectively omnidirectional. Longer arrays buy lower-frequency pattern control.',
       keySymbols: ['≈', 'c', '/'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -196,7 +196,7 @@ const LINEARRAY: Workspace = {
         const L = n(v.arrayLen);
         return [
           `c = ${fmt(c)} m/s. The array is one wavelength long at c/L = ${fmt(c / L)} Hz — directivity control begins there.`,
-          `Control is tight once the array is two wavelengths, above 2c/L = ${fmt((2 * c) / L)} Hz. Below the onset the array is effectively omni.`,
+          `Control is tight once the array is two wavelengths long, above 2c/L = ${fmt((2 * c) / L)} Hz. Below the onset the array is effectively omni.`,
         ];
       },
     },
@@ -207,7 +207,7 @@ const LINEARRAY: Workspace = {
       formula: 'f(alias) ≈ c / spacing',
       plainFormula: 'The spatial-aliasing frequency is about the speed of sound divided by the element spacing.',
       explain:
-        'Above the frequency where elements are more than a wavelength apart, a line array produces grating lobes — spraying energy off-axis into comb-filtered side lobes. The cleanest region is where element spacing is under half a wavelength. Tight spacing buys high-frequency cleanliness.',
+        'Above the frequency where the elements are one wavelength apart, a line array produces grating lobes: strong side lobes that spray energy off-axis. The array is cleanest at frequencies where the element spacing is under half a wavelength. Tight spacing keeps the high frequencies clean.',
       keySymbols: ['≈', 'c', '/'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -258,7 +258,7 @@ const LINEARRAY: Workspace = {
         return [
           `Distance ratio = ${fmt(n(v.farDist))} ÷ ${fmt(n(v.refDist))} = ${fmt(ratio)}×.`,
           `Point source: ${fmt(n(v.splRef))} − 20·log₁₀(${fmt(ratio)}) = ${fmt(point)} dB SPL.`,
-          `Line source (near field): ${fmt(n(v.splRef))} − 10·log₁₀(${fmt(ratio)}) = ${fmt(line)} dB SPL — ${fmt(line - point)} dB more reach, while the array’s near field lasts.`,
+          `Line source (near field): ${fmt(n(v.splRef))} − 10·log₁₀(${fmt(ratio)}) = ${fmt(line)} dB SPL — ${fmt(line - point)} dB louder than the point source, while the array’s near field lasts.`,
         ];
       },
     },
@@ -272,32 +272,32 @@ const DRIVER: Workspace = {
   section: 'speakers',
   reportPrefix: 'DRV',
   intro:
-    'Low-frequency output is displacement-limited: to make bass, a cone must move air, and how much ' +
-    'air is cone area × excursion. This workspace finds the SPL a driver’s excursion can produce, ' +
+    'Low-frequency output is displacement-limited: to make bass, a cone must move air, and the amount of ' +
+    'air it moves is cone area × excursion. This workspace finds the SPL a driver’s excursion can produce, ' +
     'and the system tuning for sealed and vented boxes.',
   whyItMatters:
     'It answers the two questions that decide a subwoofer design: "how loud can this driver play THIS low ' +
     'before it runs out of travel?" and "what does the box do to its tuning?" Excursion sets max ' +
     'SPL; the box sets the system resonance and the low-end shape.',
   example:
-    'A driver with Sd = 0.05 m² and Xmax = 5 mm at 40 Hz, 1 m half-space: peak volume displacement ' +
-    'produces ≈ 100 dB SPL. In a sealed box, the resonance rises to fc = fs·√(1+Vas/Vb), and Q rises by the same factor.',
+    'A driver with Sd = 0.05 m² and Xmax = 5 mm at 40 Hz, measured at 1 m in half-space: full excursion ' +
+    'produces ≈ 100.6 dB SPL. In a sealed box, the resonance rises to fc = fs·√(1+Vas/Vb), and Q rises by the same factor.',
   mistakes: [
-    'Chasing deep bass from a small cone — halving the frequency needs 4× the excursion for the same SPL; area and travel are everything down low.',
+    'Chasing deep bass from a small cone — halving the frequency needs 4× the excursion for the same SPL. At low frequencies, cone area and travel set the limit.',
     'Judging a sealed box by volume alone — the ratio Vas/Vb sets both the resonance shift AND the Q (a small box means a peaky, higher-tuned system).',
     'Ignoring port end correction on vented boxes — the air plug is acoustically longer than the physical port, so the box tunes lower than the raw length suggests.',
   ],
   warnings:
     'Rigid piston in an infinite baffle (half-space), far field, on axis: p = ρ₀·2π·f²·Sd·(Xpk/√2)/r ' +
     'with ρ₀ = 1.204 kg/m³ (air at 20 °C); distances inside the cone’s near field are refused. ' +
-    'Free-standing (full-space) boxes play about 6 dB lower at low frequency; room gain adds. Sealed: ' +
+    'Free-standing (full-space) boxes play about 6 dB lower at low frequency; room gain raises the level. Sealed: ' +
     'fc = fs·√(1+Vas/Vb), Qtc = Qts·√(1+Vas/Vb). Vented (Helmholtz): fb = (c/2π)·√(Av/(Vb·Leff)), ' +
     'Leff = Lv + 1.46·√(Av/π). Thiele–Small small-signal theory; real drivers compress at Xmax.',
   glossary: ['Sensitivity', 'Sound Pressure Level', 'Resonance', 'Loudspeaker', 'Q factor'],
   fields: [
     { key: 'sd', name: 'CONE AREA (Sd)', quantity: 'area', defaultUnit: 'm2', placeholder: '0.05', help: 'Effective radiating area of the cone.', positive: true, warn: { test: (x) => x <= 0, msg: 'Area must be greater than zero.' } },
     { key: 'xmax', name: 'PEAK EXCURSION (Xmax)', quantity: 'length', defaultUnit: 'mm', placeholder: '5', help: 'One-way peak linear cone travel.', positive: true, warn: { test: (x) => x <= 0, msg: 'Excursion must be greater than zero.' } },
-    { key: 'f', name: 'FREQUENCY', quantity: 'frequency', meaning: ['frequency:point', 'frequency:edge'], placeholder: '40', help: 'The frequency to evaluate output at.', positive: true, warn: { test: (x) => x <= 0, msg: 'Frequency must be greater than zero.' } },
+    { key: 'f', name: 'FREQUENCY', quantity: 'frequency', meaning: ['frequency:point', 'frequency:edge'], placeholder: '40', help: 'The frequency where you want to know the output.', positive: true, warn: { test: (x) => x <= 0, msg: 'Frequency must be greater than zero.' } },
     { key: 'dist', name: 'DISTANCE', quantity: 'length', meaning: 'length:path', placeholder: '1', help: 'Listening distance (half-space).', positive: true, warn: { test: (x) => x <= 0, msg: 'Distance must be greater than zero.' } },
     { key: 'fs', name: 'DRIVER RESONANCE (fs)', quantity: 'frequency', placeholder: '25', help: 'Free-air resonance of the driver.', positive: true, warn: { test: (x) => x <= 0, msg: 'fs must be greater than zero.' } },
     { key: 'qts', name: 'TOTAL Q (Qts)', quantity: 'number', nonNegative: true, placeholder: '0.4', help: 'Total driver Q at resonance.', positive: true, warn: { test: (x) => x <= 0, msg: 'Qts must be greater than zero.' } },
@@ -435,7 +435,7 @@ const DRIVER: Workspace = {
         }
         return [
           `Effective length Leff = ${fmt(c)}²·${fmt(n(v.av))} ÷ ((2π·${fmt(n(v.fbTarget))})²·${fmt(n(v.vb))}) = ${fmt(leff)} m.`,
-          `Subtract the end correction 1.46·√(Av/π) = ${fmt(corr)} m → physical port ${fmt(leff - corr)} m (${fmt((leff - corr) * 100)} cm).`,
+          `Subtract the end correction 1.46·√(Av/π) = ${fmt(corr)} m, which leaves a physical port of ${fmt(leff - corr)} m (${fmt((leff - corr) * 100)} cm).`,
           `A longer or narrower port tunes LOWER.`,
         ];
       },

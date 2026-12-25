@@ -4,6 +4,7 @@
  * Lesson 18 "Soldering and connector workmanship" (EX-E-008, 009, 010, CG-4-011, CG-4-018).
  *
  * Each block pins one finding: it fails on the text before the fix and passes after it.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -54,7 +55,7 @@ describe('Lesson 1', () => {
 
   it('EX-A-002: the solder-bench why speaks of the flux inside the solder, not "every kind of solder"', () => {
     const why = choice(card(LESSON_01, 'e01_card_solder_bench'), 'a_no_fumes').why;
-    assert.match(why, /the flux inside the solder makes smoke when heated, lead-free solder included/);
+    assert.match(why, /the flux inside the solder makes smoke when it is heated, and lead-free solder has flux too/);
     assert.ok(!learnerStrings(LESSON_01).some((t) => /every kind of solder/.test(t)));
   });
 
@@ -124,7 +125,7 @@ describe('Lesson 18', () => {
   it('EX-E-009: "any order" is wrong because the braid must be on pin 1, not because of a pin plan', () => {
     const why = choice(card(LESSON_18, 'e18_card_connectors'), 'c_any').why;
     assert.doesNotMatch(why, /works with every other cable and connector/);
-    assert.match(why, /^The TS plug half is right\. On the XLR, matching ends only make the cable pass a pin-to-pin test\. The cable’s shield goes on pin 1, where all equipment joins its shield to ground, so the shield carries outside noise away\. Signal \+ goes on pin 2 and signal − on pin 3\.$/);
+    assert.match(why, /^The TS plug half is right\. On the XLR, matching ends only make the cable pass a pin-to-pin test\. The cable’s shield goes on pin 1, where audio equipment connects the shield to ground, so the shield carries outside noise away\. Signal \+ goes on pin 2 and signal − on pin 3\.$/);
   });
 
   it('EX-E-010: the ball card names the cold joint', () => {
@@ -223,7 +224,7 @@ describe('round 5 (third on-screen walk)', () => {
   });
   it('WK3-D-18-01: the "any order" reason says shield, in one plain statement, with no "braid" and no inverted clause', () => {
     const why = choice(card(LESSON_18, 'e18_card_connectors'), 'c_any').why;
-    assert.match(why, /The cable’s shield goes on pin 1, where all equipment joins its shield to ground, so the shield carries outside noise away\./);
+    assert.match(why, /The cable’s shield goes on pin 1, where audio equipment connects the shield to ground, so the shield carries outside noise away\./);
     assert.doesNotMatch(why, /braid|only there does/);
   });
 });

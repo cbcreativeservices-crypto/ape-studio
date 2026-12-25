@@ -31,7 +31,7 @@ export const LESSON_03: LessonDef = {
   ],
   figure: {
     caption:
-      'A conceptual drawing (not a wiring guide) of two verified 120 V branch circuits (each is the wiring fed by one breaker); 230 V systems follow the same idea. Each runs from its breaker through the venue’s rated feed to a strip or distribution unit, and on to equipment cards showing nameplate current. A meter beside each circuit compares its total with the weakest rating in its path.',
+      'A conceptual drawing (not a wiring guide) of two verified 120 V branch circuits (each is the wiring fed by one breaker); 230 V systems follow the same idea. Each circuit runs from its breaker through the venue’s rated feed to a strip or distribution unit, and on to equipment cards showing nameplate current. A meter beside each circuit compares its total with the weakest rating in its path.',
     key: [
       'Breaker (circuit rating, A)',
       'Circuit A / Circuit B',
@@ -55,7 +55,7 @@ export const LESSON_03: LessonDef = {
         label: 'EQUIPMENT',
         note: 'Six fictional cards: mixer 1.2 A, stage box 0.5 A, two speakers 3.5 A each, subwoofer 6 A, lighting 4 A. Pick A or B with CIRCUIT, then tap a card to put it on that circuit. Tapping a placed card moves it there.',
       },
-      { id: 'circuit', label: 'CIRCUIT', note: 'Tap key: A or B, the circuit the next card you tap goes on. Picking A or B moves no card.' },
+      { id: 'circuit', label: 'CIRCUIT', note: 'Tap key: A or B, the circuit the next card you tap goes on. Picking A or B does not move any card.' },
       {
         id: 'strip_b',
         label: 'B STRIP',
@@ -64,7 +64,7 @@ export const LESSON_03: LessonDef = {
       {
         id: 'upstream',
         label: 'UPSTREAM',
-        note: 'Tap key: VERIFIED or UNKNOWN, whether every other load on the circuit is known.',
+        note: 'Tap key: VERIFIED or UNKNOWN. It sets whether every other load on the circuit is known.',
       },
     ],
     states: [
@@ -99,7 +99,7 @@ export const LESSON_03: LessonDef = {
         id: 'strip_limit',
         label: 'Circuit B through a 15 A strip',
         caption:
-          'Circuit B’s breaker is 20 A, but this strip is rated 15 A, so the path is a 15 A path. The 10 A on it is within the stated ratings; moving both speakers here too (17 A) would exceed the strip even though it is under the breaker.',
+          'Circuit B’s breaker is 20 A, but this strip is rated 15 A, so the path is a 15 A path. The 10 A on it is within the stated ratings; moving both speakers here too (17 A) would exceed the strip’s rating even though it is under the breaker’s.',
       },
       {
         id: 'adjacent',
@@ -179,7 +179,7 @@ export const LESSON_03: LessonDef = {
         {
           id: 'c_double',
           text: 'Double the speakers’ peak watts and divide by the voltage, to stay cautious',
-          why: 'Guessing from speaker watts gives a number with no link to the real draw, too high or too low. Real ratings replace guesses.',
+          why: 'Guessing from speaker watts gives a number with no link to the real draw. It can be too high or too low, so use the real ratings instead.',
         },
       ],
       correctId: 'b_nameplate',
@@ -211,7 +211,7 @@ export const LESSON_03: LessonDef = {
       title: 'Start-up current',
       body: [
         'Some equipment draws a short surge when it is switched on, especially amplifiers, lighting and motorized gear. Switching everything on at once can trip a breaker that would hold the running load.',
-        'Makers’ manuals give start-up information and a switch-on order. They still apply after the totals look fine.',
+        'Makers’ manuals give start-up information and a switch-on order. Follow them even when the totals look fine.',
       ],
     },
     {
@@ -247,7 +247,7 @@ export const LESSON_03: LessonDef = {
     {
       id: 't_meter',
       anchor: 'ge.03.meter',
-      says: 'Each meter compares the total current on its circuit with the weakest rating in its path. It compares numbers. It is never a safety certificate.',
+      says: 'Each meter compares the total current on its circuit with the weakest rating in its path. That is only a comparison of numbers, never a safety certificate.',
     },
     {
       id: 't_checks',

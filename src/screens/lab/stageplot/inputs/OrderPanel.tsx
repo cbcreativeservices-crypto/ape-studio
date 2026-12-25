@@ -88,18 +88,18 @@ export function OrderPanel({ patchId, fold }: { patchId: SpPatchId; fold?: Secti
       {shared ? <Note tone="warning">{shared}</Note> : null}
       <View style={bitStyles.gap}>
         <Button label="SORT IN THE USUAL ORDER" onPress={sort} a11yLabel={`Sort the ${spInSentence(patch.name)} list in the usual order`} />
-        <Small>Drums, percussion, bass, guitars, keys, horns, playback, other sources, then vocals. This is a convenience, not a house standard: a venue may use another order.</Small>
+        <Small>Drums, percussion, bass, guitars, keys, horns, playback, other sources, then vocals. This is a common order, not a rule: a venue may use another one.</Small>
       </View>
       <View style={bitStyles.gap}>
         <Button label="RENUMBER" onPress={renumber} a11yLabel={`Renumber the ${spInSentence(patch.name)} list from 1 in its present order`} />
         <Small>
-          Numbers the list 1, 2, 3 in its present order. {inStep ? 'The numbers follow the order now.' : 'Some numbers do not follow the order now, or are missing.'} Gaps you typed are closed; reserved channels can stay free, and a stereo pair then takes the next two neighboring free channels.
+          Numbers the list 1, 2, 3 in its present order. {inStep ? 'The numbers follow the order now.' : 'Some numbers do not follow the order now, or are missing.'} Gaps you left are closed; reserved channels can stay free, and a stereo pair then takes the next two neighboring free channels.
         </Small>
         <Switch
           label="Keep reserved channels free"
           value={keepReserved}
           onChange={setKeepReserved}
-          hint={!patch.reserved.length ? 'No channel is reserved yet.' : keepReserved ? `SORT IN THE USUAL ORDER and RENUMBER skip ${reserved}.` : `Reserved: ${reserved}. They are not kept free while this is off. An input given one of them is a review question, to settle before Ready to advance.`}
+          hint={!patch.reserved.length ? 'No channel is reserved yet.' : keepReserved ? `SORT IN THE USUAL ORDER and RENUMBER skip ${reserved}.` : `Reserved: ${reserved}. Nothing is kept free while this is off. If an input uses a reserved number, the review lists it, and you must correct it before you can choose Ready to advance.`}
         />
       </View>
       {reservedField}

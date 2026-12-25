@@ -4,6 +4,7 @@
  * Each case FAILED against the pre-fix file (R2: the fixed file copied aside,
  * the old one restored, the test run, then the fix restored).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -124,7 +125,7 @@ describe('sessionCarryOpen + the guest end-screen line', () => {
     // Tier sweep 2026-10-03: `account` carries the checking / unconfirmed state.
     assert.match(end, /endLead\(w, \{ mode, noun, guest: isGuest, preview: inPreview, carry: sessionCarryOpen\(\), account \}\)/);
     const ss = read('src/screens/lab/soundsystems/SoundSystemsLabScreen.tsx');
-    assert.match(ss, /: sessionCarryOpen\(\) \? 'You are not signed in, so nothing here is saved yet — sign in before you close the app to keep your progress\. Move through the lab in any order — this list is what still counts toward credit\.' : 'You are not signed in, so nothing here is saved\. Move through the lab in any order — this list is what still counts toward credit\.'/);
+    assert.match(ss, /: sessionCarryOpen\(\) \? 'You are not signed in, so nothing here is saved yet — sign in before you close the app to keep your progress\. Move through the lab in any order — this list shows what is left to do for the lab’s credit\.' : 'You are not signed in, so nothing here is saved\. Move through the lab in any order — this list shows what is left to do for the lab’s credit\.'/);
   });
 });
 

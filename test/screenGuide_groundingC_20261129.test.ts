@@ -24,6 +24,7 @@
  *      and after, a pass marks the page through recordCapstonePass, retakes
  *      clear only the attempt, and every wrong item can link to its lesson.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -149,7 +150,7 @@ describe('3. the guides quote the real names', () => {
   const SRC = [...PAGE_FILES, ...ART_FILES, `${GP}pages/cardWalk.ts`, `${GP}engine/evaluateRouting.ts`, ...LESSONS.map((x) => `${GP}data/${x.L.id === 'l02_sources_ratings' ? 'lesson02' : `lesson${String(x.L.num).padStart(2, '0')}`}.ts`), `${GP}data/capstone.ts`].map(code).join('\n');
   const NAMES: Record<string, string[]> = {
     l02_sources_ratings: ['THE DRAWING', 'KEY', 'TRY IT', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'NEMA 5-15', 'IEC C13 / C14', 'Class II', 'Supply A', '12 V DC device: pick the supply', '120 V-only amplifier at a 230 V venue'],
-    l05_faults_protection: ['THE DRAWING', 'INSPECTION CARDS', 'MATCH THE PROTECTION', 'KEEP', 'REMOVE', 'ESCALATE', 'LEAKAGE PATH', 'current out not equal to current back', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Exposed conductors, still plugged in', 'Match the protection: line touches neutral', 'GFCI / RCD'],
+    l05_faults_protection: ['THE DRAWING', 'INSPECTION CARDS', 'MATCH THE PROTECTION', 'KEEP', 'REMOVE', 'ESCALATE', 'LEAKAGE PATH', 'a difference between the current going out and the current coming back', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Exposed conductors, still plugged in', 'Match the protection: line touches neutral', 'GFCI / RCD'],
     l09_routing: ['ROUTES', 'RISK LABEL', 'LIGHTING FEEDER', 'POWER TRAY', 'POWER REEL', 'DI', 'WHAT THE ROUTING MODEL SAYS', 'LOWER RISK', 'HIGHER RISK', 'A HEAT ISSUE, NOT NOISE', 'ESCALATE: NO ALLOWED ROUTE', 'QUICK CHECKS', 'No allowed route'],
     l11_troubleshooting: ['THE DRAWING', 'HAZARD CHECK', 'STOP WORK', 'EVIDENCE', 'ONE-VARIABLE TEST', 'VERIFY AND DOCUMENT', 'CASES', 'STOP-WORK DECISION', 'Singer reports a shock from the mic', 'Buzz with the laptop on its charger', 'QUICK CHECKS'],
     l12_safe_operation: ['THE DRAWING', '1 BEFORE', '2 DURING', '3 SHUTDOWN', 'EMERGENCY', 'REPORT · SIX PARTS', 'JOB AND SCENARIO CARDS', 'THE SITUATION', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Before the show: the power plan', 'Emergency: possible contact with live gear', 'The report'],

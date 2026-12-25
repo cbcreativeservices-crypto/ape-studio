@@ -17,7 +17,7 @@ export const AMP_CHECK_WHY: Readonly<Record<string, Readonly<Record<number, stri
     3: 'The gain control only sets how much is asked for. Something else has to supply it.',
   },
   'w-lineout': {
-    0: 'The waveform is fine: a line signal carries the same music shape. The problem is how much it can push.',
+    0: 'The waveform is fine: a line signal already has the same shape as the music. The problem is how hard it can drive a speaker.',
     1: 'A line output is an analog voltage, the same kind a speaker takes. Nothing needs decoding.',
     3: '“Amplified impedance” is not a thing. Think about what a cone needs to move: volts AND current.',
   },
@@ -27,12 +27,12 @@ export const AMP_CHECK_WHY: Readonly<Record<string, Readonly<Record<number, stri
     3: 'Twenty would give 2 V. Check the division, and do not mix a ratio with decibels.',
   },
   'd-active': {
-    0: 'Storing energy in a magnetic field is what a coil or transformer does, a passive part.',
+    0: 'Storing energy in a magnetic field is what a coil or transformer does, and those are passive parts.',
     2: 'No part turns watts into “higher volts” for free. Look at what the small control signal does in the drawing.',
     3: 'Isolation is a transformer’s job. A transistor sits in the current path and controls it.',
   },
   'd-xfmr': {
-    0: 'If both doubled, power would come out four times bigger than went in. A transformer adds no energy.',
+    0: 'If both doubled, four times as much power would come out as went in. A transformer adds no energy.',
     1: 'Power is volts × amps. With more volts out and the same current, more power would come out than went in.',
     3: 'A transformer passes changing (AC) signals only; it never turns them into DC.',
   },
@@ -49,7 +49,7 @@ export const AMP_CHECK_WHY: Readonly<Record<string, Readonly<Record<number, stri
   'b-conduction': {
     0: 'In Class B each device conducts for about half the cycle, 180°, not all of it.',
     1: 'Class C conducts for LESS than half a cycle, in short pulses.',
-    3: 'Class D switches fully on and off; it does not conduct smoothly all the way round.',
+    3: 'Class D switches fully on and off; it does not conduct smoothly through the whole cycle.',
   },
   'b-bias': {
     1: 'Maximum output is set by the rails and the load, not by idle current.',
@@ -58,27 +58,27 @@ export const AMP_CHECK_WHY: Readonly<Record<string, Readonly<Record<number, stri
   },
   'c-idle': {
     0: 'That describes Class B at rest. Watch the IDLE and HEAT readouts with Class A and no input.',
-    2: 'Class A never switches off; that is the point of the class.',
+    2: 'Class A never switches off; that is what makes it Class A.',
     3: 'Oscillating at a tuned frequency is a Class C radio trick, not Class A.',
   },
   'c-classc': {
-    0: 'High efficiency does not change how a sound sounds. Think about what the short pulses lose.',
+    0: 'High efficiency does not make an amplifier sound unnatural. Think about what the short pulses lose.',
     2: 'Class C works with transistors too; tubes are not the issue.',
     3: 'Gain can be added later in any class. The trouble is the shape of what comes out.',
   },
   'c-eff': {
-    0: 'No real amplifier reaches its theoretical ceiling; parts and losses keep it lower.',
+    0: 'No real amplifier reaches its theoretical ceiling; losses in real parts keep it lower.',
     2: 'Efficiency changes with output level. Look at EFFIC. as you lower LEVEL.',
     3: 'It comes from the circuit’s math, not from a rule written by a regulator.',
   },
   'cd-pwm': {
     0: 'Each channel has its own modulator. The two channels are never compared.',
     2: 'Voltage against current describes the load, not how the pulses are made.',
-    3: 'The rails are what the switches connect to. What sets the pulse width is the comparison.',
+    3: 'The rails are what the switches connect to. They are not what sets the width of each pulse.',
   },
   'cd-filter': {
-    0: 'Nothing is removed that needs adding back. Look at what the filter smooths out.',
-    2: 'There is no digital code in a classic Class D; the pulses are analog switching.',
+    0: 'The modulator does not remove any bass, so there is nothing to add back. Look at what the filter smooths out.',
+    2: 'There is no digital code in a classic Class D; the pulses come from analog switching.',
     3: 'A filter always wastes a little. No amplifier reaches 100%.',
   },
   'cd-digital': {
@@ -92,22 +92,22 @@ export const AMP_CHECK_WHY: Readonly<Record<string, Readonly<Record<number, stri
     3: 'A knob position is not a limit. The same position can be clean or clipped depending on the input.',
   },
   's-sag': {
-    0: 'Heavy current draw cannot raise the supply. Think about what it does to the capacitors’ charge.',
+    0: 'Heavy current draw cannot raise the supply voltage. Think about what it does to the capacitors’ charge.',
     2: 'The rails keep their polarity; only their size changes under load.',
     3: 'The rails stay DC. The rectifier and capacitors still do their job, just at a lower voltage.',
   },
   's-safety': {
-    0: 'Radio energy does not linger in a chassis. Look back at what stores charge in the supply chain.',
-    2: 'A transformer needs incoming power to produce anything. Unplugged, it is silent.',
+    0: 'Radio energy does not linger in a chassis. Look back at which part of the power supply stores charge.',
+    2: 'A transformer needs incoming power to produce anything. Unplugged, it produces nothing.',
     3: 'Unplugging is not enough; the module’s warning says why.',
   },
   'r-parallel': {
     0: '16 Ω is what SERIES wiring gives. Parallel gives the current two paths.',
-    1: 'Two paths for the current must make the load easier to push current through, so lower than 8 Ω.',
+    1: 'With two paths, current flows more easily, so the total must be lower than 8 Ω.',
     3: 'That would take four 8 Ω speakers in parallel. Count the speakers again.',
   },
   'r-bridge': {
-    0: 'Two Ω would be a quarter of the load. Each channel drives one end of it.',
+    0: '2 Ω would be a quarter of the load. Each channel drives one end of it.',
     2: 'That would be true for one channel alone. In bridge mode the two channels share the load from opposite ends.',
     3: 'Bridging makes the load harder for each channel, never easier.',
   },

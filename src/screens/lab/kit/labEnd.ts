@@ -196,11 +196,11 @@ export function endLead(
   if (w.complete) {
     return mode === 'credit'
       ? `Every ${noun} is credited. Review any of them, or practice the whole lab again. Practicing never removes credit you have earned.`
-      : `Every ${noun} is done. Review any of them, or practice the whole lab again. PRACTICE AGAIN clears nothing you have done.`;
+      : `Every ${noun} is done. Review any of them, or practice the whole lab again. PRACTICE AGAIN does not clear anything you have done.`;
   }
   return mode === 'credit'
-    ? `${onlyCheck ? onlyWhat : `${what} still to finish`} before this lab counts toward your credit. Everything you have done is saved — jump straight to any of them.`
-    : `${onlyCheck ? onlyWhat : `${what} not done yet`}. Everything you have done is saved on this device — jump straight to any of them.`;
+    ? `${onlyCheck ? onlyWhat : `${what} still to finish`} before this lab counts toward your credit. Everything you have done is saved. Tap any row below to go straight to it.`
+    : `${onlyCheck ? onlyWhat : `${what} not done yet`}. Everything you have done is saved on this device. Tap any row below to go straight to it.`;
 }
 
 /**
@@ -217,7 +217,7 @@ export function endNote(mode: 'credit' | 'progress', startOver: boolean, noun = 
       : 'Practicing again or reviewing never removes credit you have already earned.';
   }
   return startOver
-    ? 'PRACTICE AGAIN and reviewing clear nothing. START OVER (PRACTICE) clears the check marks for a fresh run.'
+    ? 'PRACTICE AGAIN and reviewing do not clear anything. START OVER (PRACTICE) clears the check marks for a fresh run.'
     : 'Practicing again or reviewing never clears what you have already done.';
 }
 
@@ -251,7 +251,7 @@ export function howItCountsHeading(noun: string): string {
 export function pageReadRule(noun = 'module'): string {
   // In the lab's own unit noun (owner decision 3, 2026-11-14). For a page
   // declared `reading: true`, or not yet declared (PagedLab, decision 1).
-  return `A reading ${noun} counts once you press NEXT (or FINISH) at its foot. Jumping to it from CONTENTS does not count it.`;
+  return `A reading ${noun} counts once you press NEXT (or FINISH) at the bottom. Opening it from CONTENTS is not enough.`;
 }
 
 /** PagedLab's rule for a self-marking (hands-on) page, said once above the
@@ -262,7 +262,7 @@ export function pageReadRule(noun = 'module'): string {
 export function pageTaskRule(noun = 'module'): string {
   // Owner decision 1, 2026-11-14: "done = work done" — a unit with a goal or
   // check counts when that goal or check is MET, never on opening or NEXT.
-  return `A ${noun} with its own goal or check counts once that goal or check is met; NEXT moves on without counting it.`;
+  return `A ${noun} with its own goal or check counts once you meet the goal or pass the check. NEXT moves on without counting it.`;
 }
 
 export type WhereToStart = {
@@ -289,17 +289,17 @@ export function whereToStart(w: WhatsLeft, opts: { noun: string; unreadable?: bo
   const first = w.left[0];
   if (!first) return null;
   if (first.kind === 'check' && w.left.every((r) => r.kind === 'check')) {
-    return { kind: 'check', text: w.credited.length > 0 ? 'Only the check is left. Tap here to go to it.' : 'Start with the check. Tap here to go to it.', jumpId: first.id };
+    return { kind: 'check', text: w.credited.length > 0 ? 'The check is next. Tap here to go to it.' : 'Start with the check. Tap here to go to it.', jumpId: first.id };
   }
   return w.credited.length === 0
     ? { kind: 'start', text: `Start with the first ${opts.noun}: ${first.label}. Tap here to open it.`, jumpId: first.id }
-    : { kind: 'resume', text: `Pick up at ${first.label}, the first one still listed. Tap here to open it.`, jumpId: first.id };
+    : { kind: 'resume', text: `Pick up at ${first.label}, the first one you have not finished. Tap here to open it.`, jumpId: first.id };
 }
 
 /** The one unit of a MARK AS REVIEWED lab (owner ruling 2026-10-14, #21:
  *  Amplitude, Sound Playground, Signal Chain get the small what's-left end
  *  screen — kit/ReviewLabEnd). Cleared once the lab is reviewed. */
 export const REVIEW_UNIT_ID = 'review';
-export function reviewLabUnits(label = 'Work through the lab, then mark it reviewed', detail = 'MARK AS REVIEWED is at the foot of the lab, and here.'): LabEndUnit[] {
+export function reviewLabUnits(label = 'Work through the lab, then mark it reviewed', detail = 'MARK AS REVIEWED is at the bottom of the lab, and also on this screen.'): LabEndUnit[] {
   return [{ id: REVIEW_UNIT_ID, label, detail }];
 }

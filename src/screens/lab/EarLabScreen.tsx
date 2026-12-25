@@ -87,8 +87,8 @@ const INTRO_MEMBER =
   'it apart.';
 const FUNDAMENTALS_INTRO_MEMBER = FUNDAMENTALS_START_LINE;
 const TRAINING_INTRO_MEMBER =
-  'Your members-only workbench: interactive demonstrations, visualizations, ' +
-  'controls and guided experiments across every audio discipline.';
+  'Your members-only labs, with demonstrations you control, pictures of the sound ' +
+  'and guided experiments in every area of audio.';
 /**
  * The required-labs lines under the intro (2026-11-29, spec sections 2–3).
  * The Fundamentals line says why every unfinished Fundamentals tile shows
@@ -122,7 +122,7 @@ export function requiredMarkFor(marks: RequiredMarks, leaf: Pick<LabLeaf, 'name'
 }
 const TRAINING_INTRO_FREE =
   'Preview everything the Advanced Training Labs include with Academy membership. ' +
-  'Browse the full catalog below — unlock any lab to launch it.';
+  'Browse the full catalog below and open any lab to see its preview.';
 
 export function EarLabScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();

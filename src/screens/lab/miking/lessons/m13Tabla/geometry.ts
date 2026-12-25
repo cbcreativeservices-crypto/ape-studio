@@ -50,7 +50,7 @@ const CLEAR = { mm: 10, prov: ill('keep the mic off the drums: 10 mm is the lab�
 const EZ = v3(0, 0, 1);
 
 const parts: Part[] = [
-  { id: 'ta.dayanHead', label: 'dayan head', short: 'dayan head', role: 'The smaller drum’s head, on the player’s right here. It rings with a clear pitch; ringing and damped strokes both live here.', prov: D.dayanHeadD.prov },
+  { id: 'ta.dayanHead', label: 'dayan head', short: 'dayan head', role: 'The smaller drum’s head, on the player’s right here. It rings with a clear pitch; ringing and damped strokes are both played here.', prov: D.dayanHeadD.prov },
   { id: 'ta.dayanPatch', label: 'black patch (dayan, centered)', short: 'dayan patch', role: 'The black patch (syahi), built up in layers at the middle of the dayan’s head. Its weight is what lets the dayan ring with a clear pitch.', prov: D.dayanPatch.prov },
   { id: 'ta.dayanBody', label: 'dayan body (wood)', short: 'dayan body', role: 'The dayan’s wooden shell: a thick, near-cylindrical body.', solid: { kind: 'cyl', a: DAYAN.B, b: DAYAN.H, r: DAYAN.maxR }, clearance: CLEAR, prov: D.dayanW.prov },
   { id: 'ta.dayanLacing', label: 'lacing and tuning blocks', short: 'lacing', role: 'Straps laced from the head’s braided rim to the base, over wooden blocks that are tapped to tune the dayan. Tuning is the player’s, never the engineer’s.', prov: ill('lacing drawn generically') },
@@ -81,7 +81,7 @@ function overHead(d: TablaDrum, along: number, toAud: number, toOther: number, a
 const closeZone = (d: TablaDrum): DocumentedZone => ({
   id: `ta.${d.id}.close`,
   label: d.id === 'dayan' ? 'Close over the dayan' : 'Close over the bayan',
-  band: `About 7.5–10 cm (3–4 in) from the ${d.id}’s head, angled so the two mics point away from each other — clear of the hand.`,
+  band: `About 7.5–10 cm (3–4 in) from the ${d.id}’s head, clear of the hand. With a mic on each drum, angle the two mics away from each other.`,
   kind: 'sourced',
   src: 'S-DUVEL',
   quote: 'Two KSM137s, positioned 3–4" from the drumhead, angled for isolation between the mics.',
@@ -93,8 +93,8 @@ const closeZone = (d: TablaDrum): DocumentedZone => ({
   requires: { micTypeIds: ['sdcCard', 'instDynCard'] },
   start: overHead(d, 89, 45, 30, d.headR * 0.45),
   draw: headBandPolys(d.H, d.u, d.headR + 20, 76.2, 101.6),
-  tendency: d.id === 'dayan' ? 'Close detail of the dayan’s ringing and damped strokes, with some of the bayan too. Close in, quiet tabla can carry in a mix.' : 'Close detail of the bayan’s low tones and pitch glides, with some of the dayan too. Check that the moving hand never blocks or knocks the mic.',
-  checks: ['The hand’s whole path, pitch gestures included', 'How much of the other drum it hears', 'The pair in mono'],
+  tendency: d.id === 'dayan' ? 'Close detail of the dayan’s ringing and damped strokes, with some of the bayan too. With the mic this close, even quiet playing can be heard in a mix.' : 'Close detail of the bayan’s low tones and pitch glides, with some of the dayan too. Check that the moving hand never blocks or knocks the mic.',
+  checks: ['The hand’s whole path, pitch glides included', 'How much of the other drum the mic hears', 'The pair in mono'],
 });
 
 const fartherZone = (d: TablaDrum): DocumentedZone => ({
@@ -111,8 +111,8 @@ const fartherZone = (d: TablaDrum): DocumentedZone => ({
   aim: { maxOffAxis: 45, prov: ill('aimed across the head: ±45° is the lab’s tolerance') },
   start: overHead(d, 200, 70, 20, d.headR * 0.3),
   draw: headBandPolys(d.H, d.u, d.headR + 90, 150, 250),
-  tendency: 'A gentler, more open sound of this drum, with more of its partner. Compare a target between the patch and the outer head with one the player suggests.',
-  checks: ['The hand’s path stays clear', 'Ringing against damped strokes', 'The other drum’s share'],
+  tendency: 'A gentler, more open sound of this drum, with more of the other drum. Compare a target between the patch and the edge of the head with one the player suggests.',
+  checks: ['The hand’s path stays clear', 'Ringing against damped strokes', 'How much of the other drum the mic hears'],
 });
 
 const sector = (o: { id: string; label: string; band: string; quote: string; d: [number, number]; a: [number, number]; aim: number; start: [number, number]; tendency: string; checks: string[] }): DocumentedZone => ({
@@ -147,20 +147,20 @@ export const TABLA_ZONES: DocumentedZone[] = [
     a: [20, 60],
     aim: 25,
     start: [400, 40],
-    tendency: 'Both drums in one simple picture. If one dominates, move the mic toward the weaker drum, or change its view in small steps — moving it is different from only turning it.',
+    tendency: 'Both drums in one simple picture. If one dominates, move the mic toward the weaker drum in small steps. Moving the mic is not the same as only turning it.',
     checks: ['Both hands’ full paths clear', 'Each drum alone, then together', 'Room spill'],
   }),
   sector({
     id: 'ta.C',
     label: 'An X/Y pair, farther back',
-    band: 'For a studio stereo picture, try a coincident X/Y pair about 50–80 cm (20–31 in) from the set, centered on it.',
+    band: 'For a studio stereo picture, try a coincident X/Y pair about 50–80 cm (20–31 in) from the drums, centered on them.',
     quote: 'Method C: [as a trial] place the pair 50–80 cm from the tabla set, with the array centered on the musical source',
     d: [500, 800],
     a: [35, 75],
     aim: 25,
     start: [650, 55],
     tendency: 'A stereo picture of the pair with some room. Check the image and the mono fold-down; spreading the two drums hard left and right is not the aim.',
-    checks: ['The image position', 'The mono fold-down', 'Whether stereo earns its place'],
+    checks: ['The image position', 'The mono fold-down', 'Whether stereo helps the music'],
   }),
   sector({
     id: 'ta.D',
@@ -171,7 +171,7 @@ export const TABLA_ZONES: DocumentedZone[] = [
     a: [30, 85],
     aim: 35,
     start: [1050, 65],
-    tendency: 'The room around the pair. If it blurs the rhythm or turns the sound hollow, lower it, move it or leave it out. On stage it is most often a recording-only channel, not a PA feed.',
+    tendency: 'The room around the pair. If it blurs the rhythm or turns the sound hollow, turn the room mic down, move it or leave it out. On stage it is most often a recording-only channel, not a PA feed.',
     checks: ['Rhythmic detail kept', 'The blend in mono', 'Kept out of the PA live'],
   }),
 ];

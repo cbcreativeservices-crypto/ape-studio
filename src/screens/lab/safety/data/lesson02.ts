@@ -28,7 +28,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     'Sound exposure is part of every audio job. Hearing damage builds up over time, often without pain, and it can be permanent, so sound exposure is planned across the whole day.',
   points: [
     'Noise-induced hearing loss builds up. A temporary threshold shift (dull hearing after a loud day) can recover; a permanent threshold shift does not. Tinnitus (ringing or hissing) and hyperacusis (ordinary sounds feeling too loud) can come with it.',
-    'Exposure depends on level and time together. Sound levels for hearing are measured in dBA. The A stands for A-weighting: the meter counts each part of the sound the way human ears hear it, with deep bass counting less. The planner’s “average level” is an equivalent continuous level: a changing sound described as one steady level with the same total energy. Very short, sharp peaks and impulses are a separate concern this planner does not model.',
+    'Exposure depends on level and time together. Sound levels for hearing are measured in dBA. The A stands for A-weighting: the meter counts each part of the sound roughly the way human ears hear it at quieter levels, with deep bass counting less. The planner’s “average level” is an equivalent continuous level: a changing sound described as one steady level with the same total energy. Very short, sharp peaks and impulses are a separate concern this planner does not model.',
     'In the model used here, every 3 dB increase halves the time it takes to reach the same daily dose. Sound exposure away from work, such as concerts, clubs, earbuds and power tools, adds to the same daily dose, because it reaches the same ears.',
     'A ringing ear is not a reliable way to measure how much sound you have taken in. That needs a dosimeter, a meter worn through the day that adds up sound exposure. Persistent ringing, muffled hearing or other changes deserve a hearing assessment from a qualified clinician, and a sudden loss of hearing needs urgent medical care. This lab does not test hearing.',
     'Control the sound first: lower levels, aim and place speakers, add distance and limit time (engineering and administrative controls). Then add well-fitted hearing protection as needed. The number on an earplug package is not a personal guarantee, and it is not simply subtracted from a measured dBA.',
@@ -38,7 +38,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       'The Daily Sound Exposure Planner: a timeline of one fictional workday split into segments, each a bar labeled with its average level in dBA and its duration. Beside it, a dose meter shows each segment’s share and the running total against 100% of the recommended daily dose. A banner names the model and its limits. When the total reaches the 100% line, the recommended daily dose is used up, and any more loud time that day adds to it.',
     key: [
       'Segment bar (activity name)',
-      'Average level, dBA (fictional, declared)',
+      'Average level, dBA (fictional example)',
       'Duration, h / min',
       'Segment’s share of the dose, %',
       'Total dose, % of the recommended daily dose',
@@ -52,19 +52,19 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     kind: 'simulator',
     unit: 's02_task',
     intro:
-      'Build a fictional shift from segments. Each segment has a declared average level in dBA and a duration. The planner shows each segment’s share of a recommended daily dose and the total. It is a recommended occupational exposure model, not a legal compliance meter, and it plays no sound. Below 100% never means harmless.',
+      'Build a fictional shift from segments. Each segment has an average level in dBA and a duration. The planner shows each segment’s share of a recommended daily dose and the total. It is a recommended occupational exposure model, not a legal compliance meter, and it plays no sound. A total below 100% never means harmless.',
     controls: [
       {
         id: 'segments',
         label: 'SEGMENTS',
         note: 'Add or remove a part of the day: LOAD-IN, SOUNDCHECK, REHEARSAL, SHOW PEAK, LOAD-OUT, AWAY FROM WORK. Order does not change the total.',
       },
-      { id: 'level', label: 'LEVEL', range: '80–110 dBA', note: 'The selected segment’s declared A-weighted average level (fictional).' },
+      { id: 'level', label: 'LEVEL', range: '80–110 dBA', note: 'The selected segment’s average level, A-weighted (a fictional example).' },
       { id: 'duration', label: 'DURATION', range: '0 min – 12 h', note: 'Hours and minutes. Zero time adds nothing.' },
       {
         id: 'distance',
         label: 'DISTANCE',
-        note: 'Tap key: NEAR / MID / FAR from the source. An illustrative scenario choice that sets a lower or higher example level, not a prediction for a real room.',
+        note: 'Tap key: NEAR / MID / FAR from the source. It sets a higher example level for NEAR and a lower one for FAR. It does not predict the level in a real room.',
       },
       {
         id: 'break',
@@ -155,7 +155,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
   checks: [
     {
       id: 's02_q1',
-      prompt: 'In this model, 88 dBA is allowed 4 hours. How long is allowed at 91 dBA for the same dose?',
+      prompt: 'This model allows 4 hours at 88 dBA. How long does it allow at 91 dBA for the same dose?',
       choices: [
         {
           id: 'a_2h',
@@ -165,7 +165,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
         {
           id: 'b_3h',
           text: '3 hours 15 minutes: a small change in level makes a small change in time',
-          why: 'Decibels do not grow in even steps: each 3 dB more is about double the sound energy, so this model halves the allowed time.',
+          why: 'A small change in decibels can be a big change in sound energy. Each 3 dB more is about double the energy, so this model halves the allowed time.',
         },
         {
           id: 'c_4h',
@@ -181,13 +181,13 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       choices: [
         {
           id: 'a_91',
-          text: 'Average the levels to about 91 dBA, so the day is under the recommended dose',
+          text: 'Under 100%: the levels average out to about 91 dBA for the day',
           why: 'Levels are never averaged like ordinary numbers. Each segment’s share of the dose is added.',
         },
         {
           id: 'b_100',
           text: '100%: the shares add up to the full recommended daily dose',
-          why: 'Right. 50% + 50% = 100%. The recommended daily dose is reached, so further exposure is reduced.',
+          why: 'Right. 50% + 50% = 100%. The recommended daily dose is reached, so reduce any further exposure that day.',
         },
         {
           id: 'c_50',
@@ -251,16 +251,16 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     {
       title: 'About this model',
       body: [
-        'The planner uses a recommended occupational exposure model, not a legal compliance meter: 85 dBA for 8 hours is 100% of the recommended daily dose, and each 3 dB increase halves the time. The 3 dB step is an approximation to equal sound energy.',
+        'The planner uses a recommended occupational exposure model, not a legal compliance meter: 85 dBA for 8 hours is 100% of the recommended daily dose, and each 3 dB increase halves the time. The 3 dB step is used because 3 dB more is about double the sound energy.',
         'Allowed time T at level L, in hours: T = 8 × 2^((85 − L) / 3). Dose D = 100 × the sum, over every segment, of (hours at that level ÷ T). Shares are added unrounded; only the display is rounded.',
         'Reference times: 85 dBA 8 h; 88 dBA 4 h; 91 dBA 2 h; 94 dBA 1 h; 97 dBA 30 min; 100 dBA 15 min; 103 dBA 7.5 min; 106 dBA 3.75 min.',
-        'The planner models declared, steady or equivalent A-weighted levels from 80 to 110 dBA. It does not certify peak or impulsive sound and does not extend to extreme levels. Instruments and compliance procedures use their own thresholds.',
+        'The planner works with steady or equivalent A-weighted levels from 80 to 110 dBA. It does not cover peaks, impulses (very short, sharp sounds) or extreme levels. Instruments and compliance procedures use their own thresholds.',
       ],
     },
     {
       title: 'Legal rules are different',
       body: [
-        'Workplace law is not the same as this recommended model. One US general-industry rule, for example, sets a legal limit of 90 dBA over 8 hours with a 5 dB exchange and requires a hearing conservation program from an 85 dBA 8-hour average. Other sectors and countries have their own rules.',
+        'Workplace law is not the same as this recommended model. One US general-industry rule, for example, sets a legal limit of 90 dBA over 8 hours with a 5 dB exchange rate (each 5 dB more halves the allowed time) and requires a hearing conservation program from an 85 dBA 8-hour average. Other sectors and countries have their own rules.',
         'This planner is a learning tool. It never decides whether a workplace meets the law.',
       ],
     },
@@ -296,7 +296,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     {
       id: 't_options',
       anchor: ['sa.02.distance', 'sa.02.break', 'sa.02.measured'],
-      says: 'DISTANCE sets an example level for NEAR, MID or FAR. QUIET BREAK adds a rest to the day. MEASURED marks a segment whose level is not known.',
+      says: 'DISTANCE sets an example level for NEAR, MID or FAR. QUIET BREAK adds a rest to the day. MEASURED sets whether the segment’s level is KNOWN or UNMEASURED.',
     },
     {
       id: 't_checks',
@@ -333,7 +333,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     {
       id: 'reduce_last',
       anchor: ['sa.02.level', 'sa.02.meter'],
-      do: 'Tap LEVEL and drag the slider to 94 dBA. Then drag it to 91 dBA.',
+      do: 'With SHOW PEAK still selected, tap LEVEL and drag the slider to 94 dBA. Then drag it to 91 dBA.',
       notice: 'With SHOW PEAK at 94 dBA, TOTAL read 100%. With SHOW PEAK at 91 dBA, TOTAL reads 87.5%.',
       why: 'A total of 100% is the whole recommended daily dose, with nothing to spare. Each 3 dB less halves the share of SHOW PEAK.',
       target: { control: 'state', value: 'example_lower' },

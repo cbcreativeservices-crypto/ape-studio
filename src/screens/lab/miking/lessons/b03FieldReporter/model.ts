@@ -52,7 +52,7 @@ const SHARED_D = Math.hypot(SHARED_P.x, SHARED_P.y, SHARED_P.z);
 const SHARED: VoiceZoneSpec = {
   id: 'b3.shared',
   label: 'One omni at chest height, between the two',
-  band: `After our research, here is where we suggest you begin in a quiet or moderate place: the reporter’s omni held at about chest height midway between the two people, its top tilted up between their mouths — here about ${cm(SHARED_D)} cm from each. Then listen: if the street is loud or the people are far apart, move it toward whoever is speaking.`,
+  band: `After our research, here is where we suggest you begin in a quiet or moderately loud place: the reporter’s omni held at about chest height midway between the two people, its top tilted up between their mouths — here about ${cm(SHARED_D)} cm from each. Then listen: if the street is loud or the people are far apart, move it toward whoever is speaking.`,
   kind: 'sourced',
   src: 'R-REPORTER',
   quote: 'held at around chest height between the interviewer and the person being interviewed (the maker’s own model and a typical interview: a starting trial, not a distance rule — the lesson L20)',
@@ -66,7 +66,7 @@ const SHARED: VoiceZoneSpec = {
   variants: ['street', 'event'],
   start: { d: [Math.round(SHARED_D), Math.round(SHARED_D) - 20, Math.round(SHARED_D) + 20], deg: 37, spread: 10, at: 'mouth' },
   tendency: 'An easy, forgiving start: no rushed aiming, and both voices at about the same level. It hears the street, the crowd and a loudspeaker from every side just as well — in a loud place the voices sink into them.',
-  checks: ['Both voices against the background at the program', 'The flag and the grille out of the shot of the guest’s face', 'Handling noise from the fingers and the cable'],
+  checks: ['Both voices against the background in the program', 'The flag and the grille out of the shot of the guest’s face', 'Handling noise from the fingers and the cable'],
 };
 
 const HANDOFF_OMNI: VoiceZoneSpec = {
@@ -85,14 +85,14 @@ const HANDOFF_OMNI: VoiceZoneSpec = {
   mount: 'clip',
   variants: ['street', 'event'],
   start: { d: [200, 220, 180, 250, 160, 280], deg: 25, spread: 10, at: 'mouth' },
-  tendency: 'The speaker clearly ahead of the street and of the other voice — at the price of a move before every answer. Late, and the first words come from the wrong place.',
+  tendency: 'The person speaking is clearly louder than the street and the other voice — at the price of a move before every answer. If the move is late, the mic hears the first words from the wrong place.',
   checks: ['The first words after each move', 'Wind at the capsule with the foam or fur on', 'The guest’s comfort: ask before coming close'],
 };
 
 const HANDOFF_DIR: VoiceZoneSpec = {
   id: 'b3.handoffDir',
   label: 'A directional handheld at the speaker, under 15 cm',
-  band: 'With a cardioid handheld, keep its front on the speaking mouth, under about 15 cm (6 in) and a little below the breath — re-aimed for every answer and every question.',
+  band: 'With a cardioid handheld, keep its front on the speaking mouth, less than about 15 cm (6 in) away and a little below the stream of breath. Re-aim it for every answer and every question.',
   kind: 'sourced',
   src: 'S-SM58-UG',
   quote: 'Lips less than 15 cm (6 in.) away or touching the windscreen, on axis (frame V’s handheld row; the lesson L20: "a directional handheld must be close to the chosen speaker")',
@@ -104,18 +104,18 @@ const HANDOFF_DIR: VoiceZoneSpec = {
   mount: 'clip',
   variants: ['street', 'event'],
   start: { d: [100, 110, 90, 120, 80, 130], deg: 20, spread: 10, at: 'mouth' },
-  tendency: 'More voice against the side and rear noise when its front is on the mouth — but a missed aim or a turned head dulls the voice, and closeness adds bass, breath and wind.',
-  checks: ['A turn of the guest’s head: re-aim', 'Wind and pops at this distance', 'Where the loudspeaker sits against its back'],
+  tendency: 'When its front is on the mouth, more voice and less noise from the sides and the rear — but a missed aim or a turned head dulls the voice, and closeness adds bass, breath and wind.',
+  checks: ['A turn of the guest’s head: re-aim', 'Wind and pops at this distance', 'Whether the mic’s back faces the loudspeaker'],
 };
 
 const REP_OWN: VoiceZoneSpec = {
   ...(({ variants: _v, ...rest }) => rest)(HANDOFF_DIR),
   id: 'b3.repOwn',
   label: 'The reporter’s own handheld at their mouth',
-  band: 'With a mic each: the reporter keeps a cardioid handheld under about 15 cm from their own mouth, a little below the breath — on its own channel.',
+  band: 'With a mic each: the reporter keeps a cardioid handheld less than about 15 cm from their own mouth, a little below the stream of breath — on its own channel.',
   variant: 'twoMics',
-  tendency: 'The reporter steady on their own channel and no rushed handoff — the guest’s voice reaches this mic too, later and lower.',
-  checks: ['Each channel alone while the other speaks', 'Which channel each voice is on, named', 'The unused channel kept down'],
+  tendency: 'The reporter steady on their own channel and no rushed handoff — the guest’s voice reaches this mic too, later and quieter.',
+  checks: ['Each channel alone while the other person speaks', 'Each channel named for the voice on it', 'The unused channel kept down'],
 };
 
 const GUEST_LAV: VoiceZoneSpec = {
@@ -135,8 +135,8 @@ const GUEST_LAV: VoiceZoneSpec = {
   variant: 'twoMics',
   start: { d: [Math.round(Math.hypot(LAV.at.x, LAV.at.y))], deg: 85, spread: 2, at: 'mouth' },
   noDraw: true,
-  tendency: 'The guest’s mic stays on them however they move, with no mic in their face — but a turn of the head still changes the sound, it takes time to fit, it hears clothing, and it adds a channel to route and check.',
-  checks: ['Agreement first; the clip on a firm edge', 'Rubbing, the cable and the transmitter', 'Both channels at the actual program'],
+  tendency: 'The guest’s mic stays on them however they move, with no mic in their face — but a turn of the head still changes the sound, and a lav takes time to fit, hears clothing, and adds a channel to route and check.',
+  checks: ['Agreement first; the clip on a firm edge', 'Rubbing, the cable and the transmitter', 'Both channels in the actual program'],
 };
 
 export const B03_ZONES: DocumentedZone[] = [

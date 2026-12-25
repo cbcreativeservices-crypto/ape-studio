@@ -78,8 +78,8 @@ export function aimedAtLips(id: string, label: string, short: string, p: Vec3, l
  *  depth: a copy far weaker than the direct sound makes shallow dips). */
 export function depthWords(depthDb: number): string {
   if (depthDb > -3) return `shallow, about ${Math.abs(depthDb).toFixed(0)} dB on paper, because the copy is so much weaker`;
-  if (depthDb > -10) return `about ${Math.abs(depthDb).toFixed(0)} dB deep on paper — enough to color the voice`;
-  return 'deep on paper — the two copies are nearly equal';
+  if (depthDb > -10) return `about ${Math.abs(depthDb).toFixed(0)} dB deep on paper, enough to color the voice`;
+  return 'deep on paper, because the two copies are nearly equal';
 }
 
 /* ── a comb strip (the simplified two-arrival sum) ── */
@@ -170,7 +170,7 @@ export function useTurnStep(spec: TurnSpec): MikingStep {
   const axisEnd = v3(t.mouth.x + t.dir.x * 640, t.mouth.y + t.dir.y * 640, t.mouth.z + t.dir.z * 640);
   const side = yaw > 2 ? 'to their right' : yaw < -2 ? 'to their left' : 'straight ahead';
   const look = pitch < -2 ? `looking down ${Math.abs(pitch)} degrees` : pitch > 2 ? `looking up ${pitch} degrees` : 'level';
-  const a11y = `From above, ${spec.words.subject}: the head turned ${Math.abs(Math.round(yaw))} degrees ${side}, ${look}. ${spec.mics.map((q) => { const k = turnReadout(q.p, q.aim, yaw, pitch); return `${q.label}: ${cm(k.d)} from the lips, ${deg5(k.offAxis)} off the mouth’s axis`; }).join('. ')}.`;
+  const a11y = `From above, ${spec.words.subject}: ${Math.abs(yaw) > 2 ? `the head turned ${Math.abs(Math.round(yaw))} degrees ${side}` : 'the head facing straight ahead'}, ${look}. ${spec.mics.map((q) => { const k = turnReadout(q.p, q.aim, yaw, pitch); return `${q.label}: ${cm(k.d)} from the lips, ${deg5(k.offAxis)} off the mouth’s axis`; }).join('. ')}.`;
   const yawFmt = (v: number) => {
     const y = Math.round((v * 120 - 60) / 5) * 5;
     return y === 0 ? 'facing ahead' : `${Math.abs(y)}° to the talker’s ${y > 0 ? 'right' : 'left'}`;
@@ -223,7 +223,7 @@ export function useTurnStep(spec: TurnSpec): MikingStep {
             selectedId: micId,
             onSelect: (id: string) => setMicId(id),
             sticky: true,
-            options: spec.mics.map((q) => ({ id: q.id, label: q.label, blurb: `Read ${q.label.toLowerCase()} in the readouts.` })),
+            options: spec.mics.map((q) => ({ id: q.id, label: q.label, blurb: `The readouts show this mic: ${q.label.toLowerCase()}.` })),
           },
         ]
       : []),
@@ -300,13 +300,13 @@ export function useTurnStep(spec: TurnSpec): MikingStep {
             const k = turnReadout(q.p, q.aim, yaw, pitch);
             return (
               <Point key={q.id} title={q.label.toUpperCase()}>
-                {`${cm(k.d)} from the lips (${cm(k.d0)} facing ahead), ${deg5(k.offAxis)} off the mouth’s axis — the voice ${dbWords(k.distDb)} by distance alone.`}
+                {`${cm(k.d)} from the lips (${cm(k.d0)} facing ahead), ${deg5(k.offAxis)} off the mouth’s axis. Compared with facing ahead, the voice is ${dbWords(k.distDb)} by distance alone.`}
               </Point>
             );
           })}
         </Card>
         {seen.left && seen.right && (!spec.pitch || seen.down) ? <Note tone="ok">{spec.words.done}</Note> : null}
-        <Body>The voice’s highest frequencies go out ahead of the mouth: off its axis a mic hears a duller voice. The angles and distances are calculated from the drawing; the level is by distance alone — a simplified picture.</Body>
+        <Body>The voice’s highest frequencies mostly go straight out from the mouth: off the mouth’s axis, a mic hears a duller voice. The angles and distances are calculated from the drawing; the level is by distance alone — a simplified picture.</Body>
       </>
     ),
   };
@@ -338,7 +338,7 @@ export function useReflectStep(spec: ReflectSpec): MikingStep {
   const gA = 1 / Math.max(1, R.r1);
   const gB = R.exists ? (R.patternDb == null ? 0 : Math.pow(10, -(R.distDb + R.patternDb) / 20) * gA) : 0;
   const lower = R.patternDb == null ? null : R.distDb + R.patternDb;
-  const a11y = `Side view of ${spec.words.subject}. The mic ${cm(R.r1)} from the lips, ${place.label.toLowerCase()}. ${R.exists ? `The voice also bounces off ${spec.words.surface}: that path is ${cm(R.r2)}, arriving ${ms(R.dtMs)} later and ${lower == null ? 'in the mic’s null' : `about ${lower.toFixed(0)} dB lower`}; the first notch near ${hz(R.firstNotchHz)}.` : `From here no reflection off ${spec.words.surface} reaches the mic.`}`;
+  const a11y = `Side view of ${spec.words.subject}. The mic is ${cm(R.r1)} from the lips, ${place.label.toLowerCase()}. ${R.exists ? `The voice also bounces off ${spec.words.surface}: that path is ${cm(R.r2)}, arriving ${ms(R.dtMs)} later and ${lower == null ? 'in the mic’s null' : `about ${lower.toFixed(0)} dB lower`}; the first notch is near ${hz(R.firstNotchHz)}.` : `From here no reflection off ${spec.words.surface} reaches the mic.`}`;
   const span = spec.range.max - spec.range.min;
   const params: DockParam[] = [
     {
@@ -404,7 +404,7 @@ export function useReflectStep(spec: ReflectSpec): MikingStep {
           )}
         </FieldStage>
       ),
-      badge: 'Side view · white = straight to the mic · amber = off the surface · a hard, flat surface and a point mouth: a simplified picture · silent',
+      badge: 'Side view · white = straight to the mic · amber = off the surface · a hard, flat surface and the mouth as a single point: a simplified picture · silent',
       bezel,
       params,
       initialParam: 'dist',
@@ -415,13 +415,13 @@ export function useReflectStep(spec: ReflectSpec): MikingStep {
         <Card>
           <Point title="TWO COPIES OF ONE VOICE">
             {R.exists
-              ? `Straight to the mic: ${cm(R.r1)}. Off ${spec.words.surface}: ${cm(R.r2)} — ${ms(R.dtMs)} later and ${lower == null ? 'arriving in the mic’s null' : `about ${lower.toFixed(0)} dB lower (by distance and the mic’s pattern)`}. Added together they make a comb of dips, the first near ${hz(R.firstNotchHz)} — ${depthWords(R.depthDb)}.`
-              : `From here the bounce off ${spec.words.surface} misses the mic: the reflection’s mirror point falls off the surface.`}
+              ? `Straight to the mic: ${cm(R.r1)}. Off ${spec.words.surface}: ${cm(R.r2)} — ${ms(R.dtMs)} later and ${lower == null ? 'arriving in the mic’s null' : `about ${lower.toFixed(0)} dB lower (by distance and the mic’s pattern)`}. Added together, the two copies make a comb of dips, the first near ${hz(R.firstNotchHz)} — ${depthWords(R.depthDb)}.`
+              : `From here the bounce off ${spec.words.surface} misses the mic: the spot where it would have to bounce is past the edge of the surface.`}
           </Point>
         </Card>
         <CombStrip w={300} h={86} dtMs={R.exists ? R.dtMs : 0} gA={gA} gB={gB} a11y={`A simplified graph of the direct sound plus its reflection, 100 hertz to 20 kilohertz: ${R.exists ? `dips start near ${hz(R.firstNotchHz)}.` : 'flat — no reflection reaches the mic.'}`} />
         {tried.size >= Math.min(2, spec.places.length) ? <Note tone="ok">{spec.words.done}</Note> : null}
-        <Body>Real desks and stands absorb and scatter some of the sound, and a voice is not one point: read where the first dip falls, not its depth. Move the mic or the surface first; EQ cannot pull a canceled frequency back.</Body>
+        <Body>Real desks and stands absorb and scatter some of the sound, and a voice does not come from a single point. So look at where the first dip falls, not at how deep it is. Move the mic or the surface first; EQ cannot bring back a frequency that has canceled.</Body>
       </>
     ),
   };
@@ -453,7 +453,7 @@ export function useOpenMicStep(spec: OpenMicSpec): MikingStep {
   const leaks = strongestLeak(mics, spec.talkers.filter((q) => q.id === speaker));
   const three = threeToOneNote(mics, spec.talkers);
   const ti = spec.talkers.findIndex((q) => q.id === speaker);
-  const a11y = `From above, ${spec.words.subject}. ${talker.label} is speaking. Open mics: ${mics.filter((m) => m.open).map((m) => m.label).join(', ') || 'none'}. ${leaks ? `${talker.label} also reaches ${spec.mics.find((m) => m.id === leaks.other)?.label}, ${ms(leaks.dtMs)} later and ${leaks.levelDb == null ? 'in its null' : `about ${leaks.levelDb.toFixed(0)} dB lower`}.` : 'No second open mic hears them.'}`;
+  const a11y = `From above, ${spec.words.subject}. Speaking now: ${talker.label}. Open mics: ${mics.filter((m) => m.open).map((m) => m.label).join(', ') || 'none'}. ${leaks ? `The same voice also reaches another open mic (${spec.mics.find((m) => m.id === leaks.other)?.label}), ${ms(leaks.dtMs)} later and ${leaks.levelDb == null ? 'in its null' : `about ${leaks.levelDb.toFixed(0)} dB lower`}.` : 'No second open mic hears them.'}`;
   const params: DockParam[] = [
     {
       kind: 'options',
@@ -517,7 +517,7 @@ export function useOpenMicStep(spec: OpenMicSpec): MikingStep {
           )}
         </FieldStage>
       ),
-      badge: 'From above · green dot = open, red = muted · straight paths, point mouths, no room: a simplified picture · silent',
+      badge: 'From above · green dot = open, red = muted · straight paths, each mouth a single point, no room: a simplified picture · silent',
       bezel,
       params,
       initialParam: 'open',
@@ -536,8 +536,8 @@ export function useOpenMicStep(spec: OpenMicSpec): MikingStep {
               .join(' ')}
           </Point>
           <Point title={`OPEN MICS · ${nom.open}`}>{nom.open > 1 ? `Each doubling of open mics costs about 3 dB of gain before feedback: ${nom.open} open, about ${nom.costDb.toFixed(1)} dB less margin than one. Mute the mics no one is using.` : 'One open mic: the most margin this setup can have.'}</Point>
-          {leaks ? <Point title="ONE VOICE, TWO MICS">{`In the mix, ${talker.label.toLowerCase()} arrives through their own mic first and through ${spec.mics.find((m) => m.id === leaks.other)?.label.toLowerCase()} ${ms(leaks.dtMs)} later${leaks.levelDb == null ? ' — off the back of its pattern, where the simplified drawing shows a null; a real mic in a real room rejects much less there, so the copy is still heard' : ''}. The two copies make a comb of dips, the first near ${hz(leaks.firstNotchHz)} — ${depthWords(leaks.depthDb)}.`}</Point> : null}
-          {three ? <Point title="THE 3:1 NOTE">{`A helpful starting idea, not a test: the closest pair of open mics is ${cm(three.apart)} apart, ${three.ok ? 'at least' : 'less than'} three times the farther mic-to-talker distance (${cm(three.need)}). It helps with spaced mics; it cannot promise a quiet mix at a talking table.`}</Point> : null}
+          {leaks ? <Point title="ONE VOICE, TWO MICS">{`In the mix, this talker’s voice (${talker.label.toLowerCase()}) arrives through their own mic first and through another open mic (${spec.mics.find((m) => m.id === leaks.other)?.label.toLowerCase()}) ${ms(leaks.dtMs)} later${leaks.levelDb == null ? ', coming from the rear of that mic, where this simplified drawing shows a null. A real mic in a real room rejects much less there, so the copy is still heard' : ''}. The two copies make a comb of dips, the first near ${hz(leaks.firstNotchHz)} — ${depthWords(leaks.depthDb)}.`}</Point> : null}
+          {three ? <Point title="THE 3:1 NOTE">{`A helpful starting idea, not a test: the closest pair of open mics is ${cm(three.apart)} apart. That is ${three.ok ? 'at least' : 'less than'} ${cm(three.need)}, which is three times the longer mic-to-talker distance. It helps with spaced mics; it cannot promise a clean mix when several people talk at one table.`}</Point> : null}
         </Card>
         {seenPresets.size >= Math.min(2, spec.presets.length) ? <Note tone="ok">{spec.words.done}</Note> : null}
       </>
@@ -579,7 +579,7 @@ export function useRoutingStep(spec: RoutingSpec): MikingStep {
   const nProblems = problems.length + (conn === 'ok' ? 0 : 1);
   const src = plan.sources.find((s) => s.id === trace) ?? plan.sources[0];
   const reached = plan.dests.filter((d) => plan.sends[src.id]?.includes(d));
-  const a11y = `A signal-flow drawing: ${plan.sources.length} sources into the mixer, ${plan.dests.length} destinations out of it. Tracing ${src.label}: it reaches ${reached.map((d) => DESTINATIONS[d].label).join(', ') || 'nothing'}. ${nProblems ? `${nProblems} routing problem${nProblems > 1 ? 's' : ''}.` : 'No routing problems.'}`;
+  const a11y = `A signal-flow drawing: ${plan.sources.length} sources into the mixer, ${plan.dests.length} destinations out of it. Tracing ${src.label}: the signal reaches ${reached.map((d) => DESTINATIONS[d].label).join(', ') || 'nothing'}. ${nProblems ? `${nProblems} routing problem${nProblems > 1 ? 's' : ''}.` : 'No routing problems.'}`;
   const params: DockParam[] = [
     {
       kind: 'options',
@@ -589,7 +589,7 @@ export function useRoutingStep(spec: RoutingSpec): MikingStep {
       selectedId: trace,
       onSelect: setTrace,
       sticky: true,
-      options: plan.sources.map((s) => ({ id: s.id, label: s.label, blurb: `Light every destination ${s.label.toLowerCase()} reaches.` })),
+      options: plan.sources.map((s) => ({ id: s.id, label: s.label, blurb: `Light up every destination fed by ${s.label.toLowerCase()}.` })),
     },
     ...spec.switches.map((s) => {
       const o = s.options.find((q) => q.id === picks[s.id]) ?? s.options[0];
@@ -646,7 +646,7 @@ export function useRoutingStep(spec: RoutingSpec): MikingStep {
       <>
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
-          <Point title={`${src.label.toUpperCase()} REACHES`}>{reached.length ? `${reached.map((d) => DESTINATIONS[d].label).join(', ')}.` : 'Nothing: it is not sent anywhere.'}</Point>
+          <Point title={`REACHED BY ${src.label.toUpperCase()}`}>{reached.length ? `${reached.map((d) => DESTINATIONS[d].label).join(', ')}.` : 'Nothing: this source is not sent anywhere.'}</Point>
           {spec.levelCheck ? <Point title={`${conn === 'ok' ? '' : '✕ '}${spec.levelCheck.title}`}>{CONNECT_WORDS[conn]}</Point> : null}
           {problems.length ? (
             problems.map((p, i) => (
@@ -655,7 +655,7 @@ export function useRoutingStep(spec: RoutingSpec): MikingStep {
               </Point>
             ))
           ) : (
-            <Point title="NO ROUTING PROBLEMS">Each feed carries what its listeners need, and nobody hears themselves come back.</Point>
+            <Point title="NO ROUTING PROBLEMS">Each feed carries what its listeners need, and nobody hears their own voice come back late.</Point>
           )}
         </Card>
         {flipped && !nProblems ? <Note tone="ok">{spec.words.done}</Note> : null}
@@ -722,7 +722,7 @@ export function makeBroadcastSound(spec: BroadcastSoundSpec): PageFn {
             <Card>
               <Point title={`${st.shown} · ${stage.title.toUpperCase()}`}>{stage.text}</Point>
             </Card>
-            {st.shown >= n && predicted != null ? <Note tone="ok">{`You predicted “${predicted}”. The voice leaves through the mouth, so every distance here is read from the lips.`}</Note> : null}
+            {st.shown >= n && predicted != null ? <Note tone="ok">{`You predicted “${predicted}”. Keep your prediction in mind as you go on. Most of the voice leaves through the mouth, so every distance here is read from the lips.`}</Note> : null}
           </>
         ),
       },
@@ -779,7 +779,7 @@ export function makeBroadcastSetting(spec: BroadcastSettingSpec): PageFn {
               ))}
             </Card>
             <Note tone="warn">{spec.hearing ?? BROADCAST_HEARING}</Note>
-            <Body>Then the checks.</Body>
+            <Body>Now answer the checks.</Body>
             <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'setting')} answers={answers} onAnswered={onAnswered} />
           </>
         ),

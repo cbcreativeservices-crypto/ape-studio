@@ -23,57 +23,57 @@ import { F15_COPY } from './copy.ts';
 const pages: LessonPages = {
   instrument: {
     title: 'Meet the device',
-    goal: 'Meet the lesson’s device — a guarded desk fan on a small table — its guard, its motor, the exclusion zone around it and the airflow ahead of it, before any mic.',
+    goal: 'Meet the lesson’s device, a guarded desk fan on a small table. Find its guard, its motor, the exclusion zone around it and the airflow ahead of it before you place any mic.',
     credit: { scenarios: [], note: 'Credited when you move on from the last step — explore as much as you like; there is nothing to answer here.' },
-    takeaway: 'A low-risk, guarded device under its own instructions, an exclusion zone around it, and the question first: a creative sound, a comparison, a fault, a work-position level or a sound power.',
+    takeaway: 'Use a low-risk, guarded device, follow its instructions, and keep an exclusion zone around it. Decide first what you want: a creative sound, a comparison, clues to a fault, the level at a work position, or the device’s total sound power.',
   },
   sound: {
     title: 'How the fan reaches A, B and C',
-    goal: 'See the fan’s sound reach three positions at the same radius — the same direct distance, different bounces — and keep pressure, vibration and sound power apart.',
+    goal: 'See the fan’s sound reach three positions at the same distance, each with different bounces. Then learn why pressure, vibration and sound power are three different things.',
     credit: { scenarios: ['mp.snd.1', 'mp.snd.2', 'mp.snd.3'], note: 'Answer the three checks.' },
-    takeaway: 'A mic reads the airborne pressure where its capsule sits; a contact sensor reads vibration in other units; sound power is a property of the device, estimated under a method.',
+    takeaway: 'A mic reads the airborne pressure where its capsule sits; a contact sensor reads vibration in other units; sound power is all the sound the device gives off, estimated by a set test method.',
   },
   setting: {
     title: 'Before the fan runs',
-    goal: 'Settle the permission, the guards, the exclusion zone, the background and the chain before the device is switched on.',
+    goal: 'Before the device is switched on, get permission, check the guards, mark the exclusion zone, record the background and set up the recording chain.',
     credit: { scenarios: ['mp.set.1', 'mp.set.2', 'mp.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'Guards and interlocks stay on. Never reach through a guard; never put a sensor on, open, service or modify an operating machine; lockout is for authorized people.',
+    takeaway: 'Guards and interlocks stay on. Never reach through a guard; never open, service or modify an operating machine, and never put a sensor on one. Lockout (locking a machine’s power off so it cannot start) is only for authorized people.',
   },
   microphone: {
     title: 'Two channels',
-    goal: 'Build a chain for a before-and-after or a rattle hunt — the airborne mic, the vibration channel, the gain, the claim — and see the wrong ones refused, with why.',
-    credit: { scenarios: ['mp.mic.1', 'mp.mic.2', 'mp.mic.3', 'mp.rec.1'], interactive: 'chainBuilt', note: 'In TWO CHANNELS, build a chain the lab accepts for its question, and answer the four checks.' },
-    takeaway: 'Airborne pressure and vibration are two channels in two units; their timing gives clues, not a proven path. Fixed gain with headroom; a dBFS peak is not a sound level.',
+    goal: 'Build a chain for a before-and-after comparison or a rattle hunt: choose the airborne mic, the vibration channel, the gain and the claim. If a choice is wrong, the lab refuses it and tells you why.',
+    credit: { scenarios: ['mp.mic.1', 'mp.mic.2', 'mp.mic.3', 'mp.rec.1'], interactive: 'chainBuilt', note: 'In TWO CHANNELS, pick a question, build a chain the lab accepts for it, and answer the four checks.' },
+    takeaway: 'Airborne pressure and vibration are two channels in two units; their timing gives clues, not a proven path. Keep the gain fixed, with headroom. A peak in dBFS is not a sound level.',
   },
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the mic yourself — the user’s position, the same radius to the side and behind, a close detail outside the zone, a listener’s perspective farther out.',
     credit: { scenarios: ['mp.place.1', 'mp.place.2', 'mp.place.3', 'mp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
-    takeaway: 'Positions from outside the zone only, at a logged radius and height, one change at a time — and back to A to check it repeats.',
+    takeaway: 'Use only positions you can reach from outside the zone. Log the radius and height, change one thing at a time, then go back to A to check that the result repeats.',
   },
   context: {
     title: 'Keep out',
     goal: 'Find where a mic may and may not go around a running device — the exclusion zone, the airflow — and see the industrial machine that is a no-go.',
     credit: { scenarios: ['mp.ctx.1', 'mp.ctx.2', 'mp.rec.3'], interactive: 'keepOut', note: 'In KEEP OUT, try a position in the zone, one in the airflow and a clear one, look at the no-go machine, and answer the three checks.' },
-    takeaway: 'Nothing enters the exclusion zone; a capsule in the airflow reads wind; an industrial machine is never a place to practice — guards on, lockout by authorized people only.',
+    takeaway: 'Nothing enters the exclusion zone; a capsule in the airflow reads wind; never practice on an industrial machine. Guards stay on, and lockout is for authorized people only.',
   },
   twoMic: {
     title: 'The cycle and the claims',
     goal: 'Take a short sample and the whole cycle of a made-up run and see what each catches — then judge which claims each setup can support.',
     credit: { scenarios: ['mp.two.1', 'mp.two.2', 'mp.two.3'], interactive: 'cycleClaims', note: 'In THE CYCLE LOG take a short sample and the whole cycle; on THE CLAIM LADDER judge every claim correctly for one setup; and answer the three checks.' },
-    takeaway: 'Whole cycles, repeated, with the start, the steady state and the stop marked. Then the claim no bigger than the setup: perspective, comparison, calibrated pressure, or sound power under a method.',
+    takeaway: 'Record whole cycles, repeat them, and mark the start, the steady run and the stop. Then claim only what the setup can support: a perspective, a comparison, a calibrated pressure, or a sound power found by a set test method.',
   },
   troubleshoot: {
     title: 'Troubleshoot',
     goal: 'Match each symptom to the first things to check.',
-    credit: { scenarios: [], interactive: 'symptoms', note: 'Choose the first checks for all six symptoms (a retry is explained, never penalized).' },
-    takeaway: 'Check the cycle, the position, the airflow and the background before the device: a changed load, a gust on the capsule or a rattle missed by a short take.',
+    credit: { scenarios: [], interactive: 'symptoms', note: 'Choose the first checks for all six symptoms (a wrong choice is explained, and you can try again without a penalty).' },
+    takeaway: 'Check the cycle, the position, the airflow and the background before you blame the device. The cause may be a changed load, a gust on the capsule, or a rattle that a short take missed.',
   },
   practice: {
     title: 'Practice',
-    goal: 'Put a product session in order, choose a setup for two briefs, and say what kind of result each one is.',
+    goal: 'Put a product session in order, choose a setup for two briefs, and say what kind of result each setup gives.',
     credit: { scenarios: ['mp.prac.order', 'mp.prac.gain', 'mp.prac.setup1', 'mp.prac.setup2', 'mp.prac.3', 'mp.mix.1', 'mp.mix.2', 'mp.mix.3'], note: 'Put the session in order, answer the headroom card, complete both briefs, and answer the four reasoning cards. The field sheet is optional.' },
-    takeaway: 'A safe boundary, the same geometry, whole cycles, pressure kept apart from vibration and sound power — and every claim it cannot carry said out loud.',
+    takeaway: 'Keep a safe boundary, use the same positions and record whole cycles. Do not mix up pressure, vibration and sound power, and say plainly which claims your setup cannot support.',
   },
 };
 
@@ -86,10 +86,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'A mic at the user’s position: what does its reading describe?',
     options: ['The pressure at that point, at that load', 'The fan’s sound power in all directions', 'The user’s whole daily noise dose at work'],
     correct: 'The pressure at that point, at that load',
-    explain: 'A fixed position describes what is heard at that point under that operating state. Sound power and a personal dose need their own methods.',
+    explain: 'A mic at a fixed position shows only what is heard at that point, in that operating state. Sound power and a personal dose need their own methods.',
     why: {
-      'The fan’s sound power in all directions': 'Sound power is estimated under a method — over a defined surface or in a qualified room — not from one point.',
-      'The user’s whole daily noise dose at work': 'A dose needs the exposure method, the duration and the work pattern: a short sample at one point is not one.',
+      'The fan’s sound power in all directions': 'Sound power is estimated by a set method, over a defined surface or in a qualified test room, not from one point.',
+      'The user’s whole daily noise dose at work': 'A dose needs its own method, the length of exposure and the work pattern. A short sample at one point is not a dose.',
     },
   },
   {
@@ -107,12 +107,12 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mp.snd.3',
     page: 'sound',
-    prompt: 'A, B and C sit 1 m from the fan. Why can they still differ?',
+    prompt: 'A, B and C sit 1 m from the fan. Why can their readings still differ?',
     options: ['Direction and room paths differ', 'The direct sound is later at C', 'Only the mic’s gain setting can differ'],
     correct: 'Direction and room paths differ',
-    explain: 'The direct path is the same length, but the fan sends more of some sounds one way, and the wall’s bounce takes a different path to each point.',
+    explain: 'The direct path is the same length, but the fan sends some sounds out more strongly in one direction, and the wall’s bounce takes a different path to each point.',
     why: {
-      'The direct sound is later at C': 'At the same radius the direct sound arrives together; the bounces differ.',
+      'The direct sound is later at C': 'At the same radius, the direct sound reaches all three points at the same time. The bounces differ.',
       'Only the mic’s gain setting can differ': 'With the gain fixed, the position itself changes what is heard.',
     },
   },
@@ -124,7 +124,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Leave it out of the plan',
     explain: 'If a planned position cannot be reached safely from outside the hazard zone, omit it. Guards stay in place.',
     why: {
-      'Reach in briefly while it runs': 'Nothing — a stand, a cable, a hand — enters the zone while the fan runs.',
+      'Reach in briefly while it runs': 'Nothing may enter the zone while the fan runs: no stand, no cable, no hand.',
       'Take the guard off for a moment': 'Guards and interlocks stay in place: a cleaner take is no reason to remove one.',
     },
   },
@@ -146,7 +146,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Before the fan runs, what do you record?',
     options: ['The background, with the fan off', 'The peak level the fan can reach', 'Nothing until the fan is warm'],
     correct: 'The background, with the fan off',
-    explain: 'Record the background with the device off, where that is safe — other machines, air handling, the room — so a change can be told from the room.',
+    explain: 'With the device off, where that is safe, record the background: other machines, air handling, the room. Then you can tell a change in the device from a change in the background.',
     why: {
       'The peak level the fan can reach': 'The peak comes later, in the runs; first the background, with the fan off.',
       'Nothing until the fan is warm': 'The background is recorded before the device runs, then the warm-up state is logged.',
@@ -167,13 +167,13 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mp.mic.2',
     page: 'microphone',
-    prompt: 'The mic and the sensor both peak at one frequency. What can you say?',
+    prompt: 'The mic and the sensor both peak at the same frequency. What can you say?',
     options: ['It is a clue worth following', 'The vibration caused the sound', 'The sound shook the housing'],
     correct: 'It is a clue worth following',
-    explain: 'A coincident peak is suggestive, not proof of one path: a panel can radiate vibration into the air, and the air can shake a panel. A transfer study needs more sensors.',
+    explain: 'A shared peak is a clue, not proof of one path: a vibrating panel can send sound into the air, and sound in the air can shake a panel. Finding the real path takes a study with more sensors.',
     why: {
       'The vibration caused the sound': 'Possible — but a shared peak alone cannot tell which way it went.',
-      'The sound shook the housing': 'Possible too — which is exactly why a shared peak proves neither.',
+      'The sound shook the housing': 'Possible, but the vibration could also have caused the sound. A shared peak alone proves neither.',
     },
   },
   {
@@ -182,22 +182,22 @@ const scenarios: MikingScenario[] = [
     prompt: 'Why fix the gain with headroom before the runs?',
     options: ['So the start and stop never clip', 'So the fan sounds louder on the take', 'So the meter can read a peak in dB'],
     correct: 'So the start and stop never clip',
-    explain: 'Lock the gain and processing, and leave headroom for the start, the stop, an impact or a fault transient — the same for every run.',
+    explain: 'Lock the gain and processing, and leave headroom for the start, the stop, an impact or a sudden noise from a fault. Keep the same settings for every run.',
     why: {
-      'So the fan sounds louder on the take': 'Headroom is about not clipping and comparing runs, not loudness.',
-      'So the meter can read a peak in dB': 'Headroom does not turn a recorder into a meter.',
+      'So the fan sounds louder on the take': 'Headroom prevents clipping, and a fixed gain lets you compare runs. Neither one is about loudness.',
+      'So the meter can read a peak in dB': 'Headroom does not turn a recorder into a sound level meter.',
     },
   },
   {
     id: 'mp.rec.1',
     page: 'microphone',
-    prompt: 'FROM EARLIER · A and C are at the same radius. Which differs between them?',
+    prompt: 'FROM EARLIER · A and C are at the same radius. What differs between them?',
     options: ['The bounces each one hears', 'The direct sound’s arrival', 'The fan’s operating speed'],
     correct: 'The bounces each one hears',
-    explain: 'The direct sound arrives together at the same radius; the wall’s bounce does not, because the wall is close to C and far from A.',
+    explain: 'At the same radius, the direct sound reaches A and C at the same time. The wall’s bounce does not, because the wall is close to C and far from A.',
     why: {
-      'The direct sound’s arrival': 'Same radius, same direct path length: it arrives together.',
-      'The fan’s operating speed': 'The speed is the device’s state, held the same for every run.',
+      'The direct sound’s arrival': 'The radius is the same, so the direct path is the same length. The direct sound reaches both points at the same time.',
+      'The fan’s operating speed': 'The speed is a setting of the fan, not of the position. You keep it the same for every run.',
     },
   },
   {
@@ -218,10 +218,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'Position C is behind the fan, past its motor. How do you reach it?',
     options: ['Around the outside of the zone', 'Across the top of the guard, quickly', 'Through the gap by the table'],
     correct: 'Around the outside of the zone',
-    explain: 'Walk around, outside the exclusion zone: never reach across or through the guard, and keep the cable clear of it.',
+    explain: 'Walk around, outside the exclusion zone: never reach across or through the guard, and keep the cable clear of the zone.',
     why: {
       'Across the top of the guard, quickly': 'Reaching over a running fan puts hands, sleeves and cables in its zone.',
-      'Through the gap by the table': 'Any path inside the zone is out, however short.',
+      'Through the gap by the table': 'Any path through the zone is ruled out, however short.',
     },
   },
   {
@@ -239,12 +239,12 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mp.rec.2',
     page: 'placement',
-    prompt: 'FROM EARLIER · Your A reading changed after the break. What do you check first?',
+    prompt: 'FROM EARLIER · Your reading at A changed after the break. What do you check first?',
     options: ['The load, the speed and the room', 'The mic, which must have failed', 'The fan’s blades, for chips and damage'],
     correct: 'The load, the speed and the room',
     explain: 'If the operating state or the background changed, a change in sound is not evidence about the device. Check the cycle and the room before the hardware.',
     why: {
-      'The mic, which must have failed': 'A failed mic is a late suspect: first the operating state and the background.',
+      'The mic, which must have failed': 'Do not blame the mic yet. Check the operating state and the background first.',
       'The fan’s blades, for chips and damage': 'Possible, but the more common causes are the load, the speed and the room.',
     },
   },
@@ -266,10 +266,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'A live product demo, streamed, with a PA in the room. Where does the detail mic go?',
     options: ['Outside the zone, kept out of the PA', 'Inside the guard, for the best clarity', 'Close to the PA, for a clean feed'],
     correct: 'Outside the zone, kept out of the PA',
-    explain: 'A perspective that shows the product without getting close, its stand and cable out of moving paths, and no feed into the local PA.',
+    explain: 'Choose a position that picks up the product well without getting close to it. Keep the mic’s stand and cable clear of moving parts and people, and do not feed the mic into the local PA.',
     why: {
-      'Inside the guard, for the best clarity': 'Never inside the guard: clarity comes from the position, not the risk.',
-      'Close to the PA, for a clean feed': 'Near the PA is feedback waiting to happen, and far from the product.',
+      'Inside the guard, for the best clarity': 'Never inside the guard. A clearer sound is no reason to take that risk.',
+      'Close to the PA, for a clean feed': 'A mic near the PA can cause feedback, and it is far from the product.',
     },
   },
   {
@@ -281,7 +281,7 @@ const scenarios: MikingScenario[] = [
     explain: 'A peak near a vent may come from directed air, the motor, or a wind artifact on the capsule. Investigate with repeatable conditions before calling it a fault.',
     why: {
       'Proof the motor bearing is failing': 'A peak is not proof of a fault: a qualified assessment comes before that claim.',
-      'Only the room’s reflection off the wall': 'The wall may add to it, but the vent’s air and the motor are likelier first.',
+      'Only the room’s reflection off the wall': 'The wall may add to it, but the vent’s air and the motor are more likely. Check them first.',
     },
   },
   {
@@ -290,7 +290,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A 5-second take in the steady run shows no rattle. What do you conclude?',
     options: ['Too short to tell: take whole cycles', 'The fan runs cleanly, with no rattle at all', 'The rattle was the mic, not the fan'],
     correct: 'Too short to tell: take whole cycles',
-    explain: 'A brief take at one phase can miss an intermittent rattle or exaggerate a start-up. Capture complete cycles and repeat them.',
+    explain: 'A brief take from one part of the cycle can miss a rattle that comes and goes, or exaggerate a start-up. Capture complete cycles and repeat them.',
     why: {
       'The fan runs cleanly, with no rattle at all': 'Five seconds can fall between two rattles.',
       'The rattle was the mic, not the fan': 'Nothing in a clean short take says that.',
@@ -302,10 +302,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'One mic at A, B and C, gain fixed, no calibration. Which claim fits?',
     options: ['A relative comparison', 'A calibrated level at A', 'The fan’s sound power'],
     correct: 'A relative comparison',
-    explain: 'Fixed positions, gain and cycle support a relative comparison. A level needs a calibrated chain; sound power needs a method.',
+    explain: 'Fixed positions, gain and cycle support a relative comparison. A level needs a calibrated chain; sound power needs its own test method.',
     why: {
       'A calibrated level at A': 'Without a calibrated chain the reading cannot be reported as a level.',
-      'The fan’s sound power': 'Three positions are not the method’s surface, room or corrections.',
+      'The fan’s sound power': 'Three positions are not enough. Sound power needs the surface, the room and the corrections that its method sets out.',
     },
   },
   {
@@ -314,10 +314,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'What does a formal sound-power survey need that your walk-around does not have?',
     options: ['A defined surface, room and method', 'More mics on the same three spots', 'A louder speed setting on the fan itself'],
     correct: 'A defined surface, room and method',
-    explain: 'A defined measurement surface, positions, a qualifying environment, the operating conditions and the corrections of the current method — and a qualified team.',
+    explain: 'It needs a qualified team and everything the current method sets: the measurement surface, the positions, a suitable test space, the operating conditions and the corrections.',
     why: {
-      'More mics on the same three spots': 'More mics at the same spots are still not the method’s surface.',
-      'A louder speed setting on the fan itself': 'The operating state is set by the method, not raised for a reading.',
+      'More mics on the same three spots': 'More mics at the same spots still do not cover the surface the method defines.',
+      'A louder speed setting on the fan itself': 'The method sets the operating state. You do not turn the speed up to get a reading.',
     },
   },
   {
@@ -326,7 +326,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Before the runs, how do you set the gain?',
     options: ['Fixed, with room for the start-up', 'High, so the steady run is loud', 'Auto, so each run fills the meter'],
     correct: 'Fixed, with room for the start-up',
-    explain: 'Lock the gain with headroom for the start, the stop and any transient — the same for every run, so the runs compare.',
+    explain: 'Lock the gain with headroom for the start, the stop and any transient. Keep it the same for every run, so that you can compare them.',
     why: {
       'High, so the steady run is loud': 'A high gain clips the start-up and the rattles.',
       'Auto, so each run fills the meter': 'Auto-gain makes each run different: the comparison is lost.',
@@ -338,7 +338,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Which is an honest label for a layered, processed fan effect?',
     options: ['A designed effect', 'A calibrated level', 'An unaltered record'],
     correct: 'A designed effect',
-    explain: 'A designed or layered effect is useful — said as designed, never presented as an unaltered measurement.',
+    explain: 'A designed or layered effect is useful, as long as you label it as designed and never present it as an unaltered measurement.',
     why: {
       'A calibrated level': 'Processing and layering remove any claim to a level.',
       'An unaltered record': 'Layered and processed is the opposite of unaltered.',
@@ -350,7 +350,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A 10-second take from the start-up alone. What does it exaggerate?',
     options: ['The start-up event', 'The steady hum', 'The room’s noise'],
     correct: 'The start-up event',
-    explain: 'A short take at one phase can exaggerate a start-up or miss a rattle: capture whole cycles, start to stop.',
+    explain: 'A short take from one part of the cycle can exaggerate a start-up or miss a rattle. Capture whole cycles, from start to stop.',
     why: {
       'The steady hum': 'The steady run is mostly missing from a take of the start-up.',
       'The room’s noise': 'The background is recorded separately, with the device off.',
@@ -371,12 +371,12 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mp.mix.3',
     page: 'practice',
-    prompt: 'A phone at A, auto-gain on. Which claim may it carry?',
+    prompt: 'A phone records at A with auto-gain on. Which claim can the recording support?',
     options: ['A creative perspective', 'A relative comparison', 'A calibrated level at A'],
     correct: 'A creative perspective',
-    explain: 'Auto-gain rides the level between and within takes: honest as a perspective, not as a comparison or a level.',
+    explain: 'Auto-gain changes the level during a take and from one take to the next. The recording is honest as a perspective, but not as a comparison or a calibrated level.',
     why: {
-      'A relative comparison': 'Auto-gain changes the level by itself: before and after no longer compare.',
+      'A relative comparison': 'Auto-gain changes the level by itself, so you can no longer compare before and after.',
       'A calibrated level at A': 'A phone with auto-gain is not a calibrated chain.',
     },
   },
@@ -392,16 +392,16 @@ const symptoms: Symptom[] = [
     explain: 'A capsule in or near the airstream reads turbulence. Move it beside the stream and check the windscreen.',
     why: {
       'The fan’s motor speeding up': 'The fan did not change: the air on the capsule did.',
-      'The calibrator left switched on': 'A calibrator is a steady tone at the capsule, not a coming-and-going rumble.',
+      'The calibrator left switched on': 'A calibrator makes a steady tone at the capsule, not a rumble that comes and goes.',
     },
   },
   {
     id: 'mp.sym.2',
-    observation: 'The before and after runs differ, but the fan’s speed setting was moved between them',
+    observation: 'The runs before and after a blade change differ, but the fan’s speed setting was moved too',
     firstChecks: 'The operating state: speed, load, warm-up',
     options: ['The speed: repeat at the same one', 'The new blade, which must be louder', 'The mic’s aim, by a degree'],
     correct: 'The speed: repeat at the same one',
-    explain: 'If the operating state changed, the difference is not evidence about the hardware. Repeat at the state written in the log.',
+    explain: 'If the operating state changed, the difference is not evidence about the hardware. Repeat the run in the state written in the log.',
     why: {
       'The new blade, which must be louder': 'The speed changed too: the blade cannot be judged from these runs.',
       'The mic’s aim, by a degree': 'A degree of aim is small beside a change in speed.',
@@ -413,7 +413,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'The length of the takes; the cycle; the load',
     options: ['The takes: capture whole cycles', 'The mic, which is intermittent', 'The room, which keeps changing'],
     correct: 'The takes: capture whole cycles',
-    explain: 'An intermittent rattle can fall between short takes. Capture complete cycles with a marker and repeat them.',
+    explain: 'An intermittent rattle can fall between short takes. Capture complete cycles, mark the start and stop of each one, and repeat them.',
     why: {
       'The mic, which is intermittent': 'A faulty mic would show in every sound, not only the rattle.',
       'The room, which keeps changing': 'Check the room too, but a short take is the more common cause.',
@@ -423,8 +423,8 @@ const symptoms: Symptom[] = [
     id: 'mp.sym.4',
     observation: 'The start-up clips; the steady run is fine',
     firstChecks: 'The headroom for the start and stop',
-    options: ['Headroom: lower and fix the gain', 'The fan, which starts too loudly', 'The cable, which loses signal'],
-    correct: 'Headroom: lower and fix the gain',
+    options: ['Headroom: lower and lock the gain', 'The fan, which starts too loudly', 'The cable, which loses signal'],
+    correct: 'Headroom: lower and lock the gain',
     explain: 'Leave headroom for the start, the stop and any transient, and keep that gain for every run.',
     why: {
       'The fan, which starts too loudly': 'The start-up is part of the cycle: the gain must allow for it.',
@@ -440,7 +440,7 @@ const symptoms: Symptom[] = [
     explain: 'A contact sensor’s output is vibration in its own units on its own channel — never a calibrated airborne level.',
     why: {
       'Its gain, which needs a boost': 'Gain does not change what the channel measures.',
-      'Its cable, which is too long': 'The cable does not change the quantity either.',
+      'Its cable, which is too long': 'A long cable does not change what the channel measures.',
     },
   },
   {
@@ -451,7 +451,7 @@ const symptoms: Symptom[] = [
     correct: 'Walk around, or leave C out',
     explain: 'If a position cannot be reached safely from outside the zone, omit it — never lean or reach over a running device.',
     why: {
-      'Lean over it, quickly': 'Quickly is still inside the zone, over a running fan.',
+      'Lean over it, quickly': 'Leaning over it quickly still puts you inside the zone, over a running fan.',
       'Switch it on low and reach': 'Low speed does not make reaching over a running fan safe.',
     },
   },
@@ -467,8 +467,8 @@ const orderTasks: OrderTask[] = [
       { text: 'Sketch the device, its guard and the exclusion zone; mark A, B and C outside it', early: 'The zone is drawn before any position is chosen.' },
       { text: 'With the device off, record the background', early: 'The background comes before the device runs.' },
       { text: 'Run whole cycles at A and repeat, staying outside the zone', early: 'A comes once the background is logged.' },
-      { text: 'The same at B and C, gain fixed, then back to A', early: 'B and C follow A, at the same gain.' },
-      { text: 'Compare by band and segment; label the result honestly', early: 'The label closes the session.' },
+      { text: 'Run whole cycles at B and C, gain fixed, then go back to A', early: 'B and C follow A, at the same gain.' },
+      { text: 'Compare by frequency band and by part of the cycle; label the result honestly', early: 'The label closes the session.' },
     ],
     explain: 'Permission, the zone, the background, A and its repeat, B and C, back to A — then the honest label: perspective, comparison or calibrated pressure.',
   },
@@ -483,12 +483,12 @@ const setupTasks: SetupTask[] = [
     setups: [
       { id: 'a', label: 'One mic at A, before and after, gain and cycle the same, labeled relative', ok: true, power: 'phantom', feedback: 'One position, everything else fixed: an honest relative comparison.' },
       { id: 'abc', label: 'One mic at A, B and C, before and after, gain fixed, labeled relative', ok: true, power: 'phantom', feedback: 'More positions, still one change at a time: also a good plan.' },
-      { id: 'phone', label: 'A phone with auto-gain, held where it sounds best', ok: false, power: 'none', feedback: 'Auto-gain and a moving position: nothing compares.' },
+      { id: 'phone', label: 'A phone with auto-gain, held where it sounds best', ok: false, power: 'none', feedback: 'The gain and the position both change, so the runs cannot be compared.' },
     ],
     reasons: [
       R('same', 'The same position, gain and cycle before and after', 'required', 'Only the blade may change.'),
       R('label', 'The result is labeled relative', 'required', 'No calibrated chain: relative is the honest word.'),
-      R('repeat', 'Each run repeated, with a return to A', 'optional', 'It shows the setup did not drift.'),
+      R('repeat', 'Each run repeated, with a return to A', 'optional', 'It shows whether the setup drifted.'),
       R('power', 'The result is reported as the fan’s sound power', 'wrong', 'Sound power needs a set method, its surface or positions, and a room or field that passes its checks.'),
     ],
     explain: 'Either plan passes: one change at a time and an honest label.',
@@ -498,23 +498,23 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 2 · A rattle comes and goes. Find clues to where it starts, safely.',
     setups: [
-      { id: 'two', label: 'Mic at A and a contact sensor fitted with the fan isolated by an authorized person, whole cycles, gain fixed', ok: true, power: 'phantom', feedback: 'Two channels in two units, timing compared as clues.' },
-      { id: 'abc', label: 'One mic at A, B and C through whole cycles, gain fixed, the rattles marked', ok: true, power: 'phantom', feedback: 'Where it is loudest is a clue too — from safe positions.' },
+      { id: 'two', label: 'Mic at A, and a contact sensor fitted by an authorized person while the fan is isolated; whole cycles, gain fixed', ok: true, power: 'phantom', feedback: 'Two channels in two units, timing compared as clues.' },
+      { id: 'abc', label: 'One mic at A, B and C through whole cycles, gain fixed, the rattles marked', ok: true, power: 'phantom', feedback: 'The spot where the rattle is loudest is a clue, as long as every position is safe.' },
       { id: 'hand', label: 'A sensor held on the housing by hand while it runs', ok: false, power: 'none', feedback: 'Never by hand on a running device.' },
     ],
     reasons: [
       R('whole', 'Whole cycles, so the rattle is caught', 'required', 'A short take can miss it.'),
       R('safe', 'Every position and sensor reached safely', 'required', 'Outside the zone; sensors fitted only while isolated, by an authorized person.'),
-      R('clues', 'Findings said as clues, not a proven path', 'optional', 'A shared peak suggests; it does not prove.'),
-      R('proof', 'A shared peak proves the bracket is loose', 'wrong', 'A coincident peak is a clue, not proof.'),
+      R('clues', 'Findings reported as clues, not as a proven path', 'optional', 'A shared peak suggests; it does not prove.'),
+      R('proof', 'A shared peak proves that a part is loose', 'wrong', 'A shared peak is a clue, not proof.'),
     ],
-    explain: 'Either safe plan passes: whole cycles, positions outside the zone, clues kept as clues.',
+    explain: 'Either safe plan passes: whole cycles, positions outside the zone, and findings reported only as clues.',
   },
 ];
 
 const predictions: Partial<Record<SourcePageId, Prediction>> = {
-  microphone: { prompt: 'A contact sensor on the housing and a mic at A. Do they measure the same thing?', options: ['Two quantities', 'The same sound', 'Only in the lows'], after: 'Build the channels and read what each one is.' },
-  placement: { prompt: 'From A to B at the same radius: what changes?', options: ['The direction and the bounces', 'The direct sound’s timing', 'Nothing'], after: 'Move it and read what the zone says.' },
+  microphone: { prompt: 'A contact sensor on the housing and a mic at A. Do they measure the same thing?', options: ['No, two quantities', 'Yes, the same sound', 'Only in the lows'], after: 'Build the channels and read what each one is.' },
+  placement: { prompt: 'From A to B at the same radius: what changes?', options: ['The direction and the bounces', 'The direct sound’s timing', 'Nothing'], after: 'Move the mic and read the note at each starting point.' },
   context: { prompt: 'A mic in the fan’s airflow at 1 m: what does it mostly read?', options: ['Wind on the capsule', 'The blades', 'The motor'], after: 'Move it and see which keep-out stops it.' },
   twoMic: { prompt: 'A 5-second take in the steady run: will it catch the rattle?', options: ['Maybe not', 'Yes', 'Only at the start'], after: 'Slide a short sample along the run.' },
 };
@@ -524,7 +524,7 @@ const diagnostic: DiagnosticItem[] = [
     id: 'mp.q.1',
     covers: 'setting',
     critical: true,
-    prompt: 'A good position is behind the guard. What do you do?',
+    prompt: 'A position you want is inside the guard. What do you do?',
     options: ['Leave it out', 'Reach through briefly', 'Take the guard off'],
     correct: 'Leave it out',
     explain: 'Guards stay on; never reach through a guard. A position you cannot reach from outside is left out.',
@@ -540,7 +540,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'Who fits a sensor to an industrial machine?',
     options: ['Authorized people, power locked off', 'You, carefully, while it keeps running', 'Whoever happens to be closest to it'],
     correct: 'Authorized people, power locked off',
-    explain: 'Do not place a sensor on, open, service or modify an operating machine yourself; lockout and installation are for authorized people.',
+    explain: 'Never open, service or modify an operating machine yourself, and never place a sensor on one. Lockout and installation are for authorized people.',
     why: {
       'You, carefully, while it keeps running': 'Not you, carefully or not: that is for authorized people.',
       'Whoever happens to be closest to it': 'Being close is not authorization.',
@@ -555,7 +555,7 @@ const diagnostic: DiagnosticItem[] = [
     explain: 'Vibration and acoustic pressure use different units and paths.',
     why: {
       'Airborne sound level in dB': 'The sensor reads the structure, not the air.',
-      'The fan’s sound power': 'Sound power is estimated under a method, most often from the air — not from this sensor.',
+      'The fan’s sound power': 'Sound power is estimated by a set method, most often from sound in the air, not from this sensor.',
     },
   },
   {
@@ -564,9 +564,9 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'A mic at the user’s position describes what?',
     options: ['The pressure there', 'The fan’s sound power', 'The user’s daily dose'],
     correct: 'The pressure there',
-    explain: 'One point, one operating state: the pressure there, not a property of the fan or a personal dose.',
+    explain: 'The mic shows the pressure at one point, in one operating state. It does not give a property of the whole fan or a personal dose.',
     why: {
-      'The fan’s sound power': 'That needs a method: a defined surface or a qualified room.',
+      'The fan’s sound power': 'That needs a set method, with a defined surface or a qualified test room.',
       'The user’s daily dose': 'That needs an exposure method and a work pattern.',
     },
   },
@@ -576,7 +576,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'What do you record with the fan off?',
     options: ['The background', 'The fan’s peak', 'The calibrator'],
     correct: 'The background',
-    explain: 'The background, with the device off where safe — so a change can be told from the room.',
+    explain: 'Record the background with the device off, where that is safe. Then you can tell a change in the device from a change in the background.',
     why: {
       'The fan’s peak': 'The fan’s peak needs the fan running.',
       'The calibrator': 'A calibrator check is part of a calibrated chain, not the background.',
@@ -586,8 +586,8 @@ const diagnostic: DiagnosticItem[] = [
     id: 'mp.q.6',
     covers: 'setting',
     prompt: 'Why keep a mic out of the fan’s airflow?',
-    options: ['It reads wind', 'It cools the mic', 'It is too quiet'],
-    correct: 'It reads wind',
+    options: ['The mic reads wind', 'It cools the mic', 'It is too quiet'],
+    correct: 'The mic reads wind',
     explain: 'Turbulence on the capsule can dominate the reading.',
     why: {
       'It cools the mic': 'The trouble is wind noise, not temperature.',
@@ -600,7 +600,7 @@ export const F15_LESSON: Lesson = {
   id: 'F15',
   labId: 'field',
   title: 'Machinery and Product Sound',
-  subtitle: 'A guarded device, a safe boundary, whole cycles from the same positions — and a claim no bigger than the setup',
+  subtitle: 'A guarded device, a safe boundary, whole cycles from the same positions — and only the claims the setup can support',
   noun: { one: 'device', many: 'devices', subject: 'guarded desk fan' },
   model: F15_MODEL,
   micTypeIds: ['measFF', 'measRI', 'sdcCard'],
@@ -613,19 +613,19 @@ export const F15_LESSON: Lesson = {
   predictions,
   setupPairs: [{ label: 'A and B: the same radius, two sides', A: { zone: 'mp.A' }, B: { zone: 'mp.B' }, line: 'One radius, one height, two angles. If the cycle stays the same, the difference comes from the spot: the fan’s direction and the room’s bounces there.' }],
   orient: [
-    { title: 'WHAT IT IS', text: 'Miking a product while it runs, from repeatable, safe positions: what a user hears at a stated point, a comparison before and after a change, or clues to a fault — each claim no bigger than the setup.', src: 'F15-LESSON' },
-    { title: 'THE DEVICE', text: 'A low-risk, intact, guarded device under its own instructions — here a desk fan on a small table. Industrial machines are not a place to practice: they appear here only as a no-go example.', src: 'F15-LESSON' },
+    { title: 'WHAT IT IS', text: 'Miking a product while it runs, from repeatable, safe positions: what a user hears at a stated point, a comparison before and after a change, or clues to a fault. Never claim more than your setup can support.', src: 'F15-LESSON' },
+    { title: 'THE DEVICE', text: 'A low-risk, intact, guarded device, used as its instructions say. Here it is a desk fan on a small table. Industrial machines are not for practice: they appear here only as a no-go example.', src: 'F15-LESSON' },
     { title: 'TWO KINDS OF SIGNAL', text: 'A mic reads the airborne pressure where its capsule sits; a contact sensor, fixed on by someone qualified while the device is isolated (switched off and cut from its power), reads the housing’s vibration in other units.', src: 'F15-LESSON' },
-    { title: 'THE KEEP-OUTS', text: 'Around the running fan, an exclusion zone — the guard plus a margin — and its airflow. Nothing goes inside either: the 0.3 m margin and 30° cone in the drawing are only examples; the device and the site set the real ones.', src: 'F15-LESSON' },
+    { title: 'THE KEEP-OUTS', text: 'The running fan has two keep-outs: an exclusion zone (the guard plus a margin) and the airflow. Nothing goes inside either one. The 0.3 m margin and 30° cone in the drawing are only examples; the device and the site set the real ones.', src: 'F15-LESSON' },
   ],
   sound: {
     stages: [
       { title: 'Blades and air', text: 'The blades push the air: a whoosh and a blade tone, strongest along the airflow.' },
-      { title: 'Motor and housing', text: 'The motor hums; a loose part rattles; the housing vibrates and radiates.' },
+      { title: 'Motor and housing', text: 'The motor hums; a loose part rattles; the housing vibrates and sends out sound.' },
       { title: 'The room', text: 'The table, the floor and the walls send each position its own bounces.' },
     ],
     attack: 'Close to the housing, one part of the fan dominates.',
-    body: 'Farther out, the whole fan and the room arrive together.',
+    body: 'Farther out, sound from the whole fan and from the room reaches the mic together.',
     head: { diameterMm: 300, rods: 0, label: 'the fan’s guard', strikeSrc: 'F15-LESSON' },
   },
   setting: {
@@ -633,14 +633,14 @@ export const F15_LESSON: Lesson = {
       { id: 'zone', label: 'the exclusion zone and the guard', short: 'THE ZONE', note: 'No mic, stand, cable or hand inside it while the fan runs; never reach through the guard. A position you cannot reach from outside is left out.', prov: { kind: 'sourced', src: 'F15-LESSON', quote: 'If the planned position cannot be reached safely from outside the hazard zone, omit that position (F15 L47)' }, tag: 'KEEP OUT', scene: 'all' },
       { id: 'air', label: 'the airflow', short: 'AIRFLOW', note: 'A capsule in the stream reads wind. Keep the mics beside it.', prov: { kind: 'sourced', src: 'F15-LESSON', quote: 'moving airflow where wind turbulence can dominate (F15 L24)' }, tag: 'BESIDE IT', scene: 'all' },
       { id: 'others', label: 'other machines and air handling', short: 'BACKGROUND', note: 'Record the background with the fan off, where that is safe, and log what you cannot control.', prov: { kind: 'sourced', src: 'F15-LESSON', quote: 'Record background with the test device off when safe and practical (F15 L6)' }, tag: 'BACKGROUND', scene: 'studio' },
-      { id: 'pa', label: 'the PA at a demonstration', short: 'THE PA', note: 'A detail mic at a live demo stays out of the PA: no feedback, and no processing on a level you might quote.', prov: { kind: 'sourced', src: 'F15-LESSON', quote: 'without hazardous proximity or feedback into local PA (F15 L38)' }, tag: 'NOT IN THE PA', scene: 'stage' },
+      { id: 'pa', label: 'the PA at a demonstration', short: 'THE PA', note: 'A detail mic at a live demo stays out of the PA. That avoids feedback, and no PA processing changes a level you might report.', prov: { kind: 'sourced', src: 'F15-LESSON', quote: 'without hazardous proximity or feedback into local PA (F15 L38)' }, tag: 'NOT IN THE PA', scene: 'stage' },
     ],
-    stage: 'AT A LIVE DEMONSTRATION: stand, cable and mic outside moving paths; a perspective that shows the product without getting close; no feed into the local PA — a broadcast mix is for clarity, not for a noise claim.',
+    stage: 'AT A LIVE DEMONSTRATION: stand, cable and mic clear of moving parts and people; a perspective that shows the product without getting close; no feed into the local PA — a broadcast mix is for clarity, not for a noise claim.',
     studio: 'IN A ROOM OR A LAB: the same support, room and operating cycle for every pass; the background recorded with the device off; one position changed at a time.',
   },
   diagnostic,
   practice: {
-    task: 'Choose a setup for two briefs, and say whether each result is a creative perspective, a relative comparison or a calibrated pressure. With a real device, the owner’s permission and someone qualified on it, you can log what you did below.',
+    task: 'Choose a setup for two briefs, and say whether each result is a creative perspective, a relative comparison or a calibrated pressure. If you work on a real device, with the owner’s permission and someone qualified to work on it, you can log what you did on the OBSERVATION SHEET in the next step, Mixed review.',
     fields: PRODUCT_SHEET,
   },
   unknowns: [
@@ -651,6 +651,6 @@ export const F15_LESSON: Lesson = {
   ],
   live: { wedges: [] },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules: the product’s own noise-test code and the site set the real positions, distances and limits. Experiment, and trust your ears and the room as well as the meter — but never inside the exclusion zone. The lab is silent and draws a simplified picture: a guarded desk fan on a small table, a zone and an airflow cone as drawings, straight paths at 20 °C, and a made-up cycle strip. Work on real devices only with the owner’s permission and someone qualified on them.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules: the product’s own noise-test standard and the site set the real positions, distances and limits. Experiment, and trust your ears and the room as well as the meter — but never inside the exclusion zone. The lab is silent and draws a simplified picture: a guarded desk fan on a small table, a zone and an airflow cone as drawings, straight paths at 20 °C, and a made-up cycle strip. Work on real devices only with the owner’s permission and with someone who is qualified to work on them.',
   copy: F15_COPY,
 };

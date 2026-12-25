@@ -36,13 +36,13 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     seeing: [
       'You’re looking at air from the side: gray dots are air molecules, with an ear at the right. One or two colored tracer dots each have a fixed mark showing where they started.',
       'With COLORIZED PRESSURE on, warm orange bands show squeezed air (compression) and cool blue bands show stretched air (rarefaction).',
-      'FREQ is the real tone. MODEL is the slowed rate the drawing moves at. TONE reads LIVE while sound plays.',
+      'FREQ is the tone’s real frequency. MODEL is the drawing’s slow rate. TONE reads LIVE while sound plays.',
     ],
     control: [
       'Use the PITCH key to pick LOW · 110 Hz, MID · 220 Hz (where you start) or HIGH · 880 Hz. It stays open, so you can switch while you watch.',
       'Turn COLORIZED PRESSURE on or off to show or hide the warm and cool bands.',
       'Tap PLAY to hear a sine tone (the simplest tone: one frequency only) at the pitch you chose. Tap it again to stop.',
-      'Tap ⤢ FULL SCREEN for a bigger view. Tap ▾ TEXT, beside the module title, to hide or show the opening paragraphs. Long-press any control or readout for its guided-lesson entry.',
+      'Tap ⤢ FULL SCREEN for a bigger view. Tap ▾ TEXT, beside the module title, to hide or show the opening paragraphs. Long-press any control or readout to open its explanation.',
     ],
     changes: [
       'Pick a higher PITCH and each molecule rocks more often, so MODEL rises.',
@@ -66,7 +66,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
   m2: {
     intro: {
       learning: 'A speaker’s motion, the air it pushes and a pressure graph are three views of one event. The wavy line is a graph, not the shape of sound.',
-      start: 'Watch the cone move forward through its middle and find the squeeze beside it in AIR. Then look straight down to the crest in THE GRAPH.',
+      start: 'Watch the cone move forward through its middle position and find the squeeze beside it in AIR. Then look straight down to the crest in THE GRAPH.',
     },
     seeing: [
       'You see one moment three ways: SPEAKER (the cone) at left, AIR (the molecules it pushes) at right, and THE GRAPH (pressure) across the bottom.',
@@ -76,11 +76,11 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     control: [
       'Turn COLORIZED PRESSURE on or off to show or hide the warm (squeeze) and cool (stretch) bands in the AIR window.',
       'Tap PLAY to hear a 220 Hz sine tone, the rate the drawing stands for. Tap it again to stop.',
-      'Tap ⤢ FULL SCREEN to enlarge all three windows. Long-press any control or readout for its guided-lesson entry.',
+      'Tap ⤢ FULL SCREEN to enlarge all three windows. Long-press any control or readout to open its explanation.',
     ],
     changes: [
       'As the cone moves forward, the air beside it squeezes and THE GRAPH rises. As it moves back, the air stretches and THE GRAPH dips.',
-      'The squeeze is strongest as the cone passes its middle going forward, not when it’s all the way out.',
+      'The squeeze is strongest as the cone passes its middle position going forward, not when it’s fully out.',
       'The squeeze moves right, so THE GRAPH’s wave travels right, starting at the speaker.',
       'The molecules only move left and right. Nothing in the air is shaped like the wavy line.',
     ],
@@ -90,7 +90,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
       'A speaker makes sound by pushing and pulling on the air right beside it.',
     ],
     tryThis: [
-      'Watch the cone moving forward through its middle. The squeeze forms right beside it, with the crest under it in THE GRAPH.',
+      'Watch the cone moving forward through its middle position. The squeeze forms right beside it, with the crest under it in THE GRAPH.',
       'Turn COLORIZED PRESSURE off. The molecules still bunch and spread; the color only labels what they already do.',
       'Tap ⤢ FULL SCREEN and follow one crest of THE GRAPH from the speaker to the right edge.',
     ],
@@ -115,11 +115,11 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     changes: [
       'Raise STRENGTH and the molecules swing farther, so the squeezes pack tighter and the stretches spread thinner.',
       'Tighter squeezes mean higher pressure peaks. Thinner stretches mean deeper dips. Both swings on the graph grow.',
-      'The rate doesn’t change: the squeezes pass at the same pace. Only their size does.',
+      'The rate doesn’t change: the squeezes pass at the same pace. Only their size changes.',
     ],
     teaches: [
       'Compression is pressure above atmospheric (+). Rarefaction is pressure below it (−). Zero on the graph is the room’s resting pressure.',
-      'A microphone is a small surface that rides these pressure swings. Every mic starts here.',
+      'A microphone has a small surface that moves with these pressure swings. Every mic’s signal starts with that movement.',
       'How hard a source vibrates sets how big its pressure swings are, not how often they come.',
     ],
     tryThis: [
@@ -133,7 +133,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
   m4: {
     intro: {
       learning: 'Amplitude is the size of a vibration. More amplitude means more cone travel, bigger squeezes, a taller graph and a higher level, all at the same pitch.',
-      start: 'Push AMPLITUDE to the top and watch the cone, the squeezes and THE GRAPH grow together. Then tap PLAY and slide it.',
+      start: 'Push AMPLITUDE to the top and watch the cone, the squeezes and THE GRAPH grow together. Then tap PLAY and slide AMPLITUDE again.',
     },
     seeing: [
       'Module 2’s three windows again, SPEAKER, AIR and THE GRAPH, now all driven by one number.',
@@ -143,7 +143,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     control: [
       'Move the AMPLITUDE fader (0–100 %) to set the size of the vibration. It starts at 30 %.',
       'Turn COLORIZED PRESSURE on or off to show or hide the warm and cool bands.',
-      'Tap PLAY to hear a 330 Hz tone whose level follows AMPLITUDE, over 24 dB from the bottom of the fader to the top. A hearing reminder appears first.',
+      'Tap PLAY to hear a 330 Hz tone whose level follows AMPLITUDE. From the bottom of the fader to the top, the level rises 24 dB. A hearing reminder appears first.',
     ],
     changes: [
       'Raise AMPLITUDE and the cone travels farther on each stroke. That makes bigger squeezes, a taller graph and a higher level.',
@@ -152,7 +152,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     ],
     teaches: [
       'Amplitude is the size of a vibration. A bigger size usually sounds louder.',
-      'Size and rate are separate. A louder sound at the same pitch moves farther, not more often.',
+      'Size and rate are separate. A louder sound at the same pitch swings the air farther, not more often.',
       '“Usually” matters: how loud a sound seems also depends on its frequency, not just its amplitude.',
     ],
     tryThis: [
@@ -209,7 +209,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     control: [
       'Move the FREQ fader (55–880 Hz, four octaves) to reshape the wave across the room. It starts at 110 Hz.',
       'This module is silent, with no PLAY key. It’s all about how much space one wave takes up.',
-      'Tap ⤢ FULL SCREEN to enlarge the room. Long-press a readout for its guided-lesson entry.',
+      'Tap ⤢ FULL SCREEN to enlarge the room. Long-press a readout to open its explanation.',
     ],
     changes: [
       'λ = speed of sound ÷ frequency = 343 ÷ FREQ (343 m/s in room-temperature air). Double FREQ and λ halves.',
@@ -236,8 +236,8 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
       start: 'Follow the two steps on the display: 1 · FREEZE, then 2 · DRAG THE PROBE. Then tap SAME WAVE, IN THE ROOM › and read the PROBE slider at 220 Hz and at 110 Hz.',
     },
     seeing: [
-      'First THE MIC’S OUTPUT alone: pressure at the mic only, drawn into MIC INPUT at the NOW line, with a ruler in milliseconds.',
-      'SAME WAVE, IN THE ROOM › adds THE ROOM — CAMERA FLASH on top: pressure everywhere at one instant, ruler in meters. The ringed mic is the point the lower graph hears.',
+      'First you see only THE MIC’S OUTPUT: pressure at the mic. It enters at MIC INPUT, on the NOW line. Its ruler is in milliseconds.',
+      'SAME WAVE, IN THE ROOM › adds THE ROOM — CAMERA FLASH on top: pressure everywhere at one instant, ruler in meters. The lower graph shows the ringed mic’s signal.',
       'The green PROBE line marks one spot through the ROOM and MIC INPUT. The SAME SPOT chip names it in time and distance.',
     ],
     control: [
@@ -282,7 +282,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
       'Tap PLAY to hear the current frequency. It follows every glide.',
     ],
     changes: [
-      'Each turn doubles the Hz: 110→220 adds 110 Hz, 440→880 adds 440 Hz, yet both are one turn.',
+      'Each turn doubles the Hz. Going from 110 to 220 adds 110 Hz and going from 440 to 880 adds 440 Hz, yet both are one turn.',
       'Your hearing compares ratios, so equal turns sound like equal musical steps.',
       'That’s why analyzers offer a log frequency axis: every octave gets the same width, so equal musical steps get equal space.',
     ],
@@ -293,8 +293,8 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     ],
     tryThis: [
       'Tap 440 Hz · +2 octaves. ABOVE 110 reads +2.00 octaves. Then tap 880 Hz · +3 octaves: it reads +3.00 octaves.',
-      'From 220 Hz, drag clockwise one full turn. You land on 440 Hz, not on 220 + 110.',
-      'Press PLAY and tap 110 → 220 → 440 → 880. Each step sounds the same size, though the jumps in Hz keep growing. (Needs sound. Sound off? Each tap moves one ring out.)',
+      'From 220 Hz, drag clockwise one full turn. You land on 440 Hz (220 × 2), not on 330 Hz (220 + 110).',
+      'Press PLAY and tap 110, 220, 440, then 880. Each step sounds the same size, though the jumps in Hz keep growing. (Needs sound. Sound off? Each tap moves one ring out.)',
     ],
   },
 
@@ -305,8 +305,8 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
       start: 'Read SEND and HEARD at 1 kHz. Then pull FREQ down to 80 Hz and watch HEARD drop while SEND stays the same.',
     },
     seeing: [
-      'An ear-sensitivity curve drawn to show the idea, from 40 Hz to past 10k, with a dB color scale at the left.',
-      'The amber line, YOU SEND, is the same at every Hz. The colored curve is YOU HEAR. A dot marks your tone; its EAR tag is the ear’s adjustment there: minus = less sensitive, plus = more.',
+      'An ear-sensitivity curve drawn to show the idea, from 40 Hz to past 10 kHz, with a dB color scale at the left.',
+      'The amber line, YOU SEND, is the same at every frequency. The colored curve is YOU HEAR. A dot marks your tone; its EAR tag is the ear’s adjustment: minus = less sensitive, plus = more.',
       'Readouts: FREQ, SEND and HEARD (SEND plus EAR). The inset, WHAT YOU HEAR — LEVEL × EAR CURVE, shrinks with HEARD.',
     ],
     control: [
@@ -357,13 +357,13 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     teaches: [
       'Phase is where a wave is in its cycle, in degrees. On its own you can’t hear it; it matters when two copies meet.',
       'Aligned copies add; opposed copies cancel.',
-      'This is the root of comb filtering, the hollow sound of two copies arriving slightly apart, in mic pairs and subwoofer placement.',
+      'This causes comb filtering, the hollow sound of two copies arriving slightly apart. It matters for mic pairs and subwoofer placement.',
     ],
     tryThis: [
       'Tap PRESET 0°. SUM reads ALIGNED, and the bottom wave is twice as tall as either input.',
       'Tap PRESET 180°. SUM reads CANCELED and the bottom line goes flat and red, while both inputs keep moving.',
       // SH-14 (owner 2026-11-15, "build waves 1 thru 3", D62): the listening step carries its sound-off way past it.
-      'Pick HEAR DRIFTING — 220 / 222 Hz: OUT reads 220/222 and the speaker swells and fades twice a second (fainter on headphones). (Needs sound. Sound off? PRESET 180° shows the moment they cancel.)',
+      'Pick HEAR DRIFTING — 220 / 222 Hz: OUT reads 220/222 and the sound swells and fades twice a second (fainter on headphones). (Needs sound. Sound off? PRESET 180° shows the moment they cancel.)',
     ],
   },
 
@@ -379,12 +379,12 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
       'F0 is the fundamental (220 Hz). SEL is the harmonic you’ve selected and LEVEL is its level. TONE shows when sound plays.',
     ],
     control: [
-      'Tap H1–H6 on the HARMONICS key to select one (amber = selected, lit = on). Long-press one for its guided-lesson entry.',
+      'Tap H1–H6 on the HARMONICS key to select one (amber = selected, lit = on). Long-press one to open its explanation.',
       'The level slider takes the selection’s name (H1 LEVEL, H2 LEVEL…) and runs 0–100 %. You start with H1 100 %, H2 50 %, H3 33 % and the rest off.',
       'Tap PLAY to hear the stack as additive synthesis (a tone built by adding sines). You hear every change live.',
     ],
     changes: [
-      'Adding a harmonic changes the shape of each cycle, the timbre (tone color), not the pitch.',
+      'Adding a harmonic changes the shape of each cycle. You hear a new timbre (tone color), not a new pitch.',
       'While H1 is on, every layer fits inside its 220 repeats a second, so the pitch stays at 220 Hz. With only H2 up, the SUM repeats 440 times a second: an octave up.',
       'Stronger upper harmonics make a brighter, edgier tone. Fewer make it purer.',
     ],
@@ -408,7 +408,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
     },
     seeing: [
       'One wave (amber) being pulled apart into its sine ingredients (blue). The card of bars below is the SPECTRUM.',
-      'Each bar is one ingredient: its place is its harmonic number, its height its strength. The bars hold still while the waves travel.',
+      'Each bar is one ingredient: its place shows its harmonic number and its height shows its strength. The bars hold still while the waves travel.',
       'RECIPE names the mix, UNMIX shows how far it’s separated (%), and F0 is the fundamental (220 Hz).',
     ],
     control: [
@@ -427,7 +427,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
       'Missing harmonics, like the even ones in HOLLOW (odd), show up as gaps in the spectrum and give the tone a different timbre.',
     ],
     tryThis: [
-      'Pick PURE and slide UNMIX up. One sine comes apart into just one ingredient and one bar.',
+      'Pick PURE and slide UNMIX up. A pure sine can’t be split, so you see just one ingredient and one bar.',
       'Pick HOLLOW (odd). You see three bars, with gaps where the even harmonics would be.',
       'Pick BRIGHT (all) and push UNMIX to 100 %. You get six ingredients and six bars, shorter as the harmonic number rises (the last two look the same height).',
     ],
@@ -436,26 +436,26 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
   // ── Module 13 · WHY MEASUREMENT TOOLS EXIST ──────────────────────────────
   m13: {
     intro: {
-      learning: 'Ears estimate and meters measure. Which real tool answers which question about sound, and why dBFS is digital level, not loudness or SPL.',
+      learning: 'Ears estimate and meters measure. See which real tool answers which question about sound, and why dBFS is digital level, not loudness or sound pressure level (SPL).',
       start: 'Read the cards below the display. Tap Waveform and say “ah”, then come back with ‹ and try the Tuner & Frequency Counter.',
     },
     seeing: [
-      'An animated chain: a source, the air and a microphone. That’s the path every measuring tool listens to.',
+      'An animated chain: a source, the air and a microphone. Every measuring tool picks up sound at the end of this path.',
       'Below the display, each card names a question the course raised and the real tool that answers it.',
       'The readout says CHAIN — SOURCE → AIR → MIC. The display is a model; the tools behind the cards measure real sound.',
     ],
     control: [
       'There’s nothing to set here. This module is for reading and choosing a tool.',
-      'Tap a card to open that tool: SPL Meter, Tuner & Frequency Counter, RTA, Spectrogram, Waveform, RT60 or Signal Generator. Long-press a card for its guided-lesson entry.',
+      'Tap a card to open that tool: SPL Meter, Tuner & Frequency Counter, RTA, Spectrogram, Waveform, RT60 or Signal Generator. Long-press a card to open its explanation.',
       'Tap the tool’s ‹ to come back. The course keeps your place.',
     ],
     changes: [
       'Nothing on this display reacts to settings. Each card swaps the model for a live measurement.',
-      'Ears adapt, compare and tire; instruments hold steady. The meter gives you the number; the model explains it.',
+      'Your ears adapt, compare and get tired, but a meter stays steady. The meter gives you the number, and the model explains what it means.',
       'Where a reading says dBFS · uncalibrated, it’s digital level that hasn’t been checked against a reference meter.',
     ],
     teaches: [
-      'Measurement tools exist because ears estimate and meters measure.',
+      'We use measurement tools because our ears can only estimate.',
       'Each question has its tool: how loud, what frequency, what recipe, how it changes over time, what the pressure does, how long a room rings.',
       'dBFS is level inside the phone’s digital system. It isn’t loudness, and it isn’t SPL (sound pressure level in the air).',
     ],
@@ -469,7 +469,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
   // ── Module 14 · THE FULL PLAYGROUND ──────────────────────────────────────
   m14: {
     intro: {
-      learning: 'How the whole model fits together: a speaker moves, air squeezes and stretches, a graph describes it. Size, rate, recipe and phase each change something different.',
+      learning: 'How the whole model fits together: a speaker moves, air squeezes and stretches, and a graph describes it. Size, rate, recipe and phase each change something different.',
       start: 'Read YOU BUILT THE WHOLE MODEL, one line per module. Then answer the three CHECK YOURSELF questions before you read any explanation.',
     },
     seeing: [
@@ -503,7 +503,7 @@ export const FOUNDATIONS_SCREEN_GUIDES: Record<FoundationsStepKey, ScreenGuide> 
  *  gives the answer away — the screen hides its own reading until then. */
 export const FOUNDATIONS_M7_COVER_GUIDE: ScreenGuide = {
   intro: {
-    learning: 'What the wavy line on every recording screen really describes. Calling your answer before you check it helps a wrong idea give way to the right one.',
+    learning: 'What the wavy line on every recording screen really describes. Saying your answer before you check it helps you swap a wrong idea for the right one.',
     start: 'Read the question on the display. Say your answer out loud, and why. Then tap TIME or SPACE.',
   },
   seeing: [
@@ -516,8 +516,8 @@ export const FOUNDATIONS_M7_COVER_GUIDE: ScreenGuide = {
     'FREEZE, PROBE and FREQ (110 Hz or 220 Hz) wait for your answer; PLAY already works.',
   ],
   changes: [
-    'Your answer opens a graph of one wave, then a second view of it on a tap, and the text that explains them.',
-    'Calling it first, then checking, is how a wrong idea gets replaced by the right one.',
+    'Your answer opens a graph of one wave and the text that explains it. One more tap adds a second view of the same wave.',
+    'When you answer first and then check, it is easier to replace a wrong idea with the right one.',
   ],
   teaches: [
     'One wave can be read in two different ways, and the two readings are linked.',
@@ -533,7 +533,7 @@ export const FOUNDATIONS_M7_COVER_GUIDE: ScreenGuide = {
 export const FOUNDATIONS_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A review of the whole course: one sound, air squeezing and stretching, described by its size, rate, wavelength, pitch, loudness, phase and harmonics.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'You’ve reached the end of Foundations of Sound. Any modules not done yet are listed first, each with what is still to do.',
@@ -549,7 +549,7 @@ export const FOUNDATIONS_END_GUIDE: ScreenGuide = {
     'Going back to practice or review never undoes a module you’ve already done.',
   ],
   teaches: [
-    'Every module adds one property to the same picture of sound: size, rate, spacing, pitch, loudness, phase and recipe.',
+    'The modules build one picture of sound, one property at a time: size, rate, spacing, pitch, loudness, phase and recipe.',
     'One sound can be described in several ways: by its waveform, its wavelength and its spectrum.',
   ],
   tryThis: [
@@ -562,7 +562,7 @@ export const FOUNDATIONS_END_GUIDE: ScreenGuide = {
 export const PLAYGROUND_SCREEN_GUIDE: ScreenGuide = {
   intro: {
     // PG-01 (owner 2026-11-15, "build waves 1 thru 3", D62): the same line as the page's subtitle.
-    learning: 'Best after Foundations of Sound; every control here was taught there. Here they all act on one sound at once: some changes you can hear, some you can only see.',
+    learning: 'Best after Foundations of Sound, which teaches the main ideas used here. In the Playground, all the controls act on one sound at once: some changes you can hear, some you can only see.',
     start: 'Note λ at 290 Hz, then slide FREQ to about 580 Hz. Next, pick SQUARE in the SOURCE tray and count the lines in the SPECTRUM.',
   },
   seeing: [
@@ -572,13 +572,13 @@ export const PLAYGROUND_SCREEN_GUIDE: ScreenGuide = {
   ],
   control: [
     'FREQ fader: 55 Hz–3.5 kHz, starting at 290 Hz. LEVEL fader: −48 to −16 dBFS, starting at −38.',
-    'SOURCE tray: SINE, SQUARE, SAW or TRIANGLE. Its MORE CONTROLS fold holds WHITE, PINK or BROWN NOISE, SLOW SWEEP or FAST SWEEP, and for a wave HARMONIC RICHNESS (ALL HARMONICS, FIRST 3, FUNDAMENTAL) and PHASE · POLARITY.',
+    'SOURCE tray: SINE, SQUARE, SAW or TRIANGLE. Its MORE CONTROLS section holds WHITE, PINK or BROWN NOISE, SLOW SWEEP or FAST SWEEP, and for a wave HARMONIC RICHNESS (ALL HARMONICS, FIRST 3, FUNDAMENTAL) and PHASE · POLARITY.',
     'Then FX: STEREO BALANCE, DELAY (DELAY OFF, 30 ms, 120 ms, 400 ms) and EQ LOW-PASS (EQ OFF, LPF 2 kHz, LPF 500 Hz). Q 0.7 (smooth) or Q 4 (peaked) work once a low-pass is on.',
-    'PLAY / STOP: you hear every change live, after a hearing reminder. Long-press any control for its guided-lesson entry.',
+    'PLAY / STOP: you hear every change live, after a hearing reminder. Long-press any control to open its explanation.',
   ],
   changes: [
-    'Raise FREQ: shorter λ and PERIOD, tighter air spacing, more WAVEFORM cycles; the SPECTRUM line moves right.',
-    'SQUARE, SAW and TRIANGLE add harmonics (lines). A low-pass shortens lines above its cutoff, more the farther above; Q 4 adds a peak there.',
+    'As FREQ rises, λ, PERIOD and air spacing shrink. WAVEFORM adds cycles and the SPECTRUM line moves right.',
+    'SQUARE, SAW and TRIANGLE add harmonics (lines). A low-pass shortens lines above its cutoff, higher ones more. Q 4 adds a peak at the cutoff.',
     'On one source, PHASE and POLARITY move the WAVEFORM but can’t be heard. Noise has no pitch: a smooth SPECTRUM, flat for WHITE, sloping for PINK, steeper for BROWN.',
   ],
   teaches: [

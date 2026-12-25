@@ -145,7 +145,7 @@ export function AmpLabHomeScreen() {
     // a silent tap on the web preview (B-018/B-062).
     confirmDialog(
       'Start a fresh practice run?',
-      'Starts a fresh practice run: clears your answered checks and your latest final attempt. Completed modules and your best final result are kept. Nothing else in the app is affected.',
+      'This clears your answered checks and your latest final attempt. Completed modules and your best final result are kept. Nothing else in the app is affected.',
       'Start over',
       () => {
         void resetAmpProgress().then(setProgress);
@@ -213,7 +213,7 @@ export function AmpLabHomeScreen() {
             style={styles.resumeBtn}
             onPress={() => navigation.navigate('AmpModule', { id: resumeTarget })}
             accessibilityRole="button"
-            accessibilityLabel={`${doneCount ? 'Resume' : unreadable ? 'Open' : 'Start'} at module ${AMP_MODULES.find((m) => m.id === resumeTarget)?.num}`}
+            accessibilityLabel={`${doneCount ? 'Resume at' : unreadable ? 'Open' : 'Start at'} module ${AMP_MODULES.find((m) => m.id === resumeTarget)?.num}`}
           >
             <Text style={styles.resumeText}>
               {doneCount ? 'RESUME' : unreadable ? 'OPEN' : 'START'} · MODULE {AMP_MODULES.find((m) => m.id === resumeTarget)?.num} ›

@@ -381,9 +381,9 @@ export function model11(v: BenchValues): Model11 {
   const levelTxt = fmtDb(here.db);
   const phaseTxt = fmtDegrees(here.phaseDeg);
   const bezel: BezelItem[] = [
-    { k: 'CUTOFF', v: cutoffTxt, vA11y: `cutoff frequency ${spoken(cutoffTxt)}` },
-    { k: 'LEVEL', v: levelTxt, vA11y: `level ${spoken(levelTxt)}, output against input` },
-    { k: 'PHASE', v: phaseTxt, vA11y: `phase ${spoken(phaseTxt)}, ${here.phaseDeg > 0.05 ? 'the output runs ahead of the input' : here.phaseDeg < -0.05 ? 'the output runs behind the input' : 'the output in step with the input'}` },
+    { k: 'CUTOFF', v: cutoffTxt, vA11y: `${spoken(cutoffTxt)}` },
+    { k: 'LEVEL', v: levelTxt, vA11y: `${spoken(levelTxt)}, output against input` },
+    { k: 'PHASE', v: phaseTxt, vA11y: `${spoken(phaseTxt)}, ${here.phaseDeg > 0.05 ? 'the output runs ahead of the input' : here.phaseDeg < -0.05 ? 'the output runs behind the input' : 'the output is in step with the input'}` },
   ];
 
   const rTxt = fmtOhms(p.R);
@@ -392,7 +392,7 @@ export function model11(v: BenchValues): Model11 {
   const freqTxt = fmtHertz(p.freq);
   const waves = p.view === 'waves';
   const summary =
-    `A test signal feeds the ${rTxt} resistor and the ${cTxt} capacitor in series, with the output taken across the ${lp ? 'capacitor (LOW-PASS)' : 'resistor (HIGH-PASS)'} and ${loadTxt}. ` +
+    `A test signal feeds the ${rTxt} resistor and the ${cTxt} capacitor in series. The output is taken across the ${lp ? 'capacitor (LOW-PASS)' : 'resistor (HIGH-PASS)'}, with ${loadTxt}. ` +
     `At ${freqTxt}, LEVEL reads ${levelTxt} and PHASE reads ${phaseTxt}. CUTOFF reads ${cutoffTxt}. ` +
     (waves ? 'The display shows the level graph and, on the scope, the input and output waves at FREQ.' : 'The display shows the circuit and the level graph.');
 

@@ -52,9 +52,9 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
     phones: true,
     words: {
       subject: 'a commentator at a desk with a mic fixed on an arm in front of the mouth',
-      looking: 'From above · the commentator, a mic fixed on its arm · the side in the corner',
+      looking: 'From above · the commentator, a mic fixed on its arm · the side view in the corner',
       prompt: 'TURN the head to follow the play both ways, then LOOK down at the notes. Watch the distance and the angle at the fixed mic.',
-      done: 'The arm holds the mic; the mouth moves. A commentator who follows the play leaves a fixed mic’s axis and drifts away from it — the voice dulls and drops. A headset boom turns with the head and keeps one distance: that is why most commentary positions use one.',
+      done: 'The arm holds the mic still while the mouth moves. A commentator who follows the play leaves a fixed mic’s axis and drifts away from it — the voice dulls and drops. A headset boom turns with the head and keeps one distance: that is why most commentary positions use one.',
     },
   });
   const spill = useSpillStep({
@@ -91,8 +91,8 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
     box: (gap) => ({ u0: -650, u1: 1250, v0: -640, v1: gap + 640 }),
     words: {
       looking: 'From above · you and your partner at the desk · the field to the right',
-      prompt: 'Choose a MIC, then turn the PARTNER toward you and move the SEATS. Read how much lower the partner’s voice arrives at your mic — by distance, and by the pattern.',
-      done: 'A close mic does most of the work: a few centimeters from your lips against most of a meter to your partner’s. Then the pattern: a boom on the partner’s side puts them behind the capsule; a figure-8 has them at its side. When the partner turns to you, they come closer and more in front — listen to each channel while the other talks.',
+      prompt: 'Choose a MIC, then turn the PARTNER toward you and move the SEATS. Read how much quieter the partner’s voice is at your mic — from the distance, and from the pattern.',
+      done: 'A close mic does most of the work: a few centimeters from your lips against most of a meter to your partner’s. Then the pattern: a boom on the side toward your partner puts them behind the capsule; a figure-8 has them at its side. When the partner turns to you, their mouth comes closer and points toward your mic — listen to each channel while the other talks.',
     },
   });
   return [turn, spill];
@@ -101,7 +101,7 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
 const B09Sound = makeBroadcastSound({
   v2: V2,
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a commentator who turns to follow the play, or reads down, drifts off a fixed mic’s axis and sounds duller. A headset boom turns with the head. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: a commentator who turns to follow the play, or looks down to read, drifts off a fixed mic’s axis and sounds duller. A headset boom turns with the head. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real commentator sounds depends on the voice, the mic, the position and the stadium. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -122,15 +122,15 @@ const B09Setting = makeBroadcastSetting({
       words: {
         looking: 'A signal-flow drawing · the commentary mics, the crowd, the producer · where each one goes',
         prompt: 'TRACE each source. Then hold the MIC KEY on cough and on talkback, switch the RETURN to the whole program, and take the CROWD off its channel — and read what goes wrong.',
-        done: 'Each commentator on their own channel to the program and the recorder, hearing themselves directly; their return is the program minus their own voices with the producer’s cues; the crowd on its own channel: a clean plan.',
+        done: 'This is a clean plan. Each commentator has their own channel to the program and the recorder, and hears themselves directly. Their return is the program minus their own voice, plus the producer’s cues. The crowd has its own channel.',
       },
       points: [
         { title: 'COUGH AND TALKBACK', text: 'Check where the mic goes while each key is held — off everything for a cough, to the producer only for talkback — before the event, not during it.' },
         { title: 'THE RETURN', text: 'A commentator hears the program minus their own voice, plus the producer’s cues interrupting it (IFB, interruptible foldback). Their own voice comes back directly in their headphones, never late through the chain.' },
-        { title: 'THE CROWD HAS ITS OWN MICS', text: 'The commentary mic is for the voice; the crowd’s energy comes from its own mics on its own channels, added on purpose. A private word off the air stays off the program.' },
+        { title: 'THE CROWD HAS ITS OWN MICS', text: 'The commentary mic is for the voice; the crowd’s energy comes from its own mics on its own channels, added on purpose. Private talk must stay off the program.' },
       ],
     }),
-  hearing: `${BROADCAST_HEARING} Closed earcups reduce some of the crowd at the ear, but a headset is not hearing protection unless it is rated as such: start the return low, set it under real crowd noise, and plan protection with the venue’s safety lead.`,
+  hearing: `${BROADCAST_HEARING} Closed earcups reduce some of the crowd noise at the ear, but a headset is not hearing protection unless it is rated as such: start the return low, set it under real crowd noise, and plan protection with the venue’s safety lead.`,
 });
 
 export const B09_PAGES: Partial<Record<SourcePageId, PageFn>> = { sound: B09Sound, setting: B09Setting };

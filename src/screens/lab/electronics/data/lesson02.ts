@@ -69,7 +69,7 @@ export const LESSON_02: ElectronicsLessonDef = {
   purpose:
     'A schematic is the map every technician works from: it shows the circuit as designed, and a build is checked against it. You’ll see how its nodes, wires and reference point match the holes and rails of a breadboard, and why current flows only around a complete loop.',
   points: [
-    'A node is every point joined by wire. A long wire, a rail and a breadboard row can each be one node: electrically, every point on one node is at the same voltage.',
+    'A node is a group of points joined together by wire. A long wire, a rail and a breadboard row can each be one node: electrically, every point on one node is at the same voltage.',
     'The reference point, marked 0 V REF, is the node every voltage on the page is measured from. Whoever draws the circuit chooses it, and it is not necessarily connected to earth ground.',
     'On a schematic, a dot where wires meet is a junction: the wires are joined. Two wires that cross with no dot are not joined.',
     'On a breadboard, the five holes of one row on one side of the center gap are joined inside the board: one node. The rails are long strips along the edge for the supply, and on some boards each rail is split in the middle.',
@@ -113,7 +113,7 @@ export const LESSON_02: ElectronicsLessonDef = {
         id: 'wiring',
         label: 'WIRING',
         range: 'CORRECT LOOP / WRONG ROW / BROKEN RAIL / NO RETURN',
-        note: 'Picks how the board is wired: the correct loop or one of three wiring faults. A circuit change, so POWER must be OFF.',
+        note: 'Picks how the board is wired: the correct loop or one of three wiring faults. Changing this setting changes the circuit, so POWER must be OFF.',
       },
       {
         id: 'switch',
@@ -204,7 +204,7 @@ export const LESSON_02: ElectronicsLessonDef = {
         {
           id: 'c_half',
           text: '2.5 mA: each half of the rail carries half of the current.',
-          why: 'Current does not share between two halves that are not joined. With the loop open at the split, no current flows through either half: 0 mA.',
+          why: 'Current cannot split between two halves that are not joined. With the loop open at the split, no current flows through either half: 0 mA.',
         },
       ],
       correctId: 'b_open',
@@ -262,7 +262,7 @@ export const LESSON_02: ElectronicsLessonDef = {
     {
       title: 'Other symbols you will meet in this lab',
       body: [
-        'A capacitor is drawn as two plates with a gap between them. A polarized capacitor has one curved plate or a + mark beside its + lead.',
+        'A capacitor is drawn as two plates with a gap between them. A polarized capacitor (one that must be connected the right way around) has one curved plate or a + mark beside its + lead.',
         'On the part itself, a common electrolytic capacitor (a polarized part) marks its − lead with a stripe printed with minus signs. Other polarized parts mark their leads in other ways, so read each part’s own marking. Fitted backward, a polarized capacitor can be damaged and can overheat.',
         'A diode is drawn as a triangle pointing at a bar. Conventional current flows through a diode in the direction the triangle points, and the bar marks the lead called the cathode.',
       ],
@@ -271,7 +271,7 @@ export const LESSON_02: ElectronicsLessonDef = {
       title: 'Boards, traces and connectors',
       body: [
         'A breadboard row, a copper trace on a printed circuit board (PCB) and a connector are all physical ways to make the joins a schematic shows.',
-        'A row, a trace or a connector adds no new meaning to the schematic: the circuit is the same whichever way the joins are made.',
+        'Using a row, a trace or a connector does not change the schematic: the circuit is the same whichever way the joins are made.',
       ],
     },
   ],
@@ -309,7 +309,7 @@ export const LESSON_02: ElectronicsLessonDef = {
       anchor: ['ew.02.view', 'ew.02.drawing', 'ew.02.readouts'],
       do: 'Tap VIEW and pick BREADBOARD.',
       notice:
-        'The resistor’s left lead is one row away from the switch’s right lead. The LOOP line reads LOOP OPEN: the resistor is not in the switch’s row.',
+        'The resistor’s left lead is one row away from the switch’s right lead. The LOOP line reads OPEN, because the resistor is not in the switch’s row.',
       why: 'The five holes of a row on one side of the center gap are joined inside the board: one node. Separate rows are separate nodes, so nothing joins the switch to the resistor.',
       target: { control: 'view', value: 'breadboard' },
     },
@@ -336,7 +336,7 @@ export const LESSON_02: ElectronicsLessonDef = {
       do: 'Tap WIRING and pick CORRECT LOOP.',
       notice:
         'Every join now matches the schematic: the resistor shares the switch’s row, and its return wire reaches the − rail on the source’s half.',
-      why: 'A build is checked against its schematic node by node before power goes on. A wrong row, a split rail or a missing return each leaves the loop open.',
+      why: 'A build is checked against its schematic node by node before power goes on. A wrong row, a split rail or a missing return leaves the loop open.',
       target: { control: 'wiring', value: 'correct_loop' },
     },
     {
@@ -369,7 +369,7 @@ export const LESSON_02: ElectronicsLessonDef = {
   task: [
     {
       id: 'e02_t1',
-      text: 'With VIEW on BREADBOARD, pick each WIRING fault in turn: WRONG ROW, BROKEN RAIL and NO RETURN. For each one, find where the loop is open. The LOOP line names the point.',
+      text: 'With POWER OFF and VIEW on BREADBOARD, pick each WIRING fault in turn: WRONG ROW, BROKEN RAIL and NO RETURN. For each one, find where the loop is open. The LOOP line names the point.',
       proof: ['e02_wrong_row', 'e02_broken_rail', 'e02_no_return'],
     },
     {

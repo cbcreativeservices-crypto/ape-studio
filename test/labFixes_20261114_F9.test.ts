@@ -7,6 +7,7 @@
  * docs/labs/novice_audit_2026_11_14/fixes/F9_REPORT.md.
  *
  * Every test here would have failed before its fix.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -378,7 +379,7 @@ describe('F9-P2-4 · check cards: a reason per wrong option, the answer only aft
     // card now says "Nothing is lost and there is no score." itself, so the guide no longer repeats it.
     assert.match(G, /Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation\.'/);
     assert.doesNotMatch(G, /Nothing is lost and there is no score\./);
-    assert.match(G, /A wrong one says why that one is not it \(a second wrong pick adds the explanation\)/);
+    assert.match(G, /A wrong answer tells you why it doesn’t fit \(a second wrong pick adds the explanation\)/);
   });
 });
 
@@ -403,8 +404,8 @@ describe('F9-P2-5 · end screens: each row names what it is missing; WHERE TO ST
     assert.match(code('src/screens/lab/micselect/MicSelectLabScreen.tsx'), /howItCounts=\{MICSEL_HOW_IT_COUNTS\}/);
   });
   it('both end guides start from WHERE TO START (their text never depends on the learner’s state)', () => {
-    assert.match(read(`${M}/mikingScreenGuides.ts`), /start: 'Read WHERE TO START at the top: it names the next thing to do from where you are\./);
-    assert.match(read('src/screens/lab/micselect/micSelectScreenGuides.ts'), /start: 'Read WHERE TO START at the top: it names the next thing to do from where you are\./);
+    assert.match(read(`${M}/mikingScreenGuides.ts`), /start: 'Read WHERE TO START at the top: it tells you what to do next\./);
+    assert.match(read('src/screens/lab/micselect/micSelectScreenGuides.ts'), /start: 'Read WHERE TO START at the top: it tells you what to do next\./);
   });
 });
 
@@ -518,8 +519,8 @@ describe('F9-P3-1 · Microphone Selection: "done" = work done (owner decision 1)
     const keys = [...src.matchAll(/^\s{4}key: '([a-z]+)',$/gm)].map((m) => m[1]);
     const goals = src.slice(src.indexOf('export const MICSEL_GOALS'), src.indexOf('const MICSEL_READING'));
     for (const k of keys) assert.match(goals, new RegExp(`\\n  ${k}: '`), k);
-    assert.match(src, /Opening it does not count it\./);
-    assert.match(read('src/screens/lab/micselect/micSelectScreenGuides.ts'), /Opening a module does not count it\./);
+    assert.match(src, /Just opening a module is not enough\./);
+    assert.match(read('src/screens/lab/micselect/micSelectScreenGuides.ts'), /Just opening a module is not enough\./);
     assert.doesNotMatch(read('src/screens/lab/micselect/micSelectScreenGuides.ts'), /as soon as you open it/);
   });
 });

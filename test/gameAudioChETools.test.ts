@@ -18,6 +18,7 @@
  *      word; the checks need the tool names; the correct option is never the
  *      longest; page 21 never calls the lab procedural.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -118,7 +119,7 @@ describe('page 20: what each idea is called', () => {
     const state = gaToolRowSpoken(GA_TOOL_MAP.find((r) => r.id === 'state')!);
     assert.match(state, /^State\. /);
     assert.match(state, /Wwise: State, in a State Group\./);
-    assert.match(state, /Unity: no close idea of its own\./);
+    assert.match(state, /Unity: no close match\./);
     assert.ok(!state.includes(GA_TOOL_NONE));
   });
 });
@@ -210,7 +211,7 @@ describe('page 20: what to look for where a tool has a dash (audit 2, L-05)', ()
   });
   it('the card read aloud says the dash in words and what to look for', () => {
     const ev = gaToolRowSpoken(ROW('event'));
-    assert.match(ev, /Unity: no close idea of its own\. No event layer\. A script tells an Audio Source to play an Audio Clip\./);
+    assert.match(ev, /Unity: no close match\. No event layer\. A script tells an Audio Source to play an Audio Clip\./);
   });
 });
 

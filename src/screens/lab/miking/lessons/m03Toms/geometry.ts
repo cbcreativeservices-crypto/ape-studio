@@ -24,9 +24,9 @@ function tomParts(key: string, d: PlacedDrum, name: string, listIn: readonly str
     { id: `${key}.batter`, label: `${name} batter head`, short: 'batter', role: 'The top head, struck by the sticks. The attack starts here.', moving: true, clearance: D.headClear, prov: size, listIn: [...listIn], solid: S.batter },
     { id: `${key}.reso`, label: `${name} resonant head`, short: 'bottom head', role: 'The bottom head. The air inside drives it: it carries much of the drum’s ring and low end — no wires, unlike a snare.', moving: true, clearance: D.resoClear, prov: size, listIn: [...listIn], variants: resoVariants, solid: S.reso! },
     { id: `${key}.shell`, label: `${name} shell`, short: 'shell', role: 'The shell between the heads, usually wood. With the air inside, it couples the two heads.', prov: d.spec.tShell.prov, listIn: [...listIn], solid: S.shell },
-    { id: `${key}.hoop`, label: `${name} hoop (the rim)`, short: 'rim', role: 'The hoop, usually metal, holding the batter head — the rim the starting points read from. Rim hits strike it.', prov: d.spec.hoop.t.prov, listIn: [...listIn], solid: S.hoopTop },
+    { id: `${key}.hoop`, label: `${name} hoop (the rim)`, short: 'rim', role: 'The hoop, usually metal, holding the batter head. The starting points are measured from this rim. Rim hits strike it.', prov: d.spec.hoop.t.prov, listIn: [...listIn], solid: S.hoopTop },
     { id: `${key}.hoopBottom`, label: `${name} bottom hoop`, short: 'bottom rim', role: 'The hoop holding the resonant head.', prov: d.spec.hoop.t.prov, listIn: [], variants: resoVariants, solid: S.hoopBottom! },
-    { id: `${key}.lugs`, label: `${name} lugs and rods`, short: 'lugs', role: 'The tension rods and lugs that tune each head. A mic aimed at the shell between two lugs is not a starting point.', prov: d.spec.rods.n.prov, listIn: [...listIn], solid: S.lugs },
+    { id: `${key}.lugs`, label: `${name} lugs and rods`, short: 'lugs', role: 'The tension rods and lugs that tune each head. This lesson has no starting point for a mic aimed at the shell between two lugs.', prov: d.spec.rods.n.prov, listIn: [...listIn], solid: S.lugs },
   ];
 }
 
@@ -71,10 +71,10 @@ const parts: Part[] = [
   ...tomParts('tom2', TOM2, '12 in tom', RACK),
   ...tomParts('tom1', TOM1, '10 in tom', RACK),
   ...tomParts('floor', FLOOR, 'floor tom', FLOORS, ['rack', 'floor']),
-  ...FLOOR_LEGS.map<Part>((l, i) => ({ id: `floor.leg${i}`, label: 'floor-tom leg', short: 'leg', role: 'One of the floor tom’s three legs, standing on the floor: a bottom mic and its cable keep clear.', prov: legs.n.prov, listIn: i === 0 ? [...FLOORS] : [], solid: { kind: 'capsule', a: l.top, b: l.foot, r: legs.r.mm } })),
+  ...FLOOR_LEGS.map<Part>((l, i) => ({ id: `floor.leg${i}`, label: 'floor-tom leg', short: 'leg', role: 'One of the floor tom’s three legs, standing on the floor. Keep a bottom mic and its cable clear of it.', prov: legs.n.prov, listIn: i === 0 ? [...FLOORS] : [], solid: { kind: 'capsule', a: l.top, b: l.foot, r: legs.r.mm } })),
   { id: 'mount', label: 'tom holder', short: 'holder', role: 'The holder standing on the kick’s shell, with an arm to each rack tom. A boom’s path goes around it.', prov: ill('no source gives the mount’s geometry (names only)'), listIn: [...RACK], solid: { kind: 'capsule', a: MOUNT.base, b: MOUNT.top, r: 12 } },
   ...MOUNT.arms.map<Part>((a, i) => ({ id: `mount.arm${i}`, label: 'tom holder', short: 'holder', role: 'An arm of the tom holder.', prov: ill('no source gives the mount’s geometry'), listIn: [], solid: { kind: 'capsule', a: MOUNT.top, b: a, r: 9 } })),
-  { id: 'crash1', label: 'crash cymbal (16 in)', short: 'crash', role: 'A crash above the small tom and the hi-hat side: loud, and it swings when struck.', prov: layout, clearance: D.cymbalClear, listIn: [...RACK], solid: cymHull('crash1') },
+  { id: 'crash1', label: 'crash cymbal (16 in)', short: 'crash', role: 'A crash above the small tom, on the hi-hat side: loud, and it swings when struck.', prov: layout, clearance: D.cymbalClear, listIn: [...RACK], solid: cymHull('crash1') },
   { id: 'crash2', label: 'crash cymbal (18 in)', short: 'crash', role: 'A crash above the 12 in tom: the cymbal a tom mic hears most — and one a mic’s rejection can be aimed at.', prov: layout, clearance: D.cymbalClear, listIn: [...RACK], solid: cymHull('crash2') },
   { id: 'ride', label: 'ride cymbal (20 in)', short: 'ride', role: 'The ride, above and beside the floor tom.', prov: layout, clearance: D.cymbalClear, listIn: [...FLOORS], solid: cymHull('ride') },
   { id: 'hihat', label: 'hi-hat', short: 'hi-hat', role: 'The hi-hat, across the kit on the player’s left.', prov: layout, listIn: [], solid: cymHull('hihat') },
@@ -101,7 +101,7 @@ export const TOMS_MODEL: InstrumentModel = {
     { id: 'r.strike2', partId: 'tom2.batter', label: '12 in strike', anchor: TOM2.c, prov: ill('the strike drawn at the center'), variants: ['rack'], note: 'The stick strikes the 12 in tom’s batter head: its attack starts here.' },
     { id: 'r.strike1', partId: 'tom1.batter', label: '10 in strike', anchor: TOM1.c, prov: ill('the strike drawn at the center'), variants: ['rack'], note: 'The stick strikes the 10 in tom’s batter head.' },
     { id: 'r.strikeF', partId: 'floor.batter', label: 'floor tom strike', anchor: FLOOR.c, prov: ill('the strike drawn at the center'), variants: ['floor', 'open'], note: 'The stick strikes the floor tom’s batter head: its attack starts here.' },
-    { id: 'r.resoF', partId: 'floor.reso', label: 'floor tom bottom head', anchor: pointOn(FF, 0, 0, FF.depth), prov: FLOOR.spec.depth.prov, variants: ['floor'], note: 'The resonant head radiates downward: much of the floor tom’s ring and low end leave here.' },
+    { id: 'r.resoF', partId: 'floor.reso', label: 'floor tom bottom head', anchor: pointOn(FF, 0, 0, FF.depth), prov: FLOOR.spec.depth.prov, variants: ['floor'], note: 'The resonant head radiates downward: much of the floor tom’s ring and low end leaves here.' },
     { id: 'r.openF', partId: 'floor.shell', label: 'open bottom', anchor: pointOn(FF, 0, 0, FF.depth), prov: FLOOR.spec.depth.prov, variants: ['open'], note: 'With the bottom head off, the air and the sound leave straight out of the open end.' },
   ],
   surfaces: [

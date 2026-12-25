@@ -47,7 +47,7 @@ export type VoiceSoundSpec = {
 };
 
 const AIR_LABEL: Record<AirKind, string> = { vowel: 'A VOWEL', plosive: 'P, B OR T', sibilant: 'S' };
-const AIR_WORD: Record<AirKind, string> = { vowel: 'SOUND ONLY', plosive: 'A PUFF', sibilant: 'A HISS' };
+const AIR_WORD: Record<AirKind, string> = { vowel: 'NOTHING', plosive: 'A PUFF', sibilant: 'A HISS' };
 
 export function makeVoiceSound(spec: VoiceSoundSpec): PageFn {
   return function VoiceSound(p: PageProps) {
@@ -130,7 +130,7 @@ export function makeVoiceSound(spec: VoiceSoundSpec): PageFn {
             <Card>
               <Point title={spec.air[kind].title.toUpperCase()}>{spec.air[kind].text}</Point>
             </Card>
-            {tried.size === 3 ? <Note tone="ok">A vowel sends out sound only; a P, B or T also pushes a puff of air straight out along the mouth’s axis; an S sends a narrow hiss forward. The air and the hiss both travel along the axis — off it, much less of them.</Note> : null}
+            {tried.size === 3 ? <Note tone="ok">A vowel sends out sound only; a P, B or T also pushes a puff of air straight out along the mouth’s axis; an S sends a narrow hiss forward. The air and the hiss both travel along the axis, so there is much less of them off to the side.</Note> : null}
           </>
         ),
       },
@@ -159,7 +159,7 @@ export function makeVoiceSound(spec: VoiceSoundSpec): PageFn {
 
 /** The voice family's hearing note (BEFORE ANY MIC). */
 export const VOICE_HEARING =
-  'Protect hearing — the singer’s and yours. Keep the headphone and monitor mix comfortable: a useful balance should never need a dangerous level. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that — limits for PEOPLE, measured where a person listens; a mic’s maximum SPL rating says nothing about them. If a singer reports pain, ringing or a change in their hearing, stop and deal with the level.';
+  'Protect hearing — the singer’s and yours. Keep the headphone and monitor mix comfortable: a useful balance should never need a dangerous level. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens. A mic’s maximum SPL rating says nothing about what is safe for your ears. If a singer reports pain, ringing or a change in their hearing, stop and deal with the level.';
 
 export type VoiceSettingSpec = {
   /** The hearing note (warn). */
@@ -209,7 +209,7 @@ export function makeVoiceSetting(spec: VoiceSettingSpec): PageFn {
               ))}
             </Card>
             <Note tone="warn">{spec.hearing}</Note>
-            <Body>Then the checks.</Body>
+            <Body>Now answer the checks.</Body>
             <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'setting')} answers={answers} onAnswered={onAnswered} />
           </>
         ),

@@ -75,10 +75,10 @@ export const WORDS: WindPartWords = {
     long: 'The long joint, rising beside the wing joint: the left thumb’s keys for the low notes. The point one third of the way down from the bell is on this joint.',
     bell: 'The bell joint at the top, above the player’s head. Only the very lowest note — every hole closed — comes mainly from here.',
   },
-  keys: 'Finger holes and keys spread along the folded tube — the left hand on the wing joint, the right on the boot, both thumbs working long rods. As the pitch rises, the first open hole moves closer to the reed: down the long joint, around the boot and up the wing — and the sound leaves there.',
-  exciter: { label: 'double reed and bocal', short: 'reed', role: 'The double reed at the lips on its curved bocal. Close to it, a mic hears the reed’s edge, the breath and the tonguing — and it is the most delicate part.' },
+  keys: 'Finger holes and keys spread along the folded tube — the left hand on the wing joint, the right on the boot, both thumbs working keys on long rods. As the pitch rises, the first open hole moves closer to the reed: down the long joint, around the boot and up the wing — and the sound leaves there.',
+  exciter: { label: 'double reed and bocal', short: 'reed', role: 'The double reed at the lips on its curved bocal. Close to it, a mic hears the sharp edge of the reed’s sound, the breath and the tonguing. This is also the most delicate part of the bassoon.' },
   hands: 'Both hands on the keys — the left high on the wing joint, the right low on the boot — and both thumbs working keys behind. Nothing may sit in their way.',
-  player: 'The bassoonist, on a seat strap (or a harness, standing). The bassoon pivots a little as they breathe and phrase.',
+  player: 'The bassoonist, seated with a seat strap (or standing with a harness). The bassoon pivots a little as they breathe and phrase.',
   head: 'The player’s head, the reed at the lips. Keep a mic and its boom clear of the face, the bocal and the bell beside the head.',
 };
 
@@ -93,11 +93,11 @@ function model(Lt: Layout): InstrumentModel {
     regions: windRegions(Lt, {
       holes: 'Most notes leave from the first open hole — closer to the reed the higher the note: down the long joint, around the boot, up the wing joint.',
       end: 'The very lowest note — every hole closed — leaves from the bell at the top; for every note, some of the sound above about 400–500 Hz leaves by the bell too.',
-      exciter: 'The double reed and the breath: a mic close to the reed hears its edge and the tonguing.',
+      exciter: 'The double reed and the breath: a mic close to the reed hears the sharp edge of its sound and the tonguing.',
     }),
     variants: [
       { id: 'seated', label: 'SEATED', blurb: 'The bassoonist sits on a seat strap that holds the boot: the instrument across the body, the bell above the head to the left.' },
-      { id: 'standing', label: 'STANDING', blurb: 'The bassoonist stands, on a harness: the same hold, the bassoon farther from the floor and the legs.' },
+      { id: 'standing', label: 'STANDING', blurb: 'The bassoonist stands, with the bassoon on a harness: the hold is the same, but the bassoon is farther from the floor and the legs.' },
     ],
   });
   // The boot is one wide body round its two bores.

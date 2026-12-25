@@ -129,7 +129,7 @@ export const PHASE_WALK: Walk | undefined = {
   intro: PHASE_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls or screen parts named.
   walkIntro: {
-    learn: 'Why flipping a sound upside down is not the same as delaying it, and what cancels out.',
+    learn: 'Why flipping a sound upside down is not the same as delaying it, and what each can cancel.',
     next: 'You’ll flip and delay one side of a stereo sound yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -155,7 +155,7 @@ export const PHASE_WALK: Walk | undefined = {
       anchor: 'phase.out',
       hide: ['phase.graph'],
       title: 'L AND R',
-      line: 'At OUT, L is the amber line and R is the blue line. Each line is the sound’s wave, rising and falling. When they match, they draw as one line, amber with blue inside. A change to R pulls them apart.',
+      line: 'At OUT, L is the amber line and R is the blue line. Each line is the sound’s wave, rising and falling. When they match, you see one line, amber with blue inside. A change to R pulls them apart.',
       // "pulls the blue line away": in MONO (L+R) both lines are the sum.
       requires: [PHASE_NEEDS.apart],
     },
@@ -170,7 +170,7 @@ export const PHASE_WALK: Walk | undefined = {
       id: 'scale',
       anchor: 'phase.graph',
       title: 'HOW TO READ IT',
-      line: 'A frequency is how fast a sound vibrates, in Hz (hertz). Low, deep ones start at 0 Hz. High, bright ones go up to 4k (4,000 Hz). The line shows how much of each is kept. 100% is all of it. 0% is none.',
+      line: 'A frequency is how fast a sound vibrates, in Hz (hertz). The graph runs from low, deep ones at 0 Hz to high ones at 4k (4,000 Hz). The line shows how much of each is kept: 0% is none and 100% is all.',
       requires: [],
     },
     {

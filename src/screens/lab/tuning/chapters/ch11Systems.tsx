@@ -169,11 +169,11 @@ export function Ch11Systems({ ctx }: ChapterProps) {
           <Eyebrow>{sys.name.toUpperCase()} · C FIXED AT {root.toFixed(2)} Hz</Eyebrow>
           <TuningKeyboard system={sys} selected={sel} onSelect={setSel} rootHz={root} />
           {/* NEW COPY — the old legend promised ● and ▲ glyphs the keys never drew. */}
-          <Text style={styles.legend}>Keys never move. Each bar is that note’s signed distance from equal temperament — green exact · gold within 10 ¢ · orange beyond. Tap a key to inspect it.</Text>
+          <Text style={styles.legend}>The keys never move. The bar on each key shows how far that note sits above or below equal temperament — green exact · gold within 10 ¢ · orange beyond. Tap a key to inspect it.</Text>
         </Card>
       }
     >
-      <Lead>Every system on the same C, the same keys, the same sounds — only the ratios change.</Lead>
+      <Lead>Every system here uses the same C, the same keys and the same sounds. Only the ratios change.</Lead>
       <Card tone="math">
         <Eyebrow>{note.spelling}{sel === 7 ? ' (OCTAVE)' : ''} · {sys.shortName}</Eyebrow>
         <MathLine>ratio {note.value.exactLabel}{ctx.mathView ? ` ≈ ${note.value.decimalLabel}` : ''}</MathLine>
@@ -190,20 +190,20 @@ export function Ch11Systems({ ctx }: ChapterProps) {
               render={() => <HarmonicComparison fit readout={false} rootHz={root} upperHz={hz(note.value.numericRatio)} rootHarmonic={pair.rootH} upperHarmonic={pair.noteH} rootLabel="root C" upperLabel={`${note.spelling} ${note.value.exactLabel}`} />}
             />
             <Text style={styles.legend}>
-              root C harmonic {pair.rootH}: {(root * pair.rootH).toFixed(2)} Hz · {note.spelling} harmonic {pair.noteH}: {(hz(note.value.numericRatio) * pair.noteH).toFixed(2)} Hz · {Math.abs(root * pair.rootH - hz(note.value.numericRatio) * pair.noteH) < 0.005 ? 'same frequency — 0 Hz' : `difference ${(hz(note.value.numericRatio) * pair.noteH - root * pair.rootH).toFixed(2)} Hz`}
+              root C harmonic {pair.rootH}: {(root * pair.rootH).toFixed(2)} Hz · {note.spelling} harmonic {pair.noteH}: {(hz(note.value.numericRatio) * pair.noteH).toFixed(2)} Hz · {Math.abs(root * pair.rootH - hz(note.value.numericRatio) * pair.noteH) < 0.005 ? 'same frequency, difference 0 Hz' : `difference ${(hz(note.value.numericRatio) * pair.noteH - root * pair.rootH).toFixed(2)} Hz`}
             </Text>
           </>
         ) : (
           // NEW COPY — honest empty state instead of a meaningless bracket.
-          <Body>No pair of harmonics up to {MAX_H} comes within 2 % for {note.spelling} {note.value.exactLabel}, so no ladder is drawn — the nearest low-harmonic alignment for this ratio lies above the display.</Body>
+          <Body>No pair of harmonics up to {MAX_H} comes within 2 % of matching for {note.spelling} {note.value.exactLabel}, so no ladder is drawn. The first harmonics that come that close are higher than the display shows.</Body>
         )
       ) : null}
 
       <Prompt>A/B the same example in two systems. Root, register, timbre, duration, articulation, gain, voicing and tempo are held constant.</Prompt>
-      <Body>A / B opens the comparison: pick the example ({exampleName}) and system B ({other.shortName}), play A, B or A → B — and hear the same E over a fixed C in three systems. Same written scale degree, different assigned frequency.</Body>
+      <Body>A / B opens the comparison: pick the example ({exampleName}) and system B ({other.shortName}), then play A, B or A → B. You can also hear the same E over a fixed C in three systems. It is the same written note, but each system gives it a different frequency.</Body>
 
       <Eyebrow>DEVIATION FROM EQUAL TEMPERAMENT · {sys.shortName.toUpperCase()}</Eyebrow>
-      <Body>The chart above: each bar is that note's signed distance from equal temperament in cents. Ride SYSTEM and watch the bars move.</Body>
+      <Body>In the chart above, each bar shows how many cents a note sits above or below equal temperament. Ride SYSTEM and watch the bars move.</Body>
       {ctx.mathView ? (
         <Card tone="math">
           <Eyebrow>ALL EIGHT · COMPUTED FROM ratio × {root.toFixed(6)} Hz</Eyebrow>
@@ -217,9 +217,9 @@ export function Ch11Systems({ ctx }: ChapterProps) {
         question="Four systems, one C, one key called E. Which statement is true?"
         options={['E has one true frequency; the other systems are out of tune', 'Each system assigns E its own ratio; none is the single right one', 'Equal temperament is the physically correct E', 'The four E’s differ only because the root changed']}
         correct={1}
-        explain="Each system chooses what to preserve — pure fifths, pure thirds, equal keys — and E lands where that choice puts it. There is no privileged E; the chart shows differences from equal temperament, not errors."
+        explain="Each system chooses what to preserve — pure fifths, pure thirds, equal keys — and E lands where that choice puts it. No single E is the right one; the chart shows differences from equal temperament, not errors."
         wrong={[
-          'Tune the keyboard to Just and the Pythagorean E is “out”; tune it Pythagorean and the reverse. Neither is a reference for the other.',
+          'Tune the keyboard to Just and the Pythagorean E is “out”; tune it to Pythagorean and the Just E is “out”. Neither is a reference for the other.',
           undefined,
           'Equal temperament is a design choice (twelve identical ratios) — convenient, not physical. Its third is 13.69 ¢ from the harmonic 5/4.',
           'The root is FIXED at the same C for every system here. Only the ratio applied to it changes.',

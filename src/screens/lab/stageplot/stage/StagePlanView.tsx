@@ -498,8 +498,8 @@ export function StagePlanView({ w, h, project, selectedId, view, onView, showNam
   // is said in the band above the drawing, in the selection's color, in place
   // of the upstage words for as long as it is selected
   const readout = plan.readout && selected && plan.readout === selected.id ? stageReadoutWords(selName, gw) : null;
-  const seen = round && sideWords ? `Stage plot, seen from above, in the round: the audience is on every side. ${roundWords.near.toLowerCase().replace('foh', 'FOH')} is at the bottom of the drawing, and ${sideWords.right.toLowerCase()} on its left.` : round ? `Stage plot, seen from above, in the round: the audience is on every side, and the ${words.down.replace(' (AUDIENCE)', '').toLowerCase()} is at the bottom: stage right is on the left.` : 'Stage plot, seen from above, with the audience at the bottom: stage right is on the left.';
-  const a11y = `${seen} ${p.objects.length === 1 ? '1 object' : `${p.objects.length} objects`}. ${selected ? `${selName} is selected.` : 'Nothing is selected.'} The list of objects under the drawing moves each one without dragging.`;
+  const seen = round && sideWords ? `Stage plot, seen from above, in the round: the audience is on every side. ${roundWords.near.toLowerCase().replace('foh', 'FOH')} is at the bottom of the drawing, and ${sideWords.right.toLowerCase()} is on the left.` : round ? `Stage plot, seen from above, in the round: the audience is on every side. The ${words.down.replace(' (AUDIENCE)', '').toLowerCase().replace('foh', 'FOH')} is at the bottom, and stage right is on the left.` : 'Stage plot, seen from above, with the audience at the bottom: stage right is on the left.';
+  const a11y = `${seen} ${p.objects.length === 1 ? '1 object' : `${p.objects.length} objects`}. ${selected ? `${selName} is selected.` : 'Nothing is selected.'} Use the list of objects under the drawing to move each one without dragging.`;
   // the frame is the drawn art's own box, 3 units clear of it
   const ringCorners = selBox ? stageBoxCorners(selBox, 3) : null;
   const facing = selBox && !selBox.sized ? stageFacingPoint(selBox, 9) : null;

@@ -262,7 +262,7 @@ export function buildPythagoreanCMajor(): TuningSystem {
       degree: i + 1,
       value: displayFromFrac(i === 7 ? frac(2, 1) : ratios[sp], i === 7 ? 'octave' : sp === 'F' ? 'one fifth below C, folded up' : `${['', 'two', 'four', '', 'one', 'three', 'five'][i]} pure fifth${i === 4 ? '' : 's'} from C`),
     })),
-    limitations: ['Built from powers of 2 and 3 only', 'Major thirds are wide (81/64)', 'Twelve fifths do not close against seven octaves'],
+    limitations: ['Built from powers of 2 and 3 only', 'Major thirds are wide (81/64)', 'Twelve fifths do not land exactly on seven octaves'],
   };
 }
 
@@ -274,10 +274,10 @@ export function buildCommonFiveLimitCMajor(): TuningSystem {
   ];
   return {
     id: 'just',
-    name: 'One common five-limit Just C-major example',
+    name: 'Just C-major example (one common version)',
     shortName: 'Just (5-limit)',
     description: 'Selected small whole-number ratios chosen to make important C-major intervals pure.',
-    rule: 'Choose ratios built from 2, 3 and 5 so that the C, F and G major triads are 4:5:6.',
+    rule: 'Choose ratios built only from 2, 3 and 5 (this is what “5-limit” means) so that the C, F and G major triads are 4:5:6.',
     root: 'C',
     notes: ratios.map(([sp, f, src], i) => ({ spelling: sp, degree: i + 1, value: displayFromFrac(f, src) })),
     limitations: ['One selected mapping of many', 'Fixed pitches cannot keep every simple ratio in every key', 'Performers may adjust pitch with context'],

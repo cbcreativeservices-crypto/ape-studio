@@ -39,7 +39,7 @@ export type TaskPanel = {
 
 export const PANELS: readonly TaskPanel[] = [
   { cardId: 's04_card_drums', title: 'LOUD DRUMS', controls: 'Pause playing to move mics; limit time in the room', ppe: ['ear'] },
-  { cardId: 's04_card_truck', title: 'LOADING A TRUCK', controls: 'Plan route and crew; clear of the lift gate', ppe: ['foot', 'glove', 'vest'] },
+  { cardId: 's04_card_truck', title: 'LOADING A TRUCK', controls: 'Plan route and crew; stay clear of the lift gate', ppe: ['foot', 'glove', 'vest'] },
   { cardId: 's04_card_sharp', title: 'SHARP CASES', controls: 'Band cutter; cut away from people', ppe: ['glove', 'eye'] },
   { cardId: 's04_card_overhead_zone', title: 'OVERHEAD ZONE', controls: 'Stay out; route around the zone', ppe: ['head'], ppeNote: 'zone crew only', zone: true },
   { cardId: 's04_card_editing', title: 'EDITING', controls: 'Moderate level; listening breaks', ppe: [], ppeNote: 'No special PPE' },

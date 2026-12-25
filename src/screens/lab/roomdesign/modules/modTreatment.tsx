@@ -112,7 +112,7 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
       : next.surface.kind === 'ceiling'
         ? `ABSORB NEXT: CEILING CLOUD (+${next.delayMs.toFixed(1)} ms)`
         : `ABSORB NEXT: FLOOR RUG (+${next.delayMs.toFixed(1)} ms)`
-    : 'ABSORB NEXT: EVERY PATH MEETS TREATMENT';
+    : 'ABSORB NEXT: NO MORE SPOTS TO TREAT';
   const addAtNextReflection = () => {
     if (!next) return;
     const t = treatmentAtReflection(next, room);
@@ -257,9 +257,9 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
               stays 0/14" read as "it didn't work". TREATED counts reflection
               paths that land on a panel; corner traps rarely sit on one. */}
           {design.treatment.some((t) => t.kind === 'basstrap') ? (
-            <Caption>{`Bass traps work on the low notes: watch RT60 125 ≈ fall. TREATED counts only the reflection paths that land on a panel or pass through a freestanding one (now ${treated}/${total}); corner traps rarely sit on one, so TREATED may not move.`}</Caption>
+            <Caption>{`Bass traps work on the low notes: watch the RT60 125 ≈ readout go down. TREATED counts only the reflection paths that land on a panel or pass through a freestanding one (now ${treated}/${total}); corner traps rarely sit on one, so TREATED may not move.`}</Caption>
           ) : null}
-          <Caption>{`The suggested spots follow your speaker and listening positions: the model puts the first reflection points where they are, and the absorber lands there. ABSORB NEXT names its target${next ? ` — now ${next.speaker} → ${reflectionSurfaceName(next)}` : ''}. The desk bounce is not in the list: no panel mounts on a desk top, though a freestanding panel standing in that path counts. Drag any item afterwards.`}</Caption>
+          <Caption>{`The suggested spots follow your speaker and listening positions: the model works out where the first reflections hit, and the absorber goes there. ABSORB NEXT names its target${next ? ` — now ${next.speaker} → ${reflectionSurfaceName(next)}` : ''}. ABSORB NEXT skips the desk bounce, because no panel mounts on a desk top. A freestanding panel in that path still counts. Drag any item afterwards.`}</Caption>
         </View>
       ),
     },
@@ -341,8 +341,8 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
             {withSel && withoutSel ? (
               <Text style={styles.line}>
                 {sel.kind === 'diffuser'
-                  ? `With it ${withSel.reflections.filter((r) => r.treatedBy).length} of ${withSel.reflections.length} paths meet treatment; without it ${withoutSel.reflections.filter((r) => r.treatedBy).length}. ${fmtLen(sel.thickness, units, { small: true })} deep: diffuses down to ≈ ${fmtHz(depthLimitHz(sel.thickness, analysis.c))} — scattered, not absorbed, so the RT60 barely moves (mid ≈ ${fmtS(mid(withSel.rt60))}).`
-                  : `With it ${withSel.reflections.filter((r) => r.treatedBy).length} of ${withSel.reflections.length} paths meet treatment, mid RT60 ≈ ${fmtS(mid(withSel.rt60))}; without it ${withoutSel.reflections.filter((r) => r.treatedBy).length}, ≈ ${fmtS(mid(withoutSel.rt60))}. α at 125 Hz ${treatmentAlpha(sel, 0).toFixed(2)}, at 500 Hz ${treatmentAlpha(sel, 2).toFixed(2)}, at 2 kHz ${treatmentAlpha(sel, 4).toFixed(2)}${sel.kind === 'rug' ? '. A rug is modeled at one thickness (pile with underlay), so it has SIZE but no THICK' : ` · works fully down to ≈ ${fmtHz(depthLimitHz(sel.thickness, analysis.c))} and still helps below that`}.`}
+                  ? `Paths that meet treatment: ${withSel.reflections.filter((r) => r.treatedBy).length} of ${withSel.reflections.length} with it, ${withoutSel.reflections.filter((r) => r.treatedBy).length} without it. At ${fmtLen(sel.thickness, units, { small: true })} deep, it scatters sound down to ≈ ${fmtHz(depthLimitHz(sel.thickness, analysis.c))}. The sound is scattered, not absorbed, so the RT60 barely moves (mid ≈ ${fmtS(mid(withSel.rt60))}).`
+                  : `Paths that meet treatment: ${withSel.reflections.filter((r) => r.treatedBy).length} of ${withSel.reflections.length} with it, ${withoutSel.reflections.filter((r) => r.treatedBy).length} without it. Mid RT60: ≈ ${fmtS(mid(withSel.rt60))} with it, ≈ ${fmtS(mid(withoutSel.rt60))} without it. α at 125 Hz ${treatmentAlpha(sel, 0).toFixed(2)}, at 500 Hz ${treatmentAlpha(sel, 2).toFixed(2)}, at 2 kHz ${treatmentAlpha(sel, 4).toFixed(2)}${sel.kind === 'rug' ? '. A rug is modeled at one thickness (pile with underlay), so it has SIZE but no THICK' : ` · works fully down to ≈ ${fmtHz(depthLimitHz(sel.thickness, analysis.c))} and still helps below that`}.`}
               </Text>
             ) : null}
             <Text style={styles.safety}>{`Safety: ${TREATMENT_INFO[sel.kind].safety}`}</Text>
@@ -353,15 +353,15 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
       }
     >
       <Body>
-        Treatment is bought in square meters that actually absorb, at the frequencies that need it. A thin panel absorbs the highs anywhere; only thickness reaches the bass, and the best place for a thick absorber is a corner, where every mode has its pressure maximum. The first-reflection points, including the ceiling over the desk, are where the mids and highs need help; the corners are where the bass does.
+        What counts is how many square meters of treatment absorb sound at the frequencies that need it. A thin panel absorbs the highs anywhere; only thickness reaches the bass, and the best place for a thick absorber is a corner, where every mode has its pressure maximum. The first-reflection points, including the ceiling over the desk, are where the mids and highs need help; the corners are where the bass does.
       </Body>
       {/* RO-03 (owner 2026-11-15, "build waves 1 thru 3", D62): RT60 said once, in
           the ONE shared sentence (plainTerms.ts); the paragraph is shorter to make room. */}
       <Body>
-        {PLAIN_TERMS.rt60.sentence} Compare, don't cover: a room with every wall absorbed sounds dead and fatiguing. Switch each item off and on, read the RT60 estimate and the treated-path count, and keep what changes something. The rear wall is often better scattered (a diffuser) than killed.
+        {PLAIN_TERMS.rt60.sentence} Do not cover everything: a room with absorbers on every wall sounds dead and tiring. Switch each item off and on, read the RT60 estimate and the treated-path count, and keep the items that make a difference. On the rear wall, a diffuser that scatters the sound often works better than an absorber.
       </Body>
-      <Caption>Mount heavy items — bass traps, clouds, wood diffusers — into structure with rated hardware and a safety cable overhead; use fire-rated materials; never block an exit, a heater or a ventilation grille; keep panels clear of outlets and lights, and never hang a cloud under or over a smoke detector, sprinkler head or light fixture. If in doubt about a mounting, ask someone qualified.</Caption>
-      <Caption>{`ESTIMATED throughout: typical textbook absorption values (broadband), and a Sabine/Eyring decay that assumes a diffuse field a small room does not have below its Schroeder frequency (≈ ${Number.isFinite(analysis.schroeder) ? Math.round(analysis.schroeder) : '—'} Hz here) — the 125 Hz figure is indicative only. Sabine also ignores air absorption, which matters above a few kHz in a large room. Measure the real room before and after.`}</Caption>
+      <Caption>Mount heavy items (bass traps, clouds, wood diffusers) into the building structure (studs, joists or masonry) with rated hardware, and add a safety cable to anything that hangs overhead; use fire-rated materials; never block an exit, a heater or a ventilation grille; keep panels clear of outlets and lights, and never hang a cloud under or over a smoke detector, sprinkler head or light fixture. If in doubt about a mounting, ask someone qualified.</Caption>
+      <Caption>{`ESTIMATED throughout: typical textbook absorption values (broadband), and a Sabine/Eyring decay time. Both formulas assume a diffuse field (sound arriving evenly from all directions), which a small room does not have below its Schroeder frequency (≈ ${Number.isFinite(analysis.schroeder) ? Math.round(analysis.schroeder) : '—'} Hz here), so treat the 125 Hz figure as a rough guide only. Sabine also ignores air absorption, which matters above a few kHz in a large room. Measure the real room before and after.`}</Caption>
     </RoomRackLayout>
   );
 }

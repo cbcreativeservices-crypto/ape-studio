@@ -109,8 +109,8 @@ export function ReadinessMeter({
           )}
           {/* Stated plainly so a high score never reads as a contradiction. */}
           <Text style={styles.blockerWhy}>
-            A score cannot clear these. Fix them, or{onAcceptBlocker ? ' tap one to ' : ' '}record who
-            accepted it and why.
+            Even a high score cannot clear a blocker. Fix it, or{onAcceptBlocker ? ' tap it to ' : ' '}record who
+            accepted it and why. Some blockers cannot be accepted and must be fixed, such as missing safety sign-offs, missing consent for a minor or missing rights.
           </Text>
         </View>
       ) : null}
@@ -191,7 +191,7 @@ export function StageProgressRow({
               </Text>
               {/* "0 required" read as "nothing is required" on a new
                   project (novice audit G4, 2026-11-14); it counts decisions. */}
-              {` · ${stage.answeredRequired} required decided · ${stage.answeredAll} answered`}
+              {` · ${stage.answeredRequired} required done · ${stage.answeredAll} answered`}
             </>
           ) : (
             'Could not be read just now'

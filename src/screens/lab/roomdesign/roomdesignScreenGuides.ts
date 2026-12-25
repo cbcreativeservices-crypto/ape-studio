@@ -35,7 +35,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       start: 'Read THREE KINDS OF NUMBER, then HEARING FIRST. Before you check, guess which kind a speaker-to-ear distance is. Then tap NEXT to open Monitoring setup.',
     },
     seeing: [
-      'Read this page after you build the room and before you place the speakers. It takes Wave Physics and Speaker Placement & Coverage into your own room.',
+      'Read this page after you build the room and before you place the speakers. It applies the Wave Physics and Speaker Placement & Coverage labs to your room.',
       'Start with THREE KINDS OF NUMBER: CALCULATED (exact arithmetic), ESTIMATED (a model built on simple physics) and MEASURED (taken in the real room).',
       'HEARING FIRST gives the safe-level rule for monitoring. HOW THE LAB RUNS lists the live modules, in order.',
     ],
@@ -46,7 +46,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
     ],
     changes: [
       'CALCULATED numbers come straight from what you enter. Move a wall and they change exactly.',
-      'ESTIMATED numbers come from typical material values and simple physics. Real walls flex and leak, and furniture changes the sound; an estimate can’t see that.',
+      'ESTIMATED numbers come from typical material values and simple physics. Real walls flex and leak, and furniture changes the sound. A simple estimate leaves all of that out.',
       'MEASURED is the only kind that describes the real room. The REVIEW module sets your measurements beside the model.',
     ],
     teaches: [
@@ -64,13 +64,13 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
   // ── 1 · Create the room (the lab opens here: RO-06, owner 2026-11-15) ────
   create: {
     intro: {
-      learning: 'Build a model of your room in steps: size, speakers, where you sit, suggested setups, panels, your report. First, the size: how a room is described for acoustics.',
+      learning: 'Build a model of your room in steps: size, speakers, where you sit, suggested setups, panels, your report. First comes the size, and how a room is described for acoustics.',
       start: 'Drag a corner of the room to reshape it. Then read AREA, VOLUME and RATIO S:M:L, and slide CEILING to watch the side view open.',
     },
     seeing: [
       'Your room from above (PLAN), FRONT wall at the top. Width runs across, length up the left side. Doors and windows carry their wall’s tag (W2, W3).',
       'It starts 4.00 m wide, 5.00 m long, 2.50 m high, with a door, a window and a desk.',
-      'Readouts: VIEW (PLAN or SIDE), AREA, VOLUME and RATIO S:M:L: the dimensions sorted smallest to largest, each divided by the smallest.',
+      'Readouts: VIEW (PLAN or SIDE), AREA, VOLUME and RATIO S:M:L (the dimensions sorted smallest to largest, each divided by the smallest).',
       'The badge says CALCULATED: exact arithmetic.',
     ],
     control: [
@@ -83,7 +83,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
     changes: [
       'AREA is the floor plan. VOLUME is that area times the ceiling height.',
       'Each dimension sets its own bass resonances (room modes). If one is a simple multiple of another, their modes stack on one note.',
-      'Not a rectangle or flat ceiling? Later mode estimates use a bounding box (smallest box around it) or mean height: LESS reliable.',
+      'Not a rectangle, or not a flat ceiling? Mode estimates use a bounding box (smallest box around it) or mean height: LESS reliable.',
       'FINISH recolors the plan now; later it changes decay times and reflection levels.',
     ],
     teaches: [
@@ -93,7 +93,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       'Dimensions that are simple multiples of each other stack their bass modes on the same notes.',
     ],
     tryThis: [
-      'On the default room, read AREA 20.0 m², VOLUME 50.0 m³ and RATIO S:M:L 1:1.6:2.0. The 2.0: the 5 m length is twice the 2.50 m height, so both have a mode at 68.6 Hz.',
+      'On the default room, read AREA 20.0 m², VOLUME 50.0 m³ and RATIO S:M:L 1:1.6:2.0. The 2.0 means the 5 m length is twice the 2.50 m height, so both have a mode at 68.6 Hz.',
       'Slide CEILING to 2.65 m. The side view opens and RATIO reads 1:1.5:1.9: no longer a simple multiple, and close to the 1 : 1.4 : 1.9 in the notes below. Then set it back to 2.50 m.',
       'In SHAPE pick ANGLED. The note below the display warns that mode estimates will use the bounding box: LESS reliable. Then SHAPE › NEW ROOM brings the default room back.',
     ],
@@ -107,7 +107,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
     },
     seeing: [
       'The plan again, now with the speakers (L, R), your head and the stereo triangle. It starts equilateral: 1.60 m on each side.',
-      'Under your head: the listening angle and distance class, e.g. NEARFIELD · 1.60 m. It turns amber with ? when the distance doesn’t fit the class.',
+      'Under your head: the listening angle and distance class, e.g. NEARFIELD · 1.60 m. It turns amber with a ? when the distance doesn’t fit the class.',
       'Readouts: DIST L and DIST R (speaker to ears), ANGLE (red NONE when there’s no triangle) and L−R (green within 5 cm, red beyond).',
     ],
     control: [
@@ -117,18 +117,18 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       'SETUP tray: CONFIGURATION (STEREO, STEREO + SUB, MULTICHANNEL), LISTENING DISTANCE CLASS (NEARFIELD, MIDFIELD, OTHER), TOE-IN (STRAIGHT, TOE-IN 15°, TOE-IN 30°) and an optional label for your monitors.',
     ],
     changes: [
-      'Sit off center and the nearer speaker arrives first, pulling the image its way. A closer seat or a wider spread widens the angle.',
-      'Front wall, nearer side wall, floor and ceiling each send a late copy. Half a wavelength late, it cancels: f = c ÷ (2 × extra path), c = speed of sound. L’s list is below.',
+      'Sit off center and the nearer speaker is heard first, pulling the image its way. A closer seat or a wider spread widens the angle.',
+      'Front wall, nearer side wall, floor and ceiling each send a late copy. A copy half a wavelength late cancels: f = c ÷ (2 × extra path), c = speed of sound. The list below is for L.',
       'With STEREO + SUB, a sub very close to walls and floor gains bass: up to about +6 dB per boundary.',
     ],
     teaches: [
       'In a stereo triangle, equal left and right distances keep the center image steady.',
-      'Nearfield listening is about 1–1.5 m; midfield is about 2–4 m.',
+      'Nearfield listening is about 1–1.5 m; midfield is about 2–4 m. The lab’s limits are a little wider.',
       'Where a speaker sits from the front wall sets where a bass dip falls: farther away, lower dip.',
-      'Toe-in is the aim you met in Speaker Placement & Coverage. Get the geometry right first.',
+      'Toe-in means turning the speakers in toward you, as in the Speaker Placement & Coverage lab. Get the geometry right first.',
     ],
     tryThis: [
-      'In SETUP pick MIDFIELD: the line under your head turns amber and reads MIDFIELD · 1.60 m ?. 1.60 m sits in the nearfield band (0.8–1.8 m), not midfield (1.8–4.2 m).',
+      'In SETUP pick MIDFIELD: the line under your head turns amber and reads “MIDFIELD · 1.60 m ?”. The lab counts 0.8–1.8 m as nearfield and 1.8–4.2 m as midfield, so 1.60 m is too close.',
       'Slide FRONT from 0.90 m to 1.20 m. L’s front-wall cancellation moves from ~101.9 Hz to ~77.0 Hz: farther from the wall, lower dip. Slide it back to 0.90 m.',
       'Slide SEAT down to about 1 m. ANGLE turns red and reads NONE: your seat is only 10 cm in front of the speakers, and the screen needs 30 cm to draw a triangle.',
     ],
@@ -164,7 +164,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       'Reflections within about 15 ms change image and tone; a mode’s null can make a bass note almost vanish.',
     ],
     tryThis: [
-      'Flip LAYOUT to START. MODE 34.3 Hz, the first length mode: AT EARS reads 13%. Drag the listener back: 0% at mid-room (2.50 m), the null, then up toward 100% (red) by the rear wall.',
+      'Flip LAYOUT to START. MODE 34.3 Hz, the first length mode, reads 13% AT EARS. Drag the listener toward the rear wall: AT EARS falls to 0% at mid-room (2.50 m), the null, then climbs toward 100% (red).',
       'Flip LAYOUT back to START. 1ST reads +0.7 ms: the bounce off the desk top, the earliest reflection here. Tap TRACE and the pulse rides that path first.',
       'In SAVE tap OPTION A, then drag the listener. WHAT CHANGED lists the difference between START and OPTION A.',
     ],
@@ -177,7 +177,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       start: 'Tap SETUP A to open its report. Compare WHAT TO MOVE with the faint current positions on the drawing, then open SETUP B and SETUP C.',
     },
     seeing: [
-      'The stage draws the selected setup in bright; the faint, dashed shapes are where everything stands now.',
+      'The display draws the selected setup in bright lines; the faint, dashed shapes show where everything stands now.',
       'Each card names its goal, draws its layout and lists what it improves. Readouts, each as now → setup: SETUP (the one shown), DIPS+PEAKS (bass dips and peaks at your seat), STRONG <15ms (strong early wall reflections) and WARNINGS ! (Review warnings to look at first).',
     ],
     control: [
@@ -187,9 +187,9 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       'OPEN EXPLORE takes you to Explore placement, to drag the setup and TRACE its reflections.',
     ],
     changes: [
-      'Smoother bass counts the length modes up to 150 Hz whose dip or peak your seat sits in, the lowest first.',
-      'Clearer stereo image keeps a 60° triangle on the center line and cuts strong early wall reflections.',
-      'Least change makes the smallest moves that clear the Review page’s “!” warnings; the desk stays put.',
+      'SETUP A (Smoother bass) looks for a seat in fewer dips and peaks of the length modes up to 150 Hz, starting with the lowest mode.',
+      'SETUP B (Clearer stereo image) keeps a 60° triangle on the center line and cuts strong early wall reflections.',
+      'SETUP C (Least change) makes the smallest moves that clear the Review page’s “!” warnings; the desk stays put.',
     ],
     teaches: [
       'The 38% rule (the seat at 35–40% of the length) is a starting point; your room’s own modes decide.',
@@ -233,9 +233,9 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       'Absorption removes reflected energy and shortens decay; diffusion spreads it out without removing it.',
     ],
     tryThis: [
-      'On the default room (Create the room › SHAPE › NEW ROOM) tap BASS TRAPS IN THE CORNERS: RT60 125 ≈ goes 0.40 s to 0.31 s, VS BARE −0.15 s (mids drop too), TREATED 0/14.',
+      'On the default room (Create the room › SHAPE › NEW ROOM) tap BASS TRAPS IN THE CORNERS: RT60 125 ≈ goes from 0.40 s to 0.31 s, VS BARE −0.15 s (mids drop too), TREATED 0/14.',
       'Traps still in, tap CEILING CLOUD: TREATED reads 2/14 and VS BARE −0.17 s. ITEM OFF brings back 0/14 and −0.15 s.',
-      'The key reads ABSORB NEXT: FLOOR RUG (+3.7 ms). Tap it: TREATED reads 2/14. Here that floor bounce passes under the desk; in a real room, the desk top would block it.',
+      'The key reads ABSORB NEXT: FLOOR RUG (+3.7 ms). Tap it: TREATED reads 2/14. That floor bounce just clears the edge of the desk and passes under it. A deeper desk would block it.',
     ],
   },
 
@@ -243,12 +243,12 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
   review: {
     intro: {
       learning: 'How to read a room as observations and next steps, not a grade: which seat problems are worth moving for, and why a measurement outranks the model.',
-      start: 'Read the TRY FIRST row in SUGGESTED NEXT STEPS. Then type a value you measured in RESONANCE FOUND or MEASURED RT60 (MID) and see how the model compares.',
+      start: 'Read the TRY FIRST row in SUGGESTED NEXT STEPS. Then, in RESONANCE FOUND or MEASURED RT60 (MID), type a value you measured and see how the model compares.',
     },
     seeing: [
       'A report on your design. No score, on purpose.',
       'SUGGESTED NEXT STEPS comes first. GO DEEPER opens ROOM AND LAYOUT (CALCULATED): sizes, surfaces, speaker positions, distances, angle.',
-      'And LIKELY ACOUSTIC BEHAVIOR (ESTIMATED; mode frequencies CALCULATED for a rectangle): THE PLAN AS REVIEWED, modes, seat pressure, reflections, RT60.',
+      'It also opens LIKELY ACOUSTIC BEHAVIOR (ESTIMATED; modes CALCULATED for a rectangle): THE PLAN AS REVIEWED, modes, seat pressure, reflections, RT60.',
       'Below GO DEEPER: MEASURE VERSUS ESTIMATE and SAVED DESIGNS — BEFORE AND AFTER.',
     ],
     control: [
@@ -258,7 +258,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       'To change the room, go back to the earlier modules. NEXT at the bottom finishes the lab.',
     ],
     changes: [
-      'Every line reads your one design from the earlier modules. Change the room, speakers or treatment there, and this page follows.',
+      'Every line on this page comes from the design you built in the earlier modules. Change the room, speakers or treatment there, and this page updates.',
       'Next steps are marked: ! look at this first, ▸ worth testing, ✓ as it should be, ⓘ normal. The first ! carries TRY FIRST.',
       'Your measured value sits beside the model. When they differ, the measurement wins.',
     ],
@@ -279,7 +279,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
 export const ROOM_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'How the lab’s steps fit together in order: describe the room, set up the monitors, explore placement, add treatment, then review the model against measurement.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'WHAT’S LEFT lists the modules not done yet, each with what is still to do. Once all are done, it reads LAB COMPLETE.',
@@ -291,7 +291,7 @@ export const ROOM_END_GUIDE: ScreenGuide = {
     'PRACTICE AGAIN FROM THE START reopens module 1. DONE · BACK TO LABS leaves the lab.',
   ],
   changes: [
-    'A hands-on module is checked off once you change the room on it; a reading module when you move on with NEXT. A practice run never removes a check mark.',
+    'A hands-on module is checked off once you change something in it (in Suggested setups, opening a report counts too). A reading module is checked off when you move on with NEXT. A practice run never removes a check mark.',
     'Your design stays while the lab is open. Leaving the lab clears it; a design you saved comes back with LOAD in REVIEW.',
   ],
   teaches: [
@@ -300,6 +300,6 @@ export const ROOM_END_GUIDE: ScreenGuide = {
   ],
   tryThis: [
     'Open any module still listed, straight from its row, and do its step.',
-    'Tap PRACTICE AGAIN FROM THE START and model your real room from a tape measure’s numbers. Compare its RATIO S:M:L with the default room’s 1:1.6:2.0.',
+    'Measure your real room with a tape measure, tap PRACTICE AGAIN FROM THE START and model it here. Compare its RATIO S:M:L with the default room’s 1:1.6:2.0.',
   ],
 };

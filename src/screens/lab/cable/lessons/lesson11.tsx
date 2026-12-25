@@ -477,8 +477,8 @@ export function Lesson11Body() {
 
       <Eyebrow text="TWO SYSTEMS TO CABLE, END TO END" />
       <Text style={s.body}>
-        A small live show and a small recording studio. Solve every stage of both — each challenge credits
-        separately, and your progress in one is kept while you work in the other.
+        A small live show and a small recording studio. Solve every stage of both — each challenge earns its own
+        credit, and your progress in one is kept while you work in the other.
       </Text>
 
       <View style={s.chipWrap}>

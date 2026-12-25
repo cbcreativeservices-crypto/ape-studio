@@ -25,6 +25,7 @@
  *      it is never shown again, it survives both wipes (intro family) and
  *      "Reset onboarding hints" brings it back;
  *   7. it stays out of the app-start graph.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -227,8 +228,7 @@ describe('2. the right term — and the right meaning — per lab', () => {
     assert.equal(wired('EqLabHome')?.plainEnglish, 'An equalizer boosts or cuts chosen frequencies. It shapes the tone of a sound.');
     assert.equal(wired('EqLab')?.plainEnglish, 'An equalizer is the tone knobs of audio, like bass, middle and treble. In this lab you control one of those knobs, and you choose where it works.');
     assert.equal(wired('LimiterLab')?.plainEnglish, 'A limiter is a ceiling for loudness. Peaks that reach the line you set are pulled back down to it.');
-    // A real em dash, as stored — not a replacement character.
-    assert.match(wired('ModularLab')?.plainEnglish ?? '', /On most hardware modulars nothing is fixed and nothing is saved \u2014 that is the appeal\.$/);
+    assert.match(wired('ModularLab')?.plainEnglish ?? '', /Most hardware modulars have no fixed wiring and do not save your patch, and many players like it that way\.$/);
     for (const e of Object.values(L.LAB_TERM_ENTRIES)) {
       if (e.status !== 'wired') continue;
       assert.ok(e.plainEnglish.trim().length > 30, `${e.lab}: empty text`);

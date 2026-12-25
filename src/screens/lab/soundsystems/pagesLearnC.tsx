@@ -62,18 +62,18 @@ function PageGain({ ctx }: { ctx: PageCtx }) {
         stage: (w, h) => <ChainMeterStage chain={chain} settings={settings} w={w} h={h} highlight={stage} />,
         params,
       }}
-      caption="The slider is the PREAMP. Slide it up and watch the haze fall — then tap the key, pick each later stage, and bring it back to unity (double-tap the slider to land there). Finish on the preamp: leave 12 dB of headroom, HEADROOM green."
+      caption="The slider is the PREAMP. Slide it up and watch the haze fall — then tap the PREAMP key to pick the next stage, and bring each later stage back to unity (double-tap the slider to jump there). Finish on the preamp: leave 12 dB of headroom, so HEADROOM turns green."
       wellTop={<VerdictLine ok={verdict === 'ok'} warn={verdict === 'quiet' || verdict === 'noisy' || verdict === 'tight'}>{gainReadingCopy(verdict, chain)}</VerdictLine>}
     >
       <ChapterTag n={10}>GAIN STRUCTURE AND SIGNAL LEVELS</ChapterTag>
-      <Body>The same vocal peak followed from the microphone to the loudspeaker, one meter per stage. Each meter has its clip line above and its noise floor rising from below. Right now the preamp is starved and every later stage is making up for it — read the gray haze.</Body>
+      <Body>This is one vocal peak, followed from the microphone to the loudspeaker, with one meter per stage. Each meter has its clip line above and its noise floor, the gray haze, rising from below. At the start, the preamp is set too low and every later stage is making up for it, so the haze is high.</Body>
       <Prompt>Raise the preamp, bring the faders and trims back to unity, and watch the haze fall. Then trim the preamp until every stage has at least 12 dB of headroom.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <ChainMeterKey />
       <KeyFact>Every stage has a clip point above and a noise floor below; gain structure is the art of keeping the signal between them at EVERY stage — with the preamp doing the work and the faders near unity. On many consoles the nominal +4 dBu reads around −18 to −20 dBFS on the digital meters, and this lab’s console puts it at −18. The reference varies: EBU R68 aligns 0 dBu to −18 dBFS, SMPTE RP155 aligns +4 dBu to −20 dBFS — check your console’s own.</KeyFact>
       <Card>
         <Eyebrow>THE VOCABULARY, ON THE METER</Eyebrow>
-        <Body>Noise floor — the gray haze. Headroom — the bracket from the peak up to the red clip line. Signal-to-noise — the height of the signal above the haze. Unity — the control at 0, passing what it receives. Analog clipping flattens at a rail; digital clipping stops at 0 dBFS, and both light the same red CLIP indicator here. Gain-before-feedback and the power-up order belong to the next pages.</Body>
+        <Body>Noise floor — the gray haze. Headroom — the bracket from the peak up to the red clip line. Signal-to-noise — the height of the signal above the haze. Unity — the control at 0, passing the signal on at the same level. Analog clipping flattens the peaks at the highest voltage the circuit can give; digital clipping flattens them at 0 dBFS. Both light the same red CLIP indicator here. A later page covers gain-before-feedback, and OPERATE mode covers the power-up order.</Body>
       </Card>
       <Card tone="note">
         <Eyebrow>ILLUSTRATIVE MODEL</Eyebrow>
@@ -162,12 +162,12 @@ function PageCoverage({ ctx }: { ctx: PageCtx }) {
         bezel: [
           { k: 'COVERAGE', v: `${cover}°`, tint: colors.amber },
           { k: 'AIM', v: aim === 0 ? 'STRAIGHT' : `${aim}° IN`, tint: colors.amber },
-          { k: 'RIG', caption: 'flown or stack', v: flown ? 'FLOWN' : 'STACKED' },
+          { k: 'RIG', caption: 'flown/stacked', v: flown ? 'FLOWN' : 'STACKED' },
           { k: 'FILLS', v: fills ? 'ON' : 'OFF', tint: fills ? colors.greenBright : undefined, flex: 0.8 },
         ],
         stage: (w, h) => (
           <StageFit w={w} h={h} aspect={PLOT_W / PLOT_H}>
-            <VenueView placed={placed} beams={beams} field seam a11y={`Two mains with ${cover} degree coverage aimed ${aim} degrees inward${flown ? ', flown, with the near-field hole beneath them' : ''}${fills ? ', with front fills' : ''}`} />
+            <VenueView placed={placed} beams={beams} field seam a11y={`Two mains with ${cover}-degree coverage, aimed ${aim} degrees inward${flown ? ', flown, with the near-field hole beneath them' : ''}${fills ? ', with front fills' : ''}`} />
           </StageFit>
         ),
         params,
@@ -175,15 +175,15 @@ function PageCoverage({ ctx }: { ctx: PageCtx }) {
       caption="Slide COVERAGE and AIM and read the floor. Fly the mains: the front rows go dark. Add front fills: they come back."
     >
       <ChapterTag n={11}>LOUDSPEAKER PLACEMENT, COVERAGE AND ALIGNMENT</ChapterTag>
-      <Body>Two mains at the deck corners, each drawn with its nominal (−6 dB) coverage sector; the floor is the two summed. Hatched floor is where both arrive and comb-filter.</Body>
+      <Body>The two mains are at the corners of the stage, each drawn with its nominal (−6 dB) coverage sector. The floor shows the two added together. The hatching marks where sound from both arrives and causes comb filtering.</Body>
       <FieldKey />
       <Prompt>Change the coverage angle, the aim and the rig, and read the floor.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <Card>
         <Eyebrow>READ THE PLOT</Eyebrow>
-        <Body>A loudspeaker’s coverage angle is the width it serves within 6 dB of on-axis; outside that edge the mids and highs keep falling, fast (the lows still spread wide). Narrow coverage throws farther and overlaps less; wide coverage fills a wide room and paints the side walls. Aiming inward tightens the overlap into the middle of the floor; aiming straight spreads it. Height and tilt — the vertical pattern — do the same job front-to-back, and are why flown or high-mounted mains need front fills: the near field beneath them is outside the vertical pattern.</Body>
+        <Body>A loudspeaker’s coverage angle is the width it serves within 6 dB of on-axis; outside that edge the mids and highs keep falling, fast (the lows still spread wide). Narrow coverage throws farther and overlaps less; wide coverage fills a wide room but also sends sound onto the side walls. Aiming inward tightens the overlap into the middle of the floor; aiming straight spreads it. Height, tilt and the vertical coverage angle do the same job from front to back. They are why flown or high-mounted mains need front fills: the front rows beneath them are outside the vertical coverage.</Body>
       </Card>
-      <KeyFact>Near field, far field, overlap, comb filtering, interference between loudspeakers — every one of them is geometry first. Keep microphones out of the mains’ coverage where you can. Most seats should hear one main clearly; where two mains overlap, as in the middle of a left-right pair, expect some comb filtering, and align them for the seats that matter most.</KeyFact>
+      <KeyFact>Near field, far field, overlap, comb filtering and interference between loudspeakers all depend first on where the loudspeakers stand and where they point. Keep microphones out of the mains’ coverage where you can. Most seats should hear one main clearly; where two mains overlap, as in the middle of a left-right pair, expect some comb filtering, and align them for the seats that matter most.</KeyFact>
       <DeeperRow>
         <LabLink route="SpeakerLab" label="Speaker Placement & Coverage — the full lab" />
         <LabLink route="WaveLab" label="Wave Physics — interference" />
@@ -324,12 +324,12 @@ function PageAlignment({ ctx }: { ctx: PageCtx }) {
       <ChapterTag n={11}>DELAY TIME, TIME ALIGNMENT AND POLARITY</ChapterTag>
       {/* SS-01: the idea in plain words first; the formula is folded under GO DEEPER. */}
       <Body>The idea: sound takes time to travel, so a loudspeaker far from the stage must wait until the sound from the stage reaches it.</Body>
-      <Body>{`Mains at the stage, delay towers on poles ${dist} m back. The ring is the mains’ wavefront at the instant the towers fire: aligned means it has just reached them.`}</Body>
+      <Body>{`The mains are at the stage, and the delay towers are on poles ${dist} m back. The ring is the mains’ wavefront at the instant the towers play. When the towers are aligned, the ring has just reached them.`}</Body>
       <GoalChips goals={goals} latched={latched} />
       <Card tone="math">
         <Eyebrow>HOW LONG TO WAIT · FROM THE CALCULATOR</Eyebrow>
-        <Body>Sound travels about {speedOfSound(temp).toFixed(0)} m/s at {temp} °C — roughly 2.9 ms per meter. Acoustic delay is the distance; electronic delay is what you add to match it. Warm air is faster, so a delay set at soundcheck in the afternoon drifts by evening — measure again.</Body>
-        <Body>Many engineers then add 5–10 ms MORE on purpose: with the mains arriving first, the ear localizes to the stage and the delay tower disappears (the precedence effect). Align first, then decide.</Body>
+        <Body>Sound travels about {speedOfSound(temp).toFixed(0)} m/s at {temp} °C — roughly 2.9 ms per meter. Acoustic delay is the time sound takes to cross the distance; electronic delay is the wait you add to match it. Sound travels faster in warm air, so a delay set at soundcheck in the afternoon can be off by evening. Measure again.</Body>
+        <Body>Many engineers then add 5–10 ms MORE on purpose: when the mains arrive first, the sound seems to come from the stage and you stop noticing the delay tower (the precedence effect). Align first, then decide.</Body>
       </Card>
       <Card>
         <Eyebrow>POLARITY, PHASE AND THE SUBWOOFER CROSSOVER</Eyebrow>
@@ -348,14 +348,14 @@ function PageAlignment({ ctx }: { ctx: PageCtx }) {
 
 const PROC_BLOCKS: readonly { id: string; name: string; what: string; where: string }[] = [
   { id: 'inputEq', name: 'Input EQ vs system EQ', what: 'Channel EQ shapes ONE source for the mix. System EQ shapes the whole system for the room — and belongs in the processor, not on every channel.', where: 'Channel strip · Processor' },
-  { id: 'hpf', name: 'High-pass filters', what: 'On every channel with nothing useful below 80–120 Hz, and on the system outputs to protect the tops. The most effective processor in live sound and the least glamorous.', where: 'Channel · Processor outputs' },
-  { id: 'xover', name: 'Crossovers', what: 'Split the band between subs and tops at 80–120 Hz with matched slopes. The alignment between the two is set here, in time and polarity.', where: 'Processor' },
+  { id: 'hpf', name: 'High-pass filters', what: 'On every channel with nothing useful below 80–120 Hz, and on the system outputs to protect the tops. Few processors do more to clean up a live mix.', where: 'Channel · Processor outputs' },
+  { id: 'xover', name: 'Crossovers', what: 'Split the signal between subs and tops at 80–120 Hz with matched slopes. The alignment between the two is set here, in time and polarity.', where: 'Processor' },
   { id: 'peq', name: 'Parametric EQ', what: 'Frequency, gain and Q — surgical cuts at the room’s problem frequencies, wide gentle shelves for tonal balance. Cuts before boosts.', where: 'Processor · Channel' },
-  { id: 'geq', name: 'Graphic EQ', what: 'Fixed bands at fixed widths. Fast for ringing out a wedge, coarse for tuning a system; heavy graphic EQ leaves phase and tone worse than the problem it fixed.', where: 'Monitor outputs' },
+  { id: 'geq', name: 'Graphic EQ', what: 'Fixed bands at fixed widths. Fast for ringing out a wedge, coarse for tuning a system; heavy graphic EQ can do more harm to phase and tone than the problem it was meant to fix.', where: 'Monitor outputs' },
   { id: 'delay', name: 'Delay', what: 'Time alignment for fills, delays and subs — set from the distance, verified by measurement.', where: 'Processor outputs' },
   { id: 'polarity', name: 'Polarity', what: 'A flip per output, to bring a reversed cabinet or a crossover region back into agreement.', where: 'Processor outputs' },
   { id: 'limiter', name: 'Limiters', what: 'The loudspeaker’s insurance, set from the cabinet’s ratings and the amplifier’s gain — never by ear during the show.', where: 'Processor outputs' },
-  { id: 'presets', name: 'System presets', what: 'The manufacturer’s crossover, EQ and limiter settings for a cabinet-amplifier pairing. The starting point, not the end.', where: 'Processor' },
+  { id: 'presets', name: 'System presets', what: 'The manufacturer’s crossover, EQ and limiter settings for a cabinet-amplifier pairing. Use them as a starting point.', where: 'Processor' },
 ];
 
 function PageProcessing({ ctx }: { ctx: PageCtx }) {
@@ -382,9 +382,9 @@ function PageProcessing({ ctx }: { ctx: PageCtx }) {
       <GoalChips goals={goals} latched={latched} />
       <Card>
         <Eyebrow>THE TUNING SESSION</Eyebrow>
-        <Body>1 · Recall the cabinet presets and confirm the limiters. 2 · Verify polarity and the sub-to-top alignment at the crossover. 3 · Align the front fills and the delays to the mains, from measured distance and then by measurement. 4 · Measure at a reference position — not the mix position alone — and apply broad system EQ. 5 · Walk the room with pink noise and music; adjust for consistency, not for one perfect seat. 6 · Listen to material you know. 7 · Save the configuration and name it for the room.</Body>
+        <Body>1 · Recall the cabinet presets and confirm the limiters. 2 · Verify polarity and the sub-to-top alignment at the crossover. 3 · Align the front fills and the delays to the mains, first from the distance, then by measurement. 4 · Measure at a reference position — not the mix position alone — and apply broad system EQ. 5 · Walk the room with pink noise and music; adjust for consistency, not for one perfect seat. 6 · Listen to material you know. 7 · Save the configuration and name it for the room.</Body>
       </Card>
-      <KeyFact>Tuning is measurement plus listening. RTA shows what the microphone hears; a transfer function shows what the SYSTEM changed. Tune with the second, confirm with the first, decide with your ears walking the room — and remember that the phone in your hand is not a measurement microphone.</KeyFact>
+      <KeyFact>Tuning is measurement plus listening. An RTA (real-time analyzer) shows what the microphone hears. A transfer function compares what went into the system with what came out, so it shows what the SYSTEM changed. Tune with the transfer function, confirm with the RTA, then walk the room and decide with your ears. Remember that the phone in your hand is not a measurement microphone.</KeyFact>
       <DeeperRow>
         <ToolLink toolKey="rta" label="RTA tool" />
         <ToolLink toolKey="spl" label="SPL meter" />
@@ -433,7 +433,7 @@ function PageFeedback({ ctx }: { ctx: PageCtx }) {
       label: 'WEDGE',
       valueLabel: position === 'live' ? 'Live angle' : 'In the null',
       options: [
-        { id: 'live', label: 'In the live angle', blurb: 'Off to the side, inside the microphone’s pickup: the microphone hears the wedge almost as well as the singer.' },
+        { id: 'live', label: 'In the live angle', blurb: 'Off to the side, inside the microphone’s pickup: the microphone hears the wedge almost as well as it hears the singer.' },
         { id: 'null', label: 'In the null', blurb: 'Directly behind a cardioid microphone, where its pickup is weakest: 12 dB more gain before the loop rings, in this model.' },
       ],
       selectedId: position,
@@ -452,7 +452,7 @@ function PageFeedback({ ctx }: { ctx: PageCtx }) {
         bezel: [
           { k: 'SEND', v: `${send > 0 ? '+' : ''}${send} dB`, tint: levelColorForDb(send, -30, 6) },
           { k: 'LOOP LIMIT', caption: 'where it rings', v: `${gbf > 0 ? '+' : ''}${gbf} dB`, tint: colors.red, flex: 1.1 },
-          { k: 'MARGIN', caption: 'room to ring', v: ringing ? `${-margin} dB OVER` : `${margin} dB`, tint: ringing ? colors.red : colors.green, flex: 1.1 },
+          { k: 'MARGIN', caption: 'from the limit', v: ringing ? `${-margin} dB OVER` : `${margin} dB`, tint: ringing ? colors.red : colors.green, flex: 1.1 },
           { k: 'LOOP', v: ringing ? 'RINGING' : 'STABLE', tint: ringing ? colors.red : colors.green },
         ],
         stage: (w, h) => (
@@ -474,23 +474,23 @@ function PageFeedback({ ctx }: { ctx: PageCtx }) {
       }
     >
       <ChapterTag n={13}>FEEDBACK CONTROL</ChapterTag>
-      <Body>From above: the performer at the microphone, the microphone’s cardioid pattern, and the wedge — currently off to the side, inside the live angle. The dashed path is the loop: microphone → console → amplifier → wedge → air → microphone.</Body>
+      <Body>From above: the performer at the microphone, the microphone’s cardioid pattern, and the wedge, which is off to the side at first, inside the live angle. The dashed path is the loop: microphone → console → amplifier → wedge → air → microphone.</Body>
       <Prompt>Push the send up until it rings. Then move the wedge into the null and try again.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <Card tone="math">
         <Eyebrow>THE ORDER OF OPERATIONS</Eyebrow>
-        <Body>1 · Placement: the wedge in the microphone’s null — directly behind a cardioid; about 110–125° off axis for a super- or hypercardioid, whose rear has a small live lobe — and the mains in front of the microphones, never behind. 2 · Polar pattern and technique: a tighter pattern and a closer mouth both raise the ratio of voice to loop. 3 · Stage volume: a quieter stage needs quieter wedges. 4 · Level: the send at what the performer needs, not more. 5 · Identify the ringing frequency on the analyzer and apply a NARROW cut. 6 · Automatic feedback suppressors, if used, as a safety net — not a substitute for the first four.</Body>
+        <Body>1 · Placement: the wedge in the microphone’s null — directly behind a cardioid; about 110–125° off axis for a super- or hypercardioid, whose rear has a small live lobe — and the mains in front of the microphones, never behind. 2 · Polar pattern and technique: a tighter pattern and a singer closer to the microphone both give you more voice and less wedge. 3 · Stage volume: a quieter stage needs quieter wedges. 4 · Level: the send at what the performer needs, not more. 5 · Identify the ringing frequency on the analyzer and apply a NARROW cut. 6 · Automatic feedback suppressors, if used, as a safety net — not a substitute for the first four.</Body>
       </Card>
       <KeyFact>Feedback is a loop, and it takes off at the first frequency where the gain around the loop passes unity, in phase. Gain-before-feedback is how much level you can add before that happens — won first with geometry, then with lower stage levels, and only last with an equalizer.</KeyFact>
       <Card tone="warn">
         <Eyebrow>WHEN IT HAPPENS DURING A PERFORMANCE</Eyebrow>
-        <Body>Pull the offending send or channel down first — a hand on the fader beats a search for the frequency. Mute unused microphones as a habit. Then find the frequency and notch it while the room is quiet. Excessive graphic EQ to “fix” feedback leaves a wedge that sounds hollow and still rings somewhere else.</Body>
+        <Body>Pull the offending send or channel down first — a hand on the fader beats a search for the frequency. Mute unused microphones as a habit. Then find the frequency and notch it at the next quiet moment. Excessive graphic EQ to “fix” feedback leaves a wedge that sounds hollow and still rings at another frequency.</Body>
       </Card>
       <UnderstandingCheck
         question="A wedge rings as the send comes up. Which change buys the MOST gain-before-feedback?"
         options={['Moving the wedge into the microphone’s null', 'Cutting six bands on the graphic EQ', 'Raising the amplifier level', 'Adding compression to the vocal']}
         correct={0}
-        explain="Geometry first: placement changes how much of the loudspeaker the microphone hears at every frequency at once. An equalizer can only treat the frequencies it finds, one at a time, at a tonal cost."
+        explain="Geometry first: placement changes how much of the loudspeaker the microphone hears at every frequency at once. An equalizer can only treat the ringing frequencies one at a time, and every cut changes the tone."
       />
     </SoundSystemsRackLayout>
   );
@@ -567,7 +567,7 @@ function PageMethod({ ctx }: { ctx: PageCtx }) {
         ],
         stage: (w, h) => (
           <StageFit w={w} h={h} aspect={MAP_W / MAP_H}>
-            <SystemMap nodes={nodes} edges={base.edges.map((e) => ({ ...e, dead: done && STATION_ORDER.indexOf(e.to as Station) > f }))} running={false} selectedId={probed.length ? probed[probed.length - 1] : METHOD_START} a11y="The nine stations of the walk. Run the walk to watch the console read healthy and the processor read no signal." />
+            <SystemMap nodes={nodes} edges={base.edges.map((e) => ({ ...e, dead: done && STATION_ORDER.indexOf(e.to as Station) > f }))} running={false} selectedId={probed.length ? probed[probed.length - 1] : METHOD_START} a11y="A map of the nine stations from source to listener. Run the walk to watch the console read healthy and the processor read no signal." />
           </StageFit>
         ),
         params,
@@ -575,21 +575,21 @@ function PageMethod({ ctx }: { ctx: PageCtx }) {
       caption="Slide WALK forward one station at a time and watch where the reading changes — or press RUN and watch the walk happen."
       wellTop={
         done ? (
-          <VerdictLine ok>Console in: healthy. Console out: healthy. Processor: nothing. Three probes, one answer, no boxes swapped.</VerdictLine>
+          <VerdictLine ok>Console in: healthy. Console out: healthy. Processor: nothing. Three probes found the fault, and no gear had to be swapped.</VerdictLine>
         ) : (
           <Body>{probed.length ? `${probed.length} station${probed.length === 1 ? '' : 's'} read so far.` : 'Nothing read yet.'}</Body>
         )
       }
     >
       <ChapterTag n={14}>TESTING AND TROUBLESHOOTING · THE METHOD</ChapterTag>
-      <Body>“The PA is dead — but every channel meter is dancing.” The meters have already vouched for the source, the cable and the stagebox, so the walk starts at the console input and goes forward.</Body>
+      <Body>“The PA is dead — but every channel meter is dancing.” The moving meters already show that the source, the cable and the stagebox work, so the walk starts at the console input and goes forward.</Body>
       <ReadingKey />
       <Prompt>Run the walk and watch where the reading changes.</Prompt>
       <GoalChips goals={goals} latched={latched} />
-      <KeyFact>The amateur swaps the amplifier. The professional starts where the symptom leaves doubt, walks forward reading each station, and stops at the first reading that changes. That station is the fault — or the place it became visible. On the TROUBLESHOOT bench, probe forward, never backward: re-probe a station if you must, but never jump toward the loudspeaker on a hunch. The bench grades the walk as well as the answer.</KeyFact>
+      <KeyFact>Do not begin by swapping the amplifier. Start at the first station the symptom leaves in doubt, walk forward reading each station, and stop at the first reading that changes. That station is the fault — or the place it became visible. On the TROUBLESHOOT bench, probe forward, never back toward the source. You may probe the same station twice, but do not skip ahead to the loudspeaker on a hunch. The bench grades the walk as well as the answer.</KeyFact>
       <Card>
         <Eyebrow>WHAT A PROBE IS</Eyebrow>
-        <Body>A meter, an LED, a pair of headphones, a cable tester, a swap to a known-good part — whatever answers “is the signal healthy HERE?” for that station. Reading it is the skill; owning it is the kit.</Body>
+        <Body>A meter, an LED, a pair of headphones, a cable tester, a swap to a known-good part — whatever answers “is the signal healthy HERE?” for that station. Knowing how to read it matters more than which one you own.</Body>
       </Card>
       <DeeperRow>
         <LabLink route="SoundSystemsTroubleshoot" label="TROUBLESHOOT mode — 22 faults on the bench" />
@@ -604,8 +604,8 @@ function PageMethod({ ctx }: { ctx: PageCtx }) {
 /** The four practice modes, opened one at a time on the wrap page. */
 export const WRAP_MODES: readonly { id: string; label: string; what: string }[] = [
   { id: 'build', label: 'BUILD', what: 'BUILD puts the gear on a venue plot and checks every link.' },
-  { id: 'route', label: 'ROUTE', what: 'ROUTE puts the console under your fingers.' },
-  { id: 'operate', label: 'OPERATE', what: 'OPERATE walks power-up, line check, gain and shutdown.' },
+  { id: 'route', label: 'ROUTE', what: 'ROUTE lets you practice sends, groups and monitor mixes on the console.' },
+  { id: 'operate', label: 'OPERATE', what: 'OPERATE walks you through power-up, line check, gain and shutdown.' },
   { id: 'troubleshoot', label: 'TROUBLESHOOT', what: 'TROUBLESHOOT puts twenty-two faults on the bench.' },
 ];
 
@@ -627,11 +627,11 @@ function PageWrap({ ctx }: { ctx: PageCtx }) {
       {/* owner 2026-11-15 "build waves 1 thru 3" (checker): a knowledge title, not a skills claim */}
       <ChapterTag n={14}>WHAT YOU NOW KNOW</ChapterTag>
       <Lead>
-        You know every section of a live sound reinforcement system and what feeds it. You know which system type suits a venue and which output configuration suits a room. You know which routing tool does which job, what reaches a subwoofer under each feed, how a monitor mix must be tapped, which connections are silent and which are dangerous, what an amplifier can and cannot drive, how a system is deployed, gain-structured, aligned, tuned and rung out — and how a fault is found.
+        You know every section of a live sound reinforcement system and what feeds it. You know which system type suits a venue and which output configuration suits a room. You know which routing tool does which job, what reaches a subwoofer under each feed, and how a monitor mix must be tapped. You know which connections are silent, which are dangerous, and what an amplifier can and cannot drive. You also know how a system is set up, how its gain structure is set, how it is aligned, tuned and rung out, and how a fault is found.
       </Lead>
       <Card tone="ok">
         <Eyebrow>THE FOUR OTHER MODES</Eyebrow>
-        <Body>Tap each one to read what it practices. The lab’s home page lists what is still outstanding for credit.</Body>
+        <Body>Tap each one to read what you practice there. The lab’s home page lists what is still outstanding for credit.</Body>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {WRAP_MODES.map((m) => (
             <PickTile key={m.id} label={m.label} selected={modeOpen === m.id} done={seenModes.has(m.id)} onPress={() => openMode(m.id)} />
@@ -642,7 +642,7 @@ function PageWrap({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>NEXT</Eyebrow>
-        <Body>The understanding check follows this page. Every question must be answered correctly; retry until it is — a wrong answer is a question you have not finished yet.</Body>
+        <Body>The understanding check follows this page. Every question must be answered correctly. If you miss one, try it again until you get it right.</Body>
       </Card>
       <DeeperRow>
         <LabLink pop route="SoundSystemsLab" label="Lab home — what is left" />

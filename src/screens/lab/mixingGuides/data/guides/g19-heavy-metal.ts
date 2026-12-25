@@ -20,13 +20,13 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Metal is music for catharsis, power and physical release. Audiences headbang, mosh, crowd-surf and form circle pits; they want to feel the kick drum in their chest and hear every riff articulated, even at 200 BPM. Fans prize precision and notice when a double-kick run becomes rumble or a riff smears into the bass. Listeners will say “that sounded wrong” if the guitars are fizzy or thin, the kick is inaudible during blasts, the snare disappears in a wall of cymbals, the vocal is unintelligible mush, or a traditional/thrash record sounds plastic and over-processed. Subgenres differ: traditional metal wants air and soaring vocals, thrash wants bite, death metal wants clarity inside density, and metalcore/djent want hyper-precise, sample-backed production."
+      "text": "Metal is powerful music that lets people release strong feelings with their whole body. Audiences headbang, mosh, crowd-surf and form circle pits; they want to feel the kick drum in their chest and hear every riff articulated, even at 200 BPM. Fans prize precision and notice when a double-kick run becomes rumble or a riff smears into the bass. Listeners will say “that sounded wrong” if the guitars are fizzy or thin, the kick is inaudible during blasts, the snare disappears in a wall of cymbals, the vocal is unintelligible mush, or a traditional/thrash record sounds plastic and over-processed. Subgenres differ: traditional metal wants air and soaring vocals, thrash wants bite, death metal needs every part to stay clear in a dense mix, and metalcore and djent want very precise, sample-backed production."
     }
   ],
   "instruments": [
     {
       "label": "Drums:",
-      "text": "acoustic kit with two kick drums or a double pedal, multiple toms, many cymbals (chinas, stacks, splashes). Kick triggers are standard for extreme styles, since acoustic kicks blur at 16th-note speeds.",
+      "text": "acoustic kit with two kick drums or a double pedal, multiple toms, many cymbals (chinas, stacks, splashes). Kick triggers are standard for extreme styles, since acoustic kicks blur during fast 16th-note runs.",
       "bullet": true
     },
     {
@@ -57,12 +57,12 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Metal performance is mostly loud, with micro-dynamics more important than broad section contrast. Clean intros and interludes can drop 10–15 dB. The engineer usually keeps dynamics tightly controlled: kick and snare are made consistent with samples or compression, bass is compressed heavily, and guitars are already compressed by amp distortion. Preserve contrast where it exists, but heavy sections should be a solid wall. Over-limiting is a known risk: Metallica’s “Death Magnetic” (2008) drew wide criticism for audible clipping."
+      "text": "Metal is mostly loud, and small level changes from note to note (micro-dynamics) matter more than big contrasts between sections. Clean intros and interludes can drop 10–15 dB. The engineer usually keeps dynamics tightly controlled: kick and snare are made consistent with samples or compression, bass is compressed heavily, and guitars are already compressed by amp distortion. Preserve contrast where it exists, but heavy sections should be a solid wall. Over-limiting is a known risk: Metallica’s “Death Magnetic” (2008) drew wide criticism for audible clipping."
     }
   ],
   "balance": [
     {
-      "text": "Typical hierarchy, loudest to quietest: kick and snare (very present), rhythm guitars, lead vocal (close to the guitars, slightly in front), bass (felt more than heard, with a midrange growl), toms, cymbals and overheads (often lower than in rock), solos and leads (pushed up in their spots), keys/pads, effects. Low end: in modern metal the kick usually owns the sub region (roughly 40–80 Hz) and the click range (3–6 kHz), while the bass fills the low mids and a band above the kick. Rhythm guitars are high-passed so they do not compete with either. Pan double-tracked or quad-tracked rhythm guitars hard left and right (quad pairs often 100% and around 70–80%), kick, snare, bass and vocal center, leads and solos centered or slightly off-center. Check mono."
+      "text": "Typical hierarchy, loudest to quietest: kick and snare (very present), lead vocal (close to the guitars, slightly in front), rhythm guitars, bass (felt more than heard, with a midrange growl), toms, cymbals and overheads (often lower than in rock), solos and leads (pushed up in their spots), keys/pads, effects. Low end: in modern metal the kick usually owns the sub region (roughly 40–80 Hz) and the click range (3–6 kHz), while the bass fills the low mids and a band above the kick. Rhythm guitars are high-passed so they do not compete with either. Pan double-tracked or quad-tracked rhythm guitars hard left and right (quad pairs often 100% and around 70–80%). Keep the kick, snare, bass and vocal in the center, and the leads and solos centered or slightly off-center. Check mono."
     }
   ],
   "eq": {
@@ -71,7 +71,7 @@ export const GUIDE: MixingGuide = {
         "source": "Kick (mic + sample)",
         "cut": "HPF 30–40 Hz; −4 to −8 dB broad at 250–450 Hz",
         "boost": "+3–5 dB at 50–80 Hz (thump); +3–6 dB at 3–6 kHz (click)",
-        "notes": "Blend samples to taste (often 30–60% of the sound); click must survive fast doubles"
+        "notes": "Blend samples to taste (often 30–60% of the sound); the click must stay clear in fast double-kick parts"
       },
       {
         "source": "Snare",
@@ -112,7 +112,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Lead guitar / solos",
         "cut": "HPF 120–200 Hz; trim fizz above 6 kHz",
-        "boost": "+2 dB at 800 Hz–1.5 kHz to lift",
+        "boost": "+2 dB at 800 Hz–1.5 kHz to lift the solo",
         "notes": "A mid push beats extra fader level"
       },
       {
@@ -177,7 +177,7 @@ export const GUIDE: MixingGuide = {
         "use": "Yes (heavy)",
         "ratio": "8:1 to limiting",
         "attackRelease": "Very fast / fast",
-        "gainReduction": "10–15 dB peaks",
+        "gainReduction": "10–15 dB on peaks",
         "notes": "Add a second, gentler stage (3:1, 3–5 dB) for consistency"
       },
       {
@@ -199,7 +199,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Gates are essential: on toms, on kick mics (or use triggers), and on guitar DIs or amp inputs so muted rests in thrash and djent riffs are truly silent. Trigger kicks with the detection signal high-passed around 300 Hz to catch the beater, and phase-align samples to the mic. De-ess the vocal bus at 5–8 kHz; layered screams build sibilance. Master limiting is typically aggressive, so leave the mix with peaks below −3 to −6 dBFS."
+        "text": "Gates are essential: on toms, on kick mics (or use triggers), and on guitar DIs or amp inputs so muted rests in thrash and djent riffs are truly silent. Trigger kicks with the detection signal high-passed around 300 Hz to catch the beater, and phase-align samples to the mic. De-ess the vocal bus at 5–8 kHz; layered screams build sibilance. Master limiting is typically aggressive, so leave the mix with its highest peaks between −6 and −3 dBFS."
       }
     ]
   },
@@ -256,13 +256,13 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal sits close to the guitar level, slightly in front, rather than floating far above as in pop. Screams and growls carry most of their energy in the midrange, so intelligibility comes from upper-mid presence and from carving 1–2 dB out of the guitars at the same frequency. Screamed vocals are already saturated at the source, so more distortion should be a blend, not the whole tone. Compression is heavy: fast limiting of 10–15 dB on peaks is common on aggressive takes, followed by gentler leveling. Double the screams and pan them slightly, or add distorted doubles for width; clean choruses get stacked harmonies, light pitch correction and more reverb. Traditional and power metal singers need lighter compression, more air and audible delay. Live, use a rugged dynamic or condenser-capsule wireless that survives crowd contact; singers often cup the grille, which boosts 200–800 Hz and lowers gain before feedback, so be ready to cut low mids hard."
+      "text": "The lead vocal sits close to the guitar level, slightly in front, rather than floating far above as in pop. Screams and growls carry most of their energy in the midrange, so intelligibility comes from upper-mid presence and from carving 1–2 dB out of the guitars at the same frequency. Screamed vocals are already saturated at the source, so more distortion should be a blend, not the whole tone. Compression is heavy: fast limiting of 10–15 dB on peaks is common on aggressive takes, followed by gentler leveling. Double the screams and pan them slightly, or add distorted doubles for width; clean choruses get stacked harmonies, light pitch correction and more reverb. Traditional and power metal singers need lighter compression, more air and audible delay. Live, use a rugged wireless mic (dynamic or condenser capsule) that survives crowd contact; singers often cup the grille, which boosts 200–800 Hz and lowers gain before feedback, so be ready to cut low mids hard."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Club and theater metal often runs 100–104 dBA LAeq,15min at FOH, with arenas and festivals at 102–106 dBA and C-weighted LCeq around 115–124 dBC. Large open-air events have run around 110 dBA at FOH, with about 100 dBA still reaching 100 m back. Peaks easily reach 115–120 dBA. Many European venues cap levels at 100–103 dBA LAeq over 15–60 minutes, so aim for density and clarity, not volume. A C-minus-A gap above 20 dB usually means sub mud that kills kick definition. NIOSH advises no more than about 15 minutes a day at 100 dBA; encourage earplugs and protect your own hearing."
+      "text": "Club and theater metal often runs 100–104 dBA LAeq,15min at FOH, with arenas and festivals at 102–106 dBA and C-weighted LCeq around 115–124 dBC. Large open-air events have run around 110 dBA at FOH, with about 100 dBA still reaching 100 m back. Peaks easily reach 115–120 dBA. Many European venues cap levels at 100–103 dBA LAeq over 15–60 minutes, so aim for density and clarity, not volume. A dBC reading more than 20 dB above the dBA reading usually means sub mud that kills kick definition. NIOSH advises no more than about 15 minutes a day at 100 dBA; encourage earplugs and protect your own hearing."
     },
     {
       "label": "Studio / streaming:",
@@ -311,7 +311,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Build the low end first: kick, bass and rhythm guitars as one unit, solved together.",
+      "text": "Build the low end first: work on the kick, bass and rhythm guitars together, as one unit.",
       "bullet": true
     },
     {

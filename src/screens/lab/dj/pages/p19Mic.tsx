@@ -70,8 +70,8 @@ import { renderedSince } from './s1Guards';
 
 const TERMS = [
   { term: 'Phantom power (+48 V)', def: 'A small DC voltage some inputs send up the mic cable to power a condenser mic. It belongs to the INPUT: on this mixer only MIC 1 has it. A balanced dynamic mic needs none and ignores it; keep +48 V off for anything not made for it (some ribbon mics, unbalanced XLR adapters, line gear on an XLR cable), and off while you patch. On most combo jacks it is on the XLR pins only: a ¼-inch plug in the center gets none.' },
-  { term: 'Talkover (ducking)', def: 'Dips the music while you speak, so the voice sits on top. Here it listens to the mic and comes back up when you stop. Real mixers differ: some dip whenever the mic is on.' },
-  { term: 'Feedback', def: 'The speakers play the mic, the mic hears the speakers, round and round. When the sound comes around louder each time, it rings by itself and keeps growing — pull the mic level down at once.' },
+  { term: 'Talkover (ducking)', def: 'Dips the music while you speak, so the voice sits on top. Here it listens to the mic, and the music comes back up when you stop. Real mixers differ: some dip whenever the mic is on.' },
+  { term: 'Feedback', def: 'The speakers play the mic’s sound, the mic picks that sound up again, and it goes round and round. When it comes around louder each time, it rings by itself and keeps growing — pull the mic level down at once.' },
   { term: 'Mic send', def: 'Which outputs carry the mic. MASTER always does here; BOOTH and REC only when their switch is on. Many mixers leave the mic OUT of the booth and the record output until you switch it in.' },
 ] as const;
 
@@ -80,8 +80,8 @@ export const GOALS_MIC = ['Mic live: speech peaks −18 … −8 dBFS', 'Talk ov
 /** The speech target on the MIC meter (a suggested starting point). */
 const TARGET = { lo: -18, hi: -8 } as const;
 
-const LOOK_MIXER = 'You are looking at the mixer’s front panel with its two mic inputs, the mic on its cable, four meters — MIC, CROWD, BOOTH, REC — and the music’s dip above.';
-const LOOK_ROOM = 'You are looking down on the room: the booth table, the PA tops and booth monitors, and the mic with its pickup drawn around it. Dashed lines are the speakers it hears.';
+const LOOK_MIXER = 'You are looking at the mixer’s front panel with its two mic inputs, the mic, four meters — MIC, CROWD, BOOTH, REC — and, above them, a strip that shows how far the music dips.';
+const LOOK_ROOM = 'You are looking down on the room: the booth table, the PA tops and booth monitors, and the mic with its pickup drawn around it. The dashed lines that end at the mic come from the speakers it picks up.';
 
 /* ── the stage (mm) ───────────────────────────────────────────────────── */
 
@@ -534,7 +534,7 @@ function TalkTray({ tr, lead }: { tr: Transport; lead: () => number }) {
         <LabChip label={music ? '● TALK NOW' : 'PLAY THE MUSIC FIRST'} selected={announcing(b)} onPress={() => (music ? announce(lead()) : tr.play('A'))} />
         {music ? <LabChip label="● SHOUT (+10 dB)" selected={false} onPress={() => announce(lead(), SHOUT_DB)} /> : null}
       </Row>
-      <TrayNote tone="fine">The lab’s voice is a synthesized speech-like sound — rhythm, pitch and syllables, no words. SHOUT adds the lab’s 10 dB; a real shout can be up to about 20 dB louder than normal speech.</TrayNote>
+      <TrayNote tone="fine">The lab’s voice is a synthesized speech-like sound — rhythm, pitch and syllables, no words. SHOUT adds 10 dB here; a real shout can be up to about 20 dB louder than normal speech.</TrayNote>
       <EventListen />
     </View>
   );
@@ -704,7 +704,7 @@ function PageMic({ ctx }: { ctx: PageCtx }) {
             id: 'gain',
             label: 'GAIN',
             value: micGainKnob(m),
-            locked: m.input === 'NONE' ? 'Plug the mic into MIC 1 or MIC 2 first (MIC).' : undefined,
+            locked: m.input === 'NONE' ? 'Open MIC and plug the mic into MIC 1 or MIC 2 first.' : undefined,
             onChange: (v) => updateBooth((b) => withMic(b, b.ev!.mic.input === 'MIC2' ? { gain2: v } : { gain1: v })),
             format: (v) => `GAIN ${m.input === 'MIC2' ? '2' : '1'} +${micGainDb(v).toFixed(0)} dB`,
             formatShort: (v) => `+${micGainDb(v).toFixed(0)}`,
@@ -723,20 +723,20 @@ function PageMic({ ctx }: { ctx: PageCtx }) {
     >
       <Step n={1}>
         <Look>{view === 'MIXER' ? LOOK_MIXER : LOOK_ROOM}</Look>
-        <P>A mic makes a tiny signal, so its input adds a lot of gain; the MIC meter is where you set it. Phantom power, talkover and where the mic is sent all belong to this mixer’s design — check the manual of the one you are on.</P>
+        <P>A mic makes a tiny signal, so its input adds a lot of gain. Watch the MIC meter while you set that gain. Phantom power, talkover and where the mic is sent all depend on the mixer’s design, so check the manual of the mixer you are using.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do>Open MIC: plug the DYNAMIC mic into MIC 1 and switch it ON. Open TALK, play deck A and press TALK NOW.</Do>
-        <P>Set GAIN on your normal speaking voice until its peaks sit around −18 to −8 dBFS — the green bracket on the MIC meter, and MIC PEAK on the strip (a suggested starting point). Then press SHOUT: it should stay out of the red. Announcements get louder than you think. Then turn TALK OVER on (ROUTE) and talk again: watch MUSIC DIP drop while you speak and come back after.</P>
+        <P>Set GAIN for a normal speaking voice, so that its peaks sit around −18 to −8 dBFS (a suggested starting point). That range is the green bracket on the MIC meter, and MIC PEAK on the strip shows the number. Then press SHOUT: it should stay out of the red. Announcements get louder than you think. Then turn TALK OVER on (ROUTE) and talk again: watch MUSIC DIP drop while you speak and come back after.</P>
         {shoutClipped ? <Note tone="try">The shout clipped: bring GAIN down a few dB and try again — set for the shout, not just the speech.</Note> : null}
         {pop ? <Note tone="safety">POP — +48 V was switched with the mic channel ON and up. On a real system that crack goes through every speaker carrying the mic. Switch phantom with the mic OFF (or its level down).</Note> : null}
         {showOverload ? <Note tone="safety">On this lab’s mixer (and many), the receiver’s LINE output overloads the mic input before the GAIN knob — turning GAIN down cannot clean it. Set the receiver to MIC.</Note> : null}
       </Step>
       <Step n={3}>
-        <P>Swap to the CONDENSER: in MIC 2 it is silent (no phantom there). Move it to MIC 1 and switch +48 V on — with the mic OFF first. It is hotter than the dynamic: GAIN comes down.</P>
-        <P>Now make it ring, safely: in MIC → ROOM, point the mic AT A MONITOR, or walk it ON THE FLOOR, and watch FEEDBACK. Win back at least 6 dB: the mic back at the decks with its rear to the speakers, out of the booth send (ROUTE), or the booth lower.</P>
-        <Note tone="safety">The lab plays only a quiet stand-in of a ring. Real feedback grows until it hurts ears and speakers: the first move is always the mic level DOWN, then find the loop.</Note>
+        <P>Swap to the CONDENSER: in MIC 2 it is silent (no phantom there). Move it to MIC 1 and switch +48 V on — with the mic OFF first. Its signal is stronger than the dynamic mic’s, so turn GAIN down.</P>
+        <P>Now make it ring, safely: in MIC → ROOM, point the mic AT A MONITOR, or walk it ON THE FLOOR, and watch FEEDBACK. Then win back at least 6 dB: put the mic back at the decks with its rear to the speakers, turn its booth send off (ROUTE), or turn the booth level down.</P>
+        <Note tone="safety">The lab plays only a quiet stand-in for a ring. Real feedback grows until it hurts ears and speakers: always turn the mic level DOWN first, then find the loop.</Note>
       </Step>
       <Step n={4}>
         <Do>Set a clean mic level, talk over the music, power the condenser from the right input, and make it ring — then win back 6 dB of margin.</Do>
@@ -756,7 +756,7 @@ function PageMic({ ctx }: { ctx: PageCtx }) {
           }}
           met={fresh && m.device === 'WIRELESS' && m.rxOut === 'MIC' && speaking && !shout && inTarget && clean}
           progress={m.device === 'WIRELESS' && speaking && !clean ? 'Still clipping — and not at the GAIN knob. What sits before it?' : null}
-          explain="A line-level signal is some 40–55 dB hotter than a mic. On this lab’s mixer (and many), it overloads the mic input’s first stage, before the GAIN knob can do anything — so the cure is the receiver’s output switch on MIC (or a line input), then GAIN set by the meter."
+          explain="A line-level signal is about 40–55 dB stronger than a mic signal. On this lab’s mixer (and many), it overloads the mic input’s first stage, before the GAIN knob can do anything. The cure is to set the receiver’s output switch to MIC (or use a line input), then set GAIN by the meter."
           onMet={() => setCheck(true)}
         />
         <FaultCard
@@ -776,7 +776,7 @@ function PageMic({ ctx }: { ctx: PageCtx }) {
           fixed={renderedSince(last, faultAt.current) && voiceIn(last, 'rec')}
           // DJ-10 (owner 2026-11-15: "build waves 1 thru 3"): the second half, said at the moment the first is done
           halfway={micHalfway(evOf(booth).mic.toRec, renderedSince(last, faultAt.current) && voiceIn(last, 'rec'))}
-          hints={['Read VOICE IN on the strip: which feeds carry the mic?', 'The CROWD has it; the recording does not. What decides which outputs carry the mic?', 'Open ROUTE: the mic’s sends. Then TALK again and watch the REC meter.']}
+          hints={['Read VOICE IN on the strip: which feeds carry the mic?', 'The CROWD has it; the recording does not. What decides which outputs carry the mic?', 'Open ROUTE and look at the mic’s sends. Then TALK again and watch the REC meter.']}
           why="On this mixer, as on many, the mic is NOT sent to the record output (or the booth) until you switch it in. The crowd hearing the mic proves nothing about the recording: check the feed you are recording, on its own meter."
           onFixed={() => setFaultFixed(true)}
         />

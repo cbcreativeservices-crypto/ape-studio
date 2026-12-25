@@ -3,6 +3,7 @@
  * Lab), Signal Detective, Signal Chain Builder, Gain Staging, Patchbay Signal Flow & Normalling.
  * Owner go (2026-11-15): "build waves 1 thru 3. after we will discuss wave 4 at what goes and doesnt
  * for that wave" (D62 adoption plan). Each block below would have failed before its change.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -37,8 +38,8 @@ describe('DG-01 / DG-05 · Digital: each module opens on its one core idea', () 
     const body = foldBody(fnBody(A, 'AnalogModule'), 'MORE DETAIL');
     for (const x of ["k: 'CREST FACTOR'", "k: 'POLARITY'", 'band-limited (12 harmonics)', 'Peak, RMS and crest are measured']) assert.ok(body.includes(x), x);
   });
-  it('Module 1: PEAK carries plain words that also say what FS means (top, out of 1.0)', () => {
-    assert.match(A, /\{ k: 'PEAK', v: stats \? `\$\{stats\.peak\.toFixed\(2\)\} FS` : '—', helpKey: 'waveform_view', caption: 'top of 1\.0' \}/);
+  it('Module 1: PEAK carries plain words that also say what FS means (out of 1.0)', () => {
+    assert.match(A, /\{ k: 'PEAK', v: stats \? `\$\{stats\.peak\.toFixed\(2\)\} FS` : '—', helpKey: 'waveform_view', caption: 'out of 1\.0' \}/);
   });
   it('Module 5: the conversion chain and sample-and-hold fold under PART 2; the gain scene and its check stay open', () => {
     const m5 = fnBody(C, 'AdcModule');
@@ -205,7 +206,7 @@ describe('DG-04 · Digital home: the plain picture, one START, the shortcuts fol
 describe('MT-04 / MT-05 · Meter home: one plain idea, a plain question per row', () => {
   it('MT-04: the home opens with the one-question idea, not nine display names', () => {
     const H = read('src/screens/lab/meter/MeterLabHomeScreen.tsx');
-    assert.match(H, /Every meter answers one question about a sound\. In 11 short modules you will learn which\n\s*question each one answers, then prove it in Signal Detective\./);
+    assert.match(H, /Every meter answers one question about a sound\. Ten short modules show you which question each meter answers\. Then you test yourself in Module 11, Signal Detective\./);
     assert.doesNotMatch(H, /waveform, peak, VU, LUFS, spectrum, spectrogram, waterfall/);
   });
   it('MT-05: every module blurb opens with its plain question', () => {
@@ -274,7 +275,7 @@ describe('GN-01 / GN-02 / GN-04 · Gain Staging words', () => {
   });
   it('GN-04: the home opens with the picture a beginner can feel', () => {
     const H = read('src/screens/lab/gain/GainLabHomeScreen.tsx');
-    assert.match(H, /Sound travels through several boxes before it reaches a speaker\. Each box needs the right\n\s*amount: too little and you hear hiss, too much and it crunches\./);
+    assert.match(H, /Sound travels through several boxes before it reaches a speaker\. Each box needs the right\n\s*amount of signal: too little and you hear hiss, too much and the sound crunches\./);
     assert.doesNotMatch(H, /appropriate operating level/);
   });
 });

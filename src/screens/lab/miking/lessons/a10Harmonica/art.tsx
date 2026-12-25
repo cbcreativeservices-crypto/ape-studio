@@ -615,7 +615,7 @@ function meetLabels(): ArtLabel[] {
     { id: 'reeds', text: 'REED PLATES', short: 'REEDS', u: EX.u, v: above(1), align: 'left' },
     { id: 'comb', text: 'COMB · HOLES 1–10', short: 'COMB', u: EX.u, v: above(2), align: 'left' },
     { id: 'apart', text: 'TAKEN APART · DRAWN LARGER', short: 'TAKEN APART', u: EX.u, v: 16, align: 'left', tone: 'muted' },
-    { id: 'held', text: 'HELD AT THE LIPS · TRUE SIZE', short: 'AT THE LIPS', u: (CROP.u0 + CROP.u1) / 2, v: 16, align: 'center', tone: 'muted' },
+    { id: 'held', text: 'HELD AT THE LIPS · TO SCALE', short: 'AT THE LIPS', u: (CROP.u0 + CROP.u1) / 2, v: 16, align: 'center', tone: 'muted' },
     { id: 'hands', text: 'HANDS', u: CROP.u1 - 14, v: CROP.v0 + 30, align: 'right', at: { u: CLOSE.u + 62, v: CLOSE.v - 52 } },
   ];
 }
@@ -720,7 +720,7 @@ export const HARP_FRONT: FrontArt = {
     ) : (
       <MeetHarmonica hi={highlight} />
     ),
-  labels: (v) => (v === 'amp' ? [{ id: 'spk', text: 'THE SPEAKER, BEHIND THE CLOTH (DRAWN WITHOUT IT)', short: 'SPEAKER BEHIND THE CLOTH', u: (AMP.box.z0 + AMP.box.z1) / 2, v: AMP.box.y1 - 30, align: 'center', tone: 'muted' }] : meetLabels()),
+  labels: (v) => (v === 'amp' ? [{ id: 'spk', text: 'THE SPEAKER (GRILLE CLOTH NOT DRAWN)', short: 'SPEAKER BEHIND THE CLOTH', u: (AMP.box.z0 + AMP.box.z1) / 2, v: AMP.box.y1 - 30, align: 'center', tone: 'muted' }] : meetLabels()),
   hitTest: (v, u, w, tol) => (v === 'amp' ? AMP_EX(null).hit?.('front', u, w, tol) ?? cabFrontHit('combo12', u, w, tol) : meetHit(u, w, tol)),
 };
 

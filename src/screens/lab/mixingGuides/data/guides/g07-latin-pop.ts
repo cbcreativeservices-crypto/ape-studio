@@ -16,18 +16,18 @@ export const GUIDE: MixingGuide = {
   "id": "latin-pop",
   "num": 7,
   "title": "Latin Pop",
-  "expects": "Fans expect an intimate, expensive-sounding voice, a lush but tidy band, and audible Latin flavor (percussion, nylon guitar, a tropical or urban groove).",
+  "expects": "Fans expect an intimate, polished voice, a lush but tidy band, and audible Latin flavor (percussion, nylon guitar, a tropical or urban groove).",
   "glance": {
     "origin": "Spain and Latin America from the 1960s–70s (balada romántica, Brazilian pop); Miami became the production hub in the 1980s–90s, followed by the global crossover boom from 1999 onward",
     "tempo": "Ballads 60–80 BPM; mid-tempo and dance-pop 90–125 BPM (reggaeton-flavored pop near 90–100)",
-    "ensemble": "Solo star plus a 6–10-piece band (drums, bass, two keyboard players, electric and nylon/acoustic guitar, Latin percussion), 2–4 backing vocalists, often tracks; horns or strings on bigger tours",
-    "priority": "A clear, warm, emotionally forward lead vocal in which every Spanish or Portuguese word is understood",
+    "ensemble": "Solo star plus a 6–10-piece band (drums, bass, two keyboard players, electric and nylon/acoustic guitar, Latin percussion), 2–4 backing vocalists, often with playback tracks; horns or strings on bigger tours",
+    "priority": "A clear, warm, emotional lead vocal, up front in the mix, with every Spanish or Portuguese word understood",
     "liveSpl": "96–102 dBA LAeq,15min, roughly 112–120 dBC; crowd singing often pushes measured peaks well past 105 dBA",
     "studioLoudness": "Masters commonly −10 to −7 LUFS-I (ballads −12 to −9); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Latin pop is romance, nostalgia and celebration sung in Spanish or Portuguese. Its roots are the balada romántica (romantic ballad style), grown from bolero (slow romantic song) and defined by Julio Iglesias, Roberto Carlos, José José and Luis Miguel, later reshaped into dance-pop by Gloria Estefan, Ricky Martin and Shakira. The lyric is the center: audiences know every word, and stadium shows become mass sing-alongs. Fans expect an intimate, expensive-sounding voice, a lush but tidy band, and audible Latin flavor (percussion, nylon guitar, a tropical or urban groove). They will say “that sounded wrong” when the words blur, the vocal turns harsh in its high belted notes, the percussion is either missing or clattering, or the mix sounds generic and stripped of its Latin color."
+      "text": "Latin pop is romance, nostalgia and celebration sung in Spanish or Portuguese. Its roots are the balada romántica (romantic ballad style), grown from bolero (slow romantic song) and defined by Julio Iglesias, Roberto Carlos, José José and Luis Miguel, later reshaped into dance-pop by Gloria Estefan, Ricky Martin and Shakira. The lyric is the center: audiences know every word, and stadium shows become mass sing-alongs. Fans expect an intimate, polished voice, a lush but tidy band, and audible Latin flavor (percussion, nylon guitar, a tropical or urban groove). They will say “that sounded wrong” when the words blur, the vocal turns harsh in its high belted notes, the percussion is either missing or clattering, or the mix sounds generic and stripped of its Latin color."
     }
   ],
   "instruments": [
@@ -38,7 +38,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Bass:",
-      "text": "electric or synth bass, typically playing anticipated, tumbao-like (salsa-bass-style) figures in tropical songs and long sustains in ballads.",
+      "text": "electric or synth bass, typically playing tumbao-like (salsa-bass-style) figures that land just ahead of the beat in tropical songs, and long held notes in ballads.",
       "bullet": true
     },
     {
@@ -53,7 +53,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Latin percussion:",
-      "text": "congas, bongos, timbales (two metal-shelled drums with cymbal and cowbells), güiro (scraped gourd), shaker, campana (cowbell), cajón (box drum) and flamenco palmas (handclaps) in Spanish pop; pandeiro (Brazilian tambourine) and surdo (deep samba bass drum) in Brazilian pop, often next to the cavaquinho (small four-string guitar); caja vallenata (small vallenato hand drum), which plays with the accordion, in vallenato-pop (Colombian accordion pop).",
+      "text": "congas, bongos, timbales (two metal-shelled drums with a cymbal and cowbells), güiro (scraped gourd), shaker, campana (cowbell), cajón (box drum) and flamenco palmas (handclaps) in Spanish pop; pandeiro (Brazilian tambourine) and surdo (deep samba bass drum) in Brazilian pop, often next to the cavaquinho (small four-string guitar); caja vallenata (small vallenato hand drum), which plays with the accordion, in vallenato-pop (Colombian accordion pop).",
       "bullet": true
     },
     {
@@ -63,13 +63,13 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Playback:",
-      "text": "common (click, pads, BGV stacks, electronic percussion).",
+      "text": "commonly used for the click, pads, stacked backing vocals and electronic percussion.",
       "bullet": true
     }
   ],
   "arrangement": [
     {
-      "text": "Drums and percussion usually sit on upstage risers (percussion one side, keys the other), with guitars on the flanks and backing vocalists on a side riser, leaving the center and thrust open for the singer and dancers. Drums, bass and percussion carry the groove; piano and pads the harmony; nylon guitar and percussion the Latin identity. Ballads open with piano or guitar and voice, add strings in verse two and drums at the chorus, then peak with a key change. Dance tracks build in layers (percussion loop, kick, bass, hook) with drops. Shows mix both, often with an acoustic medley and guest duets, so keep spare vocal inputs ready."
+      "text": "Drums, percussion and keys usually sit on upstage risers (percussion on one side, keys on the other), with guitars on the flanks and backing vocalists on a side riser, leaving the center and the thrust (a stage runway into the crowd) open for the singer and dancers. Drums, bass and percussion carry the groove; piano and pads the harmony; nylon guitar and percussion the Latin identity. Ballads open with piano or guitar and voice, add strings in verse two and drums at the chorus, then peak with a key change. Dance tracks build in layers (percussion loop, kick, bass, hook) with drops. Shows mix both, often with an acoustic medley and guest duets, so keep spare vocal inputs ready."
     }
   ],
   "dynamics": [
@@ -79,7 +79,7 @@ export const GUIDE: MixingGuide = {
   ],
   "balance": [
     {
-      "text": "Typical hierarchy, loudest to quietest: lead vocal (clearly on top — more than in rock), kick and bass, snare/clap, piano or main harmonic instrument, nylon guitar and percussion, backing vocals, pads and strings, effects returns. The vocal sits roughly 2–4 dB above the densest instrument. Low end is clean and round: in dance-pop the kick owns 50–70 Hz and the bass fills around it; in ballads, carve bass and piano left hand so 150–300 Hz stays clear. Center vocal, kick, snare and bass; pan congas opposite timbales (two metal-shelled drums with cymbal and cowbells) or shaker (each 30–60 percent off center), guitars opposite each other, strings and BGVs wide. Percussion is sparkle and motion, not volume."
+      "text": "Typical hierarchy, loudest to quietest: lead vocal (clearly on top — more than in rock), kick and bass, snare/clap, piano or main harmonic instrument, nylon guitar and percussion, backing vocals, pads and strings, effects returns. The vocal sits roughly 2–4 dB above the loudest instrument. Low end is clean and round: in dance-pop the kick owns 50–70 Hz and the bass fills around it; in ballads, use EQ cuts on the bass and the piano’s left hand so 150–300 Hz stays clear. Center vocal, kick, snare and bass; pan congas opposite timbales (two metal-shelled drums with a cymbal and cowbells) or shaker (each 30–60 percent off center), guitars opposite each other, strings and backing vocals wide. Percussion should add sparkle and motion without being loud."
     }
   ],
   "eq": {
@@ -98,7 +98,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Snare / clap",
-        "cut": "HPF 100 Hz; −2–3 dB at 400–800 Hz ring",
+        "cut": "HPF 100 Hz; −2–3 dB at 400–800 Hz (ring)",
         "boost": "+2 dB at 180–220 Hz; +2–3 dB at 5–7 kHz",
         "notes": "Claps and rim clicks layer with the snare in dance tracks"
       },
@@ -106,7 +106,7 @@ export const GUIDE: MixingGuide = {
         "source": "Bass (electric/synth)",
         "cut": "HPF 30–40 Hz; −2 dB at 200–250 Hz",
         "boost": "+2 dB at 60–80 Hz; +2 dB at 700 Hz–1 kHz",
-        "notes": "Mid boost keeps tumbao (the bass's repeating rhythm pattern) lines audible on phones"
+        "notes": "Mid boost keeps tumbao lines (the bass's repeating rhythm pattern) audible on phones"
       },
       {
         "source": "Congas / bongos",
@@ -180,7 +180,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–20 ms / 80–100 ms",
         "gainReduction": "3–6 dB",
-        "notes": "Even notes so every anticipation reads"
+        "notes": "Evens out the notes so the ones that land ahead of the beat are heard clearly"
       },
       {
         "source": "Percussion bus",
@@ -204,7 +204,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "5 ms / 60 ms",
         "gainReduction": "4–6 dB",
-        "notes": "Compressed harder than the lead so they stay a cushion"
+        "notes": "Compressed harder than the lead so they stay even and sit under it"
       },
       {
         "source": "Mix bus",
@@ -217,7 +217,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "De-ess the lead at 5–8 kHz for 2–4 dB: Spanish is full of /s/ sounds (plurals and verb endings), and Caribbean or Andalusian accents may soften them, so set the de-esser per singer. Parallel compression on drums (6–10 dB reduction, blended 15–30 percent) adds density to dance tracks. Sidechain the bass or pads 1–3 dB from the kick in urban-flavored songs. Gate toms live only; leave percussion ungated, since its ghost notes carry the groove."
+        "text": "De-ess the lead at 5–8 kHz for 2–4 dB: Spanish is full of /s/ sounds (plurals and verb endings), and Caribbean or Andalusian accents may soften them, so set the de-esser per singer. Parallel compression on drums (6–10 dB reduction, blended 15–30 percent) adds density to dance tracks. Sidechain the bass or pads 1–3 dB from the kick in urban-flavored songs. Gate the toms only in live shows; leave percussion ungated, since its ghost notes carry the groove."
       }
     ]
   },
@@ -239,7 +239,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Tempo delay",
         "appliedTo": "Lead vocal phrase ends",
         "setting": "1/4 or dotted 1/8, 15–30% feedback, HPF 250 Hz / LPF 6 kHz",
-        "amount": "Subtle, automated as “ear candy”"
+        "amount": "Subtle, automated as “ear candy” (small details that catch the ear)"
       },
       {
         "effect": "Short room / ambience",
@@ -250,20 +250,20 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Slap / stereo widener",
         "appliedTo": "Backing vocals, guitars",
-        "setting": "60–110 ms slap, or 10–20 ms short delay copy",
+        "setting": "60–110 ms slap, or a copy delayed by 10–20 ms",
         "amount": "Subtle"
       },
       {
         "effect": "Pitch-shift doubler",
         "appliedTo": "Lead vocal (choruses)",
         "setting": "±7–10 cents, 10–20 ms",
-        "amount": "Subtle, 10–15 dB under the dry"
+        "amount": "Subtle, 10–15 dB under the dry vocal"
       },
       {
         "effect": "Chorus",
         "appliedTo": "Electric piano, clean guitar, pads",
         "setting": "0.5–1 Hz rate",
-        "amount": "Part of the tone"
+        "amount": "Enough to be part of the tone"
       }
     ],
     "notes": [
@@ -274,17 +274,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal is the product: warm low mids, clean presence, smooth air. Spanish has five pure vowels and syllable-timed delivery, so consonants (d, t, tapped r, final s) carry intelligibility; presence at 2–4 kHz matters more than extra top. Belted ballad climaxes are the danger zone; a dynamic EQ dip of 2–4 dB around 3–5 kHz that responds only when the singer pushes is the usual fix. Pitch correction is normal and expected in contemporary releases but should stay transparent on ballads; overtly tuned effects belong only in urban-pop crossovers. Doubles and harmonies are common in choruses, panned wide and tucked 6–10 dB under the lead. Live, some artists use handheld condensers and others dynamic mics; with dancing singers on thrust stages, ring out every vocal position. When the singer works near the PA, ride the vocal down between lines at the desk. Keep a spare mic on a mirrored channel (a second channel set up exactly like the lead’s)."
+      "text": "The lead vocal matters most. Aim for warm low mids, clean presence and smooth air. Spanish has just five clear vowel sounds, and its syllables are all about the same length, so consonants (d, t, tapped r, final s) carry intelligibility; presence at 2–4 kHz matters more than extra top. The voice is most likely to turn harsh at a belted ballad climax; a dynamic EQ dip of 2–4 dB around 3–5 kHz that responds only when the singer pushes is the usual fix. Pitch correction is normal and expected in contemporary releases but should stay transparent on ballads; an obvious tuning effect mainly suits urban-pop crossovers. Doubles and harmonies are common in choruses, panned wide and tucked 6–10 dB under the lead. Live, some artists use handheld condensers and others dynamic mics; with dancing singers on thrust stages, ring out every vocal position (find and cut the frequencies that feed back there). When the singer works near the PA, ride the vocal down between lines at the desk. Keep a spare mic on a mirrored channel (a second channel set up exactly like the lead’s)."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Theater and arena shows usually run 96–102 dBA LAeq,15min at FOH with C-weighted levels near 112–120 dBC; dance-pop segments carry more sub, ballads less. Audience singing is extremely loud: arena shows have measured around 112–113 dBA at the console. Don’t chase the crowd; the audience is part of the mix. The WHO safe-listening limit caps average levels at 100 dBA LAeq,15min, and NIOSH advises no more than about 15 minutes a day at 100 dBA. Provide earplugs and protect your own hearing."
+      "text": "Theater and arena shows usually run 96–102 dBA LAeq,15min at FOH with C-weighted levels near 112–120 dBC; dance-pop segments carry more sub, ballads less. Audience singing is extremely loud: arena shows have measured around 112–113 dBA at the console. Don’t turn the PA up to compete with the crowd; the audience is part of the mix. The WHO safe-listening limit caps average levels at 100 dBA LAeq,15min, and NIOSH advises no more than about 15 minutes a day at 100 dBA. Provide earplugs and protect your own hearing."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Dance-oriented Latin pop masters typically land at −10 to −7 LUFS-I, ballads at −12 to −9, with true peak at −1 dBTP (−2 dBTP when mastering louder than −14). Most streaming services normalize to about −14 LUFS, some to −16, so an over-limited master is simply turned down and, at matched loudness, sounds less punchy and narrower."
+      "text": "Dance-oriented Latin pop masters typically land at −10 to −7 LUFS-I, ballads at −12 to −9, with true peak at or below −2 dBTP, because these masters are louder than −14 LUFS (−1 dBTP is enough for quieter masters). Most streaming services normalize to about −14 LUFS, some to −16, so an over-limited master is simply turned down and, at matched loudness, sounds narrower and less punchy."
     }
   ],
   "liveStudio": {
@@ -292,12 +292,12 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Lead vocal",
         "live": "Gain-before-feedback on thrust stages; one compressor, dynamic EQ, ride by hand",
-        "studio": "Comped, tuned, serial compression and syllable rides"
+        "studio": "Comping (joining the best parts of several takes), tuning, serial compression and syllable rides"
       },
       {
         "area": "Percussion",
         "live": "Mic bleed is heavy; tighter HPFs, percussion bus compression",
-        "studio": "Overdubbed to one space, edited, panned with detail"
+        "studio": "Overdubs placed in one shared space, edited and panned in detail"
       },
       {
         "area": "Low end",
@@ -307,21 +307,21 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Crowd",
         "live": "Huge sing-alongs; audience mics feed in-ears and recordings",
-        "studio": "Absent — intimacy and detail rule"
+        "studio": "No crowd; intimacy and detail matter most"
       },
       {
         "area": "Effects",
-        "live": "Two or three reverbs and a tapped delay, snapshot per song",
+        "live": "Two or three reverbs and a tap-tempo delay, snapshot per song",
         "studio": "Automated ear candy, several spaces"
       },
       {
         "area": "Guests",
         "live": "Spare vocal channels ready for duets",
-        "studio": "Stems from contributors in many rooms must be glued"
+        "studio": "Guest parts recorded in many different rooms must be blended together"
       },
       {
         "area": "Loudness",
-        "live": "96–102 dBA Leq, venue limits",
+        "live": "96–102 dBA Leq, always within the venue’s limits",
         "studio": "Often −10 to −7 LUFS-I, −2 dBTP (the loud end trades punch for level)"
       }
     ],
@@ -333,7 +333,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Learn which word must land in each line and automate the vocal to it.",
+      "text": "Learn the most important word in each line, and automate the vocal level so that word is always clear.",
       "bullet": true
     },
     {
@@ -341,15 +341,15 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t bury the percussion, which carries the Latin identity, but keep timbales (two metal-shelled drums with cymbal and cowbells) and campana (hand-held cowbell) below the vocal.",
+      "text": "Don’t bury the percussion, which carries the Latin identity, but keep timbales (two metal-shelled drums with a cymbal and cowbells) and campana (hand-held cowbell) below the vocal.",
       "bullet": true
     },
     {
-      "text": "Harsh top on belted high notes is the most common complaint.",
+      "text": "Watch for a harsh top end on belted high notes; it is the most common complaint.",
       "bullet": true
     },
     {
-      "text": "Glue remote overdubs with one shared short room.",
+      "text": "Use one shared short room reverb to glue together overdubs recorded in different places.",
       "bullet": true
     }
   ],

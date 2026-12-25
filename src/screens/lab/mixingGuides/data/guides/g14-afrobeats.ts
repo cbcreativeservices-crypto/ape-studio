@@ -17,26 +17,26 @@ export const GUIDE: MixingGuide = {
   "glance": {
     "origin": "Lagos, Accra and the London diaspora, 2000s–2010s; the umbrella term “Afrobeats” was popularized by UK DJ Abrantee around 2011. Related to, but not the same as, Fela Kuti’s 1970s Afrobeat",
     "tempo": "100–115 BPM (median around 108–110; mellow Ghanaian and R&B-leaning cuts 93–100)",
-    "ensemble": "Solo artist + tracks (most common); touring headliners carry 6–10 piece bands plus percussion section, horns, BGVs and sometimes a choir",
-    "priority": "The percussion groove — rimshot, shakers and the clave (a one- or two-bar rhythm key) pattern — bright and forward, with the lead vocal hook riding on it",
+    "ensemble": "Solo artist + tracks (most common); touring headliners carry 6–10-piece bands plus a percussion section, horns, BGVs (backing vocalists) and sometimes a choir",
+    "priority": "The percussion groove — rimshot, shakers and the clave (a one- or two-bar rhythm that guides the groove) — bright and forward, with the lead vocal hook riding on it",
     "liveSpl": "96–102 dBA LAeq,15min; roughly 112–120 dBC LCeq in clubs and arenas",
     "studioLoudness": "Masters commonly −10 to −7 LUFS-I; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Afrobeats is dance and celebration music: owambe (lavish Yoruba) parties, weddings, clubs, Detty December (the December party season) concerts in Lagos and Accra, and diaspora nights in London and Houston. Lyrics (Nigerian or Ghanaian English, Pidgin, Yoruba, Igbo, Twi) cover love, joy and hustle. Audiences sing every hook and expect a relaxed, warm, bouncy groove, never an aggressive one."
+      "text": "Afrobeats is dance and celebration music: owambes (lavish Yoruba parties), weddings, clubs, concerts in Lagos and Accra during Detty December (the December party season), and diaspora nights in London and Houston. Lyrics (Nigerian or Ghanaian English, Pidgin, Yoruba, Igbo, Twi) cover love, joy and hustle. Audiences sing every hook and expect a relaxed, warm, bouncy groove, never an aggressive one."
     },
     {
-      "text": "Afrobeats is related to, but different from, Afrobeat (no “s”). Fela Kuti’s Afrobeat was a big live band (horns, interlocking guitars, Tony Allen’s drums) playing long, political, jazz-funk pieces. Afrobeats is a commercial pop umbrella: three- to four-minute songs, mostly built in a DAW and vocal-led from the first bar, fusing highlife, jùjú (Yoruba guitar-band music), fuji (Yoruba percussion music), hiplife, dancehall, R&B and house. Many artists (Burna Boy especially) sample and honor Fela, but a mix approach for one does not fit the other. Amapiano’s log-drum sound has crossed over heavily since about 2020; it has its own guide (Amapiano)."
+      "text": "Afrobeats is related to, but different from, Afrobeat (no “s”). Fela Kuti’s Afrobeat was a big live band (horns, interlocking guitars, Tony Allen’s drums) playing long, political, jazz-funk pieces. Afrobeats is an umbrella term for commercial pop from West Africa and its diaspora: three- to four-minute songs, mostly built in a DAW and vocal-led from the first bar, fusing highlife, jùjú (Yoruba guitar-band music), fuji (Yoruba percussion music), hiplife, dancehall, R&B and house. Many artists (Burna Boy especially) sample and honor Fela, but a mix approach that suits Afrobeat does not fit Afrobeats. Amapiano’s log-drum sound (a deep, pitched synth bass) has crossed over heavily since about 2020; the style has its own guide (Amapiano)."
     },
     {
-      "text": "What sounds wrong to this audience: percussion buried behind the vocal, a muddy or boomy low end that hides the bass melody, a harsh 6–8 kHz shaker that fatigues, or a vocal that is dry and stuck on top instead of floating in the groove."
+      "text": "What sounds wrong to this audience: percussion buried behind the vocal, a muddy or boomy low end that hides the bass melody, a harsh 6–8 kHz shaker that tires the ear, or a vocal that is dry and stuck on top instead of floating in the groove."
     }
   ],
   "instruments": [
     {
       "label": "Programmed drums:",
-      "text": "short, dry kick (often on a syncopated or four-on-the-floor pattern), snare or rimshot playing the 3-2 / 2-3 clave (a 2-bar rhythm key) figure that defines the style, claps and snaps.",
+      "text": "short, dry kick (often on a syncopated or four-on-the-floor pattern), snare or rimshot playing the style-defining 3-2 / 2-3 clave (a 2-bar rhythm that guides the groove), claps and snaps.",
       "bullet": true
     },
     {
@@ -72,15 +72,15 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "In the studio the producer’s beat is the arrangement: intro (4–8 bars, often with a producer tag), verse (16), hook (8), verse, hook, sometimes a “dance break,” outro. Percussion carries the rhythm and is often the lead character; bass carries much of the harmony; guitar and keys fill gaps; the vocal hook carries melody. Sections change by adding or muting percussion layers and dropping the kick, not by big dynamic swings."
+      "text": "In the studio the producer’s beat is the arrangement: intro (4–8 bars, often with a producer tag), verse (16), hook (8), verse, hook, sometimes a “dance break,” outro. Percussion carries the rhythm and is often the part that stands out most; bass carries much of the harmony; guitar and keys fill gaps; the vocal hook carries melody. Sections change by adding or muting percussion layers and dropping the kick, not by big dynamic swings."
     },
     {
-      "text": "On stage, a headline show is large: a stadium setup can run about 120 inputs, with a core band of drums, bass, guitar, two keys and sax, plus three-piece brass, three BGVs, a choir and eight to ten percussionists on talking drums and omele (small support drums). Typical layout: drums center, percussion riser to one side, horns on the other, BGVs upstage, dancers downstage. Live arrangements extend dance breaks and medley hits."
+      "text": "On stage, a headline show is large: a stadium setup can run about 120 inputs, with a core band of drums, bass, guitar, two keyboards and sax, plus three-piece brass, three BGVs, a choir and eight to ten percussionists on talking drums and omele (small support drums). Typical layout: drums center, percussion riser to one side, horns on the other, BGVs upstage, dancers downstage. Live arrangements stretch out the dance breaks and join hits into medleys."
     }
   ],
   "dynamics": [
     {
-      "text": "Studio Afrobeats has small macro-dynamics: hooks are usually only 1–3 dB bigger than verses, with energy coming from added layers and vocal stacks. Micro-dynamics are critical: the percussion lives on sharp transients, so don’t flatten them with heavy bus compression. Live, the band adds more contrast (breakdowns, percussion solos, crowd sing-backs), so leave 6 dB of headroom for crowd-participation moments and the “dance break” lift."
+      "text": "Studio Afrobeats has small macro-dynamics (level changes between sections): hooks are usually only 1–3 dB louder than verses, with energy coming from added layers and vocal stacks. Micro-dynamics are critical: the percussion lives on sharp transients, so don’t flatten them with heavy bus compression. Live, the band adds more contrast (breakdowns, percussion solos, crowd sing-backs), so leave 6 dB of headroom for crowd-participation moments and the “dance break” lift."
     }
   ],
   "balance": [
@@ -97,13 +97,13 @@ export const GUIDE: MixingGuide = {
         "source": "Kick",
         "cut": "HPF 30–35 Hz; −3 to −5 dB at 250–400 Hz",
         "boost": "+2–3 dB at 55–75 Hz; +2 dB at 3–5 kHz click",
-        "notes": "Keep decay short so the bass melody reads"
+        "notes": "Keep decay short so the bass melody stays clear"
       },
       {
         "source": "Snare / rimshot",
         "cut": "HPF 150–200 Hz; −2–3 dB at 400–800 Hz (box)",
         "boost": "+2–3 dB at 2.5–5 kHz; shelf +2 dB at 10 kHz",
-        "notes": "Carries the clave (a one- or two-bar rhythm key) figure; must cut through on phones"
+        "notes": "Carries the clave (a one- or two-bar rhythm that guides the groove); must cut through on phones"
       },
       {
         "source": "Claps / snaps",
@@ -115,7 +115,7 @@ export const GUIDE: MixingGuide = {
         "source": "Shakers / shekere",
         "cut": "HPF 300–500 Hz; −1–3 dB at 5–8 kHz if harsh",
         "boost": "Gentle air +1 dB at 12 kHz",
-        "notes": "Bright but not fatiguing; check after 20 minutes"
+        "notes": "Bright but not fatiguing; check again after 20 minutes of listening"
       },
       {
         "source": "Congas / talking drum",
@@ -171,7 +171,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "5 ms / auto",
         "gainReduction": "4–6 dB",
-        "notes": "Group and compress the bus, keep stacks steady"
+        "notes": "Group the stacks to a bus and compress it to keep them steady"
       },
       {
         "source": "Kick",
@@ -211,7 +211,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1",
         "attackRelease": "10–30 ms / auto",
         "gainReduction": "1–2 dB",
-        "notes": "Groove glue; never dull the percussion transients"
+        "notes": "Glues the groove together; never dull the percussion transients"
       }
     ],
     "notes": [
@@ -256,13 +256,13 @@ export const GUIDE: MixingGuide = {
         "effect": "Gated / room reverb",
         "appliedTo": "Snare, fills",
         "setting": "0.4–0.8 s",
-        "amount": "Subtle, tucked"
+        "amount": "Subtle, tucked low in the mix"
       },
       {
         "effect": "Hard-tune pitch correction",
         "appliedTo": "Lead and BGVs",
         "setting": "Very fast retune (about 0–20 ms) when the artist uses it as a sound",
-        "amount": "As produced"
+        "amount": "Match the artist’s demo"
       }
     ],
     "notes": [
@@ -273,24 +273,24 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal is mid-forward, warm and intimate, sitting into the groove: roughly level with the rimshot and only 1–2 dB above percussion. Intelligibility matters, but accents, Pidgin and code-switching are features, not problems; don’t EQ them thin. Pitch correction is standard and often audible as an effect; match the demo, which is usually the intended sound. Hooks are stacked with doubles, octaves and harmonies, with call-and-response BGVs and ad-libs panned wide. Keep producer tags. Live, drop the lead 3–6 dB when the crowd takes the hook and keep a tap-tempo delay ready."
+      "text": "The lead vocal is mid-forward, warm and intimate, sitting in the groove: roughly level with the rimshot and only 1–2 dB above percussion. Intelligibility matters, but accents, Pidgin and switching between languages are part of the style, so don’t thin the voice with EQ to make the words clearer. Pitch correction is standard and often audible as an effect; match the demo, which is usually the intended sound. Hooks are stacked with doubles, octaves and harmonies, with call-and-response BGVs and ad-libs panned wide. Keep producer tags. Live, drop the lead 3–6 dB when the crowd takes the hook and keep a tap-tempo delay ready."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Club and diaspora party shows run about 96–100 dBA LAeq,15min at FOH; arena and festival headliners 100–102 dBA, with C-weighted LCeq around 112–120 dBC. Afrobeats wants solid but warm sub, less than EDM, more than rock; a C-minus-A gap above 20 dB signals excessive low end. Many UK/EU venues cap around 100 dBA LAeq,15min. NIOSH advises no more than about 15 minutes a day at 100 dBA; where no limits are enforced, self-police and protect your ears. Plan for unstable AC power at some venues (UPS on consoles and racks)."
+      "text": "Club and diaspora party shows run about 96–100 dBA LAeq,15min at FOH; arena and festival headliners 100–102 dBA, with C-weighted LCeq around 112–120 dBC. Afrobeats wants solid but warm sub, less than EDM, more than rock; a dBC reading more than 20 dB above the dBA reading signals excessive low end. Many UK/EU venues cap around 100 dBA LAeq,15min. NIOSH advises no more than about 15 minutes a day at 100 dBA; where no limits are enforced, self-police and protect your ears. Plan for unstable AC power at some venues (put a UPS, a battery backup, on consoles and racks)."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Commercial masters typically land at −10 to −7 LUFS-I with a −2 dBTP ceiling (−1 dBTP is enough for masters at or below −14, a common streaming guideline). Most streaming services normalize to about −14 LUFS, some to −16, so extra loudness buys nothing and costs percussion snap. For more punch, aim for a PLR of roughly 8–10 dB (about −12 to −10 LUFS-I at −2 dBTP, at or below the quiet end of the typical range) and a loudness range of 3–6 LU. Stack several small clip and limiting stages (each 0.5–2 dB) rather than one heavy limiter."
+      "text": "Commercial masters typically land at −10 to −7 LUFS-I with a −2 dBTP ceiling (−1 dBTP is enough for masters at or below −14, a common streaming guideline). Most streaming services normalize to about −14 LUFS, some to −16, so extra loudness buys nothing and costs percussion snap. For more punch, aim for a PLR (peak-to-loudness ratio) of roughly 8–10 dB (about −12 to −10 LUFS-I at −2 dBTP, at or below the quiet end of the typical range) and a loudness range of 3–6 LU. Stack several small clipping and limiting stages (each 0.5–2 dB) rather than one heavy limiter."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Percussion",
-        "live": "8–10 live players plus stems; manage bleed, group by type, keep the clave (a one- or two-bar rhythm key) figure clear",
+        "live": "8–10 live players plus stems; manage bleed, group by type, keep the clave (a one- or two-bar rhythm that guides the groove) clear",
         "studio": "Programmed loops layered and placed precisely; very forward"
       },
       {
@@ -310,7 +310,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "One or two tapped delays and reverbs",
+        "live": "One or two tap-tempo delays and reverbs",
         "studio": "Many automated delays, wideners, creative throws"
       },
       {
@@ -328,7 +328,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Learn the clave (a one- or two-bar rhythm key) figure in the song first; if it is not obvious in your mix, the groove is lost.",
+      "text": "Learn the song’s clave (a one- or two-bar rhythm that guides the groove) first; if it is not obvious in your mix, the groove is lost.",
       "bullet": true
     },
     {
@@ -340,7 +340,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Avoid heavy bus compression that dulls transients; protect the bounce.",
+      "text": "Avoid heavy bus compression that dulls transients; protect the bouncy feel of the groove.",
       "bullet": true
     },
     {
@@ -352,7 +352,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t confuse the brief: an Afrobeat (Fela-style) band needs a live-funk mix with horns and long dynamics; Afrobeats needs a pop-club groove mix.",
+      "text": "Don’t confuse the two styles: an Afrobeat (Fela-style) band needs a live-funk mix with horns and long, gradual builds; Afrobeats needs a pop-club groove mix.",
       "bullet": true
     }
   ],

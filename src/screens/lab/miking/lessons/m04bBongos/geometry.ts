@@ -38,7 +38,7 @@ export const LEGS = {
 };
 
 const ROLE = {
-  macho: 'The smaller drum, the higher register — on the player’s left here. Usually rawhide, played with the fingers and hands.',
+  macho: 'The smaller drum, the higher register — on the player’s left here. The head is usually rawhide, played with the fingers and hands.',
   hembra: 'The larger drum, the lower register — on the player’s right here.',
 } as const;
 const SHELL_ROLE = 'A short wooden shell, open at the bottom. The open lower ends and the player’s legs or stand shape part of the sound.';
@@ -55,7 +55,7 @@ const parts: Part[] = [
   },
   { id: 'bongo.stand', label: 'bongo stand', short: 'STAND', role: 'A stand holds the pair for a standing player. Its legs and the floor around them are no place for a mic stand’s base or a cable.', variants: ['stand'], prov: ill('a generic bongo stand; no source gives its size'), solid: { kind: 'capsule', a: STAND.top, b: STAND.hub, r: 13 } },
   // A seated player's legs either side of the pair (KNEES): drawn as legs, and solid to a mic or stand.
-  ...(['thighL', 'thighR', 'shinL', 'shinR'] as const).map<Part>((k) => ({ id: `player.${k}`, label: 'the player’s legs', short: 'LEGS', role: 'The player’s knees hold the pair; the legs change position while playing. Leave them room — no stand, boom or cable against them.', variants: ['knees'], prov: ill('a seated player’s legs either side of the pair; no source gives them'), solid: LEGS[k] })),
+  ...(['thighL', 'thighR', 'shinL', 'shinR'] as const).map<Part>((k) => ({ id: `player.${k}`, label: 'the player’s legs', short: 'LEGS', role: 'The player’s knees hold the pair; the legs change position as the player plays. Leave them room — no stand, boom or cable against them.', variants: ['knees'], prov: ill('a seated player’s legs either side of the pair; no source gives them'), solid: LEGS[k] })),
   ...STAND.legs.map<Part>((l, i) => ({ id: `bongo.leg${i + 1}`, label: 'bongo stand', short: 'STAND', role: 'A stand holds the pair for a standing player.', variants: ['stand'], prov: ill('a generic bongo stand; no source gives its size'), solid: { kind: 'capsule', a: l.a, b: l.b, r: 10 } })),
 ];
 
@@ -83,7 +83,7 @@ export const BONGO_MODEL: InstrumentModel = {
     { id: 'env.player', label: 'the player', shape: box({ x: -760, y: -1400, z: -380 }, { x: -300, y: 400, z: 380 }), prov: ill('the player behind the pair; no source gives the reach') },
   ],
   variants: [
-    { id: 'knees', label: 'KNEES', blurb: 'Seated, the pair held between the knees: the legs are right beside the drums, and the open ends sit just above them.' },
+    { id: 'knees', label: 'KNEES', blurb: 'Seated, the pair held between the knees: the legs are right beside the drums, and the open ends face the floor between them.' },
     { id: 'stand', label: 'STAND', blurb: 'On a stand for a standing player: the open ends hang clear above the stand’s legs.' },
   ],
   defaultVariant: 'knees',
@@ -107,9 +107,9 @@ export const BONGO_WORDS: HandWords = {
   },
   viewTag: { side: 'SIDE · FROM THE PLAYER’S RIGHT', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { label: 'FRONT–BACK', blurb: 'Toward the audience (front) or toward the player (back), measured from the drums’ centers (x).', plus: 'front of', minus: 'behind', from: 'centre' },
-    y: { label: 'HEIGHT', blurb: 'Up or down, measured from the seated player’s floor. Distances in the readouts are measured from the head the zone names.', plus: 'below', minus: 'above', from: 'the floor line' },
-    z: { label: 'ACROSS', blurb: 'Toward the player’s left (the macho) or right (the hembra).', plus: 'right of', minus: 'left of', from: 'centre' },
+    x: { label: 'FRONT–BACK', blurb: 'Toward the audience (front) or toward the player (back), measured from the drums’ centers.', plus: 'in front of', minus: 'behind', from: 'center' },
+    y: { label: 'HEIGHT', blurb: 'Up or down, measured from the floor under the seated player, even when you choose STAND. Distances in the readouts are measured from the head that the zone names.', plus: 'below', minus: 'above', from: 'the floor line' },
+    z: { label: 'ACROSS', blurb: 'Toward the player’s left (the macho) or right (the hembra).', plus: 'right of', minus: 'left of', from: 'center' },
   },
   where: { inside: 'inside a drum', outside: 'outside the drums' },
 };

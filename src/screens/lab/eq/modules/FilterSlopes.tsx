@@ -33,9 +33,9 @@ const SLOPE_BLURBS: Record<number, string> = {
   6: 'The gentlest tilt there is. Barely a filter: more like a tone control.',
   12: 'A common choice: enough to clean up rumble without sounding processed.',
   18: 'Noticeably firmer; a classic crossover slope on many PA systems.',
-  24: 'A real wall. Common on crossovers, subwoofer crossovers included, where overlap causes trouble.',
+  24: 'Steep, like a wall. Common on crossovers, including subwoofer crossovers, where overlap between speakers causes trouble.',
   36: 'Very steep, and near the cutoff the timing shift (phase) grows with it.',
-  48: 'A cliff: the most separation, and the most timing shift (phase). Nothing is free.',
+  48: 'As steep as a cliff. It gives the cleanest split at the cutoff, but also the most timing shift (phase).',
 };
 type Slope = (typeof SLOPES)[number];
 
@@ -48,7 +48,7 @@ const CHECK: CheckSpec = {
   ],
   correctIdx: 0,
   reveal:
-    'Slope is the RATE of attenuation past the transition region: each octave beyond the cutoff loses roughly another 24 dB. Steeper slope = harder edge; gentler slope = more gradual.',
+    'Slope is how fast the attenuation grows past the cutoff: each octave beyond the cutoff loses roughly another 24 dB. Steeper slope = harder edge; gentler slope = more gradual.',
   /**
    * ⛔ "Q belongs to bells, not slopes" was the old hint, and it is false —
    * it taught the misconception it was trying to correct (owner 2026-09-21
@@ -144,13 +144,13 @@ export function FilterSlopesModule(p: EqModuleComponentProps) {
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
           Same filter, same 80 Hz cutoff — only the SLOPE changes. Slope describes how quickly
-          attenuation increases beyond the filter’s transition region, in dB per octave. Ride the
-          SLOPE lane through the family — the ghosts are the other slopes.
+          attenuation increases once you are past the cutoff, in dB per octave. Slide the
+          SLOPE fader through all six settings. The faint curves are the other slopes.
         </GlossaryText>
 
         <Text style={styles.caption}>
-          Watch the readouts: the REAL computed attenuation one octave below
-          the cutoff (40 Hz) and two octaves below (20 Hz) tracks the slope you chose.
+          Watch the two readouts. They show how much the filter cuts one octave below
+          the cutoff (40 Hz) and two octaves below it (20 Hz), and they follow the slope you choose.
         </Text>
 
         <Text style={styles.caption}>

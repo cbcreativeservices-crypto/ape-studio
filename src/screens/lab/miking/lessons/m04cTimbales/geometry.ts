@@ -25,8 +25,8 @@ export const STAND = (() => {
 export const BELL_BOX = box({ x: BELL.x - 110, y: BELL.y - 35, z: -40 }, { x: BELL.x + 40, y: BELL.y + 35, z: 40 });
 
 const ROLE = {
-  small: 'The smaller, higher drum — on the player’s left here. Struck with sticks on the head, the rim and the shell.',
-  large: 'The larger, lower drum — on the player’s right here.',
+  small: 'The smaller, higher-pitched drum — on the player’s left here. Struck with sticks on the head, the rim and the shell.',
+  large: 'The larger, lower-pitched drum — on the player’s right here.',
 } as const;
 const SHELL_ROLE = 'A shallow brass shell, open at the bottom. Players strike its side for the cáscara pattern — a metal sound, not the head’s.';
 
@@ -35,7 +35,7 @@ const parts: Part[] = [
   { id: 'timb.stand', label: 'stand', short: 'STAND', role: 'The heavy-duty stand holds the pair at playing height. Its legs and the floor around them are no place for a mic stand’s base or a cable.', prov: src('LP-257', 'Heavy-duty stand with adjustable timbale mount'), solid: { kind: 'capsule', a: STAND.top, b: STAND.hub, r: 14 } },
   ...STAND.legs.map<Part>((l, i) => ({ id: `timb.leg${i + 1}`, label: 'stand', short: 'STAND', role: 'The heavy-duty stand holds the pair at playing height.', prov: src('LP-257', 'Heavy-duty stand with adjustable timbale mount'), solid: { kind: 'capsule', a: l.a, b: l.b, r: 11 } })),
   { id: 'timb.bracket', label: 'cowbell bracket', short: 'BRACKET', role: 'A bracket rising between the drums to hold a cowbell — an accessory the player may or may not use.', variants: ['bell'], prov: src('LP-257', 'Cowbell bracket (cowbells sold separately)'), solid: { kind: 'capsule', a: STAND.bracket.a, b: STAND.bracket.b, r: 7 } },
-  { id: 'timb.bell', label: 'cowbell', short: 'BELL', role: 'A loud metal bell on the bracket. Its own lesson is in the percussion lab; here it matters because it spills into every timbale mic.', variants: ['bell'], prov: ill('a cowbell is optional and its size varies; drawn at a drawing-default size'), solid: BELL_BOX },
+  { id: 'timb.bell', label: 'cowbell', short: 'BELL', role: 'A loud metal bell on the bracket. The cowbell has its own lesson in the percussion lab; here it matters because it spills into every timbale mic.', variants: ['bell'], prov: ill('a cowbell is optional and its size varies; drawn at a drawing-default size'), solid: BELL_BOX },
 ];
 
 export const TIMB_MODEL: InstrumentModel = {
@@ -44,7 +44,7 @@ export const TIMB_MODEL: InstrumentModel = {
   parts,
   regions: [
     { id: 'r.small', partId: 'small.head', label: 'the 14 in head', anchor: headCentre(SMALL), prov: D.smallD.prov, note: 'The stick on the head: the drum tone and its attack.' },
-    { id: 'r.large', partId: 'large.head', label: 'the 15 in head', anchor: headCentre(LARGE), prov: D.largeD.prov, note: 'The larger, lower head.' },
+    { id: 'r.large', partId: 'large.head', label: 'the 15 in head', anchor: headCentre(LARGE), prov: D.largeD.prov, note: 'The larger, lower-pitched head.' },
     { id: 'r.shell', partId: 'small.shell', label: 'the shell (cáscara)', anchor: { x: -SMALL.R, y: HEAD_Y + 60, z: SMALL.c.z }, prov: src('LP-257', 'classic tone with biting cascara'), note: 'The stick on the brass shell’s side: the cáscara, a metal sound.' },
     { id: 'r.bell', partId: 'timb.bell', label: 'the cowbell', anchor: { x: BELL.x, y: BELL.y, z: BELL.z }, prov: ill('a drawing-default bell'), variants: ['bell'], note: 'A loud, ringing accessory close to every mic on the pair.' },
   ],
@@ -68,7 +68,7 @@ export const TIMB_MODEL: InstrumentModel = {
   ],
   variants: [
     { id: 'bell', label: 'BELL', blurb: 'With a cowbell on the bracket between the drums — loud, and close to every mic on the pair.' },
-    { id: 'plain', label: 'NO BELL', blurb: 'The pair alone, no accessory on the bracket.' },
+    { id: 'plain', label: 'NO BELL', blurb: 'The pair alone, with no bracket and no bell.' },
   ],
   defaultVariant: 'bell',
   views: {
@@ -85,14 +85,14 @@ export const TIMB_MODEL: InstrumentModel = {
 /** The scene's words (the lesson's copy: family.ts handCopy). */
 export const TIMB_WORDS: HandWords = {
   subject: {
-    bell: 'a pair of timbales on their stand with a cowbell on the bracket — the 14 in on the player’s left, the 15 in on the right',
-    plain: 'a pair of timbales on their stand — the 14 in on the player’s left, the 15 in on the right',
+    bell: 'a pair of timbales on their stand with a cowbell on the bracket — the 14 in drum on the player’s left, the 15 in drum on the right',
+    plain: 'a pair of timbales on their stand — the 14 in drum on the player’s left, the 15 in drum on the right',
   },
   viewTag: { side: 'SIDE · FROM THE PLAYER’S RIGHT', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { label: 'FRONT–BACK', blurb: 'Toward the audience (front) or toward the player (back), measured from the drums’ centers (x).', plus: 'front of', minus: 'behind', from: 'centre' },
-    y: { label: 'HEIGHT', blurb: 'Up or down, measured from the floor. Distances in the readouts are measured from the head or edge the zone names.', plus: 'below', minus: 'above', from: 'the floor' },
-    z: { label: 'ACROSS', blurb: 'Toward the player’s left (14 in) or right (15 in).', plus: 'right of', minus: 'left of', from: 'centre' },
+    x: { label: 'FRONT–BACK', blurb: 'Toward the audience (front) or toward the player (back), measured from the drums’ centers.', plus: 'in front of', minus: 'behind', from: 'center' },
+    y: { label: 'HEIGHT', blurb: 'Up or down, measured from the floor. Distances in the readouts are measured from the head or edge named in the zone’s text.', plus: 'below', minus: 'above', from: 'the floor' },
+    z: { label: 'ACROSS', blurb: 'Toward the player’s left (14 in) or right (15 in).', plus: 'right of', minus: 'left of', from: 'center' },
   },
   where: { inside: 'inside a drum', outside: 'outside the drums' },
 };

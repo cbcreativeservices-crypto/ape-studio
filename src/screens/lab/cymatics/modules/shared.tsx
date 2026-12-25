@@ -82,7 +82,7 @@ export function PlateDemo({
   if (!viz) {
     return (
       <View style={[styles.fallback, { width, height: h }]}>
-        <Text style={P.caption}>Live plate needs the current app build (Skia).</Text>
+        <Text style={P.caption}>The live plate can’t be drawn on this device.</Text>
       </View>
     );
   }

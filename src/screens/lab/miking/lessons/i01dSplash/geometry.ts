@@ -16,7 +16,7 @@ const armProv = { kind: 'sourced', src: 'MEINL-CY2', quote: 'Z-shaped 3/8” rod
 const plate = (s: { shape: Shape3; clearance: number }) => s.shape;
 
 const OWN: Part[] = [
-  { id: 'splash.plate', label: '10 in splash', short: 'splash', role: 'A small, thin cymbal for short accents — an “effect” cymbal. Struck near its edge, it speaks fast and dies away soon. Small enough to swing a lot.', solid: plate(fxSolid(ARM)), clearance: CYMBAL_SWING, moving: true, prov: SPLASH_10.d.prov, variants: ['arm'] },
+  { id: 'splash.plate', label: '10 in splash', short: 'splash', role: 'A small, thin cymbal for short accents — an “effect” cymbal. Struck near its edge, it speaks fast and dies away soon. It is small enough to swing a lot.', solid: plate(fxSolid(ARM)), clearance: CYMBAL_SWING, moving: true, prov: SPLASH_10.d.prov, variants: ['arm'] },
   { id: 'splash.arm', label: 'arm and clamp', short: 'arm', role: 'A Z-shaped rod on a clamp, here on the tom holder’s post: it puts the splash where the player wants it, between the larger cymbals. A small clip mic can hold on to it.', solid: armShapes[0], prov: armProv, variants: ['arm'] },
   { id: 'splash.arm1', label: 'arm and clamp', short: 'arm', role: 'The arm’s level run.', solid: armShapes[1], prov: armProv, variants: ['arm'], listIn: [] },
   { id: 'splash.arm2', label: 'arm and clamp', short: 'arm', role: 'The arm rising to the splash.', solid: armShapes[2], prov: armProv, variants: ['arm'], listIn: [] },

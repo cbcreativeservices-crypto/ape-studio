@@ -50,13 +50,13 @@ const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'cards' | 'circuit' | 'strip_b' | 'upstream', Sim['controls'][number]>;
 const WALK = GROUNDING_WALKS[3];
 
-const MODEL_NOTE = 'A conceptual drawing of a fictional venue, not a wiring guide; the meters compare numbers and certify nothing.';
+const MODEL_NOTE = 'A conceptual drawing of a fictional venue, not a wiring guide; the meters only compare numbers and never certify a setup.';
 
 /** The CIRCUIT key's words (audit G-C-001): the key only chooses where a tap
  *  puts a card; picking a circuit never moves one. */
 export const CIRCUIT_BLURB: Readonly<Record<CircuitId, string>> = {
-  A: 'A card you tap under EQUIPMENT goes on Circuit A. Picking a circuit here moves no card.',
-  B: 'A card you tap under EQUIPMENT goes on Circuit B. Picking a circuit here moves no card.',
+  A: 'A card you tap under EQUIPMENT goes on Circuit A. Picking a circuit here does not move any card.',
+  B: 'A card you tap under EQUIPMENT goes on Circuit B. Picking a circuit here does not move any card.',
 };
 
 /** The engine's result for each circuit (null = refused). */
@@ -103,7 +103,7 @@ function freeLine(c: Record<CircuitId, CircuitResult | null>): string {
     .map((id) => {
       const r = c[id];
       if (!r) return `Circuit ${id}: no value.`;
-      return `Circuit ${id}: ${r.totalA != null ? fmtA(r.totalA) : 'no total'} against ${fmtA(r.limitingRatingA)}, ${VERDICT_LABEL[r.verdict]}.`;
+      return `Circuit ${id}: ${r.totalA != null ? fmtA(r.totalA) : 'no total'} against a limit of ${fmtA(r.limitingRatingA)}, ${VERDICT_LABEL[r.verdict]}.`;
     })
     .join(' ');
 }

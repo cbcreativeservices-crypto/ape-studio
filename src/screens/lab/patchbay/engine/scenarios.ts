@@ -58,7 +58,7 @@ export const PREDICT_SCENARIOS: PredictScenario[] = [
       'On a half-normal bay the top insertion does NOT break the normal — the top jack becomes a tap. The recording continues, and the cable carries a copy.',
     wrong: [
       'That would be FULL-normal behavior. On the common half-normal bay, a top insertion leaves the normal intact.',
-      'The top jack does present the source to the cable — but the internal normal is still closed, so the original path keeps flowing too.',
+      'The top jack does present the source to the cable — but the internal normal is still connected, so the original path keeps flowing too.',
       undefined,
       'Something did happen: the source now also appears at the far end of your cable.',
     ],
@@ -80,12 +80,12 @@ export const PREDICT_SCENARIOS: PredictScenario[] = [
     ],
     correct: 0,
     explain:
-      'Full-normal: inserting into EITHER front jack opens the switching contact. The normal is broken, the console loses the pre, and the cable carries it away.',
+      'Full-normal: inserting into EITHER front jack opens the switching contact. The normal is broken, so the console loses the pre’s signal, which now goes out on the cable.',
     wrong: [
       undefined,
       'Feeding both is the HALF-normal tap. A full-normal bay breaks the normal on a top insertion.',
-      'A full-normal contact opens the moment either plug seats — the break has already happened.',
-      'The bottom jack is what feeds the console from a cable. Nothing was plugged there.',
+      'A full-normal contact opens as soon as a plug goes into either jack — the break has already happened.',
+      'The bottom jack is what feeds the console from a cable. Nothing was plugged in there.',
     ],
     expected: { destinationHears: 'nothing', topFeedsPatch: true, normalBroken: true },
   },
@@ -96,10 +96,10 @@ export const PREDICT_SCENARIOS: PredictScenario[] = [
     destLabel: 'MIXER INPUT 1',
     action: 'plugBottom',
     question:
-      'Same HALF-NORMALLED bay. The synth normally feeds Mixer Input 1. You patch a DRUM MACHINE into the BOTTOM front jack. What does the mixer hear now?',
+      'This pair is HALF-NORMALLED (common bay). The synth normally feeds Mixer Input 1. You patch a DRUM MACHINE into the BOTTOM front jack. What does the mixer hear now?',
     options: [
       'The synth and the drum machine mixed together',
-      'Only the drum machine — the synth’s normal was broken and replaced',
+      'Only the drum machine — the synth’s normal was broken',
       'Only the synth — the bottom jack is just a tap',
       'Nothing — the pair went silent',
     ],
@@ -107,9 +107,9 @@ export const PREDICT_SCENARIOS: PredictScenario[] = [
     explain:
       'Half-normal breaks on the BOTTOM. The insertion opens the normal and the patched drum machine takes over the destination; the synth now dead-ends at its jack.',
     wrong: [
-      'Not a mix: the bottom insertion physically opens the normal contact first. (Two outputs wired into one input are not a mix — mixing is a mixer’s job.)',
+      'Not a mix: the plug in the bottom jack opens the normal contact as it goes in. (Two outputs wired into one input are not a mix — mixing is a mixer’s job.)',
       undefined,
-      'The TAP is the top jack’s trick. The bottom is the breaking side on the common half-normal bay.',
+      'The top jack is the tap. On the common half-normal bay, the bottom jack is the one that breaks the normal.',
       'The destination isn’t silent — your patched source is feeding it.',
     ],
     expected: { destinationHears: 'patch', normalBroken: true },
@@ -121,7 +121,7 @@ export const PREDICT_SCENARIOS: PredictScenario[] = [
     destLabel: 'COMPRESSOR IN',
     action: 'plugTop',
     question:
-      'This pair is wired THRU. No cables are in the BOTTOM jack; you plug the TOP jack out to a meter. What is the compressor receiving?',
+      'This pair is wired THRU. The BOTTOM jack is empty, and you patch the TOP jack to a meter. What is the compressor receiving?',
     options: [
       'The interface signal, through the internal normal',
       'The interface signal, but quieter',
@@ -187,7 +187,7 @@ export const DETECTIVE_CASES: DetectiveCase[] = [
     intro: 'Another pair: DRUM MACHINE on top, MONITOR CONTROLLER L on the bottom.',
     probes: [
       {
-        prose: 'Test 1 — no patch cables: the monitor hears NOTHING from the drum machine.',
+        prose: 'Test 1 — no patch cables: the monitor controller hears NOTHING from the drum machine.',
         test: { topPlugged: false, bottomPlugged: false, destinationHears: 'nothing' },
       },
       {
@@ -200,8 +200,8 @@ export const DETECTIVE_CASES: DetectiveCase[] = [
     explain:
       'The source is alive (the meter proves it), yet with no cables the destination hears nothing — there is no default connection. That is a thru pair: every route must be patched.',
     wrong: [
-      'That configuration ships with a default route. Re-read Test 1: what did the monitor hear with no cables in?',
-      'That configuration also ships with a default route. Test 1 says the monitor heard nothing with the bay untouched — could a normal allow that?',
+      'That configuration has a default route. Re-read Test 1: what did the monitor controller hear with no cables in?',
+      'That configuration also has a default route. Test 1 says the monitor controller heard nothing with the bay untouched — could a normal allow that?',
       undefined,
     ],
   },

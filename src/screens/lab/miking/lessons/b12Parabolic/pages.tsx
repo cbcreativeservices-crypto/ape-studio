@@ -44,13 +44,13 @@ const BOX = { u0: -280, u1: DISH.depth + 300, v0: -R - 80, v1: R + 320 };
 /* ═════════ 1 · MEET IT ═════════ */
 
 const PARTS: readonly { id: string; label: string; at: { u: number; v: number }; text: string }[] = [
-  { id: 'bowl', label: 'THE BOWL', at: { u: 60, v: -R * 0.55 }, text: 'A paraboloid: every ray arriving along the axis reflects toward one point. Its width sets the lowest frequency it can gather.' },
+  { id: 'bowl', label: 'THE BOWL', at: { u: 60, v: -R * 0.55 }, text: 'Its shape is called a paraboloid: every ray arriving along the axis reflects toward one point. Its width sets the lowest frequency it can gather.' },
   { id: 'rim', label: 'THE RIM', at: { u: DISH.depth, v: -R }, text: 'The bowl’s front edge. Some makers measure the focus from the front face; others from the hub — use the one your maker names.' },
   { id: 'focus', label: 'THE FOCUS', at: { u: DISH.f, v: 0 }, text: 'Where the on-axis reflections meet. The element goes exactly here, at the maker’s reference.' },
-  { id: 'element', label: 'THE ELEMENT', at: { u: DISH.f + 20, v: 0 }, text: 'A small capsule FACING the bowl — the type the maker specifies (one large dish calls for an omni). Never a shotgun swapped in by assumption.' },
+  { id: 'element', label: 'THE ELEMENT', at: { u: DISH.f + 20, v: 0 }, text: 'A small capsule FACING the bowl — the type the maker specifies (an omni, for example). Never swap in a shotgun and assume it will work.' },
   { id: 'hub', label: 'THE HUB AND BOOM', at: { u: -24, v: 0 }, text: 'The mount at the bottom of the bowl, holding the element on the axis.' },
   { id: 'grip', label: 'THE GRIP AND CABLE', at: { u: -40, v: 120 }, text: 'The intended handle or an approved support; a short cable secured clear of the dish and the walkway — squeaks and bumps reach the element.' },
-  { id: 'cover', label: 'THE WIND COVER', at: { u: DISH.depth + 14, v: R * 0.4 }, text: 'A cover made for the dish and its element: it must never shift the focus or touch the element. Not waterproofing.' },
+  { id: 'cover', label: 'THE WIND COVER', at: { u: DISH.depth + 14, v: R * 0.4 }, text: 'A cover made for the dish and its element: it must never shift the focus or touch the element. It does not make the dish waterproof.' },
 ];
 
 function usePartsStep(): MikingStep {
@@ -135,7 +135,7 @@ function B12Meet(p: PageProps) {
 /* ═════════ 2 · STARTING SETUPS ═════════ */
 
 function B12Setups(p: PageProps) {
-  const setups = useSetupsStep({ p, scene: PRACTICE_FIELD, setups: B12_SETUPS, prompt: 'Step through SETUP. Each is drawn from the operator’s approved place, with its aim and range; the corner box shows the dish itself, cut away.' });
+  const setups = useSetupsStep({ p, scene: PRACTICE_FIELD, setups: B12_SETUPS, prompt: 'Step through SETUP. Each mic is drawn in its approved place with its aim and, in most setups, its range. The corner box shows the mic close up; a dish is shown cut away.' });
   return <PageSteps steps={[setups, hearsStep(p.lesson, 'A dish hears what is on its axis — and its operator works among people and loud moments. These decide where it goes and what covers the rest:'), beforeStep(p, OUTDOOR_ROWS)]} />;
 }
 
@@ -151,7 +151,7 @@ const METHODS: Method[] = [
 ];
 
 function B12Microphone(p: PageProps) {
-  const methods = useMethodsStep({ scene: PRACTICE_FIELD, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD: when it is useful, and what it costs.', done: 'The dish is often a supplement. Decide by the target against the background and its tone — in a reflective room a close permitted mic may sound more natural than a long-distance dish.' });
+  const methods = useMethodsStep({ scene: PRACTICE_FIELD, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD to see when it is useful and what it costs.', done: 'The dish is often a supplement. Decide by the target’s tone and by how clearly it stands out from the background. In a reflective room a close permitted mic may sound more natural than a long-distance dish.' });
   return <PageSteps steps={[methods, checkStep(p, 'microphone')]} />;
 }
 
@@ -165,10 +165,10 @@ function B12Placement(p: PageProps) {
     mic: DISH_A,
     title: 'the dish from the operator’s place, on A',
     pieces: [
-      { key: 'TARGET', value: 'A', title: 'THE TARGET FIRST', text: 'Choose the sound before the dish: here, speech and gentle claps at A. Locate its travel, the crowd and PA direction, the cameras and the exits.' },
-      { key: 'PLACE', value: 'MARK M', title: 'THE PLACE', text: 'The approved operating place at M: the operator, the dish, its support and its cable all stay there — the no-entry edge drawn.' },
-      { key: 'FOCUS', value: 'MAKER’S', title: 'THE FOCUS', text: 'Assembled by its manual: the element at the maker’s focal reference, measured from the surface the maker names; rechecked after travel.' },
-      { key: 'AIM', value: 'ON A', title: 'THE AIM', text: 'The dish’s axis on A; then small turns to find the useful action and the least background, listening on headphones that started low.' },
+      { key: 'TARGET', value: 'A', title: 'THE TARGET FIRST', text: 'Choose the sound before the dish: here, speech and gentle claps at A. Find out where the action will move, and where the crowd, the PA, the cameras and the exits are.' },
+      { key: 'PLACE', value: 'MARK M', title: 'THE PLACE', text: 'The approved operating place at M: the operator, the dish, its support and its cable all stay there, behind the drawn no-entry edge.' },
+      { key: 'FOCUS', value: 'MAKER’S', title: 'THE FOCUS', text: 'Assemble the dish by its manual. Put the element at the maker’s focal reference, measured from the surface the maker names, and check it again after travel.' },
+      { key: 'AIM', value: 'ON A', title: 'THE AIM', text: 'Put the dish’s axis on A. Then make small turns to find the useful action and the least background, listening on headphones that started low.' },
       { key: 'ARC', value: '±40°', title: 'THE ARC', text: 'Turn only inside the marked arc. Past it, stop and hand off — another crew member watches the surroundings.' },
     ],
   });
@@ -187,8 +187,8 @@ function B12Placement(p: PageProps) {
     place,
     ...placementLearnStep(
       p,
-      `After our research, each blue starting point is where we suggest you begin — the dish from the approved place, its axis on a chosen target, inside the arc; the fixed shotgun on the zone the dish lets go. Starting points, not rules: listen, compare, and use your ears. Experimentation is encouraged. The dish’s axis about ${DISH_H.toFixed(1)} m up is just the drawing’s example height.`,
-      'Never run backward while looking into the dish, never chase play into a crew lane or the run-off — a good angle never justifies an unapproved place.',
+      `After our research, each blue starting point is where we suggest you begin — the dish from the approved place, its axis on a chosen target, inside the arc; the fixed shotgun on the zone it takes over from the dish. Starting points, not rules: listen, compare, and use your ears. Experimentation is encouraged. The height of the dish’s axis, about ${DISH_H.toFixed(1)} m, is just an example for the drawing.`,
+      'Never run backward while looking into the dish, and never chase play into a crew lane or the run-off. A good angle never justifies an unapproved place.',
     ),
   ];
   return <PageSteps steps={steps} />;

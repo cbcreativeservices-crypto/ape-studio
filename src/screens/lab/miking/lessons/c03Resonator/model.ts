@@ -23,7 +23,7 @@ import type { GVariant, GuitarScene, ZoneSpec } from '../shared/guitars/guitarMo
 const ill = (reason: string): Provenance => ({ kind: 'illustrative', reason });
 
 export const C03_VARIANTS: GVariant[] = [
-  { id: 'lap', label: 'SQUARE NECK', blurb: 'A square-neck resonator played lap style: face up across the player’s lap, the strings stopped with a steel bar. A single cone under a perforated coverplate.', phrase: 'a square-neck resonator played lap style', spec: RESO_SINGLE, posture: 'lap' },
+  { id: 'lap', label: 'SQUARE NECK', blurb: 'A square-neck resonator played lap style: face up across the player’s lap, with a steel bar on the strings to set the notes. A single cone under a perforated coverplate.', phrase: 'a square-neck resonator played lap style', spec: RESO_SINGLE, posture: 'lap' },
   { id: 'round', label: 'ROUND NECK', blurb: 'A round-neck resonator played upright like a guitar, fretted or with a slide. A single cone under the coverplate.', phrase: 'a round-neck resonator played upright', spec: RESO_ROUND, posture: 'seated' },
 ];
 
@@ -39,7 +39,7 @@ export function c03ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
     {
       id: 'close',
       label: 'Closer, facing the cone region',
-      band: 'Start about 20 cm (8 in) out from the middle of the coverplate, a little off the picking hand.',
+      band: 'Start about 20 cm (8 in) out from the middle of the coverplate, a little to one side of the picking hand.',
       kind: 'trial',
       src: 'S-REC',
       quote: '8 inches from sound hole',
@@ -50,13 +50,13 @@ export function c03ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 150, prov: ill('aimed at the coverplate: the axis meets it within 15 cm of its center') },
       micTypeIds: STAND,
       start: lap ? { d: 200, dy: 150, dx: 30 } : { d: 205, dx: 45 },
-      tendency: 'More of the cone’s distinct, metallic projection. Very close on one spot it can turn narrow or piercing — move off it, or change the angle.',
+      tendency: 'More of the cone’s distinct, metallic voice. Very close to one spot, the sound can turn narrow or piercing — move off that spot, or change the angle.',
       checks: ['Clear of the picking hand and the bar', 'An overly sharp or narrow tone', 'How it changes as the player moves'],
     },
     {
       id: 'cover',
       label: 'Facing the coverplate and upper body, a little farther',
-      band: 'Start about 20–45 cm (8–18 in) out from the coverplate, facing the coverplate and the upper body from a little off the picking hand.',
+      band: 'Start about 20–45 cm (8–18 in) out from the coverplate, facing the coverplate and the upper body from a little to one side of the picking hand.',
       kind: 'trial',
       src: 'LESSON',
       quote: 'a mic roughly 20–45 cm (8–18 in) from the instrument, facing the broad coverplate/upper-body area from slightly off the player\'s picking path',
@@ -67,7 +67,7 @@ export function c03ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 170, prov: ill('aimed at the coverplate and upper body: within 17 cm of the coverplate’s center') },
       micTypeIds: STAND,
       start: lap ? { d: 300, dy: off, dx: 40 } : { d: 320, dx: off },
-      tendency: 'A more combined view: the cone, the strings and the body together. Farther back brings the room and the neighbors in, too.',
+      tendency: 'A more combined view: the cone, the strings and the body together. Farther back, the mic picks up more of the room and the nearby instruments, too.',
       checks: ['The bar hand’s and the picking hand’s full reach', 'Room reflections and neighboring instruments', 'Feedback risk on a stage'],
     },
     {
@@ -84,8 +84,8 @@ export function c03ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       micTypeIds: ['clipCond'],
       boxG: { min: { x: 130, y: -60, z: 30 }, max: { x: 215, y: 60, z: 90 }, prov: ill('the neck end of the coverplate, clear of the picking hand: the lab’s drawing') },
       start: { dx: 172, d: 60, aimAt: { x: 110, y: 0, z: 0 } },
-      tendency: 'A steady view that moves with the instrument. It hears a small local part: check that it is not all strings, and never let it touch the coverplate.',
-      checks: ['A clip made for this body, with the owner’s OK — never on the cone or coverplate', 'The bar and the picking hand', 'The cable, strain-relieved'],
+      tendency: 'A steady view that moves with the instrument. The mic hears one small part of the instrument, so check that it does not hear only the strings, and never let it touch the coverplate.',
+      checks: ['A clip made for this body, with the owner’s OK — never on the cone or coverplate', 'The bar and the picking hand', 'The cable, secured so it cannot pull on the mic'],
     },
   ];
 }

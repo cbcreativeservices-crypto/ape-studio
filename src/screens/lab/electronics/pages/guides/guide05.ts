@@ -35,7 +35,7 @@ import type { EwGuide } from '../ewWalk';
 /** pages/electronicsGuides.ts EW_END_NEXT and EW_FREE_PLAY, word for word (the test pins the match). Copied, not
  *  imported (an import back would be a cycle once the lead registers GUIDE_05). */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
@@ -126,22 +126,22 @@ export const GUIDE_05: EwGuide = {
   finish: FINISH_05,
   screen: {
     intro: {
-      learning: 'How a multimeter reads volts, current and resistance on a loop, and how the same meter checks an XLR cable pin by pin.',
+      learning: 'How a multimeter reads voltage, current and resistance on a loop, and how the same meter checks an XLR cable pin by pin.',
       start: 'POWER starts OFF with R2 clipped across R1 and the meter OFF. Tap METER and pick Ω: the meter reads 500 Ω, the two 1 kΩ resistors in parallel.',
     },
     seeing: [
       'On the loop: the 5 V source, the switch, R1 and R2, and the RED and BLACK probes. IN SERIES opens a gap in the top wire for the meter.',
-      'On a CABLE position: the XLR cable from both plug faces, the NEAR END (MALE) on the left and the FAR END (FEMALE) on the right, each pin numbered.',
-      'Under it, the meter: its screen, the dial at METER, and the red lead in the jack RED LEAD picks.',
+      'On a CABLE position: the two plug faces of the XLR cable, the NEAR END (MALE) on the left and the FAR END (FEMALE) on the right, each pin numbered.',
+      'Under it, the meter: its screen, the dial set by METER, and the red lead in the jack you picked with RED LEAD.',
     ],
     control: [
       'POWER: OFF or ON for the 5 V source and the loop switch.',
       'METER: OFF, V DC, A DC, Ω or BEEP. RED LEAD: the VΩ JACK or the A JACK; the black lead stays in COM.',
-      'PROBES: across the source, across R1, IN SERIES, or two pins of the cable. With POWER ON it is locked.',
+      'PROBES: across the source, across R1, IN SERIES, or two pins of the cable. PROBES is locked while POWER is ON.',
       'PARALLEL R2: OUT or IN, with POWER OFF, on the loop. CABLE: A to E. FLEX: ON bends the cable. CABLE and FLEX work only with PROBES on a CABLE position.',
     ],
     changes: [
-      'Ω reads every path between the probes, so R2 in parallel makes 500 Ω.',
+      'Ω reads every path between the probes, so with R2 in parallel with R1 it reads 500 Ω.',
       'A DC reads the loop’s current only IN SERIES with the red lead in the A JACK; with the red lead in the VΩ JACK it shows no number and says why.',
       'On the cable, 0 Ω or BEEP means the two pins are joined; OL means they are not.',
     ],

@@ -64,7 +64,7 @@ export function brassModel(P: HornPose, o: BrassModelOpts): InstrumentModel {
       id: i === 0 ? 'br.bell' : `br.bell${i}`,
       label: 'bell',
       short: 'bell',
-      role: `The flared end of the tube, ${spec.bell.mm} mm across at the rim on this ${name}. Most of the sound leaves here — the low notes spreading all around, the high ones beaming forward along its axis.`,
+      role: `The flared end of the tube, ${spec.bell.mm} mm across at the rim on this ${name}. Most of the sound leaves here — the low frequencies spreading all around, the high ones beaming forward along its axis.`,
       prov: bellProv,
       ...(i === 0 ? {} : { listIn: [] }),
       solid: { kind: 'frustum', a, b, ra: bellRadius(spec, xs[i]) + 1, rb: bellRadius(spec, xs[i + 1]) + (i === 2 ? 3 : 1) },
@@ -75,7 +75,7 @@ export function brassModel(P: HornPose, o: BrassModelOpts): InstrumentModel {
   const roleOf: Record<string, { label: string; short: string; role: string }> = {
     'br.bell': { label: 'bell', short: 'bell', role: '' },
     'br.leadpipe': { label: 'leadpipe', short: 'leadpipe', role: 'The tube the mouthpiece fits into: the air column starts here.' },
-    'br.slides': { label: 'tuning and valve slides', short: 'slides', role: 'Short U-shaped slides set the tuning; the valve slides are the extra lengths each valve brings in. Players pull them out to tune — keep clips and cables clear.' },
+    'br.slides': { label: 'tuning and valve slides', short: 'slides', role: 'Short U-shaped slides set the tuning; on a horn with valves, the valve slides are the extra lengths each valve brings in. Players pull them out to tune — keep clips and cables clear.' },
     'br.valves': { label: slide ? 'valve section' : 'valves', short: slide ? 'valves' : 'valves', role: slide ? 'Two rotary valves in the bell section, worked by the left hand: each brings in an extra loop of tube for the lowest notes.' : 'Three piston valves. Pressing one sends the air around an extra loop of tube, lowering the pitch.' },
     'br.slide': { label: 'slide', short: 'slide', role: 'The long U of tube the right hand moves: out to make the tube longer and the pitch lower — seven positions from 1st (closed) to 7th (out at arm’s length). It is precision tubing: keep everything clear of it.' },
   };
@@ -111,7 +111,7 @@ export function brassModel(P: HornPose, o: BrassModelOpts): InstrumentModel {
     id: 'br.mouthpiece',
     label: 'mouthpiece',
     short: 'mouthpiece',
-    role: 'The cup the lips buzz into. The player’s breath and the buzz start the sound here; a mic near the player’s face hears breath and valve noise.',
+    role: 'The cup the lips buzz into. The player’s breath and the buzz start the sound here; a mic near the player’s face hears breath noise, and valve noise if the horn has valves.',
     prov: ill('mouthpiece size: a drawing default'),
     solid: cap(P.mouthpiece.cup, P.mouthpiece.shank, P.mouthpiece.r),
   });
@@ -146,7 +146,7 @@ export function brassModel(P: HornPose, o: BrassModelOpts): InstrumentModel {
       solid: { kind: 'box', min: { x: x0, y: yU - 40, z: s.z - 70 }, max: { x: x1, y: yL + 40, z: s.z + 75 } },
     });
     P.slideArm.forEach((a, i) => {
-      parts.push({ id: `br.armR${i}a`, label: 'the slide arm', short: 'slide arm', role: 'The right arm moves the slide — from a bent elbow at 1st position to a straight arm at 7th. Its whole sweep is a keep-out.', moving: true, prov: PLAYER, listIn: i === 2 ? undefined : [], solid: cap(pl.shoulderR, a.elbow, 55) });
+      parts.push({ id: `br.armR${i}a`, label: 'the slide arm', short: 'slide arm', role: 'The right arm moves the slide — from a bent elbow at 1st position to a straight arm at 7th. Keep every mic, stand and cable out of its whole sweep.', moving: true, prov: PLAYER, listIn: i === 2 ? undefined : [], solid: cap(pl.shoulderR, a.elbow, 55) });
       parts.push({ id: `br.armR${i}b`, label: 'the slide arm', short: 'slide arm', role: 'The forearm and hand.', moving: true, prov: PLAYER, listIn: [], solid: cap(a.elbow, a.hand, 48) });
     });
   } else {
@@ -201,13 +201,13 @@ export function brassModel(P: HornPose, o: BrassModelOpts): InstrumentModel {
     regions: [
       { id: 'r.bell', partId: 'br.bell', label: 'the bell', anchor: { x: 0, y: 0, z: 0 }, prov: bellProv, note: 'Nearly all the sound leaves at the bell: the low frequencies spread out all around it, and the higher the frequency, the more it beams straight ahead along the bell’s axis.' },
       { id: 'r.lips', partId: 'br.mouthpiece', label: 'the mouthpiece', anchor: P.mouthpiece.cup, prov: ill('the cup'), note: 'The buzzing lips start the sound inside the cup; breath and lip noise leave here too, faintly.' },
-      ...(P.valves.length ? [{ id: 'r.valves', partId: 'br.leadpipe', label: 'the valves', anchor: P.valves[1].c, prov: ill('the middle valve'), note: 'The valves click and the air rushes as they move — a close mic near them hears it.' }] : []),
-      ...(P.slide ? [{ id: 'r.slide', partId: 'br.slide', label: 'the slide', anchor: P.slide.crook, prov: ill('the crook'), note: 'The slide carries the air column out and back; it makes little sound of its own.' }] : []),
+      ...(P.valves.length ? [{ id: 'r.valves', partId: 'br.leadpipe', label: 'the valves', anchor: P.valves[1].c, prov: ill('the middle valve'), note: 'The valves click and the air rushes as they move, and a mic close to them hears both.' }] : []),
+      ...(P.slide ? [{ id: 'r.slide', partId: 'br.slide', label: 'the slide', anchor: P.slide.crook, prov: ill('the crook'), note: 'The slide lengthens or shortens the column of air inside; it makes little sound of its own.' }] : []),
     ],
     surfaces,
     lines,
     envelopes: [],
-    variants: o.variants ?? [{ id: 'play', label: 'PLAYING', blurb: 'The player standing, playing.' }],
+    variants: o.variants ?? [{ id: 'play', label: 'PLAYING', blurb: 'The player stands and plays.' }],
     defaultVariant: (o.variants ?? [{ id: 'play' }])[0].id,
     views: o.views,
     // A mic behind the bell faces forward, toward the bell's back.

@@ -30,11 +30,11 @@ import { soundCell, useBoothKit } from './shared';
 import { leftWord } from './fixGuards';
 
 const TERMS = [
-  { term: 'Signal path', def: 'The route the music takes, stage by stage: player → cable → mixer input → channel → mix → output → speaker. When something is silent, you follow it until it stops.' },
-  { term: 'Powered speaker', def: 'A speaker with its own amplifier inside: it takes a line-level signal and needs its own AC power. Many have an input switch (MIC/LINE): set LINE. Its level knob is set at its marked unity point.' },
-  { term: 'Power sequencing', def: 'The order you switch things on and off: sources and mixer first, amplified speakers LAST (and off FIRST), so switching bangs never reach them.' },
+  { term: 'Signal path', def: 'The route the music takes, stage by stage: player → cable → mixer input → channel → mix → output → speaker. When something is silent, follow the path stage by stage until you find where the signal stops.' },
+  { term: 'Powered speaker', def: 'A speaker with its own amplifier inside: it takes a line-level signal and needs its own AC power. Many have an input switch (MIC/LINE): set LINE. Set the level knob to its marked unity point (no boost and no cut).' },
+  { term: 'Power sequencing', def: 'The order you switch things on and off: sources and mixer first, amplified speakers LAST (and off FIRST), so the bang that other gear makes when it switches on or off never reaches them.' },
   // DJ-11: what the two step-1 paragraphs said, now one tap away (the step itself is two sentences)
-  { term: 'Balanced line', def: 'MASTER OUT (to the PA, the crowd) and BOOTH OUT (to the booth monitors, you): on this lab’s mixer both are balanced lines, whose inputs reject hum picked up equally on both wires, which matters on long runs.' },
+  { term: 'Balanced line', def: 'A connection that carries one signal on two wires plus a shield, so the input can reject hum picked up equally on both wires. That matters on long runs. On this lab’s mixer, MASTER OUT (to the PA, for the crowd) and BOOTH OUT (to the booth monitors, for you) are both balanced lines.' },
   { term: 'Safety ground', def: 'The power plug’s safety connection (the ground pin). Never remove or tape it to cure hum — it is what protects people if a fault happens.' },
 ] as const;
 
@@ -109,7 +109,7 @@ function BuildMap({ w, h, booth, last, motion, flowMotion, flash, sel, justPatch
       frame={cable ? patchBox(follow) : MAP_FRAME}
       aspect={MAP_FRAME.w / MAP_FRAME.h}
       motion={motion}
-      a11y={`${cable ? `Close up on the ${PLUGS[sel].short} cable, from behind the booth.` : LOOK} ${9 - audioOk} audio cables still to plug in, ${powerOk} devices powered.${flash ? ` A speaker just flagged a ${flash.word.toLowerCase()}.` : ''}`}
+      a11y={`${cable ? `Close up on the ${PLUGS[sel].short} cable, from behind the booth.` : LOOK} Audio cables still to plug in: ${9 - audioOk}. Devices powered: ${powerOk}.${flash ? ` A warning now shows at a speaker: ${flash.word.toLowerCase()}.` : ''}`}
       obstacles={cable ? [] : hard}
       obstaclesAt={cable ? undefined : titleAt}
       fill
@@ -135,7 +135,7 @@ function BuildMap({ w, h, booth, last, motion, flowMotion, flash, sel, justPatch
   );
 }
 
-const LOOK = 'You are looking at the whole booth from BEHIND, the way you reach around to wire it, so it is mirrored. At the top, the room drawn at 1:5 scale: the PA speakers on their stands at the corners (PA L on your left: house left, the crowd’s left, as on Screen 20), the table with deck B, the mixer, deck A, the headphones and the booth monitors. Below, at full size, everything you plug: each speaker’s input plate, the three rear panels, the mixer’s front edge with the headphone cable (it carries on up to the headphones) and the power strip.';
+const LOOK = 'You are looking at the whole booth from BEHIND, the way you reach around to wire it, so it is mirrored. At the top, the room drawn at 1:5 scale: the PA speakers on their stands at the corners (PA L on your left: house left, the crowd’s left, as on Screen 20), the table with deck B, the mixer, deck A, the headphones and the booth monitors. Below, at full size, everything you connect: each speaker’s input plate, the three rear panels, the mixer’s front edge with the headphone cable (it carries on up to the headphones) and the power strip.';
 
 /** DJ-11 (owner 2026-11-15: "build waves 1 thru 3", D62 adoption plan): step
  *  1 was about 100 words of layout before the one idea of the screen. It is
@@ -347,8 +347,8 @@ function PageBuild({ ctx }: { ctx: PageCtx }) {
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
-        <Do>Open PATCH. Pick a cable by the end that is already in its source, then tap where its loose end goes. The map follows that cable close up, from one plug to the other; VIEW (at the top of PATCH) switches between it and the whole booth, where the cable you are working on stays bright and carries its label while the rest step back. FULL SCREEN shows every cable and label.</Do>
-        <P>Look at the mixer’s rear: seen from behind, channel 2’s inputs are on the LEFT. That catches people out on real gear too.</P>
+        <Do>Open PATCH. Pick a cable by the end that is already in its source, then tap where its loose end goes. The map follows that cable close up, from one plug to the other; VIEW (at the top of PATCH) switches between that close-up and the whole booth. There, the cable you are working on stays bright and keeps its label, and the other cables are dimmed. FULL SCREEN shows every cable and label.</Do>
+        <P>Look at the mixer’s rear: seen from behind, channel 2’s inputs are on the LEFT. That trips people up on real gear too.</P>
       </Step>
       <Step n={3}>
         <P>Open POWER and DECKS, play a deck and LISTEN as the CROWD. You only hear it once the whole path is complete: player → cable → mixer input → channel → mix → MASTER → PA. While audio flows, its cables glow blue, and each speaker that is getting its own feed glows blue in the room; a power cord that is live shows a thin amber line.</P>
@@ -367,12 +367,12 @@ function PageBuild({ ctx }: { ctx: PageCtx }) {
           options={[
             'A loud thump in the PA: speakers off first, on last',
             'Nothing — speakers ignore what is upstream',
-            'The mixer saves the PA by muting itself, always',
+            'The mixer always mutes itself to protect the PA',
             'Only the booth monitors are affected by it',
           ]}
           correct={0}
           explain="An amplified speaker that is on will reproduce whatever bang a source makes as it switches. Speakers go on LAST and off FIRST, with the levels down, so nothing upstream can reach them while it switches."
-          wrong={[undefined, 'A powered speaker amplifies whatever arrives, including the switching transient.', 'Some gear has protection, but you cannot count on it — the habit is what protects the speakers.', 'Any speaker that is on and connected can thump.']}
+          wrong={[undefined, 'A powered speaker amplifies whatever arrives, including the thump the mixer makes as it switches off.', 'Some gear has protection, but you cannot count on it — the habit is what protects the speakers.', 'Any speaker that is on and connected can thump.']}
           onCorrect={() => setCheck(true)}
         />
         <FaultCard

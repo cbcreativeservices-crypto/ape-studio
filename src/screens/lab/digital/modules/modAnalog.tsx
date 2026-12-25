@@ -99,7 +99,7 @@ function visHzFor(freqHz: number, lo: number, hi: number): number {
 function LessonRow({ onPress }: { onPress: () => void }) {
   return (
     <Pressable style={lessonStyles.row} onPress={onPress} accessibilityRole="button" accessibilityLabel="Open the guided lesson">
-      <Text style={lessonStyles.text}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+      <Text style={lessonStyles.text}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
     </Pressable>
   );
 }
@@ -121,12 +121,12 @@ const lessonStyles = StyleSheet.create({
 
 // Blurbs are SAMPLING-focused — this module is about what an ADC must capture.
 const WAVE_CHIP_LIST: { key: WaveKind; label: string; blurb: string }[] = [
-  { key: 'sine', label: 'SINE', blurb: 'One frequency, perfectly smooth — the easiest thing a converter (ADC) will ever be asked to capture.' },
-  { key: 'square', label: 'SQUARE', blurb: 'Those vertical edges are high harmonics without end — a torture test for sample rate.' },
-  { key: 'triangle', label: 'TRIANGLE', blurb: 'Corners, but gentle ones: some high content, far less than a square.' },
-  { key: 'saw', label: 'SAW', blurb: 'A ramp with an instant reset — every harmonic present, edge and body at once.' },
-  { key: 'impulse', label: 'IMPULSE', blurb: 'A single infinitely-sharp spike: ALL frequencies at once, for one instant. The most extreme case of all.' },
-  { key: 'noise', label: 'WHITE NOISE', blurb: 'Random by definition — no repeating shape for the eye or the converter to lock onto.' },
+  { key: 'sine', label: 'SINE', blurb: 'One frequency, perfectly smooth: the easiest wave for a converter (ADC) to capture.' },
+  { key: 'square', label: 'SQUARE', blurb: 'The vertical edges need high harmonics without end, so a square is a very hard test for any sample rate.' },
+  { key: 'triangle', label: 'TRIANGLE', blurb: 'Corners, but gentle ones: some high harmonics, far weaker than in a square.' },
+  { key: 'saw', label: 'SAW', blurb: 'A ramp with an instant reset. It holds every harmonic, from the lowest to the highest.' },
+  { key: 'impulse', label: 'IMPULSE', blurb: 'A single, infinitely sharp spike: ALL frequencies at once, for one instant. It is the most extreme wave here.' },
+  { key: 'noise', label: 'WHITE NOISE', blurb: 'Random by definition: the shape never repeats, so there is no pattern to see.' },
 ];
 
 /** Short dock-button value per wave. */
@@ -144,7 +144,7 @@ const F1_MAX = 2000;
 const freq1Of = (v: number) => Math.round(F1_MIN * Math.pow(F1_MAX / F1_MIN, v));
 
 const ANALOG_CHECK: CheckSpec = {
-  question: 'One microsecond before the converter, at the preamp output — what exists on that wire?',
+  question: 'What is on the wire from the preamp output, one microsecond before the signal reaches the converter?',
   options: [
     'A stream of binary numbers, ready to store',
     'A continuously varying voltage — an analog copy of the air pressure',
@@ -153,9 +153,9 @@ const ANALOG_CHECK: CheckSpec = {
   ],
   correctIdx: 1,
   why: {
-    0: 'Numbers only exist after the converter. The question is one microsecond BEFORE it.',
+    0: 'Numbers only exist after the converter. The question asks about one microsecond BEFORE it.',
     2: 'Steps come from sampling, inside the converter. Before it, nothing has been sampled yet.',
-    3: 'The microphone and preamp are already making a voltage. Look at the third view in the display.',
+    3: 'The microphone and preamp are already making a voltage. Look at CONTINUOUS VOLTAGE on the display.',
   },
   reveal:
     'Analog all the way: the microphone and preamp produce a voltage that varies continuously in ' +
@@ -301,7 +301,7 @@ export function AnalogModule(p: DigitalModuleProps) {
             />
           </View>
           {distOn ? <Badge text="Distortion here is a soft (tanh) bend of the voltage: a simple model of gentle analog overdrive." /> : null}
-          {noiseOn ? <Badge text="Noise here is a small broadband fuzz (±0.05 FS) added to the voltage." /> : null}
+          {noiseOn ? <Badge text="Noise here is a small broadband hiss (±0.05 FS) added to the voltage." /> : null}
         </View>
       ),
     },
@@ -316,12 +316,12 @@ export function AnalogModule(p: DigitalModuleProps) {
         fullScreen: true, // the rack's FULL SCREEN, dock inside it; the scene zooms with the step (D35, 2026-09-30)
         size: 'L', // the three phase-locked views ARE the lesson
         // S3's plain model note (phase 3, owner decision 3), not an all-caps badge.
-        modelNote: 'A slowed model: one sound, three views; color is loudness, blue quiet to red full.',
+        modelNote: 'A slowed model: one sound, three views. Blue is quiet, and red is full scale.',
         onGuide: () => p.help('waveform_view'),
         bezel: [
           { k: 'FREQ', v: wave === 'noise' ? 'broadband' : `${freq} Hz`, helpKey: 'source' },
           { k: 'PERIOD', v: wave === 'noise' ? '—' : `${(1000 / freq).toFixed(2)} ms`, helpKey: 'waveform_view', caption: 'one cycle' },
-          { k: 'PEAK', v: stats ? `${stats.peak.toFixed(2)} FS` : '—', helpKey: 'waveform_view', caption: 'top of 1.0' },
+          { k: 'PEAK', v: stats ? `${stats.peak.toFixed(2)} FS` : '—', helpKey: 'waveform_view', caption: 'out of 1.0' },
           { k: 'RMS', v: stats ? `${stats.rms.toFixed(2)} FS` : '—', helpKey: 'waveform_view', caption: 'average' },
         ],
         render: (w, h) =>
@@ -348,16 +348,15 @@ export function AnalogModule(p: DigitalModuleProps) {
     >
       <View style={{ gap: 12 }}>
         {/* Description FIRST, in a reveal toggle (owner 2026-08-05). */}
-        <CollapsibleSection title="WHAT EXISTS ON THIS WIRE">
+        <CollapsibleSection title="WHAT TRAVELS DOWN THE MIC WIRE">
           <Text style={dstyles.body}>
-            The microphone does not create binary information. Its diaphragm rides the arriving air
+            The microphone does not create binary information. Its diaphragm moves with the arriving air
             pressure, and the capsule turns that motion into a continuously varying VOLTAGE — an
             analog of the pressure. Between any two instants there are infinitely many voltage
             values; nothing is divided into steps, frames, or numbers.
           </Text>
           <Text style={dstyles.body}>
-            Everything in this module — the cone, the traveling pressure, the diaphragm, the trace —
-            is one physical event seen three ways, locked to the same clock. This continuous voltage
+            Everything in this module is one sound seen in three views that move together: the speaker pushing the air, the mic diaphragm, and the voltage trace. This continuous voltage
             is what the analog-to-digital converter will measure in Module 2. Until that measurement
             happens, digital audio does not exist.
           </Text>
@@ -407,7 +406,7 @@ type RateMode = { kind: 'abs'; fs: number } | { kind: 'cyc'; mult: number };
 type PlayWhich = 'input' | 'alias';
 
 const CHECK_ALIAS: CheckSpec = {
-  question: 'fs = 48 kHz, no anti-alias filter. A 30 kHz tone reaches the sampler. What lands in the recording?',
+  question: 'The sample rate (fs) is 48 kHz, and there is no anti-aliasing filter. A 30 kHz tone reaches the sampler. What lands in the recording?',
   options: [
     'Nothing — 30 kHz is simply lost',
     '30 kHz, stored correctly',
@@ -418,20 +417,20 @@ const CHECK_ALIAS: CheckSpec = {
   why: {
     0: 'Push FREQ past NYQUIST and watch READS AS: the tone does not vanish, it lands somewhere.',
     1: 'At 48 kHz nothing above 24 kHz can be stored as itself. Check NYQUIST.',
-    3: 'The fold is measured from the nearest multiple of the sample RATE, not from Nyquist.',
+    3: '6 kHz is only how far the tone sits above Nyquist. The alias is how far the tone sits from the nearest multiple of the sample RATE.',
   },
   reveal:
-    '30 kHz is above Nyquist (24 kHz), so the sample points fit a lower sinusoid exactly: ' +
-    '|30,000 − 48,000| = 18,000 Hz. Folded around Nyquist: 24k − (30k − 24k) = 18 kHz. Try it with ' +
+    '30 kHz is above Nyquist (24 kHz), so the sample points fit a lower sine wave exactly: ' +
+    '|30,000 − 48,000| = 18,000 Hz. Folding around Nyquist gives the same answer: 24k − (30k − 24k) = 18 kHz. Try it with ' +
     'the FREQ fader and the fold diagram above.',
-  wrongHint: 'Fold around Nyquist: alias = |f − nearest multiple of fs|.',
+  wrongHint: 'The alias is the distance from the tone to the nearest multiple of the sample rate.',
 };
 
 const CHECK_AA: CheckSpec = {
   question: 'Why must the anti-aliasing filter sit BEFORE the sampler instead of after it?',
   options: [
     'It protects the microphone from ultrasonic damage',
-    'After sampling, an alias looks like real audio — no filter can split them',
+    'After sampling, an alias looks like real audio — no filter can separate the two',
     'Filters only work on analog signals, never on digital ones',
     'It is cheaper to build the electronics that way',
   ],
@@ -443,7 +442,7 @@ const CHECK_AA: CheckSpec = {
   },
   reveal:
     'Once folded, an alias lands inside the audio band and is mathematically identical to a real ' +
-    'recording at that frequency — the damage is permanent and unremovable. The only place to ' +
+    'recording at that frequency — the damage is permanent. The only place to ' +
     'stop it is before the measurement happens.',
   wrongHint: 'Think about what the alias looks like AFTER it is already in the sampled data.',
 };
@@ -721,7 +720,7 @@ export function SamplingModule(p: DigitalModuleProps) {
               {`At this RATE the FREQ fader only reaches ${fmtHz(f)}, so your ${fmtHz(clampedFrom)} tone was lowered to ${fmtHz(f)}.`}
             </Text>
           ) : null}
-          <Badge text="Demo modes set the sample rate relative to the input frequency, to show the idea; not a real converter setting." />
+          <Badge text="The /CYC buttons set the sample rate from the input frequency, to show the idea. A real converter has no such setting." />
           {/* RECONSTRUCTED curve — was its own RECON key; folded in here so
               the dock keeps five whole keys now that ALIAS and CUTOFF joined
               it (owner rule 2026-10-10: every lab control lives in the dock). */}
@@ -866,8 +865,7 @@ export function SamplingModule(p: DigitalModuleProps) {
         ) : null}
         {sweepBlocked ? (
           <Text style={dstyles.caption}>
-            At {fmtHz(fs)} the sweep tops out below Nyquist ({fmtHz(nyq)}) — pick 8–48 kHz or a
-            per-cycle demo mode to cross it.
+            At {fmtHz(fs)} the sweep tops out below Nyquist ({fmtHz(nyq)}) — pick a RATE of 8–48 kHz to cross it, or 1.7 /CYC to see a tone above it.
           </Text>
         ) : null}
         <ReadoutGrid
@@ -885,9 +883,7 @@ export function SamplingModule(p: DigitalModuleProps) {
           <Text style={dstyles.eyebrow}>NYQUIST & THE FOLD</Text>
           <Text style={dstyles.body}>
             Nyquist is half the sample rate — the highest frequency the sampled data can represent.
-            Sweep the input upward: below Nyquist the dots track it; above, the same dots fit a
-            LOWER-frequency sinusoid exactly (bright curve above), computed as |f − nearest multiple
-            of fs|. The diagram shows the whole axis folding at Nyquist.
+            Sweep the input upward. Below Nyquist, the dots follow it. Past Nyquist, the same dots fit a LOWER sine wave exactly (the red curve on the display). Its frequency is |f − nearest multiple of fs|, where f is the input and fs is the sample rate. The diagram shows the whole axis folding at Nyquist.
           </Text>
           {viz ? <viz.FoldView width={p.width} freqHz={f} sampleRate={fs} /> : <VizUnavailableCard />}
           <DisplayGuideButton onPress={() => p.help('aliasing')} />
@@ -914,13 +910,12 @@ export function SamplingModule(p: DigitalModuleProps) {
               ) : null}
               {!canInput || !canAlias ? (
                 <Text style={dstyles.caption}>
-                  Tones outside ~{PLAY_MIN_HZ} Hz–{fmtHz(PLAY_MAX_HZ)} are not played (generator and
-                  hearing range) — the math readouts above stay live.
+                  Tones outside ~{PLAY_MIN_HZ} Hz–{fmtHz(PLAY_MAX_HZ)} are not played. The lab keeps to a range that the generator can make and most people can hear. The readouts above still work.
                 </Text>
               ) : null}
             </View>
           )}
-          <Badge text="A synthesized prediction: the generator plays the tone the math predicts, which a real converter with no anti-alias filter would make." />
+          <Badge text="A synthesized prediction: the generator plays the tone the math predicts, which a real converter with no anti-aliasing filter would make." />
         </PanelCard>
 
         {/* MYTH vs REALITY starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal). */}
@@ -936,10 +931,9 @@ export function SamplingModule(p: DigitalModuleProps) {
           <PanelCard>
             <Text style={dstyles.eyebrow}>ANTI-ALIASING FILTER</Text>
             <Text style={dstyles.body}>
-              A low-pass BEFORE the sampler turns down content above Nyquist so little of it can fold
-              down. Filter off: an above-Nyquist input reaches the sampler and the alias appears in the
+              A low-pass filter BEFORE the sampler turns down content above Nyquist so that very little of it can fold down. Filter off: an above-Nyquist input reaches the sampler and the alias appears in the
               sampled data above. Filter on: the input is cut before measurement, so the alias drops or
-              vanishes — how much depends on the slope. Honest cost: real signal near the cutoff is cut too.
+              vanishes — how much depends on the slope. The cost is that some of the real signal near the cutoff is turned down too.
             </Text>
             {/* FILTER ON/OFF, the slopes and CUTOFF are dock controls now (ALIAS
                 tray + CUTOFF key — owner rule 2026-10-10). */}

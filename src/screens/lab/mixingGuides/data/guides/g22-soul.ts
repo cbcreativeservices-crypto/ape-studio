@@ -14,7 +14,7 @@ export const GUIDE: MixingGuide = {
   "id": "soul",
   "num": 22,
   "title": "Soul",
-  "expects": "Listeners expect the singer’s breath and grit, a bass line they can follow, a backbeat in the pocket, and horns that punch without stabbing.",
+  "expects": "Listeners expect the singer’s breath and grit, a bass line they can follow, a backbeat in the pocket, and horns that punch without sounding harsh.",
   "glance": {
     "origin": "United States, late 1950s–1970s: Detroit (Motown), Memphis and Muscle Shoals (Stax, southern soul), Philadelphia (Philly soul); neo-soul from mid-1990s New York/Philadelphia; retro-soul revival from Brooklyn (Daptone) in the 2000s",
     "tempo": "60–130 BPM (ballads 60–75; neo-soul grooves 70–95; Motown stompers and Philly dance tracks 110–125)",
@@ -25,7 +25,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Soul is music of testimony: gospel fervor carried into secular love songs, heartbreak and social messages. It is for dancing, slow-dancing and catharsis; audiences often know every word and horn line. Neo-soul (D’Angelo, Erykah Badu, Jill Scott) added hip-hop timing and a looser, more introspective mood. Listeners expect the singer’s breath and grit, a bass line they can follow, a backbeat in the pocket, and horns that punch without stabbing. Soul fans notice at once when the vocal is buried or over-tuned, a live band’s drums are quantized or sample-replaced, the brass is harsh, a vintage-style tune gets a hyped modern low end, or the mix batters the audience."
+      "text": "Soul carries the passion of gospel into non-religious songs about love, heartbreak and social issues. People come to dance, slow-dance and let their feelings out, and they often know every word and horn line. Neo-soul (D’Angelo, Erykah Badu, Jill Scott) added hip-hop timing and a looser, more introspective mood. Listeners expect the singer’s breath and grit, a bass line they can follow, a backbeat in the pocket, and horns that punch without sounding harsh. Soul fans notice at once when the vocal is buried or over-tuned, a live band’s drums are quantized or sample-replaced, the brass is harsh, a vintage-style tune gets a hyped modern low end, or the whole mix is painfully loud."
     }
   ],
   "instruments": [
@@ -41,7 +41,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Guitar:",
-      "text": "clean, chicken-scratch rhythm and double-stop fills (Steve Cropper at Stax), often on the 2 and 4 with the snare.",
+      "text": "clean, chicken-scratch rhythm (muted, choppy strums) and double-stop (two-note) fills (Steve Cropper at Stax), often on the 2 and 4 with the snare.",
       "bullet": true
     },
     {
@@ -51,12 +51,12 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Horns:",
-      "text": "trumpet, tenor and baritone sax, trombone — section hits and pads, the Memphis Horns template.",
+      "text": "trumpet, tenor and baritone sax, trombone — section hits and pads, in the style of the Memphis Horns.",
       "bullet": true
     },
     {
       "label": "Strings and orchestra:",
-      "text": "Philly soul and late Motown use full string sections, plus oboe, bassoon, glockenspiel.",
+      "text": "Philly soul and late Motown use full string sections, plus oboe, bassoon and glockenspiel.",
       "bullet": true
     },
     {
@@ -72,7 +72,7 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Stage layout: drums upstage center, bass beside the kit, keys and guitar on opposite sides, horns in a row or on a riser, backing singers opposite the horns, lead vocal downstage center. Drums, bass and guitar lock a repeating groove; keys supply chords and fills; horns punctuate and swell into choruses; backing vocals answer the lead in call-and-response, a direct gospel inheritance. Verses tend to be sparse (rhythm section only), pre-choruses add horn pads or strings, choruses bring the full band and stacked backing vocals. Many songs end in a long vamp while the singer ad-libs and builds."
+      "text": "Stage layout: drums upstage center, bass beside the kit, keys and guitar on opposite sides, horns in a row or on a riser, backing singers opposite the horns, lead vocal downstage center. Drums, bass and guitar lock into a repeating groove; keys supply chords and fills; horns punctuate and swell into choruses; backing vocals answer the lead in call-and-response, a habit that comes straight from gospel. Verses tend to be sparse (rhythm section only), pre-choruses add horn pads or strings, and choruses bring the full band and stacked backing vocals. Many songs end in a long vamp (a short section repeated many times) while the singer ad-libs and builds the energy."
     }
   ],
   "dynamics": [
@@ -82,7 +82,7 @@ export const GUIDE: MixingGuide = {
   ],
   "balance": [
     {
-      "text": "Typical hierarchy, loudest to quietest: lead vocal; snare and bass; kick; horns (pushed up for hits and solos); backing vocals; keys and guitar; tambourine/percussion; strings; reverb returns. The bass is a lead voice in soul — let it be slightly louder and more melodic than in rock, owning roughly 60–250 Hz with clear upper-mid definition, while the kick is a short, round thump around 60–90 Hz that sits under it. Neo-soul runs a deeper sub, but the bass line must still read on small speakers. Modern mixes center vocal, kick, snare and bass; horns go slightly off-center or split left and right, backing vocals wide, keys and guitar opposite. For a retro sound, consider bold, static panning: some classic Motown stereo mixes put drums on one side and bass, keys and strings on the other, and modern retro-soul records use drums-left/bass-right layouts too. Check every retro mix in mono."
+      "text": "Typical hierarchy, loudest to quietest: lead vocal; snare and bass; kick; horns (pushed up for hits and solos); backing vocals; keys and guitar; tambourine/percussion; strings; reverb returns. The bass is a lead voice in soul — it plays more melody than in rock, so let it sit slightly louder and fill roughly 60–250 Hz, with clear upper-mid definition, while the kick is a short, round thump around 60–90 Hz that sits under it. Neo-soul runs a deeper sub, but the bass line must still be clear on small speakers. Modern mixes keep the vocal, kick, snare and bass in the center; horns go slightly off-center or split left and right, backing vocals go wide, and keys and guitar sit opposite each other. For a retro sound, consider bold, static panning: some classic Motown stereo mixes put drums on one side and bass, keys and strings on the other, and modern retro-soul records use drums-left/bass-right layouts too. Check every retro mix in mono."
     }
   ],
   "eq": {
@@ -101,7 +101,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Overheads / single drum mic",
-        "cut": "HPF 100–150 Hz (one mic: ~50 Hz); dip 2–4 kHz if splashy; Usually none",
+        "cut": "HPF 100–150 Hz (one mic: ~50 Hz); dip 2–4 kHz if splashy",
         "boost": "Usually none",
         "notes": "Retro-soul sessions often use one or two mics on the whole kit"
       },
@@ -109,13 +109,13 @@ export const GUIDE: MixingGuide = {
         "source": "Bass (DI + amp)",
         "cut": "HPF 35–40 Hz; −2 dB at 200–250 Hz if woofy",
         "boost": "+2 dB at 80–100 Hz; +2–3 dB at 700 Hz–1 kHz (note definition)",
-        "notes": "Flatwounds lack top — don’t force it above 4 kHz"
+        "notes": "Flatwound strings have little treble — don’t force a boost above 4 kHz"
       },
       {
         "source": "Clean guitar",
         "cut": "HPF 100–150 Hz; −2 dB at 250–400 Hz",
         "boost": "+2 dB at 2–3 kHz (chop)",
-        "notes": "Keep it small and percussive; it lives with the snare"
+        "notes": "Keep it small and percussive; it often plays along with the snare"
       },
       {
         "source": "Electric piano (tine / reed)",
@@ -133,7 +133,7 @@ export const GUIDE: MixingGuide = {
         "source": "Horn section",
         "cut": "HPF 100–150 Hz (bari and trombone 60–80 Hz); −2–3 dB at 2–4 kHz if piercing",
         "boost": "+1–2 dB at 200–300 Hz (body)",
-        "notes": "Ribbon mics or a high-cut tame bite"
+        "notes": "Ribbon mics or a high cut will tame the bite"
       },
       {
         "source": "Strings",
@@ -145,7 +145,7 @@ export const GUIDE: MixingGuide = {
         "source": "Lead vocal",
         "cut": "HPF 80–100 Hz (male), 100–120 Hz (female); −2–3 dB at 250–400 Hz; notch resonances",
         "boost": "+2 dB at 3–5 kHz; air shelf +1–3 dB at 10–12 kHz (modern)",
-        "notes": "Retro mixes roll top off above 6–8 kHz instead"
+        "notes": "Retro mixes roll off the top above 6–8 kHz instead"
       }
     ],
     "notes": []
@@ -158,13 +158,13 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "1–5 ms / 50–100 ms",
         "gainReduction": "3–6 dB on peaks",
-        "notes": "Catches belts; some retro-soul vocals take up to 10 dB from a fast FET-style compressor"
+        "notes": "Catches belted notes; some retro-soul vocals take up to 10 dB from a fast FET-style compressor"
       },
       {
         "source": "Lead vocal (stage 2, opto/vari-mu)",
         "use": "Yes",
         "ratio": "2:1–3:1",
-        "attackRelease": "Program / slow",
+        "attackRelease": "Program-dependent / slow",
         "gainReduction": "2–4 dB",
         "notes": "Smooth, program-dependent leveling; tube color flatters soul voices"
       },
@@ -219,7 +219,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Parallel drum compression (8:1 or higher, 8–12 dB reduction, blended 15–30%) suits neo-soul and modern soul; retro-soul usually leans on tape saturation instead. Gate toms live gently (range 10–15 dB rather than full mute) so ghost notes and room feel survive. De-ess at 5–8 kHz for 2–4 dB; around 5.5 kHz suits many soul voices. Keep master limiting to 2–4 dB."
+        "text": "Parallel drum compression (8:1 or higher, 8–12 dB reduction, blended 15–30%) suits neo-soul and modern soul; retro-soul usually leans on tape saturation instead. Live, gate the toms gently (range 10–15 dB rather than a full mute) so quiet notes and room feel survive. De-ess at 5–8 kHz for 2–4 dB; around 5.5 kHz suits many soul voices. Keep master limiting to 2–4 dB."
       }
     ]
   },
@@ -259,7 +259,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Rotating speaker / chorus",
         "appliedTo": "Organ, electric piano, occasionally vocals",
         "setting": "Slow/fast rotor; chorus 0.3–0.8 Hz",
-        "amount": "As part of the tone; neo-soul has even run vocals through a rotating speaker"
+        "amount": "Enough to be part of the tone; neo-soul has even run vocals through a rotating speaker"
       },
       {
         "effect": "Tape saturation",
@@ -276,13 +276,13 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal sits in front, roughly 2–4 dB above the band by perceived level, with every word clear and every breath and growl intact. Serial compression plus steady fader riding is standard. Tone should be warm and midrange-rich; let grit and rasp through rather than EQing them away. Pitch correction is light or absent in retro-soul — audible tuning destroys credibility — while neo-soul and modern soul accept transparent correction. Backing vocals are gospel-style stacks: three or more parts, compressed as a group, panned wide, and tucked 4–8 dB under the lead, with call-and-response lines pushed up when answering. Doubles are rare; harmonies do that job. Live mics: a rugged dynamic or a quality condenser handheld. Retro studio choices include ribbons and vintage dynamics; neo-soul favors tube condensers and more air."
+      "text": "The lead vocal sits in front, roughly 2–4 dB above the band by perceived level, with every word clear and every breath and growl intact. Using two compressors in a row (serial compression) plus steady fader riding is standard. Tone should be warm and midrange-rich; let grit and rasp through rather than EQing them away. Pitch correction is light or absent in retro-soul — audible tuning sounds fake in this style — while neo-soul and modern soul accept transparent correction. Backing vocals are gospel-style stacks: three or more parts, compressed as a group, panned wide, and tucked 4–8 dB under the lead, with call-and-response lines pushed up when answering. Doubles are rare; harmonies do that job. Live mics: a rugged dynamic or a quality condenser handheld. Retro studio choices include ribbons and vintage dynamics; neo-soul favors tube condensers and more air."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Club and theater soul shows typically run 92–98 dBA LAeq,15min at FOH, with C-weighted levels around 108–115 dBC; supper clubs, jazz-soul rooms and seated theaters often 90–95 dBA. Horn-shout peaks reach 105–110 dBA. A C-minus-A gap above about 18 dB usually means too much sub for soul. NIOSH advises no more than about an hour a day at 94 dBA — offer earplugs and protect the band’s ears."
+      "text": "Club and theater soul shows typically run 92–98 dBA LAeq,15min at FOH, with C-weighted levels around 108–115 dBC; supper clubs, jazz-soul rooms and seated theaters often 90–95 dBA. Horn-shout peaks reach 105–110 dBA. A dBC reading more than about 18 dB above the dBA reading usually means too much sub for soul. NIOSH advises no more than about an hour a day at 94 dBA — offer earplugs and protect the band’s ears."
     },
     {
       "label": "Studio / streaming:",
@@ -309,12 +309,12 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Low end",
         "live": "Control 100–250 Hz buildup; bass rig and kit bleed",
-        "studio": "Carve kick/bass; choose vintage-narrow or modern-deep low end deliberately"
+        "studio": "Carve space between kick and bass; decide between a narrow vintage low end and a deep modern one"
       },
       {
         "area": "Stereo",
-        "live": "Mostly mono-compatible center image",
-        "studio": "Bold LCR panning possible for retro authenticity"
+        "live": "Mostly centered, so the mix works in mono",
+        "studio": "Bold LCR panning (left, center or right only) possible for a retro sound"
       },
       {
         "area": "Effects",
@@ -347,7 +347,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "For retro-soul, filter rather than boost: high-cut around 6–10 kHz and low-cut 80–100 Hz on most tracks (not kick and bass) create the vintage frame.",
+      "text": "For retro-soul, filter rather than boost: high-cut around 6–10 kHz and low-cut 80–100 Hz on most tracks (not kick and bass) create the vintage sound.",
       "bullet": true
     },
     {
@@ -364,7 +364,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t make neo-soul too clean: saturation, dry intimacy and loose timing are the identity.",
+      "text": "Don’t make neo-soul too clean: saturation, close dry sounds and loose timing give the style its character.",
       "bullet": true
     }
   ],

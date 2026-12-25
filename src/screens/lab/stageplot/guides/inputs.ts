@@ -9,7 +9,7 @@ import type { ScreenGuide } from '../../../../features/lab/screenGuide/types.ts'
 
 export const SP_GUIDE_INPUTS: ScreenGuide = {
   intro: {
-    learning: 'An input is one audio channel that reaches a mixer. One source can need several inputs, and some need none. Your input list is what the venue engineer plugs in.',
+    learning: 'An input is one audio channel that reaches a mixer. One source can need several inputs, and some need none. Your input list tells the venue what to plug in.',
     start: 'Tap ADD A SOURCE and pick a package. Read its rows, uncheck any you do not use, then add them. Tap a row to change it. Use the ▲ and ▼ buttons to change the order.',
   },
   seeing: [
@@ -33,13 +33,13 @@ export const SP_GUIDE_INPUTS: ScreenGuide = {
   teaches: [
     'A source is not an input. A drum kit can need six inputs. An acoustic instrument can need none.',
     'A stereo source needs two inputs, left and right, even when a console shows one strip.',
-    'A DI channel and a DI device are counted apart: one stereo DI device carries two DI channels.',
+    'DI channels and DI devices are counted separately: one stereo DI device carries two DI channels.',
     'A microphone model is a preference unless you mark it required.',
     'A stage box near each group of instruments keeps cable runs short.',
   ],
   tryThis: [
     'Add the stereo keyboard package, then open one of its rows and choose MAKE IT MONO. The number of inputs and the number of DI channels each drop by one.',
     'Open ORDER OF THE INPUT LIST, type 7 in Reserved channels, then press RENUMBER. Channel 7 stays empty, and each row from there on takes the next number.',
-    'Change who brings one microphone from the venue to the band. Find it again in the summary under what the band brings.',
+    'Pick one microphone that the venue brings, and set it so that the band brings it. Then find that microphone in the summary, under what the band brings.',
   ],
 };

@@ -138,7 +138,7 @@ export function ExploreModule({ ctx }: { ctx: RoomLabCtx }) {
       short: (t) => shortName(t.name),
       title: 'KEPT POSITIONS',
       sticky: true,
-      blurb: () => 'Flip between kept positions while the plan and the readouts follow. START is where the positions began and stays that way: moving anything while START is showing goes into EDITED. SAVE copies what is on the plan into OPTION A, OPTION B or back into START.',
+      blurb: () => 'Flip between kept positions while the plan and the readouts follow. START holds the positions you began with. If you move anything while START is showing, the change is kept in a separate position called EDITED. SAVE copies what is on the plan into OPTION A, OPTION B or back into START.',
     }),
     {
       kind: 'fader',
@@ -183,7 +183,7 @@ export function ExploreModule({ ctx }: { ctx: RoomLabCtx }) {
               <TrayButton key={k} label={`${layers[k] ? '● ' : '○ '}${label}`} tint={layers[k] ? 'amber' : 'dim'} onPress={() => setLayers((s) => ({ ...s, [k]: !s[k] }))} />
             ))}
           </View>
-          <Caption>Mode pressure is the one selected mode, at ear height, in color: red = a pressure maximum, blue = a null. The map shows the mode's SHAPE, not how strongly the speakers excite it. In multichannel the plan draws the L and R paths; tap a surround to see its own.</Caption>
+          <Caption>MODE PRESSURE shows the one selected mode at ear height, in color: red = a pressure maximum, blue = a null (almost no pressure). The map shows the mode's SHAPE, not how strongly the speakers excite it. In multichannel the plan draws the L and R paths; tap a surround to see its own.</Caption>
         </View>
       ),
     },
@@ -225,7 +225,7 @@ export function ExploreModule({ ctx }: { ctx: RoomLabCtx }) {
           ) : null}
           {traced ? (
             <Text style={styles.line}>
-              {`Traced: ${traced.speaker} → ${reflectionSurfaceName(traced)} → ears. Path ${fmtLen(traced.pathLen, units)} vs direct ${fmtLen(traced.directLen, units)}: arrives +${traced.delayMs.toFixed(1)} ms, about ${Math.abs(traced.levelDb).toFixed(0)} dB below the direct sound (${traced.offAxisDeg.toFixed(0)}° off the speaker's aim${traced.treatedBy ? ', through treatment' : ''}) — ESTIMATED.`}
+              {`Traced: ${traced.speaker} → ${reflectionSurfaceName(traced)} → ears. Path ${fmtLen(traced.pathLen, units)} vs direct ${fmtLen(traced.directLen, units)}: arrives ${traced.delayMs.toFixed(1)} ms later, about ${Math.abs(traced.levelDb).toFixed(0)} dB below the direct sound (${traced.offAxisDeg.toFixed(0)}° off the speaker's aim${traced.treatedBy ? ', through treatment' : ''}) — ESTIMATED.`}
             </Text>
           ) : null}
           {diff.length > 0 ? (
@@ -243,12 +243,12 @@ export function ExploreModule({ ctx }: { ctx: RoomLabCtx }) {
       }
     >
       <Body>
-        Below a few hundred hertz the room is the biggest equalizer in the chain. Every pair of parallel surfaces holds standing waves — room modes — at f = n·c/2L (n = 1, 2, 3…, c = speed of sound, L = the distance between them), with pressure maxima at the walls and corners and nulls in between: the first mode has one null, halfway; the second has two, at the quarter points; higher modes have more. The map shows one mode at a time; the real bass response at your seat is all of them at once, driven by where the speakers are.
+        Below a few hundred hertz the room is the biggest equalizer in the chain. Every pair of parallel surfaces holds standing waves, called room modes, at f = n·c/2L (n = 1, 2, 3…, c = speed of sound, L = the distance between them). Their pressure is highest at the walls and corners, with nulls in between. The first mode has one null, halfway; the second has two, at the quarter points; higher modes have more. The map shows one mode at a time; the real bass response at your seat is all of them at once, driven by where the speakers are.
       </Body>
       <Body>
         Early reflections are drawn by the image-source method: mirror the speaker in each wall, the floor, the ceiling and the desk top, and the straight line from the image to your ear crosses the surface at the reflection point. The path-length difference is the arrival delay — 1 ms for every 34 cm. Reflections inside about 15 ms blur the stereo image and color the sound by canceling some frequencies and adding to others; those are the ones treatment goes after. In a plan with an alcove, a path that would pass through another wall is dropped.
       </Body>
-      <Caption>Levels are a mid-band estimate from distance, surface absorption and a simple directivity curve (0 dB to 30° off the speaker's aim, −6 dB at 90°, −15 dB straight behind), so toe-in moves them; a speaker's measured data would replace the curve.</Caption>
+      <Caption>Levels are a mid-band estimate from distance, surface absorption and a simple directivity curve (0 dB to 30° off the speaker's aim, −6 dB at 90°, −15 dB straight behind), so changing the toe-in changes the levels. The curve stands in for your speaker's own measured data.</Caption>
       <Caption>{SAFETY_LEVEL_POINTER}</Caption>
       <View style={{ gap: 3 }}>
         {PLAN_LEGEND.map((r) => (
@@ -258,7 +258,7 @@ export function ExploreModule({ ctx }: { ctx: RoomLabCtx }) {
           </View>
         ))}
       </View>
-      <Caption>No coordinate here is a guaranteed optimum. A position is worth testing when it moves the seat off a modal peak or null, evens the two sides, or lengthens the early reflections — then listen, or measure, and compare.</Caption>
+      <Caption>No position here is guaranteed to be the best one. A position is worth testing when it moves the seat off a modal peak or null, evens the two sides, or makes the early reflections arrive later. Then listen, or measure, and compare.</Caption>
     </RoomRackLayout>
   );
 }
@@ -284,7 +284,7 @@ function SaveTray({ ctx }: { ctx: RoomLabCtx }) {
           <TrayButton key={n} label={n.toUpperCase()} onPress={() => update((d) => saveLayoutAs(d, n))} />
         ))}
       </View>
-      <Caption>{`START is the baseline that WHAT CHANGED compares against — a move made while START is showing lands in EDITED, so START only changes when you save into it; OPTION A and B are the alternatives. Flip between them with the LAYOUT key. ${design.layouts.length} position${design.layouts.length === 1 ? '' : 's'} kept in this design.`}</Caption>
+      <Caption>{`WHAT CHANGED compares your positions with START. A move made while START is showing is kept in EDITED, so START only changes when you save into it. OPTION A and OPTION B are your alternatives. Flip between them with the LAYOUT key. ${design.layouts.length} position${design.layouts.length === 1 ? '' : 's'} kept in this design.`}</Caption>
       <TrayHeading>SAVE THE WHOLE DESIGN</TrayHeading>
       <TrayButton
         label={guest ? (preview ? 'SAVE (NOT KEPT — PREVIEW)' : account ? 'SAVE (NOT KEPT YET)' : 'SAVE (SIGN IN TO KEEP IT)') : 'SAVE DESIGN TO THIS DEVICE'}
@@ -328,7 +328,7 @@ function SaveTray({ ctx }: { ctx: RoomLabCtx }) {
         }}
       />
       {line ? <Caption>{line}</Caption> : null}
-      <Caption>{guest ? (preview ? 'You can design freely; designs made in a preview are not saved.' : account ? accountDesignsLine(account) : 'You can design freely. Nothing is saved until you sign in — sign in before you close the app and the designs you SAVE are kept on this device.') : 'The REVIEW module lists saved designs and compares a saved "before" with the current setup.'}</Caption>
+      <Caption>{guest ? (preview ? 'You can design freely; designs made in a preview are not saved.' : account ? accountDesignsLine(account) : 'You can design freely. Nothing is saved until you sign in — sign in before you close the app, and the designs you SAVE are kept on this device.') : 'The REVIEW module lists saved designs and compares a saved "before" with the current setup.'}</Caption>
     </View>
   );
 }

@@ -74,11 +74,11 @@ export function HPlacement({ lesson, art, answers, onAnswered, onInteractive, in
   const exHead = lesson.model.surfaces.find((q) => q.id === exZone.refSurface)?.label ?? 'its head';
   const exLine = exZone.radial ? lesson.model.lines.find((l) => l.id === exZone.radial!.line)?.label ?? 'its line' : null;
   const worked: { title: string; text: string; cell: number }[] = [
-    { title: 'WHERE TO BEGIN', text: `${exZone.label}. After our research, this is one place we suggest you begin with this kind of mic — a starting point, not a rule, and not a promise of a sound.`, cell: 3 },
-    { title: 'THE HEAD', text: `The distance is measured from ${exHead}, straight up from it. The same number from somewhere else would put the mic somewhere else entirely.`, cell: 0 },
-    { title: 'THE DISTANCE', text: `${exZone.band} The readout measures to the mic’s FRONT, rounded to ≈ 5 mm, and it reads inside that range.`, cell: 0 },
+    { title: 'WHERE TO BEGIN', text: `${exZone.label}. After our research, this is one place we suggest you begin with this kind of mic — a starting point, not a rule, and not a promise of a certain sound.`, cell: 3 },
+    { title: 'THE HEAD', text: `The distance is measured straight up from ${exHead}. The same number measured from another part would put the mic somewhere else.`, cell: 0 },
+    { title: 'THE DISTANCE', text: `${exZone.band} The readout measures to the mic’s FRONT, rounded to ≈ 5 mm, and here it shows a distance inside that range.`, cell: 0 },
     { title: 'THE LINE', text: exLine ? `This starting point also places the mic near ${exLine}: how far it may stray is drawn as the blue region you can see in both views.` : 'This starting point names no line to measure from, so only the head and the distance place the mic.', cell: 1 },
-    { title: 'THE AIM', text: exZone.aim ? `Aim it as the starting point says — the lab counts ${exZone.aim.minOffAxis != null ? `${exZone.aim.minOffAxis}–${exZone.aim.maxOffAxis}° from straight down` : `anything within ±${exZone.aim.maxOffAxis}°`}. Distance, height and angle are separate things to try.` : 'This starting point gives no aim, so the mic simply faces the drum. Distance, height and angle are still separate things to try.', cell: 2 },
+    { title: 'THE AIM', text: exZone.aim ? `Aim it as the starting point says. The lab counts your aim as on target while the mic points ${exZone.aim.minOffAxis != null ? `${exZone.aim.minOffAxis}–${exZone.aim.maxOffAxis}° from straight down` : `within ${exZone.aim.maxOffAxis}° of straight down`}. Distance, height and angle are separate things to try.` : 'This starting point gives no aim, so the mic simply faces the drum. Distance, height and angle are still separate things to try.', cell: 2 },
     { title: 'CLEARANCE', text: H.clearWords, cell: 3 },
   ];
   const wk = worked[exStep];
@@ -199,11 +199,11 @@ export function HPlacement({ lesson, art, answers, onAnswered, onInteractive, in
       },
       well: (
         <>
-          <Landing looking={`Worked example · ${micType(exType).short}${multi ? ` · ${vLabel.toLowerCase()}` : ''}`} prompt="Step through how this starting point is read, piece by piece. The lit readout and the mark on the drawing show the piece being read." />
+          <Landing looking={`Worked example · ${micType(exType).short}${multi ? ` · ${vLabel.toLowerCase()}` : ''}`} prompt="Use PIECE to read this starting point one piece at a time. The lit readout and the mark on the drawing show the piece being read." />
           <Card>
             <Point title={`${exStep + 1} · ${wk.title}`}>{wk.text}</Point>
           </Card>
-          {exStep === worked.length - 1 ? <Note tone="ok">That is the whole reading: where to begin, head, distance, line, aim, clearance. On the next step you place the mic yourself — in two different zones.</Note> : null}
+          {exStep === worked.length - 1 ? <Note tone="ok">That is how to read a starting point: where to begin, the head, the distance, the line, the aim and the clearance. On the next step you place the mic yourself — in two different zones.</Note> : null}
         </>
       ),
     },
@@ -222,9 +222,9 @@ export function HPlacement({ lesson, art, answers, onAnswered, onInteractive, in
       well: (
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={`${t.short}${multi ? ` · ${vLabel.toLowerCase()}` : ''}`} prompt="Drag the mic (or use POSITION and AIM; drag the amber ring to turn it). Rest it in two different blue zones — try another mic type in SETUP for the others — then move it and see what changes." />
+          <Landing looking={`${t.short}${multi ? ` · ${vLabel.toLowerCase()}` : ''}`} prompt="Drag the mic, or use POSITION and AIM. Drag the amber ring to turn it. Rest it in two different blue zones; some zones need another mic type, which you pick in SETUP. Then move the mic and see what changes." />
           <NowLine text={nowText(rig, ['A'])} />
-          {shown.blocked ? <Note tone="warn">{shown.blocked.partId === 'gooseneck' ? 'A clip-on mic reaches only as far as its gooseneck from the rim it clamps to — it stops there.' : `It would touch the ${shown.blocked.label.replace(/^the /, '')} — the mic stops there.`}</Note> : null}
+          {shown.blocked ? <Note tone="warn">{shown.blocked.partId === 'gooseneck' ? 'A clip-on mic can sit only as far from the rim as its gooseneck reaches, so it stops there.' : `The mic would touch the ${shown.blocked.label.replace(/^the /, '')}, so it stops there.`}</Note> : null}
           {zone ? <ZoneCard z={zone} /> : <Body>{`Not at a suggested starting point. Starting points for this mic${multi ? ' and setup' : ''}: ${available.map((z) => z.label).join('; ') || 'none — try another mic type or setup'}.`}</Body>}
           <Body>{zoneActivityLine([...visited].map((id) => lesson.zones.find((z) => z.id === id)?.label ?? id))}</Body>
           {tried && pred ? <Note tone="ok">{`You predicted “${predicted}”. ${pred.after}`}</Note> : null}

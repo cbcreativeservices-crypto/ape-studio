@@ -1166,7 +1166,7 @@ export function VenueView(p: VenueViewProps) {
                     p.onTapLink?.(l);
                     if (back) p.onTapLink?.(back);
                   }}
-                  accessibilityLabel={`Cable from ${gearSpec(a.kind).name} to ${gearSpec(b.kind).name}, ${l.level} level${back ? ', carrying the console’s outputs back the same way' : ''}${p.linkA11y?.(l) ? `, ${p.linkA11y(l)}` : ''} — tap to remove`}
+                  accessibilityLabel={`Connection from ${gearSpec(a.kind).name} to ${gearSpec(b.kind).name}, ${l.level} signal${back ? ', carrying the console’s outputs back the same way' : ''}${p.linkA11y?.(l) ? `, ${p.linkA11y(l)}` : ''} — tap to remove`}
                 />
               ) : null}
             </G>
@@ -1319,7 +1319,7 @@ export function CableLegend({ levels }: { levels: readonly SignalLevel[] }) {
   return (
     <View style={styles.legend} accessibilityRole="list">
       {levels.map((l) => (
-        <View key={l} style={styles.legendItem} accessible accessibilityLabel={`${words[l]} cable`}>
+        <View key={l} style={styles.legendItem} accessible accessibilityLabel={`Color key: ${words[l]}`}>
           <View style={[styles.swatch, { backgroundColor: LEVEL_COLOR[l] }]} />
           <Text style={styles.legendText}>{words[l]}</Text>
         </View>

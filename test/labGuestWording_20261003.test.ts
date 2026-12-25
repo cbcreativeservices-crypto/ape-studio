@@ -19,6 +19,7 @@
  * copied aside, the HEAD version put in place, this file run, the copies
  * restored and checked with cmp).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -99,7 +100,7 @@ describe('Room Design — intro, EXPLORE save tray, REVIEW', () => {
     assert.match(read('src/screens/lab/roomdesign/labCtx.ts'), /account\?: AccountWording;/);
   });
   it('every "not signed in" line has an account branch before it', () => {
-    assert.match(read('src/screens/lab/roomdesign/modules/modIntro.tsx'), /: ctx\.account \? accountDesignsLine\(ctx\.account\) : 'You are not signed in: design freely/);
+    assert.match(read('src/screens/lab/roomdesign/modules/modIntro.tsx'), /: ctx\.account \? accountDesignsLine\(ctx\.account\) : 'You are not signed in, but you can design freely/);
     const ex = read('src/screens/lab/roomdesign/modules/modExplore.tsx');
     assert.match(ex, /: account \? 'SAVE \(NOT KEPT YET\)' : 'SAVE \(SIGN IN TO KEEP IT\)'/);
     assert.match(ex, /: asGuest && asAccount\s*\? accountSaveLine\(asAccount, held\)\s*: asGuest\s*\? held\s*\? SAVE_HELD/);

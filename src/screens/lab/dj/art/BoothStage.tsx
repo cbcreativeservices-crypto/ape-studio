@@ -98,7 +98,7 @@ export function boothSummary(b: Booth): string {
     return d.track ? `Deck ${id} ${d.playing ? 'playing' : 'paused'}, tempo ${d.pitch >= 0 ? 'plus' : 'minus'} ${Math.abs(d.pitch).toFixed(1)} percent` : `Deck ${id} empty`;
   };
   const ch = (c: 1 | 2) => `channel ${c} fader ${Math.round(b.ch[c].fader * 100)} percent${b.ch[c].cue ? ', cued' : ''}`;
-  return `${deck('A')}. ${deck('B')}. ${ch(1)}; ${ch(2)}; crossfader ${Math.round(b.mixer.xf * 100)} percent toward B. Listening as ${b.perspective.toLowerCase()}.`;
+  return `${deck('A')}. ${deck('B')}. ${ch(1)}; ${ch(2)}; crossfader ${Math.round(b.mixer.xf * 100)} percent of the way from A to B. LISTEN is set to ${b.perspective.toLowerCase()}.`;
 }
 
 /** The devices of the booth that a frame shows. */

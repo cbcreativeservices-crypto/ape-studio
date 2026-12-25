@@ -10,6 +10,7 @@
  *      answers and flags are unchanged;
  *   4. the guide lines agree with the scoring rule and the RECORD rule.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -106,7 +107,7 @@ describe('pass-1 redo SD3 · 1. the site words say where the plan draws the thin
   it('S-TXT3-011 touring: the console case is carried across the dock (no steps are drawn)', () => {
     const o = obj('touring', 'solo_lift');
     assert.match(o.observe, /carry it across the dock into the trailer\.$/);
-    assert.equal(o.debrief, 'An awkward case carried alone across the dock calls for the ramp and an aid, or a planned team lift.');
+    assert.equal(o.debrief, 'An awkward case should not be carried across the dock by one person. Use the ramp and an aid, or a planned team lift.');
     assert.ok(!/steps/.test(o.observe + o.debrief));
   });
   it('S-TXT3-012 studio: the hearing protection station is inside the vocal booth', () => {
@@ -146,7 +147,7 @@ describe('pass-1 redo SD3 · 2. site wording', () => {
     const c = obj('festival', 'heat').controls.find((x) => x.id === 'rapid_cool')!;
     assert.match(c.text, /shade and cool water on the skin\. Give no drinks while they are confused$/); // N7 2026-12-20: no final full stop on a control choice
     const right = item('F15').choices.find((x) => x.id === 'c_call')!;
-    assert.match(right.text, /with shade and cool water on the skin, stay with them, and give no drinks while they are confused$/); // T4 2026-12-15: no final full stop on a choice
+    assert.match(right.text, /with shade and cool water on the skin, and follow the dispatcher’s instructions\. Stay with the stagehand, and give no drinks while they are confused$/); // T4 2026-12-15: no final full stop on a choice
     assert.ok(!/cool water[.,]/.test(ENV_SRC + ASSESS_SRC), 'never "cool water" alone');
   });
   it('S-TXT3-019: one name for the lane, and "forklift" is tied to "lift truck" on each screen', () => {
@@ -156,8 +157,8 @@ describe('pass-1 redo SD3 · 2. site wording', () => {
   });
   it('S-TXT3-020: F16 says "ground connection" throughout, with protective earth as its other name', () => {
     const f = item('F16');
-    assert.equal(f.choices.find((c) => c.id === 'c_adapter')!.why, 'A plug that still fits has no ground connection (protective earth). “Just for tonight” leaves the hazard in place.');
-    assert.match(f.rationale, /^A missing ground connection on gear that needs one stops its use,/);
+    assert.equal(f.choices.find((c) => c.id === 'c_adapter')!.why, 'The plug still fits, but its ground connection (protective earth) is gone. “Just for tonight” leaves the hazard in place.');
+    assert.match(f.rationale, /^Gear that needs a ground connection is not used when that connection is missing\. If someone pressures you to use it, say no clearly and escalate\.$/);
   });
   it('S-TXT3-030: F09 says at which end the cable is freed', () => {
     const c = item('F09').choices.find((x) => x.id === 'c_be_careful')!;
@@ -219,7 +220,7 @@ describe('pass-1 redo SD3 · 3. S-TXT3-029: no length cue in the final decisions
       ['F08', 'd_half', /^Move half the cases now so that a person can squeeze past/, /squeeze gap is not a usable exit/],
       ['F11', 'a_careful', /^Use the ladder carefully for this one job:/, /Care does not repair a bent rail/],
       ['F11', 'd_held', /^Use the damaged ladder while a coworker stands at its base and holds both rails/, /Holding the ladder does not fix the damage/],
-      ['F12', 'c_extinguish', /^Grab the nearest extinguisher and put it out yourself before telling anyone\./, /never before raising the alarm/],
+      ['F12', 'c_extinguish', /^Grab the nearest extinguisher and put it out yourself before telling anyone\./, /never before the alarm is raised/],
       ['F12', 'd_watch', /^Watch it for a minute to see whether it gets worse\./, /an emergency now/],
       ['F14', 'a_brace', /^Wear a wrist brace and keep the same setup\./, /Change the setup first/],
       ['F14', 'b_push_through', /^Push through\. Aches are normal in this job,/, /Strain builds up/],
@@ -252,10 +253,10 @@ describe('pass-1 redo SD3 · 4. the screen guides', () => {
     assert.ok(!C.includes("'Set LOAD-IN to 88 dBA for 2 h"));
   });
   it('S-TXT3-021: the guide lists every state the sheet can show', () => {
-    assert.ok(D.includes('simulated controls addressed, held pending qualified confirmation, not addressed, or stop when an unsafe action was chosen. A normal item left in normal use reads no apparent hazard, kept in normal use.'));
+    assert.ok(D.includes('“Hazard addressed in this exercise”, “Held: pending qualified confirmation”, “Not addressed” or “Stop: an unsafe action was chosen”. A normal item left alone reads “No apparent hazard: kept in normal use”.'));
     // …and those are the sheet's own words.
     const words = Object.values(INSPECT.SIM_WORDS as Record<string, string>).map((w) => w.toLowerCase().replace(/: /g, ' '));
-    for (const w of ['simulated controls addressed', 'held pending qualified confirmation', 'not addressed', 'no apparent hazard kept in normal use']) assert.ok(words.includes(w), w);
+    for (const w of ['hazard addressed in this exercise', 'held pending qualified confirmation', 'not addressed', 'no apparent hazard kept in normal use']) assert.ok(words.includes(w), w);
     assert.ok(words.includes('stop an unsafe action was chosen'));
   });
   it('S-TXT3-023: STOP WORK opens for a critical hazard, or an unsafe action on a normal item (the scoring rule)', () => {

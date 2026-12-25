@@ -70,14 +70,14 @@ export const M8_DELAY: EarModule = {
   id: 'delay',
   num: '8',
   title: 'Delay Recognition',
-  blurb: 'Hear discrete echoes and call their time — 500 ms down to the edge of fusion.',
+  blurb: 'Hear separate echoes and name their delay time, from 500 ms down to 50 ms, where they start to blend into the sound.',
   phones: 'any',
   // Plain words (owner 2026-11-15, D62 ET-03): was "Temporal, not spectral".
   playbackNote: 'This is about timing, not tone, so any speaker or headphones work.',
   // NEW COPY
   listenFor: 'Find the repeat after each pluck and feel the gap. Long gaps read as an echo; short ones blur into thickness.',
   levels: 4,
-  levelNames: ['500 ms — with 250 ms comparisons', '250 ms and longer', 'Down to 100 ms', 'Down to 50 ms — the fusion edge'],
+  levelNames: ['500 ms — with 250 ms comparisons', '250 ms and longer', 'Down to 100 ms', 'Down to 50 ms — almost blended'],
   makeTrial: (level, seed) => {
     const rng = rngFor(seed);
     const delay = DELAYS[Math.min(level, 4) - 1];
@@ -95,7 +95,7 @@ export const M8_DELAY: EarModule = {
         question: 'Which clip has a delay on it?',
         answers: [{ label: 'A' }, { label: 'B' }],
         correct: wetFirst ? 0 : 1,
-        reveal: `${echoDesc(delay)} Below ~30–50 ms echoes fuse with the direct sound — that story continues in Comb Filtering.`, // NEW COPY
+        reveal: `${echoDesc(delay)} Below about 30–50 ms, an echo blends with the direct sound. The Comb Filtering drill picks up from there.`, // NEW COPY
         seeIt: {
           kind: 'wave',
           clips: [wetFirst ? 0 : 1],
@@ -160,7 +160,7 @@ export const M13_COMB: EarModule = {
   // Says what it builds on (D62 ET-02): the hub no longer leaves that unsaid.
   blurb: 'The phasey, hollow sound of a signal meeting a delayed copy of itself. Builds on Delay and Polarity & Phase.',
   phones: 'recommended',
-  playbackNote: 'Room reflections add their own combs over speakers — genuinely confusing.',
+  playbackNote: 'Over speakers, room reflections add comb filtering of their own, which makes this drill harder.',
   // NEW COPY
   listenFor: 'Hollow, phasey, "in a tube" — the comb takes evenly spaced bites out of the tone. Ignore any change in level.',
   levels: 4,
@@ -228,11 +228,11 @@ export const M12_POLARITY: EarModule = {
   id: 'polarity',
   num: '12',
   title: 'Polarity & Phase',
-  blurb: 'Two mics on one source, summed — the snare-top/snare-bottom survival skill.',
+  blurb: 'Two mics on one source, added together, like the top and bottom mics on a snare drum.',
   phones: 'recommended',
   playbackNote: 'Hearing the low-end loss needs speakers or headphones with real bass; speaker-room phase is covered in the Wave lab.',
   // NEW COPY
-  listenFor: 'Both clips are the same two mics summed — in one, a copy is flipped. Listen for the low end thinning out or vanishing.',
+  listenFor: 'You hear the same two mics added together, sometimes with one mic’s polarity flipped. Listen for the low end thinning out or vanishing.',
   levels: 3,
   levelNames: ['Identical copies — dramatic', '0.2 ms offset — thin', '0.5 ms + 3 dB mismatch — subtle'],
   makeTrial: (level, seed) => {
@@ -268,13 +268,13 @@ export const M12_POLARITY: EarModule = {
           { label: 'A', buf: inFirst ? a : b },
           { label: 'B', buf: inFirst ? b : a },
         ],
-        question: 'Two mic copies, summed twice. Which sum is fuller?',
+        question: 'The same two mic copies, summed two ways. Which sum is fuller?',
         answers: [{ label: 'A' }, { label: 'B' }],
         correct: inFirst ? 0 : 1,
         reveal:
           level === 1
-            ? 'One sum had a copy polarity-flipped — identical signals cancel COMPLETELY, so that clip is digital silence (not a playback fault). Level intentionally not re-matched here: the drop IS the lesson.' // NEW COPY
-            : `The flipped sum loses its low end (copies ${offsetMs} ms apart${mismatchDb ? ', 3 dB mismatched' : ''}) — thin, not silent. A lone flip on ONE signal is rarely audible; the SUM is where polarity bites.`,
+            ? 'In one sum, one copy had its polarity flipped. When one of two identical signals is flipped, they cancel completely, so that clip is digital silence, not a playback fault. The loudness is not re-matched here, so that you can hear the full drop.' // NEW COPY
+            : `The flipped sum loses its low end (copies ${offsetMs} ms apart${mismatchDb ? ', 3 dB mismatched' : ''}) — thin, not silent. You can rarely hear a flip on one signal alone. You hear it when the two signals are summed.`,
         seeIt: {
           kind: 'spectrum',
           clips: [0, 1],
@@ -284,7 +284,7 @@ export const M12_POLARITY: EarModule = {
           caption:
             level === 1
               ? `Clip ${inFirst ? 'B' : 'A'} canceled to total silence, so its trace is a meaningless flat line, not sound. At levels 2–3 the cancellation is partial and shows as a low-frequency hole.`
-              : 'The flipped sum’s low-frequency hole is unmistakable once you see it.',
+              : 'The flipped sum has a clear hole in the low frequencies.',
         },
       };
     }
@@ -299,7 +299,7 @@ export const M12_POLARITY: EarModule = {
       : 'In polarity — the copies reinforce.';
     const variants = [
       { label: 'Normal sum', buf: sumIn, truth: normalTruth },
-      { label: 'Polarity flipped', buf: sumOut, truth: `One copy flipped${offsetMs ? ` (${offsetMs} ms apart)` : ''} — the lows cancel hardest.` },
+      { label: 'Polarity flipped', buf: sumOut, truth: `One copy flipped${offsetMs ? ` (the copies are ${offsetMs} ms apart)` : ''} — the lows cancel the most.` },
       {
         label: 'Partial cancellation',
         buf: mk(false, 1.2),
@@ -313,11 +313,11 @@ export const M12_POLARITY: EarModule = {
       question: 'What happened in this mic sum?',
       answers: variants.map((x) => ({ label: x.label })),
       correct: idx,
-      reveal: `${v.truth} Loudness re-matched — judge the tone, not the level.`,
+      reveal: `${v.truth} Every version plays at the same loudness, so judge the tone, not the level.`,
       seeIt: {
         kind: 'spectrum',
         clips: [0],
-        caption: 'Flip = low-end hole. Time offset = evenly spaced notches. Both at once = trouble.',
+        caption: 'A flipped copy leaves a hole in the low end. A time offset makes evenly spaced notches. With both at once, you get both problems.',
       },
     };
   },
@@ -332,7 +332,7 @@ const SPACES: { key: ReverbSpace; label: string; truth: string }[] = [
   { key: 'room', label: 'Room (emulation)', truth: `Room — small and short: the tail is gone in about ${REVERB_RT60.room} s.` },
   { key: 'chamber', label: 'Chamber (emulation)', truth: `Chamber — a room’s bigger cousin, about ${REVERB_RT60.chamber} s of tail and a touch darker.` },
   { key: 'hall', label: 'Hall (emulation)', truth: `Hall — the long one: a slow, wide bloom that lasts about ${REVERB_RT60.hall} s.` },
-  { key: 'plate', label: 'Plate (emulation)', truth: `Plate — instant density and a bright sheen, about ${REVERB_RT60.plate} s, no "room" cues.` },
+  { key: 'plate', label: 'Plate (emulation)', truth: `Plate — thick from the very start, with a bright sheen and about ${REVERB_RT60.plate} s of tail. It does not sound like a room.` },
   { key: 'spring', label: 'Spring (emulation)', truth: 'Spring — the wobbling "boing" ripple in the tail gives it away.' },
 ];
 
@@ -401,11 +401,11 @@ export const M9_REVERB: EarModule = {
         correct: idx,
         near: [idx - 1, idx + 1].filter((i) => i >= 0 && i < decays.length),
         ordered: { low: 'too short', high: 'too long' }, // NEW COPY
-        reveal: `${decays[idx].truth} Rendered on the ${space.label.replace(' (emulation)', '').toLowerCase()} emulation’s set of delay lines.`, // NEW COPY
+        reveal: `${decays[idx].truth} This trial used the ${space.label.replace(' (emulation)', '').toLowerCase()} emulation.`, // NEW COPY
         seeIt: {
           kind: 'wave',
           clips: [0],
-          caption: 'The tail’s slope sets the RT60 — the Wave lab’s reverb module measures exactly this.',
+          caption: 'The slope of the tail shows the RT60, the time the tail takes to fall 60 dB. The Wave lab’s reverb module measures it.',
         },
       };
     }
@@ -421,7 +421,7 @@ export const M9_REVERB: EarModule = {
         // No corner frequency is claimed: the damping is a one-pole in each
         // comb loop, so its tilt compounds every pass rather than sitting at
         // one number. NEW COPY.
-        reveal: `${brightIs ? 'Bright — light damping, so the top end lives on into the tail.' : 'Dark — heavy damping, so the highs die first and the tail goes woolly.'} Both versions are the same ${space.label.replace(' (emulation)', '').toLowerCase()} emulation at the same 1.2 s decay — only the damping differs.`,
+        reveal: `${brightIs ? 'Bright — light damping, so the top end lives on into the tail.' : 'Dark — heavy damping, so the highs die first and the tail goes woolly.'} The bright and dark versions both use the same ${space.label.replace(' (emulation)', '').toLowerCase()} emulation at the same 1.2 s decay — only the damping differs.`,
         seeIt: {
           kind: 'spectrum',
           clips: [0],
@@ -448,11 +448,11 @@ export const M9_REVERB: EarModule = {
       answers: deck.map((s) => ({ label: s.label })),
       correct: idx,
       near: near.length ? near : undefined,
-      reveal: `${space.truth} (emulation)`,
+      reveal: `${space.truth} This is an emulation.`,
       seeIt: {
         kind: 'wave',
         clips: [0],
-        caption: 'Density and bloom speed separate the spaces as much as decay time.',
+        caption: 'Spaces differ in how thick the tail is and how fast it builds, as well as in decay time.',
       },
     };
   },

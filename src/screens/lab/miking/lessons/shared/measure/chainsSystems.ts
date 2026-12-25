@@ -58,32 +58,32 @@ export const SYSTEM_CHAIN: ChainSpec = {
     },
   ],
   rules: [
-    { id: 'pa', all: [['route', 'console']], reason: 'The measurement mic never returns to the live PA: route it to the analyzer input only.', safety: true },
+    { id: 'pa', all: [['route', 'console']], reason: 'Never send the measurement mic’s signal to the live PA: route it to the analyzer input only.', safety: true },
   ],
   briefs: [
     {
       id: 'whole',
       title: 'The whole path',
-      question: 'What does the audience get — the processor, the amplifier, the loudspeaker and the room, all in the measured path?',
+      question: 'What does the audience hear, with the processor, the amplifier, the loudspeaker and the room all in the measured path?',
       ok: { reference: ['pre'], mic: ['meas'], processing: ['fixed'] },
       why: {
         post: 'A tap after the processor leaves the processor out of the measured path — this question includes it.',
         none: 'Without a reference copy there is no transfer function: you get a level at the mic, not the path’s response.',
         vocal: 'A borrowed vocal mic puts its own response into every trace: use the measurement mic and its file.',
-        auto: 'Time-varying processing on the capture changes the trace while you measure: fix the gain and switch it off.',
+        auto: 'Processing that changes over time alters the trace while you measure: use a fixed gain and switch auto-gain and limiting off.',
       },
       label: 'SYSTEM + ROOM, PROCESSOR INCLUDED · NAME THE TAP',
     },
     {
       id: 'speaker',
       title: 'What the processor works with',
-      question: 'The loudspeaker and the room with the processor’s own settings left out — what the processing has to work with.',
+      question: 'What does the processor have to work with: the loudspeaker and the room, with the processor’s own settings left out?',
       ok: { reference: ['post'], mic: ['meas'], processing: ['fixed'] },
       why: {
         pre: 'A tap before the processor puts its settings into the trace — this question leaves them out.',
         none: 'Without a reference copy there is no transfer function: you get a level at the mic, not the path’s response.',
         vocal: 'A borrowed vocal mic puts its own response into every trace: use the measurement mic and its file.',
-        auto: 'Time-varying processing on the capture changes the trace while you measure: fix the gain and switch it off.',
+        auto: 'Processing that changes over time alters the trace while you measure: use a fixed gain and switch auto-gain and limiting off.',
       },
       label: 'LOUDSPEAKER + ROOM, PROCESSOR LEFT OUT · NAME THE TAP',
     },
@@ -100,7 +100,7 @@ export const PRODUCT_CHAIN: ChainSpec = {
       parts: [
         { id: 'meas', label: 'Measurement mic at the logged position', short: 'MEAS. MIC', blurb: 'Pressure at its own position: height, distance and aim written down.' },
         { id: 'dir', label: 'A directional mic chosen for a pleasing sound', short: 'DIRECTIONAL', blurb: 'Its pattern and its own response shape what it hears.' },
-        { id: 'none', label: 'No airborne mic', short: 'NONE', blurb: 'Nothing hears the air.' },
+        { id: 'none', label: 'No airborne mic', short: 'NONE', blurb: 'Nothing picks up the sound in the air.' },
       ],
     },
     {
@@ -119,7 +119,7 @@ export const PRODUCT_CHAIN: ChainSpec = {
       short: 'GAIN',
       parts: [
         { id: 'fixed', label: 'Fixed, with headroom for the start and the stop', short: 'FIXED', blurb: 'The same gain every run; the loudest moment does not clip.' },
-        { id: 'auto', label: 'Auto-gain on', short: 'AUTO', blurb: 'The recorder rides its own gain.' },
+        { id: 'auto', label: 'Auto-gain on', short: 'AUTO', blurb: 'The recorder turns its own gain up and down.' },
       ],
     },
     {
@@ -128,9 +128,9 @@ export const PRODUCT_CHAIN: ChainSpec = {
       short: 'CLAIM',
       parts: [
         { id: 'relative', label: 'A relative comparison at that position', short: 'RELATIVE', blurb: 'Before against after, same position, same cycle.' },
-        { id: 'clues', label: 'Timing clues between two channels — not a proven path', short: 'CLUES', blurb: 'Events that line up in both channels, said as clues.' },
+        { id: 'clues', label: 'Timing clues between two channels — not a proven path', short: 'CLUES', blurb: 'Events that line up in both channels, reported as clues.' },
         { id: 'spl', label: 'A level in dB SPL read off the recorder', short: 'dB SPL', blurb: 'The recorder’s own digital scale, reported as a pressure level.' },
-        { id: 'power', label: 'The fan’s sound power', short: 'POWER', blurb: 'A property of the device, from the positions a set method asks for.' },
+        { id: 'power', label: 'The fan’s sound power', short: 'POWER', blurb: 'A property of the device, measured at the positions a named method asks for.' },
       ],
     },
   ],
@@ -208,7 +208,7 @@ export const ARRAY_CHAIN: ChainSpec = {
       label: 'Processing',
       short: 'PROCESSING',
       parts: [
-        { id: 'raw', label: 'Raw channels kept, nothing aligned or normalized', short: 'RAW', blurb: 'What the capsules got, as they got it.' },
+        { id: 'raw', label: 'Raw channels kept, nothing aligned or normalized', short: 'RAW', blurb: 'What the capsules picked up, unchanged.' },
         { id: 'aligned', label: 'Tracks auto-aligned by the software first', short: 'ALIGNED', blurb: 'The software slides one track to line up with the other.' },
       ],
     },
@@ -222,7 +222,7 @@ export const ARRAY_CHAIN: ChainSpec = {
       ok: { elements: ['matched'], clock: ['one'], geometry: ['logged'], processing: ['raw'] },
       why: {
         mixed: 'Unmatched elements add phase differences of their own: check and match the pair first.',
-        two: 'Two recorders drift and start apart: the time between their tracks is not the sound’s.',
+        two: 'Two recorders start at different moments and then drift apart: the time between their tracks is not the real gap between the arrivals.',
         eyeball: 'Without the baseline and origin written down, an arrival order cannot be tied to a side.',
         aligned: 'Auto-alignment removes the very time difference you came to see.',
       },
@@ -231,7 +231,7 @@ export const ARRAY_CHAIN: ChainSpec = {
     {
       id: 'level',
       title: 'Which hears it louder',
-      question: 'The side source: is it louder at the nearer capsule? A level at each, compared.',
+      question: 'Is the side source louder at the nearer capsule? Compare the level at each capsule.',
       ok: { elements: ['matched'], geometry: ['logged'] },
       why: {
         mixed: 'Unmatched capsules differ in level by their own sensitivity: match and check the pair first.',

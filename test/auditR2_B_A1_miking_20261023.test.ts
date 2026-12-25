@@ -3,6 +3,7 @@
  * lessons a…, b… and c… only. Pins a sample of the S3 clarity fixes: the new
  * wording is present and the old wording is gone. Sources are read with
  * CRLF normalised.
+ * wording updated 2026-12-24, text audit
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ const read = (rel: string) => readFileSync(join(L, rel), 'utf8').replace(/\r\n/g
 
 const CASES: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'R001533', file: 'b04BoomCamera/copy.ts', now: 'narrower pickup in the highs does not make it reach farther', gone: 'narrower pickup higher up' },
-  { id: 'R002134', file: 'b02NewsAnchor/lesson.ts', now: "correct: 'Pull the level down, then fix the distance and open mics'", gone: "'Lower it, then fix the distance and open mics'" },
+  { id: 'R002134', file: 'b02NewsAnchor/lesson.ts', now: "correct: 'Lower the level, then fix the distance and mute unused mics'", gone: "'Lower it, then fix the distance and open mics'" },
   { id: 'R002443', file: 'c12Clavinet/lesson.ts', now: 'Panning does not remove combing from the mono sum', gone: 'Panning does not change the mono sum' },
   { id: 'R002775', file: 'b11Athletes/lesson.ts', now: 'the talkback in presenters’ earpieces (IFB)', gone: 'broadcast, intercom, IFB and the officials’ systems' },
   { id: 'R002777', file: 'b11Athletes/lesson.ts', now: 'with a walk test, every radio switched on', gone: 'walked at real density' },
@@ -32,15 +33,15 @@ const CASES: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'R014089b', file: 'c09bViola/lesson.ts', now: 'The real move is tiny; it is drawn many times larger here.', gone: 'a tiny way, many times larger here' },
   { id: 'R017235', file: 'c05bMandolin/lesson.ts', now: "correct: 'Tremolo — rapid picking of one note'", gone: 'Tremolo — set gain on its strongest accents' },
   { id: 'R019143', file: 'c04Steel/pages.tsx', now: 'Most necks have ten strings', gone: "text: 'Ten strings over a flat fretboard" },
-  { id: 'R024738', file: 'b16MotorHorseWater/lesson.ts', now: 'With a gentle clap already at −6 dBFS, your strongest clap clips.', gone: 'the first real pass clips' },
-  { id: 'R036601', file: 'b15TrackGymCombat/lesson.ts', now: 'With a quiet clap already at −6 dBFS, your strongest clap clips.', gone: 'the first bell or whistle clips' },
+  { id: 'R024738', file: 'b16MotorHorseWater/lesson.ts', now: 'With a gentle clap already at −6 dBFS, your strongest clap can clip.', gone: 'the first real pass clips' },
+  { id: 'R036601', file: 'b15TrackGymCombat/lesson.ts', now: 'With a quiet clap already at −6 dBFS, your strongest clap may clip.', gone: 'the first bell or whistle clips' },
   { id: 'R024767', file: 'b16MotorHorseWater/lesson.ts', now: 'No audio crew or stand goes in the run-off, at any time.', gone: 'Nobody stands in the run-off' },
   { id: 'R024923', file: 'b16MotorHorseWater/model.ts', now: 'A small supercardioid, not a shotgun', gone: 'supercardioid, no tube,' },
   { id: 'R036779', file: 'b15TrackGymCombat/model.ts', now: 'A small supercardioid, not a shotgun', gone: 'supercardioid, no tube,' },
   { id: 'R024871', file: 'b16MotorHorseWater/pages.tsx', now: 'The capsule about 1 m up, near the clap height.', gone: 'clap and speech height' },
   { id: 'R028391', file: 'a03Horn/lesson.ts', now: 'rare pedal notes go lower', gone: 'its lowest notes reach down to about 62 Hz' },
   { id: 'R028950', file: 'c11Piano/lesson.ts', now: 'Outside mics pick up none of the hammer or key noise', gone: 'far less of the hammers than they really do' },
-  { id: 'R028954', file: 'c11Piano/lesson.ts', now: "correct: 'Bring the mics closer together, or change the geometry, then recheck'", gone: 'Bring the pair closer or change its geometry' },
+  { id: 'R028954', file: 'c11Piano/lesson.ts', now: "correct: 'Bring the mics closer together, or move one of them, then recheck'", gone: 'Bring the pair closer or change its geometry' },
   { id: 'R032166', file: 'a09bBassoon/model.ts', now: "label: 'About a foot from the finger holes'", gone: "label: 'About a foot from the sound holes'" },
   { id: 'R036309', file: 'b12Parabolic/lesson.ts', now: 'What passes: the target first', gone: 'a planned handoff and headroom pass' },
   { id: 'R036421', file: 'b12Parabolic/lesson.ts', now: 'Pause when rain or damp goes past what the connectors and electronics are rated for.', gone: 'wet connectors and electronics paused' },
@@ -64,10 +65,10 @@ test('R050234: all four saxophone reveals agree', () => {
 
 test('re-keyed quiz items: every stored key is one of its options', () => {
   const keys: [string, string][] = [
-    ['b02NewsAnchor/lesson.ts', 'Pull the level down, then fix the distance and open mics'],
-    ['a10Harmonica/lesson.ts', 'No null helps: distance, level and the wedge’s aim do the work'],
+    ['b02NewsAnchor/lesson.ts', 'Lower the level, then fix the distance and mute unused mics'],
+    ['a10Harmonica/lesson.ts', 'No side is safer: use distance, level and the wedge’s aim'],
     ['c05bMandolin/lesson.ts', 'Tremolo — rapid picking of one note'],
-    ['c11Piano/lesson.ts', 'Bring the mics closer together, or change the geometry, then recheck'],
+    ['c11Piano/lesson.ts', 'Bring the mics closer together, or move one of them, then recheck'],
   ];
   for (const [f, k] of keys) {
     const src = read(f);

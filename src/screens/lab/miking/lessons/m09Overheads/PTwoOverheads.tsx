@@ -121,7 +121,7 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
       valueLabel: srcRegion.label.toUpperCase().slice(0, 10),
       selectedId: srcId,
       onSelect: setSrcId,
-      options: regions.map((r) => ({ id: r.id, label: r.label, blurb: `${r.note} Drawn as one point for the path overlay.` })),
+      options: regions.map((r) => ({ id: r.id, label: r.label, blurb: `${r.note} The dashed paths are drawn from one point only.` })),
     },
     // A value key, as on PTwoMic: MIC B POLARITY + will not fit a toggle key at phone width, and the sign must stay in view.
     {
@@ -136,7 +136,7 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
         if (next !== B.polarity) rig.setPolarity('B', next);
       },
       options: [
-        { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes as wired.' },
+        { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes through unchanged.' },
         { id: 'inverted', label: '− INVERTED', blurb: 'Mic B’s signal is turned upside down. Δt does not change.' },
       ],
     },
@@ -148,7 +148,7 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
     { k: 'POLARITY', v: `MIC B ${B.polarity === 1 ? '+' : '−'}`, flex: 0.8 },
   ];
   const [wellW, setWellW] = useState(0);
-  const combLabel = `Simplified two-mic sum for the ${srcRegion.label}: ${equal ? (sEff === 1 ? 'no path difference, no comb' : eqCell === 'CANCELS' ? 'no path difference, but one arrival is inverted, so this source cancels' : `no path difference, but one arrival is inverted, so this source partly cancels, about ${partDb} dB down`) : `path difference ${fmtLen(Math.abs(dMm))}, delay ${fmtMs(dt)}, first notch about ${first == null ? 'above 20 kHz' : fmtHz(first)}`}.`;
+  const combLabel = `Simplified two-mic sum for the ${srcRegion.label}: ${equal ? (sEff === 1 ? 'no path difference, no comb' : eqCell === 'CANCELS' ? 'no path difference, but one arrival is inverted, so this source cancels' : `no path difference, but one arrival is inverted, so this source partly cancels, about ${partDb} dB down`) : `path difference ${fmtLen(Math.abs(dMm))}, delay ${fmtMs(dt)}, first notch ${first == null ? 'above 20 kHz' : `about ${fmtHz(first)}`}`}.`;
   const tick = (on: boolean) => (on ? '✓' : '○');
 
   /* ── step 2: the pairs ── */
@@ -191,7 +191,7 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
       kind: 'options',
       id: 'psrc',
       label: 'SOURCE',
-      valueLabel: psrc.toUpperCase(),
+      valueLabel: psrc === 'hihat' ? 'HI-HATS' : psrc.toUpperCase(),
       selectedId: psrc,
       onSelect: (id) => setPsrc(id as typeof psrc),
       sticky: true,
@@ -207,10 +207,10 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
   const pairBezel: BezelItem[] = [
     { k: 'SPACING', v: spacing(pair) < 10 ? 'TOGETHER' : fmtLen(spacing(pair)).split(' (')[0], flex: 1 },
     { k: 'ANGLE', v: `${Math.round(includedAngle(pair))}°`, flex: 0.8 },
-    { k: `${psrc.toUpperCase()} B−A`, v: signedMs(pd), sub: Math.abs(pd) < EQUAL_PATH_MM ? 'no difference' : 'arrival', flex: 1.15 },
+    { k: `${psrc === 'hihat' ? 'HI-HATS' : psrc.toUpperCase()} B−A`, v: signedMs(pd), sub: Math.abs(pd) < EQUAL_PATH_MM ? 'no difference' : 'arrival', flex: 1.15 },
     { k: 'SNARE B−A', v: signedMs(sk.snareB - sk.snareA), flex: 1.1 },
   ];
-  const pairLabel = `${W.label} over the kit, ${pview === 'side' ? 'side' : 'top'} view: capsules ${fmtLen(spacing(pair))} apart, ${Math.round(includedAngle(pair))} degrees between them. The ${psrc} reaches B ${signedMs(pd)} relative to A. Snare distances ${fmtLen(sk.snareA)} and ${fmtLen(sk.snareB)}; kick distances ${fmtLen(sk.kickA)} and ${fmtLen(sk.kickB)}.`;
+  const pairLabel = `${W.label} over the kit, ${pview === 'side' ? 'side' : 'top'} view: capsules ${fmtLen(spacing(pair))} apart, ${Math.round(includedAngle(pair))} degrees between them. Arrival time at B compared with A, for the ${psrc === 'hihat' ? 'hi-hats' : psrc}: ${signedMs(pd)}. Snare distances ${fmtLen(sk.snareA)} and ${fmtLen(sk.snareB)}; kick distances ${fmtLen(sk.kickA)} and ${fmtLen(sk.kickB)}.`;
 
   const pred = lesson.predictions.twoMic;
   const steps: MikingStep[] = [
@@ -230,7 +230,7 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
           <Landing looking={TWO_WORDS.looking} prompt={TWO_WORDS.prompt} />
-          <Text style={styles.activity} accessibilityLabel={`Activity: snare distances pulled apart ${apart ? 'done' : 'not yet'}, matched again ${matched ? 'done' : 'not yet'}, the kick looked at ${kickSeen ? 'done' : 'not yet'}.`}>
+          <Text style={styles.activity} accessibilityLabel={`Activity: snare distances pulled apart: ${apart ? 'done' : 'not yet'}. Matched again: ${matched ? 'done' : 'not yet'}. Kick chosen as the source: ${kickSeen ? 'done' : 'not yet'}.`}>
             {`Activity: snare distances apart ${tick(apart)} · matched again ${tick(matched)} · kick as SOURCE ${tick(kickSeen)}`}
           </Text>
           <Card>
@@ -238,7 +238,7 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
           </Card>
           <NowLine text={nowText(rig, ['A', 'B'])} />
           <View onLayout={(e) => setWellW(Math.round(e.nativeEvent.layout.width))}>{wellW > 0 ? <CombPanel rig={rig} source={src} w={wellW} h={150} label={combLabel} /> : null}</View>
-          <Body>{equal ? (sEff === -1 ? `No path difference for the ${srcRegion.label}, but one arrival is inverted: it reaches both mics at the same instant in opposite polarity, ${eqCell === 'CANCELS' ? 'so this source cancels at every frequency, as far as the two levels match' : `and its levels in the two mics differ, so it only partly cancels: about ${partDb} dB down at every frequency`}.` : `No path difference for the ${srcRegion.label}: it reaches both mics at the same instant — no comb for this source.`) : `Mic B hears the ${srcRegion.label} ${fmtMs(dt)} (Δt) ${dt >= 0 ? 'after' : 'before'} A. ${sEff === 1 ? 'Added together, the two copies cancel at a row of evenly spaced frequencies: the dips in the comb drawing. The 1ST NOTCH readout is the lowest one.' : 'Added together with one copy inverted, the lowest notes thin out and the dips sit at other frequencies: see the comb drawing and the 1ST NOTCH readout.'}`}</Body>
+          <Body>{equal ? (sEff === -1 ? `No path difference for the ${srcRegion.label}, but one arrival is inverted: the sound reaches both mics at the same instant in opposite polarity, ${eqCell === 'CANCELS' ? 'so this source cancels at every frequency, as far as the two levels match' : `and its levels in the two mics differ, so it only partly cancels: about ${partDb} dB down at every frequency`}.` : `No path difference for the ${srcRegion.label}: the sound reaches both mics at the same instant, so there is no comb for this source.`) : `Mic B hears the ${srcRegion.label} ${fmtMs(dt)} (Δt) ${dt >= 0 ? 'after' : 'before'} A. ${sEff === 1 ? 'Added together, the two copies cancel at a row of evenly spaced frequencies: the dips in the comb drawing. The 1ST NOTCH readout is the lowest one.' : 'When the two copies are added with one inverted, the lowest frequencies thin out and the dips move to other frequencies: see the comb drawing and the 1ST NOTCH readout.'}`}</Body>
           {predicted != null && kickSeen ? <Note tone="ok">{`You predicted “${predicted}”. ${TWO_WORDS.reveal}`}</Note> : null}
           <Note tone="warn">{T.warn}</Note>
         </>

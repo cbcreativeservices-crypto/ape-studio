@@ -4,6 +4,7 @@
  * SC-01..03, GN-01..02, MA-01..02, DG-01..03). Each block fails if the wrong
  * wording or logic comes back.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -38,7 +39,7 @@ describe('SC-02 — a limiter holds a true-peak ceiling only with true-peak dete
   it('no "guarantee" of a true ceiling; true-peak detection / oversampling is named', () => {
     const l = chainLesson();
     assert.doesNotMatch(l, /true-ceiling guarantee|ceiling guarantee/);
-    assert.match(l, /Even last, only a true-peak limiter also catches the peaks between samples\./);
+    assert.match(l, /Even in last place, a limiter catches the peaks between samples only if it is a true-peak limiter\./);
   });
 });
 
@@ -63,7 +64,7 @@ describe('GN-01 — the one-ceiling model names its architecture', () => {
     const src = read('src/screens/lab/gain/modules/modExplore.tsx');
     assert.doesNotMatch(src, /pushed so far up it overloads right at the fader/);
     assert.match(src, /a passive fader cannot clip by itself/);
-    assert.match(src, /floating-point digital desk/);
+    assert.match(src, /On a digital mixer that uses floating-point math, the overload shows up later/);
   });
 });
 

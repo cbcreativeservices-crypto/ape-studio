@@ -20,8 +20,8 @@ export const SPOTS: readonly Spot[] = [
   { id: 'front', label: 'A front-row seat', distance: 'near', boundary: 'open', note: 'Near the source: more direct sound, less of the room’s decay.' },
   { id: 'mid', label: 'A seat mid-audience', distance: 'mid', boundary: 'open', note: 'A typical listener: the direct sound and the room together.' },
   { id: 'rear', label: 'A seat near the back', distance: 'far', boundary: 'open', note: 'Far from the source: more of the room, the direct sound weaker.' },
-  { id: 'side', label: 'A side seat, about 1 m from the wall', distance: 'mid', boundary: 'wall', note: 'Its nearest wall changes its early reflections: a seat that differs.' },
-  { id: 'corner', label: 'Into a rear corner', distance: 'far', boundary: 'corner', note: 'Two walls and the floor close by: unrepresentative unless the corner is the question.' },
+  { id: 'side', label: 'A side seat, about 1 m from the wall', distance: 'mid', boundary: 'wall', note: 'The wall beside it changes its early reflections, so this seat differs from the others.' },
+  { id: 'corner', label: 'In a rear corner', distance: 'far', boundary: 'corner', note: 'Two walls and the floor are close by, so this spot does not represent the room. Use it only if you want to know about the corner.' },
 ];
 
 export type SamplingVerdict = { ok: boolean; points: string[] };
@@ -34,8 +34,8 @@ export function judgeSampling(ids: readonly SpotKind[]): SamplingVerdict {
   if (set.length >= 2 && !(dists.has('near') || dists.has('mid')) ) points.push('Every position is far from the source: add one nearer.');
   if (set.length >= 2 && !dists.has('far')) points.push('Nothing is far from the source: add a seat near the back.');
   if (set.length >= 2 && !set.some((s) => s.boundary === 'wall')) points.push('No side seat is chosen: a side seat shows how one nearby wall changes the decay.');
-  if (set.some((s) => s.boundary === 'corner')) points.push('A corner is unrepresentative unless the corner itself is the question.');
+  if (set.some((s) => s.boundary === 'corner')) points.push('A corner does not represent the room. Use one only if you want to know about the corner itself.');
   const ok = set.length >= 2 && dists.has('far') && (dists.has('near') || dists.has('mid')) && set.some((s) => s.boundary === 'wall') && !set.some((s) => s.boundary === 'corner');
-  if (ok) points.unshift('These positions differ in distance and in their boundaries: together they can describe the room, as far as the method’s count allows.');
+  if (ok) points.unshift('These positions differ in distance and in how close the walls are. Together they can describe the room, if there are as many of them as the method asks for.');
   return { ok, points };
 }

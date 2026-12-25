@@ -58,9 +58,9 @@ export const LESSON_11: ElectronicsLessonDef = {
   section: 'C',
   title: 'Passive filters',
   purpose:
-    'One resistor and one capacitor make the simplest filter: a circuit that passes some frequencies and holds back others. You’ll see how the same two parts make a low-pass or a high-pass filter, what sets the cutoff frequency, and why the input a filter feeds changes its response.',
+    'One resistor and one capacitor make the simplest filter: a circuit that passes some frequencies and holds back others. You’ll see how the same two parts make a low-pass or a high-pass filter, what sets the cutoff frequency, and why the equipment a filter feeds changes the filter’s response.',
   points: [
-    'A resistor and a capacitor in series make a first-order filter (the simplest kind: one capacitor sets how the level changes with frequency). With the output taken across the capacitor, it is a low-pass filter, which passes low frequencies. Taken across the resistor, it is a high-pass filter.',
+    'A resistor and a capacitor in series make a first-order filter (the simplest kind: one capacitor sets how the level changes with frequency). With the output taken across the capacitor, it is a low-pass filter, which passes low frequencies. With the output taken across the resistor, it is a high-pass filter.',
     'The cutoff frequency (the cutoff, for short) is 1 ÷ (2π × R × C): 1.592 kHz for 1 kΩ and 100 nF. At the cutoff the output is 0.7071 of the input, 3.01 decibels down (−3.01 dB). Its phase shift (how far the output’s wave runs behind or ahead of the input’s, in degrees: one whole cycle is 360°) is −45.0° for the low-pass and +45.0° for the high-pass.',
     'Far past the cutoff, on the side the filter holds back, the level falls about 6 dB for each doubling of frequency away from the cutoff (each halving, on a high-pass). A doubling of frequency is called an octave, so this is about 6 dB per octave.',
     'A load changes both the level and the cutoff. With a 10 kΩ load, the 1 kΩ and 100 nF low-pass passes 0.9091 of the input (−0.83 dB), and its cutoff moves up to 1.751 kHz.',
@@ -116,7 +116,7 @@ export const LESSON_11: ElectronicsLessonDef = {
         id: 'view',
         label: 'VIEW',
         range: 'CIRCUIT / WAVES',
-        note: 'What the display shows over the graph: the circuit, or a scope with the input and output waves at FREQ.',
+        note: 'What the display shows above the graph: the circuit, or a scope with the input and output waves at FREQ.',
       },
     ],
     states: [
@@ -162,7 +162,7 @@ export const LESSON_11: ElectronicsLessonDef = {
         id: 'e11_low_pass_below',
         label: 'Low-pass below the cutoff',
         caption:
-          'Below the cutoff the low-pass lets the signal through. LEVEL reads higher than −3.01 dB, the level the dashed line marks at the cutoff. PHASE reads closer to zero than −45.0°, its value at the cutoff: the output’s wave comes closer to in step with the input’s (rising and falling together). The further FREQ moves down from the cutoff, the closer the output comes to the input.',
+          'Below the cutoff the low-pass lets the signal through. LEVEL reads higher than −3.01 dB, the level the dashed line marks at the cutoff. PHASE reads closer to zero than −45.0°, its value at the cutoff: the output’s wave is closer to being in step with the input’s (rising and falling together). The further FREQ moves down from the cutoff, the closer the output comes to the input.',
       },
       {
         id: 'e11_high_pass_below',
@@ -174,7 +174,7 @@ export const LESSON_11: ElectronicsLessonDef = {
         id: 'e11_high_pass_above',
         label: 'High-pass above the cutoff',
         caption:
-          'Above the cutoff the high-pass lets the signal through. LEVEL reads higher than −3.01 dB, the level the dashed line marks at the cutoff. PHASE reads closer to zero than +45.0°, its value at the cutoff: the output’s wave comes closer to in step with the input’s (rising and falling together). The further FREQ moves up from the cutoff, the closer the output comes to the input.',
+          'Above the cutoff the high-pass lets the signal through. LEVEL reads higher than −3.01 dB, the level the dashed line marks at the cutoff. PHASE reads closer to zero than +45.0°, its value at the cutoff: the output’s wave is closer to being in step with the input’s (rising and falling together). The further FREQ moves up from the cutoff, the closer the output comes to the input.',
       },
       {
         id: 'e11_low_pass_loaded',
@@ -224,7 +224,7 @@ export const LESSON_11: ElectronicsLessonDef = {
         {
           id: 'c_six',
           text: '−6.02 dB: half of the input.',
-          why: 'Half the input would mean the two parts share the voltage like two equal resistors. A capacitor’s voltage is out of step with the resistor’s, so at the cutoff the output is 0.7071, −3.01 dB.',
+          why: 'Half the input would mean the two parts share the voltage like two equal resistors. A capacitor’s voltage is out of step with the resistor’s, so at the cutoff the output is 0.7071 of the input, −3.01 dB.',
         },
       ],
       correctId: 'b_three',
@@ -246,7 +246,7 @@ export const LESSON_11: ElectronicsLessonDef = {
         {
           id: 'c_nothing',
           text: 'No filter: the output now just follows the input.',
-          why: 'The capacitor is still in the path, and its opposition still changes with frequency. Taken across the resistor, the output is a high-pass filter.',
+          why: 'The capacitor is still in the path, and its opposition still changes with frequency. With the output taken across the resistor, the circuit is a high-pass filter.',
         },
       ],
       correctId: 'a_high_pass',
@@ -258,7 +258,7 @@ export const LESSON_11: ElectronicsLessonDef = {
         {
           id: 'a_nothing',
           text: 'Nothing: the cutoff stays at 1.592 kHz, set by R and C alone.',
-          why: 'The input it feeds becomes part of the circuit. It takes current through the 1 kΩ resistor, which lowers the level and moves the cutoff.',
+          why: 'The input the filter feeds becomes part of the circuit. That input takes current through the 1 kΩ resistor, which lowers the level and moves the cutoff.',
         },
         {
           id: 'b_down',

@@ -44,10 +44,10 @@ export function harpPatchVerdict(p: HarpPatch): PatchVerdict {
 }
 
 export const HARP_PATCHES: readonly { id: HarpPatch; label: string; short: string; text: string }[] = [
-  { id: 'harpToAmp', label: 'Harp mic → the amp’s input', short: 'HARP MIC → AMP', text: 'OK: a harp mic is usually made for a high-impedance input like the amp’s. Turn its volume down before you plug in, then bring it up while keeping away from the speakers.' },
-  { id: 'harpToDesk', label: 'Harp mic → a desk mic input', short: 'HARP MIC → DESK', text: 'CHECK FIRST: its output is usually high-impedance; a standard low-impedance mic input needs a matching transformer or a DI. A connector that fits proves nothing, and do not assume phantom power is safe for it — read its manual.' },
-  { id: 'spkToDesk', label: 'The amp’s speaker output → the desk', short: 'SPEAKER OUT → DESK', text: 'STOP: a speaker output carries power for a speaker and goes to a speaker, by a speaker cable — never into a mic or line input, or an ordinary DI. Only a DI made for speaker level, used as its manual says, can take it, with the speaker still connected. Mic the speaker instead.' },
-  { id: 'standToDesk', label: 'Stand mic → a desk mic input', short: 'STAND MIC → DESK', text: 'OK: a stand mic for the acoustic harmonica goes to an ordinary mic input. Mute the outputs before switching any phantom power.' },
+  { id: 'harpToAmp', label: 'Harp mic into the amp’s input', short: 'HARP MIC → AMP', text: 'OK: a harp mic is usually made for a high-impedance input like the amp’s. Turn the mic’s volume down before you plug in, then bring it up while keeping the mic away from the speakers.' },
+  { id: 'harpToDesk', label: 'Harp mic into a mixer mic input', short: 'HARP MIC → MIXER', text: 'CHECK FIRST: its output is usually high-impedance; a standard low-impedance mic input needs a matching transformer or a DI. A connector that fits proves nothing. Do not assume phantom power is safe for the harp mic: read its manual.' },
+  { id: 'spkToDesk', label: 'The amp’s speaker output into the mixer', short: 'SPEAKER OUT → MIXER', text: 'STOP: a speaker output carries power for a speaker and goes to a speaker, by a speaker cable — never into a mic or line input, or an ordinary DI. Only a DI made for speaker level, used as its manual says, can take it, with the speaker still connected. Mic the speaker instead.' },
+  { id: 'standToDesk', label: 'Stand mic into a mixer mic input', short: 'STAND MIC → MIXER', text: 'OK: a stand mic for the acoustic harmonica goes to an ordinary mic input. Mute the outputs before switching any phantom power.' },
 ];
 
 const BOX = { u0: 0, u1: 1000, v0: 0, v1: 560 };
@@ -176,7 +176,7 @@ export function HarpPaths({ w, h, patch, accessibilityLabel }: { w: number; h: n
     { id: 'n1', text: 'STAND MIC', u: 330, v: ROW1 + 140, align: 'center', tone: 'muted' },
     { id: 'n2', text: 'HARP AMP', u: 400, v: ROW2 + 120, align: 'center', tone: 'muted' },
     { id: 'n3', text: 'SPEAKER MIC', u: 630, v: ROW2 + 140, align: 'center', tone: 'muted' },
-    { id: 'n4', text: 'DESK', u: DESK.u, v: DESK.v + 70, align: 'center', tone: 'muted' },
+    { id: 'n4', text: 'MIXER', u: DESK.u, v: DESK.v + 70, align: 'center', tone: 'muted' },
     { id: 'v', text: verdict === 'ok' ? '✓ OK' : verdict === 'check' ? '! CHECK FIRST' : '✕ STOP', u: 640, v: 30, align: 'center', tone: verdict === 'stop' ? undefined : 'amber' },
   ];
   return (

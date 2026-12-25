@@ -18,13 +18,13 @@ import { micRatingCheck } from '../../../engine/model/sharedItems.ts';
  *  voice lessons do not tip the lab's Yes/No key balance. */
 export const voiceRatingCheck = (id: string, who: string, loudest = 'laugh or shout'): MikingScenario => {
   const base = micRatingCheck({ id, page: 'setting', mic: `mic for ${who}`, loudest: `${who}’s loudest ${loudest}` });
-  const KEY = 'The mic copes; it says nothing about your ears';
-  const SAFE = 'The mic copes, and the people near it are safe';
+  const KEY = 'Only that the mic can handle the level, not that ears are safe';
+  const SAFE = 'The mic can handle the level, and the people near it are safe too';
   const HEAR = 'It is a hearing limit for the people nearby';
   const [, safeWhy, hearWhy] = base.options.map((o) => base.why[o]);
   return {
     ...base,
-    prompt: `Your mic for ${who} is rated to a max SPL well above ${who}’s loudest ${loudest} at the mic. What does that rating tell you?`,
+    prompt: `Your mic for ${who} is rated to a max SPL well above the level that reaches it from ${who}’s loudest ${loudest}. What does that rating tell you?`,
     options: [KEY, SAFE, HEAR],
     correct: KEY,
     why: { [SAFE]: safeWhy, [HEAR]: hearWhy },
@@ -39,9 +39,9 @@ export const hollowVoiceSymptom = (id: string): Symptom => ({
   firstChecks: 'Solo each; sum in mono; is one of them needed at all? Then move or rebalance; check polarity last.',
   options: ['Solo each, sum in mono; mute or move one', 'Flip one polarity switch and leave it that way', 'Boost the low end on both channels to fill it in'],
   correct: 'Solo each, sum in mono; mute or move one',
-  explain: 'One voice reaching two open mics at different times makes some frequencies cancel. Hear each alone and in mono; often the answer is one mic open, not two. A polarity switch cannot line up every frequency.',
+  explain: 'One voice reaching two open mics at different times makes some frequencies cancel. Listen to each mic alone, then to both together in mono. Often the answer is one open mic, not two. A polarity switch cannot line up every frequency.',
   why: {
-    'Flip one polarity switch and leave it that way': 'Polarity is a check, not a cure: it cannot remove a delay.',
+    'Flip one polarity switch and leave it that way': 'Flipping polarity is worth a try, but it cannot remove a delay.',
     'Boost the low end on both channels to fill it in': 'EQ cannot undo a cancellation between two paths. Fix the combination first.',
   },
 });
@@ -55,10 +55,10 @@ export function personMeet(pages: LessonPages, who: string): PageContent {
   const scenarios = [...(pages.instrument?.credit.scenarios ?? []), ...(pages.sound?.credit.scenarios ?? [])];
   return {
     title: 'Meet it — where the sound comes from',
-    goal: `Meet ${who} in brief — who speaks and what is around them — and see where the voice leaves: those are the places a mic can hear them best.`,
+    goal: `Meet ${who} in brief — who speaks and what is around them — and see where the voice leaves, because a mic can hear the voice best there.`,
     credit: {
       scenarios,
-      note: scenarios.length ? `Answer the ${scenarios.length === 1 ? 'check' : `${scenarios.length} checks`} on where the voice leaves.` : 'Credited when you move on from the last step — explore as much as you like.',
+      note: scenarios.length ? `Answer the ${scenarios.length === 1 ? 'check' : `${scenarios.length} checks`} on this page.` : 'Credited when you move on from the last step — explore as much as you like.',
     },
     takeaway: pages.sound?.takeaway ?? pages.instrument?.takeaway ?? '',
   };

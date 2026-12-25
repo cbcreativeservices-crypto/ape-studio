@@ -159,7 +159,7 @@ export function bOutputWords(e: BEars): [string, string] {
   if (!e.sources.length) return [mode, 'NO POSITIONED SOUND IS PLAYING'];
   const who = e.sources.length === 1 ? e.sources[0].name : `${e.sources.length} SOURCES`;
   if (e.mode === 'mono') return [`${who} IN MONO`, 'BOTH EARS GET THE SAME'];
-  if (e.mode === 'hrtf') return [`${who} IN 3D: ${bSideWord(e.sources[0].bearingDeg)}`, 'ESTIMATED: LEVEL IS NOT ALL'];
+  if (e.mode === 'hrtf') return [e.sources.length === 1 ? `${who} IN 3D: ${bSideWord(e.sources[0].bearingDeg)}` : `${who}, LOUDEST ${bSideWord(e.sources[0].bearingDeg)}`, 'ESTIMATE OF THE LEVEL ONLY'];
   return [`${who} IN STEREO PAN`, 'AHEAD AND BEHIND LOOK THE SAME'];
 }
 
@@ -168,8 +168,8 @@ export function bOutputSummary(e: BEars): string {
   const mode = e.mode === 'mono' ? 'mono' : e.mode === 'hrtf' ? 'headphone 3D' : 'stereo pan';
   if (!e.sources.length) return `What reaches each ear. Output: ${mode}. No positioned sound is playing.`;
   const src = e.sources[0];
-  const name = e.sources.length === 1 ? `the ${src.name.toLowerCase()}` : `${e.sources.length} positioned sources`;
-  const where = e.mode === 'mono' ? 'direction is not carried' : e.mode === 'hrtf' ? `it is ${bSideWord(src.bearingDeg).toLowerCase()}` : `pan ${Math.round(Math.abs(src.pan) * 100)} percent ${src.pan < -0.005 ? 'left' : src.pan > 0.005 ? 'right' : 'center'}`;
+  const name = e.sources.length === 1 ? (src.name === 'YOUR STEPS' || /\d$/.test(src.name) ? src.name.toLowerCase() : `the ${src.name.toLowerCase()}`) : `${e.sources.length} positioned sources`;
+  const where = e.mode === 'mono' ? 'direction is not carried' : e.mode === 'hrtf' ? `${e.sources.length === 1 ? 'it' : 'the loudest'} is ${bSideWord(src.bearingDeg).toLowerCase()}` : `${e.sources.length === 1 ? '' : 'the loudest is '}${Math.abs(src.pan) <= 0.005 ? 'panned to the center' : `panned ${Math.round(Math.abs(src.pan) * 100)} percent ${src.pan < 0 ? 'left' : 'right'}`}`;
   const note = e.mode === 'mono' ? 'Both ears get the same signal.' : e.mode === 'hrtf' ? 'These two levels are an estimate of the level part only: headphone 3D also changes timing and tone at each ear.' : 'A source ahead and one behind give the same two levels.';
   return `What reaches each ear from ${name}, computed. Output: ${mode}; ${where}. Left ear ${bDbWord(e.lDb)}, right ear ${bDbWord(e.rDb)}. ${note}`;
 }
@@ -190,7 +190,7 @@ export const B_LISTENING: Readonly<Record<GaListeningId, BListening>> = {
   speaker: { id: 'speaker', picture: 'phone', title: 'PHONE SPEAKER', lines: ['LEFT AND RIGHT ARE HARD TO TELL APART', 'LOW NOTES ARE WEAK'] },
   headphones: { id: 'headphones', picture: 'phones', title: 'HEADPHONES', lines: ['LEFT AND RIGHT ARE FULLY SEPARATE', 'QUIET DETAILS ARE EASY TO HEAR'] },
   tv: { id: 'tv', picture: 'tv', title: 'TV SPEAKERS', lines: ['SMALL SPEAKERS, HEARD ACROSS A ROOM', 'THE ROOM HAS ITS OWN NOISE'] },
-  soundbar: { id: 'soundbar', picture: 'bar', title: 'SOUNDBAR', lines: ['ONE LONG SPEAKER UNIT UNDER THE TV', 'WIDENING DIFFERS BY PRODUCT'] },
+  soundbar: { id: 'soundbar', picture: 'bar', title: 'SOUNDBAR', lines: ['ONE LONG SPEAKER UNIT UNDER THE TV', 'SOUND WIDENING DIFFERS BY PRODUCT'] },
   headset: { id: 'headset', picture: 'headset', title: 'HEADSET', lines: ['HEADPHONES WITH A MICROPHONE', 'VOICE CHAT AND GAME IN THE SAME EARS'] },
 };
 
@@ -312,7 +312,7 @@ export function bReverbWord(t: BTreatment): string | null {
   if (t.reverbMissing) return 'REVERB NOT AVAILABLE';
   if (!t.reverbOn) return 'DRY: NOTHING SENT';
   if (t.virtual) return 'NOT PLAYED NOW';
-  return t.send > 0 ? null : 'NOT IN THE ROOM';
+  return t.send > 0 ? null : 'SOURCE OUTSIDE';
 }
 
 /** The three windows' left edges and widths, in units. On a wide strip the
@@ -581,14 +581,14 @@ export function bMusicSummary(s: GaState, tNow: number): string {
   if (!s.music.on) return 'The music’s four bars: sixteen beats, one lane for each layer. The music is stopped.';
   const c = gaMusicClock(s, tNow);
   const lanes = bLanes(s)
-    .map((l) => `${l.name.toLowerCase()} ${l.sounding ? 'sounds' : 'is at zero level'}${l.waiting === 'in' ? ' and waits to come in' : l.waiting === 'out' ? ' and waits to go out' : ''}`)
+    .map((l) => `${l.name.toLowerCase()} ${l.sounding ? 'is sounding' : 'is at zero level'}${l.waiting === 'in' ? ' and waits to come in' : l.waiting === 'out' ? ' and waits to go out' : ''}`)
     .join('; ');
   const change = bChange(s, tNow);
   const wait = change
-    ? ` A change waits for ${change.boundary === 'now' ? 'no boundary' : `the ${B_BOUNDARY_WORD[change.boundary].toLowerCase()}`}: ${Math.max(0, change.landAt - tNow).toFixed(1)} seconds to go.`
+    ? ` A change ${change.boundary === 'now' ? 'lands without waiting for a boundary' : `waits for the ${B_BOUNDARY_WORD[change.boundary].toLowerCase()}`}: ${Math.max(0, change.landAt - tNow).toFixed(1)} seconds to go.`
     : ` No layer or mood change is waiting. A change asked for now would land ${s.options.musicBoundary === 'now' ? 'immediately' : `on the ${B_BOUNDARY_WORD[s.options.musicBoundary].toLowerCase()}`}.`;
   const sting = bStingers(s, tNow);
-  const st = sting.length ? ` A stinger ${sting[0].sounding ? 'is sounding' : 'waits for its line'}.` : '';
+  const st = sting.length ? ` A stinger ${sting[0].sounding ? 'is sounding' : 'waits for its boundary'}.` : '';
   return `The music’s four bars, with a play line from the music’s clock: bar ${c.bar + 1}, beat ${c.beat + 1}. ${lanes}.${wait}${st}`;
 }
 
@@ -596,9 +596,9 @@ export function bLinesSummary(s: GaState, m: BMemo, tNow: number): string {
   const rows = bLineRows(s);
   const parts = rows.map((r) => {
     const cut = m.cut && m.cut.id === r.id && tNow - m.cut.at < B_CUT_SHOW_S ? ` It was interrupted at ${(m.cut.frac * m.cut.seconds).toFixed(1)} seconds.` : '';
-    const ref = m.refusal && m.refusal.id === r.id && tNow - m.refusal.at < B_REFUSAL_SHOW_S ? (m.refusal.why === 'refused' ? ' A request for it was refused: a more important line is speaking.' : ' A request for it was ignored: it is already speaking.') : '';
+    const ref = m.refusal && m.refusal.id === r.id && tNow - m.refusal.at < B_REFUSAL_SHOW_S ? (m.refusal.why === 'refused' ? ' A request for it was refused: a more important line is being spoken.' : ' A request for it was ignored: it is already speaking.') : '';
     const state = r.born != null ? `speaking, ${Math.min(r.seconds, Math.max(0, tNow - r.born)).toFixed(1)} of ${r.seconds.toFixed(1)} seconds` : `not speaking; its ${r.langWord.toLowerCase()} file is ${r.seconds.toFixed(1)} seconds long`;
     return `${r.name.toLowerCase()}, priority ${r.priority}: ${state}.${cut}${ref}`;
   });
-  return `The guide’s two lines, each as a bar as long as its file. ${parts.join(' ')}`;
+  return `The guide’s two lines, each drawn as a bar that is as long as its file. ${parts.join(' ')}`;
 }

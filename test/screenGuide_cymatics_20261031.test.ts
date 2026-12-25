@@ -13,6 +13,8 @@
  *   3. each pinned on-screen name is in the guide AND in that screen's source;
  *   4. the TRY THIS numbers are what the models print at those settings;
  *   5. wiring + the accuracy-chip decision (a CONCEPT lab: chip off, ⓘ on).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -189,11 +191,11 @@ describe('3. each guide quotes its screen’s real names', () => {
     },
     'module.myth': {
       files: [`${D}modules/modMyth.tsx`],
-      names: ['EVIDENCE', 'DEPENDS', 'MYTH', 'YOU HAD IT', 'YOU SAID', 'HOW THIS LAB STAYS HONEST'],
+      names: ['EVIDENCE', 'DEPENDS', 'MYTH', 'YOU GOT IT', 'YOU SAID', 'HOW THIS LAB STAYS HONEST'],
     },
     'module.experiments': {
       files: [`${D}modules/modExperiments.tsx`, `${D}ExperimentWell.tsx`, 'src/features/cymatics/presets.ts'],
-      names: ['START THE SERIES ›', 'PREDICT FIRST', ['▸ PREVIEW THE … STEPS', '▸ PREVIEW THE'], 'SET UP THE PLATE ›', ['DISH ›', 'SET UP THE DISH ›'], ['DRUM ›', 'SET UP THE DRUM ›'], 'Find the first visible resonance', 'I’VE MADE MY PREDICTION', 'REVEAL LOOK FOR ›', 'EXPERIMENT ›'],
+      names: ['START THE SERIES ›', 'PREDICT FIRST', ['▸ PREVIEW THE … STEPS', '▸ PREVIEW THE'], 'SET UP THE PLATE ›', ['DISH ›', 'SET UP THE DISH ›'], ['DRUM ›', 'SET UP THE DRUM ›'], 'Find the first visible resonance', 'I’VE MADE MY PREDICTION', 'REVEAL WHAT TO LOOK FOR ›', 'EXPERIMENT ›'],
     },
     'studio.plate': {
       files: [`${D}PlateStudioScreen.tsx`, `${D}DriveHint.tsx`, 'src/features/cymatics/plateBezel.ts', 'src/features/cymatics/materials.ts', 'src/screens/lab/LabShell.tsx'],
@@ -395,7 +397,7 @@ describe('4. the numbers in TRY THIS are what the models print', () => {
     // about 1 % below the locked tone, yet the sharp resonance is missed and B goes dark.
     // It is never called an "exception" beside damping (which really does keep B AT).
     assert.doesNotMatch(C, /Steel is the other/);
-    assert.match(C, /Steel is the near miss: [^<]*about 1% below aluminum’s[^<]*B goes dark\./);
+    assert.match(C, /Steel is a near miss\. [^<]*about 1% below aluminum’s[^<]*B goes dark\./);
     const steel = ex({ ...P0, material: 'steel' });
     const near = steel.reduce((m: { hz: number }, x: { hz: number }) => (Math.abs(x.hz - hz) < Math.abs(m.hz - hz) ? x : m));
     const below = ((hz - near.hz) / hz) * 100;

@@ -39,7 +39,7 @@ import type { SpDeviceType, SpDiDevice, SpExtra, SpId, SpInput, SpPatch, SpPatch
 
 export const SP_DI_KIND_WORD: Record<SpDiDevice['kind'], string> = { passive: 'Passive', active: 'Active', unknown: 'To be confirmed' };
 /** Who brings one thing, in the app's words (the packet says "Supplied by"). */
-export const spBringsWord = (s: SpSupplier): string => (s === 'tbc' ? 'Who brings it: to be confirmed' : `${SP_SUPPLIER_WORD[s]} brings it`);
+export const spBringsWord = (s: SpSupplier): string => (s === 'tbc' ? 'Who brings it: to be confirmed' : `${capital(WHO[s])} brings it`);
 /** "A", "A and B", "A, B and C". */
 export const spListWords = (items: readonly string[]): string => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
 /** A source that no one performer plays: one name for it, everywhere. */
@@ -68,7 +68,7 @@ export const SP_EXTRA_WORD: Record<SpExtra['kind'], string> = {
  *  the request; it never works out capacity or compatibility. */
 export const SP_EXTRA_HINT: Record<SpExtra['kind'], string> = {
   'stage-box': 'Where you would like it, and how many inputs you expect to plug in there.',
-  split: 'Who provides the split, where each leg goes, how it connects, and who handles phantom power, if you know. Anything not confirmed stays a question for the venue.',
+  split: 'Who provides the split, where each of its outputs goes, how it connects, and who handles phantom power, if you know. Anything not confirmed stays a question for the venue.',
   backline: 'What the item is and who it is for. Type the model yourself if it matters.',
   riser: 'The size and the height you would like, in your own words.',
   power: 'Where you would like power and what plugs in there. This is a request and a note only: the venue decides what its circuits can carry.',
@@ -78,11 +78,11 @@ export const SP_SUPPLIERS: readonly SpSupplier[] = ['band', 'venue', 'other', 't
 
 /* Words a band member may not know, each explained where it is first met. */
 export const SP_PHANTOM_HINT =
-  'Phantom power is electricity that the mixer sends through the microphone cable. Some microphones and DIs need it. Say what this device needs, if you know. The tool never decides it from the connector or from the word DI. A microphone you call dynamic or ribbon does not use it, so the tool says Not required for you; an active ribbon needs it, so the tool says Required. Not required: it does not need phantom power. Do not apply: phantom power could damage it or cause noise, as with some ribbon microphones and some line outputs. For a ribbon microphone, check its manual, and choose Do not apply if the maker says to keep phantom power off. To be confirmed is printed as a question when your band or another provider brings the item. For an item the venue brings, the venue already knows.';
+  'Phantom power is electricity that the mixer sends through the microphone cable. Some microphones and DIs need it. Say what this device needs, if you know. The tool never decides it from the connector or from the word DI. A microphone you call dynamic or ribbon does not use it, so the tool chooses Not required. An active ribbon needs it, so the tool chooses Required. Not required: it does not need phantom power. Do not apply: phantom power could damage it or cause noise, as with some ribbon microphones and some line outputs. For a ribbon microphone, check its manual, and choose Do not apply if the maker says to keep phantom power off. To be confirmed is printed as a question when your band or another provider brings the item. For an item the venue brings, the venue already knows the answer.';
 /** When "To be confirmed" becomes a printed question, said the same way wherever it is offered. */
-export const SP_TBC_PRINTED = 'To be confirmed is printed as a question when your band or another provider brings the item. For an item the venue brings, the venue already knows.';
+export const SP_TBC_PRINTED = 'To be confirmed is printed as a question when your band or another provider brings the item. For an item the venue brings, the venue already knows the answer.';
 export const SP_CUE_HINT = 'A click is a metronome sound for the performers. A cue or talkback is a voice that only the performers hear.';
-export const SP_EXTRAS_HINT = 'Stage box: the box on the stage where the cables plug in. Split: equipment that sends each input to two mixers. Backline: the instruments and amplifiers on the stage, such as the drum kit, the amplifiers and the keyboards. Say who brings each.';
+export const SP_EXTRAS_HINT = 'Stage box: the box on the stage where the cables plug in. Split: equipment that sends each input to two mixers. Backline: the instruments and amplifiers on the stage, such as the drum kit, the guitar amplifiers and the keyboards. Say who brings each.';
 /** "2 wireless receiver outputs: radio frequency coordination needed." The tool lists no radio frequencies. */
 export const spWirelessNote = (n: number): string => `${n} wireless receiver ${n === 1 ? 'output' : 'outputs'}: radio frequency coordination needed.`;
 
@@ -418,7 +418,7 @@ export function spRowView(p: SpProject, row: SpPatchRow, patchId: SpPatchId = 'h
     capture,
     stand,
     supplier,
-    monitorOnly ? 'Monitor only: kept out of the audience mix' : SP_AUDIENCE_WORD[i.audience] + (i.audience === 'tbc' ? ' for the audience routing' : ''),
+    monitorOnly ? 'Monitor only: kept out of the audience mix' : i.audience === 'tbc' ? 'Audience mix: to be confirmed' : SP_AUDIENCE_WORD[i.audience],
   ];
   if (i.priority === 'required') said.push('Required');
   if (row.venue) said.push(`Venue channel ${row.venue}`);
@@ -602,7 +602,7 @@ export function spSourcesWithoutInputs(p: SpProject): SpQuietSource[] {
     const who = p.performers.find((x) => x.id === s.performerId)?.name ?? SP_NOBODY;
     const state =
       s.connection === 'none'
-        ? `No sound system connection needed${s.noneReason === 'acoustic' ? ': acoustic' : s.noneReason === 'self-contained' ? ': it has its own sound' : ''}`
+        ? `No sound system connection needed${s.noneReason === 'acoustic' ? ': acoustic' : s.noneReason === 'self-contained' ? ': it has its own amplifier or speaker' : ''}`
         : 'No input yet';
     out.push({ id: s.id, label: s.label, who, state, needsAnswer: s.connection === 'inputs' });
   }
@@ -689,7 +689,7 @@ function houseLine(p: SpProject, t: SpInputTotals): string {
   const parts: [number, string][] = [
     [t.audience, 'for the audience mix'],
     [t.monitorOnly, `monitor only (${only.join(', ')})`],
-    [t.audienceTbc, 'with who hears it to be confirmed'],
+    [t.audienceTbc, 'with no answer yet for “Who hears it”'],
   ];
   const some = parts.filter(([n]) => n > 0);
   const head = `House system: ${plural(t.channels, 'input')}`;
@@ -709,7 +709,7 @@ function bandLine(p: SpProject, t: SpInputTotals): string {
   const one = t.channels === 1;
   if (!alone.length) return `${head}, ${one ? '' : 'all '}shared with the house system through the split.`;
   if (!shared) return `${head}, ${one ? '' : 'all '}for the band monitor rig only (${alone.join(', ')}).`;
-  return `${head}. ${shared} ${shared === 1 ? 'is' : 'are'} shared with the house system through the split, ${alone.length} ${alone.length === 1 ? 'goes' : 'go'} to the band monitor rig only (${alone.join(', ')}).`;
+  return `${head}. ${shared} ${shared === 1 ? 'is' : 'are'} shared with the house system through the split, and ${alone.length} ${alone.length === 1 ? 'goes' : 'go'} to the band monitor rig only (${alone.join(', ')}).`;
 }
 const categoryLine = (name: string, t: SpInputTotals): string =>
   `${name} by group: ${SP_CATEGORY_ORDER.filter((c) => t.byCategory[c])
@@ -734,7 +734,7 @@ export function spEquipmentGroups(p: SpProject): SpSummaryGroup[] {
   if (s.band) {
     channels.push(bandLine(p, s.band));
     if (s.band.channels) channels.push(categoryLine('Band monitor rig', s.band));
-    channels.push('An input in both lists is one source that feeds two systems. It is one source, not two.');
+    channels.push('An input in both lists feeds two systems, but it is still one input, not two.');
   }
   if (s.acousticSources) {
     channels.push(

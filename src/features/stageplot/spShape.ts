@@ -46,7 +46,7 @@ export const SP_SHAPE_HINT: Record<SpStageForm, string> = {
   round: 'In the round: the audience is on every side. The side drawn at the bottom is usually front of house (FOH), where the engineer mixes.',
 };
 /** The one plain line for the wings option (Setup). */
-export const SP_WINGS_HINT = 'Wings: room at each side of the stage, usually out of the audience’s sight. It is not the performance area, but it is on your plot.';
+export const SP_WINGS_HINT = 'Wings: room at each side of the stage, usually out of the audience’s sight. They are on your plot, but not part of the performance area.';
 
 /** The shape fields a plot saved before 2026-11-13 reads as (`wings`
  *  absent = off). */
@@ -260,17 +260,17 @@ export function spShapeFacingWords(rot: number, s?: StageLike): { full: string; 
     if (r % 90 === 0) return { full: `facing side ${a}`, short: `facing side ${a}` };
     const near = r % 90 < 45 ? a : b;
     const other = near === a ? b : a;
-    return { full: `facing side ${near}, turned toward side ${other}`, short: `faces side ${near}, to side ${other}` };
+    return { full: `facing side ${near}, turned toward side ${other}`, short: `faces side ${near}, toward side ${other}` };
   }
   if (r === 0) return { full: `facing ${ref}`, short: `facing ${ref}` };
   if (r === 90) return { full: 'facing stage right', short: 'facing stage right' };
   if (r === 180) return { full: 'facing the far side', short: 'facing the far side' };
   if (r === 270) return { full: 'facing stage left', short: 'facing stage left' };
   // (the short words say "faces", so a turn is never read as a place)
-  if (r < 90) return { full: `facing ${ref}, turned toward stage right`, short: `faces ${spRoundRef(s)} side, to stage right` };
-  if (r < 180) return { full: 'facing the far side, turned toward stage right', short: 'faces far side, to stage right' };
-  if (r < 270) return { full: 'facing the far side, turned toward stage left', short: 'faces far side, to stage left' };
-  return { full: `facing ${ref}, turned toward stage left`, short: `faces ${spRoundRef(s)} side, to stage left` };
+  if (r < 90) return { full: `facing ${ref}, turned toward stage right`, short: `faces ${spRoundRef(s)}, toward stage right` };
+  if (r < 180) return { full: 'facing the far side, turned toward stage right', short: 'faces far side, toward stage right' };
+  if (r < 270) return { full: 'facing the far side, turned toward stage left', short: 'faces far side, toward stage left' };
+  return { full: `facing ${ref}, turned toward stage left`, short: `faces ${spRoundRef(s)}, toward stage left` };
 }
 
 /** The four words round the drawing. */
@@ -363,12 +363,12 @@ export function spShapeWords(s: StageLike, unit: 'ft' | 'm' = 'ft'): string {
   const n = (v: number) => String(Math.round(v * 100) / 100);
   const wingWords = (): string => {
     const w = spWingFrac(s);
-    return `The wings${w.given ? ` (${n(s?.wingWidth ?? 0)} ${unit} wide each)` : ''} are drawn dashed at each side. What stands there is out of the audience’s sight, off the performance area, and still on the plot.${w.given ? '' : ' Their width is not given: they are drawn at a usual width.'}`;
+    return `The wings${w.given ? ` (${n(s?.wingWidth ?? 0)} ${unit} wide each)` : ''} are drawn with dashed lines at each side. Anything there is off the performance area and usually out of the audience’s sight, but it is still on the plot.${w.given ? '' : ' Their width is not given, so they are drawn at a typical width.'}`;
   };
   if (shape === 'thrust') {
     const t = spThrustFrac(s);
     const size = t.given ? ` ${n(s?.thrustWidth ?? 0)} ${unit} wide and ${n(s?.thrustDepth ?? 0)} ${unit} deep` : '';
-    const thrust = `Thrust stage: a tongue${size} reaches into the audience from the middle of the front edge, so the audience is on three sides of it.${t.given ? '' : ' Its size is not given: it is drawn at a usual size.'}`;
+    const thrust = `Thrust stage: a tongue${size} reaches into the audience from the middle of the front edge, so the audience is on three sides of it.${t.given ? '' : ' Its size is not given, so it is drawn at a typical size.'}`;
     // a thrust with wings says both, the tongue first
     return spHasWings(s) ? `${thrust} ${wingWords()}` : thrust;
   }
@@ -377,7 +377,7 @@ export function spShapeWords(s: StageLike, unit: 'ft' | 'm' = 'ft'): string {
     const ref = spRoundRef(s);
     const head = `In the round${spIsCircle(s) ? ' (a circular stage)' : ' (a square stage)'}: the audience is on every side.`;
     const sides = spRoundSides(s);
-    if (sides === 'clock') return `${head} Positions are clock positions seen from above, with 12 ${OCLOCK} at the ${ref} side, at the bottom of this drawing: 3 ${OCLOCK} is on the drawing’s left, 6 ${OCLOCK} at the top and 9 ${OCLOCK} on the drawing’s right.`;
+    if (sides === 'clock') return `${head} Positions are read like a clock face seen from above and turned upside down. 12 ${OCLOCK} is the ${ref} side, at the bottom of this drawing. 3 ${OCLOCK} is on the drawing’s left, 6 ${OCLOCK} at the top and 9 ${OCLOCK} on the drawing’s right.`;
     if (sides === 'numbered') return `${head} The sides are numbered clockwise as seen from above: side 1 is the ${ref} side, at the bottom of this drawing; side 2 is on the drawing’s left, side 3 at the top and side 4 on the drawing’s right.`;
     return `${head} The bottom of this drawing is the ${ref} side. Stage right and stage left are as a performer facing the ${ref} side sees them, so stage right is on the left of this drawing.`;
   }

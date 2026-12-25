@@ -17,6 +17,7 @@
  *      LabEndScreen (progress mode, noun, DONE label, PRACTICE AGAIN → first
  *      guide, DONE → back), the shared kit's titles / button / row words, and
  *      what makes a guide count as read (NEXT › / FINISH › / MARK AS READ).
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -111,7 +112,7 @@ describe('2. each guide quotes its screen’s real names', () => {
   }
   it('the reader’s WHO note and the starting-points line are the template’s own', () => {
     const types = code(`${MG}/data/types.ts`);
-    assert.match(types, /WHO advises keeping audience exposure to no more than 100 dB LAeq over 15 minutes/);
+    assert.match(types, /The World Health Organization \(WHO\) advises keeping audience exposure to no more than 100 dB LAeq, averaged over 15 minutes/);
     assert.match(types, /'Starting points, not rules\. Put on a reference track in the style, match its level/);
   });
 });
@@ -230,7 +231,7 @@ describe('6. the END guide matches the end screen this lab renders', () => {
     assert.doesNotMatch(END, /OPTIONAL|\bCHECK\b/, 'this lab has no optional units and no check');
   });
 
-  it('what counts as read: MARK AS READ only — never NEXT ›, a CONTENTS jump or ‹ PREV; a preview records nothing', () => {
+  it('what counts as read: MARK AS READ only — never NEXT ›, a CONTENTS jump or ‹ PREV; a preview saves nothing', () => {
     // Owner's decision 1, 2026-11-14 ("done = work done"): only MARK AS READ counts.
     assert.doesNotMatch(READER, /beforeAdvance:/);
     assert.match(READER, /const markRead = useLatchedPress\(\(\) => markGuideRead\(entry\.id\)\);/);
@@ -244,7 +245,7 @@ describe('6. the END guide matches the end screen this lab renders', () => {
     // ⏮ (start → go(0)) and the CONTENTS footer (openEnd → finish()) skip beforeAdvance too.
     assert.match(NAV, /const openEnd = useCallback\(\(\) => \{\n\s*if \(lock\(\)\) return;\n\s*setContentsOpen\(false\);\n\s*finish\(\);/);
     assert.ok(GUIDES.end.changes[0].includes('Opening it, or moving on with NEXT ›, ‹ PREV or the list, doesn’t count'));
-    assert.ok(GUIDES.end.changes[1].includes('A preview records nothing'));
+    assert.ok(GUIDES.end.changes[1].includes('A members-only preview saves nothing'));
   });
 
   it('the strip on the end screen: ‹ PREV returns to the guide you came from, the readout reads WHAT’S LEFT', () => {

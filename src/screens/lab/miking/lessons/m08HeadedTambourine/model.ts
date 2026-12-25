@@ -94,8 +94,8 @@ function heldZones(v: 'held' | 'shaken'): DocumentedZone[] {
   return [
     {
       id: `tb.front.${v}`,
-      label: `In front, level with it${s}`,
-      band: `${BAND}, level with it and facing it — head and jingles together.`,
+      label: `In front, level with the tambourine${s}`,
+      band: `${BAND}, level with it and facing it, so the mic takes in the head and the jingles together.`,
       kind: 'sourced',
       src: 'S-DRUMS',
       quote: 'One microphone placed 6 to 12 inches from instrument',
@@ -107,13 +107,13 @@ function heldZones(v: 'held' | 'shaken'): DocumentedZone[] {
       requires: { variant: v, micTypeIds: BOTH },
       drawn: { side: { u0: fx + NEAR, u1: fx + FAR, v0: P.c.y - 130, v1: P.c.y + 130 }, top: { u0: fx + NEAR, u1: fx + FAR, v0: -130, v1: 130 } },
       start: front,
-      tendency: 'An integrated sound: the head’s low and mid body with the jingles’ sparkle. Check that the level stays steady as the instrument moves.',
-      checks: ['The whole motion: strikes, shakes and rolls', 'Steady level as the frame moves toward and away', 'Peaks on the loudest accents'],
+      tendency: 'A blended sound: the head’s low and mid body together with the jingles’ sparkle. Check that the level stays steady as the instrument moves.',
+      checks: ['The whole motion: strikes, shakes and rolls', 'Steady level as the frame moves toward and away from the mic', 'Peaks on the loudest accents'],
     },
     {
       id: `tb.head.${v}`,
       label: `Along the head’s axis, beyond the hand${s}`,
-      band: `${BAND} along the head’s axis, at the far end of that range — beyond the striking hand — looking at the head.`,
+      band: `${BAND}, along the head’s axis (a line straight out from its center). Use the far end of that range, beyond the striking hand, and point the mic at the head.`,
       kind: 'trial',
       src: 'LESSON-TAMB',
       quote: 'orient the mic to hear the playing head as it is presented during strikes, while maintaining access for fingers, hand, or stick',
@@ -130,7 +130,7 @@ function heldZones(v: 'held' | 'shaken'): DocumentedZone[] {
       },
       start: head,
       tendency: 'More of the struck head — its low and mid body — and less of the jingles’ edge. Check that the jingles are still there and that the hand never nears the mic.',
-      checks: ['The striking hand’s whole path', 'Jingle character against head body', 'Hand noise on the head'],
+      checks: ['The striking hand’s whole path', 'The balance between the jingles and the head', 'Hand noise on the head'],
     },
     {
       id: `tb.edge.${v}`,
@@ -151,7 +151,7 @@ function heldZones(v: 'held' | 'shaken'): DocumentedZone[] {
       },
       start: edge,
       tendency: 'A brighter, more metallic attack from the jingles — it can turn piercing or make the head strokes seem weak. If it is too bright, back off or turn the mic a little away.',
-      checks: ['Brightness on the loudest shakes', 'The head strokes against the jingles', 'Keep hardware out of the shaking path'],
+      checks: ['Brightness on the loudest shakes', 'The balance between head strokes and jingles', 'Keep hardware out of the shaking path'],
     },
   ];
 }
@@ -177,13 +177,13 @@ function mountedZones(): DocumentedZone[] {
       requires: { variant: 'mounted', micTypeIds: BOTH },
       drawn: { side: { u0: 0, u1: R + 200, v0: P.c.y - FAR, v1: P.c.y - NEAR }, top: { u0: 0, u1: R + 200, v0: -200, v1: 200 } },
       start: { p: { x: R + 60, y: P.c.y - mid, z: 0 }, az: 0, el: -50 },
-      tendency: 'Head strokes and jingles together, the head a little forward. Check every stroke the player uses — and the mount’s own noises.',
+      tendency: 'Head strokes and jingles together, with the head a little stronger. Check every stroke the player uses — and the mount’s own noises.',
       checks: ['The sticks’ whole path', 'Mechanical noise from the mount', 'Jingle decay after each stroke'],
     },
     {
       id: 'tb.front.mounted',
       label: 'In front, level with the rim',
-      band: `${BAND}, level with the rim in front of it, facing the jingles edge-on.`,
+      band: `${BAND}, in front of it and level with the rim, facing the jingles edge-on.`,
       kind: 'trial',
       src: 'LESSON-TAMB',
       quote: 'Use a mic at a safe distance from the mounted drum and all hand/stick/pedal mechanism travel; assess head strike and jingle decay.',
@@ -196,7 +196,7 @@ function mountedZones(): DocumentedZone[] {
       drawn: { side: { u0: fx + NEAR, u1: fx + FAR, v0: P.c.y - 120, v1: P.c.y + 120 }, top: { u0: fx + NEAR, u1: fx + FAR, v0: -120, v1: 120 } },
       start: lookBack({ x: fx, y: P.c.y, z: 0 }, { x: 1, y: 0, z: 0 }, mid),
       tendency: 'More of the jingles’ bright edge than from above — compare the two for the balance the music wants.',
-      checks: ['Brightness against head body', 'The sticks’ reach past the rim', 'The mount and its cable'],
+      checks: ['The balance between brightness and body', 'The sticks’ reach past the rim', 'The mount and the mic’s cable'],
     },
   ];
 }

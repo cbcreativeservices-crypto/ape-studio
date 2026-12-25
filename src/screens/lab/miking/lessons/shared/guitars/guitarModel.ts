@@ -194,20 +194,20 @@ const PART_DEFAULT: Required<PartWords> = {
   top: { label: 'top (soundboard)', short: 'top', role: 'The thin wooden plate the bridge stands on. Driven by the strings through the bridge, it moves the air: much of the instrument’s sound leaves from here.' },
   opening: { label: 'sound hole', short: 'sound hole', role: 'The opening in the top. The air inside the body breathes in and out through it — a big part of the low end.' },
   bridge: { label: 'bridge', short: 'bridge', role: 'Glued to the top. The strings pull on it, and it rocks with them, driving the top.' },
-  saddle: { label: 'saddle', short: 'saddle', role: 'The strip on the bridge the strings cross: one end of the vibrating length.' },
+  saddle: { label: 'saddle', short: 'saddle', role: 'The strip on the bridge that the strings cross. It is one end of the part of each string that vibrates.' },
   board: { label: 'fingerboard and frets', short: 'frets', role: 'The fretting hand presses the strings to a fret, which shortens the vibrating length and raises the pitch.' },
   neck: { label: 'neck and heel', short: 'neck', role: 'Joins the body at the neck joint; the fretting hand moves along it.' },
-  head: { label: 'headstock and tuners', short: 'headstock', role: 'The tuners hold and tune the strings. The far end of the vibrating length is the nut, just before it.' },
+  head: { label: 'headstock and tuners', short: 'headstock', role: 'The tuners hold and tune the strings. The far end of the vibrating length is the nut, just before the headstock.' },
   strings: { label: 'strings', short: 'strings', role: 'Plucked or strummed, they vibrate between the saddle and the nut (or a fret). On their own they move very little air.' },
   pickguard: { label: 'pickguard', short: 'pickguard', role: 'A thin plate protecting the top from the pick.' },
-  sides: { label: 'sides and back', short: 'sides', role: 'The sides and back close the body around its air. The back rests against the player.' },
+  sides: { label: 'sides and back', short: 'sides', role: 'The sides and back enclose the air inside the body. The back rests against the player.' },
   back: { label: 'back', short: 'back', role: 'The back of the body, against the player.' },
   cone: { label: 'resonator cone', short: 'cone', role: 'A thin spun-metal cone under the coverplate. The bridge sits on it and drives it like a loudspeaker cone. Delicate — never pressed or adjusted for a mic.' },
-  ports: { label: 'sound ports', short: 'ports', role: 'Screened openings in the upper body: the air inside also leaves here.' },
-  resonator: { label: 'resonator back', short: 'resonator', role: 'A bowl behind the pot that reflects sound forward. Without it (open back) more sound leaves behind, into the player.' },
+  ports: { label: 'sound ports', short: 'ports', role: 'Screened openings in the upper body: sound from inside the body also leaves here.' },
+  resonator: { label: 'resonator back', short: 'resonator', role: 'A bowl behind the pot that reflects sound forward. Without it (open back) more sound leaves from the back, toward the player.' },
   tailpiece: { label: 'tailpiece', short: 'tailpiece', role: 'Anchors the strings at the tail end. A clip may grip it only if the clip is made for that.' },
   fifth: { label: 'fifth-string peg', short: '5th peg', role: 'The short fifth string starts at a peg partway up the neck.' },
-  hooks: { label: 'hooks and tension hoop', short: 'hooks', role: 'The hooks pull a hoop down over the head to tension it. The player sets this — never a mic step.' },
+  hooks: { label: 'hooks and tension hoop', short: 'hooks', role: 'The hooks pull a hoop down over the head to tension it. The player sets this. It is never part of placing a mic.' },
   rosette: { label: 'rosette', short: 'rosette', role: 'The inlaid ring around the sound hole.' },
 };
 
@@ -350,7 +350,7 @@ export function buildGuitarModel(opts: BuildOpts): BuiltGuitarModel {
     if (sp.opening.kind === 'head') {
       reg('head', 'top', 'the head', v(sp.body.pot!.cx.mm, 0, 2), 'The head, driven by the bridge, radiates most of the sound — toward the listener and a mic in front.');
     } else {
-      reg('top', 'top', 'the lower top', v(sp.body.xLower.mm, 0, 2), 'The top around the bridge moves the most: much of the sound leaves from here, toward the listener and a mic in front.');
+      reg('top', 'top', 'the top near the bridge', v(sp.body.xLower.mm, 0, 2), sp.opening.kind === 'coverplate' ? 'Here the bridge stands on the metal cone, not on this top. Most of the sound leaves through the coverplate and the ports.' : 'The top around the bridge moves the most: much of the sound leaves from here, toward the listener and a mic in front.');
       reg('hole', sp.opening.kind === 'coverplate' ? 'coverplate' : 'opening', holeLabel.replace(/^the /, ''), v(at.hole.x, 0, 2), sp.opening.kind === 'coverplate' ? 'The cone radiates through the coverplate’s holes: a strong, focused part of the sound.' : 'The air inside the body breathes through the opening: a big part of the low end leaves here.');
     }
     reg('strings', 'strings', 'the strings near the neck', v(at.fret12.x, 0, at.fret12.z + 2), 'The strings themselves, and the picking and fretting sounds, are heard most directly near the neck.');

@@ -16,6 +16,7 @@
  *      it was not done by this rollout: that test is TODO until it lands, and
  *      enforced from then on.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -295,12 +296,12 @@ describe('6. guide review fixes (2026-10-31, each re-checked against the code)',
     assert.doesNotMatch(textOf(GUIDES.learn), /Nothing here plays/);
     assert.ok(GUIDES.learn.seeing[0].includes('▶ in the header still plays or stops the sound'));
   });
-  it('Through-Zero is a specialty, not "many flangers"; stereo width is FIXED at a quarter cycle in the engine', () => {
+  it('Through-Zero is rare, not "many flangers"; stereo width is FIXED at a quarter cycle in the engine', () => {
     assert.match(code('modules/ape-dsp/ios/core/Effects.hpp'), /const double sR = std::sin\(2\.0 \* fx::kPi \* \(lfo_ \+ 0\.25\)\);/);
     const t = textOf(GUIDES.learn);
     assert.doesNotMatch(t, /found on many flangers/);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item FL-02): the folded line keeps both facts.
-    assert.ok(t.includes('a specialty, through-zero') && t.includes('a quarter cycle apart'));
+    assert.ok(t.includes('through-zero, which is rare') && t.includes('a quarter cycle apart'));
   });
 });
 
@@ -314,7 +315,7 @@ describe('7. −70% HOLLOW is hollow only at full wet (screen + lesson copy, 202
   });
   it('the screen copy says so, and the check hint points at positive feedback', () => {
     assert.ok(CFG.includes('Negative feedback at 50% MIX almost cancels the comb out — set MIX to 100% to hear the hollow tone.'));
-    assert.ok(CFG.includes('at −70% that is the hollow, through-a-tube tone'));
+    assert.ok(CFG.includes('At −70% the sound is hollow, as if it came through a tube.'));
     assert.doesNotMatch(CFG, /gentle ripples/);
     assert.doesNotMatch(CFG, /Math\.abs\(v\[P\.modFeedback\]\) >= 0\.7/);
     // 2026-12-04: the dotted line is named IN LEVEL on the drawing, and the hint says so.

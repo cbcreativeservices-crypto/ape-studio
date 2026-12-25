@@ -23,8 +23,8 @@ const F = ALTO_SAX;
 export const ALTO_ZONES: DocumentedZone[] = [
   saxZone(F, 'above', 'as.above', {
     label: 'A few centimeters above the bell, aimed at the tone holes',
-    band: 'Try about 5–10 cm (2–4 in) above the bell rim, aimed down across the body at the sound holes — a natural place to begin, hearing the bell and the holes together.',
-    tendency: 'A natural blend of the bell and the body; the most even across low and high notes of the close spots. Move it toward the bell for brightness, or across the body to soften it.',
+    band: 'Try about 5–10 cm (2–4 in) above the bell rim, aimed down across the body at the tone holes — a natural place to begin, because the mic hears the bell and the holes together.',
+    tendency: 'A natural blend of the bell and the body; of the close spots, it is the most even across low and high notes. Move the mic toward the bell for brightness, or across the body for a softer sound.',
     checks: ['The bell’s swing as the player moves', 'The lowest and the highest notes the part uses', 'Key noise as the fingers work'],
   }),
   saxZone(F, 'into', 'as.into', {
@@ -34,22 +34,22 @@ export const ALTO_ZONES: DocumentedZone[] = [
     checks: ['High notes for harshness', 'Notes in the middle of the range for thinness', 'The bell’s swing as the player moves'],
   }),
   saxZone(F, 'holes', 'as.holes', {
-    label: 'A few centimeters from the sound holes',
+    label: 'A few centimeters from the tone holes',
     band: 'Try about 5–10 cm (2–4 in) from the middle of the key stack, aimed at the holes — warmer and fuller.',
-    tendency: 'Warm and full, with more of the keys and pads: clicks and thumps come with it. Back off a little, or aim across the body, if the mechanism takes over.',
+    tendency: 'Warm and full, with more noise from the keys and pads, such as clicks and thumps. Back off a little, or aim across the body, if that noise takes over.',
     checks: ['Key and pad noise', 'The hands — nothing within their reach', 'Notes that leave far from the mic (the lowest, at the bell)'],
   }),
   saxZone(F, 'clip', 'as.clip', {
-    label: 'Miniature on the bell rim, angled between the bell and the keys',
-    band: 'With a clip made for this bell, on the rim at the player’s right-hand side, angle the capsule back between the bell and the keys — not straight down the bell.',
+    label: 'Miniature mic on the bell rim, angled between the bell and the keys',
+    band: 'Put a clip made for this bell on the rim, at the player’s right-hand side. Angle the capsule back to aim between the bell and the keys — not straight down the bell.',
     tendency: 'A steady close sound that moves with the horn, so the player can move. Angled between the bell and the keys it is more balanced; aimed into the bell, brighter and narrower.',
-    checks: ['A clip made for this bell, fitted with the player’s agreement', 'The strap, the right hand and the cable as the player moves', 'Handling noise; the wireless pack’s low cut against the lowest notes'],
+    checks: ['A clip made for this bell, fitted with the player’s agreement', 'The strap, the right hand and the cable as the player moves', 'Handling noise; whether the wireless pack’s low cut thins the lowest notes'],
   }),
   saxZone(F, 'front', 'as.front', {
     label: 'About 45–60 cm in front, aimed between the bell and the left-hand keys',
     band: 'Try about 45–60 cm (18–24 in) in front of the horn, aimed between the bell and the left-hand keys — more of the whole horn and some of the room.',
     tendency: 'The holes and the bell blend into one horn, with some of the room; more spill, and level changes if the player moves. A place to begin in a good studio room.',
-    checks: ['How much room and how many neighbors it hears', 'The player’s movement against the mic’s zone', 'The stand’s base clear of the bell’s swing'],
+    checks: ['How much of the room and the neighboring players the mic hears', 'Whether the player moves out of the area the mic covers', 'The stand’s base clear of the bell’s swing'],
   }),
   saxZone(F, 'shoulder', 'as.shoulder', {
     label: 'Over the player’s shoulder',

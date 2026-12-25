@@ -128,8 +128,8 @@ export function ConcertBassDrumCoupled({ w, h, variant, mode, swing, accessibili
   const squeeze = mode === 'opposed' ? swing : 0;
   const tint = squeeze > 0 ? `rgba(111,168,255,${(0.32 * squeeze).toFixed(3)})` : `rgba(232,234,238,${(0.12 * -squeeze).toFixed(3)})`;
   const labels: StaticLabel[] = [
-    { id: 'p', text: swing === 0 ? 'PLAYING · AT REST' : swing > 0 ? 'PLAYING ← IN' : 'PLAYING → OUT', short: 'PLAYING', u: 40, v: -HOOP.rOut - 40, align: 'left', tone: 'blue' },
-    { id: 'f', text: f === 0 ? 'FAR · AT REST' : f < 0 ? 'FAR ← OUT' : 'FAR → IN', short: 'FAR', u: -D - 40, v: -HOOP.rOut - 40, align: 'right', tone: 'blue' },
+    { id: 'p', text: swing === 0 ? 'PLAYING HEAD · AT REST' : swing > 0 ? 'PLAYING HEAD ← IN' : 'PLAYING HEAD → OUT', short: 'PLAYING', u: 40, v: -HOOP.rOut - 40, align: 'left', tone: 'blue' },
+    { id: 'f', text: f === 0 ? 'FAR HEAD · AT REST' : f < 0 ? 'FAR HEAD ← OUT' : 'FAR HEAD → IN', short: 'FAR', u: -D - 40, v: -HOOP.rOut - 40, align: 'right', tone: 'blue' },
     { id: 'air', text: mode === 'together' ? 'AIR CARRIED ALONG' : squeeze > 0.05 ? 'AIR SQUEEZED' : squeeze < -0.05 ? 'AIR EASED' : 'AIR AT REST', short: 'AIR', u: -D / 2, v: R - 60, align: 'center', tone: 'blue' },
     { id: 'ex', text: 'MOTION DRAWN LARGER', short: 'DRAWN LARGER', u: SOUND_BOX.u1 - 20, v: SOUND_BOX.v1 - 30, align: 'right', tone: 'illustrative' },
   ];

@@ -46,7 +46,7 @@ export function SoundSystemsLearnScreen() {
     <PagedLab
       labId={SS_LEARN_ID}
       title="Sound Systems · Learn"
-      subtitle="Fourteen chapters of live sound reinforcement: the complete system, its kinds, its outputs, its routing, subwoofers, monitors, wiring, amplification, deployment, gain, coverage, tuning, feedback and fault-finding. Every page is free to move through; the check at the end earns the credit."
+      subtitle="Fourteen chapters of live sound reinforcement: the complete system, its kinds, its outputs, its routing, subwoofers, monitors, wiring, amplification, deployment, gain, coverage, tuning, feedback and fault-finding. You can move through the pages in any order; the check at the end earns the credit."
       pages={LEARN_PAGES}
       pageGuide={(i) => ssGuideFor(SS_LEARN_GUIDES, LEARN_TITLES, i, true)}
       endGuide={SS_END_GUIDE}
@@ -59,7 +59,7 @@ export function SoundSystemsBuildScreen() {
     <PagedLab
       labId={SS_BUILD_ID}
       title="Sound Systems · Build"
-      subtitle="An empty venue and a parts bin. Place the gear, connect it — every link checked for level and safety — then ten capstone systems, graded live as you work."
+      subtitle="An empty venue and a parts bin. Place the gear and connect it, with every link checked for level and safety. Then build ten capstone systems, graded live as you work."
       pages={SS_BUILD_PAGES}
       pageGuide={(i) => ssGuideFor(SS_BUILD_GUIDES, BUILD_TITLES, i)}
       endGuide={SS_END_GUIDE}
@@ -98,7 +98,7 @@ export function SoundSystemsTroubleshootScreen() {
     <PagedLab
       labId={SS_TROUBLESHOOT_ID}
       title="Sound Systems · Troubleshoot"
-      subtitle="Twenty-two faults on the bench. Probe from the source forward, read every station, name the fault — graded on the answer and on the walk."
+      subtitle="Twenty-two faults on the bench. Probe from the source forward, read every station and name the fault. You are graded on your answer and on the order you checked the stations."
       pages={SS_TROUBLESHOOT_PAGES}
       pageGuide={(i) => ssGuideFor(SS_TROUBLESHOOT_GUIDES, TROUBLESHOOT_TITLES, i)}
       endGuide={SS_END_GUIDE}

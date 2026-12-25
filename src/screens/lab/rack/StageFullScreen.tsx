@@ -322,7 +322,7 @@ export function StageFullScreen({
                   hitSlop={4}
                   accessibilityRole="radio"
                   accessibilityState={{ selected: on }}
-                  accessibilityLabel={s.key === 'fit' ? 'Zoom to fit the screen' : s.key === 'read' ? 'Zoom in until the printed words can be read' : `Zoom ${s.factor} times`}
+                  accessibilityLabel={s.key === 'fit' ? 'Zoom to fit the screen' : s.key === 'read' ? 'Zoom in until the printed words can be read' : `Zoom level ${s.factor}`}
                 >
                   <Text style={[styles.zoomText, on && styles.zoomTextOn]}>{s.label}</Text>
                 </Pressable>

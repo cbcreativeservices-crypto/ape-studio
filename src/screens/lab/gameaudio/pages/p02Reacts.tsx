@@ -79,7 +79,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <P>The hum rises and falls. The log prints one VALUE line that counts the changes, and no new START. The same instance is still playing. The speed value is kept on the generator, and the instance follows it. That is the difference between an event and a parameter.</P>
         <P>The rings around the generator show its sound at your position: bluer when faint, toward red when loud. They leave more often as SPEED rises.</P>
         <Note tone="mistake">Thinking every change needs a new sound file played from its start. Often the sound keeps playing and one value moves.</Note>
-        <Note>Cannot play sound right now? The log and the rings show what your ears would hear.</Note>
+        <Note>Can’t listen right now? The log and the rings show what you would hear.</Note>
       </Step>
       <Step n={4}>
         <P>Do each of these once. Each one is marked done when it really happens in the scene.</P>

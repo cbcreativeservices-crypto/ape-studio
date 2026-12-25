@@ -54,11 +54,11 @@ export function useClaimLadderStep({ ladder, words, onDone }: { ladder: ClaimLad
       kind: 'options',
       id: 'verdict',
       label: 'VERDICT',
-      valueLabel: pick === 'yes' ? 'SUPPORTED' : pick === 'no' ? 'NOT YET' : '—',
+      valueLabel: pick === 'yes' ? 'SUPPORTED' : pick === 'no' ? 'NOT SUPPORTED' : '—',
       selectedId: pick ?? null,
       onSelect: (id) => setVerdicts((all) => ({ ...all, [setupId]: { ...(all[setupId] ?? {}), [claimId]: id as Verdict } })),
       options: [
-        { id: 'yes', label: 'This setup supports the claim', blurb: 'The evidence it gives is enough for these words.' },
+        { id: 'yes', label: 'This setup supports the claim', blurb: 'The evidence it gives is enough for this claim.' },
         { id: 'no', label: 'This setup cannot support it', blurb: 'The claim says more than this evidence can.' },
       ],
     },
@@ -71,7 +71,7 @@ export function useClaimLadderStep({ ladder, words, onDone }: { ladder: ClaimLad
   const answer = !pick
     ? 'Give a VERDICT: does this setup support the claim?'
     : (pick === 'yes') === truth
-      ? `${truth ? 'Supported' : 'Not supported'} — right. ${claim.why}`
+      ? `Right: this setup ${truth ? 'supports' : 'cannot support'} the claim. ${claim.why}`
       : `${truth ? 'It does support it' : 'It cannot support it'}: ${claim.why}`;
   return {
     key: 'ladder',
@@ -92,7 +92,7 @@ export function useClaimLadderStep({ ladder, words, onDone }: { ladder: ClaimLad
           <Point title="THE SETUP">{setup.blurb}</Point>
           <Point title={`THE CLAIM · “${claim.text}”`}>{answer}</Point>
         </Card>
-        {pick && (pick === 'yes') !== truth ? <Note tone="warn">A retry is fine: change the VERDICT and read why.</Note> : <Note>{g.done ? 'All judged right for this setup.' : `Claims for this setup: ${marks}`}</Note>}
+        {pick && (pick === 'yes') !== truth ? <Note tone="warn">A retry is fine: change the VERDICT and read why.</Note> : <Note>{g.done ? 'You judged every claim correctly for this setup.' : `Claims for this setup: ${marks}`}</Note>}
       </>
     ),
   };

@@ -10,6 +10,7 @@
  * resonator's bridge on the cone; the concert bass drum's 25° aim floor).
  * Source is read with CRLF normalised.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -74,11 +75,11 @@ const PINS: [string, string, string][] = [
   ['lessons/e13MixedEnsemble/lesson.ts', 'a tree’s center mic too low in the mix', 'a tree’s centre too low, thins'],
   ['lessons/e13MixedEnsemble/lesson.ts', 'between the cello spot and the hall', 'The monitor sits in front of the cello spot'],
   ['lessons/e13MixedEnsemble/lesson.ts', 'Once a stage clips, EQ or a limiter after it cannot undo it.', "'EQ cannot repair clipping.'"],
-  ['lessons/e11StringQuartet/art.tsx', 'a floor monitor below it sits off that axis', 'where a monitor can sit in its rejection'],
+  ['lessons/e11StringQuartet/art.tsx', 'a floor monitor below it is not directly behind the mic', 'where a monitor can sit in its rejection'],
   ['lessons/e12PercussionEnsemble/art.tsx', 'angle the mic in from the wedge side', 'where a wedge can sit in its rejection'],
   ['lessons/m03Toms/lesson.ts', 'keep the mics at least three times as far apart as each one is from its own tom', 'than the other mic is'],
   ['lessons/f09LocationSpeech/pages.tsx', 'Little space above the head', 'Little headroom'],
-  ['lessons/f09LocationSpeech/lesson.ts', 'keeps its narrow pickup a little lower in frequency', 'narrows down to somewhat lower pitches'],
+  ['lessons/f09LocationSpeech/lesson.ts', 'keeps its narrow pickup down to slightly lower frequencies', 'narrows down to somewhat lower pitches'],
   ['lessons/shared/sax/saxLesson.ts', 'cannot cleanly restore what the filter took away', 'cannot restore what the filter removed'],
   ['lessons/shared/sax/saxLesson.ts', 'hardly changes the pitch', 'hardly takes part'],
   ['lessons/f13RoomAcoustics/lesson.ts', 'EDT needs less range and may still hold', 'report insufficient range for that band'],
@@ -128,7 +129,7 @@ describe('Round B: keys changed with their options', () => {
   };
   it('E01: a dynamic is "often used" for loud voices', () => assert.equal(key('E01', 'lv.mic.3'), 'Audition a dynamic, a type often used for loud voices'));
   it('E08: no "narrowly compatible" jargon', () => assert.equal(key('E08', 'ac.ctx.1'), 'Close mics, or a narrow mono-safe pair'));
-  it('F04: "sum both"', () => assert.equal(key('F04', 'f04.two.4'), 'Choose one for the scene, or sum both if mono holds'));
+  it('F04: "sum both"', () => assert.equal(key('F04', 'f04.two.4'), 'Choose one, or sum both if they sound good in mono'));
 });
 
 describe('Round B: code-checked facts', () => {

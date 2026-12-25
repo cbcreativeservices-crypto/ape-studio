@@ -45,7 +45,7 @@ export function measureBezel(m: { peakDb: number; truePeakDb: number; lufs: numb
     { k: 'PEAK', v: m ? `${m.peakDb.toFixed(1)}` : '—', tint: m ? levelTint(m.peakDb, ceilingDb) : colors.textMuted, caption: 'highest sample' },
     { k: 'TRUE PK', v: m ? `${m.truePeakDb.toFixed(1)}` : '—', tint: m ? levelTint(m.truePeakDb, ceilingDb) : colors.textMuted, caption: 'waveform peak' },
     { k: 'LUFS', v: m ? `${m.lufs.toFixed(1)}` : '—', tint: m ? lufsTint(m.lufs) : colors.textMuted, caption: 'how loud' },
-    { k: 'PLR', v: m ? `${m.plr.toFixed(1)}` : '—', caption: 'peak over loud' },
+    { k: 'PLR', v: m ? `${m.plr.toFixed(1)}` : '—', caption: 'peak vs LUFS' },
   ];
 }
 
@@ -54,7 +54,7 @@ export function measureBezel(m: { peakDb: number; truePeakDb: number; lufs: numb
  *  — independent of which version is on the glass. */
 export function matchBezel(matched: boolean, loudGainDb: number | undefined, loudLabel: string): BezelItem {
   const v = !matched ? 'OFF' : loudGainDb != null && loudGainDb !== 0 ? `${loudGainDb.toFixed(1)} on ${loudLabel}` : 'ON ▶';
-  return { k: 'MATCH dB', v, tint: matched ? colors.cyan : colors.gold, flex: 1.7, caption: 'fair compare' };
+  return { k: 'MATCH dB', v, tint: matched ? colors.cyan : colors.gold, flex: 1.7, caption: 'loudness match' };
 }
 
 /* ── text ────────────────────────────────────────────────────────────────── */
@@ -239,7 +239,7 @@ export function ScenarioCard({ s, onAnswered, keepOrder, compact, recorded }: {
         })}
       </View>
       {picked == null && recorded === false ? (
-        <Text style={[styles.explain, { color: colors.gold }]}>Your first answer here is recorded — it was not the best fit. Choose again; the full explanation appears with the option that is.</Text>
+        <Text style={[styles.explain, { color: colors.gold }]}>Your first answer here is recorded, and it was not the best fit. Choose again. The full explanation appears when you pick the best option.</Text>
       ) : null}
       {picked != null ? (
         <Text style={[styles.explain, { color: correct ? colors.green : colors.gold }]}>
@@ -285,7 +285,7 @@ export function ScenarioDeck({ scenarios, onAnswered, keepOrder, compact, intro 
       {intro ? <Body>{intro}</Body> : null}
       <View style={styles.deckBar}>
         <Text style={styles.deckCount}>{`CARD ${i + 1}`}</Text>
-        <Text style={styles.deckRule}>Your FIRST answer on each card is the one recorded. A retry is explained, never penalized.</Text>
+        <Text style={styles.deckRule}>Your FIRST answer on each card is the one recorded. A wrong choice is explained, and you can try again without a penalty.</Text>
       </View>
       {scenarios.map((s, k) => (
         <View key={s.id} style={k === i ? null : styles.hidden} accessibilityElementsHidden={k !== i} importantForAccessibility={k === i ? 'auto' : 'no-hide-descendants'}>
@@ -376,9 +376,9 @@ export function PlaybackStatus({ versions, active, pending, rendering, matched, 
   let text: string;
   // A quiet pre-render (nothing queued) is named honestly: the learner did
   // not press anything yet (perf decisions 2026-10-04).
-  if (rendering && !pending) text = 'preparing the audio… — ▶ plays as soon as it is ready';
+  if (rendering && !pending) text = 'preparing the audio… ▶ plays as soon as it is ready';
   else if (rendering) text = `rendering ${name(pending)} — processing the whole program, one moment…`;
-  else if (active) text = `sounding ${name(active)} · ${matchDb ? `played at ${matchDb.toFixed(1)} dB · matched` : matched ? 'played as rendered · matched' : 'UNMATCHED — as rendered'}`;
+  else if (active) text = `playing ${name(active)} · ${matchDb ? `at ${matchDb.toFixed(1)} dB · matched` : matched ? 'as rendered · matched' : 'UNMATCHED — as rendered'}`;
   else text = `stopped · press ${labels ?? 'a ▶ key'} in the dock${matched ? '' : ` — MATCH is OFF: unmatched, ${loud} plays at its full level`}`;
   return (
     <Text style={[styles.status, !matched && !rendering ? { color: colors.gold } : null]} accessibilityLiveRegion="polite">
@@ -391,7 +391,7 @@ export function PlaybackStatus({ versions, active, pending, rendering, matched, 
  *  from the two measured loudness estimates. */
 export function unmatchedWarning(mixLufs: number | undefined, loudLufs: number | undefined, loudName = 'LOUDER', fallback = '6–11'): string {
   const step = mixLufs != null && loudLufs != null && Number.isFinite(mixLufs) && Number.isFinite(loudLufs) ? Math.max(0, loudLufs - mixLufs) : null;
-  return `Turn your volume down first — unmatched, ${loudName} steps up by about ${step != null ? step.toFixed(0) : fallback} dB.`;
+  return `Turn your volume down first. With MATCH off, ${loudName} plays about ${step != null ? step.toFixed(0) : fallback} dB louder.`;
 }
 
 /**

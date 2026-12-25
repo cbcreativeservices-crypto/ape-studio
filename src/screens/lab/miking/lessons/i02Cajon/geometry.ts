@@ -34,18 +34,18 @@ function parts(s: CajState): Part[] {
       id: `caj.snares.${v}`,
       label: 'the snare wires (inside)',
       short: 'snares',
-      role: 'Inside, resting against the plate’s top part: they add the buzz to a slap. Never retuned or taped without the player’s agreement.',
+      role: 'Inside, resting against the top part of the plate: they add the buzz to a slap. Never retune or tape them without the player’s agreement.',
       prov: { kind: 'sourced', src: 'MEINL-JC50', quote: 'dual internal snares are fitted to rest against the inside of the frontplate' },
     },
     {
       id: `caj.port.${v}`,
       label: front ? 'the port (front, facing up)' : 'the port (on the back)',
       short: 'port',
-      role: front ? 'On this model the port is in front, facing up — not behind the player. Its air can pop a mic placed in its path.' : 'A round hole in the back. It sends out much of the low end — and a puff of air on bass strokes.',
+      role: front ? 'On this model the port is in front, facing up — not behind the player. Its air can make a mic pop if the mic is in its path.' : 'A round hole in the back. It sends out much of the low end — and a puff of air on bass strokes.',
       prov: front ? { kind: 'sourced', src: 'MEINL-SLAP', quote: 'upward facing front port' } : CAJ_DIMS.port.prov,
     },
   ];
-  if (front) out.push({ id: 'caj.ledge.frontport', label: 'the front ledge', short: 'ledge', role: 'The low front shelf the upward port opens through; the playing surface sits back above it.', prov: CAJ_DIMS.ledgeH.prov, solid: { kind: 'box', min: v3(s.plateX, -lo, -HZ), max: v3(HX, 0, HZ) } });
+  if (front) out.push({ id: 'caj.ledge.frontport', label: 'the front ledge', short: 'ledge', role: 'The low shelf at the front, where the upward-facing port opens. The playing surface is above it and set farther back.', prov: CAJ_DIMS.ledgeH.prov, solid: { kind: 'box', min: v3(s.plateX, -lo, -HZ), max: v3(HX, 0, HZ) } });
   return out;
 }
 
@@ -75,7 +75,7 @@ function state(s: CajState, label: string, blurb: string, phrase: string): State
     ref: { id: `plate.${v}`, partId: `caj.plate.${v}`, label: 'the middle of the front plate', point: s.plate, normal: v3(1, 0, 0) },
     surfaces: [{ id: `port.${v}`, partId: `caj.port.${v}`, label: 'the port', point: s.port, normal: s.portN, target: true }],
     regions: [
-      { id: `r.plate.${v}`, partId: `caj.plate.${v}`, label: 'plate', anchor: s.plate, prov: CAJ_DIMS.h.prov, note: 'The plate: hand attack, slaps and the box’s body.' },
+      { id: `r.plate.${v}`, partId: `caj.plate.${v}`, label: 'plate', anchor: s.plate, prov: CAJ_DIMS.h.prov, note: 'The plate: hand attack, slaps and the body of the sound.' },
       { id: `r.port.${v}`, partId: `caj.port.${v}`, label: 'port', anchor: s.port, prov: CAJ_DIMS.port.prov, note: 'The port: much of the low end, and air on bass strokes.' },
     ],
     envelopes: [
@@ -95,7 +95,7 @@ export const CAJ_MODEL: InstrumentModel = {
     name: 'cajón',
     body: false,
     states: [
-      state(STATES.rear, 'REAR PORT', 'A box cajón with its port on the back, snare wires inside the box, against the plate.', 'a rear-port cajón'),
+      state(STATES.rear, 'REAR PORT', 'A box cajón with its port on the back and snare wires inside the box, against the plate.', 'a rear-port cajón'),
       state(STATES.frontport, 'FRONT PORT', 'A front-port model: the port in front, facing up, below a set-back playing surface.', 'a front-port cajón'),
     ],
     views: {

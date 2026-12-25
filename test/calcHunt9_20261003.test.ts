@@ -9,6 +9,7 @@
  *        typing a huge target revealed the paid answer without spending a
  *        calculation. The refusal row now echoes inputs only; fb₀ rides an
  *        unmarked THE FIGURES row members still see (and the worked steps).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -96,7 +97,7 @@ describe('H9-2 — over-budget 70 V zone: the worked steps do no false arithmeti
     const outs = f.compute(v) as Out[];
     assert.match(outs.find((o) => o.label === 'MORE SPEAKERS THAT FIT')?.text ?? '', /^None/);
     const ok = (f.steps?.({ taps: [10, 10], prated: 100, tapw: 10, hr: 1 }) ?? []).join(' ');
-    assert.match(ok, /59\.43 ÷ 10, rounded down = 5 more speakers/);
+    assert.match(ok, /59\.43 ÷ 10, rounded down = 5\./);
   });
 });
 

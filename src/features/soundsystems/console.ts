@@ -292,8 +292,8 @@ export const ROUTING_TOOLS: readonly RoutingTool[] = [
     isCopy: false,
     remoteControl: false,
     mixesBuses: false,
-    use: 'Sum several channels into one path with one fader — and one insert point, so a compressor can grip all the drums at once.',
-    notFor: 'Remote level control of channels that must keep reaching the main by their own path — that is a DCA. And a channel on a subgroup that is NOT assigned to main is a dead end with a moving meter.',
+    use: 'Sum several channels into one path with one fader — and one insert point, so one compressor can work on all the drums at once.',
+    notFor: 'Remote level control of channels that must keep reaching the main by their own path — that is a DCA. Also, a subgroup that is NOT assigned to main is a dead end: its meter moves, but the audience hears nothing from it.',
   },
   {
     id: 'dca',
@@ -303,7 +303,7 @@ export const ROUTING_TOOLS: readonly RoutingTool[] = [
     isCopy: false,
     remoteControl: true,
     mixesBuses: false,
-    use: 'One fader that remotely controls the level of many channels — no audio passes through it, so post-fader sends follow it and pre-fader sends do not. On most consoles its MUTE silences those channels and their sends.',
+    use: 'One fader that remotely controls the level of many channels — no audio passes through it. It acts like moving each channel’s own fader, so post-fader sends follow it and pre-fader sends do not. On most consoles its MUTE silences those channels and their sends.',
     notFor: 'Group processing — there is no audio in a DCA to insert a compressor on.',
   },
   {
@@ -372,7 +372,7 @@ export const WHICH_TOOL: readonly WhichToolCase[] = [
     correct: 'dca',
     why: 'A DCA changes the assigned channels’ level remotely. Pre-fader monitor sends do not follow it, so the wedges stay exactly as they were.',
     wrong: {
-      subgroup: 'Every band channel would have to be re-routed through the subgroup — and post-fader effects sends would keep their old balance against it.',
+      subgroup: 'Every band channel would have to be re-routed through the subgroup — and post-fader effects sends would stay at their old level while the band came down.',
       main: 'The main fader takes the speech down too.',
     },
   },
@@ -382,7 +382,7 @@ export const WHICH_TOOL: readonly WhichToolCase[] = [
     correct: 'matrix',
     why: 'A MATRIX mixes finished buses — the main mix plus an aux carrying the announcement — into a separate output with its own level.',
     wrong: {
-      aux: 'An aux would need every channel re-sent to it; the lobby wants the finished mix, not a rebuild.',
+      aux: 'An aux would need every channel re-sent to it; the lobby needs the finished mix, and that already exists on the main bus.',
       subgroup: 'A subgroup feeds the main mix; the lobby is a destination AFTER the main mix.',
     },
   },
@@ -390,17 +390,17 @@ export const WHICH_TOOL: readonly WhichToolCase[] = [
     id: 'subs-aux',
     situation: 'Only the kick, bass and keyboard should reach the subwoofers, at levels you choose.',
     correct: 'aux',
-    why: 'An AUX-FED SUB: a post-fader send from just those channels, so the sub feed follows the mix but carries nothing the low end does not need.',
+    why: 'An AUX-FED SUB: a post-fader send from just those channels, so the sub feed follows the mix and carries only the channels you choose.',
     wrong: {
-      matrix: 'A matrix mostly mixes BUSES, so on most consoles it can only choose channels if some bus already carries just those channels — that bus is the aux. (A matrix is then a fine place to deliver that aux to the sub output with its own level.)',
+      matrix: 'A matrix mostly mixes BUSES, so on most consoles it can only choose channels if some bus already carries just those channels — that bus is the aux. (A matrix can then send that aux to the sub output at its own level.)',
       main: 'The main mix carries every channel, vocals included, to the subs.',
     },
   },
   {
     id: 'reverb',
-    situation: 'A reverb on the vocals whose amount should fall when the vocal fader falls.',
+    situation: 'The vocals need a reverb that gets quieter when the vocal fader comes down.',
     correct: 'aux',
-    why: 'A POST-FADER aux send: the copy follows the fader, so the wet stays in proportion to the dry.',
+    why: 'A POST-FADER aux send: the copy follows the fader, so the reverb (the wet sound) stays in proportion to the vocal (the dry sound).',
     wrong: {
       subgroup: 'A subgroup is a summed path, not a send: the vocals would need routing to it as well as to the main, and each vocal would lose its own reverb amount. A post-fader aux does this job.',
       dca: 'A DCA carries no audio to feed a reverb.',
@@ -417,9 +417,9 @@ export const WHICH_TOOL: readonly WhichToolCase[] = [
     id: 'broadcast',
     situation: 'A broadcast truck needs the house mix plus a bit more vocal and the audience mics the PA never carries.',
     correct: 'matrix',
-    why: 'A MATRIX starts from the finished main mix and adds or removes buses — the standard broadcast, recording and overflow feed. On larger shows a split feeds a separate broadcast console instead.',
+    why: 'A MATRIX starts from the finished main mix and adds other buses to it — the standard broadcast, recording and overflow feed. On larger shows a split feeds a separate broadcast console instead.',
     wrong: {
-      aux: 'Rebuilding the whole mix on an aux doubles the work and drifts from the house balance the moment anything changes.',
+      aux: 'Rebuilding the whole mix on an aux doubles the work, and the copy drifts from the house balance the moment anything changes.',
     },
   },
 ];

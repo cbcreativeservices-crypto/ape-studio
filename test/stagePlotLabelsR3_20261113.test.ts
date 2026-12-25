@@ -23,6 +23,8 @@
  *   Setup's shape lines; the words under the drawing.
  *
  * Run: node --test --test-timeout=120000 test/stagePlotLabelsR3_20261113.test.ts
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -479,7 +481,7 @@ describe('in the round: name the sides by the reference side, clock positions or
     const text = spDocText(spBuildDoc(spBuildSnapshot(p, { paper: 'letter', packet: 'full' }, NOW)));
     assert.match(text, /in the round, in clock positions: 12 o’clock is the FOH side, at the bottom of the drawing/);
     assert.match(text, /Toward \d+ o’clock/);
-    assert.match(S.spShapeWords(p.stage), /with 12 o’clock at the FOH side, at the bottom of this drawing: 3 o’clock is on the drawing’s left/);
+    assert.match(S.spShapeWords(p.stage), /seen from above and turned upside down\. 12 o’clock is the FOH side, at the bottom of this drawing\. 3 o’clock is on the drawing’s left/);
   });
 
   it('numbered sides: side 1 at FOH, numbered clockwise as seen from above', () => {
@@ -490,7 +492,7 @@ describe('in the round: name the sides by the reference side, clock positions or
     assert.equal(S.spShapeLocationWord({ x: 0.9, y: 0.5 }, p.stage), 'Toward side 4');
     assert.equal(S.spShapeLocationWord({ x: 0.15, y: 0.85 }, p.stage), 'Between sides 1 and 2');
     assert.deepEqual(S.spShapeFacingWords(180, p.stage), { full: 'facing side 3', short: 'facing side 3' });
-    assert.deepEqual(S.spShapeFacingWords(30, p.stage), { full: 'facing side 1, turned toward side 2', short: 'faces side 1, to side 2' });
+    assert.deepEqual(S.spShapeFacingWords(30, p.stage), { full: 'facing side 1, turned toward side 2', short: 'faces side 1, toward side 2' });
     assert.deepEqual(S.spShapeDirections(p.stage), { up: 'SIDE 3 (AUDIENCE)', down: 'SIDE 1 · FOH (AUDIENCE)', right: 'SIDE 2 (AUDIENCE)', left: 'SIDE 4 (AUDIENCE)' });
     assert.match(spPlotDoc(p).sizeNote, /in the round: side 1 \(the FOH side\) is at the bottom$/);
     const text = spDocText(spBuildDoc(spBuildSnapshot(p, { paper: 'a4', packet: 'compact' }, NOW)));
@@ -593,7 +595,7 @@ describe('the export preview fits a phone; Setup shows the chosen shape\'s line 
     const area = read('src/screens/lab/stageplot/StageArea.tsx');
     assert.doesNotMatch(area, /so no name is covered|so nothing is covered/);
     assert.match(area, /hidden so that no name covers another name or drawing\./);
-    assert.match(area, /there is no clear spot beside \$\{numbersOut === 1 \? 'its' : 'their'\} own symbol, inside the stage\./);
+    assert.match(area, /there is no clear spot inside the stage beside \$\{numbersOut === 1 \? 'its symbol' : 'their symbols'\}\./);
   });
   it('the type stays readable: names at least 9 points in print and on the phone', () => {
     assert.ok(SP_PLOT_TYPE.label >= 9 && SP_PLOT_TYPE.person >= 9 && SP_PLOT_TYPE.badge >= 9);

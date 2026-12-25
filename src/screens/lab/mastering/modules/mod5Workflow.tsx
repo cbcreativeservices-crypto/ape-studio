@@ -78,7 +78,7 @@ export function Mod5Workflow({ onAnswered }: ModuleProps) {
           },
           well: (
             <>
-              <Body>Ride FLOW through a common mastering workflow. The order and the scope vary from project to project; the habits do not. Read each stage's detail on the display.</Body>
+              <Body>Ride FLOW through a common mastering workflow. The order and the scope vary from project to project, but good working habits stay the same. Read each stage's detail on the display.</Body>
               <Card tone="accent">
                 <Point title={`${step + 1} · ${cur.name}`}>{cur.detail}</Point>
               </Card>
@@ -89,7 +89,7 @@ export function Mod5Workflow({ onAnswered }: ModuleProps) {
           key: 'inspect', title: 'Inspect the delivery', kind: 'PRACTICE', layout: 'read',
           body: (
             <>
-              <Body>A mix has arrived for the EP. Read the inspection sheet — the flags are what a careful first look turns up before a single note is heard at level.</Body>
+              <Body>A mix has arrived for the EP. Read the inspection sheet — the flags are what a careful first look turns up before you turn the monitors up.</Body>
               <FieldRows rows={INSPECTION_SHEET} />
               <Card>
                 <Point title="Decide">Is this mix ready to master? Three questions back to the client — the version, the bus limiter and the CD deliverable — cost less than a master of the wrong file.</Point>
@@ -128,24 +128,24 @@ export function Mod5Workflow({ onAnswered }: ModuleProps) {
                   and the faceplate note fold under GO DEEPER (Module 1 step 3's
                   pattern). Every word is kept; only the order and the fold change. */}
               <Card tone="accent">
-                <Point title="The habit">Make the change for a reason you can name. Bypass. Match. Listen again. Keep it only if it serves the goal.</Point>
+                <Point title="The habit">Make a change for a reason you can name. Then bypass it, match the levels and listen again. Keep the change only if it serves the goal.</Point>
               </Card>
-              <Body>Set a TILT (a broad brighten or warm; "+4 dB end to end" is ±2 dB at the extremes), then compare WITH EQ against BYPASS. Keep a change only if it still wins at matched level.</Body>
+              <Body>Set a TILT (it makes the whole mix brighter or warmer; "+4 dB end to end" is ±2 dB at the extremes), then compare WITH EQ against BYPASS. Keep a change only if it still wins at matched level.</Body>
               <Card tone="warn">
-                <Point title="Before you switch MATCH off">{unmatchedWarning(current ? mix?.lufs : undefined, current ? eq?.lufs : undefined, 'WITH EQ', '2–3')} Unmatched, nothing replays by itself after a change — you press ▶ each time.</Point>
+                <Point title="Before you switch MATCH off">{unmatchedWarning(current ? mix?.lufs : undefined, current ? eq?.lufs : undefined, 'WITH EQ', '2–3')} With MATCH off, nothing replays by itself after a change. Press ▶ each time.</Point>
               </Card>
               <GoDeeper title="HOW THIS COMPARISON WORKS">
-              <Body>WITH EQ also carries a +{EQ_TRIM_DB} dB output trim, the way a "better" setting usually sneaks in louder (the lab's ceiling at {SAFETY_CEILING_DB} dBFS keeps its peaks safe). A tilt changes the loudness estimate as well as the tone — up or down depending on where the program's energy sits — so watch which way the LUFS readout moves. With MATCH LEVEL on, whichever version reads louder is turned down by the difference between the two loudness estimates, in LU (1 LU = 1 dB), and the tonal decision is the only thing you judge. With MATCH on, moving a fader updates the version you are hearing and plays it again.</Body>
+              <Body>WITH EQ also has a +{EQ_TRIM_DB} dB output trim, because in real work a setting that seems "better" is often just a little louder (the lab's ceiling at {SAFETY_CEILING_DB} dBFS keeps its peaks safe). A tilt changes the loudness estimate as well as the tone — up or down depending on where the program's energy sits — so watch which way the LUFS readout moves. With MATCH LEVEL on, whichever version reads louder is turned down by the difference between the two loudness estimates, in LU (1 LU = 1 dB), and the tonal decision is the only thing you judge. With MATCH on, moving a fader updates the version you are hearing and plays it again.</Body>
               {fresh && mix && eq ? (
                 <Card tone="accent">
                   <Text style={{ color: colors.textPrimary, fontFamily: fonts.barlowMedium, fontSize: 13.5, lineHeight: 18 }}>
                     Measured: BYPASS <Text style={{ color: lufsTint(mix.lufs) }}>{mix.lufs.toFixed(1)} LUFS</Text> · WITH EQ <Text style={{ color: lufsTint(eq.lufs) }}>{eq.lufs.toFixed(1)} LUFS</Text> ({eq.lufs - mix.lufs >= 0 ? '+' : ''}{(eq.lufs - mix.lufs).toFixed(1)} LU).
-                    {matched ? ` Matched: ${eq.matchDb < 0 ? `WITH EQ is played at ${eq.matchDb.toFixed(1)} dB` : mix.matchDb < 0 ? `BYPASS is played at ${mix.matchDb.toFixed(1)} dB` : 'both play as rendered'} so both sit at ${Math.min(mix.lufs, eq.lufs).toFixed(1)} LUFS.` : ' Unmatched: the louder one will read better simply because it is louder.'}
+                    {matched ? ` Matched: ${eq.matchDb < 0 ? `WITH EQ is played at ${eq.matchDb.toFixed(1)} dB` : mix.matchDb < 0 ? `BYPASS is played at ${mix.matchDb.toFixed(1)} dB` : 'both play as rendered'} so both sit at ${Math.min(mix.lufs, eq.lufs).toFixed(1)} LUFS.` : ' Unmatched: the louder one will sound better simply because it is louder.'}
                   </Text>
                 </Card>
               ) : null}
               <Card>
-                <Point title="The faceplate on the glass">The EQ at the settings WITH EQ uses: TILT split between the 200 Hz and 2.5 kHz shelves, the +2 dB OUTPUT trim, and the SAFETY ceiling that holds the trim's peaks. BYPASS shows it bypassed (BYP lit).</Point>
+                <Point title="The faceplate on the display">The EQ at the settings WITH EQ uses: TILT split between the 200 Hz and 2.5 kHz shelves, the +2 dB OUTPUT trim, and the SAFETY ceiling that holds the trim's peaks. BYPASS shows it bypassed (BYP lit).</Point>
               </Card>
               </GoDeeper>
             </>
@@ -161,9 +161,9 @@ export function Mod5Workflow({ onAnswered }: ModuleProps) {
             <>
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
-                <Body>• Inspect (peak meter and DC-offset check before monitoring at level), listen, decide, change, sequence, deliver, check — in roughly that order, with the scope set by the project.</Body>
-                <Body>• Every processing decision is a bypass comparison at matched level.</Body>
-                <Body>• Deliverables follow the destination's CURRENT spec; QC is on the files you send.</Body>
+                <Body>• Inspect (check the peak meter and DC offset before you turn the monitors up), listen, decide, change, sequence, deliver, check — in roughly that order, with the scope set by the project.</Body>
+                <Body>• Before you keep any processing, compare it with BYPASS at matched level.</Body>
+                <Body>• Deliverables follow the destination's CURRENT spec; quality control (QC) is done on the files you send.</Body>
               </Card>
               <KeyTerms terms={KEY_TERMS.workflow} />
             </>

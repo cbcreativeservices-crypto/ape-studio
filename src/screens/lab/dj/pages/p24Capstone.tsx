@@ -63,7 +63,7 @@ import { isEventRender, type EventRender } from '../engine/djEventRender';
 
 const TERMS = [
   { term: 'Signal tracing', def: 'Follow the music from its source, stage by stage — input, channel, fader, mix, output, cable, speaker — and find the LAST place it is still alive. The fault is just after it.' },
-  { term: 'Line check', def: 'Before the doors: every source on its channel, both sides of the PA, the booth, the headphones, the mic, and a short test recording played back.' },
+  { term: 'Line check', def: 'A check before the doors open: every source on its channel, both sides of the PA, the booth, the headphones, the mic, and a short test recording played back.' },
   { term: 'Debrief', def: 'After a fault: what caused it, what evidence showed it, what fixed it, and what will stop it happening again.' },
 ] as const;
 
@@ -256,7 +256,7 @@ function EventTray({ lead, onPower, lastPower, view, setView, onNew, onReplay, s
     <View style={styles.tray}>
       <Text style={styles.block}>POWER · speakers last on, first off</Text>
       <PowerTray onEvent={onPower} lastEvent={lastPower} />
-      {lastPower?.thump ? <TrayNote>To earn the safe power-up, switch everything OFF, then on again in the safe order — or REPLAY THIS EVENT (below).</TrayNote> : null}
+      {lastPower?.thump ? <TrayNote>To reach the goal “Power up safely”, switch everything OFF, then on again in the safe order — or REPLAY THIS EVENT (below).</TrayNote> : null}
       <Row head="SEE">
         <LabChip label="SIGNAL FLOW" selected={view === 'FLOW'} onPress={() => setView('FLOW')} compact />
         <LabChip label="THE BOOTH" selected={view === 'BOOTH'} onPress={() => setView('BOOTH')} compact />
@@ -552,14 +552,14 @@ function PageEvent({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={2}>
         <Do>Open EVENT → POWER and switch the system on in the safe order: the decks and the mixer first, the speakers LAST. Start RECORD. Then open the doors: EVENT → OPEN THE DOORS (or the red card in Step 5).</Do>
-        <P>Then run the show: play deck A to the room; cue deck B in your headphones with its fader down; bring B in and A out with FADERS (CH 1 ↓ under it) — no gap, no clip; switch the mic on and make an announcement the room AND the recorder carry.</P>
+        <P>Then run the show: play deck A to the room; cue deck B in your headphones with its fader down; bring deck B in with FADERS and take deck A out with CH 1 ↓ below it, with no gap and no clip; then switch the mic on and make an announcement that reaches the room AND the recording.</P>
         {silentRoom ? <Note tone="try">The room is silent while music plays: trace it on the board — source, channel, mix, output — and find the last live meter.</Note> : null}
         {trimHotOpen ? <Note tone="try">{`Channel 1 has stopped clipping, but TRIM 1 is still ${dbStr(trimDb(booth.ch[1].trim))}: hotter than channel 2, with no headroom left for a loud bar. Bring it down to +3 dB or less (about 0 dB matches channel 2).`}</Note> : null}
-        {trans.current.failed ? <Note tone="try">{`${trans.current.failed}${faultLive ? ' — fix the event’s fault first.' : ''} Bring CH 1 back up and CH 2 down to try again.`}</Note> : null}
+        {trans.current.failed ? <Note tone="try">{`${trans.current.failed}${faultLive ? ' Fix the event’s fault first.' : ''} Bring CH 1 back up and CH 2 down to try again.`}</Note> : null}
       </Step>
       <Step n={3}>
-        <P>The board is the method: every card’s meter is a tap of the real signal. A dark card after a live one is where to look. The tempos are matched for you, with key lock on, and a playing track repeats its last phrases instead of running out — the lesson here is the system.</P>
-        <Note tone="safety">Real faults at real events: turn the MASTER down before you touch an output cable, never remove a safety ground, and keep your ears protected while you troubleshoot. A hum here is 60 Hz from the power line (50 Hz in many countries).</Note>
+        <P>Use the board to find the fault: every card’s meter shows the real signal at that point. When a dark card comes after a live one, look there. The tempos are matched for you, with key lock on, and a playing track repeats its last phrases instead of running out, so you can keep your attention on the system.</P>
+        <Note tone="safety">At a real event, turn the MASTER down before you touch an output cable, never remove a safety ground, and keep your ears protected while you troubleshoot. A hum here is 60 Hz from the power line (50 Hz in many countries).</Note>
       </Step>
       <Step n={4}>
         <Do>Power up safely, cue privately, make a clean transition, announce to the room and the recording, fix the event’s fault, and debrief it.</Do>
@@ -572,7 +572,7 @@ function PageEvent({ ctx }: { ctx: PageCtx }) {
           question="Mid-set the room goes silent. The MASTER meters still move and the booth monitors still play. Where do you look first?"
           options={['After the mixer: MASTER cables, PA power and input', 'The input selector of the playing channel', 'The headphone blend of cue and master', 'The trim of the deck that is playing']}
           correct={0}
-          explain="The MASTER meters and the booth prove the music reaches the mixer’s outputs. The loss is downstream of the last live meter: the MASTER cables, the PA’s power, its input setting or its level."
+          explain="The MASTER meters and the booth show that the music gets as far as the mixer’s master section. The sound is lost after the last live meter: the MASTER cables, the PA’s power, its input setting or its level."
           wrong={[undefined, 'A wrong selector would silence the channel meter too — and the booth.', 'The headphones are a separate bus; they cannot silence the room.', 'A trim changes the channel’s level; the MASTER meters show the music is there.']}
           onCorrect={() => setCheck(true)}
         />
@@ -586,7 +586,7 @@ function PageEvent({ ctx }: { ctx: PageCtx }) {
           start={openDoors}
           fixed={fixedAll}
           hints={hints}
-          why={two ? 'Both faults are cleared: the room, the booth and the recording carry what they should. Now debrief each one below.' : 'The room, the booth and the recording carry what they should. Now debrief it below — the cause, the evidence, the repair, and how to prevent it.'}
+          why={two ? 'Both faults are cleared: the room, the booth and the recording carry what they should. Now debrief each one below.' : 'The room, the booth and the recording carry what they should. Now debrief the fault below: the cause, the evidence, the repair, and how to prevent it.'}
         />
         {fixedAll
           ? scenario.faults.map((f, i) => (

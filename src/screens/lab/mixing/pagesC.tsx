@@ -26,10 +26,10 @@ const CLASH: MixSettings = { gtr: { faderDb: 4 } };
 
 const EQ_SOLUTIONS: { id: string; name: string; delta: MixSettings; note: string }[] = [
   { id: 'level', name: 'LEVEL — lower the guitar', delta: { gtr: { faderDb: -3 } }, note: 'The simplest fix. The guitar keeps its full tone — it just stops competing.' },
-  { id: 'pan', name: 'PAN — split them apart', delta: { gtr: { faderDb: 4, pan: -60 }, keys: { pan: 45 } }, note: 'Same levels, different addresses. Space solved what volume could not.' },
+  { id: 'pan', name: 'PAN — split them apart', delta: { gtr: { faderDb: 4, pan: -60 }, keys: { pan: 45 } }, note: 'The levels stay the same. The guitar moves to one side and the keys to the other, so the lead has more room at the center.' },
   { id: 'eq', name: 'EQ — cut the guitar where the lead lives', delta: { gtr: { faderDb: 4, eq: { hz: 2600, gainDb: -6, q: 1.2 } } }, note: 'A cut in the collision zone. The guitar dips only where the lead needs the room.' },
-  { id: 'hp', name: 'FILTER — high-pass the guitar', delta: { gtr: { faderDb: 4, hpHz: 350 } }, note: 'Clears the guitar’s low warmth from under everything — subtle here, decisive on dense sessions.' },
-  { id: 'mute', name: 'ARRANGEMENT — mute the guitar', delta: { gtr: { mute: true } }, note: 'The nuclear option — total clarity, at the price of the part. Sometimes correct.' },
+  { id: 'hp', name: 'FILTER — high-pass the guitar', delta: { gtr: { faderDb: 4, hpHz: 350 } }, note: 'This removes the guitar’s low warmth from under the other parts. The change is subtle here, but it can help a lot in a busier mix.' },
+  { id: 'mute', name: 'ARRANGEMENT — mute the guitar', delta: { gtr: { mute: true } }, note: 'This is the most drastic fix. The lead is completely clear, but you lose the guitar part. Sometimes that is the right choice.' },
 ];
 
 function PageEqContext({ ctx }: { ctx: PageCtx }) {
@@ -66,13 +66,13 @@ function PageEqContext({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>FIVE LEGITIMATE FIXES — AUDITION THEM</Eyebrow>
-        <Body>Each one applies a REAL change, level-matched to the clash. There is no single correct answer — there is the smallest change that solves the problem for THIS song.</Body>
+        <Body>Each one applies a REAL change, level-matched to the clash. There is no single correct answer. Look for the smallest change that solves the problem for THIS song.</Body>
         <AbPlayer pb={pb} variants={variants.slice(1)} onPick={setPick} />
         <MixMapArt
           settings={variants.find((v) => v.id === pick)?.settings ?? CLASH}
           anchor="lead"
           only={['lead', 'gtr', 'keys']}
-          title={pick === 'clash' ? 'THE CLASH · GTR +4 dB ON THE LEAD' : `FIX: ${EQ_SOLUTIONS.find((f) => f.id === pick)!.name.split(' — ')[0]}`}
+          title={pick === 'clash' ? 'THE CLASH · GTR +4 dB OVER THE LEAD' : `FIX: ${EQ_SOLUTIONS.find((f) => f.id === pick)!.name.split(' — ')[0]}`}
           state="LEAD RINGED"
         />
         {pick === 'eq' || pick === 'hp' ? (
@@ -87,19 +87,19 @@ function PageEqContext({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card tone="note">
         <Eyebrow>TWO HABITS THAT KEEP EQ HONEST</Eyebrow>
-        <Body>Judge EQ IN CONTEXT — endless soloing optimizes a track for a world where it plays alone. And after any boost, ask: did that fix the tone, or just make the track LOUDER? (If louder: undo, and match levels before judging.) For the full EQ toolkit — shelves, Q, dynamic EQ — the EQ Lab goes deep; this page is about the mix decision.</Body>
+        <Body>Judge EQ IN CONTEXT. A track you EQ only in solo may sound great alone but not fit the mix. And after any boost, ask: did that fix the tone, or just make the track LOUDER? (If louder: undo, and match levels before judging.) For the full EQ toolkit — shelves, Q, dynamic EQ — the EQ Lab goes deep; this page is about the mix decision.</Body>
         <OpenLabLink route="EqLabHome" label="OPEN THE EQ LAB" />
       </Card>
       <UnderstandingCheck
-        question="Kick and bass blur into one woolly low end. The mix-context first move is:"
+        question="Kick and bass blur into one woolly low end. What is a good first move?"
         options={['Boost the kick’s low end so it clearly wins the range', 'Give one of them the very bottom; carve the other around it', 'Turn both of them up so both stay audible', 'Add a sub-bass enhancer across the mix bus']}
         correct={1}
-        explain="Two sounds cannot both own the same octave. Decide the owner (kick OR bass takes the very bottom), then clear the other out of that pocket — a cut, a filter, or level. Separation is a decision before it is a setting."
+        explain="Two sounds that fill the same low range blur together. First decide which one gets the very bottom (kick OR bass). Then clear the other one out of that range with a cut, a filter, or a lower level."
         wrong={[
           'Boosting the kick adds MORE energy to the crowded octave — the blur gets louder, not clearer.',
           undefined,
-          'Both-up is how low end swallows a mix. The range is full; adding level cannot un-share it.',
-          'A bus enhancer multiplies the problem across everything. Fix the two tracks that are fighting.',
+          'Turning both up makes the low end swallow the rest of the mix. They still share the same range, so the blur stays.',
+          'An enhancer on the mix bus adds even more low end to the whole mix. Fix the two tracks that are fighting.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -112,9 +112,9 @@ function PageEqContext({ ctx }: { ctx: PageCtx }) {
 
 const COMP_PARAMS = [
   { id: 'threshold', name: 'THRESHOLD', blurb: 'The level where the compressor starts working. Below it: untouched.' },
-  { id: 'ratio', name: 'RATIO', blurb: 'How firmly it turns down what crosses the threshold. 4:1 = every 4 dB over comes out as 1 dB.' },
+  { id: 'ratio', name: 'RATIO', blurb: 'How firmly it turns down what crosses the threshold. 4:1 = every 4 dB over the threshold comes out as 1 dB over.' },
   { id: 'attack', name: 'ATTACK', blurb: 'How fast it grabs. This shapes the FRONT of every note — the punch.' },
-  { id: 'release', name: 'RELEASE', blurb: 'How fast it lets go. This shapes the TAIL — the groove’s breathing.' },
+  { id: 'release', name: 'RELEASE', blurb: 'How fast it lets go. This shapes the TAIL of every note and changes how the groove feels.' },
   { id: 'makeup', name: 'MAKEUP GAIN', blurb: 'Restores the level the compression removed — so you can compare honestly.' },
 ] as const;
 
@@ -142,32 +142,32 @@ function PageCompression({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>A compressor is an automatic fader that reacts in milliseconds. What it really controls is not “how compressed” — it is the SHAPE of every note: the grab and the letting-go.</Lead>
+      <Lead>A compressor is an automatic fader that reacts in milliseconds. What it really changes is the SHAPE of every note: how fast the level is pulled down, and how fast it comes back.</Lead>
       <Card>
         <Eyebrow>THE FIVE PARAMETERS</Eyebrow>
         <ConceptList items={COMP_PARAMS.map((p) => ({ id: p.id, name: p.name, blurb: p.blurb }))} opened={opened} onOpen={(id) => setOpened((s) => new Set(s).add(id))} />
       </Card>
       <Card>
         <Eyebrow>HEAR THE ENVELOPE CHANGE</Eyebrow>
-        <Prompt>The snare, alone, three ways — all level-matched, same threshold and ratio. Only ATTACK differs. Listen to the front of each hit.</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={setPick} note="Loudness is matched, so the difference you hear is pure envelope. Which one you PREFER depends on the song — that part is yours." />
+        <Prompt>Here is the snare alone, three ways, all level-matched: no compressor, a fast attack and a slow attack. The last two share the same threshold and ratio, and only ATTACK differs. Listen to the front of each hit.</Prompt>
+        <AbPlayer pb={pb} variants={variants} onPick={setPick} note="Loudness is matched, so the difference you hear is the shape of each hit, called its envelope. Which one you PREFER depends on the song, and the choice is yours." />
         <CompArt settings={(variants.find((v) => v.id === pick)?.settings.snare?.comp as CompSettings | undefined) ?? null} />
-        <Text style={styles.fixName}>The picture follows the button you press: the compressor’s knobs at that version’s settings, one real snare hit from the session before (gray) and after (amber), and the gain the compressor applies.</Text>
+        <Text style={styles.fixName}>The picture follows the button you press: the compressor’s knobs at that version’s settings, one real snare hit from the session, before compression (gray) and after it (amber), and the gain the compressor applies.</Text>
       </Card>
       <Card tone="note">
         <Eyebrow>THE HONEST COMPARISON RULE</Eyebrow>
-        <Body>A compressor without makeup gain sounds “worse” (quieter); with generous makeup it sounds “better” (louder). Neither is a judgment of the compression. Bypass-compare at MATCHED loudness — this lab does it for you; in your DAW, you do it with makeup gain.</Body>
+        <Body>A compressor without makeup gain sounds “worse” (quieter); with generous makeup it sounds “better” (louder). Neither tells you if the compression itself helped. Compare with the compressor on and bypassed at MATCHED loudness. This lab matches it for you; in your DAW, you do it with makeup gain.</Body>
       </Card>
       <UnderstandingCheck
-        question="You want the snare to keep its crack but sit steadier in the mix. Which parameter is the conversation?"
+        question="You want the snare to keep its crack but sit steadier in the mix. Which parameter matters most here?"
         options={['Ratio — reach for more of it', 'Attack — slow it down so the crack escapes the clamp', 'Makeup gain — turn the whole thing up after', 'Threshold — set it above the snare entirely']}
         correct={1}
-        explain="Attack decides whether the transient escapes before compression lands. Slower attack = the crack passes, the body gets controlled. Ratio decides how firmly; attack decides WHAT gets caught."
+        explain="Attack decides whether the transient (the crack at the very start) gets through before the compressor turns the level down. With a slower attack, the crack passes and the body gets controlled. Ratio decides how firmly the level is turned down; attack decides WHAT gets caught."
         wrong={[
           'Ratio sets how hard everything caught is turned down — it cannot tell the crack apart from the body.',
           undefined,
-          'Makeup restores level after the fact — the envelope was already decided upstream.',
-          'A threshold the snare never crosses means no compression at all — steadiness unchanged.',
+          'Makeup gain only turns the level back up afterward. By then the compressor has already shaped each hit.',
+          'A threshold the snare never crosses means no compression at all, so the snare gets no steadier.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -215,27 +215,27 @@ function PageReverbDelay({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={styles.page}>
 {/* BM-01 (owner 2026-11-15: "build waves 1 thru 3", D62): one plain first line; the lede is trimmed so the page reads no longer. */}
-      <Lead>Reverb is the sound of a room; delay is a distinct echo. Both answer the DEPTH question: what is close, what is far? The fastest way to a coherent mix: one shared space, fed by sends (copies of each track).</Lead>
+      <Lead>Reverb is the sound of a room; delay is a distinct echo. Both answer the DEPTH question: what is close, what is far? A good start is one shared space, fed by sends (copies of each track), so the parts belong together.</Lead>
       <Card>
         <Eyebrow>THE DEPTH VOCABULARY</Eyebrow>
-        <Body>DRY/WET is how much room rides along. On a send-fed return, set the reverb 100 % wet; the send sets how much room. PRE-DELAY is the gap before the room answers — longer keeps the source up front. DECAY is how long the room hangs on. A short reverb places a part in a room; a long reverb makes it sound bigger and dreamier. Delays locked to the tempo disappear into the groove; unlocked ones float on top.</Body>
+        <Body>DRY/WET sets how much reverb (wet) you hear next to the plain sound (dry). On a return fed by sends, set the reverb 100 % wet; the send sets how much reverb you hear. PRE-DELAY is the gap before the reverb starts, and a longer gap keeps the source up front. DECAY is how long the reverb takes to fade. A short reverb places a part in a room; a long reverb makes it sound bigger and dreamier. Delays locked to the tempo blend into the groove; delays that are not locked stand out more.</Body>
       </Card>
       <Card>
         <Eyebrow>ONE ROOM GLUES THE BAND</Eyebrow>
         <Prompt>Three versions, level-matched: no space at all, a single shared plate reverb fed by four sends, and everything drowned.</Prompt>
         <SpaceArt settings={variants.find((v) => v.id === pick)?.settings ?? {}} on={pick !== 'dry'} />
-        <AbPlayer pb={pb} variants={variants} onPick={setPick} note="The shared room is ONE reverb with four sends into it — the parts start to feel like they were played in the same place. Drowned is the classic beginner mix: depth everywhere is depth nowhere." />
+        <AbPlayer pb={pb} variants={variants} onPick={setPick} note="The shared room is ONE reverb with four sends into it — the parts start to feel like they were played in the same place. Drowned is a common beginner mix: when every part has that much reverb, nothing sounds close anymore." />
       </Card>
       <UnderstandingCheck
         question="Why feed one shared reverb from sends instead of inserting a separate reverb on each track?"
         options={['It saves CPU — one reverb instead of eight is the main engineering point', 'Shared space glues the parts, and sends keep each dry level intact', 'Insert reverbs are lower quality than send reverbs by design', 'Because classic professional consoles only ever had one reverb']}
         correct={1}
-        explain="A send is an adjustable COPY: the dry track keeps playing at full strength while its copy visits the shared room. Everyone visiting the SAME room is what reads as “a band in a place” rather than eight tracks in eight aquariums."
+        explain="A send is an adjustable COPY: the dry track keeps playing at full strength while its copy goes to the shared reverb. When the parts share the SAME room, they sound like one band playing in one place, not like eight tracks in eight different rooms."
         wrong={[
-          'It does save CPU — but that is a bonus, not the reason. The reason is coherence.',
+          'It does save CPU — but that is a bonus, not the reason. The reason is that the parts sound like they belong together.',
           undefined,
-          'An insert reverb is the same algorithm — the difference is routing: insert processes the WHOLE signal, a send processes a copy.',
-          'History rhymes with the practice, but the modern reason stands on its own: shared space, independent dry levels.',
+          'An insert reverb can be the very same reverb. The difference is routing: an insert processes the WHOLE signal, and a send feeds the reverb a copy.',
+          'Engineers do not share a reverb today just because of old gear. They do it because the parts share one space while each keeps its own dry level.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -272,7 +272,7 @@ function PageSixTerms({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={styles.page}>
 {/* BM-01 (owner 2026-11-15: "build waves 1 thru 3", D62): one plain first line; the lede is trimmed so the page reads no longer. */}
-      <Lead>Routing means where each sound goes after its channel. Six terms carry most of it, and they are the most-confused words in mixing: learn them by what actually TRAVELS, audio or just control.</Lead>
+      <Lead>Routing means where each sound goes after its channel. Six terms cover most of it, and people often mix them up. Learn them by what actually TRAVELS: audio, or only control.</Lead>
       <Card>
         <Eyebrow>WHAT EACH ONE ACTUALLY DOES</Eyebrow>
         {/* BM-02 (owner 2026-11-15: "build waves 1 thru 3", D62): the drawing
@@ -298,13 +298,13 @@ function PageSixTerms({ ctx }: { ctx: PageCtx }) {
       </Card>
       <UnderstandingCheck
         question="Drum SUBGROUP vs drum VCA — what is the real difference?"
-        options={['They are simply two names for the same drum rig', 'Audio sums THROUGH a subgroup; a VCA only turns the gains together', 'A VCA sounds noticeably warmer than a subgroup does', 'Subgroups are the analog version; VCAs are the digital one']}
+        options={['They are simply two names for the same drum rig', 'Audio sums THROUGH a subgroup; a VCA only moves the gains together', 'A VCA sounds noticeably warmer than a subgroup does', 'Subgroups are the analog version; VCAs are the digital one']}
         correct={1}
         explain="Audio flows THROUGH a subgroup — so one compressor there squeezes the whole kit. A VCA is remote control for the channel gains: convenient, but there is no summed path to process."
         wrong={[
           'They are routinely confused, and the difference decides whether shared processing is even possible.',
           undefined,
-          'Neither has a sound — one is a signal path, the other is a control relationship.',
+          'Neither has a sound — one is a signal path, and the other only controls levels.',
           'Both exist in analog and digital consoles alike — the technology is not the difference.',
         ]}
         onCorrect={() => setCheckDone(true)}
@@ -333,22 +333,22 @@ function PagePrePost({ ctx }: { ctx: PageCtx }) {
   useEffect(() => {
     if (Platform.OS !== 'ios') return;
     AccessibilityInfo.announceForAccessibility(
-      `Reverb post fader ${verbGain > 0 ? 'receiving' : 'silent'}. Headphones pre fader ${cueGain > 0 ? 'receiving' : 'silent'}.`,
+      `Reverb, post-fader: ${verbGain > 0 ? 'receiving' : 'silent'}. Headphones, pre-fader: ${cueGain > 0 ? 'receiving' : 'silent'}.`,
     );
   }, [busKey]);
 
   const goals = [
-    { label: 'Pull the fader on the cue rig', hit: faderPulled },
+    { label: 'Pull the lead fader all the way down', hit: faderPulled },
     { label: 'Solve the double-routing case', hit: detective === 'right' },
     { label: 'Pass the check', hit: checkDone },
   ];
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>A send is a COPY of your channel — and WHERE the copy is tapped decides everything. Post-fader copies follow your mix; pre-fader copies ignore it.</Lead>
+      <Lead>A send is a COPY of your channel, and it matters WHERE the copy is taken. A post-fader copy is taken after the fader, so it follows your fader moves. A pre-fader copy is taken before the fader, so it ignores them.</Lead>
       <Card>
         <Eyebrow>PRE VS POST, WHERE IT MATTERS</Eyebrow>
-        <Prompt>The singer’s headphone mix is fed by a PRE-fader send; the reverb by a POST-fader send. Pull the lead’s fader all the way down and watch what each destination receives.</Prompt>
+        <Prompt>The singer’s headphone mix (the cue mix) is fed by a PRE-fader send; the reverb by a POST-fader send. Pull the lead’s fader all the way down and watch what each destination receives.</Prompt>
         <Row>
           <Btn label={faderPulled ? 'FADER: PULLED (−∞)' : 'FADER: 0 dB'} tone={faderPulled ? 'primary' : 'plain'} selected={faderPulled} onPress={() => setFaderPulled((v) => !v)} a11y="Toggle the lead fader between 0 dB and pulled down" />
         </Row>
@@ -356,7 +356,7 @@ function PagePrePost({ ctx }: { ctx: PageCtx }) {
         <Text style={styles.busLine} accessibilityLiveRegion="polite">
           REVERB (post): {verbGain > 0 ? 'receiving' : 'SILENT'} · HEADPHONES (pre): {cueGain > 0 ? 'receiving' : 'SILENT'}
         </Text>
-        <Body>{faderPulled ? 'The reverb died with the fader — post-fader follows your mix moves. The singer still hears themselves — pre-fader ignores the fader. That is why cue mixes are usually pre and effects are usually post (conventions vary by desk — always check yours).' : 'Both destinations receive. Now pull the fader.'}</Body>
+        <Body>{faderPulled ? 'The reverb went silent, because a post-fader send follows the fader. The singer still hears their own voice, because a pre-fader send ignores the fader. That is why cue mixes are usually pre-fader and effects are usually post-fader. Mixers differ, so always check yours.' : 'Both destinations receive. Now pull the fader.'}</Body>
       </Card>
       <Card>
         <Eyebrow>THE DOUBLE-ROUTING CASE</Eyebrow>
@@ -366,19 +366,19 @@ function PagePrePost({ ctx }: { ctx: PageCtx }) {
           <Btn label="TWO LIVE PATHS TO THE MIX" tone={detective === 'right' ? 'primary' : 'plain'} onPress={() => setDetective('right')} a11y="Answer: two live paths to the mix" />
         </Row>
         {detective === 'right' ? <DoubleRouteArt /> : null}
-        {detective === 'right' ? <Body>✓ The channel reaches the mix TWICE — main out plus the forgotten send’s copy. The fader only controls one of them. Kill the extra path; the fader tells the truth again.</Body> : null}
-        {detective === 'wrong' ? <Body>The fader works — on the path it owns. The clue is “barely changes”: something ELSE also carries this channel to the mix. Look at the send.</Body> : null}
+        {detective === 'right' ? <Body>✓ The channel reaches the mix TWICE — main out plus the forgotten send’s copy. The fader controls only one of them. Turn off the extra path, and the fader controls the whole level again.</Body> : null}
+        {detective === 'wrong' ? <Body>The fader works, but it controls only one path. The clue is “barely changes”: something ELSE also carries this channel to the mix. Look at the send.</Body> : null}
       </Card>
       <UnderstandingCheck
-        question="Mid-take, the engineer nudges the lead’s FADER down 4 dB. What does the singer hear in their pre-fed headphones?"
+        question="Mid-take, the engineer nudges the lead’s FADER down 4 dB. What does the singer hear in headphones fed by a PRE-fader send?"
         options={['Their voice drops by the same 4 dB', 'No change — the pre-fader copy ignores the fader', 'Their voice disappears entirely from the cue', 'Only the reverb in the cue gets quieter']}
         correct={1}
-        explain="Pre-fader means the copy is tapped BEFORE the fader — the cue feed never hears mix moves. That is the whole point: the engineer can mix freely without yanking the singer’s reference around."
+        explain="Pre-fader means the copy is tapped BEFORE the fader, so fader moves never reach the singer’s headphones. That is the whole point: the engineer can mix freely without changing what the singer hears."
         wrong={[
           'That is what a POST-fader feed would do — and why cues are rarely fed post.',
           undefined,
-          'Nothing was muted — the fader moved 4 dB, and the pre tap never sees the fader at all.',
-          'The cue in this rig is the pre send itself; the reverb is a different, post-fed destination.',
+          'Nothing was muted. The fader moved 4 dB, and the pre-fader copy is taken before the fader.',
+          'In this setup, the headphones get only the pre-fader send. The reverb is a separate destination, fed by a post-fader send.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />

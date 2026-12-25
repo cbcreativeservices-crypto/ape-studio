@@ -5,6 +5,7 @@
  * items: F9_ITEMS.md; report: F9_REPORT.md.
  *
  * Every test here would have failed before its change.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -122,7 +123,7 @@ describe('MS-04 · lesson 1: the grid in two groups first, the warning shortened
   it('the note is shorter than before and drops the jargon list', () => {
     assert.ok(D.CLASS_NOTE.length < 200, `${D.CLASS_NOTE.length}`);
     assert.doesNotMatch(D.CLASS_NOTE, /acoustic directivity design|transducer principle/);
-    assert.match(D.CLASS_NOTE, /not equivalent categories/);
+    assert.match(D.CLASS_NOTE, /The two groups describe different things, so one microphone can be in both/);
   });
   it('the card’s class line uses the group names', () => {
     assert.match(types, /<Text style=\{styles\.detailKlass\}>\{MIC_CLASS_NAMES\[t\.klass\]\}<\/Text>/);

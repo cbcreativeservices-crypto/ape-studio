@@ -35,7 +35,7 @@ const COMPRESSION: readonly Q[] = [
     why: {
       '4 dB': 'That is the ratio’s first number, not the result. At 4:1, how many dB come out for every 4 dB that go in above the threshold?',
       '8 dB': 'That would be 1:1, no compression at all. At 4:1 the RATIO lets only part of the 8 dB through.',
-      '32 dB': 'A compressor can only shrink the overshoot, never grow it past the 8 dB that went in.',
+      '32 dB': 'A compressor only makes the part above the threshold smaller. It never makes that part bigger than the 8 dB that went in.',
     },
   },
   {
@@ -64,7 +64,7 @@ const COMPRESSION: readonly Q[] = [
     explanation: 'Attack sets how fast the compressor clamps once the signal crosses the threshold. A slower attack lets most of the first few milliseconds — the hit — through, then controls what follows. A very fast attack dulls the hit itself.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'The fastest attack, such as 0.5 ms': 'Look at the ATTACK key: 0.5 ms FAST clamps instantly, so the hit itself gets caught and dulled.',
+      'The fastest attack, such as 0.5 ms': 'Tap SPEED and look at ATTACK: 0.5 ms FAST clamps almost at once, so the hit itself gets caught and dulled.',
       'A higher ratio': 'RATIO sets how hard it squeezes, not how soon. The hit still gets caught if the clamp arrives too early.',
       'More makeup gain': 'MAKEUP raises the whole output after compression; it does not change when the compressor acts on the hit.',
     },
@@ -82,9 +82,9 @@ const COMPRESSION: readonly Q[] = [
     explanation: 'Compression lowers the peaks, so the track gets quieter overall. Makeup gain raises everything back up. When comparing, match the levels — louder tends to sound "better" to the ear.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Setting how fast the compressor reacts once a peak crosses the line': 'How fast it reacts is ATTACK, and RELEASE for letting go. MAKEUP comes after all of that.',
+      'Setting how fast the compressor reacts once a peak crosses the line': 'ATTACK sets how fast the compressor reacts, and RELEASE sets how fast it lets go. MAKEUP comes after all of that.',
       'Setting the level the signal must reach before compression starts': 'The level where compression starts is THRESHOLD. MAKEUP does not decide when anything happens.',
-      'Stopping the output from ever going past a fixed ceiling, like a limiter': 'A fixed ceiling is a limiter’s CEILING. MAKEUP can push the output up, not hold it down.',
+      'Stopping the output from ever going past a fixed ceiling, like a limiter': 'Holding the output under a fixed ceiling is a limiter’s job. MAKEUP can push the output up, not hold it down.',
     },
   },
 ];
@@ -142,7 +142,7 @@ const GATE: readonly Q[] = [
     explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A longer release does not stop the flicker; it only makes each close gentler.',
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Shorten the RELEASE as far as it goes': 'A faster release closes the gate deeper on every wobble, so the flicker gets worse. Try PINK NOISE, THRESH −30 dB, HOLD 0 ms and RLS 20 ms FAST.',
+      'Shorten the RELEASE as far as it goes': 'With a faster release, the gate closes further on every wobble, so the flicker gets worse. Try PINK NOISE, THRESH −30 dB, HOLD 0 ms and RLS 20 ms FAST.',
       'Set the RANGE to full silence': 'A deeper floor makes each flicker MORE obvious. Read the line under −70 dB SILENCE in the RANGE key.',
       'Remove the HOLD entirely': 'HOLD is what steadies the gate, so without it the flicker gets worse, not better.',
     },
@@ -182,7 +182,7 @@ const LIMITER: readonly Q[] = [
     explanation: 'A limiter behaves like a compressor with an infinite ratio: above the ceiling the transfer curve goes flat. Below it the signal passes untouched.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'The output always sits exactly at it, whatever the input does': 'Below the ceiling the signal passes untouched, so quiet parts stay quiet. Try a ceiling below and above the source’s −20 dBFS peaks.',
+      'The output always sits exactly at it, whatever the input does': 'Below the ceiling the signal passes untouched, so quiet parts stay quiet. Try one ceiling below the source’s −20 dBFS peaks, then one above them.',
       'Anything below it is turned up until it reaches the ceiling': 'A limiter only turns peaks down; it never raises quiet parts toward the CEILING.',
       'It sets how fast the limiter recovers after each peak': 'Recovery speed is RELEASE (RLS), a separate key. CEILING is about level, not time.',
     },
@@ -200,7 +200,7 @@ const LIMITER: readonly Q[] = [
     why: {
       '20 dB': '−20 dBFS is where the peaks sit, not how much they are turned down. Count only the part above the CEILING.',
       '25 dB': 'That number is the CEILING setting itself. Gain reduction is how far the peaks have to come down to reach it.',
-      '45 dB': 'Adding the two levels overshoots: the peaks only need to come down to the ceiling, not toward silence.',
+      '45 dB': 'That adds the two levels together, which is far too much. The peaks only need to come down as far as the ceiling.',
     },
   },
   {
@@ -213,10 +213,10 @@ const LIMITER: readonly Q[] = [
       'Anywhere — the order of processors never matters',
     ],
     correct: 'At or near the very end, as the final safety net',
-    explanation: 'Its job is a guaranteed ceiling. Any stage placed after it could push the level back over, so it normally sits last.',
+    explanation: 'A limiter’s job is to keep the output from going over the ceiling. Any stage placed after it could push the level back over the ceiling, so the limiter normally sits last.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'First, before any EQ, so the EQ gets a steady level': 'Anything after the limiter, like an EQ boost, can push the peaks back over the CEILING it just set.',
+      'First, before any EQ, so the EQ gets a steady level': 'Anything after the limiter, like an EQ boost, can push the peaks back over the limiter’s CEILING.',
       'Before the gate, so the gate never sees loud peaks': 'Placing it before other stages lets them change the level again, so its CEILING no longer holds at the output.',
       'Anywhere — the order of processors never matters': 'Order matters here: the CEILING is only a guarantee for the signal leaving the limiter, not for what later stages do.',
     },
@@ -236,7 +236,7 @@ const LIMITER: readonly Q[] = [
     why: {
       'A limiter set to 0 dBFS reacts more slowly and lets the first peak through': 'Where the CEILING sits does not change how fast the limiter reacts. The margin is there for something that happens later.',
       'Meters cannot display 0 dBFS, so you could not see what the master does': 'Meters show 0 dBFS perfectly well. The worry is about what happens after the master leaves the limiter.',
-      'It makes the master louder than a ceiling at 0 dBFS would': 'A ceiling of −1 holds the peaks 1 dB lower, so the master gets a touch quieter, not louder.',
+      'It makes the master louder than a ceiling at 0 dBFS would': 'A ceiling of −1 dBTP holds the peaks 1 dB lower, so the master gets a touch quieter, not louder.',
     },
   },
 ];
@@ -260,18 +260,18 @@ const DEESSER: readonly Q[] = [
     id: 'why-not-eq',
     prompt: 'Why is a de-esser often a better tool for sibilance than a fixed EQ cut?',
     options: [
-      'It turns down only while an S is present, so the vowels keep their brightness',
+      'It acts only while an S is present, so the vowels keep their brightness',
       'It cuts the high frequencies all the time, the same way a fixed EQ does',
       'It works on the low end instead of the highs, where the S really lives',
       'It makes every consonant louder so the S stands out less in the mix',
     ],
-    correct: 'It turns down only while an S is present, so the vowels keep their brightness',
-    explanation: 'An EQ cut is always on, so it dulls every vowel and breath along with the S. A de-esser only moves while its detector hears hiss.',
+    correct: 'It acts only while an S is present, so the vowels keep their brightness',
+    explanation: 'An EQ cut is always on, so it dulls every vowel and breath along with the S. A de-esser turns the sound down only while its detector hears hiss.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'It cuts the high frequencies all the time, the same way a fixed EQ does': 'A cut that is always on is what STATIC EQ CUT shows: every vowel loses its brightness along with the S.',
       'It works on the low end instead of the highs, where the S really lives': 'Sibilance is high-frequency hiss, so a tool working on the low end would miss it entirely.',
-      'It makes every consonant louder so the S stands out less in the mix': 'A de-esser only ever turns down; it never raises consonants. Watch the gain element in the signal path.',
+      'It makes every consonant louder so the S stands out less in the mix': 'A de-esser only ever turns sound down; it never makes consonants louder. Watch the gain element in the signal path.',
     },
   },
   {
@@ -279,16 +279,16 @@ const DEESSER: readonly Q[] = [
     prompt: 'In a de-esser, where does the band-pass filter sit?',
     options: [
       'In the side chain, shaping only what the detector listens to',
-      'In the signal path, cutting the highs from the whole voice',
+      'In the main path, cutting the highs from the whole voice',
       'After the gain element, cleaning up what is left over',
       'Nowhere — a de-esser uses a high shelf instead',
     ],
     correct: 'In the side chain, shaping only what the detector listens to',
-    explanation: 'The filter is not in the audio path. It only decides what the detector hears, so the decision is made on the hiss while the whole voice passes through until the gain moves.',
+    explanation: 'The filter is not in the audio path. It only decides what the detector hears, so the decision is made on the hiss alone. The voice you hear never goes through this filter.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'In the signal path, cutting the highs from the whole voice': 'If the filter sat in the audio path, the whole voice would lose its highs all the time, like STATIC EQ CUT.',
-      'After the gain element, cleaning up what is left over': 'Follow WALK THE SIGNAL: after the gain element comes the output, and no filter sits there.',
+      'In the main path, cutting the highs from the whole voice': 'If the filter sat in the audio path, the whole voice would lose its highs all the time, like STATIC EQ CUT.',
+      'After the gain element, cleaning up what is left over': 'Follow WALK THE SIGNAL: no filter cleans up the voice after the gain element.',
       'Nowhere — a de-esser uses a high shelf instead': 'The lab’s path drawing names a Band-pass filter block. A shelf would be an EQ move on the voice itself.',
     },
   },
@@ -355,12 +355,12 @@ const DELAY: readonly Q[] = [
       'Whether the repeats bounce between the left and right speakers',
     ],
     correct: 'How much of each echo feeds the next one, so how long the trail lasts',
-    explanation: 'At 75% feedback each repeat is 75% of the one before, so the trail fades slowly. Spacing never changes with feedback — that is TIME. Near 100% the repeats barely fade; past it they build up and run away.',
+    explanation: 'At 75% feedback each repeat is 75% of the one before, so the trail fades slowly. Feedback never changes the spacing between repeats; TIME sets that. Near 100% the repeats barely fade; past it they build up and run away.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The time between one repeat and the next, in milliseconds': 'Spacing is DELAY TIME (TIME). Change FDBK and watch: the gaps between repeats stay the same.',
       'The balance between the dry sound and the echoes you hear': 'The dry-to-echo balance is MIX. FEEDBACK works inside the echo loop, not on the blend.',
-      'Whether the repeats bounce between the left and right speakers': 'Bouncing between speakers is PING-PONG, a key of its own.',
+      'Whether the repeats bounce between the left and right speakers': 'Bouncing between speakers is PING-PONG, a setting under the COLOR key.',
     },
   },
   {
@@ -394,8 +394,8 @@ const DELAY: readonly Q[] = [
     explanation: 'Each darker repeat recedes into the background, the way echoes do in a real space. Full-range repeats stack up and compete with the dry sound.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'So the repeats arrive sooner, closing the gap after the dry sound': 'When repeats arrive is DELAY TIME. REPEAT DAMPING changes the tone of each repeat, not when it lands.',
-      'So there are more repeats before the echo trail dies away': 'How long the trail lasts is mostly FEEDBACK. Damping darkens each repeat; if anything, the trail fades a little sooner.',
+      'So the repeats arrive sooner, closing the gap after the dry sound': 'DELAY TIME sets when the repeats arrive. REPEAT DAMPING changes the tone of each repeat, not when it lands.',
+      'So there are more repeats before the echo trail dies away': 'How long the trail lasts depends mostly on FEEDBACK. Damping darkens each repeat; if anything, the trail fades a little sooner.',
       'So the delay stays in time with the song when the tempo changes': 'Staying in time is about DELAY TIME matching the tempo. Damping only changes how bright each repeat is.',
     },
   },
@@ -413,10 +413,10 @@ const REVERB: readonly Q[] = [
       'The room is 60 meters long',
     ],
     correct: 'The reverb tail takes 2 seconds to fall by 60 dB',
-    explanation: 'RT60 is a TIME: how long the decay takes to fall 60 dB from where it starts. How loud the reverb is belongs to MIX, and when it starts belongs to PRE-DELAY.',
+    explanation: 'RT60 is a TIME: how long the reverb takes to fall 60 dB from where it starts. MIX sets how loud the reverb is, and PRE-DELAY sets when it starts.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'The reverb is twice as loud as the dry sound': 'How loud the reverb is belongs to MIX. RT60 is measured in seconds, so it describes a time.',
+      'The reverb is twice as loud as the dry sound': 'MIX sets how loud the reverb is. RT60 is measured in seconds, so it describes a time.',
       '2 seconds pass before the reverb starts': 'The wait before the reverb begins is PRE-DELAY, and it is measured in milliseconds.',
       'The room is 60 meters long': 'The 60 in RT60 is not a length. On EXPLORE, the RT60 readout is named DECAY TIME.',
     },
@@ -457,7 +457,7 @@ const REVERB: readonly Q[] = [
     prompt: 'A source sounds far away and washed out. What is the most direct fix?',
     options: ['Lower the reverb MIX', 'Raise the RT60', 'Set pre-delay to 0 ms', 'Reduce the HF damping'],
     correct: 'Lower the reverb MIX',
-    explanation: 'Mix is the dry-to-reverb balance. A little places a source in a space; too much pushes it to the back and blurs clarity.',
+    explanation: 'Mix is the dry-to-reverb balance. A little places a source in a space; too much pushes it to the back and makes it less clear.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Raise the RT60': 'A longer RT60 adds even more tail, so the source sounds farther away, not closer.',
@@ -482,9 +482,9 @@ const CHORUS: readonly Q[] = [
     explanation: 'The copy sits a few tens of milliseconds behind and its timing drifts, so its pitch wavers slightly. It beats against the steady dry voice — like two players who are never perfectly together.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Two identical copies panned hard left and right, with no delay between them': 'Identical copies with no delay never drift against each other, so there is nothing to beat. Look at what VOICE DELAY and RATE do on OUT.',
-      'A bank of narrow EQ boosts that sweeps slowly up and down the spectrum': 'EQ changes level at fixed frequencies; it cannot make a pitch waver. This lab has no EQ key at all.',
-      'A long reverb tail that fills the space between the notes you play': 'Reverb is many reflections dying away: it blurs the sound but has no steady wobble. This lab adds no room.',
+      'Two identical copies panned hard left and right, with no delay between them': 'Identical copies with no delay never drift against each other, so you hear no wobble between them. Look at what VOICE DELAY and RATE do on OUT.',
+      'A bank of narrow EQ boosts that sweeps slowly up and down the spectrum': 'EQ only makes frequencies louder or quieter; it cannot make a pitch waver. This lab has no EQ key at all.',
+      'A long reverb tail that fills the space between the notes you play': 'Reverb is many reflections dying away: it blurs the sound but has no steady wobble. This lab adds no reverb.',
     },
   },
   {
@@ -531,7 +531,7 @@ const CHORUS: readonly Q[] = [
     prompt: 'You push the chorus RATE up to about 3 Hz. How does it tend to sound?',
     options: ['Seasick and out of tune', 'Smoother and more subtle', 'Like a longer echo', 'Exactly the same, only louder'],
     correct: 'Seasick and out of tune',
-    explanation: 'Rate is the speed of the wobble. Slow rates give a gentle shimmer; fast rates make the pitch movement obvious, which reads as detuning.',
+    explanation: 'Rate is the speed of the wobble. Slow rates give a gentle shimmer; fast rates make the pitch movement obvious, so it sounds out of tune.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Smoother and more subtle': 'Smooth and subtle is the slow end of RATE, around 0.1–0.25 Hz. Faster means the pitch swings more often, not less.',
@@ -548,7 +548,7 @@ const FLANGER: readonly Q[] = [
     prompt: 'A flanger’s center delay is 2 ms. How far apart are its comb notches?',
     options: ['500 Hz', '2 Hz', '200 Hz', '2,000 Hz'],
     correct: '500 Hz',
-    explanation: 'Notch spacing is 1 ÷ delay time: 1 ÷ 0.002 s = 500 Hz. A shorter delay spreads the notches further apart; a longer one packs them closer.',
+    explanation: 'Notch spacing is 1 ÷ delay time: 1 ÷ 0.002 s = 500 Hz. A shorter delay spreads the notches farther apart; a longer one packs them closer together.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       '2 Hz': 'That reads the 2 in 2 ms as hertz. Notch spacing is 1 divided by the delay in seconds, so convert milliseconds to seconds first.',
@@ -569,7 +569,7 @@ const FLANGER: readonly Q[] = [
     explanation: 'The flanger’s short delay produces an even comb. The phaser’s all-pass stages place a handful of notches wherever the phase lines up to cancel — sparse and uneven.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'A flanger makes fewer notches than a phaser, spread more widely across the range': 'It is the other way round: the flanger’s comb runs right up the spectrum, while a phaser’s STAGES give only a handful. Compare the two displays.',
+      'A flanger makes fewer notches than a phaser, spread more widely across the range': 'It is the other way around: the flanger’s comb runs right up the spectrum, while a phaser’s STAGES give only a handful. Compare the two displays.',
       'They are the same effect; a phaser is just a flanger at a slower RATE': 'RATE only sets how fast the notches sweep. The two effects are built differently: a flanger delays, a phaser shifts phase.',
       'A flanger has no notches at all; it only bends the pitch up and down': 'Pitch wobble is chorus and vibrato territory. Look at OUT on the flanger display: the comb notches are right there.',
     },
@@ -581,15 +581,15 @@ const FLANGER: readonly Q[] = [
       'The peaks between the notches grow taller and narrower and ring, building toward a metallic scream',
       'The sweep gets faster, because feedback pushes the LFO to a higher rate',
       'The effect gets quieter and fades away as the delayed copy cancels itself out',
-      'The notches spread evenly further apart, as if the center delay were shorter',
+      'The notches spread farther apart, as if the center delay were shorter',
     ],
     correct: 'The peaks between the notches grow taller and narrower and ring, building toward a metallic scream',
-    explanation: 'Feedback re-circulates the delayed copy, lifting tall, narrow peaks between the notches so the comb rings. Speed belongs to RATE, and spacing belongs to the delay time.',
+    explanation: 'Feedback sends the delayed copy back in, lifting tall, narrow peaks between the notches so the comb rings. RATE sets the sweep speed, and the delay time sets the notch spacing.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'The sweep gets faster, because feedback pushes the LFO to a higher rate': 'Sweep speed belongs to RATE, from 0.1 Hz to 5 Hz WARBLE. FEEDBACK re-circulates the delayed copy; it never touches the LFO.',
+      'The sweep gets faster, because feedback pushes the LFO to a higher rate': 'RATE sets the sweep speed, from 0.1 Hz to 5 Hz WARBLE. FEEDBACK sends the delayed copy back in; it never touches the LFO.',
       'The effect gets quieter and fades away as the delayed copy cancels itself out': 'Feeding the copy back in adds energy rather than removing it. Watch OUT as you step FEEDBACK up.',
-      'The notches spread evenly further apart, as if the center delay were shorter': 'Spacing is set by the delay time, which is CENTER DELAY’s job. FEEDBACK leaves the notches where they are.',
+      'The notches spread farther apart, as if the center delay were shorter': 'Spacing is set by the delay time, which is CENTER DELAY’s job. FEEDBACK leaves the notches where they are.',
     },
   },
   {
@@ -607,7 +607,7 @@ const FLANGER: readonly Q[] = [
     why: {
       'A sine is too loud for a flanger, so the notches clip instead of sweeping': 'Level has nothing to do with it; a flanger works at any level. Think about how many frequencies a sine actually contains.',
       'A flanger only works on drums and other short, percussive sounds': 'Flangers are used on guitars, vocals, pads and whole mixes, not only drums. This lab’s own sources are PINK and WHITE noise.',
-      'A sine cancels the LFO, so the sweep stops moving altogether': 'The LFO is inside the effect and runs whatever you feed it. The sweep still moves; ask whether there is anything for it to act on.',
+      'A sine cancels the LFO, so the sweep stops moving altogether': 'The LFO is inside the effect and keeps running no matter what you feed it. The sweep still moves; ask whether there is anything for it to act on.',
     },
   },
 ];
@@ -655,12 +655,12 @@ const PHASER: readonly Q[] = [
       'No — it is a type of reverb with very few reflections',
     ],
     correct: 'No — it shifts phase, so there is no echo and the notches are unevenly spaced',
-    explanation: 'A phaser shifts phase; a flanger shifts time. That different mechanism is why the phaser has a few uneven notches and the flanger an even comb.',
+    explanation: 'A phaser shifts phase; a flanger shifts time. That difference is why the phaser has a few uneven notches and the flanger an even comb.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Yes — it is a flanger with a longer delay and a slower sweep': 'A flanger is the effect built on a short delay. The phaser has no delay key at all: look at its STAGES and CENTER.',
-      'Yes — it is a very short slapback echo mixed under the dry signal': 'A slapback is a distinct repeat you can hear as a second hit; a phaser never adds one.',
-      'No — it is a type of reverb with very few reflections': 'Right that it is no delay, but reverb is a decaying cloud of reflections, and a phaser adds no tail at all.',
+      'Yes — it is a very short slapback echo mixed under the dry signal': 'A slapback is a quick repeat you can hear as a second hit; a phaser never adds one.',
+      'No — it is a type of reverb with very few reflections': 'You are right that a phaser is not a delay. But reverb is a decaying cloud of reflections, and a phaser adds no tail at all.',
     },
   },
   {
@@ -673,7 +673,7 @@ const PHASER: readonly Q[] = [
       'Speeds up the sweep, the way a faster RATE would',
     ],
     correct: 'Sharpens the peaks between the notches, so the sweep rings',
-    explanation: 'Resonance feeds the output back in, lifting sharp peaks between the notches so the sweep stands out more. Too much whistles and rings. The number of notches comes from STAGES, the position from CENTER and the speed from RATE.',
+    explanation: 'Resonance feeds the output back in, lifting sharp peaks between the notches so the sweep stands out more. Too much RESONANCE makes the sound whistle and ring. The number of notches comes from STAGES, the position from CENTER and the speed from RATE.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Adds more notches, one for every step of feedback': 'The number of notches comes from STAGES, not RESONANCE. Keep STAGES fixed and the dip count on OUT stays the same.',
@@ -713,7 +713,7 @@ const DISTORTION: readonly Q[] = [
     why: {
       'Even harmonics only': 'Even harmonics need the top and bottom of the wave treated differently, as TUBE (LOPSIDED) does. HARD (FLAT TOPS) treats both halves the same.',
       'Odd and even harmonics equally': 'Adding even harmonics needs asymmetry, and HARD (FLAT TOPS) flattens both halves the same way. Compare it with TUBE (LOPSIDED) on the display.',
-      'No harmonics — only extra level': 'Flattening the peaks changes the wave’s shape, and a new shape means new frequencies. Watch OUT at DRIVE +24 dB.',
+      'No harmonics — only extra level': 'Flattening the peaks bends the wave out of shape, and that creates new frequencies. Watch OUT at DRIVE +24 dB.',
     },
   },
   {
@@ -726,7 +726,7 @@ const DISTORTION: readonly Q[] = [
       'Nothing — oversampling only changes how smoothly the display is drawn',
     ],
     correct: 'Aliasing — harmonics above the Nyquist limit fold back as harsh, out-of-tune tones',
-    explanation: 'Distortion creates harmonics that can reach past half the sample rate. Without oversampling they fold back to unrelated frequencies. Oversampling processes at a higher rate and filters out most of them first.',
+    explanation: 'Distortion creates harmonics that can reach past half the sample rate. Without oversampling they fold back to unrelated frequencies. Oversampling processes the sound at a higher rate and filters out most of those harmonics before they can fold back.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'A cleaner, smoother distortion, because fewer samples need processing': 'Processing fewer samples saves work but cannot make the sound cleaner. Compare ON (CLEAN) with OFF on the OVERSAMPLING key.',
@@ -744,10 +744,10 @@ const DISTORTION: readonly Q[] = [
       'Doubling the number of harmonics by running the signal through twice',
     ],
     correct: 'Blending a distorted copy with the clean signal, adding grit while the clean signal keeps its body',
-    explanation: 'Parallel works best when the distorted copy is turned down to sit under the clean one. On EXPLORE it is the other way round: the clean copy is the undriven −20 dBFS input, about 20 dB under the clipped one at DRIVE +24 dB, so 50% PARALLEL sounds about 5 dB quieter and nearly as gritty.',
+    explanation: 'Parallel distortion usually works best when the distorted copy is turned down so it sits under the clean one. On EXPLORE it is the other way around. The clean copy is the input before DRIVE, at −20 dBFS. At DRIVE +24 dB that is about 20 dB under the clipped copy, so 50% PARALLEL sounds about 5 dB quieter than MIX at 100% and nearly as gritty.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Making the distortion react faster to the start of each note, like a compressor': 'Distortion already reacts instantly to the wave; it has no attack time. MIX is about how much you hear, not how fast.',
+      'Making the distortion react faster to the start of each note, like a compressor': 'Distortion already reacts instantly to the wave; it has no attack time. MIX sets how much of the distorted copy you hear, not how fast it reacts.',
       'Removing aliasing by averaging the distorted copy with a second copy': 'Aliasing is handled by the OVERSAMPLING key. A blend at MIX 50% PARALLEL keeps any aliasing the distorted copy has.',
       'Doubling the number of harmonics by running the signal through twice': 'Parallel does not run the signal through twice; the two paths sit side by side. More harmonics come from more DRIVE.',
     },
@@ -766,10 +766,10 @@ const PHASE: readonly Q[] = [
       'The correlation meter switches the output off when it reads −1',
     ],
     correct: 'The channels are equal and opposite, so added together they cancel completely',
-    explanation: 'Inverting polarity multiplies every value by −1. Every positive meets an equal negative, so the sum is zero. Real-world cases (a miswired cable, a doubled mic) usually cancel only partly.',
+    explanation: 'Inverting polarity multiplies every value by −1. Every positive meets an equal negative, so the sum is zero. Real-world cases (a miswired cable, two mics facing each other) usually cancel only partly.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Mono always lowers the level, and here it lowers it all the way to zero': 'Two identical channels in step get louder in mono, not quieter. Silence needs something special about this pair: look at FLIP R.',
+      'Mono always lowers the level, and here it lowers it all the way to zero': 'Two identical channels in step keep their full level in mono. Silence needs something special about this pair: look at FLIP R.',
       'The polarity button mutes the right channel, so nothing is left to hear': 'FLIPPED Ø keeps the right channel playing: its trace is still on the display. A muted channel would leave the other one sounding.',
       'The correlation meter switches the output off when it reads −1': 'A meter only measures; it never changes the audio. The cause is in the two signals themselves.',
     },
@@ -789,7 +789,7 @@ const PHASE: readonly Q[] = [
     why: {
       'Yes — a polarity flip always fixes cancellation, whatever caused it': 'A flip fixes one kind of problem: one channel upside down. Set DELAY R to 2 ms, try FLIPPED Ø, and watch whether the comb goes away.',
       'Yes — but only for the frequencies below about 1 kHz': 'Nothing special happens at 1 kHz. With DELAY R at 2 ms, FLIPPED Ø moves the comb notches rather than removing them.',
-      'No — the only fix is to delete one channel and keep the other': 'Right that the flip won’t do it, but deleting a channel is a last resort that throws away half the recording. The cause can be undone instead.',
+      'No — the only fix is to delete one channel and keep the other': 'You are right that the flip won’t fix it, but deleting a channel is a last resort that throws away half the recording. The cause can be undone instead.',
     },
   },
   {
@@ -802,7 +802,7 @@ const PHASE: readonly Q[] = [
       'Not at all — a delay only affects timing',
     ],
     correct: 'More at higher frequencies',
-    explanation: 'The same delay is a bigger fraction of a short (high-frequency) cycle than of a long one, so the phase shift grows with frequency. That is why it combs in mono.',
+    explanation: 'The same delay is a bigger fraction of a short (high-frequency) cycle than of a long one, so the phase shift grows with frequency. That is why a delay causes comb filtering in mono.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'By the same angle at every frequency': 'One angle everywhere is a polarity flip: 180° at every frequency. A delay is a fixed TIME, and a fixed time is a different share of each cycle.',
@@ -820,7 +820,7 @@ const PHASE: readonly Q[] = [
       'The signal is clipping',
     ],
     correct: 'Left and right move in step — fully safe in mono',
-    explanation: 'The meter runs from +1 (in step, mono-safe) through 0 (unrelated) down to −1 (opposite, cancels in mono). In this lab, two identical channels draw a vertical line and read +1.',
+    explanation: 'The meter runs from +1 (in step, mono-safe) through 0 (unrelated) down to −1 (opposite, cancels in mono). In this lab, two identical channels draw a vertical line on the scope, and the meter reads +1.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Left and right are opposite — they will cancel in mono': 'That is the bottom of the scale, −1. Set FLIP R to FLIPPED Ø and watch where the meter goes.',
@@ -834,10 +834,10 @@ const PHASE: readonly Q[] = [
 const OSCILLATOR: readonly Q[] = [
   {
     id: 'saw',
-    prompt: 'Which classic waveform contains EVERY harmonic, each at 1/n of the fundamental?',
+    prompt: 'Which classic waveform contains EVERY harmonic, each at 1/n of the fundamental’s level (n is the harmonic’s number)?',
     options: ['Sawtooth', 'Square', 'Triangle', 'Sine'],
     correct: 'Sawtooth',
-    explanation: 'The sawtooth has the full harmonic series falling at 1/n — the brightest, buzziest classic wave and the favorite raw material for filters. A sine has just one harmonic: the fundamental.',
+    explanation: 'The sawtooth has the full harmonic series, falling at 1/n. It is the brightest, buzziest classic wave, and it gives a filter the most to work with. A sine has just one harmonic: the fundamental.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Square': 'Pick SQUARE and look at the bars: 2, 4 and 6 go empty. It holds odd harmonics only, so not every one.',
@@ -855,7 +855,7 @@ const OSCILLATOR: readonly Q[] = [
       'It contains even harmonics as well, which soften the tone',
     ],
     correct: 'Its harmonics fall away much faster — 1/n² instead of 1/n',
-    explanation: 'Same odd-only series, different rolloff. The triangle’s upper harmonics are tiny, so it sounds smooth and flute-like; the square’s stay strong, so it sounds hollow and reedy.',
+    explanation: 'Both waves have only odd harmonics, but the triangle’s fade much faster. The triangle’s upper harmonics are tiny, so it sounds smooth and flute-like; the square’s stay strong, so it sounds hollow and reedy.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'It has fewer odd harmonics, so the upper ones are missing': 'Pick TRIANGLE, then SQUARE: the same bars are lit on both. What differs is how tall those bars are, not how many.',
@@ -865,7 +865,7 @@ const OSCILLATOR: readonly Q[] = [
   },
   {
     id: 'pulse-duty',
-    prompt: 'What does changing a pulse wave’s duty cycle (for example to 25%) change?',
+    prompt: 'You set a pulse wave’s duty cycle to a new value, such as 25%. What changes?',
     options: [
       'Its timbre — some harmonics drop out — but not its pitch',
       'Its pitch, because the wave repeats at a new rate',
@@ -891,12 +891,12 @@ const OSCILLATOR: readonly Q[] = [
       'Phone speakers would play those very high harmonics far too loudly',
     ],
     correct: 'Those harmonics would fold back as aliasing — unrelated, out-of-tune tones',
-    explanation: 'A digital system cannot represent anything above half its sample rate. Harmonics past that limit do not vanish; they reappear at wrong frequencies. Band-limited generation simply omits them.',
+    explanation: 'A digital system cannot represent anything above half its sample rate. Harmonics past that limit do not vanish; they reappear at wrong frequencies. A band-limited oscillator, like this one, simply leaves them out.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'They are too quiet to matter, so leaving them out saves processing': 'On SAW the upper harmonics are small but real. Above half the sample rate they cannot stay put; they turn up somewhere else.',
       'They would push the pitch of the whole note up by an octave': 'Pitch is set by the fundamental, F0. Extra high harmonics cannot move it an octave; the problem is where they land.',
-      'Phone speakers would play those very high harmonics far too loudly': 'This happens in the digital signal, before any speaker. A sample rate cannot hold frequencies above half its own value.',
+      'Phone speakers would play those very high harmonics far too loudly': 'This happens in the digital signal, before any speaker. Digital audio cannot hold frequencies above half its sample rate.',
     },
   },
 ];
@@ -931,7 +931,7 @@ const NOISE: readonly Q[] = [
     why: {
       '−6 dB per octave': 'That steeper fall is BROWN. Pick it in COLOR and read SLOPE.',
       '0 dB per octave': '0 dB per octave is the flat line of WHITE itself.',
-      '+3 dB per octave': 'A rise toward the top is BLUE, the mirror image. This color tilts the other way.',
+      '+3 dB per octave': 'A rise toward the top is BLUE, the mirror image. Pink tilts the other way.',
     },
   },
   {
@@ -957,7 +957,7 @@ const NOISE: readonly Q[] = [
       'It is the only color a measurement microphone can pick up cleanly',
     ],
     correct: 'Equal energy per octave matches how we hear, so it sounds balanced',
-    explanation: 'Hearing works on a roughly log scale, closer to octaves than to equal slices of hertz. Pink noise puts the same energy in each octave, so it sounds even from bottom to top. It also reads flat on an octave or 1/3-octave analyzer, the way rooms and speakers are measured.',
+    explanation: 'Hearing works on a roughly log scale, closer to octaves than to equal slices of hertz. Pink noise puts the same energy in each octave, so it sounds even from bottom to top. It also reads flat on an octave or 1/3-octave analyzer, the kind used to measure rooms and speakers.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'It is the loudest of the five colors, so it covers room noise': 'No color is louder by nature; each can be played at any level. The reason is how its energy is shared out.',
@@ -986,16 +986,16 @@ const HARMONIC: readonly Q[] = [
     id: 'amplitude',
     prompt: 'You turn the overall level of the tone up. What happens to the harmonic recipe?',
     options: [
-      'Every partial gets louder by the same amount — no harmonics are added',
+      'Every harmonic gets louder by the same amount — no new ones are added',
       'New harmonics appear at the top, so the tone gets brighter',
       'The fundamental moves up in pitch, and every harmonic with it',
       'The odd harmonics get louder than the even ones, so it turns square',
     ],
-    correct: 'Every partial gets louder by the same amount — no harmonics are added',
+    correct: 'Every harmonic gets louder by the same amount — no new ones are added',
     explanation: 'Level scales the whole recipe equally. Changing the balance between partials — or bending the wave with distortion — is what changes the harmonic content.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'New harmonics appear at the top, so the tone gets brighter': 'New harmonics come from reshaping the wave, as the clip PRESETs do. Level alone leaves the shape, and THD, as they were.',
+      'New harmonics appear at the top, so the tone gets brighter': 'New harmonics come from reshaping the wave, as the clip recipes under PRESET do. Level alone leaves the shape, and THD, as they were.',
       'The fundamental moves up in pitch, and every harmonic with it': 'Pitch is F0’s job. A change in level does not move where the bands sit.',
       'The odd harmonics get louder than the even ones, so it turns square': 'Level scales the whole wave at once, so it cannot favor one group. MUTE ODD or MUTE EVEN does that.',
     },
@@ -1010,7 +1010,7 @@ const HARMONIC: readonly Q[] = [
       'Silent, because the shifted partials cancel each other out completely',
     ],
     correct: 'Nearly the same — the ear barely follows the phases of a steady tone’s partials',
-    explanation: 'Same amplitudes, different phases: a very different picture on the waveform, but nearly the same sound. That is why the spectrum, not the scope shape, tells you the timbre.',
+    explanation: 'The amplitudes stay the same and only the phases change, so the waveform looks very different but the tone sounds nearly the same. That is why the spectrum, not the shape of the waveform, tells you the timbre.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'An octave higher, because the partials now line up differently': 'Phase moves where each harmonic starts in its cycle, not its frequency. The bands stay where they were.',
@@ -1039,12 +1039,12 @@ const ENVELOPE: readonly Q[] = [
     id: 'sustain-is-level',
     prompt: 'In an ADSR envelope, what is SUSTAIN?',
     options: [
-      'A level — the level held while energy keeps being supplied',
+      'A level — the one held while energy keeps coming in',
       'A time — how long the note lasts',
       'The fall from the peak',
       'The fall back to silence after the energy stops',
     ],
-    correct: 'A level — the level held while energy keeps being supplied',
+    correct: 'A level — the one held while energy keeps coming in',
     explanation: 'Attack, decay and release are times; sustain is a level. With zero sustain a sound is percussive — it can only decay.',
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
@@ -1134,11 +1134,11 @@ const STEREO: readonly Q[] = [
       'Nothing — mono ignores width, so the mix sounds exactly as it did',
     ],
     correct: 'The side signal cancels, so the extra width disappears and the mix can sound hollow',
-    explanation: 'Adding left and right cancels the side component and keeps only the mid. Phone speakers, many PAs and broadcast can play in mono, so the mono check matters.',
+    explanation: 'Adding left and right cancels the side component and keeps only the mid. Phone speakers, many PA systems and some broadcasts can play in mono, so the mono check matters.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'It gets twice as wide, because both channels now carry the side signal': 'Mono has only one channel, so it has no width at all. Turn MONO CHECK on and watch the image collapse to the center.',
-      'It gets louder, because left and right are added together into one': 'Adding left and right only boosts what they share. At 200% OVER the extra is what differs between them; think about what happens to that.',
+      'It gets twice as wide, because both channels now carry the side signal': 'Mono has only one channel, so it has no width at all. Turn MONO CHECK on and watch the two OUT traces merge.',
+      'It gets louder, because left and right are added together into one': 'In this lab, MONO CHECK keeps the shared part of left and right at the same level. At 200% OVER, think about what happens to the part that differs.',
       'Nothing — mono ignores width, so the mix sounds exactly as it did': 'Width is exactly what mono changes. At WIDTH 200% OVER, turn MONO CHECK off and on and compare.',
     },
   },
@@ -1152,7 +1152,7 @@ const STEREO: readonly Q[] = [
       'Stereo bass cannot be recorded, so the bass track arrives in mono anyway',
     ],
     correct: 'Wide low frequencies can be phasey and unstable; mono lows stay solid on most systems',
-    explanation: 'A bass-mono control (this lab offers 120 Hz) collapses everything below its frequency to mono. Treat the frequency as a suggested starting point and listen.',
+    explanation: 'Wide lows can lose level when a system plays them in mono. A bass-mono control (this lab offers 120 Hz) makes everything below its frequency mono, so the lows sound the same in stereo and in mono. Treat the frequency as a suggested starting point and listen.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Bass is louder in stereo, so making it mono keeps the low end from overloading': 'BASS-MONO is not a level control: it collapses the lows to the center. Think about what wide lows do on different playback systems.',
@@ -1170,12 +1170,12 @@ const STEREO: readonly Q[] = [
       'Nothing different — mono ignores correlation, which only matters in stereo',
     ],
     correct: 'Heavy cancellation — the mix collapses toward silence',
-    explanation: 'Near −1, whatever the left channel does, the right does the opposite. Summed to mono they subtract. The meter is the early warning.',
+    explanation: 'Near −1, whatever the left channel does, the right does the opposite. When the two are added together in mono, they cancel. The meter warns you early.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The same mix, only wider, because the two sides are so different': 'Mono has one channel, so there is no width to gain. Near −1 the two sides are opposite; think about adding them.',
       'A louder mix, because the two opposite channels add their energy together': 'Opposite signals do not reinforce each other: each push in one channel meets a pull in the other.',
-      'Nothing different — mono ignores correlation, which only matters in stereo': 'The correlation meter exists to warn about mono. Set WIDTH to 200% OVER, turn MONO CHECK on, and watch the meter.',
+      'Nothing different — mono ignores correlation, which only matters in stereo': 'The correlation meter exists to warn about mono. Set WIDTH to 200% OVER and watch the meter, then turn MONO CHECK on and listen.',
     },
   },
 ];
@@ -1232,7 +1232,7 @@ const BINAURAL: readonly Q[] = [
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Loudspeakers cannot play the steady sine tone the lab uses as a source': 'Any loudspeaker plays a sine tone. The trouble is where the sound goes after it leaves each speaker.',
-      'Headphones are louder, and the time cue needs a high playback level': 'Level has nothing to do with it; the cues work at a quiet level too. What matters is which ear hears which channel.',
+      'Headphones are louder, and the time cue needs a high playback level': 'Loudness is not the reason; the cues work at a quiet level too. What matters is which ear hears which channel.',
       'Loudspeakers reverse left and right, so every sound lands on the wrong side': 'Speakers keep left on the left. Think about what each of your ears hears from a pair of speakers in a room.',
     },
   },
@@ -1246,7 +1246,7 @@ const BINAURAL: readonly Q[] = [
       'Elevation only works with a steady sine tone, never with PINK or WHITE noise',
     ],
     correct: 'Up-and-down cues come from the outer ear’s filtering, which a time-and-level model does not produce',
-    explanation: 'Time and level differences mostly tell left from right. Height — and much of front-from-back — comes from how the outer ear (pinna) colors sound, which this simplified model deliberately leaves out.',
+    explanation: 'Time and level differences mostly tell left from right. We hear height, and largely tell front from back, from the way the outer ear (pinna) colors sound. This simplified model leaves that out on purpose.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Sound cannot come from above, because ears only hear in a flat circle around you': 'You hear birds overhead and footsteps upstairs every day. Real ears can place height; this model leaves something out.',
@@ -1263,7 +1263,7 @@ const AUTOTUNE: readonly Q[] = [
     prompt: 'On the cents grid, how many cents make one semitone?',
     options: ['100', '12', '50', '1,200'],
     correct: '100',
-    explanation: 'There is one grid line per semitone, 100 cents apart. 1,200 cents make an octave.',
+    explanation: 'There is one grid line per semitone, so neighboring lines are 100 cents apart. 1,200 cents make an octave.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       '12': '12 is how many semitones make an octave, not how many cents make one semitone.',
@@ -1285,7 +1285,7 @@ const AUTOTUNE: readonly Q[] = [
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'It adds distortion to the voice, which makes it sound like a machine': 'Correction moves pitch only; it adds no clipping. Watch the amber curve against the gray line on the CENTS GRID.',
-      'It shifts every note up an octave, into a small electronic voice': 'The pull is toward the nearest grid line, a few cents away, never an octave.',
+      'It shifts every note up an octave, into a small electronic voice': 'The pull is toward the nearest grid line, at most 50 cents away, never an octave.',
       'It slows the singer down, stretching each word out of time': 'SPEED is how fast the pitch is pulled, not the timing of the words. The notes keep their place in time.',
     },
   },
@@ -1334,7 +1334,7 @@ const CYMATICS: readonly Q[] = [
       'Only the kind of sand used — finer grains draw a different figure from coarse ones',
     ],
     correct: 'The whole plate system — shape, size, thickness, material, supports, driver position and damping',
-    explanation: 'A frequency has no shape of its own. Change one thing about the plate and the same tone may stop being a resonance and the figure vanishes.',
+    explanation: 'A frequency has no shape of its own. Change one thing about the plate, and the same tone may no longer match a resonance. Then the figure vanishes.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The frequency alone — every frequency always draws its own fixed shape, on any plate': 'A frequency has no shape of its own. Change the plate’s size, thickness or material in the studio and the same FREQ may draw nothing.',
@@ -1348,7 +1348,7 @@ const CYMATICS: readonly Q[] = [
     options: [
       'On the nodal lines — the places that are not moving',
       'On the parts moving the most, where the plate shakes hardest',
-      'Evenly over the whole plate, as a thin and even layer',
+      'Evenly over the whole plate, in one thin layer',
       'Only along the outer edges of the plate, whatever the frequency',
     ],
     correct: 'On the nodal lines — the places that are not moving',
@@ -1356,7 +1356,7 @@ const CYMATICS: readonly Q[] = [
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'On the parts moving the most, where the plate shakes hardest': 'The moving parts throw the sand off. Watch where the grains bounce away and where they come to rest.',
-      'Evenly over the whole plate, as a thin and even layer': 'Sand stays even only on a plate that is not resonating. At a resonance some regions move and some stay still.',
+      'Evenly over the whole plate, in one thin layer': 'Sand stays even only on a plate that is not resonating. At a resonance some regions move and some stay still.',
       'Only along the outer edges of the plate, whatever the frequency': 'The figure changes with the frequency, and its lines run across the plate, not only around the rim.',
     },
   },
@@ -1374,7 +1374,7 @@ const CYMATICS: readonly Q[] = [
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The pattern switches to a different mode': 'Which mode answers is set by FREQ and the plate itself. LEVEL only scales the motion of the same figure.',
-      'The resonance frequency moves higher': 'The resonance belongs to the plate’s size, thickness and material; turning LEVEL up does not move it.',
+      'The resonance frequency moves higher': 'The resonance frequency depends on the plate’s size, thickness and material; turning LEVEL up does not move it.',
       'The number of nodal lines doubles on the plate': 'More level gives more motion, not more lines. New lines come from a higher mode, which needs a different FREQ.',
     },
   },
@@ -1386,8 +1386,8 @@ const CYMATICS: readonly Q[] = [
     explanation: 'Shaking a liquid up and down produces Faraday waves, which answer at half the drive frequency once the shake passes a threshold. The RESP readout shows that half frequency.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Exactly the drive frequency': 'That is how a plate answers. In the Liquid Studio, compare the DRIVE and RESP readouts: they do not show the same number.',
-      'Twice the drive frequency': 'Read RESP against DRIVE in the Liquid Studio. Which way from the drive does the surface answer?',
+      'Exactly the drive frequency': 'That is how a plate answers. In the Liquid Studio, compare the DRIVE and RESP readouts once the waves form: they do not show the same number.',
+      'Twice the drive frequency': 'In the Liquid Studio, compare RESP with DRIVE once the waves form. Is RESP the higher number or the lower one?',
       'A random frequency': 'Faraday waves lock to the shake once it passes a threshold; RESP shows a steady frequency tied to DRIVE, not a random one.',
     },
   },
@@ -1404,8 +1404,8 @@ const CYMATICS: readonly Q[] = [
     explanation: 'Lightly damped metals give sharp figures that need exact frequencies; heavily damped acrylic or wood gives blurrier figures across a wider band.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Moves it to a clearly higher frequency, with an even sharper peak': 'Damping takes energy out of the motion; it barely moves the frequency. Try DAMPING Low and High and watch where the peak sits.',
-      'Moves it to a clearly lower frequency, with an even sharper peak': 'The peak hardly shifts in frequency when you change DAMPING. Watch its height and its width instead.',
+      'Moves it to a clearly higher frequency, with an even sharper peak': 'Damping takes energy out of the motion; it barely moves the frequency. Try DAMPING Low and High and see which FREQ gives the highest RESPONSE.',
+      'Moves it to a clearly lower frequency, with an even sharper peak': 'The peak hardly shifts in frequency when you change DAMPING. Watch how high RESPONSE gets, and how far you can move FREQ before the figure fades.',
       'Removes the nodal lines entirely, so no figure can ever form': 'Figures still form with DAMPING on High; they are blurrier and appear across a wider band of frequencies.',
     },
   },
@@ -1459,7 +1459,7 @@ const HARMONOGRAPH: readonly Q[] = [
     why: {
       'It instantly becomes a different interval, such as a fourth': '+1% is far too small to reach the next RATIO chip: a fifth to a fourth is a much bigger step. Only the alignment drifts.',
       'It stops moving, because the pendulums fall out of step': 'The pen keeps drawing and PEN still reads DRAWING. Swings that are slightly out of step drift; they do not stop.',
-      'It doubles in size, because OSC 2 now swings much wider': 'Each arm always swings the same size here; there is no amplitude key. DETUNE changes speed, not size.',
+      'It doubles in size, because OSC 2 now swings much wider': 'Each arm starts with the same size of swing here, and no key changes that. DETUNE changes speed, not size.',
     },
   },
   {
@@ -1499,7 +1499,7 @@ const BASS: readonly Q[] = [
     why: {
       'It rises a perfect fifth, as at the 7th fret': 'A fifth leaves about 2/3 of the string. At fret 12, read LENGTH: half the string still vibrates.',
       'It drops one octave, since less string moves': 'A shorter string vibrates faster, so the pitch goes up, never down. Watch FREQ as you move FRET.',
-      'It stays the same pitch, but sounds louder': 'Watch FREQ as FRET moves from OPEN to 12: the number changes, so the pitch does.',
+      'It stays the same pitch, but sounds louder': 'Watch FREQ as FRET moves from OPEN to 12: the number changes, and so does the pitch.',
     },
   },
   {
@@ -1529,8 +1529,8 @@ const BASS: readonly Q[] = [
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The string gets thinner toward the bridge, so each fret needs less of it': 'A string is the same thickness along its whole length. The spacing comes from the math of pitch: each FRET step is ×1.0595.',
-      'Higher notes need less room for the fingers, so the frets crowd together': 'The spacing follows the pitch steps, not the hand. Each fret keeps about 94.4% of the length before it.',
-      'It is a style choice by the builder, kept the same on most instruments': 'Move FRET up and watch LENGTH: each step keeps the same share, about 94.4%. Physics sets the spacing, not taste.',
+      'Higher notes need less room for the fingers, so the frets crowd together': 'The spacing follows the pitch steps, not the hand. With each fret, the vibrating length drops to about 94.4% of what it was.',
+      'It is a style choice by the builder, kept the same on most instruments': 'Move FRET up and watch LENGTH: each step drops it to about 94.4% of what it was. The pitch steps set the spacing, not taste.',
     },
   },
   {
@@ -1569,7 +1569,7 @@ const MODULAR: readonly Q[] = [
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The filter is broken, or its CUTOFF is not reaching the VCF': 'Switch VCO to SAW and sweep CUTOFF again: the tone darkens at once. The filter works; a sine gives it little to remove.',
-      'Filters only work on noise, which has energy at every frequency': 'A filter shapes any sound with energy above its cutoff. A SAW reacts strongly, so try it on VCO.',
+      'Filters only work on noise, which has energy at every frequency': 'A filter shapes any sound with energy above its cutoff. The change is easy to hear on a saw wave, so set VCO to SAW.',
       'The envelope is switched off, so the filter has nothing to follow': 'CUTOFF is a setting you move yourself; it works with ENV→VCF OFF. The source is the issue, not the envelope.',
     },
   },
@@ -1595,7 +1595,7 @@ const MODULAR: readonly Q[] = [
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'LFO → amplifier': 'An LFO repeats on its own clock: on the amplifier it pulses loudness (tremolo) instead of shaping each note.',
-      'LFO → pitch': 'That wobbles the pitch (vibrato). The pluck is a change in brightness, which lives in the VCF.',
+      'LFO → pitch': 'That wobbles the pitch (vibrato). The pluck is a change in brightness, and the VCF controls brightness.',
       'Sequencer → amplifier only': 'The sequencer picks the notes and retriggers them; on its own it darkens nothing. Look at the ACID BASS routing.',
     },
   },
@@ -1609,11 +1609,11 @@ const MODULAR: readonly Q[] = [
       'LFO → envelope (ENV) → sequencer (SEQ) → output',
     ],
     correct: 'Oscillator (VCO) → filter (VCF) → amplifier (VCA) → output',
-    explanation: 'The VCO makes the tone, the VCF shapes its harmonics and the VCA shapes its loudness. The LFO, envelope and sequencer are control signals that steer those modules.',
+    explanation: 'The VCO makes the tone, the VCF shapes its harmonics and the VCA shapes its loudness. The LFO, envelope and sequencer send control signals that steer those modules.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Filter (VCF) → oscillator (VCO) → amplifier (VCA) → output': 'A filter needs a sound to shape. Follow the amber cables on THE PATCH from the tone source.',
-      'Amplifier (VCA) → filter (VCF) → oscillator (VCO) → output': 'The VCA sets the loudness of a sound that already exists. Follow the AUDIO PATH → OUT from its start.',
+      'Amplifier (VCA) → filter (VCF) → oscillator (VCO) → output': 'The VCA sets the loudness of a sound that already exists. Follow the amber cables on THE PATCH from where they start.',
       'LFO → envelope (ENV) → sequencer (SEQ) → output': 'LFO, ENV and SEQ are the CONTROL SOURCES (CV): they steer modules and carry no audio of their own.',
     },
   },
@@ -1639,7 +1639,7 @@ const FM: readonly Q[] = [
     prompt: 'What does raising INDEX (the modulation index) mainly change?',
     options: [
       'How many sidebands are strong — the brightness',
-      'The pitch of the note, which climbs as it rises',
+      'The pitch of the note, which climbs as INDEX rises',
       'The spacing between sidebands, which grows wider',
       'Only the overall volume, which rises with the index',
     ],
@@ -1647,9 +1647,9 @@ const FM: readonly Q[] = [
     explanation: 'The index sets how much energy spreads into sidebands. Spacing comes from the modulator frequency (the ratio), and the carrier and ratio together set the pitch.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'The pitch of the note, which climbs as it rises': 'Pitch comes from FC and RATIO. Raise INDEX and watch the green carrier stick: it does not move.',
+      'The pitch of the note, which climbs as INDEX rises': 'Pitch comes from FC and RATIO. Raise INDEX and watch the green carrier stick: it does not move.',
       'The spacing between sidebands, which grows wider': 'Spacing is set by RATIO, since MOD = FC × RATIO. INDEX leaves the sticks where they are.',
-      'Only the overall volume, which rises with the index': 'Watch the SIDEBAND SPECTRUM as INDEX rises: the sticks change, not one overall level. FM spreads energy around rather than adding it.',
+      'Only the overall volume, which rises with the index': 'Watch the SIDEBAND SPECTRUM as INDEX rises: each stick changes height by its own amount; they do not all rise together. FM spreads energy around rather than adding it.',
     },
   },
   {
@@ -1662,12 +1662,12 @@ const FM: readonly Q[] = [
       'Nothing changes — only whole-number ratios have any effect on the tone',
     ],
     correct: 'The sidebands land between harmonics — a bell-like, metallic tone with an unclear pitch',
-    explanation: 'Whole-number and other simple ratios put the sidebands on a harmonic series (pitched, brassy or organ-like). Odd ratios like 1.41 scatter them between harmonics — inharmonic, like a bell.',
+    explanation: 'Whole-number and other simple ratios put the sidebands on a harmonic series (pitched, brassy or organ-like). Ratios that are not simple, like 1.41, scatter them between harmonics — inharmonic, like a bell.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'It becomes a pure sine, because the sidebands cancel each other out': 'A pure sine needs INDEX at 0. With INDEX up, the sidebands are still there; RATIO only decides where they land.',
-      'It drops exactly one octave, with the sidebands spaced twice as close': 'RATIO sets the sideband spacing, not an octave jump. Look where the amber sticks fall against a harmonic ladder.',
-      'Nothing changes — only whole-number ratios have any effect on the tone': 'Switch RATIO from 2 to 1.41 ✳ and watch the amber sticks leave their even steps. You can hear that change.',
+      'It drops exactly one octave, with the sidebands spaced twice as close': 'RATIO sets the sideband spacing, not an octave jump. Look at where the amber sticks fall against the faint in-tune lines.',
+      'Nothing changes — only whole-number ratios have any effect on the tone': 'Switch RATIO from 2 to 1.41 ✳ and watch the amber sticks move off the faint in-tune lines. You can hear that change.',
     },
   },
   {
@@ -1691,17 +1691,17 @@ const MIC_SELECT: readonly Q[] = [
     id: 'categories',
     prompt: '"Condenser", "shotgun" and "lavalier" are often listed side by side. What do they actually describe?',
     options: [
-      'Three different things — how it converts sound, how it is directional, and its physical form',
+      'Three different things — how it converts sound, how directional it is, and its physical form',
       'Three competing types — a microphone can only ever be one of the three',
-      'Three price levels, from budget to top-of-the-range studio models',
+      'Three price levels, from budget to top-of-the-line studio models',
       'Three polar patterns, like cardioid, figure-8 and omni under other names',
     ],
-    correct: 'Three different things — how it converts sound, how it is directional, and its physical form',
-    explanation: 'Condenser names the transducer inside, shotgun names a directivity design, lavalier names a form factor. One mic can be two of them, like a condenser shotgun or a condenser lav.',
+    correct: 'Three different things — how it converts sound, how directional it is, and its physical form',
+    explanation: 'Condenser names the transducer inside, shotgun names a design that picks up mostly from the front, and lavalier names a form factor. One mic can be two of them, like a condenser shotgun or a condenser lav.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Three competing types — a microphone can only ever be one of the three': 'One mic can be two at once: a condenser shotgun, a condenser lav. Compare MEET THE MICROPHONE TYPES with FORM FACTOR MATTERS.',
-      'Three price levels, from budget to top-of-the-range studio models': 'None of the three names says anything about cost. Each describes a different part of the microphone.',
+      'Three price levels, from budget to top-of-the-line studio models': 'None of the three names says anything about cost. Each describes a different part of the microphone.',
       'Three polar patterns, like cardioid, figure-8 and omni under other names': 'Only one of the three is about direction. Polar patterns are cardioid, omni, figure-8 and so on (POLAR PATTERN SELECTION).',
     },
   },
@@ -1715,12 +1715,12 @@ const MIC_SELECT: readonly Q[] = [
       'One with a presence rise around 3–6 kHz',
     ],
     correct: 'One with a low-frequency rolloff',
-    explanation: 'The rumble lives below the useful speech band, so rolling off the lows removes it without touching the voice. Flat is a choice, not automatically "best" — here it faithfully reproduces the rumble too.',
+    explanation: 'The rumble lives below the useful speech band, so rolling off the lows removes it without touching the voice. A flat curve is not always best: here it would reproduce the rumble too.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'A perfectly flat response': 'A flat curve passes everything as it is, the rumble included. Flat is a choice, not a fix.',
+      'A perfectly flat response': 'A flat curve passes everything as it is, so the rumble stays in the sound.',
       'One with a strong bass boost': 'The rumble lives in the lows, so a bass boost makes it louder, not quieter.',
-      'One with a presence rise around 3–6 kHz': 'A presence rise lifts the band where speech is understood. Look at where the rumble sits on the axis: far below it.',
+      'One with a presence rise around 3–6 kHz': 'A presence rise lifts the band that makes speech clear. Look at where the rumble sits on the frequency axis: far below that band.',
     },
   },
   {
@@ -1751,7 +1751,7 @@ const MIC_SELECT: readonly Q[] = [
       'Only if it is powered by 48 V phantom',
     ],
     correct: 'Yes, if its specs suit the job',
-    explanation: 'Labels describe common use, not capability. The spec sheet decides: maximum SPL, pattern and response. The job sets the priorities, the priorities point to characteristics, and the characteristics choose the microphone.',
+    explanation: 'Labels describe common use, not capability. The spec sheet decides: maximum SPL, pattern and response. Start with the job, decide which specs matter most for it, then pick a microphone that has them.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'No — a vocal mic only works on voices': 'Plenty of mics sold for vocals sit on loud cabs every day. What on the spec sheet decides it?',
@@ -1773,7 +1773,7 @@ const SPEECH: readonly Q[] = [
       'The lips closing and bursting open, as they do on a P or a B',
     ],
     correct: 'Air forced through a narrow gap and broken up on the edge of the teeth',
-    explanation: 'An S has no pitch — it is turbulence, with most of its energy roughly between 4 and 10 kHz. That is the sibilance a de-esser hunts.',
+    explanation: 'An S has no pitch — it is turbulence, with most of its energy roughly between 4 and 10 kHz. That is the sibilance a de-esser turns down.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The vocal folds vibrating very fast, giving the S a high pitch': 'An S has no pitch, so the vocal folds are not making it. Touch your throat on “sss” and then “zzz” (Voiced vs Unvoiced).',
@@ -1794,11 +1794,11 @@ const SPEECH: readonly Q[] = [
       'Their vocal folds tighten when the head turns, so the voice itself changes',
     ],
     correct: 'They are speaking off-axis, so the mic’s pattern rolls off the highs and the level drops',
-    explanation: 'A directional mic hears best straight down its front. To the side its pickup falls and the highs fall first, so the voice dulls and drops. Aim the front of the capsule at the mouth, keep the head still, or use a wider pattern for a talker who moves.',
+    explanation: 'A directional mic picks up best from straight in front. To the side its pickup falls, and the highs fall first, so the voice gets duller and quieter. Aim the front of the capsule at the mouth, keep the head still, or use a wider pattern for a talker who moves.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The proximity effect is fading as they turn away, so only the bass is lost': 'Proximity effect is a bass boost up close. Losing it thins the lows, but it would not make the voice duller.',
-      'The room’s reflections are canceling the voice at every frequency equally': 'Nothing about the room changes when the head turns. What changes is where the mouth points against the mic’s pattern.',
+      'The room’s reflections are canceling the voice at every frequency equally': 'Nothing about the room changes when the head turns. What changes is the angle between the mouth and the front of the mic.',
       'Their vocal folds tighten when the head turns, so the voice itself changes': 'Turning the head does not change the voice itself; a listener straight in front would still hear it full and bright.',
     },
   },
@@ -1812,7 +1812,7 @@ const SPEECH: readonly Q[] = [
       'Clipping at the preamp; turn the gain down',
     ],
     correct: 'Saliva and a dry mouth; water before the take and a little more distance',
-    explanation: 'Mouth clicks come from the tongue and lips parting through saliva, and a close mic hears every one. Water and a slightly larger distance reduce them at the source; editing or a de-clicker handles what is left. A pop filter stops air blasts, not clicks.',
+    explanation: 'Mouth clicks come from saliva as the tongue and lips pull apart, and a close mic hears every one. Water and a slightly larger distance reduce them at the source; editing or a de-clicker handles what is left. A pop filter stops air blasts, not clicks.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Electrical interference; replace the mic cable': 'Interference gives a hum or buzz, not ticks that fall between words in step with the mouth.',
@@ -1830,12 +1830,12 @@ const SPEECH: readonly Q[] = [
       'Switch to a brighter microphone that makes the words stand out more',
     ],
     correct: 'Breathe with the head turned slightly and set the mic to the side of the airflow',
-    explanation: 'Breath noise is fast air going straight into the capsule, often after long sentences. Turning the head to breathe and placing the mic out of the airflow (with a windscreen) stops it at the source; a gate or edit tidies the rest. Moving closer makes breaths louder, not quieter.',
+    explanation: 'Breath noise is fast air rushing in or out right at the mic, often after long sentences. Turning the head to breathe and placing the mic out of the airflow (with a windscreen) stop it at the source; a gate or edit tidies the rest. Moving closer makes breaths louder, not quieter.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Boost the bass so the breaths blend in with the warmth of the voice': 'A bass boost adds weight to the whooshes too; it hides nothing and does not touch the cause.',
       'Move the mic much closer so the voice covers them': 'Closer puts the capsule even further into the airflow, so the breaths get louder, not quieter (The Distance Effect).',
-      'Switch to a brighter microphone that makes the words stand out more': 'A brighter mic exaggerates the hiss of each breath; the cause is air going straight into the capsule.',
+      'Switch to a brighter microphone that makes the words stand out more': 'A brighter mic exaggerates the hiss of each breath; the cause is fast air moving right at the mic.',
     },
   },
 ];
@@ -1852,10 +1852,10 @@ const TUBE: readonly Q[] = [
       'The control grid needs to charge up like a capacitor before use',
     ],
     correct: 'The heater has to make the cathode hot enough to boil off electrons',
-    explanation: 'No heat, no electrons, no current. A hot cathode releases electrons (thermionic emission); the positive plate then pulls them across the vacuum.',
+    explanation: 'Without heat, the cathode releases no electrons, so no current can flow. A hot cathode releases electrons (thermionic emission); the positive plate then pulls them across the vacuum.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'The glass must expand slowly before the vacuum inside it seals': 'The glass is sealed once, at the factory. Watch the HEATER and the CATHODE in the WARM-UP view instead.',
+      'The glass must expand slowly before the vacuum inside it seals': 'The glass is sealed once, at the factory. Slide WARM-UP on ELECTRON FLOW and watch the heater and the cathode instead.',
       'The plate has to cool down first, so it can collect electrons': 'The plate never needs to cool; it collects electrons whenever there are any. Look at what the HEATER warms.',
       'The control grid needs to charge up like a capacitor before use': 'The grid steers electrons that are already flowing; with a cold cathode there are none to steer.',
     },
@@ -1870,10 +1870,10 @@ const TUBE: readonly Q[] = [
       'Nothing — the grid only changes the color and brightness of the glow',
     ],
     correct: 'It shrinks — the grid’s field pushes more electrons back toward the cathode',
-    explanation: 'The grid is a sparse wire spiral; its electric field, not the wire itself, does the gating. A small grid voltage controlling a large plate current is amplification.',
+    explanation: 'The grid is a sparse wire spiral; its electric field, not the wire itself, holds electrons back or lets them pass. A small grid voltage controlling a large plate current is amplification.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'It grows larger, because more negative charge pulls electrons along': 'Electrons are negative, so a more negative grid repels them. Move GRID V on THE CONTROL GRID and watch FLOW.',
+      'It grows larger, because more negative charge pulls electrons along': 'Electrons are negative, so a more negative grid repels them. Move GRID V on THE CONTROL GRID and watch PLATE I, the plate current.',
       'It reverses direction and flows from the plate back to the cathode': 'Only the hot cathode emits electrons; the plate cannot send any back. The stream can change size, not direction.',
       'Nothing — the grid only changes the color and brightness of the glow': 'The glow is the heater. The grid sits between the cathode and the plate, right in the electrons’ path.',
     },
@@ -1924,7 +1924,7 @@ const TUBE: readonly Q[] = [
       'It is not dangerous once unplugged, because no current can flow in',
     ],
     correct: 'Its filter capacitors can hold hundreds of volts long after power-down',
-    explanation: 'Tube circuits run at hundreds of volts, and the capacitors store that charge. Servicing is a job for qualified technicians.',
+    explanation: 'Tube circuits run at hundreds of volts, and the capacitors can hold that voltage long after the power is off. Servicing is a job for qualified technicians.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The tubes stay hot enough to set the cabinet and wiring alight': 'Tubes do get hot enough to burn a finger, but the danger inside a switched-off amp is electrical, not fire.',
@@ -1958,18 +1958,18 @@ const AMP: readonly Q[] = [
     id: 'clipping',
     prompt: 'When does an amplifier clip?',
     options: [
-      'When the output it is asked for exceeds what the supply rails can deliver',
+      'When it is asked for more output than the supply rails can deliver',
       'Whenever its volume control is turned past halfway, at any input level',
       'Whenever it drives an 8 Ω load, whatever level it is asked for',
       'Only when it is cold, before its parts have had time to warm up',
     ],
-    correct: 'When the output it is asked for exceeds what the supply rails can deliver',
+    correct: 'When it is asked for more output than the supply rails can deliver',
     explanation: 'The output can never swing past its rails. Ask for more and the peaks flatten — that flat top IS the rail.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Whenever it drives an 8 Ω load, whatever level it is asked for': '8 Ω is an ordinary load. Clipping depends on how big a swing is asked for, not on the load alone.',
-      'Only when it is cold, before its parts have had time to warm up': 'Temperature is not the limit here. On The rails, watch what happens to the peaks as you raise the level.',
-      'Whenever its volume control is turned past halfway, at any input level': 'A knob position says nothing about the output; a quiet input can sit at full volume cleanly. Watch the peaks on The rails.',
+      'Only when it is cold, before its parts have had time to warm up': 'Temperature is not the limit here. On the page called The rails, raise LEVEL and watch what happens to the peaks.',
+      'Whenever its volume control is turned past halfway, at any input level': 'The knob position alone does not tell you the output level. A quiet input can stay clean even at full volume. Watch the peaks on the page called The rails.',
     },
   },
   {
@@ -1995,17 +1995,17 @@ const AMP: readonly Q[] = [
       'Only in the power supply, as ripple riding on the DC rails',
     ],
     correct: 'At the zero crossing, where one device hands the waveform over to the other',
-    explanation: 'With too little bias there is a gap around zero that belongs to neither device. Class AB overlaps their conduction to close it, at the cost of some idle current and heat.',
+    explanation: 'With too little bias, there is a gap around zero where neither device conducts. Class AB closes the gap by letting both devices conduct around zero, at the cost of some idle current and heat.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'At the very top of the waveform, where the peaks reach the rails': 'Flat tops at the rails are clipping, a different fault. Look at Push-pull and the gap TOO LITTLE BIAS leaves.',
+      'At the very top of the waveform, where the peaks reach the rails': 'Flat tops at the rails are clipping, a different fault. On the Push-pull page, lower BIAS and look at the gap it leaves.',
       'Only at full volume, when both devices are working their hardest': 'Crossover distortion is worst at LOW levels, where the gap is a bigger share of the wave.',
-      'Only in the power supply, as ripple riding on the DC rails': 'Ripple is a supply problem. Crossover distortion happens in the output devices themselves (Push-pull).',
+      'Only in the power supply, as ripple riding on the DC rails': 'Ripple is a supply problem. Crossover distortion happens in the output devices themselves. See the Push-pull page.',
     },
   },
   {
     id: 'upstream-clip',
-    prompt: 'The sound is harsh and distorted, but the amplifier’s CLIP light stays dark. The mixer meters are pinned red. Where is the problem?',
+    prompt: 'The sound is harsh and distorted, but the amplifier’s CLIP light stays dark. The mixer meters are pinned in the red. Where is the problem?',
     options: [
       'Upstream — the mixer is clipping, and the amplifier is faithfully reproducing it',
       'The amplifier is clipping and its light is faulty',
@@ -2016,8 +2016,8 @@ const AMP: readonly Q[] = [
     explanation: 'Turning the amplifier down only makes the distortion quieter. Fix the gain structure at the stage that is clipping.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'The amplifier is clipping and its light is faulty': 'Before blaming the light, read the other clue in the question: where else is a meter pinned red?',
-      'The loudspeaker load is too high for the amplifier to drive cleanly': 'A higher load impedance draws less current, which is easier for an amplifier, and would not turn other meters red.',
+      'The amplifier is clipping and its light is faulty': 'Before blaming the light, read the other clue in the question: where are the meters pinned in the red?',
+      'The loudspeaker load is too high for the amplifier to drive cleanly': 'A higher load impedance draws less current, which is easier for an amplifier, and it would not push the mixer’s meters into the red.',
       'The speaker cable is too short, so the amplifier sees too little load': 'A short cable loses less, not more, and cannot make an amplifier distort.',
     },
   },
@@ -2048,12 +2048,12 @@ const EQ: readonly Q[] = [
     prompt: 'Which filter shape removes rumble below a chosen frequency and leaves everything above it alone?',
     options: ['High-pass', 'Low-pass', 'High shelf', 'Peak (bell) boost'],
     correct: 'High-pass',
-    explanation: 'A high-pass filter passes the highs and cuts the lows below its cutoff, more the further down you go, at its set slope. It is the standard rumble-and-mud eraser. A low-pass does the opposite.',
+    explanation: 'A high-pass filter passes the highs and cuts the lows below its cutoff. The cut gets deeper the further down you go, at a steady slope. This filter is the usual tool for removing rumble and mud. A low-pass does the opposite.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Low-pass': 'A low-pass does the opposite: it keeps the lows and cuts above its frequency. Rumble lives in the lows.',
       'High shelf': 'A shelf lifts or lowers a whole region by a set amount, and a HIGH shelf works on the top end, not the rumble.',
-      'Peak (bell) boost': 'A bell works on a band around one frequency, and a boost adds level. Rumble needs a cut that keeps falling below a point.',
+      'Peak (bell) boost': 'A bell works on a band around one frequency, and a boost adds level. Rumble needs a cut that keeps getting deeper below a chosen frequency.',
     },
   },
   {
@@ -2066,7 +2066,7 @@ const EQ: readonly Q[] = [
       'A parametric band has a fixed frequency and width; a graphic band can move both',
     ],
     correct: 'A graphic band only moves its gain; a parametric band also sets its frequency and Q',
-    explanation: 'Graphic EQ gives fast, fixed-band control (one fader per octave or per third of an octave). Parametric EQ gives precision. Note that a graphic’s sliders are not its exact response — neighboring bands overlap.',
+    explanation: 'Graphic EQ gives fast, fixed-band control (one fader per octave or per third of an octave). Parametric EQ gives precision. The sliders on a graphic EQ do not show its exact response, because neighboring bands overlap.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'A graphic EQ can only cut and a parametric EQ can only boost, never the reverse': 'Both kinds can cut and boost: a graphic slider moves up or down from center, and a parametric band has its own GAIN.',
@@ -2084,10 +2084,10 @@ const EQ: readonly Q[] = [
       'It boosts everything above the cutoff by 24 dB to make up for the cut',
     ],
     correct: 'Past the cutoff, each further octave down is about another 24 dB quieter',
-    explanation: 'Slope is a RATE of attenuation beyond the transition region. Steeper slopes give a harder edge — and a larger phase shift near the corner.',
+    explanation: 'Slope is a RATE: how fast the level keeps dropping once you are well past the cutoff. A steeper slope gives a harder edge, and also a larger phase shift near the cutoff.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'It cuts exactly 24 dB at the cutoff frequency and no more below it': 'The HIGH-PASS key says it cuts on a steady slope, not a set amount of cut. A slope keeps going below the cutoff.',
+      'It cuts exactly 24 dB at the cutoff frequency and no more below it': 'The HIGH-PASS key says it cuts on a steady slope, not by a set amount. A slope keeps going below the cutoff.',
       'It is 24 octaves wide, from the cutoff down to the lowest bass': 'All of hearing spans only about 10 octaves. “Per octave” describes how fast the cut grows, not how wide anything is.',
       'It boosts everything above the cutoff by 24 dB to make up for the cut': 'A high-pass filter only cuts; it never adds level above the cutoff. “dB per octave” describes the cut below it.',
     },
@@ -2105,7 +2105,7 @@ const EQ: readonly Q[] = [
     explanation: 'A boost raises the level and eats headroom, and louder tends to fool the ear into hearing "better". A suggested starting habit: cut to clean up, boost sparingly, and level-match before and after.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Boosting is not possible on most equalizers': 'Every equalizer here can boost: GAIN goes up as well as down. The habit is about what a boost costs.',
+      'Boosting is not possible on most equalizers': 'Every equalizer here can boost: GAIN goes up as well as down. The suggestion is about what a boost costs you.',
       'Cuts change the pitch less than boosts': 'Neither a cut nor a boost changes pitch. EQ changes how loud some frequencies are, not which notes are played.',
       'Cutting always makes the sound louder': 'A cut lowers the level in its band, so it never makes the sound louder. Think about what a boost does to the peaks.',
     },
@@ -2120,7 +2120,7 @@ const EQ: readonly Q[] = [
 const ROOM_DESIGN: readonly Q[] = [
   {
     id: 'axial-modes',
-    prompt: 'Which room modes does the lab call the strongest, and the ones you hear first?',
+    prompt: 'Which room modes does the lab say are the strongest and the ones you hear first?',
     options: [
       'Axial modes, between one pair of parallel surfaces',
       'Tangential modes, between two pairs of surfaces',
@@ -2128,7 +2128,7 @@ const ROOM_DESIGN: readonly Q[] = [
       'The modes above 1 kHz',
     ],
     correct: 'Axial modes, between one pair of parallel surfaces',
-    explanation: 'An axial mode bounces between one pair of parallel surfaces, such as the two side walls. It carries the most energy, so it is the one you hear first. A tangential mode has about half that energy, and an oblique mode less again.',
+    explanation: 'An axial mode bounces between one pair of parallel surfaces, such as the two side walls. It carries the most energy, so it is the one you hear first. A tangential mode has about half that energy, and an oblique mode has even less.',
     why: {
       'Tangential modes, between two pairs of surfaces': 'The lab gives a tangential mode about half the energy of the strongest kind. Which kind bounces between just one pair of surfaces?',
       'Oblique modes, between all six surfaces': 'An oblique mode loses energy at every one of its many bounces, so it is the weakest kind, not the strongest.',
@@ -2137,7 +2137,7 @@ const ROOM_DESIGN: readonly Q[] = [
   },
   {
     id: 'image-source',
-    prompt: 'How does the lab find the point where a speaker’s first reflection hits a wall?',
+    prompt: 'How does the lab find the point on a wall where a speaker’s first reflection happens?',
     options: [
       'It mirrors the speaker in the wall and aims a line at your ear',
       'It picks the middle of the wall, halfway between the corners',
@@ -2156,12 +2156,12 @@ const ROOM_DESIGN: readonly Q[] = [
     id: 'stereo-triangle',
     prompt: 'What does the lab give as a good starting point (not a law) for a stereo monitoring setup?',
     options: [
-      'The two speakers and your head form an equilateral triangle, a 60° listening angle',
+      'The two speakers and your head form an equilateral triangle, with a 60° listening angle',
       'Each speaker pushed into a corner, for the most bass',
       'Your listening position against the back wall',
       'One speaker closer to its side wall than the other, to spread the sound',
     ],
-    correct: 'The two speakers and your head form an equilateral triangle, a 60° listening angle',
+    correct: 'The two speakers and your head form an equilateral triangle, with a 60° listening angle',
     explanation: 'The lab’s suggested starting point: speakers and head at the corners of an equilateral triangle, both speakers the same distance from their side walls and the front wall, and the listening position on the room’s center line. Then you move things and listen.',
     why: {
       'Each speaker pushed into a corner, for the most bass': 'A corner adds boundary gain from three surfaces at once, which piles up bass unevenly. The lab’s starting point is about balance, not the most bass.',
@@ -2171,7 +2171,7 @@ const ROOM_DESIGN: readonly Q[] = [
   },
   {
     id: 'sub-boundary',
-    prompt: 'A subwoofer sits on the floor close to a wall. What does the lab estimate the nearby surfaces do to its low bass?',
+    prompt: 'A subwoofer sits on the floor close to a wall. By the lab’s estimate, what do the nearby surfaces do to its low bass?',
     options: [
       'Add level, up to about 6 dB for each nearby surface',
       'Cut a deep notch in the low bass',
@@ -2183,7 +2183,7 @@ const ROOM_DESIGN: readonly Q[] = [
     why: {
       'Cut a deep notch in the low bass': 'A notch comes from a reflection arriving out of step, which happens when the speaker is farther from the surface. Very close to it, the reflection adds instead.',
       'Nothing; a subwoofer is not affected by walls': 'Low bass is affected most of all: its long waves reach the surfaces around the sub and come back to add to it.',
-      'Raise only the high notes': 'A subwoofer plays only the low notes. The boundary effect the lab shows is on those.',
+      'Raise only the high notes': 'A subwoofer plays only the low notes. Those are the notes the nearby surfaces act on.',
     },
   },
   {
@@ -2196,9 +2196,9 @@ const ROOM_DESIGN: readonly Q[] = [
       'Every number in it was measured in your room',
     ],
     correct: 'A guide from a model; only measuring the real room is exact',
-    explanation: 'Modes of a rectangle are CALCULATED for an idealized room, and reflections and levels are ESTIMATED. A real room has walls that flex, furniture and leaky doors. That is why the review gives observations and suggested next steps, never a verdict, and why you can type in a MEASURED value to compare.',
+    explanation: 'The modes of a rectangular room are CALCULATED for an idealized room, and reflections and levels are ESTIMATED. A real room has furniture, leaky doors and walls that flex. That is why the review gives observations and suggested next steps, never a verdict, and why you can type in a MEASURED value to compare.',
     why: {
-      'A final score for how good your room is overall': 'The review gives observations, not a score. A model cannot know the wall that flexes or the cupboard full of clothes.',
+      'A final score for how good your room is overall': 'The review gives observations, not a score. A model cannot know about a wall that flexes or a closet full of clothes.',
       'A result that replaces listening in the room': 'The lab’s numbers tell you where to look and what to try. Listening and measuring in the real room still decide.',
       'Every number in it was measured in your room': 'Only a value you type in yourself is MEASURED. The rest are CALCULATED or ESTIMATED from the room you drew.',
     },

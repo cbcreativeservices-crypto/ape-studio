@@ -56,7 +56,7 @@ export function NewDeviceBody({ mixId, onClose, onAdded }: { mixId: SpId | null;
       <Line tone="dim">A monitor device is equipment that plays or receives a mix.</Line>
       <Choice label="What it is" value={type} options={SPM_DEVICE_OPTIONS} onChange={setType} />
       <Choice label="The mix it is on" value={mix} options={mixOptions(p.mixes)} onChange={setMix} hint={SHARE_HINT} />
-      <Line>{`This adds 1 device${label ? `, named “${label}”` : ''}. The number of mixes and the monitor feed audio channels stay the same.`}</Line>
+      <Line>{`This adds 1 device${label ? `, named “${label}”` : ''}. The number of mixes and the number of monitor feed audio channels stay the same.`}</Line>
       <ButtonRow>
         <Button label="ADD THIS DEVICE" tone="primary" onPress={add} a11yLabel="Add this device to the device list" />
         <Button label="CANCEL" onPress={onClose} a11yLabel="Close without adding a device" />
@@ -113,7 +113,7 @@ export function DeviceBody({ device, onDone, onLocate }: { device: SpDevice; onD
       <Button label="DONE" tone="primary" onPress={onDone} a11yLabel={`Finished with ${title}`} />
       <RemoveStep
         label="REMOVE THIS DEVICE"
-        question={`${title} is removed from the device list.${stage.objectId ? ' Its symbol stays on the stage as only a drawing.' : ''} No mix is removed.`}
+        question={`Remove ${title} from the device list?${stage.objectId ? ' Its symbol stays on the stage as a drawing.' : ''} No mix is removed.`}
         yes="YES, REMOVE THIS DEVICE"
         onRemove={() => {
           ed.apply((cur) => spRemoveDevice(cur, id));

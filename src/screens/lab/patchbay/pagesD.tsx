@@ -47,7 +47,7 @@ function PageDirectional({ ctx }: { ctx: PageCtx }) {
     >
       <Lead>
         A professional caution: “half-normal” does not by itself say WHICH side breaks. The bay above breaks on the TOP
-        while its outputs still sit on top — everything you learned, mirrored. Real top-breaking bays are usually wired
+        while its outputs still sit on top — so each jack does the opposite of what you learned. Real top-breaking bays are usually wired
         with their INPUTS on top, so the input jack still breaks; this one’s wiring does not match its switching.
       </Lead>
       <PairStatus
@@ -56,18 +56,18 @@ function PageDirectional({ ctx }: { ctx: PageCtx }) {
         destLabel="CONSOLE TAPE RTN 1"
         caption={
           flow.isMerge
-            ? 'CLASH — on this bay the bottom (input) jack does NOT break, so the normal AND your patch both drive one input. That is two outputs wired together, not a mix: avoid it. The clash comes from feeding a source into the input jack that does not break — the reason a half-normal pair should break on its INPUT jack.'
-            : 'This bay breaks on the TOP — here, its output jack. Try both jacks and compare against the common bay you know.'
+            ? 'CLASH — on this bay the bottom (input) jack does NOT break, so the normal AND your patch both drive one input. That is two outputs wired together, not a mix: avoid it. That is why a half-normal pair should break on its INPUT jack.'
+            : 'This bay breaks on the TOP — here, its output jack. Try both jacks and compare them with the common bay you know.'
         }
       />
       {chips}
       <Card tone="warn">
-        <Eyebrow>THE RULE THAT TRAVELS</Eyebrow>
+        <Eyebrow>THE RULE TO REMEMBER</Eyebrow>
         <Body>
           On most bays the top row is outputs (a tap) and the bottom row is inputs (the break) — but some bays are wired
           inputs-on-top. The rule that holds: on a well-wired half-normal pair, the INPUT jack breaks and the output jack taps. Never treat the
           top/bottom shortcut as electrical law: on an unfamiliar bay, VERIFY the configuration (label, manual, or a quick
-          detective test like page twelve) before a session depends on it.
+          detective test like the ones on page 12) before a session depends on it.
         </Body>
       </Card>
     </PatchbayRack>
@@ -95,15 +95,15 @@ function PageConductors({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Lead>
-        One more layer of honesty. Every “one line” in this lab has really been THREE conductors — a balanced audio circuit.
-        The plug you have been driving carries them as its metal bands.
+        There is one more thing this lab has simplified. Every “one line” in this lab has really been THREE conductors — a balanced audio circuit.
+        The plug you have been moving carries them on its metal bands.
       </Lead>
       <Card>
         <Eyebrow>T · R · S</Eyebrow>
         <Body>
-          TIP and RING carry the balanced signal pair; SLEEVE is the shield/ground. The plug you have been driving is a
-          ¼-inch TRS patch plug, the kind this bay's jacks take. TT (bantam) is a separate, smaller family that packs the
-          same three conductors into a smaller frame; a TT plug does not fit a ¼-inch jack. The cutaway drew only the TIP spring. In real bays the RING has its own spring and normal contact
+          TIP and RING carry the balanced signal pair; SLEEVE is the shield/ground. The plug you have been moving is a
+          ¼-inch TRS patch plug, the kind this bay's jacks take. TT (bantam) is a separate, smaller type of plug that carries the
+          same three conductors; a TT plug does not fit a ¼-inch jack. The cutaway drew only the TIP spring. In real bays the RING has its own spring and normal contact
           too, switched by the same plug; the drawing leaves it out so the tip spring is easy to see. The sleeve is most often
           wired straight through, not switched.
         </Body>
@@ -116,7 +116,7 @@ function PageConductors({ ctx }: { ctx: PageCtx }) {
           'The AC power feed for the device',
         ]}
         correct={0}
-        explain="One line = one balanced audio circuit. The simplification kept the routing readable; the metal underneath was always T/R/S."
+        explain="One line = one balanced audio circuit. Drawing one line kept the routing easy to read, but the real plug always has a tip, a ring and a sleeve."
         wrong={[
           undefined,
           'The tip alone is half of the balanced pair — the drawn line stood for the whole circuit.',
@@ -138,11 +138,11 @@ function PagePhantom({ ctx }: { ctx: PageCtx }) {
       <Card tone="warn">
         <Text style={local.warnTitle}>⚠ PHANTOM POWER + PATCHBAYS</Text>
         <Body>
-          Microphone-level circuits carrying +48 V phantom are NOT ordinary line-level patching. Treat them with system-design
-          respect:
+          Microphone-level circuits carrying +48 V phantom power are NOT like ordinary line-level circuits. Treat them with extra
+          care:
         </Body>
         <Body>
-          • Patching a LIVE phantom-powered circuit can create damaging transient connections as the plug slides across the
+          • Patching a LIVE phantom-powered circuit can create damaging transients (sudden voltage spikes) as the plug slides across the
           contacts.{'\n'}
           • Different patchbay designs handle grounding differently — do not assume every TRS/TT bay is suitable.{'\n'}
           • Follow the patchbay manufacturer’s wiring instructions for microphone circuits.{'\n'}
@@ -151,19 +151,19 @@ function PagePhantom({ ctx }: { ctx: PageCtx }) {
         </Body>
       </Card>
       <Body>
-        Note what this warning does NOT say: it does not say “never put microphones on a patchbay.” Professional installations
-        are built to do exactly that — correctly. The lesson is that mic-level + phantom requires PROPER SYSTEM DESIGN, not
+        This warning does NOT say “never put microphones on a patchbay.” Professional installations
+        are built to do exactly that — correctly. The lesson is that mic-level circuits with phantom power need PROPER SYSTEM DESIGN, not
         improvisation.
       </Body>
       <UnderstandingCheck
-        question="You need to re-patch a mic line that has phantom power on. The professional move?"
+        question="You need to re-patch a mic line that has phantom power on. What is the right way to do it?"
         options={[
-          'Turn phantom off first, then re-patch',
+          'Turn phantom off, wait a few seconds, then re-patch',
           'Patch quickly so the transient is short',
           'It never matters — TRS bays are all phantom-safe',
         ]}
         correct={0}
-        explain="Kill the phantom (and pull the channel down) before the plug moves. A fast hand does not outrun a contact scraping 48 volts."
+        explain="Turn phantom power OFF and pull the channel down. Then wait a few seconds for the voltage to drain before you move the plug. Moving fast does not help: with phantom on, the plug still slides across contacts carrying 48 volts."
         wrong={[
           undefined,
           'Speed doesn’t remove the transient — the plug still drags across live contacts.',
@@ -246,8 +246,8 @@ function PageDesign({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       <Lead>
-        Now the chair turns around: YOU are wiring the bay. For each pair, choose a configuration and read the consequence —
-        several rows accept more than one answer, with different tradeoffs. This is routing design, not terminology.
+        Now it is your turn: YOU are wiring the bay. For each pair, choose a configuration and read the consequence —
+        several rows accept more than one answer, with different tradeoffs.
       </Lead>
       {DESIGN_ROWS.map((row) => (
         <DesignRowCard key={row.id} row={row} onSettled={() => setSettledCount((c) => c + 1)} />
@@ -273,7 +273,7 @@ function PageAssessment({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 14 }}>
       <Lead>
-        The proficiency check: ten working-studio scenarios, no definitions asked. Solve them all and the lab is yours.
+        This is the proficiency check: ten working-studio scenarios, with no definitions to recite. Solve all ten to finish this page.
       </Lead>
       {ASSESSMENT_ITEMS.map((a, i) => (
         <View key={a.id} style={{ gap: 8 }}>
@@ -302,10 +302,10 @@ function PageAssessment({ ctx }: { ctx: PageCtx }) {
       ))}
       {all ? (
         <Card tone="ok">
-          <Eyebrow>LAB COMPLETE</Eyebrow>
+          <Eyebrow>ALL TEN SOLVED</Eyebrow>
           <Body>
-            You can identify a configuration from behavior, predict both jacks, protect a live path, replace a source, spot a
-            feedback trap, and design a bay from a workflow. That is the whole system — not the definitions.
+            You can identify a configuration from its behavior, predict what a plug in each jack will do, protect a live path, replace a source, spot a
+            feedback trap, and design a bay from a workflow.
           </Body>
         </Card>
       ) : (

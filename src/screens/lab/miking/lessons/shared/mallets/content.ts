@@ -35,9 +35,9 @@ export function malletAxes(fam: MalletFamily): LessonCopy['axes'] {
   const origin: Partial<Record<VariantId, Vec3>> = {};
   for (const v of fam.variants) origin[v.row.id] = { x: 0, y: G.barY, z: 0 };
   return {
-    x: { plus: 'toward the low end', minus: 'toward the high end', label: 'ALONG', blurb: 'Along the keyboard, toward the low or the high end (x). Measured from the middle.' },
-    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Measured from the bars, not the floor.' },
-    z: { plus: 'toward the audience', minus: 'toward the player', label: 'FRONT–BACK', blurb: 'Toward the audience or toward the player (z). Measured from the middle of the two rows.' },
+    x: { plus: 'toward the low end', minus: 'toward the high end', label: 'ALONG', blurb: 'Along the keyboard, toward the low or the high end. Measured from the middle.' },
+    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down. Measured from the bars, not the floor.' },
+    z: { plus: 'toward the audience', minus: 'toward the player', label: 'FRONT–BACK', blurb: 'Toward the audience or toward the player. Measured from the middle of the two rows.' },
     origin,
   };
 }
@@ -53,7 +53,7 @@ export function shurePairs(typeId: string, barY: number, wide?: { spacing: numbe
       id: 'spaced',
       label: 'SPACED PAIR — about 61 cm (2 ft) apart',
       short: 'SPACED',
-      blurb: 'Two mics about 46 cm (1½ ft) above the bars, about 61 cm (2 ft) apart along the keyboard, both aimed down: one leans to the high notes, one to the low.',
+      blurb: 'Two mics about 46 cm (1½ ft) above the bars, about 61 cm (2 ft) apart along the keyboard, both aimed straight down: one over the higher notes, one over the lower notes.',
       coincident: false,
       typeId,
       pattern: 'cardioid',
@@ -64,7 +64,7 @@ export function shurePairs(typeId: string, barY: number, wide?: { spacing: numbe
       id: 'xy',
       label: 'COINCIDENT PAIR — grilles together, 135° apart',
       short: 'COINCIDENT',
-      blurb: 'Two mics with their grilles together about 46 cm (1½ ft) above the middle, angled 135° apart — one toward the high end, one toward the low — the pair looking down.',
+      blurb: 'Two mics with their grilles together about 46 cm (1½ ft) above the middle, angled 135° apart. One points down toward the high end, the other down toward the low end.',
       coincident: true,
       typeId,
       pattern: 'cardioid',
@@ -98,7 +98,7 @@ export function glockPairs(typeId: string, barY: number): PairPreset[] {
       id: 'near',
       label: 'NEAR-COINCIDENT PAIR — close together, angled apart',
       short: 'NEAR-COINC.',
-      blurb: 'Two mics about 17 cm apart, angled about 110° apart, about 45 cm above the middle of the bars — a stable picture and a mostly safe mono sum; an end bar still reaches one mic a little first. These sizes are a starting point, not a rule.',
+      blurb: 'Two mics about 17 cm apart, angled about 110° apart, about 45 cm above the middle of the bars. The stereo picture is steady and mostly holds up in mono, but the sound of an end bar still reaches one mic a little before the other. These sizes are a starting point, not a rule.',
       coincident: false,
       typeId,
       pattern: 'cardioid',
@@ -109,7 +109,7 @@ export function glockPairs(typeId: string, barY: number): PairPreset[] {
       id: 'spaced',
       label: 'SPACED PAIR — over the low and the high notes',
       short: 'SPACED',
-      blurb: 'Two mics about 45 cm above the bars and about 40 cm apart, both aimed down: more separate control of low and high, but notes both mics hear can change color in mono. These sizes are a starting point.',
+      blurb: 'Two mics about 45 cm above the bars and about 40 cm apart, both aimed down. You can control the low and high notes more separately, but notes that both mics hear can change tone color in mono. These sizes are a starting point.',
       coincident: false,
       typeId,
       pattern: 'cardioid',
@@ -131,7 +131,7 @@ export function malletWedges(o: { frontZ: number; sideX: number }): Wedge[] {
       p: { x: o.sideX, y: 0, z: 0 },
       lift: 1700,
       faces: { x: -1, y: 0, z: 0 },
-      note: 'Up on a stand at about head height, off to the side: almost level with a mic above the bars, well off its front — a case a pattern’s null can help with.',
+      note: 'It is up on a stand at about head height, off to the side. It is almost level with a mic above the bars and well off that mic’s front, so a pattern’s null can help here.',
       prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' },
     },
     {
@@ -141,7 +141,7 @@ export function malletWedges(o: { frontZ: number; sideX: number }): Wedge[] {
       p: { x: 0, y: 0, z: o.frontZ },
       lift: 150,
       faces: { x: 0, y: 0, z: -1 },
-      note: 'On the floor in front, pointing back at the player — and up toward a mic above the bars, in front of it: no pattern null reaches it. Keep its level only as high as the player needs.',
+      note: 'On the floor in front, pointing back at the player and up toward a mic above the bars. A mic aimed down has this wedge on its front side, where no pattern has a null. Keep the wedge only as loud as the player needs.',
       prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' },
     },
   ];
@@ -151,7 +151,7 @@ export function malletWedges(o: { frontZ: number; sideX: number }): Wedge[] {
 
 export function hearingCheckM(w: MW, page: SourcePageId): MikingScenario {
   // The shared max-SPL check (sharedItems.ts): what the rating DOES say.
-  return micRatingCheck({ id: `${w.p}.set.hear`, page, mic: `mic over ${w.the}`, loudest: `the loudest roll on ${w.the}` });
+  return micRatingCheck({ id: `${w.p}.set.hear`, page, mic: `mic over ${w.the}`, loudest: 'the loudest roll' });
 }
 
 export function quickHearingM(w: MW): DiagnosticItem {
@@ -159,7 +159,7 @@ export function quickHearingM(w: MW): DiagnosticItem {
     id: `${w.p}.q.6`,
     covers: 'setting',
     critical: true,
-    prompt: `A mic over ${w.the} is rated far above any level on stage. What does that tell you about a long, loud rehearsal next to it?`,
+    prompt: `A mic over ${w.the} has a maximum SPL rating far above any level on stage. What does that tell you about a long, loud rehearsal next to ${w.the}?`,
     options: ['Nothing — that is the mic’s distortion limit, not a hearing limit', 'It is safe while the stage stays below the mic’s rating', 'It is safe as long as the mic is much nearer the bars than you are'],
     correct: 'Nothing — that is the mic’s distortion limit, not a hearing limit',
     explain: 'Max SPL says when the MIC distorts. For people, NIOSH advises no more than 85 dBA averaged over 8 hours, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Both are measured where the person listens.',
@@ -179,7 +179,7 @@ export function coincidentCheck(w: MW, id = `${w.p}.two.3`): MikingScenario {
     correct: 'Their levels — the arrival time is the same',
     explain: 'With the grilles together, every bar is the same distance from both capsules: no time difference, so no comb in mono. The mic angled toward the low end hears that bar louder — the picture is made by level.',
     why: {
-      'Their arrival times — the levels are the same': 'That is the spaced pair. Grilles together, the paths are equal for every bar; the angle makes the levels differ.',
+      'Their arrival times — the levels are the same': 'A spaced pair gives different arrival times. With the grilles together, the paths are equal for every bar, and the angle makes the levels differ.',
       'Nothing at all: a coincident pair makes a mono picture': 'The two mics face different ways, so they hear an end bar at different levels — that is the stereo picture.',
     },
   };
@@ -192,9 +192,9 @@ export function spacedMonoCheck(w: MW, id = `${w.p}.two.4`): MikingScenario {
     prompt: `A spaced pair over ${w.the} sounds wide in headphones, but some notes go thin when summed to mono. What is the likely cause?`,
     options: ['Those notes reach the two mics at different times', 'The mics are not loud enough for the instrument', 'One of the two mics has failed and lost its highs'],
     correct: 'Those notes reach the two mics at different times',
-    explain: 'A bar nearer one mic reaches it first; summed, the late copy cancels some frequencies — a comb. Check each mic alone and the sum in mono; move, narrow, or try a coincident pair before reaching for processing.',
+    explain: 'The sound of a bar reaches the nearer mic first. In the mono sum, the late copy cancels some frequencies, an effect called a comb. Check each mic alone and the sum in mono. Move the mics, bring them closer together, or try a coincident pair before reaching for processing.',
     why: {
-      'The mics are not loud enough for the instrument': 'Level does not make a note go thin in mono only. The timing between the mics does.',
+      'The mics are not loud enough for the instrument': 'A low level does not make a note go thin only in mono. The timing between the mics does.',
       'One of the two mics has failed and lost its highs': 'A failed mic sounds wrong on its own, too. A note that thins only in the sum points to the timing between the mics.',
     },
   };
@@ -210,7 +210,7 @@ export function louderCheckM(w: MW, id = `${w.p}.two.5`): MikingScenario {
     explain: 'A louder version almost always sounds “better” at first. Compare at matched level, in mono and in the whole mix, before you decide.',
     why: {
       'Inverted is the better setting, so keep it that way for the whole show': 'A louder version almost always sounds better at first. Compare at matched level before deciding.',
-      'Normal polarity was wrong, because it was the quieter one': 'Quieter is not wrong. Match levels, then judge which state keeps the whole keyboard full.',
+      'Normal polarity was wrong, because it was the quieter one': 'Quieter is not wrong. Match the levels, then judge which polarity keeps the whole keyboard sounding full.',
     },
   };
 }
@@ -218,14 +218,14 @@ export function louderCheckM(w: MW, id = `${w.p}.two.5`): MikingScenario {
 export function monoSymptomM(w: MW): Symptom {
   return {
     id: `${w.p}.s.mono`,
-    observation: 'The pair sounds hollow, or the middle thins, when summed to mono',
+    observation: 'The pair sounds hollow, or the middle notes go thin, when summed to mono',
     firstChecks: 'Each mic alone, then both together and in mono at matched levels; the spacing, the overlap through the middle and both polarity states.',
     options: ['Each mic alone, then the mono sum, the spacing and the overlap', 'Turn the whole pair up until the middle sounds full and solid again', 'Invert one mic, since a pair is usually wired the wrong way'],
     correct: 'Each mic alone, then the mono sum, the spacing and the overlap',
-    explain: 'A bar both mics hear at different times combs in mono. Reposition, narrow, or try a coincident pair — then listen again in mono.',
+    explain: 'When the sound of a bar reaches the two mics at different times, some of its frequencies cancel in mono. Move the mics, bring them closer together, or try a coincident pair, then listen again in mono.',
     why: {
       'Turn the whole pair up until the middle sounds full and solid again': 'More level does not fix a cancellation between the two mics.',
-      'Invert one mic, since a pair is usually wired the wrong way': 'No pair is “usually wrong”. Compare BOTH polarity states at matched level, in mono — and move the mics first.',
+      'Invert one mic, since a pair is usually wired the wrong way': 'A pair is not usually wired the wrong way. Move the mics first, then compare BOTH polarity states in mono at matched levels.',
     },
   };
 }
@@ -237,7 +237,7 @@ export function weakEndSymptom(w: MW): Symptom {
     firstChecks: 'Play the whole range: does the mic’s view favor one register? Change height, angle or the pair’s balance.',
     options: ['The range the mic covers: height, angle, the pair’s balance', 'Boost that end of the range with EQ until it matches the rest', `Ask the ${w.player} to play that end of the keyboard harder`],
     correct: 'The range the mic covers: height, angle, the pair’s balance',
-    explain: 'A single close point favors the bars nearest it. Play the real passage from end to end, then move or re-aim — or use a pair — before EQ.',
+    explain: 'A single close mic favors the bars nearest it. Have the real passage played from end to end, then move or re-aim the mic, or use a pair, before you reach for EQ.',
     why: {
       'Boost that end of the range with EQ until it matches the rest': 'EQ can only partly give back notes the mic hears poorly: fix the coverage first.',
       [`Ask the ${w.player} to play that end of the keyboard harder`]: 'The player plays the music; move the mic to cover the part.',
@@ -250,15 +250,15 @@ export function rattleSymptom(w: MW, what: string): Symptom {
     id: `${w.p}.s.rattle`,
     observation: 'A buzz or a rattle',
     firstChecks: `Does it happen in the room with the PA muted? Then the instrument, not the mic: ${what} — have the player or a technician inspect it.`,
-    options: ['Whether it happens without the PA, then the instrument is inspected', 'Gate the channel so that the rattle is cut out between all the notes', 'Tighten the cords and posts yourself, between two songs'],
-    correct: 'Whether it happens without the PA, then the instrument is inspected',
+    options: ['Listen for it without the PA, then have the instrument inspected', 'Gate the channel so that the rattle is cut out between all the notes', 'Tighten the cords and posts yourself, between two songs'],
+    correct: 'Listen for it without the PA, then have the instrument inspected',
     explain: 'A rattle you hear in the room is mechanical. Find it — a loose part, a stand touching the frame — and have the player or a technician fix it. Do not adjust the instrument yourself unless the player asks.',
     why: {
-      'Gate the channel so that the rattle is cut out between all the notes': 'A gate hides it between notes and can chop the ring. Find the cause.',
+      'Gate the channel so that the rattle is cut out between all the notes': 'A gate hides the rattle only between notes, and it can cut off the ringing of the bars. Find the cause.',
       'Tighten the cords and posts yourself, between two songs': 'The instrument is the player’s: ask them or a technician.',
     },
   };
 }
 
 /** The stage-and-studio words every lesson shares. */
-export const BEFORE_STANDS = { title: 'LOCK IT, THEN PLACE', text: 'Park the instrument, lock its wheels and check it stands firm before any stand goes near it. Weighted, tightened stands; booms counterbalanced; cables away from feet, pedals and wheels.' };
+export const BEFORE_STANDS = { title: 'LOCK IT, THEN PLACE', text: 'Park the instrument, lock its wheels and check it stands firm before any stand goes near it. Use weighted stands and tighten them. Counterbalance the booms. Keep the cables away from feet, pedals and wheels.' };

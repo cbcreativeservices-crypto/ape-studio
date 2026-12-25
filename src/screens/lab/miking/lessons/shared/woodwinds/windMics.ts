@@ -48,6 +48,6 @@ export const WIND_MIC_TYPES = {
     clip: { reach: placeholder(165, 'the headset boom’s reach from the ear to the capsule') },
     examples: [{ model: 'DPA headset (d:fine class)', fact: 'a head-worn miniature; DPA: "The headset gives a fixed position"', src: 'DPA-FLUTE' }],
     art: 'gooseneck',
-    blurb: 'A tiny omni capsule on a thin boom from a headset over the ear: it stays at one place by the player’s face however they move. Needs phantom power through its adapter. Only one the player has agreed to wear.',
+    blurb: 'A tiny omni capsule on a thin boom from a headset over the ear: it stays in one place by the player’s face however they move. Needs phantom power through its adapter. Use it only if the player has agreed to wear it.',
   },
 } satisfies Record<string, MicType>;

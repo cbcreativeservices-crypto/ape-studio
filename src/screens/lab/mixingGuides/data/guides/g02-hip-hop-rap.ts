@@ -11,16 +11,16 @@ export const GUIDE: MixingGuide = {
   "title": "Hip-Hop / Rap",
   "expects": "Fans know the lyrics and often rap along, so a buried or smeared vocal is the fastest way to lose a crowd. They also expect to feel the low end in the chest.",
   "glance": {
-    "origin": "The Bronx, New York, 1973 (DJ Kool Herc’s breakbeat parties); now global, with major regional scenes in Atlanta, LA, Houston, Chicago, London",
+    "origin": "The Bronx, New York, 1973 (DJ Kool Herc’s breakbeat parties); now global, with major regional scenes in Atlanta, LA, Houston, Chicago and London",
     "tempo": "85–95 BPM (boom bap); 90–100 (G-funk); 130–145 BPM with half-time feel (trap, drill)",
     "ensemble": "Rapper + DJ/playback, often with 1–2 hype/backing vocalists; sometimes a live band (drums, keys, bass, guitar)",
-    "priority": "Lead vocal intelligibility riding on a kick/808 low end that hits hard but stays clean",
+    "priority": "A clear lead vocal riding on a kick/808 low end that hits hard but stays clean",
     "liveSpl": "98–103 dBA LAeq,15min; 115–125 dBC LCeq is common in clubs and arenas",
     "studioLoudness": "Masters commonly −9 to −7 LUFS-I, true peak −1 to 0 dBTP; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Hip-hop began as party music: Kool Herc looped drum breaks on two turntables so dancers could stay in the most exciting part of a record. It grew into a storytelling, boasting, protest and club form, but it still rests on two things: the words and the beat. Fans know the lyrics and often rap along, so a buried or smeared vocal is the fastest way to lose a crowd. They also expect to feel the low end in the chest. A hip-hop audience notices at once when the 808 is weak, flabby or breaking up, when the rapper is drowned by the track, or when the live show sounds noticeably smaller than the record they streamed on the way in."
+      "text": "Hip-hop began as party music: Kool Herc looped drum breaks on two turntables so dancers could stay in the most exciting part of a record. It grew into music for storytelling, boasting, protest and clubs, but it still rests on two things: the words and the beat. Fans know the lyrics and often rap along, so a buried or smeared vocal is the fastest way to lose a crowd. They also expect to feel the low end in the chest. A hip-hop audience notices at once when the 808 is weak, flabby or breaking up, when the rapper is drowned out by the track, or when the live show sounds noticeably smaller than the record they streamed on the way in."
     }
   ],
   "instruments": [
@@ -81,7 +81,7 @@ export const GUIDE: MixingGuide = {
         "source": "Kick",
         "cut": "−3 dB at 300–400 Hz",
         "boost": "+2 to +4 dB at 60–100 Hz; +2 dB at 3–7 kHz for click",
-        "notes": "Brighten the attack instead of turning it up"
+        "notes": "Brighten the attack instead of turning the kick up"
       },
       {
         "source": "808",
@@ -92,7 +92,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Snare / clap",
         "cut": "HPF 120–150 Hz; −2 dB at 400–600 Hz",
-        "boost": "+2 dB at 180–220 Hz body; +2 to +3 dB at 5–8 kHz snap",
+        "boost": "+2 dB at 180–220 Hz (body); +2 to +3 dB at 5–8 kHz (snap)",
         "notes": "Layered claps often need less low end"
       },
       {
@@ -105,11 +105,11 @@ export const GUIDE: MixingGuide = {
         "source": "Sample / melodic loop",
         "cut": "HPF 100–200 Hz; −2 to −4 dB at 2–4 kHz",
         "boost": "Minimal",
-        "notes": "Carve the vocal’s pocket out of the beat, not the other way around"
+        "notes": "Cut the beat to make room for the vocal; don’t cut the vocal to fit the beat"
       },
       {
         "source": "Ad-libs / doubles",
-        "cut": "HPF 150–250 Hz; cut low mids more than the lead",
+        "cut": "HPF 150–250 Hz; cut the low mids more than on the lead",
         "boost": "Slight top boost",
         "notes": "Thinner than the lead so they sit behind it"
       },
@@ -117,7 +117,7 @@ export const GUIDE: MixingGuide = {
         "source": "Live: handheld vocal mic",
         "cut": "Notch feedback rings (often 2–4 kHz); −3 dB at 150–250 Hz for proximity effect",
         "boost": "+2 dB at 3–4 kHz",
-        "notes": "Many rappers cup and eat the mic; expect heavy proximity boost"
+        "notes": "Many rappers cup the mic and “eat” it (lips on the grille); expect heavy proximity boost"
       }
     ],
     "notes": []
@@ -138,7 +138,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "~3:1 (program dependent)",
         "attackRelease": "Slow / auto",
         "gainReduction": "2–4 dB",
-        "notes": "Levels the overall phrase; serial stacking is standard"
+        "notes": "Levels the overall phrase; using two compressors in a row is standard"
       },
       {
         "source": "Ad-libs / doubles",
@@ -146,7 +146,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1–6:1",
         "attackRelease": "Faster than lead / 50 ms",
         "gainReduction": "5–8 dB",
-        "notes": "Heavier, flatter than the lead"
+        "notes": "Heavier and flatter than the lead"
       },
       {
         "source": "Kick",
@@ -236,7 +236,7 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal sits on top, roughly level with the kick/808 in perceived loudness, and should read clearly on phone speakers. Tone is upfront and dry, with presence in the 3–5 kHz range and controlled low mids. Pitch correction is the norm in melodic rap and trap, often as an obvious effect; boom bap and lyrical rap usually keep it off or very light. Hooks get doubles and triples panned wide; ad-libs go on separate tracks with their own EQ, filtering and throw effects. Engineers often cut individual words onto dedicated FX tracks to build texture. In the studio, a bright large-diaphragm condenser through a transformer-coupled preamp and an optical compressor is a common chain; live, dynamic handhelds survive the cupping, shouting and close-up delivery best. Slang and fast flows make intelligibility hard; keep competing midrange out of 1–4 kHz."
+      "text": "The lead vocal sits on top, roughly level with the kick/808 in perceived loudness, and should read clearly on phone speakers. Tone is upfront and dry, with presence in the 3–5 kHz range and controlled low mids. Pitch correction is the norm in melodic rap and trap, often as an obvious effect; boom bap and lyrical rap usually keep it off or very light. Hooks get doubles and triples panned wide; ad-libs go on separate tracks with their own EQ, filtering and throw effects. Engineers often move single words onto their own FX tracks to build texture. In the studio, a bright large-diaphragm condenser through a transformer-coupled preamp and an optical compressor is a common chain; live, dynamic handhelds survive the cupping, shouting and close-up delivery best. Slang and fast flows make intelligibility hard; keep competing parts out of 1–4 kHz."
     }
   ],
   "loudness": [
@@ -246,7 +246,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Studio / streaming:",
-      "text": "Hip-hop and trap masters commonly land at −9 to −7 LUFS-I, with true peak often near −1 to 0 dBTP, though −1 dBTP is safer, or −2 dBTP for masters this loud. Most streaming services normalize to about −14 LUFS, some to −16, so loud masters are turned down; after normalization, a −9 master with punchy transients often sounds bigger than a −6 master. The genre tolerates a short-term dynamic range of only about 5–7 dB."
+      "text": "Hip-hop and trap masters commonly land at −9 to −7 LUFS-I, with true peak often near −1 to 0 dBTP. A ceiling of −1 dBTP is safer, and −2 dBTP is safer still for masters this loud. Most streaming services normalize to about −14 LUFS, some to −16, so loud masters are turned down; after normalization, a −9 LUFS-I master with punchy transients often sounds bigger than a −6 LUFS-I master. The genre still works with a short-term dynamic range of only about 5–7 dB."
     }
   ],
   "liveStudio": {
@@ -254,7 +254,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Low end",
         "live": "Sub arrays (often cardioid or flown) and room modes dominate; set a dBC ceiling",
-        "studio": "Precision kick/808 interplay; check on earbuds, car and phone"
+        "studio": "Precise balance of kick and 808; check on earbuds, car and phone"
       },
       {
         "area": "Vocal",
@@ -263,7 +263,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Music source",
-        "live": "DJ or stems already mastered; ask for instrumental or “TV track” without lead vocal",
+        "live": "DJ tracks or stems are already mastered; ask for an instrumental or a “TV track” without the lead vocal",
         "studio": "Full multitrack control over every element"
       },
       {
@@ -290,15 +290,15 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Make sure the playback lead vocal is removed or very low. Doubled live and recorded vocals can blur intelligibility.",
+      "text": "Make sure the playback lead vocal is removed or very low. A live vocal on top of a recorded one can blur the words.",
       "bullet": true
     },
     {
-      "text": "Check 808 notes across the full song: some notes ring louder than others depending on room modes. Use saturation, not just level, for translation.",
+      "text": "Check 808 notes across the full song: some notes ring louder than others depending on room modes. Use saturation, not just level, so the 808 is heard on small speakers.",
       "bullet": true
     },
     {
-      "text": "Ring out the PA and monitors for the vocal mic at the levels the rapper will actually use, including a cupped grip.",
+      "text": "Ring out the PA and monitors for the vocal mic at the levels the rapper will actually use, and do it with the mic cupped too.",
       "bullet": true
     },
     {

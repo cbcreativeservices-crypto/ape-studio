@@ -7,6 +7,7 @@
  * words, the numbers, the layout), not that a function was called.
  *
  * Reports: docs/labs/bugtest_2026_11_13/BUGTEST_STAGEPLOT_1_*.md and _2_*.md.
+ * wording updated 2026-12-24, text audit.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -122,7 +123,7 @@ describe('SP2 bug 1 (S1): a reserved channel an input sits on', () => {
 
   it('the packet never prints a used channel as "kept free"', () => {
     const text = spDocText(docOf(reserved()));
-    assert.ok(text.includes('House system: channels kept free on purpose: 40.'), 'only the free one');
+    assert.ok(text.includes('House system channels kept free on purpose: 40.'), 'only the free one');
     assert.doesNotMatch(text, /channels kept free on purpose: [^.]*\b(2|5|6)\b/);
     // nothing free: no "kept free" line (the question itself is printed under "To correct")
     const one = spDocText(docOf(spSetReserved(tpl('four-piece'), 'house', [2])));
@@ -399,7 +400,7 @@ describe('SP1 S2-09 and S3-03: typed sizes and positions', () => {
     assert.equal(stageSizeFraction(p, 'x', 500), 1);
     assert.match(stageTypedWords(p, 'x', 'size', 500, stageSizeFraction(p, 'x', 500)), /cannot be larger than the stage, so it was set to 100% of the stage width/);
     assert.match(stageTypedWords(p, 'x', 'size', 0, stageSizeFraction(p, 'x', 0)), /must be above 0/);
-    assert.match(stageTypedWords(p, 'x', 'position', null, null), /Not read as a number/);
+    assert.match(stageTypedWords(p, 'x', 'position', null, null), /That could not be read as a number, so nothing changed\./);
     assert.match(stageTypedWords(p, 'x', 'position', 150, stagePosFraction(p, 'x', 150)), /set to 125% of the stage width/);
     assert.equal(stageTypedWords(p, 'x', 'position', 45.5, stagePosFraction(p, 'x', 45.5)), '', 'taken as typed');
     assert.equal(stagePosValue(p, 'x', 0.455), 45.5, 'reads back as typed');
@@ -448,7 +449,7 @@ describe('SP1 S3: Setup and Library words', () => {
     assert.equal(spStageSizeFromText(''), null);
     assert.equal(spStageSizeFromText('7,5'), 7.5);
     const setup = src(`${SP}/SetupArea.tsx`);
-    assert.match(setup, /A stage size above 1000 is not taken/);
+    assert.match(setup, /A stage size above 1000 is not accepted, so nothing changed\./);
     assert.match(setup, /Until both the width and the depth are set/);
     assert.match(setup, /Change it or clear it above\./);
     // Lab fix round 2026-11-14. Owner: "Begin fixing all bugs found and do obvious (my decision is not

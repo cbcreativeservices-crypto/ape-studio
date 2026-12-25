@@ -69,8 +69,8 @@ const TRANSFORMER: Workspace = {
     'on this relationship. "Reflected impedance" — what one side looks like from the other — is ' +
     'why an output transformer can match a low-impedance speaker load to a high-impedance tube plate.',
   example:
-    'A line-to-mic pad transformer stepping 600 Ω down to 150 Ω: turns ratio = √(600/150) = 2:1. ' +
-    'Voltage drops 2×, current rises 2×, and a 150 Ω load looks like 600 Ω on the primary.',
+    'A line-to-mic transformer stepping 600 Ω down to 150 Ω: turns ratio = √(600/150) = 2:1. ' +
+    'The voltage is halved, the current doubles, and a 150 Ω load looks like 600 Ω on the primary.',
   mistakes: [
     'Confusing the voltage ratio with the impedance ratio — impedance scales as the SQUARE of turns (a 2:1 transformer is a 4:1 impedance transformer).',
     'Forgetting a transformer is passive — it can match impedances, but it never adds power (voltage up means current down).',
@@ -78,7 +78,7 @@ const TRANSFORMER: Workspace = {
   ],
   warnings:
     'Ideal-transformer model: turns ratio N = Vp/Vs = √(Zp/Zs); impedance ratio = N². Real ' +
-    'transformers add insertion loss, limited bandwidth, and saturation the ideal ignores.',
+    'transformers add insertion loss, limited bandwidth, and saturation that the ideal model ignores.',
   glossary: ['Audio transformer', 'Impedance', 'Voltage', 'Turns ratio', 'Current'],
   fields: [
     { key: 'zp', name: 'PRIMARY IMPEDANCE', quantity: 'impedance', meaning: 'impedance:primary', placeholder: '600', help: 'Impedance seen at the primary (input) side.', positive: true, warn: { test: (x) => x <= 0, msg: 'Impedance must be greater than zero.' } },
@@ -91,7 +91,7 @@ const TRANSFORMER: Workspace = {
       name: 'Turns ratio from impedances',
       inputs: ['zp', 'zs'],
       formula: 'N = √(Zp / Zs)',
-      plainFormula: 'The turns ratio equals the square root of the primary impedance divided by the secondary impedance.',
+      plainFormula: 'The turns ratio equals the square root of (the primary impedance divided by the secondary impedance).',
       explain:
         'A transformer trades voltage for current by its turns ratio. This finds that ratio from the impedances on each side. Voltage scales with the ratio, current scales inversely, and impedance scales with the SQUARE of the ratio — so a 2:1 transformer is a 4:1 impedance transformer.',
       keySymbols: ['√', 'Z', '/', 'x₁'],
@@ -149,8 +149,8 @@ const PADS: Workspace = {
   intro:
     'A resistive pad drops a signal by a fixed amount while keeping the impedance the source and ' +
     'load expect. Enter the attenuation and the characteristic impedance and get the resistor ' +
-    'values for a T-pad and a Pi-pad, both matched on each side — the networks 600 Ω matched ' +
-    'systems and test gear use. On a balanced line use the H-pad (or O-pad) form: split each ' +
+    'values for a T-pad and a Pi-pad, both matched on each side. These are the networks found in 600 Ω matched ' +
+    'systems and test gear. On a balanced line use the H-pad (or O-pad) form: split each ' +
     'series arm, one half per leg.',
   whyItMatters:
     'Pads tame hot sources (a −20 dB pad ahead of a mic pre), match levels between gear, and set ' +
@@ -166,7 +166,7 @@ const PADS: Workspace = {
     'Using a single series resistor as a "pad" — its loss depends on the input it feeds, unlike a proper L, T or Pi network.',
     'Using a matched pad where nothing is matched — a 600 Ω T or Pi pad between a low-impedance output and a 10 kΩ input does not give its rated loss; on bridging gear, work out an L-pad divider instead.',
     'Building an unbalanced T or Pi pad into a balanced line — use the H-pad (from a T) or O-pad (from a Pi): split each series arm, one half per leg.',
-    'Forgetting that pads are lossy by design — they throw signal away as heat; that is the point, but mind resistor power ratings on hot lines.',
+    'Forgetting that pads are lossy by design: they turn part of the signal into heat. That is their job, but check the resistor power ratings on high-level lines.',
   ],
   warnings:
     'Symmetric, impedance-matched networks (source Z = load Z = Z). K = 10^(dB/20). ' +
@@ -174,7 +174,7 @@ const PADS: Workspace = {
     'Pi-pad: series R = Z·(K²−1)/(2K), each shunt R = Z·(K+1)/(K−1).',
   glossary: ['Attenuation', 'Impedance', 'Decibel', 'Gain Staging', 'Pad'],
   fields: [
-    { key: 'atten', name: 'ATTENUATION', quantity: 'db', nonNegative: true, placeholder: '20', help: 'How many dB to drop the signal.', positive: true, warn: { test: (x) => x <= 0, msg: 'Attenuation must be greater than zero dB.' } },
+    { key: 'atten', name: 'ATTENUATION', quantity: 'db', nonNegative: true, placeholder: '20', help: 'How many dB to drop the signal by.', positive: true, warn: { test: (x) => x <= 0, msg: 'Attenuation must be greater than zero dB.' } },
     { key: 'z', name: 'CHARACTERISTIC IMPEDANCE', quantity: 'impedance', placeholder: '600', help: 'The line impedance the pad must match on both sides.', positive: true, warn: { test: (x) => x <= 0, msg: 'Impedance must be greater than zero.' } },
   ],
   functions: [
@@ -186,7 +186,7 @@ const PADS: Workspace = {
       plainFormula:
         'The series arms equal the impedance times (the multiplier minus one) over (the multiplier plus one); the shunt equals the impedance times twice the multiplier over (the multiplier squared minus one); the multiplier is ten raised to the attenuation over twenty.',
       explain:
-        'A T-pad drops the signal a fixed amount while keeping the source and load impedance matched on both sides — two series arms and one shunt — as a 600 Ω matched system or test set expects. On bridging gear (low-impedance out, high-impedance in) an L-pad divider is the usual tool instead. On a balanced line, split each series arm, one half per leg (an H-pad); the shunt stays across the pair.',
+        'A T-pad has two series arms and one shunt resistor. It drops the signal by a fixed amount while keeping the source and load impedances matched on both sides, as a 600 Ω matched system or test set expects. On bridging gear (low-impedance out, high-impedance in) an L-pad divider is the usual tool instead. On a balanced line, split each series arm, one half per leg (an H-pad); the shunt stays across the pair.',
       keySymbols: ['R', 'Z', '·', '−', '/', 'x²', 'x₁'],
       compute: (v) => {
         const K = Math.pow(10, n(v.atten) / 20);
@@ -217,7 +217,7 @@ const PADS: Workspace = {
       plainFormula:
         'The series resistor equals the impedance times (the multiplier squared minus one) over twice the multiplier; each shunt resistor equals the impedance times (the multiplier plus one) over (the multiplier minus one).',
       explain:
-        'A Pi-pad does the same job as a T-pad — a fixed, impedance-matched attenuation — but arranges one series resistor between two shunt resistors, one at each end. Same K multiplier (ten raised to the dB over twenty), different topology; both throw the signal away as heat by design. On a balanced line, split the series resistor, one half per leg (an O-pad).',
+        'A Pi-pad does the same job as a T-pad — a fixed, impedance-matched attenuation — but arranges one series resistor between two shunt resistors, one at each end. It uses the same K multiplier (ten raised to the dB over twenty) in a different layout. Both pads turn part of the signal into heat by design. On a balanced line, split the series resistor, one half per leg (an O-pad).',
       keySymbols: ['R', 'Z', '·', 'x²', '−', '/'],
       compute: (v) => {
         const K = Math.pow(10, n(v.atten) / 20);
@@ -248,13 +248,13 @@ const VDROP: Workspace = {
   section: 'electronics',
   reportPrefix: 'VDROP',
   intro:
-    'Every meter of cable has resistance, and current through it drops voltage before it reaches ' +
+    'Every meter of cable has resistance, so some of the supply voltage is lost before it reaches ' +
     'the load. Enter the wire gauge, the run length, and the current, and see the round-trip ' +
     'resistance, the voltage lost, and the percentage that never arrives.',
   whyItMatters:
-    'Long DC runs to pedals, remote 48 V supplies, AC power to powered speakers, and lighting all sag if ' +
+    'Long DC runs to pedals, remote 48 V supplies, AC power to powered speakers, and lighting all lose voltage if ' +
     'the wire is too thin. A supply that reads fine at the rack can arrive out of spec at the far ' +
-    'end. This is how you choose a wire gauge before the gear misbehaves.',
+    'end. This shows whether a wire gauge is thick enough to prevent that.',
   example:
     'A 30 m run of 16 AWG carrying 3 A from a 48 V supply, copper at 75 °C: round-trip resistance ' +
     '≈ 0.96 Ω, so the drop ≈ 2.9 V (≈ 6%) and ≈ 8.7 W is lost as heat in the cable. Calculated cold at ' +
@@ -291,7 +291,7 @@ const VDROP: Workspace = {
       plainFormula:
         'The round-trip resistance equals the copper resistivity at the conductor temperature times twice the length over the cross-sectional area; the voltage drop equals the current times that resistance; and the power lost equals the current squared times the resistance.',
       explain:
-        'Every meter of cable has resistance, and the current flows out and back (hence ×2), dropping voltage before it reaches the load. Copper resistance rises with temperature (0.393% per °C), so a loaded cable at 75 °C drops about 22% more than the same cable at 20 °C. This gives the round-trip resistance, the volts lost, the share that never arrives, and the power burned as heat. Model: solid copper, DC or single-phase AC, no reactance.',
+        'Every meter of cable has resistance, and the current flows out and back (hence ×2), so some of the supply voltage is lost in the cable. Copper resistance rises with temperature (0.393% per °C), so a loaded cable at 75 °C drops about 22% more than the same cable at 20 °C. This gives the round-trip resistance, the volts lost, the share that never arrives, and the power burned as heat. Model: solid copper, DC or single-phase AC, no reactance.',
       keySymbols: ['ρ', '·', '/', 'R', 'x²'],
       compute: (v) => {
         const A = awgAreaM2(n(v.awg));
@@ -350,7 +350,7 @@ const VDROP: Workspace = {
         `can safely or legally carry the current. Size for ampacity FIRST with the ${AMPACITY_CALC_NAME} ` +
         '(NEC Table 310.16 with its ambient, bundling and terminal limits; outside the US, your local ' +
         'code, e.g. IEC 60364-5-52), then use this result only to go THICKER if the drop demands it. ' +
-        'Whichever is larger wins.',
+        'Always use the thicker of the two conductors.',
       compute: (v) => {
         const vdMax = (n(v.vsrc) * n(v.pct)) / 100;
         const Rmax = vdMax / n(v.current);
@@ -409,10 +409,10 @@ const VDROP: Workspace = {
           awg > AWG_FINEST && Number.isFinite(awg)
             ? `That is finer than ${AWG_FINEST} AWG — any gauge this calculator covers stays inside the drop budget, so the drop does not limit this run.`
             : name && awg < 0
-            ? `That is thicker than 0 AWG — so on DROP ALONE, ${name} or thicker.`
+            ? `That is thicker than 1/0 AWG, so on DROP ALONE the run needs ${name} or thicker.`
             : name
-            ? `That is about ${fmt(awgReal)} AWG — so on DROP ALONE, ${name} or thicker (a LOWER gauge number).`
-            : `That is thicker than 4/0 AWG, past the end of the AWG scale — so on DROP ALONE, a conductor of at least ${fmt(A * 1e6)} mm² (kcmil sizes).`,
+            ? `That is about ${fmt(awgReal)} AWG, so on DROP ALONE the run needs ${name} or thicker (a LOWER gauge number).`
+            : `That is thicker than 4/0 AWG, past the end of the AWG scale, so on DROP ALONE the run needs a conductor of at least ${fmt(A * 1e6)} mm² (kcmil sizes).`,
           `Now check ampacity with the ${AMPACITY_CALC_NAME} (or your local code table) for this circuit and its derating, and use whichever conductor is LARGER. Drop sizing alone can return a conductor that cannot legally or safely carry the current.`,
         ];
       },
@@ -432,15 +432,15 @@ const RACK: Workspace = {
     'needed to hold a chosen temperature rise.',
   whyItMatters:
     'Racks trip breakers and cook gear when nobody adds up the load. This sizes the circuit ' +
-    '(amps), the room/AC load (BTU/hr), and the fans (CFM) before the amp shuts down mid-show or ' +
+    '(amps), the room’s air-conditioning load (BTU/hr), and the fans (CFM) before the amp shuts down mid-show or ' +
     'the converters drift with heat.',
   example:
     'A rack pulling 800 W on 120 V draws ≈ 6.7 A and dumps ≈ 2730 BTU/hr. To hold a 10 °F rise you ' +
     'need roughly 2730 ÷ (1.08·10) ≈ 253 CFM of airflow through it.',
   mistakes: [
-    'Loading a 15 A circuit to its rating — keep continuous draw under ~80% (≈12 A) so the breaker and wiring don’t overheat or trip.',
-    'Forgetting that amplifier heat scales with how hard it’s driven, not its idle draw — size for the show, not the standby.',
-    'Sealing gear in a rack with no airflow path — heat has to leave or the thermal protection will end your night.',
+    'Loading a 15 A circuit to its rating — keep continuous draw under ~80% (≈12 A) so the breaker and wiring don’t overheat and the breaker doesn’t trip.',
+    'Forgetting that an amplifier’s heat rises with how hard it’s driven — use its draw during the show, not its idle draw.',
+    'Sealing gear in a rack with no airflow path — the heat has to get out, or the gear’s thermal protection will shut it down mid-show.',
   ],
   warnings:
     'BTU/hr = W × 3.4121 (NIST SP 811); AC current I = P/V; cooling airflow CFM = BTU/hr ÷ (1.08·ΔT°F), ' +
@@ -465,7 +465,7 @@ const RACK: Workspace = {
       plainFormula:
         'The AC current equals the power over the voltage; the heat output equals the wattage times 3.4121 (BTU per hour for each watt); and the cooling airflow equals the heat output divided by the product of 1.08 and the temperature rise in °F.',
       explain:
-        'Every watt a rack draws that isn’t sent down speaker cables ends up as heat, so total wattage is a safe high guess for amp racks. From the total device wattage, this calculator gives the AC current the rack pulls, the heat it dumps in BTU per hour, and the airflow (CFM) needed to hold a chosen temperature rise — sizing the circuit, the AC load, and the fans before something trips or cooks.',
+        'Every watt a rack draws that isn’t sent down speaker cables ends up as heat, so total wattage is a safe high guess for amp racks. From the total device wattage, this calculator gives the AC current the rack pulls, the heat it dumps in BTU per hour, and the airflow in cubic feet per minute (CFM) needed to hold a chosen temperature rise. Use these numbers to size the circuit, the air conditioning, and the fans before a breaker trips or gear overheats.',
       keySymbols: ['Δ', '·', '/'],
       compute: (v) => {
         const W = n(v.watts);
@@ -493,9 +493,9 @@ const RACK: Workspace = {
       formula: 'P_safe = 0.8 · I_breaker · V',
       plainFormula: 'The continuous-load limit equals 0.8 times the breaker’s current rating times the voltage.',
       explain:
-        'The 80% rule for continuous loads (US NEC, 3 hours or more): keep a circuit’s ongoing draw under 80% of its breaker rating so the breaker and wiring don’t overheat or trip. This turns a breaker’s amp rating and the AC voltage into the continuous-load limit in watts — and the absolute maximum for reference.',
+        'The 80% rule for continuous loads (US NEC, 3 hours or more): keep a circuit’s ongoing draw under 80% of its breaker rating so the breaker and wiring don’t overheat and the breaker doesn’t trip. This turns a breaker’s amp rating and the AC voltage into the continuous-load limit in watts — and the absolute maximum for reference.',
       keySymbols: ['·'],
-      note: 'The US 80% rule for loads that run for hours keeps the breaker and wires from getting too hot or tripping.',
+      note: 'The US 80% rule for loads that run for hours keeps the breaker and wires from getting too hot and the breaker from tripping.',
       compute: (v) => {
         const full = n(v.breaker) * n(v.mains);
         return [
@@ -526,9 +526,9 @@ const COMPLEXZ: Workspace = {
     'with frequency, capacitive reactance falls, and together with resistance they set the total ' +
     'impedance magnitude and its phase angle. Enter R, L, C and a frequency to see the reactances, the impedance magnitude and the phase angle.',
   whyItMatters:
-    'This is the engine under crossovers, filters, EQ, pickup loading, and impedance matching. ' +
-    'Where inductive and capacitive reactance cancel, the circuit RESONATES; that is the frequency where ' +
-    'a series LC looks purely resistive (and a parallel LC looks huge).',
+    'This is the math behind crossovers, filters, EQ, pickup loading, and impedance matching. ' +
+    'At the frequency where inductive and capacitive reactance cancel, the circuit RESONATES. There, ' +
+    'a series LC circuit looks purely resistive, and a parallel LC circuit has a very high impedance.',
   example:
     'R = 8 Ω, L = 1 mH, C = 10 µF at 1 kHz: XL = 2π·1000·0.001 ≈ 6.28 Ω, XC = 1/(2π·1000·10µ) ≈ ' +
     '15.9 Ω, so |Z| = √(8² + (6.28−15.9)²) ≈ 12.5 Ω, phase ≈ −50° (capacitive). Resonance sits at ' +
@@ -547,7 +547,7 @@ const COMPLEXZ: Workspace = {
     { key: 'r', name: 'RESISTANCE', quantity: 'impedance', meaning: 'impedance:resistor', placeholder: '8', help: 'Series resistance in ohms.', warn: { test: (x) => x < 0, msg: 'Resistance cannot be negative.' } },
     { key: 'indmH', name: 'INDUCTANCE (mH)', quantity: 'number', nonNegative: true, placeholder: '1', help: 'Inductance in millihenries.', warn: { test: (x) => x < 0, msg: 'Inductance cannot be negative.' } },
     { key: 'capuF', name: 'CAPACITANCE (µF)', quantity: 'number', nonNegative: true, placeholder: '10', help: 'Capacitance in microfarads.', positive: true, warn: { test: (x) => x <= 0, msg: 'Capacitance must be greater than zero.' } },
-    { key: 'f', name: 'FREQUENCY', quantity: 'frequency', meaning: ['frequency:point', 'frequency:edge'], placeholder: '1000', help: 'The frequency to evaluate the impedance at.', positive: true, warn: { test: (x) => x <= 0, msg: 'Frequency must be greater than zero.' } },
+    { key: 'f', name: 'FREQUENCY', quantity: 'frequency', meaning: ['frequency:point', 'frequency:edge'], placeholder: '1000', help: 'The frequency at which to calculate the impedance.', positive: true, warn: { test: (x) => x <= 0, msg: 'Frequency must be greater than zero.' } },
   ],
   functions: [
     {
@@ -556,9 +556,9 @@ const COMPLEXZ: Workspace = {
       inputs: ['r', 'indmH', 'capuF', 'f'],
       formula: '|Z| = √(R² + (XL − XC)²); φ = atan((XL − XC)/R)',
       plainFormula:
-        'The impedance magnitude equals the square root of resistance squared plus the net reactance squared; the phase angle is the arctangent of the net reactance over the resistance.',
+        'The impedance magnitude equals the square root of (the resistance squared plus the net reactance squared); the phase angle is the arctangent of the net reactance over the resistance.',
       explain:
-        'Resistors, inductors, and capacitors oppose AC differently, and they combine in quadrature — not by simple addition. This gives the total impedance magnitude and its phase angle at a frequency. Positive phase is inductive (current lags); negative is capacitive (current leads); the net reactance is XL minus XC.',
+        'Resistors, inductors, and capacitors oppose AC differently, and their values do not simply add. You square the resistance and the net reactance, add the squares, and take the square root (engineers call this combining in quadrature). This gives the total impedance magnitude and its phase angle at a frequency. Positive phase is inductive (current lags); negative is capacitive (current leads); the net reactance is XL minus XC.',
       keySymbols: ['| |', 'Z', '√', 'R', 'X', 'x²', '−', 'φ', '/'],
       compute: (v) => {
         const R = n(v.r);
@@ -590,7 +590,7 @@ const COMPLEXZ: Workspace = {
         return [
           `XL = 2π·${fmt(n(v.f))}·${fmt(L)} = ${fmt(XL)} Ω; XC = 1/(2π·${fmt(n(v.f))}·${fmt(C)}) = ${fmt(XC)} Ω.`,
           `Net reactance X = ${fmt(XL)} − ${fmt(XC)} = ${fmt(X)} Ω.`,
-          `|Z| = √(${fmt(R)}² + ${X < 0 ? `(${fmt(X)})` : fmt(X)}²) = ${fmt(mag)} Ω, phase = ${fmt(phase)}° (${phase >= 0 ? 'inductive' : 'capacitive'}).`,
+          `|Z| = √(${fmt(R)}² + ${X < 0 ? `(${fmt(X)})` : fmt(X)}²) = ${fmt(mag)} Ω, phase = ${fmt(phase)}° (${Math.abs(phase) < 1e-9 ? 'resistive' : phase > 0 ? 'inductive' : 'capacitive'}).`,
         ];
       },
     },
@@ -602,7 +602,7 @@ const COMPLEXZ: Workspace = {
       plainFormula:
         'The resonant frequency equals one divided by two pi times the square root of the inductance times the capacitance.',
       explain:
-        'Where inductive and capacitive reactance cancel, the circuit resonates. This finds that frequency for a given inductor and capacitor. At resonance a series LC looks purely resistive (and a parallel LC looks very large) — the tuning behind crossovers and filters.',
+        'Where inductive and capacitive reactance cancel, the circuit resonates. This finds that frequency for a given inductor and capacitor. At resonance a series LC circuit looks purely resistive, and the impedance of a parallel LC circuit becomes very large. This is how crossovers and filters are tuned.',
       keySymbols: ['f', '/', 'π', '·', '√', 'x₁'],
       // 0 mH is a valid entry on the impedance card (an RC circuit), but here
       // it has no resonance — said in words (audit R2, 2026-10-23).
@@ -622,7 +622,7 @@ const COMPLEXZ: Workspace = {
         const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
         return [
           `f₀ = 1 ÷ (2π·√(${fmt(L)} H × ${fmt(C)} F)) = ${fmt(f0)} Hz.`,
-          `At ${fmt(f0)} Hz inductive and capacitive reactance cancel — a series LC looks purely resistive there.`,
+          `At ${fmt(f0)} Hz, inductive and capacitive reactance cancel — a series LC looks purely resistive there.`,
         ];
       },
     },

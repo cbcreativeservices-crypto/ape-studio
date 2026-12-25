@@ -349,7 +349,7 @@ function MetalSound(spec: SoundSpec) {
           { k: 'UNDER STROKE', v: `${sharePct} %`, sub: 'of its peak', tint: share < 0.05 ? '#ff6b5e' : undefined, flex: 1.2 },
           { k: 'STROKE', v: pick.label, flex: 1 },
         ];
-    const a11yShape = `${SH.subject}, in its vibration shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through rest.' : 'Motion drawn much larger than life.'} A stroke ${pick.words} moves ${sharePct} percent of this shape's peak.`;
+    const a11yShape = `${SH.subject}, in its vibration shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through rest.' : 'Motion drawn much larger than life.'} A stroke ${pick.words} lands where this shape moves ${sharePct} percent as much as at its peak.`;
     const renderShapes = (w: number, h: number) => {
       if (SH.kind === 'bar') {
         const g = SH.geom(variant, Lsel);
@@ -374,7 +374,7 @@ function MetalSound(spec: SoundSpec) {
         />
       );
     };
-    const drive = share < 0.05 ? 'barely drives this shape: it lands on or near a still line' : share < 0.4 ? 'drives it only a little' : 'drives it strongly';
+    const drive = share < 0.05 ? 'barely drives this shape: it lands on or near a spot that stays still' : share < 0.4 ? 'drives it only a little' : 'drives it strongly';
     const steps: MikingStep[] = [
       {
         key: 'strike',
@@ -410,9 +410,9 @@ function MetalSound(spec: SoundSpec) {
             <Landing looking={SH.looking(variant)} prompt={SH.prompt} />
             <Card>
               <Point title={`SHAPE ${shape.label} · ${shape.still.toUpperCase()}`}>
-                {`A struck ${lesson.noun.one} rings in many shapes at once; this is one of them. ${shapeIdx === 0 ? 'It is the lowest one this simplified picture shows.' : `In this simplified picture its pitch is ${shape.ratio.toFixed(2)} times the lowest one’s — not a whole number, which is part of why struck metal shimmers rather than sounding one plain note.`} A stroke ${pick.words} moves ${sharePct} % of this shape’s peak there, so it ${drive}.`}
+                {`Struck metal rings in many shapes at once; this is one of them. ${shapeIdx === 0 ? 'It is the lowest one this simplified picture shows.' : `In this simplified picture its pitch is ${shape.ratio.toFixed(2)} times the lowest one’s — not a whole number, which is part of why struck metal shimmers rather than sounding one plain note.`} A stroke ${pick.words} lands where this shape moves ${sharePct} % as much as at its peak, so the stroke ${drive}.`}
               </Point>
-              {lengths && Lsel ? <Body>{`${lengths.words} This bar is ${Math.round(Lsel / 10)} cm long: about ${pitch.toFixed(2)} times the pitch of the longest (${octaves(pitch).toFixed(1)} octaves up) — every one of its shapes moves up together.`}</Body> : null}
+              {lengths && Lsel ? <Body>{`${lengths.words} This bar is ${Math.round(Lsel / 10)} cm long${barIdx === 0 ? ', the longest in the row.' : `. Its pitch is about ${pitch.toFixed(2)} times that of the longest bar (${octaves(pitch).toFixed(1)} octaves up), and all of its shapes rise in pitch together.`}`}</Body> : null}
             </Card>
             {SH.notes(variant).map((t) => (
               <Note key={t.slice(0, 28)}>{t}</Note>

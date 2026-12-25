@@ -39,7 +39,7 @@ const gooseAt = (dz: number): Vec3 => v3(GOOSE_P.x, GOOSE_P.y, GOOSE_P.z + dz);
 function useTools() {
   const turn = useTurnStep({
     v2: V2,
-    mics: [aimedAtLips('goose', 'The gooseneck, about 25 cm', 'GOOSENECK', GOOSE_P, GOOSE), { id: 'bound', label: 'The shared boundary on the table', short: 'BOUNDARY', p: zone('b6.boundary').start.p, aim: v3(-1, 0, 0), ...BOUND }],
+    mics: [aimedAtLips('goose', 'The gooseneck about 25 cm away', 'GOOSENECK', GOOSE_P, GOOSE), { id: 'bound', label: 'The shared boundary on the table', short: 'BOUNDARY', p: zone('b6.boundary').start.p, aim: v3(-1, 0, 0), ...BOUND }],
     oneAtATime: true,
     top: () => <B06Scene view="top" variant="panel" headless />,
     side: () => <B06Scene view="side" variant="panel" headless />,
@@ -48,22 +48,22 @@ function useTools() {
     pitch: true,
     words: {
       subject: 'a panelist at a table turning to a neighbor, a mic fixed in front',
-      looking: 'From above · the panel, a mic fixed on the table · the side in the corner',
-      prompt: 'TURN the panelist to the next one, and back; LOOK down at the notes. Switch MIC: the gooseneck, or the shared boundary.',
-      done: 'Turning to a neighbor swings the mouth off a fixed mic’s axis. The gooseneck stays fairly near, but any turn takes the mouth off its line. The shared boundary lies between two panelists: a turn toward that neighbor faces it more, and a turn the other way leaves it well off the mouth’s axis. It is farther away, so it also hears more room and the neighbor.',
+      looking: 'From above · the panel, a mic fixed on the table · side view in the corner',
+      prompt: 'Use TURN to face the panelist toward one neighbor, then the other, and use LOOK to tip the head down to the notes. Use MIC to switch between the gooseneck and the shared boundary.',
+      done: 'Turning to a neighbor points the mouth away from a fixed mic. The gooseneck is still fairly near, but the voice no longer goes straight to it. The shared boundary lies between two panelists. A turn toward the neighbor on that side points the mouth more toward the boundary; a turn the other way leaves the boundary well off the mouth’s axis. It is also farther away, so it hears more of the room and the neighbor.',
     },
   });
   const talkers: PanelTalker[] = [
     { id: 'focus', label: 'Second panelist', mouth: FOCUS.lip },
-    { id: 'p1', label: 'Left panelist', mouth: P1.lip },
+    { id: 'p1', label: 'First panelist', mouth: P1.lip },
     { id: 'p3', label: 'Third panelist', mouth: P3.lip },
-    { id: 'p4', label: 'Right panelist', mouth: P4.lip },
+    { id: 'p4', label: 'Fourth panelist', mouth: P4.lip },
   ];
   const aim = aimOf(v3(-GOOSE_P.x, -GOOSE_P.y, -GOOSE_P.z));
   const mic = (id: string, label: string, owner: string, dz: number): PanelMic & { look: { art: 'gooseneck'; r: number; len: number }; short: string } => ({ id, label, short: label.toUpperCase(), owner, pose: { p: gooseAt(dz), ...aim }, pattern: 'cardioid', open: true, look: { art: 'gooseneck', r: 9.5, len: 60 } });
   const mics = useOpenMicStep({
     talkers,
-    mics: [mic('m1', 'Left mic', 'p1', P1.lip.z), mic('m2', 'Second mic', 'focus', 0), mic('m3', 'Third mic', 'p3', P3.lip.z), mic('m4', 'Right mic', 'p4', P4.lip.z)],
+    mics: [mic('m1', 'First mic', 'p1', P1.lip.z), mic('m2', 'Second mic', 'focus', 0), mic('m3', 'Third mic', 'p3', P3.lip.z), mic('m4', 'Fourth mic', 'p4', P4.lip.z)],
     presets: [
       { id: 'one', label: 'Only the second panelist’s', blurb: 'Only the second panelist’s mic is open.', open: ['m2'] },
       { id: 'two', label: 'Two neighbors open', blurb: 'The second and the third panelists’ mics are open.', open: ['m2', 'm3'] },
@@ -75,7 +75,7 @@ function useTools() {
       subject: 'four panelists at a table, a gooseneck each',
       looking: 'From above · four panelists, a gooseneck each · rays from the one speaking',
       prompt: 'Choose WHO SPEAKS, then how many mics are OPEN. Read what each open mic adds — and what it costs.',
-      done: 'Each extra open mic adds the speaker later and lower, more room — and live, about 3 dB less margin before feedback per doubling. Open the mic of whoever speaks; mute or lower the rest, by hand or with a configured automatic mixer, and rehearse interruptions and a soft talker after a loud one.',
+      done: 'Each extra open mic adds the same voice again, later and quieter, along with more of the room. Live, each time the number of open mics doubles, you also lose about 3 dB of margin before feedback. Open the mic of whoever speaks; mute or lower the rest, by hand or with a configured automatic mixer, and rehearse interruptions and a soft talker after a loud one.',
     },
   });
   return [turn, mics];
@@ -84,7 +84,7 @@ function useTools() {
 const B06Sound = makeBroadcastSound({
   v2: V2,
   useTools,
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a panelist who turns to a neighbor drifts off their own mic’s axis and toward the neighbor’s. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: when a panelist turns to a neighbor, those frequencies go away from the panelist’s own mic and toward the neighbor’s mic. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real panel sounds depends on the voices, the mics, the table, the room and the PA. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -148,8 +148,8 @@ const B06Setting = makeBroadcastSetting({
       },
       points: [
         { title: 'THE BOX IS A COPY OF THE MIX', text: 'A press feed box takes one mix from the event mixer, often at line level, and gives each reporter an isolated output, often at mic level; some boxes offer line level too. It is a signal path, not another mic: it carries only what is routed into it.' },
-        { title: 'CHECK THE PORT', text: 'With the event audio lead: the connector, the level, the isolation and the phantom-power policy of that exact port. No phantom power into a feed nobody has verified.' },
-        { title: 'THE REMOTE CONTRIBUTOR', text: 'Their return carries the room’s voices but not their own (mix-minus), and the stream carries them on purpose.' },
+        { title: 'CHECK THE PORT', text: 'With the event audio lead, check the connector, the level, the isolation and the phantom-power policy of that exact port. Never send phantom power into a feed nobody has verified.' },
+        { title: 'THE REMOTE CONTRIBUTOR', text: 'Their return, the sound sent back to them, carries the room’s voices but not their own (this is called mix-minus). The stream does carry their voice, on purpose.' },
       ],
     }),
 });

@@ -47,10 +47,10 @@ import { lessonScope, useEwMemory } from './pageMemory';
 import { glassHeight } from './BenchLessonPage';
 import { End, MODEL_NOTE, ModelLine, NowBox, Reading, Section, ewAnchor, partStyles } from './lessonParts';
 
-const HAZARD_FIRST = 'Answer the HAZARD CHECK first. Nothing on the bench is touched before it.';
-const JOB_ENDED = 'This job ended at the hazard check. Nothing on this unit is touched.';
-const NOT_A_RECORD_READING = 'These settings are not one of the readings in the service record.';
-const JOB_POWER_LOCK = 'POWER is ON. Set POWER to OFF before the unit on the bench is changed.';
+const HAZARD_FIRST = 'Answer the HAZARD CHECK first. Do not touch anything on the bench until you have answered it correctly.';
+const JOB_ENDED = 'This job ended at the hazard check. Do not touch anything on this unit.';
+const NOT_A_RECORD_READING = 'These settings do not match any reading in the service record.';
+const JOB_POWER_LOCK = 'POWER is ON. Set POWER to OFF before you put a different unit on the bench.';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 
@@ -65,7 +65,7 @@ export function nextWords(stage: CaseStage, job: CaseJob, p: JobProgress): strin
     case 'hazard':
       return 'Answer the HAZARD CHECK below before anything on the bench is touched.';
     case 'measure':
-      return 'Take the readings the service record lists, and tap LOG READING on each one. The DIAGNOSIS opens when every reading marked NEEDED is in the record.';
+      return 'Take the readings the service record lists, and tap LOG READING for each one. The DIAGNOSIS opens when every reading marked NEEDED is in the record.';
     case 'diagnose':
       return 'Every needed reading is in the record. Choose the DIAGNOSIS that the readings support.';
     case 'act':
@@ -73,10 +73,10 @@ export function nextWords(stage: CaseStage, job: CaseJob, p: JobProgress): strin
     case 'verify':
       // A reading that was never taken before the action is a first look, not "again" (walker WK2-D-21-02, 2026-12-15).
       return job.verify.every((id) => id in p.before)
-        ? 'The action is done. Take the readings marked CHECK AGAIN and log each one. The job is done only when the new readings show it.'
-        : 'The action is done. Take the readings marked CHECK or CHECK AGAIN and log each one. The job is done only when the new readings show it.';
+        ? 'The action is done. Take the readings marked CHECK AGAIN and log each one. The job is done only when the new readings show that the action worked.'
+        : 'The action is done. Take the readings marked CHECK or CHECK AGAIN and log each one. The job is done only when the new readings show that the action worked.';
     default:
-      return job.stopWork || p.repaired ? 'This job is passed.' : '';
+      return job.stopWork || p.repaired ? 'You passed this job.' : '';
   }
 }
 
@@ -293,7 +293,7 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
           <Text style={styles.jobs}>
             {def.jobs.map((j) => `${j.label}: ${jobPassed(def, j, all[j.id], stopId) ? 'passed' : 'open'}`).join('   ')}
           </Text>
-          {passedAll ? <Text style={partStyles.allRight}>✓ Every job of this case is passed.</Text> : null}
+          {passedAll ? <Text style={partStyles.allRight}>✓ You passed every job in this case.</Text> : null}
         </View>
         </Spot>
 
@@ -366,7 +366,7 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
               {showDx ? (
                 <DecisionCardView card={dxCard} tried={p.diagnosis} onPick={(cid) => setP(pickDiagnosis(def, job, p, stopId, cid))} detailsHead="THE RECORD SHOWS" />
               ) : (
-                <Text style={partStyles.p}>{`A diagnosis counts only with the evidence for it. Still needed in the record: ${needMore.map((id) => def.evidence.find((e) => e.id === id)?.label ?? id).join('; ')}.`}</Text>
+                <Text style={partStyles.p}>{`A diagnosis counts only when the evidence for it is in the record. Still needed in the record: ${needMore.map((id) => def.evidence.find((e) => e.id === id)?.label ?? id).join('; ')}.`}</Text>
               )}
             </Section>
             </Spot>

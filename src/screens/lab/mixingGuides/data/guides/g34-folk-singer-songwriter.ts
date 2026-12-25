@@ -16,7 +16,7 @@ export const GUIDE: MixingGuide = {
   "id": "folk-singer-songwriter",
   "num": 34,
   "title": "Folk / Singer-Songwriter",
-  "expects": "The audience sits, goes quiet and listens to words. From coffeehouse to theater, the singer should feel a few feet away.",
+  "expects": "The audience sits, goes quiet and listens to the words. From coffeehouse to theater, the singer should feel a few feet away.",
   "glance": {
     "origin": "North America and the UK; urban folk revival of the 1940s–60s (Greenwich Village, Cambridge MA, Toronto’s Yorkville, London folk clubs), singer-songwriter boom of the 1970s, indie folk from the late 1990s–2000s onward",
     "tempo": "60–120 BPM (ballads 55–75; fingerpicked mid-tempo 80–100; strummed “stomp” indie folk to 130)",
@@ -27,13 +27,13 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Folk and singer-songwriter music is storytelling and confession. Its roots run through the protest songs and ballads of the 1960s revival into the introspective writing of the 1970s and the bedroom-recorded, harmony-rich indie folk of the 2000s. The audience sits, goes quiet and listens to words. From coffeehouse to theater, the singer should feel a few feet away. The audience will say “that sounded wrong” if they cannot follow the lyric, if the guitar sounds like a piezo “quack” instead of wood, if the vocal is harsh or sibilant at close range, if the PA is obviously louder than the room needs, or if feedback rings during a whispered verse. Audible processing (heavy tuning, pumping compression, big obvious reverb tails) breaks the illusion of honesty that the genre depends on."
+      "text": "Folk and singer-songwriter music is storytelling and confession. Its story runs from the protest songs and ballads of the 1960s revival, through the introspective writing of the 1970s, to the bedroom-recorded, harmony-rich indie folk of the 2000s. The audience sits, goes quiet and listens to the words. From coffeehouse to theater, the singer should feel a few feet away. The audience will say “that sounded wrong” if they cannot follow the lyric, if the guitar sounds like a piezo “quack” instead of wood, if the vocal is harsh or sibilant at close range, if the PA is obviously louder than the room needs, or if feedback rings during a whispered verse. Audible processing (heavy tuning, pumping compression, big obvious reverb tails) breaks the feeling of honesty that the genre depends on."
     }
   ],
   "instruments": [
     {
       "label": "Acoustic guitar:",
-      "text": "the center of the style — steel-string flat-top (dreadnought for strumming, smaller parlor/OM bodies for fingerpicking), often in open or alternate tunings, sometimes nylon-string or 12-string. Live, it arrives as a pickup (undersaddle piezo, soundhole magnetic, or internal mic blend) plus, ideally, a small-diaphragm condenser.",
+      "text": "the center of the style — steel-string flat-top (dreadnought for strumming, smaller parlor/OM bodies for fingerpicking), often in open or alternate tunings, sometimes nylon-string or 12-string. Live, its sound comes from a pickup (undersaddle piezo, soundhole magnetic, or internal mic blend) plus, ideally, a small-diaphragm condenser mic.",
       "bullet": true
     },
     {
@@ -64,17 +64,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Solo shows put the performer center stage with a vocal mic, a guitar DI and a guitar mic (sometimes a harmonica mic). Bands build around the singer: bass and light drums to one side, keys and strings on the other, harmony singers flanking. The singer’s instrument carries rhythm and harmony together; bass doubles roots below it, fiddle or mandolin answer the vocal between lines, and harmonies enter on choruses or final verses. Arrangements grow verse by verse: voice and fingerpicked guitar, bass in verse two, harmonies in the chorus, a full-band swell, then back to solo voice. Many songs are strophic with no chorus at all."
+      "text": "Solo shows put the performer center stage with a vocal mic, a guitar DI and a guitar mic (sometimes a harmonica mic). Bands build around the singer: bass and light drums to one side, keys and strings on the other, harmony singers flanking. The singer’s instrument carries rhythm and harmony together; bass doubles roots below it, fiddle or mandolin answers the vocal between lines, and harmonies enter on choruses or final verses. Arrangements grow verse by verse: voice and fingerpicked guitar, bass in verse two, harmonies in the chorus, a full-band swell, then back to solo voice. Many songs are strophic (every verse uses the same music), with no chorus at all."
     }
   ],
   "dynamics": [
     {
-      "text": "The style is highly dynamic. A solo performer may go from a near-whisper to full chest voice within a phrase, a 15–20 dB swing at the mic. Guitarists move between fingerpicking and hard strumming, and the band dynamic across a show can span 85–102 dBA. Preserve this: control only the extremes (loud lines, plosives, strum transients), ride the vocal fader by hand, and pull the PA back on whispered passages."
+      "text": "The style is highly dynamic. A solo performer may go from a near-whisper to full chest voice within a phrase, a 15–20 dB swing at the mic. Guitarists move between fingerpicking and hard strumming, and the band’s level across a show can range from 85 to 102 dBA. Preserve this: control only the extremes (loud lines, plosives, strum transients), ride the vocal fader by hand, and pull the PA back on whispered passages."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal, primary acoustic guitar or piano, harmony vocals, bass, featured solo instrument (fiddle, mandolin) when soloing, percussion/drums, pads and ambience. The vocal should sit clearly on top — every consonant understandable — without sounding pasted onto the front. Low end is gentle: the guitar’s body (100–200 Hz) and the bass share space, so high-pass the guitar higher when a bass is present. Drums are kept small; a kick that dominates is the most common complaint at acoustic shows. Pan the lead vocal center; in a solo studio mix the guitar can sit center or slightly off-center, or be spread with a stereo mic pair. Live, avoid hard-panning the only guitar — most of the audience is off-axis. Harmonies sit slightly left and right; fiddle and mandolin opposite each other."
+      "text": "Hierarchy, loudest to quietest: lead vocal, primary acoustic guitar or piano, harmony vocals, bass, featured solo instrument (fiddle, mandolin) when soloing, percussion/drums, pads and ambience. The vocal should sit clearly on top — every consonant understandable — without sounding pasted onto the front. Low end is gentle: the guitar’s body (100–200 Hz) and the bass share space, so set the guitar’s high-pass filter higher when a bass is present. Drums are kept small; a kick that dominates is the most common complaint at acoustic shows. Pan the lead vocal center; in a solo studio mix the guitar can sit center or slightly off-center, or be spread with a stereo mic pair. Live, avoid hard-panning the only guitar, because most of the audience is not in the center and may hear mainly one speaker. Harmonies sit slightly left and right; fiddle and mandolin opposite each other."
     }
   ],
   "eq": {
@@ -132,7 +132,7 @@ export const GUIDE: MixingGuide = {
         "source": "Mandolin / banjo",
         "cut": "HPF 150–200 Hz; banjo −2–3 dB at ~500 Hz if hollow",
         "boost": "+1–2 dB at 3–5 kHz",
-        "notes": "Keep them out of the vocal’s presence band"
+        "notes": "Save the boost for solos; it sits in the vocal’s presence band"
       },
       {
         "source": "Kick / brushes kit",
@@ -165,7 +165,7 @@ export const GUIDE: MixingGuide = {
         "source": "Acoustic guitar (mic)",
         "use": "Yes",
         "ratio": "2:1–3:1",
-        "attackRelease": "15–30 ms / fast–auto",
+        "attackRelease": "15–30 ms / fast or auto",
         "gainReduction": "2–5 dB",
         "notes": "Slower attack keeps pick transients natural"
       },
@@ -207,12 +207,12 @@ export const GUIDE: MixingGuide = {
         "ratio": "1.5:1–2:1",
         "attackRelease": "30 ms / auto",
         "gainReduction": "0.5–1.5 dB",
-        "notes": "Barely touching, or none"
+        "notes": "Barely any compression, or none"
       }
     ],
     "notes": [
       {
-        "text": "De-ess the vocal at 5–8 kHz for 2–4 dB — close-miked intimate singing exaggerates sibilance — and de-ess the reverb send harder than the dry vocal. Gates are rarely used; a gentle expander (2:1, 6–10 dB range) on a guitar mic can reduce bleed in a band. Live, a dynamic EQ or multiband on the piezo at 1–3 kHz is often more useful than a compressor. Keep master limiting to 1–3 dB."
+        "text": "De-ess the vocal at 5–8 kHz for 2–4 dB — close-miked intimate singing exaggerates sibilance — and de-ess the reverb send harder than the dry vocal. Gates are rarely used; a gentle expander (2:1, 6–10 dB range) on a guitar mic can reduce bleed in a band. Live, a dynamic EQ or multiband compressor on the piezo at 1–3 kHz is often more useful than a regular compressor. Keep master limiting to 1–3 dB."
       }
     ]
   },
@@ -263,23 +263,23 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Use effects to place the singer in a believable room, not to decorate. Indie folk pushes reverb and layered vocals further, but the words must stay readable."
+        "text": "Use effects to place the singer in a believable room, not to decorate. Indie folk pushes reverb and layered vocals further, but the words must stay easy to understand."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The vocal is the record. It sits clearly in front, typically 2–4 dB above the guitar in perceived level for solo material, and the listener should hear breath, lip and texture without harshness. Tone is natural and warm: control proximity build-up at 200–350 Hz, avoid aggressive presence boosts, and add air gently. Pitch correction should be minimal and manual — small note fixes only; audible tuning is a credibility killer in this genre. Doubles are uncommon in traditional folk but central in indie folk (stacked unisons and close harmonies, often with slight timing differences). Harmonies should be tucked 4–8 dB below the lead and blended so they feel like one voice. Studio: large-diaphragm condensers, ribbons for darker voices, or a broadcast-style dynamic for close intimacy. Figure-8 mics with nulls aimed at the other source give useful voice/guitar separation, though a real room makes the nulls shallower than on paper. Live: a handheld condenser or supercardioid dynamic."
+      "text": "The vocal matters most in this style. It sits clearly in front, typically 2–4 dB above the guitar in perceived level for solo material, and the listener should hear breaths, small mouth sounds and the texture of the voice without harshness. Tone is natural and warm: control proximity build-up at 200–350 Hz, avoid aggressive presence boosts, and add air gently. Pitch correction should be minimal and manual — small note fixes only; audible tuning makes the singer less believable in this genre. Doubles are uncommon in traditional folk but central in indie folk (stacked unisons and close harmonies, often with slight timing differences). Harmonies should be tucked 4–8 dB below the lead and blended so they feel like one voice. Studio: large-diaphragm condensers, ribbons for a darker tone, or a broadcast-style dynamic for a close, intimate sound. Figure-8 mics with nulls aimed at the other source give useful voice/guitar separation, though a real room makes the nulls shallower than on paper. Live: a handheld condenser or supercardioid dynamic."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Solo and duo shows sound best around 80–90 dBA LAeq at FOH, with C-weighted levels about 5–10 dB higher; band shows reach 88–96 dBA, with peaks near 100–102 dBA. Many listening rooms and theaters prefer the lower end; folk festivals with tents and noisy crowds push toward the top. Sub content is minimal — many acoustic shows run without subs or with subs well down, and a C-minus-A gap above about 12–15 dB usually signals boom. In small rooms the PA should only fill in what the room cannot carry; feedback, not hearing safety, is usually the main limit."
+      "text": "Solo and duo shows sound best around 80–90 dBA LAeq at FOH, with C-weighted levels about 5–10 dB higher; band shows reach 88–96 dBA, with peaks near 100–102 dBA. Many listening rooms and theaters prefer the lower end; folk festivals with tents and noisy crowds push toward the top. Sub content is minimal — many acoustic shows run without subs or with subs well down, and a dBC reading more than about 12–15 dB above the dBA reading usually signals boom. In small rooms the PA should only fill in what the room cannot carry; feedback, not hearing safety, is usually the main limit."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Folk needs wide dynamics. Solo acoustic masters often sit at −18 to −14 LUFS-I; band-driven indie folk at −13 to −11. Keep true peak at or below −1 dBTP (−2 dBTP for masters louder than −14 LUFS or with sharp fingerpicked transients). Solo masters often keep a PLR (peak-to-loudness ratio) of 12–16 dB; louder band masters have less. Aim for a loudness range of 6–12 LU. Because most streaming services normalize to about −14 LUFS, some to −16, a loud master gains nothing and loses the quiet details the genre lives on."
+      "text": "Folk needs wide dynamics. Solo acoustic masters often sit at −18 to −14 LUFS-I; band-driven indie folk at −13 to −11. Keep true peak at or below −1 dBTP (−2 dBTP for masters louder than −14 LUFS or with sharp fingerpicked transients). Solo masters often keep a PLR (peak-to-loudness ratio) of 12–16 dB; louder band masters have less. Aim for a loudness range of 6–12 LU. Because most streaming services normalize to about −14 LUFS, some to −16, a loud master gains nothing and loses the quiet details this music depends on."
     }
   ],
   "liveStudio": {
@@ -296,35 +296,35 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Bleed",
-        "live": "Guitar and vocal mics hear each other; keep few mics open",
+        "live": "The guitar and vocal mics each pick up both sources; keep as few mics open as you can",
         "studio": "Figure-8 nulls for separation, or a single-mic blend"
       },
       {
         "area": "Monitors",
-        "live": "Wedges low and aimed into each mic’s null (its rejection angle), or in-ear monitors (IEMs); often DI only in wedges",
+        "live": "Wedges low and aimed into each mic’s null (its rejection angle), or in-ear monitors (IEMs); for the guitar, often only the DI goes to the wedges",
         "studio": "Headphone mix for the singer"
       },
       {
         "area": "Room",
-        "live": "Room sound is part of the mix; PA fills, doesn’t replace",
+        "live": "Room sound is part of the mix; the PA only fills in what the room cannot carry",
         "studio": "Choose a room or reverb that suits the song"
       },
       {
         "area": "Dynamics",
-        "live": "Ride vocal and guitar by hand; drop PA for whispers",
+        "live": "Ride vocal and guitar by hand; pull the PA back on whispered passages",
         "studio": "Fader automation, minimal limiting"
       },
       {
         "area": "Loudness",
         "live": "80–96 dBA LAeq,15min",
-        "studio": "−16 to −11 LUFS-I, −1 dBTP (−2 if louder than −14)"
+        "studio": "−16 to −11 LUFS-I (solo often −18 to −14), −1 dBTP (−2 if louder than −14)"
       }
     ],
     "notes": []
   },
   "notes": [
     {
-      "text": "If the guitar has a pickup, take a DI from it as well, even when the player prefers the mic sound; ask the player first. It saves you when feedback starts.",
+      "text": "If the guitar has a pickup, take a DI from it as well, even when the player prefers the mic sound; ask the player first. The DI is your backup when feedback starts.",
       "bullet": true
     },
     {

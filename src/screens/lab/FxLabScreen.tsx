@@ -172,7 +172,7 @@ function grMeterCaption(
   if (running && kind === 'gate') return 'Measured from the live audio: watch how fast the gate opens and how it closes.';
   // A limiter's two things to watch, in its own words (2026-12-04).
   if (running && kind === 'limiter') return 'Measured from the live audio: watch how far the limiter turns each loud moment down and how fast it lets go.';
-  if (running) return 'Measured from the live audio — watch how fast it grabs and how it lets go.';
+  if (running) return 'Measured from the live audio: watch how fast the compressor grabs and how it lets go.';
   // The compressor shows its MODEL whenever nothing is measured (owner
   // 2026-12-03): the GR readout and the GR meter say the same number.
   if (kind === 'comp' && modelShown) {
@@ -1562,7 +1562,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
           <View style={{ gap: 6 }}>
             {engineReady && fxReady ? (
               <Text style={styles.caption}>
-                {`▶ (top right) plays real audio: ${sources[sourceIdx].label.toLowerCase()} → ${config.title.replace(' LAB', '').toLowerCase()} → output. ${GEN_LEVEL_DB} dBFS · uncalibrated. Change any control while it plays.`}
+                {`▶ (top right) plays real audio: ${sources[sourceIdx].label} → ${config.title.replace(' LAB', '').toLowerCase()} → output. ${GEN_LEVEL_DB} dBFS · uncalibrated. Change any control while it plays.`}
               </Text>
             ) : null}
             {config.note ? <Text style={styles.caption}>{config.note}</Text> : null}

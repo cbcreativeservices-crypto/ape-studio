@@ -15,6 +15,7 @@
  *      SHARED FxLabScreen / fxLabConfigs files (all twelve effect labs), so
  *      it was not done by this rollout: that test is TODO until it lands, and
  *      enforced from then on.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -158,7 +159,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     const c = code('src/features/lab/guidedLessons/content.ts');
     const block = c.slice(c.indexOf('  phaser: {'), c.indexOf('  compression: {'));
     for (const k of ['mix', 'lfo_wave', 'stereo_offset']) assert.match(block, new RegExp(`key: ["']${k}["']`));
-    assert.match(block, /fixed at 50% here[\s\S]*?always mixes half and half, near where the dips are deepest\./);
+    assert.match(block, /fixed at 50% here[\s\S]*?always mixes half and half, which is close to the mix that gives the deepest dips\./);
     assert.doesNotMatch(CFG, /lessonKey: '(mix|lfo_wave|stereo_offset)'/, 'one of them is on the dock now — update the LEARN guide');
   });
   it('the CHECK tab has the four questions the guide counts', () => {

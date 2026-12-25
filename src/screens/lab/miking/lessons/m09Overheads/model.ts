@@ -151,7 +151,7 @@ export const M09_ZONES: DocumentedZone[] = [
     aimAt: AIM_SNARE,
     drawn: drawnBox(S0, 100, OH.gjMain - 100, OH.gjHigh + 100),
     start: { p: GJ_MAIN, az: GJ_MAIN_AIM.az, el: GJ_MAIN_AIM.el },
-    tendency: 'A whole-kit picture centered on the snare. Higher tends to bring in more cymbals and more of the room; lower, more drums and less room. Compare by ear on this kit.',
+    tendency: 'A whole-kit picture centered on the snare. Raising the mic tends to bring in more cymbals and more of the room; lowering it, more drums and less room. Compare by ear on a real kit.',
     checks: ['The sticks’ highest point and the cymbals’ swing', 'The ceiling, the lights and a counterweighted boom', 'Whether this mic alone gives a useful kit balance'],
   },
   {
@@ -174,8 +174,8 @@ export const M09_ZONES: DocumentedZone[] = [
       top: { u0: GJ_SIDE.x - 160, u1: GJ_SIDE.x + 160, v0: GJ_SIDE.z - 60, v1: GJ_SIDE.z + 260 },
     },
     start: { p: GJ_SIDE, az: GJ_SIDE_AIM.az, el: GJ_SIDE_AIM.el },
-    tendency: 'A side view across the kit: the floor tom and the ride come closer, the hi-hat sits across the kit. With the mic above, matching the two snare distances tends to keep the snare solid and central.',
-    checks: ['Outside the drummer’s reach and the floor tom’s rim', 'The same distance to the snare’s center as the mic above — measure it', 'Floor tom and ride against the hi-hat'],
+    tendency: 'A side view across the kit: the floor tom and the ride come closer, and the hi-hat sits across the kit. With the mic above, matching the two snare distances tends to keep the snare solid and central.',
+    checks: ['Outside the drummer’s reach and the floor tom’s rim', 'The same distance to the snare’s center as the mic above — measure it', 'The balance of the floor tom and ride against the hi-hat'],
   },
   {
     id: 'oh.ab.hat',
@@ -194,7 +194,7 @@ export const M09_ZONES: DocumentedZone[] = [
     box: { min: { x: -1300, y: -2000, z: -1200 }, max: { x: 900, y: 300, z: S0.z - 200 }, prov: ill('the hi-hat side of the snare') },
     drawn: { side: { u0: AB_HAT.x - 160, u1: AB_HAT.x + 160, v0: AB_HAT.y - 110, v1: AB_HAT.y + 110 }, top: { u0: AB_HAT.x - 160, u1: AB_HAT.x + 160, v0: AB_HAT.z - 160, v1: AB_HAT.z + 160 } },
     start: { p: AB_HAT, az: 0, el: -90 },
-    tendency: 'Width and a wider view of the kit. Arrival times can differ for every source but the snare, so listen to the pair in mono as well as in stereo.',
+    tendency: 'A wide stereo view of the kit. Arrival times can differ for every source but the snare, so listen to the pair in mono as well as in stereo.',
     checks: ['The same distance to the snare as its partner', 'Above the crashes’ swing', 'The pair in mono, not only in stereo'],
   },
   {
@@ -214,7 +214,7 @@ export const M09_ZONES: DocumentedZone[] = [
     box: { min: { x: -1300, y: -2000, z: S0.z + 200 }, max: { x: 900, y: 300, z: 1200 }, prov: ill('the ride side of the snare') },
     drawn: { side: { u0: AB_RIDE.x - 160, u1: AB_RIDE.x + 160, v0: AB_RIDE.y - 110, v1: AB_RIDE.y + 110 }, top: { u0: AB_RIDE.x - 160, u1: AB_RIDE.x + 160, v0: AB_RIDE.z - 160, v1: AB_RIDE.z + 160 } },
     start: { p: AB_RIDE, az: 0, el: -90 },
-    tendency: 'Width and the ride side of the kit. Check its distance to the snare against its partner, then hear the pair in mono.',
+    tendency: 'This mic adds stereo width and the ride side of the kit. Check its distance to the snare against its partner’s, then listen to the pair in mono.',
     checks: ['The same distance to the snare as its partner', 'Above the ride’s and the crash’s swing', 'The pair in mono, not only in stereo'],
   },
   {

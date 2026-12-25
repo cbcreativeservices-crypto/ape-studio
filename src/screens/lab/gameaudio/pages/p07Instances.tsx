@@ -68,7 +68,7 @@ function GeneratorsTray({ leave, pick, where }: { leave: boolean; pick: (on: boo
         {m2 ? <TrayChip label={onOff('GENERATOR 2', m2.on)} selected={m2.on} onPress={() => gaDispatch({ type: 'machine', id: G2, on: !m2.on })} /> : null}
         {m2 ? <TrayChip label="REMOVE GENERATOR 2" onPress={() => gaDispatch({ type: 'removeMachine', id: G2 })} /> : <TrayChip label="ADD GENERATOR 2" onPress={() => gaDispatch({ type: 'addMachine' })} />}
       </TrayRow>
-      {strayHolds2 ? <TrayNote>■ STOP first: a stray loop still holds generator 2.</TrayNote> : null}
+      {strayHolds2 ? <TrayNote>Press ■ STOP first: generator 2’s old loop is still playing.</TrayNote> : null}
       <TrayRow head={`WHEN A GENERATOR IS REMOVED · ${where === 'project' ? 'IN PROJECT' : 'IN BUILD'}`}>
         <TrayChip label={marked('STOP ITS LOOP', !leave)} selected={!leave} onPress={() => pick(false)} />
         <TrayChip label={marked('LEAVE IT PLAYING', leave)} selected={leave} onPress={() => pick(true)} />
@@ -158,8 +158,8 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={3}>
         <Do parts={['Move SPEED 2 only.', 'In GENERATORS, switch GENERATOR 1 off.', 'Choose REMOVE GENERATOR 2 while it runs.', 'Start the fault on the TROUBLESHOOT card.']} />
-        <P>The VALUE line names GENERATOR 2 and its instance. Generator 1 keeps its speed. Switching it off fades its instance, and generator 2 runs on. Removing generator 2 stops its instance too: a loop does not end by itself.</P>
-        <Note tone="mistake">One speed for every copy, so all generators change together. Each generator’s speed is kept for that generator, not on the event.</Note>
+        <P>The VALUE line names GENERATOR 2 and its instance. Generator 1 keeps its speed. Switching it off fades its instance, and generator 2 runs on. Removing generator 2 must also stop its instance, because a loop does not end by itself.</P>
+        <Note tone="mistake">Using one speed for every copy, so all generators change together. Each generator’s speed is kept on that generator, not on the event.</Note>
         {/* a tool detail, closed at the end of the step (owner 2026-11-15: "build waves 1 thru 3", GA-07) */}
         <ProNote hint="Pro note: where real tools keep a value like this.">
           <P>Here the speed is kept on the generator, and its instance follows it. Some tools keep such a value on the object, others on the playing instance. Check which in the tool you use.</P>
@@ -170,7 +170,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <GoalChips goals={goals} latched={latched} />
         <FaultCard
           title="THE LOOP WITH NO OWNER"
-          symptom="Start the fault. Add generator 2, switch it on, then remove it. The generator leaves the picture, but its instance is still playing, and no control for it exists any more."
+          symptom="Start the fault. Add generator 2, switch it on, then remove it. The generator leaves the picture, but its instance is still playing, and no control for it exists anymore."
           // still active after the rule is corrected, while the orphan loop plays on
           armed={faultArmed}
           fixed={fixed}
@@ -182,7 +182,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
           }}
           hints={[
             'Watch PLAYING in the readouts when you remove generator 2. It does not go down.',
-            'The FAULT line in the log says ORPHAN and gives an instance. No object owns that instance now.',
+            'The FAULT line in the log says ORPHAN and gives an instance number. No object owns that instance now.',
             '■ STOP silences it. Then open GENERATORS and read the rule under WHEN A GENERATOR IS REMOVED. Then add generator 2, switch it on and remove it again: PLAYING must go down.',
           ]}
           why="The loop was started for an object. When the object was removed, nothing told its instance to stop, so the sound played on with no owner. Stopping an object’s sounds is part of removing the object."

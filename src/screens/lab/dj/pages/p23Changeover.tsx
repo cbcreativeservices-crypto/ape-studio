@@ -53,7 +53,7 @@ const TERMS = [
   { term: 'Input list', def: 'Which source is on which channel and input, written down and agreed before the night — so nobody has to guess what a cable feeds.' },
   { term: 'USB audio', def: 'A laptop’s music reaching the mixer over its USB cable. This lab’s mixer has two USB PORTS, printed USB 1 and USB 2: port 1 feeds CH 1 and port 2 feeds CH 2 when that channel’s input selector is on USB. A port is a whole USB connection — not the same thing as Screen 16’s USB 1/2 and USB 3/4, which are pairs of audio channels inside ONE USB connection. (Screen 16 shows more.)' },
   { term: 'Backup playback', def: 'A way to keep music going that does not depend on the thing most likely to fail: a stick in a player, ready on a channel, while a laptop plays.' },
-  { term: 'Ground loop', def: 'Two grounded paths between pieces of gear — a charger on another circuit, and the USB or audio cable — make a loop that picks up AC hum (60 Hz, 50 Hz in many countries). Break it in the audio or USB path with an isolator (a small box that breaks the ground in the cable), or power everything from one strip, which often cures it. A charger can still whine on the same strip: then try the battery. Never remove the safety ground — the ground pin that keeps a fault from making metal live.' },
+  { term: 'Ground loop', def: 'Two grounded paths between pieces of gear — a charger on another circuit, and the USB or audio cable — make a loop that picks up AC hum (60 Hz, or 50 Hz in many countries). Break it in the audio or USB path with an isolator (a small box that breaks the ground in the cable), or power everything from one strip, which often cures it. A charger can still whine on the same strip: then try the battery. Never remove the safety ground — the ground pin that keeps a fault from making metal live.' },
 ] as const;
 
 export const GOALS_CHANGE = ['Predict what would stop the music', 'Connect with CH 2 down', 'Kill the hum safely', 'Match levels in the headphones', 'Change over with no gap', 'Recover from the frozen laptop', 'Pass the check'] as const;
@@ -183,7 +183,7 @@ function PlugTray({ onHot, onEarth, onUnplug2 }: { onHot: (w: string | null) => 
   const l2 = ev.lap2;
   const sel = (ch: ChannelId, input: 'LINE' | 'USB') => {
     const g = getBooth();
-    onHot(g.ch[ch].fader > 0.02 && g.ch[ch].input !== input ? `HOT — CH ${ch}’s selector moved with its fader up: a jump of sound (or a crack) straight to the room. Selector and cables move with the fader DOWN.` : null);
+    onHot(g.ch[ch].fader > 0.02 && g.ch[ch].input !== input ? `HOT — CH ${ch}’s selector moved with its fader up: a jump of sound (or a crack) straight to the room. Move the selector or a cable only with the fader DOWN.` : null);
     updateBooth((x) => ({ ...x, ch: { ...x.ch, [ch]: { ...x.ch[ch], input } } }));
   };
   return (
@@ -195,7 +195,7 @@ function PlugTray({ onHot, onEarth, onUnplug2 }: { onHot: (w: string | null) => 
           onPress={() => {
             const g = getBooth();
             if (l2.usb) onUnplug2();
-            else onHot(g.ch[2].input === 'USB' && g.ch[2].fader > 0.02 ? 'HOT — a source plugged in on a channel that is up. Fader DOWN first. Unplug USB port 2, pull CH 2 down and connect again.' : null);
+            else onHot(g.ch[2].input === 'USB' && g.ch[2].fader > 0.02 ? 'HOT — you plugged a source into a channel that is up. Fader DOWN first: pull CH 2 down. Unplug USB port 2, then connect it again.' : null);
             updateBooth((x) => withLap(x, 2, { usb: !evOf(x).lap2.usb }));
           }}
           compact
@@ -225,7 +225,7 @@ function PlugTray({ onHot, onEarth, onUnplug2 }: { onHot: (w: string | null) => 
 function PredictTray({ marked, setMarked, onCheck, verdict, idle }: { marked: ReadonlySet<ChangeItem>; setMarked: (s: Set<ChangeItem>) => void; onCheck: () => void; verdict: { right: boolean; perItem: Record<ChangeItem, boolean> } | null; idle: boolean }) {
   return (
     <View style={styles.tray}>
-      <TrayNote>Mark every one that would stop the music the CROWD hears right now, then check. (Numbers match the board.)</TrayNote>
+      <TrayNote>Which of these would stop the music the CROWD hears if you unplugged it right now? Mark every one, then check. (Numbers match the board.)</TrayNote>
       <View style={styles.list}>
         {CHANGE_ITEMS.map((it) => (
           <LabChip
@@ -392,20 +392,20 @@ function PageChange({ ctx }: { ctx: PageCtx }) {
     >
       <Step n={1}>
         <Look>{LOOK}</Look>
-        <P>A changeover is two DJs sharing one mixer without the room noticing. Each laptop’s music reaches the mixer over its USB cable, on the channel whose input selector is set to USB (Screen 16 shows more). Agree the input list, connect only what is not on air, match levels in the headphones, and keep the outgoing music alive until the new one is in.</P>
+        <P>A changeover is two DJs sharing one mixer without the room noticing. Each laptop’s music reaches the mixer over its USB cable, on the channel whose input selector is set to USB (Screen 16 shows more). Agree on the input list, connect only what is not on air, match levels in the headphones, and keep the outgoing music alive until the new one is in.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do>Open MIX and start DJ 1’s laptop — it is on air on CH 1. Then open PREDICT: which disconnection would stop the music right now? Check your answer.</Do>
-        <P>Now connect DJ 2 (PLUG): USB port 2 in, CH 2’s selector to USB — with CH 2’s fader DOWN. A 60 Hz hum appears on CH 2 (50 Hz in many countries): follow its loop on the board.</P>
-        {hot ? <Note tone="safety">{`${hot}${hot.includes('Unplug USB port 2') ? '' : ' To try again: unplug USB port 2, pull CH 2 down and connect again.'}`}</Note> : null}
+        <P>Now open PLUG and connect DJ 2. Keep CH 2’s fader DOWN, connect USB port 2, and set CH 2’s selector to USB. A hum appears on CH 2, at 60 Hz (50 Hz in many countries): follow its loop on the board.</P>
+        {hot ? <Note tone="safety">{`${hot}${hot.includes('Unplug USB port 2') ? '' : ' To try again: pull CH 2 down, unplug USB port 2, then connect it again.'}`}</Note> : null}
         {earth ? <Note tone="safety">{earth}</Note> : null}
       </Step>
       <Step n={3}>
-        <P>The hum is a ground loop: DJ 2’s charger is grounded in another circuit, the building’s ground joins it to the booth strip, the mixer is on that strip, and the USB cable closes the loop. Break it safely — the battery, the booth strip, or a USB isolator. Never the safety ground.</P>
+        <P>The hum is a ground loop: DJ 2’s charger is grounded in another circuit, the building’s ground joins it to the booth strip, the mixer is on that strip, and the USB cable closes the loop. Break it safely: run DJ 2’s laptop on its battery, plug its charger into the booth strip, or add a USB isolator. Never remove the safety ground.</P>
         <P>Play DJ 2 with CUE 2 on and CH 2 down; set TRIM 2 until CH 2 AVG sits within 2 dB of CH 1 AVG. Then bring CH 2 up and CH 1 down — the room should never go quiet.</P>
         {trans.current.failed ? <Note tone="try">{`${trans.current.failed} Bring CH 1 back up and CH 2 down to try again.`}</Note> : null}
-        <Note>Talk to the engineer before you start: which channel is yours, where your level should sit, and that you will not touch the MASTER. Many changeovers are a mix: agree the last track, and the incoming DJ beatmatches into it from their own channel. Keep the outgoing laptop connected and playing until the new set is running.</Note>
+        <Note>Talk to the engineer before you start. Ask which channel is yours and where your level should sit, and say that you will not touch the MASTER. Many changeovers are a mix: agree on the last track, and the incoming DJ beatmatches into it from their own channel. Keep the outgoing laptop connected and playing until the new set is running.</Note>
       </Step>
       <Step n={4}>
         <Do>Predict what would stop the music, connect DJ 2 with the channel down, kill the hum safely, match levels, and change over with no gap.</Do>
@@ -427,7 +427,7 @@ function PageChange({ ctx }: { ctx: PageCtx }) {
           }}
           met={backupProved}
           progress={backupArmed.current ? 'The backup is on air — now unplug USB port 1 (PLUG).' : ev.lap1.usb ? null : 'USB port 1 is out — the backup must be on air BEFORE the laptop goes.'}
-          explain="The stick plays with no computer at all: a frozen or unplugged laptop cannot stop it. It would NOT save you from the mixer’s power or the MASTER cables — every source goes through those."
+          explain="The stick plays with no computer at all: a frozen or unplugged laptop cannot stop it. It would NOT save you if the mixer lost power or the MASTER cables came out — every source goes through the mixer and those cables."
           onMet={() => setCheck(true)}
         />
         <FaultCard
@@ -451,7 +451,7 @@ function PageChange({ ctx }: { ctx: PageCtx }) {
           // turn the solved card back into the fault)
           fixed={recovered || (!ev.lap2.alive && programOn(booth))}
           hints={['Read ON AIR: what is the crowd hearing? Which sources are still running?', 'Look at the board: which source is still playing, with its channel down?', 'Open MIX: the quickest recovery is a source that is already running.']}
-          why={`${gapNote ? `${gapNote} ` : ''}Never let the outgoing source go until the new one has run safely for a while — and keep a backup that needs no computer, cued on a channel. The quickest recovery is the one already playing.`}
+          why={`${gapNote ? `${gapNote} ` : ''}Never let the outgoing source go until the new one has run safely for a while — and keep a backup that needs no computer, cued on a channel. The quickest recovery is a source that is already playing.`}
           onFixed={() => {
             setRecovered(true);
             if (freezeAt.current != null) setGapNote(`The room was quiet for about ${Math.max(0, boothNow() - freezeAt.current).toFixed(1)} s.`);

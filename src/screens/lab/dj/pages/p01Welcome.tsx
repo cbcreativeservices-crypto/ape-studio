@@ -31,7 +31,7 @@ const TERMS = [
   { term: 'dBA', def: 'Sound level in the air, weighted roughly the way ears hear it. It is measured with a sound level meter in the room or at the ear, never by a phone’s volume setting.' },
   { term: 'Exposure', def: 'How much sound your ears take in: the level AND the time. A little louder for a little longer adds up fast.' },
   { term: 'Booth monitors', def: 'The speakers in the DJ booth that point at you, so you hear the mix without turning the room up.' },
-  { term: 'Listening perspective', def: 'Whose ears the phone plays in this lab: the crowd (the PA), the booth monitors, or your headphones.' },
+  { term: 'Listening perspective', def: 'Where you are listening from in this lab: the crowd (the PA), the booth monitors, or your headphones.' },
 ] as const;
 
 const LEVELS = [85, 88, 91, 94, 97, 100] as const;
@@ -54,7 +54,7 @@ function ExposureTile({ onFound }: { onFound: () => void }) {
   return (
     <View style={styles.tile}>
       <Text style={styles.tileHead}>A LOUD NIGHT, IN NUMBERS</Text>
-      <Text style={styles.tileBody}>NIOSH advises 85 dBA for 8 hours, HALVING the time for every 3 dB more. The US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that.</Text>
+      <Text style={styles.tileBody}>As a daily limit, the US safety research agency NIOSH advises 85 dBA for 8 hours, HALVING the time for every 3 dB more. The US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that.</Text>
       <Text style={styles.tileDo}>Pick a 4 h set, then find the LOUDEST level that stays at 100 % or less.</Text>
       <View style={styles.chips}>
         {LEVELS.map((L) => (
@@ -208,13 +208,13 @@ function PageWelcome({ ctx }: { ctx: PageCtx }) {
       <Step n={1}>
         {/* DJ-06 (owner 2026-11-15: "build waves 1 thru 3"): the lab's big idea comes first, in place of the lab summary it now carries. */}
         <P>{DJ_FOUR_JOBS}</P>
-        <Look>You are looking at the DJ booth from above: deck A on the left, the two-channel mixer in the middle, deck B on the right. Underneath, who you are listening as.</Look>
+        <Look>You are looking at the DJ booth from above: deck A on the left, the two-channel mixer in the middle, deck B on the right. The strip underneath shows who you are listening as.</Look>
         <P>The music is the lab’s own, made inside the app. Your hearing comes first: loudness and time add up, and a few hours in a loud booth can use more than a whole day’s safe allowance.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do>Find ■ STOP in the dock — it stops every deck and every sound, at any moment. Then press PLAY A.</Do>
-        <P>Open LISTEN to choose whose ears the phone plays: the CROWD (the PA speakers), the BOOTH monitors, or your PHONES (headphones).</P>
+        <P>Open LISTEN to choose where you are listening from: the CROWD (the PA speakers), the BOOTH monitors, or your PHONES (headphones).</P>
       </Step>
       <Step n={3}>
         <P>Each time you switch, the playback starts LOW again. Turn it up slowly with LOUDER until it is comfortable, and keep it well below the top.</P>
@@ -256,8 +256,8 @@ function PageWelcome({ ctx }: { ctx: PageCtx }) {
             }));
           }}
           fixed={booth.decks.A.playing && (booth.perspective !== 'PHONES' || booth.ch[1].cue || booth.mixer.cueMix > 0.5)}
-          hints={['Before turning anything up, check WHO you are listening as. Open LISTEN.', 'You are listening as the headphones, and nothing is being sent to them yet.', 'Switch LISTEN to CROWD to hear what the room hears.']}
-          why="Nothing was wrong with the music: you were listening as the headphones, and nothing was being sent to them yet (Screen 7 shows how — a channel’s CUE, or the headphone blend toward the master). Turning a level up would only have made the next sound much too loud. Check WHO you are listening as before you touch a volume."
+          hints={['Before turning anything up, check WHO you are listening as. Open LISTEN.', 'LISTEN is set to PHONES, and nothing is being sent to the headphones yet.', 'Switch LISTEN to CROWD to hear what the room hears.']}
+          why="Nothing was wrong with the music: LISTEN was set to PHONES, and nothing was being sent to the headphones yet (Screen 7 shows how — a channel’s CUE, or the headphone blend toward the master). Turning a level up would only have made the next sound much too loud. Check WHO you are listening as before you touch a volume."
           onFixed={() => setFaultFixed(true)}
         />
         <GoalChips goals={goals.slice(5)} latched={latched.slice(5)} />

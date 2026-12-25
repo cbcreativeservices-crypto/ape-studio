@@ -68,11 +68,11 @@ export const CHANNELS: Readonly<Record<ChannelId, Channel>> = {
   ohR: { id: 'ohR', label: 'Overhead pair, ride side', short: 'OH RIDE SIDE', typeId: 'ohPencil', pose: { p: AB_RIDE, az: 0, el: -90 }, role: 'The other half of the pair.' },
   kick: { id: 'kick', label: 'Kick', short: 'KICK', typeId: 'kickDynSuper', pose: { p: { x: KICK_FRONT.x + 60, y: -220, z: 0 }, az: 0, el: 0 }, role: 'The kick’s own weight and attack.' },
   snare: { id: 'snare', label: 'Snare top', short: 'SNARE', typeId: 'smallDynCard', pose: SNARE_TOP, role: 'The snare’s own presence and crack.' },
-  snareBot: { id: 'snareBot', label: 'Snare bottom', short: 'SNARE BTM', typeId: 'smallDynCard', pose: SNARE_BOT, role: 'The snare wires, optional — check it against the top mic in mono.' },
-  hihat: { id: 'hihat', label: 'Hi-hat', short: 'HI-HAT', typeId: 'ohPencil', pose: HAT, role: 'The hi-hat on its own fader, when a pattern needs its own balance.' },
-  tom1: { id: 'tom1', label: '10 in tom', short: 'TOM 1', typeId: 'smallDynCard', pose: overRim('tom1', 30, 70), role: 'The 10 in tom’s fills under control.' },
-  tom2: { id: 'tom2', label: '12 in tom', short: 'TOM 2', typeId: 'smallDynCard', pose: overRim('tom2', 30, 70, 20), role: 'The 12 in tom’s fills under control.' },
-  floor: { id: 'floor', label: 'Floor tom', short: 'FLOOR', typeId: 'smallDynCard', pose: overRim('floor', 40, 70, 30), role: 'The floor tom’s weight under control.' },
+  snareBot: { id: 'snareBot', label: 'Snare bottom', short: 'SNARE BTM', typeId: 'smallDynCard', pose: SNARE_BOT, role: 'The snare wires. Optional — check this mic against the top mic in mono.' },
+  hihat: { id: 'hihat', label: 'Hi-hat', short: 'HI-HAT', typeId: 'ohPencil', pose: HAT, role: 'The hi-hat on its own fader, for when its pattern needs a separate level.' },
+  tom1: { id: 'tom1', label: '10 in tom', short: 'TOM 1', typeId: 'smallDynCard', pose: overRim('tom1', 30, 70), role: 'The 10 in tom’s fills on their own fader.' },
+  tom2: { id: 'tom2', label: '12 in tom', short: 'TOM 2', typeId: 'smallDynCard', pose: overRim('tom2', 30, 70, 20), role: 'The 12 in tom’s fills on their own fader.' },
+  floor: { id: 'floor', label: 'Floor tom', short: 'FLOOR', typeId: 'smallDynCard', pose: overRim('floor', 40, 70, 30), role: 'The floor tom’s weight on its own fader.' },
   ride: { id: 'ride', label: 'Ride', short: 'RIDE', typeId: 'ohPencil', pose: RIDE, role: 'The ride on its own fader, when the overheads do not carry it.' },
   roomL: { id: 'roomL', label: 'Room pair, left', short: 'ROOM L', typeId: 'roomPencil', pose: { p: LOW_A, az: 0, el: 0 }, role: 'Space around the kit — usually a recording or broadcast choice.' },
   roomR: { id: 'roomR', label: 'Room pair, right', short: 'ROOM R', typeId: 'roomPencil', pose: { p: LOW_B, az: 0, el: 0 }, role: 'The other half of the room pair.' },
@@ -84,12 +84,12 @@ export type Plan = { id: PlanId; label: string; short: string; channels: readonl
 /** The stages (proposal §4; lesson L11-L24): functional examples, never a
  *  rigid count order. */
 export const PLANS: readonly Plan[] = [
-  { id: 'one', label: 'One mic', short: '1 MIC', channels: ['oh'], why: 'One safe whole-kit position, aimed for the balance the music needs. If the kick is missing, try the position before adding a spot.' },
-  { id: 'two', label: 'Two mics', short: '2 MICS', channels: ['oh', 'kick'], why: 'A whole-kit mic plus the kick: a common low-channel plan. Does the second mic fix what was missing — and does the pair hold its weight in mono?' },
-  { id: 'three', label: 'Three mics', short: '3 MICS', channels: ['oh', 'kick', 'snare'], why: 'The snare top, when it needs its own presence. Check the image, the mono sum and the drummer’s movement.' },
-  { id: 'four', label: 'Four mics', short: '4 MICS', channels: ['ohL', 'ohR', 'kick', 'snare'], why: 'Two overheads plus kick and snare: a coherent base for many studio plans. (The floor-tom method is another four-mic family, in the overheads lesson.)' },
-  { id: 'expanded', label: 'Expanded', short: 'EXPANDED', channels: ['ohL', 'ohR', 'kick', 'snare', 'hihat', 'tom1', 'tom2', 'floor'], why: 'The overhead pair, kick, snare, each tom and the hi-hat — each added for a distinct control. Count the stands, the inputs and the bleed.' },
-  { id: 'extensive', label: 'Extensive', short: 'EXTENSIVE', channels: ['ohL', 'ohR', 'kick', 'snare', 'snareBot', 'hihat', 'tom1', 'tom2', 'floor', 'ride', 'roomL', 'roomR'], why: 'Add a snare bottom, the ride and a room pair only when each gives a useful control. An optional channel is not automatically an improvement.' },
+  { id: 'one', label: 'One mic', short: '1 MIC', channels: ['oh'], why: 'One safe whole-kit position, aimed for the balance the music needs. If the kick is missing, try moving the mic before you add a spot mic.' },
+  { id: 'two', label: 'Two mics', short: '2 MICS', channels: ['oh', 'kick'], why: 'A whole-kit mic plus the kick: a common low-channel plan. Does the second mic fix what was missing — and does the kick keep its weight when the two are summed to mono?' },
+  { id: 'three', label: 'Three mics', short: '3 MICS', channels: ['oh', 'kick', 'snare'], why: 'Add a snare top mic when the snare needs more presence of its own. Check the balance, the mono sum and the drummer’s movement.' },
+  { id: 'four', label: 'Four mics', short: '4 MICS', channels: ['ohL', 'ohR', 'kick', 'snare'], why: 'Two overheads plus kick and snare: a solid base for many studio plans. (The floor-tom method, in the overheads lesson, is another way to use four mics.)' },
+  { id: 'expanded', label: 'Expanded', short: 'EXPANDED', channels: ['ohL', 'ohR', 'kick', 'snare', 'hihat', 'tom1', 'tom2', 'floor'], why: 'The overhead pair, kick, snare, each tom and the hi-hat — each added so that you can control it separately. Count the stands and the inputs, and allow for the bleed.' },
+  { id: 'extensive', label: 'Extensive', short: 'EXTENSIVE', channels: ['ohL', 'ohR', 'kick', 'snare', 'snareBot', 'hihat', 'tom1', 'tom2', 'floor', 'ride', 'roomL', 'roomR'], why: 'Add a snare bottom, the ride and a room pair only when each one gives you control you can use. An optional channel is not automatically an improvement.' },
 ];
 
 export const CHANNEL_IDS = Object.keys(CHANNELS) as ChannelId[];

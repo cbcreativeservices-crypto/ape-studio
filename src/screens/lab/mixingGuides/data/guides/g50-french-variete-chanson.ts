@@ -16,10 +16,10 @@ export const GUIDE: MixingGuide = {
   "id": "french-variete-chanson",
   "num": 50,
   "title": "French Variété / Chanson",
-  "expects": "The audience treats the text as the point: the French public expects to understand the lyrics, because the songs follow the rhythms of the language and are valued for their writing.",
+  "expects": "For this audience, the words matter most: the French public expects to understand the lyrics, because the songs follow the rhythms of the language and are valued for their writing.",
   "glance": {
-    "origin": "France (Paris above all), with Belgium, Switzerland and Québec; roots in 19th-century cafés-concerts (music cafés) and Montmartre cabarets, the 1950s Left Bank singer-songwriters (Brassens, Brel, Ferré, Barbara), 1960s yé-yé (1960s French teen pop) and TV variété, to today’s French pop (Stromae, Angèle, Clara Luciani)",
-    "tempo": "Mostly 60–130 BPM (ballads 60–80; valse musette (accordion waltz) in 3/4 at 140–180 BPM; modern variété-pop 95–125)",
+    "origin": "France (Paris above all), with Belgium, Switzerland and Québec; roots in 19th-century cafés-concerts (music cafés) and Montmartre cabarets, the 1950s Left Bank singer-songwriters (Brassens, Brel, Ferré, Barbara), 1960s yé-yé (French teen pop) and TV variété; today, French-language pop (Stromae, Angèle, Clara Luciani)",
+    "tempo": "Mostly 60–130 BPM (ballads 60–80; valse musette, an accordion waltz in 3/4, at 140–180 BPM; modern variété-pop 95–125)",
     "ensemble": "From solo voice + piano or guitar, to a 3–5-piece chanson band (piano, accordion, double bass, guitar, light drums), to a 7–12-piece variété touring band with backing vocals, strings or brass",
     "priority": "The lead vocal and every word of the French text — clear, natural, and in front",
     "liveSpl": "Theater/concert-hall chanson 85–92 dBA LAeq,15min; variété arena shows 95–100 dBA; French law caps public venues at 102 dBA / 118 dBC over 15 minutes",
@@ -27,7 +27,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Chanson is storytelling and poetry set to melody. Its audience treats the text as the point: lines are quoted, singers are judged as authors and actors, and a concert at a hall such as the Olympia, Bobino or a municipal théâtre is a seated, attentive event closer to a recital than a rock gig. Variété broadens that into mass entertainment — big TV-style productions, singalongs, emotional ballads, dance numbers — but even here the French public expects to understand the lyrics, because the songs follow the rhythms of the language and are valued for their writing. French radio’s 40% francophone quota (law of 1994) also keeps these songs in daily circulation, so audiences know the words. A French audience will say “on ne comprend rien” (you can’t understand a thing) at a vocal buried under keyboards, a harsh 3 kHz glare, or reverb that smears syllables."
+      "text": "Chanson is storytelling and poetry set to melody. For its audience, the words matter most: lines are quoted, singers are judged as authors and actors, and a concert at a hall such as the Olympia, Bobino or a municipal théâtre is a seated, attentive event closer to a recital than a rock gig. Variété broadens that into mass entertainment — big TV-style productions, singalongs, emotional ballads, dance numbers — but even here the French public expects to understand the lyrics, because the songs follow the rhythms of the language and are valued for their writing. French radio’s 40% francophone quota (law of 1994) also keeps these songs in daily circulation, so audiences know the words. A French audience will say “on ne comprend rien” (you can’t understand a thing) about a vocal buried under keyboards, a harsh 3 kHz glare, or reverb that smears syllables."
     }
   ],
   "instruments": [
@@ -48,7 +48,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Guitar:",
-      "text": "nylon or steel acoustic (Brassens’ fingerstyle), manouche/gypsy-jazz rhythm guitar, clean electric in variété.",
+      "text": "nylon- or steel-string acoustic (Brassens’ fingerstyle), manouche/gypsy-jazz rhythm guitar, clean electric in variété.",
       "bullet": true
     },
     {
@@ -74,12 +74,12 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Classic layout: singer front center, piano stage left or right (often angled so singer and pianist see each other), accordion and double bass close by, drums small and upstage. In variété tours expect the full pop lineup: drums, bass, two guitars, keys/MD (musical director), two or three backing vocalists, sometimes strings and brass (a big variété tour can carry a four-piece string section and three-piece brass). The arrangement frames the words: sparse verses (often voice and one instrument), the band entering progressively, and choruses lifted by strings and harmonies, with instruments filling the breath gaps rather than the lines. Many chansons build to a final emotional climax (Brel’s “Amsterdam” is a long crescendo), so leave headroom."
+      "text": "Classic layout: singer front center, piano stage left or right (often angled so singer and pianist see each other), accordion and double bass close by, drums small and upstage. On variété tours, expect the full pop lineup: drums, bass, two guitars, keys/MD (musical director), two or three backing vocalists, sometimes strings and brass (a big variété tour can carry a four-piece string section and three-piece brass). The arrangement frames the words: sparse verses (often voice and one instrument), the band entering progressively, and choruses lifted by strings and harmonies, with instruments filling the gaps where the singer breathes rather than playing over the lines. Many chansons build to a final emotional climax (Brel’s “Amsterdam” is a long crescendo), so leave headroom."
     }
   ],
   "dynamics": [
     {
-      "text": "Chanson has wide macro-dynamics: a whispered verse to a belted final chorus can span 15–20 dB, especially solo with piano. That contrast is the drama and must be kept; the engineer controls the extremes so the quiet words stay audible and the climax does not hurt. Ride the vocal fader rather than relying on heavy compression; singers act the text, with sudden drops to near-speech. Variété-pop is more controlled (6–10 dB section contrast), but ballads still need room to grow."
+      "text": "Chanson has wide macro-dynamics: the jump from a whispered verse to a belted final chorus can span 15–20 dB, especially solo with piano. That contrast is the drama and must be kept; the engineer controls the extremes so the quiet words stay audible and the climax does not hurt. Ride the vocal fader rather than relying on heavy compression; singers act out the lyrics, with sudden drops to near-speech. Variété-pop is more controlled (6–10 dB section contrast), but ballads still need room to grow."
     }
   ],
   "balance": [
@@ -100,13 +100,13 @@ export const GUIDE: MixingGuide = {
         "source": "Grand piano",
         "cut": "Piano and voice alone: a rumble filter only, below the lowest note — the left hand is the bass. With double bass or band: HPF 40–60 Hz; −2–3 dB at 250–400 Hz; dip 2–3 kHz under the vocal",
         "boost": "+1–2 dB at 80–120 Hz for weight; shelf at 8–10 kHz",
-        "notes": "Close mics live under the lid; carve a gentle pocket for the voice. Talk with the keyboardist first, or know their music."
+        "notes": "On stage, put close mics under the lid; carve a gentle pocket for the voice. Talk with the keyboardist first, or know their music."
       },
       {
         "source": "Accordion",
         "cut": "HPF 80–100 Hz (treble side), 50–60 Hz (bass side); −2–3 dB at 1–2 kHz if nasal/honky",
         "boost": "+1–2 dB at 3–5 kHz for reed definition",
-        "notes": "Reduce bellows/key clatter by placement, not EQ"
+        "notes": "Reduce bellows and key clatter with mic placement, not EQ"
       },
       {
         "source": "Double bass",
@@ -136,19 +136,19 @@ export const GUIDE: MixingGuide = {
         "source": "Strings",
         "cut": "HPF 80–120 Hz (violins 150 Hz); −2 dB at 2–3 kHz under vocal",
         "boost": "Shelf +1–2 dB at 10 kHz",
-        "notes": "Make room in the vocal band rather than pushing the voice"
+        "notes": "Make room in the vocal’s frequency range rather than pushing the voice up"
       },
       {
         "source": "Backing vocals",
         "cut": "HPF 150–200 Hz; −2–3 dB at 3 kHz",
         "boost": "Shelf at 10 kHz",
-        "notes": "Less presence and wider than the lead"
+        "notes": "Less presence than the lead, and panned wider"
       },
       {
         "source": "Synth bass / pads (variété)",
         "cut": "HPF 30 Hz; cut 1–4 kHz on pads",
         "boost": " — ",
-        "notes": "Pads are the most common vocal masker"
+        "notes": "Pads are the sound that most often masks the vocal"
       }
     ],
     "notes": []
@@ -177,7 +177,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1",
         "attackRelease": "20–30 ms / 150 ms",
         "gainReduction": "1–3 dB",
-        "notes": "Slow vari-mu style keeps the touch"
+        "notes": "Slow vari-mu style keeps the pianist’s touch"
       },
       {
         "source": "Accordion",
@@ -214,7 +214,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "De-ess the vocal at roughly 5–8 kHz (lower for male voices, sometimes 4–5 kHz) for 2–4 dB on the worst sibilants only; French has many “s”, “ch” and “j” sounds, and over-de-essing makes words lisp. Gates are rarely needed in chanson. Live, leaving the master uncompressed keeps the music airy."
+        "text": "De-ess the vocal at roughly 5–8 kHz (lower for male voices, sometimes 4–5 kHz) for 2–4 dB on the worst sibilants only; French has many “s”, “ch” and “j” sounds, and over-de-essing makes the singer seem to lisp. Gates are rarely needed in chanson. Live, leaving the master uncompressed keeps the music airy."
       }
     ]
   },
@@ -259,30 +259,30 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Chanson favors dry, close vocals (Gainsbourg, Brassens); reverb belongs on the space, not the words."
+        "text": "Chanson favors dry, close vocals (Gainsbourg, Brassens); reverb should suggest a room without blurring the words."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The voice is the mix. Place it clearly in front, with every syllable understood, including the mute “e” that chanson singers often pronounce as a sung syllable. Tone should be natural and warm with present but not edgy consonants; many classic records sound slightly dark on top rather than airy. French sibilants and nasal vowels (an, on, in) need care: too much cut at 300–800 Hz thins nasal vowels, too much 2–4 kHz makes “s” and “ch” piercing. Pitch correction should be transparent and sparing in chanson — slight imperfection is expressive and accepted — while modern variété-pop often uses fuller tuning. Backing vocals are tucked well below the lead. Live, handheld condensers or headset and miniature mics suit quieter theater stages; a simple chain of mic, preamp, compressor, de-esser and EQ is often enough. In seated theaters keep the vocal near natural size — realism is lost when voices are far louder than life."
+      "text": "The voice comes first in this mix. Place it clearly in front, with every syllable understood, including the mute “e” that chanson singers often pronounce as a sung syllable. Tone should be natural and warm with present but not edgy consonants; many classic records sound slightly dark on top rather than airy. French sibilants and nasal vowels (an, on, in) need care: too much cut at 300–800 Hz thins nasal vowels, and too much 2–4 kHz makes “s” and “ch” piercing. Pitch correction should be transparent and sparing in chanson — slight imperfection is expressive and accepted — while modern variété-pop often uses heavier tuning. Backing vocals are tucked well below the lead. Live, handheld condensers or headset and miniature mics suit quieter theater stages; a simple chain of mic, preamp, compressor, de-esser and EQ is often enough. In seated theaters keep the vocal near natural size — realism is lost when voices are far louder than life."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Seated chanson in théâtres and concert halls typically runs 85–92 dBA LAeq,15min at FOH, with C-weighted levels around 95–105 dBC and peaks around 100–105 dBA. Variété arena and festival shows sit at 95–100 dBA, 110–116 dBC. French décret (decree) 2017-1244 limits any publicly accessible area to 102 dBA and 118 dBC over 15 minutes (94 dBA / 104 dBC for shows aimed at children under six); venues must offer free earplugs and provide rest zones, and those over 300 capacity must also record and display levels at the mix position. Sub content is modest in chanson; keep a C-minus-A gap under about 15 dB. Delay and front-fill speakers let you keep FOH lower and still reach the back rows — the right approach for theaters."
+      "text": "Seated chanson in théâtres and concert halls typically runs 85–92 dBA LAeq,15min at FOH, with C-weighted levels around 95–105 dBC and peaks around 100–105 dBA. Variété arena and festival shows sit at 95–100 dBA, 110–116 dBC. French décret (decree) 2017-1244 limits any publicly accessible area to 102 dBA and 118 dBC over 15 minutes (94 dBA / 104 dBC for shows aimed at children up to age six); venues must offer free earplugs and provide rest zones, and those over 300 capacity must also record and display levels at the mix position. Sub content is modest in chanson; keep the dBC reading less than about 15 dB above the dBA reading. Delay and front-fill speakers let you keep FOH lower and still reach the back rows — the right approach for theaters."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Acoustic chanson and piano-voice records sound best at −14 to −11 LUFS-I with a wide PLR (a −14 to −11 LUFS-I master leaves roughly 9–13 dB) and LRA of 8–12 LU; modern variété-pop is mastered around −10 to −8 LUFS-I. Keep true peak at or below −1 dBTP (−2 dBTP for masters louder than −14). Most streaming services normalize to about −14 LUFS, some to −16, so a dynamic chanson master loses nothing and keeps its emotion."
+      "text": "Acoustic chanson and piano-voice records sound best at −14 to −11 LUFS-I with a wide PLR (peak-to-loudness ratio, roughly 9–13 dB at those levels) and an LRA (loudness range) of 8–12 LU; modern variété-pop is mastered around −10 to −8 LUFS-I. Keep true peak at or below −1 dBTP (−2 dBTP for masters louder than −14). Most streaming services normalize to about −14 LUFS, some to −16, so a dynamic chanson master loses nothing and keeps its emotion."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Vocal",
-        "live": "Gain before feedback limits EQ on quiet singers; close condensers, constant fader rides",
+        "live": "Feedback risk limits how much you can boost quiet singers with EQ; close condensers, constant fader rides",
         "studio": "Large-diaphragm condensers (classic tube types), serial compression, line-by-line rides"
       },
       {
@@ -292,7 +292,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Piano",
-        "live": "Close mics under the lid; watch monitor bleed and HPF higher",
+        "live": "Close mics under the lid; watch monitor bleed and set the HPF higher",
         "studio": "Stereo pair plus room, fuller low end"
       },
       {
@@ -302,7 +302,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Dynamics",
-        "live": "Ride the singer by ear; protect quiet verses from the HVAC and audience noise",
+        "live": "Ride the singer by ear; protect quiet verses from air-conditioning and audience noise",
         "studio": "Automation sculpts each phrase"
       },
       {
@@ -328,7 +328,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Avoid a bright pop vocal top on a chanson singer; warmth and presence beat air.",
+      "text": "Avoid a bright, pop-style top end on a chanson singer; warmth and presence beat air.",
       "bullet": true
     },
     {
@@ -340,7 +340,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Chanson audiences are silent, so fan, wedge and hum noise is very audible.",
+      "text": "Chanson audiences listen very quietly, so hum and noise from fans and floor monitors (wedges) are easy to hear.",
       "bullet": true
     }
   ],

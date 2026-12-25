@@ -175,7 +175,7 @@ export type Verdict = 'correct' | 'accepted' | 'wrong';
  *  focus (house §23 rule). */
 export function VerdictBanner({ verdict, text }: { verdict: Verdict; text: string }) {
   const glyph = verdict === 'correct' ? '✓' : verdict === 'accepted' ? '△' : '✕';
-  const head = verdict === 'correct' ? 'Correct' : verdict === 'accepted' ? 'Also defensible' : 'Not quite';
+  const head = verdict === 'correct' ? 'Correct' : verdict === 'accepted' ? 'Also acceptable' : 'Not quite';
   const tint = verdict === 'correct' ? colors.green : verdict === 'accepted' ? colors.amber : '#ff8a6b';
   useEffect(() => {
     // Announce, never move focus (house §23 rule).
@@ -195,7 +195,7 @@ export function VerdictBanner({ verdict, text }: { verdict: Verdict; text: strin
 export function CheckDoneBanner({ text }: { text: string }) {
   useEffect(() => {
     // Completion must never be silent to screen readers (sweep 2026-08-15).
-    AccessibilityInfo.announceForAccessibility(`Complete. ${text}`);
+    AccessibilityInfo.announceForAccessibility(text);
   }, [text]);
   return (
     <Entrance>

@@ -2,6 +2,7 @@
  * Wiring & signal-flow fixes, round 2 (2026-10-20 night) — Signal Chain,
  * Gain, Mastering, Digital, FX lessons, Amp, Production, Calc and the lab
  * catalog. Each block fails if the wrong wording or logic comes back.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -65,12 +66,12 @@ describe('FX-R2-01..03 — true-peak margin agrees; gate key controls are not in
   it('Limiter lesson, Calc and Mastering agree: −1 commonly quoted, −2 for lossy, check the spec', () => {
     const c = read('src/features/lab/guidedLessons/content.ts');
     assert.doesNotMatch(c, /safe for streaming\/lossy/);
-    assert.match(c, /−1 dBTP \(decibels true peak\) is a commonly quoted ceiling; lossy delivery often uses −2 dBTP\. Check the destination’s current spec/);
+    assert.match(c, /−1 dBTP \(decibels true peak\) is a commonly quoted ceiling; masters for MP3 and other lossy formats \(small files that leave out some of the sound\) often use −2 dBTP\. Check the current spec of the service you deliver to/);
     const l = read('src/screens/lab/calc/workspaces/loudness.ts');
     assert.match(l, /lossy delivery often uses −2 dBTP/);
     assert.doesNotMatch(l, /RECOMMENDED CEILING/);
     const m = read('src/screens/lab/mastering/masteringContent.ts');
-    assert.match(m, /some services suggest −2 dBTP for louder masters — confirm the destination\\'s current spec/); // D98 2026-12-16
+    assert.match(m, /some services suggest −2 dBTP for louder masters\. Confirm the destination\\'s current spec/); // D98 2026-12-16; 2026-12-24
   });
   it('Gate: sidechain, key filter and listen are marked not in this lab', () => {
     const c = read('src/features/lab/guidedLessons/content.ts');
@@ -82,7 +83,7 @@ describe('FX-R2-01..03 — true-peak margin agrees; gate key controls are not in
   it('2:1 is a common gentle mix-bus starting point, not THE setting', () => {
     const f = read('src/screens/lab/fxLabConfigs.tsx');
     assert.doesNotMatch(f, /The transparent, mix-bus setting/);
-    assert.match(f, /a common gentle mix-bus starting point/);
+    assert.match(f, /label: '2:1 GENTLE', value: 2, blurb: 'Gentle: 2 dB over the threshold comes out 1 dB over\. A common starting point for a whole mix\.'/);
   });
 });
 
@@ -140,6 +141,6 @@ describe('CA-R2-01..05 — Calc pads, 70 V and "suggested"', () => {
 describe('Catalog — the Patchbay blurb hedges the top/bottom convention (P5)', () => {
   it('"On most bays"', () => {
     const f = read('src/screens/lab/labCatalog.ts');
-    assert.match(f, /On most bays, top is the source and bottom is the destination/);
+    assert.match(f, /On most bays, the top row is the source and the bottom row is the destination/);
   });
 });

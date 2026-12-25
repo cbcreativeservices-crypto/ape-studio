@@ -36,7 +36,7 @@ export function wrongPickLine(picked: string | null, from: string): string {
 /** The lesson's one opening line (CF-04, CF-02): what cables carry, in
  *  plain words, and what "level" means, before anything is asked. */
 export const L01_OPENING =
-  'Cables carry a whisper (a mic or a guitar), a shout (an amplifier into a speaker), data, or wall power. How big an audio signal is, is called its level.';
+  'Cables carry a whisper (a mic or a guitar), a shout (an amplifier into a speaker), data, or wall power. The size of an audio signal is called its level.';
 
 /** The twelve categories in three groups (CF-04). Every category once. */
 export const CARRIED_GROUPS: { title: string; ids: CarriedType[] }[] = [
@@ -106,7 +106,7 @@ export function Lesson01Body() {
         <>
           <DetailCard>
             <Text style={s.cardTitle}>{`${pair.from}  →  ${pair.to}`}</Text>
-            <Text style={s.hint}>Pick what has to travel between them. Wrong picks stay open — keep trying.</Text>
+            <Text style={s.hint}>Pick what has to travel between them. If a pick is wrong, try again.</Text>
             <View style={s.chipWrap}>
               {pairOptions.map((opt) => (
                 <OptionChip

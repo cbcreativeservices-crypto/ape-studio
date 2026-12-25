@@ -17,6 +17,7 @@
  *      the same budget and copy rules, and every fact it states is pinned to
  *      the code that draws that screen for THIS lab (PagedLab → LabEndScreen
  *      → labEnd): credit mode, titles, button labels, the "counts" rule.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -135,8 +136,8 @@ describe('2. each guide quotes its page’s real names', () => {
     .map(code)
     .join('\n');
   const NAMES: Record<string, string[]> = {
-    p1: ['PREREQUISITE MET', 'TWO WAYS IN', 'OPEN BEGINNING MIXING', 'Beginning Mixing complete', 'Prove the foundations (3 checks)', '‹ PREV', 'NEXT ›', '⏮', 'When to bring in a pro ›'],
-    p2: ['THE PLAN, BEFORE THE FADERS', 'Priorities first', 'Reference analysis', 'Genre expectations', 'Processing strategy', 'Revision planning', 'COMMIT — YOUR THREE PRIORITIES', 'Vocal-forward', 'Groove first', 'Wide & deep', 'Punchy & tight', 'Warm & unhurried', 'Translates everywhere', '✓ Three named. Every decision from here negotiates around these.'],
+    p1: ['PREREQUISITE MET', 'TWO WAYS IN', 'OPEN BEGINNING MIXING', 'Beginning Mixing complete', 'Show you know the basics (3 checks)', '‹ PREV', 'NEXT ›', '⏮', 'When to bring in a pro ›'],
+    p2: ['THE PLAN, BEFORE THE FADERS', 'Priorities first', 'Reference analysis', 'Genre expectations', 'Processing strategy', 'Revision planning', 'COMMIT — YOUR THREE PRIORITIES', 'Vocal-forward', 'Groove first', 'Wide & deep', 'Punchy & tight', 'Warm & unhurried', 'Translates everywhere', '✓ Three chosen. Every decision from here on should serve these three.'],
     p3: ['THE PRACTICES', 'Templates', 'Folders & visibility', 'Routing maps', 'Processing order', 'Resource management', 'THIS SESSION’S ROUTING MAP', 'RHYTHM BUS', 'MUSIC BUS', 'VOCAL BUS', 'FX RTN', 'SENDS', 'MIX BUS', 'LEAD', 'KICK'],
     p4: ['GLUE, HEARD', 'KIT, NO COMP', 'ONE BUS COMP', 'PER-TRACK COMP', 'WHERE THE COMPRESSOR SITS — AND WHERE A PULL ACTS', 'DRUMS', 'VCA 1', 'NO PULL', 'PULL VCA −6', 'PULL SUBGROUP −6', 'WHEN EACH TOOL WINS', 'COMP'],
     p5: ['THE TOOLS', 'Multiple returns', 'Cue mixes', 'Sidechain feeds', 'Solo-safe returns', 'Feedback prevention'],
@@ -146,13 +147,13 @@ describe('2. each guide quotes its page’s real names', () => {
     p9: ['THE COMB CALCULATOR', 'NOTCHES', 'PEAKS', 'POLARITY IS NOT DELAY', 'Ø'],
     p10: ['THE SIZE OF THE ROOM, HEARD', 'TIGHT ROOM', 'BIG HALL', 'THE TWO SPACES, MEASURED', 'RT60', 'THE SET-DESIGN TOOLKIT', 'Multiple spaces', 'Pre-delay as position', 'Filtered ambience', 'Tempo delays & throws'],
     p11: ['THE DRIVE, HEARD', 'CLEAN', 'GENTLE DRIVE', 'HARD DRIVE', 'THE TOOLKIT', 'What saturation adds', 'Tape, console, tube', 'Clipping as a tool', 'Level-matched evaluation'],
-    p12: ['WIDTH AND ITS INVOICE, HEARD', 'AS MIXED', 'WIDENED 1.6×', 'WIDENED → MONO', 'WHERE EACH PART SITS — AND WHAT MONO COSTS IT', 'THE STABLE-CENTER RULE'],
+    p12: ['WIDTH AND ITS COST IN MONO, HEARD', 'AS MIXED', 'WIDENED 1.6×', 'WIDENED → MONO', 'WHERE EACH PART SITS — AND WHAT MONO COSTS IT', 'THE STABLE-CENTER RULE'],
     p13: ['SECTION DESIGN, HEARD', 'STATIC', 'SECTION-DESIGNED', 'BGV PAD', 'VERSE · BARS 1–2', 'CHORUS · BARS 3–4', 'Detailed rides', 'Subgroup & VCA automation', 'Plugin automation', 'Snapshots & sections', '▲ ENTERS'],
     p14: ['THE BUS CHAIN, THREE WAYS', 'NO BUS CHAIN', 'CONSERVATIVE CHAIN', 'OVERCOOKED', 'COMP', 'DRIVE', 'THE MASTERING BORDER'],
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item AM-02): the plain idea names the card.
     p15: ['MEASURE — LOUDNESS AND TRUE PEAK', 'TRIM ', 'MEASURE', 'MEASURING…', 'LOUDNESS', 'TRUE PEAK', 'clear of −1', 'above −1', 'THE TRANSLATION CHECKS', 'THE MIX', 'MONO'],
     p16: ['THE DELIVERABLES VOCABULARY', 'Tracks vs multitracks vs stems', 'Alternate mixes', 'Standard stem sets', 'Identical starts & lengths', 'Names & versions'],
-    p17: ['RUN IT — REAL MATH ON THE REAL SESSION', 'RUN THE NULL TEST', 'CLEAN BUS', 'BUS COMP ON FULL MIX', 'NULLS ✓', 'BROKEN ✗'],
+    p17: ['RUN THE NULL TEST ON THIS SESSION', 'RUN THE NULL TEST', 'CLEAN BUS', 'BUS COMP ON FULL MIX', 'NULLS ✓', 'BROKEN ✗'],
     p18: ['THE PRACTICES', 'Version control', 'Metadata & documentation', 'Archive & recall', 'THE DELIVERY CHECKLIST — CHECKED, NOT REMEMBERED', '☐', '☑'],
     p19: ['CASE 1 — “IT’S MUDDY”', 'CASE 2 — “IT’S HARSH”', 'CASE 3 — “THE VOCAL IS BURIED”', 'What is actually wrong?', 'FLAWED', 'REPAIRED'], // goal chip 'Solve all three cases' dropped from the guide (return 2026-11-08: bookkeeping)
     p20: ['THE MIXER’S MANTRA', 'STEP 1 — DIAGNOSE THE HANDOFF', 'THE HANDOFF', 'THE HANDOFF — YOUR DIAGNOSIS', 'THE REPAIR CONSOLE', 'HIGH-PASS THE KEYS (220 Hz)', 'BACK TO THE FLAWED HANDOFF', 'LISTEN — HANDOFF VS YOUR REPAIR', 'YOUR REPAIR', 'REPAIR, MONO', 'THE STEPS — VERIFIED AS YOU WORK', '7 · Deliver', '2 · Rebuild the balance', '3 · Clear the mud', '6 · Translation check', 'DELIVERED'],
@@ -266,7 +267,7 @@ describe('5. the accuracy chip: KEPT — real measurement numbers on screen', ()
     const d = code(`${MX}/pagesAdvD.tsx`);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item AM-02): the
     // standard's name moved under the plain idea, on its own line; still on screen.
-    assert.match(d, /on-device estimates of the ITU-R BS\.1770 procedure/);
+    assert.match(d, /Your device estimates these numbers with the ITU-R BS\.1770 loudness method\. They are for learning, not certified meter readings\./);
     assert.match(code(`${MX}/pagesAdvB.tsx`), /CREST \$\{\(m\.peakDb - m\.rmsDb\)\.toFixed\(1\)\} dB/);
   });
 });
@@ -358,8 +359,8 @@ describe('6. the what’s-left screen’s guide (ADVANCED_MIXING_END_GUIDE)', ()
     assert.match(code(`${MX}/kit.tsx`), /export const HANDS_ON_DETAIL = 'A page counts once all its goals are met in one visit; leaving a page before then clears its marks\. NEXT moves on without counting it\.';/);
     assert.match(SCREEN, /handsOnDetail=\{HANDS_ON_DETAIL\}/);
     // Pinned wording moved on purpose (owner 2026-11-14: "Begin fixing all bugs found and do obvious (my decision is not required) fixes as you suggestted in the report"; lab fix round phase 2, F4): the rule is said once (HOW A PAGE COUNTS), each row has its own goals.
-    assert.ok(ET.includes('with its own goals. HOW A PAGE COUNTS says once how a page is credited'));
-    assert.match(ET, /with sound off, a ▶ tap counts as looked at. NEXT and FINISH don’t mark a page done/);
+    assert.ok(ET.includes('with its own goals. HOW A PAGE COUNTS explains how a page is credited'));
+    assert.match(ET, /with sound off, tapping ▶ still counts\. NEXT and FINISH don’t mark a page done/);
   });
   it('page 1 counts when opened with Beginning Mixing complete on this device, or once its three checks are passed', () => {
     const A = code(`${MX}/pagesAdvA.tsx`);
@@ -367,7 +368,7 @@ describe('6. the what’s-left screen’s guide (ADVANCED_MIXING_END_GUIDE)', ()
     // read once, while page 1 is open; only useVisitGoals on that page marks it
     assert.match(A, /void loadPagedProgress\('mixing-beg'\)[\s\S]*?\}, \[\]\);/);
     assert.match(A, /const latched = useVisitGoals\(ctx, goals\);/);
-    assert.match(ET, /Before You Begin counts as soon as you open it with Beginning Mixing finished on this device, or once you pass its three checks/);
+    assert.match(ET, /Before You Begin counts as soon as you open it if you finished Beginning Mixing on this device, or once you pass its three checks/);
   });
   it('credit per page (signed in), kept after START OVER: onPageDone reports each page’s key; banked keys stay cleared', () => {
     assert.match(SCREEN, /const onPageDone = \(index: number\) => reportTrainingComplete\(mixingPageKeyAt\('adv', index\)\);/);

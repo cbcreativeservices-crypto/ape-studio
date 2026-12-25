@@ -32,7 +32,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
   // ── 1 · CAPSULE (reading page) ───────────────────────────────────────────
   capsule: {
     intro: {
-      learning: 'How a dynamic mic turns sound into electricity: air pushes the diaphragm, the diaphragm moves a coil through a magnet, and the moving coil makes a voltage.',
+      learning: 'How a dynamic mic turns sound into electricity: air pushes the diaphragm, the diaphragm moves a coil in a magnet’s gap, and the moving coil makes a voltage.',
       start: 'Watch the waves push the diaphragm, then follow one ⊗/⊙ mark as it flips. Read e = B · l · v under the drawing, then open WHAT’S HAPPENING.',
     },
     seeing: [
@@ -43,7 +43,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     control: [
       'There’s nothing to set here. The drawing moves on its own, so watch it and read the notes below it.',
       'Tap ⤢ FULL SCREEN, under the drawing, to see the coil and the magnet larger. Tap ⓘ WHAT THE DISPLAY SHOWS for a short explanation of the cutaway.',
-      'This is the lab’s last module, for the curious. FINISH › at its foot counts it and shows what’s left.',
+      'This is the lab’s last module, for the curious. Tap FINISH › at the bottom to mark it done and see what’s left.',
     ],
     changes: [
       'Sound pressure pushes the diaphragm, and the diaphragm drags the coil through the magnet’s gap.',
@@ -64,7 +64,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
   // ── 2 · POLAR ─────────────────────────────────────────────────────────────
   polar: {
     intro: {
-      learning: 'A microphone hears some directions better than others. Its polar pattern maps that sensitivity, and a null is a deaf direction you can aim at unwanted sound.',
+      learning: 'A microphone hears some directions better than others. Its polar pattern maps that sensitivity, and a null is a direction the mic barely hears, so you can point that side at unwanted sound.',
       start: 'On CARDIOID, drag the speaker behind the mic until PICKUP reads NULL. Then open PATTERN and try FIGURE-8 and OMNI with the speaker in the same spot.',
     },
     seeing: [
@@ -82,13 +82,13 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     changes: [
       'Each pattern mixes two parts: A, an omni part that hears all around, and B, a figure-8 part (cos θ: +1 in front, 0 at the sides, −1 behind). Pickup = |A + B·cos θ|.',
       'Where A and B cancel, a null appears: at 180° for CARDIOID, about 126° for SUPER, about 110° for HYPER, 90° and 270° for FIGURE-8.',
-      'θ is the SOURCE angle. PICKUP depends only on it; the color also fades with distance.',
+      'θ is the SOURCE angle. For each pattern, PICKUP depends only on that angle; the color also fades with distance.',
     ],
     teaches: [
       'A mic does not hear equally in every direction: its pattern is a map of sensitivity.',
       'A null is a tool — aim it at what you do not want, like a monitor wedge behind a cardioid.',
-      'OMNI has no null: natural sound, but no direction to aim away from a monitor.',
-      'SUPER and HYPER narrow the front and move the null forward, but they pick up a little from directly behind.',
+      'OMNI has no null: it sounds natural, but it has no quiet side to point at a monitor.',
+      'SUPER and HYPER narrow the front and move the null forward, but they pick up some sound from directly behind.',
     ],
     tryThis: [
       'On CARDIOID, drag the speaker behind the mic (SOURCE near 180°): PICKUP reads NULL ≤−26 dB — where a monitor wedge belongs.',
@@ -105,7 +105,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     },
     seeing: [
       'A talker and a mic in a room. The warm glow at the mouth is the direct sound; it fades into the even glow of the room’s reflections. The wavefronts move slowly so you can follow them.',
-      'DIST is the distance in inches. LEVEL is the direct sound in dB compared with 4 in. DIRECT and ROOM are each one’s share of what the mic hears.',
+      'DIST is the distance in inches. LEVEL is the direct sound in dB compared with 4 in. DIRECT and ROOM show each one’s share of what the mic hears.',
       'The two bars below repeat DIRECT and ROOM for a quick comparison.',
     ],
     control: [
@@ -116,17 +116,17 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     changes: [
       'Direct sound follows the inverse-square law: each doubling of distance costs about 6 dB.',
       'The room’s reflected sound is about the same everywhere, so moving barely changes it.',
-      'So what really changes is the BALANCE. Here DIRECT and ROOM cross near 12 in, the critical distance. Real rooms differ, often farther.',
+      'So what really changes is the BALANCE. Here DIRECT and ROOM cross near 12 in, the critical distance. In a real room the crossing point is different, and often farther away.',
     ],
     teaches: [
-      'Close sound is a high direct-to-room ratio, not just a louder one.',
+      'Up close, the voice is louder, and the mic also hears much more direct sound than room sound.',
       'Turning up the gain (the input’s boost) cannot fix a distant mic: the room comes up with it.',
-      'Typical speech working distance is about 4–12 inches.',
+      'For speech, a mic is usually about 4–12 inches from the mouth.',
       'Past the critical distance, where direct and room sound are equal, the mic hears more room than voice.',
     ],
     tryThis: [
       'Slide DISTANCE all the way in: DIST reads 4 in, LEVEL 0.0 dB, DIRECT 90% and ROOM 10%.',
-      'Set DISTANCE until DIST reads 12 in: DIRECT and ROOM both read 50% — the crossover. One inch either side tips the balance.',
+      'Move DISTANCE until DIST reads 12 in: DIRECT and ROOM both read 50% — the crossover. One inch either side tips the balance.',
       'Slide all the way out: DIST 48 in, LEVEL −21.6 dB, ROOM 94% — the room has taken over.',
     ],
   },
@@ -155,7 +155,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     teaches: [
       'Proximity effect: directional mics get bassier up close; omnis do not.',
       'It can help (a warm radio voice) or hurt (a muddy singer): one reason mixer channel strips have a high-pass filter, which trims the lowest bass.',
-      'Here, at 1 in the bass lift starts at 220 Hz and climbs to about +10 dB near 50 Hz; at 12 in there’s none. Real mics vary.',
+      'Here, at 1 in, the bass lift starts at 220 Hz and climbs to about +10 dB near 50 Hz. At 12 in, there’s none. Real mics vary.',
       'Moving a singer back a few inches controls the bass at the source.',
     ],
     tryThis: [
@@ -181,15 +181,15 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
       'Tap ⤢ FULL SCREEN to see the turning mic and its curve larger, together.',
     ],
     changes: [
-      'Turning away loses level by the cardioid pattern from POLAR: about 6 dB at 90°.',
-      'Highs lose more. Short high-frequency waves are about the size of the capsule, so it beams them; long low waves wrap around it.',
+      'As the mic turns away, the level drops the way the cardioid pattern in POLAR shows: about 6 dB at 90°.',
+      'Highs lose more. Short high-frequency waves are about the size of the capsule, so the mic hears them best from straight ahead; long low waves wrap around it.',
       'On this screen, an extra cut above 2 kHz grows with the angle, so @8 kHz falls faster than @100 Hz.',
     ],
     teaches: [
       'Off-axis sound is duller, not only quieter: the highs fall away faster than the lows.',
       'That’s why a singer drifting off the mic sounds muffled first.',
       'Smooth off-axis behavior is a mark of a good microphone.',
-      'A small turn costs little level, but the loss grows quickly past 60° as the mic heads for its null behind.',
+      'A small turn costs little level, but the loss grows quickly past 60° as the talker gets closer to the null behind the mic.',
     ],
     tryThis: [
       'Tap PRESET 90°: @100 Hz reads −6.0 dB and @8 kHz reads −9.0 dB — the highs drop 3 dB more.',
@@ -205,7 +205,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
       start: 'Open TECHNIQUE and step from XY to ORTF to AB, watching STEREO FROM. Then pick MID-SIDE and read its IN MONO line in WHAT’S HAPPENING.',
     },
     seeing: [
-      'Two mics face a stage (the lit deck at the top). The field around them shows what the pair picks up together with the technique you chose.',
+      'Two mics face a stage (the lit deck at the top). The field around them shows what the two mics pick up with the technique you chose.',
       'TECHNIQUE names the pair. STEREO FROM tells you what makes the left-right difference: LEVEL, LEVEL+TIME, TIME or MIX.',
       'Under the display, read what the two mics are doing and when the technique is used.',
     ],
@@ -221,11 +221,11 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     ],
     teaches: [
       'Stereo pairs make width from level differences, time differences, or both.',
-      'Time-based pairs can sound hollow when summed to mono — comb filtering (some pitches boosted, others canceled); level-based pairs fold down cleanly.',
+      'Time-based pairs can sound hollow when summed to mono, because of comb filtering (some frequencies are boosted and others cancel); level-based pairs fold down cleanly.',
       'MID-SIDE lets you set the width after recording, and in mono the sideways part cancels, leaving the forward mic alone.',
     ],
     tryThis: [
-      'Step XY → ORTF → AB and watch STEREO FROM: LEVEL, then LEVEL+TIME, then TIME — the mics move apart as time takes over.',
+      'Step from XY to ORTF to AB and watch STEREO FROM: LEVEL, then LEVEL+TIME, then TIME. The mics move apart as time takes over.',
       'Pick MID-SIDE: STEREO FROM reads MIX. Open WHAT’S HAPPENING and read why its IN MONO line says perfectly safe.',
     ],
   },
@@ -248,7 +248,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     changes: [
       'A plosive is two things at once: a sound wave and a jet of moving air.',
       'Sound is a tiny pressure ripple that passes through mesh and foam. The jet is bulk air flow, and a barrier breaks it up and slows it.',
-      'So the blue blast shrinks with each barrier while the amber voice gets through. FOAM costs a little top end.',
+      'So the blue blast shrinks with each barrier while the amber voice gets through. FOAM takes away a little of the highs.',
     ],
     teaches: [
       'Pop filters, foam and windshields share one idea: stop the moving air, let the sound through.',
@@ -283,7 +283,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     ],
     teaches: [
       'Handling noise is vibration conducted through solids, not sound in the air.',
-      'A shock mount keeps that vibration in the stand; a high-pass filter (a control that trims the lowest bass) is the electrical version of the same idea.',
+      'A shock mount keeps most of that vibration in the stand; a high-pass filter (a control that trims the lowest bass) is the electrical version of the same idea.',
       'Footsteps on a stage or a bumped stand reach the mic this way, even when the room itself is quiet.',
     ],
     tryThis: [
@@ -310,19 +310,19 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
       'Tap WHY IT HAPPENS ▾, below the display, to see a cutaway of the rear ports.',
     ],
     changes: [
-      'A cardioid hears the front AND, through rear ports, the back — timed so sound from behind cancels itself.',
-      'Fingers on the grille rim start covering those ports: the pattern degrades and the response grows peaks and dips.',
-      'A full cup blocks them: the mic falls back toward OMNI, the rear null is gone, and the hand adds its own resonance.',
+      'A cardioid lets sound in at the front AND through ports at the rear, timed so that sound from behind cancels itself.',
+      'Fingers on the grille rim start covering those ports: the pattern degrades, and peaks and dips appear in the frequency response.',
+      'A full cup blocks the rear ports: the mic falls back toward OMNI, the rear null is gone, and the hand adds its own resonance.',
     ],
     teaches: [
       'Why cupping invites feedback: the null aimed at the monitor disappears.',
-      'A good grip: the hand on the body, just below the grille, touching it nowhere.',
+      'A good grip: the hand holds the body, just below the grille, and never touches the grille.',
       'A cardioid’s direction depends on the back of its head as much as the front: block the rear ports and it stops being a cardioid.',
     ],
     tryThis: [
-      'Tap POSITION, then FULL CUP: PATTERN reads COLLAPSED and the polar panel spreads away from the ghost cardioid.',
+      'Tap POSITION, then FULL CUP: PATTERN reads COLLAPSED and the pattern on the polar panel spreads out past the faint “ghost” cardioid.',
       'Tap GRILLE RIM: PATTERN reads DEGRADING — the trouble starts as soon as fingers reach the rim.',
-      'Tap LOW HANDLE: PATTERN stays INTACT — fine for the sound, but less control; on a wireless mic the antenna is there.',
+      'Tap LOW HANDLE: PATTERN stays INTACT. This grip is fine for the sound but gives you less control, and on a wireless mic the antenna is down there.',
     ],
   },
 
@@ -340,16 +340,16 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     control: [
       'Swipe the cards left and right. Long-press a card, or tap ⓘ WHAT THE DISPLAY SHOWS, for a fuller explanation; WHAT’S HAPPENING opens a short note.',
       'In SPOT THE MISTAKE, pick the habit each picture shows. The answer names the section that taught it, or marks it as stagecraft.',
-      'Tap FINISH, at the foot of the page or on the strip, to go to the end of the lab.',
+      'Tap NEXT, at the foot of the page or on the strip, to go on to CAPSULE, the lab’s last module.',
     ],
     changes: [
-      'Each habit breaks a principle from earlier: grille and cup collapse the pattern (HAND GRIP), pointing away goes off-axis (OFF-AXIS), too far lets the room in (DISTANCE).',
+      'Each habit breaks an earlier principle: holding or cupping the grille collapses the pattern (HAND GRIP), pointing away goes off-axis (OFF-AXIS), and standing far away lets the room in (DISTANCE).',
       'The switch and the antenna are stagecraft: a thumb on the switch can mute the mic, and a hand over the antenna can cause wireless dropouts.',
       'Each visit brings a new random set of rounds, so you can practice again.',
     ],
     teaches: [
-      'These habits matter wherever a handheld mic is used: on a stage, in theater, worship, broadcast or a presentation.',
-      'Every mistake here has a cause you’ve met: a collapsed pattern, an off-axis angle, too much room, or a hand in the wrong place.',
+      'These habits matter wherever a handheld mic is used: on a stage, in a theater, at a worship service, on a broadcast or in a presentation.',
+      'Every mistake here has a cause you’ve met: a collapsed pattern, an off-axis angle, too much room sound, or a hand in the wrong place.',
       'Pointing away and standing too far share one fix: keep the mic close and aimed at the mouth.',
     ],
     tryThis: [
@@ -363,7 +363,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
 export const MIC_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A review of the whole lab: how a mic turns sound into voltage, where it listens, and what distance, angle, air, vibration and a hand do to it.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'You’ve reached the end of Microphone Principles. LAB COMPLETE means every module is done; otherwise WHAT’S LEFT lists the ones still to do.',
@@ -378,8 +378,8 @@ export const MIC_END_GUIDE: ScreenGuide = {
     'Practicing again or reviewing never takes away a module you’ve already done, so you can repeat any mic experiment freely.',
   ],
   teaches: [
-    'A mic is a small generator with a direction: its pattern decides what it hears, and its null decides what it ignores.',
-    'Distance sets the voice-to-room balance and the bass, angle sets the highs, and air blasts, vibration and a cupped hand can each spoil a good mic.',
+    'A mic turns sound into voltage. Its pattern decides which directions it hears best, and its null is the direction it hears least.',
+    'Distance sets the voice-to-room balance and the bass, angle sets the highs, and air blasts, vibration and a cupped hand can each spoil the sound of a good mic.',
   ],
   tryThis: [
     'Jump to POLAR and find the CARDIOID null again — then HAND GRIP, and watch FULL CUP erase it.',
@@ -412,7 +412,7 @@ export const SPEAKER_SCREEN_GUIDES: Record<SpeakerSectionId, ScreenGuide> = {
     ],
     changes: [
       'Level falls about 6 dB each time the distance doubles, so seats cool from red near a box to green and blue farther back.',
-      'The rated angle is where the level is already 6 dB below straight ahead; past it, seats cool fast.',
+      'The edge of the rated angle is where the level is already 6 dB below straight ahead; past it, seats cool fast.',
       'A narrower pattern packs the same power into a smaller wedge: louder on its axis. Where two beams overlap, energy adds into a hot ridge.',
     ],
     teaches: [
@@ -431,36 +431,36 @@ export const SPEAKER_SCREEN_GUIDES: Record<SpeakerSectionId, ScreenGuide> = {
   // ── 2 · SIDE VIEW ─────────────────────────────────────────────────────────
   side: {
     intro: {
-      learning: 'Why speakers are flown high and tilted down: height and tilt even out the level from the front row to the back, and deep rooms need delay speakers.',
+      learning: 'Why speakers are flown (hung) high and tilted down: height and tilt even out the level from the front row to the back, and deep rooms need delay speakers.',
       start: 'Pull HEIGHT to low and see the front rows run hot. Then raise it to flown high and add TILT until the color evens out.',
     },
     seeing: [
       'The room from the side, drawn to scale (the 5 m bar): the stage with a singer at the left, the speaker, then rows of empty chairs under the level map.',
       'The wedge outline is the speaker’s vertical pattern; the colors are the same level scale as TOP VIEW.',
-      'HEIGHT and TILT show where the box hangs and how far it points down. V PATTERN shows the wedge’s height (ARRAY with a line array); ROOM, the room setting.',
+      'HEIGHT and TILT show where the box hangs and how far it points down. V PATTERN shows the wedge’s height (ARRAY with a line array). ROOM shows the seating.',
     ],
     control: [
       'Move the HEIGHT fader from low (on a tripod stand) through mid (where you start) to flown high, hung near the ceiling.',
-      'Move the TILT fader from −5° to 35° of down-tilt. You start at 12°.',
+      'Move the TILT fader from −5° to 35° of down-tilt (−5° tilts it up). You start at 12°.',
       'Open V PATTERN to set how tall the wedge is: V 40°, V 60° (where you start, the 90°×60° box), V 100°, or V 60° from the 120°×60° box. It leaves the dock while LINE ARRAY is on.',
       'Open ROOM to change STAGE HEIGHT, CEILING HEIGHT, AUDIENCE DISTANCE, and FLAT SEATING / SLOPED SEATING.',
       'Open SYSTEM: ADD DELAY SPEAKER hangs a delay box over the middle seats, LINE ARRAY turns the main box into an array, and REAR DELAY SPKR hangs a box ahead of the rear rows with a TIME-ALIGNED ● / MISALIGNED switch.',
     ],
     changes: [
-      'Low, no tilt: the front rows sit close to the box and run hot; the far rows cool.',
+      'A low, untilted box is close to the front rows, so they run hot; the far rows cool.',
       'Raised, the box is farther from the front rows, so near and far seats sit at more similar distances. Tilt aims the wedge’s loud CENTER far and its quieter EDGE near.',
       'A delay speaker sits nearer the rear seats, so it is fired late and both arrivals land together. MISALIGNED shows them out of step: heard as an echo or a smear.',
     ],
     teaches: [
       'Why speakers fly: height plus down-tilt evens out front and back.',
-      'The room is half the design — stage, ceiling, depth and slope all change the answer.',
+      'The room matters as much as the speaker: stage, ceiling, depth and slope all change which height and tilt work best.',
       'Deep rooms need help: line arrays and time-aligned delay speakers.',
       'A delay speaker must wait for the sound from the stage, or the rear seats hear it twice.',
     ],
     tryThis: [
       'Pull HEIGHT to low: HEIGHT reads low, and the front chairs run much hotter than the back rows.',
       'Raise HEIGHT to flown high, then add TILT until the color evens out from the front row to the back.',
-      'Open SYSTEM, tap REAR DELAY SPKR, then tap TIME-ALIGNED ● so it reads MISALIGNED: the two green fronts reach the rear rows out of step.',
+      'Open SYSTEM, tap REAR DELAY SPKR, then tap TIME-ALIGNED ● so it reads MISALIGNED: the two green lines (the sound from each speaker) reach the rear rows out of step.',
     ],
   },
 
@@ -472,7 +472,7 @@ export const SPEAKER_SCREEN_GUIDES: Record<SpeakerSectionId, ScreenGuide> = {
     },
     seeing: [
       'This page starts with the color key for both coverage maps; each swatch is taken from the map itself.',
-      'RED / ORANGE, YELLOW, GREEN, CYAN / BLUE and BLACK, each with its meaning.',
+      'The key lists RED / ORANGE, YELLOW, GREEN, CYAN / BLUE and BLACK, each with its meaning.',
       'Then come seven terms: COVERAGE, DISPERSION, HOT SPOT, DEAD ZONE, OVERLAP, FRONT FILLS and DELAY SPEAKERS. THE BIG IDEA and a check question end the page.',
     ],
     control: [
@@ -480,14 +480,14 @@ export const SPEAKER_SCREEN_GUIDES: Record<SpeakerSectionId, ScreenGuide> = {
       'Answer the check question to test yourself. Tap FINISH, at the foot of the page or on the strip, to end the lab.',
     ],
     changes: [
-      'Red to deep blue spans about 20 dB. Each doubling of distance moves a seat about 6 dB down the ramp.',
+      'Red to deep blue spans about 20 dB. Each doubling of distance moves a seat about 6 dB down the color key.',
       'BLACK is not just far away: the pattern never reaches that seat at a workable level — the speaker layout misses it.',
       'Overlap reads hot; in a real room it also causes comb filtering, boosting some frequencies and cutting others.',
     ],
     teaches: [
       'How to read a coverage map at a glance: the audience on green, no black, as little red as possible.',
       'These are the words system techs use for what the maps show.',
-      'What each color asks of the system, from a hot spot to a dead zone.',
+      'What each color tells you about the system, from a hot spot to a dead zone.',
     ],
     tryThis: [
       'Go back to TOP VIEW, find a BLACK seat, then add FILLS or SPKR 2 until it is no longer black.',
@@ -500,7 +500,7 @@ export const SPEAKER_SCREEN_GUIDES: Record<SpeakerSectionId, ScreenGuide> = {
 export const SPEAKER_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A review of the lab: how dispersion, position, aim, height and tilt decide who hears a loudspeaker, and how fills and delays reach the rest.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'You’ve reached the end of Speaker Placement & Coverage. LAB COMPLETE means every module is done; otherwise WHAT’S LEFT lists the ones still to do.',
@@ -519,7 +519,7 @@ export const SPEAKER_END_GUIDE: ScreenGuide = {
     'Where one box can’t reach everyone, front fills cover the front rows and time-aligned delay speakers cover the back.',
   ],
   tryThis: [
-    'Jump to SIDE VIEW and turn on LINE ARRAY: V PATTERN reads ARRAY and the hang covers the depth of the room.',
+    'Jump to SIDE VIEW and turn on LINE ARRAY: V PATTERN reads ARRAY, and the array covers the depth of the room.',
     'Jump to TOP VIEW and cover every seat with no BLACK, using as few boxes as you can.',
   ],
 };

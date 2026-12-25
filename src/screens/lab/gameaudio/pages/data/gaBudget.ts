@@ -155,7 +155,7 @@ export function lastBurst(log: readonly GaLogEntry[]): BurstReport | null {
     const m = STOLEN_LINE.exec(l.text);
     if (!m) continue;
     stolen += 1;
-    const loop = l.text.includes('It is a loop');
+    const loop = l.text.includes(' is a loop: VIRTUAL');
     const last = thefts[thefts.length - 1];
     if (last && last.name === m[1] && last.loop === loop) last.times += 1;
     else thefts.push({ name: m[1], loop, times: 1 });

@@ -97,7 +97,7 @@ function PrivateCircuitStrip({ w, h, label, refused }: { w: number; h: number; l
   }, [w, h]);
   return (
     <View style={{ width: w, height: h }}>
-      <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={`${label}: a closed loop between the officials’ own headsets, outside the mixer. ${refused ? 'A request to put it on air was refused.' : 'It reaches nothing on air.'}`}>
+      <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={`${label}: a closed loop between the officials’ own headsets, outside the mixer. ${refused ? 'A request to put it on air was refused.' : 'It never goes on air.'}`}>
         <RoundedRect x={2} y={2} width={w - 4} height={h - 4} r={10} color="#0d0f13" />
         <Path path={p.loop} style="stroke" strokeWidth={4} color={refused ? '#ff6b5e' : '#8a8f99'}>
           <DashPathEffect intervals={[10, 6]} />
@@ -159,22 +159,22 @@ export function useFeedsStep(spec: FeedsSpec): MikingStep {
       selectedId: trace,
       onSelect: setTrace,
       sticky: true,
-      options: plan.sources.map((q) => ({ id: q.id, label: q.label, blurb: `Light every destination ${q.label.toLowerCase()} reaches.` })),
+      options: plan.sources.map((q) => ({ id: q.id, label: q.label, blurb: `Light every destination fed by ${q.label.toLowerCase()}.` })),
     },
     ...(spec.controls.includes('key') && first
       ? [opt('key', 'MIC KEY', s.key, [{ id: 'onAir', label: 'On air', blurb: KEY_WORDS.onAir }, { id: 'cough', label: 'Cough', blurb: KEY_WORDS.cough }, { id: 'talkback', label: 'Talkback', blurb: KEY_WORDS.talkback }] as const, (v) => set({ key: v }, first.id))]
       : []),
     ...(spec.controls.includes('ret')
-      ? [opt('ret', 'RETURN', s.ret, [{ id: 'mixMinus', label: 'Mix-minus', blurb: 'The program without the commentators’ own voices: their own mics come back to them locally, never late.' }, { id: 'full', label: 'Full mix', blurb: 'The whole program comes back, their own voices included — late, through the chain.' }] as const, (v) => set({ ret: v }, spec.feed.commentators.some((c) => c.id === trace) ? trace : first?.id))]
+      ? [opt('ret', 'RETURN', s.ret, [{ id: 'mixMinus', label: 'Mix-minus', blurb: 'The program without the commentators’ own voices. They hear their own mics directly in their headphones, never late.' }, { id: 'full', label: 'Full mix', blurb: 'The whole program comes back, their own voices included. It arrives late, because it has to go through the broadcast chain first.' }] as const, (v) => set({ ret: v }, spec.feed.commentators.some((c) => c.id === trace) ? trace : first?.id))]
       : []),
     ...(spec.controls.includes('crowd') && spec.feed.crowd
-      ? [opt('crowd', 'CROWD', s.crowd, [{ id: 'own', label: 'Separate', blurb: 'The crowd bed on its own channel into the program, added on purpose.' }, { id: 'none', label: 'Not routed', blurb: 'The crowd mics are not in the program: only what the commentary mics happen to hear.' }] as const, (v) => set({ crowd: v }, spec.feed.crowd?.id))]
+      ? [opt('crowd', 'CROWD', s.crowd, [{ id: 'own', label: 'Separate', blurb: 'The crowd mics have their own channel into the program, added on purpose.' }, { id: 'none', label: 'Not routed', blurb: 'The crowd mics are not in the program. The only crowd sound listeners hear is what reaches the commentary mics.' }] as const, (v) => set({ crowd: v }, spec.feed.crowd?.id))]
       : []),
     ...(spec.controls.includes('official') && spec.feed.official
-      ? [opt('official', 'OFFICIAL MIC', s.official, [{ id: 'off', label: 'Off', blurb: 'The announcement mic muted between announcements.' }, { id: 'pa', label: 'To the PA', blurb: 'Opened on purpose for an announcement: the crowd hears it on the PA.' }, { id: 'paProgram', label: 'PA + air', blurb: 'Also split to the broadcast — only with explicit permission for that split.' }] as const, (v) => set({ official: v }, spec.feed.official?.id))]
+      ? [opt('official', 'OFFICIAL MIC', s.official, [{ id: 'off', label: 'Off', blurb: 'The announcement mic is muted between announcements.' }, { id: 'pa', label: 'To the PA', blurb: 'Opened on purpose for an announcement: the crowd hears it on the PA.' }, { id: 'paProgram', label: 'PA + air', blurb: 'Also split to the broadcast — only with explicit permission for that split.' }] as const, (v) => set({ official: v }, spec.feed.official?.id))]
       : []),
     ...(spec.controls.includes('priv') && spec.privateCircuit
-      ? [opt('priv', 'PRIVATE', s.priv, [{ id: 'closed', label: 'Closed', blurb: 'The officials’ private circuit on its own approved route.' }, { id: 'tryAir', label: 'Put on air', blurb: 'Ask the tool to open the private circuit into the program. It will refuse.' }] as const, (v) => set({ priv: v }))]
+      ? [opt('priv', 'PRIVATE', s.priv, [{ id: 'closed', label: 'Closed', blurb: 'The officials’ private circuit stays on its own approved route.' }, { id: 'tryAir', label: 'Put on air', blurb: 'Ask the tool to open the private circuit into the program. It will refuse.' }] as const, (v) => set({ priv: v }))]
       : []),
   ];
   const nProblems = problems.length;
@@ -184,7 +184,7 @@ export function useFeedsStep(spec: FeedsSpec): MikingStep {
     { k: 'PROBLEMS', v: `${nProblems}`, tint: nProblems ? '#ff6b5e' : '#5bff85', flex: 0.9 },
     ...(spec.privateCircuit ? [{ k: 'PRIVATE', v: refused ? 'REFUSED' : 'CLOSED', tint: refused ? '#ff6b5e' : undefined, flex: 1 }] : []),
   ];
-  const a11y = `A signal-flow drawing: ${plan.sources.length} sources into the mixer, ${plan.dests.length} destinations out of it. Tracing ${src.label}: it reaches ${reached.map((d) => DESTINATIONS[d].label).join(', ') || 'nothing'}. ${nProblems ? `${nProblems} routing problem${nProblems > 1 ? 's' : ''}.` : 'No routing problems.'}`;
+  const a11y = `A signal-flow drawing: ${plan.sources.length} sources into the mixer, ${plan.dests.length} destinations out of it. Tracing ${src.label}: the signal reaches ${reached.map((d) => DESTINATIONS[d].label).join(', ') || 'nothing'}. ${nProblems ? `${nProblems} routing problem${nProblems > 1 ? 's' : ''}.` : 'No routing problems.'}`;
   return {
     key: 'path',
     title: 'Where each mic goes',
@@ -209,7 +209,7 @@ export function useFeedsStep(spec: FeedsSpec): MikingStep {
       <>
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
-          <Point title={`${src.label.toUpperCase()} REACHES`}>{reached.length ? `${reached.map((d) => DESTINATIONS[d].label).join(', ')}.` : 'Nothing: it is not sent anywhere.'}</Point>
+          <Point title={`REACHED BY ${src.label.toUpperCase()}`}>{reached.length ? `${reached.map((d) => DESTINATIONS[d].label).join(', ')}.` : 'Nothing: this source is not sent anywhere.'}</Point>
           {spec.controls.includes('key') && first ? <Point title="THE KEY">{KEY_WORDS[s.key]}</Point> : null}
           {problems.length ? (
             problems.map((p, i) => (
@@ -218,7 +218,7 @@ export function useFeedsStep(spec: FeedsSpec): MikingStep {
               </Point>
             ))
           ) : (
-            <Point title="NO ROUTING PROBLEMS">Each feed carries what its listeners need, and nobody hears themselves come back late.</Point>
+            <Point title="NO ROUTING PROBLEMS">Each feed carries what its listeners need, and nobody hears their own voice come back late.</Point>
           )}
           {refused ? <Point title="✕ REFUSED">{PRIVATE_REFUSED}</Point> : null}
         </Card>
@@ -276,7 +276,7 @@ export function useSpillStep(spec: SpillSpec): MikingStep {
   const nearNull = S.patternDb == null || S.patternDb > 25;
   const box = spec.box(gap);
   const tw = turn === 0 ? 'facing the field' : `turned ${-turn}° toward the other commentator`;
-  const a11y = `From above, two commentators side by side at a desk, ${Math.round(gap / 10)} cm apart. The partner is ${tw}. ${m.label}: ${cm(S.own)} from its own commentator’s lips, ${cm(S.partner)} from the partner’s, ${Math.round(S.offAxis / 5) * 5}° off its front. The partner arrives about ${Math.round(S.distDb)} dB lower by distance${nearNull ? ', near the ideal pattern’s null' : `, ${Math.round(S.patternDb ?? 0)} dB by the pattern`}.`;
+  const a11y = `From above, two commentators side by side at a desk, ${Math.round(gap / 10)} cm apart. The partner is ${tw}. ${m.label}: ${cm(S.own)} from its own commentator’s lips, ${cm(S.partner)} from the partner’s, ${Math.round(S.offAxis / 5) * 5}° off its front. The partner’s voice arrives about ${Math.round(S.distDb)} dB lower by distance${nearNull ? ', near the ideal pattern’s null' : `, ${Math.round(S.patternDb ?? 0)} dB by the pattern`}.`;
   const params: DockParam[] = [
     {
       kind: 'options',
@@ -302,8 +302,8 @@ export function useSpillStep(spec: SpillSpec): MikingStep {
             onSelect: (id: string) => setFar(id === 'away'),
             sticky: true,
             options: [
-              { id: 'toward', label: 'On the partner’s side', blurb: 'The boom on the side the partner sits: the partner is behind the capsule.' },
-              { id: 'away', label: 'Away from the partner', blurb: 'The boom on the far side: the partner is more in front of the capsule.' },
+              { id: 'toward', label: 'On the partner’s side', blurb: 'The boom is on the side where the partner sits, so the partner is behind the capsule.' },
+              { id: 'away', label: 'Away from the partner', blurb: 'The boom is on the far side, so the capsule points more toward the partner.' },
             ],
           },
         ]
@@ -362,7 +362,7 @@ export function useSpillStep(spec: SpillSpec): MikingStep {
           )}
         </FieldStage>
       ),
-      badge: 'From above · amber = your voice, blue = the partner’s · point mouths, free field: a simplified picture · silent',
+      badge: 'From above · amber = your voice, blue = the partner’s · each mouth drawn as a point, no reflections: a simplified picture · silent',
       bezel,
       params,
       initialParam: 'mic',
@@ -371,9 +371,9 @@ export function useSpillStep(spec: SpillSpec): MikingStep {
       <>
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
-          <Point title="BY DISTANCE">{`Your lips ${cm(S.own)} from the mic, the partner’s ${cm(S.partner)}: the partner arrives about ${Math.round(S.distDb)} dB lower by distance alone (20·log of the ratio).`}</Point>
-          <Point title="BY PATTERN">{nearNull ? `The partner sits about ${Math.round(S.offAxis / 5) * 5}° off the mic’s front — at or near the ideal pattern’s null, where the drawing promises more than 25 dB. A real mic in a real booth rejects far less there, least in the lows, and reflections come around any null.` : `The partner sits about ${Math.round(S.offAxis / 5) * 5}° off the mic’s front: the ideal pattern takes about ${Math.abs(Math.round(S.patternDb ?? 0))} dB ${(S.patternDb ?? 0) >= 0 ? 'more off' : 'LESS off — the partner is nearer its front than you'}.`}</Point>
-          <Point title="TOGETHER">{nearNull ? `By distance alone about ${Math.round(S.distDb)} dB; the pattern adds more on paper. In the booth the partner never vanishes: check each mic alone while the other commentator talks.` : `About ${Math.round(S.totalDb ?? S.distDb)} dB between your voice and your partner’s in your mic — a calculated, simplified number. Listen to each channel alone while the other talks.`}</Point>
+          <Point title="BY DISTANCE">{`Your lips are ${cm(S.own)} from the mic and the partner’s are ${cm(S.partner)} away: by distance alone, the partner’s voice arrives about ${Math.round(S.distDb)} dB lower (20·log of the ratio of the two distances).`}</Point>
+          <Point title="BY PATTERN">{nearNull ? `The partner sits about ${Math.round(S.offAxis / 5) * 5}° off the mic’s front — at or near the ideal pattern’s null, where the drawing promises more than 25 dB of rejection. A real mic in a real booth rejects far less there, least of all in the lows, and reflected sound still reaches the mic from other directions.` : `The partner sits about ${Math.round(S.offAxis / 5) * 5}° off the mic’s front: the ideal pattern takes about ${Math.abs(Math.round(S.patternDb ?? 0))} dB ${(S.patternDb ?? 0) >= 0 ? 'more off' : 'LESS off — the partner is nearer its front than you'}.`}</Point>
+          <Point title="TOGETHER">{nearNull ? `By distance alone, the partner’s voice is about ${Math.round(S.distDb)} dB lower; on paper, the pattern adds more. In the booth the partner’s voice never vanishes: check each mic alone while the other commentator talks.` : `In your mic, your partner’s voice is about ${Math.round(S.totalDb ?? S.distDb)} dB lower than yours. That is a calculated, simplified number, so listen to each channel alone while the other commentator talks.`}</Point>
         </Card>
         {seen.size >= Math.min(2, spec.mics.length) ? <Note tone="ok">{spec.words.done}</Note> : null}
       </>
@@ -401,7 +401,7 @@ export type HandoffSpec = {
 };
 
 const TIMINGS: Readonly<Record<'onTime' | 'late' | 'early', { h: Handoff; label: string; blurb: string }>> = {
-  onTime: { h: HANDOFF_ON_TIME, label: 'Moved, then a pause', blurb: 'The question ends, the mic moves, a short pause — the answer starts at the guest’s mouth.' },
+  onTime: { h: HANDOFF_ON_TIME, label: 'Moved, then a pause', blurb: 'The question ends and the mic moves. After a short pause, the answer starts with the mic at the guest’s mouth.' },
   late: { h: HANDOFF_LATE, label: 'Moved late', blurb: 'The guest starts answering before the mic arrives.' },
   early: { h: HANDOFF_EARLY, label: 'Moved early', blurb: 'The mic leaves before the question has ended.' },
 };
@@ -438,7 +438,7 @@ export function HandoffStrip({ w, h, t }: { w: number; h: number; t: Handoff }) 
   const lost = late > 0 ? `${late.toFixed(1)} s OF THE ANSWER LOST` : early > 0 ? `${early.toFixed(1)} s OF THE QUESTION LOST` : 'NO WORDS LOST';
   return (
     <View style={{ width: w, height: h }}>
-      <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={`A timeline: the question until ${t.questionEnd} s, the mic moves from ${t.moveStart} s for ${t.moveDur} s, the answer from ${t.answerStart} s. ${late > 0 ? `The first ${late.toFixed(1)} s of the answer are heard from the reporter’s side.` : early > 0 ? `The last ${early.toFixed(1)} s of the question are heard from the guest’s side.` : 'The mic arrives before the answer.'}`}>
+      <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={`A timeline: the question ends at ${t.questionEnd} s, the mic starts to move at ${t.moveStart} s and takes ${t.moveDur} s, and the answer starts at ${t.answerStart} s. ${late > 0 ? `The first ${late.toFixed(1)} s of the answer are heard from the reporter’s side.` : early > 0 ? `The last ${early.toFixed(1)} s of the question are heard from the guest’s side.` : 'The mic arrives before the answer.'}`}>
         <RoundedRect x={0} y={0} width={w} height={h} r={0} color="#0d0f13" />
         <RoundedRect x={x(0)} y={y0} width={x(t.questionEnd) - x(0)} height={BAR} r={4} color="#44618a" />
         <RoundedRect x={x(t.answerStart)} y={y1} width={x(t.answerEnd) - x(t.answerStart)} height={BAR} r={4} color="#3f7350" />
@@ -524,7 +524,7 @@ export function useHandoffStep(spec: HandoffSpec): MikingStep {
     },
   ];
   const bezel: BezelItem[] = [
-    { k: 'TO SPEAKER', v: cm(dS), flex: 1 },
+    { k: 'TO TALKER', v: cm(dS), flex: 1 },
     { k: 'OVER OTHER', v: `${lv >= 0 ? '+' : '−'}${db0(Math.abs(lv))}`, tint: lv < 3 ? '#ff6b5e' : undefined, flex: 1 },
     { k: 'HANDOFF', v: ok ? 'ON TIME' : 'WORDS LOST', tint: ok ? '#5bff85' : '#ff6b5e', flex: 1.1 },
   ];
@@ -582,12 +582,12 @@ export function useHandoffStep(spec: HandoffSpec): MikingStep {
       <>
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
-          <Point title={`${who === 'guest' ? 'THE GUEST' : 'THE REPORTER'} AT THE MIC`}>{`${cm(dS)} from the mic; the other voice is about ${Math.abs(Math.round(lv))} dB ${lv >= 0 ? 'lower' : 'HIGHER'} there by distance — ${lv >= 6 ? 'the speaker clearly ahead' : 'not much between them: the crowd and the other voice come up with it'}.`}</Point>
+          <Point title={`${who === 'guest' ? 'THE GUEST' : 'THE REPORTER'} AT THE MIC`}>{`${cm(dS)} from the mic; the other voice is about ${Math.abs(Math.round(lv))} dB ${lv >= 0 ? 'lower' : 'HIGHER'} there by distance — ${lv >= 6 ? 'a clear lead for the person talking' : 'the person talking does not stand out, and turning the mic up also raises the crowd and the other voice'}.`}</Point>
           <Point title="LEFT BETWEEN THEM">{`A mic left halfway hears the guest about ${Math.round(drop)} dB lower than a mic moved to their mouth — and turning up the gain raises the crowd by the same amount.`}</Point>
-          <Point title={ok ? 'THE HANDOFF' : '✕ THE HANDOFF'}>{ok ? 'The question ends, the mic moves, a short pause: the answer’s first words land at the guest’s mouth. Then the mic goes back before the next question.' : lostSyllables(T) > 0 ? `The answer starts before the mic arrives: its first ${lostSyllables(T).toFixed(1)} s are heard from the wrong mouth’s distance — the first words of an answer are often the ones that matter.` : `The mic left before the question ended: its last ${clippedQuestion(T).toFixed(1)} s are heard from the guest’s side.`}</Point>
+          <Point title={ok ? 'THE HANDOFF' : '✕ THE HANDOFF'}>{ok ? 'The question ends, the mic moves, and there is a short pause, so the mic is at the guest’s mouth for the first words of the answer. Then the mic goes back before the next question.' : lostSyllables(T) > 0 ? `The answer starts before the mic arrives: its first ${lostSyllables(T).toFixed(1)} s are heard while the mic is still away from the guest’s mouth. The first words of an answer are often the ones that matter.` : `The mic left before the question ended: its last ${clippedQuestion(T).toFixed(1)} s are heard from the guest’s side.`}</Point>
         </Card>
         {seen.has('between') && seen.size >= 3 ? <Note tone="ok">{spec.words.done}</Note> : null}
-        <Body>Distances are calculated from the drawing and the levels by distance alone — the crowd, the wind and the mic’s pattern change the real picture. A pattern cannot make up for a mic left far from the mouth.</Body>
+        <Body>Distances are calculated from the drawing, and the levels from distance alone. At a real event, the crowd, the wind and the mic’s pattern change the result. A pattern cannot make up for a mic left far from the mouth.</Body>
       </>
     ),
   };
@@ -777,7 +777,7 @@ export function useBodyStep(spec: BodySpec): MikingStep {
           </View>
         );
       },
-      badge: 'Front or side, above in the corner · the places are chosen for the drawing · hatched = no mount without approval · silent',
+      badge: 'Front or side view, top view in the corner · the places are chosen for the drawing · hatched = no mount without approval, and never on the shin pads · silent',
       bezel,
       params,
       initialParam: 'who',
@@ -787,11 +787,11 @@ export function useBodyStep(spec: BodySpec): MikingStep {
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
           <Point title={who.toUpperCase()}>{spec.words.wearer[who]}</Point>
-          <Point title="CHEST AGAINST HEADSET">{`Turned ${Math.abs(yaw)}°: the chest mic is ${cm(cmp.chest.d)} from the mouth (${cm(cmp.chest.d0)} facing ahead) — about ${Math.abs(Math.round(cmp.chest.db))} dB ${cmp.chest.db > 0 ? 'lower' : 'different'} by distance, and duller as the mouth turns away. A headset boom turns with the head: its distance stays the same.`}</Point>
+          <Point title="CHEST AGAINST HEADSET">{`Turned ${Math.abs(yaw)}°: the chest mic is ${cm(cmp.chest.d)} from the mouth (${cm(cmp.chest.d0)} facing ahead) — the voice is about ${Math.abs(Math.round(cmp.chest.db))} dB ${cmp.chest.db > 0 ? 'lower' : 'different'} by distance, and duller as the mouth turns away. A headset boom turns with the head: its distance stays the same.`}</Point>
           <Point title="THE CHAIN ON THE BODY">The cable leaves the mic with a small strain-relief loop and enough slack for the head and the torso to move — no loop a hand can catch. The pack sits in the approved low-profile place, its antenna straight, never coiled or folded.</Point>
         </Card>
         {seen.size >= Math.min(2, spec.wearers.length) ? <Note tone="ok">{spec.words.done}</Note> : null}
-        <Body>Every place here is chosen for the drawing, on a generic figure — no chest position or mouth offset fits every uniform, body and mic. The approval, the equipment people and the wearer decide.</Body>
+        <Body>Every place here is chosen for the drawing, on a generic figure. No single chest or boom position fits every uniform, body and mic. The people who approve the mount, the equipment staff and the wearer decide.</Body>
       </>
     ),
   };

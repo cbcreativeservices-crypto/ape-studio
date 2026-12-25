@@ -109,7 +109,7 @@ export function voiceCell(r: EventRender | null): BezelItem {
   ];
   const yes = feeds.filter((f) => voiceIn(r, f.id)).map((f) => f.w);
   const no = feeds.filter((f) => !voiceIn(r, f.id)).map((f) => f.w);
-  return { k: 'VOICE IN', caption: 'mic reaches', v: yes.join(' + ') || 'NONE', sub: no.length ? `NOT IN: ${no.join(' · ')}` : 'EVERY FEED', vA11y: `voice in ${yes.length ? yes.join(', ').toLowerCase() : 'no feed'}; not in ${no.length ? no.join(', ').toLowerCase() : 'none'}`, tint: yes.length ? colors.green : colors.amber };
+  return { k: 'VOICE IN', caption: 'mic reaches', v: yes.join(' + ') || 'NONE', sub: no.length ? `NOT IN: ${no.join(' · ')}` : 'EVERY FEED', vA11y: `voice in ${yes.length ? yes.join(', ').toLowerCase() : 'no feed'}; ${no.length ? `not in ${no.join(', ').toLowerCase()}` : 'that is every feed'}`, tint: yes.length ? colors.green : colors.amber };
 }
 
 /* ── LISTEN, with the recorder ────────────────────────────────────────── */

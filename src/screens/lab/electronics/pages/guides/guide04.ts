@@ -26,7 +26,7 @@ import type { EwGuide } from '../ewWalk';
 /** pages/electronicsGuides.ts EW_END_NEXT and EW_FREE_PLAY, word for word (the test pins the match). Copied, not
  *  imported (an import back would be a cycle once the lead registers GUIDE_04). */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 /** Lesson 4 pick_pot: the NOTICE reads the wiper at 50 %, and POT accepts changes only once CIRCUIT is POT. */
 const POT_HALF: Requirement = {
@@ -49,7 +49,7 @@ const K = {
 const FINISH_04: GuideFinish = {
   walkIntro: {
     learn: 'How current and voltage divide in series and parallel, and how a load changes a divider.',
-    next: 'You’ll power a divider, connect a load to its output, compare a parallel pair, then move a potentiometer’s wiper.',
+    next: 'You’ll power a divider, connect a load to its output, try two resistors in parallel, then move a potentiometer’s wiper.',
   },
   abbreviations: {
     V: 'volt',
@@ -109,13 +109,13 @@ export const GUIDE_04: EwGuide = {
   finish: FINISH_04,
   screen: {
     intro: {
-      learning: 'How current and voltage share out in series and in parallel, how a divider sets OUT, and why a load pulls OUT down.',
+      learning: 'How current and voltage divide in series and in parallel, how a divider sets OUT, and why a load pulls OUT down.',
       start: 'POWER starts OFF with the DIVIDER and LOAD NONE. Tap POWER and pick ON: I reads 5 mA and OUT reads 5 V, half the 10 V source.',
     },
     seeing: [
-      'The schematic of the CIRCUIT picked: the 10 V source V1 on the left, its + terminal at the top, and the 1 kΩ resistors.',
-      'PARALLEL draws R1 on the left and R2 on the right, as the readouts I LEFT and I RIGHT name them.',
-      'DIVIDER and POT show OUT on the right. With a load, LOAD NONE and its OUT sit beside OUT for comparison.',
+      'The schematic of the circuit you picked: the 10 V source V1 on the left, its + terminal at the top, and the 1 kΩ resistors.',
+      'PARALLEL draws R1 on the left and R2 on the right, to match the readouts I LEFT and I RIGHT.',
+      'DIVIDER and POT show OUT on the right. With a load and POWER ON, a LOAD NONE note beside OUT shows what OUT reads with no load.',
       'With POWER ON, arrows show each current with its value.',
     ],
     control: [
@@ -136,7 +136,7 @@ export const GUIDE_04: EwGuide = {
     ],
     tryThis: [
       'DIVIDER with LOAD 1 kΩ and POWER ON: OUT reads 3.333 V and I reads 6.667 mA.',
-      'PARALLEL with POWER ON: I reads 20 mA, I LEFT and I RIGHT each read 10 mA.',
+      'PARALLEL with POWER ON: I reads 20 mA, and I LEFT and I RIGHT each read 10 mA.',
       'POT with LOAD 1 kΩ and POWER ON: OUT reads 3.333 V at POT 50 % and 1.818 V at POT 25 %.',
     ],
   },

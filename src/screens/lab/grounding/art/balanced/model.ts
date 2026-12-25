@@ -147,10 +147,10 @@ export function balancedReadouts(noise: number, mismatch: number, source: Source
       ? { k: 'MISMATCH', kNarrow: 'MISM.', v: 'NO 2ND LEG', vA11y: 'Mismatch: none, an unbalanced line has one signal conductor', tint: '#8f929b' }
       : { k: 'MISMATCH', kNarrow: 'MISM.', v: `${mismatch} %`, vA11y: `Mismatch ${mismatch} percent`, caption: 'extra on V+' },
     t == null
-      ? { k: 'RESIDUAL', kNarrow: 'LEFT', v: 'NO VALUE', tint: '#ff8a1e' }
+      ? { k: 'RESIDUAL', kNarrow: 'RESID.', v: 'NO VALUE', tint: '#ff8a1e' }
       : res == null
-        ? { k: 'RESIDUAL', kNarrow: 'LEFT', v: 'NONE', sub: 'no noise', vA11y: 'Residual: none, there is no noise' }
-        : { k: 'RESIDUAL', kNarrow: 'LEFT', v: `${res} %`, sub: 'of n', vA11y: `Residual: ${res} percent of the noise reaches the output`, tint: res > 0 ? '#ff8a3d' : undefined, caption: 'noise left' },
+        ? { k: 'RESIDUAL', kNarrow: 'RESID.', v: 'NONE', sub: 'no noise', vA11y: 'Residual: none, there is no noise' }
+        : { k: 'RESIDUAL', kNarrow: 'RESID.', v: `${res} %`, sub: 'of n', vA11y: `Residual: ${res} percent of the noise reaches the output`, tint: res > 0 ? '#ff8a3d' : undefined, caption: 'noise left' },
     { k: 'SOURCE', kNarrow: 'SRC', v: src?.short ?? '', vA11y: `Source: ${src?.label.toLowerCase() ?? ''}`, flex: 1.15 },
   ];
 }

@@ -128,7 +128,7 @@ export function DigitalModuleScreen() {
       labTitle="Digital Audio Sampling & Conversion Lab"
       units={DIGITAL_MODULES.map((m) => ({ id: m.id, label: m.title, detail: digitalLeftDetail(m.id) }))}
       // Phase 2 end screen (2026-11-14): the rule every row shares, said once.
-      howItCounts="A module counts once every CHECK YOURSELF on it is answered right. Opening it again, or practicing, never removes it."
+      howItCounts="A module counts once every CHECK YOURSELF on it is answered right. Once a module counts, opening it again or practicing never undoes that."
       cleared={banked}
       unreadable={progressUnreadable}
       mode="credit"
@@ -192,7 +192,7 @@ export function DigitalModuleScreen() {
             accessibilityRole="button"
             accessibilityLabel="Open the guided lesson"
           >
-            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
           </Pressable>
           {/* The in-flow NEXT at the end of the reading (a rack well gets it from RackUnit). */}
           <LabNextButton />

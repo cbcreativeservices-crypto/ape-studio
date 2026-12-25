@@ -123,7 +123,7 @@ export function DiPath({ w, h, spec, highlight, onTap, shortOf, badPatch = false
   const mid = g.bad.mid;
   const labels: StaticLabel[] = [
     // The struck-out patch's words first: they win any clash (always shown, inside the glass).
-    ...(badPatch ? [{ id: 'bad', text: 'SPEAKER OUT → DESK: NEVER', short: 'NEVER', u: mid.x, v: g.bad.labelY, align: 'center' as const, tone: 'amber' as const }] : []),
+    ...(badPatch ? [{ id: 'bad', text: 'SPEAKER OUT → MIXER: NEVER', short: 'NEVER', u: mid.x, v: g.bad.labelY, align: 'center' as const, tone: 'amber' as const }] : []),
     ...nodes.map((n) => ({ id: n.id, text: shortOf(n.id), u: g.label[n.id].x, v: g.label[n.id].y, align: 'center' as const, tone: n.lane === 'air' ? undefined : ('amber' as const) })),
     { id: 'lane.air', text: 'AIR — WHAT A MIC HEARS', short: 'AIR', u: g.pad - 10, v: g.airY, align: 'left', tone: 'blue' },
     { id: 'lane.el', text: 'ELECTRICAL — ITS OWN SOURCE', short: 'ELECTRICAL', u: g.pad - 10, v: g.elY, align: 'left', tone: 'amber' },

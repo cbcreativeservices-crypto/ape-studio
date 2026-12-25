@@ -851,8 +851,8 @@ function M5Rack({ viz, tone, focused, help, wellTop, wellBottom }: RackProps) {
       <ConceptBadge extra={`Left is the ${M5_FIXED_A} Hz reference, right is your frequency: count the orbit laps.`} />
       <Text style={styles.caption}>
         Slide FREQ B ({M5_MIN}–{M5_MAX} Hz): B's orbit dot and its
-        compressions both speed up or slow down with the frequency — same-size vibration, different
-        RATE. Press PLAY to listen to the frequency you chose.
+        compressions both speed up or slow down with the frequency. The vibration stays the same size.
+        Only its RATE changes. Press PLAY to listen to the frequency you chose.
       </Text>
       {wellBottom}
     </RackUnit>
@@ -911,7 +911,7 @@ function M6Rack({ viz, tone: _tone, focused, help, wellTop, wellBottom }: RackPr
       <ConceptBadge extra="The distances are real: the room is 7 m wide, with a tick every 1 m." />
       <Text style={styles.caption}>
         λ = speed ÷ frequency = 343 ÷ {f} ≈ {lambda.toFixed(2)} m — {(7 / lambda).toFixed(1)}{' '}
-        wavelength{7 / lambda >= 1.95 ? 's' : ''} fit across the room. The amber bracket IS that
+        wavelengths fit across the room. The amber bracket IS that
         length, drawn to scale. Follow a colored molecule — it only swings around its mark as
         the pattern flows past. The wave crosses the room; the air does not.
       </Text>
@@ -955,7 +955,7 @@ function M7Rack({ viz, tone, focused, help, wellTop, wellBottom, m7Predicted, on
   const step = !frozen ? 1 : dragged ? 3 : 2;
   // The cover hides the display these keys drive, so until the learner has
   // called it they would move nothing anyone can see. (Reads after "— locked:".)
-  const m7Lock = predicted == null ? 'call it on the display first: TIME or SPACE' : undefined;
+  const m7Lock = predicted == null ? 'answer TIME or SPACE on the display first' : undefined;
   const params: DockParam[] = [
     {
       kind: 'toggle',
@@ -1036,7 +1036,7 @@ function M7Rack({ viz, tone, focused, help, wellTop, wellBottom, m7Predicted, on
               <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center', gap: 9, paddingHorizontal: 18 }}>
                 <viz.WavyLineView width={Math.min(w - 52, 300)} height={40} />
                 <Text style={styles.predictSub}>
-                  Every recording screen draws sound like this. Reading it left → right, what are
+                  Every recording screen draws sound like this. Reading it from left to right, what are
                   you moving through?
                 </Text>
                 <View style={{ flexDirection: 'row', gap: 8, alignSelf: 'stretch' }}>
@@ -1107,7 +1107,7 @@ function M7Rack({ viz, tone, focused, help, wellTop, wellBottom, m7Predicted, on
           </View>
           <Text style={styles.predictResult}>
             {predicted === 'time'
-              ? 'Called it — TIME. The wavy line is a diary: left is earlier, right is later. Watch the display prove it.'
+              ? 'You got it: TIME. The wavy line is like a diary: left is earlier, right is later. The display shows why.'
               : 'It is TIME — and most people guess space. Left is earlier, right is later. The display shows why.'}
           </Text>
           {/* The 1 · 2 steps now sit on the display (FO-01). */}
@@ -1116,7 +1116,7 @@ function M7Rack({ viz, tone, focused, help, wellTop, wellBottom, m7Predicted, on
             <Text style={styles.caption}>
               The green PROBE is a bookmark on ONE spot of the wave — the dashed line and dot mark it
               in both graphs at once. The room&#8217;s green readout says WHERE that spot is (meters
-              past the mic); the mic graph&#8217;s says WHEN the mic felt it (ms ago). Drag the PROBE and
+              past the mic); the green readout on the mic graph says WHEN the mic felt it (how many ms ago). Drag the PROBE and
               watch the two readouts move together: distance = speed × time.
             </Text>
           ) : null}
@@ -1180,13 +1180,13 @@ function M8Rack({ viz, tone, focused, help, wellTop, wellBottom }: RackProps) {
       }}
     >
       {wellTop}
-      <AnalyticBadge text="The spiral is how hearing maps frequency, drawn exactly from the math; the orbit laps once per cycle, slowed down." />
+      <AnalyticBadge text="The spiral is how hearing maps frequency, drawn exactly from the math; the small green dot goes around the marker once per cycle, slowed down." />
       <Text style={styles.spiralHint}>
         Drag AROUND the spiral to glide the pitch — one full turn is one octave. The dots on the
-        upward ray mark 110 · 220 · 440 · 880 Hz: every crossing is a DOUBLING, yet each turn feels
+        upward ray mark 110 · 220 · 440 · 880 Hz: each dot is a DOUBLING of the one before it, yet each turn feels
         like the same size musical step.
       </Text>
-      <Text style={styles.caption}>OCTAVES — each key in the OCTAVES tray jumps up ONE octave (a doubling, ×2).</Text>
+      <Text style={styles.caption}>OCTAVES — the keys in the OCTAVES tray are ONE octave apart (each step up is a doubling, ×2).</Text>
       {wellBottom}
     </RackUnit>
   );
@@ -1333,7 +1333,7 @@ function M9Rack({ viz, tone, focused, help, wellTop, wellBottom }: RackProps) {
       }}
     >
       {wellTop}
-      <AnalyticBadge text="A simplified hearing curve inspired by equal-loudness contours, not measured data. The top-right inset is what you hear: its size is the level times the ear curve (slowed)." />
+      <AnalyticBadge text="A simplified hearing curve inspired by equal-loudness contours, not measured data. The small wave at the top right is what you hear, slowed down: its height shows the level after the ear curve." />
       {sens != null && sensDb != null ? (
         <Text style={styles.caption}>
           Ear sensitivity at {f} Hz ≈ {sensDb} dB relative to 1 kHz —{' '}
@@ -1341,11 +1341,11 @@ function M9Rack({ viz, tone, focused, help, wellTop, wellBottom }: RackProps) {
         </Text>
       ) : null}
       <Text style={styles.caption}>
-        Two lines, one lesson: the dashed AMBER line is what you SEND — identical at every
+        The dashed AMBER line is what you SEND — identical at every
         frequency. The COLORED curve is what you HEAR — the ear pulls it down at the lows and
-        highs, and its color is read off the loudness scale at the left. Sweep FREQ with LEVEL
+        highs, and its color is read off the loudness scale at the left. Sweep FREQ down toward the lows with LEVEL
         untouched: SEND never moves, but the dot slides down the curve, its color cools, and the
-        wave in the inset shrinks with it — that wave IS the calculated heard level. Move LEVEL:
+        small wave at the top right shrinks with it. The size of that wave shows the level you hear. Move LEVEL:
         the whole curve re-colors. (Use headphones for a fair test — phone speakers already lose
         low notes themselves.)
       </Text>
@@ -1454,8 +1454,8 @@ function M10Rack({ viz, tone, focused, help, wellTop, wellBottom }: RackProps) {
           Two REAL tones (the HEAR key), hard-panned: one fully left, one fully right. DRIFTING =
           220 vs 222 Hz: through
           the phone speaker they sum in the air, and their alignment cycles twice a second — loud
-          (aligned) … quiet (opposed) … loud. That slow breathing IS phase, audible. On headphones
-          each ear gets its own tone, so the beat becomes a softer in-head effect.
+          (aligned) … quiet (opposed) … loud. That slow rise and fall is phase you can hear. On headphones
+          each ear gets its own tone, so the beat is softer and seems to come from inside your head.
         </Text>
       ) : tone.engineReady ? (
         <Text style={styles.caption}>
@@ -1661,7 +1661,7 @@ function M12Rack({ viz, tone, focused, help, wellTop, wellBottom }: RackProps) {
       }}
     >
       {wellTop}
-      <AnalyticBadge text="The wave is taken apart exactly by the math: the wave and its ingredients travel (slowed); the spectrum holds still. The measured version lives in the RTA and the spectrogram." />
+      <AnalyticBadge text="The wave is taken apart exactly by the math: the wave and its ingredients travel (slowed); the spectrum holds still. To see real sound measured, use the RTA (real-time analyzer) and the spectrogram." />
       <Text style={styles.caption}>
         Fourier’s claim: ANY repeating pressure pattern — however jagged — is a stack of plain
         sines. Every analyzer in this app takes real signals apart the same way, live.
@@ -1682,11 +1682,11 @@ function M12Stage({ viz, w, h, amps, morph, focused }: { viz: VizModule; w: numb
 // ─── M13 — Why measurement tools exist: concept → the REAL tool ─────────────
 
 const M13_TOOLS: { q: string; name: string; blurb: string; route: ToolRoute }[] = [
-  { q: 'HOW LOUD IS IT IN THE ROOM?', name: 'SPL Meter', blurb: 'Weighted (filtered A, C or flat Z — A follows the ear), time-averaged level from the real mic — ears estimate, meters measure.', route: 'SplMeter' },
+  { q: 'HOW LOUD IS IT IN THE ROOM?', name: 'SPL Meter', blurb: 'The level from the real mic, averaged over time through an A, C or Z filter (A follows the ear; Z is flat). Ears estimate; meters measure.', route: 'SplMeter' },
   { q: 'WHAT FREQUENCY IS THAT?', name: 'Tuner & Frequency Counter', blurb: 'Measures a steady tone’s exact frequency in Hz — and reads it musically as note, octave, and cents for tuning.', route: 'FrequencyCounter' },
   { q: 'WHAT’S THE RECIPE RIGHT NOW?', name: 'RTA', blurb: 'Live energy per frequency band — Module 12’s Fourier idea, measured.', route: 'Rta' },
   { q: 'HOW DOES IT CHANGE OVER TIME?', name: 'Spectrogram', blurb: 'Frequency vs time — sweeps, decays, harmonics appearing and fading.', route: 'SpectrogramLive' },
-  { q: 'WHAT IS THE PRESSURE DOING?', name: 'Waveform', blurb: 'Module 2’s graph captured live: real pressure over real time.', route: 'WaveformLive' },
+  { q: 'WHAT IS THE PRESSURE DOING?', name: 'Waveform', blurb: 'Module 7’s mic graph, captured live: real pressure over real time.', route: 'WaveformLive' },
   { q: 'HOW LONG DOES THE ROOM RING?', name: 'RT60', blurb: 'Clap — the decay is recorded and timed per octave band.', route: 'Rt60Live' },
   { q: 'WHAT DO I TEST WITH?', name: 'Signal Generator', blurb: 'Known tones, noise, sweeps and clicks — because a known source shows what the system does to sound.', route: 'SignalGen' },
 ];
@@ -1709,12 +1709,12 @@ function M13Rack({ viz, focused, help, wellTop, wellBottom, onTool }: RackProps)
       }}
     >
       {wellTop}
-      {viz ? <ConceptBadge extra="SOURCE → AIR → MIC is the chain every tool below listens to." /> : null}
+      {viz ? <ConceptBadge extra="SOURCE → AIR → MIC is the chain the tools below work with." /> : null}
       {/* Intro text ABOVE the list (owner 2026-08-05). */}
       <Text style={styles.caption}>
-        Every card opens the REAL tool — live mic, real measurements, honest units (dBFS · uncalibrated
-        where that’s the truth). Ears adapt, compare and tire; instruments hold still. That is the
-        entire reason this toolbox exists.
+        Every card opens the REAL tool. Where a reading says dBFS · uncalibrated, it is a digital level
+        that has not been checked against a reference meter. Ears adapt, compare and tire, but
+        instruments hold steady. That is why these tools exist.
       </Text>
       {M13_TOOLS.map((t) => (
         <Pressable
@@ -1761,10 +1761,10 @@ const M14_RECAP = [
   '5 · Frequency — the RATE of the vibration',
   '6 · Wavelength — low notes occupy meters of air',
   '7 · Time and space — two rulers, distance = speed × time',
-  '8 · Pitch is ratio — every octave is a doubling',
+  '8 · Pitch works in ratios — every octave is a doubling',
   '9 · Loudness ≠ amplitude — ears have a curve',
   '10 · Phase — alignment decides add or cancel',
-  '11 · Harmonics — sines stack into character',
+  '11 · Harmonics — stacked sines give a sound its character',
   '12 · Fourier — every sound is a sum of sines',
   '13 · Tools measure what ears estimate',
 ];
@@ -1803,8 +1803,8 @@ function M14Rack({ viz, focused, help, wellTop, wellBottom }: RackProps) {
       ))}
       <Text style={styles.body}>
         OPEN THE PLAYGROUND for every control from this course on one screen, driving every
-        view at once — waveform, spectrum, air, cone, level. Change anything; watch everything
-        answer.
+        view at once — waveform, spectrum, air, cone, level. Change anything and watch every
+        view follow.
       </Text>
       {/* The OPEN THE PLAYGROUND button is NOT here any more — it renders from
           wellBottom, after the course checks. See the note there. */}
@@ -1839,12 +1839,12 @@ const STEPS: Step[] = [
     tag: 'MODULE 1',
     title: 'WHAT IS SOUND?',
     paras: [
-      'Sound is a pressure wave, usually in air. Not electricity. Not a waveform. Not a speaker. Not a graph.',
+      'Sound is a pressure wave, usually in air. It is not electricity, a waveform, a speaker or a graph.',
       'Air molecules repeatedly squeeze together (compression) and spread apart (rarefaction). Those pressure changes travel outward until they reach your ears.',
       'Watch the particles: each one only rocks back and forth around its home. The PATTERN of squeezes is what travels — the air itself stays put.',
       // G1 module 1 (lab fix round 2026-11-14): "FREQ ×4 while MODEL ×1.8,
       // unexplained" — visHzFor is a slowed, squeezed (log) speed on purpose.
-      'FREQ is the real tone. MODEL is how fast the drawing rocks: slowed far down, and squeezed so every pitch stays watchable. From MID to HIGH, FREQ goes ×4 (220 → 880 Hz) but MODEL only about ×1.8. The direction is real (higher pitch, faster rocking); the size of the jump is not.',
+      'FREQ is the real tone’s frequency. MODEL is how fast the drawing rocks: slowed far down, with the differences between pitches made smaller, so every pitch stays watchable. From MID to HIGH, FREQ goes ×4 (220 → 880 Hz) but MODEL only about ×1.8. The direction is real (higher pitch, faster rocking); the size of the jump is not.',
     ],
     Rack: M1Rack,
     check: {
@@ -1857,7 +1857,7 @@ const STEPS: Step[] = [
       why: { 0: 'Watch a pink tracer dot: it rocks around its mark and never travels toward the ear.', 2: 'Hands throw nothing off. The dots show the same air rocking in place while the squeeze moves on.' },
       correctIdx: 1,
       reveal:
-        'The PATTERN travels; the air stays put. Watch the particle window: every molecule rocks around its home while the squeeze marches across the room. This is the single most common misconception about sound — and everything in this course builds on getting it right.',
+        'The PATTERN travels; the air stays put. Watch the particle window: every molecule rocks around its home while the squeeze marches across the room. The most common misconception about sound is that the air itself travels, and everything in this course builds on knowing that it does not.',
       wrongHint: 'Watch one particle in the window above. Does it ever leave its neighborhood?',
     },
   },
@@ -1868,7 +1868,7 @@ const STEPS: Step[] = [
     paras: [
       'The same sound can be pictured three ways: the SPEAKER that makes it, the AIR that carries it, and the GRAPH engineers draw of it.',
       'These are three views of ONE phenomenon, at the same moment: the cone pushes, the air squeezes, the graph plots the squeeze.',
-      'The wavy line is NOT the shape of the sound. It is a graph of PRESSURE: here, the pressure all along the air at one moment, lined up with the dots above. This one misunderstanding causes enormous confusion later — settle it now.',
+      'The wavy line is NOT the shape of the sound. It is a graph of PRESSURE: here, the pressure all along the air at one moment, lined up with the dots above. Mistaking the graph for the shape of the sound causes a lot of confusion later, so settle it now.',
     ],
     Rack: M2Rack,
     check: {
@@ -1891,7 +1891,7 @@ const STEPS: Step[] = [
     paras: [
       'Slide STRENGTH. A stronger vibration packs the molecules closer on every squeeze (compression) and spreads them thinner on every stretch (rarefaction).',
       'Pressure above the room’s resting pressure is POSITIVE. Below it is NEGATIVE. The resting level — atmospheric pressure — is the graph’s zero line.',
-      'Hold onto this picture: a microphone is just a tiny surface that rides these pressure swings. Every mic you will ever use starts here.',
+      'Keep this picture in mind: a microphone has a tiny surface that moves with these pressure swings. Every mic you will ever use works this way.',
     ],
     Rack: M3Rack,
   },
@@ -1900,7 +1900,7 @@ const STEPS: Step[] = [
     tag: 'MODULE 4',
     title: 'AMPLITUDE',
     paras: [
-      'Small vibration → quiet sound. Large vibration → loud sound. That size is AMPLITUDE.',
+      'A small vibration makes a quiet sound. A large vibration makes a loud sound. The size of the vibration is called AMPLITUDE.',
       'Slide AMPLITUDE and watch everything move together: the cone travels farther, the squeezes get denser, the graph gets taller, and the level rises — four views of one number.',
       'Amplitude is the SIZE of the vibration, not its rate. Rate is a different property — that is the next module.',
     ],
@@ -1912,7 +1912,7 @@ const STEPS: Step[] = [
         'Move back and forth FARTHER',
         'Move physically closer to your ear',
       ],
-      why: { 0: 'How often it moves is the rate, which is pitch (Module 5). Slide AMPLITUDE and watch how far the cone travels.', 2: 'The cone stays where it is. Slide AMPLITUDE and watch what changes in its swing.' },
+      why: { 0: 'How often it moves is the rate, which is pitch (Module 5). Slide AMPLITUDE and watch how far the cone travels.', 2: 'The speaker stays where it is. Slide AMPLITUDE and watch what changes in the cone’s swing.' },
       correctIdx: 1,
       wrongHint: 'Slide AMPLITUDE and watch the cone: what changes — how OFTEN it moves, or how FAR?',
       reveal:
@@ -1925,8 +1925,8 @@ const STEPS: Step[] = [
     title: 'FREQUENCY',
     paras: [
       'Amplitude was the SIZE of the vibration. Frequency is its RATE: how many complete back-and-forth cycles happen each second, counted in hertz (Hz).',
-      'Both sources on the stage are identical except for one number. Watch the orbit dials — one lap is one cycle. B simply completes its cycles more often.',
-      'A faster rate packs the compressions closer together in time. Your ear reports that as HIGHER. Nothing else changed — not the size, not how far the cone moves, only the rate.',
+      'Both sources on the display are identical except for one number. Watch the orbit dials — one lap is one cycle. B simply completes its cycles more often.',
+      'A faster rate packs the compressions closer together in time. You hear that as a HIGHER pitch. The size of the vibration stays the same. Only the rate changes.',
     ],
     Rack: M5Rack,
     check: {
@@ -1936,7 +1936,7 @@ const STEPS: Step[] = [
         'Vibrate back and forth MORE OFTEN each second',
         'Push more air with each cycle',
       ],
-      why: { 0: 'A bigger swing was amplitude, back in Module 4. Watch the two orbit dials here instead.', 2: 'More air per cycle is a bigger push, which makes it louder. Count how often B laps A.' },
+      why: { 0: 'A bigger swing was amplitude, back in Module 4. Watch the two orbit dials here instead.', 2: 'More air per cycle is a bigger push, which makes it louder. Count how many laps B makes for each lap of A.' },
       correctIdx: 1,
       reveal:
         'Pitch follows the RATE — cycles per second (Hz). Vibrating farther makes it LOUDER (that was Module 4). Two properties, two knobs: size = amplitude (mostly loudness), rate = frequency (pitch).',
@@ -1948,9 +1948,9 @@ const STEPS: Step[] = [
     tag: 'MODULE 6',
     title: 'WAVELENGTH',
     paras: [
-      'A wave is not just a rate — it takes up SPACE. While one compression travels away at 343 m/s, the next is already being made behind it. The distance between them is the wavelength, λ.',
-      'λ = speed ÷ frequency. A 55 Hz bass note is over six meters long — it doesn’t fit in your bedroom. A 5 kHz sparkle is seven centimeters.',
-      'This is why bass behaves so differently: it wraps around obstacles, piles up in room corners, and needs big speaker drivers. Slide FREQ and watch real meters of air.',
+      'A wave has a rate, and it also takes up SPACE. While one compression travels away at 343 m/s, the next is already being made behind it. The distance between them is the wavelength, λ.',
+      'λ = speed ÷ frequency. One wave of a 55 Hz bass note is over six meters long, too long to fit in most bedrooms. One wave at 5 kHz, up in the highs, is about seven centimeters long.',
+      'This is why bass behaves so differently: it wraps around obstacles, piles up in room corners, and needs big speaker drivers. Slide FREQ and watch how many meters of air one wave takes up.',
     ],
     Rack: M6Rack,
     check: {
@@ -1960,9 +1960,9 @@ const STEPS: Step[] = [
         'The ear reads the pressure changes ARRIVING AT ONE POINT, over time',
         'You can’t — subwoofers are felt, not heard',
       ],
-      why: { 0: 'Look at the ear on the stage: the wave runs past it and never fits inside.', 2: 'You do hear 55 Hz; the ear is just less sensitive there (Module 9). Watch the ear marker read one spot.' },
+      why: { 0: 'Look at the person on the display: the wave runs right past and never fits inside an ear.', 2: 'You do hear 55 Hz; the ear is just less sensitive there (Module 9). Look at the person on the display. What reaches the ear at that one spot?' },
       correctIdx: 1,
-      wrongHint: 'Look at the ear marker on the stage: the whole wave never enters it — only the pressure at that one spot, moment by moment.',
+      wrongHint: 'Look at the person on the display. The whole wave never enters an ear, only the pressure at that one spot, moment by moment.',
       reveal:
         'The ear never needs the whole wave — it sits at one point and rides the pressure swings as they PASS (Module 3’s microphone picture). The wave does not have to fit inside the ear for you to hear it.',
     },
@@ -1973,10 +1973,10 @@ const STEPS: Step[] = [
     title: 'ONE WAVE, TWO QUESTIONS',
     paras: [
       // FO-01: the recording view first, the room second, as the display now shows them.
-      'THE MIC’S OUTPUT is measured at the mic only. The mic cannot see the room — it feels pressure rise and fall at its capsule and draws it, newest at the right, into the MIC INPUT on the NOW line. Its ruler is milliseconds. This is the wavy line every recording screen shows: a WAVEFORM. The word is not audio jargon — physics, mathematics and electronics all plot a quantity against time and call it the same thing. A DAW (recording software) is simply where you will meet it most.',
+      'THE MIC’S OUTPUT is measured at the mic only. The mic cannot see the room — it only feels the pressure rise and fall where it stands. Its signal goes into MIC INPUT and is drawn at the NOW line, with the newest sound at the right. The graph’s ruler is in milliseconds. This is the wavy line every recording screen shows: a WAVEFORM. Physics, math and electronics use the same word for a graph of something over time. You will meet it most in a DAW (recording software).',
       'Why does it slide LEFT? Because this view is RECORDING, live — exactly what a DAW does when the view follows the playhead (the moving play position): new sound lands at the pinned NOW line and everything older slides left. Freeze it and read it like a finished track: left = earlier, right = later.',
-      'THE ROOM is measured everywhere at once: a camera flash of the air — compressions marching away from the speaker at 343 m/s. Its ruler is meters. The ringed microphone standing in it is the ONE point the lower graph listens to: follow its cable down into MIC INPUT.',
-      'Freeze, then drag the PROBE. The crests pair up: the crest the mic drew one period ago (4.5 ms at 220 Hz) has traveled exactly one wavelength (1.56 m) past it down the room — distance = speed × time ties the two rulers together at every point. One wave, two rulers, one equation.',
+      'THE ROOM is measured everywhere at once, like a photo taken with a camera flash: it catches the compressions on their way from the speaker at 343 m/s. To see it, tap SAME WAVE, IN THE ROOM. Its ruler is meters. The ringed microphone standing in it is the ONE point the lower graph listens to: follow its cable down into MIC INPUT.',
+      'Freeze, then drag the PROBE. The crests pair up. The crest the mic drew one period ago (one full cycle, 4.5 ms at 220 Hz) has now traveled exactly one wavelength (1.56 m) past the mic. At every point, distance = speed × time ties the two rulers together.',
     ],
     Rack: M7Rack,
     check: {
@@ -1994,23 +1994,23 @@ const STEPS: Step[] = [
     tag: 'MODULE 8',
     title: 'PITCH vs FREQUENCY',
     paras: [
-      'Frequency is the measured number. PITCH is what you hear — and your hearing is a RATIO instrument, not a difference instrument.',
-      '110→220 adds 110 Hz. 440→880 adds 440 Hz. Different amounts — yet both sound like exactly the same step: one octave, a doubling.',
-      'The spiral is that fact drawn honestly: one full turn = one octave = ×2 in frequency. Equal musical steps are equal ANGLES while the Hz number accelerates. This is why every analyzer offers a log axis (equal space for each doubling).',
+      'Frequency is the measured number. PITCH is what you hear, and your hearing goes by RATIO: how many times higher a note is, not how many hertz higher.',
+      'Going from 110 to 220 Hz adds 110 Hz. Going from 440 to 880 Hz adds 440 Hz. The amounts are different, yet both sound like exactly the same step: one octave, a doubling.',
+      'The spiral shows that fact: one full turn is one octave, which is ×2 in frequency. Equal musical steps are equal turns around the spiral, while the jumps in Hz get bigger and bigger. This is why every analyzer offers a log axis (equal space for each doubling).',
     ],
     Rack: M8Rack,
     check: {
-      question: '220→440 Hz and 440→880 Hz sound like the SAME size step because…',
+      question: '220 to 440 Hz and 440 to 880 Hz sound like the SAME size step because…',
       options: [
         'They both add the same number of hertz',
         'Hearing works in RATIOS — both are a doubling (×2)',
         'The ear can’t tell high frequencies apart',
       ],
-      why: { 0: '220 → 440 adds 220 Hz, but 440 → 880 adds 440 Hz. Different steps in hertz, yet they sound the same.', 2: 'The ear tells high notes apart well. Look at where each doubling lands on the spiral.' },
+      why: { 0: 'Going from 220 to 440 adds 220 Hz, but going from 440 to 880 adds 440 Hz. The steps are different in hertz, yet they sound the same.', 2: 'The ear tells high notes apart well. Look at where each doubling lands on the spiral.' },
       correctIdx: 1,
-      wrongHint: 'Drag the spiral one full turn from 220. Where do you land — 440, or 220 + some fixed number?',
+      wrongHint: 'Drag the spiral one full turn from 220, then one more full turn. Did both turns add the same number of hertz?',
       reveal:
-        'Both steps are ×2 — one octave each. The ear compares ratios, which is a logarithmic response. That single fact explains octaves, why frequency axes are drawn in log, and why “200 Hz wide” means a lot at 100 Hz and almost nothing at 10 kHz.',
+        'Both steps are ×2 — one octave each. The ear compares ratios, which is a logarithmic response. That single fact explains octaves, why frequency axes are drawn on a log scale, and why a 200 Hz step is large near 100 Hz and almost nothing near 10 kHz.',
     },
   },
   {
@@ -2019,7 +2019,7 @@ const STEPS: Step[] = [
     title: 'LOUDNESS vs AMPLITUDE',
     paras: [
       'Module 4 said bigger amplitude = louder. True — for one frequency at a time. Across frequencies, the ear applies its own hidden curve.',
-      'The COLORED curve is what you actually hear: it peaks in the few-kHz region — where speech lives — and falls off steeply toward the lows. Its color is read off the loudness scale at the left, so warm = loud, cool = faint.',
+      'The COLORED curve is what you actually hear: it peaks at a few kHz, where the ear picks up the detail in speech, and falls off steeply toward the lows. Its color is read off the loudness scale at the left, so warm = loud, cool = faint.',
       // FO-03 (a line in, a line out): the plain dB line in; this paragraph shortened.
       DB_LINE,
       'Sweep the frequency WITHOUT touching the level: the amplitude stays fixed while the loudness changes. Amplitude is physics; loudness is perception.',
@@ -2036,17 +2036,17 @@ const STEPS: Step[] = [
       correctIdx: 1,
       wrongHint: 'Sweep FREQ with LEVEL untouched: SEND never moves, but HEARD does. What does that tell you?',
       reveal:
-        'The energy is the same — the RECEIVER differs. Ear sensitivity drops toward the lows, so equal amplitude is not equal loudness. This is why quiet playback loses bass first, and why “turn it up until it sounds right” changes the whole tonal balance.',
+        'The energy is the same. What differs is how sensitive your ear is at each frequency. Its sensitivity drops toward the lows, so equal amplitude is not equal loudness. This is why quiet playback loses bass first, and why “turn it up until it sounds right” changes the whole tonal balance.',
     },
   },
   {
     key: 'm10',
     tag: 'MODULE 10',
-    title: 'PHASE — THE FIRST MAGIC TRICK',
+    title: 'PHASE — ADD OR CANCEL',
     paras: [
-      'Phase is WHERE in its cycle a wave is, measured in degrees. Alone it is inaudible. But sound is almost never alone.',
-      'When two copies of the same wave meet, phase decides everything: aligned (0°) they ADD into double. Opposed (180°) they CANCEL — pressure up meets pressure down, and the air simply never moves.',
-      'Slide PHASE and watch the sum. This one idea powers noise-canceling headphones, explains hollow-sounding mic pairs, comb filtering, and why subwoofer placement matters.',
+      'Phase is WHERE in its cycle a wave is, measured in degrees. You cannot hear the phase of one steady tone by itself. But sounds almost always meet other sounds.',
+      'When two copies of the same wave meet, phase decides what happens. Aligned (0°), they ADD up to double the size. Opposed (180°), they CANCEL: pressure up meets pressure down, and the air there does not move.',
+      'Slide PHASE and watch the sum. This one idea is how noise-canceling headphones work. It also explains hollow-sounding mic pairs, comb filtering (evenly spaced dips across the frequencies), and why subwoofer placement matters.',
     ],
     Rack: M10Rack,
     check: {
@@ -2059,8 +2059,8 @@ const STEPS: Step[] = [
       why: { 0: 'Two waves add only when they line up. At 180° watch what the SUM line does.', 2: 'Phase never changes the rate. The frequency in the readouts stays where it was.' },
       correctIdx: 1,
       reveal:
-        'At 180° every compression lands on an equal rarefaction: the sum is zero — silence from two real sounds. (The energy isn’t destroyed; in real rooms it redistributes to places where they align.) Aligned instead, the same pair doubles. Phase decides.',
-      wrongHint: 'Look at the amber SUM line at 180° — what happened to it?',
+        'At 180° every compression lands on an equal rarefaction: the sum is zero — silence from two real sounds. (The energy isn’t destroyed; in real rooms it moves to places where the waves line up.) When the same pair is aligned instead, it adds up to double the size.',
+      wrongHint: 'Look at the SUM line at 180°. What happened to it?',
     },
   },
   {
@@ -2069,8 +2069,8 @@ const STEPS: Step[] = [
     title: 'HARMONICS',
     paras: [
       'Why don’t a piano and a trumpet playing the same note sound the same? Same pitch, same loudness — different CHARACTER. The answer is harmonics.',
-      'Most pitched sounds don’t make one sine — they make a family: the fundamental plus whole-number multiples (2×, 3×, 4×…), each a pure sine with its own strength.',
-      'Build it yourself: stack layers and listen. The pitch NEVER moves — H2 at 440 lives inside 220’s family — only the character thickens. Timbre is a recipe.',
+      'Most pitched sounds are not one single sine (a smooth, pure wave). They are a family: the fundamental (the lowest one) plus whole-number multiples (2×, 3×, 4×…), each a pure sine with its own strength.',
+      'Build it yourself: stack layers and listen. The pitch NEVER moves, because H2 at 440 Hz is a multiple of 220 Hz. Only the character gets richer. That character is called timbre, and the harmonics are its recipe.',
     ],
     Rack: M11Rack,
     check: {
@@ -2088,7 +2088,7 @@ const STEPS: Step[] = [
     tag: 'MODULE 12',
     title: 'THE FOURIER PRINCIPLE',
     paras: [
-      'Module 11 built complex tones out of sines in harmonic relationships. Fourier’s theorem is the breathtaking reverse: any repeating pattern — however jagged — can be taken apart into plain sines at whole-number multiples of its repeat rate (its harmonics). The fit is exact — though sharp corners need an endless list of them.',
+      'Module 11 built complex tones by adding sines at multiples of one frequency. Fourier’s theorem goes the other way: any repeating pattern — however jagged — can be taken apart into plain sines at whole-number multiples of its repeat rate (its harmonics). The fit is exact — though sharp corners need an endless list of them.',
       'That means every sound has two complete descriptions: the waveform (pressure over time) and the SPECTRUM (which sines, how strong, and how they line up in time). Same information, two views.',
       'Slide UNMIX to pull this wave apart into its ingredient list. The analyzers and spectrograms in the app’s measuring tools do this same job live, on real sound from the mic.',
     ],
@@ -2103,7 +2103,7 @@ const STEPS: Step[] = [
     // same idea is testable from what is actually in front of them.
     check: {
       question:
-        'You slide UNMIX all the way up on a 220 Hz tone and the wave separates into parts at 220, 440 and 660 Hz. What does that tell you?',
+        'Imagine a 220 Hz tone that UNMIX separates into parts at 220, 440 and 660 Hz. What does that tell you?',
       options: [
         'Three separate sounds got mixed together by mistake',
         'ONE tone made of sines at whole multiples of 220 Hz: its harmonics',
@@ -2122,9 +2122,9 @@ const STEPS: Step[] = [
     tag: 'MODULE 13',
     title: 'WHY MEASUREMENT TOOLS EXIST',
     paras: [
-      'You now own the model: air, amplitude, frequency, wavelength, phase, harmonics, spectra. One problem remains — your ears ADAPT. They tire, they recalibrate, they flatter. Instruments hold still.',
+      'You now know the model: air, amplitude, frequency, wavelength, phase, harmonics and spectra. One problem remains: your ears ADAPT. They get tired, and they get used to what they hear. Instruments hold steady.',
       'Every question this course raised has a tool that answers it with a number. Each card below opens the real one — live mic, real measurements.',
-      'Tools don’t replace ears; they anchor them. The meter gives you the number, the model tells you what the number means — and now you have both.',
+      'Tools don’t replace your ears; they give you something steady to check them against. The meter gives you the number, and the model tells you what the number means.',
     ],
     Rack: M13Rack,
     check: {
@@ -2138,7 +2138,7 @@ const STEPS: Step[] = [
       correctIdx: 2,
       wrongHint: 'Could a meter inside the app know how loud your ROOM is without a calibrated mic? What can it actually measure?',
       reveal:
-        'dBFS is DIGITAL level: distance below the converter’s full scale (the most the digital system can hold). It is not SPL and not loudness (Module 9 showed loudness needs the ear’s curve). This app labels its readings honestly — dBFS · uncalibrated where that is the truth — because a number you misread is worse than no number.',
+        'dBFS is DIGITAL level: distance below the converter’s full scale (the most the digital system can hold). It is not SPL and not loudness (Module 9 showed loudness needs the ear’s curve). When a reading is not calibrated, this app says so (dBFS · uncalibrated), because a number you misread is worse than no number.',
     },
   },
   {
@@ -2146,8 +2146,8 @@ const STEPS: Step[] = [
     tag: 'MODULE 14',
     title: 'THE FULL PLAYGROUND',
     paras: [
-      'Thirteen modules, one picture: a speaker moves, air squeezes and stretches, a graph describes it, and every property — size, rate, spacing, alignment, recipe — is now a knob you understand.',
-      'The final module is not a lesson. OPEN THE PLAYGROUND puts the whole course on one screen: every control driving every view at once. Go break things.',
+      'The thirteen modules so far make one picture: a speaker moves, air squeezes and stretches, and a graph describes it. You now know what each property means: size, rate, spacing, alignment and recipe.',
+      'This last module has no new lesson, only three course checks. After them, OPEN THE PLAYGROUND puts the whole course on one screen: the sound, the air and the graphs all together. Try things and see what happens.',
     ],
     Rack: M14Rack,
     // Cumulative retrieval (learning pass 2026-08-31): the recap alone was a
@@ -2166,8 +2166,8 @@ const STEPS: Step[] = [
         why: { 1: 'That swaps them. Module 4 changed the size of the swing; Module 5 changed how often it repeats.', 2: 'Pushing more air is only half the story. Modules 4 and 5 changed two different things.' },
         correctIdx: 0,
         reveal:
-          'SIZE of the vibration mostly sets loudness (Module 4); RATE of the vibration is pitch (Module 5). Two independent knobs — you proved it on the stage when one slider moved without the other.',
-        wrongHint: 'Modules 4 and 5 were a deliberate contrast pair: AMP changed one thing, FREQ the other. Which was which?',
+          'SIZE of the vibration mostly sets loudness (Module 4); RATE of the vibration is pitch (Module 5). They are separate: in Module 4 you changed the size and the rate stayed put, and in Module 5 you changed the rate and the size stayed put.',
+        wrongHint: 'Modules 4 and 5 go together: AMPLITUDE changed one thing, and FREQ B changed the other. Which was which?',
       },
       {
         question: 'Course check 2 — a studio waveform slides by on screen. Reading it left to right, you are moving through…',
@@ -2176,7 +2176,7 @@ const STEPS: Step[] = [
         correctIdx: 1,
         reveal:
           'The waveform is a diary of pressure AT THE MIC: left is earlier, right is later (Module 7). The room view is the one drawn in meters — and distance = speed × time ties the two rulers together.',
-        wrongHint: 'Module 7 froze the display and dragged the probe across two rulers. Which ruler did the mic’s own graph use?',
+        wrongHint: 'In Module 7 you froze the display and dragged the PROBE across two rulers. Which ruler did the mic’s own graph use?',
       },
       {
         question: 'Course check 3 — you stack harmonics onto a 220 Hz fundamental. What changes, and what stays put?',
@@ -2188,8 +2188,8 @@ const STEPS: Step[] = [
         why: { 0: 'In Module 11, F0 never left 220 Hz while the layers changed.', 2: 'Watch F0 in Module 11: one thing changed and one stayed put.' },
         correctIdx: 1,
         reveal:
-          'Harmonics are the RECIPE (Modules 11–12): they set the sound’s character while the repeat rate (220 times a second) keeps the pitch. The analyzer told you the same story in reverse — one tone, many sine ingredients.',
-        wrongHint: 'In Module 11 you rode H2 and H3 up and down. Did F0 in the readouts ever leave 220 Hz?',
+          'Harmonics are the RECIPE (Modules 11–12): they set the sound’s character while the repeat rate (220 times a second) keeps the pitch. Module 12 showed the same thing in reverse: one tone came apart into many sine ingredients.',
+        wrongHint: 'In Module 11 you moved H2 and H3 up and down. Did F0 in the readouts ever leave 220 Hz?',
       },
     ],
   },
@@ -2404,7 +2404,7 @@ export function FoundationsCourseScreen() {
           ))
         : null}
       {spoilerGated ? (
-        <Text style={styles.body}>Call it on the display above first — then the full story unlocks here.</Text>
+        <Text style={styles.body}>Tap your answer on the display above first. Then the explanation opens here.</Text>
       ) : null}
     </>
   );

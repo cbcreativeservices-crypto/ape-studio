@@ -528,7 +528,7 @@ export function suggestSetups(d: RoomDesign): SetupResult {
   const sc = setups.find((s) => s.goal === 'least');
   if (sa && sc && sc.metrics.bassHits.length <= sa.metrics.bassHits.length) {
     sa.why.push(
-      `Setup C (Least change) also reaches ${sc.metrics.bassHits.length} bass ${sc.metrics.bassHits.length === 1 ? 'dip or peak' : 'dips and peaks'}, with fewer moves. ${sa.metrics.stereo && frontWallOk(sa.metrics.frontDist) && !frontWallOk(sc.metrics.frontDist) ? 'This setup also takes the front-wall bass dip out of the low bass.' : 'Compare the two reports and pick the one your room allows.'}`,
+      `Setup C (Least change) also gets down to ${sc.metrics.bassHits.length} bass ${sc.metrics.bassHits.length === 1 ? 'dip or peak' : 'dips and peaks'}, with fewer moves. ${sa.metrics.stereo && frontWallOk(sa.metrics.frontDist) && !frontWallOk(sc.metrics.frontDist) ? 'This setup also takes the front-wall bass dip out of the low bass.' : 'Compare the two reports and pick the one your room allows.'}`,
     );
   }
   return { base: bm, setups, missing, blocked: null };
@@ -553,7 +553,7 @@ function tieBreak(goal: SetupGoal, m: SetupMetrics, c: Candidate): number[] {
 type MissingWhy = { kind: 'none' } | { kind: 'blocked' } | { kind: 'same'; as: string };
 
 function missingText(goal: SetupGoal, bm: SetupMetrics, why: MissingWhy): string {
-  const blockedBy = 'Positions the model found that do better would add a new warning or a placement problem, so none is suggested.';
+  const blockedBy = 'The model found positions that do better, but each one would add a new warning or a placement problem, so none is suggested.';
   if (why.kind === 'same') return `${GOAL_TITLE[goal]}: the best position the model found for this goal is the same as the ${why.as} setup above, so it is not shown twice.`;
   const onlyBlocked = why.kind === 'blocked';
   if (goal === 'bass') {
@@ -567,7 +567,7 @@ function missingText(goal: SetupGoal, bm: SetupMetrics, why: MissingWhy): string
     if (onlyBlocked) return `Clearer stereo image: ${blockedBy}`;
     const open = bm.flags.filter((f) => IMAGE_FLAGS.includes(f));
     return open.length
-      ? `Clearer stereo image: no symmetric position the model can fit in this room does better than yours on the imaging checks (${open.map((f) => FLAG_NAME[f]).join('; ')}).`
+      ? `Clearer stereo image: no symmetric position the model can fit in this room does better than yours on the imaging checks. Checks your layout does not pass: ${open.map((f) => FLAG_NAME[f]).join('; ')}.`
       : 'Clearer stereo image: your speakers already pass every imaging check here (center line, left/right match, side walls, angle, tweeter height), and no position the model tried has fewer strong early reflections.';
   }
   if (checks(bm).length + tries(bm).length === 0) return 'Least change: the Review page raises no placement warning for this layout, so there is nothing to fix.';
@@ -610,7 +610,7 @@ function rowsFor(bm: SetupMetrics, m: SetupMetrics, u: Units): SetupRow[] {
   const s = m.stereo;
   if (bs && s) {
     const fw = (x: SetupMetrics) => (frontWallOk(x.frontDist) ? 0 : 1);
-    rows.push({ label: `Speakers from the front wall (to the woofer; under ${fmtLen(0.5, u, { small: true })} or over ${fmtLen(2, u)} is the usual test)`, before: len(bm.frontDist), after: len(m.frontDist), tier: 'CALCULATED', better: lower(fw(bm), fw(m)) });
+    rows.push({ label: `Speakers from the front wall (to the woofer; the usual guide is under ${fmtLen(0.5, u, { small: true })} or over ${fmtLen(2, u)})`, before: len(bm.frontDist), after: len(m.frontDist), tier: 'CALCULATED', better: lower(fw(bm), fw(m)) });
     rows.push({ label: 'Front-wall bass cancellation at the seat', before: notchWord(bm), after: notchWord(m), tier: 'ESTIMATED', better: lower(fw(bm), fw(m)) });
     const angle = (g: NonNullable<SetupMetrics['stereo']>) => (g.inFront ? `${g.angleDeg.toFixed(0)}°` : 'no triangle');
     const angleOff = (g: NonNullable<SetupMetrics['stereo']>) => (g.inFront ? Math.abs(g.angleDeg - 60) : 999);
@@ -663,8 +663,8 @@ function movesFor(base: Layout, lay: Layout, desk: Candidate, u: Units, cx: numb
   const L0 = base.speakers.find((s) => s.role === 'L');
   const L1 = lay.speakers.find((s) => s.role === 'L');
   if (L0 && L1 && Math.abs(L1.z - L0.z) >= 0.01) out.push(`${L1.z > L0.z ? 'Raise' : 'Lower'} the left and right tweeters ${fmtLen(Math.abs(L1.z - L0.z), u, { small: true })}, to ${fmtLen(L1.z, u)}${Math.abs(L1.z - lay.listener.earZ) < 0.01 ? ' (ear height)' : ''}.`);
-  if (L0 && L1 && Math.abs(L1.toeDeg - L0.toeDeg) >= 1) out.push(`Toe-in ${Math.round(L0.toeDeg)}° → ${Math.round(L1.toeDeg)}°, so each speaker aims at your ears.`);
-  if (lay.speakers.some((s) => s.role === 'LS' || s.role === 'C')) out.push('The center and surround speakers follow the new seat (surrounds on the ±110° circle).');
+  if (L0 && L1 && Math.abs(L1.toeDeg - L0.toeDeg) >= 1) out.push(`Change the toe-in from ${Math.round(L0.toeDeg)}° to ${Math.round(L1.toeDeg)}°, so each speaker aims at your ears.`);
+  if (lay.speakers.some((s) => s.role === 'LS' || s.role === 'C')) out.push('The center and surround speakers follow the new seat (surrounds at ±110° from straight ahead).');
   return out;
 }
 
@@ -737,13 +737,13 @@ function whyLines(goal: SetupGoal, bm: SetupMetrics, m: SetupMetrics, u: Units):
   const out: string[] = [];
   const list = (hits: BassHit[]) => hits.map((h) => `${fmtHz(h.f)} ${h.zone === 'null' ? 'null' : 'peak'}`).join(', ');
   if (goal === 'bass') {
-    out.push(`Now your seat sits in a null or on a peak of ${bm.bassHits.length} of the ${bm.bassModes} length modes up to 150 Hz${bm.bassHits.length ? ` (${list(bm.bassHits)})` : ''}. At ${pct(m.seatPct)} of the room length it is ${m.bassHits.length === 0 ? 'none' : m.bassHits.length} of ${m.bassModes}${m.bassHits.length ? ` (${list(m.bassHits)})` : ''}. In a dip that note drops sharply at the seat, and EQ cannot fill it; on a peak it booms. (A dip here means under ${Math.round(DIP_BELOW * 100)}% of the mode's full pressure and a peak over ${Math.round(PEAK_ABOVE * 100)}% — a little stricter than the Review page, so no setup wins by a hair.)`);
+    out.push(`Right now your seat sits in a null or on a peak of ${bm.bassHits.length} of the ${bm.bassModes} length modes up to 150 Hz${bm.bassHits.length ? ` (${list(bm.bassHits)})` : ''}. At ${pct(m.seatPct)} of the room length it would do that for ${m.bassHits.length === 0 ? 'none' : m.bassHits.length} of the ${m.bassModes}${m.bassHits.length ? ` (${list(m.bassHits)})` : ''}. In a null (a dip), a note at the mode's frequency drops sharply at the seat, and EQ cannot fill it. On a peak, that note booms. (A dip here means under ${Math.round(DIP_BELOW * 100)}% of the mode's full pressure and a peak over ${Math.round(PEAK_ABOVE * 100)}% — a little stricter than the Review page, so a tiny difference cannot decide which setup is suggested.)`);
     const p = m.seatPct;
     out.push(p >= 35 && p <= 40 ? 'This seat is inside the usual 35–40% starting point (the “38% rule”).' : `The usual starting point is about 35–40% of the length (the “38% rule”). In this room the model finds fewer dips and peaks at ${pct(p)}, so it suggests that instead — the rule is a starting point, not a law.`);
     if (m.stereo && frontWallOk(m.frontDist)) {
       out.push(
         m.frontDist < 0.5
-          ? `The speakers stand ${fmtLen(m.frontDist, u, { small: true })} from the front wall (to the woofer). That close, the wall's bounce cancels higher up (${notchWord(m)}) instead of in the low bass, where thick absorption (${fmtLen(0.1, u, { small: true })} or more) behind the speakers can reduce it.`
+          ? `The speakers stand ${fmtLen(m.frontDist, u, { small: true })} from the front wall (to the woofer). That close, the wall's bounce cancels higher up (${notchWord(m)}) instead of in the low bass. At that higher frequency, thick absorption (${fmtLen(0.1, u, { small: true })} or more) behind the speakers can reduce it.`
           : `The speakers stand ${fmtLen(m.frontDist, u, { small: true })} from the front wall. That far out, the bounce off the wall arrives late and weaker, and its cancellation drops low (${notchWord(m)}), often below what nearfield monitors play. The seat ends up farther back too, so check the rear-wall row.`,
       );
     }
@@ -752,15 +752,15 @@ function whyLines(goal: SetupGoal, bm: SetupMetrics, m: SetupMetrics, u: Units):
     const ok = (f: FlagKey) => !m.flags.includes(f);
     const parts: string[] = [];
     if (ok('lr-mismatch')) parts.push('both speakers are the same distance from your ears');
-    if (ok('side-mismatch')) parts.push('the same distance from their side walls');
+    if (ok('side-mismatch')) parts.push('each speaker is the same distance from its side wall');
     if (ok('off-center')) parts.push('you sit on the center line');
     if (st && ok('angle') && ok('no-triangle')) parts.push(`the listening angle is ${st.angleDeg.toFixed(0)}°${Math.abs(st.angleDeg - 60) < 1 ? ' (the equilateral triangle)' : ''}`);
     if (parts.length) out.push(`In this setup ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}` : parts[0]}, so a centered voice stays in the middle.`);
-    out.push(`Each speaker aims at your ears (toe-in ${m.stereo ? Math.round((m.stereo.angleDeg || 60) / 2) : 30}°), so the sound that reaches the side walls leaves from off to the side of where the speaker points, where it is quieter in the mids and highs (in the bass every speaker radiates all around). Strong early wall reflections: ${bm.earlyStrong} now, ${m.earlyStrong} with this setup.`);
+    out.push(`Each speaker aims at your ears (toe-in ${m.stereo ? Math.round((m.stereo.angleDeg || 60) / 2) : 30}°), so the sound that reaches the side walls leaves the speaker off to one side of its aim, where the mids and highs are quieter (in the bass every speaker radiates all around). Strong early wall reflections: ${bm.earlyStrong} now, ${m.earlyStrong} with this setup.`);
     if (m.stereo && Math.abs(m.frontDist - bm.frontDist) >= 0.05) out.push(`The speakers stand ${fmtLen(m.frontDist, u, { small: true })} from the front wall (now ${fmtLen(bm.frontDist, u, { small: true })}), so the cancellation from that wall’s bounce at your seat moves from ${notchWord(bm)} to ${notchWord(m)}.`);
   } else {
     const fixed = scoreFlags(bm).filter((f) => !scoreFlags(m).includes(f));
-    out.push(fixed.length ? `These are the smallest moves the model found that clear: ${fixed.map((f) => FLAG_NAME[f]).join('; ')}.` : 'These are the smallest moves the model found that reduce the Review page’s warnings.');
+    out.push(fixed.length ? `These are the smallest moves the model found that clear these warnings: ${fixed.map((f) => FLAG_NAME[f]).join('; ')}.` : 'These are the smallest moves the model found that reduce the Review page’s warnings.');
     out.push('Everything else stays where it is, the desk included.');
   }
   return out;
@@ -771,15 +771,15 @@ function tradeoffLines(d: RoomDesign, bm: SetupMetrics, m: SetupMetrics, rows: S
   for (const r of rows) if (r.better === false) out.push(`${r.label}: ${r.before} → ${r.after}.`);
   if (m.earlyAll > bm.earlyAll) out.push(`All reflections inside 15 ms, strong or weak (what Explore's EARLY <15ms counts): ${bm.earlyAll} → ${m.earlyAll}. The added ones are weak — more than 12 dB below the direct sound, or already meeting treatment.`);
   const newTries = tries(m).filter((f) => !tries(bm).includes(f));
-  for (const f of newTries) out.push(`New “▸” item: ${FLAG_NAME[f]}.`);
+  for (const f of newTries) out.push(`New item worth testing (“▸”): ${FLAG_NAME[f]}.`);
   if (d.treatment.some((t) => t.enabled) && m.treatedEarly < bm.treatedEarly) out.push(`Your treatment meets ${bm.treatedEarly} of the early wall reflections now and ${m.treatedEarly} with this setup — the reflection points move with the speakers and the seat. Move the panels to the new marks in Add treatment.`);
-  if (m.stereo && bm.stereo && m.frontDist < bm.frontDist - 0.05 && m.frontDist < 0.5) out.push(`The speakers move close to the front wall. Measured to the woofer, so the cabinet's back is a cabinet-depth closer: keep the rear-port clearance the maker gives. Close to a wall the bass also gets louder — use the monitor's boundary (wall) switch or EQ.`);
+  if (m.stereo && bm.stereo && m.frontDist < bm.frontDist - 0.05 && m.frontDist < 0.5) out.push(`The speakers move close to the front wall. The model measures to the woofer, so the back of the cabinet is closer to the wall by the cabinet's depth: keep the rear-port clearance the maker gives. Close to a wall the bass also gets louder — use the monitor's boundary (wall) switch or EQ.`);
   const sub0 = d.layouts[d.active]?.speakers.find((s) => s.role === 'SUB');
   const sub1 = cand.lay.speakers.find((s) => s.role === 'SUB');
-  if (sub0 && sub1 && Math.hypot(sub1.x - sub0.x, sub1.y - sub0.y) > 0.01) out.push('In a corner the sub plays louder and can make some peaks bigger: set its level again, then fine-tune its spot with a “sub crawl” (play bass from the seat position and listen where it sounds even). The sub’s position is not part of this score.');
+  if (sub0 && sub1 && Math.hypot(sub1.x - sub0.x, sub1.y - sub0.y) > 0.01) out.push('In a corner the sub plays louder and can make some peaks bigger: set its level again, then fine-tune its spot with a “sub crawl” (put the sub at your seat, play bass, walk around to find where it sounds even, then move the sub there). The sub’s position is not part of this score.');
   if (cand.deskFrom) out.push('The desk moves with the chair. In this model the desk is part of the room, so trying this setup moves it for every kept layout.');
-  if (!bm.rectangular) out.push('This room is not a simple rectangle with a flat ceiling, so the mode numbers come from the bounding box and the mean height — LESS reliable; measure.');
-  out.push('Bass at other seats changes too: this is about your one listening position. The model uses a generic speaker spread, not your monitors’ measured data.');
+  if (!bm.rectangular) out.push('This room is not a simple rectangle with a flat ceiling, so the mode numbers come from the bounding box and the mean height. They are LESS reliable, so measure the real room.');
+  out.push('The bass at other seats changes too, but these numbers are only for your one listening position. The model uses a generic speaker spread, not your monitors’ measured data.');
   return out;
 }
 

@@ -15,12 +15,12 @@ export const STAGE4_EDIT: StageDef = {
   stageId: "edit",
   num: 4,
   title: "Select, Assemble and Edit",
-  intro: "Decide what is in the program, put it in order, and make the joins invisible. This is where a pile of material becomes a thing with a shape.",
-  whyItMatters: "Editing is the stage where the production stops being everything that was recorded and becomes the one version that exists. Two failures cost the most: choosing takes on technical cleanliness rather than on performance, which produces a flawless recording of nothing in particular; and repairing damage so hard that the repair becomes the new damage. Both are avoidable, and both are much easier to avoid than to undo.",
+  intro: "Decide what is in the program, put it in order, and make the joins invisible. This is where a pile of material takes shape.",
+  whyItMatters: "Editing is the stage where the production stops being everything that was recorded and becomes the one version people will hear. Two failures cost the most: choosing takes on technical cleanliness rather than on performance, which produces a flawless recording with no life in it; and repairing damage so hard that the repair becomes the new damage. Both are much easier to avoid than to undo.",
   notices: [
     {
       kind: "legal",
-      text: "Editing speech changes what somebody is recorded as having said. Removing a qualification, joining two separate answers or reordering a sentence can alter meaning even when every word is genuine. Where the material is journalism, testimony, or anything a contributor agreed to on terms, the standard that applies is your publisher's and your jurisdiction's, not this app's."
+      text: "Editing speech changes what somebody is recorded as having said. Removing a qualification, joining two separate answers or reordering a sentence can alter meaning even when every word is genuine. Where the material is journalism, testimony, or anything a contributor agreed to only under certain conditions, the standard that applies is your publisher's and your jurisdiction's, not this app's."
     }
   ],
   sections: [
@@ -33,7 +33,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "review_done",
           label: "How much of the material has been reviewed",
           kind: "choice",
-          help: "Everything, or the parts somebody remembered.",
+          help: "Say whether somebody has listened to everything, or only to some parts.",
           required: true,
           options: [
             { value: "all", label: "All of it, start to finish" },
@@ -46,7 +46,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "take_log",
           label: "Take and source log",
           kind: "table",
-          help: "One row per take or source worth a decision. The reason column is the part that is still useful in three weeks.",
+          help: "One row per take or source worth a decision. The Why column is the part that will still be useful in three weeks.",
           required: true,
           columns: [
             { columnId: "tk_item", label: "Item or take", kind: "text" },
@@ -91,7 +91,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "markers_used",
           label: "What the markers record",
           kind: "multiChoice",
-          help: "Markers are the memory of the review pass. Without them the pass has to happen again.",
+          help: "Markers are a record of what you noticed during the review pass. Without them, you have to do the pass again.",
           options: [
             { value: "boundaries", label: "Scene or section boundaries" },
             { value: "good_takes", label: "Good takes" },
@@ -107,9 +107,9 @@ export const STAGE4_EDIT: StageDef = {
         },
         {
           fieldId: "alternates_preserved",
-          label: "Are the alternates still available",
+          label: "Are the alternates still available?",
           kind: "choice",
-          help: "A take you rejected in week one is the one the client asks for in week four. Keep them, muted and out of the way.",
+          help: "A take you rejected in week one is often the one the client asks for in week four. Keep the alternates, muted and out of the way.",
           required: true,
           options: [
             { value: "kept", label: "Kept in the session, muted or hidden" },
@@ -144,9 +144,9 @@ export const STAGE4_EDIT: StageDef = {
         },
         {
           fieldId: "missing_marked",
-          label: "Is missing material marked in the timeline",
+          label: "Is missing material marked in the timeline?",
           kind: "choice",
-          help: "A gap that is labeled is a task. A gap that is silent is a surprise.",
+          help: "A label on a gap tells everybody what still has to be added. A silent gap with no label is easy to miss.",
           options: [
             { value: "marked", label: "Marked with what is needed" },
             { value: "silent", label: "Left silent, unmarked" },
@@ -155,9 +155,9 @@ export const STAGE4_EDIT: StageDef = {
         },
         {
           fieldId: "handles_preserved",
-          label: "Are edit handles preserved",
+          label: "Are edit handles preserved?",
           kind: "choice",
-          help: "Material trimmed hard to the edit leaves nothing to make a fade from, and nothing to move when a later change shifts the join.",
+          help: "Handles are the spare material kept on either side of an edit. Without them there is nothing to make a fade from, and nothing to use when a later change moves the join.",
           options: [
             { value: "yes", label: "Yes, with room on either side" },
             { value: "some", label: "In places" },
@@ -201,7 +201,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "breaths_kept",
           label: "What happens to breaths",
           kind: "choice",
-          help: "Speech with every breath removed does not sound clean, it sounds synthetic, and listeners find it tiring without knowing why.",
+          help: "Speech with every breath removed sounds synthetic rather than clean, and listeners find it tiring without knowing why.",
           options: [
             { value: "kept", label: "Kept — reduced only where distracting" },
             { value: "reduced", label: "Reduced throughout" },
@@ -210,9 +210,9 @@ export const STAGE4_EDIT: StageDef = {
         },
         {
           fieldId: "room_tone_available",
-          label: "Is there usable room tone",
+          label: "Is there usable room tone?",
           kind: "choice",
-          help: "Every gap you open in dialogue has to be filled with the sound of the room, or the silence itself becomes the edit.",
+          help: "Every gap you open in dialogue has to be filled with the sound of the room, or the sudden silence will give the edit away.",
           required: true,
           options: [
             { value: "plenty", label: "Yes, recorded separately" },
@@ -223,7 +223,7 @@ export const STAGE4_EDIT: StageDef = {
         },
         {
           fieldId: "gaps_filled",
-          label: "Are edit gaps filled with room tone",
+          label: "Are edit gaps filled with room tone?",
           kind: "choice",
           options: [
             { value: "yes", label: "Yes, throughout" },
@@ -235,7 +235,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "edit_faults_checked",
           label: "Edit faults checked for",
           kind: "multiChoice",
-          help: "The list a careful pass listens for. Checking them here is a commitment to having listened.",
+          help: "These are the faults to listen for in a careful pass. Check one off only after you have listened for it.",
           options: [
             { value: "clicks", label: "Clicks at boundaries" },
             { value: "fades", label: "Missing fades" },
@@ -250,7 +250,7 @@ export const STAGE4_EDIT: StageDef = {
         },
         {
           fieldId: "duration_target_met",
-          label: "Does the edit meet the required duration",
+          label: "Does the edit meet the required duration?",
           kind: "choice",
           options: [
             { value: "yes", label: "Yes" },
@@ -282,7 +282,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "comp_criteria",
           label: "What the comp was judged on",
           kind: "multiChoice",
-          help: "If this list has no performance term in it, the comp is being assembled by measurement rather than by ear.",
+          help: "If nothing you choose here is about the performance, such as phrasing or emotion, the comp is being put together by measurement rather than by ear.",
           options: [
             { value: "timing", label: "Timing" },
             { value: "pitch", label: "Pitch" },
@@ -297,9 +297,9 @@ export const STAGE4_EDIT: StageDef = {
         },
         {
           fieldId: "grouped_edits_shared",
-          label: "Are grouped microphones edited together",
+          label: "Are grouped microphones edited together?",
           kind: "choice",
-          help: "A drum kit, a piano pair, an orchestral section: every microphone hears the same event at a slightly different time, and editing one alone moves it out of that relationship.",
+          help: "A drum kit, a piano pair, an orchestral section: every microphone hears the same event at a slightly different time, and editing one alone changes that timing.",
           required: true,
           options: [
             { value: "grouped", label: "Yes — group edits and shared crossfades" },
@@ -344,7 +344,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "problem_list",
           label: "Problems found",
           kind: "table",
-          help: "One row per problem. The chosen action is the decision this whole stage exists to make well. ADR means re-recording a spoken line in a studio, in time with the original.",
+          help: "One row per problem. Choosing the right action for each problem is the decision that matters most here. ADR means re-recording a spoken line in a studio, in time with the original.",
           columns: [
             { columnId: "pb_where", label: "Where", kind: "text" },
             {
@@ -403,7 +403,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "processing_order",
           label: "Processing order",
           kind: "longText",
-          help: "The sequence you intend to work in. Manual editing almost always comes first, then clicks, then hum, then broadband noise reduction, then the narrow tools. The right order changes with the problem — having one is what matters.",
+          help: "The sequence you intend to work in. Manual editing almost always comes first, then clicks, then hum, then broadband noise reduction, then tools for one small problem, such as a de-esser for harsh S sounds. The right order changes with the problem — having one is what matters.",
           placeholder: "e.g. manual edits → click removal → hum removal → broadband reduction → de-ess → final comparison"
         },
         {
@@ -413,7 +413,7 @@ export const STAGE4_EDIT: StageDef = {
           help: "Listening to what was REMOVED is the check that catches over-processing, and it is the one people skip.",
           options: [
             { value: "original", label: "Against the original" },
-            { value: "difference", label: "To the removed signal on its own" },
+            { value: "difference", label: "By playing the removed signal on its own" },
             { value: "bypass", label: "Bypassed and engaged" },
             { value: "level_matched", label: "Level-matched" },
             { value: "in_context", label: "In the full mix, not soloed" }
@@ -421,7 +421,7 @@ export const STAGE4_EDIT: StageDef = {
         },
         {
           fieldId: "artifact_check",
-          label: "Have the repairs been checked for artifacts",
+          label: "Have the repairs been checked for artifacts?",
           kind: "choice",
           help: "Over-reduced speech goes hollow and watery, and it is easiest to hear when you stop listening to the noise and start listening to the voice.",
           required: true,
@@ -452,7 +452,7 @@ export const STAGE4_EDIT: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Takes chosen on cleanliness alone",
-      detail: "Preferred takes are being selected only on technical quality and noise, with no performance reason recorded against any of them. The technically cleanest take is very often not the best one, and this is the specific way a production ends up correct and lifeless.",
+      detail: "Preferred takes are being selected only on technical quality and noise, with no performance reason recorded against any of them. The technically cleanest take is very often not the best one, and choosing this way is how a production ends up correct but lifeless.",
       fixHint: "For each preferred take, say what it does better — the phrasing, the emotion, the timing. If the honest answer is only that it is quieter, that is worth knowing too.",
       needsLogic: true,
       logicIntent: "Fire when there are preferred rows in take_log and NONE of them lists performance, emotion, phrasing, timing or continuity in tk_chosen_on, while at least one lists technical or noise."
@@ -463,7 +463,7 @@ export const STAGE4_EDIT: StageDef = {
       severity: "info",
       kind: "missing",
       title: "A preferred take with no reason recorded. Is that intended?",
-      detail: "In three weeks, when a client asks why this one, the reason has to be remembered rather than read.",
+      detail: "When a client asks in three weeks why you chose this take, you will have to remember the reason instead of reading it.",
       fixHint: "One short phrase per row is enough.",
       needsLogic: true,
       logicIntent: "Fire for each take_log row with tk_verdict preferred where tk_reason is empty and tk_chosen_on is empty. Do not fire when the table is empty."
@@ -474,7 +474,7 @@ export const STAGE4_EDIT: StageDef = {
       severity: "attention",
       kind: "unsafe",
       title: "The alternate takes have been removed",
-      detail: "Rejected material is gone. The one thing a revision round reliably asks for is the take you did not use.",
+      detail: "Rejected material is gone. When a client asks for changes, the take they want is often one you did not use.",
       fixHint: "Recover them from the original media if they are still there, and keep them muted in the session or parked on disk. They cost storage and nothing else.",
       needsLogic: true,
       logicIntent: "Fire when alternates_preserved is deleted."
@@ -507,7 +507,7 @@ export const STAGE4_EDIT: StageDef = {
       severity: "info",
       kind: "missing",
       title: "No record of what is temporary. Is that intended?",
-      detail: "Assemblies almost always contain something standing in for something else. If it is not written down, the stand-in travels quietly toward the master.",
+      detail: "Assemblies almost always contain something standing in for something else. If it is not written down, the stand-in can end up in the master without anyone noticing.",
       fixHint: "List anything temporary and what replaces it. If genuinely nothing is temporary, mark the field not applicable.",
       needsLogic: true,
       logicIntent: "Fire when assembly_state is partial or complete and temp_material is empty and not marked not applicable."
@@ -519,7 +519,7 @@ export const STAGE4_EDIT: StageDef = {
       kind: "unrealistic",
       title: "Material cut tight to the edits",
       detail: "With no handles there is nothing to make a fade from and nothing to give when a later change moves the join. Every subsequent revision becomes a re-cut rather than a nudge.",
-      fixHint: "Trim back with room either side. Where it has already been consolidated into new files, keep the uncut source available.",
+      fixHint: "Pull the clip edges back out so there is spare material on either side. Where the audio has already been consolidated into new files, keep the uncut source available.",
       needsLogic: true,
       logicIntent: "Fire when handles_preserved is no."
     },
@@ -530,7 +530,7 @@ export const STAGE4_EDIT: StageDef = {
       kind: "missing",
       title: "Speech edited with no room tone to fill the gaps. Is that intended?",
       detail: "Removing a word or a pause opens a hole of pure digital silence in a background that was never silent. The result is a conversation that keeps stopping and starting, which listeners hear as edits even when they cannot say why.",
-      fixHint: "Harvest tone from the quietest gaps in the same take and same microphone, and lay it under the edits. If there is genuinely none, this is a pickup to request.",
+      fixHint: "Take room tone from the quietest gaps in the same take, on the same microphone, and lay it under the edits. If there is none at all, ask for some to be recorded.",
       needsLogic: true,
       logicIntent: "Fire when room_tone_available is little or none, or when gaps_filled is no while speech_techniques includes any editing that opens gaps.",
       onlyFor: ["podcast", "live"]
@@ -541,7 +541,7 @@ export const STAGE4_EDIT: StageDef = {
       severity: "info",
       kind: "unrealistic",
       title: "Every breath has been removed",
-      detail: "Speech without breaths does not read as polished; it reads as machine-made, and it is unexpectedly tiring to listen to over a program length.",
+      detail: "Speech without breaths sounds machine-made rather than polished, and it is surprisingly tiring to listen to for a whole program.",
       fixHint: "Keep them, and reduce only the ones that distract. The goal is speech that does not draw attention to its editing, not speech with nothing human left in it.",
       needsLogic: true,
       logicIntent: "Fire when breaths_kept is removed.",
@@ -576,9 +576,9 @@ export const STAGE4_EDIT: StageDef = {
       watches: ["edit.comp_criteria", "edit.comp_approach"],
       severity: "info",
       kind: "mismatch",
-      title: "A comp judged on nothing musical",
-      detail: "The composite is being assembled on pitch, timing and noise, with no reference to phrasing, tone, dynamics or emotion. Syllable-level comping on those criteria reliably produces a performance that is accurate and nobody's.",
-      fixHint: "Listen to the candidate phrases whole, in tempo, rather than comparing them in isolation.",
+      title: "A comp judged without listening for expression",
+      detail: "The composite is being assembled on pitch, timing and noise, with no reference to phrasing, tone, dynamics or emotion. Comping syllable by syllable on pitch, timing and noise alone usually produces a performance that is accurate but does not sound like a real person singing or playing.",
+      fixHint: "Listen to each candidate phrase all the way through, in tempo, instead of comparing small pieces on their own.",
       needsLogic: true,
       logicIntent: "Fire when comp_approach is not single_take and comp_criteria contains none of emotion, phrasing, dynamics, tone or articulation.",
       onlyFor: ["music", "live"]
@@ -611,7 +611,7 @@ export const STAGE4_EDIT: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A problem logged with no decision against it. Is that intended?",
-      detail: "Rows in the problem list have no chosen action, which means they are noticed and unowned. Those are the ones that reach a master.",
+      detail: "Rows in the problem list have no chosen action, which means somebody noticed the problems but nobody decided what to do about them. Those are the ones that reach a master.",
       fixHint: "Every row needs a decision, and leaving it unchanged is a perfectly good one to record.",
       needsLogic: true,
       logicIntent: "Fire for each problem_list row where pb_action is empty. Do not fire when the table is empty."
@@ -620,7 +620,7 @@ export const STAGE4_EDIT: StageDef = {
   activity: {
     activityId: "repair-without-overprocessing",
     title: "Repair without overprocessing",
-    prompt: "An interview has come out of the assembly with five things wrong with it, and somebody enthusiastic has already decided what to do about four of them. Two of those decisions will make the program worse than leaving the problem alone. Work out which, fix the decisions, and put a working method around them so the next five are judged properly.",
+    prompt: "An interview has come out of the assembly with five things wrong with it, and somebody enthusiastic has already decided what to do about four of them. Two of those decisions will make the program worse than leaving the problem alone. Work out which, fix the decisions, and set up a working method so the next five problems are judged properly.",
     onlyFor: ["podcast", "live"],
     seed: {
       "edit.review_done": "all",
@@ -644,6 +644,6 @@ export const STAGE4_EDIT: StageDef = {
       ]
     },
     passWhen: "Every problem row carries an action, including the dropout that had none; neither of the two subtle problems is still set to re-record or ADR; a processing order is written down; the comparison method includes listening to the removed signal and level-matched comparison; the artifact check is no longer outstanding; breaths are no longer being removed wholesale; and the preferred take records a reason beyond being the quietest.",
-    debrief: "Two of the four original decisions were the wrong kind. Re-recording a guest to remove a mouth noise nobody would notice costs a session, a favor and a performance that will not match the one around it. Repairing clicks that are only audible when you listen for them can leave marks that are easier to hear than the clicks. Meanwhile the one row with no decision at all was the genuinely serious one: half a word missing from the remote feed, which no amount of processing repairs and which needs either the guest's local file or a re-record of that line. Notice the pattern. Effort was being spent in inverse proportion to severity, which is what happens whenever repairs are judged soloed and one at a time. The working method fixes it better than any individual decision: listen to what you are removing, match the levels, and judge it in the mix."
+    debrief: "Two of the four original decisions were the wrong kind. Re-recording a guest to remove a mouth noise nobody would notice costs a session and a favor, and the new line will not match the performance around it. Repairing clicks that are only audible when you listen for them can leave marks that are easier to hear than the clicks. Meanwhile the one row with no decision at all was the genuinely serious one: half a word missing from the remote feed, which no amount of processing can repair and which needs either the guest's local file or a re-record of that line. Notice the pattern. The smallest problems were getting the most work and the biggest one was getting none. That is what happens when repairs are judged soloed and one at a time. The working method fixes it better than any individual decision: listen to what you are removing, match the levels, and judge it in the mix."
   }
 };

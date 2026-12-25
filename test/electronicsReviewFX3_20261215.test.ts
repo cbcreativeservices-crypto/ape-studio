@@ -2,6 +2,7 @@
  * Electronics Workbench lab, review fixes FX3 (2026-12-15): Lessons 8, 9 and 10 after the expert review (EX-C) and
  * the learning-design review (CG-2). One pin per FIXED finding; each fails on the code and text as they stood at
  * dadc5f53 and passes now. The numbers come from the bench models, run here.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -78,7 +79,7 @@ describe('Lesson 8 (FX3)', () => {
   });
 
   it('EX-C-003: the open-wiper caption says what a real meter shows there', () => {
-    assert.match(caption(LESSON_08, 'e08_open_wiper_unloaded'), /A real meter touched there reads about 0 V or a wandering hum, because the meter itself becomes the load\./);
+    assert.match(caption(LESSON_08, 'e08_open_wiper_unloaded'), /A real meter touched there becomes the load itself, so it shows about 0 V, or a small voltage that wanders because of hum\./);
   });
 
   it('EX-C-004 / CG-2-029: the 1 V test signal is named RMS at first use, in the KEY and in the MODEL line', () => {
@@ -248,7 +249,7 @@ describe('Lesson 10 (FX3)', () => {
     const pri = cell(o, 'PRI');
     assert.deepEqual([pri.v, pri.sub, cell(o, 'SEC').v], [NO_READING, NO_READING, '0 V']);
     assert.equal(pri.tint, M10.LIMIT_TINT_10);
-    assert.match(pri.vA11y, /current limit is holding it/);
+    assert.match(pri.vA11y, /current limit is holding the primary current/);
     assert.equal(o.scene.transformer.pri.voltsLabel, NO_READING);
     assert.equal(o.scene.source.limiting, true, 'the CURRENT LIMIT tag is drawn');
     const c = caption(LESSON_10, 'e10_transformer_dc');
@@ -263,7 +264,7 @@ describe('Lesson 10 (FX3)', () => {
   });
 
   it('EX-C-012: point 5 says what a DI’s transformer does at a real bench', () => {
-    assert.match(LESSON_10.points[4], /Isolating it can also break a ground path \(a path through the shared 0 V wiring\) that carries hum\. Isolation is not a statement about electrical safety\./);
+    assert.match(LESSON_10.points[4], /Isolating it can also break a ground path \(a path through the shared 0 V wiring\) that carries hum\. Isolating the signal path does not make the equipment electrically safe\./);
     assert.match(LESSON_10.points[4], /its turns ratio also makes an instrument’s high output impedance look low to the mixer/);
   });
 
@@ -368,7 +369,7 @@ describe('ROUND 3 (FX3): the second review (EX2-A, CG2-A) and the on-screen walk
     const c = caption(LESSON_10, 'e10_transformer_dc');
     assert.match(c, /The source cannot keep 1 V across the winding: a real meter there would read close to 0 V, set by the winding’s small resistance\. This ideal bench leaves that resistance out, so PRI shows no reading\.$/);
     assert.match(LESSON_10.model, /no winding resistance/);
-    assert.match(GUIDE_10.screen.changes[2], /the current limit holds the primary current, and this ideal bench shows no reading for PRI\.$/);
+    assert.match(GUIDE_10.screen.changes[2], /The source’s current limit holds the primary current, and this ideal bench shows no reading for PRI\.$/);
     assert.match(at10({ power: 'on', part: 'transformer', source: 'dc' }).summary, /The current limit is holding the primary current; this ideal bench shows no reading for PRI\./);
   });
 
@@ -385,7 +386,7 @@ describe('ROUND 3 (FX3): the second review (EX2-A, CG2-A) and the on-screen walk
     assert.equal(t('c_no_hum'), 'Hum and noise from the first piece of equipment can no longer reach the second.');
     assert.equal(q3.correctId, 'a_isolated');
     const q2 = LESSON_10.checks.find((q: AnyRec) => q.id === 'e10_q2');
-    assert.equal(q2.choices.find((c: AnyRec) => c.id === 'b_1200').text, '1.2 kΩ: the load is multiplied by the 2 to 1 ratio, twice as large.');
+    assert.equal(q2.choices.find((c: AnyRec) => c.id === 'b_1200').text, '1.2 kΩ: the 2 to 1 ratio makes the load look twice as large.');
     assert.doesNotMatch(JSON.stringify(LESSON_10.checks), /by it\.|at all\.|scales once/);
   });
 });

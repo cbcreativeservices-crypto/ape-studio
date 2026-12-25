@@ -388,11 +388,11 @@ function LessonHost({ lesson: written, art, startPage }: { lesson: Lesson; art: 
     if (!ids.length) return '';
     const right = ids.filter((q) => answers[q]).length;
     // No N-of-total (owner 2026-11-14, decision 2): what was missed, in words.
-    return right === ids.length ? ' First try: all right.' : ` First try: ${ids.length - right} missed — worth a second look.`;
+    return right === ids.length ? ' First try: every answer right.' : ` First try: ${ids.length - right} missed — worth a second look.`;
   };
   const c = content.credit;
   const answered = c.scenarios.filter((id) => id in answers).length;
-  const standing = [c.scenarios.length ? (answered < c.scenarios.length ? `${c.scenarios.length - answered} ${c.scenarios.length - answered === 1 ? 'check' : 'checks'} still to answer` : 'every check answered') : '', c.interactive ? `activity ${interactiveDone.has(c.interactive) ? 'done' : 'not yet'}` : ''].filter(Boolean).join(', ');
+  const standing = [c.scenarios.length ? (answered < c.scenarios.length ? `${c.scenarios.length - answered} ${c.scenarios.length - answered === 1 ? 'check' : 'checks'} still to answer` : 'every check answered') : '', c.interactive ? `activity ${interactiveDone.has(c.interactive) ? 'done' : 'not done yet'}` : ''].filter(Boolean).join(', ');
   const head = (
     <>
       <Text style={styles.objective}>
@@ -410,7 +410,7 @@ function LessonHost({ lesson: written, art, startPage }: { lesson: Lesson; art: 
       {done ? (
         <Text style={styles.requirement}>This module is credited. Review it any time — practicing never removes credit.</Text>
       ) : (
-        <Text style={styles.requirement}>{`TO EARN CREDIT · ${c.note}${standing ? ` — ${standing}.` : ''}`}</Text>
+        <Text style={styles.requirement}>{`TO EARN CREDIT · ${c.note}${standing ? ` Right now: ${standing}.` : ''}`}</Text>
       )}
     </>
   );

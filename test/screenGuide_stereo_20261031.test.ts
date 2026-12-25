@@ -19,6 +19,7 @@
  *      shared fxLabConfigs.tsx and renders through the shared FxLabScreen,
  *      which does not forward `guide` / `accuracy` to LabShell yet. Once it
  *      does, these checks run (skipped until then, never silently passing).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -99,7 +100,7 @@ describe('1b. review fixes 2026-10-31', () => {
   });
   it('MID, SIDE and goniometer are explained the first time they appear', () => {
     assert.match(GUIDES.explore.seeing[0], /M\/S WIDTH stage, ▸ OUT\. MID is what L and R share; SIDE is what differs/);
-    assert.match(GUIDES.explore.seeing.join(' '), /a goniometer, L plotted against R \(M up, S across\)/);
+    assert.match(GUIDES.explore.seeing.join(' '), /a goniometer plotting L against R \(MID up, SIDE across\)/);
   });
 });
 
@@ -193,7 +194,7 @@ describe('3. each guide quotes the screen’s real names', () => {
     assert.match(STEREO_FLOW, /const parts = useMemo\(\(\) => stereoParts\(src\), \[src\]\);/);
     assert.match(STEREO_FLOW, /note=\{stereoSrcIsMono\(src\) \? \(srcIsNoise \? 'MONO: SAME NOISE IN L AND R' : 'MONO: SAME TONE IN L AND R'\) : 'STEREO: L AND R DIFFER'\}/);
     assert.match(CFG, /monoIn: src\?\.monoCompare === true \|\| !\(src\?\.gen\?\.stereoSpreadRad\),\s*srcIsNoise: isNoiseSrc\(src\),/);
-    assert.match(GUIDES.explore.seeing.join(' '), /IN draws your SOURCE and a note, STEREO: L AND R DIFFER or MONO: SAME NOISE IN L AND R\./);
+    assert.match(GUIDES.explore.seeing.join(' '), /IN draws your SOURCE, labeled STEREO: L AND R DIFFER or MONO: SAME NOISE IN L AND R\./);
     // the graph under the waves: its printed title, and the guide's words for it (100% as it came in)
     assert.ok(STEREO_FLOW.includes('THE SIDE AFTER THE GREEN STAGE, AT EACH FREQUENCY'));
     assert.match(GUIDES.explore.seeing.join(' '), /The graph shows the SIDE at each frequency\./);
@@ -234,7 +235,7 @@ describe('3. each guide quotes the screen’s real names', () => {
     // D41: the CHECK stays mounted across a tab switch; right answers stay right.
     assert.match(code('src/screens/lab/LabShell.tsx'), /\{hasCheck \? \(\s*<View style=\{mode === 'check' \? styles\.rackFill : styles\.rackHidden\}>\s*<ScrollView[\s\S]*?<LabUnderstandingCheck/);
     assert.match(GUIDES.check.control.join(' '), /Answers already right stay right if you switch to LEARN or EXPLORE and come back/);
-    assert.match(GUIDES.check.control.join(' '), /FINISH · SEE WHAT’S LEFT › opens Where you are/);
+    assert.match(GUIDES.check.control.join(' '), /FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen/);
   });
   it('decision 6 (2026-11-08): the CHECK screen walks to no answer', () => {
     const ci = (GUIDES.check as unknown as { intro: { learning: string; start: string } }).intro;
@@ -333,7 +334,7 @@ describe('4. the numbers in the guide are the numbers the screen draws', () => {
     assert.equal(gR, 0);
     assert.equal((20 * Math.log10(gL)).toFixed(1), '3.0');
     assert.equal(Math.cos(Math.PI / 4) * Math.SQRT2 - 1 < 1e-12, true, 'CENTER is unity');
-    assert.match(GUIDES.explore.changes.join(' '), /PAN at L or R silences the other side and lifts the kept side 3 dB/);
+    assert.match(GUIDES.explore.changes.join(' '), /PAN at L or R mutes the other channel and lifts the channel you keep by 3 dB/);
     assert.match(GUIDES.explore.tryThis.join(' '), /Back in stereo, set PAN to L: the blue R trace on OUT goes flat/);
     // 2026-10-31 review: PAN is a balance on the finished stereo signal — the R input
     // never reaches L (L = l·panL·√2), so it is muted, not moved.

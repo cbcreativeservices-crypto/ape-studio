@@ -313,7 +313,7 @@ export function CalcLabScreen() {
             <Text style={styles.body}>
               Every calculator here shows the result AND the reasoning: the formula, the worked
               steps, why it matters on the job, and the classic mistakes. Results can be SENT into
-              another calculator — sensitivity → voltage → gain → headroom — like a real design chain.
+              another calculator, from sensitivity to voltage, then gain, then headroom, like a real design chain.
             </Text>
           ) : null}
         </View>

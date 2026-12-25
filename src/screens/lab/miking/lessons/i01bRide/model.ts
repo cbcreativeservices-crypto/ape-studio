@@ -56,7 +56,7 @@ export const RIDE_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['sdcCard', 'smallDynCard'] },
     drawn: bandDrawn(RIDE, BAND.spot),
     start: poseToward(bandMid(RIDE, BAND.spot, { r: 0.5, h: 0.45 }), at(RIDE, 110, 65, 0)),
-    tendency: 'The stick’s definition on the bow — the ride’s time — with less of the wash than an overhead hears. Toward the bell tends to bring a brighter, more cutting sound; toward the edge more of the wash.',
+    tendency: 'The clear ping of the stick on the bow, the sound that keeps time, with less of the wash than an overhead hears. Aiming toward the bell tends to bring a brighter, more cutting sound; aiming toward the edge tends to bring more of the wash.',
     checks: ['Out of the stick’s path and the player’s right arm', 'Clear of the swing after a hard crash on the edge', 'How much of the floor tom it hears below'],
   },
   {
@@ -75,7 +75,7 @@ export const RIDE_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['sdcCard'] },
     drawn: bandDrawn(RIDE, BAND.area),
     start: { p: bandMid(RIDE, BAND.area, { r: 0.45, h: 0.4 }), az: 0, el: -80 },
-    tendency: 'A wider view: the ride with the other cymbals around it — closer to what an overhead hears. Higher takes in more of the kit; lower, more of the ride.',
+    tendency: 'A wider view: the ride with the other cymbals around it — closer to what an overhead hears. A higher mic takes in more of the kit; a lower mic, more of the ride.',
     checks: ['Above the stick’s reach and the player’s arms', 'Clear of the crash beside the ride', 'Does it duplicate what the overheads already give?'],
   },
   {
@@ -95,8 +95,8 @@ export const RIDE_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['sdcCard'] },
     drawn: bandDrawn(RIDE, BAND.under),
     start: poseToward(bandMid(RIDE, BAND.under, { r: 0.45, h: 0.5 }), at(RIDE, 90, 32, 0)),
-    tendency: 'Out of the stick’s way and the overheads’ view, with its rear toward the floor. From below there tends to be less stick and more of the plate’s wash.',
-    checks: ['Clear of the ride’s boom and the floor tom', 'The swing after a hard crash on the edge', 'Its rear faces the floor: good for the monitors'],
+    tendency: 'A mic here tends to hear less of the stick and more of the plate’s wash than a mic above the ride. It sits out of the stick’s way and the overheads’ view, with its rear toward the floor.',
+    checks: ['Clear of the ride’s boom and the floor tom', 'Clear of the swing after a hard crash on the edge', 'Its rear faces the floor, which helps reject the monitors'],
   },
 ];
 

@@ -25,13 +25,13 @@ type VarId = 'material' | 'size' | 'thickness' | 'shape' | 'driver' | 'support' 
 type Variable = { id: VarId; label: string; short: string; question: string; options: { label: string; short: string; patch: Partial<PlateSpec> }[] };
 
 const VARIABLES: Variable[] = [
-  { id: 'material', label: 'Material', short: 'Mat', question: 'Same plate, same tone — a different material. Does the figure survive?', options: [
+  { id: 'material', label: 'Material', short: 'Mat', question: 'Same size, same tone — a different material. Does the figure survive?', options: [
     { label: 'Aluminum', short: 'Al', patch: { material: 'aluminum' } }, { label: 'Steel', short: 'Steel', patch: { material: 'steel' } }, { label: 'Brass', short: 'Brass', patch: { material: 'brass' } }, { label: 'Acrylic', short: 'Acryl', patch: { material: 'acrylic' } }, { label: 'Glass', short: 'Glass', patch: { material: 'glass' } }, { label: 'Solid wood', short: 'Wood', patch: { material: 'wood' } },
   ] },
   { id: 'size', label: 'Size', short: 'Size', question: 'Same tone — a bigger plate. Where does the resonance go?', options: [
     { label: '160 mm', short: '160', patch: { sizeMm: 160 } }, { label: '240 mm', short: '240', patch: { sizeMm: 240 } }, { label: '320 mm', short: '320', patch: { sizeMm: 320 } }, { label: '400 mm', short: '400', patch: { sizeMm: 400 } },
   ] },
-  { id: 'thickness', label: 'Thickness', short: 'Thick', question: 'Same tone — a thicker plate. Up, down, or the same?', options: [
+  { id: 'thickness', label: 'Thickness', short: 'Thick', question: 'Same tone — a thicker plate. Does the resonance go up, go down, or stay the same?', options: [
     { label: '0.5 mm', short: '0.5', patch: { thicknessMm: 0.5 } }, { label: '1 mm', short: '1mm', patch: { thicknessMm: 1 } }, { label: '2 mm', short: '2mm', patch: { thicknessMm: 2 } }, { label: '4 mm', short: '4mm', patch: { thicknessMm: 4 } },
   ] },
   { id: 'shape', label: 'Shape', short: 'Shape', question: 'Same tone, same size — a different outline. Same family of figures?', options: [
@@ -159,7 +159,7 @@ export function ChangeModule({ focused, help }: CymaticsModuleProps) {
       rack={{
         size: 'L',
         badge: 'SIMULATION · one locked tone, two plates — APPROXIMATED (Ritz / Bessel) · CALCULATED (solved shapes)',
-        modelNote: 'A simulation: one locked tone on two plates, approximated; the shapes are solved.',
+        modelNote: 'A simulation of one locked tone on two plates. Some shapes are calculated; others are approximate.',
         onHelp: help,
         onGuide: () => help('change_one'),
         initialParam: 'a', // no fader: the drive is locked on purpose
@@ -173,11 +173,11 @@ export function ChangeModule({ focused, help }: CymaticsModuleProps) {
         ),
         params,
       }}
-      caption="Pick what VARIES, predict, then flick B across its options while A holds. The tone never changes — read RES for each plate in the readouts."
+      caption="Open VARY, pick what changes and make a prediction. Then step B through its options while A stays the same. The tone does not change when you change B — the A and B readouts say whether each plate is on resonance."
     >
       <Text style={P.body}>
-        Two plates, one tone. The frequency is locked to a resonance of plate A and <Text style={P.strong}>never changes</Text>. The one thing that
-        differs between A and B is yours to choose; everything else is identical.
+        Two plates, one tone. The frequency is locked to a resonance of plate A and <Text style={P.strong}>does not change</Text> when you change plate B. The one thing that
+        differs between A and B is yours to choose. Everything else is the same, except that under Shape the Disc is driven near its edge instead of at its center.
       </Text>
       <View style={[P.card, { borderColor: 'rgba(127,212,255,.5)' }]}>
         <Text style={[P.badge, { color: '#7fd4ff' }]}>PREDICT FIRST · {variable.label.toUpperCase()}</Text>
@@ -186,9 +186,9 @@ export function ChangeModule({ focused, help }: CymaticsModuleProps) {
       {revealed && bMoved ? (
         <>
           <Text style={P.h}>READ IT</Text>
-          <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>AT RESONANCE with sand on the lines: this plate has a mode at the locked frequency (its heat map is bright unless damping has lowered the peak). BETWEEN with a dark map: the same tone finds nothing to excite.</Text></View>
-          <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>If B goes dark, the frequency did not change — the plate did. That is the lab’s central discovery, and you just made it.</Text></View>
-          <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>Damping is the exception worth noticing: it does not move the resonance, it blurs and weakens it. Steel is the near miss: about three times stiffer and three times denser, so its modes land only about 1% below aluminum’s — yet a resonance this sharp is still missed, and B goes dark.</Text></View>
+          <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>AT with sand on the lines: that plate has a mode at the locked frequency (its heat map is bright unless damping has lowered the peak). BETWEEN with a dark map: that plate has no mode near the locked frequency, so it barely moves.</Text></View>
+          <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>If B goes dark, remember that the frequency stayed the same and only the plate changed. That is the main idea of this lab.</Text></View>
+          <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>Damping is different: it does not move the resonance, but it blurs and weakens it. Steel is a near miss. It is about three times stiffer and three times denser than aluminum, so its modes land only about 1% below aluminum’s. The resonance is so sharp that the tone still misses it, and B goes dark.</Text></View>
         </>
       ) : (
         <Pressable
@@ -208,7 +208,7 @@ export function ChangeModule({ focused, help }: CymaticsModuleProps) {
           </Text>
         </Pressable>
       )}
-      <Text style={P.caption}>Both plates run whenever this module is open; the tone is locked, so there is nothing to adjust, only compare. For material, size and thickness, the scaling law behind the comparison is exact.</Text>
+      <Text style={P.caption}>Both plates run whenever this module is open. The tone is locked, so there is no frequency to set; you only compare. For material, size and thickness, the scaling law (the rule for how far each one shifts the resonance) is exact.</Text>
     </CymaticsRackLayout>
   );
 }

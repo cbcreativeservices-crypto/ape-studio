@@ -37,7 +37,7 @@ export const SIGNAL_BLURBS: Record<SignalKey, string> = {
   kick: 'A low thump that hits and dies fast. Peak meters catch it; slow averages barely move — the classic peak-vs-average lesson.',
   guitar: 'Plucked notes that ring and decay: an attack spike, then a long falling tail.',
   whitenoise: 'Every frequency at equal energy — constant hiss. Rock-steady on every meter, and bright, because each octave up holds more frequencies.',
-  pinknoise: 'Equal energy per OCTAVE — the calibration reference. As steady as white noise but darker: on the VU it is the stillest needle you will see. On an FFT analyzer (equal-width bands) drawn on a log-frequency axis it reads as a gentle −3 dB/octave downward slope; it reads flat only on a fractional-octave (constant-Q) RTA.',
+  pinknoise: 'Equal energy per OCTAVE — the calibration reference. As steady as white noise but darker: on the VU the needle holds almost still. On an FFT analyzer, like the one in this lab, it slopes gently down by 3 dB per octave. It reads flat only on an RTA (real-time analyzer) whose bands are each the same fraction of an octave wide.',
   snare: 'A sharp crack with a short rattle: a huge peak over a tiny average — the highest crest factor of the drums.',
   organ: 'Held, sustained chords at nearly constant level. Peak and average sit close together — the opposite of drums.',
   sine: 'One single frequency — the purest signal there is. Peak sits about 3 dB above RMS.',
@@ -740,7 +740,7 @@ export const EQ_FILTERS: {
     label: '1 kHz shelf',
     hz: 1000,
     kind: 'shelf',
-    blurb: 'Not a bump at all: everything well above 1 kHz moves together, by the same amount. A broad lift or cut, not a target — the tool for "too dull" or "too bright".',
+    blurb: 'Not a bump at all: everything well above 1 kHz moves together, by the same amount. It boosts or cuts a broad range instead of one spot — the tool for "too dull" or "too bright".',
   },
 ];
 

@@ -3,6 +3,7 @@
  * show what they promise. fxLabConfigs and fxAnim cannot be imported under node
  * (React Native, Skia), so their own functions are lifted out and RUN here, the
  * screenGuide_reverb idiom: the words and bands are checked, not just found.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -71,17 +72,17 @@ describe('2 + 5. Stereo Imaging Lab: BASS-MONO and PAN are said and shown', () =
   const vals = (width: number, pan: number, bass: number, fold: number) => ({ [P.widthPct]: width, [P.pan]: pan, [P.bassMonoHz]: bass, [P.monoFold]: fold });
 
   it('off and centred, the caption is the one it always was', () => {
-    assert.equal(caption(vals(100, 0, 0, 0)), 'The classic trade: width vs mono safety.');
+    assert.equal(caption(vals(100, 0, 0, 0)), 'More WIDTH sounds bigger, but more of the sound is lost in mono.');
   });
   it('BASS-MONO on tells the truth about what can change', () => {
     const c = caption(vals(100, 0, 120, 0));
     // 2026-12-05 (Stereo guide): the high-pass also shifts the SIDE's timing a little above 120 Hz, so the
     // 440 Hz tone does change (its L and R come out about 3 dB apart; test/walkthroughStereo re-runs it).
-    assert.match(c, /BASS-MONO 120 Hz: the SIDE is taken out below 120 Hz, more the lower it goes\./);
-    assert.match(c, /The filter also shifts the timing of the SIDE a little above 120 Hz, so on the 440 Hz tone L and R come out about 3 dB apart\./);
+    assert.match(c, /BASS-MONO 120 Hz: the SIDE is turned down below 120 Hz, and the lower the frequency, the more it is turned down\./);
+    assert.match(c, /At frequencies above 120 Hz, the filter also shifts the timing of the SIDE slightly, so on the 440 Hz tone L and R come out about 3 dB apart\./);
     assert.doesNotMatch(c, /nothing changes on the 440 Hz tone|only content below/);
     assert.match(c, /PINK NOISE · STEREO on headphones/);
-    assert.match(c, /a phone speaker will not reproduce it/);
+    assert.match(c, /a phone speaker cannot play lows this deep/);
   });
   it('with no SIDE left, BASS-MONO does not promise a change', () => {
     for (const v of [vals(0, 0, 120, 0), vals(100, 0, 120, 1)]) {
@@ -91,8 +92,8 @@ describe('2 + 5. Stereo Imaging Lab: BASS-MONO and PAN are said and shown', () =
     }
   });
   it('PAN off centre says the goniometer does not show it, both ways', () => {
-    for (const pan of [-1, 1]) assert.match(caption(vals(100, pan, 0, 0)), /shows WIDTH only, not PAN; watch the stage for PAN/);
-    assert.doesNotMatch(caption(vals(100, 0, 0, 0)), /the pan/);
+    for (const pan of [-1, 1]) assert.match(caption(vals(100, pan, 0, 0)), /shows WIDTH only, not PAN; watch the display at the top for PAN/);
+    assert.doesNotMatch(caption(vals(100, 0, 0, 0)), /the pan|\bPAN\b/);
   });
   it('the setting reaches the bezel and the stage', () => {
     const c = configOf('stereoConfig');
@@ -170,9 +171,9 @@ describe('4. Delay Lab: DAMP is said in dB', () => {
     }
   });
   it('DARK 2k and TAPE 6k state the real loss, and higher frequencies do lose more', () => {
-    assert.match(phrase(2000, 0.5), /loses 1\.0 dB at 1 kHz/);
-    assert.match(phrase(6000, 0.5), /loses 0\.1 dB at 1 kHz/);
-    assert.match(phrase(2000, 0.5), /higher frequencies lose more, so it is easier to hear on PINK/);
+    assert.match(phrase(2000, 0.5), /each repeat after the first loses another 1\.0 dB at 1 kHz/);
+    assert.match(phrase(6000, 0.5), /each repeat after the first loses another 0\.1 dB at 1 kHz/);
+    assert.match(phrase(2000, 0.5), /Higher frequencies lose more than that, so the damping is easier to hear on PINK/);
     assert.ok(loss(2000, 8000) > loss(2000, 1000));
   });
   it('says nothing when damping is off, and is honest with no feedback', () => {

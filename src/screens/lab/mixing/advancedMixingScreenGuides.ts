@@ -62,7 +62,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'This page marks where Beginning Mixing ends and this lab begins, and names the five dimensions you now handle across a big session.',
       'If you finished Beginning Mixing on this device, you see PREREQUISITE MET.',
       'If not, you see TWO WAYS IN: OPEN BEGINNING MIXING, or three short checks.',
-      'The goal chip at the foot reads Beginning Mixing complete, or Prove the foundations (3 checks).',
+      'The goal chip at the foot reads Beginning Mixing complete, or Show you know the basics (3 checks).',
     ],
     control: [
       'Tap OPEN BEGINNING MIXING to go back to the Beginning lab.',
@@ -81,7 +81,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'A professional mix job runs in order: plan, route, process, check how it translates, then deliver.',
     ],
     tryThis: [
-      'Haven’t finished Beginning Mixing? Take the three checks. Each explanation is a one-line refresher of a basic idea this lab leans on.',
+      'Haven’t finished Beginning Mixing? Take the three checks. Each explanation is a short refresher on a basic idea this lab leans on.',
       'Unsure about the channel path or the six routing terms? Tap OPEN BEGINNING MIXING and revisit those pages first.',
     ],
   },
@@ -104,7 +104,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'You can choose only three. A fourth tap adds nothing, and the line says “Three is the limit.” until you remove one.',
-      'With three chosen, the line reads “✓ Three named. Every decision from here negotiates around these.”',
+      'With three chosen, the line reads “✓ Three chosen. Every decision from here on should serve these three.”',
       'Your three are kept. The final page shows them at its top and asks, once the repair is delivered, whether it honored them.',
     ],
     teaches: [
@@ -113,7 +113,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Shared buses and reverbs are planned before the session sprawls, so every later move has a reason.',
     ],
     tryThis: [
-      'Choose three priorities, then tap a fourth. The line says “Three is the limit.”: nothing is added until you remove one, and that limit is the point.',
+      'Choose three priorities, then tap a fourth. The line says “Three is the limit.” Nothing is added until you remove one. The limit makes you decide what matters most.',
       'Open Reference analysis, then think of a song you know well. Where does its vocal sit, how wide is it, and how much low end does it have?',
     ],
   },
@@ -139,7 +139,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'This map is the same session you repair on the final page, so learning its routing now pays off later.',
     ],
     teaches: [
-      'A big session is organized, mapped and kept light enough for the computer to run before anyone mixes it.',
+      'Before anyone mixes a big session, it is organized, mapped and kept light enough for the computer to run.',
       'A routing map catches mistakes that tired ears miss late at night, such as a double route: one track reaching the mix bus by two paths.',
       'Insert order is a decision you can hear: the same processors in a different order give a different result.',
     ],
@@ -152,7 +152,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 4 · Groups, Subgroups & VCAs ──────────────────────────────────────────
   p4: {
     intro: {
-      learning: 'How a subgroup fader and a VCA both turn drums down but act at different points, and why one compressor on the whole kit glues differently from one per drum.',
+      learning: 'How a subgroup fader and a VCA both turn drums down but act at different points, and why one shared compressor glues the kit together and separate ones do not.',
       start: 'Tap PULL VCA −6 and PULL SUBGROUP −6 and read the line under the drawing: where does each cut act? With sound on, play ▶ KIT, NO COMP, ▶ ONE BUS COMP and ▶ PER-TRACK COMP too.',
     },
     seeing: [
@@ -201,9 +201,9 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Feedback prevention draws the LOOP nobody should patch, crossed out in red. The reverb return feeds the mix but has no send of its own, so no loop exists unless someone patches one.',
     ],
     teaches: [
-      'Aux sends make copies of any signal, sent anywhere, at any level.',
+      'An aux send copies a signal and can send that copy anywhere, at any level.',
       'A pre-fader copy ignores the channel fader, which suits a performer’s cue. A post-fader copy follows it, so the reverb stays in step with its source.',
-      'A send can feed a detector instead of an effect: the kick tells the bass compressor when to duck.',
+      'A send can feed a compressor’s detector (what decides when it acts), so the kick tells the bass when to duck.',
       'Advanced routing means knowing which copies exist and where each ends up.',
     ],
     tryThis: [
@@ -215,8 +215,8 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 6 · Parallel & Multibus Mixing ────────────────────────────────────────
   p6: {
     intro: {
-      learning: 'How parallel compression differs from an insert: the dry kit keeps its peaks on top while a crushed copy adds weight underneath, which the crest factor shows.',
-      start: 'Tap ▶ KIT DRY, ▶ INSERT COMP and ▶ PARALLEL (NY): the drawing redraws each path, even with sound off. With sound on, read PEAK, RMS and CREST on the measured line after each.',
+      learning: 'How parallel compression differs from an insert: the dry kit keeps its peaks while a heavily compressed copy adds weight underneath. The crest factor (peak above average) shows the difference.',
+      start: 'Tap ▶ KIT DRY, ▶ INSERT COMP and ▶ PARALLEL (NY): the drawing changes to show each path, even with sound off. With sound on, read PEAK, RMS and CREST on the measured line after each.',
     },
     seeing: [
       'INSERT VS PARALLEL, HEARD plays the kit three ways, matched in level: KIT DRY, INSERT COMP and PARALLEL (NY).',
@@ -230,7 +230,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'INSERT COMP crushes each drum (−30 dB threshold, 8:1, 1 ms attack, 90 ms release) and replaces the original signal.',
       'PARALLEL (NY) blends the same crushed copy, at −6 dB, under the untouched kit.',
-      'Each version is measured on your first ▶, or on its own once ready. Until then, the line reads “Play a version to measure its peak, RMS and crest factor.” Then CREST (peak above RMS) shows how much punch is left.',
+      'All three are measured after your first ▶, or quietly while you read. Until then, the line reads “Play a version to measure its peak, RMS and crest factor.” Then CREST (peak above RMS) shows how much punch is left.',
     ],
     teaches: [
       'Parallel processing keeps the untouched signal in charge, with a processed copy underneath.',
@@ -247,7 +247,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p7: {
     intro: {
       learning: 'How masking happens when parts share the same frequencies, and how complementary EQ clears a pocket for the lead vocal without touching its fader.',
-      start: 'Tap ▶ CROWDED, then ▶ COMPLEMENTARY, and watch the curves inside LEAD’S PRESENCE: they draw even with sound off. Then open each tool in THE ADVANCED TOOLKIT.',
+      start: 'Tap ▶ CROWDED, then ▶ COMPLEMENTARY, and watch the curves inside LEAD’S PRESENCE change, even with sound off. Then open each tool in THE ADVANCED TOOLKIT.',
     },
     seeing: [
       'COMPLEMENTARY EQ, HEARD plays two versions, matched in level: CROWDED and COMPLEMENTARY.',
@@ -262,17 +262,17 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'CROWDED shows one flat line, KEYS · GTR · LEAD — NO EQ, with the keys and guitar faders pushed up 2 dB.',
-      'COMPLEMENTARY cuts KEYS −5 dB and GTR −4 dB at 2.6 kHz, and lifts LEAD +2 dB in the same pocket.',
+      'At 2.6 kHz, COMPLEMENTARY sets KEYS −5 dB, GTR −4 dB and LEAD +2 dB: two cuts and one lift in the same band.',
       'At matched level, the lead comes forward without a fader move, because the space around it changed.',
     ],
     teaches: [
       'Masking: when two parts share a frequency range, the louder one hides the other there.',
-      'Complementary EQ cuts the crowd where the star lives and lifts the star gently in the same range.',
-      'Dynamic EQ cuts only when the masker plays; mid/side EQ treats center and sides apart.',
-      'Below about 120 Hz, a suggested starting point: decide which parts own the low end, and check in mono.',
+      'Complementary EQ cuts the competing parts where the lead needs room, and lifts the lead gently there.',
+      'Dynamic EQ cuts only when masking happens. Mid/side EQ treats the center and the sides separately.',
+      'A suggested starting point below about 120 Hz: decide which parts own the low end, and check the mix in mono.',
     ],
     tryThis: [
-      'Play CROWDED, then COMPLEMENTARY, and watch the three curves meet inside LEAD’S PRESENCE.',
+      'Play CROWDED, then COMPLEMENTARY, and watch the one flat line split into three curves inside LEAD’S PRESENCE.',
       'Read the check, then ask: is the collision there all the time, or only sometimes? Each tool in THE ADVANCED TOOLKIT answers a different case.',
     ],
   },
@@ -296,13 +296,13 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'In KICK DUCKS BASS, the bass compressor (−26 dB threshold, 8:1, 2 ms attack, 110 ms release) listens to the kick, not the bass.',
-      'Each kick hit presses the bass down for a moment, then it comes back: the low end takes turns.',
+      'Each kick hit presses the bass down for a moment, then it comes back, so kick and bass take turns in the low end.',
       'The dip is what you’re listening for, which is why this pair isn’t matched.',
     ],
     teaches: [
-      'Dynamics can be keyed (triggered) from another signal, so you can design movement, not just control level.',
+      'Dynamics can be keyed (triggered) from another signal, so a compressor can create movement in the mix as well as control level.',
       'Compression can be split across more than one stage: two gentle compressors in a row instead of one working hard.',
-      'Multiband, expansion, transient shaping and de-essing each target one part of the sound: a band, the quiet parts, the attack, the S sounds.',
+      'Multiband compression, expansion, transient shaping and de-essing each target one part of the sound: a band, the quiet parts, the attack, the S sounds.',
     ],
     tryThis: [
       'Press ▶ KICK DUCKS BASS and watch the gain line dip under each kick hit in the drawing. Can you hear the bass make room for the kick?',
@@ -329,10 +329,10 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'The first notch sits at 1 ÷ (2 × delay); the next ones step up by 1 ÷ delay. Peaks sit at whole multiples of 1 ÷ delay.',
       'Shorter delays put the first notch higher (0.5 ms: 1 kHz). Longer ones pull it down into the body of the sound (4 ms: 125 Hz).',
-      'Moving a mic about 34 cm moves the delay about 1 ms.',
+      'Moving a mic about 34 cm changes the delay by about 1 ms.',
     ],
     teaches: [
-      'Two mics on one source pick it up at different times. Summed, a comb of cancellations runs through the tone.',
+      'Two mics on one source pick it up at different times. When the two are added together, some frequencies cancel in an evenly spaced pattern, like the teeth of a comb.',
       'The arithmetic predicts exactly where the notches land.',
       'Polarity flips a waveform upside down; it can’t undo a delay. A time offset needs alignment: move the mic, or delay one track.',
     ],
@@ -364,9 +364,9 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'BIG HALL shows the longer tail on the plot, and the same parts sound farther back and farther apart.',
     ],
     teaches: [
-      'Depth is set design: several spaces at different distances, shaped returns, tempo-locked delays.',
+      'Building depth is like designing a stage set: you place several spaces at different distances, shape their returns, and lock delays to the tempo.',
       'Pre-delay is a distance cue: a longer gap before the reverb keeps a part up front. A return can be shaped with EQ too, which changes what the space adds.',
-      'The question is never which reverb is best, but how far away each part should live.',
+      'Instead of asking which reverb is best, ask how far away each part should sound.',
     ],
     tryThis: [
       'Play TIGHT ROOM, then BIG HALL, and compare the two decay curves. Listen to the lead: does it move back as the tail grows?',
@@ -383,7 +383,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     seeing: [
       'THE DRIVE, HEARD runs the full session through a soft saturator (it rounds peaks off gently): CLEAN, GENTLE DRIVE and HARD DRIVE, matched in level.',
       'The drive plot shows how hard your pick pushes into the saturator.',
-      'THE TOOLKIT (under GO DEEPER ▾): What saturation adds; Tape, console, tube; Clipping as a tool; Level-matched evaluation. Then a check on an instantly “bigger” plugin.',
+      'THE TOOLKIT (under GO DEEPER ▾): What saturation adds; Tape, console, tube; Clipping as a tool; Level-matched evaluation. Below is a check about a plugin that sounds “bigger” right away.',
     ],
     control: [
       'Tap ▶ CLEAN, ▶ GENTLE DRIVE or ▶ HARD DRIVE to hear each version. The plot switches to the one you pressed.',
@@ -393,12 +393,12 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'GENTLE DRIVE pushes the bus 6 dB into the saturator. HARD DRIVE pushes it 14 dB.',
       'The harder the push, the more the peaks are rounded off and the more new harmonics appear.',
-      'Matched in level, only the color is left: gentle drive sounds denser; hard drive costs you duller transients (the sharp start of each hit) and a fizzy top end.',
+      'Matched in level, only the color is left: gentle drive sounds denser; hard drive dulls the transients (the sharp start of each hit) and makes the top end fizzy.',
     ],
     teaches: [
       'Saturation adds harmonics that were never played. Gently, it adds weight and glue; pushed too hard, it becomes audible distortion.',
       'Saturation also adds loudness, so it is judged at matched level.',
-      'Tape, console and tube are different curves of the same idea: rounding the peaks and adding harmonics.',
+      'Tape, console and tube each have their own curve, but they do the same job: they round the peaks and add harmonics.',
     ],
     tryThis: [
       'Play GENTLE DRIVE, then HARD DRIVE, and listen to the kick and snare hits. Which version keeps their front edge?',
@@ -413,7 +413,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       start: 'Read the right-hand column first: it shows which parts lose the most in mono, even with sound off. With sound on, play ▶ AS MIXED, then ▶ WIDENED 1.6×, then ▶ WIDENED → MONO.',
     },
     seeing: [
-      'WIDTH AND ITS INVOICE, HEARD plays the session three ways, matched in level: AS MIXED, WIDENED 1.6× and WIDENED → MONO (the widened mix folded to one channel).',
+      'WIDTH AND ITS COST IN MONO, HEARD plays the session three ways, matched in level: AS MIXED, WIDENED 1.6× and WIDENED → MONO (the widened mix folded to one channel).',
       'WHERE EACH PART SITS — AND WHAT MONO COSTS IT shows each part’s pan, with a right-hand column of what it loses in a mono fold.',
       'Below it, read THE STABLE-CENTER RULE before you answer the check.',
     ],
@@ -428,7 +428,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Mid/side splits a stereo signal into the center (mid: what left and right share) and the difference (side: what they don’t).',
-      'Width added by turning up the side is energy a mono fold can’t keep.',
+      'Width added by turning up the side signal disappears when the mix is folded to mono.',
       'A suggested starting point, not a rule: kick, bass and lead at a solid center, and every width move checked in mono.',
     ],
     tryThis: [
@@ -440,7 +440,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 13 · Advanced Automation ──────────────────────────────────────────────
   p13: {
     intro: {
-      learning: 'Automation can design a whole section: several parts move at once, some up and some down, so a chorus feels like a different place, not just a louder one.',
+      learning: 'Automation can shape a whole section: several parts move at once, some up and some down, so a chorus feels like a new section even at the same loudness.',
       start: 'Tap ▶ STATIC, then ▶ SECTION-DESIGNED, and watch the lanes change where VERSE · BARS 1–2 meets CHORUS · BARS 3–4. Find the one lane that goes down.',
     },
     seeing: [
@@ -456,11 +456,11 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'In STATIC, every lane stays flat at its fader level: LEAD at −3 dB, KEYS at −11 dB.',
       'In SECTION-DESIGNED, LEAD goes −3 to 0 dB (▲ +3 dB), BGV PAD −∞ to −4 dB (▲ ENTERS), PERC ▲ +6 dB, GTR ▲ +2 dB.',
-      'KEYS go the other way: −9 to −13 dB (▼ −4 dB). Contrast is built by giving as well as taking.',
+      'KEYS go the other way: −9 to −13 dB (▼ −4 dB). Contrast comes from turning some parts down as well as turning others up.',
     ],
     teaches: [
       'Advanced automation designs whole sections: several parts move at once, some in opposite directions.',
-      'A chorus can be a different place, not just a louder one, because the balance itself changes.',
+      'When the balance between the parts changes, a chorus can sound different from the verse even if it is no louder.',
       'Automation can act on one channel, a whole group, a plugin or a whole section; each scale suits a different job.',
     ],
     tryThis: [
@@ -473,7 +473,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p14: {
     intro: {
       learning: 'Why processing on the mix bus usually stays gentle: it touches everything at once, and pushing it for loudness starts mastering before the mix is finished.',
-      start: 'Tap ▶ CONSERVATIVE CHAIN, ▶ NO BUS CHAIN and ▶ OVERCOOKED and watch the drawing change, even with sound off. With sound on, ask whether you miss the chain, and listen for pumping.',
+      start: 'Tap ▶ CONSERVATIVE CHAIN, ▶ NO BUS CHAIN and ▶ OVERCOOKED and watch the drawing change, even with sound off. With sound on, ask whether NO BUS CHAIN sounds worse. On OVERCOOKED, listen for the level pumping with the beat.',
     },
     seeing: [
       'THE BUS CHAIN, THREE WAYS plays the mix with NO BUS CHAIN, CONSERVATIVE CHAIN and OVERCOOKED, matched in level, so you judge tone and movement, not loudness.',
@@ -492,7 +492,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     teaches: [
       'The mix bus carries every part at once, so anything you put there changes everything. That’s why its processing usually stays conservative.',
       'A useful test: bus processing should be missed when you bypass it, not noticed while it’s on.',
-      'Chasing a loudness number on the mix bus is mastering started too early. Leave headroom and finish the mix.',
+      'Chasing a loudness number on the mix bus means you have started mastering too early. Leave headroom and finish the mix.',
     ],
     tryThis: [
       'Play CONSERVATIVE CHAIN, then NO BUS CHAIN: do you miss it? Then try OVERCOOKED and listen for the pumping.',
@@ -503,7 +503,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 15 · Translation & Quality Control ────────────────────────────────────
   p15: {
     intro: {
-      learning: 'Translation means a mix survives other systems, volumes and formats. LUFS and true peak are delivery’s shared ruler, and normalized playback turns louder files down.',
+      learning: 'Translation means a mix survives other systems, volumes and formats. LUFS and true peak are the standard delivery measurements, and normalized playback turns louder files down.',
       start: 'Tap TRIM 0 dB, then MEASURE. Tap TRIM −3 dB and MEASURE again, and compare the LOUDNESS and TRUE PEAK tiles. Then play ▶ THE MIX and ▶ MONO.',
     },
     seeing: [
@@ -524,8 +524,8 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Translation asks whether a mix survives other systems, volumes and formats.',
-      'LUFS and true peak are the delivery world’s shared ruler, not an artistic target.',
-      'On normalized playback, a louder file is turned down to match the rest. What survives is the mix, not the number.',
+      'LUFS and true peak are the standard measurements for delivery. They are not artistic targets.',
+      'On normalized playback, a louder file is turned down to match the rest. After that, the extra loudness is gone, and what people hear is the mix itself.',
     ],
     tryThis: [
       'MEASURE at TRIM 0 dB, then at TRIM −3 dB. LOUDNESS drops by 3 LU and TRUE PEAK by 3 dB.',
@@ -537,7 +537,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p16: {
     intro: {
       learning: 'What stems, tracks and alternate mixes are, and why every stem must start at the same time, run the same length and carry a clear name.',
-      start: 'Tap Tracks vs multitracks vs stems and watch the timeline mark what it means. Then open Identical starts & lengths and see how the stems line up.',
+      start: 'Tap Tracks vs multitracks vs stems and watch the timeline mark the part that card is about. Then open Identical starts & lengths and see how the stems line up.',
     },
     seeing: [
       'THE DELIVERABLES VOCABULARY shows a five-stem delivery the way it lands on the receiving engineer’s timeline.',
@@ -549,17 +549,17 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Answer the check about a request for “the stems”.',
     ],
     changes: [
-      'Each card you open adds its explanation and points the timeline at its subject, so you see each idea on a real delivery.',
+      'Each card you open adds its explanation and marks its subject on the timeline, so you see each idea on a real delivery.',
       'Opening all five cards meets the first goal chip.',
     ],
     teaches: [
       'Stems are rendered submixes (groups of parts bounced to audio) that sum back to the mix. Tracks and multitracks are the raw recordings.',
       'Alternate mixes are the same mix with planned subtractions: instrumental, a cappella, TV mix, clean, performance.',
-      'Every stem starts at the same time and runs the same length, with a name that says what, which version, when.',
+      'Every stem starts at the same time and runs the same length, with a name that says what it is, which version it is and when it was made.',
     ],
     tryThis: [
       'Open Identical starts & lengths and look at how the stems line up on the timeline. What would happen if one started late?',
-      'Open Standard stem sets: a common ask is drums, bass, music, vocals and FX, agreed on before you bounce.',
+      'Open Standard stem sets: a common request is drums, bass, music, vocals and FX, agreed on before you bounce.',
     ],
   },
 
@@ -570,7 +570,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       start: 'Tap RUN THE NULL TEST and wait for it to finish. Then compare the residue under CLEAN BUS with the residue under BUS COMP ON FULL MIX.',
     },
     seeing: [
-      'RUN IT — REAL MATH ON THE REAL SESSION: a null-test drawing and the RUN THE NULL TEST button.',
+      'RUN THE NULL TEST ON THIS SESSION: a null-test drawing and the RUN THE NULL TEST button.',
       'Two stems, rhythm (kick, snare, percussion, bass) and everything else, are summed, then compared with the full mix.',
       'After the run, CLEAN BUS and BUS COMP ON FULL MIX each show a residue in dB (what’s left when the two don’t cancel) and a verdict.',
     ],
@@ -581,16 +581,16 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'With a clean mix bus, the stems rebuild the mix: the residue falls far below −60 dB and reads NULLS ✓.',
       'Put a bus compressor (−18 dB, 4:1) on the full mix only, and the stems can’t rebuild it: BROKEN ✗. A compressor is nonlinear: its output isn’t a scaled copy of its input.',
-      'The compressor reacted to the whole mix, something no separate stem ever heard.',
+      'The compressor reacted to the whole mix at once, and neither stem contains the whole mix.',
     ],
     teaches: [
       'The stem contract: summed together, the stems must rebuild the approved mix.',
-      'A null test proves it: flip the polarity of one version, add the two, and measure what refuses to disappear.',
+      'A null test proves it: flip the polarity of one version, add the two, and measure what is left.',
       'Stem specs must say what happens to mix-bus processing: printed onto each stem, sent separately, or documented.',
     ],
     tryThis: [
-      'Run the test and compare the two residue numbers: the clean bus nulls, the compressed one leaves a residue.',
-      'Read the BUS COMP ON FULL MIX residue: it is the compressor’s reaction to the whole mix, which no single stem ever met.',
+      'Run the test and compare the two residue numbers: the clean bus nulls, but the compressed one leaves a clear residue.',
+      'Read the BUS COMP ON FULL MIX residue: it is the change the compressor made to the whole mix, and the stems don’t contain that change.',
     ],
   },
 
@@ -617,7 +617,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Delivery is a craft: version names, aligned files, documentation and an archive.',
-      'A checklist is checked, not remembered: late in a long session, memory skips steps.',
+      'Check every line instead of trusting your memory. Late in a long session, it is easy to skip a step.',
       'The engineer whose files are named, aligned and documented right gets called again.',
     ],
     tryThis: [
@@ -630,12 +630,12 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p19: {
     intro: {
       learning: 'How diagnosis works: hear a symptom, name its real cause and choose the smallest repair, across three classic mix complaints.',
-      start: 'Read the complaint in CASE 1 — “IT’S MUDDY” and decide what’s wrong; answer the case’s check. With sound on, play ▶ MUDDY FLAWED first and ▶ MUDDY REPAIRED after, and compare.',
+      start: 'Read the complaint in CASE 1 — “IT’S MUDDY”. With sound on, play ▶ MUDDY FLAWED. Decide what’s wrong and answer the case’s check, then play ▶ MUDDY REPAIRED and compare.',
     },
     seeing: [
       'Three cases: CASE 1 — “IT’S MUDDY”, CASE 2 — “IT’S HARSH”, CASE 3 — “THE VOCAL IS BURIED”.',
-      'Each card: the symptom, a flawed and a repaired version, a drawing, and a diagnosis check.',
-      'The drawing hides its names and values until you answer that case’s check or play its repair, so your ears decide first.',
+      'Each card has the symptom, a flawed and a repaired version, a drawing, and a diagnosis check.',
+      'The drawing hides its values until you answer that case’s check or play its repair, so your ears decide first.',
     ],
     control: [
       'Tap ▶ MUDDY FLAWED or ▶ MUDDY REPAIRED to hear each version, matched in level. HARSH and BURIED have the same pair of buttons.',
@@ -650,7 +650,7 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     teaches: [
       'Diagnosis: hear a symptom, name the cause, choose the smallest repair.',
       'A complaint like “muddy” or “buried” describes what a listener hears, not its cause. Finding the cause is your job.',
-      'Matched in level, flawed against repaired shows what the repair really changed, not just how loud it is.',
+      'Comparing the flawed and repaired versions at matched level shows what the repair really changed, because neither one is louder.',
     ],
     tryThis: [
       'Diagnose each case from the FLAWED version alone before you play the repair.',
@@ -672,17 +672,17 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     control: [
       'Tap ▶ THE HANDOFF to hear the flawed mix, then answer THE HANDOFF — YOUR DIAGNOSIS.',
-      'Each console channel has Ø (polarity flip), PAN, MUTE and a fader. Tap a channel’s name tape at its foot to solo it. HIGH-PASS THE KEYS (220 Hz) switches a filter on the keys.',
+      'Each console channel has Ø (polarity flip), PAN, MUTE and a fader. Tap a channel’s name tape at its foot to solo it. HIGH-PASS THE KEYS (220 Hz) is an on/off filter that cuts the low end of the keys.',
       'BACK TO THE FLAWED HANDOFF resets the console so you can start again.',
-      '▶ THE HANDOFF, ▶ YOUR REPAIR and ▶ REPAIR, MONO compare your work, matched in level. When you’re satisfied, tap 7 · Deliver: you mark that step yourself, on your honor.',
+      '▶ THE HANDOFF, ▶ YOUR REPAIR and ▶ REPAIR, MONO let you compare your work with the handoff, matched in level. When you’re satisfied, tap 7 · Deliver: you mark that step yourself, on your honor.',
     ],
     changes: [
-      '1 · Diagnose is ✓ by the check. 2 · Rebuild the balance is ✓ with LEAD at −2 dB or higher, GTR at +1 dB or lower, and four channels changed.',
-      '3 · Clear the mud is ✓ when the keys are high-passed. Steps 4 and 5 are ✓ when YOUR REPAIR plays: tamer sends and gentle 2:1 glue.',
-      '6 · Translation check is ✓ when REPAIR, MONO plays. All seven ✓ shows DELIVERED, with your page 2 priorities read back.',
+      '1 · Diagnose turns ✓ when you pass the check. 2 · Rebuild the balance needs LEAD at −2 dB or higher, GTR at +1 dB or lower, and at least four channels changed.',
+      '3 · Clear the mud needs the keys high-passed. Steps 4 and 5 turn ✓ when you play YOUR REPAIR, with lower sends and gentle 2:1 glue.',
+      '6 · Translation check turns ✓ when you play REPAIR, MONO. With all seven ✓, DELIVERED shows your page 2 priorities.',
     ],
     teaches: [
-      'Repairing a mix you didn’t start is the whole job in one: diagnose, repair, glue, check in mono, deliver.',
+      'Repairing a mix you didn’t start is the whole job in one project: diagnose, repair, glue, check in mono, deliver.',
       'The tools that build a mix are the tools that fix one.',
       'A habit worth keeping: at the end of every mix, ask whether it honored the priorities you set.',
     ],
@@ -707,11 +707,11 @@ export function advancedMixingPageGuide(index: number): ScreenGuide | undefined 
 export const ADVANCED_MIXING_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'Where you stand in the advanced mixing workflow: which stages, from planning and routing to delivery and repair, you have worked through and which are still ahead.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. Tap any row to jump to it.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. Tap any row to jump to it.',
   },
   seeing: [
     'This is WHAT’S LEFT. Once every page is done, the title changes to LAB COMPLETE.',
-    'Each page you haven’t finished is listed by number and name, with its own goals. HOW A PAGE COUNTS says once how a page is credited.',
+    'Each page you haven’t finished is listed by number and name, with its own goals. HOW A PAGE COUNTS explains how a page is credited.',
     'Finished pages fold into one ✓ CREDITED line, or ✓ DONE if you’re not signed in.',
   ],
   control: [
@@ -719,15 +719,15 @@ export const ADVANCED_MIXING_END_GUIDE: ScreenGuide = {
     'Tap REVIEW ▾ on the ✓ line to unfold your finished pages, then tap one to open it again. HIDE ▴ folds them away.',
     'PRACTICE AGAIN FROM THE START opens page 1, Before You Begin. It clears nothing.',
     'DONE · BACK TO LABS takes you out of the lab, back to the screen you opened it from.',
-    'On the strip, ‹ PREV returns to the page you were on and ⏮ opens page 1. The WHAT’S LEFT readout lists every page, with ✓ on the ones you’ve done.',
+    'On the strip, ‹ PREV returns to the page you were on and ⏮ opens page 1. Tap the WHAT’S LEFT readout for a list of every page, with ✓ on the ones you’ve done.',
   ],
   changes: [
-    'A page is done when every goal chip at its foot shows ✓; with sound off, a ▶ tap counts as looked at. NEXT and FINISH don’t mark a page done.',
-    'Before You Begin counts as soon as you open it with Beginning Mixing finished on this device, or once you pass its three checks.',
+    'A page is done when every goal chip at its foot shows ✓; with sound off, tapping ▶ still counts. NEXT and FINISH don’t mark a page done.',
+    'Before You Begin counts as soon as you open it if you finished Beginning Mixing on this device, or once you pass its three checks.',
     'Signed in, your finished pages are saved to your account. They still read ✓ CREDITED after START OVER (PRACTICE) in the strip’s page list.',
   ],
   teaches: [
-    'An advanced mix moves through stages: set priorities, organize and route, process, check how it translates, deliver stems and files, then diagnose and repair.',
+    'An advanced mix has stages: set priorities, organize and route, process, check how it translates, then deliver stems and files. This lab ends with a mix to repair.',
     'The stages lean on each other: a clear routing map makes a late repair fast, and stems only rebuild the mix if bus processing was planned.',
     'Real mixes loop back: a mono or loudness check near the end often sends you back to routing, EQ or space.',
   ],

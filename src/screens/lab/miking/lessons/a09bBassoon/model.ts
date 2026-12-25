@@ -27,7 +27,7 @@ const start = (z: Omit<DocumentedZone, 'start'>, gen: Iterable<MicPose>): Docume
 const DPA_Z: Omit<DocumentedZone, 'start'> = {
   id: 'bsn.dpa',
   label: 'Facing the keys, a third of the way down from the bell',
-  band: 'Try about 15–20 cm (6–8 in) from the long joint, one third of the way down from the bell, aimed at the keys — so the holes and some bell are heard.',
+  band: 'Try about 15–20 cm (6–8 in) from the long joint, one third of the way down from the bell, aimed at the keys — so the mic hears the holes and some of the bell.',
   kind: 'sourced',
   src: 'DPA-BSN',
   quote: 'Aim the mic at the fingering holes, a third of the length up from the bell, at a distance of 15-20 cm.',
@@ -39,8 +39,8 @@ const DPA_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 30, prov: ill('aimed at the keys: within 30°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.third, N_THIRD, 40, 150, 200),
-  tendency: 'A focused spot: the open holes below and some of the bell above, with key action present. Compare the very lowest note with middle and high passages.',
-  checks: ['The bell beside the head, the hands and the pivot stay clear of the mic and boom', 'The lowest note against middle and high passages', 'Key action at this distance'],
+  tendency: 'A focused spot: the open holes below and some of the bell above, with some key noise. Compare the very lowest note with middle and high passages.',
+  checks: ['The mic and boom clear of the hands, the bell beside the head and the bassoon as it pivots', 'The lowest note against middle and high passages', 'Key action at this distance'],
 };
 
 const FOOT_Z: Omit<DocumentedZone, 'start'> = {
@@ -65,7 +65,7 @@ const FOOT_Z: Omit<DocumentedZone, 'start'> = {
 const SIDE_Z: Omit<DocumentedZone, 'start'> = {
   id: 'bsn.side',
   label: 'On the player’s right, 45° down at the keys',
-  band: 'For a room-friendly view: try about 0.9–1.2 m (3–4 ft) away on the player’s right side, up high, aimed about 45° down at the keys.',
+  band: 'To hear more of the room: try about 0.9–1.2 m (3–4 ft) away on the player’s right side, up high, aimed about 45° down at the keys.',
   kind: 'sourced',
   src: 'MDAT',
   quote: 'Bassoon — Place the microphone 3-4 feet away on the player’s right side. Aim the microphone 45 degrees down at the keys. You can add more microphones if needed such as at the top by the bell.',
@@ -77,14 +77,14 @@ const SIDE_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 25, prov: ill('aimed at the keys: within 25°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.holes, SIDE_DIR, 30, 900, 1220),
-  tendency: 'The whole bassoon from its right side, the holes and the bell blending, with the room. Farther from the keys’ clicks; more of the neighbors.',
+  tendency: 'The whole bassoon from its right side, the holes and the bell blending, with the room. Fewer key clicks, but more of the neighbors.',
   checks: ['The stand clear of the aisle and the next chair', 'The bell’s lowest note from this side', 'How much of the neighbors it hears'],
 };
 
 const BELL_Z: Omit<DocumentedZone, 'start'> = {
   id: 'bsn.bell',
   label: 'Higher, toward the bell',
-  band: 'To compare: try a mic about 12–30 cm from the bell’s top, aimed at it — then play the whole range, not only the lowest note.',
+  band: 'To compare: try a mic about 12–30 cm (5–12 in) from the bell’s top, aimed at it — then play the whole range, not only the lowest note.',
   kind: 'sourced',
   src: 'MDAT',
   quote: 'You can add more microphones if needed such as at the top by the bell.',
@@ -96,14 +96,14 @@ const BELL_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 35, prov: ill('aimed at the bell: within 35°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.bell, BELL_AXIS, 45, 120, 300),
-  tendency: 'More of the very lowest note — every hole closed, it leaves from here — and less of the open holes. A comparison or a second mic, not a whole-bassoon view on its own.',
+  tendency: 'More of the very lowest note, which leaves from here with every hole closed, and less of the open holes. A comparison or a second mic, not a whole-bassoon view on its own.',
   checks: ['The lowest note against everything above it', 'The bell’s movement as the player breathes', 'The stand and boom clear of the player’s head'],
 };
 
 const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   id: 'bsn.clip',
   label: 'Miniature on the bell joint, aimed down at the keys',
-  band: 'On a strap around the bell joint, bring the capsule about 3–13 cm out and aim it DOWN the instrument toward the keys — not into the bell. With a longer gooseneck, look farther down toward the wing joint’s keys.',
+  band: 'With the mic on a strap around the bell joint, bring the capsule about 3–13 cm (1–5 in) out and aim it DOWN the instrument toward the keys — not into the bell. With a longer gooseneck, aim it farther down, toward the wing joint’s keys.',
   kind: 'sourced',
   src: 'DPA-BSN',
   quote: 'fixed around the bassoon at the top, close to the bell, but not necessarily pointed into the bell! Point it downward, toward the keys (DPA-MOUNT: … the 4099U bassoon … point it towards the upper joint)',
@@ -115,7 +115,7 @@ const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 45, dir: DOWN_INSTRUMENT, prov: ill('aimed down the instrument, toward the keys: within 45°') },
   requires: { micTypeIds: ['wwMini'] },
   draw: draws(A.clip, N_THIRD, 75, 30, 130),
-  tendency: 'A steady close sound that moves with the bassoon — isolation for a loud stage. It can overstate some keys and miss the bell’s lowest note; aimed farther down the instrument, the range tends to even out.',
+  tendency: 'A close sound that stays steady because the mic moves with the bassoon, with good isolation on a loud stage. It can overstate some keys and miss the bell’s lowest note; if you aim it farther down the instrument, the range tends to even out.',
   checks: ['A clip made for this bassoon, with the player’s agreement — never on the bocal', 'Nothing over an open hole, a rod, a pad or a connection between joints', 'The cable clear of the hands and the seat strap'],
 };
 

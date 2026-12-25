@@ -47,9 +47,9 @@ function useFocusedSafe(): boolean {
 
 const fmtHz = (hz: number) => (hz >= 1000 ? `${(hz / 1000).toFixed(2)} kHz` : `${Math.round(hz)} Hz`);
 const BORE_WORDS: Record<Bore, { name: string; left: string; right: string; series: string }> = {
-  open: { name: 'OPEN AT BOTH ENDS', left: 'OPEN (THE EMBOUCHURE)', right: 'OPEN END', series: 'every whole-number multiple: ×1, ×2, ×3 …' },
-  closed: { name: 'CLOSED AT THE REED', left: 'CLOSED (THE REED)', right: 'OPEN END', series: 'only the odd multiples: ×1, ×3, ×5 …' },
-  cone: { name: 'A CONE FROM THE REED', left: 'THE CONE’S TIP (THE REED)', right: 'OPEN END', series: 'every whole-number multiple: ×1, ×2, ×3 …' },
+  open: { name: 'OPEN AT BOTH ENDS', left: 'OPEN (THE EMBOUCHURE)', right: 'OPEN END', series: 'every whole-number multiple (×1, ×2, ×3 …)' },
+  closed: { name: 'CLOSED AT THE REED', left: 'CLOSED (THE REED)', right: 'OPEN END', series: 'only the odd multiples (×1, ×3, ×5 …)' },
+  cone: { name: 'A CONE FROM THE REED', left: 'THE CONE’S TIP (THE REED)', right: 'OPEN END', series: 'every whole-number multiple (×1, ×2, ×3 …)' },
 };
 
 export type WindSoundConfig = {
@@ -186,7 +186,7 @@ export function makeWindSoundPage(cfg: WindSoundConfig): (p: PageProps) => React
       { k: 'NOTE', v: st.name, sub: `${fmtHz(st.hz)}${st.n > 1 ? ' · upper' : ''}`, flex: 0.9 },
       { k: 'LEAVES FROM', v: st.hole > 0 ? `HOLE ${st.hole}` : endWord, tint: '#ffc64d', flex: 1.1 },
       { k: 'TUBE', v: `${Math.round(st.L / 10)} cm`, flex: 0.8 },
-      { k: 'UNDER CUTOFF', v: below == null ? '—' : `${below}`, sub: below == null ? 'not measured' : 'partials', flex: 1.1 },
+      { k: 'UNDER CUTOFF', v: below == null ? '—' : `${below}`, sub: below == null ? 'not measured' : below === 1 ? 'partial' : 'partials', flex: 1.1 },
     ];
     const pipeParams: DockParam[] = [
       // Four resonances: tap choices, not a fader (owner 2026-10-14, slider audit #5).
@@ -228,7 +228,7 @@ export function makeWindSoundPage(cfg: WindSoundConfig): (p: PageProps) => React
     const pipeBezel: BezelItem[] = [
       { k: 'RESONANCE', v: `${mode}`, flex: 0.9 },
       { k: 'PITCH', v: `× ${harmonic}`, flex: 0.8 },
-      { k: 'STILL POINTS', v: `${still}`, sub: 'open ends count', flex: 1.1 },
+      { k: 'STILL POINTS', v: `${still}`, sub: 'open ends included', flex: 1.1 },
       { k: 'OVERBLOWS', v: overblowRatio(bore) === 3 ? 'A TWELFTH' : 'AN OCTAVE', flex: 1.1 },
     ];
 
@@ -250,7 +250,7 @@ export function makeWindSoundPage(cfg: WindSoundConfig): (p: PageProps) => React
         well: (
           <>
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-            <Landing looking={`The ${lesson.noun.one}, its keys toward you · one note (${demo.name})`} prompt="Go EVENT by EVENT through it, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
+            <Landing looking={`The ${lesson.noun.one}, its keys toward you · one note (${demo.name})`} prompt="Go EVENT by EVENT through the drawing, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
             <Card>
               <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stage.text}</Point>
             </Card>
@@ -286,11 +286,11 @@ export function makeWindSoundPage(cfg: WindSoundConfig): (p: PageProps) => React
             <Card>
               <Point title={st.hole > 0 ? `HOLE ${st.hole} IS THE FIRST OPEN HOLE` : `EVERY HOLE CLOSED · THE ${endWord}`}>
                 {st.hole > 0
-                  ? `The air column behaves as if the tube ended just past the first open hole: here it sounds about ${Math.round(st.L / 10)} cm long, and most of this note leaves from that hole${edge ? ' — and from the embouchure hole, always' : ''}. One note higher opens the next hole along, nearer the player’s end of the tube.`
-                  : `With every hole closed the whole tube sounds — its lowest note — and the sound leaves from the ${endWord.toLowerCase()}${edge ? ' and the embouchure hole' : ''}.`}
+                  ? `The air column behaves as if the tube ended just past the first open hole: here the part that sounds is about ${Math.round(st.L / 10)} cm long, and most of this note leaves from that hole${edge ? ' — and some always leaves from the embouchure hole' : ''}. One note higher opens the next hole along, nearer the player’s end of the tube.`
+                  : `With every hole closed, the whole tube sounds${st.n > 1 ? '' : ' and gives its lowest note'}, and the sound leaves from the ${endWord.toLowerCase()}${edge ? ' and the embouchure hole' : ''}.`}
                 {st.n > 1 ? ` This note is in the upper register: the same holes as the note ${spec.bore === 'closed' ? 'a twelfth' : 'an octave'} below, but the air column now vibrates in its next, higher pattern (resonance ${st.n}).` : ''}
               </Point>
-              <Point title="ABOVE THE CUTOFF">{spec.cutoff.hz == null ? `The frequency above which the open holes stop letting the sound out has not been measured for this ${lesson.noun.one} — the upper partials of every note still travel on toward the ${endWord.toLowerCase()}.` : `Every note is a mix of frequencies, called partials. Partials below about ${spec.cutoff.words} leave mostly by the first open holes; higher partials travel on past them and leave by holes farther down and the ${endWord.toLowerCase()} — so even a low note’s upper partials reach the ${endWord.toLowerCase()}.`}</Point>
+              <Point title="ABOVE THE CUTOFF">{spec.cutoff.hz == null ? `Every note is a mix of frequencies, called partials. Above a certain frequency, called the cutoff, the open holes stop letting the sound out. The cutoff has not been measured for this ${lesson.noun.one}, but the upper partials of every note still travel on toward the ${endWord.toLowerCase()}.` : `Every note is a mix of frequencies, called partials. Partials below the cutoff (${spec.cutoff.words}) leave mostly by the first open holes; higher partials travel on past them and leave by holes farther down and the ${endWord.toLowerCase()} — so even a low note’s upper partials reach the ${endWord.toLowerCase()}.`}</Point>
             </Card>
             <Note>{cfg.notesNote}</Note>
           </>
@@ -310,10 +310,10 @@ export function makeWindSoundPage(cfg: WindSoundConfig): (p: PageProps) => React
               n={mode}
               swing={pipeSwing}
               ends={{ left: BORE_WORDS[bore].left, right: BORE_WORDS[bore].right }}
-              accessibilityLabel={`An ideal pipe, ${BORE_WORDS[bore].name.toLowerCase()}, in resonance ${mode}: ${harmonic} times the lowest pitch, with ${still} still points along it.`}
+              accessibilityLabel={`An ideal pipe, ${BORE_WORDS[bore].name.toLowerCase()}, in resonance ${mode}: ${harmonic} times the lowest pitch, with ${still} still ${still === 1 ? 'point' : 'points'} along it.`}
             />
           ),
-          badge: `An ideal pipe, ${BORE_WORDS[bore].name.toLowerCase()} · the pressure along it beneath · drag SWING by hand · silent`,
+          badge: `An ideal pipe, ${BORE_WORDS[bore].name.toLowerCase()} · the pressure along it drawn beneath · drag SWING by hand · silent`,
           bezel: pipeBezel,
           params: pipeParams,
           initialParam: 'swing',
@@ -324,10 +324,10 @@ export function makeWindSoundPage(cfg: WindSoundConfig): (p: PageProps) => React
             <Card>
               <Point title={`${BORE_WORDS[bore].name} · RESONANCE ${mode} · ×${harmonic}`}>
                 {bore === 'closed'
-                  ? `Closed at the reed, the pressure swings most there and stays still at the open end — so only odd multiples fit: ×1, ×3, ×5 and so on. The next resonance up is ×3, a twelfth: the register key jumps there.`
+                  ? `In a pipe closed at the reed, the pressure swings most there and stays still at the open end, so only odd multiples of the lowest pitch fit: ×1, ×3, ×5 and so on. The next resonance up is ×3, a twelfth (an octave and a fifth): a clarinet’s register key makes the note jump there.`
                   : bore === 'open'
-                    ? `Open at both ends, the pressure stays still at both: every whole-number multiple fits: ×1, ×2, ×3 and so on. The next resonance up is ×2, an octave: blow a little harder and a flute or a piccolo jumps there.`
-                    : `A cone from the reed’s end behaves like a pipe open at both ends: every whole-number multiple fits — ×1, ×2, ×3 and so on — and the next resonance up is ×2 — an octave.`}
+                    ? `In a pipe open at both ends, the pressure stays still at both ends, so every whole-number multiple of the lowest pitch fits: ×1, ×2, ×3 and so on. The next resonance up is ×2, an octave: blow a little harder and a flute or a piccolo jumps there.`
+                    : `A cone-shaped tube with its tip near the reed behaves like a pipe open at both ends, so every whole-number multiple fits: ×1, ×2, ×3 and so on. The next resonance up is ×2, an octave.`}
               </Point>
             </Card>
             <Note>{cfg.pipeNote}</Note>

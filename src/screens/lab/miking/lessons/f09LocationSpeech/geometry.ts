@@ -86,7 +86,7 @@ export const WEDGE_P = v3(1000, FLOOR, 0);
 
 export const F09_VARIANTS: Variant[] = [
   { id: 'set', label: 'ON SET', blurb: 'Indoors on a set: the talker at a counter with keys on it, a camera 2.5 m in front framing a medium shot, a boom operator outside the frame.', phrase: 'on a set, indoors' },
-  { id: 'outdoor', label: 'OUTDOORS', blurb: 'Outdoors: the same shot, the boom in a fur windshield for the wind — and an overhead power line behind the talker, with its 3.1 m (10 ft) keep-out.', phrase: 'outdoors, under a power line' },
+  { id: 'outdoor', label: 'OUTDOORS', blurb: 'Outdoors: the same shot, the boom in a fur windshield for the wind — and an overhead power line behind the talker, with its 3.1 m (10 ft) keep-out zone.', phrase: 'outdoors, under a power line' },
   { id: 'live', label: 'LIVE', blurb: 'Live on a small stage: the talker presenting to an audience through a PA, a floor wedge in front, no camera frame to keep out of.', phrase: 'live, on a stage' },
 ];
 
@@ -103,12 +103,12 @@ const parts: Part[] = [
   { id: 'v.mouth', ...W.mouth, role: 'Where the voice leaves the talker — almost all of it. Every distance here is measured from the lips to the mic’s capsule.', prov: FIG },
   { id: 'v.nose', ...W.nose, prov: FIG },
   { id: 'v.folds', ...W.folds, listIn: [], prov: ill('the larynx, low in the throat: a simplified picture') },
-  { id: 'v.head', ...W.head, label: 'head and face', role: 'The head turns as the talker speaks and looks around: a boom is turned to follow it, a mic on the chest does not. Nothing touches the face.', solid: S.head, prov: FIG },
+  { id: 'v.head', ...W.head, label: 'head and face', role: 'The head turns as the talker speaks and looks around: a boom is turned to follow it, but a mic on the chest does not turn with it. Nothing touches the face.', solid: S.head, prov: FIG },
   { id: 'v.chest', label: 'chest (where a body mic goes)', short: 'chest', role: 'A body mic clips here, just above the breastbone — with the talker’s agreement. It moves with the chest, not with the head.', solid: S.torso, prov: FIG },
   { id: 'player.neck', label: 'neck', short: 'neck', role: 'The neck, chin to collar.', solid: S.neck, listIn: [], prov: FIG },
-  { id: 'player.legs', label: 'the talker’s legs and feet', short: 'legs', role: 'Where the talker stands: stands, cables and bodypacks stay clear of the feet and the walking path.', solid: S.legs, listIn: [], prov: FIG },
+  { id: 'player.legs', label: 'the talker’s legs and feet', short: 'legs', role: 'This is where the talker stands. Keep mic stands, cables and bodypacks clear of the feet and the walking path.', solid: S.legs, listIn: [], prov: FIG },
   { id: 'f9.camera', label: 'the camera and its frame', short: 'camera', role: 'What the camera sees decides where a boom may go: just above the top of the frame. A mic on top of the camera points the right way, but it is as far from the talker as the camera is.', solid: { kind: 'box', ...CAMERA_BOX }, variants: ['set', 'outdoor'], prov: DD },
-  { id: 'f9.counter', label: 'the counter', short: 'counter', role: 'Part of the set. A planted mic can hide here, in a prop, aimed at the action on top.', solid: { kind: 'box', ...COUNTER_BOX }, variants: ['set'], prov: DD },
+  { id: 'f9.counter', label: 'the counter', short: 'counter', role: 'Part of the set. A planted mic can hide here, behind a prop, aimed at the action on top.', solid: { kind: 'box', ...COUNTER_BOX }, variants: ['set'], prov: DD },
   { id: 'f9.keys', label: 'the keys (the practical sound)', short: 'keys', role: 'A practical sound: real keys put down on the counter during the line. It has its own place and its own moment — a planted mic can cover it on its own channel.', variants: ['set'], prov: DD },
   { id: 'f9.operator', label: 'the boom operator', short: 'operator', role: 'A trained boom operator stands outside the frame and follows the talker with the mic from a rehearsed, safe position — the pole’s end in their hands.', solid: { kind: 'box', ...OPERATOR.box }, variants: ['set', 'outdoor'], prov: DD },
   { id: 'f9.line', label: 'overhead power line', short: 'power line', role: 'Keep the pole, the stands and every mic at least 3.1 m (10 ft) from it — farther if you do not know the voltage. If you cannot be sure of the clearance, the pole stays down.', variants: ['outdoor'], prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' } },

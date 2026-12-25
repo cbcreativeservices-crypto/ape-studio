@@ -6,6 +6,7 @@
  * overstated claim is gone. Also the owner ruling of 2026-10-22: comb
  * filtering cancels FREQUENCIES, not "pitches", in every A2 file.
  * Ledger: LEDGER_R3_A2_miking.json (scratchpad of the parent session).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -19,19 +20,19 @@ const read = (f: string) => readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const PINS: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'F014878', file: M + 'data/registry.ts', now: 'Wooden bars over pipes, often four to five octaves wide', gone: 'Wooden bars over pipes, five octaves wide' },
   { id: 'F037956', file: L + 'e01LeadVocal/lesson.ts', now: 'An omni hears all sides alike', gone: 'An omni rejects nothing' },
-  { id: 'F039348', file: L + 'e05Choir/lesson.ts', now: 'little or none of the choir mics in the choir’s monitor', gone: 'the choir mics never in the choir’s monitor' },
-  { id: 'F041315', file: L + 'e09CompleteBand/lesson.ts', now: 'risks hum and phantom clashes between the desks', gone: 'An improvised parallel split is unsafe' },
-  { id: 'F041565', file: L + 'e10HornSection/lesson.ts', now: 'Brass speaks from the bell, and its highs are strongly directional', gone: 'Brass speaks from the bell and is strongly directional' },
-  { id: 'F042485', file: L + 'e12PercussionEnsemble/lesson.ts', now: 'add as few supports as you can, each for a named problem', gone: 'add at most two supports' },
+  { id: 'F039348', file: L + 'e05Choir/lesson.ts', now: 'send little or nothing from the choir mics to the choir’s monitor', gone: 'the choir mics never in the choir’s monitor' },
+  { id: 'F041315', file: L + 'e09CompleteBand/lesson.ts', now: 'risks hum and phantom power conflicts between the two mixers', gone: 'An improvised parallel split is unsafe' },
+  { id: 'F041565', file: L + 'e10HornSection/lesson.ts', now: 'Brass sound leaves through the bell, and its highs are strongly directional', gone: 'Brass speaks from the bell and is strongly directional' },
+  { id: 'F042485', file: L + 'e12PercussionEnsemble/lesson.ts', now: 'add as few supports as you can, each for a problem you can name', gone: 'add at most two supports' },
   { id: 'F044150', file: L + 'e16BigBand/lesson.ts', now: 'Where is a big band’s electric guitar heard from?', gone: 'Where is a big band’s guitar heard from?' },
-  { id: 'F047454', file: L + 'f07Wildlife/lesson.ts', now: 'No playback, calls or lures in this lab — many sites ban them.', gone: 'No playback, calls or lures — ever.' },
+  { id: 'F047454', file: L + 'f07Wildlife/lesson.ts', now: 'Use no playback, calls or lures here — many sites ban them.', gone: 'No playback, calls or lures — ever.' },
   { id: 'F048005', file: L + 'f08Passby/lesson.ts', now: 'the safety lead sets speeds in the plan', gone: 'Never ask a driver to change speed for a mic.' },
   { id: 'F048775', file: L + 'f10SpatialField/geometry.ts', now: 'about 20 ms for the singer, as drawn here', gone: 'a few milliseconds late' },
   { id: 'F049306', file: L + 'f10SpatialField/pages.tsx', now: 'the ears about 1.5–1.8 m up', gone: '1.55–1.8 m up' },
-  { id: 'F049756', file: L + 'f11MeasurementMics/lesson.ts', now: 'The capsule is a big part of a wavelength', gone: 'The capsule nears a wavelength in size' },
+  { id: 'F049756', file: L + 'f11MeasurementMics/lesson.ts', now: 'Wavelengths shrink toward the capsule’s size', gone: 'The capsule nears a wavelength in size' },
   { id: 'F051610', file: L + 'f15Machinery/lesson.ts', now: 'modify an operating machine yourself', gone: 'You never place a sensor on' },
   { id: 'F051868', file: L + 'f15Machinery/lesson.ts', now: 'Who fits a sensor to an industrial machine?', gone: 'Who fits a sensor to an operating industrial machine?' },
-  { id: 'F052629', file: L + 'i01aHiHat/lesson.ts', now: 'An overhead hears its top face well', gone: 'one reason an overhead hears it well' },
+  { id: 'F052629', file: L + 'i01aHiHat/lesson.ts', now: 'An overhead hears the top cymbal well', gone: 'one reason an overhead hears it well' },
   { id: 'F054226', file: L + 'i01eChina/model.ts', now: 'Underneath, below the valley', gone: 'Underneath, below the lip' },
   { id: 'F058943', file: L + 'i06cBarChimes/pages.tsx', now: 'The bars ring on until they die away', gone: 'the earlier ones fading first' },
   { id: 'F060853', file: L + 'i11aRhodes/pages.tsx', now: 'which may mean a pickup adjustment', gone: 'never a mic move or a pickup adjustment' },
@@ -40,8 +41,8 @@ const PINS: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'F065429', file: L + 'm07aConcertBassDrum/copy.ts', now: 'Only the player or the percussion crew moves it', gone: 'The percussion crew alone moves it' },
   { id: 'F066461', file: L + 'm08HeadedTambourine/lesson.ts', now: 'It is a head and metal jingles on a frame, most often wood.', gone: 'It is a skin head and metal jingles on a wooden frame.' },
   { id: 'F069331', file: L + 'shared/sax/saxLesson.ts', now: 'A cardioid rejects most straight behind; a supercardioid', gone: 'Only a cardioid rejects most straight behind' },
-  { id: 'F071177', file: L + 'shared/ensemble/voiceGroupItems.ts', now: 'Not over the heads unless a qualified rigger rigs it', gone: 'Never over the heads' },
-  { id: 'F072530', file: L + 'shared/lutes/LuteSound.tsx', now: 'the player tunes them for the music.</Note>', gone: 'A mic toward the neck hears more of that shimmer' },
+  { id: 'F071177', file: L + 'shared/ensemble/voiceGroupItems.ts', now: 'Never hang a mic over the singers’ heads unless a qualified rigger rigs it', gone: 'Never over the heads' },
+  { id: 'F072530', file: L + 'shared/lutes/LuteSound.tsx', now: 'The player tunes them to suit the music.</Note>', gone: 'A mic toward the neck hears more of that shimmer' },
   { id: 'F073131', file: L + 'shared/measure/chains.ts', now: 'roughly as hearing does at quiet levels', gone: 'at moderate levels' },
   { id: 'F074507', file: L + 'shared/sports/safety.ts', now: 'unless the event approves that one spot (a goal or net mic)', gone: 'NEVER INTO PLAY' },
   { id: 'F075542', file: M + 'pages/PMicrophone.tsx', now: 'this one is a half-cardioid, so turn its front toward the sound source and keep the source within about 60° up from the surface', gone: 'picks up the half-space above its surface (a half-cardioid)' },

@@ -60,19 +60,19 @@ export const PLANT_WORDS: Readonly<Record<PlantMount, { label: string; short: st
     label: 'An airborne mic on an isolated mount',
     short: 'ISOLATED',
     hears: 'Mostly the air: the suspension keeps most of the structure’s shaking from the capsule.',
-    check: 'A controlled cable loop, so the cable does not bypass the suspension; secured away from access and play.',
+    check: 'Leave a controlled loop in the cable, so the cable does not carry vibration past the suspension. Secure the mic and the cable away from access routes and play.',
   },
   rigid: {
     label: 'An airborne mic clamped rigidly',
     short: 'RIGID',
     hears: 'The air AND the structure: rattles and transmitted impacts come straight through the clamp.',
-    check: 'If vibration dominates, move the capsule to an independently supported approved point — a high-pass filter cannot give back the missing perspective.',
+    check: 'If vibration dominates, move the capsule to an approved point with its own separate support. A high-pass filter cannot bring back the missing airborne sound.',
   },
   contact: {
     label: 'A contact sensor on the structure',
     short: 'CONTACT',
     hears: 'The structure, not the air: thuds and resonance, exaggerated — not the same perspective as an airborne mic.',
-    check: 'Its input impedance and interface from its own documentation; no phantom power unless that documentation specifies it; labeled as a contact sensor in the mix.',
+    check: 'Follow its own documentation for the input impedance and interface. Use no phantom power unless that documentation specifies it. Label it as a contact sensor in the mix.',
   },
 };
 export const PLANT_IDS: readonly PlantMount[] = ['isolated', 'rigid', 'contact'];

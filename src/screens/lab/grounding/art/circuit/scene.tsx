@@ -112,7 +112,7 @@ export function stageSummary(st: CircuitStageState): string {
   if (st.view === 'ac_dc') {
     return `AC and DC traces on one 50 millisecond time base. The DC trace is a flat line at ${fmtVolts(st.volts)}, one polarity. The AC trace is a 60 hertz sine example that crosses zero and reverses every half cycle.`;
   }
-  if (st.short) return `Short-circuit warning picture: a clip lead bypasses the resistor and the virtual source is current-limited, so no number is shown. ${st.shortAlert}`;
+  if (st.short) return `Short-circuit warning picture: a clip lead bypasses the resistor, and no number is shown. ${st.shortAlert}`;
   const r = st.result;
   if (!r.ok) return `Circuit drawing. ${r.message}`;
   return st.closed
@@ -739,7 +739,7 @@ function TracesScene({ w, h, ts, volts }: { w: number; h: number; ts: number; vo
 /* ── the KEY (always part of the drawing) ────────────────────────────────── */
 
 function KeyStrip({ w, layout, shown, ts, view, items }: { w: number; layout: KeyLayout; shown: number; ts: number; view: ViewId; items: readonly string[] }) {
-  const label = `Key: ${items.join('; ')}.`;
+  const label = `Key: ${items.map((t) => t.replace(/\.$/, '')).join('; ')}.`;
   const body = (
     <View pointerEvents="none" style={{ width: w, height: layout.height }}>
       <Canvas style={{ width: w, height: layout.height }}>

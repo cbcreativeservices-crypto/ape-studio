@@ -50,7 +50,7 @@ export const GA_PLATFORMS: readonly GaPlatformCard[] = [
     name: 'Phones and tablets',
     example: 'A touch puzzle game, or an action game played while traveling.',
     compare: ['Short feedback cues', 'Clarity on a small speaker', 'The player’s control of the music', 'Interruptions, such as a call', 'Loading and storage size'],
-    same: 'The game still asks for each sound by name, and the same sound files and mix rules answer.',
+    same: 'The game still asks for each sound by name, and it uses the same sound files and mix rules.',
     change: 'Phones differ widely from each other. The game may be played muted or in a noisy place, so an important cue may also need a visible sign.',
     test: 'Play on the device’s own speaker, switch to another app, then come back. Confirm the sound returns as designed.',
   },
@@ -73,7 +73,7 @@ export const GA_PLATFORMS: readonly GaPlatformCard[] = [
     example: 'An exploration game or an action adventure.',
     compare: ['World sounds', 'Dialogue', 'Transitions between scenes', 'TV speakers and headphones'],
     same: 'The same sounds and the same mix structure. The game engine or the audio tool carries them to the console.',
-    change: 'The player’s own output settings, suspend and resume, and the platform owner’s certification rules. Some controllers have a small speaker of their own.',
+    change: 'The player chooses the output settings, and can suspend and resume the game. The company that makes the console checks each game against its own certification rules. Some controllers have a small speaker of their own.',
     test: 'Suspend the game in the middle of a scene and resume it. Confirm the loops, the music and the dialogue continue or restart as designed.',
   },
   {
@@ -83,7 +83,7 @@ export const GA_PLATFORMS: readonly GaPlatformCard[] = [
     name: 'Handheld and hybrid systems',
     example: 'A portable game that can also be docked to a TV.',
     compare: ['Changes between speaker and headphones', 'Pause and resume', 'Battery power'],
-    same: 'The sounds and their behavior are those of the same game on a larger system.',
+    same: 'The sounds are the same as on a larger system, and they behave the same way.',
     change: 'The listening condition can change within one session: built-in speakers, headphones, then a TV when docked. This group overlaps mobile, desktop and console technology.',
     test: 'Dock and undock during play, or plug in headphones. Confirm the mix is still clear on each output.',
   },
@@ -104,7 +104,7 @@ export const GA_PLATFORMS: readonly GaPlatformCard[] = [
     short: 'XR',
     name: 'Virtual, augmented and mixed reality',
     example: 'A room you walk through, or an object you pick up and turn.',
-    compare: ['The direction of the head', 'Sounds fixed in the world, or fixed to the head', 'Spatial cues', 'Moving near to a source and far from it'],
+    compare: ['The direction of the head', 'Sounds fixed in the world, or fixed to the head', 'Spatial cues', 'Moving closer to a source or farther away'],
     same: 'Each source still has a position, and the listener still decides its direction and level.',
     change: 'The listener turns and moves with the player’s own head, so position is tracked, not only panned left and right. The player may also need to hear the real room.',
     test: 'Turn your head, then walk around one source. Confirm the sound stays at its place in the world.',
@@ -117,7 +117,7 @@ export const GA_PLATFORMS: readonly GaPlatformCard[] = [
     example: 'A game that runs on a remote computer and is streamed to the player.',
     compare: ['Which machine runs the game, and which one plays the sound', 'Stream delay', 'Sound that stays in time with the picture', 'The path of voice chat'],
     same: 'The game’s own audio is made the same way, on the machine that runs the game.',
-    change: 'Cloud is a way to deliver a game, not a kind of device. The sound is sent with the picture, which adds delay, and the player may listen on a phone, a browser, a computer or a console.',
+    change: 'Cloud is a way to deliver a game, not a kind of device. The sound is sent with the picture, which adds delay, and the player may listen on a phone, in a browser, on a computer or on a console.',
     test: 'Play through the stream. Confirm that the sound and the picture of one action arrive together.',
   },
 ];
@@ -136,7 +136,7 @@ export const gaComparedCore = (seen: readonly GaPlatformId[]): boolean => GA_PLA
 export const GA_PLATFORM_TEST_CHECK: Readonly<{ ask: GaPlatformId; options: readonly { of: GaPlatformId; text: string }[] }> = {
   ask: 'browser',
   options: [
-    { of: 'browser', text: 'Open it in a new tab: no sound may play before the first tap' },
+    { of: 'browser', text: 'Open it in a new tab: is it silent until the first tap?' },
     { of: 'console', text: 'Suspend the game in the middle of a scene, then resume it' },
     { of: 'handheld', text: 'Dock and undock during play, then listen on each output' },
     { of: 'cloud', text: 'Play through the stream: do sound and picture arrive together?' },

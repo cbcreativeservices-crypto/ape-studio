@@ -15,7 +15,7 @@ export const GUIDE: MixingGuide = {
   "glance": {
     "origin": "United States (urban Black music scenes), late 1970s–early 1980s; reshaped by hip-hop, new jack swing, neo-soul and today’s alternative R&B",
     "tempo": "Most songs 80–120 BPM; slow jams 60–80 BPM, often felt half-time",
-    "ensemble": "Solo singer + tracks and 2–3 BGVs (backing vocalists); or 5–8 piece band (drums, bass/keys bass, 2 keys, guitar, MD — musical director — on playback) + 3 BGVs",
+    "ensemble": "Solo singer + tracks and 2–3 BGVs (backing vocalists); or 5–8-piece band (drums, bass/keys bass, 2 keys, guitar, MD — musical director — on playback) + 3 BGVs",
     "priority": "The lead vocal: intimate, upfront, every breath and run audible, sitting on a deep but controlled low end",
     "liveSpl": "94–100 dBA LAeq,15min (keep the average under 100); 110–118 dBC with heavy 808/sub",
     "studioLoudness": "Masters commonly −10 to −7 LUFS-I (ballads −12 to −9), −2 dBTP; most streaming services normalize to about −14 LUFS, some to −16"
@@ -28,12 +28,12 @@ export const GUIDE: MixingGuide = {
   "instruments": [
     {
       "label": "Drums:",
-      "text": "programmed (808s, sampler drums, trap hi-hats, finger snaps, rimshots) or live kit re-aligned to programmed grooves; claps and snaps often replace a full snare.",
+      "text": "programmed (808s, sampler drums, trap hi-hats, finger snaps, rimshots) or a live kit edited to line up with programmed grooves; claps and snaps often replace a full snare.",
       "bullet": true
     },
     {
       "label": "Bass:",
-      "text": "808 sub-bass, synth bass, or electric bass sometimes treated to behave like an 808; occasionally keyboard bass live.",
+      "text": "808 sub-bass, synth bass, or electric bass sometimes processed to sound like an 808; occasionally keyboard bass live.",
       "bullet": true
     },
     {
@@ -64,13 +64,13 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Arrangement dynamics are wide even though masters are dense: a verse can be 6–10 dB quieter in perceived energy than the final chorus. The vocal itself has a huge range, from whispered verses to belted runs, so it needs heavy but transparent control; the beat is usually more consistent. Preserve the macro build (verse to chorus to vamp) with fader rides and automation rather than squashing the mix bus. Live, ride the vocal constantly; good soul and hip-hop FOH engineers “perform” the mix alongside the band."
+      "text": "Arrangement dynamics are wide even though masters are dense: a verse can sound 6–10 dB quieter than the final chorus. The vocal itself has a huge range, from whispered verses to belted runs, so it needs heavy but transparent control; the beat is usually more consistent. Preserve the macro build (verse to chorus to vamp) with fader rides and automation rather than squashing the mix bus. Live, ride the vocal constantly; good soul and hip-hop FOH engineers “perform” the mix alongside the band."
     }
   ],
   "balance": [
     {
       "label": "Hierarchy (loudest to quietest):",
-      "text": "lead vocal; 808/bass and kick; snare/clap; hook BGVs; keys/pads; hats and percussion; guitar and FX textures. Low end: decide which owns the sub. Usually the 808 holds 40–60 Hz and the kick is short, with its punch at 60–100 Hz and click at 2–4 kHz. Shorten kick decay and duck the 808 with the kick (sidechain or dynamic EQ on the kick’s fundamental) so they don’t fight. Front vs back: lead vocal dry and center; ad-libs slightly back and panned; BGV stacks wide (70–100% L/R) and darker. Stereo: kick, 808, snare and lead mono; hats and percussion off-center; pads and keys wide; keep everything below about 120 Hz mono."
+      "text": "lead vocal; 808/bass and kick; snare/clap; hook BGVs; keys/pads; hats and percussion; guitar and FX textures. Low end: decide whether the kick or the 808 owns the sub. Usually the 808 holds 40–60 Hz and the kick is short, with its punch at 60–100 Hz and click at 2–4 kHz. Shorten kick decay and duck the 808 with the kick (sidechain or dynamic EQ on the kick’s fundamental) so they don’t fight. Front vs back: lead vocal dry and center; ad-libs slightly back and panned; BGV stacks wide (70–100% L/R) and darker. Stereo: kick, 808, snare and lead mono; hats and percussion off-center; pads and keys wide; keep everything below about 120 Hz mono."
     }
   ],
   "eq": {
@@ -91,7 +91,7 @@ export const GUIDE: MixingGuide = {
         "source": "Ad-libs",
         "cut": "HPF 150 Hz; −3 dB around 300 Hz",
         "boost": "+2 dB at 2–3 kHz",
-        "notes": "Telephone/band-pass (300 Hz–3 kHz) for contrast sections"
+        "notes": "Telephone effect (band-pass, 300 Hz–3 kHz) for sections that need contrast"
       },
       {
         "source": "Kick",
@@ -103,13 +103,13 @@ export const GUIDE: MixingGuide = {
         "source": "808 / sub bass",
         "cut": "HPF 25–30 Hz; dip kick fundamental (~55–65 Hz) when kick hits",
         "boost": "+1–3 dB at 45–60 Hz; harmonics via saturation 100–200 Hz",
-        "notes": "Saturation helps it read on phones"
+        "notes": "Saturation helps it come through on phone speakers"
       },
       {
         "source": "Snare / clap",
         "cut": "−2–4 dB at 240–500 Hz (boxiness)",
         "boost": "+2 dB at 150–200 Hz body; +2–3 dB at 8–10 kHz",
-        "notes": "A common move: lift 80–110 Hz and 10 kHz, notch around 250 Hz"
+        "notes": "A common move: lift 150–200 Hz and 10 kHz, notch around 250 Hz"
       },
       {
         "source": "Hi-hats",
@@ -121,7 +121,7 @@ export const GUIDE: MixingGuide = {
         "source": "Electric piano / piano",
         "cut": "HPF 80–100 Hz; −2–3 dB at 300–500 Hz",
         "boost": "+1–2 dB at 1–2 kHz",
-        "notes": "Carve a 2–4 kHz dip if masking vocal"
+        "notes": "Carve a 2–4 kHz dip if the keys mask the vocal"
       },
       {
         "source": "Pads / synths",
@@ -167,7 +167,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–20 ms / 100 ms",
         "gainReduction": "4–6 dB",
-        "notes": "Glue and keep stacks flat under the lead"
+        "notes": "Glues the stacks together and holds them at an even level under the lead"
       },
       {
         "source": "Kick",
@@ -175,7 +175,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–30 ms / 50–80 ms",
         "gainReduction": "3–4 dB",
-        "notes": "A hard-compressed parallel copy blended in for punch"
+        "notes": "You can also blend in a hard-compressed parallel copy for punch"
       },
       {
         "source": "808 / bass",
@@ -199,7 +199,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "1.5:1–2:1",
         "attackRelease": "30 ms / auto",
         "gainReduction": "1–2 dB",
-        "notes": "Keep it simple; mastering does final level"
+        "notes": "Keep it simple; mastering sets the final level"
       }
     ],
     "notes": [
@@ -261,13 +261,13 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead sits clearly on top: roughly 2–4 dB hotter than you would place it in rock, dry-ish and forward. Tone should be warm with silky air, never brittle. Pitch correction is standard: transparent, note-by-note tuning for most artists, an audible hard-tune effect where it is part of the artist’s sound. Clean up breaths only partially, since breaths carry intimacy. Stacks are tight and edited, with doubles and octaves panned wide; ad-libs are panned and given their own throws. Every word must be intelligible, so automate the lead into the gaps rather than raising it everywhere. Mic choice: in the studio, large-diaphragm condensers (solid-state or tube); live, handheld dynamics or supercardioid condensers. Live chains often still use optical or FET-style compression for a natural sound."
+      "text": "The lead sits clearly on top: roughly 2–4 dB hotter than you would place it in rock, dry-ish and forward. Tone should be warm with silky air, never brittle. Pitch correction is standard: transparent, note-by-note tuning for most artists, an audible hard-tune effect where it is part of the artist’s sound. Clean up breaths only partially, since breaths carry intimacy. Stacks are tight and edited, with doubles and octaves panned wide; ad-libs are panned and given their own throws. Every word must be intelligible, so use automation to raise the lead where words get covered, rather than turning it up everywhere. Mic choice: in the studio, large-diaphragm condensers (solid-state or tube); live, handheld dynamics or supercardioid condensers. Live chains often still use optical or FET-style compression for a natural sound."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Mix 94–100 dBA LAeq,15min (the WHO safe-listening limit caps the average at 100 dBA); ballads 90–95 dBA. C-weighted levels run high in this genre because of 808s: plan 110–118 dBC LCeq and watch front-row LCpeak, which can exceed 140 dBC with ground-stacked subs. Venues range from clubs and theaters to arenas. Use cardioid sub arrays, offer earplugs and measure SPL continuously."
+      "text": "Mix at 94–100 dBA LAeq,15min (the WHO safe-listening limit caps the average at 100 dBA); ballads 90–95 dBA. C-weighted levels run high in this genre because of 808s: plan for 110–118 dBC LCeq and watch front-row LCpeak, which can exceed 140 dBC with ground-stacked subs. Venues range from clubs and theaters to arenas. Use cardioid sub arrays, offer earplugs and measure SPL continuously."
     },
     {
       "label": "Studio / streaming:",
@@ -278,12 +278,12 @@ export const GUIDE: MixingGuide = {
     "rows": [
       {
         "area": "Low end",
-        "live": "High-pass subs at 30–35 Hz; manage room build-up; keep 808 controlled to protect vocal clarity",
+        "live": "High-pass subs at 30–35 Hz; manage room buildup; keep the 808 controlled to protect vocal clarity",
         "studio": "Full 30–60 Hz sub plus harmonics for small speakers"
       },
       {
         "area": "Vocal",
-        "live": "Ride every phrase by hand; more compression for feedback headroom",
+        "live": "Ride every phrase by hand; more compression, but go easy on make-up gain: too much causes feedback",
         "studio": "Edited, tuned, automated syllable by syllable"
       },
       {
@@ -303,8 +303,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Dynamics",
-        "live": "Crowd noise becomes part of the mix; preserve build",
-        "studio": "Master bus light; mastering sets level"
+        "live": "Crowd noise becomes part of the mix; preserve the build",
+        "studio": "Light compression on the mix bus; mastering sets the level"
       },
       {
         "area": "Monitoring",
@@ -316,11 +316,11 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "In R&B, many mixers start with the lead vocal, studio or live, and build the track around it.",
+      "text": "In R&B, many mixing engineers start with the lead vocal, in the studio or live, and build the track around it.",
       "bullet": true
     },
     {
-      "text": "Choose who owns the sub (usually the 808) and make the kick short and punchy.",
+      "text": "Choose which sound owns the sub (usually the 808) and make the kick short and punchy.",
       "bullet": true
     },
     {
@@ -328,7 +328,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Split the lead vocal by section when tone or mic distance changes.",
+      "text": "Put sections of the lead vocal on separate tracks when the tone or mic distance changes.",
       "bullet": true
     },
     {

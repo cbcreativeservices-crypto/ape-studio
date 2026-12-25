@@ -68,7 +68,7 @@ export function SmartProcessorsLabScreen() {
       </ScreenGuideHintAnchor>
       <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 24 }]}>
         {/* DES-03 (owner 2026-11-15, D62): plain words instead of "a gain computer". */}
-        <Text style={styles.lead}>Ordinary processors do what their knobs say. Smart processors listen first: a detector and a threshold decide when to turn the sound down, and by how much.</Text>
+        <Text style={styles.lead}>A plain EQ treats every sound the same way. Smart processors listen first: a detector and a threshold decide when to turn the sound down, and by how much.</Text>
         {FAMILY.map((f) => (
           <Pressable
             key={f.name}

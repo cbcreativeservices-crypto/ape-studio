@@ -37,7 +37,7 @@ export function PTroubleshoot({ lesson, answers, onAnswered, onInteractive, inte
       layout: 'read',
       body: (
         <>
-          <Body>Each card is a symptom you may meet. Choose the FIRST things to check; a retry is explained, never penalized.</Body>
+          <Body>Each card is a symptom you may meet. Choose the FIRST things to check. A wrong choice is explained, and you can try again without a penalty.</Body>
           <Body>{`${lesson.symptoms.filter((s) => s.id in answers).length} answered so far.`}</Body>
           {lesson.symptoms.map((s) => (
             <SymptomCard key={s.id} s={s} answered={s.id in answers} onAnswered={(ok) => onAnswered(s.id, ok)} />
@@ -70,7 +70,7 @@ export function PPractice({ lesson, answers, onAnswered, canSave, preview }: Pag
       layout: 'read',
       body: (
         <>
-          <Body>A one-mic setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.</Body>
+          <Body>Here is a one-mic setup. Put its steps in order. If you tap a step too early, you are told why it has to wait.</Body>
           {order.map((t) => (
             <OrderTaskCard key={t.id} t={t} answered={t.id in answers} onAnswered={(ok) => onAnswered(t.id, ok)} />
           ))}
@@ -87,7 +87,7 @@ export function PPractice({ lesson, answers, onAnswered, canSave, preview }: Pag
       body: (
         <>
           <Body>{lesson.practice.task}</Body>
-          <Body>Each brief accepts more than one setup — there is no single right answer. Choose one, then check every reason that justifies it: the check reads your reasoning, not a single “right” position.</Body>
+          <Body>Each brief accepts more than one setup, so there is no single right answer. Choose one, then check every reason that justifies it. Your reasons count as well as your choice.</Body>
           {setups.map((t) => (
             <SetupTaskCard key={t.id} t={t} answered={t.id in answers} onAnswered={(ok) => onAnswered(t.id, ok)} />
           ))}

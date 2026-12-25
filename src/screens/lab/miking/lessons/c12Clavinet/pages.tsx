@@ -29,9 +29,9 @@ import { figureV2On } from '../shared/figureV2/figureV2Config';
 const V2 = figureV2On('sidePlayers');
 
 const OPTS: readonly RadiateOption[] = [
-  { id: 'mic', label: 'MIC THE AMP', blurb: 'The chain through the speaker.', card: { title: 'THROUGH THE AMP AND A MIC', text: 'Clavinet → pedals → amp → speaker → mic → console. The mic never hears the strings or the pickups: it hears the speaker, turning the signal back into sound — with the amp, the cabinet and the room in it.' } },
+  { id: 'mic', label: 'MIC THE AMP', blurb: 'The chain through the speaker.', card: { title: 'THROUGH THE AMP AND A MIC', text: 'Clavinet → pedals → amp → speaker → mic → console. The mic never hears the strings or the pickups: it hears the speaker, which turns the signal back into sound. That sound includes the amp, the cabinet and the room.' } },
   { id: 'post', label: 'DI AFTER PEDALS', blurb: 'A direct signal with the effects.', card: { title: 'DIRECT, AFTER THE PEDALS', text: 'A DI taken after the pedals keeps the effects the player hears, without the amp, the speaker or the room. Label it “post”: it is not interchangeable with a direct signal before the pedals.' } },
-  { id: 'pre', label: 'DI BEFORE PEDALS', blurb: 'A clean direct signal.', card: { title: 'DIRECT, BEFORE THE PEDALS', text: 'A DI before the pedals gives the clean clavinet — open to any processing or re-amping later — but it does not document the sound the player was monitoring. Label it “pre”.' } },
+  { id: 'pre', label: 'DI BEFORE PEDALS', blurb: 'A clean direct signal.', card: { title: 'DIRECT, BEFORE THE PEDALS', text: 'A DI before the pedals gives the clean clavinet. You can process it later, or re-amp it (play it back through an amp and mic that amp). But this track does not capture the sound the player was hearing. Label it “pre”.' } },
   { id: 'both', label: 'DI + MIC', blurb: 'Both paths, kept separate.', card: { title: 'BOTH PATHS, SIDE BY SIDE', text: 'A direct track and the amp mic together: the direct signal’s precision plus the cabinet’s character. The mic’s signal arrives later — align the two in mono before keeping both.' } },
 ];
 
@@ -47,7 +47,7 @@ const SOUND = makeStringSoundPage({
   ],
   badge: 'The order of events, not their speed · one string, not to scale · motion drawn much larger · silent',
   reveal: 'The string moves almost no air: the PICKUPS turn its motion into a small voltage, and only a speaker turns that back into sound a mic can hear.',
-  after: 'Release the key and the tangent lifts off the string: the yarn-wound part of the string, released, mutes it at once — that is why a clavinet sounds so short and percussive.',
+  after: 'Release the key and the tangent lifts off the string. The part of the string wound with yarn then mutes the whole string at once. That is why a clavinet sounds so short and percussive.',
   shapes: {
     word: 'PICKUP',
     phrase: 'the pickup',
@@ -61,12 +61,12 @@ const SOUND = makeStringSoundPage({
     ends: { left: 'BRIDGE', right: 'ANVIL', tone: 'clav' },
     subject: 'One of the clavinet’s strings',
     notes: [
-      'The tangent strikes the string at the very end of its sounding length — at the anvil — so it sets almost every shape going. What reaches the amp depends on where the PICKUP sits: a pickup hears a shape only as much as the string moves under it, and nothing of a shape whose still point it sits on.',
+      'The tangent presses the string at the very end of its sounding length — at the anvil — so it sets almost every shape going. What reaches the amp depends on where the PICKUP sits: a pickup hears a shape only as much as the string moves under it. When it sits at a still point of a shape, it hears nothing of that shape.',
       'The clavinet’s pickups and the switches that choose between them work this way: part of the tone is set here, before any amp or mic. Write the switch settings down with the mic position.',
     ],
   },
   radiate: {
-    title: 'Where it leaves',
+    title: 'Where the signal goes',
     key: 'PATH',
     options: () => OPTS,
     defaultOption: () => 'mic',
@@ -75,7 +75,7 @@ const SOUND = makeStringSoundPage({
     looking: () => 'The clavinet’s signal path',
     prompt: 'Switch PATH and watch what each capture includes. Which one hears the amp and the room?',
     bezel: (_v, o) => [
-      { k: 'CAPTURES', v: o === 'mic' ? 'THE AMP IN AIR' : o === 'post' ? 'WITH EFFECTS' : o === 'pre' ? 'DRY CLAVINET' : 'BOTH', flex: 1.3 },
+      { k: 'CAPTURES', v: o === 'mic' ? 'AMP AND ROOM' : o === 'post' ? 'WITH EFFECTS' : o === 'pre' ? 'DRY CLAVINET' : 'BOTH', flex: 1.3 },
       { k: 'MIC', v: o === 'mic' || o === 'both' ? 'YES' : 'NONE', flex: 0.7 },
       { k: 'CHECK', v: o === 'mic' ? 'POSITION' : o === 'both' ? 'MONO + TIMING' : 'LABEL PRE/POST', flex: 1.2 },
     ],

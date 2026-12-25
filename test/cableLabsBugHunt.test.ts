@@ -4,6 +4,7 @@
  *
  * The screens are React Native, so most guards read the source as text (no
  * RN import, no Metro). The score engine is pure and imported directly.
+ * wording updated 2026-12-24, text audit
  */
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
@@ -74,7 +75,7 @@ describe('cable install — screen', () => {
     assert.match(s, /banked: completedUnitsRef\.current\.has\(m\.unit\)/);
     // The completion copy moved to completeCopy.ts (2026-10-01 save-honesty fix).
     assert.match(s, /ciLeftLead\(saveState,/);
-    assert.match(src(resolve(CI, 'completeCopy.ts')), /already banked/);
+    assert.match(src(resolve(CI, 'completeCopy.ts')), /Your credit for every stage is already saved/);
     assert.doesNotMatch(s, /SKIP AHEAD|FINISH ✓|rackFooter|<ProgressDot/);
   });
   it('REVIEW RESULTS is not offered when no dimension is below 80', () => {

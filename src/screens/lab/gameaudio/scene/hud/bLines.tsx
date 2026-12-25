@@ -96,7 +96,7 @@ function LinesStrip({ W, s, m, now, smooth }: { W: number; s: GaState; m: BMemo;
         const boxLen = wasCut ? cutLen : len;
         const word = refused
           ? refused.why === 'refused'
-            ? 'REFUSED: A MORE IMPORTANT LINE SPEAKS'
+            ? 'REFUSED: MORE IMPORTANT LINE SPEAKING'
             : 'IGNORED: THIS LINE IS SPEAKING'
           : wasCut
             ? `INTERRUPTED AT ${(wasCut.frac * wasCut.seconds).toFixed(1)} s`

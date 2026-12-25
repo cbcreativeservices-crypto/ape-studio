@@ -18,6 +18,7 @@
  *   6. the end guide's facts, against the code: the title states, "progress"
  *      mode (✓ DONE, not CREDITED), every button's label, what makes a page
  *      count, and where DONE goes (one screen back, to the hub).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -200,7 +201,7 @@ describe('4. every TRY THIS number is what the model prints at that setting', ()
     assert.equal(M.meanSibilantGr(de).toFixed(1), '7.0');
     assert.equal(M.meanSibilantDropDb(de).toFixed(1), '6.0');
     assert.match(pageSrc('PageEqVs'), /const sGr = which === 'eq' \? cut : meanSibilantDropDb\(de\);/);
-    assert.match(PAGES.eqVs.tryThis.join('\n'), /8\.0 dB from everything that is not an S\. Tap DE-ESSER: 0\.0 dB[\s\S]*about 6\.0 dB/);
+    assert.match(PAGES.eqVs.tryThis.join('\n'), /8\.0 dB taken from everything that is not an S\. Tap DE-ESSER and it shows 0\.0 dB\.[\s\S]*about 6\.0 dB/);
   });
   it('page 4: −10 all sibilants + nothing else (About right); −19 the TH; −21 the P joins; 0 nothing (Too high)', () => {
     const crossing = (t: number) => out({ ...RACK, thresholdDb: t }).filter((p: { grDb: number }) => p.grDb > 0);
@@ -227,8 +228,8 @@ describe('4. every TRY THIS number is what the model prints at that setting', ()
     assert.equal(pct(4000, shHint.hz, 4), 100);
     assert.match(pageSrc('PageFrequency'), /min=\{0\.7\} max=\{4\} step=\{0\.1\}/);
     const t = PAGES.frequency.tryThis.join('\n');
-    assert.match(t, /“s” · 7\.0k is heard 98%\. Slide Band width to Q 4\.0 · narrow: 86%/);
-    assert.match(t, /pick “sh” · 4\.0k: 24%, Missing it\. Under STARTING POINTS, tap the "SH" rather than "S" · 4\.0k button: the detector moves to 4\.0 kHz and hears 100%/);
+    assert.match(t, /At 6\.5 kHz and Q 1\.4, the detector hears 98% of the “s” · 7\.0k hiss\. Slide Band width to Q 4\.0 · narrow and it hears 86%\./);
+    assert.match(t, /pick “sh” · 4\.0k: the card reads 24% and Missing it\. Under STARTING POINTS, tap the "SH" rather than "S" · 4\.0k button: the detector moves to 4\.0 kHz and hears 100%/);
     // the page leaves the shared rack at 4.0 kHz / Q 4.0 — so it hands it back
     assert.match(t, /set the detector back to 6\.5 kHz and Q 1\.4, where the lab starts/);
     assert.match(pageSrc('PageFrequency'), /set\(\{ freqHz: h\.hz \}\)/);
@@ -253,7 +254,7 @@ describe('4. every TRY THIS number is what the model prints at that setting', ()
   });
   // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item DES-05): page 7
   // now OPENS on the first S (frame 3), instead of reaching it with JUMP TO AN S from frame 1.
-  it('page 7: opens on frame 3 “s” at −7.2 dB; frame 8 “a” has none', () => {
+  it('page 7: opens on frame 3 “s” with 7.2 dB of reduction; frame 8 “a” has none', () => {
     const a = out(RACK);
     assert.equal(SIB[0], 2);
     assert.equal(M.PHRASE[2].label, 's');
@@ -262,7 +263,7 @@ describe('4. every TRY THIS number is what the model prints at that setting', ()
     assert.match(pageSrc('PageMode'), /const \[step, setStep\] = useState\(SIB\[0\]\);/);
     assert.match(pageSrc('PageMode'), /'no reduction on this frame — both modes pass it untouched'/);
     const t = PAGES.mode.tryThis.join('\n');
-    assert.match(t, /detector 6\.5 kHz, Q 1\.4, Threshold −10 dB, Range 8\.0 dB\. The page opens on frame 3, “s”, at −7\.2 dB/);
+    assert.match(t, /\(6\.5 kHz, Q 1\.4, Threshold −10 dB, Range 8\.0 dB\), the page opens on frame 3, “s”, with 7\.2 dB of reduction/);
     assert.equal(out({ ...RACK, freqHz: 4000, q: 4 })[2].grDb, 0, 'at 4.0 kHz / Q 4.0 frame 3 has none');
     assert.match(t, /frame 8, “a”: no reduction, so both modes pass it untouched/);
   });
@@ -284,7 +285,7 @@ describe('4. every TRY THIS number is what the model prints at that setting', ()
     // owner 2026-11-25, fix-first 15 round 2: the card names the gain reduction AND the drawn drop.
     assert.equal(M.meanSibilantDropDb(out(M.overSettings(1, 'split'))).toFixed(0), '12');
     assert.match(pageSrc('PageOver'), /ABOUT \{mean\.toFixed\(0\)\} dB GAIN REDUCTION · S’S DOWN ABOUT \{drop\.toFixed\(0\)\} dB/);
-    assert.match(t, /100% \(threshold −24 dB\) the card reads Dull and lifeless: about 16 dB of gain reduction, with the S’s down about 12 dB/);
+    assert.match(t, /100% \(threshold −24 dB\) reads Dull and lifeless: about 16 dB of gain reduction, with the S’s down about 12 dB/);
   });
   it('page 9 + hub: the five connections, in order', () => {
     assert.deepEqual(M.CONNECTIONS.map((c: { name: string }) => c.name), ['EQ Lab', 'Compression', 'Gate / Expander', 'Visual Audio Analysis', 'Speech & Voice Lab']);

@@ -374,7 +374,7 @@ function ownSentence(rig: Rig, slot: MicSlot, z: DocumentedZone, outside: string
   const s = rig.lesson.model.surfaces.find((q) => q.id === z.refSurface);
   const l = rig.lesson.model.lines.find((q) => q.id === lineId);
   const at = r.zoneId ? rig.lesson.zones.find((q) => q.id === r.zoneId) ?? null : null;
-  return `Mic ${slot}: ${micType(m.typeId).label.toLowerCase()}, ${outside}, ${fmtLen(Math.abs(r.distance))} from ${s?.label ?? 'the reference'}, ${fmtLen(r.radial)} off ${l?.label ?? 'the reference line'}, aimed ${fmtAngle(r.offAxis)} off it.${at ? ` At a suggested starting point: ${at.label}.` : ' Not at a suggested starting point.'}${r.blocked ? ` Stopped: it would touch the ${r.blocked.label}.` : ' Clear of every part.'}`;
+  return `Mic ${slot}: ${micType(m.typeId).label.toLowerCase()}, ${outside}, ${fmtLen(Math.abs(r.distance))} from ${s?.label ?? 'the reference'}, ${fmtLen(r.radial)} off ${l?.label ?? 'the reference line'}, aimed ${fmtAngle(r.offAxis)} off it.${at ? ` At a suggested starting point: ${at.label}.` : ' Not at a suggested starting point.'}${r.blocked ? ` Stopped: it would touch the ${r.blocked.label.replace(/^the /, '')}.` : ' Clear of every part.'}`;
 }
 
 /**
@@ -527,7 +527,7 @@ function HandPlacement(spec: HandSpec) {
         },
         well: (
           <>
-            <Landing looking={spec.worked.looking} prompt="Step through how this starting point is read, piece by piece. The lit readout and the mark on the drawing show the piece being read." />
+            <Landing looking={spec.worked.looking} prompt="Use PIECE to read this starting point one piece at a time. The lit readout and the mark on the drawing show the piece being read." />
             <Card>
               <Point title={`${exStep + 1} · ${wk.title}`}>{wk.text}</Point>
             </Card>
@@ -552,7 +552,7 @@ function HandPlacement(spec: HandSpec) {
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
             <Landing looking={`${t.short} · ${spec.place.looking}`} prompt={spec.place.prompt} />
             <NowLine text={nowLine(rig, ['A'], spec.outside)} />
-            {shown.blocked ? <Note tone="warn">{`It would touch the ${shown.blocked.label.replace(/^the /, '')} — the mic stops there. The player’s space comes first.`}</Note> : null}
+            {shown.blocked?.partId === 'clamp' ? <Note tone="warn">The mic is already as far as its clip or mount lets it reach, so it stops there.</Note> : shown.blocked ? <Note tone="warn">{`The mic would touch the ${shown.blocked.label.replace(/^the /, '')}, so it stops there. The player’s space comes first.`}</Note> : null}
             {zone ? <ZoneCard z={zone} /> : <Body>{`Not at a suggested starting point. Starting points for this mic: ${available.map((z) => z.label).join('; ')}.`}</Body>}
             <Body>{zoneActivityLine([...visited].map((id) => lesson.zones.find((z) => z.id === id)?.label ?? id), 'the mic', 'clear of the player')}</Body>
             {tried && predicted ? <Note tone="ok">{spec.place.tried(predicted)}</Note> : null}
@@ -570,7 +570,7 @@ function HandPlacement(spec: HandSpec) {
             {spec.learnZones.map((p, i) => (
               <Body key={i}>{p}</Body>
             ))}
-            <Note tone="warn">{spec.words?.clearance ?? 'Clearance comes first: the hands’ whole path — vigorous passages included — the legs, the supports and the player’s normal movement. No stand or cable in the way out.'}</Note>
+            <Note tone="warn">{spec.words?.clearance ?? 'Clearance comes first. Keep the mic and its stand clear of the hands’ whole path, even in vigorous passages, and clear of the legs, the supports and the player’s normal movement. Never put a stand or a cable in the player’s way out.'}</Note>
           </>
         ),
       },
@@ -715,7 +715,7 @@ function HandContext(spec: HandSpec) {
               {(sceneW) => <SteadyScene rig={rig} art={spec.art} view={view} w={sceneW} h={h} slots={['A']} showZones={false} interactive={false} boxOverride={view === 'top' ? C.plan : C.side} wedge={wedgeArt} showLabels={false} accessibilityLabel={label} />}
             </PatternInset>
           ),
-          badge: live ? `${patternInsetBadge(true)} · counts within ±${NULL_TOL}° of a null · monitors where a stage often puts them` : patternInsetBadge(false),
+          badge: live ? `${patternInsetBadge(true)} · IN NULL = within ±${NULL_TOL}° of a null · monitors where a stage often puts them` : patternInsetBadge(false),
           bezel,
           params,
           initialParam: 'aim',
@@ -724,22 +724,22 @@ function HandContext(spec: HandSpec) {
           <>
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
             <Landing looking={`${C.looking} · ${wedge.short.toLowerCase()}`} prompt={C.prompt} />
-            <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? 'done — the wedge sat in a null by your aim or pattern' : 'not yet'}.`}</Body>
+            <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? 'done — your aim or pattern put the wedge in a null' : 'not yet'}.`}</Body>
             {wedge.id !== C.creditWedge ? <Note tone="warn">{wedge.note}</Note> : null}
-            {isDeepNull(db) ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.</Note> : null}
+            {isDeepNull(db) ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to help you aim the mic, but do not expect silence.</Note> : null}
             {tried ? (
               pattern === 'cardioid' ? (
-                <Note tone="ok">{spec.words?.cardioidTried ?? 'What you just saw: a cardioid rejects most directly behind (180°). A mic aimed down at a drum points its back up and away; a floor wedge often sits below that line, outside the null, so angle the mic in from the wedge side.'}</Note>
+                <Note tone="ok">{spec.words?.cardioidTried ?? 'What you just saw: a cardioid rejects the most sound from directly behind it (180°). A floor wedge often sits below the line straight behind the mic, outside the null, so angle the mic in from the wedge side.'}</Note>
               ) : (
-                <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but OFF the axis — and picks up a little directly behind (${fmtDb(gainDb(pattern, 180))}). Check the real pattern of the mic in use before you place the wedge.`}</Note>
+                <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but off to the sides — and still picks up some sound directly behind (${fmtDb(gainDb(pattern, 180))}). Check the real pattern of the mic in use before you place the wedge.`}</Note>
               )
             ) : null}
           </>
         ) : (
           <>
-            <Landing looking="Studio · no monitor" prompt="A studio session has no wedge to reject. The decision changes: what is the room worth?" />
+            <Landing looking="Studio · no monitor" prompt="A studio session has no wedge to reject. Now the question is different: how much of the room do you want to hear?" />
             <ScenarioList items={studioCard} answers={answers} onAnswered={onAnswered} />
-            <Note>In a studio you have time to compare positions with the player; a farther mic or a room mic can add the space when the room is good. Switch back to LIVE for the monitor exercise.</Note>
+            <Note>In a studio you have time to compare positions with the player; a farther mic or a room mic can add the sound of the room when the room sounds good. Switch back to LIVE for the monitor exercise.</Note>
           </>
         ),
       },
@@ -750,7 +750,7 @@ function HandContext(spec: HandSpec) {
         layout: 'read',
         body: (
           <>
-            <Body>These are scenario-based comparisons, not restrictions.</Body>
+            <Body>These are examples to compare, not rules.</Body>
             <Card>
               {C.learn.map((p) => (
                 <Point key={p.title} title={p.title}>
@@ -837,7 +837,7 @@ function HandTwoMic(spec: HandSpec) {
           setFlips((f) => (next === -1 ? { ...f, toInv: true } : { ...f, toNorm: true }));
         },
         options: [
-          { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes as wired.' },
+          { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes through unchanged.' },
           { id: 'inverted', label: '− INVERTED', blurb: 'Mic B’s signal is turned upside down. Δt does not change.' },
         ],
       },
@@ -848,7 +848,7 @@ function HandTwoMic(spec: HandSpec) {
         valueLabel: region.label.replace(/^the /, '').toUpperCase().slice(0, 10),
         selectedId: srcId,
         onSelect: setSrcId,
-        options: regions.map((r) => ({ id: r.id, label: r.label, blurb: `${r.note} Drawn as one point for the path overlay.` })),
+        options: regions.map((r) => ({ id: r.id, label: r.label, blurb: `${r.note} The dashed paths are drawn from one point only.` })),
       },
       ...viewToggle({ view: view, setView: setView, stage: 'dual', labels: ['SIDE VIEW', 'FROM ABOVE'] }),
     ];
@@ -861,7 +861,7 @@ function HandTwoMic(spec: HandSpec) {
     ];
     const [wellW, setWellW] = useState(0);
     const pairNow = `${ownSentence(rig, 'A', zA, spec.outside)} ${ownSentence(rig, 'B', zB, spec.outside)}`;
-    const combLabel = `Simplified two-mic sum for ${region.label}: ${equal ? (sEff === 1 ? 'no path difference, no comb' : eqCell === 'CANCELS' ? 'no path difference, and the sum acts as inverted, so the source cancels' : `no path difference, and the sum acts as inverted, so the source partly cancels, about ${partDb} dB down`) : `path difference ${fmtLen(Math.abs(dMm))}, delay ${fmtMs(dt)}, first notch about ${first == null ? 'above 20 kHz' : fmtHz(first)}`}; mic B’s channel polarity ${B.polarity === 1 ? 'normal' : 'inverted'}.`;
+    const combLabel = `Simplified two-mic sum for ${region.label}: ${equal ? (sEff === 1 ? 'no path difference, no comb' : eqCell === 'CANCELS' ? 'no path difference, but the two copies are in opposite polarity, so the source cancels' : `no path difference, but the two copies are in opposite polarity, so the source partly cancels, about ${partDb} dB down`) : `path difference ${fmtLen(Math.abs(dMm))}, delay ${fmtMs(dt)}, first notch ${first == null ? 'above 20 kHz' : `about ${fmtHz(first)}`}`}; mic B’s channel polarity ${B.polarity === 1 ? 'normal' : 'inverted'}.`;
     const pred = lesson.predictions.twoMic;
     const flipped = flips.toInv || flips.toNorm;
     const tick = (on: boolean) => (on ? '✓' : '○');
@@ -872,7 +872,7 @@ function HandTwoMic(spec: HandSpec) {
         kind: 'PAIR',
         layout: 'rack',
         rack: {
-          render: (w, h) => <DualView rig={rig} art={spec.art} view={view} setView={setView} w={w} h={h} slots={['A', 'B']} showZones={false} showLive={false} pathsFrom={src} interactive={!hidden} labelFor={(v) => `${T.label}, ${(lesson.model.viewTags?.[v] ?? v).toLowerCase()}. Paths from ${region.label} drawn as an overlay. ${pairNow}`} />,
+          render: (w, h) => <DualView rig={rig} art={spec.art} view={view} setView={setView} w={w} h={h} slots={['A', 'B']} showZones={false} showLive={false} pathsFrom={src} interactive={!hidden} labelFor={(v) => `${T.label}, ${(lesson.model.viewTags?.[v] ?? v).toLowerCase()}. Paths from ${region.label} are drawn on the picture. ${pairNow}`} />,
           badge: `A simplified picture · dashed = straight paths from one point · no reflections · speed of sound ${C20.toFixed(1)} m/s, 20 °C`,
           bezel,
           params,
@@ -884,13 +884,13 @@ function HandTwoMic(spec: HandSpec) {
             <Landing looking={T.looking} prompt={T.prompt} />
             <Body>{`Editing mic ${slot}: the ${(slot === 'A' ? T.names.A : T.names.B).toLowerCase()}. Tap EDIT MIC to switch mics.`}</Body>
             <Text style={styles.activity} accessibilityLabel={`Activity: polarity to minus ${flips.toInv ? 'done' : 'not yet'}, back to plus ${flips.toNorm ? 'done' : 'not yet'}, mic moved ${moved ? 'done' : 'not yet'}.`}>
-              {`Activity: polarity → − ${tick(flips.toInv)} · back to + ${tick(flips.toNorm)} · mic moved ${tick(moved)}`}
+              {`Activity: polarity to − ${tick(flips.toInv)} · back to + ${tick(flips.toNorm)} · mic moved ${tick(moved)}`}
             </Text>
             <NowLine text={pairNow} />
             <View onLayout={(e) => setWellW(Math.round(e.nativeEvent.layout.width))}>{wellW > 0 ? <CombPanel rig={rig} source={src} w={wellW} h={150} label={combLabel} /> : null}</View>
-            <Body>{equal ? (sEff === -1 ? `No path difference, but the sum acts as inverted: ${region.label} reaches both mics at the same instant in opposite polarity, ${eqCell === 'CANCELS' ? 'so it cancels at every frequency, as far as the two levels match' : `and its levels in the two mics differ, so it only partly cancels: about ${partDb} dB down at every frequency`}.` : `No path difference, no comb: ${region.label} reaches both mics at the same instant.`) : `Mic B hears ${region.label} ${fmtMs(dt)} ${dt >= 0 ? 'after' : 'before'} mic A. ${sEff === 1 ? 'Added together, the two copies cancel at a row of evenly spaced frequencies: the dips in the comb drawing. The 1ST NOTCH readout is the lowest one.' : 'Added together with one copy inverted, the lowest notes thin out and the dips sit at other frequencies: see the comb drawing and the 1ST NOTCH readout.'}`}</Body>
-            {rearFlip ? <Note>{`Now ${region.label} is in a mic’s rear lobe: a rear lobe is polarity-inverted, so the notches fall where the ${sEff === 1 ? 'same-polarity' : 'inverted'} sum puts them, even with the switch at ${B.polarity === 1 ? '+' : '−'}.`}</Note> : null}
-            {predicted != null && flipped ? <Note tone="ok">{`You predicted “${predicted}”. Δt did not change when you flipped polarity — only moving a mic changes it. Polarity flips the sign: the notches and peaks swap places, but the delay stays.`}</Note> : null}
+            <Body>{equal ? (sEff === -1 ? `No path difference, but one copy is inverted: the sound from ${region.label} reaches both mics at the same instant, ${eqCell === 'CANCELS' ? 'so it cancels at every frequency, and the cancellation is complete only if the two levels match' : `and its levels in the two mics differ, so it only partly cancels: about ${partDb} dB down at every frequency`}.` : `No path difference, no comb: the sound from ${region.label} reaches both mics at the same instant.`) : `Mic B hears ${region.label} ${fmtMs(dt)} ${dt >= 0 ? 'after' : 'before'} mic A. ${sEff === 1 ? 'Added together, the two copies cancel at a row of evenly spaced frequencies: the dips in the comb drawing. The 1ST NOTCH readout is the lowest one.' : 'When the two copies are added with one inverted, the lowest frequencies thin out and the dips move to other frequencies: see the comb drawing and the 1ST NOTCH readout.'}`}</Body>
+            {rearFlip ? <Note>{`Now the sound from ${region.label} comes in through a mic’s rear lobe. A rear lobe flips the polarity, so the two copies add ${sEff === 1 ? 'in the same polarity' : 'in opposite polarity'}, even with the switch at ${B.polarity === 1 ? '+' : '−'}.`}</Note> : null}
+            {predicted != null && flipped ? <Note tone="ok">{`You predicted “${predicted}”. The delay did not change when you flipped polarity — only moving a mic changes it. Flipping polarity turns the signal upside down: the notches and peaks swap places, but the delay stays.`}</Note> : null}
             <Note tone="warn">{T.warn}</Note>
           </>
         ),
@@ -905,7 +905,7 @@ function HandTwoMic(spec: HandSpec) {
             {T.learn.map((p, i) => (
               <Body key={i}>{p}</Body>
             ))}
-            <Note>{spec.words?.sourceNote ?? 'What you just saw: sound reaches two mics at different times. Summed, the delayed copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late: comb-filter notches. Flipping polarity swaps the notches and peaks; it does not remove the delay. Change the SOURCE: each part of the drum gives its own delay, so no single setting suits every stroke.'}</Note>
+            <Note>{spec.words?.sourceNote ?? 'What you just saw: sound reaches two mics at different times. When the two mics are summed, the delayed copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late. Those frequencies are the comb-filter notches. Flipping polarity swaps the notches and peaks; it does not remove the delay. Change the SOURCE: each part of the instrument gives its own delay, so no single setting suits every stroke.'}</Note>
           </>
         ),
       },

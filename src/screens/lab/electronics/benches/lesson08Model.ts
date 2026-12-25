@@ -146,7 +146,7 @@ const LOAD_OHMS: Readonly<Record<string, number | null>> = { open: null, r10k: 1
 export const START_08: BenchValues = { view: 'pot', source: 'low', load: 'open', wiper: 100, taper: 'linear', fault: 'none' };
 
 const potOnly = (what: string) => (v: BenchValues): string | null =>
-  pick(v, 'view') === 'direct' ? `${what} acts only WITH POT. Tap VIEW and pick WITH POT first.` : null;
+  pick(v, 'view') === 'direct' ? `${what} works only WITH POT. Tap VIEW and pick WITH POT first.` : null;
 
 export const CONTROLS_08: readonly DockControl[] = [
   {
@@ -249,7 +249,7 @@ function readPot(o: PotOut | null | undefined): Readout {
     out: volts(o.ratio * SOURCE_V_08),
     ratio: fmtRatio(o.ratio),
     level: o.db === null ? NO_READING : fmtDb(o.db),
-    why: o.db === null ? 'no level: no signal reaches the load' : null,
+    why: o.db === null ? 'no reading: no signal reaches the output' : null,
     ratioN: o.ratio,
     floating: false,
     heldAtZero: o.ratio === 0,
@@ -403,17 +403,17 @@ export function model08(v: BenchValues): ModelOut<Scene08> {
   const rsLabel = ohms(rs);
   const loadScene: Scene08['load'] = loadOpen ? { open: true } : { open: false, ohms: rl as number, label: ohms(rl as number) };
   const bezel: BezelItem[] = [
-    { k: 'OUT', v: rd.out, vA11y: `OUT ${rd.why && rd.out === NO_READING ? rd.why : `${spoken(rd.out)} across the load`}` },
-    { k: 'RATIO', v: rd.ratio, vA11y: `Ratio ${rd.ratio === NO_READING ? 'no reading' : `${rd.ratio} of the 1 volt source`}` },
-    { k: 'LEVEL', v: rd.level, vA11y: `Level ${rd.level === NO_READING ? rd.why ?? 'no reading' : spoken(rd.level)}` },
+    { k: 'OUT', v: rd.out, vA11y: `${rd.why && rd.out === NO_READING ? rd.why : `${spoken(rd.out)} at the output`}` },
+    { k: 'RATIO', v: rd.ratio, vA11y: `${rd.ratio === NO_READING ? 'no reading' : `${rd.ratio} of the 1 volt source`}` },
+    { k: 'LEVEL', v: rd.level, vA11y: `${rd.level === NO_READING ? rd.why ?? 'no reading' : spoken(rd.level)}` },
   ];
 
   const loadWords = loadOpen ? 'no load (LOAD OPEN)' : `a ${ohms(rl as number)} load`;
-  const srcWords = `the 1 V test signal source with ${rsLabel} of its own`;
+  const srcWords = `the 1 V test signal source with its own resistance of ${rsLabel}`;
   const what =
     view === 'direct'
-      ? `VIEW DIRECT: ${srcWords} feeds ${loadWords} directly.`
-      : `${srcWords[0]!.toUpperCase()}${srcWords.slice(1)} feeds the ${ohms(POT_OHMS_08)} potentiometer, wiper at ${pct(wiper)} on the ${taper === 'log' ? 'LOG' : 'LINEAR'} taper, into ${loadWords}.${
+      ? `VIEW DIRECT: ${srcWords} is wired straight to the output, with ${loadWords}.`
+      : `${srcWords[0]!.toUpperCase()}${srcWords.slice(1)} feeds the ${ohms(POT_OHMS_08)} potentiometer, wiper at ${pct(wiper)} on the ${taper === 'log' ? 'LOG' : 'LINEAR'} taper, with ${loadWords}.${
           fault === 'open_wiper' ? ' FAULT: OPEN WIPER, the wiper does not touch the track.' : fault === 'dirty_wiper' ? ` FAULT: DIRTY WIPER, the wiper ${potScene?.wiperTouching ? 'touches the track at this position' : 'loses contact at this position'}.` : ''
         }`;
   const reads =
@@ -421,7 +421,7 @@ export function model08(v: BenchValues): ModelOut<Scene08> {
       ? rd.floating
         ? 'OUT shows no reading: the output is connected to nothing.'
         : 'OUT shows no reading.'
-      : `OUT reads ${rd.out}, RATIO ${rd.ratio}, LEVEL ${rd.level === NO_READING ? 'no level' : rd.level}.`;
+      : `OUT reads ${rd.out}, RATIO reads ${rd.ratio} and LEVEL ${rd.level === NO_READING ? 'shows no reading' : `reads ${rd.level}`}.`;
   const summary = `${what} ${reads}`;
 
   const keyHere = new Array<boolean>(KEY_LINES_08).fill(true);

@@ -17,16 +17,16 @@ export const VIBE_FAM: MalletFamily = {
   name: 'vibraphone, 3 octaves (F3–F6)',
   variants: [
     { row: ROWS.vibe, label: 'WITH MOTOR', blurb: 'Fans in the tops of the tubes, turned by a small motor at a speed the player sets — or switched off.', phrase: 'a motor' },
-    { row: NO_MOTOR, label: 'NO MOTOR', blurb: 'Some vibraphones come without a motor (or with one as an option): no fans, no pulsing — the bars and tubes alone.', phrase: 'no motor' },
+    { row: NO_MOTOR, label: 'NO MOTOR', blurb: 'Some vibraphones come without a motor; on others it is an option. Without a motor there are no fans and no pulsing, only the bars and tubes.', phrase: 'no motor' },
   ],
   roles: {
-    naturals: 'The bars of the naturals, nearest the player: metal (an aluminum alloy), graduated — longest and widest at the low end. A mallet strikes; the bar rings.',
+    naturals: 'The bars of the natural notes (like a piano’s white keys), nearest the player: metal (an aluminum alloy), graduated — longest and widest at the low end. A mallet strikes; the bar rings.',
     accidentals: 'The sharps and flats, in the far row, level with the naturals — the piano’s black keys, laid out the same way.',
     resonators: 'A tube under every bar, open at the top and closed at the bottom; the lower the note, the longer the tube. The air inside rings with the bar and makes the note fuller.',
-    cords: 'A cord runs through each bar where it does not move as it rings, held by posts on the rails, so the bar rings freely. Nothing clamps to a bar, a cord or a tube, except hardware made for it, with the owner’s agreement.',
+    cords: 'A cord, held by posts on the rails, runs through each bar at the points that stay still as the bar rings, so the bar rings freely. Nothing clamps to a bar, a cord or a tube, except hardware made for it, with the owner’s agreement.',
     frame: 'The frame: two end assemblies on locking casters, joined by rails and a low stretcher. Lock the wheels before any stand goes near it.',
     damper: 'A felt-covered bar under the bars. Pedal up, it touches them and stops the notes; pedal down, it moves away and they ring on.',
-    pedal: 'The damper pedal, at the player’s feet. The player’s foot and its travel are the player’s space — keep stand legs and cable loops away from it.',
+    pedal: 'The damper pedal, at the player’s feet. The pedal and the foot that works it need room to move — keep stand legs and cable loops away from them.',
     motor: 'A small motor under the low end turns the fan shafts at a speed the player sets. It needs AC power; its housing is never opened for a mic.',
     fans: 'A fan in the top of every tube, on one shaft per row. Turning, they open and close the tubes — the pulsing, mostly a change in level (tremolo).',
   },
@@ -57,7 +57,7 @@ export const VIBE_ZONES: DocumentedZone[] = [
     words: {
       label: 'One of a spaced pair — over the low half',
       band: 'Start about 46 cm (1½ ft) above the bars, about 30 cm (1 ft) to the low side of the middle, aimed down. Its partner mirrors it: the pair is about 61 cm (2 ft) apart.',
-      tendency: 'With its partner, more separate control of the low and high halves — and a wider picture. A bar the two mics hear at different times can sound colored when they are summed: check in mono.',
+      tendency: 'With its partner, it gives more separate control of the low and high halves, and a wider picture. A bar the two mics hear at different times can sound colored when they are summed: check in mono.',
       checks: ['Its partner mirrored over the high half', 'The middle notes, heard by both: no hole', 'The sum in mono, at matched levels'],
     },
   }),
@@ -68,7 +68,7 @@ export const VIBE_ZONES: DocumentedZone[] = [
     words: {
       label: 'One of a spaced pair — over the high half',
       band: 'Start about 46 cm (1½ ft) above the bars, about 30 cm (1 ft) to the high side of the middle, aimed down; its partner mirrors it, about 61 cm (2 ft) away.',
-      tendency: 'The high half’s side of the pair. Overlap through the middle matters more than the exact spacing — adjust from the real passage.',
+      tendency: 'This mic covers the high half. Overlap through the middle matters more than the exact spacing — adjust it to suit the real passage.',
       checks: ['Its partner over the low half', 'The middle notes in both mics', 'The sum in mono'],
     },
   }),
@@ -81,7 +81,7 @@ export const VIBE_ZONES: DocumentedZone[] = [
       label: 'Under the tubes, aimed up — an alternative',
       band: 'Only as a deliberate alternative: under the high part of the keyboard, between the rows of tubes, aimed up — clear of the motor, the pedal and the player’s feet.',
       tendency: 'A more local, colored sound, and more mechanical noise — not the whole instrument. An effect to audition, never the first choice.',
-      checks: ['The pedal, the motor and the player’s feet, clear', 'Motor and damper noise', 'Compare it with a mic above the bars'],
+      checks: ['Clear of the pedal, the motor and the player’s feet', 'Motor and damper noise', 'Compare it with a mic above the bars'],
     },
   }),
 ];

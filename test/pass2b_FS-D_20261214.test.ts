@@ -21,6 +21,7 @@
  *              own advances.
  *
  * Not pinned (ruled HOLD): S2-D-002, -005, -008, -011, -014.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -124,7 +125,7 @@ describe('S2-D-001 · the four decisions are explained, and the feedback line is
     const p = code(PAGE15);
     assert.ok(
       p.includes(
-        '<Text style={styles.small}>Proceed means carry on as it is. Correct means fix it now, then carry on. Hold stops that work until the hazard is controlled or confirmed. Emergency means protect people and get help now.</Text>',
+        '<Text style={styles.small}>Proceed means carry on with things as they are. Correct means have it fixed now, by the right person, then carry on. Hold stops that work until the hazard is controlled or confirmed. Emergency means protect people and get help now.</Text>',
       ),
     );
     assert.ok(!p.includes('<Text style={styles.small}>Hold stops that work'), 'the legend that explained only Hold and Emergency');
@@ -134,7 +135,7 @@ describe('S2-D-001 · the four decisions are explained, and the feedback line is
   it('the scene line names the fitting decision in quotes, after "Of the four decisions"', () => {
     assert.equal(
       I.sceneFactsLine({ hazard: true, exposed: ['performer', 'crew'], severity: 'serious', decision: 'correct' }),
-      'In this scene: performers and crew could be harmed; severity serious. Of the four decisions, the one that fits here is “Correct”.',
+      'In this scene, performers and crew could be harmed. The severity is serious. Of the four decisions, the one that fits here is “Correct”.',
     );
     assert.equal(I.DECISION_ORDER.length, 4, '"the four decisions" is the number on the sheet');
     let n = 0;
@@ -171,11 +172,11 @@ describe('S2-D-003 · an object that was opened and never recorded', () => {
 });
 
 describe('S2-D-004 · the KEY of Lesson 15’s drawing uses the legend’s status words', () => {
-  it('held / simulated controls addressed, as the engine prints them', () => {
+  it('held / hazard addressed in this exercise, as the engine prints them', () => {
     const key: string[] = L15.figure.key;
     assert.ok(key.includes(`Status: ${I.SIM_WORDS.addressed.toLowerCase()}`));
     assert.ok(key.includes(`Status: ${I.SIM_WORDS.pending.toLowerCase().replace(':', ',')}`));
-    assert.ok(key.includes('Status: simulated controls addressed') && key.includes('Status: held, pending qualified confirmation'));
+    assert.ok(key.includes('Status: hazard addressed in this exercise') && key.includes('Status: held, pending qualified confirmation'));
     const src = read(L15_SRC);
     assert.ok(!src.includes("'Status: addressed in the simulation'"));
     assert.ok(!src.includes("'Status: pending qualified confirmation'"));
@@ -187,7 +188,7 @@ describe('S2-D-006 · the guide’s last step', () => {
   it('its DO is true whether the site shows the placeholder or a finished debrief', () => {
     const last = L15.walkthrough[L15.walkthrough.length - 1];
     assert.equal(last.id, 'read_debrief');
-    assert.equal(last.do, 'Look at the foot of the site: the debrief appears there.');
+    assert.equal(last.do, 'Look below the site’s list of objects: the debrief appears there.');
     assert.equal(last.anchor, 'sa.15.debrief');
     assert.ok(last.do.length <= WALK_BUDGET.do);
     assert.ok(!read(L15_SRC).includes('Read the line that says where the debrief will appear.'));
@@ -347,7 +348,7 @@ describe('S2-D-010 · the cable channels are where the words put them', () => {
   });
   it('Touring: the words say where the lane is drawn', () => {
     const o = obj('touring', 'ped_lane');
-    assert.ok(o.observe.startsWith('A painted, barriered pedestrian lane runs across the floor to the dock, separate from the lift-truck lane.'));
+    assert.ok(o.observe.startsWith('A painted pedestrian lane with barriers runs across the floor to the dock, separate from the lift-truck lane.'));
     assert.ok(!read(ENV_SRC).includes('runs from the stage door to the dock'));
     // the walk lane (key line 1) starts far from the stage door and ends at the dock edge
     const lane = shapes('touring').find((s) => s.kind === 'rect' && (s as Rect & { key?: number }).key === 1) as Rect;

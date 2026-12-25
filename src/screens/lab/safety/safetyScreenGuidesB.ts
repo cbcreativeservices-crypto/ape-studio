@@ -40,20 +40,20 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     control: [
       'Tap a scene on the drawing, or a title in SCENES AND THE TASK CARD, to open its card below the list.',
       'Pick an answer to see why it is right or wrong. A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box.',
-      'QUICK CHECKS: three at the end of the page. A wrong answer explains itself and never locks.',
+      'QUICK CHECKS: three at the end of the page. After a wrong answer you see why it is wrong, and you can try again.',
     ],
     changes: [
       'Once you answer a scene’s card correctly, its hazard cue appears on the drawing, such as “CRACKED RAIL, NO FOOT” on scene 2 or “NO VERIFIED APPROVAL” on scene 5.',
-      'Scene 1 shows PROCEED IN YOUR ROLE: going ahead within your role, never a certificate for the installation.',
+      'Scene 1 shows PROCEED IN YOUR ROLE. It means you can go ahead within your role; it never certifies the installation.',
     ],
     teaches: [
-      'A damaged ladder leaves service; chairs and cases are not access equipment.',
-      'Nobody stands under a load whose attachment or approval cannot be confirmed: hold work, keep people clear, notify the rigger.',
+      'A damaged ladder must be taken out of service; chairs and cases are not access equipment.',
+      'Nobody stands under a load whose attachment or approval cannot be confirmed: hold the work, keep people clear and notify the rigger.',
       'Rigging is for qualified, authorized people with a verified plan.',
     ],
     tryThis: [
       'Open “The ladder with a cracked rail” and pick the coworker holding the base. Read the STOP WORK box, then find the right answer.',
-      'Open “A loudspeaker array with no approval paperwork” and look at scene 5: the NO RECORD tag and the keep-out zone below it.',
+      'Open “A loudspeaker array with no approval paperwork” and look at scene 5: the NO RECORD tag and the keep-out zone below the array.',
     ],
   },
 
@@ -74,10 +74,10 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     changes: [
       'Once you answer an item’s card correctly, its response tag appears under it on the drawing.',
-      'A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box: never just a red mark. A dangerous pick on any other card shows the same box.',
+      'A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box.',
     ],
     teaches: [
-      'Double-insulated gear with a maker-fitted two-pin plug is normal; a grounded design with its pin gone leaves service.',
+      'Double-insulated gear with a maker-fitted two-pin plug is normal; a grounded device with its ground pin missing must be taken out of service.',
       'Never defeat a ground pin, bypass protection or keep resetting a breaker. A tingle means stop.',
       'Smoke: raise the alarm and clear people out. Someone in contact with energized gear: do not touch them; call for help.',
     ],
@@ -95,7 +95,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     },
     seeing: [
       'Left: the WORKSTATION · SIDE VIEW with the CHAIR, the DISPLAY low on the desk, the KEYBOARD + MOUSE, the REACH AREA, the MOST-USED CONTROLLER: OUT OF REACH and a FOOT SUPPORT.',
-      'Right: the SHIFT TIMELINE from LOAD-IN to the DRIVE HOME: TRANSPORT PLAN. No person or body measurement is drawn.',
+      'Right: the SHIFT TIMELINE from LOAD-IN to the DRIVE HOME: TRANSPORT PLAN. The drawing does not show a person or any body measurements.',
     ],
     control: [
       'Open a card from STUDIO AND SHIFT CARDS · OPEN ONE and pick the change that fixes the cause. Several answers can help; one fixes the cause.',
@@ -109,7 +109,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     teaches: [
       'Bring often-used controls into the reach area and the display up to a comfortable height.',
       'Plan breaks and shared heavy work into the schedule; do not rely on people to keep going when they are tired.',
-      'A tired driver is a hazard for everyone in the van: rest or another driver first.',
+      'A tired driver is a hazard for everyone in the van: the driver rests first, or a rested driver takes over.',
     ],
     tryThis: [
       'Open “Studio: the long reach” and find MOST-USED CONTROLLER: OUT OF REACH on the drawing, then pick the fix: the controller moves inside the REACH AREA.',
@@ -138,7 +138,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     teaches: [
       'Learn the weather plan at setup: who decides, the thresholds and where the shelter is.',
-      'Thunder means substantial shelter now: a tent or the stage is not shelter. Each new thunder restarts the wait: 30 minutes in this event plan.',
+      'Thunder means go to substantial shelter now: a tent or the stage is not shelter. Each new thunder restarts the wait: 30 minutes in this event plan.',
       'Confusion in the heat is an emergency: call for help and start cooling.',
     ],
     tryThis: [
@@ -155,7 +155,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     },
     seeing: [
       'THE DRAWING: WHO is asking and their REQUEST in a speech box, and A GOOD REPLY: four numbered parts.',
-      'On the right, the CLOSED LOOP: SAY IT, REPEAT BACK, CONFIRM. No person is drawn and no gear is handled.',
+      'On the right, the CLOSED LOOP: SAY IT, REPEAT BACK, CONFIRM. The drawing shows the words, not the people.',
     ],
     control: [
       'Open a request from REQUESTS · OPEN ONE and pick the reply you would give. Other wording that does the same thing is just as good.',
@@ -167,7 +167,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     teaches: [
       'A good reply is direct and respectful: NAME THE CONCERN, HOLD OR STOP, OFFER A SAFER WAY, NOTIFY AND CONFIRM.',
-      'When someone in charge insists, go to the next level, not around the hazard.',
+      'When someone in charge insists, take the concern to someone higher up, and never work around the hazard.',
       'A near miss is reported: it shows where the next injury could be.',
     ],
     tryThis: [
@@ -179,12 +179,12 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
   // ── Lesson 14 · Emergency preparedness and incident response ─────────────
   s14_emergency: {
     intro: {
-      learning: 'Where the exits, alarm, AED and first-aid kit are before work starts, and what to do first in an emergency. Practice only: no real call is made.',
+      learning: 'How to find the exits, alarm, AED (a defibrillator) and first-aid kit before work starts, and what to do first in an emergency. Practice only: no real call is made.',
       start: 'Look at THE DRAWING, the Juniper Street Theater map. Then open “Before work: exits and an alternative route” under FIND IT BEFORE WORK.',
     },
     seeing: [
       'THE DRAWING: the STAGE, SEATING with the MIX position, the LOBBY, the BACKSTAGE CORRIDOR, the EQUIPMENT ROOM, the LOADING DOCK and the PARKING LOT.',
-      'Green chips E1, E2 and E3 are exits; the dashed ALT. ROUTE runs from MIX to E2. Markers: AED, + (first-aid kit), AL (alarm point), EL (emergency lead) and the ASSEMBLY AREA. The KEY names each.',
+      'Green chips E1, E2 and E3 are exits; the dashed ALT. ROUTE runs from MIX to E2. Markers: AED (automated external defibrillator), + (first-aid kit), AL (alarm point), EL (emergency lead) and the ASSEMBLY AREA. The KEY names each.',
     ],
     control: [
       'FIND IT BEFORE WORK: four cards that ask where things are on the map. EMERGENCIES · PRACTICE ONLY: five emergencies to respond to.',
@@ -192,11 +192,11 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     changes: [
       'Each pick shows why it is right or wrong; once you find the right one, every reason shows.',
-      'A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box: the reason, not just a mark.',
+      'A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box.',
     ],
     teaches: [
       'Find two ways out, the assembly area, the AED, first aid, the alarm and the emergency lead before work starts.',
-      'Near energized gear, never touch the person: keep others back and call for help.',
+      'If someone may be in contact with energized gear, never touch them: keep others back and call for help.',
       'Smoke: close the door, raise the alarm and leave your gear behind.',
     ],
     tryThis: [
@@ -212,8 +212,8 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       start: 'Read THE TEN PRINCIPLES from the top. Each one has a short name and one line.',
     },
     seeing: [
-      'THE TEN PRINCIPLES: numbered cards, each with a short name such as People first and its one-line principle.',
-      'At the foot: the academy line and a reminder to follow your local workplace procedures and the maker’s instructions.',
+      'THE TEN PRINCIPLES: numbered cards, each with a short name, such as “People first”, and its one-line principle.',
+      'At the foot: the academy’s name and motto, and a reminder to follow your local workplace procedures and the maker’s instructions.',
     ],
     control: ['This is a reading page: nothing to answer and nothing scored. NEXT moves on.'],
     changes: ['Nothing changes on this page; it is the same list every time you open it.'],
@@ -223,7 +223,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     tryThis: [
       'Pick the principle you would find hardest to hold to on a rushed load-in, and think of who you would tell.',
-      'Match People first to a card you answered in this lab.',
+      'Match “People first” to a card you answered in this lab.',
     ],
   },
 
@@ -240,10 +240,10 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     control: [
       'Tap an item to check or uncheck it for practice. CLEAR MY CHECKS removes every check mark. Check marks are never saved and never count toward the lab.',
     ],
-    changes: ['A checked item shows a check mark; tap it again to uncheck it. Check marks are never saved.'],
+    changes: ['Tapping an item adds a check mark; tapping it again removes it.'],
     teaches: [
       'An item that seems not to apply, or that no one can confirm, does not mean there is no hazard.',
-      'If a high-consequence item is unknown, hold and confirm before work goes ahead.',
+      'If an item that could cause serious harm is still unconfirmed, hold the work and confirm that item before work goes ahead.',
     ],
     tryThis: [
       'Think of your last job and check off the BEFORE WORK items you really confirmed. Which one would you add next time?',

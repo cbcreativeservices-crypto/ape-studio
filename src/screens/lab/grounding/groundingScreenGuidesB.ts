@@ -24,13 +24,13 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
   // ── Lesson 7 · Shields, chassis, signal isolation and phantom power ──────
   l07_shields_phantom: {
     intro: {
-      learning: 'How a cable shield connects at pin 1, when a one-end shield is an exception, how a transformer isolates a signal, and how phantom power reaches a mic.',
+      learning: 'How a cable shield connects at pin 1, why a one-end shield is an exception, how a transformer isolates a signal, and how phantom power reaches a mic.',
       start: 'Tap SETUP and pick A, the standard: the shield joins pin 1 at both ends. Then pick B and C, and tap PHANTOM to follow the power path.',
     },
     seeing: [
       'Two devices, each a metal case (its chassis) with a power cord and PE, joined by the signal pair (pins 2 and 3) and the shield (pin 1), each its own line.',
       'At the top, each XLR is seen from its MATING FACE. The ring around the pins is the shell, a separate part from pin 1.',
-      'The KEY names every part; SHIELD, PIN 1, PHANTOM and PE say it in words.',
+      'The KEY names every part. The SHIELD, PIN 1, PHANTOM and PE readouts describe the setup in words.',
     ],
     control: [
       'SETUP: A (standard, the shield on pin 1 at both ends), B (the one-end exception) or C (transformer-isolated).',
@@ -63,8 +63,8 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
     },
     seeing: [
       'A mixer and a powered speaker, each on its own power cord with PE, joined by a balanced cable: SIGNAL PAIR and SHIELD are separate lines.',
-      'BUILDING PE joins the two outlets as one conceptual path. With SHOW PATHS on, arrows trace each complete loop.',
-      'MODELED NOISE (top left) is an illustrative model, not measurements. The KEY names every part.',
+      'BUILDING PE joins the two outlets, drawn as one simplified path. With SHOW PATHS on, arrows trace each complete loop.',
+      'MODELED NOISE (top left) comes from a simple model, not from a measurement. The KEY names every part.',
     ],
     control: [
       'SCENARIO: Healthy balanced system, Susceptible system, Purpose-built line-level isolator, Second signal path, or Radio interference.',
@@ -80,10 +80,10 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
     teaches: [
       'A loop on its own is not a fault, and a quiet system is not proof that it is free of hazards.',
       'Noise is fixed in the signal path, with a purpose-built isolator matched to the signal and protective earth intact.',
-      'Every link can add a path, and radio pickup needs a different fix.',
+      'Every extra cable between devices can add a path, and radio pickup needs a different fix.',
     ],
     tryThis: [
-      'Pick Healthy balanced system: LOOP PATHS reads 1, yet NOISE · MODEL reads NEGLIGIBLE. Now pick Susceptible system: AUDIBLE.',
+      'Pick Healthy balanced system: LOOP PATHS reads 1, yet NOISE · MODEL reads NEGLIGIBLE. Now pick Susceptible system: it reads AUDIBLE.',
       'Pick Purpose-built line-level isolator: LOOP PATHS reads NONE, and PE still reads INTACT.',
       'Pick Second signal path: the arrows trace the USB loop, and the meter reads SOME HUM REMAINS.',
     ],
@@ -93,29 +93,29 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
   l10_hum_buzz: {
     intro: {
       learning: 'How power-line hum, ripple, buzz, whine, crackle, radio interference and hiss look on a waveform and a spectrum, and why a peak is evidence, not a diagnosis.',
-      start: 'Tap SOUND and pick Power-line hum: one tall peak at 60 Hz. Then tap REGION and pick 50 Hz: the lit pair moves to 50 and 100.',
+      start: 'Tap SOUND and pick Power-line hum: one tall peak at 60 Hz. Then tap REGION and pick 50 Hz: the lit pair of marks moves to 50 and 100 Hz.',
     },
     seeing: [
-      'WAVEFORM: the first 100 ms of the sound on a real time base. Below it, the spectrum: 0–300 Hz (LINEAR, an even scale) with 50, 60, 100 and 120 Hz marked, and 20 Hz–20 kHz (LOG, a stretched scale where every octave takes the same width).',
-      'Peaks are labeled in text. The KEY names every mark; SHOWING, MAIN PEAK and REGION say it in words.',
+      'WAVEFORM: the first 100 ms of the sound, drawn on a true time scale. Below it, the spectrum: 0–300 Hz (LINEAR, an even scale) with 50, 60, 100 and 120 Hz marked, and 20 Hz–20 kHz (LOG, a stretched scale where every octave takes the same width).',
+      'Peaks are labeled in text. The KEY names every mark. The SHOWING, MAIN PEAK and REGION readouts describe the display in words.',
     ],
     control: [
       'SOUND: the nine sounds, from Clean program to Transformer hum in the room.',
-      'REGION: 60 Hz (US) or 50 Hz, which lights the matching pair. A / B: A is the clean program, B adds the chosen noise.',
-      'LISTEN: tap to play the chosen sound, tap again to stop. The written symptom and the spectrum carry the same information.',
+      'REGION: 60 Hz (US) or 50 Hz, which lights the matching pair of marks. A / B: A is the clean program, B adds the chosen noise.',
+      'LISTEN: tap to play the chosen sound, tap again to stop. The written symptom and the spectrum give the same information as the sound.',
       'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
-      'Power-line hum: one main peak at 60 Hz (50 Hz). Ripple: the main peak moves to 120 Hz (100 Hz), an octave up.',
-      'Buzz: a long row of harmonics every 60 Hz (50 Hz). Hiss and crackle: no single peak.',
+      'Power-line hum: one main peak at 60 Hz (50 Hz in the 50 Hz region). Ripple: the main peak moves to 120 Hz (100 Hz in the 50 Hz region), an octave up.',
+      'Buzz: a long row of harmonics every 60 Hz (50 Hz in the 50 Hz region). Hiss and crackle: no single peak.',
       'Whine sits near 4.7 kHz; radio interference near 217 Hz and its multiples.',
     ],
     teaches: [
       'Different noises point to different causes, but a peak is a clue to test, not proof.',
-      'Noise stays when the program stops, and a hum heard from the device itself, not the speakers, is acoustic.',
+      'Noise is still there when the music stops. A hum that comes from the device itself, not the speakers, is acoustic: something in the device is vibrating.',
     ],
     tryThis: [
-      'Pick Power-line hum: MAIN PEAK reads 60 Hz. Tap REGION and pick 50 Hz: it reads 50 Hz, and the 50 and 100 pair lights.',
+      'Pick Power-line hum: MAIN PEAK reads 60 Hz. Tap REGION and pick 50 Hz: it reads 50 Hz, and the marks at 50 and 100 Hz light up.',
       'Pick Ripple: MAIN PEAK reads 100 Hz in the 50 Hz region and 120 Hz in the 60 Hz region.',
       'Tap A / B and pick A · clean: the noise peaks are gone, and the PEAK LIST says no noise is added.',
     ],

@@ -126,12 +126,12 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
   // MEET IT (pages/PInstrument.tsx; the same START in every family's page)
   'READ|Start here': {
     intro: {
-      learning: 'Every miking lesson follows one journey, from where the sound leaves to a mic placed and checked; the map shows that order before you begin.',
+      learning: 'Every miking lesson follows the same journey, from where the sound leaves the source to a mic placed and checked. The map shows the steps in order before you begin.',
       start: 'Look over THE JOURNEY map. Then choose New to miking … to go in order, or I already mic … to take the six-question quick check.',
     },
-    seeing: 'THE JOURNEY map lists the eight modules in order, numbered as the strip numbers them; modules 1 and 2 are the foundation. Below it, “How would you like to start?” offers you two paths.',
+    seeing: 'THE JOURNEY map lists the eight modules in order, with the same numbers as the strip under the title; modules 1 and 2 are the foundation. Below it, “How would you like to start?” offers you two paths.',
     control: 'Tap New to miking … to work through the lesson in order, or I already mic … to take the six-question quick check, right here on this step.',
-    changes: 'Your path only changes what is suggested next. Every module is open either way. Passing the quick check finishes nothing: you still complete the first two modules yourself.',
+    changes: 'Your path only changes what is suggested next. Every module is open either way. Passing the quick check does not finish any module: you still complete the first two modules yourself.',
     tryThis: [
       'Choose New to miking …, then use NEXT › to walk through the lesson in order. You can come back here and change your choice at any time.',
       'Choose I already mic … and read the QUICK CHECK line before answering: your first try is the one that counts.',
@@ -154,7 +154,7 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
     },
     seeing: 'The part you pick lights up on the drawing. Its card says what that part does and, where it applies, WHERE SOUND COMES FROM.',
     control: 'Tap any part on the drawing, or step through PART in the dock. There’s nothing to answer here: just explore.',
-    changes: 'Each part’s card names the places its sound leaves from. Those are the places a mic can hear it best.',
+    changes: 'If sound leaves from a part, its card names the places it leaves from. Those are the places a mic can hear it best.',
     tryThis: [
       'Tap the part the sound leaves from and read its WHERE SOUND COMES FROM line.',
       'Step through every part with PART and watch the readouts name each one as you reach it.',
@@ -165,21 +165,21 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
     engineOnly: true,
     intro: {
       learning: 'How a real miking setup is described: the mic type and pattern, its distance and aim, and what it tends to do to the sound.',
-      start: 'Pick each setup in SETUPS, or step through SETUP when it’s there. For each one, read the START line and what it TENDS TO do.',
+      start: 'Pick each setup in SETUPS, or step through them with SETUP if you see it in the dock. For each one, read the START line and the TENDS TO HEAR line.',
     },
-    seeing: 'One real setup at a time, drawn where the mic goes: the mic and its mount, where it points (amber, dashed) and its distance (white).',
+    seeing: 'One real setup at a time: where the mic and its mount go, where the mic points (amber, dashed) and its distance (white).',
     control: (s) => `${has(s, 'SETUP') ? 'Step through SETUP, or pick one by name in SETUPS' : 'Pick each setup by name in SETUPS'}. The mics are placed for you here, so there’s nothing to drag.`,
-    changes: 'Each card gives the mic type and pattern, a START line (distance and aim) and what it TENDS TO do. Read it as a suggested starting point, not a rule.',
+    changes: 'Each card gives the mic type and pattern, a START line (distance and aim) and a TENDS TO HEAR line. Read it as a suggested starting point, not a rule.',
     tryThis: [
       (s) => `Go through every setup${has(s, 'SETUP') ? ' with SETUP' : ' in SETUPS'} and compare them: looking at the main setups is part of finishing this module.`,
-      'End on the setup you’d try first: the Placement Studio starts from the last one you look at.',
+      'End on the setup you’d try first: the Placement Studio starts from the last setup you look at.',
     ],
   },
   'LEARN|What else the mic hears': {
     // "can bring": the ON A STAGE (LIVE) note is each lesson's own, and not
     // every family's stage holds loud sources (return question 2026-11-08).
     intro: {
-      learning: 'A mic hears more than its source: neighbors and the room reach it too, and a stage can bring loud sources close that a studio keeps away.',
+      learning: 'A mic hears more than its source: neighbors and the room reach it too, and on a stage, loud sources that a studio keeps away can be close by.',
       start: 'Read what reaches the mic besides the source. Then compare the ON A STAGE (LIVE) and IN A STUDIO notes.',
     },
     seeing: 'Here you see what else reaches the mic besides the source, what the mic and its stand keep clear of, and what changes ON A STAGE (LIVE) or IN A STUDIO.',
@@ -216,13 +216,13 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
     },
     seeing: 'A pickup pattern seen from above, with a test source you move around it. Real mics change shape with frequency; this drawing keeps one shape at every frequency.',
     control: 'SOURCE ANGLE swings the test source from the mic’s front (0°) around to directly behind (180°). TYPE and PATTERN change the mic.',
-    changes: 'PICKUP is the pattern’s level at that angle against straight ahead. Where the pattern hears nothing, a null appears (DEEP NULL): sound from there cancels at the capsule, the part that turns sound into signal. Real mics still hear a little there.',
+    changes: 'PICKUP is the pattern’s level at that angle, compared with straight ahead. Where the pattern hears nothing, a null appears (DEEP NULL): sound from there cancels at the capsule, the part that turns sound into signal. Real mics still hear a little there.',
     tryThis: [
       'Make the prediction, then sweep SOURCE ANGLE slowly, front to back: the NULL readout shows where this pattern rejects most.',
       (s) =>
         optsOf(s, 'PATTERN').some(isCardioid)
-          ? 'With a cardioid PATTERN, set SOURCE ANGLE all the way around: PICKUP reads DEEP NULL, directly behind.'
-          : 'Set SOURCE ANGLE all the way around, directly behind: PICKUP shows how much this pattern hears from the back.',
+          ? 'With a cardioid PATTERN, move SOURCE ANGLE until the source is directly behind the mic: PICKUP reads DEEP NULL.'
+          : 'Use SOURCE ANGLE to swing the source around the mic until it is directly behind: PICKUP shows how much this pattern hears from the back.',
     ],
   },
   'LEARN|By property, not brand': {
@@ -238,30 +238,30 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
   'WATCH|Worked example': {
     engineOnly: true,
     intro: {
-      learning: 'How a suggested starting point is read: where to begin, the distance from a named surface, the aim, and the clearance that comes first.',
+      learning: 'How a suggested starting point is read: where to begin, the distance from a named surface, the aim, and the clearance you check before all of them.',
       start: 'Use PIECE to read the example piece by piece, from WHERE TO BEGIN to CLEARANCE. Watch the lit readout (▸) and the part the drawing marks.',
     },
     seeing: 'A worked example: the mic is placed for you at one suggested starting point (blue). The lit readout (▸) is the piece you’re reading.',
     control: 'Use PIECE to read the example piece by piece, from WHERE TO BEGIN to CLEARANCE. The drawing marks the part each piece is about.',
     changes: 'Each distance runs from a named surface to the mic’s FRONT. The same number measured from another surface would put the mic somewhere else.',
     tryThis: [
-      'Step to THE DISTANCE: the lit readout reads inside the suggested range written in the card.',
-      'Step to CLEARANCE and read why clearance comes before any sound.',
+      'Step to THE DISTANCE: the lit readout shows a distance inside the suggested range on the card.',
+      'Step to CLEARANCE and read what the mic must stay clear of. Clearance comes first, before any distance.',
     ],
   },
   'PLACE|Place the mic': {
     engineOnly: true,
     intro: {
       learning: 'How distance, height and aim each change what a mic hears, and why the blue zones are places to start, not fixed answers.',
-      start: 'Open ZONE and pick a suggested starting point, then try another. From a zone, change only POSITION or only AIM, and read what the words say changes.',
+      start: 'Open ZONE and pick a suggested starting point, then try another. From a zone, change only POSITION or only AIM, and read the words to see what changes.',
     },
     seeing: (s) => `This is your mic${has(s, 'START') ? ', starting from the setup in START' : ''}. Blue areas are suggested starting points; keep-clear areas appear as the mic comes near them.`,
     // The middle row's heading is each lesson's own (C.variantKey), so it is not quoted.
-    control: 'ZONE jumps the mic to a suggested starting point. SETUP opens MIC TYPE, a row of versions of the source (under its own heading) and MEASURE FROM.',
-    changes: 'Inside a blue zone, its card says what that spot tends to do to the sound. Outside, the words list the zones in reach. A part in the way stops the mic where it would touch.',
+    control: 'ZONE jumps the mic to a suggested starting point. SETUP opens three rows: MIC TYPE, the versions of the source (under their own heading) and MEASURE FROM.',
+    changes: 'Inside a blue zone, its card says what that spot tends to do to the sound. Outside the zones, the words list the starting points for this mic. A part in the way stops the mic where it would touch.',
     tryThis: [
       'Open ZONE and pick a starting point, then a different one. Resting the mic in two zones, clear of every part, finishes this module’s activity.',
-      'From a zone, change only POSITION or only AIM, and read how the readouts and the card under the drawing change.',
+      'From a zone, change only POSITION or only AIM, and watch how the readouts and the card under the drawing change.',
     ],
   },
   // ADVANCED (pages/PContext.tsx, pages/PTwoMic.tsx, pages/PReadPages.tsx)
@@ -290,12 +290,12 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
     },
     seeing: 'Two mics, A and B, each with a dashed straight path from one source. The comb panel under the display shows what you get when their signals are added.',
     control: 'EDIT MIC B / EDIT MIC A switches which mic POSITION and AIM move. MIC B POLARITY flips mic B’s signal upside down. SOURCE picks where the paths start.',
-    changes: 'The longer path arrives later (Δt). Added together, that delay cancels some frequencies: the comb’s notches. Flipping polarity swaps notches and peaks, but Δt stays.',
+    changes: 'Sound on the longer path arrives later (Δt). When the two signals are added, that delay cancels some frequencies: the comb’s notches. Flipping polarity swaps notches and peaks, but Δt stays the same.',
     tryThis: [
       'Flip MIC B POLARITY to − and back: DELAY Δt B−A does not change.',
       // POLARITY's lower line reads 'switch', or 'sides: −' / 'rear lobe: −' when the
       // mic's own lobe flips the sum (PTwoMic bezel), so the words are quoted.
-      'Make the paths differ more: Δt grows and 1ST NOTCH drops; nearly equal, it reads OVER 20 kHz. If POLARITY’s lower line reads sides: − or rear lobe: −, the sum has flipped: notches and peaks swap.',
+      'Make the paths differ more: Δt grows and 1ST NOTCH drops. With nearly equal paths, it reads OVER 20 kHz. If POLARITY’s lower line reads sides: − or rear lobe: −, notches and peaks have swapped.',
     ],
   },
   'READ|Symptoms': {
@@ -305,12 +305,12 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
     },
     seeing: 'Each card describes a symptom, headed OBSERVATION. Your job is to choose what to check first.',
     control: 'On each card, tap the first thing you would check. A wrong pick tells you why, and you choose again. Answering every card finishes this module’s activity.',
-    tryThis: ['Choose an option you doubt, on purpose, and read its reason. Choosing again is never held against you.'],
+    tryThis: ['Choose an option you doubt, on purpose, and read its reason. Choosing again never costs you credit.'],
   },
   // PRACTICE (pages/PReadPages.tsx; shared/journeyPages.tsx draws the same)
   'PRACTICE|Set up in order': {
     intro: {
-      learning: 'Setting up a mic follows an order: some steps only make sense once others are done, and the reason tells you which comes first.',
+      learning: 'Setting up a mic follows an order: some steps only make sense once others are done, and knowing why tells you which comes first.',
       start: 'Read all the shuffled steps first. Then tap the step that comes next, one at a time. If one can’t come yet, read why.',
     },
     seeing: 'The steps of a setup, shuffled for you to put in order, then one more check card.',
@@ -319,10 +319,10 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
   },
   'PRACTICE|Your setup': {
     intro: {
-      learning: 'A brief can be met by more than one setup; what makes a setup right is the reasons behind it.',
+      learning: 'A brief describes a miking job, and more than one setup can do it. A setup is right when you have good reasons for choosing it.',
       start: 'Read the brief and choose a setup. Then check every reason that justifies it, and only those.',
     },
-    seeing: 'Each setup brief accepts more than one setup, and the check reads your reasons, not a single position.',
+    seeing: 'More than one setup can suit each brief. The check looks at your reasons. It does not look for one “right” position.',
     control: 'Choose a setup, then check every reason that justifies it.',
     tryThis: ['On a brief, choose a setup and check only the reasons you could defend to the people you are working with.'],
   },
@@ -377,7 +377,7 @@ const STAGE_WORDS: Record<PageId, StageWords> = {
       'A distance is measured from a named surface to the mic’s front, so a number only means something with its surface.',
       'Move closer for more source and less room; a directional mic also gains bass up close (proximity effect). Move farther to hear more of the whole source and the room.',
     ],
-    teaches: 'Several setups can each do the job; each trades something, such as more source for less room.',
+    teaches: 'Several setups can do the job, and each gives something up to gain something else: a closer mic, for example, hears more of the source and less of the room.',
     tryThis: 'Think back to two starting setups: what does each one gain, and what does it give up?',
   },
   microphone: {
@@ -390,21 +390,21 @@ const STAGE_WORDS: Record<PageId, StageWords> = {
   },
   placement: {
     changes: [
-      'Distance, height and aim each change what the mic hears: closer gives more source, less room; aim away and it hears less source, losing the top end first.',
+      'Distance, height and aim each change what the mic hears: a closer mic hears more source and less room; a mic aimed away hears less of the source and loses the highest frequencies first.',
       'Clearance comes first: the mic stops where it would touch a part, and moving parts and the player keep their space.',
     ],
-    teaches: 'A starting point is read from a named surface, aimed and kept clear — then moved by ear.',
-    tryThis: 'From a starting point, change one thing only — distance, height or aim — and read what the words say changes.',
+    teaches: 'Measure a starting point from a named surface, aim the mic and keep it clear of every part. Then move it by ear.',
+    tryThis: 'From a starting point, change one thing only — distance, height or aim — and read the words to see what changes.',
   },
   context: {
-    changes: ['From here the help steps back: the module sets out a real situation, and you decide where the mic goes and why.'],
+    changes: ['From here on you get less help: the module sets out a real situation, and you decide where the mic goes and why.'],
     teaches: 'The foundations — where the sound leaves, distance, the pattern’s null and clearance — decide what works in a real situation.',
-    tryThis: 'Read the goal at the top again, then find on this step the thing it asks you to judge.',
+    tryThis: 'Read this module’s goal again, then find what it asks you to judge on this step.',
   },
   twoMic: {
-    changes: ['From here the help steps back: the module sets out a real situation, and you decide where the mic goes and why.'],
-    teaches: 'When more than one pickup hears the same sound, the difference in their timing changes what you hear when they are combined.',
-    tryThis: 'Read the goal at the top again, then find on this step the thing it asks you to judge.',
+    changes: ['From here on you get less help: the module sets out a real situation, and you decide where the mic goes and why.'],
+    teaches: 'When two or more signals carry the same sound, the difference in their timing changes what you hear when they are combined.',
+    tryThis: 'Read this module’s goal again, then find what it asks you to judge on this step.',
   },
   troubleshoot: {
     changes: ['Each symptom has likely first checks; each option’s explanation says why one comes before the others.'],
@@ -412,7 +412,7 @@ const STAGE_WORDS: Record<PageId, StageWords> = {
     tryThis: 'Choose a wrong option on purpose and read the reason: each one says why it is not the first check.',
   },
   practice: {
-    changes: ['A brief can accept more than one setup: the check reads your reasons, not a single “right” position.'],
+    changes: ['More than one setup can suit a brief. The check looks at your reasons. It does not look for one “right” position.'],
     teaches: 'A setup is right for reasons you can name — the source, the room, the pattern, clearance — and more than one can meet a brief.',
     tryThis: 'On a setup brief, choose a setup and check only the reasons you could defend.',
   },
@@ -423,18 +423,18 @@ const DEFAULT_TITLE_WORDS: Partial<Record<PageId, { titles: readonly string[]; c
   context: {
     titles: ['Studio or live'],
     changes: [
-      'On a stage, loud sources such as monitors sit near the mic. A directional pattern hears less from its null, so a monitor in the null leaves more level before feedback, the howl of a mic hearing its own speaker.',
-      'A pattern only helps from its quiet side: sound reaching the mic from the front is heard in full.',
+      'On a stage, loud sources such as monitors sit near the mic. A directional pattern hears least from its null, so with a monitor in the null you can turn the mic up higher before feedback, the howl of a mic hearing its own speaker.',
+      'A pattern only helps against sound from its quiet side: sound reaching the mic from the front is heard in full.',
     ],
     tryThis: 'Find the loudest unwanted source on this step and decide which way the mic’s quiet side must face.',
   },
   twoMic: {
     titles: ['Two microphones'],
     changes: [
-      'When two mics hear one source, the farther one hears it later. Added together, that delay cancels some frequencies — a comb of notches.',
-      'Polarity turns one signal upside down: the notches and peaks swap, but the delay stays.',
+      'When two mics hear one source, the farther one hears it later. When the two signals are added, that delay cancels some frequencies and leaves a comb of notches.',
+      'Flipping polarity turns one signal upside down: the notches and peaks swap, but the delay stays the same.',
     ],
-    tryThis: 'Picture the two mics’ distances from the source: their difference is PATH Δd, and the time sound takes to cross it is DELAY Δt.',
+    tryThis: 'Picture the two mics’ distances from the source: their difference is PATH Δd, and the time sound takes to travel that extra distance is DELAY Δt.',
   },
 };
 
@@ -476,13 +476,13 @@ function fit(lines: readonly (Line | null | false | undefined)[], cap: number): 
 
 /** Each step kind in a phrase (the word the strip puts before the title). */
 const KIND_WORDS: Readonly<Record<string, string>> = {
-  WATCH: 'shown for you: step through it and look',
+  WATCH: 'shown for you, so step through it and look',
   LEARN: 'one idea, explained',
-  TRY: 'hands-on: tap or move something and watch what it changes',
+  TRY: 'hands-on, so tap or move something and watch what it changes',
   COMPARE: 'switch between choices and compare',
   PLACE: 'you move the mic yourself',
   LIVE: 'a live-sound situation to work through',
-  PAIR: 'two pickups hearing the same source',
+  PAIR: 'two signals from the same source',
   POLARITY: 'two mics, and what flipping one’s polarity does',
   CHECK: 'questions on what this module showed',
   PRACTICE: 'practice that pulls the lesson together',
@@ -508,16 +508,16 @@ function keyPhrase(k: MikingDockKey, level: 0 | 1 | 2): string {
   }
 }
 
-const STRIP_LINE = 'In the strip under the title, ‹ PREV and NEXT › move one step, on into the next module (FINISH › at the very end); ⏮ returns to module 1. Tap the middle readout (MODULE, plus STEP when there are several) for the contents. Every module stays open.';
+const STRIP_LINE = 'In the strip under the title, ‹ PREV and NEXT › move one step, even between modules (FINISH › at the very end); ⏮ returns to module 1. Tap the middle readout (MODULE, plus STEP when there are several) for the contents. Every module stays open.';
 /** The header's ABOUT chip: the lesson's starting-points note (AccuracyNote
  *  variant "about", fix round 2026-11-14). */
 const CHIP_LINE = 'ABOUT, beside the ⓘ you tapped, opens the lesson’s ABOUT THESE STARTING POINTS note.';
 const FULL_LINE = '⤢ FULL SCREEN shows the drawing at full size, with zoom. ▴ HIDE DISPLAY gives the words the whole screen.';
 
 function sequenceLine(prev: string | null, next: string | null): string {
-  if (!prev && next) return `The first module: “${next}” builds on it.`;
-  if (prev && !next) return `The last module: it builds on “${prev}” and every module before it.`;
-  return `It builds on “${prev ?? ''}” and comes before “${next ?? ''}”.`;
+  if (!prev && next) return `This is the first module. “${next}” builds on it.`;
+  if (prev && !next) return `This is the last module. It builds on “${prev}” and every module before that one.`;
+  return `This module builds on “${prev ?? ''}” and comes before “${next ?? ''}”.`;
 }
 
 /** The guide for the step on screen. */
@@ -540,11 +540,11 @@ export function mikingScreenGuide(x: MikingGuideInput): ScreenGuide {
       s ? req(`This step is ${s.label}: ${KIND_WORDS[s.kind] ?? 'one part of this module'}.`) : null,
       note?.seeing ? req(say(note.seeing, s)) : null,
       rack
-        ? req('Look at the drawing, then read the line under it: it says how to read the drawing and what it leaves out.')
+        ? req('Look at the drawing, then read the line under it, which says how to read the drawing and what the drawing leaves out.')
         : s && s.kind !== 'READ'
           ? opt('A reading step: words and still drawings, no live display.')
           : null,
-      rack && s && s.bezel.length ? opt(`Watch ${s.bezel.join(', ')} in the readouts, the cells framing the display.`) : null,
+      rack && s && s.bezel.length ? opt(`Watch these readouts in the boxes around the display: ${s.bezel.join(', ')}.`) : null,
       sameAsStage ? null : opt(`It is part of the journey’s ${stage.title.toUpperCase()} stage.`),
       x.first ? opt(`At the top, “Module ${x.pageNum} goal:” says what this module asks.`) : null,
       x.last ? opt(x.credited ? 'At the end, read the takeaway card; “This module is credited.” means this module is done.' : 'At the end, read the takeaway card, then the TO EARN CREDIT line: it says what finishes this module.') : null,
@@ -671,7 +671,7 @@ export function mikingFoundationsGuide(x: { pageNum: number; pageTitle: string; 
 export const MIKING_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'How a miking lesson fits together: find where the sound leaves, compare setups, choose the mic, place it clear of everything, then test it in real situations.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. Each row still listed says what that module still needs; tap a row to jump to it.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. Each row still listed says what that module still needs; tap a row to jump to it.',
   },
   seeing: [
     'You’ve reached the end of this lesson. LAB COMPLETE means every module is done. Otherwise WHAT’S LEFT lists each module still to do, what it needs, and any note on your first try.',
@@ -686,13 +686,13 @@ export const MIKING_END_GUIDE: ScreenGuide = {
     CHIP_LINE,
   ],
   changes: [
-    'A module is done when its own requirement is met: its checks answered right, or its activity finished. A module with neither is done once you move past it.',
+    'A module is done when its own requirement is met: its checks answered right, its activity finished, or both. A module with neither is done once you move past it.',
     'A fresh practice run clears your answers and activities; modules you’ve finished stay done.',
   ],
   teaches: [
-    'Miking follows the same order of decisions every time: find where the sound leaves, compare starting setups, choose the mic by its properties, then place it and keep it clear.',
+    'Miking follows the same order of decisions every time: find where the sound leaves, compare starting setups, choose the mic by its properties, then place it clear of everything around it.',
     // "such as": a family's own pages can replace an advanced module (M11's routing matrix).
-    'The same foundations apply in real situations, such as a stage, a second pickup or a fault to trace, and more than one setup can work, for reasons you can name.',
+    'The same foundations apply in real situations, such as a stage, a second mic or a fault to trace, and more than one setup can work, for reasons you can name.',
   ],
   tryThis: [
     'Jump to a module whose row has a first-try note and reread its checks: each right answer stays shown with its reason. A fresh practice run lets you answer them again.',
@@ -711,10 +711,10 @@ export function mikingHubGuide(family?: { family: string }): ScreenGuide {
     // round 2026-11-14): the lab term rides on top of it.
     intro: {
       learning: 'One silent, drawn lesson per instrument or source. Every lesson runs the same journey, from where the sound leaves to a mic placed clear of everything.',
-      start: 'New to miking? Open the lesson the amber line names; modules 1 and 2 give you the foundation. Every lesson opens, in any order.',
+      start: 'New to miking? Open the lesson the amber line names; modules 1 and 2 give you the foundation. You can open every lesson, in any order.',
     },
     seeing: [
-      `${where}. Under the heading, a short reminder (suggested starting points, not rules; silent drawings), then a line saying what the lessons cover and, in amber, the lesson to start with if you are new.`,
+      `${where}. Under the heading is a short reminder (suggested starting points, not rules; silent drawings), then a line saying what the lessons cover and, in amber, the lesson to start with if you are new.`,
       'Each tile shows the lesson’s name, what it covers and how many of its modules you’ve done. ✓ marks a finished lesson.',
     ],
     control: [
@@ -726,7 +726,7 @@ export function mikingHubGuide(family?: { family: string }): ScreenGuide {
       'If your progress can’t be loaded, the count shows “—” and a note says so. Every lesson still opens.',
     ],
     teaches: [
-      'Miking follows one order whatever the source: where the sound leaves, real starting setups, the mic’s properties, placement, advanced situations and practice. Here it is all silent and drawn.',
+      'Miking follows one order whatever the source: where the sound leaves, real starting setups, the mic’s properties, placement, advanced situations and practice. In these labs everything is drawn, and no sound plays.',
     ],
     tryThis: [
       'Open a lesson and look at THE JOURNEY map on its first step: the same stages run through every lesson here.',

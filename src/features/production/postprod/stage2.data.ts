@@ -35,7 +35,7 @@ export const STAGE2_MEDIA: StageDef = {
         },
         {
           fieldId: "originals_read_only",
-          label: "Are the originals protected from writing",
+          label: "Are the originals protected from writing?",
           kind: "choice",
           help: "Locked by folder permission, by a write-protected volume, or by nothing but good intentions.",
           required: true,
@@ -61,9 +61,9 @@ export const STAGE2_MEDIA: StageDef = {
         },
         {
           fieldId: "backup_offsite",
-          label: "Is any copy in a different building",
+          label: "Is any copy in a different building?",
           kind: "choice",
-          help: "Two drives on one desk share one flood, one theft and one power event.",
+          help: "One flood, one theft or one power surge can take both drives on the same desk.",
           options: [
             { value: "yes", label: "Yes" },
             { value: "cloud", label: "Yes — a cloud or remote copy" },
@@ -74,7 +74,7 @@ export const STAGE2_MEDIA: StageDef = {
           fieldId: "copy_procedure",
           label: "How the media was copied",
           kind: "choice",
-          help: "A verifying copy tool reads the written file back. Dragging in a file browser does not.",
+          help: "A verifying copy tool reads the written file back and checks it, often with a checksum (a short code worked out from every byte). Dragging files in a file browser does not do this.",
           required: true,
           options: [
             { value: "verified_tool", label: "A verifying copy or offload tool" },
@@ -87,7 +87,7 @@ export const STAGE2_MEDIA: StageDef = {
           fieldId: "ingest_owner",
           label: "Who performed the ingest",
           kind: "text",
-          help: "A name, so that a question about a missing file has somewhere to go.",
+          help: "Write a name, so everyone knows who to ask about a missing file.",
           required: true
         },
         {
@@ -99,7 +99,7 @@ export const STAGE2_MEDIA: StageDef = {
         },
         {
           fieldId: "source_still_intact",
-          label: "Do the source cards or drives still hold the material",
+          label: "Do the source cards or drives still hold the material?",
           kind: "choice",
           help: "Until every check below has passed, the answer needs to be yes.",
           required: true,
@@ -203,7 +203,7 @@ export const STAGE2_MEDIA: StageDef = {
           fieldId: "inventory_source",
           label: "How the inventory was built",
           kind: "choice",
-          help: "A list typed from memory has different failure modes from one read off the files.",
+          help: "A list typed from memory can be wrong in ways that a list read from the files cannot.",
           options: [
             { value: "read_from_files", label: "Read from the files themselves" },
             { value: "report", label: "From a production or offload report" },
@@ -255,7 +255,7 @@ export const STAGE2_MEDIA: StageDef = {
           label: "What the verification found",
           kind: "longText",
           showWhen: { field: "verify_coverage", notEquals: ["none"] },
-          help: "Including \"nothing\". A recorded clean result is evidence; an unrecorded one is a memory.",
+          help: "If it found no problems, write that down too. A written result is evidence that the check was done.",
           placeholder: "e.g. 212 of 212 files matched. One file on card B failed twice and was re-copied from the original successfully."
         }
       ]
@@ -269,7 +269,7 @@ export const STAGE2_MEDIA: StageDef = {
           fieldId: "known_problems",
           label: "Known technical problems",
           kind: "multiChoice",
-          help: "Check what you have actually observed. Each one has a different cost and a different fix.",
+          help: "Select only the problems you have actually seen. Each one has its own cost and its own fix.",
           options: [
             { value: "mixed_rates", label: "Mixed sample rates" },
             { value: "mixed_depths", label: "Mixed bit depths" },
@@ -314,8 +314,8 @@ export const STAGE2_MEDIA: StageDef = {
       severity: "attention",
       kind: "unsafe",
       title: "The originals are protected only by good intentions",
-      detail: "Nothing prevents somebody opening the original media folder and renaming, editing or processing a file in place. That ruins the originals, and they are the one thing in post that cannot be made again.",
-      fixHint: "Set the folder or volume read-only. It takes a moment and it removes a whole class of accident.",
+      detail: "Nothing prevents somebody from opening the original media folder and renaming, editing or processing a file in place. That ruins the originals, and they are the one thing in post that cannot be made again.",
+      fixHint: "Set the folder or volume read-only. It takes a moment, and it stops these accidents before they happen.",
       needsLogic: true,
       logicIntent: "Fire when originals_read_only is convention or no."
     },
@@ -347,8 +347,8 @@ export const STAGE2_MEDIA: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Counting files is not verifying them",
-      detail: "The only check recorded is the file count. A truncated file, a half-written file and a complete file all count as one.",
-      fixHint: "Add sizes at least, and checksums if the tool offers them. Playing the head and tail of each file catches the rest.",
+      detail: "The only check recorded is the file count. A truncated file and a complete file each count as one file, so a count cannot tell them apart.",
+      fixHint: "Add sizes at least, and checksums if the tool offers them. Also play the start and end of each file, which helps you catch one that was cut short.",
       needsLogic: true,
       logicIntent: "Fire when verify_method contains file_count and none of checksum, file_size, app_verify or playback."
     },
@@ -369,8 +369,8 @@ export const STAGE2_MEDIA: StageDef = {
       severity: "attention",
       kind: "unsafe",
       title: "One copy is not a backup",
-      detail: "The backup and the working media appear to be the same place, or there is no second copy at all. Until the material exists twice, the project is one drive failure from over.",
-      fixHint: "Put a second copy on different hardware. A copy in a different building, or in the cloud, covers the events that take the whole desk.",
+      detail: "The backup and the working media appear to be the same place, or there is no second copy at all. Until the material exists twice, one drive failure could end the project.",
+      fixHint: "Put a second copy on different hardware. A copy in a different building, or in the cloud, also protects you from a flood or theft that takes everything on your desk.",
       needsLogic: true,
       logicIntent: "Fire when backup_location is empty, or when backup_location and working_location read as the same path or the same volume."
     },
@@ -380,7 +380,7 @@ export const STAGE2_MEDIA: StageDef = {
       severity: "info",
       kind: "unsafe",
       title: "Every copy is in one building",
-      detail: "Two drives on one desk survive a drive failure and nothing else.",
+      detail: "Two drives on one desk protect you from a failed drive, but not from a flood or a theft.",
       fixHint: "Add a remote or cloud copy of at least the original media. It does not have to be fast; it has to be elsewhere.",
       needsLogic: true,
       logicIntent: "Fire when backup_offsite is no."
@@ -436,7 +436,7 @@ export const STAGE2_MEDIA: StageDef = {
       kind: "conflict",
       title: "Frame rates disagree",
       detail: "Video files carry more than one frame rate, or one that does not match the rate recorded in the brief. Sync built on the wrong assumption drifts steadily, which reads as a gradual loss of lip sync rather than as an obvious fault.",
-      fixHint: "Establish which rate is correct with the picture department, and conform the odd material rather than nudging it back into place by hand.",
+      fixHint: "Ask the picture department which rate is correct, and convert the files that do not match it, rather than nudging them back into place by hand.",
       needsLogic: true,
       logicIntent: "Fire when media_inventory video rows carry more than one distinct mi_frame_rate ignoring na, or when any differs from brief.frame_rate where that is set and is not none or unknown.",
       onlyFor: ["podcast", "live"]
@@ -458,8 +458,8 @@ export const STAGE2_MEDIA: StageDef = {
       severity: "attention",
       kind: "conflict",
       title: "Two files share a name",
-      detail: "Duplicate filenames survive right up until something relinks to the wrong one, which typically happens on the machine of whoever opens the archive in two years.",
-      fixHint: "Rename the working copies so every name is unique, leaving the originals untouched, and record the mapping in the ingest log.",
+      detail: "Duplicate filenames cause no trouble until a session relinks to the wrong one. That typically happens on the computer of whoever opens the archive two years later.",
+      fixHint: "Rename the working copies so every name is unique, leaving the originals untouched, and write the old and new names in the ingest log.",
       needsLogic: true,
       logicIntent: "Fire when two or more media_inventory rows share the same mi_file, case-insensitively, or when a row is marked duplicate."
     },
@@ -468,9 +468,9 @@ export const STAGE2_MEDIA: StageDef = {
       watches: ["media.ingest_owner", "media.ingest_log"],
       severity: "info",
       kind: "missing",
-      title: "The ingest has no name and no log against it. Is that intended?",
-      detail: "When a file turns out to be missing in six weeks, the useful question is what happened on the day, and the log is the only thing that remembers.",
-      fixHint: "Put a name against the ingest and write two lines about how it went, including anything that was unusual.",
+      title: "Nobody is named for this ingest, and there is no log. Is that intended?",
+      detail: "If you find out in six weeks that a file is missing, you will need to know what happened on the day of the copy. The log is the only record of it.",
+      fixHint: "Enter the name of the person who did the ingest, and write two lines about how it went, including anything that was unusual.",
       needsLogic: true,
       logicIntent: "Fire when ingest_owner is empty and ingest_log is empty."
     }
@@ -504,6 +504,6 @@ export const STAGE2_MEDIA: StageDef = {
       ]
     },
     passWhen: "The originals are locked read-only; the copy is verified by more than a file count, across every file, with a name against it and the result written down; the duplicate and the truncated file are resolved with a plan recorded; a conversion policy is chosen for the mixed sample rates; and the ingest has an owner and a log.",
-    debrief: "Two of the six rows were the real story, and neither would have announced itself. The duplicate would have sat harmlessly in a subfolder until somebody relinked to it and lost an hour wondering why their edits had vanished. The truncated room tone would have been discovered in the dialogue stage, which is exactly when you need room tone and cannot make more of it. Notice also what you did NOT have to fix: the guest's remote file being 44.1 kHz and 16-bit is not a fault, it is a fact — it just needs a decision made once, on purpose, rather than by whatever the session does automatically. And notice the order. Everything here was possible because the source cards had not been cleared yet. That is the whole reason this stage comes second. One more thing to fix: the backup started on the same drive as the working files, so one drive failure would take both."
+    debrief: "Two of the six rows were the real problems, and both would have been easy to miss. The duplicate would have sat harmlessly in a subfolder until somebody relinked to it and lost an hour wondering why their edits had vanished. The truncated room tone would have been discovered during dialogue editing, which is exactly when you need room tone and cannot record more of it. Notice also what you did NOT have to fix: the guest's remote file being 44.1 kHz and 16-bit is not a fault. You just need to decide once how to handle it, instead of leaving it to whatever the session does automatically. And notice the order. Everything here was possible because the source cards had not been cleared yet. That is the whole reason this stage comes second. One more thing to fix: the backup started on the same drive as the working files, so one drive failure would take both."
   }
 };

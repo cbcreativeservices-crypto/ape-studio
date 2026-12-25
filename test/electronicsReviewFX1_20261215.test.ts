@@ -5,6 +5,7 @@
  * supply.ts and loading.ts call the Calculator Lab (extensionless imports), so this file registers the resolve hook
  * (as test/electronicsBenchA_20261214) and loads everything after it.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -90,7 +91,7 @@ describe('FX1: Lesson 2', () => {
           if (wiring !== 'correct_loop') {
             assert.equal(o.states[0], 'e02_fault_on_schematic');
             assert.deepEqual(M2.model02({ ...v, view: 'breadboard' }).states.slice(0, 2), ['e02_fault_on_board', `e02_${wiring}`]);
-            assert.match(o.summary, /^Schematic view: the circuit as designed, .* The board as built does not match it: it is wired with /);
+            assert.match(o.summary, /^Schematic view: the circuit as designed, .* The board as built does not match this design: it is wired with /);
           }
         }
     const onSch = cap(LESSON_02, 'e02_fault_on_schematic');
@@ -168,7 +169,7 @@ describe('FX1: Lesson 3', () => {
   });
 
   it('EX-A-006: LIMIT OFF is explained as the knob turned fully up (a real supply always keeps a limit)', () => {
-    assert.match(control(LESSON_03, 'limit').note, /OFF stands for the knob turned fully up: a real supply always keeps some limit, usually far above the 120 mA the 100 Ω load can draw\. This bench applies no limit on OFF\./);
+    assert.match(control(LESSON_03, 'limit').note, /OFF stands for the knob turned fully up: a real supply always keeps some limit, usually far above the 120 mA the 100 Ω load can draw\. With LIMIT at OFF, this bench applies no limit\./);
     assert.equal(bez(M3.model03({ ...M3.START_03, power: 'on', load: 'r_100' }), 'I'), '120 mA');
   });
 
@@ -210,7 +211,7 @@ describe('FX1: Lesson 3', () => {
     const t = allText(LESSON_03);
     assert.doesNotMatch(t, /as it gets hotter/);
     assert.doesNotMatch(t, /margin/);
-    assert.match(LESSON_03.points[2], /A real part’s limit drops as the air around it gets hotter, .*No one amount of room below the limit fits every part\./);
+    assert.match(LESSON_03.points[2], /A real part’s limit drops as the air around it gets hotter, .*How much room to leave below the limit is different for each part\./);
   });
 
   it('CG-1-020: "load" is explained where Lesson 3 first uses it in the points', () => {
@@ -298,7 +299,7 @@ describe('FX1: Lesson 4, CG-1-023 (ruled 2026-12-15): the POT in the guide and t
     assert.equal(LESSON_04.task.length, 4);
     assert.deepEqual(LESSON_04.task[3], {
       id: 'e04_t4',
-      text: 'With POWER OFF, set CIRCUIT to POT and LOAD to NONE, then turn POWER ON and move POT. OUT follows the wiper: OUT is the POT setting’s share of the 10 V source.',
+      text: 'With POWER OFF, set CIRCUIT to POT and LOAD to NONE, then turn POWER ON and move POT. OUT follows the wiper: OUT is the same percentage of 10 V as the POT setting.',
       proof: ['e04_pot'],
     });
     assert.equal(LESSON_04.checks.length, 3);
@@ -340,20 +341,20 @@ describe('FX1: ROUND 3 (EX2-A, CG2-A, WK-A, 2026-12-15)', () => {
     for (const L of [LESSON_03, LESSON_04]) assert.match(L.figure.key.find((k: string) => k.startsWith('Number on a wire')), /measured from 0 V REF$/);
   });
 
-  it('CG2-A-18 / 19: Lesson 3 says "a 1 kΩ resistor rated ¼ W" and "This bench applies no limit on OFF"', () => {
+  it('CG2-A-18 / 19: Lesson 3 says "a 1 kΩ resistor rated ¼ W" and "With LIMIT at OFF, this bench applies no limit"', () => {
     assert.match(LESSON_03.walkthrough.find((s: AnyRec) => s.id === 'view_circuit').notice, /the supply wired to R1, a 1 kΩ resistor rated ¼ W\./);
     assert.doesNotMatch(control(LESSON_03, 'limit').note, /model/);
   });
 
   it('CG2-A-21 / WK-A-4-03: the LOAD NONE KEY line is a note, and the loaded-pot caption says where the wiper is', () => {
     assert.ok(LESSON_04.figure.key.includes('LOAD NONE beside OUT: a note of what OUT reads with no load, to compare'));
-    assert.match(cap(LESSON_04, 'e04_pot_loaded'), /^With the wiper anywhere between the two ends of the track, the load pulls OUT below the POT setting’s share of 10 V: /);
+    assert.match(cap(LESSON_04, 'e04_pot_loaded'), /^With the wiper anywhere between the two ends of the track, the load pulls OUT below its value with LOAD NONE: /);
   });
 
   it('WK-A-4-01: the POT tour card points at CIRCUIT (where POT is picked), not at the POT lane that is locked during the tour', () => {
     const t = LESSON_04.tour.find((x: AnyRec) => x.id === 't_pot');
     assert.equal(t.anchor, 'ew.04.circuit');
-    assert.equal(t.says, 'Pick POT under CIRCUIT to swap the two resistors for one potentiometer. Then the POT slider moves its wiper from the 0 V REF end at 0 % to the 10 V end at 100 %, also with POWER ON.');
+    assert.equal(t.says, 'Pick POT under CIRCUIT to swap the two resistors for one potentiometer. Then the POT slider moves its wiper from the 0 V REF end at 0 % to the 10 V end at 100 %, even with POWER ON.');
     assert.deepEqual(GUIDE_04.map.taps.t_pot, ['ew.04.circuit']);
     // the tour shows START: CIRCUIT DIVIDER, POWER OFF, so CIRCUIT takes a pick and the POT lane is locked
     const pot = M4.CONTROLS_04.find((c: AnyRec) => c.id === 'pot');

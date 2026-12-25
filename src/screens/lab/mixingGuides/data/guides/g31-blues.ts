@@ -17,15 +17,15 @@ export const GUIDE: MixingGuide = {
   "expects": "Club and festival audiences shout encouragement after a good line, applaud mid-tune after a solo, and expect the soloist to take the room from a whisper to a roar. They want warmth, grit and the sound of amps in a room.",
   "glance": {
     "origin": "Mississippi Delta and the U.S. South, early 1900s (first Delta recordings late 1920s); electrified in Chicago in the late 1940s–1950s via the Great Migration; blues-rock from 1960s Britain and Texas",
-    "tempo": "60–80 BPM slow blues (12/8 feel); 90–140 BPM shuffles; boogies and up-tempo jumps to 160+",
+    "tempo": "60–80 BPM slow blues (12/8 feel); 90–140 BPM shuffles; boogies and fast jump blues up to 160+",
     "ensemble": "Solo singer-guitarist (Delta/acoustic); 4–6 piece electric band: drums, bass, 1–2 guitars, harmonica and/or piano/organ, vocal; occasional horn section",
-    "priority": "The singer’s voice and the lead instrument (guitar or harp) in conversation, riding on a loose, swinging rhythm section",
+    "priority": "The singer’s voice and the lead instrument (guitar or harmonica) in conversation, riding on a loose, swinging rhythm section",
     "liveSpl": "Clubs 92–98 dBA LAeq,15min; festival main stages 96–102 dBA, roughly 108–118 dBC",
     "studioLoudness": "Masters −14 to −9 LUFS-I (traditional and acoustic −14 to −11); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Blues is music for testimony and release: hardship, desire and humor told in the first person, with the band answering the singer. It grew from work songs, field hollers and spirituals among Black laborers in the Deep South, became juke-joint dance music and, in Chicago, a loud electric city sound. Club and festival audiences shout encouragement after a good line, applaud mid-tune after a solo, and expect the soloist to take the room from a whisper to a roar. They want warmth, grit and the sound of amps in a room. They will say “that sounded wrong” if the vocal is buried during a solo trade, the guitar is shrill or fizzy, the harmonica squeals with feedback, the shuffle feels stiff, or the mix is so polished and compressed that the dynamics and the “band in a room” feel, glued by bleed, are gone."
+      "text": "Blues is music for sharing your story and letting feelings out: hardship, desire and humor told in the first person, with the band answering the singer. It grew from work songs, field hollers and spirituals among Black laborers in the Deep South, became juke-joint dance music and, in Chicago, a loud electric city sound. Club and festival audiences shout encouragement after a good line, applaud mid-tune after a solo, and expect the soloist to take the room from a whisper to a roar. They want warmth, grit and the sound of amps in a room. They will say “that sounded wrong” if the vocal is buried during a solo trade, the guitar is shrill or fizzy, the harmonica squeals with feedback, the shuffle feels stiff, or the mix is so polished and compressed that the dynamics are gone, along with the “band in a room” feel that comes from mic bleed (sound leaking between mics)."
     }
   ],
   "instruments": [
@@ -72,12 +72,12 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "A typical club stage: drums center upstage, bass near the hi-hat, guitar and harp amps on low risers or chairs, keys to one side, singer (often the guitarist) front center. The core form is the 12-bar blues (also 8- and 16-bar), built on call and response: the vocal states a line, guitar or harp answers in the gap. Rhythm section and piano hold the shuffle; a second guitar comps or riffs. Solos rotate by chorus. A classic device is the band dropping to hi-hat and bass (or stop-time) so the soloist can play soft, then crashing back in for a climactic chorus. Delta material is usually one voice and one guitar, with foot stomps sometimes adding the beat."
+      "text": "A typical club stage: drums center upstage, bass near the hi-hat, guitar and harp amps on low risers or chairs, keys to one side, singer (often the guitarist) front center. The core form is the 12-bar blues (also 8- and 16-bar), built on call and response: the vocal states a line, guitar or harp answers in the gap. Rhythm section and piano hold the shuffle; a second guitar comps or riffs. Players take turns soloing, changing over at the start of a new chorus (one full pass through the form). A classic device is the band dropping to hi-hat and bass (or stop-time) so the soloist can play soft, then crashing back in for a climactic chorus. Delta material is usually one voice and one guitar, with foot stomps sometimes adding the beat."
     }
   ],
   "dynamics": [
     {
-      "text": "Blues dynamics are wider than most rock. A slow blues can swing 15–20 dB from a quiet verse to a full-band climax, and a guitarist can go from muted single notes to a cranked amp in one chorus; riding that swing is the main live challenge. Preserve these contrasts. Control only what threatens intelligibility or ears: vocal peaks, harsh pick attacks, a harp player leaning into the mic. Ride faders with the performance (soloist up 2–4 dB, rhythm guitar back when the vocal enters) instead of compressing everything flat."
+      "text": "Blues dynamics are wider than those of most rock. A slow blues can swing 15–20 dB from a quiet verse to a full-band climax, and a guitarist can go from muted single notes to a cranked amp in one chorus; riding that swing is the main live challenge. Preserve these contrasts. Control only what threatens intelligibility or ears: vocal peaks, harsh pick attacks, a harp player leaning into the mic. Ride faders with the performance (soloist up 2–4 dB, rhythm guitar back when the vocal enters) instead of compressing everything flat."
     }
   ],
   "balance": [
@@ -96,7 +96,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Electric guitar (amp)",
         "cut": "HPF 70–100 Hz; −2–3 dB at 200–300 Hz; dip 3–5 kHz if fizzy; gentle LPF 10–12 kHz",
-        "boost": "+1–3 dB at 800 Hz–1.5 kHz (body/sing)",
+        "boost": "+1–3 dB at 800 Hz–1.5 kHz (body and a singing tone)",
         "notes": "Avoid a broad mid scoop; tone comes from the amp, so EQ lightly"
       },
       {
@@ -109,7 +109,7 @@ export const GUIDE: MixingGuide = {
         "source": "Acoustic harmonica",
         "cut": "HPF 150–200 Hz; dip 2–4 kHz if edgy",
         "boost": "+2 dB at 200–400 Hz (fullness); +1–2 dB at 6–8 kHz (air)",
-        "notes": "Condenser 6 in–2 ft away; ride by register"
+        "notes": "Condenser 6 in–2 ft away; ride the fader as the harp moves between low and high notes"
       },
       {
         "source": "Acoustic / resonator guitar",
@@ -191,7 +191,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "10–30 ms / 100–150 ms",
         "gainReduction": "3–5 dB",
-        "notes": "Even out notes without killing the walk"
+        "notes": "Even out the notes but keep the walking line moving"
       },
       {
         "source": "Kick / snare",
@@ -207,7 +207,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1",
         "attackRelease": "30 ms / auto",
         "gainReduction": "1–3 dB",
-        "notes": "Glue only; avoid parallel smash on traditional blues"
+        "notes": "Glue only; avoid heavy parallel compression on traditional blues"
       },
       {
         "source": "Mix bus",
@@ -242,7 +242,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Spring reverb",
         "appliedTo": "Guitar (usually from the amp)",
         "setting": "Amp spring; add little or none at FOH",
-        "amount": "As part of the tone"
+        "amount": "Enough to be part of the tone"
       },
       {
         "effect": "Room / chamber",
@@ -260,7 +260,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Rotating speaker",
         "appliedTo": "Hammond, occasionally guitar",
         "setting": "Slow/fast rotor",
-        "amount": "Part of the tone"
+        "amount": "Enough to be part of the tone"
       }
     ],
     "notes": [
@@ -271,13 +271,13 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The vocal is the storyteller and sits clearly on top, about 2–4 dB above the band by perceived level; during solos the lead instrument takes that place. Voices range from hoarse Delta shouting to smooth soul-blues; capture grit and chest tone, and avoid hyped air. Pitch correction is effectively off-limits: blue notes, bends between minor and major thirds and slides into pitches are intentional. Doubles are rare; backing vocals are gospel-style responses tucked behind. Many classic records kept the live vocal or comped from two takes. Live, use a cardioid or hypercardioid dynamic mic, HPF, light compression and a touch of slap; control amp bleed with EQ and a gentle expander rather than more gain. Harp players on the vocal mic should stay about 2 in away and back off when the PA is hot."
+      "text": "The vocal is the storyteller and sits clearly on top, about 2–4 dB above the band by perceived level; during solos the lead instrument takes that place. Voices range from hoarse Delta shouting to smooth soul-blues; capture grit and chest tone, and avoid boosting the airy highs too much. Pitch correction is effectively off-limits: blue notes, bends between minor and major thirds and slides into pitches are intentional. Doubles are rare; backing vocals are gospel-style responses tucked behind the lead. Many classic records kept the live vocal or pieced one together from two takes (called comping). Live, use a cardioid or hypercardioid dynamic mic, HPF, light compression and a touch of slap; control amp bleed with EQ and a gentle expander rather than more gain. Harp players on the vocal mic should stay about 2 in away and back off when the PA is hot."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Small clubs and bars usually run 92–98 dBA LAeq,15min at FOH; theater and festival shows 96–102 dBA, with C-weighted levels around 108–118 dBC. Sub demand is moderate; a C-minus-A gap above 20 dB means too much low end for the style. Stage volume often sets the floor: two cranked tube amps can push 100 dBA onstage before the PA adds anything, so in small rooms you may only reinforce vocals, harp and kick. Solo peaks reach 105–110 dBA. NIOSH advises no more than about 15 minutes a day at 100 dBA; blues crowds skew older and prefer warmth to punishment. Large festivals use line arrays plus delay towers to cover long throws at a controlled level."
+      "text": "Small clubs and bars usually run 92–98 dBA LAeq,15min at FOH; theater and festival shows 96–102 dBA, with C-weighted levels around 108–118 dBC. Sub demand is moderate; a dBC reading more than 20 dB above the dBA reading means too much low end for the style. Stage volume often sets the floor: two cranked tube amps can push 100 dBA onstage before the PA adds anything, so in small rooms you may only need to reinforce vocals, harp and kick. Solo peaks reach 105–110 dBA. NIOSH advises no more than about 15 minutes a day at 100 dBA. Blues crowds tend to be older and prefer a warm sound to a painfully loud one. Large festivals use line arrays plus delay towers to cover long throws at a controlled level."
     },
     {
       "label": "Studio / streaming:",
@@ -289,7 +289,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Guitar amps",
         "live": "Stage volume does much of the work; mic for tone, add sparingly",
-        "studio": "Close mic plus room or ribbon blend; amp sound is the record"
+        "studio": "Close mic plus room or ribbon blend; the amp’s sound defines the record"
       },
       {
         "area": "Harmonica",
@@ -303,7 +303,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Vocals",
-        "live": "Dynamic mic near loud amps; gain-before-feedback limits EQ",
+        "live": "Dynamic mic near loud amps; feedback risk limits how much you can boost",
         "studio": "Condenser or ribbon, often tracked live or comped from 2–3 takes"
       },
       {
@@ -330,7 +330,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Ask the solo order before the set; fader rides are the mix.",
+      "text": "Ask the band for the solo order before the set; most of this mix is riding the faders.",
       "bullet": true
     },
     {
@@ -354,7 +354,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Keep the kick round and the low end warm; skip modern sub pressure.",
+      "text": "Keep the kick round and the low end warm; skip the heavy sub-bass of modern mixes.",
       "bullet": true
     }
   ],
@@ -363,7 +363,7 @@ export const GUIDE: MixingGuide = {
     "Muddy Waters, “Hoochie Coochie Man”, 1954",
     "Little Walter, “Juke”, 1952",
     "Howlin’ Wolf, “Smokestack Lightnin’”, 1956",
-    "B.B. King, Live at the Regal, 1965",
+    "B.B. King, “Live at the Regal” (album), 1965",
     "Son House, “Death Letter”, 1965",
     "Stevie Ray Vaughan and Double Trouble, “Pride and Joy”, 1983",
     "Christone “Kingfish” Ingram, 662, 2021"

@@ -19,6 +19,7 @@
  *   B04   point"; the boom "moves farther away"; the side-of-frame key is not
  *         "Only when …" (its explanation says audition it, never ban it)
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { lessonById } from '../src/screens/lab/miking/data/lessons.ts';
@@ -123,6 +124,6 @@ describe('Lab 7 part 1 review (2026-10-08)', () => {
     for (const id of ALL) for (const q of items(lesson(id))) if (!('critical' in q && q.critical)) assert.doesNotMatch(q.correct, /\bmust\b/i, `${id} ${q.id}`);
     const side = item('B04', 'b4.place.3');
     assert.doesNotMatch(side.correct, /^Only\b/);
-    assert.match(side.explain, /audition it/);
+    assert.match(side.explain, /listen to it before you choose it or rule it out/);
   });
 });

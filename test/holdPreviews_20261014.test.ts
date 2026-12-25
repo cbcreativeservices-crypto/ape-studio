@@ -10,6 +10,7 @@
  *
  * Pure pieces are imported and exercised; screen wiring is pinned to source.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -116,7 +117,7 @@ describe('#18 Cable lab: STORED SLACK is locked after CONFIRM, with a reason', (
   });
   it('the reason prints in the rack idiom "LABEL — locked: reason"', () => {
     assert.match(c, /STORED SLACK — locked: \{SLACK_LOCK_REASON\}/);
-    assert.match(c, /const SLACK_LOCK_REASON = 'confirmed — [^']+';/);
+    assert.match(c, /const SLACK_LOCK_REASON = 'you confirmed this setting, [^']+';/);
   });
 });
 
@@ -140,7 +141,7 @@ describe('#19 Cymatics: "press play to drive the plate" while nothing drives it'
     const m = code(MEMB);
     assert.match(p, /<DriveHint driving=\{driving\} canPlay=\{tone\.engineReady\} what="plate" silentKey="DRIVE › SILENT DRIVE" \/>/);
     assert.match(p, /running=\{driving\}/);
-    assert.match(m, /<DriveHint driving=\{driving\} canPlay=\{tone\.engineReady\} what=\{isSpeaker \? 'cone' : 'drum head'\} silentKey="STRIKE › SILENT DRIVE" top=\{isSpeaker \? 28 : 6\} \/>/);
+    assert.match(m, /<DriveHint driving=\{driving\} canPlay=\{tone\.engineReady\} what=\{isSpeaker \? 'cone' : 'drumhead'\} silentKey="STRIKE › SILENT DRIVE" top=\{isSpeaker \? 28 : 6\} \/>/);
     assert.match(m, /running=\{driving\}/);
     for (const s of [p, m]) assert.match(s, /const driving = focused && \(tone\.running \|\| silentDrive\);/);
   });

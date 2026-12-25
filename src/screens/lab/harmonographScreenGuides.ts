@@ -43,7 +43,7 @@ export const HARMONOGRAPH_SCREEN_GUIDES: Record<HarmonographScreenId, ScreenGuid
     },
     seeing: [
       'This is a harmonograph: two pendulums move the pen (OSC 1 cyan, OSC 2 violet). In ROTARY the paper platform swings too (PLAT, the amber ring).',
-      'It opens at OSC 1 1.5 Hz, OSC 2 1.0 Hz, PLAT 1.0 Hz, ROTARY, detuned +1%.',
+      'It opens with OSC 1 at 1.5 Hz, OSC 2 and PLAT at 1.0 Hz, in ROTARY, detuned +1%.',
       'THE DRAWING inset shows the figure so far; tap it to share, save or print it.',
       'Readouts: RATIO (e.g. 3:2), INTERVAL (e.g. PERFECT 5TH, or CUSTOM RATIO) and PEN (DRAWING or FROZEN).',
     ],
@@ -55,12 +55,12 @@ export const HARMONOGRAPH_SCREEN_GUIDES: Record<HarmonographScreenId, ScreenGuid
     ],
     changes: [
       'The figure closes only on an exact simple ratio: a RATIO chip, DETUNE on LOCKED RATIO and, in ROTARY, PLAT OFF or on a simple ratio too.',
-      'Detuned or off an exact ratio, it slowly turns (precesses), never closing: beating, drawn. DETUNE moves OSC 2 in LATERAL, the platform in ROTARY (so PLAT must be on).',
+      'Detuned or off an exact ratio, it slowly turns (precesses), never closing: beating you can see. DETUNE moves OSC 2 in LATERAL, the platform in ROTARY (so PLAT must be on).',
       'More DAMPING spirals the figure in faster and ends the drawing sooner. PHASE changes the shape only.',
     ],
     teaches: [
       'Musical intervals are frequency ratios: 2:1 octave, 3:2 fifth, 4:3 fourth, 5:4 major third.',
-      'Why simple ratios draw stable figures, and why a near-miss ratio slowly drifts: the picture of beating.',
+      'Why simple ratios draw stable figures, and why a near-miss ratio makes the figure slowly drift, a picture of beating (the wavering you hear when two tones are almost in tune).',
       'The ratio sets the pattern. Damping and phase only change its shape and how long it lasts.',
     ],
     tryThis: [
@@ -107,7 +107,7 @@ export const HARMONOGRAPH_SCREEN_GUIDES: Record<HarmonographScreenId, ScreenGuid
     },
     seeing: [
       'CHECK YOUR UNDERSTANDING: four questions on the fifth’s ratio, locked figures, detune and damping.',
-      'Each question turns to ✓ once you get it right.',
+      'Each question’s number turns to ✓ once you get it right.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',

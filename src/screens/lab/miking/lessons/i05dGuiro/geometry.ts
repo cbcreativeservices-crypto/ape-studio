@@ -15,11 +15,11 @@ function parts(s: GuState): Part[] {
       id: `gui.body.${v}`,
       label: glass ? 'the body (fiberglass)' : 'the body (gourd)',
       short: 'body',
-      role: glass ? 'A hollow fiberglass body with more than one ridged playing surface. The hollow resonates under the rasp.' : 'A hollow, ridged gourd — a scraped idiophone. The hollow resonates under the rasp; a natural gourd can crack.',
+      role: glass ? 'A hollow fiberglass body with more than one ridged playing surface. The hollow resonates under the rasp.' : 'A hollow, ridged gourd. It is a scraped idiophone, an instrument whose own body makes the sound. The hollow resonates under the rasp; a natural gourd can crack.',
       prov: GU_DIMS.len.prov,
       solid: { kind: 'cyl', a: v3(s.c.x, s.c.y, s.c.z - GL / 2), b: v3(s.c.x, s.c.y, s.c.z + GL / 2), r: GR },
     },
-    { id: `gui.ridges.${v}`, label: 'the ridges', short: 'ridges', role: 'Cut across the top. Each ridge the scraper crosses is a tiny click; a long scrape crosses many, a short one few.', prov: { kind: 'sourced', src: 'MET-GUIRO', quote: 'Idiophone-Scraped' } },
+    { id: `gui.ridges.${v}`, label: 'the ridges', short: 'ridges', role: 'Cut across the top. Each ridge the scraper crosses makes a tiny click; a long scrape crosses many ridges, and a short one crosses only a few.', prov: { kind: 'sourced', src: 'MET-GUIRO', quote: 'Idiophone-Scraped' } },
     { id: `gui.holes.${v}`, label: 'the grip holes', short: 'holes', role: 'Underneath: the holding hand’s thumb and a finger go into them. A palm across the body changes the sound.', prov: glass ? { kind: 'sourced', src: 'MEINL-GU7', quote: 'Padded grip holes' } : { kind: 'sourced', src: 'MEINL-GU1', quote: 'Two comfortable grip holes' } },
     { id: `gui.scraper.${v}`, label: glass ? 'the scraper (plastic)' : 'the scraper (wooden)', short: 'scraper', role: 'Swept along the ridges, often both ways, past each end. Its whole travel sets the clearance.', moving: true, prov: GU_DIMS.scraper.prov, solid: { kind: 'cyl', a: s.scraper.a, b: s.scraper.b, r: 4 } },
   ];

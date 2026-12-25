@@ -77,9 +77,9 @@ import { GestureExclusionZone, STAGE_BAND_DP } from '../../../../modules/ape-ges
 const PATTERNS: { key: string; label: string; a: number; b: number; blurb: string }[] = [
   { key: 'omni', label: 'OMNI', a: 1, b: 0, blurb: 'Hears equally in every direction — no rejection anywhere. Natural sound, zero feedback protection.' },
   { key: 'cardioid', label: 'CARDIOID', a: 0.5, b: 0.5, blurb: 'The heart shape: full sensitivity in front, dead at the REAR. The live-vocal standard — point the null at the monitor.' },
-  { key: 'super', label: 'SUPER', a: 0.37, b: 0.63, blurb: 'Tighter in front than cardioid, but the null moves to ~126° and a small rear lobe appears — aim monitors at the null, not the rear lobe.' },
+  { key: 'super', label: 'SUPER', a: 0.37, b: 0.63, blurb: 'Tighter in front than cardioid, but the null moves to ~126° and a small rear lobe appears — place monitors at the null, not at the rear lobe.' },
   { key: 'hyper', label: 'HYPER', a: 0.25, b: 0.75, blurb: 'Tighter still, with a bigger rear lobe — the best side rejection of the cardioid family, but it hears a fair amount from directly behind (only about 6 dB down).' },
-  { key: 'fig8', label: 'FIGURE-8', a: 0, b: 1, blurb: 'Front and back equally, sides completely DEAD — the pattern of most ribbon mics, and one half of mid-side.' },
+  { key: 'fig8', label: 'FIGURE-8', a: 0, b: 1, blurb: 'Hears the front and back equally, with the sides completely DEAD — the pattern of most ribbon mics, and one half of a mid-side stereo pair.' },
 ];
 
 function gainAt(a: number, b: number, deg: number): number {
@@ -214,7 +214,7 @@ function proxBoostForInches(inches: number): number {
 const POP_MODES: { key: 'none' | 'pop' | 'foam' | 'blimp'; label: string; pass: number; note: string }[] = [
   { key: 'none', label: 'NONE', pass: 1, note: 'The full plosive blast hits the capsule — a low-frequency POP that can overload it.' },
   { key: 'pop', label: 'POP FILTER', pass: 0.3, note: 'A mesh disc a few inches out breaks up the air burst; the voice passes untouched.' },
-  { key: 'foam', label: 'FOAM', pass: 0.5, note: 'Foam over the grille softens wind and breath — good outdoors, a slight loss of highs.' },
+  { key: 'foam', label: 'FOAM', pass: 0.5, note: 'Foam over the grille softens wind and breath — good outdoors, with a slight loss of highs.' },
   { key: 'blimp', label: 'SHOTGUN WINDSHIELD', pass: 0.12, note: 'A full basket creates still air around the mic — the outdoor standard for wind.' },
 ];
 
@@ -248,10 +248,10 @@ const ZONE_P_FULL = 0.81;
 const ZONE_P_DEFAULT = 0.35;
 
 const HAND_POSITIONS: { label: string; pos: number; title: string; note: string; good?: boolean }[] = [
-  { label: 'LOW HANDLE', pos: 0, title: 'Low grip — acceptable', note: 'Hand at the bottom of the handle. The pattern stays intact, so this grip is fine — but it gives up control of the mic, and on a wireless mic this is where the antenna lives (see MISTAKES).' },
-  { label: 'CORRECT', pos: ZONE_P_DEFAULT, good: true, title: 'Correct grip ✅', note: 'Hand on the upper body with its TOP EDGE just below the grille rim — on the body, touching the grille nowhere. Intended cardioid pattern, flat response, maximum feedback rejection — the microphone performs as designed.' },
-  { label: 'GRILLE RIM', pos: 0.62, title: 'Partial cup — fingers on the rim', note: 'The top of the hand has reached the grille rim and fingertips now overlap it, shading the acoustic ports: the pattern begins collapsing, the response grows peaks and dips, feedback becomes more likely, intelligibility drops.' },
-  { label: 'FULL CUP', pos: 1, title: 'Cupping the mic ❌', note: 'The hand surrounds the grille: the cardioid collapses toward omni, coloration is strong, feedback susceptibility jumps. Covering the acoustic ports prevents the microphone from operating as intended.' },
+  { label: 'LOW HANDLE', pos: 0, title: 'Low grip — acceptable', note: 'Hand at the bottom of the handle. The pattern stays intact, so this grip is fine — but you have less control of the mic, and on a wireless mic the antenna is here (see MISTAKES).' },
+  { label: 'CORRECT', pos: ZONE_P_DEFAULT, good: true, title: 'Correct grip ✅', note: 'Hand on the upper body with its TOP EDGE just below the grille rim — on the body, not touching the grille at all. The cardioid pattern stays intact and the response stays flat, so the mic rejects feedback as well as it can.' },
+  { label: 'GRILLE RIM', pos: 0.62, title: 'Partial cup — fingers on the rim', note: 'The top of the hand has reached the grille rim and fingertips now overlap it, partly covering the rear ports. The pattern begins to collapse, and the response grows peaks and dips. Feedback becomes more likely, and the words get harder to understand.' },
+  { label: 'FULL CUP', pos: 1, title: 'Cupping the mic ❌', note: 'The hand surrounds the grille and covers the rear ports, so the mic cannot work as intended. The cardioid collapses toward omni, the sound is strongly colored, and feedback becomes much more likely.' },
 ];
 
 /** pos01 → grip zone (mirrors the tint thresholds in viz exactly). */
@@ -290,7 +290,7 @@ const STEREO_TECHS: {
     label: 'XY',
     from: 'LEVEL',
     plain: 'Two mics in the same spot, angled apart like a V.',
-    use: 'Reach for it when the mix might get summed to mono — a club, a broadcast feed, a phone speaker.',
+    use: 'Reach for it when the mix might get summed to mono (left and right mixed into one) — a club, a broadcast feed, a phone speaker.',
     mono: 'Safe. Nothing cancels, because both mics hear the sound at the same instant.',
     note: 'Two cardioids COINCIDENT (capsules stacked over one point) at ~90°. The only difference between the channels is LEVEL, so the image is narrow but rock-solid.',
   },
@@ -299,8 +299,8 @@ const STEREO_TECHS: {
     label: 'ORTF',
     from: 'LEVEL+TIME',
     plain: 'Two mics spaced about as far apart as your ears, angled outward.',
-    use: 'The safe default for a room, a choir, an acoustic guitar — it sounds like standing there.',
-    mono: 'Good. The spacing is small enough that summing costs you mostly width and only a little tone.',
+    use: 'The safe default for a room, a choir, an acoustic guitar — it sounds as if you were standing there.',
+    mono: 'Good. The spacing is small enough that summing takes away the width but changes the tone only a little.',
     note: 'Two cardioids 17 cm apart at 110° — deliberately ear-like. Each channel differs in LEVEL and in a fraction of a millisecond of TIME, which is exactly how your own hearing places a sound.',
   },
   {
@@ -308,7 +308,7 @@ const STEREO_TECHS: {
     label: 'AB',
     from: 'TIME',
     plain: 'Two mics set well apart, both aimed straight ahead.',
-    use: 'Reach for it when you want a big, wide, open room — an orchestra, a piano, an ensemble.',
+    use: 'Reach for it when you want a big, wide, open sound — an orchestra, a piano, an ensemble.',
     mono: 'Risky. Wide spacing means a sound reaches the two mics at different times, so summing can comb-filter it and leave it hollow.',
     note: 'Two spaced omnis facing forward. The channels differ almost entirely in arrival TIME. Widest image of the four, and the least predictable when summed to mono.',
   },
@@ -318,15 +318,15 @@ const STEREO_TECHS: {
     from: 'MIX',
     plain: 'One mic forward, one sideways — you set the width afterwards, not now.',
     use: 'Reach for it when you cannot re-record: film, live capture, anything you only get one take of.',
-    mono: 'Perfectly safe. Turn the width down to zero and you are left with the forward mic alone.',
+    mono: 'Perfectly safe. In mono the sideways mic cancels itself out, and you are left with the forward mic alone.',
     note: 'Cardioid forward (MID) + figure-8 sideways (SIDE) at one point. The pair is decoded to left/right later, so WIDTH becomes a mix decision you can still change.',
   },
 ];
 
 const MISTAKES: { kind: 'correct' | 'grille' | 'cup' | 'away' | 'far' | 'switch' | 'antenna'; title: string; note: string }[] = [
-  { kind: 'correct', title: '✅ Correct grip', note: 'Handle below the grille, capsule pointed at the mouth, a hand-width away.' },
+  { kind: 'correct', title: '✅ Correct grip', note: 'Hand below the grille, capsule pointed at the mouth, a hand-width away.' },
   { kind: 'grille', title: '❌ Holding the grille', note: 'Fingers on the grille color the sound and start to distort the pickup pattern.' },
-  { kind: 'cup', title: '❌ Cupping the grille', note: 'Blocks the rear ports — the pattern collapses, feedback risk jumps.' },
+  { kind: 'cup', title: '❌ Cupping the grille', note: 'The hand blocks the rear ports — the pattern collapses and feedback becomes much more likely.' },
   { kind: 'away', title: '❌ Pointing away', note: 'The most sensitive axis misses the mouth — thin, quiet, off-axis sound.' },
   { kind: 'far', title: '❌ Too far away', note: 'Level drops and the room takes over — distant, roomy, feedback-prone.' },
   { kind: 'switch', title: '❌ Covering the switch', note: 'A hand over the switch can mute the mic mid-sentence (wired or wireless).' },
@@ -416,7 +416,7 @@ function CapsuleSection({ focused, help, wellTop, wellBottom }: SectionProps) {
             {/* Starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal): extra reading, one tap away. */}
             <CollapsibleSection title="WHAT'S HAPPENING" startOpen={false} onHelp={() => help('capsule')}>
               <Text style={styles.caption}>
-                A dynamic mic is a tiny generator — a speaker run in reverse. Sound pressure moves the diaphragm, the diaphragm moves a coil of wire through the magnet’s gap, and moving a wire through a magnetic field induces a voltage — e = B·l·v. The output follows the coil’s SPEED, not its position: it peaks when the coil moves fastest and reverses every half-cycle (watch the coil: the glow is brightest as it passes the middle, and the ⊗/⊙ markers flip where it stops and turns back). The little humbucking coil outside the gap cancels stray hum. The rear port and phase-shift felt (felt that slows sound coming in the rear port) are what make it directional — the same parts behind POLAR, PROXIMITY and the cupping cutaway you met earlier.
+                A dynamic mic is a tiny generator — a speaker run in reverse. Sound pressure moves the diaphragm, the diaphragm moves a coil of wire through the magnet’s gap, and moving a wire through a magnetic field induces a voltage — e = B·l·v. The output follows the coil’s SPEED, not its position: it peaks when the coil moves fastest and reverses every half-cycle (watch the coil: the glow is brightest as it passes the middle, and the ⊗/⊙ markers flip where it stops and turns back). The little humbucking coil outside the gap cancels stray hum. The rear port and phase-shift felt (felt that slows sound coming in the rear port) are what make it directional — the same parts that explain POLAR, PROXIMITY and the cutaway in HAND GRIP.
               </Text>
             </CollapsibleSection>
           </View>
@@ -531,7 +531,7 @@ function PolarSection({ viz, focused, help, wellTop, wellBottom }: SectionProps)
       <CollapsibleSection title="WHAT'S HAPPENING" onHelp={() => help('polar_pattern')}>
         <Text style={styles.caption}>
           The pattern is the mic’s sensitivity by direction. Cardioid rejects the rear, where the monitor
-          wedge (a floor speaker pointing back at the performer) lives. Figure-8 has two lobes and two deep side nulls. Omni hears everything —
+          wedge (a floor speaker pointing back at the performer) sits. Figure-8 has two lobes and two deep side nulls. Omni hears everything —
           no up-close bass boost (proximity effect), no null to aim. These shapes are drawn as if no
           wall reflected any sound. In a real room, reflections reach the null too, so a cardioid’s
           rear is often only 10–20 dB down, not silent.
@@ -545,10 +545,10 @@ function PolarSection({ viz, focused, help, wellTop, wellBottom }: SectionProps)
             'Behind the mic, in the null',
             'Anywhere — the mic cannot hear a wedge',
           ],
-          why: { 0: 'In front is where the mic hears best, so the wedge would feed straight back. Drag the speaker there and read PICKUP.', 2: 'Drag the speaker around: PICKUP changes with direction, so the mic hears a wedge almost everywhere.' },
+          why: { 0: 'In front is where the mic hears best, so the wedge would feed straight back. Drag the speaker there and read PICKUP.', 2: 'Drag the speaker around and read PICKUP: in most directions the mic hears the wedge clearly.' },
           correctIdx: 1,
           reveal:
-            'Cardioid’s null points straight behind the mic — that is where the wedge lives, which is why cardioid rules the stage. Cover the rear ports (the small openings behind the grille that make it directional; HAND GRIP shows how) and that null disappears.',
+            'Cardioid’s null points straight behind the mic — that is where the wedge sits, which is why cardioid is the usual choice for live vocals. Cover the rear ports (the small openings behind the grille that make it directional; HAND GRIP shows how) and that null disappears.',
           wrongHint: 'Drag the speaker behind the mic and watch the PICKUP cell hit NULL.',
         }}
       />
@@ -756,8 +756,8 @@ function DistanceSection({ viz, focused, help, wellTop, wellBottom }: SectionPro
           why: { 0: 'Watch the two bars: getting quieter is not all that changes. One bar overtakes the other.', 2: 'Distance does not change pitch. Watch the DIRECT and ROOM bars instead.' },
           correctIdx: 1,
           reveal:
-            'Direct sound obeys the inverse-square law; the room’s reverberant level barely changes. Past the crossing point (the critical distance, ~12 in here) the room wins — and gain cannot fix it, because turning up brings the room up with it.',
-          wrongHint: 'Move the DISTANCE fader across 12 inches and watch which bar overtakes the other.',
+            'Direct sound obeys the inverse-square law; the room’s reverberant level barely changes. Past the crossing point (the critical distance, ~12 in here) the room wins — and gain cannot fix it, because turning the gain up brings the room up too.',
+          wrongHint: 'Move the DISTANCE fader past 12 inches and watch which bar overtakes the other.',
         }}
       />
       {/* Starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal): extra reading, one tap away. */}
@@ -768,7 +768,7 @@ function DistanceSection({ viz, focused, help, wellTop, wellBottom }: SectionPro
           bars are each source’s share of what the mic picks up. In this model they cross at about 12
           inches (the critical distance): closer than that you mostly record the talker, farther than
           that the room. In a real room the crossing point depends on the room and the mic, and is often
-          farther. Typical speech working distance: about 4–12 inches.
+          farther. For speech, a mic is usually about 4–12 inches from the mouth.
         </Text>
       </CollapsibleSection>
       {wellBottom}
@@ -789,11 +789,11 @@ const PROX_CHECK: CheckSpec = {
     'Directional mics only — omnis have no proximity effect',
     'Only large-diaphragm studio mics',
   ],
-  why: { 0: 'Switch MIC to OMNI and watch the curve: does closeness still add bass?', 2: 'Diaphragm size is not the cause. Flip the pattern tray and watch which design keeps a flat curve.' },
+  why: { 0: 'Switch MIC to OMNI and watch the curve: does closeness still add bass?', 2: 'Diaphragm size is not the cause. Switch MIC between CARDIOID and OMNI, move DISTANCE, and watch which design keeps a flat curve.' },
   correctIdx: 1,
   reveal:
     'Proximity effect comes from the PRESSURE-GRADIENT design that makes a mic directional — the same rear ports that create the cardioid pattern create the up-close bass boost. An omni is a pure pressure mic: no ports, no gradient, no proximity effect.',
-  wrongHint: 'Flip the pattern tray and watch the curve — which pattern refuses to change?',
+  wrongHint: 'Switch MIC between CARDIOID and OMNI, then move DISTANCE. Which curve does not change?',
 };
 
 function ProximitySection({ viz, focused, help, wellTop, wellBottom }: SectionProps) {
@@ -828,7 +828,7 @@ function ProximitySection({ viz, focused, help, wellTop, wellBottom }: SectionPr
       label: 'MIC',
       valueLabel: directional ? 'CARDIOID' : 'OMNI',
       options: [
-        { id: 'cardioid', label: 'CARDIOID', blurb: 'Directional mics get their pattern from a pressure-GRADIENT design — and that design is what bass-boosts up close. Proximity effect lives here.' },
+        { id: 'cardioid', label: 'CARDIOID', blurb: 'Directional mics get their pattern from a pressure-GRADIENT design. That same design boosts the bass up close, which is called the proximity effect.' },
         { id: 'omni', label: 'OMNI', blurb: 'A pure pressure design: no gradient, so NO proximity effect — the same bass at any distance. Watch the curve stay flat.' },
       ],
       selectedId: directional ? 'cardioid' : 'omni',
@@ -887,8 +887,8 @@ function ProximitySection({ viz, focused, help, wellTop, wellBottom }: SectionPr
       {/* Starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal): extra reading, one tap away. */}
       <CollapsibleSection title="WHAT'S HAPPENING" startOpen={false} onHelp={() => help('proximity')}>
         <Text style={styles.caption}>
-          Radio-voice warmth IS this effect, used on purpose. It is also why a singer who swallows
-          the mic turns muddy — and one reason most channel strips have a high-pass filter, which cuts
+          Radio-voice warmth IS this effect, used on purpose. It is also why a singer whose lips
+          touch the mic can sound muddy — and one reason most channel strips have a high-pass filter, which cuts
           the lowest bass.
         </Text>
       </CollapsibleSection>
@@ -1001,8 +1001,8 @@ function OffAxisSection({ viz, help, wellTop, wellBottom }: SectionProps) {
       {/* Starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal): extra reading, one tap away. */}
       <CollapsibleSection title="WHAT'S HAPPENING" startOpen={false} onHelp={() => help('off_axis')}>
         <Text style={styles.caption}>
-          Off-axis sound isn’t just QUIETER — it’s DULLER: the highs fall off faster than the lows.
-          That’s why a singer drifting off-mic changes tone before they change level, and why good
+          Off-axis sound is quieter, and it is also DULLER, because the highs fall off faster than the lows.
+          That’s why a singer who drifts off-mic sounds dull before they sound quiet, and why good
           off-axis behavior is a mark of a great microphone.
         </Text>
       </CollapsibleSection>
@@ -1014,11 +1014,11 @@ function OffAxisSection({ viz, help, wellTop, wellBottom }: SectionProps) {
             'The voice gets duller — the highs go before the level does',
             'Nothing, until they leave the pattern entirely',
           ],
-          why: { 0: 'Compare @100 Hz and @8 kHz at 60°: they do not drop by the same amount.', 2: 'At 60° both readouts already move. Watch @8 kHz as you turn the mic.' },
+          why: { 0: 'Compare @100 Hz and @8 kHz at 60°: they do not drop by the same amount.', 2: 'At 60° both readouts have already dropped. Watch @8 kHz as you turn the mic.' },
           correctIdx: 1,
           reveal:
             'High frequencies fall off faster off-axis than lows, so tone changes before level. That is why drifting singers sound muffled first — and why smooth off-axis response is a mark of a great microphone.',
-          wrongHint: 'Compare the @100 Hz and @8 kHz readouts as you move the ANGLE fader — which one collapses first?',
+          wrongHint: 'Compare the @100 Hz and @8 kHz readouts as you move the ANGLE fader — which one drops faster?',
         }}
       />
       {wellBottom}
@@ -1116,12 +1116,12 @@ function ShockSection({ viz, focused, help, wellTop, wellBottom }: SectionProps)
         {
           id: 'rigid',
           label: 'RIGID MOUNT',
-          blurb: 'A hard clip: the stand’s shake pours straight into the body — about 90% arrives at the capsule.',
+          blurb: 'A hard clip: the stand’s shake passes straight into the body — about 90% arrives at the capsule.',
         },
         {
           id: 'shock',
           label: 'SHOCK MOUNT',
-          blurb: 'An elastic cradle: the ring shakes with the stand while the bands soak up the difference — about 15% gets through.',
+          blurb: 'An elastic cradle: the ring shakes with the stand while the bands soak up most of the shake. About 15% gets through.',
         },
       ],
       selectedId: shock ? 'shock' : 'rigid',
@@ -1139,7 +1139,7 @@ function ShockSection({ viz, focused, help, wellTop, wellBottom }: SectionProps)
       stage={{
         size: 'L',
         fullScreen: true, // full-screen build 2026-09-30: the rack shows ⤢ FULL SCREEN; the 262-pt scene is painted at h ÷ 262 (sharp vectors, labels too)
-        badge: 'CONCEPTUAL — the STAND is being shaken (red readout, bottom). The readout above the capsule shows how much of that shake actually arrives at the mic; with a shock mount you can watch the elastic bands take up the difference.',
+        badge: 'CONCEPTUAL — the STAND is being shaken (red readout, bottom). The readout above the capsule shows how much of that shake actually arrives at the mic; with a shock mount you can watch the elastic bands soak up most of it.',
         onGuide: () => help('shock_mount'),
         bezel: [
           { k: 'MOUNT', v: shock ? 'SHOCK' : 'RIGID', helpKey: 'shock_mount' },
@@ -1170,7 +1170,7 @@ function ShockSection({ viz, focused, help, wellTop, wellBottom }: SectionProps)
       <CollapsibleSection title="WHAT'S HAPPENING" startOpen={false} onHelp={() => help('shock_mount')}>
         <Text style={styles.caption}>
           Footsteps, cable tugs and stand knocks travel THROUGH solids into the capsule as
-          low-frequency thumps. A shock mount is a soft spring between stand and mic — the vibration
+          low-frequency thumps. A shock mount is a soft spring between stand and mic — most of the vibration
           stays in the stand. (The high-pass filter is the electrical version of the same idea.)
         </Text>
       </CollapsibleSection>
@@ -1182,10 +1182,10 @@ function ShockSection({ viz, focused, help, wellTop, wellBottom }: SectionProps)
             'Through the floor and stand — vibration conducted through solids',
             'Electrical interference from the lighting rig',
           ],
-          why: { 0: 'The stage is quiet, so the air carries little. Watch INTO MIC as you switch mounts.', 2: 'Lights can hum, but they do not thump in step with footsteps. Watch the stand shake travel up.' },
+          why: { 0: 'The stage is quiet, so the air carries little. Watch INTO MIC as you switch mounts.', 2: 'Lights can hum, but they do not thump in step with footsteps. Watch the stand’s shake travel up.' },
           correctIdx: 1,
           reveal:
-            'Vibration travels through solids straight into the capsule — no air required. That is what the shock mount is for: the cradle shakes with the stand while the elastic soaks up the difference.',
+            'Vibration travels through solids straight into the capsule — no air required. That is what the shock mount is for: the ring shakes with the stand while the elastic bands soak up most of the shake.',
           wrongHint: 'Flip between RIGID and SHOCK and watch the INTO MIC cell: 90% versus 15% of the stand’s shake.',
         }}
       />
@@ -1255,19 +1255,19 @@ function StereoSection({ viz, help, wellTop, wellBottom }: SectionProps) {
         <Text style={styles.caption}>
           You have two ears, and you place a sound by the tiny differences between what each one
           hears: which side is LOUDER, and which side it reaches FIRST. Two microphones do the same
-          thing — and every named technique below is just a different way of arranging them to
-          produce those two differences.
+          thing — and each technique on this page is a different way of arranging them to
+          produce one or both of those differences.
         </Text>
         <Text style={styles.caption}>{t.note}</Text>
         <Text style={styles.caption}>
           IN MONO — {t.mono} Summing to mono really happens: club rigs, broadcast feeds and phone
-          speakers all do it, so every technique here trades stereo width against how it holds up in
+          speakers all do it. When you choose a technique, weigh its stereo width against how it holds up in
           mono.
         </Text>
       </CollapsibleSection>
       <CheckQuestion
         spec={{
-          question: 'The venue sums your feed to mono. Which array thins out?',
+          question: 'The venue sums your feed to mono. Which technique ends up sounding hollow?',
           options: [
             'XY — coincident pairs fall apart in mono',
             'AB — its time differences become phase cancellation',
@@ -1276,7 +1276,7 @@ function StereoSection({ viz, help, wellTop, wellBottom }: SectionProps) {
           why: { 0: 'XY capsules sit at one spot, so their sound arrives together. Read its IN MONO line.', 2: 'Mid-Side is built to fold down: the side parts cancel and the mid stays. Read its IN MONO line.' },
           correctIdx: 1,
           reveal:
-            'AB makes stereo from TIME differences, and summed to one speaker those become comb filtering — the sound goes hollow and phasey. XY differs only in level, so it folds down clean; Mid-Side collapses to the MID mic alone, which is why it is the one-take safety choice.',
+            'AB makes stereo from TIME differences, and summed to one speaker those become comb filtering — the sound goes hollow and phasey. XY differs only in level, so it stays clean in mono. Mid-Side leaves only the MID mic in mono, so it is safe too.',
           wrongHint: 'Read each technique’s IN MONO line — one of the three is built entirely from arrival-time differences.',
         }}
       />
@@ -1297,7 +1297,7 @@ const CUP_CHECK: CheckSpec = {
   why: { 0: 'A hand is too small and close to send much back. Watch the rear of the polar panel at FULL CUP.', 2: 'Output level is not the issue. Watch what happens to the null at the back of the pattern.' },
   correctIdx: 1,
   reveal:
-    'The cardioid null is what lets the mic sit near a monitor wedge without howling. The rear ports CREATE that null — cover them and the mic hears in every direction (toward omni), the monitor pours straight in, and the engineer must pull the fader down. Cupped mic = quieter in the mix AND worse tone.',
+    'The cardioid null is what lets the mic sit near a monitor wedge without howling. The rear ports CREATE that null — cover them and the mic hears in nearly every direction, like an omni. The monitor pours straight in, and the engineer must pull the fader down. So a cupped mic ends up quieter in the mix, and its tone is worse too.',
   wrongHint: 'Watch the polar panel as you move the GRIP fader to FULL CUP — what happens to the rear of the pattern?',
 };
 
@@ -1503,7 +1503,7 @@ function MistakesSection({ viz, help, wellTop, wellBottom }: SectionProps) {
             {/* Starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal): extra reading, one tap away. */}
             <CollapsibleSection title="WHAT'S HAPPENING" startOpen={false} onHelp={() => help('mistakes')}>
               <Text style={styles.caption}>
-                Swipe through — these habits apply immediately in live sound, presentations, theater,
+                Swipe through the cards. These habits help right away in live sound, presentations, theater,
                 houses of worship, and broadcast.
               </Text>
             </CollapsibleSection>
@@ -1535,12 +1535,12 @@ function SpotTheMistake({ viz }: { viz: MsVizModule }) {
   });
   const clean = (t: string) => t.replace(/^[✅❌]\s*/, '');
   const ORIGIN: Record<string, string> = {
-    grille: 'the pattern-collapse lesson from HAND GRIP',
-    cup: 'the pattern-collapse lesson from HAND GRIP',
-    away: 'the tone-before-level lesson from OFF-AXIS',
-    far: 'the room-takes-over lesson from DISTANCE',
-    switch: 'plain stagecraft — mute switches live under hands',
-    antenna: 'plain stagecraft — the transmitter needs clear air',
+    grille: 'HAND GRIP shows the pattern collapsing',
+    cup: 'HAND GRIP shows the pattern collapsing',
+    away: 'OFF-AXIS shows the highs dropping fastest',
+    far: 'DISTANCE shows the room taking over',
+    switch: 'This is stagecraft: a mute switch is often right under the hand',
+    antenna: 'This is stagecraft: keep your hand clear of the antenna',
   };
   return (
     <View style={{ gap: 10 }}>
@@ -1553,7 +1553,7 @@ function SpotTheMistake({ viz }: { viz: MsVizModule }) {
               question: `Round ${i + 1} — what is going wrong in this picture?`,
               options: options.map((o) => clean(o.title)),
               correctIdx: 0,
-              reveal: `${clean(target.title)} — ${target.note} (${ORIGIN[target.kind] ?? 'see the field guide'}.)`,
+              reveal: `${clean(target.title)}. ${target.note} (${ORIGIN[target.kind] ?? 'see the field guide'}.)`,
               wrongHint: 'Look at where the hand and the capsule are — then check the matching field-guide card.',
             }}
           />
@@ -1573,7 +1573,7 @@ function SpotTheMistake({ viz }: { viz: MsVizModule }) {
 const SECTIONS: { key: MicSectionId; label: string; title: string; blurb: string; Comp: (p: SectionProps) => React.JSX.Element; reading?: boolean }[] = [
   { key: 'polar', label: 'POLAR', title: 'PICKUP PATTERNS', blurb: 'A microphone hears some directions better than others. Drag the speaker around the mic and watch PICKUP: the pattern is its map of sensitivity.', Comp: PolarSection },
   { key: 'distance', label: 'DISTANCE', title: 'DISTANCE & THE ROOM', blurb: 'Move in and the direct sound wins; back off and the room takes over.', Comp: DistanceSection },
-  { key: 'proximity', label: 'PROXIMITY', title: 'PROXIMITY EFFECT', blurb: 'Directional mics get bassier as you move in — a tool AND a trap.', Comp: ProximitySection },
+  { key: 'proximity', label: 'PROXIMITY', title: 'PROXIMITY EFFECT', blurb: 'Directional mics get bassier as you move in, which can help or hurt the sound.', Comp: ProximitySection },
   { key: 'offaxis', label: 'OFF-AXIS', title: 'OFF-AXIS RESPONSE', blurb: 'Turn the mic away and the sound gets quieter — and duller.', Comp: OffAxisSection },
   // STEREO moved up beside the placement-physics arc (learning pass
   // 2026-08-31): it was wedged mid-handheld (HANDLING→STEREO→HAND GRIP),
@@ -1581,7 +1581,7 @@ const SECTIONS: { key: MicSectionId; label: string; title: string; blurb: string
   // PLOSIVES→HANDLING→HAND GRIP→MISTAKES unbroken.
   { key: 'stereo', label: 'STEREO', title: 'STEREO TECHNIQUES', blurb: 'XY · ORTF · AB · Mid-Side — level differences, time differences, or both.', Comp: StereoSection },
   { key: 'pop', label: 'PLOSIVES', title: 'PLOSIVES & WIND', blurb: '“P” and “B” fire moving air at the diaphragm. Barriers stop the wind, not the voice.', Comp: PopSection },
-  { key: 'shock', label: 'HANDLING', title: 'HANDLING NOISE & ISOLATION', blurb: 'Vibration travels through solids into the capsule — decouple it.', Comp: ShockSection },
+  { key: 'shock', label: 'HANDLING', title: 'HANDLING NOISE & ISOLATION', blurb: 'Vibration travels through solids into the capsule. A shock mount keeps most of it out.', Comp: ShockSection },
   { key: 'hand', label: 'HAND GRIP', title: 'HOW YOUR HAND CHANGES THE MIC', blurb: 'Everyone has seen a singer cup the mic. Here is exactly what that does.', Comp: HandSection },
   { key: 'mistakes', label: 'MISTAKES', title: 'COMMON HANDHELD MISTAKES', blurb: 'A field guide — what to do, and the six habits to unlearn.', Comp: MistakesSection, reading: true },
   { key: 'capsule', label: 'CAPSULE', title: 'FOR THE CURIOUS: INSIDE THE CAPSULE', blurb: 'How a dynamic mic turns sound into voltage — a coil moving in a magnetic gap.', Comp: CapsuleSection, reading: true },
@@ -1682,7 +1682,7 @@ export function MicPrinciplesLabScreen() {
         accessibilityRole="button"
         accessibilityLabel="Open the guided lesson"
       >
-        <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+        <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
       </Pressable>
       {s.reading ? <LabNextButton nav={nav} /> : null}
     </>

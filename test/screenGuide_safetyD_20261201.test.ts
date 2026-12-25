@@ -20,6 +20,8 @@
  *      a Rack Unit; the Inspector runs GUIDED, the final inspection runs
  *      unmarked ('assessment'); the assessment is scored by the engine, fixed
  *      order, disclaimer before and after, credit only through the engine.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -151,7 +153,7 @@ describe('3. the guides quote the real names', () => {
       'CHANGE MY ANSWERS', 'FINISH AND SEE THE DEBRIEF', 'SIMULATED STATE', 'STOP WORK', 'RETRY MISSED ITEMS', 'Keyboard amp power cord',
     ],
     assessment: [
-      'HOW IT COUNTS', 'WHERE YOU STAND', 'PART 1 · THE DECISIONS', 'STOP-WORK DECISION', 'SUBMIT MY DECISIONS', 'TAKE THE DECISIONS AGAIN',
+      'HOW IT COUNTS', 'WHERE YOU STAND', 'PART 1 · THE DECISIONS', 'STOP-WORK DECISION', 'SUBMIT MY DECISIONS', 'MAKE THE DECISIONS AGAIN',
       'PART 2 · THE FINAL INSPECTION', 'START THE FINAL INSPECTION', 'FINISH THE INSPECTION', 'TRY A NEW FINAL INSPECTION', 'FINAL ASSESSMENT PASSED', 'TO REVIEW',
     ],
   };

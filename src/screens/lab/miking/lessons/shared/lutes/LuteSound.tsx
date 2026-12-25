@@ -455,7 +455,7 @@ function WhereCanvas({ sc, w, h, regionId, swing, label }: { sc: LuteScene; w: n
         </Group>
       </Canvas>
       <View style={{ position: 'absolute', left: 0, top: faceH, width: w, height: secH }}>
-        <Canvas style={{ width: w, height: secH }} accessible accessibilityRole="image" accessibilityLabel={`A simplified section through the ${body.toLowerCase()}: the ${board.toLowerCase()} bowing in its lowest motion over the air inside${sec.hole ? ', the air moving in and out through the rose' : ''}.`}>
+        <Canvas style={{ width: w, height: secH }} accessible accessibilityRole="image" accessibilityLabel={`A simplified cross-section through the ${body.toLowerCase()}: the ${board.toLowerCase()} bowing in its lowest motion over the air inside${sec.hole ? ', the air moving in and out through the rose' : ''}.`}>
           <Group transform={[{ translateX: xs.ox }, { translateY: xs.oy }, { scale: xs.s }, { scaleY: -1 }]}>
             <Path path={sec.back} style="stroke" strokeWidth={6} color="#8a5229" />
             {sec.extra ? <Path path={poly([[sec.extra.x0, sec.extra.z0], [sec.extra.x1, sec.extra.z0], [sec.extra.x1, sec.extra.z1], [sec.extra.x0, sec.extra.z1]])} color="#5a3a20" /> : null}
@@ -612,7 +612,7 @@ export function makeLuteSoundPage(built: BuiltLute) {
         format: () => `shape ${shapeN} · ${shapeN - 1} still point${shapeN - 1 === 1 ? '' : 's'}`,
         formatShort: () => `${shapeN}`,
       },
-      swingFader('swing', swing, setSwing, 'passing through straight'),
+      swingFader('swing', swing, setSwing, 'passing through rest'),
       { kind: 'options', id: 'pick', label: C.sound.striker, valueLabel: pick.label, selectedId: pickId, onSelect: (id) => setPickId(id), sticky: true, options: PICKS.map((p) => ({ id: p.id, label: p.label, blurb: p.blurb })) },
     ];
     const shapeBezel: BezelItem[] = [
@@ -650,7 +650,7 @@ export function makeLuteSoundPage(built: BuiltLute) {
         (i) => `${pairs[i].n} ↔ ${pairs[i].m}`,
         setPairIdx,
       ),
-      swingFader('swing', sSwing, setSSwing, 'both passing through straight'),
+      swingFader('swing', sSwing, setSSwing, 'both passing through rest'),
     ];
     const sympBezel: BezelItem[] = [
       { k: 'IN STEP', v: `${pairs.length}`, sub: `of the first ${SHAPES_SHOWN}`, flex: 0.9 },
@@ -726,7 +726,7 @@ export function makeLuteSoundPage(built: BuiltLute) {
             <Landing looking={`One string · shape ${shapeN}`} prompt={`Step through SHAPE, then try each ${C.sound.striker} point. Which shapes does a pluck in the exact middle leave still?`} />
             <Card>
               <Point title={`SHAPE ${shapeN} · ${shapeN === 1 ? 'STILL ONLY AT THE ENDS' : `${shapeN - 1} STILL POINT${shapeN - 1 === 1 ? '' : 'S'}`}`}>
-                {`A plucked string vibrates in several shapes at once; this is one of them. ${shapeN === 1 ? 'It is the lowest — the note you name.' : `Its pitch is very nearly ${shapeN} times the lowest — close to a whole number, which is why a string sounds clearly “pitched”.`} Under the ${C.sound.strikerPhrase} (${pick.label.toLowerCase()}) the string moves ${sharePct} % of this shape’s peak, so the pluck ${share < 0.05 ? `does not set this shape moving at all: the ${C.sound.strikerPhrase} is on a still point` : share < 0.4 ? 'sets it moving only a little' : 'sets it moving strongly'}.${shapeN > 1 && share >= 0.05 ? ` On this ideal string it starts at about ${Math.round(Math.abs(rel) * 100)} % of the lowest shape’s size.` : ''}`}
+                {`A plucked string vibrates in several shapes at once; this is one of them. ${shapeN === 1 ? 'It is the lowest, the one that gives the note its name.' : `Its pitch is very nearly ${shapeN} times the lowest — close to a whole number, which is why a string sounds clearly “pitched”.`} With ${C.sound.striker} set to “${pick.label.toLowerCase()}”, the string at that point moves ${sharePct} % of this shape’s peak, so the pluck ${share < 0.05 ? `does not set this shape moving at all: the ${C.sound.strikerPhrase} is on a still point` : share < 0.4 ? 'sets it moving only a little' : 'sets it moving strongly'}.${shapeN > 1 && share >= 0.05 ? ` On this ideal string it starts at about ${Math.round(Math.abs(rel) * 100)} % of the lowest shape’s size.` : ''}`}
               </Point>
             </Card>
             {C.sound.shapesNotes.map((x) => (
@@ -744,7 +744,7 @@ export function makeLuteSoundPage(built: BuiltLute) {
               layout: 'rack' as const,
               rack: {
                 render: (w: number, h: number) => (
-                  <SympatheticCanvas w={w} h={h} t={t} pairIdx={pairIdx} swing={sSwing} label={`A played string and a sympathetic string tuned ${tune.label.toLowerCase()}. ${pairs.length} of their first ${SHAPES_SHOWN} shapes are in step${pair ? `; shown: played shape ${pair.n} with sympathetic shape ${pair.m}` : ''}. The sympathetic string answers ${answer.toLowerCase()}. Motion drawn larger; no levels implied.`} />
+                  <SympatheticCanvas w={w} h={h} t={t} pairIdx={pairIdx} swing={sSwing} label={`A played string and a sympathetic string. The sympathetic string’s tuning: ${tune.label.toLowerCase()}. Of the first ${SHAPES_SHOWN} shapes on each string, ${pairs.length} pair${pairs.length === 1 ? ' is' : 's are'} in step${pair ? `; shown: played shape ${pair.n} with sympathetic shape ${pair.m}` : ''}. The sympathetic string answers ${answer.toLowerCase()}. The motion is drawn larger than in real life, and the picture does not show how loud each string is.`} />
                 ),
                 badge: 'A simplified picture: two ideal strings · which shapes line up, not how loud · motion drawn larger',
                 bezel: sympBezel,
@@ -757,11 +757,11 @@ export function makeLuteSoundPage(built: BuiltLute) {
                   <Card>
                     <Point title={pair ? `IN STEP · PLAYED ${pair.n} ↔ SYMPATHETIC ${pair.m}` : 'NOTHING IN STEP'}>
                       {pair
-                        ? `The sympathetic string is mostly not plucked. The bridge passes it the played string’s motion, and it builds up only where one of its own shapes sits at the same pitch as one of the played note’s. Here ${pairs.length} pair${pairs.length === 1 ? '' : 's'} of the first ${SHAPES_SHOWN} line${pairs.length === 1 ? 's' : ''} up${pairs.some((q) => q.n === 1 && q.m === 1) ? ' — including both lowest shapes, so it answers most readily' : ''}.`
+                        ? `The sympathetic string is usually not plucked. The bridge passes the played string’s motion to it, and the motion builds up only where one of the sympathetic string’s shapes has the same pitch as one of the played string’s. Of the first ${SHAPES_SHOWN} shapes on each string, ${pairs.length} pair${pairs.length === 1 ? '' : 's'} line${pairs.length === 1 ? 's' : ''} up${pairs.some((q) => q.n === 1 && q.m === 1) ? ' — including both lowest shapes, so it answers most readily' : ''}.`
                         : 'None of the first shapes line up: pushed at pitches that are not its own, the sympathetic string barely moves. Play a note that matches its tuning, and it rings on.'}
                     </Point>
                   </Card>
-                  <Note>This is why the sympathetic strings shimmer after some notes and stay quiet after others: the player tunes them for the music.</Note>
+                  <Note>This is why the sympathetic strings shimmer after some notes and stay quiet after others. The player tunes them to suit the music.</Note>
                 </>
               ),
             },
@@ -769,11 +769,11 @@ export function makeLuteSoundPage(built: BuiltLute) {
         : []),
       {
         key: 'where',
-        title: 'Where it leaves',
+        title: 'Where the sound leaves',
         kind: 'COMPARE',
         layout: 'rack',
         rack: {
-          render: (w, h) => <WhereCanvas sc={face} w={w} h={h} regionId={reg?.id ?? ''} swing={topSwing} label={`${C.sound.subject}. Highlighted: ${reg?.label ?? ''}. ${reg?.note ?? ''} Below, a simplified section of the body.`} />,
+          render: (w, h) => <WhereCanvas sc={face} w={w} h={h} regionId={reg?.id ?? ''} swing={topSwing} label={`${C.sound.subject}. Highlighted: ${reg?.label ?? ''}. ${reg?.note ?? ''} Below, a simplified cross-section of the body.`} />,
           badge: 'A simplified picture: the lowest motion only, drawn larger · no levels or pitches implied',
           bezel: [
             { k: 'REGION', v: (reg?.label ?? '—').toUpperCase(), flex: 1.6 },
@@ -784,7 +784,7 @@ export function makeLuteSoundPage(built: BuiltLute) {
         },
         well: (
           <>
-            <Landing looking="The board, and a simplified section below" prompt="Step through REGION, then drag SWING and watch the section." />
+            <Landing looking="The board, and a simplified cross-section below" prompt="Step through REGION, then drag SWING and watch the cross-section." />
             {reg ? (
               <Card>
                 <Point title={reg.label.toUpperCase()}>{reg.note}</Point>

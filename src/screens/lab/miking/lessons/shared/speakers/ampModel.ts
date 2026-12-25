@@ -80,17 +80,17 @@ function parts(rig: AmpRig): Part[] {
   const out: Part[] = [
     { id: 'spk.cabinet', label: rig === 'combo' ? 'combo cabinet' : 'cabinet', short: 'cabinet', role: rig === 'combo' ? 'The wooden box that holds the amplifier at the top and the speaker below it.' : 'The wooden box that holds the four speakers and the horn.', solid: boxSolid, clearance: { mm: 5, prov: ill('keep the mic off the cabinet and its cloth: 5 mm is the lab’s margin (no source gives one)') }, prov: spec.w.prov },
     { id: 'spk.grille', label: 'grille cloth', short: 'grille', role: 'Woven cloth in front of the speaker. It hides the speaker — find the speaker before you place a mic, and keep the mic just off the cloth, not pressed against it.', prov: GRILLE_X.prov },
-    { id: 'spk.baffle', label: 'baffle', short: 'baffle', role: 'The front board the speaker is mounted to, behind a round cut-out.', prov: PANEL.prov },
+    { id: 'spk.baffle', label: 'baffle', short: 'baffle', role: 'The front board. The speaker is mounted behind a round cut-out in it.', prov: PANEL.prov },
     { id: 'spk.cone', label: 'cone', short: 'cone', role: 'The paper cone. The voice coil drives it back and forth, and it pushes the air: this is what the mic hears.', prov: SPEAKER_12.dCut.prov },
     { id: 'spk.dust', label: 'dust cap', short: 'dust cap', role: 'The dome in the middle of the cone, over the voice coil. Its edge is a common first aiming point.', prov: SPEAKER_12.rDust.prov },
     { id: 'spk.surround', label: 'surround', short: 'surround', role: 'The flexible edge that joins the cone to the frame and lets it move.', prov: SPEAKER_12.rSurroundIn.prov },
-    { id: 'spk.frame', label: 'frame (basket)', short: 'frame', role: 'The metal basket that holds the cone and the magnet; its flange is bolted to the baffle.', prov: SPEAKER_12.dFrame.prov },
+    { id: 'spk.frame', label: 'frame (basket)', short: 'frame', role: 'The metal basket that holds the cone and the magnet; its outer rim (the flange) is bolted to the baffle.', prov: SPEAKER_12.dFrame.prov },
     { id: 'spk.magnet', label: 'magnet and voice coil', short: 'magnet', role: 'The magnet behind the cone, and the voice coil in its gap: the signal in the coil pushes against the magnet’s field and moves the cone.', prov: SPEAKER_12.magnetD.prov },
   ];
   if (rig === 'combo') {
     out.push(
-      { id: 'spk.openBack', label: 'open back', short: 'open back', role: 'The back is open: the back of the cone sounds out behind the amp too — opposite in polarity to the front. The amp needs the air behind it to stay clear.', prov: spec.backProv },
-      { id: 'amp.panel', label: 'control panel', short: 'controls', role: 'The player’s knobs and the input jack. These settings are the player’s sound: leave them as they set them.', prov: COMBO.panelH.prov },
+      { id: 'spk.openBack', label: 'open back', short: 'open back', role: 'The back is open: the back of the cone sends sound out behind the amp too, opposite in polarity to the front. Keep the space behind the amp clear.', prov: spec.backProv },
+      { id: 'amp.panel', label: 'control panel', short: 'controls', role: 'The player’s knobs and the input jack. These settings are the player’s sound: leave them the way the player set them.', prov: COMBO.panelH.prov },
       { id: 'amp.chassis', label: 'amplifier chassis', short: 'chassis', role: 'The amplifier itself, hanging inside the top of the box, with its tubes below it. Hot and live inside: no mic, hand or stand goes in there.', prov: COMBO.chassisH.prov },
     );
   } else {
@@ -133,7 +133,7 @@ export function ampModel(rig: AmpRig, id: string, name: string, reach = 1000): I
     ],
     lines: [{ id: 'axis', label: 'the cone axis', point: { x: 0, y: 0, z: 0 }, dir: { x: 1, y: 0, z: 0 } }],
     envelopes,
-    variants: [{ id: back, label: back === 'open' ? 'OPEN BACK' : 'CLOSED BACK', blurb: back === 'open' ? 'The back is open: the back of the cone sounds out behind the amp too.' : 'The back is closed: the back of the cones sounds into the box.' }],
+    variants: [{ id: back, label: back === 'open' ? 'OPEN BACK' : 'CLOSED BACK', blurb: back === 'open' ? 'The back is open: sound from the back of the cone comes out behind the amp too.' : 'The back is closed: the sound from the back of the cones stays in the box.' }],
     defaultVariant: back,
     views: { side, top },
     viewTags: { side: 'SIDE · CUT THROUGH THE SPEAKER', top: 'TOP · CUT THROUGH THE SPEAKER' },

@@ -152,9 +152,9 @@ const SRC_BURST_1K = {
   paceEnv: COMP_NOTE_ENV,
   paceDry: { set: [{ paramId: P.thresholdDb, value: 0 }, { paramId: P.makeupDb, value: 0 }], againAtMs: COMP_DRY_LEAD_MS },
   walkKey: 'burst',
-  blurb: 'One 1 kHz note, heard twice: first as it is, shown on IN, then again through the compressor, shown on OUT. A white NOW line marks the moment you hear. It has a short loud start, a quieter held part and a fade at the end, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
+  blurb: 'One 1 kHz note, heard twice: first as it is, shown on IN, then again through the compressor, shown on OUT. A white NOW line marks the moment you hear. The note has a short loud start, a quieter held part and a fade at the end, like a note on a real instrument. The loud start is short, so it shows what each ATTACK setting catches.',
 };
-const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
+const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits, so echoes, tails and pumping are easy to hear.' });
 
 /** What a dynamics hero draws coming IN, from the selected source (fix pass
  *  2026-10-16): the click's real tempo, a sine's steady level, or noise. */
@@ -268,11 +268,11 @@ const eqConfig: FxLabConfig = {
     {
       label: 'FILTER TYPE', short: 'TYPE', paramId: EQ_TYPE, lessonKey: 'filter_type',
       choices: [
-        { label: 'PEAK (BELL)', value: EQ_BAND_TYPES.peak, blurb: 'Boost or cut a BAND around the frequency, leaving both sides alone — the surgical shape.' },
-        { label: 'LOW SHELF', value: EQ_BAND_TYPES.lowShelf, blurb: 'Everything BELOW the frequency rises or falls together — a broad tilt of the low end.' },
-        { label: 'HIGH SHELF', value: EQ_BAND_TYPES.highShelf, blurb: 'Everything ABOVE the frequency rises or falls together — air and sheen live here.' },
-        { label: 'HIGH-PASS', value: EQ_BAND_TYPES.highPass, blurb: 'CUTS everything below the frequency on a steady 12 dB-per-octave slope — not a set amount of cut. The rumble-and-mud eraser.' },
-        { label: 'LOW-PASS', value: EQ_BAND_TYPES.lowPass, blurb: 'CUTS everything above the frequency on a steady slope — darkness on demand; add a high-pass and you get the "telephone" sound.' },
+        { label: 'PEAK (BELL)', value: EQ_BAND_TYPES.peak, blurb: 'Boosts or cuts a BAND around the frequency and leaves the rest alone. Use it for precise changes.' },
+        { label: 'LOW SHELF', value: EQ_BAND_TYPES.lowShelf, blurb: 'Everything BELOW the frequency rises or falls together: a broad change to the low end.' },
+        { label: 'HIGH SHELF', value: EQ_BAND_TYPES.highShelf, blurb: 'Everything ABOVE the frequency rises or falls together. A boost here makes the sound brighter and airier.' },
+        { label: 'HIGH-PASS', value: EQ_BAND_TYPES.highPass, blurb: 'CUTS everything below the frequency on a steady 12 dB-per-octave slope, not by one set amount. Use it to remove rumble and mud.' },
+        { label: 'LOW-PASS', value: EQ_BAND_TYPES.lowPass, blurb: 'CUTS everything above the frequency on a steady slope, so the sound gets darker. Add a high-pass and you get the "telephone" sound.' },
       ],
       initial: EQ_BAND_TYPES.peak,
     },
@@ -344,7 +344,7 @@ const eqConfig: FxLabConfig = {
   anim: (v, src) => ({ kind: 'eq', bands: [eqBandOf(v)], src: fxSrcOf(src) }),
   heroBadge: ANALYTIC,
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the EQ, drawn from the audio’s own math, not a meter.',
+  modelNote: 'This model of the EQ is drawn from the math that makes the sound, not from a meter.',
   curveNote: 'This curve is worked out from the filter’s math, not measured.',
   // Pass filters ignore GAIN (and HP ignores Q) — the caption used to keep
   // printing both anyway (fix 2026-08-31). NEW COPY — owner review.
@@ -356,8 +356,8 @@ const eqConfig: FxLabConfig = {
         : `Low-pass at ${f}. GAIN doesn't apply to a pass filter, but on the low-pass Q shapes the corner — a high Q adds a bump just before the cutoff.`;
     }
     return (
-      `${v[EQ_GAIN] > 0 ? '+' : ''}${v[EQ_GAIN]} dB at ${f}, Q ${v[EQ_Q]}. ` +
-      (v[EQ_Q] >= 4 ? 'Narrow Q is surgical — musical moves want it wide.' : 'Wide Q = a broad, musical move.')
+      `${v[EQ_GAIN] > 0 ? '+' : ''}${minusSign(v[EQ_GAIN])} dB at ${f}, Q ${v[EQ_Q]}. ` +
+      (v[EQ_Q] >= 4 ? 'A narrow Q is for precise fixes. For gentle, musical changes, use a wide Q.' : 'A lower Q makes a broader, more musical change.')
     );
   },
   checks: [
@@ -404,7 +404,7 @@ export const EqLabScreen = () => <FxLabScreen config={eqConfig} />;
 // Rule book F3: 100% wet is the send/return setting. One line, shared by the
 // delay and reverb MIX choices, so the insert-vs-send difference is stated.
 const SEND_RETURN_WET =
-  'The usual setting on an aux send/return: the dry signal stays on the channel and the return adds only the effect. Used as an insert, MIX does the blending instead.';
+  'The usual setting on an aux send/return: the dry signal stays on the channel and the return adds only the effect. When the effect is used as an insert, MIX does the blending instead.';
 
 /** dB lost at f by one pass through the delay's in-loop one-pole low-pass.
  *  fxAnim's onePoleGain, written out here because fxAnim is the Skia-gated
@@ -424,7 +424,7 @@ function onePoleLossDb(fcHz: number, fHz: number): number {
 function delayDampPhrase(dampHz: number, feedback: number): string {
   if (dampHz >= 20000) return '';
   if (feedback <= 0) return ' REPEAT DAMPING needs FEEDBACK: the single repeat is not filtered.';
-  return ` REPEAT DAMPING: each pass after the first loses ${onePoleLossDb(dampHz, 1000).toFixed(1)} dB at 1 kHz, the CLICK’s pitch, and higher frequencies lose more, so it is easier to hear on PINK.`;
+  return ` REPEAT DAMPING: each repeat after the first loses another ${onePoleLossDb(dampHz, 1000).toFixed(1)} dB at 1 kHz, the CLICK’s pitch. Higher frequencies lose more than that, so the damping is easier to hear on PINK.`;
 }
 
 /** The Delay lab's OPENING tempo (DL-02): the CLICK source, LEARN's example
@@ -445,14 +445,14 @@ function delayTempoPhrase(timeMs: number, clickBpm: number = DELAY_BPM): string 
   const beatMs = 60000 / clickBpm;
   const near = (beats: number) => Math.abs(timeMs - beats * beatMs) <= 2;
   const bpm = Math.round(60000 / timeMs);
-  const quarter = clickBpm === DELAY_BPM ? '' : ` That spacing = a quarter-note at ${bpm} BPM.`;
+  const quarter = clickBpm === DELAY_BPM ? '' : ` That spacing = a quarter note at ${bpm} BPM.`;
   // "the FIRST repeat" (checker 2026-11-15): with FDBK up, repeat 2 lands ON
   // the next click (2 × an eighth = one beat), so only the first sits halfway.
   if (near(0.5)) return `${timeMs} ms = an eighth note at the CLICK’s ${clickBpm} BPM: the first repeat lands halfway between two clicks.${quarter}`;
   if (near(0.75)) return `${timeMs} ms = a dotted eighth at the CLICK’s ${clickBpm} BPM, a classic delay rhythm.${quarter}`;
   return bpm === clickBpm
-    ? `That spacing = a quarter-note at ${bpm} BPM, the CLICK’s tempo: each repeat lands on the next click.`
-    : `That spacing = a quarter-note at ${bpm} BPM — match the delay to the song's tempo and repeats land ON the beat.`;
+    ? `That spacing = a quarter note at ${bpm} BPM, the CLICK’s tempo: each repeat lands on the next click.`
+    : `That spacing = a quarter note at ${bpm} BPM — match the delay to the song's tempo and the repeats land ON the beat.`;
 }
 
 // ──────────────────────────────────────────────────────── LAB 2 · Delay ──
@@ -471,8 +471,8 @@ const delayConfig: FxLabConfig = {
     'spacing = delay time, shrinking height = feedback, sides = ping-pong.',
   // NEW COPY 2026-10-16 (art fix wave) — owner review: says what the display is.
   exploreCaption:
-    'Display: each click (gray) crosses the stage and its repeats follow it out — the gap is the delay TIME, each ' +
-    'repeat smaller by the FEEDBACK. The ruler under OUT counts seconds since the click reached the stage. Use the CLICK source: a ' +
+    'Display: each click (gray) passes through DELAY and its repeats follow it out. The gap between them is the delay TIME, and each ' +
+    'repeat is smaller, as set by FEEDBACK. The ruler under OUT counts seconds since the click reached DELAY. Use the CLICK source: a ' +
     'steady tone or noise hides its repeats.',
   // ONE TEMPO (owner 2026-11-15: "build waves 1 thru 3", D62 adoption plan,
   // item DL-02): the click, the TIME default, the caption and LEARN all work
@@ -559,20 +559,20 @@ const delayConfig: FxLabConfig = {
   }),
   heroBadge: 'ECHO PATTERN — CALCULATED (spacing = time · decay = feedback)',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the echoes, drawn from the audio’s math, not a meter.',
+  modelNote: 'This model of the echoes is drawn from the math that makes the sound, not from a meter.',
   curveNote: 'Worked out from your settings: the spacing is the delay time, the shrinking is feedback.',
   // `ctx.clickBpm` = the CLICK's live tempo (owner 2026-11-25, click tempo).
   heroCaption: (v, ctx) =>
     // At FDBK 0% there is ONE repeat, so "each repeat is 0% of the last" read
     // as nonsense (lab fix round 2026-11-14, G6b Delay).
     (v[P.delayFeedback] <= 0
-      ? `${v[P.timeMs]} ms to the one repeat; at FDBK 0% nothing is fed back, so no second repeat follows. `
+      ? `${v[P.timeMs]} ms to the only repeat. At FDBK 0% nothing is fed back, so no second repeat follows. `
       : `${v[P.timeMs]} ms between repeats; each repeat is ${Math.round(v[P.delayFeedback] * 100)}% of the last. `) +
     // A BPM is named only where it is a usual song tempo (≤ 240 BPM → TIME ≥ 250 ms);
     // 80 ms would read "750 BPM", which means nothing — that range is slapback.
-    (v[P.delayFeedback] >= 0.75 ? 'High feedback — a long trail; runaway starts near 100%.'
+    (v[P.delayFeedback] >= 0.75 ? 'High feedback makes a long trail. Near 100%, the repeats hardly fade and can build up (runaway).'
       : v[P.timeMs] <= 150 ? 'Slapback range (about 60–150 ms) — a quick repeat just behind the source, not tied to the tempo.'
-      : v[P.timeMs] < 250 ? 'A short echo — too quick to be a quarter-note at a usual song tempo.'
+      : v[P.timeMs] < 250 ? 'A short echo — too quick to be a quarter note at a usual song tempo.'
       : delayTempoPhrase(v[P.timeMs], ctx?.clickBpm)) +
     delayDampPhrase(v[P.dampHz], v[P.delayFeedback]),
   checks: [
@@ -585,7 +585,7 @@ const delayConfig: FxLabConfig = {
       ],
       correctIdx: 1,
       reveal:
-        'Feedback re-feeds the output into the delay: each repeat is 75% of the one before, so the trail decays slowly. Spacing never changes — that is TIME, not feedback.',
+        'Feedback sends the output back into the delay. At 75%, each repeat is 75% of the one before, so the trail fades slowly. Spacing never changes — that is TIME, not feedback.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         0: 'The gap between echoes belongs to TIME, not FDBK. Change FDBK and watch whether the echoes move.',
@@ -596,13 +596,13 @@ const delayConfig: FxLabConfig = {
     {
       question: 'What separates a delay from a reverb?',
       options: [
-        'Delay gives repeats you can count; reverb, one wash',
+        'Delay gives repeats you can count; reverb gives one wash',
         'Delay works on drums, reverb works on vocals',
         'Reverb is just a delay with more feedback added',
       ],
       correctIdx: 0,
       reveal:
-        'A delay hands back discrete copies you can count. Reverb is so many reflections so close together they fuse into a continuous decaying wash — related physics, different perception.',
+        'A delay gives separate copies you can count. Reverb is so many reflections, so close together, that they blend into one fading wash. Both are repeats of the sound, but we hear them differently.',
       // A path that works with sound off (phase 2, S3 "can't listen now"):
       // the two pictures first, the listening test second.
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
@@ -632,16 +632,16 @@ const reverbConfig: FxLabConfig = {
   subtitle: `${REVERB_RT60_WORDS[0]}${REVERB_RT60_WORDS.slice(1).toLowerCase()} (${PLAIN_TERMS.rt60.term}) · Pre-delay · Damping`,
   intro:
     'Reverb is thousands of reflections blurring into a decaying wash. The graph below is the ' +
-    'decay: RT60 is WHERE the slope crosses −60 dB — a time, not an amount.',
+    'decay: RT60 is HOW LONG the slope takes to reach −60 dB. It is a time, not an amount.',
   // NEW COPY 2026-10-16 (art fix wave) — owner review: says what the display is.
   exploreCaption:
-    'Display: level in decibels (dashed lines at 0, −30 and −60 dB), so a decay is a straight slope. Each click (gray) crosses the stage; after the ' +
-    'GAP (the pre-delay plus 31 ms, drawn larger in THE GAP, ENLARGED) the reverb arrives, colored by its level, and falls 60 dB in RT60 or sooner: HF DAMPING dulls the tail on every trip around ' +
+    'Display: level in decibels (dashed lines at 0, −30 and −60 dB), so a decay is a straight slope. Each click (gray) passes through REVERB; after the ' +
+    'GAP (the pre-delay plus 31 ms, drawn larger in THE GAP, ENLARGED) the reverb arrives, colored by its level. It falls 60 dB within the RT60 time: HF DAMPING takes away more of the highs each time the sound goes around ' +
     'the reverb, so this 1 kHz click fades fastest with DARK. A longer RT60 is a gentler slope, and the ' +
     // True at every tempo the lab allows (owner 2026-11-25, click tempo): the
     // sweep window is 1.5 beats and re-triggers on EVERY click (fxAnim
     // revSweepMs), and the ruler names the real seconds.
-    'tails pile up into a wash. OUT redraws from the left each time a click reaches the stage; its ruler counts seconds since then.',
+    'tails pile up into a wash. OUT redraws from the left each time a click reaches REVERB; its ruler counts seconds since then.',
   // The burst names its pitch: the generator keeps the LAST frequency any lab
   // set, so a burst with none played whatever tone the previous lab left.
   sources: [srcClick(60), { label: 'SOUND EVENT 1 kHz', short: 'EVENT', gen: { mode: GEN_MODES.burst, frequency: 1000 } }, SRC_PINK],
@@ -709,11 +709,11 @@ const reverbConfig: FxLabConfig = {
   }),
   heroBadge: 'DECAY SLOPE — CALCULATED (RT60 = time to fall 60 dB)',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the room’s decay, from the audio’s math, not a meter.',
+  modelNote: 'This model of the room’s decay is drawn from the math that makes the sound, not from a meter.',
   curveNote: 'Worked out from your settings: RT60 is the time the tail takes to fall 60 dB.',
   heroCaption: (v) =>
     v[P.preDelayMs] === 0
-      ? `No pre-delay: the wash starts with the dry hit, gluing the source to the tail. Then the tail falls 60 dB in ${v[P.rt60]} s.`
+      ? `No pre-delay: the wash starts right after the dry hit, so the two blend together. Then the tail falls 60 dB in ${v[P.rt60]} s.`
       : `${v[P.preDelayMs]} ms pre-delay separates the dry hit from the wash, then the tail falls 60 dB in ${v[P.rt60]} s.`,
   checks: [
     {
@@ -742,7 +742,7 @@ const reverbConfig: FxLabConfig = {
       ],
       correctIdx: 1,
       reveal:
-        'Pre-delay separates the dry sound from its reverb in time — the consonants land clean before the wash arrives. Same amount of reverb, more clarity.',
+        'Pre-delay separates the dry sound from its reverb in time, so the consonants come through before the wash arrives. The amount of reverb stays the same, but the words are clearer.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         0: 'A longer RT60 makes the wash last longer, so the voice drowns even more.',
@@ -789,8 +789,8 @@ const chorusConfig: FxLabConfig = {
   // CH-03 (owner 2026-11-15, "build waves 1 thru 3"): the notes no longer lean
   // on the flanger, which comes in the next lab.
   intro:
-    'Chorus mixes you with a slightly delayed, pitch-wobbling copy of yourself — like two ' +
-    'players who can never be perfectly together. The long delay makes the comb notches so ' +
+    'Chorus mixes a sound with a copy of itself that is slightly late and wobbles in pitch, like two ' +
+    'players who can never be perfectly together. The delay makes many narrow dips, called comb notches, so ' +
     'close they blur into shimmer.',
   // NEW COPY 2026-10-16 (grading fix) — owner review. The old line described
   // the comb graph, not the display above it, and named a CENTER control this
@@ -891,13 +891,13 @@ const chorusConfig: FxLabConfig = {
   }),
   heroBadge: ANALYTIC,
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the chorus, drawn from the audio’s math, not a meter.',
+  modelNote: 'This model of the chorus is drawn from the math that makes the sound, not from a meter.',
   curveNote: 'This curve is worked out from the chorus’s math, not measured.',
   heroCaption: (v) =>
     v[P.modMix] >= 1
-      ? '100% wet removes the dry voice — nothing left to beat against: that is vibrato, not chorus.'
-      : `~${v[P.centerMs]} ms voice → notches every ${Math.round(1000 / v[P.centerMs])} Hz — too fine to hear as a comb; you hear the BEATING instead. ` +
-        'Amber = the comb now, dashed = where the LFO sweeps it; higher up the notches are closer than the screen can draw, so they fill a band. ' +
+      ? 'At 100% wet the dry voice is gone, so the copy has nothing to mix with. That is vibrato, not chorus.'
+      : `A copy about ${v[P.centerMs]} ms late makes notches every ${Math.round(1000 / v[P.centerMs])} Hz. They are too close together to hear as a comb, so you hear BEATING instead: the sound swells and fades. ` +
+        'The amber curve is the comb now. The dashed curves show how far the LFO (the slow wobble) sweeps it. Higher up, the notches are closer than the screen can draw, so they fill a band. ' +
         'With the SINE source the gray line marks its 440 Hz, which swells and dips as the notches pass it.',
   checks: [
     {
@@ -909,30 +909,30 @@ const chorusConfig: FxLabConfig = {
       ],
       correctIdx: 1,
       reveal:
-        'Chorus IS the interference between the steady dry voice and the detuned copy. Remove the dry voice and nothing is left to shimmer against — just one wobbling pitch: vibrato.',
+        'Chorus IS the interference between the steady dry voice and the detuned copy. Without the dry voice, all you hear is one wobbling pitch: vibrato.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        0: 'At full wet the effect is still running; only the dry voice is gone. Read the caption under the display at MIX 100%.',
-        2: 'The level stays about the same at full wet. Ask what is left for the copy to beat against.',
+        0: 'At full wet the effect is still running; only the dry voice is gone. Set MIX to 100% and read the caption under DESIGNED RESPONSE in LAB NOTES.',
+        2: 'The level stays about the same at full wet. Ask what is left for the copy to mix with.',
       },
-      wrongHint: 'Tap MIX to 100% and read the caption under the display.',
+      wrongHint: 'Set MIX to 100% and read the caption under DESIGNED RESPONSE in LAB NOTES.',
     },
     {
       question: 'What actually creates the chorus effect?',
       options: [
-        'A short copy whose delay slowly drifts',
+        'A copy whose short delay slowly drifts',
         'Two copies panned hard left and right',
         'A bank of narrow, fixed EQ boosts',
       ],
       correctIdx: 0,
       reveal:
-        'The copy sits a few tens of ms behind and its timing drifts — like two players who can never be perfectly together. The drift IS the shimmer.',
+        'The copy runs a few tens of milliseconds behind and its timing drifts, like two players who are never perfectly together. That drift is what makes the shimmer.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'Panning only places sounds left and right; nothing in it moves over time.',
         2: 'Fixed EQ boosts change the balance of frequencies but never move, and a chorus keeps moving.',
       },
-      wrongHint: 'Watch the blue copy slide against your gray voice on the display.',
+      wrongHint: 'Watch the blue copy slide against the gray original sound on the display.',
     },
   ],
 };
@@ -952,13 +952,13 @@ const flangerConfig: FxLabConfig = {
     // "Evenly spaced IN HZ" (lab fix round 2026-11-14, report §7 Flanger). Since
     // 2026-12-04 the display's own frequency scale is straight (FlangerFlow), so
     // even gaps look even there; LAB NOTES' curve still runs in octaves.
-    'A flanger is a SHORT delay summed with the dry signal: comb notches evenly spaced in Hz, ' +
-    'spacing = 1/delay. The LFO moves the delay, so every notch sweeps together — the jet.',
+    'A flanger mixes the dry signal with a copy that arrives after a SHORT delay. This makes notches (dips) evenly spaced in Hz: ' +
+    'spacing = 1/delay. The LFO (a slow wobble) moves the delay, so all the notches sweep together and make a whoosh, like a passing jet.',
   // NEW COPY 2026-10-16 (art fix wave) — owner review: says what the display is.
   exploreCaption:
     'Display: two frequency graphs. IN is the noise going in; OUT is the noise coming out. The dotted line on OUT is IN LEVEL, ' +
     'for comparison. Each dip is a frequency the late copy cancels. The dips are evenly spaced, and they squeeze together and ' +
-    'stretch apart as the copy’s delay swings: that movement is the jet. The COPY DELAY graph shows the delay over the last 10 seconds.',
+    'stretch apart as the copy’s delay swings: that movement makes the jet sound, a whoosh like a passing jet plane. The COPY DELAY graph shows the delay over the last 10 seconds.',
   sources: [SRC_PINK, SRC_WHITE],
   fixed: [{ paramId: P.modMode, value: 1 }],
   params: [
@@ -1051,17 +1051,17 @@ const flangerConfig: FxLabConfig = {
   }),
   heroBadge: ANALYTIC,
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the flanger’s notches, from the audio’s math, not a meter.',
+  modelNote: 'This model of the flanger’s notches is drawn from the math that makes the sound, not from a meter.',
   curveNote: 'This curve is worked out from the flanger’s math, not measured.',
   heroCaption: (v) =>
     v[P.modMix] >= 1
-      ? 'At 100% MIX there is no dry signal left to cancel against, so there are no deep notches — just a moving delay that wobbles the pitch. FDBK raises resonant peaks that ring at ±70%; at −70% that is the hollow, through-a-tube tone. Set MIX to 50% to bring back the dry signal the notches need.'
+      ? 'At 100% MIX there is no dry signal left to cancel against, so there are no deep notches — just a moving delay that wobbles the pitch. At ±70%, FDBK raises peaks that ring. At −70% the sound is hollow, as if it came through a tube. Set MIX to 50% to bring back the dry signal the notches need.'
       : `Notches every ${Math.round(1 / (v[P.centerMs] / 1000))} Hz (spacing = 1/delay), sweeping between the dashed curves. ` +
         (v[P.modFeedback] >= 0.7
           ? 'High feedback lifts tall, narrow peaks between the notches — the comb starts to ring.'
           : v[P.modFeedback] <= -0.7
             ? 'Negative feedback at 50% MIX almost cancels the comb out — set MIX to 100% to hear the hollow tone.'
-            : 'Evenly spaced in Hz — on this octave scale the gaps look smaller toward the right. Compare with the phaser.'),
+            : 'The notches are evenly spaced in Hz, but on this octave scale the gaps look smaller toward the right. Compare with the phaser.'),
   checks: [
     {
       question: 'What makes a flanger\u2019s notches different from a phaser\u2019s?',
@@ -1072,13 +1072,13 @@ const flangerConfig: FxLabConfig = {
       ],
       correctIdx: 0,
       reveal:
-        'A flanger\u2019s tiny delay cancels at every odd multiple of one frequency — an even comb. A phaser\u2019s all-pass stages put a handful of notches wherever the phase crosses — sparse and uneven. That difference IS the two effects.',
+        'A flanger\u2019s tiny delay cancels the sound at every odd multiple of one frequency, so its notches are evenly spaced, like the teeth of a comb. A phaser\u2019s all-pass stages make only a few notches, unevenly spaced, where the shifted copy cancels the dry sound. That is why the two effects sound different.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'A flanger usually shows many notches, not fewer. Count them on OUT here, then in the Phaser lab.',
         2: 'They are built differently: one from a short delay, one from all-pass stages. Compare how the notches are laid out.',
       },
-      wrongHint: 'Compare this comb with the Phaser lab\u2019s curve — count and space the notches.',
+      wrongHint: 'Compare this comb with the Phaser lab\u2019s curve — count the notches and compare their spacing.',
     },
     {
       question: 'You push flanger FEEDBACK toward the maximum. What happens?',
@@ -1089,10 +1089,10 @@ const flangerConfig: FxLabConfig = {
       ],
       correctIdx: 1,
       reveal:
-        'Feedback re-circulates the delayed copy: the peaks between the notches grow taller and narrower, so the comb sounds sharper and more resonant: the metallic ring of 70% METALLIC. Rate is untouched — that is the LFO\u2019s job.',
+        'Feedback re-circulates the delayed copy: the peaks between the notches grow taller and narrower, so the comb sounds sharper and more resonant. That is the metallic ring you hear at 70% METALLIC. The sweep speed does not change; that is the LFO\u2019s job.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        0: 'Sweep speed belongs to RATE in the SWEEP tray; FDBK leaves it alone.',
+        0: 'RATE in the SWEEP tray sets the sweep speed; FDBK leaves it alone.',
         2: 'FDBK feeds the copy back in, which adds energy rather than taking it away. Compare OUT with the dotted IN LEVEL line.',
       },
       wrongHint: 'Step FDBK from 0% to 70% METALLIC and watch the peaks between the notches on OUT rise above the dotted IN LEVEL line.',
@@ -1133,7 +1133,7 @@ const phaserConfig: FxLabConfig = {
   // own first; the flanger comparison second, for a learner who met it.
   intro:
     'A phaser makes a few UNEVEN dips in the sound and sweeps them up and down. It shifts PHASE, not time: all-pass stages ' +
-    '(filters that shift phase without changing level) cancel the dry sound at those dips. If you met the flanger: its short delay makes an even comb instead.',
+    '(filters that shift phase without changing level) cancel the dry sound at those dips. A flanger is different: its short delay makes an even comb of dips.',
   // NEW COPY 2026-10-16 (art fix wave) — owner review: says what the display is.
   exploreCaption:
     'Display: two frequency graphs. IN is the noise going in; OUT is the noise coming out. The dotted line on OUT is IN LEVEL, ' +
@@ -1244,7 +1244,7 @@ const phaserConfig: FxLabConfig = {
   }),
   heroBadge: ANALYTIC,
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the phaser’s dips, from the audio’s math, not a meter.',
+  modelNote: 'This model of the phaser’s dips is drawn from the math that makes the sound, not from a meter.',
   curveNote: 'This curve is worked out from the phaser’s math, not measured.',
   heroCaption: (v) =>
     `${v[P.stages]} stages ≈ ${Math.floor(v[P.stages] / 2)} notches, UNEVENLY spaced (set by phase, not by a delay time) — a phaser is not a delay.`,
@@ -1254,7 +1254,7 @@ const phaserConfig: FxLabConfig = {
       options: ['6', '3', '12'],
       correctIdx: 1,
       reveal:
-        'Each PAIR of all-pass stages creates one notch where the shifted copy cancels the dry — so 6 stages ≈ 3 notches, unevenly spaced. More stages = a thicker sweep.',
+        'Each PAIR of all-pass stages creates one notch where the shifted copy cancels the dry sound, so 6 stages make about 3 notches, unevenly spaced. More stages make a thicker sweep.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         0: 'Stages and notches are not one-to-one: each notch takes more than one stage. Set the sweep to STATIC, step STAGES and count the dips on OUT.',
@@ -1267,13 +1267,13 @@ const phaserConfig: FxLabConfig = {
       options: ['time · phase', 'phase · time', 'pitch · level'],
       correctIdx: 1,
       reveal:
-        'The phaser\u2019s all-pass stages rotate PHASE per frequency (few, uneven notches). The flanger delays in TIME (an even comb). Same family — different mechanism, different sound.',
+        'The phaser\u2019s all-pass stages shift PHASE by a different amount at each frequency, which makes a few uneven notches. The flanger delays the copy in TIME, which makes an even comb. They are related effects, but they work differently and sound different.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        0: 'Ask which lab has a delay at all: the flanger’s key is CENTER, in ms; the phaser’s is STAGES.',
+        0: 'Think about which lab has a delay at all: the flanger’s CENTER is set in ms, but the phaser’s CENTER is set in Hz.',
         2: 'Neither one is mainly about pitch or level: both carve notches. Ask what each does to its copy of the sound.',
       },
-      wrongHint: 'The intro line of each lab names its mechanism.',
+      wrongHint: 'Open LAB NOTES in each lab: the first lines say how the effect works.',
     },
   ],
 };
@@ -1290,7 +1290,7 @@ const compConfig: FxLabConfig = {
   title: 'COMPRESSION LAB',
   subtitle: 'Threshold · Ratio · Attack · Release',
   intro:
-    'Above the threshold, gain is reduced by the ratio — the bend in the transfer curve below. ' +
+    'Above the threshold, the compressor turns the sound down. The ratio sets how much, and you can see it as the bend in the transfer curve below. ' +
     'While the sound plays, the GR meter is LIVE: it shows the real gain reduction being applied to the sound right now.',
   // NEW COPY 2026-10-16 (grading fix) — owner review. Pre-review 2026-12-01:
   // no arrow in the sentence (rule 33), and the GR graph by its on-screen name.
@@ -1305,7 +1305,7 @@ const compConfig: FxLabConfig = {
   exploreCaption:
     'The compressor turns down only the part of the sound that goes over THRESH. Drag THRESH lower: the sound goes further over it, so more is turned down. ' +
     'The sound flows from left to right: IN, through COMP, and OUT. ' +
-    'With SOUND EVENT 1 kHz, each note plays twice: first as it is, while a white NOW line sweeps it on IN, then again through the compressor, while the NOW line sweeps it on OUT. It has three parts: a short loud start, a quieter held part, and a fade at the end. The CLICK travels through, left to right. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across. ' +
+    'With SOUND EVENT 1 kHz, each note plays twice: first as it is, while a white NOW line sweeps it on IN, then again through the compressor, while the NOW line sweeps it on OUT. The note has three parts: a short loud start, a quieter held part, and a fade at the end. The CLICK travels through, left to right. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across. ' +
     'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how high the loud start reached going in. ' +
     'The GR graph stays at 0 dB, where nothing is turned down, until the sound goes over THRESH (a hard knee). Then the ATTACK time begins and the graph dips. ' +
     'THRESH and RATIO set how deep it dips. ATTACK sets how fast it gets there: at 50 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',
@@ -1355,14 +1355,14 @@ const compConfig: FxLabConfig = {
       // The teaching fader: ride the threshold through the −20 dBFS source and
       // watch measured GR appear on the bezel the moment you cross it.
       // The fader spans the chips, so its floor moves with them.
-      fader: { min: -50, max: -10, snap: Math.round, format: (v) => `${Math.round(v)} dB` },
+      fader: { min: -50, max: -10, snap: Math.round, format: (v) => `${minusSign(Math.round(v))} dB` },
     },
     {
       label: 'RATIO', paramId: P.ratio, lessonKey: 'ratio',
       // CMP-02 (owner 2026-11-15: "build waves 1 thru 3", D62): plain words, not
       // studio slang (GLUE, LIMIT, "workhorse", "squash").
       choices: [
-        { label: '2:1 GENTLE', value: 2, blurb: 'Gentle: 2 dB over the threshold comes out 1 dB over, a common gentle mix-bus starting point.' },
+        { label: '2:1 GENTLE', value: 2, blurb: 'Gentle: 2 dB over the threshold comes out 1 dB over. A common starting point for a whole mix.' },
         { label: '4:1 MEDIUM', value: 4, blurb: 'Medium: clear control that still sounds natural. Many channels start here.' },
         { label: '8:1 STRONG', value: 8, blurb: 'Strong: the level barely rises past the threshold. You can hear this one working.' },
         { label: '20:1 ALMOST A WALL', value: 20, blurb: 'Almost a wall: very little gets past the threshold. Here a compressor acts like a limiter.' },
@@ -1461,12 +1461,12 @@ const compConfig: FxLabConfig = {
   }),
   heroBadge: 'TRANSFER CURVE — CALCULATED · GR METER — LIVE',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the compressor, from the audio’s math. GR is live while the sound plays.',
+  modelNote: 'This model of the compressor uses the math that makes the sound. GR is live while the sound plays.',
   curveNote: 'This curve is worked out from your settings; the GR meter above measures the live audio.',
   heroCaption: (v) =>
-    `Above ${v[P.thresholdDb]} dB, every ${v[P.ratio]} dB in becomes 1 dB out. The source peaks at −20 dBFS — ` +
+    `Above ${minusSign(v[P.thresholdDb])} dB, every ${v[P.ratio]} dB in becomes 1 dB out. The source peaks at −20 dBFS — ` +
     (v[P.thresholdDb] < -20
-      ? 'over the threshold, so a steady tone compresses. A short CLICK is sensed lower than its peak (the attack time smooths it), so it can stay under: the live GR readout shows what really happens. On SINE 440 the curve marks the tone’s peak at SOURCE; GR reads a little less, because the level sensor rides just under the peak (further under with a slow ATTACK and fast RELEASE).'
+      ? 'over the threshold, so a steady tone is turned down. A short CLICK is sensed lower than its peak (the attack time smooths it), so it can stay under: the live GR readout shows what really happens. On SINE 440 Hz the curve marks the tone’s peak at SOURCE. GR reads a little less than the curve shows, because the level sensor reads just under the peak (further under with a slow ATTACK and a fast RELEASE).'
       : 'below the threshold, so nothing happens (drop the threshold).'),
   pollGr: 'comp',
   // Sound off: the GR the engine settles at on the steady tone — its own
@@ -1496,13 +1496,13 @@ const compConfig: FxLabConfig = {
         'No gain reduction = nothing crossed the threshold. A compressor only acts ABOVE it. Lower THRESH into the signal and watch GR rise.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        0: 'Broken is not the only way GR sits at 0. Drag THRESH down through the source’s level and watch GR.',
+        0: 'GR can also read 0 dB when the compressor is working. Drag THRESH down through the source’s level and watch GR.',
         2: 'A higher RATIO only acts harder once the sound crosses THRESH; it never stops the compressor from acting.',
       },
       wrongHint: 'Drag the THRESH slider down through the source\u2019s level.',
     },
     {
-      question: 'You want the drum\u2019s HIT to survive but its ring controlled. Which attack?',
+      question: 'You want to keep the drum\u2019s HIT but control its ring. Which attack?',
       options: [
         '0.5 ms FAST, to turn everything down at once',
         '50 ms PUNCH, to let the hit through first',
@@ -1652,7 +1652,7 @@ const gateConfig: FxLabConfig = {
   curveNote: 'This curve is worked out from your settings; the GR meter above is live only while the sound plays.',
   heroCaption: (v) =>
     `Below −${Math.abs(v[P.thresholdDb])} dB the closed gate turns the output down by ${Math.abs(v[P.rangeDb])} dB. ` +
-    (v[P.rangeDb] <= -70 ? 'Full silence is sudden: a partial RANGE usually sounds more natural.' : 'A partial RANGE keeps a little of the room sound.'),
+    (v[P.rangeDb] <= -70 ? 'A drop to full silence can sound sudden. A partial RANGE usually sounds more natural.' : 'A partial RANGE keeps a little of the room sound.'),
   pollGr: 'gate',
   // With nothing measured, the GR the settings are designed to give, marked
   // MODEL: the display's own GR PEAK (fxAnim GateFlow shows the same number),
@@ -1813,10 +1813,10 @@ const limiterConfig: FxLabConfig = {
   modelNote: 'This picture is a model of the limiter, from your settings. GR is live while the sound plays.',
   curveNote: 'This curve is worked out from your settings; the GR meter above is live only while the sound plays.',
   heroCaption: (v) =>
-    `Peaks are turned down to about ${v[P.ceilingDb]} dB. This limiter cannot look ahead, so a sharp click can slip a few dB over first, and peaks between samples can poke above too (see ⓘ). Source at −20 dBFS → ${
+    `Peaks are turned down to about ${minusSign(v[P.ceilingDb])} dB. This limiter cannot look ahead, so a sharp click can slip a few dB over first, and peaks between samples can poke above too (see ⓘ). The source peaks at −20 dBFS, which is ${
       v[P.ceilingDb] < -20
-        ? `${Math.abs(v[P.ceilingDb] + 20)} dB over: on a steady tone, that much constant gain reduction; on a CLICK, GR jumps at each click and falls back at the RLS speed (watch the meter)`
-        : 'under the ceiling, untouched'
+        ? `${Math.abs(v[P.ceilingDb] + 20)} dB over the ceiling. On a steady tone, GR stays at that amount; on a CLICK, GR jumps at each click and falls back at the RLS speed (watch the meter)`
+        : 'not over the ceiling, so it gets through untouched'
     }.`,
   pollGr: 'limiter',
   // With nothing measured, the GR the settings are designed to give, marked
@@ -1830,7 +1830,7 @@ const limiterConfig: FxLabConfig = {
         : src.steadyPeakDb != null
           ? limitSteadyGrDb(v[P.ceilingDb])
           : limitNoiseGrPeakDb(v[P.ceilingDb], v[P.releaseMs]),
-  note: 'True-peak (inter-sample) detection and lookahead are covered in the lesson (ⓘ) — this lab’s limiter is a fast peak limiter.',
+  note: 'This lab’s limiter is a fast peak limiter. It has no true-peak (inter-sample) detection and no lookahead; the lesson (ⓘ) explains both.',
   checks: [
     {
       question: 'A limiter is best described as…',
@@ -1841,7 +1841,7 @@ const limiterConfig: FxLabConfig = {
       ],
       correctIdx: 0,
       reveal:
-        'At ∞:1 the transfer curve goes flat at the ceiling: input can rise all it wants, output stays. That is the safety-net job — which is why it most often sits LAST in the chain.',
+        'At a ratio of ∞:1 the transfer curve goes flat at the ceiling: the input can keep rising, but the output stays there. The limiter is a safety net, so it most often sits LAST in the chain.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'A faster volume fader still lets the next peak through. Look at the curve above the ceiling.',
@@ -1858,13 +1858,13 @@ const limiterConfig: FxLabConfig = {
       ],
       correctIdx: 1,
       reveal:
-        'A limiter that shows no GR is a safety net nobody fell into. It only acts at the ceiling; a healthy mix may never touch it — that is success, not failure.',
+        'A limiter only acts when the sound goes over the ceiling. If GR stays at 0, nothing went over it. A healthy mix may never reach the ceiling, and that is fine.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        0: 'A fault is not the only way GR stays at 0. Drop CEILING into the signal and watch what GR does.',
+        0: 'A fault is not the only reason GR can stay at 0. Drag CEILING down below the signal’s peaks and watch what GR does.',
         2: 'A lower ceiling would make GR move more, not stop it.',
       },
-      wrongHint: 'Drop the ceiling into the signal and watch GR appear.',
+      wrongHint: 'Drag CEILING down below the signal’s peaks and watch GR appear.',
     },
   ],
 };
@@ -1892,7 +1892,7 @@ function distOsCaption(v: Record<number, number>, src: FxSourceSpec): string {
   if (src.gen.frequency !== DIST_OS_HZ) return 'OVERSAMPLING barely shows on this source: choose SINE 5 kHz to see and hear it.';
   return v[P.oversample] > 0.5
     ? 'OVERSAMPLING ON (CLEAN): most harmonics past the top of the audio range are filtered out. Now try OFF (ALIASING) on HARD (FLAT TOPS) at DRIVE +36 dB.'
-    : 'OVERSAMPLING OFF (ALIASING): harmonics past the top of the audio range fold back as new tones that are not harmonics of 5 kHz, so this should sound rougher than ON (CLEAN) once DRIVE clips the wave.';
+    : 'OVERSAMPLING OFF (ALIASING): harmonics past the top of the audio range fold back as new frequencies that are not harmonics of 5 kHz, so this should sound rougher than ON (CLEAN) once DRIVE clips the wave.';
 }
 
 const distConfig: FxLabConfig = {
@@ -1908,7 +1908,7 @@ const distConfig: FxLabConfig = {
     'Distortion reshapes the wave — and the SHAPE decides the harmonics. Symmetric clipping ' +
     '(same on top and bottom) makes only ODD harmonics; an asymmetric stage (like many single-ended tube stages) adds EVEN ones. ' +
     'Watch the wave change below.',
-  exploreCaption: 'Sine source: what you hear as “grit” is the new harmonic series of the reshaped wave.',
+  exploreCaption: 'With a SINE source, the “grit” you hear is the new harmonics that DRIVE adds when it reshapes the wave.',
   sources: [srcSine(220), SRC_SINE_5K, SRC_PINK],
   captionExtra: distOsCaption,
   params: [
@@ -1973,8 +1973,8 @@ const distConfig: FxLabConfig = {
   }),
   heroBadge: 'WAVESHAPE — TRUE LEVEL: input −20 dBFS (dim) · input × drive before the clip (dashed) · output (amber) · dashed bounds = 0 dBFS',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the clipped wave, from the audio’s math, not a meter.',
-  curveNote: 'True level: dim is the −20 dBFS input, dashed is it driven before the clip, amber is the output.',
+  modelNote: 'This model of the clipped wave is drawn from the math that makes the sound, not from a meter.',
+  curveNote: 'True level: dim is the −20 dBFS input, dashed is after DRIVE but before the clip, amber is output.',
   heroCaption: (v) => {
     // True level (round 3): the −20 dBFS sine × DRIVE only reaches the 0 dBFS
     // ceiling past +20 dB, so the caption must not claim clipping below it.
@@ -1989,8 +1989,8 @@ const distConfig: FxLabConfig = {
       if (faint) return faint;
     }
     return v[P.distType] === 2
-      ? 'Top and bottom clip DIFFERENTLY (asymmetric) → even harmonics join the odd ones — the “warm” sound of many tube stages.'
-      : 'Top and bottom clip the SAME (symmetric) → odd harmonics only — hollow/harsh.';
+      ? 'The top and bottom clip DIFFERENTLY (asymmetric), so even harmonics join the odd ones. This is the “warm” sound of many tube stages.'
+      : 'The top and bottom clip the SAME way (symmetric), so only odd harmonics are added. They sound hollow or harsh.';
   },
   note: 'Bitcrush and sample-rate reduction are real effects, but this lab does not draw them — the lesson (ⓘ) explains how they work.',
   checks: [
@@ -2003,27 +2003,27 @@ const distConfig: FxLabConfig = {
       ],
       correctIdx: 1,
       reveal:
-        'Clipping bends the wave shape, and a bent shape IS new harmonics — multiples of the input frequency that were not there before. Distortion is a frequency-creating effect.',
+        'Clipping bends the shape of the wave, and that adds new harmonics: multiples of the input frequency that were not there before. Distortion creates new frequencies.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         0: 'Turning a sine up never makes it richer: it is still one frequency, only louder.',
-        2: 'Nothing is added after the note in time; the change is in the shape of each cycle.',
+        2: 'Distortion adds nothing after the note ends. It changes the shape of each cycle.',
       },
-      wrongHint: 'Play the SINE source, raise DRIVE and watch its round tops bend flat — that bent shape IS the new harmonics. Then listen for the added buzz.',
+      wrongHint: 'Play the SINE source, raise DRIVE and watch its round tops bend flat. Then listen for the buzz that was not there before.',
     },
     {
       question: 'DRIVE and MIX both change how distorted it sounds. What does each actually do?',
       options: [
         'DRIVE sets how hard it clips; MIX blends in the clean sound',
-        'They are the same control, shown twice on the dock',
+        'They are the same control, shown twice on the screen',
         'MIX adds more harmonics than DRIVE ever can',
       ],
       correctIdx: 0,
       reveal:
-        'Drive is the sound: how hard you push into the curve decides how bent — how harmonic-rich — the wave gets. MIX is the blend: 50% PARALLEL adds the clean, undriven signal back to the clipped one. Here, at DRIVE +24 dB, the clean copy sits about 20 dB under the distorted one, so the result is about 5 dB quieter and nearly as gritty. In a real mix the distorted copy is turned down until it sits under the clean one.',
+        'DRIVE sets the amount of grit: the harder you push the wave into the clipper, the more it bends and the more harmonics it gains. MIX sets the blend: 50% PARALLEL adds the clean, undriven signal back to the clipped one. Here, at DRIVE +24 dB, the clean copy sits about 20 dB under the distorted one, so the result is about 5 dB quieter and nearly as gritty. In a real mix, engineers often turn the distorted copy down until it sits under the clean one.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        1: 'They act at different places, one before the clipper and one after it. Move each alone and watch OUT.',
+        1: 'They act at different places, one before the clipper and one after it. Change one at a time and watch OUT.',
         2: 'MIX never pushes the wave harder into the clipper, so it cannot add harmonics by itself. Watch the tops while you change MIX.',
       },
       wrongHint: 'Raise DRIVE for more harmonics and watch the tops flatten, then switch MIX to 50% PARALLEL — the wave gets smaller, but DRIVE still decides the grit.',
@@ -2041,15 +2041,15 @@ const phaseConfig: FxLabConfig = {
   accuracy: false,
   // Silent learner (S3 example, 2026-11-14): the report's counter-proof,
   // "Phase, Stereo and Distortion have silent recipes that work".
-  soundOffLine: 'Sound off? The picture shows what you would hear: set FLIP R to FLIPPED Ø, then LISTEN to MONO, and watch the two channels cancel.',
+  soundOffLine: 'Sound off? The picture shows what you would hear: set FLIP R to FLIPPED Ø, then set LISTEN to MONO, and watch the two channels cancel.',
   fxId: FX.stereo,
   title: 'PHASE LAB',
   subtitle: 'Polarity vs Phase · Cancellation',
   intro:
-    'POLARITY flips the whole wave (180° at every frequency). PHASE is a frequency-dependent ' +
-    'time shift. They are not the same — the Lissajous and correlation below make the ' +
-    'difference visible; mono-fold makes it audible.',
-  exploreCaption: 'Sine + FLIP R on FLIPPED Ø + LISTEN on MONO (L+R) = silence. That is total cancellation — the two channels erase each other.',
+    'POLARITY flips the whole wave (180° at every frequency). PHASE is how far each frequency has moved within its own ' +
+    'cycle, and a delay moves high frequencies further. POLARITY and PHASE are not the same: the phase scope and CORRELATION below make the ' +
+    'difference visible, and setting LISTEN to MONO (L+R) lets you hear it.',
+  exploreCaption: 'Play the sine with FLIP R on FLIPPED Ø and LISTEN on MONO (L+R), and you get silence. That is total cancellation: the two channels erase each other.',
   sources: [srcSine(440), SRC_PINK],
   // EVERY PARAM OF A SHARED NODE MUST BE DECLARED HERE. `EffectChain::reset()`
   // only sets param 0 (enabled) to 0 — every other atomic keeps its last
@@ -2122,10 +2122,10 @@ const phaseConfig: FxLabConfig = {
   }),
   heroBadge: 'LISSAJOUS + CORRELATION — CALCULATED (440 Hz model)',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the two channels, from the audio’s math, not a meter.',
+  modelNote: 'This model of the two channels is drawn from the math that makes the sound, not from a meter.',
   // PH-02 (owner 2026-11-15, "build waves 1 thru 3"): the note above the scope
   // now also says what its line means; one line in place of one line.
-  curveNote: 'Scope: L against R, upright = same, flat = opposite. It and CORRELATION are modeled, not measured.',
+  curveNote: 'Upright line: L and R match. Flat line: opposite. Scope and CORRELATION are modeled, not measured.',
   // Delay captions scoped 2026-10-31 (two verifiers): on the 440 Hz model the
   // meter reads cos(2π·440·τ), negated when flipped — inverted it is −1.00
   // again at 2.3 ms and +0.99 at 1.1 ms — so a delay caption never claims a
@@ -2134,13 +2134,13 @@ const phaseConfig: FxLabConfig = {
     v[PHASE_INV] > 0.5 && v[PHASE_DLY] > 0
       ? `Flipped AND delayed ${v[PHASE_DLY]} ms: on this 440 Hz tone the CORRELATION now depends on the delay. On full-range sound like PINK NOISE, some frequencies cancel in mono and others add.`
       : v[PHASE_INV] > 0.5
-      ? 'Correlation −1: fold to mono and it CANCELS. A polarity flip is 180° at ALL frequencies.'
+      ? 'Correlation −1: fold to mono and the two channels CANCEL. A polarity flip is 180° at ALL frequencies.'
       : v[PHASE_DLY] > 0
-        ? `A ${v[PHASE_DLY]} ms delay shifts phase MORE at higher frequencies. On full-range sound like PINK NOISE that combs in mono, and no polarity flip fixes every frequency at once. On this one 440 Hz tone, a flip helps only at some delays.`
+        ? `A ${v[PHASE_DLY]} ms delay shifts phase MORE at higher frequencies. On full-range sound like PINK NOISE, that causes comb filtering in mono (some frequencies cancel, others add), and no polarity flip fixes every frequency at once. On this one 440 Hz tone, a flip helps only at some delays.`
         : 'Identical channels: a vertical line, correlation +1.',
   checks: [
     {
-      question: 'You set FLIP R to FLIPPED Ø and LISTEN to MONO (L+R) — silence. Why?',
+      question: 'You set FLIP R to FLIPPED Ø and set LISTEN to MONO (L+R), and you hear silence. Why?',
       options: [
         'Equal and opposite channels cancel when added',
         'MONO always lowers the level of any sound',
@@ -2148,30 +2148,30 @@ const phaseConfig: FxLabConfig = {
       ],
       correctIdx: 0,
       reveal:
-        'Ø flips every value of one channel: +1 meets −1 everywhere, and the sum is zero. Real-world versions (miswired cable, doubled mic) cancel partially — the meter warns you before the club\u2019s mono PA does.',
+        'Ø flips every value of one channel: +1 meets −1 everywhere, and the sum is zero. In real life, a miswired cable or two mics on one source usually cancel only part of the sound. The correlation meter shows the problem before anyone hears it on a club\u2019s mono PA.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'Folding two matching channels to MONO keeps the sound at full strength. The flip is what changes things here.',
         2: 'Both sides still sound with R flipped. Look at the two traces: R is turned over, not muted.',
       },
-      wrongHint: 'Set FLIP R to FLIPPED Ø and LISTEN to MONO (L+R), then watch the OUT side of the flow go flat.',
+      wrongHint: 'Set FLIP R to FLIPPED Ø and set LISTEN to MONO (L+R), then watch the OUT side of the display go flat.',
     },
     {
       question: 'Polarity (Ø) and phase are often confused. What\u2019s the difference?',
       options: [
-        'Ø flips; a delay shifts phase per frequency',
+        'Ø flips the wave; a delay shifts its phase',
         'They are the same thing with two names',
         'Phase only matters above about 1 kHz',
       ],
       correctIdx: 0,
       reveal:
-        'The Ø button multiplies by −1 — every frequency flips at once, no time involved. Phase shift is a per-frequency timing offset. The button fixes a polarity problem (a miswired cable, two mics facing each other); it cannot fix an alignment problem.',
+        'The Ø button multiplies by −1: every frequency flips at once, with no change in timing. A delay shifts the phase by a different amount at each frequency. The button fixes a polarity problem (a miswired cable, two mics facing each other); it cannot fix a timing problem, where one channel arrives late.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'Try FLIP R and then DELAY R and watch the scope: they do not change the picture in the same way.',
         2: 'Phase matters across the whole range, lows included. Play PINK NOISE in mono and move DELAY R.',
       },
-      wrongHint: 'The lab\u2019s intro names the distinction — and the DELAY R fader is the phase side.',
+      wrongHint: 'Read the lab\u2019s intro again, then compare the two controls: FLIP R changes polarity, and DELAY R changes phase.',
     },
   ],
 };
@@ -2187,8 +2187,8 @@ function stereoCaptionExtras(v: Record<number, number>): string {
     ? ''
     : v[P.monoFold] > 0.5 || v[P.widthPct] === 0
       ? ' BASS-MONO changes nothing here: the SIDE is already gone.'
-      : ` BASS-MONO ${v[P.bassMonoHz]} Hz: the SIDE is taken out below ${v[P.bassMonoHz]} Hz, more the lower it goes. The filter also shifts the timing of the SIDE a little above ${v[P.bassMonoHz]} Hz, so on the 440 Hz tone L and R come out about 3 dB apart. Use PINK NOISE · STEREO on headphones; a phone speaker will not reproduce it.`;
-  const pan = v[P.pan] !== 0 ? ' The goniometer above shows WIDTH only, not PAN; watch the stage for PAN.' : '';
+      : ` BASS-MONO ${v[P.bassMonoHz]} Hz: the SIDE is turned down below ${v[P.bassMonoHz]} Hz, and the lower the frequency, the more it is turned down. At frequencies above ${v[P.bassMonoHz]} Hz, the filter also shifts the timing of the SIDE slightly, so on the 440 Hz tone L and R come out about 3 dB apart. To hear BASS-MONO work, use PINK NOISE · STEREO on headphones; a phone speaker cannot play lows this deep.`;
+  const pan = v[P.pan] !== 0 ? ' The goniometer above shows WIDTH only, not PAN; watch the display at the top for PAN.' : '';
   return bass + pan;
 }
 
@@ -2203,8 +2203,8 @@ const stereoConfig: FxLabConfig = {
   title: 'STEREO IMAGING LAB',
   subtitle: 'Width · M/S · Mono safety',
   intro:
-    'Width scales the SIDE (difference) signal against the MID. Wider sounds bigger — until ' +
-    'you fold to mono and the sides vanish. The correlation meter is the safety gauge.',
+    'WIDTH sets how loud the SIDE (what differs between left and right) is against the MID (what they share). A wider sound seems bigger, but ' +
+    'in mono the SIDE disappears. The correlation meter shows how safe the sound is in mono.',
   // ST-01 (owner 2026-11-15: "build waves 1 thru 3", D62): one name, MONO CHECK, on the
   // key, the caption, the tray and the readout (it was MONO-FOLD, FOLD and MONO CHECK).
   exploreCaption: 'Widen, then turn MONO CHECK on: what survives is what a mono listener gets.',
@@ -2262,7 +2262,7 @@ const stereoConfig: FxLabConfig = {
       label: 'MONO CHECK', paramId: P.monoFold, lessonKey: 'mono_fold',
       choices: [
         { label: 'OFF', value: 0, blurb: 'You hear the stereo mix: left and right stay apart.' },
-        { label: 'ON', value: 1, blurb: 'Left and right are added into one, the way a phone speaker hears your mix.' },
+        { label: 'ON', value: 1, blurb: 'Left and right are added into one, the way a phone speaker plays your mix.' },
       ],
       initial: 0,
     },
@@ -2302,7 +2302,7 @@ const stereoConfig: FxLabConfig = {
   }),
   heroBadge: 'GONIOMETER + CORRELATION — 440 Hz STEREO TEST TONE (model)',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the stereo image, from the audio’s math, not a meter.',
+  modelNote: 'This model of the stereo image is drawn from the math that makes the sound, not from a meter.',
   curveNote: 'The scope and CORRELATION are worked out from a 440 Hz stereo test tone, not measured.',
   // Owner 2026-10-24: with PINK · MONO selected these hold only for the stereo
   // sources, so they are hidden (badge, the >100% caption, both checks' hints:
@@ -2312,25 +2312,25 @@ const stereoConfig: FxLabConfig = {
     (v[P.monoFold] > 0.5
       ? 'MONO CHECK: L and R are added, so the SIDE cancels and only the MID is heard. The goniometer above still draws the signal before the fold.'
       : v[P.widthPct] > 100
-        ? 'Past 100% the SIDE is boosted above its natural balance with the MID — huge on headphones, hollow in mono. Watch the correlation.'
+        ? 'Past 100% the SIDE is boosted above its natural balance with the MID. It sounds huge on headphones, but all of the SIDE disappears in mono. Watch the correlation.'
         : v[P.widthPct] === 0
           ? 'Width 0 = pure MID: a vertical line, perfectly mono-safe.'
-          : 'The classic trade: width vs mono safety.') + stereoCaptionExtras(v),
+          : 'More WIDTH sounds bigger, but more of the sound is lost in mono.') + stereoCaptionExtras(v),
   checks: [
     {
       question: 'The correlation meter is pinned near −1. What happens on a mono system?',
       options: [
         'Nothing: mono ignores correlation',
-        'The sides cancel toward silence',
+        'Left and right cancel, almost to silence',
         'The mix gets louder in mono',
       ],
       correctIdx: 1,
       reveal:
-        'Near −1, whatever left does, right does the opposite — summed to mono (phone speaker, club PA, broadcast) they subtract. Impressive width on headphones can be an empty mix in mono; the meter is the early warning.',
+        'Near −1, the right channel does almost the opposite of the left. Summed to mono (phone speaker, club PA, broadcast), the two cancel. A mix that sounds impressively wide on headphones can be almost empty in mono, and the meter warns you early.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         0: 'Mono adds L and R together, so how the two relate is exactly what decides the result.',
-        2: 'Opposite channels do not add up when summed. Watch the OUT traces with MONO CHECK on.',
+        2: 'Opposite channels do not get louder when they are added together. Watch the OUT traces with MONO CHECK on.',
       },
       wrongHint: 'Push WIDTH to 200%: the needle crosses zero to −0.20. The further it travels toward −1, the more of the mix cancels in mono.',
     },
@@ -2343,7 +2343,7 @@ const stereoConfig: FxLabConfig = {
       ],
       correctIdx: 0,
       reveal:
-        'Width = the ratio of SIDE (what differs between L and R) to MID (what they share). More side = wider — and less mono-safe. Every widener is walking that trade.',
+        'Width is the ratio of SIDE (what differs between L and R) to MID (what they share). More SIDE sounds wider, but it is less safe in mono. Every stereo widener makes that trade.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'Turning one side up only pans the image; a widener changes both sides together.',

@@ -15,6 +15,7 @@
  *      in Modular.hpp), the patch presets, the bezel short names, the cables;
  *   5. wiring: LabShell gets the per-tab guide function, and the chip
  *      decision is pinned — a CONCEPT lab, so `accuracy={false}`.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -63,7 +64,7 @@ describe('1. every Modular screen has a complete guide', () => {
     assert.match(MODULAR_SCREEN_GUIDES.check.seeing[0], /four questions/);
     // The CHECK tab ends on the lab's FINISH link (checkEnd) → the guide names it.
     assert.match(code(SCREEN), /checkEnd=\{<ModularLabEnd onOpen=\{stop\} \/>\}/);
-    assert.match(MODULAR_SCREEN_GUIDES.check.seeing.join(' '), /FINISH · SEE WHAT’S LEFT › opens Where you are/);
+    assert.match(MODULAR_SCREEN_GUIDES.check.seeing.join(' '), /FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen/);
   });
   for (const [id, gd] of allGuides) {
     it(`${id}: all five sections, 1–5 bullets each, none empty; TRY THIS is 2–3`, () => {
@@ -265,7 +266,7 @@ describe('4. the TRY THIS numbers and states are what the screen draws', () => {
     assert.match(s, /const st = ApeDsp\.modStatus\(\);/);
     assert.match(s, /const lit = running && patch\.seqOn && activeStep === sI;/);
     assert.match(s, /running && envLevel > 0\.02/);
-    assert.match(MODULAR_SCREEN_GUIDES.explore.seeing.join(' '), /the ENV light shows the envelope; the lit SEQ step is sounding/);
+    assert.match(MODULAR_SCREEN_GUIDES.explore.seeing.join(' '), /the ENV light shows the envelope; the lit SEQ step is playing/);
   });
   it('vetted: the readouts are still explained (PATCH or CUSTOM, LFO/SEQ OFF)', () => {
     assert.match(s, /v: patchIdea\?\.label \?\? 'CUSTOM',/);
@@ -277,7 +278,7 @@ describe('4. the TRY THIS numbers and states are what the screen draws', () => {
     // 7 in the current lesson, 6 in the Part A rewrite (another worker loads it); either way only some are signal mix-ups
     const nMistakes = (cm.match(/^      ['"]/gm) ?? []).length;
     assert.ok(nMistakes === 7 || nMistakes === 6, `COMMON MISTAKES has ${nMistakes} lines`);
-    assert.match(MODULAR_SCREEN_GUIDES.learn.changes.join(' '), /Several COMMON MISTAKES lines mix up what a signal does/);
+    assert.match(MODULAR_SCREEN_GUIDES.learn.changes.join(' '), /Several COMMON MISTAKES lines are about mixing up what a signal does/);
     assert.doesNotMatch(MODULAR_SCREEN_GUIDES.learn.changes.join(' '), /Most COMMON MISTAKES/);
   });
 });

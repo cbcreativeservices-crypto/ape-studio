@@ -20,10 +20,10 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
     'Long sessions, awkward setups and long shifts wear people down, and tired people make more mistakes. This lesson is about setting up the work to fit the person and treating fatigue as a hazard.',
   points: [
     'Set up the workstation to fit the person: adjustable seating, supported feet, wrists and neck in a comfortable, neutral position (straight, not bent or twisted), and the display and frequently used controls within easy reach. There is no single correct posture for everyone.',
-    'Change posture and task often, take rest and listening breaks, and rest your eyes from the screen. Long standing and repetitive handling need variety and breaks too.',
+    'Change posture and task often, take rest and listening breaks, and rest your eyes from the screen. Standing for a long time and repetitive handling need variety and breaks too.',
     'Long shifts, lack of sleep, heat, not drinking enough water, and impairment (being less alert, for example from alcohol, drugs or some medicines) slow reactions and weaken judgment, especially for driving and heavy handling.',
-    'Report pain, fatigue or feeling unable to work safely early. Early reporting lets the work be changed before a small problem becomes an injury.',
-    'This is general guidance, not medical advice. Rules about breaks and working hours vary by place and job; persistent symptoms are for a health professional.',
+    'If you feel pain or fatigue, or feel unable to work safely, report it early. Early reporting lets the work be changed before a small problem becomes an injury.',
+    'This is general guidance, not medical advice. Rules about breaks and working hours vary by place and job. If symptoms do not go away, see a health professional.',
   ],
   figure: {
     caption:
@@ -61,7 +61,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
           {
             id: 'a_raise',
             text: 'Raise the display and bring it to a comfortable distance so their head can stay upright',
-            why: 'Right. Fixing the setup removes the cause of the sustained awkward neck posture.',
+            why: 'Right. Fixing the setup removes the cause of the sustained awkward posture (holding the neck bent for hours).',
           },
           {
             id: 'c_font',
@@ -190,7 +190,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
           {
             id: 'a_speak',
             text: 'Tell the crew lead you are too tired to handle heavy gear safely, and ask for a break',
-            why: 'Right. Saying so early is professional. Pressure to keep going is exactly when fatigue leads to injuries.',
+            why: 'Right. Speaking up early is professional. People get hurt when they are pushed to keep going while exhausted.',
           },
           {
             id: 'c_rush',
@@ -234,7 +234,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
   checks: [
     {
       id: 's11_q1',
-      prompt: 'Which setup shows a sustained awkward posture?',
+      prompt: 'Which of these is a sustained awkward posture?',
       choices: [
         {
           id: 'b_adjusting',
@@ -300,7 +300,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
     },
   ],
   checkUnit: 's11_check',
-  takeaway: 'Fatigue is a safety hazard, not a badge of professionalism.',
+  takeaway: 'Fatigue is a safety hazard. Working while exhausted does not make anyone more professional.',
   // Exact live glossary names only (verified later; unverified names are dropped).
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
   glossary: [],

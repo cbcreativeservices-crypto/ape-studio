@@ -3,6 +3,7 @@
  * DJ-02 … DJ-11). Ratchets: each fails if the wrong wording or logic comes
  * back.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -96,7 +97,7 @@ describe('DJ-09: this mixer’s connectors are not taught as universal', () => {
     // balanced line does ("the input rejects hum picked up equally on both
     // wires") instead of "balanced cables … cancel hum"; the "this lab’s
     // mixer" scoping this test pins is unchanged
-    assert.match(read(`${DJ}/pages/p04Build.tsx`), /on this lab’s mixer both are balanced lines/);
+    assert.match(read(`${DJ}/pages/p04Build.tsx`), /On this lab’s mixer, MASTER OUT \(to the PA, for the crowd\) and BOOTH OUT \(to the booth monitors, for you\) are both balanced lines/);
     assert.match(read(`${DJ}/pages/p16Laptop.tsx`), /On this lab’s mixer, channel 1 hears/);
     assert.match(read(`${DJ}/pages/p20Pa.tsx`), /every venue numbers its own/);
     assert.match(read(`${DJ}/pages/p23Changeover.tsx`), /This lab’s mixer has two USB PORTS/);

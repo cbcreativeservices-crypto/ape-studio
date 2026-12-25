@@ -22,6 +22,8 @@
  *    words; FULL SCREEN 1× fills the screen and flags all sixteen runs; the
  *    room's flash keeps off its title; Screen 3's turntable at its true width
  *    and its parked leads off the printed legends.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -395,7 +397,7 @@ describe('DJ Systems Lab — Screen 4’s map (two bands, dressed runs, per-feed
     const sm = read('src/screens/lab/dj/art/SystemMap.tsx');
     assert.match(D.ROOM_TITLE, /THE ROOM · 1:5/);
     assert.match(sm, /text=\{ROOM_TITLE\}/);
-    assert.match(sm, /WHAT YOU PLUG · 1:1/);
+    assert.match(sm, /WHAT YOU PLUG IN · 1:1/);
     assert.doesNotMatch(sm, /DashPathEffect/, 'no dashed leaders from the plates up to the room');
   });
 

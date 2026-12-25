@@ -20,6 +20,7 @@
  */
 // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item SH-71): gap findings are
 // asked as questions ("… Is that intended?"), so the titles pinned here carry the question.
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
@@ -262,14 +263,14 @@ runProductionGuideSuite({
     { activity: 'safe-ingest', at: 0, changes: { 'media.originals_read_only': 'locked' }, turns: 'The originals are protected from writing', labels: [['media', 'originals_read_only']], options: [['media', 'originals_read_only', 'locked']] },
     { activity: 'safe-ingest', at: 1, changes: { 'media.conversion_policy': 'on_ingest' }, turns: 'A conversion policy is chosen for the mixed sample rates', labels: [['media', 'conversion_policy']], options: [['media', 'conversion_policy', 'on_ingest']] },
     { activity: 'restore-synchronisation', at: 0, changes: { 'session.sync_checked_at_end': 'yes' }, turns: 'Sync is checked at the end of the longest file', labels: [['session', 'sync_checked_at_end']], options: [['session', 'sync_checked_at_end', 'yes']] },
-    { activity: 'restore-synchronisation', at: 1, changes: { 'session.sync_sources': ['manual', 'slate'] }, turns: 'A synchronization source beyond doing it by hand is recorded', labels: [['session', 'sync_sources']], options: [['session', 'sync_sources', 'slate']] },
-    { activity: 'repair-without-overprocessing', at: 0, changes: { 'edit.breaths_kept': 'kept' }, turns: 'Breaths are no longer being removed wholesale', labels: [['edit', 'breaths_kept']], options: [['edit', 'breaths_kept', 'kept']] },
+    { activity: 'restore-synchronisation', at: 1, changes: { 'session.sync_sources': ['manual', 'slate'] }, turns: 'At least one sync source other than lining up by hand is listed', labels: [['session', 'sync_sources']], options: [['session', 'sync_sources', 'slate']] },
+    { activity: 'repair-without-overprocessing', at: 0, changes: { 'edit.breaths_kept': 'kept' }, turns: 'The breaths are not all being removed', labels: [['edit', 'breaths_kept']], options: [['edit', 'breaths_kept', 'kept']] },
     { activity: 'repair-without-overprocessing', at: 1, changes: { 'edit.processing_order': 'Clicks first, then broadband noise, then EQ' }, turns: 'A processing order is written down', labels: [['edit', 'processing_order']] },
-    { activity: 'add-without-erasing', at: 0, changes: { 'build.ambience_continuous': 'continuous', 'build.loop_variation': 'varied' }, turns: 'The atmosphere runs as a continuous bed and no longer loops plainly', labels: [['build', 'loop_variation']], options: [['build', 'ambience_continuous', 'continuous'], ['build', 'loop_variation', 'varied']] },
-    { activity: 'add-without-erasing', at: 1, changes: { 'build.music_speech_relationship': ['sidechain'] }, turns: 'Something manages the relationship between music and speech', labels: [['build', 'music_speech_relationship']], options: [['build', 'music_speech_relationship', 'sidechain']] },
-    { activity: 'route-the-mix', at: 0, changes: { 'mix.master_processing': 'finishing_only' }, turns: 'Master processing is no longer heavy with stems printed beneath it', labels: [['mix', 'master_processing']], options: [['mix', 'master_processing', 'finishing_only']] },
+    { activity: 'add-without-erasing', at: 0, changes: { 'build.ambience_continuous': 'continuous', 'build.loop_variation': 'varied' }, turns: 'The atmosphere runs as a continuous bed and no longer has an obvious loop', labels: [['build', 'loop_variation']], options: [['build', 'ambience_continuous', 'continuous'], ['build', 'loop_variation', 'varied']] },
+    { activity: 'add-without-erasing', at: 1, changes: { 'build.music_speech_relationship': ['sidechain'] }, turns: 'You have chosen at least one way for music and speech to share the space', labels: [['build', 'music_speech_relationship']], options: [['build', 'music_speech_relationship', 'sidechain']] },
+    { activity: 'route-the-mix', at: 0, changes: { 'mix.master_processing': 'finishing_only' }, turns: 'Master processing is no longer heavy, so the stems can add up to the mix', labels: [['mix', 'master_processing']], options: [['mix', 'master_processing', 'finishing_only']] },
     { activity: 'route-the-mix', at: 1, changes: { 'mix.recombination_test': 'nulls' }, turns: 'The stems recombine into the mix, or the difference is described', labels: [['mix', 'recombination_test']], options: [['mix', 'recombination_test', 'nulls']] },
-    { activity: 'meet-the-specification', at: 1, changes: { 'finish.dither_applied': 'once_final' }, turns: 'Dither is decided rather than left unconsidered, and applied at most once', options: [['finish', 'dither_applied', 'once_final']] },
+    { activity: 'meet-the-specification', at: 1, changes: { 'finish.dither_applied': 'once_final' }, turns: 'A decision about dither is recorded, and dither is applied at most once', options: [['finish', 'dither_applied', 'once_final']] },
     { activity: 'meet-the-specification', at: 2, changes: { 'finish.measurement_source': 'exported_file' }, turns: 'The measurement is taken from the exported deliverable', labels: [['finish', 'measurement_source']], options: [['finish', 'measurement_source', 'exported_file']] },
     { activity: 'the-upload-succeeded', at: 0, changes: { 'deliver.approved_version_preserved': 'yes' }, turns: 'The approved version is preserved as a session and a print', labels: [['deliver', 'approved_version_preserved']], options: [['deliver', 'approved_version_preserved', 'yes']] },
     { activity: 'the-upload-succeeded', at: 1, changes: { 'deliver.final_approval': 'Approved', 'deliver.approval_record': 'Dana Cole approved v3 by email' }, turns: 'The approval is no longer pending, with a record of who approved what', labels: [['deliver', 'final_approval'], ['deliver', 'approval_record']] },
@@ -328,7 +329,7 @@ describe('Audio Post-Production: the home, packet and exercise claims, replayed'
     assert.equal(labelOf(LAB, 'music', 'brief', 'loudness_target'), 'Integrated loudness target');
     assert.equal(labelOf(LAB, 'music', 'brief', 'loudness_tolerance'), 'Permitted tolerance');
     assert.equal(labelOf(LAB, 'music', 'brief', 'true_peak_max'), 'Maximum true peak');
-    assert.ok(g.stages.brief.teaches.join(' ').includes('Integrated loudness (LUFS) is a gated average of the whole program; true peak (dBTP) is the highest peak, even between samples'));
+    assert.ok(g.stages.brief.teaches.join(' ').includes('Integrated loudness (LUFS) averages the whole program, skipping very quiet parts; true peak (dBTP) is the highest peak, even between samples'));
     // The finish item no longer says "Measure … here" (the app measures nothing): the learner enters what was measured.
     assert.ok(!g.stages.finish.tryThis[0].includes('Measure'));
   });
@@ -348,7 +349,7 @@ describe('Audio Post-Production: the home, packet and exercise claims, replayed'
     assert.equal(a.seed['brief.loudness_tolerance'], 1);
     assert.equal(a.seed['brief.true_peak_max'], -1);
     assert.ok(activityState(LAB, 'meet-the-specification').unmet.includes('Integrated loudness is within tolerance and true peak is at or below the ceiling'));
-    assert.ok(g.activities['meet-the-specification'].tryThis[0].includes('-13.2 LUFS and 0.4 dBTP against -16 ± 1 LU and -1 dBTP'));
+    assert.ok(g.activities['meet-the-specification'].tryThis[0].includes('measures -13.2 LUFS and 0.4 dBTP. The specification asks for -16 LUFS ± 1 LU and no more than -1 dBTP'));
     assert.equal(labelOf(LAB, 'podcast', 'finish', 'dither_applied'), 'Dither');
   });
 });

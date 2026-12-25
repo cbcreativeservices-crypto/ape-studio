@@ -11,18 +11,18 @@ export const G15: ScreenGuide = {
   },
   seeing: [
     'The guide, in the workshop, speaks every line. A mark beside the guide shows when a line plays.',
-    'SPEAKING shows GREET, WARN or QUIET. PRIORITY: the higher number wins.',
+    'SPEAKING shows GREET, WARN or QUIET. PRIORITY shows the priority number of the line that is playing: the higher number wins.',
     'The strip draws each line as a bar as long as its file. It fills while the line speaks, and marks INTERRUPTED or REFUSED.',
-    'Lower down: the caption, and a card with both takes of each line.',
+    'Lower down are the caption and a card with both takes of each line.',
   ],
   control: [
     'LEVEL sets how loud the lab plays the guide’s voice and everything else. The slider controls it when the page opens.',
     'LINES holds GREETING and WARNING, each with its priority. Each key posts that line’s event for the guide. The tray also shows the caption and what happened last.',
     'LANGUAGE chooses ENGLISH or SPANISH for the next line: its text and its take. ✓ marks the one in use.',
-    'On the LINES key, GREET, WARN or QUIET tells you which line is speaking, if any.',
+    'On the LINES key, GREET, WARN or QUIET tells you which line is being spoken, if any.',
   ],
   changes: [
-    'WARNING has the higher priority. Posted during the greeting, it interrupts it, and the log says INTERRUPTED.',
+    'WARNING has the higher priority. When you post WARNING during the greeting, it interrupts the greeting, and the log says INTERRUPTED.',
     'GREETING posted during the warning is REFUSED, and nothing new plays. That is this scene’s rule; other games make the line wait.',
     'In SPANISH each line plays a different, longer file: its START line names the file, and the caption shows the Spanish text.',
   ],
@@ -35,6 +35,6 @@ export const G15: ScreenGuide = {
   tryThis: [
     'Press GREETING, then WARNING while it speaks. Watch the caption change at the moment the audio changes.',
     'Press WARNING, then GREETING immediately. Find the REFUSED line in the log and read its reason.',
-    'Play the greeting in ENGLISH, then in SPANISH, and compare the two START lines: the same line, a different file. With SOUND on, the Spanish take is longer and lower.',
+    'Play the greeting in ENGLISH, then in SPANISH, and compare the two START lines in the log: the same spoken line, but a different file. With SOUND on, the Spanish take is longer and lower.',
   ],
 };

@@ -384,7 +384,7 @@ export function underSplFloor(db: number): boolean {
   return !(db >= CALC_LIMITS.splDb[0]);
 }
 export const SPL_FLOOR_WHY =
-  'Sound levels here run from −20 to 194 dB SPL. The quietest rooms ever measured sit at about −20 dB SPL, so a level below that is not a real reading.';
+  'Sound levels here run from −20 to 194 dB SPL. Only a few of the quietest test rooms ever built get down to about −20 dB, so a lower level is almost certainly a typing mistake.';
 export const LIMITER_MARGIN_OUTSIDE_LIMIT =
   'SAFETY MARGIN must be from 0 to 60 dB. 60 dB down is one thousandth of the speaker’s rated voltage, far past any real protection margin. Check the margin you entered.';
 export const COMP_GR_OUTSIDE_LIMIT =
@@ -392,7 +392,7 @@ export const COMP_GR_OUTSIDE_LIMIT =
 export const COMP_THRESHOLD_BELOW_FLOOR =
   'No real threshold gives that much gain reduction at this ratio: the answer falls below −150 dBFS, lower than any real signal level. Raise the ratio, or ask for less gain reduction.';
 export const AMP_GAIN_OUTSIDE_LIMIT =
-  'AMPLIFIER VOLTAGE GAIN must be from 0 to 100 dB. Power amps sit around 26 to 44 dB, so a figure past that span is not a real spec. Check the gain you entered.';
+  'AMPLIFIER VOLTAGE GAIN must be from 0 to 100 dB. Power amps sit around 26 to 44 dB, so a figure outside 0 to 100 dB is not a real spec. Check the gain you entered.';
 export const Q_OUTSIDE_LIMIT =
   'Q must be from 0.1 to 100. That runs from a band several octaves wide to a very narrow notch. Check the Q you entered.';
 /** Absolute zero: no air, no speed of sound, at or below it (D53). The
@@ -420,13 +420,13 @@ export const MIC_SENS_MIN_MVPA = 0.05;
 export const MIC_SENS_MAX_MVPA = 200;
 export const MIC_SENS_FIELD = (name: string) => ({
   range: [MIC_SENS_MIN_MVPA, MIC_SENS_MAX_MVPA] as const,
-  rangeMsg: `${name} must be from 0.05 to 200 mV/Pa — every real microphone sits inside that span (most dynamics about 1–3, most condensers about 5–40). Check the spec sheet value.`,
+  rangeMsg: `${name} must be from 0.05 to 200 mV/Pa — almost every microphone sits inside that span (most dynamics about 1–3, most condensers about 5–40). Check the spec sheet value.`,
 });
 /** The same span in dBV/Pa (20·log10(mV/Pa ÷ 1000)): about −86 to −14 dBV/Pa. */
 export const MIC_SENS_DBV_FIELD = {
   range: [20 * Math.log10(MIC_SENS_MIN_MVPA / 1000), 20 * Math.log10(MIC_SENS_MAX_MVPA / 1000)] as const,
   rangeMsg:
-    'SENSITIVITY (dBV/Pa) must be from about −86 to −14 dBV/Pa (0.05 to 200 mV/Pa) — every real microphone sits inside that span. Check the spec sheet value.',
+    'SENSITIVITY (dBV/Pa) must be from about −86 to −14 dBV/Pa (0.05 to 200 mV/Pa) — almost every microphone sits inside that span. Check the spec sheet value.',
 };
 
 // ── Shared physical constants (calc accuracy audit, 2026-10-04) ───────────

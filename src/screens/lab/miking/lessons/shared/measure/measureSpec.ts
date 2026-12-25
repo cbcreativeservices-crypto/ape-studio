@@ -78,7 +78,7 @@ export const FIELD_TYPES: readonly { id: FieldType; label: string; short: string
     id: 'random',
     label: 'Random-incidence response',
     short: 'RANDOM',
-    field: 'Sound arriving from many directions at once — a reverberant room, as the method assumes.',
+    field: 'Sound arriving from many directions at once, which is how a test method treats a reverberant room.',
     aim: 'No single direction: set it up as its data and the method say.',
     prov: src('GRAS-FF', 'sound comes from many directions'),
   },
@@ -100,4 +100,4 @@ export const LISTENER_HEIGHT = {
 };
 
 /** One-frequency check: what the calibrator verifies (F11 L33). */
-export const ONE_FREQUENCY_LIMIT = 'A check at one frequency verifies the chain near that frequency, under the coupler’s conditions — not the whole frequency range, the response off axis, or a damaged grid.';
+export const ONE_FREQUENCY_LIMIT = 'A check at one frequency verifies the chain near that frequency, under the coupler’s conditions. It does not verify the whole frequency range or the response off axis, and it does not rule out a damaged grid.';

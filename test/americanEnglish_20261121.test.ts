@@ -13,6 +13,7 @@
  *     values: those are verbatim words from a manufacturer or a guide.
  * Anything else kept on purpose is in KEEP below, each with its reason. KEEP may
  * only SHRINK: a stale entry fails the second test.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -73,8 +74,6 @@ const KEEP: { file: string; word: string; why: string }[] = [
   { file: 'screens/lab/miking/lessons/c10Harp/model.ts', word: 'centre', why: 'radial line id' },
   { file: 'screens/lab/miking/lessons/m04cTimbales/model.ts', word: 'centre', why: 'radial line id' },
   { file: 'screens/lab/miking/lessons/m04cTimbales/geometry.ts', word: 'centre', why: 'zone id / ray origin id' },
-  { file: 'screens/lab/miking/lessons/m04bBongos/geometry.ts', word: 'centre', why: 'ray origin id' },
-  { file: 'screens/lab/miking/lessons/m05Djembe/geometry.ts', word: 'centre', why: 'ray origin id' },
   { file: 'screens/lab/miking/lessons/a03Horn/model.ts', word: 'centre', why: 'reference-surface id' },
   { file: 'screens/lab/miking/lessons/a04aTuba/model.ts', word: 'centre', why: 'reference-surface id' },
   { file: 'screens/lab/miking/lessons/a04bEuphonium/model.ts', word: 'centre', why: 'reference-surface id' },

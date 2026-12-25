@@ -27,6 +27,7 @@
  *   4. the TRY THIS numbers are recomputed from ampModel exactly as the
  *      module computes them;
  *   5. wiring + the chip decision.
+ * wording updated 2026-12-24, text audit.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -137,7 +138,7 @@ describe('1. every Amplifier Principles screen has a complete guide', () => {
   // Owner decision 4 (Guided Lessons return, 2026-11-08): course-navigation lines are
   // out of WHAT THIS TEACHES; the home still names the lab it builds on, as knowledge.
   it('WHAT THIS TEACHES holds knowledge, not course navigation; the home names the lab it builds on', () => {
-    assert.match(G.AMP_HOME_GUIDE.teaches.join(' '), /Vacuum Tube Fundamentals showed one way to amplify/);
+    assert.match(G.AMP_HOME_GUIDE.teaches.join(' '), /The Vacuum Tube Fundamentals lab shows one way to amplify/);
     for (const [id, steps] of Object.entries(STEPS)) {
       const t = steps.map((s) => s.guide.teaches.join(' ')).join(' ');
       assert.doesNotMatch(t, /(comes next|is next|The first module|Module \d+ (looks|covers))/, `${id}: a course-navigation line in WHAT THIS TEACHES`);
@@ -173,7 +174,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     'bias.pushpull': ["k: 'HANDOFF'", "'NOTCH'", "'OVERBIAS'", "'CLEAN'", 'YOUR TASK', 'ZERO CROSS', '×3.2'],
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item AMPL-02): module 4's bezel
     // shows CONDUCT., EFFIC. and DISTORT.; IDLE CURRENT is in the card under the display.
-    'classes.explorer': ["label: 'CLASS'", "label: 'LEVEL'", "label: 'SIGNAL'", "label: 'AB BIAS'", "label: 'TUNE'", "k: 'CONDUCT.'", 'IDLE CURRENT', "k: 'DISTORT.'", "'NOTCH'", "'DETUNED'", "'CLEAN'", 'SIDE BY SIDE', 'ZERO CROSS', 'after the tuned circuit'],
+    'classes.explorer': ["label: 'CLASS'", "label: 'LEVEL'", "label: 'SIGNAL'", "label: 'AB BIAS'", "label: 'TUNE'", "k: 'CONDUCT.'", 'IDLE CURRENT', "k: 'DISTORT.'", "'NOTCH'", "'MISTUNED'", "'CLEAN'", 'SIDE BY SIDE', 'ZERO CROSS', 'after the tuned circuit'],
     'classd.pwm': ["label: 'LEVEL'", "label: 'VIEW'", "k: 'AT TROUGH'", "k: 'AT PEAK'", "label: 'Raw switching'", "label: 'Filter action'", "label: 'Recovered audio'", 'CLASS D'],
     'classd.bridge': ["k: 'AT PEAK'", "k: 'TO LOAD'", "k: 'AS HEAT'", '+RAIL', '−RAIL', 'HIGH SIDE', 'LOW SIDE', 'LOAD', '0 V', 'DEAD TIME', 'WHERE THE ENERGY GOES'],
     'supply.rails': ["k: 'STATE'", "k: 'RAILS'", "k: 'OUTPUT'", "k: 'CURRENT'", "k: 'POWER'", "'V-CLIP'", "'I-LIMIT'", "'PROTECT'", "label: 'RAIL'", "label: 'LOAD'", "label: 'SUPPLY'", "label: 'Linear supply'", "label: 'Switch-mode supply'"],
@@ -335,9 +336,9 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     assert.ok(pp(0.83).idleCurrent <= 0.08 && pp(0.84).idleCurrent > 0.08, 'OVERBIAS from 84%');
     assert.ok(pp(0.9).idleCurrent > 0.08 && !pp(0.9).crossoverNotch);
     const t = guideOf('bias', 'pushpull');
-    assert.match(t.changes.join(' '), /From 44%, the notch is gone[\s\S]*From 84% HANDOFF reads OVERBIAS and IDLE turns gold at 8\.1%, just past YOUR TASK’s 8% ceiling\./);
+    assert.match(t.changes.join(' '), /From 44%, the notch is gone[\s\S]*From 84%, HANDOFF reads OVERBIAS and IDLE turns gold at 8\.1%, just past YOUR TASK’s 8% ceiling\./);
     // ...and YOUR TASK really states that 8% ceiling (D42 P3: the guide names where the limit comes from).
-    assert.match(read('src/screens/lab/amp/modules/mod3Bias.tsx'), /YOUR TASK: raise the bias until the notch is gone — but stop before the excessive-heat region \(idle current ≤ 8% relative\)\./);
+    assert.match(read('src/screens/lab/amp/modules/mod3Bias.tsx'), /YOUR TASK: raise the bias until the notch is gone — but stop before the excessive-heat region \(keep IDLE at 8% or less\)\./);
     assert.match(t.tryThis.join(' '), /start \(10%\), HANDOFF reads NOTCH[\s\S]*44%: HANDOFF reads CLEAN, with IDLE at 4\.2%[\s\S]*90%: HANDOFF reads OVERBIAS[\s\S]*SUPPLY climbs from 63% to 76%/);
     // Review round 2026-10-31: a whole-number IDLE printed 8% on BOTH sides of
     // the 8% limit (84%–88% read OVERBIAS beside "8%"), so IDLE now shows one
@@ -362,7 +363,7 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     for (let i = 0; i <= 100; i++) assert.equal(heatWord(pp(i / 100).heat), 'warm', `HEAT at ${i}%`);
     assert.doesNotMatch(textOf(t), /only heat is added|idle current and heat/);
   });
-  it('Module 4: A 16% → B 48% NOTCH at LEVEL 80%; AB 0→50% bias: CLEAN, 165°→190°; C TUNE 1.05× DETUNED', () => {
+  it('Module 4: A 16% → B 48% NOTCH at LEVEL 80%; AB 0→50% bias: CLEAN, 165°→190°; C TUNE 1.05× MISTUNED', () => {
     const src = modSrc('classes');
     assert.match(src, /const \[cls, setCls\] = useState<Explorable>\('A'\);\s*const \[drive, setDrive\] = useState\(0\.8\);/);
     const A = M.simulateLinearClass('A', 0.8, 0);
@@ -376,16 +377,18 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     assert.equal(Math.round(ab0.conductionDeg), 165);
     assert.equal(Math.round(ab5.conductionDeg), 190);
     assert.equal(ab5.crossoverNotch, false);
-    assert.match(src, /cls === 'C' && \(c\?\.resonanceGain \?\? 1\) < 0\.9 \? 'DETUNED' : 'CLEAN'/);
-    assert.ok(M.simulateClassC(0.8, 1.05).resonanceGain < 0.9);
-    assert.ok(M.simulateClassC(0.8, 1).resonanceGain >= 0.9 && M.simulateClassC(0.8, 1).conductionDeg > 0);
+    assert.match(src, /cls === 'C' && \(c\?\.resonanceGain \?\? 1\) < 0\.905 \? 'MISTUNED' : 'CLEAN'/);
+    // 0.905 (was 0.9): the word changes at the same TUNE step as the fader's own TUNED / mistuned (within 0.03 of 1).
+    for (const t of [1.05, 1.03, 0.97]) assert.ok(M.simulateClassC(0.8, t).resonanceGain < 0.905, `TUNE ${t} reads MISTUNED`);
+    for (const t of [1.02, 0.98]) assert.ok(M.simulateClassC(0.8, t).resonanceGain >= 0.905, `TUNE ${t} reads CLEAN`);
+    assert.ok(M.simulateClassC(0.8, 1).resonanceGain >= 0.905 && M.simulateClassC(0.8, 1).conductionDeg > 0);
     // B: ideally 180° (the ANGLE key's 180° · B); the model's dead zone makes CONDUCT. read 165°.
     assert.equal(Math.round(M.simulateLinearClass('B', 0.8, 0).conductionDeg), 165);
-    assert.match(guideOf('classes', 'explorer').changes.join(' '), /B: each device ideally conducts half the cycle \(180°\)\. CONDUCT\. reads 165°/);
+    assert.match(guideOf('classes', 'explorer').changes.join(' '), /B: each device ideally conducts 180°\. CONDUCT\. reads 165°/);
     const t = guideOf('classes', 'explorer').tryThis.join(' ');
     assert.match(t, /LEVEL 80%\): EFFIC\. reads 16%\. Switch CLASS to B: 48%, and DISTORT\. reads NOTCH/);
     assert.match(t, /0% to 50%: DISTORT\. turns CLEAN and CONDUCT\. rises from 165° to 190°/);
-    assert.match(t, /TUNE to 1\.05×: DISTORT\. reads DETUNED/);
+    assert.match(t, /TUNE to 1\.05×: DISTORT\. reads MISTUNED/);
     assert.match(src, /min: 0\.5,\s*max: 2,/);
   });
   it('Module 5: 70% → 15%/85% and 83%/17%; 10% → 45%/55% and 56%/44%; top → 98%', () => {
@@ -431,7 +434,7 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     const t = guideOf('supply', 'rails').tryThis.join(' ');
     assert.match(t, /V-CLIP at 75%, with RAILS sagged to ±37 V/);
     // owner ruling 2026-12-02 (labsSound): clipped readouts are measured from the wave, so CURRENT climbs past 9 A
-    assert.match(t, /I-LIMIT from 51% at 9\.0 A\. Push on: the flattened wave reads up to 10\.5 A, then PROTECT from 74%/);
+    assert.match(t, /STATE turns I-LIMIT at LEVEL 51%, with CURRENT at 9\.0 A\. Keep raising LEVEL: CURRENT climbs to 10\.5 A as the wave flattens, then STATE turns PROTECT at 74%/);
     assert.equal(M.simulateRailLimits(0.73, 1, 2, 'linear').irms.toFixed(1), '10.5');
     assert.match(t, /clipping now starts at 79%/);
   });
@@ -499,7 +502,7 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     // Blocked vents only fail the thermal check at 4 Ω (review round 2026-10-31).
     const at4 = M.evaluateRig({ sourceLevel: 0.6, mixerLevel: 0.5, ampInput: 0.5, railLimit: 1, loadZ: 4, minLoadZ: 4, bridged: false, bridgeSupported: true, ventBlocked: 1, instrumentCable: false, shorted: false });
     assert.equal(at4.primary, 'thermal-limiting');
-    assert.match(guideOf('apply', 'challenge').changes.join(' '), /blocked vents\. They trap heat, enough to trip thermal limiting at 4 Ω/);
+    assert.match(guideOf('apply', 'challenge').changes.join(' '), /blocked vents that trap enough heat to trip thermal limiting even at 4 Ω/);
     assert.match(src, /'load-below-min': 'LOAD'/);
     assert.match(src, /'upstream-clipping': 'UP-CLIP'/);
     const t = guideOf('apply', 'challenge').tryThis.join(' ');
@@ -547,8 +550,8 @@ describe('5. wiring and the accuracy-chip decision', () => {
     for (const [id, gd] of ALL) assert.doesNotMatch(textOf(gd), /\bpractis/i, `${id}: British spelling`);
     assert.doesNotMatch(textOf(guideOf('apply', 'challenge')), /\bHow to bring\b/);
   });
-  it('chip decision: every display is badged conceptual; nothing reads a microphone or plays sound', () => {
-    assert.match(RIG, /export const CONCEPT_NOTE = 'Conceptual visualization — not a component-level circuit simulation\.';/);
+  it('chip decision: every display is badged a simplified picture; nothing reads a microphone or plays sound', () => {
+    assert.match(RIG, /export const CONCEPT_NOTE = 'A simplified picture — not an exact simulation of every circuit part\.';/);
     assert.match(RACK, /badge: spec\.badge \?\? CONCEPT_NOTE,/);
     for (const id of Object.keys(MOD_FILE)) assert.doesNotMatch(modSrc(id), /useMic|getUserMedia|startFenced|expo-audio/, `${id}: a live input would earn the chip back`);
   });

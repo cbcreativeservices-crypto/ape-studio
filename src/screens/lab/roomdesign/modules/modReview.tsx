@@ -93,7 +93,7 @@ export function ReviewModule({ ctx }: { ctx: RoomLabCtx }) {
       <GoDeeper hint="The room and layout table, the modes, the reflections and the decay times.">
       <Card>
         <SectionTitle title="ROOM AND LAYOUT" tier="CALCULATED" />
-        <KV k="Plan" v={`${room.shape} · ${fmtU(b.width)} × ${fmtU(b.length)}`} />
+        <KV k="Plan" v={`${room.shape === 'rect' ? 'rectangle' : room.shape} · ${fmtU(b.width)} × ${fmtU(b.length)}`} />
         <KV k="Ceiling" v={`${room.ceiling} · ${fmtU(room.height)}${room.ceiling === 'flat' ? '' : ` → ${fmtU(room.heightLow)}`}`} />
         <KV k="Area · volume" v={units === 'metric' ? `${a.area.toFixed(1)} m² · ${a.volume.toFixed(1)} m³` : `${(a.area / 0.09290304).toFixed(0)} ft² · ${(a.volume / 0.028316846592).toFixed(0)} ft³`} />
         <KV k="Surfaces" v={`${SURFACES[room.floor].label} / ${SURFACES[room.walls].label} / ${SURFACES[room.ceilingMat].label}`} />
@@ -149,24 +149,24 @@ export function ReviewModule({ ctx }: { ctx: RoomLabCtx }) {
         <Text style={styles.sub}>WHERE THE MODEL PREDICTS STRONGER OR WEAKER PRESSURE AT THE SEAT</Text>
         {a.listenerZones.map((z, i) => {
           const centred = !st || Math.abs(st.axisOffset) < 0.1;
-          const note = z.mode.axis === 'W' && z.zone === 'null' && centred ? ' · center line: expected, keep it' : z.mode.axis === 'H' && z.zone === 'null' ? ' · ⓘ normal at seated ear height' : z.mode.axis === 'L' && z.zone !== 'between' ? ' · move fore/aft to test' : '';
+          const note = z.mode.axis === 'W' && z.zone === 'null' && centred ? ' · center line: expected, keep it' : z.mode.axis === 'H' && z.zone === 'null' ? ' · ⓘ normal at seated ear height' : z.mode.axis === 'L' && z.zone !== 'between' ? ' · move forward or back to test' : '';
           const tint = z.mode.axis !== 'L' && z.zone === 'null' ? colors.textSub : z.zone === 'peak' ? '#ff5a48' : z.zone === 'null' ? '#2f74ff' : colors.green;
           return <KV key={i} k={firstModeName(z.mode)} v={`${Math.round(z.pressure * 100)}% — ${z.zone === 'peak' ? 'pressure peak' : z.zone === 'null' ? 'null' : 'between'}${note}`} tint={tint} />;
         })}
-        <Caption>Mode shape only — not how strongly the speakers excite each mode. A centered pair barely drives the odd width modes; the length axis is the one worth moving along.</Caption>
+        <Caption>Mode shape only — not how strongly the speakers excite each mode. A centered pair barely drives the odd-numbered width modes; the length axis is the one worth moving along.</Caption>
         <Text style={styles.sub}>LIKELY EARLY REFLECTIONS (FIRST ORDER, IMAGE-SOURCE)</Text>
         {a.reflections.slice(0, 8).map((r, i) => (
           <KV key={i} k={`${r.speaker} → ${reflectionSurfaceName(r)}${r.treatedBy ? ' ✓ treated' : ''}`} v={`+${r.delayMs.toFixed(1)} ms · ${r.levelDb.toFixed(0)} dB`} tint={r.treatedBy ? colors.green : undefined} />
         ))}
-        <Caption>Levels: distance, surface absorption and a simple directivity curve at the departure angle — toe-in moves them.</Caption>
+        <Caption>Levels come from distance, surface absorption and a simple curve for how much sound the speaker sends in each direction, so toe-in changes them.</Caption>
         <Text style={styles.sub}>SURFACE AND TREATMENT ASSUMPTIONS</Text>
         <KV k="Treatment" v={treatmentSummary(design)} />
         <KV k="RT60 125 Hz · Sabine (indicative)" v={rtText(125)} />
         <KV k="RT60 500 Hz · Sabine" v={rtText(500)} />
         <KV k="RT60 2 kHz · Sabine" v={rtText(2000)} />
         <KV k="Schroeder frequency" v={Number.isFinite(a.schroeder) ? `≈ ${Math.round(a.schroeder)} Hz` : '—'} />
-        <Caption>{`Absorption uses typical textbook values, not product data; Sabine and Eyring assume a diffuse field this room does not have below its Schroeder frequency, and Sabine ignores air absorption. First cancellations at the seat (ESTIMATED, woofer band, below ~${SBIR_MAX_HZ} Hz, distances to the woofer): ${a.sbir.length ? a.sbir.slice(0, 4).map((s) => `${s.speaker}/${s.surface} ~${fmtHz(s.notchHz)}`).join(' · ') : 'none in that band'}.`}</Caption>
-        <Text style={styles.sub}>WHAT THIS MAY MEAN FOR THE WORK</Text>
+        <Caption>{`Absorption uses typical textbook values, not product data; Sabine and Eyring are two decay-time formulas. Both assume sound that arrives evenly from every direction (a diffuse field), and this room does not have that below its Schroeder frequency. Sabine also ignores air absorption. First cancellations at the seat (ESTIMATED, woofer band, below ~${SBIR_MAX_HZ} Hz, worked out from the woofer position): ${a.sbir.length ? a.sbir.slice(0, 4).map((s) => `${s.speaker}/${s.surface} ~${fmtHz(s.notchHz)}`).join(' · ') : 'none in that band'}.`}</Caption>
+        <Text style={styles.sub}>WHAT THIS MAY MEAN FOR YOUR MIXES</Text>
         <Caption>
           {bassJudgement(a)} {imagingJudgement(a)} {translationJudgement(a)}
         </Caption>
@@ -272,7 +272,7 @@ export function ReviewModule({ ctx }: { ctx: RoomLabCtx }) {
       </Card>
 
       <Body>
-        No score, on purpose: a room is never "solved", it is understood. Take the specific observations above into the real room — move the chair, test a panel at the marked point, measure — and let the measurement, not the model, have the last word.
+        There is no score here, on purpose: the goal is to understand your room, not to pass or fail it. Take the specific observations above into the real room — move the chair, test a panel at the marked point, measure — and let the measurement, not the model, have the last word.
       </Body>
       <LabNextButton />
     </View>
@@ -300,7 +300,7 @@ export function compareDesigns(before: RoomDesign, after: RoomDesign): string[] 
   const mid = (x: ReturnType<typeof analyze>) => x.rt60.find((r) => r.hz === 500)?.sabine ?? NaN;
   if (Number.isFinite(mid(ab)) && Number.isFinite(mid(aa)) && Math.abs(mid(ab) - mid(aa)) > 0.005) out.push(`Mid-band RT60 estimate ${mid(ab).toFixed(2)} s → ${mid(aa).toFixed(2)} s (ESTIMATED).`);
   const tr = (x: ReturnType<typeof analyze>) => x.reflections.filter((r) => r.treatedBy).length;
-  if (tr(ab) !== tr(aa)) out.push(`Reflection paths meeting treatment ${tr(ab)} → ${tr(aa)} (ESTIMATED).`);
+  if (tr(ab) !== tr(aa)) out.push(`Reflection paths meeting treatment: ${tr(ab)} → ${tr(aa)} (ESTIMATED).`);
   if (out.length === 0) out.push('Nothing has changed between the two.');
   return out;
 }
@@ -309,9 +309,9 @@ export function compareDesigns(before: RoomDesign, after: RoomDesign): string[] 
  *  the centre-line width null and the seated-height null are inherent. */
 function bassJudgement(a: ReturnType<typeof analyze>): string {
   const L = a.listenerZones.find((z) => z.mode.axis === 'L');
-  if (L?.zone === 'peak') return `Bass judgment: the seat sits on the pressure peak of the first length mode (${fmtHz(L.mode.f)}) — bass there is likely to sound heavier than the mix really is, so low-end decisions may come out thin elsewhere. Moving fore/aft changes it.`;
-  if (L?.zone === 'null') return `Bass judgment: the seat sits in the null of the first length mode (${fmtHz(L.mode.f)}) — that frequency nearly vanishes there, and the temptation is to boost what the room is hiding. Moving fore/aft changes it; the width and height nulls at a centered, seated position are normal.`;
-  return 'Bass judgment: the seat avoids the peak and null of the first length mode; the remaining unevenness is the higher modes and the speakers’ boundary cancellations. The width and height nulls at a centered, seated position are normal.';
+  if (L?.zone === 'peak') return `Bass judgment: the seat sits on the pressure peak of the first length mode (${fmtHz(L.mode.f)}) — bass there is likely to sound heavier than the mix really is, so your mix may sound thin in the bass elsewhere. Moving the seat forward or back changes it.`;
+  if (L?.zone === 'null') return `Bass judgment: the seat sits in the null of the first length mode (${fmtHz(L.mode.f)}) — that frequency nearly vanishes there, and the temptation is to boost what the room is hiding. Moving the seat forward or back changes it; the width and height nulls at a centered, seated position are normal.`;
+  return 'Bass judgment: the seat avoids the peak and null of the first length mode; the remaining unevenness comes from the higher modes and the speakers’ boundary cancellations. The width and height nulls at a centered, seated position are normal.';
 }
 
 function imagingJudgement(a: ReturnType<typeof analyze>): string {
@@ -320,16 +320,16 @@ function imagingJudgement(a: ReturnType<typeof analyze>): string {
   // The same rule as SUGGESTED NEXT STEPS (earlyUntreatedWallReflections).
   const early = earlyUntreatedWallReflections(a.reflections).length;
   const sym = s.pathDiff <= SYM_TOL && Math.abs(s.wallL.side - s.wallR.side) <= 0.15;
-  return `Stereo imaging: ${sym ? 'the geometry is matched left and right' : 'the two sides do not match'}${early > 0 ? `, and ${early} untreated wall reflection${early > 1 ? 's' : ''} inside 15 ms will blur the image and widen the center` : ', and the early wall reflections are treated, late or weak'}.`;
+  return `Stereo imaging: ${sym ? 'the geometry is matched left and right' : 'the two sides do not match'}${early > 0 ? `; ${early} untreated wall reflection${early > 1 ? 's' : ''} inside 15 ms will blur the image and widen the center` : '; the early wall reflections are treated, late or weak'}.`;
 }
 
 function translationJudgement(a: ReturnType<typeof analyze>): string {
   if (!Number.isFinite(a.rt60Mid)) return '';
   const imb = rtImbalance(a.rt60);
-  if (imb && imb.ratio > 1.5 && a.rt60Mid <= 0.4) return `Mix translation: the mids and highs are damped but the bass still rings about ${imb.ratio.toFixed(1)}× longer (125 Hz ${imb.low.toFixed(2)} s vs 2 kHz ${imb.high.toFixed(2)} s) — a room that sounds dead yet boomy, where low-end decisions drift. Depth (corner traps, thicker panels) evens it, not more thin panels.`;
-  if (a.rt60Mid > 0.5) return 'Mix translation: a lively decay like this adds the room to everything you hear, so reverb and balance decisions tend to be too dry when played elsewhere.';
+  if (imb && imb.ratio > 1.5 && a.rt60Mid <= 0.4) return `Mix translation: the mids and highs are damped but the bass still rings about ${imb.ratio.toFixed(1)}× longer (125 Hz ${imb.low.toFixed(2)} s vs 2 kHz ${imb.high.toFixed(2)} s) — a room that sounds dead yet boomy, where it is easy to misjudge the low end. Thicker treatment (corner traps, deeper panels) evens this out; more thin panels do not.`;
+  if (a.rt60Mid > 0.5) return 'Mix translation: a lively decay like this adds the room to everything you hear, so it is easy to misjudge reverb and balance, and the mix tends to sound too dry elsewhere.';
   if (a.rt60Mid < 0.15) return 'Mix translation: a very dead room makes mixes feel dry here and wet everywhere else; keep some life in the room.';
-  return 'Mix translation: the mid-band decay estimate is in or close to the 0.2–0.4 s small mix rooms aim for; what remains is the bass and the early reflections above.';
+  return 'Mix translation: the mid-band decay estimate is in or close to the 0.2–0.4 s range that small mix rooms aim for; what is left to work on is the bass and the early reflections above.';
 }
 
 const styles = StyleSheet.create({

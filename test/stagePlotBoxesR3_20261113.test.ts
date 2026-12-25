@@ -21,6 +21,8 @@
  * Saved fields are optional only: schema 2, and every example prints as
  * before (no example has a box).
  *
+ * wording updated 2026-12-24, text audit
+ *
  * Run: node --test --test-timeout=120000 test/stagePlotBoxesR3_20261113.test.ts
  */
 import { describe, it } from 'node:test';
@@ -151,7 +153,7 @@ describe('round 3: a sub-snake’s returns come through returns of its main box'
     p = M.spAssignReturn(p, mix(p, 'M1').id, { boxId: sb2, ret: 2 });
     q = rule(p, 'box-ret-feed-short');
     assert.equal(q.length, 1);
-    assert.match(q[0].text, /which carry SB2 return 1 only, and M1 is on SB2 · return 2\. In SB2’s editor, use more returns of SB1, or give M1 another return\./);
+    assert.match(q[0].text, /which carries SB2 return 1 only, and M1 is on SB2 · return 2\. In SB2’s editor, use more returns of SB1, or give M1 another return\./);
     p = M.spSetBoxReturnFeed(p, sb2, { first: 7, last: 8 });
     assert.equal(rule(p, 'box-ret-feed-short').length, 0);
     // two sub-snakes on the same returns
@@ -286,7 +288,7 @@ describe('round 3: engineer review', () => {
     const q = rule(p, 'return-split-one-place');
     assert.equal(q.length, 1);
     assert.equal(q[0].level, 'block');
-    assert.match(q[0].text, /an in-ear transmitter takes L and R together\. Put both on one box: choose “Right after L” for its R\./);
+    assert.match(q[0].text, /an in-ear transmitter takes L and R together\. Put both on one box: choose “Next return after L” for its R\./);
     assert.deepEqual(spIssueSelection(q[0]), { kind: 'mix', id: m3 });
     assert.equal(rule(M.spAssignReturnR(p, m3, null), 'return-split-one-place').length, 0);
   });
@@ -334,7 +336,7 @@ describe('round 3: a mix the band makes itself that still holds a return', () =>
     assert.equal(q[0].level, 'ask');
     assert.equal(q[0].field, 'ret');
     assert.equal(q[0].area, 'monitors');
-    assert.match(q[0].text, /M2 is made on your band’s own monitor console, but it still has SB1 · return 2\. Does it still need that return\? If the venue’s return lines carry it to the stage, turn on “It still uses this return” in the mix\. If not, choose No return yet\./);
+    assert.match(q[0].text, /M2 is made on your band’s own monitor console, but it still has SB1 · return 2\. Does it still need that return\? If the venue’s return lines carry it to the stage, turn on “This mix still uses this return” in the mix\. If not, choose “No return yet”\./);
     // answered by the switch; until then the packet cell says it is open
     assert.equal(retCell(p, 'M2'), 'SB1 · return 2 (to be confirmed)');
     const kept = M.spSetReturnKeep(p, id, true);
@@ -477,7 +479,7 @@ describe('round 3: screens', () => {
     const sheets = read('src/screens/lab/stageplot/monitors/MixSheets.tsx');
     assert.match(sheets, /label="R \(right\) side of this mix"/);
     assert.match(sheets, /stereo && \(spMixMaySplit\(mix\) \|\| mix\.retR\)/);
-    assert.match(sheets, /<Switch label="It still uses this return"/);
+    assert.match(sheets, /<Switch label="This mix still uses this return"/);
     assert.match(sheets, /spAssignReturnR\(cur, id, \{ boxId: v, ret: s \}\)/);
     assert.match(sheets, /`L \(left\) return on \$\{spBoxName\(retBox\)\}`/);
     const panel = read('src/screens/lab/stageplot/inputs/BoxPanel.tsx');

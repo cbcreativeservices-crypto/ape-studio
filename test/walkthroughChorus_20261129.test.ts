@@ -22,6 +22,7 @@
  *   • RATE is the page's only slider and holds the lane from the start;
  *   • section 10 re-runs the truth sheet: every number the words quote.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -435,14 +436,14 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
   it('rule 54: the cards say the sound AND the picture', () => {
     assert.match(tour('mixline').line, /The MIX gets taller and louder when the copy lines up with the gray line, and shorter and quieter when the two are opposite\./);
     assert.match(tour('pitch').line, /While the delay gets shorter, the copy sounds higher; while it gets longer, lower\./);
-    assert.match(tour('cents').line, /With the original, a small bend sounds like a second player\. A big bend sounds out of tune\./);
+    assert.match(tour('cents').line, /Mixed with the original, a small bend sounds like a second player\. A big bend sounds out of tune\./);
     assert.match(tour('stereo').line, /the two copies swing at different moments\. That difference between the two ears is what sounds wide\./);
   });
   it('each new thing is explained the first time it is seen: the COPY, the MIX, cents and the semitone', () => {
     const firstWith = (re: RegExp) => walk.tour.find((c) => re.test(c.line))!;
     assert.match(firstWith(/\bCOPY\b/).line, /The blue line is the COPY: the original sound played a little late\./);
     assert.match(firstWith(/\bMIX\b/).line, /The bold line is the MIX:/);
-    assert.match(firstWith(/\bcents\b/).line, /100 cents is one semitone: the step from one piano key to the next one\./);
+    assert.match(firstWith(/\bcents\b/).line, /100 cents is one semitone: the step from one piano key to the next\./);
     assert.equal(firstWith(/\bcents\b/).id, 'cents');
   });
 });
@@ -840,8 +841,8 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   });
   it('the effect described accurately: a copy that runs late, whose delay keeps swinging, which bends its pitch; never an echo', () => {
     assert.equal(walk.walkIntro!.learn, 'How chorus makes one sound seem like two players, and when it goes too far.');
-    assert.equal(tour('display').line, 'On the display, the sound goes IN, through CHORUS and OUT. The gray line is the original sound. The original sound is drawn again, fainter, on OUT, so you can compare it with the two new lines there.');
-    assert.equal(tour('copy').line, 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line and is never quite in step with it.');
+    assert.equal(tour('display').line, 'On the display, the sound goes IN, through CHORUS, and OUT. The gray line is the original sound. The original sound is drawn again, fainter, on OUT, so you can compare it with the two new lines there.');
+    assert.equal(tour('copy').line, 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line: sometimes in step with it, sometimes not.');
     assert.match(tour('pitch').line, /^A changing delay bends the copy’s pitch \(how high or low it sounds\)\./);
     assert.equal(tour('stereo').line, 'This chorus is stereo: each ear gets its own copy, and the two copies swing at different moments. That difference between the two ears is what sounds wide. The display draws the left ear’s sound.');
     for (const t of allTexts()) assert.doesNotMatch(t.text, /comes back|\becho/i, `${t.id}: a chorus is not a delay that repeats`);
@@ -1112,12 +1113,12 @@ describe('10. the truth sheet: what a chorus does, and every number the words qu
     assert.match(tour('graph').line, new RegExp(`over the last ${C.CHORUS_GRAPH_SPAN_MS / 1000} seconds`));
     assert.ok(C.CHORUS_GRAPH_SAMPLES / ((C.CHORUS_GRAPH_SPAN_MS / 1000) * 3) >= 16);
   });
-  it('the scope: 3 cycles of the 440 Hz tone (6.8 ms), 1 ms a division; "the waves cover only 7 ms", less than any delay the copy gets (9 ms and up)', () => {
+  it('the scope: 3 cycles of the 440 Hz tone (6.8 ms), 1 ms a division; "IN and OUT show only 7 ms", less than any delay the copy gets (9 ms and up)', () => {
     assert.equal(C.SCOPE_CYCLES, 3);
     assert.ok(Math.abs(C.scopeWindowMs(440) - 6.818) < 0.001);
     assert.equal(C.SCOPE_DIV_MS, 1);
     assert.equal(Math.round(C.scopeWindowMs(440)), 7);
-    assert.match(tour('graph').line, new RegExp(`The waves cover only ${Math.round(C.scopeWindowMs(440))} ms: too short to show the copy’s delay\\.`));
+    assert.match(tour('graph').line, new RegExp(`IN and OUT show only ${Math.round(C.scopeWindowMs(440))} ms: too little to show the whole delay\\.`));
     for (const ctr of DELAYS) for (const d of DEPTHS) assert.ok(C.chorusDelayRangeMs(ctr, d)[0] > C.scopeWindowMs(440));
   });
   it('STEREO (the STEREO card, step 2’s WHY): each ear’s copy swings a quarter of a swing apart (the engine’s right LFO is lfo + 0.25); the display draws the left ear', () => {

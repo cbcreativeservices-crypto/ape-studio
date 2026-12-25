@@ -79,7 +79,7 @@ const parts: Part[] = [
   { id: 'hihat.stand', label: 'hi-hat stand', short: 'hi-hat', role: 'The hi-hat’s stand and rod.', prov: layout, listIn: [], solid: { kind: 'capsule', a: { x: hh.c.x, y: hh.c.y + 20, z: hh.c.z }, b: { x: hh.c.x, y: FLOOR_Y, z: hh.c.z }, r: 14 } },
   { id: 'tom1', label: 'rack tom (10 in)', short: 'rack tom', role: 'The small rack tom, above the kick to the snare’s right: a top mic’s stand comes in between it and the hi-hat.', prov: layout, solid: tom1Hull },
   { id: 'crash1', label: 'crash cymbal (16 in)', short: 'crash', role: 'A crash above, in front of the snare: loud, and it swings when struck.', prov: layout, clearance: D.cymbalClear, solid: crashHull },
-  { id: 'kick', label: 'kick drum', short: 'kick', role: 'The kick, on the floor to the snare’s right (seen past it).', prov: layout, listIn: [], solid: kickHull },
+  { id: 'kick', label: 'kick drum', short: 'kick', role: 'The kick, on the floor to the snare’s right.', prov: layout, listIn: [], solid: kickHull },
 ];
 
 /* ── the model ── */
@@ -118,7 +118,7 @@ export const SNARE_MODEL: InstrumentModel = {
   ],
   variants: [
     { id: 'on', label: 'ON', blurb: 'The throw-off is up: the wires press against the snare-side head and buzz when the drum is struck.', phrase: 'the snares on' },
-    { id: 'off', label: 'OFF', blurb: 'The throw-off is released: the wires hang just clear of the head, and the drum rings like a tom. Ask the player which a passage needs.', phrase: 'the snares off' },
+    { id: 'off', label: 'OFF', blurb: 'The throw-off is released: the wires hang just clear of the head, and the drum rings like a tom. Ask the player whether each passage needs the snares on or off.', phrase: 'the snares off' },
   ],
   defaultVariant: 'on',
   views: {

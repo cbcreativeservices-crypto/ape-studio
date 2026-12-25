@@ -98,7 +98,7 @@ export function PairMonoStep({ inputId, onDone }: { inputId: SpId; onDone?: () =
   };
   return (
     <View style={bitStyles.gap}>
-      {device ? <Choice<DiAnswer> label={`${device.label} is a stereo DI device. What happens to it`} value={answer} options={DI_ANSWER} onChange={setAnswer} hint={DI_ANSWER_HINT} /> : null}
+      {device ? <Choice<DiAnswer> label={`${device.label} is a stereo DI device. What happens to it?`} value={answer} options={DI_ANSWER} onChange={setAnswer} hint={DI_ANSWER_HINT} /> : null}
       <Button label="MAKE THIS A MONO REQUEST" tone={onDone ? 'primary' : 'plain'} onPress={run} disabled={!!device && answer === ''} disabledReason="Choose what happens to the DI device first." />
     </View>
   );
@@ -210,7 +210,7 @@ export function InputEditor({
             label="The audience is meant to hear it"
             value={input.cueAudienceOk}
             onChange={(cueAudienceOk) => (cueAudienceOk === input.cueAudienceOk ? undefined : set({ cueAudienceOk }))}
-            hint="On answers the review question. The routing is not changed, and the question comes back if you change who hears it."
+            hint="Turning this on answers the review question. The routing is not changed, and the question comes back if you change who hears it."
           />
         </View>
       ) : null}
@@ -296,7 +296,7 @@ export function InputEditor({
                   ed.apply((q) => spAssignBox(q, inputId, { boxId: v, socket: s }));
                 }
               }}
-              hint="Where this input’s cable plugs in on the stage. Console direct: it plugs into the console itself at front of house (FOH), such as a playback laptop, wireless receivers racked at FOH, a talkback microphone or an audience microphone. It still needs a console input."
+              hint="Where this input’s cable plugs in on the stage. Console direct: for something that plugs into the console itself at front of house (FOH), such as a playback laptop, wireless receivers racked at FOH, a talkback microphone or an audience microphone. It still needs a console input."
             />
             {input.box && boxOf ? (
               <>
@@ -340,7 +340,7 @@ export function InputEditor({
                   <Note tone="warning">{mono.says}</Note>
                   <Choice label="Which side stays" value={keep} options={mono.sides.map((s) => ({ value: s.side, label: `${s.label} (it becomes ${mono.monoLabel(s.side)})` }))} onChange={setKeep} />
                   {mono.di ? (
-                    <Choice<DiAnswer> label={`${mono.di.label} is a ${mono.di.channels === 2 ? 'stereo' : 'mono'} DI device. What happens to it`} value={diChoice} options={DI_ANSWER} onChange={setDiChoice} hint={DI_ANSWER_HINT} />
+                    <Choice<DiAnswer> label={`${mono.di.label} is a ${mono.di.channels === 2 ? 'stereo' : 'mono'} DI device. What happens to it?`} value={diChoice} options={DI_ANSWER} onChange={setDiChoice} hint={DI_ANSWER_HINT} />
                   ) : null}
                   <Button label="MAKE IT MONO" tone="primary" onPress={makeMono} disabled={!!mono.di && diChoice === ''} disabledReason="Choose what happens to the DI device first." />
                   <Button label="KEEP IT STEREO" tone="plain" onPress={() => setMonoOpen(false)} />
@@ -416,7 +416,7 @@ export function InputEditor({
           label="Click, cue or private talkback"
           value={input.cue}
           onChange={(cue) => (cue === input.cue ? undefined : set({ cue }))}
-          hint={`${SP_CUE_HINT} Turning this on makes the input monitor only and keeps it out of every monitor mix that has not asked for it. You can change either afterward.`}
+          hint={`${SP_CUE_HINT} Turning this on sets the input to Monitor only and keeps it out of every monitor mix that has not asked for it. You can change either afterward.`}
         />
         {patchIds.map((pid) => (
           <TextField
@@ -433,7 +433,7 @@ export function InputEditor({
             label="Stage location note"
             value={source.locationNote}
             onCommit={(t) => (t === source.locationNote ? undefined : ed.apply((q) => spUpdateSource(q, source.id, { locationNote: t })))}
-            hint={`Optional. The stage words come from the drawing. This note belongs to ${source.label}${siblings.length > 1 ? ` and is shared by its ${siblings.length} inputs` : ''}.`}
+            hint={`Optional. The position on the stage comes from the drawing. This note belongs to ${source.label}${siblings.length > 1 ? ` and is shared by its ${siblings.length} inputs` : ''}.`}
           />
         ) : null}
         <TextField label="Notes" value={input.notes} onCommit={text('notes')} multiline hint="Anything about the capture, a changeover or the connection." />

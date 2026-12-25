@@ -95,7 +95,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Digital Audio Systems",
     term: "Digital Audio",
     plainEnglish:
-      "Digital audio is sound stored as a stream of numbers. To create it, the sound is measured many times per second and each measurement is saved as a number. Once stored this way, the audio can be copied and moved with no added noise or quality loss, which was a problem with older analog tape. It is also easy to edit. This makes it the foundation of modern recording and live sound systems.",
+      "Digital audio is sound stored as a stream of numbers. To create it, the sound is measured many times per second and each measurement is saved as a number. Once stored this way, the audio can be copied and moved with no added noise or quality loss, something older analog tape could not do. It is also easy to edit. This makes it the foundation of modern recording and live sound systems.",
     glossaryId: "e9071a60-cd10-4b1c-a41f-3f033ce9c421",
   },
   MeterLab: {
@@ -111,7 +111,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Signal Chain Builder",
     term: "Signal Chain (Signal Path)",
     plainEnglish:
-      "The signal chain is the route audio takes - mic, preamp, processing, mixer, output. Knowing the order matters because each stage affects level and tone, and the sequence (e.g. EQ before or after compression) changes the result.",
+      "The signal chain is the route audio takes: mic, preamp, processing, mixer, output. Knowing the order matters because each stage affects level and tone, and the sequence (for example, EQ before or after compression) changes the result.",
     glossaryId: "985f3b96-2654-4edc-b1be-4652ab4b1448",
   },
   "MeterModule:detective": {
@@ -222,7 +222,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Audio Post-Production",
     term: "Post-production",
     plainEnglish:
-      "Post-production is the work after recording ends. Sound gets edited, cleaned, designed, and mixed. Then the finished result is delivered. In film, post is its own entire phase.",
+      "Post-production is the work after recording ends. Sound gets edited, cleaned, designed, and mixed. Then the finished result is delivered. In film, post-production is a whole phase of its own, often just called 'post.'",
     glossaryId: "02eab4b5-c332-5e14-815e-c951340fcc95",
   },
   SoundSystemsLab: {
@@ -230,7 +230,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Sound Systems Lab",
     term: "Sound System",
     plainEnglish:
-      "A sound system is all the gear together that turns performers' sound into amplified sound for the audience. That means mics, mixer, amps, and speakers, plus the cables tying them together. It is the whole signal chain from input to loudspeaker.",
+      "A sound system is all the gear that works together to turn performers' sound into amplified sound for the audience. That means mics, mixer, amps, and speakers, plus the cables tying them together. It is the whole signal chain from input to loudspeaker.",
     glossaryId: "05d8c0bf-b798-4223-b06e-ef323569e412",
   },
   // EQ-06 (owner 2026-11-15: "build waves 1 thru 3", D62 adoption plan): the
@@ -317,7 +317,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     // now promises what the picture shows. Glossary row update proposed in
     // docs/labs/beginner_waves_2026_11_15/F7b_REPORT.md.
     plainEnglish:
-      "Chorus is an effect that makes one sound seem like more than one. It copies the sound, delays the copy a little, and slowly wobbles that delay, so its pitch drifts. Mixed with the original, the two sound like two players who can never be perfectly together.",
+      "Chorus is an effect that makes one sound seem like more than one. It copies the sound, delays the copy a little, and slowly wobbles that delay, so its pitch drifts. When the copy is mixed with the original, they sound like two players who can never be perfectly together.",
     glossaryId: "d8f9a016-2238-43ee-b5d9-2f1bded98f9c",
   },
   FlangerLab: {
@@ -325,7 +325,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Flanger",
     term: "Flanger",
     plainEnglish:
-      "A flanger blends a sound with a tiny moving delay of itself. The blend carves a comb of notches that sweeps up and down. It sounds like a jet passing overhead. The name comes from slowing tape reels by hand.",
+      "A flanger blends a sound with a copy of itself that has a tiny, moving delay. The blend cuts a row of narrow dips (notches), like the gaps in a comb, and sweeps them up and down. It sounds like a jet passing overhead. The name comes from pressing the flange (rim) of a tape reel to slow it by hand.",
     glossaryId: "67a6c870-b40a-588c-a463-02587929385e",
   },
   PhaserLab: {
@@ -337,7 +337,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     // anything. The app text leads; the glossary row update is proposed in
     // docs/labs/beginner_waves_2026_11_15/F7b_REPORT.md (server change).
     plainEnglish:
-      "A phaser makes a few dips in the sound and sweeps them up and down, a swirling whoosh. More STAGES means more dips.",
+      "A phaser makes a few dips in the sound and sweeps them up and down, which gives a swirling whoosh. More STAGES means more dips.",
     glossaryId: "53870fd2-ddf2-4299-8d29-a0d195e1285e",
   },
   DistortionLab: {
@@ -383,7 +383,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     // query of 2026-11-14), so the card agrees with the lab AND the glossary.
     term: "noise color",
     plainEnglish:
-      "Noise color tells you how a noise spreads its energy across pitches. White noise sounds hissy, while pink noise sounds fuller and more balanced.",
+      "Noise color tells you how a noise spreads its energy across the frequencies, from low to high. White noise sounds hissy, while pink noise sounds fuller and more balanced.",
     glossaryId: "c4bfb4c2-1bd8-45fc-aebd-33b35b3890de",
   },
   HarmonicLab: {
@@ -391,7 +391,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Harmonics",
     term: "Harmonics",
     plainEnglish:
-      "Harmonics are extra tones that sit above a note's main pitch. Their frequencies are whole-number multiples of the main note's frequency. The mix of harmonics gives each instrument its own tone color. A flute and a guitar differ because their harmonics differ.",
+      "Harmonics are extra tones that sit above a note's main pitch. Their frequencies are whole-number multiples of the main note's frequency. The mix of harmonics gives each instrument its own tone color. A flute and a guitar sound different partly because their harmonics differ.",
     glossaryId: "1a3d423e-5d58-4039-88da-8b2d6cd8e6b1",
   },
   FmLab: {
@@ -399,7 +399,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "FM Synthesis",
     term: "Frequency modulation synthesis",
     plainEnglish:
-      "A way to build sounds by using one fast wobbling tone to shake the pitch of another tone. That shaking adds many extra tones (overtones), so a plain tone can turn bright, metallic, or bell-like.",
+      "FM synthesis is a way to build sounds by using one fast, wobbling tone to shake the pitch of another tone. That shaking adds many extra tones (overtones), so a plain tone can turn bright, metallic, or bell-like.",
     glossaryId: "79923475-794e-49df-8132-25c70ab44c91",
   },
   ModularLab: {
@@ -407,7 +407,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Modular Synth",
     term: "Modular synthesizer",
     plainEnglish:
-      "A modular synth is built from separate boxes you wire together. Patch cables decide how the sound flows. Every patch builds a new instrument. On most hardware modulars nothing is fixed and nothing is saved — that is the appeal.",
+      "A modular synth is built from separate boxes you wire together. Patch cables decide how the sound flows. Every patch builds a new instrument. Most hardware modulars have no fixed wiring and do not save your patch, and many players like it that way.",
     glossaryId: "d72bd8a0-4b38-5114-b86a-b5a38677b9a1",
   },
   EnvelopeLab: {
@@ -415,7 +415,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Sound Envelope & Transients Lab",
     term: "Envelope",
     plainEnglish:
-      "The envelope is the shape of a sound's loudness from start to finish. A drum hit has a spiky envelope - a sharp burst that dies away fast. A bowed string has a gentle one that swells and holds. Synthesizers and processors like compressors work by shaping this loudness contour, often described in four stages: attack, decay, sustain, and release.",
+      "The envelope is the shape of a sound's loudness from start to finish. A drum hit has a spiky envelope: a sharp burst that dies away fast. A bowed string has a gentle one that swells and holds. Synthesizers and processors like compressors work by shaping this loudness contour, often described in four stages: attack, decay, sustain, and release.",
     glossaryId: "2497363d-569d-4afb-abd6-f934e723ef84",
   },
   StereoLab: {
@@ -431,7 +431,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Binaural Panner",
     term: "Binaural rendering",
     plainEnglish:
-      "This makes headphone sound seem to come from around you. Each sound is filtered for the left and right ear. The filters copy how your head and ears change sound by direction. Your brain then hears a direction.",
+      "Binaural rendering makes headphone sound seem to come from around you. Each sound is filtered for the left and right ear. The filters copy the way your head and ears change a sound depending on where it comes from. Your brain then hears a direction.",
     glossaryId: "dac286af-6c80-4042-a8bb-83a8976bcfb8",
   },
   AutotuneLab: {
@@ -439,7 +439,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Autotune",
     term: "Vocal tuning pass",
     plainEnglish:
-      "A round of fixing notes that are slightly out of tune. Software nudges each note to the right pitch, like snapping it to the correct key.",
+      "A vocal tuning pass is a round of fixing sung notes that are slightly out of tune. Software nudges each note to the right pitch, often the nearest note in the song's key.",
     glossaryId: "241fa144-2edc-47f4-99e5-1c02a2b41035",
   },
   TuningLab: {
@@ -455,7 +455,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Drum Tuning Lab",
     term: "Drum Tuning",
     plainEnglish:
-      "You tighten or loosen the bolts around a drum head. This sets the drum's pitch and how long it rings. Keeping every bolt at the same tension makes the drum sound clean.",
+      "Drum tuning means tightening or loosening the tension rods, the long screws around a drum head. This sets the drum's pitch and how long it rings. Keeping every rod at the same tension makes the drum sound clean.",
     glossaryId: "3d488ada-1fd3-4c9a-91d9-3a9b2d122d5f",
   },
   CymaticsLab: {
@@ -479,7 +479,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Bass Guitar Physics",
     term: "String length",
     plainEnglish:
-      "String length is the part of the string free to vibrate. Shorter length means higher pitch. Halve the length and the note jumps an octave. Pressing a fret just shortens the vibrating part.",
+      "String length is how much of the string is free to vibrate. A shorter length means a higher pitch. Halve the length and the note jumps an octave. Pressing a fret just shortens the vibrating part.",
     glossaryId: "e2db8c3d-790d-50d1-91d0-2d00fb3f10e6",
   },
   MicSelectLab: {
@@ -487,7 +487,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Microphone Selection Lab",
     term: "Mic Technique",
     plainEnglish:
-      "The whole skill of picking the right mic and putting it in the right place to get the sound you want. It is the part of recording that happens before any knob on the console is touched.",
+      "Mic technique is the skill of picking the right mic and putting it in the right place to get the sound you want. It is the part of recording that happens before any knob on the console is touched.",
     glossaryId: "786545cf-6e0b-4b3e-9d3c-cf2fb1ec561c",
   },
   "MikingHub:drums": {
@@ -563,7 +563,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Vacuum Tube Fundamentals",
     term: "Vacuum tube",
     plainEnglish:
-      "A vacuum tube (valve) is a sealed, air-free bulb (called the envelope). A heated cathode sends electrons to a plate, and grids control that flow. It is the amplifying heart of tube amps, preamps, and mics.",
+      "A vacuum tube (valve) is a sealed, air-free bulb (called the envelope). A heated cathode sends electrons to a plate, and grids control that flow. It does the amplifying inside tube amps, tube preamps, and tube mics.",
     glossaryId: "687b7510-a5fb-4bef-b058-ce3a3e651c12",
   },
   AmpLab: {
@@ -571,7 +571,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Amplifier Principles Lab",
     term: "Amplifier",
     plainEnglish:
-      "An amplifier takes a weak signal from a mic, instrument, or line source, and boosts it to a level that can drive speakers or recording gear. Common types are mic preamps (large, low-noise boosts for tiny mic signals), line amps (to boost or buffer line-level signals), and power amps (to drive speakers). A good amp adds almost no color - it delivers a larger copy of the signal, with the energy coming from its power supply.",
+      "An amplifier takes a weak signal from a mic, instrument, or line source, and boosts it to a level that can drive speakers or recording gear. Common types are mic preamps (large, low-noise boosts for tiny mic signals), line amps (to boost or buffer line-level signals), and power amps (to drive speakers). A clean amp adds almost no color: it delivers a larger copy of the signal, with the energy coming from its power supply.",
     glossaryId: "a3eb56c6-2f33-41af-ba4c-382a3a6350c8",
   },
   EarTrainingLab: {
@@ -579,7 +579,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Ear Training Lab",
     term: "ear training",
     plainEnglish:
-      "It means training your ears the way a musician trains for pitch. You listen to known changes over and over until you recognize them instantly. Then you can hear a boost at a certain frequency, or too much compression, and name it. It turns vague reactions into clear decisions at the desk.",
+      "Ear training means practicing how you listen, the way a musician practices hearing pitch. You listen to known changes over and over until you recognize them instantly. Then you can hear a boost at a certain frequency, or too much compression, and name it. A vague feeling about a sound becomes a clear decision at the mixer.",
     glossaryId: "c9f87f96-20eb-44a4-a8fe-5465e49816a2",
   },
   // DJ Systems Lab came from dj-lab after the 2026-10-19 rulings (merged 2026-10-21);

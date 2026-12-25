@@ -98,8 +98,8 @@ export function setupRedraws(G: MalletGeom, barOf: (L: Layout) => Bar): boolean 
 }
 
 const STRIKES = [
-  { id: 'mid', label: 'THE MIDDLE', xi: 0.5, blurb: 'The middle of the bar — far from the still points, so it drives the lowest shape strongly.' },
-  { id: 'third', label: 'A THIRD OF THE WAY', xi: 1 / 3, blurb: 'A third of the way along the bar — between the middle and a still point.' },
+  { id: 'mid', label: 'THE MIDDLE', xi: 0.5, blurb: 'The middle of the bar, far from the lowest shape’s still points. A strike here drives the lowest shape strongly.' },
+  { id: 'third', label: 'A THIRD OF THE WAY', xi: 1 / 3, blurb: 'A third of the way along the bar, between the middle and one of the lowest shape’s still points.' },
   { id: 'end', label: 'NEAR AN END', xi: 0.06, blurb: 'Close to one end, beyond the cord.' },
 ] as const;
 
@@ -311,7 +311,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
       value: (swing + 1) / 2,
       home: 1,
       onChange: (x) => setSwing(Math.round((x * 2 - 1) * 20) / 20),
-      format: () => (Math.abs(swing) < 0.05 ? 'passing through straight' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'middle down' : 'middle up'}`),
+      format: () => (Math.abs(swing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'middle down' : 'middle up'}`),
       formatShort: () => `${Math.round(swing * 100)} %`,
     },
     {
@@ -421,7 +421,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
       kind: 'LEARN',
       layout: 'rack',
       rack: {
-        render: (w, h) => <BarStrike w={w} h={h} o={mid} reveal={reveal} shown={shown} damperUp={damped} accessibilityLabel={`One bar (${noteName(midBar.key)}) and the resonator under it, seen from the low end. Event ${shown} of ${n}: ${stage.title}. ${stageNow(shown - 1)}${damped ? ' Pedal up: the damper is on the bar, so the note stops.' : ''}`} />,
+        render: (w, h) => <BarStrike w={w} h={h} o={mid} reveal={reveal} shown={shown} damperUp={damped} accessibilityLabel={`One bar (${noteName(midBar.key)}) and what is under it, seen from the high end. Event ${shown} of ${n}: ${stage.title}. ${stageNow(shown - 1)}${damped ? ' Pedal up: the damper is on the bar, so the note stops.' : ''}`} />,
         badge: 'The order of events, not their speed · bar motion drawn much larger than it really is · silent',
         bezel: strikeBezel,
         params: strikeParams,
@@ -446,7 +446,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
       kind: 'COMPARE',
       layout: 'rack',
       rack: {
-        render: (w, h) => <BarShapes w={w} h={h} o={mid} shape={shapeIdx} swing={swing} strike={strike.xi} accessibilityLabel={`A plain bar from the side in its shape ${shapeIdx + 1}, with ${stillCount} still points; struck at ${strike.label.toLowerCase()}, it moves ${sharePct} percent of this shape's peak.`} />,
+        render: (w, h) => <BarShapes w={w} h={h} o={mid} shape={shapeIdx} swing={swing} strike={strike.xi} accessibilityLabel={`A plain bar from the side in shape ${shapeIdx + 1}, with ${stillCount} still points. Strike point: ${strike.label.toLowerCase()}. The bar moves ${sharePct} percent of this shape's peak there.`} />,
         badge: 'A simplified picture: a plain bar of even thickness · still points dashed · motion drawn larger',
         bezel: shapeBezel,
         params: shapeParams,
@@ -457,7 +457,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
           <Landing looking={`A plain bar · shape ${shapeIdx + 1}`} prompt="Step through SHAPE, then try each STRIKE point. Which shape does a strike in the middle leave still?" />
           <Card>
             <Point title={`SHAPE ${shapeIdx + 1} · ${stillCount} STILL POINTS`}>
-              {`${shapeIdx === 0 ? W.shapes.intro : `On a plain bar this shape rings at ${BAR_RATIOS[shapeIdx].toFixed(2)} times the lowest — not a whole number.`} With STRIKE on ${strike.label}, the bar moves ${sharePct} % of this shape’s peak there, so the stroke ${share < 0.05 ? 'does not drive this shape at all: it lands on a still point' : share < 0.4 ? 'drives it only a little' : 'drives it strongly'}.`}
+              {`${shapeIdx === 0 ? W.shapes.intro : `On a plain bar this shape rings at ${BAR_RATIOS[shapeIdx].toFixed(2)} times the frequency of the lowest shape. That is not a whole number.`} With STRIKE on ${strike.label}, the bar moves ${sharePct} % of this shape’s peak there, so the stroke ${share < 0.05 ? 'does not drive this shape at all: it lands on a still point' : share < 0.4 ? 'drives it only a little' : 'drives it strongly'}.`}
             </Point>
           </Card>
           <Note>{W.shapes.tuned}</Note>
@@ -473,7 +473,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
       kind: 'COMPARE',
       layout: 'rack',
       rack: {
-        render: (w, h) => <TubeAir w={w} h={h} o={chosenOne} swing={airSwing} accessibilityLabel={`The ${noteName(chosen.key)} bar and ${!tube ? 'no tube under it' : tube.kind === 'helmholtz' ? 'the box under it' : 'its resonator'}, seen from the low end. A quarter wavelength at this pitch is about ${fmtMetric(qw)}.`} />,
+        render: (w, h) => <TubeAir w={w} h={h} o={chosenOne} swing={airSwing} accessibilityLabel={`The ${noteName(chosen.key)} bar with ${!tube ? 'no tube under it' : tube.kind === 'helmholtz' ? 'the box under it' : 'its resonator'}, seen from the high end. A quarter wavelength at this pitch is about ${fmtMetric(qw)}.`} />,
         badge: 'Lengths to scale · air motion drawn larger · a quarter wavelength at 20 °C',
         bezel: tubeBezel,
         params: tubeParams,
@@ -481,7 +481,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
       },
       well: (
         <>
-          <Landing looking={`${noteName(chosen.key)} · seen from the low end`} prompt="Step BAR from one end of the keyboard to the other and watch the resonator’s length follow the note. Drag SWING to see the air move." />
+          <Landing looking={`${noteName(chosen.key)} · seen from the high end`} prompt="Step BAR from one end of the keyboard to the other. Where a bar has a resonator, watch its length follow the note, and drag SWING to see the air move." />
           <Card>
             <Point title={`${noteName(chosen.key)} · ${fmtHz(freqHz(chosen.key))}`}>{!tube ? W.tube.noTube : tube.kind === 'helmholtz' && W.tube.helmholtz ? W.tube.helmholtz.replace('{len}', fmtMetric(qw)) : W.tube.intro.replace('{len}', fmtMetric(qw))}</Point>
           </Card>

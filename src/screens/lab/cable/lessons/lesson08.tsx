@@ -98,8 +98,7 @@ export function Lesson08Body() {
 
       <Eyebrow text={`FOURTEEN CONNECTIONS TO CABLE · ${doneCount} SOLVED`} />
       <Text style={s.body}>
-        Every connection below is cabled the same way: name what travels, choose the connector, choose the construction,
-        then meet the requirement that makes it reliable and safe. Tap a connection to work it — ✓ marks solved ones, and
+        Every connection below takes the same four steps: name what travels, choose the connector, choose the construction, then meet the requirement that makes it reliable and safe. Tap a connection to work on it — ✓ marks solved ones, and
         progress is kept when you switch.
       </Text>
       <View style={s.chipWrap}>
@@ -134,7 +133,7 @@ export function Lesson08Body() {
             ) : (
               <>
                 <Text style={s.body}>{step.prompt}</Text>
-                <Text style={s.hint}>Wrong picks stay open — keep trying until it is defensible.</Text>
+                <Text style={s.hint}>If a pick is wrong, try again until you find a choice you can defend.</Text>
                 <View style={s.chipWrap}>
                   {stepOptions.map((opt) => (
                     <OptionChip
@@ -163,7 +162,7 @@ export function Lesson08Body() {
           {st.done ? <OptionChip label="NEXT CONNECTION ›" active action onPress={goNextUnsolved} /> : null}
         </>
       ) : (
-        <CheckDoneBanner text="All fourteen connections cabled with defensible choices — what travels, the connector, the construction, and the requirement that keeps each one reliable and safe." />
+        <CheckDoneBanner text="You cabled all fourteen connections with choices you can defend. For each one you worked out what travels, the connector, the construction, and the requirement that keeps it reliable and safe." />
       )}
 
       <LessonBanner text={L08_LESSON} />

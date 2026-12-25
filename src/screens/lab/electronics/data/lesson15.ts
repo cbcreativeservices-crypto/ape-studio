@@ -63,12 +63,12 @@ export const LESSON_15: ElectronicsLessonDef = {
   purpose:
     'Inside a mixer or a preamp (the stage that raises a small signal to a working level), op-amp stages add signals together, reject interference and protect weak sources. You’ll see why signals in step (rising and falling together) add up while unrelated ones do not, how a balanced input drops interference, and what a buffer does for an instrument pickup.',
   points: [
-    'A signal inside audio gear passes through a chain of stages: input protection, a coupling capacitor (which passes audio and blocks steady direct current, DC), a gain stage, a level control, filters, a summing stage where channels meet, and a buffer that drives the output. A microphone gives a very small signal, a few millivolts, and a line output (the level gear sends from one unit to the next) a much larger one, about 0.3 V to 1.2 V RMS (root mean square: the steady DC voltage that would heat a resistor just as much). An instrument pickup has a high source impedance: it can push only a small current.',
+    'A signal inside audio gear passes through a chain of stages: input protection, a coupling capacitor (which passes audio and blocks steady direct current, DC), a gain stage, a level control, filters, a summing stage where channels meet, and a buffer that drives the output. A microphone gives a very small signal, a few millivolts. A line output, which sends the signal from one piece of gear to the next, gives a much larger one, about 0.3 V to 1.2 V RMS (root mean square: the steady DC voltage that would heat a resistor just as much). An instrument pickup has a high source impedance: it can push only a small current.',
     'A summing stage feeds each input through its own resistor, here 10 kΩ, into the − input of an inverting op-amp stage with a 10 kΩ feedback resistor. The output is the sum of the inputs, upside down: two 100 mV peak signals in step give −200 mV peak. Flip one input upside down (for a sine, the same as shifting it half a cycle, 180°) and two equal signals cancel to 0 V in this ideal model.',
     'Two unrelated signals, such as two different instruments, do not add that way. Their peaks line up only now and then, so their powers add instead of their voltages. Two 100 mV peak signals in step reach 141.4 mV RMS; two unrelated ones reach 100 mV RMS.',
-    'Wiring two outputs straight together is not a mixer. Each output tries to set the voltage of the same wire, so they fight each other: the levels drop and the outputs can be overloaded. A summing stage keeps the sources apart, each with its own resistor into a point the op-amp holds near 0 V.',
-    'A differential (balanced) receiver takes the difference between two wires. The signal shows up as a difference between the two wires (here it is opposite on the two), so it survives; interference that lands equally on both drops out. A real receiver removes most of that interference, not all. Grounding & Electrical Fundamentals covers balanced lines and phantom power (the DC that powers some microphones over the same two signal wires).',
-    'A buffer is a stage with a gain of 1 and a high input impedance: it takes very little current from the source in front of it and drives the next input from its own output. The one drawn here is an op-amp with its output wired straight back to its − input. Power amplifiers, which drive speakers, sort their output stages into classes (A, B, AB and D) by how they use their transistors; the Amplifier Principles Lab covers them.',
+    'Wiring two outputs straight together does not make a mixer. Each output tries to set the voltage of the same wire, so they fight each other: the levels drop and the outputs can be overloaded. A summing stage keeps the sources apart, each with its own resistor into a point the op-amp holds near 0 V.',
+    'A differential (balanced) receiver takes the difference between two wires. The signal shows up as a difference between the two wires (here one wire carries it upside down), so it survives; interference that lands equally on both wires drops out. A real receiver removes most of that interference, not all. Grounding & Electrical Fundamentals covers balanced lines and phantom power (the DC that powers some microphones over the same two signal wires).',
+    'A buffer is a stage with a gain of 1 and a high input impedance: it takes very little current from the source in front of it and drives the next input from its own output. The one drawn here is an op-amp with its output wired straight back to its − input. Power amplifiers, which drive speakers, are grouped into classes (A, B, AB and D) by how their output stages use their transistors; the Amplifier Principles Lab covers them.',
   ],
   figure: {
     caption:
@@ -208,7 +208,7 @@ export const LESSON_15: ElectronicsLessonDef = {
     },
     {
       id: 'e15_q2',
-      prompt: 'Why is wiring two outputs straight together not a mixer?',
+      prompt: 'Two outputs are wired straight together to mix their signals. What happens?',
       choices: [
         {
           id: 'a_fight',
@@ -218,12 +218,12 @@ export const LESSON_15: ElectronicsLessonDef = {
         {
           id: 'b_same',
           text: 'It is a mixer: the two signals add exactly as they do in a summing stage.',
-          why: 'A summing stage adds through separate resistors into a point the op-amp holds. Two outputs tied together have nothing between them, so each drives straight into the other.',
+          why: 'A summing stage adds through separate resistors into a point the op-amp holds near 0 V. Two outputs tied together have nothing between them, so each drives straight into the other.',
         },
         {
           id: 'c_powered',
           text: 'It works as long as both devices are switched on.',
-          why: 'Power does not stop the two outputs fighting. Each one still tries to set the same wire to its own voltage.',
+          why: 'Power does not stop the two outputs from fighting each other. Each one still tries to set the same wire to its own voltage.',
         },
       ],
       correctId: 'a_fight',
@@ -246,7 +246,7 @@ export const LESSON_15: ElectronicsLessonDef = {
         {
           id: 'c_zero',
           text: '0 V, because the interference cancels the signal.',
-          why: 'Only what is equal on both wires drops out. The signal shows up as a difference between the two wires (here it is opposite on the two), so the difference keeps it: 200 mV.',
+          why: 'Only what is equal on both wires drops out. The signal shows up as a difference between the two wires (here one wire carries it upside down), so the difference keeps it: 200 mV.',
         },
       ],
       correctId: 'b_200',
@@ -254,7 +254,7 @@ export const LESSON_15: ElectronicsLessonDef = {
   ],
   checkUnit: 'e15_check',
   takeaway:
-    'Signals meet through their own resistors in a summing stage, never by tying outputs together. A balanced receiver keeps only the difference between its two wires, and a buffer lets a weak source feed a low-impedance input without losing level.',
+    'To mix signals, feed each one through its own resistor into a summing stage, and never tie the outputs together. A balanced receiver keeps only the difference between its two wires, and a buffer lets a weak source feed a low-impedance input without losing level.',
   glossary: ['Preamplifier', 'Buffer', 'Impedance', 'Common-mode rejection', 'Polarity', 'Incoherent Summation', 'RMS'],
   tour: [
     {
@@ -265,7 +265,7 @@ export const LESSON_15: ElectronicsLessonDef = {
     {
       id: 't_readouts',
       anchor: 'ew.15.readouts',
-      says: 'The output reads −200 mV peak: two 100 mV (millivolt) peak inputs, in step, added to 200 mV and turned upside down by the inverting stage.',
+      says: 'The output reads −200 mV peak: two 100 mV (millivolt) peak inputs, in step, add up to 200 mV, and the inverting stage turns the sum upside down.',
     },
     {
       id: 't_summing',
@@ -275,7 +275,7 @@ export const LESSON_15: ElectronicsLessonDef = {
     {
       id: 't_views',
       anchor: ['ew.15.view', 'ew.15.noise', 'ew.15.buffer', 'ew.15.power'],
-      says: 'VIEW also shows BALANCED, a balanced line into a differential receiver, with NOISE, and LOADING, a pickup with BUFFER. BUFFER changes the circuit, so POWER goes off first.',
+      says: 'VIEW also has BALANCED (a balanced line into a differential receiver, with the NOISE control) and LOADING (a pickup, with the BUFFER control). BUFFER changes the circuit, so POWER goes off first.',
     },
   ],
   introduces: ['drawing', 'key', 'readouts', 'power', 'view', 'phase', 'sources', 'noise', 'buffer'],
@@ -294,7 +294,7 @@ export const LESSON_15: ElectronicsLessonDef = {
       anchor: ['ew.15.sources', 'ew.15.readouts'],
       do: 'Tap SOURCES and pick DIFFERENT SIGNALS.',
       notice:
-        'OUT RMS reads 100 mV, against IN STEP 141.4 mV for two signals in step. Input 2 is flipped, yet nothing cancels: the output on the scope is not a flat line.',
+        'OUT RMS reads 100 mV. IN STEP reads 141.4 mV, the level two signals in step would give. Input 2 is flipped, yet nothing cancels: the output on the scope is not a flat line.',
       why: 'Two unrelated signals line up only now and then, so their powers add, not their voltages. Flipping one upside down cannot cancel a signal it does not match.',
       target: { control: 'sources', value: 'different' },
     },
@@ -304,7 +304,7 @@ export const LESSON_15: ElectronicsLessonDef = {
       do: 'Tap VIEW and pick BALANCED.',
       notice:
         'At the signal’s peak, hot reads 100 mV and cold −100 mV: the same signal, upside down on the cold wire. The receiver puts out the difference, 200 mV.',
-      why: 'A differential receiver subtracts the cold wire from the hot wire: 100 mV − (−100 mV) = 200 mV. A signal that shows up as a difference between the two wires (here it is opposite on the two) survives the subtraction.',
+      why: 'A differential receiver subtracts the cold wire from the hot wire: 100 mV − (−100 mV) = 200 mV. A signal that shows up as a difference between the two wires (here one wire carries it upside down) survives the subtraction.',
       target: { control: 'view', value: 'differential' },
     },
     {
@@ -347,7 +347,7 @@ export const LESSON_15: ElectronicsLessonDef = {
       anchor: ['ew.15.power', 'ew.15.readouts'],
       do: 'Tap POWER and pick ON.',
       notice:
-        'The 10 kΩ input now receives 99.01 mV, against 50 mV with BUFFER OUT. The pickup barely notices the buffer’s 1 MΩ input.',
+        'The 10 kΩ input now receives 99.01 mV, against 50 mV with BUFFER OUT. The buffer’s 1 MΩ input takes very little current from the pickup.',
       why: '100 mV × 1 MΩ ÷ (1 MΩ + 10 kΩ) = 99.01 mV reaches the buffer, and the buffer, with a gain of 1, passes it to the 10 kΩ input. A real pickup also keeps more of its high frequencies this way.',
       target: { control: 'power', value: 'on' },
     },

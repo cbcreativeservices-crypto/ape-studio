@@ -19,6 +19,8 @@
  *   5. the accuracy-chip decision: KEPT — this lab prints real-world
  *      measurement numbers (speaker coverage, gain/level readouts, SPL at a
  *      distance, delay times, amplifier loads), owner-named examples.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -173,7 +175,7 @@ describe('2. each guide quotes its screen’s real names', () => {
     'The routing map': { exact: ['Main mix bus', 'Auxiliary send', 'Subgroup', 'DCA / VCA', 'Matrix output', 'Mute group', 'carries audio', 'sums channels', 'a copy', 'remote control', 'USE IT FOR', 'NOT FOR'] },
     'Subwoofer feeds': { exact: ['FEED', 'Crossover-fed', 'Aux-fed', 'Matrix-fed', 'VOCAL → SUB', 'REACHES', 'CONTROL', 'VOCAL', 'CLEAR', 'IN SUBS', 'PROC TRIM', 'PER SEND', 'MATRIX', 'WHEN'] },
     'Subwoofer placement and arrays': { exact: ['LAYOUT', 'SUBWOOFER ARRANGEMENTS', 'Left / right', 'Center cluster', 'Cardioid stacks', 'End-fire array', 'Flown subs', 'SUBS', 'PATTERN', 'RIG', 'OMNI', 'CARDIOID', 'END-FIRE', 'GROUND', 'FLOWN'] },
-    'Stage monitors': { exact: ['MONITOR', 'THE MONITOR WORLD', 'Floor wedge', 'Side fill', 'Drum fill', 'In-ear monitors', 'FED BY', 'SEEN', 'ONE AUX · PRE', 'STEREO AUX', 'STEREO AUX · TX'] },
+    'Stage monitors': { exact: ['MONITOR', 'FOUR KINDS OF MONITOR', 'Floor wedge', 'Side fill', 'Drum fill', 'In-ear monitors', 'FED BY', 'SEEN', 'ONE AUX · PRE', 'STEREO AUX', 'STEREO AUX · TX'] },
     'Monitor console, splits and talkback': { exact: ['MON GAIN', 'SPLIT', 'Analog split', 'Digital gain sharing', 'MON PREAMP', 'FOH HEARS', 'CHECKS', 'UNCHANGED', 'TRIM −'] },
     'Wiring and connections': { exact: ['CONNECT', 'REFUSE'] },
     'Amplifier loads': { exact: ['CABINETS', 'CABINET', 'BRIDGED', 'TOTAL LOAD', 'AMP MIN', 'INTO LOAD', 'VERDICT'], upper: ['MARGINAL', 'UNSAFE', 'SAFE'] },

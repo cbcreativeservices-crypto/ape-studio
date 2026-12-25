@@ -16,6 +16,8 @@
  *  R3-DE-01  (already fixed in aec87591 — pinned here so it stays fixed.)
  *  R3-DE-02  the band-pass detector is THIS lab's; many de-essers use a
  *            high-pass, and no quiz option calls that wrong.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -81,10 +83,10 @@ describe('R3-MT-01 — 60 Hz is one mains frequency, not every mains', () => {
   const b = read('src/screens/lab/meter/modules/modMeterB.tsx');
   it('Meter C hum card: the answer option and hint speak of the mains frequency', () => {
     // Shortened 2026-11-14 (F6, option-length balance: the right answer is never
-    // more than 1.4x the next-longest option); still the mains frequency, never "60 Hz".
+    // more than 1.4x the next-longest option); still the mains frequency, never "60 Hz". The hint names both 60 and 50 Hz.
     assert.match(c, /'Spikes at power-line multiples',/);
     assert.match(c, /60 Hz in North America \(drawn here\) and 50 Hz in most other countries/);
-    assert.match(c, /wrongHint: 'What in every studio oscillates at the power-line frequency, forever\?'/);
+    assert.match(c, /wrongHint: 'What flows through the wiring of every studio at 60 Hz \(50 Hz in most other countries\), all day long\?'/);
     assert.match(c, /50\/100\/150 Hz in most other countries/);
     assert.doesNotMatch(c, /exactly 60 Hz|'Spikes at 60 Hz|'The 60 Hz comb/);
   });

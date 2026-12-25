@@ -13,16 +13,16 @@ export const GUIDE: MixingGuide = {
   "title": "Rock",
   "expects": "Audiences expect a band that sounds like real people playing together in a room, with the singer’s words understandable and the guitars big but not harsh.",
   "glance": {
-    "origin": "United States, mid-1950s (rock and roll from R&B and country); reshaped by British bands in the 1960s and into “classic rock” through the 1970s",
+    "origin": "United States, mid-1950s (rock and roll from R&B and country); reshaped by British bands in the 1960s; grew into “classic rock” through the 1970s",
     "tempo": "100–150 BPM (ballads 65–90; shuffles and up-tempo rockers to 160+)",
     "ensemble": "4–6 piece band: drums, bass, 1–2 electric guitars, keys, lead vocal plus 1–3 backing vocals",
     "priority": "The drums-and-bass engine with the lead vocal riding clearly on top",
-    "liveSpl": "98–103 dBA LAeq,15min; roughly 112–120 dBC LCeq; many festivals cap at 100–103 dBA",
+    "liveSpl": "Clubs and theaters 96–102 dBA LAeq,15min, arenas and festivals 100–105 dBA; roughly 112–120 dBC LCeq; many festivals cap at 100–103 dBA",
     "studioLoudness": "Modern masters commonly −10 to −7 LUFS-I (classic catalog remasters around −12 to −9); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Rock is music for release and shared energy: singing along in a crowd, driving with the windows down, feeling the kick in your chest. Audiences expect a band that sounds like real people playing together in a room, with the singer’s words understandable and the guitars big but not harsh. The emotional payoff is the chorus lift and the guitar solo. Listeners will say “that sounded wrong” if the vocal is buried under guitars, the snare is thin or clicky, the low end is a muddy blur, or the mix feels sterile and over-quantized. Rock is more forgiving of grit and imperfection than pop, but much less forgiving of lifelessness."
+      "text": "Rock is music for letting go and sharing energy: singing along in a crowd, driving with the windows down, feeling the kick in your chest. Audiences expect a band that sounds like real people playing together in a room, with the singer’s words understandable and the guitars big but not harsh. The emotional payoff is the chorus lift and the guitar solo. Listeners will say “that sounded wrong” if the vocal is buried under guitars, the snare is thin or clicky, the low end is a muddy blur, or the mix feels sterile and over-quantized. Rock is more forgiving of grit and imperfection than pop, but much less forgiving of lifelessness."
     }
   ],
   "instruments": [
@@ -54,12 +54,12 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Classic stage layout: drums center upstage, bass on one side near the drummer, guitars split stage left/right, keys to one side, lead vocal front center. Drums and bass lock the groove; rhythm guitar fills harmonic width; keys glue the mids; lead guitar answers the vocal and takes the solo. Verses are often sparser (single guitar, hi-hat, palm muting), pre-choruses build, and choruses open up with crashes, doubled or added guitars and backing harmonies. The band often drops down for the bridge or solo, then comes back for a final, biggest chorus."
+      "text": "Classic stage layout: drums center upstage, bass on one side near the drummer, guitars split stage left/right, keys to one side, lead vocal front center. Drums and bass lock the groove; rhythm guitar fills in the harmony and adds stereo width; keys glue the mids; lead guitar answers the vocal and takes the solo. Verses are often sparser (single guitar, hi-hat, palm muting), pre-choruses build, and choruses open up with crashes, doubled or added guitars and backing harmonies. The band often drops down for the bridge or solo, then comes back for a final, biggest chorus."
     }
   ],
   "dynamics": [
     {
-      "text": "Rock has moderate macro-dynamics: a quiet verse to full chorus can span 6–10 dB in performance, and the arrangement does much of that work. Preserve the section contrast — it is the genre’s drama — while controlling micro-dynamics (snare hits, vocal peaks, bass notes) so everything stays audible. Ride faders rather than over-compressing; small automation moves (chorus up 0.5–1 dB, cymbals nudged up in choruses, guitars slightly wider) create lift without squashing. Loudness-maximized masters that flatten the verse/chorus contrast are a known complaint in this genre."
+      "text": "Rock has moderate macro-dynamics: the step from a quiet verse to a full chorus can span 6–10 dB in performance, and the arrangement does much of that work. Keep the contrast between sections, which gives rock its drama, while controlling micro-dynamics (snare hits, vocal peaks, bass notes) so everything stays audible. Ride faders rather than over-compressing; small automation moves (chorus up 0.5–1 dB, cymbals nudged up in choruses, guitars slightly wider) create lift without squashing. Loudness-maximized masters that flatten the verse/chorus contrast are a known complaint in this genre."
     }
   ],
   "balance": [
@@ -73,11 +73,11 @@ export const GUIDE: MixingGuide = {
         "source": "Kick",
         "cut": "HPF 30–40 Hz; −3 to −6 dB at 250–500 Hz (boxiness)",
         "boost": "+2–4 dB at 50–80 Hz; +2–4 dB at 2–4 kHz (beater)",
-        "notes": "Find the fundamental with a narrow sweep; keep it narrower than the bass"
+        "notes": "Find the fundamental with a narrow sweep; keep the kick’s low boost narrower than the bass’s"
       },
       {
         "source": "Snare",
-        "cut": "HPF 80–100 Hz; −2–4 dB narrow at ring (often 400 Hz–1.2 kHz)",
+        "cut": "HPF 80–100 Hz; narrow −2 to −4 dB at the ring (often 400 Hz–1.2 kHz)",
         "boost": "+2–3 dB at 150–240 Hz (body); +2–3 dB at 5 kHz; shelf at 10 kHz for snap",
         "notes": "Parallel snare channel with broad 5 kHz and 100 Hz lifts adds weight"
       },
@@ -91,17 +91,17 @@ export const GUIDE: MixingGuide = {
         "source": "Overheads / room",
         "cut": "HPF 150–300 Hz (overheads), 60–100 Hz (room); dip 2–4 kHz if harsh",
         "boost": "Gentle shelf +1–2 dB at 10–12 kHz",
-        "notes": "Rooms bring the “band in a room” feel — compress them hard and tuck under"
+        "notes": "Room mics bring the “band in a room” feel — compress them hard and tuck them under the close mics"
       },
       {
         "source": "Bass",
-        "cut": "HPF 35–45 Hz; −2–3 dB at 200–300 Hz if boomy",
+        "cut": "HPF 35–45 Hz; −2 to −3 dB at 200–300 Hz if boomy",
         "boost": "+2 dB shelf around 60–70 Hz; +2–3 dB at 700 Hz–1 kHz (growl); 2–3 kHz (string definition)",
         "notes": "Blend DI for lows and amp/drive for mids"
       },
       {
         "source": "Rhythm guitars",
-        "cut": "HPF 80–120 Hz; LPF 12–15 kHz; −2–3 dB at 200–400 Hz",
+        "cut": "HPF 80–120 Hz; LPF 12–15 kHz; −2 to −3 dB at 200–400 Hz",
         "boost": "+1–3 dB at 2–4 kHz (presence)",
         "notes": "Avoid scooping mids — the 500 Hz–2 kHz body is the rock guitar tone"
       },
@@ -109,18 +109,18 @@ export const GUIDE: MixingGuide = {
         "source": "Lead guitar",
         "cut": "HPF 100–150 Hz; dip 3–4 kHz if fizzy",
         "boost": "+2 dB at 1–1.5 kHz to push forward",
-        "notes": "Different tone or mic than rhythm helps it cut without extra level"
+        "notes": "A different tone or mic from the rhythm guitar’s helps it cut through without extra level"
       },
       {
         "source": "Lead vocal",
-        "cut": "HPF 80–120 Hz; −2–3 dB at 200–400 Hz (mud); notch harsh 2.5–4 kHz if needed",
+        "cut": "HPF 80–120 Hz; −2 to −3 dB at 200–400 Hz (mud); notch harsh 2.5–4 kHz if needed",
         "boost": "+2–3 dB at 3–5 kHz (presence); +1–2 dB shelf at 10–12 kHz (air)",
         "notes": "Keep most energy in the midrange; distortion up top sounds harsh"
       },
       {
         "source": "Hammond / piano",
         "cut": "HPF 80–120 Hz; −2 dB at 250–400 Hz",
-        "boost": "+2 dB at 2–5 kHz on piano for definition",
+        "boost": "+2 dB around 5 kHz on piano for definition",
         "notes": "Keep keys out of the vocal’s 2–4 kHz zone"
       }
     ],
@@ -147,7 +147,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "~3:1",
         "attackRelease": "Program-dependent",
         "gainReduction": "2–3 dB steady, up to 5 dB",
-        "notes": "Smooths overall level; single compressor live is fine"
+        "notes": "Smooths overall level; live, a single compressor is fine"
       },
       {
         "source": "Kick",
@@ -208,7 +208,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Parallel drum compression (8:1+, 10 dB or more reduction, blended 20–40%) is a rock staple. Gate toms live (30–50 ms hold, 100–200 ms release); edit them in the studio. De-ess bright vocals at 5–8 kHz for 2–4 dB. Keep master limiting to 2–4 dB so the chorus lift survives."
+        "text": "Parallel drum compression (8:1+, 10 dB or more reduction, blended 20–40%) is a rock staple. Gate toms live (30–50 ms hold, 100–200 ms release); edit them in the studio. De-ess bright vocals at 5–8 kHz by 2–4 dB. Keep master limiting to 2–4 dB so the chorus lift survives."
       }
     ]
   },
@@ -241,7 +241,7 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Stereo slap / Haas",
         "appliedTo": "Rhythm & lead guitars",
-        "setting": "90 ms one side, ~125 ms other; or 8–15 ms short delay copy",
+        "setting": "90 ms on one side, ~125 ms on the other; or a copy delayed by 8–15 ms",
         "amount": "Subtle"
       },
       {
@@ -254,7 +254,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Rotating speaker / chorus",
         "appliedTo": "Organ, clean guitars",
         "setting": "Slow/fast rotor; chorus 0.5–1 Hz rate",
-        "amount": "As part of the tone"
+        "amount": "Enough to be part of the tone"
       }
     ],
     "notes": [
@@ -265,7 +265,7 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The vocal leads, but sits slightly into the band rather than floating above it as in pop — roughly 1–3 dB above the guitars by perceived level, with every word intelligible. Tone is mid-forward and present, with grit acceptable; avoid excessive air or brittle top. Pitch correction should be light and selective, fixing only obvious problems; audible tuning reads as fake in rock. Doubles are common on choruses (tucked 6–10 dB under the lead, panned center or slightly split), and harmony backing vocals are usually panned wide and compressed harder. Ride the vocal line by line in the studio. Live, use a rugged dynamic mic and a short chain: HPF, EQ, compression, maybe a slap; notch bleed on drummer vocal mics (around 500 Hz and 3 kHz)."
+      "text": "The vocal leads, but sits slightly into the band rather than floating above it as in pop — roughly 1–3 dB above the guitars by perceived level, with every word intelligible. Tone is mid-forward and present, and some grit is fine; avoid too much air or a brittle top end. Pitch correction should be light and selective, fixing only obvious problems; audible tuning reads as fake in rock. Doubles are common on choruses (tucked 6–10 dB under the lead, panned center or slightly split), and harmony backing vocals are usually panned wide and compressed harder. Ride the vocal line by line in the studio. Live, use a rugged dynamic mic and a short chain: HPF, EQ, compression, maybe a slap; notch bleed on drummer vocal mics (around 500 Hz and 3 kHz)."
     }
   ],
   "loudness": [
@@ -287,17 +287,17 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Guitars",
-        "live": "Stage amps already loud — often you add little; mic choice shapes tone",
+        "live": "Stage amps are already loud, so you often add little; mic choice shapes tone",
         "studio": "Double-tracked, panned hard, layered for width"
       },
       {
         "area": "Vocals",
-        "live": "Gain-before-feedback limits EQ; dynamic mics, minimal effects",
+        "live": "Feedback risk limits how much you can boost; dynamic mics, minimal effects",
         "studio": "Comping, serial compression, detailed rides, doubles"
       },
       {
         "area": "Drums",
-        "live": "Gates on toms, minimal room mics (stage bleed is the room)",
+        "live": "Gates on toms, minimal room mics (stage bleed already gives a room sound)",
         "studio": "Room mics and parallel compression create size; sample reinforcement"
       },
       {
@@ -312,7 +312,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Loudness",
-        "live": "98–103 dBA Leq, venue limits",
+        "live": "96–105 dBA Leq, venue limits",
         "studio": "−10 to −7 LUFS-I master, −2 dBTP"
       }
     ],

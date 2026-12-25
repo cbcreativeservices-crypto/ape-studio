@@ -54,31 +54,31 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
         ],
         confidence: 'convention',
         verifyAgainst:
-          'The patchbay wiring chart — bays can be wired unbalanced, normalled differently, or to older facility conventions.',
+          'The patchbay wiring chart — bays can be wired unbalanced, use different normalling, or follow older facility conventions.',
       },
     ],
     balanced: 'either',
     channels: 'mono',
     locking: {
       method: 'friction',
-      howToConfirm: 'Push fully home; retention is friction only. A half-seated plug causes intermittent contact.',
+      howToConfirm: 'Push the plug all the way in; only friction holds it there. A half-seated plug causes intermittent contact.',
     },
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Patching a live line-level point can pop or thump through the monitoring. Bring monitor level down or mute the destination before repatching. If the bay carries microphone lines, also turn phantom power (+48 V) off and let it drain before repatching mic-level points — the plug momentarily shorts its contacts during insertion, and patching with phantom engaged can damage preamp inputs and phantom-sensitive microphones.',
+        'Patching a live line-level point can pop or thump through the monitors. Bring the monitor level down or mute the destination before repatching. If the bay carries microphone lines, also turn phantom power (+48 V) off and let it drain before repatching mic-level points — the plug momentarily shorts its contacts during insertion, and patching with phantom engaged can damage preamp inputs and phantom-sensitive microphones.',
     },
     advantages: [
       'Very high patch-point density — many more points per rack space than 1/4-inch bays',
       'Purpose-built for frequent plugging and unplugging',
     ],
     limitations: [
-      'Smaller contacts than 1/4-inch; worn or dirty jacks cause intermittents',
-      'A patch point tells you nothing about what is wired behind it — the bay label and wiring chart do',
+      'Smaller contacts than 1/4-inch; worn or dirty jacks make the signal cut in and out',
+      'A patch point does not tell you what is wired behind it — the bay label and wiring chart do',
       'Normalled bays pass signal with no cable inserted; a plug in the bottom (input) jack breaks that path. On most half-normalled bays a plug in the top jack only takes a copy; some break on the top jack, so check the chart',
     ],
     commonMistakes: [
-      'Assuming a TT plug and a 1/4-inch plug are the same connector at different ages — they are different sizes',
+      'Assuming a TT plug and a 1/4-inch plug are older and newer versions of the same connector — they are different sizes',
       'Repatching at full monitor level',
       'Ignoring the bay\'s normalling: pulling or inserting a patch cable can silently break an existing signal path',
     ],
@@ -99,15 +99,15 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     ],
     inspectionPoints: [
       'Worn or scored plug plating (a source of crackle in heavily used bays)',
-      'Loose or spinning barrel; strain relief pulled at the boot',
+      'Loose or spinning barrel; strain relief pulled loose at the boot',
       'Bay jacks that no longer grip the plug firmly',
     ],
     basicTest:
-      'On a patch cable, a continuity tester shows tip→tip, ring→ring, sleeve→sleeve straight through with no bridging between contacts.',
+      'On a patch cable, a continuity tester shows tip to tip, ring to ring, and sleeve to sleeve, straight through, with no connection between different contacts.',
     safety: {
       level: 'signal',
       cautions: [
-        'Signal-level only. The main risks are monitor pops and silently re-routing a live signal path — mute first and know the bay\'s normalling before pulling cables.',
+        'Signal-level only. The main risks are monitor pops and silently re-routing a live signal path — mute first, and know the bay\'s normalling (which jacks the bay joins inside when no cable is plugged in) before pulling cables.',
         'If the bay carries microphone lines, phantom power (+48 V) may be present at patch points. A patch plug momentarily shorts its contacts together during insertion, and patching with phantom engaged can damage preamp inputs and phantom-sensitive microphones (vintage ribbons especially). Turn phantom off and let it drain (roughly half a minute) before repatching any mic-level point — or confirm the bay is line-level only.',
       ],
     },
@@ -131,7 +131,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     typicalDestinations: ['Patchbay input rows; the bay routes to the equipment behind it'],
     construction: 'balanced_shielded',
     constructionNote:
-      'Typically a short shielded twisted-pair cable with TRS plugs. The same 1/4-inch shell also serves instrument, headphone, and insert jobs elsewhere — the patchbay context, not the plug, defines the job here.',
+      'Typically a short shielded twisted-pair cable with TRS plugs. The same 1/4-inch plug is also used elsewhere for instruments, headphones, and inserts. Here, the patchbay sets the job, not the plug.',
     pinouts: [
       {
         id: 'balanced_patch',
@@ -144,19 +144,19 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
         ],
         confidence: 'convention',
         verifyAgainst:
-          'The patchbay wiring chart — bays can be wired unbalanced, half-normalled, full-normalled, or open, and insert points may use TRS differently.',
+          'The patchbay wiring chart — bays can be wired unbalanced, full-normalled (a plug in either jack breaks the built-in path), half-normalled (usually only a plug in the bottom jack breaks it), or open (no built-in path), and insert points may use TRS differently.',
       },
     ],
     balanced: 'either',
     channels: 'mono',
     locking: {
       method: 'friction',
-      howToConfirm: 'Push fully home; retention is friction only.',
+      howToConfirm: 'Push the plug all the way in; only friction holds it there.',
     },
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Patching a live point can pop through the system. Bring monitor level down or mute the destination before repatching. Muting protects your ears and the monitors, but not the patched circuit itself: if the bay carries microphone lines, phantom power (+48 V) may be present — turn it off and let it drain before repatching mic-level points, or confirm the bay is line-level only.',
+        'Patching a live point can pop through the system. Bring the monitor level down or mute the destination before repatching. Muting protects your ears and the monitors, but not the patched circuit itself: if the bay carries microphone lines, phantom power (+48 V) may be present — turn it off and let it drain before repatching mic-level points, or confirm the bay is line-level only.',
     },
     advantages: [
       'Rugged, familiar 1/4-inch format; easy to inspect and re-terminate',
@@ -165,18 +165,18 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     limitations: [
       'Lower patch density than TT/bantam bays',
       'Older "long-frame" bays use a 1/4-inch-diameter plug with a different tip profile — same apparent size, not reliably interchangeable with standard TRS',
-      'The plug fitting proves nothing about what the point carries — read the bay label',
+      'A plug that fits proves nothing about what the point carries — read the bay label',
     ],
     commonMistakes: [
-      'Treating every 1/4-inch jack as the same job — a patch point, an instrument input, and an insert jack all use the same shell',
+      'Assuming every 1/4-inch jack does the same job — a patch point, an instrument input, and an insert jack all look the same',
       'Using a standard TRS plug in an older long-frame bay because it "sort of fits"',
-      'Forgetting that a plug in a normalled point can break the built-in signal path (on most half-normalled bays only the bottom jack does; some break on the top)',
+      'Forgetting that a plug in a normalled point can break the built-in signal path (on most half-normalled bays, only a plug in the bottom jack does; on some, a plug in the top jack does)',
     ],
     notInterchangeableWith: [
       {
         otherName: 'Long-frame / B-gauge patch plug (older bays)',
         why: 'Same 1/4-inch diameter, different tip and contact profile from standard TRS.',
-        consequence: 'Unreliable contact — intermittent signal — and repeated forcing can wear or damage the bay\'s jacks.',
+        consequence: 'The contact is unreliable, so the signal cuts in and out. Repeated forcing can wear or damage the bay\'s jacks.',
       },
       {
         otherId: 'tt_bantam',
@@ -191,11 +191,11 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'Crackle when the cable is flexed at the plug',
     ],
     basicTest:
-      'On a patch cable, a continuity tester shows tip→tip, ring→ring, sleeve→sleeve straight through with no bridging between contacts.',
+      'On a patch cable, a continuity tester shows tip to tip, ring to ring, and sleeve to sleeve, straight through, with no connection between different contacts.',
     safety: {
       level: 'signal',
       cautions: [
-        'Signal-level only. Mute before repatching, and know the bay\'s normalling so pulling a cable does not silently break a live path.',
+        'Signal-level only. Mute before repatching, and know the bay\'s normalling (which jacks the bay joins inside when no cable is plugged in) so pulling a cable does not silently break a live path.',
         'If the bay carries microphone lines, phantom power (+48 V) may be present at patch points. A patch plug momentarily shorts its contacts together during insertion, and patching with phantom engaged can damage preamp inputs and phantom-sensitive microphones (vintage ribbons especially). Muting protects ears and monitors but not the phantom-carrying circuit itself — turn phantom off and let it drain (roughly half a minute) before repatching any mic-level point, or confirm the bay is line-level only.',
       ],
     },
@@ -220,11 +220,11 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'Console and recorder multichannel I/O',
     ],
     typicalDestinations: [
-      'Breakout looms fanning out to XLR or TRS',
+      'Breakout cables fanning out to XLR or TRS',
       'Other DB25-equipped multichannel gear',
     ],
     constructionNote:
-      'Behind a DB25 audio port is multipair cable — several individually shielded twisted pairs in one jacket. The same 25-pin shell was also used for decades on computer printer and serial ports; the shell alone identifies nothing.',
+      'Behind a DB25 audio port is multipair cable — several individually shielded twisted pairs in one jacket. The same 25-pin shell was also used for decades on computer printer and serial ports; the shell alone does not tell you what the port carries.',
     pinouts: [],
     balanced: 'balanced',
     channels: 'multi',
@@ -235,30 +235,30 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Connecting or breaking eight live channels at once can pop loudly through the system. Mute or bring down the affected channels first.',
+        'Connecting or disconnecting eight live channels at once can pop loudly through the system. Mute or bring down the affected channels first.',
     },
     advantages: [
       'Eight balanced channels through one compact, screw-retained connector',
       'Dense multichannel wiring between racks without eight separate cables',
     ],
     limitations: [
-      'The pin assignment is NOT universal: a common 8-channel analog convention exists, but equipment from different heritages wires DB25 differently — the documentation governs',
+      'The pin assignment is NOT universal: a common 8-channel analog convention exists, but some equipment wires DB25 differently — follow its documentation',
       'Analog and digital (AES3) DB25 ports use different wiring — same shell, different job',
       'Fine pins bend easily; a bent pin takes out one or more channels',
     ],
     commonMistakes: [
-      'Assuming any DB25 loom fits any DB25 port because it mates — channel order and analog-vs-digital wiring must match the equipment',
+      'Assuming any DB25 cable works in any DB25 port because it plugs in — channel order and analog-vs-digital wiring must match the equipment',
       'Leaving the jackscrews loose',
-      'Using a computer-heritage DB25 data cable for audio — the internal construction and wiring are wrong for the job',
+      'Using a DB25 computer data cable for audio — the internal construction and wiring are wrong for the job',
     ],
     notInterchangeableWith: [
       {
         otherName: 'DB25 wired to a different audio convention (or the AES3 digital variant)',
-        why: 'The identical shell carries at least two distinct professional audio pinout families plus legacy variations; the connector mates regardless.',
+        why: 'The same shell is used for at least two different professional audio pinouts, plus some older variations, and the connector plugs in either way.',
         consequence: 'Channels land on the wrong pins: no signal, or the wrong channels appear. If a digital (AES3) DB25 lands on analog inputs, expect loud noise — keep monitors down.',
       },
       {
-        otherName: 'Computer-heritage DB25 data cable (printer/serial)',
+        otherName: 'DB25 computer data cable (printer/serial)',
         why: 'Same shell, built for data — usually unpaired, differently shielded, and wired for a different purpose entirely.',
         consequence: 'No usable audio, or noisy and unreliable audio.',
       },
@@ -273,7 +273,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     safety: {
       level: 'signal',
       cautions: [
-        'Signal-level only. The practical risk is mis-wiring, not electricity: verify the pinout convention from the documentation before trusting any DB25 loom.',
+        'Signal-level only. The practical risk is mis-wiring, not electricity: verify the pinout convention from the documentation before trusting any DB25 cable.',
       ],
     },
     glossary: ['DB25 (D-sub)', 'Snake', 'Balanced signaling'],
@@ -296,7 +296,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'Console and recorder multichannel I/O panels',
       'Studio wall boxes and machine-room tie lines',
     ],
-    typicalDestinations: ['Multipair looms to patchbays, stage boxes, and racks'],
+    typicalDestinations: ['Multipair cables to patchbays, stage boxes, and racks'],
     constructionNote:
       'Behind an EDAC shell is multipair audio cable — many shielded twisted pairs. The connector is available in several contact counts, and every contact assignment is whatever the facility wired it to be.',
     pinouts: [],
@@ -308,11 +308,11 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     },
     hotPlug: {
       policy: 'mute_first',
-      rationale: 'Making or breaking dozens of live audio channels at once can pop through the system. Mute the affected channels first.',
+      rationale: 'Connecting or disconnecting dozens of live audio channels at once can pop through the system. Mute the affected channels first.',
     },
     advantages: [
       'Dozens of audio channels through one screw-retained connector',
-      'Long-established in studio installs — decades of facilities are wired with it',
+      'Long-established in studio installs — facilities have been wired with it for decades',
     ],
     limitations: [
       'Contact assignments are entirely facility- and equipment-specific — there is no universal EDAC audio pinout',
@@ -320,7 +320,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'Re-terminating requires the correct insertion/extraction tooling and patience',
     ],
     commonMistakes: [
-      'Plugging a loom from one facility or console into another and expecting the channels to line up',
+      'Plugging a multipin cable from one facility or console into another and expecting the channels to line up',
       'Forcing the shells together without running the jackscrew in',
       'Assuming two identical-looking EDAC connectors are wired identically',
     ],
@@ -332,12 +332,12 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       },
     ],
     inspectionPoints: [
-      'Bent or backed-out contacts in the insert',
+      'Bent or backed-out contacts in the insert (the block that holds the contacts)',
       'A stripped or missing jackscrew',
       'Crushed or kinked multipair cable at the hood',
     ],
     basicTest:
-      'Continuity checked pair-by-pair against the facility\'s wiring chart — the chart, not an assumed standard, is the reference.',
+      'Check continuity pair by pair against the facility\'s wiring chart. Go by the chart, not by an assumed standard.',
     safety: {
       level: 'signal',
       cautions: [
@@ -361,7 +361,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     typicalSources: ['Stage box / snake head multipin ports', 'Touring rack and console dock panels'],
     typicalDestinations: ['Multipin trunk lines between stage, racks, and front-of-house'],
     constructionNote:
-      'The trunk behind the shell is heavy multipair audio cable. The keyed circular shell exists so large channel counts connect in one motion — the wiring inside is whatever the shop built.',
+      'The trunk behind the shell is heavy multipair audio cable. The keyed circular shell lets a large number of channels connect in one motion — the wiring inside is whatever the shop built.',
     pinouts: [],
     balanced: 'either',
     channels: 'multi',
@@ -373,16 +373,16 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'One mate/de-mate action makes or breaks an entire show\'s worth of audio lines. Mute or bring down the system before connecting or splitting trunks.',
+        'A single connector carries an entire show\'s worth of audio lines, so plugging or unplugging it connects or cuts them all at once. Mute or bring down the system before connecting or disconnecting trunks.',
     },
     advantages: [
-      'An entire snake\'s channel count connects in one keyed, locking action',
+      'All of a snake\'s channels connect in one keyed, locking action',
       'Rugged shells built for touring abuse',
-      'Keying prevents wrong-orientation and wrong-family mating',
+      'Keying stops the connector from going in the wrong way around or into a connector from a different family',
     ],
     limitations: [
-      'Wiring is shop-specific — a trunk from one inventory does not automatically match another shop\'s boxes',
-      'Bent contacts in a high-density insert are expensive, show-stopping repairs',
+      'Wiring is shop-specific — a trunk from one shop does not automatically match another shop\'s boxes',
+      'Bent contacts are expensive to repair and can stop a show',
       'Heavy: trunk connections are typically rigged by experienced crew',
     ],
     commonMistakes: [
@@ -396,21 +396,21 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
         otherName: 'Multicircuit POWER multipin (Socapex-style)',
         why: 'Stages carry circular multipin connectors for both audio signals and AC power; at a glance the families resemble each other.',
         consequence:
-          'Different connector families are keyed and will not couple — never force or defeat keying. But keying is not the safeguard: identical 19-pin multipin connectors are used in the field for both AC power distribution and loudspeaker feeds, so a shell that mates proves nothing about what is behind it. Identify the system from labels and documentation before touching anything; putting AC power into signal wiring means equipment damage and electrical danger.',
+          'Different connector families are keyed differently and will not couple — never force or defeat keying. But do not rely on keying to keep you safe: identical 19-pin multipin connectors are used in the field for both AC power distribution and loudspeaker feeds, so a shell that mates proves nothing about what is behind it. Identify the system from labels and documentation before touching anything; putting AC power into signal wiring means equipment damage and electrical danger.',
       },
     ],
     inspectionPoints: [
-      'Bent, recessed, or burned contacts in the insert',
+      'Bent, recessed, or burned contacts in the insert (the block that holds the contacts)',
       'Damaged key or coupling mechanism',
-      'Trunk jacket damage at the backshell; missing protective caps',
+      'Trunk jacket damage at the backshell (the rear housing where the cable enters); missing protective caps',
     ],
     basicTest:
-      'Continuity checked channel-by-channel against the shop\'s wiring chart, typically with a purpose-built snake tester — the chart is the reference.',
+      'Check continuity channel by channel against the shop\'s wiring chart, typically with a purpose-built snake tester. The chart is the reference.',
     safety: {
       level: 'signal',
       cautions: [
-        'Signal-level only, but heavy: multipin trunks are rigged by experienced crew. Beginners identify them and stay clear of rigging paths.',
-        'Confirm a circular multipin is the AUDIO system before touching it — power multipin shells look similar and are qualified-person territory.',
+        'Signal-level only, but the trunks are heavy, so experienced crew rig them. Beginners identify them and stay clear of rigging paths.',
+        'Confirm a circular multipin is the AUDIO system before touching it — power multipin shells look similar and are for a qualified person only.',
       ],
     },
     glossary: ['Multipin Connector', 'Snake'],
@@ -431,7 +431,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     typicalSources: ['Installed-sound processor and mixer outputs', 'Paging and control system terminals'],
     typicalDestinations: ['Amplifier and processor inputs in equipment racks', 'Wall-panel and ceiling-device terminations'],
     constructionNote:
-      'There is no molded cable: install cable is stripped and terminated into the block by a technician, with screw or spring clamps on the bare conductors. The block then plugs onto the device\'s header (the pin strip on its panel).',
+      'No plug comes molded onto this cable. A technician strips the install cable and fastens its bare conductors into the block with screw or spring clamps. The block then plugs onto the device\'s header (the pin strip on its panel).',
     pinouts: [
       {
         id: 'balanced_terminals',
@@ -455,7 +455,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Unplugging a block from a live system pops and drops every circuit on it. Termination work (stripping and clamping conductors) is done with the equipment powered down, by the installing technician.',
+        'Unplugging a block from a live system causes a pop and cuts off every circuit on it. Termination work (stripping and clamping conductors) is done with the equipment powered down, by the installing technician.',
     },
     advantages: [
       'Terminates bare install cable without a soldered connector — standard in installed sound',
@@ -464,33 +464,33 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     ],
     limitations: [
       'Termination quality is up to the technician — a loose clamp or a stray shield strand is a fault waiting to happen',
-      'Terminal order is device-specific; the printed legend governs',
+      'Terminal order varies by device; follow the printed legend',
       'Similar-looking blocks on the same rear panel can serve different jobs (audio, control, and on some compact amplifiers, loudspeaker outputs) — read the labeling',
     ],
     commonMistakes: [
-      'Landing wires by matching block position between two different devices instead of reading each legend',
-      'Leaving shield whiskers that short to the adjacent terminal',
+      'Connecting wires by copying the block position from another device instead of reading each device\'s legend',
+      'Leaving stray shield strands that short to the next terminal',
       'Over-tightening or under-tightening screw clamps',
     ],
     notInterchangeableWith: [
       {
         otherName: 'A block on the same panel serving a different job (control, or loudspeaker output on compact amplifiers)',
         why: 'The identical block style is used for several jobs; position and labeling — not shape — define each one.',
-        consequence: 'Mis-landed wiring: no signal at best; landing a loudspeaker-level output into a line input risks equipment damage.',
+        consequence: 'Wires in the wrong terminals give no signal at best. Wiring a loudspeaker-level output into a line input risks equipment damage.',
       },
     ],
     inspectionPoints: [
-      'Loose conductors under clamps (gentle tug test only on wiring confirmed line-level/control and confirmed de-energized at the source)',
+      'Loose conductors under clamps (do a gentle tug test only on conductors confirmed to be line-level or control wiring and confirmed de-energized at the source)',
       'Stray strands bridging adjacent terminals',
       'Blocks not fully seated on their headers',
     ],
     basicTest:
-      'Only on a block confirmed line-level/control and confirmed de-energized at the source: continuity from each terminal to the far end of its conductor confirms the run; the device legend confirms the landing order.',
+      'Test only a block that is confirmed to be line-level or control wiring and confirmed de-energized at the source. Continuity from each terminal to the far end of its conductor confirms the run. The device legend confirms which wire goes to which terminal.',
     safety: {
       level: 'signal',
       cautions: [
-        'Signal-level in this lab\'s scope. Termination is technician work with the equipment powered down; beginners identify blocks and read legends rather than re-landing wires on live systems.',
-        'Installed systems also run 70 V / 100 V distributed loudspeaker lines that terminate on identical-looking terminal blocks — enough voltage to shock, and a paging amplifier elsewhere in the building can drive the line at any moment. Confirm from labeling, documentation, and the technician in charge that a block is line-level or control wiring AND that its source is powered down before any touch or continuity test; if a block might be a 70/100 V speaker line, treat it as qualified-person territory.',
+        'This lab covers only signal-level blocks. Termination is technician work with the equipment powered down. Beginners identify blocks and read legends; they never move or reconnect the wires.',
+        'Installed systems also run 70 V / 100 V distributed loudspeaker lines that terminate on identical-looking terminal blocks — enough voltage to shock you, and a paging amplifier elsewhere in the building can drive the line at any moment. Confirm from labeling, documentation, and the technician in charge that a block is line-level or control wiring AND that its source is powered down before any touch or continuity test; if a block might be a 70/100 V speaker line, treat it as a job for a qualified person only.',
       ],
     },
     glossary: ['Balanced signaling'],
@@ -510,7 +510,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     tier: 'recognition',
     carried: ['mic_level', 'dc_power'],
     typicalSources: ['Lavalier and headset microphone cables', 'Instrument cables for wireless bodypacks'],
-    typicalDestinations: ['Wireless bodypack transmitter inputs', 'Some compact headphones and gear I/O'],
+    typicalDestinations: ['Wireless bodypack transmitter inputs', 'Some compact headphones and other small gear'],
     constructionNote:
       'Thin, flexible shielded cable built for body-worn use. The connector commonly carries the mic signal AND a small DC bias supply for the microphone element — which pin does what is set by the wireless system\'s maker.',
     pinouts: [],
@@ -518,7 +518,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     channels: 'varies',
     locking: {
       method: 'latch',
-      howToConfirm: 'Push in until the latch clicks; it should not pull free without pressing the release.',
+      howToConfirm: 'Push in until the latch clicks; it should not pull free unless you press the release.',
     },
     hotPlug: {
       policy: 'mute_first',
@@ -527,38 +527,38 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     },
     advantages: [
       'Small and light enough for body-worn transmitters',
-      'Latching — will not pull free during performance movement',
+      'Latching — will not pull free when the performer moves',
     ],
     limitations: [
-      'Comes in 3-, 4-, and 5-pin variants that do not intermate',
+      'Comes in 3-, 4-, and 5-pin variants that do not plug into each other',
       'Wiring is manufacturer-specific: a lavalier terminated for one wireless system usually does not work on another without rewiring or an adapter',
       'Fine contacts and thin cable are the most fragile part of a wireless rig',
     ],
     commonMistakes: [
       'Assuming any lavalier with the right-looking plug works on any bodypack — pin count AND wiring must match the system',
       'Yanking the cable instead of pressing the latch release',
-      'Blaming the transmitter for faults that live in the crushed, body-worn cable',
+      'Blaming the transmitter when the real fault is in the crushed, body-worn cable',
     ],
     notInterchangeableWith: [
       {
         otherId: 'xlr3',
         otherName: 'Full-size 3-pin XLR',
-        why: 'Same family idea, physically smaller connector.',
+        why: 'Both are XLR-style connectors, but the mini XLR is physically smaller.',
         consequence: 'They do not mate; no connection without an adapter built for the specific systems involved.',
       },
       {
         otherName: 'Mini XLR wired for a different wireless system',
         why: 'The identical shell and pin count can carry a different manufacturer\'s wiring and bias scheme.',
-        consequence: 'No signal, or distorted/wrong-level audio — the shell fitting proves nothing about the wiring.',
+        consequence: 'No signal, or distorted/wrong-level audio — a shell that fits proves nothing about the wiring.',
       },
     ],
     inspectionPoints: [
       'Intermittent audio when the cable is flexed at the plug (the classic body-worn failure)',
       'Bent or recessed pins; a latch that no longer clicks',
-      'Kinked or crushed cable from costume runs',
+      'Cable kinked or crushed where it runs under a costume',
     ],
     basicTest:
-      'Continuity checked against the manufacturer\'s published wiring for that system — there is no universal mini-XLR pinout to test against.',
+      'Check continuity against the manufacturer\'s published wiring for that system — there is no universal mini-XLR pinout to test against.',
     safety: {
       level: 'signal',
       cautions: [
@@ -588,19 +588,19 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     channels: 'varies',
     locking: {
       method: 'latch',
-      howToConfirm: 'Push in until the latch clicks; it should not pull free without pressing the release.',
+      howToConfirm: 'Push in until the latch clicks; it should not pull free unless you press the release.',
     },
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Headsets pop when connected live — mute or turn down first. Where the connector carries DC power, follow that equipment\'s procedure; many devices expect power connections made before switch-on.',
+        'Headsets pop when connected live — mute or turn down first. Where the connector carries DC power, follow that equipment\'s procedure; many devices need the power cable connected before you switch them on.',
     },
     advantages: [
       'One latching connector for a complete headset (mic + earphone)',
       'Rugged, familiar XLR-family shell',
     ],
     limitations: [
-      'The same shell serves intercom audio on some systems and DC power on others — the application varies and the shell does not announce it',
+      'The same shell serves intercom audio on some systems and DC power on others — the use varies, and nothing on the shell tells you which one it is',
       'Headset wiring conventions are common but not universal — check the intercom system\'s documentation',
     ],
     commonMistakes: [
@@ -611,21 +611,21 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       {
         otherId: 'xlr3',
         otherName: '3-pin XLR',
-        why: 'Different pin counts in the XLR family do not intermate.',
+        why: 'XLR connectors with different pin counts do not plug into each other.',
         consequence: 'No connection.',
       },
       {
         otherName: '4-pin XLR DC power circuit',
         why: 'The identical shell is used for DC power on some equipment; a headset and a power port can physically match.',
-        consequence: 'Connecting a headset to a DC power port (or a power cable to audio equipment) can damage the equipment — verify what the port carries before plugging.',
+        consequence: 'Connecting a headset to a DC power port (or a power cable to audio equipment) can damage the equipment — verify what the port carries before plugging anything in.',
       },
     ],
     inspectionPoints: [
       'Bent or corroded pins; latch that no longer clicks',
-      'Cable damage at the headset\'s boom and boot ends',
+      'Cable damage where the cable enters the headset and where it enters the connector',
     ],
     basicTest:
-      'Continuity checked against the specific system\'s documented wiring — not against an assumed universal 4-pin standard.',
+      'Check continuity against the specific system\'s documented wiring, not against an assumed universal 4-pin standard.',
     safety: {
       level: 'signal',
       cautions: [
@@ -664,12 +664,12 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     channels: 'varies',
     locking: {
       method: 'latch',
-      howToConfirm: 'Push in until the latch clicks; it should not pull free without pressing the release.',
+      howToConfirm: 'Push in until the latch clicks; it should not pull free unless you press the release.',
     },
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'For audio uses, connect muted to avoid pops. The DMX512 data link itself is not damaged by re-plugging, but fixtures can respond physically — motorized fixtures may move or re-home (swing back to their start position) without warning and outputs can jump on a data glitch — so never re-plug a control line while anyone is working at a fixture, and coordinate with the lighting operator first.',
+        'For audio uses, connect muted to avoid pops. The DMX512 data link itself is not damaged by re-plugging, but the fixtures can react physically. Motorized fixtures may move or re-home (swing back to their start position) without warning, and outputs can jump on a data glitch. Never re-plug a control line while anyone is working at a fixture, and always coordinate with the lighting operator first.',
     },
     advantages: [
       'The connector specified by the DMX512 lighting-control standard',
@@ -677,24 +677,24 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     ],
     limitations: [
       'Application varies by system: lighting control, intercom, and stereo microphone uses share the shell and are mutually incompatible',
-      'DMX512 wants 120-ohm data cable — an audio pair in a control line is a reliability problem',
+      'DMX512 needs 120-ohm data cable — using audio cable makes a control line unreliable',
     ],
     commonMistakes: [
-      'Assuming a 5-pin XLR line is DMX (or audio) without tracing or reading labels',
-      'Pressing microphone cable into DMX service on long or heavily loaded runs',
+      'Assuming a 5-pin XLR line is DMX (or audio) without tracing it or reading its label',
+      'Using microphone cable for DMX on long or heavily loaded runs',
       'Adapting between 3-pin audio lines and lighting control without confirming what each line actually is',
     ],
     notInterchangeableWith: [
       {
         otherId: 'xlr3',
         otherName: '3-pin XLR',
-        why: 'Different pin counts do not intermate directly, but adapters exist and make audio and lighting-control lines physically compatible.',
+        why: 'XLR connectors with different pin counts do not plug into each other, but adapters exist that let you connect an audio line to a lighting-control line.',
         consequence: 'A mismatched patch most often fails to work or gives erratic, flickering control. It can also do harm: +48 V phantom power from a mic input can damage a DMX port, and DMX data sent into a mic input can put a loud, harsh buzz through the speakers. Keep phantom off, keep the channel down, and confirm what each line carries first.',
       },
       {
         otherName: '5-pin XLR wired for a different job (intercom vs DMX vs stereo mic)',
         why: 'The identical connector serves at least three unrelated jobs.',
-        consequence: 'No signal or non-functioning control — the shell fitting proves nothing.',
+        consequence: 'No signal, or control that does not work — a shell that fits proves nothing about the wiring.',
       },
     ],
     inspectionPoints: [
@@ -702,7 +702,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'For control runs: flicker or dropouts pointing at a failing cable or connector',
     ],
     basicTest:
-      'Pin-to-pin continuity straight through, checked against what that line is documented to carry; a data-line tester is the right tool for DMX runs.',
+      'Check that each pin connects straight through to the same pin at the other end, as the documentation for that line shows. For DMX runs, a data-line tester is the right tool.',
     safety: {
       level: 'signal',
       cautions: [
@@ -735,12 +735,12 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     locking: {
       method: 'twist_lock',
       howToConfirm:
-        'Insert and twist until the lock engages, then confirm with a gentle pull — the 8-pole format locks with a twist (quick-lock) action.',
+        'Insert and twist until the quick-lock engages, then confirm with a gentle pull.',
     },
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Mute the amplifier channels (many crews power the amps down) before connecting or disconnecting. Making or breaking a full multiway feed under drive pops hard, can arc across the contacts, and stresses drivers. No speakON-style connector is rated to break a driven load; mute or power the amps down first.',
+        'Mute the amplifier channels (many crews power the amps down) before connecting or disconnecting. Connecting or disconnecting a full multiway feed while the amps are driving it pops hard, can arc across the contacts, and stresses the drivers. No speakON-style connector is rated to be unplugged while the amps are driving it; mute or power the amps down first.',
     },
     advantages: [
       'Up to four amplifier channels to a multi-way cabinet through one locking connector',
@@ -748,14 +748,14 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'Locks positively; cannot be pulled out by cable tension',
     ],
     limitations: [
-      'Not intermateable with 2- and 4-pole speakON sizes — the 8-pole is its own physical format',
-      'Cables may be wired with fewer than all four pairs — a loom that mates can still leave driver sections silent',
-      'Which pair feeds which driver band is system-specific; a wrong assumption sends the wrong amplifier band to the wrong driver',
+      'Does not plug into 2- and 4-pole speakON connectors — the 8-pole is a different physical size',
+      'Cables may be wired with fewer than all four pairs — a cable that plugs in can still leave driver sections silent',
+      'Which pair feeds which driver depends on the system; a wrong assumption sends a driver the wrong frequency band',
     ],
     commonMistakes: [
-      'Assuming any 8-pole loom matches any system — pair assignment follows the system documentation',
+      'Assuming any 8-pole cable matches any system — check the pair assignment in the system documentation',
       'Trusting an un-twisted, half-engaged connector',
-      'Moving a multiway loom between different systems without re-checking the drive assignment',
+      'Moving a multiway cable between different systems without re-checking which pair feeds which driver',
     ],
     notInterchangeableWith: [
       {
@@ -765,23 +765,23 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
         consequence: 'They do not mate; no connection.',
       },
       {
-        otherName: 'An 8-pole loom wired for a different system\'s drive assignment',
-        why: 'The connector mates regardless of which amplifier band lands on which pair.',
-        consequence: 'Wrong amplifier bands reach wrong drivers — a high-power band into a high-frequency driver can damage the driver.',
+        otherName: 'An 8-pole cable wired for a different system',
+        why: 'The connector plugs in no matter which frequency band is wired to which pair.',
+        consequence: 'Drivers get the wrong frequency bands — a high-power band sent to a high-frequency driver can damage it.',
       },
     ],
     inspectionPoints: [
       'Burned or pitted contacts (evidence of connection under load)',
       'Locking mechanism that no longer engages crisply',
-      'Heavy cable pulling at the backshell strain relief',
+      'Heavy cable pulling on the strain relief at the back of the connector',
     ],
     basicTest:
-      'De-energized continuity across each ± pair to the documented pole assignment, and confirmation that no pole bridges to any other.',
+      'Test only when the cable is de-energized. Both conductors of each ± pair should have continuity from end to end, matching the documented pole assignment, and no pole should connect to any other.',
     safety: {
       level: 'speaker',
       cautions: [
-        'Amplifier outputs on high-power systems reach and can exceed 100 V — a genuine electric-shock hazard, which is why amplifier manufacturers mark output terminals with the lightning-flash symbol, and many supply covers for them. Never touch exposed speaker wiring or connector contacts while amplifiers are on; make and break speaker-level multiway connections with the amps muted or off.',
-        'Loudspeaker connectors and cabling are never substituted with AC power connectors or AC power thinking — different system, different rules.',
+        'Amplifier outputs on high-power systems reach and can exceed 100 V — a genuine electric-shock hazard, which is why amplifier manufacturers mark output terminals with the lightning-flash symbol, and many supply covers for them. Never touch exposed speaker wiring or connector contacts while amplifiers are on; plug and unplug speaker-level multiway connectors only with the amps muted or off.',
+        'Never use an AC power connector or cable in place of a loudspeaker connector or cable, or the other way around. They are different systems with different rules.',
       ],
     },
     glossary: ['Speakon'],
@@ -811,7 +811,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     channels: 'varies',
     locking: {
       method: 'push_pull',
-      howToConfirm: 'Push in until it clicks; it releases only by pulling the outer sleeve/latch, not the cable.',
+      howToConfirm: 'Push in until it clicks; to release it, pull the outer sleeve or latch, never the cable.',
     },
     hotPlug: {
       policy: 'normally_fine',
@@ -819,18 +819,18 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
         'No electrical hazard in the optical path — but the digital link drops the instant it is unplugged, and open ends start collecting contamination. Re-cap both sides immediately.',
     },
     advantages: [
-      'Brings fragile fiber connections up to stage/touring durability',
+      'Makes fragile fiber connections tough enough for stage and touring use',
       'Enormous data capacity over long runs with no electrical interference pickup',
       'Sealed shells and dust caps protect the polished fiber end-faces',
     ],
     limitations: [
-      'End-face cleanliness is everything: an invisible film of dirt degrades or kills the link',
-      'Fiber inside the trunk still has a minimum bend radius — the rugged shell does not make the glass kink-proof',
-      'The shell system does not tell you what protocol runs over the fiber — both ends must speak the same system',
+      'The end-face of the fiber must stay clean: even an invisible film of dirt degrades or kills the link',
+      'Fiber inside the trunk still has a minimum bend radius (a limit on how tightly it can bend) — the rugged shell does not make the glass kink-proof',
+      'The shell system does not tell you what protocol runs over the fiber — both ends must use the same protocol',
     ],
     commonMistakes: [
       'Leaving dust caps off open connectors and ports',
-      'Treating the rugged shell as proof the cable can be kinked or crushed like copper',
+      'Treating the rugged shell as proof that the cable can survive being kinked or crushed',
       'Assuming any two fiber-equipped devices will interoperate because the connectors mate',
     ],
     notInterchangeableWith: [
@@ -838,7 +838,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
         otherId: 'ethercon_style',
         otherName: 'Ruggedized copper network connector (etherCON-style)',
         why: 'Both are ruggedized shells in a similar housing family — but one contains copper contacts, the other polished fiber.',
-        consequence: 'They do not intermate; different media entirely. No connection.',
+        consequence: 'They do not plug into each other: one is copper and the other is fiber. No connection.',
       },
       {
         otherName: 'Bare (non-ruggedized) fiber patch connectors',
@@ -891,34 +891,34 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     channels: 'n/a',
     locking: {
       method: 'twist_lock',
-      howToConfirm: 'Blades insert and the plug rotates to lock. Verifying engagement on power circuits is part of the qualified person\'s job, not a beginner check.',
+      howToConfirm: 'The blades go in and the plug rotates to lock. Verifying engagement on power circuits is part of the qualified person\'s job, not a beginner check.',
     },
     directionality:
       'By design — and by electrical code for correctly built cables — the energized source side ends in a female connector so exposed pins should never be live. Treat that as a design rule, not a guarantee: damaged, miswired, or improvised cables (illegal male-to-male backfeed cords exist in the field) can put AC voltage on exposed pins. Never touch the contacts of any power connector.',
     hotPlug: {
       policy: 'qualified_person_only',
       rationale:
-        'Connecting and disconnecting production power circuits is qualified-person work under site procedures — not a beginner task, energized or not.',
+        'Connecting and disconnecting production power circuits is a job for a qualified person only, following the site’s procedures — not a beginner task, energized or not.',
     },
     advantages: [
       'Locks against pull-out — vibration and cable tension cannot disconnect it',
-      'Blade patterns are keyed per voltage/current configuration, so unlike ratings do not mate',
+      'Each voltage and current rating has its own blade pattern, so connectors with different ratings do not mate',
     ],
     limitations: [
-      'Many visually similar configurations exist; only the matching configuration mates — and that keying is a safety feature, not an inconvenience',
+      'Many visually similar configurations exist; only the matching configuration mates, and that keying is there for safety',
       'Adapters between configurations can defeat the rating protections the keying provides — adapter decisions belong to qualified personnel',
     ],
     commonMistakes: [
       'Assuming any twist-lock fits any twist-lock outlet — configurations are rating-specific by design',
       'Treating a locking plug as beginner-serviceable because it resembles a household plug: never wire, repair, or connect AC power as a beginner',
-      'Continuing to use a cord with a damaged plug or jacket instead of reporting it and taking it out of service',
+      'Continuing to use a cord with a damaged plug or jacket instead of reporting it so that it is taken out of service',
     ],
     notInterchangeableWith: [
       {
         otherId: 'mains_wall',
         otherName: 'Straight-blade wall plug (NEMA 5-15)',
         why: 'Locking and straight-blade patterns are physically different, and different locking configurations differ from each other.',
-        consequence: 'They do not mate. Improvised adaptation between unlike ratings defeats a designed safety barrier — electrical danger.',
+        consequence: 'They do not mate. An improvised adapter between different ratings defeats a built-in safety barrier and creates an electrical danger.',
       },
     ],
     inspectionPoints: [
@@ -932,7 +932,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       qualifiedPersonOnly: true,
       cautions: [
         'Beginners never connect, disconnect, or handle these energized; they belong to qualified/authorized personnel under site procedures.',
-        'A damaged power cord or connector leaves service immediately — report it; never tape it up or keep using it.',
+        'A damaged power cord or connector must be taken out of service immediately. Report it; never tape it up or keep using it.',
         'Never bypass, remove, or adapt away a ground connection for any reason.',
       ],
     },
@@ -963,14 +963,14 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     locking: {
       method: 'friction',
       howToConfirm:
-        'There is no positive lock — retention is pin friction only. Pin tension maintenance (with a pin splitter) is qualified-tech work, never a beginner adjustment.',
+        'Nothing locks this connector: only the friction of the pins holds it together. Adjusting the pin tension (with a tool called a pin splitter) is work for a qualified technician, never for a beginner.',
     },
     directionality:
       'By design, the energized source side ends in the female connector so exposed pins should never be live on correctly built cables. Treat that as a design rule, not a guarantee: miswired adapters, shop-built two-fers, and damaged connectors can violate it. Never touch the contacts of any power connector.',
     hotPlug: {
       policy: 'qualified_person_only',
       rationale:
-        'Connecting and disconnecting stage power circuits is qualified-person work under site procedures — dimmer circuits can be energized at any time from the console.',
+        'Connecting and disconnecting stage power circuits is a job for a qualified person only, following the site’s procedures — dimmer circuits can be energized at any time from the lighting console.',
     },
     advantages: [
       'Flat, low-profile body suits taped-down runs on stage decks',
@@ -978,21 +978,21 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     ],
     limitations: [
       'No positive lock — connections can pull apart under cable tension',
-      'Loose pin tension causes heat and intermittent power; correcting it is qualified maintenance',
+      'Loose pin tension causes heat and intermittent power; only a qualified technician should correct it',
       'Looks nothing like household power, which misleads beginners into underestimating it — it is full AC power',
     ],
     commonMistakes: [
       'Treating a stage pin connector as "just lighting stuff" rather than an AC power connector',
-      'Attempting to re-tension pins or open a connector — qualified-tech work only',
+      'Trying to re-tension pins or open a connector — that is work for a qualified technician only',
       'Leaving a damaged or scorched connector in service instead of reporting it',
     ],
     notInterchangeableWith: [
       {
         otherId: 'mains_wall',
         otherName: 'Household wall plug (Edison)',
-        why: 'Both carry AC power in the same buildings; adapters between them exist in theatrical stock.',
+        why: 'Both carry AC power in the same buildings; some theaters keep adapters that join them.',
         consequence:
-          'They do not mate directly, and whether an adapter is appropriate for a given circuit is a qualified person\'s call — improvised adaptation is electrical danger.',
+          'They do not mate directly, and whether an adapter is appropriate for a given circuit is a qualified person\'s call. An improvised adapter is an electrical danger.',
       },
     ],
     inspectionPoints: [
@@ -1007,7 +1007,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       cautions: [
         'Beginners never connect, disconnect, or handle these energized; they belong to qualified/authorized personnel under site procedures.',
         'Dimmer-fed circuits can go live remotely at any time — treat every stage pin connector as energized.',
-        'A damaged connector or cable leaves service immediately — report it; never tape or improvise.',
+        'A damaged connector or cable must be taken out of service immediately. Report it; never tape it up or improvise a repair.',
       ],
     },
     glossary: ['Edison Plug'],
@@ -1030,37 +1030,37 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     typicalSources: ['Generator output panels and building company switches (the venue\'s tie-in power panels; qualified crews only)'],
     typicalDestinations: ['Main power distribution racks (distros) feeding an entire production'],
     constructionNote:
-      'Each connector terminates ONE very heavy single-conductor feeder cable. A complete service is a set of them — phases, neutral, and ground as separate cables — carrying an entire production\'s power.',
+      'Each connector is the end of ONE very heavy feeder cable with a single conductor inside. A complete power feed is a set of these cables (the phases, the neutral, and the ground, each in its own cable). Together they carry the power for an entire production.',
     pinouts: [],
     balanced: 'n/a',
     channels: 'n/a',
     locking: {
       method: 'twist_lock',
-      howToConfirm: 'Cam contacts insert and twist to lock. Beginners never perform or verify this connection — recognition only.',
+      howToConfirm: 'The cam contacts push in, then twist to lock. Beginners never perform or verify this connection — recognition only.',
     },
     hotPlug: {
       policy: 'qualified_person_only',
       rationale:
-        'Feeder connection and disconnection is strictly qualified-person work under site electrical procedures, including connection order and lockout (locking the supply off so no one can switch it on). There is no beginner version of this task.',
+        'Connecting and disconnecting feeder cables is strictly a job for a qualified person, following the site’s electrical procedures, including connection order and lockout (locking the supply off so no one can switch it on). There is no beginner version of this task.',
     },
     advantages: [
-      'Carries service-level current that most multi-pin connector formats are not built for',
-      'Single-conductor-per-connector format lets qualified crews build large services cable by cable',
+      'Carries the very large currents that most multi-pin connectors are not built for',
+      'With one conductor per connector, qualified crews can build up a large power feed cable by cable',
     ],
     limitations: [
-      'Nothing about the connector prevents wrong-order or wrong-conductor connection — safe use lives entirely in qualified procedure, which is why it is restricted work',
-      'Reduced-size cam variants exist and do not mate with full-size — rating and fit are a qualified person\'s determination',
+      'Nothing about the connector stops someone from connecting the cables in the wrong order or to the wrong conductor — safety depends entirely on qualified people following the procedure, which is why this work is restricted',
+      'Reduced-size cam variants exist and do not mate with full-size — a qualified person decides which rating and size are right',
     ],
     commonMistakes: [
-      'Any beginner contact at all — the correct beginner action around feeder is distance and reporting',
-      'Assuming a feeder run is dead because equipment is off: only a qualified person\'s verification under lockout establishes that',
-      'Judging conductor roles by insulation color alone across different shops or regions',
+      'Touching feeder at all as a beginner — the correct action is to keep your distance and report any problem',
+      'Assuming a feeder run is dead because equipment is off: only a qualified person can verify that, under lockout',
+      'Judging what a conductor does by its insulation color alone: the colors can differ between shops and regions',
     ],
     notInterchangeableWith: [
       {
         otherName: 'Reduced-size cam-style connectors',
         why: 'Smaller cam series exist for lower-current feeders and do not mate with full-size connectors.',
-        consequence: 'They do not mate — and any decision about matching feeder to service belongs to qualified personnel. Electrical danger is the stake.',
+        consequence: 'They do not mate, and any decision about matching feeder to the power source belongs to qualified personnel. A mistake here is an electrical danger.',
       },
     ],
     inspectionPoints: [
@@ -1068,12 +1068,12 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'Cable ramps or protection missing where feeder crosses walkways (report the hazard)',
     ],
     basicTest:
-      'None, ever, for beginners. Feeder verification is qualified-person work under lockout/tagout with rated test equipment.',
+      'None, ever, for beginners. Only a qualified person may test feeder cables, under lockout/tagout and with rated test equipment.',
     safety: {
       level: 'mains',
       qualifiedPersonOnly: true,
       cautions: [
-        'STRICT BOUNDARY: beginners never connect, disconnect, touch, or handle feeder connectors — energized or not. Feeder work belongs exclusively to qualified/authorized personnel under site procedures and lockout/tagout.',
+        'STRICT BOUNDARY: beginners never connect, disconnect, touch, or handle feeder connectors — energized or not. Feeder work belongs exclusively to qualified/authorized personnel under site procedures and lockout/tagout (locking and tagging the supply so that no one can switch it on).',
         'Feeder carries enough energy to be lethal on contact and to arc without contact when mishandled. Recognition means: identify it, keep clear, report concerns.',
         'Treat every feeder cable as energized unless a qualified person has verified otherwise under lockout.',
       ],
@@ -1097,7 +1097,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
     typicalSources: ['Dimmer, relay, and power distribution rack outputs'],
     typicalDestinations: ['Breakout assemblies feeding lighting fixtures', 'Multicircuit drops to electrics (lighting pipes) and set positions'],
     constructionNote:
-      'One round connector, MANY AC circuits: the multicore cable behind it carries several complete power circuits to one position. It closely resembles circular signal multipin connectors — which is exactly why identification matters.',
+      'One round connector, MANY AC circuits: the multicore cable behind it carries several complete power circuits to one position. It looks very much like the round multipin connectors that carry signals, so always identify it first.',
     pinouts: [],
     balanced: 'n/a',
     channels: 'n/a',
@@ -1115,21 +1115,21 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'Keyed circular shell with threaded coupling — solid retention on rigged positions',
     ],
     limitations: [
-      'Multiple AC circuits in one connector means one damaged cable or wrong connection affects many circuits at once',
-      'Its resemblance to circular signal multipins invites dangerous misidentification — the label and system, not the shape, tell you what it is',
+      'With several AC circuits in one connector, one damaged cable or wrong connection affects many circuits at once',
+      'It looks so much like a round signal multipin that dangerous mix-ups are easy: the label and the system, not the shape, tell you what it is',
     ],
     commonMistakes: [
       'Mistaking a multicircuit POWER connector for an audio/data multipin because the round shells look alike — identify before approaching any circular multipin',
-      'Assuming the circuits inside are dead because the fixtures are dark: dimmer and relay circuits energize remotely',
+      'Assuming the circuits inside are dead because the fixtures are dark: dimmer and relay circuits can be energized remotely',
       'Any beginner attempt to connect, disconnect, or "help" with multicircuit power',
     ],
     notInterchangeableWith: [
       {
         otherId: 'lk_veam',
         otherName: 'Circular multipin AUDIO snake connector',
-        why: 'Both are keyed circular multipin shells seen on the same stages; visually similar at a glance.',
+        why: 'Both are keyed, round multipin shells used on the same stages, and they look alike at a glance.',
         consequence:
-          'Different connector families are keyed and will not couple — never force or defeat keying. But keying is not the safeguard: identical 19-pin multipin connectors are used in the field for both AC power distribution and loudspeaker feeds, so a shell that mates proves nothing about what is behind it. Identify the system from labels and documentation before touching anything; putting AC power into signal wiring means equipment damage and electrical danger.',
+          'Different connector families are keyed differently and will not couple — never force or defeat keying. But do not rely on keying to keep you safe: identical 19-pin multipin connectors are used in the field for both AC power distribution and loudspeaker feeds, so a shell that mates proves nothing about what is behind it. Identify the system from labels and documentation before touching anything; putting AC power into signal wiring means equipment damage and electrical danger.',
       },
     ],
     inspectionPoints: [
@@ -1137,13 +1137,13 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       'Multicircuit cable run without protection through traffic areas (report the hazard)',
     ],
     basicTest:
-      'None for beginners. Multicircuit power testing is qualified-person work with rated equipment under site procedures.',
+      'None for beginners. Only a qualified person may test multicircuit power cables, with rated equipment and following the site’s procedures.',
     safety: {
       level: 'mains',
       qualifiedPersonOnly: true,
       cautions: [
-        'STRICT BOUNDARY: beginners never connect, disconnect, or handle multicircuit power connectors — energized or not. This is qualified/authorized-personnel work under site procedures.',
-        'One connector can carry several live AC circuits simultaneously, and any of them can energize remotely at any time.',
+        'STRICT BOUNDARY: beginners never connect, disconnect, or handle multicircuit power connectors — energized or not. This work belongs only to qualified/authorized personnel under site procedures.',
+        'One connector can carry several live AC circuits simultaneously, and any of them can be energized remotely at any time.',
         'Never assume a circular multipin is signal wiring — confirm the system before touching anything, and when in doubt, ask and keep clear.',
       ],
     },

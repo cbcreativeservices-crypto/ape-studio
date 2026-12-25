@@ -98,9 +98,9 @@ const VIEWS: { id: PlateViewMode; label: string; short: string; blurb: string }[
   // One name per view across the lab (owner 2026-11-15, D62 SH-36): Sand and
   // Sand + heat, as in Change One Thing and on the key (was Particles).
   { id: 'particles', label: 'Sand', short: 'Sand', blurb: 'Sand on the plate — it walks off the moving regions and settles on the still lines.' },
-  { id: 'heat', label: 'Heat map', short: 'Heat', blurb: 'How much each point moves, on the amplitude ramp: black = still, blue = a little, red = the most. Off a resonance the whole map goes dark — the plate is barely moving.' },
-  { id: 'overlay', label: 'Sand + heat', short: 'Sand+heat', blurb: 'Both at once: the prediction (heat) under the confirmation (sand).' },
-  { id: 'phase', label: 'Phase', short: 'Phase', blurb: 'Amber regions rise while violet regions fall — opposite sides of a nodal line move in opposite directions. Neither color is on the amplitude ramp: this view shows DIRECTION, not level. Fades between resonances.' },
+  { id: 'heat', label: 'Heat map', short: 'Heat', blurb: 'How much each point moves, shown in color: black = still, blue = a little, red = the most. Off a resonance the whole map goes dark — the plate is barely moving.' },
+  { id: 'overlay', label: 'Sand + heat', short: 'Sand+heat', blurb: 'Both at once: the heat map shows where the plate moves, and the sand on top gathers where it stays still.' },
+  { id: 'phase', label: 'Phase', short: 'Phase', blurb: 'Amber regions rise while violet regions fall — opposite sides of a nodal line move in opposite directions. These two colors show DIRECTION, not how much the plate moves. Fades between resonances.' },
   { id: 'nodes', label: 'Node lines', short: 'Nodes', blurb: 'The nodal pattern of the nearest mode — the Chladni figure that WOULD form. Fades between resonances.' },
   { id: 'plate3d', label: '3D plate', short: '3D', blurb: 'Exaggerated vertical motion, strobed to a few hertz so you can see it (the real plate moves at the drive frequency).' },
   { id: 'section', label: 'Cross-section', short: 'Slice', blurb: 'A slice through the plate. Drag on the plate to move the slice.' },
@@ -331,8 +331,8 @@ function PlateStudio() {
       // Fine steps under the lane (were buttons in the well — owner rule
       // 2026-10-10: every lab control lives in the dock).
       nudges: [
-        { label: '‹ −0.1%', onPress: () => nudge(-0.001), onLongPress: () => nudge(-0.005), a11y: 'Fine down 0.1 percent; hold for half a percent' },
-        { label: '+0.1% ›', onPress: () => nudge(0.001), onLongPress: () => nudge(0.005), a11y: 'Fine up 0.1 percent; hold for half a percent' },
+        { label: '‹ −0.1%', onPress: () => nudge(-0.001), onLongPress: () => nudge(-0.005), a11y: 'Lower the frequency by 0.1 percent; hold for half a percent' },
+        { label: '+0.1% ›', onPress: () => nudge(0.001), onLongPress: () => nudge(0.005), a11y: 'Raise the frequency by 0.1 percent; hold for half a percent' },
       ],
       chooser: {
         title: 'JUMP TO A MODE',
@@ -372,7 +372,7 @@ function PlateStudio() {
               <LabChip key={s.id} label={s.label} selected={spec.shape === s.id} onPress={() => patch({ shape: s.id })} onLongPress={() => openLesson('shape')} />
             ))}
           </View>
-          <Text style={styles.trayHead}>SOLVED SHAPES — fixed edges, no wood grain</Text>
+          <Text style={styles.trayHead}>SOLVED SHAPES — edges already set, no wood grain</Text>
           <View style={styles.chips}>
             {SHAPES.filter((s) => !ANALYTIC_SHAPE_IDS.has(s.id)).map((s) => (
               <LabChip key={s.id} label={s.label} selected={spec.shape === s.id} onPress={() => patch({ shape: s.id })} onLongPress={() => openLesson('shape')} />
@@ -420,7 +420,7 @@ function PlateStudio() {
               <View style={styles.chips}>
                 <LabChip label={lib.info.boundaryLabel} selected onPress={() => openLesson('edges')} onLongPress={() => openLesson('edges')} />
               </View>
-              <Text style={styles.trayBlurb}>For a solved shape the edge condition is part of the solution, not a control — the modes were computed with exactly this boundary.</Text>
+              <Text style={styles.trayBlurb}>You cannot change the edges of a solved shape. Its modes were calculated for exactly these edges.</Text>
             </>
           ) : (
             <View style={styles.chips}>
@@ -439,8 +439,8 @@ function PlateStudio() {
               </View>
               <Text style={styles.trayBlurb}>
                 {lib
-                  ? 'Solid wood is ~10× stiffer along the grain than across it. The solved shapes are isotropic (same stiffness every way), so here wood takes the geometric-mean stiffness and the grain angle does not re-order the modes — use the square or rectangle to see that.'
-                  : 'Solid wood is ~10× stiffer along the grain than across it. Rotating the grain changes which modes come first.'}
+                  ? 'Solid wood is ~10× stiffer along the grain than across it. The solved shapes are isotropic (same stiffness every way), so here wood uses one average stiffness (the geometric mean), and turning the grain does not change the order of the modes. To see the order change, use the square or rectangle.'
+                  : 'Solid wood is ~10× stiffer along the grain than across it. On a square or rectangle, rotating the grain changes which modes come first. On a circle it does not, because this model uses one average stiffness there.'}
               </Text>
             </>
           ) : null}
@@ -715,7 +715,7 @@ function PlateStudio() {
                 next move is obvious, so it is said here. */}
             {savedMsg !== 'failed' ? (
               <Text style={styles.compareHint}>
-                Now change ONE thing — the plate, the material, the thickness — save that too, and compare the
+                Now change ONE thing: the shape, the material or the thickness. Save that too, and compare the
                 two side by side.
               </Text>
             ) : null}
@@ -745,8 +745,8 @@ function PlateStudio() {
               : lead.state === 'approaching' && lead.next
                 ? `Next resonance: ${lead.next.label} at ${formatHz(lead.next.hz)}.`
                 : lead.state === 'below'
-                  ? `First excitable resonance is at ${lead.next ? formatHz(lead.next.hz) : '—'} — below it the plate just moves as a whole and forms no figure.`
-                  : `Off resonance — small motion, no stable figure; the sand shivers but does not organize.${!leadIsB && res.next ? ` Next mode up: ${res.next.label} at ${formatHz(res.next.hz)} — open FREQ and tap LAND ON to land on it.` : ''}`}
+                  ? `The first resonance this driver can reach is at ${lead.next ? formatHz(lead.next.hz) : '—'} — below it the plate just moves as a whole and forms no figure.`
+                  : `Off resonance — small motion, no stable figure; the sand shivers but does not form lines.${!leadIsB && res.next ? ` Next mode up: ${res.next.label} at ${formatHz(res.next.hz)} — open FREQ and tap LAND ON to land on it.` : ''}`}
           </Text>
           <View style={styles.rowBetween}>
             {/* The B line shows whenever a second tone drives the plate, heard or SILENT (audit row 18). */}
@@ -767,7 +767,7 @@ function PlateStudio() {
             {mat.label} · {lib ? `${lib.info.label.toLowerCase()}, ${lib.info.unitLabel} ${spec.sizeMm} mm` : spec.shape === 'circle' ? `Ø ${spec.sizeMm} mm` : spec.shape === 'rect' ? `${spec.sizeMm} × ${Math.round(spec.sizeMm * spec.aspect)} mm` : `${spec.sizeMm} × ${spec.sizeMm} mm`} · {spec.thicknessMm} mm thick · {lib ? lib.info.boundaryLabel.replace(' (solved)', '').toLowerCase() : EDGES.find((e) => e.id === spec.edge)!.label.toLowerCase()} · driven at ({drivenAt.x.toFixed(2)}, {drivenAt.y.toFixed(2)}){spec.support ? ' · clamped' : ''}.
           </Text>
           <Text style={styles.body}>
-            Lowest excitable modes: {modes.filter((m) => m.drive > 0.05).slice(0, 4).map((m) => formatHz(m.hz)).join(' · ')}. Ratios to the first: {(() => {
+            Lowest modes this driver can reach: {modes.filter((m) => m.drive > 0.05).slice(0, 4).map((m) => formatHz(m.hz)).join(' · ')}. Ratios to the first: {(() => {
               const ex = modes.filter((m) => m.drive > 0.05).slice(0, 4);
               return ex.length ? ex.map((m) => (m.hz / ex[0].hz).toFixed(2)).join(' : ') : '—';
             })()} — not 1 : 2 : 3 : 4. Plate modes are inharmonic.

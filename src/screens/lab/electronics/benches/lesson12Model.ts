@@ -387,15 +387,15 @@ export function model12(v: BenchValues): Model12 {
   const bezel: BezelItem[] =
     view === 'led'
       ? [
-          { k: 'I', v: iTxt, vA11y: refused ? 'current: no reading, the bench refuses this circuit' : `current ${spoken(iTxt)} through the LED and the resistor` },
-          { k: 'P', v: pTxt, vA11y: refused ? 'resistor heat: no reading, the bench refuses this circuit' : `${spoken(pTxt)} of heat in the resistor` },
+          { k: 'I', v: iTxt, vA11y: refused ? 'current: no reading, because the bench refuses this circuit' : `current ${spoken(iTxt)} through the LED and the resistor` },
+          { k: 'P', v: pTxt, vA11y: refused ? 'resistor heat: no reading, because the bench refuses this circuit' : `${spoken(pTxt)} of heat in the resistor` },
         ]
       : [
-          { k: 'PEAK', v: peakTxt, vA11y: refused ? 'peak: no reading, the bench refuses this circuit' : `${spoken(peakTxt)} at the output’s highest point` },
+          { k: 'PEAK', v: peakTxt, vA11y: refused ? 'no reading: the bench refuses this circuit' : `${spoken(peakTxt)} at the output’s highest point` },
           {
             k: 'RATE',
             v: rateTxt,
-            vA11y: refused ? 'rate: no reading, the bench refuses this circuit' : live ? `rate ${spoken(rateTxt)}: how many times a second the output’s pulses repeat` : 'rate: no reading, POWER is OFF so nothing repeats',
+            vA11y: refused ? 'no reading: the bench refuses this circuit' : live ? `${spoken(rateTxt)}: how many times a second the output’s pulses repeat` : 'no reading: POWER is OFF, so nothing repeats',
           },
         ];
 
@@ -403,7 +403,7 @@ export function model12(v: BenchValues): Model12 {
   const powerTxt = powered ? 'POWER is ON' : 'POWER is OFF';
   let summary: string;
   if (view === 'led') {
-    const fitted = `a ${supplyLabel} supply, the ${resistorLabel} resistor and an LED fitted ${reversed ? 'the wrong way round' : 'the right way'}`;
+    const fitted = `a ${supplyLabel} supply, the ${resistorLabel} resistor and an LED fitted ${reversed ? 'the wrong way around' : 'the right way'}`;
     summary = refused
       ? `LED circuit: ${fitted}. The bench refuses RESISTOR NONE, so the ${resistorLabel} resistor stays in and I and P show no reading.`
       : `LED circuit: ${fitted}. ${powerTxt} and the LED is ${led.ok && led.lit ? 'lit' : 'dark'}. I reads ${iTxt} and P reads ${pTxt}.`;

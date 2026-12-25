@@ -20,7 +20,7 @@ export const SP_GUIDE_STAGE: ScreenGuide = {
   control: [
     'Drag an object to move it. With snap on, it lands on the nearest grid step.',
     'ZOOM enlarges the drawing up to 4×. Zoomed in, drag the bare stage to slide the drawing. FIT STAGE shows everything again.',
-    'TURN faces the selected object another way, from 0° to 355°.',
+    'TURN rotates the selected object, from 0° to 355°.',
     'ADD opens the palette. For an instrument, a microphone or a monitor, you choose what the symbol stands for before it is placed.',
     'OBJECT opens position and turn buttons for the selected object, under the drawing. NAME, LINKS AND MORE opens the rest: its name, links, group and remove.',
   ],
@@ -37,7 +37,7 @@ export const SP_GUIDE_STAGE: ScreenGuide = {
   ],
   tryThis: [
     'Drag a microphone or an instrument to the other side of the stage, then open Inputs. The stage location beside its inputs has changed.',
-    'Tap ADD, choose Drum kit, and open a package. Read its rows, turn one off, then add it. Read the channel numbers that appear beside the kit.',
-    'Choose an object in the list under the drawing and press a position button. The object moves one step, with no drag.',
+    'Tap ADD, choose Drum kit, and open a package. Read its rows, turn one row off, then add the package. Read the channel numbers that appear beside the kit.',
+    'Choose an object in the list under the drawing and press a position button. The object moves one step, and you do not have to drag it.',
   ],
 };

@@ -449,7 +449,7 @@ export function GalleryScreen() {
               ) : patterns.length === 0 ? (
                 <View style={styles.empty}>
                   <Text style={styles.emptyTitle}>NOTHING SAVED YET</Text>
-                  <Text style={styles.body}>Every studio has a SAVE key in its header. Press it while a figure is on the plate, in the dish or on the drumhead — the exact experiment comes here, ready to reopen, color, compare and print.</Text>
+                  <Text style={styles.body}>Every studio has a SAVE key in its header. Press it while a figure is on the plate, in the dish or on the drumhead — the exact experiment is saved here, ready to reopen, color, compare and print.</Text>
                   <View style={styles.chips}>
                     <LabChip label="Open the plate studio ›" selected={false} onPress={() => goToCymatics(navigation, 'CymaticsPlateStudio', {})} />
                     <LabChip label="The dish ›" selected={false} onPress={() => goToCymatics(navigation, 'CymaticsLiquidStudio', {})} />
@@ -512,7 +512,7 @@ export function GalleryScreen() {
             <>
               <View style={styles.preview}>
                 <PatternFigure geometry={currentGeom} artwork={currentArt} width={previewW} height={Math.round(previewW * Math.max(0.8, Math.min(1.2, currentGeom.aspect)))} />
-                <Text style={styles.badge}>{/^SIMULATION/i.test(current.badge) ? current.badge : `SIMULATION · ${current.badge}`}</Text>
+                <Text style={styles.badge}>{/^(?:A )?SIMULATION/i.test(current.badge) ? current.badge : `SIMULATION · ${current.badge}`}</Text>
               </View>
               {artUnreadable && !currentArt ? <Text style={styles.caption}>{ART_UNREADABLE}</Text> : null}
               <View style={styles.chips}>
@@ -531,7 +531,7 @@ export function GalleryScreen() {
               <Readout pattern={current} />
               <ExportPanel subject={{ kind: 'pattern', pattern: current, geometry: currentGeom, artwork: currentArt }} onHelp={help} />
               <Pressable style={styles.lessonRow} onPress={() => help('gallery')} accessibilityRole="button" accessibilityLabel="Open the guided lesson">
-                <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+                <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
               </Pressable>
             </>
           ) : null}
@@ -588,7 +588,7 @@ function Readout({ pattern }: { pattern: SavedPattern }) {
           <Text style={styles.td}>{r.v}</Text>
         </View>
       ))}
-      <Text style={styles.caption}>Every value above is the state the figure was saved from. OPEN IN STUDIO restores exactly this.</Text>
+      <Text style={styles.caption}>The values above are the settings this figure was saved with. OPEN IN STUDIO brings back exactly these settings.</Text>
     </View>
   );
 }

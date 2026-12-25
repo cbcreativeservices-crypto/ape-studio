@@ -16,6 +16,7 @@
  *   6. the END guide is true for this lab's end screen (titles, credit mode,
  *      the goal-chip credit rule, no check row, every button label).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -146,9 +147,9 @@ describe('2. each guide quotes its page’s real names', () => {
     p3: ['THE EIGHT STATIONS — STUDY THEM (ORDER HIDDEN)', 'NOW BUILD THE PATH', 'THE PARTS — YOUR ORDER SO FAR', 'THE STANDARD PATH — YOURS NOW', 'THE PATH — SIGNAL ORDER', 'RESET', 'Not yet'],
     p4: ['WHY HEADROOM', '2 AT ONCE', 'AT 0 dBFS', '4 AT ONCE', 'CLIPPED', 'MIX A', 'MIX B', 'PLAY IT', 'MEASURED', 'A OR B — BLIND', 'B, MATCHED', 'A SOUNDS BETTER', 'B SOUNDS BETTER', 'THEY’RE THE SAME', 'RENDERING THE MIX'],
     p5: ['STEP 1 — HEAR THE PROBLEM', 'THE WALL', 'MY MIX', 'STEP 2 — COMMIT TO AN ANCHOR', 'STEP 3 — BUILD AROUND IT', 'CHANNELS — SWIPE →', 'CHECK IT LIKE A MIXER', 'Ø', 'MUTE', 'RESET MIX', 'THE WALL · EVERY FADER AT 0', 'YOUR BALANCE', 'ANCHOR: ', 'KICK', 'SNARE', 'PERC', 'BASS', 'GTR', 'KEYS', 'LEAD', 'BGV'],
-    p6: ['SIX WAYS TO SUBTRACT', 'DECIDE — ', 'THE CROWDED CHORUS', 'Arrangement subtraction', 'Processing subtraction', 'THE HONEST CORRECTION', 'AFTER: ', 'NOTHING CHANGES HERE'],
+    p6: ['SIX WAYS TO SUBTRACT', 'DECIDE — ', 'THE CROWDED CHORUS', 'Arrangement subtraction', 'Processing subtraction', 'CUTTING IS NOT ALWAYS BETTER', 'AFTER: ', 'NOTHING CHANGES HERE'],
     p7: ['PLACE THE SESSION', 'YOUR PLACEMENT', 'THE MONO TEST', 'STEREO', 'MONO FOLD', 'MUTE'],
-    p8: ['THE PROBLEM — LISTEN FIRST', 'THE CLASH', 'FIVE LEGITIMATE FIXES', 'LEVEL', 'PAN', 'EQ', 'FILTER', 'ARRANGEMENT', 'WHERE THE LEAD PLAYS', 'TWO HABITS THAT KEEP EQ HONEST', 'OPEN THE EQ LAB', 'THE CLASH · GTR +4 dB ON THE LEAD', 'GTR EQ', 'GTR HPF'],
+    p8: ['THE PROBLEM — LISTEN FIRST', 'THE CLASH', 'FIVE LEGITIMATE FIXES', 'LEVEL', 'PAN', 'EQ', 'FILTER', 'ARRANGEMENT', 'WHERE THE LEAD PLAYS', 'TWO HABITS THAT KEEP EQ HONEST', 'OPEN THE EQ LAB', 'THE CLASH · GTR +4 dB OVER THE LEAD', 'GTR EQ', 'GTR HPF'],
     p9: ['THE FIVE PARAMETERS', 'THRESHOLD', 'RATIO', 'ATTACK', 'RELEASE', 'MAKEUP GAIN', 'HEAR THE ENVELOPE CHANGE', 'NO COMP', 'FAST ATTACK', 'SLOW ATTACK', 'ONE REAL SNARE HIT, DRY', 'THE HONEST COMPARISON RULE'],
     p10: ['THE DEPTH VOCABULARY', 'ONE ROOM GLUES THE BAND', 'BONE DRY', 'ONE SHARED ROOM', 'DROWNED', 'NO SENDS: EVERY PART BONE DRY'],
     p11: ['WHAT EACH ONE ACTUALLY DOES', 'Bus', 'Subgroup', 'Aux send / return', 'Control group', 'VCA / DCA', 'Stem', 'OPEN A TERM TO LIGHT ITS PATH', 'BUS — ANY PATH THAT CARRIES AUDIO ON', 'STEM — THE GROUP BOUNCED TO A FILE'],
@@ -332,7 +333,7 @@ describe('6. the END guide (what’s-left screen) is true for THIS lab’s end s
     // suggestted in the report"; phase 2, F4): the rule is said once (HOW A
     // PAGE COUNTS), each row names its own goals, and with sound off a ▶ tap
     // counts as looked at (the silent path).
-    assert.ok(ET.includes('HOW A PAGE COUNTS says once how a page is credited. Each page still to do is listed with its own goals.'), 'says the row line');
+    assert.ok(ET.includes('HOW A PAGE COUNTS explains how a page is credited. Each page still to do is listed with its own goals.'), 'says the row line');
     assert.match(ET, /every goal chip at its foot shows ✓ \(sound off: a ▶ tap counts as looked at\)\. NEXT and FINISH move on without counting it/);
   });
   it('no check row: the lab has no understanding check; the guide names the pages’ Pass the check chips, never a "check row"', () => {

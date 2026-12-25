@@ -79,7 +79,7 @@ export function useSetups(lesson: PageProps['lesson'], variant: string): Startin
 
 /** The setting page's neighbours that say something to a mic (not the
  *  instrument itself, not which side the audience is). */
-const SELF = /^(THE INSTRUMENT|THE DRUMS?|THE CYMBAL|THE SOURCE|FRONT SIDE|THE HOST)$/;
+const SELF = /^(THE INSTRUMENT|THE DRUMS?|THE CYMBAL|THE SOURCE|FRONT SIDE|OTHER MOUNT)$/;
 export function aroundItems(items: readonly SettingItem[]): { near: SettingItem[]; stage: SettingItem[]; studio: SettingItem[] } {
   const keep = items.filter((i) => !SELF.test(i.tag));
   return { near: keep.filter((i) => i.scene === 'all' || i.scene === 'kit'), stage: keep.filter((i) => i.scene === 'stage'), studio: keep.filter((i) => i.scene === 'studio') };
@@ -124,7 +124,7 @@ export function SetupCard({ s, where }: { s: StartingSetup; where?: Partial<Reco
         );
       })}
       <Text style={styles.tendency}>
-        <Text style={styles.key}>{'TENDS TO · '}</Text>
+        <Text style={styles.key}>{'TENDS TO HEAR · '}</Text>
         {s.line}
       </Text>
     </View>
@@ -277,9 +277,9 @@ export function PSetups({ lesson, art, variant, setVariant, onInteractive, inter
       },
       well: (
         <>
-          <Landing looking={sel ? `${roleWords(sel)} · ${variantShort}` : variantShort} prompt={`${fewStops(setups.length) ? 'Pick each setup by name in SETUPS.' : 'Step through SETUP, or pick one by name in SETUPS.'} Each one is drawn where the mic goes: the mic and its stand, where it points (amber) and its distance (white).`} />
+          <Landing looking={sel ? `${roleWords(sel)} · ${variantShort}` : variantShort} prompt={`${fewStops(setups.length) ? 'Pick each setup by name in SETUPS.' : 'Step through SETUP, or pick one by name in SETUPS.'} Each one is drawn where the mic goes. You see the mic and its stand, where the mic points (amber) and its distance (white).`} />
           {sel ? <SetupCard s={sel} where={where} /> : <Note>This lesson has no starting setup for this choice — try another one in the dock.</Note>}
-          <Body>The Placement Studio starts from the last one you look at.</Body>
+          <Body>The Placement Studio starts from the last setup you look at.</Body>
         </>
       ),
     },
@@ -290,7 +290,7 @@ export function PSetups({ lesson, art, variant, setVariant, onInteractive, inter
       layout: 'read',
       body: (
         <>
-          <Body>{`Around every setup: what reaches a mic on the ${lesson.noun.subject ?? lesson.noun.one} besides the ${lesson.noun.subject ?? lesson.noun.one}, what the mic and its stand must keep clear of, and what changes on a stage or in a studio.`}</Body>
+          <Body>{`These cards cover three things around every setup: what else reaches the mic, what the mic and its stand must keep clear of, and what changes on a stage or in a studio.`}</Body>
           {around.near.length ? (
             <Card>
               <Text style={styles.key}>AROUND IT</Text>

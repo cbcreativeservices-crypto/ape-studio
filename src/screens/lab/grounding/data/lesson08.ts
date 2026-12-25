@@ -20,7 +20,7 @@ export const LESSON_08: LessonDef = {
     'Small voltage differences between ground points, and magnetic fields from nearby power, can push current around a loop. Depending on the shield, the cable and the gear design, some of that current can become hum.',
     'Balanced connections lower the risk, but they do not remove it. USB, laptop chargers, racks, network cables and other links can each add a path, so removing one signal path may leave others in place.',
     'When no electrical hazard is found, the fix goes in the signal path: a purpose-built isolator matched to the signal, with protective earth (PE) intact on every Class I device.',
-    'A shock or tingle overrides all audio troubleshooting. A quiet system is not proof that it is free of electrical hazards.',
+    'A shock or tingle overrides all audio troubleshooting. A quiet system can still have an electrical hazard.',
   ],
   figure: {
     caption:
@@ -61,13 +61,13 @@ export const LESSON_08: LessonDef = {
         id: 's3_isolator',
         label: 'Purpose-built line-level isolator',
         caption:
-          'An isolator matched to line level breaks the conductive signal path between the two devices. Both PE connections stay in place. Modeled hum: drops away. An isolator must match the signal level, bandwidth, impedance and phantom needs.',
+          'An isolator matched to line level breaks the conductive signal path between the two devices. Both PE connections stay in place. Modeled hum: negligible. An isolator must match the signal level, bandwidth, impedance and phantom needs.',
       },
       {
         id: 's4_second_path',
         label: 'Second signal path',
         caption:
-          'A USB link from a laptop on its charger adds another path to the mixer. The isolator breaks one path; the other remains. Modeled hum: lower but still there, from a residual loop.',
+          'A USB link from a laptop on its charger adds another path to the mixer. The isolator breaks one path; the other remains. Modeled hum: lower than on “Susceptible system” but still there, because one loop remains.',
       },
       {
         id: 's5_rf',
@@ -80,12 +80,12 @@ export const LESSON_08: LessonDef = {
       {
         id: 'scenario',
         label: 'SCENARIO',
-        note: 'Tap keys, one per scenario. No control here takes away protective earth.',
+        note: 'Tap to pick one of the five scenarios. No control here takes away protective earth.',
       },
       {
         id: 'paths',
         label: 'SHOW PATHS',
-        note: 'Tap key: turns the arrows along the loop path on or off.',
+        note: 'Tap to turn the arrows along the loop path on or off.',
       },
     ],
   },
@@ -143,7 +143,7 @@ export const LESSON_08: LessonDef = {
         {
           id: 'a_outlet',
           text: 'Plug one device into a different outlet across the room, to give it its own ground',
-          why: 'Not a universal fix. A distant outlet may even sit on a different circuit with a larger voltage difference between its ground and the other device’s ground. A common, verified power distribution can help where capacity and venue rules allow, but it is not a cure-all.',
+          why: 'Not a universal fix. A distant outlet may even sit on a different circuit with a larger voltage difference between its ground and the other device’s ground. Running the gear from one shared power distribution system that has been checked can help, where capacity and venue rules allow.',
         },
         {
           id: 'b_rod',
@@ -171,16 +171,16 @@ export const LESSON_08: LessonDef = {
   glossary: ['Ground loop', 'Equipment Grounding Conductor', 'Balanced line', 'Common-mode rejection', 'Hum', 'RF interference', 'Direct box'],
   details: [
     {
-      title: 'Why the outlet does not decide it',
+      title: 'Why changing outlets is not a sure fix',
       body: [
-        'Plugging gear into a common, verified power distribution can lower the voltage differences between ground points, where capacity and venue rules allow. It is not a rule that everything must share one outlet or one circuit.',
-        'Unrelated outlets, extra ground rods and power conditioners are not universal fixes. A cheater plug, an adapter that leaves out the ground pin, is never acceptable, because it removes protective earth.',
+        'Plugging all the gear into one shared power distribution system that has been checked can lower the voltage differences between ground points, where capacity and venue rules allow. It is not a rule that everything must share one outlet or one circuit.',
+        'Different outlets, extra ground rods and power conditioners are not universal fixes. A cheater plug, an adapter that leaves out the ground pin, is never acceptable, because it removes protective earth.',
       ],
     },
     {
       title: 'Choosing an isolator',
       body: [
-        'Match the isolator to the signal level, bandwidth, impedance and phantom needs. A line-level isolator on a mic line can fail to work or block phantom power.',
+        'Match the isolator to the signal level, bandwidth, impedance and phantom needs. A line-level isolator on a mic line may not work, or it may block phantom power.',
         'An active DI isolates its two sides only if its design supports it. Read its manual.',
       ],
     },
@@ -247,7 +247,7 @@ export const LESSON_08: LessonDef = {
       id: 'tap_second_path',
       anchor: ['ge.08.scenario', 'ge.08.meter'],
       do: 'Tap SCENARIO and pick “Second signal path”.',
-      notice: 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.',
+      notice: 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS goes from NONE to 1, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.',
       why: 'The isolator breaks only the path it sits in. Every other link between devices can add a path of its own.',
       target: { control: 'scenario', value: 's4_second_path' },
     },

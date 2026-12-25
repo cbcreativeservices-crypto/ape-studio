@@ -11,6 +11,7 @@
  *   • nothing floats: every single box is on a stand or a bridle + hoist;
  *   • the scale bar's words are ≥ 9 pt at every zoom.
  */
+// wording updated 2026-12-24, text audit
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -69,7 +70,7 @@ test('the colour ramp: about 20 dB from red to black (the legend says so)', () =
   assert.equal(coverageT(10 ** (-16 / 10)), 0);
   const scr = read('src/screens/lab/micspeaker/SpeakerCoverageLabScreen.tsx');
   assert.match(scr, /Red to deep blue spans about 20 dB; BLACK is below that/);
-  assert.match(scr, /edges of a box’s\s+rated angle \(90°, 60°…\) are where it is already 6 dB quieter/);
+  assert.match(scr, /edges of a box’s\s+rated angle \(90°, 60°…\) are where the sound is already 6 dB quieter/);
 });
 
 test('side view: the field, wavefronts and beam rays are painted inside the room AIR (no ray through the floor)', () => {

@@ -23,7 +23,7 @@ export const GROUNDING_SCREEN_GUIDES: Partial<Record<LessonId, ScreenGuide>> = {
   l01_electricity: {
     intro: {
       learning: 'What voltage, current, resistance and power are, why current needs a closed loop, and how AC and DC differ, shown on a virtual battery circuit.',
-      start: 'Tap SWITCH and pick CLOSED: arrows run around the loop and I shows a current. Then slide VOLTS and watch I and P change on the readouts.',
+      start: 'Tap SWITCH and pick CLOSED: arrows run around the loop and the I · AMPS readout shows a current. Then slide VOLTS and watch the I · AMPS and P · WATTS readouts change.',
     },
     seeing: [
       'One loop: a virtual battery, a knife switch (a blade that opens or closes the loop), an ammeter (a meter that shows the current) and a resistor. The KEY names every part and letter.',
@@ -32,14 +32,14 @@ export const GROUNDING_SCREEN_GUIDES: Partial<Record<LessonId, ScreenGuide>> = {
     ],
     control: [
       'VOLTS (slider): the virtual battery, from 1 to 12 V in half-volt steps.',
-      'RESISTANCE (slider): 10 to 1000 Ω in standard resistor values. It is a log slider: equal finger moves change the value by equal ratios.',
+      'RESISTANCE (slider): 10 to 1000 Ω in standard resistor values. It is a log slider: moving your finger the same distance always multiplies or divides the ohms by the same amount.',
       'SWITCH: OPEN or CLOSED. VIEW: CIRCUIT or AC / DC.',
-      'SHORT (DEMO): a warning picture of a short circuit with a current-limited source, never a number. Tap it again, or use any other control, to end it.',
+      'SHORT (DEMO): a warning picture of a virtual short circuit, never a number. Tap it again, or use any other control, to end it.',
       'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
       'With the switch CLOSED, I = V ÷ R and P = V × I: more volts, more current; more ohms, less current.',
-      'Double the volts and the current doubles, but the power rises four times, because V and I both doubled.',
+      'Double the volts and the current doubles, but the power becomes four times as large, because V and I both doubled.',
       'OPEN breaks the loop: I and P drop to 0, yet V still shows the battery’s voltage.',
     ],
     teaches: [
@@ -48,7 +48,7 @@ export const GROUNDING_SCREEN_GUIDES: Partial<Record<LessonId, ScreenGuide>> = {
       'AC reverses direction, 60 cycles a second on US 120 V power and 50 on 230 V power; DC keeps one polarity.',
     ],
     tryThis: [
-      'Close the SWITCH, set RESISTANCE to 100 Ω and VOLTS to 6.0 V: I reads 0.06 A (60 mA) and P 0.36 W. Now 12.0 V: 0.12 A and 1.44 W.',
+      'Close the SWITCH, set RESISTANCE to 100 Ω and VOLTS to 6.0 V: I reads 0.06 A (60 mA) and P reads 0.36 W. Now set VOLTS to 12.0 V: I reads 0.12 A and P reads 1.44 W.',
       'At VOLTS 12.0 V, raise RESISTANCE to 1000 Ω. I falls to 0.012 A (12 mA): ten times the ohms, one tenth of the current.',
       'Tap SWITCH to OPEN. I reads 0 A, but V still reads 12.0 V: open does not mean zero volts.',
     ],

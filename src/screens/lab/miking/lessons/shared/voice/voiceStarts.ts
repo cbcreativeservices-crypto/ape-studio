@@ -27,7 +27,7 @@ export function closeRow(o: RowOpts): VoiceZoneSpec {
   return {
     id: o.id,
     label: o.label ?? 'In front of the mouth, about 10–20 cm',
-    band: o.band ?? 'Try about 10–20 cm (4–8 in) from the lips to the front of the mic, on the mouth’s axis, aimed between the nose and the mouth — a clear, direct place to begin. With a screen at least 10 cm in front of the mic, the mic itself starts about 15 cm out.',
+    band: o.band ?? 'Try about 10–20 cm (4–8 in) from the lips to the front of the mic, on the mouth’s axis, aimed between the nose and the mouth — a good place to begin for a clear, direct sound. With a screen at least 10 cm in front of the mic, the mic itself starts about 15 cm out.',
     kind: 'sourced',
     src: R.shure.src,
     quote: R.shure.quote,
@@ -36,7 +36,7 @@ export function closeRow(o: RowOpts): VoiceZoneSpec {
     aimTol: 15,
     ...pick(o),
     start: o.start ?? { d: [150, 155, 160, 145, 170, 180] },
-    tendency: o.tendency ?? 'A clear, direct voice with little of the room. Closer tends to bring more low end on a directional pattern (the proximity effect), more breath and more pops; farther, a little more room and a steadier level.',
+    tendency: o.tendency ?? 'A clear, direct voice with little of the room. Moving closer tends to bring more low end on a directional pattern (the proximity effect), more breath and more pops; moving farther away tends to bring a little more room and a steadier level.',
     checks: o.checks ?? ['The screen clear of the lips and the nose, at least 10 cm from the mic', 'The singer’s quietest line and loudest note at this distance', 'Pops on P and B, and harsh S sounds'],
   };
 }
@@ -47,7 +47,7 @@ export function fartherRow(o: RowOpts & { inches?: boolean }): VoiceZoneSpec {
   return {
     id: o.id,
     label: o.label ?? 'A little farther, about 20–30 cm',
-    band: o.band ?? 'Try about 20–30 cm (8–12 in) from the lips, on the mouth’s axis — a steadier, more blended place to begin in a quiet, good-sounding room.',
+    band: o.band ?? 'Try about 20–30 cm (8–12 in) from the lips, on the mouth’s axis — a good place to begin for a steadier, more blended sound in a quiet, good-sounding room.',
     kind: 'sourced',
     src: R.neumann.src,
     quote: R.neumann.quote,
@@ -57,7 +57,7 @@ export function fartherRow(o: RowOpts & { inches?: boolean }): VoiceZoneSpec {
     ...pick(o),
     start: o.start ?? { d: [250, 240, 260, 230, 270] },
     tendency: o.tendency ?? 'A steadier, more blended voice: small head movements change the level less, and more of the room joins in. Check the room is worth hearing.',
-    checks: o.checks ?? ['Room reflections and the music stand’s reflection', 'Level changes as the singer moves', 'Breath and S sounds against the closer start'],
+    checks: o.checks ?? ['Room reflections and the music stand’s reflection', 'Level changes as the singer moves', 'Breath and S sounds, compared with the closer starting point'],
   };
 }
 
@@ -67,7 +67,7 @@ export function lowRow(o: RowOpts): VoiceZoneSpec {
   return {
     id: o.id,
     label: o.label ?? 'A little below the mouth line',
-    band: o.band ?? 'For sharp S and T sounds: try the mic a little lower, about 10–20 cm away, out of a straight line with the mouth, still aimed up at it.',
+    band: o.band ?? 'For sharp S and T sounds: try the mic a little lower, about 10–20 cm away, below the line straight out of the mouth but still aimed up at the mouth.',
     kind: 'sourced',
     src: R.shure.src,
     quote: 'slightly lower so that it is not in direct line of sight with the singer’s mouth (S-VOC-REC; 10–20 cm is the same article’s starting range)',
@@ -78,7 +78,7 @@ export function lowRow(o: RowOpts): VoiceZoneSpec {
     ...pick(o),
     start: o.start ?? { d: [170, 165, 175, 160, 180, 190], deg: b },
     tendency: o.tendency ?? 'Softer S and T sounds, often with the same body. Too far off the line and the voice turns duller and less clear — move it a little at a time and listen.',
-    checks: o.checks ?? ['S and T sounds against the on-axis start', 'Clarity of the words', 'The stand and screen clear of the chin and the chest'],
+    checks: o.checks ?? ['S and T sounds, compared with the on-axis starting point', 'Clarity of the words', 'The stand and screen clear of the chin and the chest'],
   };
 }
 
@@ -97,7 +97,7 @@ export function looseRow(o: RowOpts): VoiceZoneSpec {
     aimTol: 15,
     ...pick(o),
     start: o.start ?? { d: [330, 320, 340, 310] },
-    tendency: o.tendency ?? 'More of the room around the voice — a production choice, not a fix for a poor room. Less proximity, less breath; more reflections.',
+    tendency: o.tendency ?? 'More of the room around the voice — a production choice, not a fix for a poor room. There is less proximity effect and less breath, but more reflections.',
     checks: o.checks ?? ['Is the room worth hearing?', 'Reflections from the music stand and the walls', 'Level changes as the singer moves'],
   };
 }
@@ -107,7 +107,7 @@ export function stageRow(o: RowOpts): VoiceZoneSpec {
   return {
     id: o.id,
     label: o.label ?? 'Close, within about 10 cm',
-    band: o.band ?? 'On a stage, try the mic within about 10 cm (4 in) of the lips, on the mouth’s axis — close enough to stay ahead of the band, with the lips off the grille.',
+    band: o.band ?? 'On a stage, try the mic within about 10 cm (4 in) of the lips, on the mouth’s axis — close enough that the mic hears the voice louder than the band, with the lips off the grille.',
     kind: 'sourced',
     src: R.stage.src,
     quote: R.stage.quote,
@@ -117,8 +117,8 @@ export function stageRow(o: RowOpts): VoiceZoneSpec {
     aimTol: 15,
     ...pick(o),
     start: o.start ?? { d: [60, 55, 65, 50, 70, 80], at: 'mouth' },
-    tendency: o.tendency ?? 'A strong, close voice, well above the stage sound — and a full low end from the proximity effect. Very close it can sound heavy or distorted; a steady distance matters more than the exact one.',
-    checks: o.checks ?? ['The singer’s loudest note: the voice can top 135 dB right at the lips', 'The grille kept clear: no cupping', 'Where the wedge sits against the pattern'],
+    tendency: o.tendency ?? 'A strong, close voice, well above the stage sound — and a full low end from the proximity effect. Very close, it can sound heavy or distorted; a steady distance matters more than the exact one.',
+    checks: o.checks ?? ['The singer’s loudest note: the voice can top 135 dB right at the lips', 'The grille kept clear: no cupping', 'Whether the wedge sits where the pattern rejects most'],
   };
 }
 
@@ -140,7 +140,7 @@ export function headsetRow(o: RowOpts): VoiceZoneSpec {
     ...pick(o),
     mount: 'clip',
     start: o.start ?? { d: [Math.hypot(f, s), 38, 40, 34, 44], deg: (Math.atan2(s, f) * 180) / Math.PI, spread: 12, at: 'mouth' },
-    tendency: o.tendency ?? 'One steady distance however the singer moves and turns. Off to the side of the mouth it hears a little less of the voice’s highs and breath than a mic in front.',
-    checks: o.checks ?? ['The capsule where the maker says, out of the breath', 'Its windscreen on', 'The battery, the pack and the cable secured'],
+    tendency: o.tendency ?? 'One steady distance however the singer moves and turns. Off to the side of the mouth, it hears a little less of the voice’s highs and breath than a mic in front.',
+    checks: o.checks ?? ['The capsule where the maker says, out of the path of the breath', 'Its windscreen on', 'The battery, the pack and the cable secured'],
   };
 }

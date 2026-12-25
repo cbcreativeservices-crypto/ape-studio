@@ -46,7 +46,7 @@ export const FIELD_MIC_TYPES = {
     clip: POLE,
     examples: [{ model: 'short shotgun (Sennheiser MKH 416 class)', fact: 'Ø 19 × 250 mm (SEN-416, Low); SCH-SHOTGUN: no greater rejection than its capsule through much of the range, narrower at high frequencies; RODE-SG (not re-read): move the boom near the subject instead of relying on a distant shotgun.', src: 'SCH-SHOTGUN' }],
     art: 'shotgun',
-    blurb: 'A long, slotted tube in front of a directional capsule, in a suspension on a pole. It narrows its pickup only at the higher frequencies — it does not reach farther: distance still decides. Needs phantom power.',
+    blurb: 'A long, slotted tube in front of a directional capsule, in a suspension on a pole. It narrows its pickup only at the higher frequencies. It does not reach farther, so the mic’s distance still matters most. Needs phantom power.',
   },
   locBoomHyper: {
     id: 'locBoomHyper',
@@ -61,7 +61,7 @@ export const FIELD_MIC_TYPES = {
     clip: POLE,
     examples: [{ model: 'small-diaphragm hypercardioid (generic)', fact: 'SCH-SHOTGUN: indoors, in a diffuse field, a shotgun is "less effective than one might wish"; a small directional mic with smooth off-axis response often does as well or better — the lesson L12: "Shorter or broader patterns may be useful where reflections or movement undermine a narrow pattern".', src: 'SCH-SHOTGUN' }],
     art: 'sdc',
-    blurb: 'A short pencil mic with a tight pattern: indoors, among reflections, it often sounds smoother off its axis than a long shotgun. On the pole in a suspension. Needs phantom power.',
+    blurb: 'A short pencil mic with a tight pattern: indoors, among reflections, it often sounds smoother off its axis than a long shotgun. It rides in a suspension on the pole. Needs phantom power.',
   },
   locBoomFur: {
     id: 'locBoomFur',
@@ -106,7 +106,7 @@ export const FIELD_MIC_TYPES = {
     surfacePartId: 'f9.counter',
     examples: [{ model: 'planted miniature (DPA plant-mic definition)', fact: 'DPA-PLANT: "A small microphone for hiding in a fixed place on set …". Position a drawing default (location_speech/GEOMETRY_PROPOSAL §2).', src: 'DPA-PLANT' }],
     art: 'sdc',
-    blurb: 'A small mic hidden in a prop or a piece of the set, aimed at one mark or one action — fixed, so it covers that place and nothing else. Approved by the set’s people, never hidden to record anyone secretly.',
+    blurb: 'A small mic hidden in a prop or a piece of the set, aimed at one mark or one action — fixed, so it covers that place and nothing else. Get approval from the people who run the set, and never hide a mic to record anyone secretly.',
   },
   locCam: {
     id: 'locCam',
@@ -138,7 +138,7 @@ export const FIELD_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'binaural dummy head (Neumann KU 100 class)', fact: 'The lesson L12, L26: ear pickup points at the listener position, face toward the intended front; headphone playback the main reference; one maker calls its head speaker-compatible — not a universal claim (brand stays internal). Ear spacing and head height drawing defaults.', src: 'LESSON-F10' }],
     art: 'dummyHead',
-    blurb: 'A model head with a small mic in each outer ear: the head and the ears shape what each mic hears, as for a listener. Made for headphones; set its face to the scene’s front at the listener’s height. Its two ear mics need power.',
+    blurb: 'A model head with a small mic in each outer ear: the head and the ears shape what each mic hears, just as they do for a listener. It is made for headphones. Set it at the listener’s height, with its face to the front of the scene. Its two ear mics need power.',
   },
   spFoa: {
     id: 'spFoa',
@@ -166,7 +166,7 @@ export const FIELD_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'Double M/S rig (two cardioids + one figure-8, generic)', fact: 'The lesson L18, L32 (PRACTICE): forward cardioid Mid, backward cardioid Mid, shared sideways figure-8; mark its positive lobe; decode on purpose (UA-MS for the M/S matrix).', src: 'LESSON-F10' }],
     art: 'dmsCluster',
-    blurb: 'A cardioid facing forward, one facing back and a figure-8 facing sideways, close together: three tracks decoded afterwards to front and rear, left and right. Mark which side of the figure-8 is positive. Three channels of phantom power.',
+    blurb: 'A cardioid facing forward, one facing back and a figure-8 facing sideways, close together: three tracks decoded afterwards to front and rear, left and right. Mark which side of the figure-8 is positive. Needs phantom power on three channels.',
   },
 } satisfies Record<string, MicType>;
 

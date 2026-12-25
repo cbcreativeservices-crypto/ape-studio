@@ -46,13 +46,13 @@ const fsplDb = (distM: number, fHz: number) => 20 * Math.log10(distM) + 20 * Mat
 export function friisNearField(distM: number, fHz: number): string | null {
   const lambda = C_LIGHT / fHz;
   return distM < lambda
-    ? `${fmt(distM)} m is closer than one wavelength (${fmt(lambda * 100)} cm at ${fmt(fHz / 1e6)} MHz). Free-space path loss holds only in the far field, with the antennas at least about a wavelength apart; this close, the antennas are in each other’s near field, and under about a twelfth of a wavelength the formula would even show a gain. Enter a distance of at least ${fmt(lambda)} m.`
+    ? `${fmt(distM)} m is closer than one wavelength (${fmt(lambda * 100)} cm at ${fmt(fHz / 1e6)} MHz). The free-space path loss formula holds only in the far field, with the antennas at least about a wavelength apart; this close, the antennas are in each other’s near field, and under about a twelfth of a wavelength the formula would even show a gain. Enter a distance of at least ${fmt(lambda)} m.`
     : null;
 }
 
 /** Both mics hear the source at the same instant — the mono sum has no comb. */
 const NO_ARRIVAL_DIFFERENCE =
-  'No path difference → no comb-filter nulls: the source reaches both mics at the same instant (dead center, or no spacing), so summing them to mono simply adds the two in step.';
+  'With no path difference, there are no comb-filter nulls: the source reaches both mics at the same instant (dead center, or no spacing), so summing them to mono simply adds the two in step.';
 
 const STEREOMIC: Workspace = {
   id: 'stereomic',
@@ -62,22 +62,22 @@ const STEREOMIC: Workspace = {
   reportPrefix: 'STEREO',
   intro:
     'Spaced microphones hear an off-axis source at slightly different times, and that delay is what ' +
-    'builds the stereo image — and, if you mix the mics to mono, what combs the response. Enter the ' +
+    'builds the stereo image. If you mix the mics to mono, the same delay causes comb filtering, a row of dips (nulls) in the frequency response. Enter the ' +
     'spacing and the source angle to see the arrival delay and where the first comb null lands.',
   whyItMatters:
     'It is the math behind AB, ORTF, and the classic 3:1 rule for multi-mic setups. Time-of-arrival ' +
     'delay creates width but risks mono comb filtering; the 3:1 rule keeps bleed between two spot ' +
-    'mics low enough that the comb filtering it causes when the mics are summed is shallow and hard to hear.',
+    'mics low, so any comb filtering is shallow and hard to hear when the mics are summed.',
   example:
     'A 40 cm spaced pair, source 30° off-center (20 °C): path difference = 0.40·sin30° = 0.20 m, so ' +
     'Δt ≈ 0.58 ms and the first mono comb null sits at c/(2·0.20) ≈ 858 Hz.',
   mistakes: [
     'Spacing mics wide for "more stereo" then summing to mono — the arrival delay comb-filters the sound.',
-    'Ignoring the 3:1 rule — a second mic should be at least 3× as far from the first mic as the first is from its source, or bleed combs the mix.',
+    'Ignoring the 3:1 rule — a second mic should be at least 3× as far from the first mic as the first is from its source, or the bleed causes comb filtering in the mix.',
     'Forgetting the angle matters — a source dead center has zero delay; the comb only appears as the source moves off-axis.',
   ],
   warnings:
-    'Geometric time-of-arrival model: path difference = spacing·sin(angle); Δt = path/ c; first comb ' +
+    'Geometric time-of-arrival model: path difference = spacing·sin(angle); Δt = path/c; first comb ' +
     'null = c/(2·path). Real polar patterns, diffraction, and room reflections shift the audible ' +
     'result; this is the direct-path geometry only.',
   glossary: ['Stereo', 'Comb Filtering', 'Microphone (Mic)', 'Phase', 'Polar Pattern'],
@@ -97,7 +97,7 @@ const STEREOMIC: Workspace = {
       plainFormula:
         'The path difference equals the mic spacing times the sine of the source angle; the arrival delay equals that path divided by the speed of sound; and the first mono comb null is the speed of sound divided by twice the path difference.',
       explain:
-        'Spaced mics hear an off-axis source at slightly different times — a delay that builds the stereo image and, when the mics are summed to mono, combs the response. This finds the extra distance to the farther mic, the arrival delay it creates, and the first cancellation frequency when the two mics are mixed to mono.',
+        'Spaced mics hear an off-axis source at slightly different times. That delay builds the stereo image, but it causes comb filtering when the mics are summed to mono. This finds the extra distance to the farther mic, the arrival delay it creates, and the first cancellation frequency when the two mics are mixed to mono.',
       keySymbols: ['θ', 'Δ', '·', '/', 'c'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -141,7 +141,7 @@ const STEREOMIC: Workspace = {
       formula: 'min spacing = 3 × mic-to-source distance',
       plainFormula: 'The minimum mic spacing equals three times the distance from the first mic to its source.',
       explain:
-        'The 3:1 rule for multi-mic setups: place a second mic at least three times as far from the first mic as the first mic sits from its source. At that spacing the bleed arrives about 9.5 dB down. Summing the mics still combs a little, but the dips are shallow and much harder to hear.',
+        'The 3:1 rule for multi-mic setups: place a second mic at least three times as far from the first mic as the first mic sits from its source. At that spacing the bleed arrives about 9.5 dB down. Summing the mics still causes a little comb filtering, but the dips are shallow and hard to hear.',
       keySymbols: ['×'],
       compute: (v) => {
         return [
@@ -154,7 +154,7 @@ const STEREOMIC: Workspace = {
           `Minimum spacing = 3 × ${fmt(n(v.micDist))} m = ${fmt(3 * n(v.micDist))} m.`,
           // The magnitude beside "down" (audit R2, 2026-10-23): "−9.542 dB down"
           // was a double negative that said the bleed is louder.
-          `At 3× the distance the bleed arrives about ${fmt(20 * Math.log10(3))} dB down. Summing still combs a little, but the dips are shallow and hard to hear.`,
+          `At 3× the distance the bleed arrives about ${fmt(20 * Math.log10(3))} dB down. Summing the mics still causes a little comb filtering, but the dips are shallow and hard to hear.`,
         ];
       },
     },
@@ -176,7 +176,7 @@ const MICSENS: Workspace = {
     'need. Two mics on the same source can differ by 30–40 dB of output; sensitivity is the number ' +
     'that tells you before you plug in.',
   example:
-    'A 15 mV/Pa condenser = 20·log₁₀(0.015) ≈ −36.5 dBV/Pa. At 94 dB SPL (≈ 1 Pa — 1.0024 Pa) it puts out ' +
+    'A 15 mV/Pa condenser = 20·log₁₀(0.015) ≈ −36.5 dBV/Pa. At 94 dB SPL (1.0024 Pa, or about 1 Pa) it puts out ' +
     '≈ 15 mV (≈ −34.2 dBu); at 114 dB SPL (≈ 10 Pa) it swings to ≈ 150 mV.',
   mistakes: [
     'Comparing a dBV/Pa number to a mV/Pa number directly — they’re the same quantity in different units; convert first.',
@@ -190,7 +190,7 @@ const MICSENS: Workspace = {
   fields: [
     { key: 'mvpa', name: 'SENSITIVITY (mV/Pa)', quantity: 'number', meaning: 'number:mic-sens', nonNegative: true, ...MIC_SENS_FIELD('SENSITIVITY (mV/Pa)'), placeholder: '15', help: 'Output in millivolts for a 1 Pa (≈ 94 dB SPL) input.', positive: true, warn: { test: (x) => x <= 0, msg: 'Sensitivity must be greater than zero.' } },
     { key: 'dbvpa', name: 'SENSITIVITY (dBV/Pa)', quantity: 'number', meaning: 'number:mic-sens', signed: true, ...MIC_SENS_DBV_FIELD, placeholder: '-36.5', help: 'Output in dB relative to 1 V/Pa.' },
-    { key: 'spl', name: 'SOUND PRESSURE LEVEL', quantity: 'spl', meaning: 'spl:level', signed: true, ...SPL_INPUT_RANGE, placeholder: '94', help: 'SPL at the capsule to find the output for.', warn: { test: (x) => x < 0, msg: 'Below 0 dB SPL is quieter than the threshold of hearing — check the value.' } },
+    { key: 'spl', name: 'SOUND PRESSURE LEVEL', quantity: 'spl', meaning: 'spl:level', signed: true, ...SPL_INPUT_RANGE, placeholder: '94', help: 'The SPL at the mic capsule. The output voltage is worked out for this level.', warn: { test: (x) => x < 0, msg: 'A level below 0 dB SPL is quieter than the threshold of hearing — check the value.' } },
   ],
   functions: [
     {
@@ -201,7 +201,7 @@ const MICSENS: Workspace = {
       plainFormula:
         'The sensitivity in dBV per pascal equals twenty times the base-ten logarithm of the millivolts-per-pascal figure divided by one thousand.',
       explain:
-        'Mic sensitivity is quoted two ways; this converts millivolts-per-pascal into decibels relative to 1 V/Pa. Because it is a voltage ratio it uses twenty times the base-ten log, and dividing by 1000 turns millivolts into volts before comparing to the 1 V reference.',
+        'Mic sensitivity is quoted two ways; this converts millivolts-per-pascal into decibels relative to 1 V/Pa. Because this is a voltage ratio, the formula uses twenty times the base-ten log, and dividing by 1000 turns millivolts into volts before they are compared to the 1 V reference.',
       keySymbols: ['·', 'log₁₀', '÷'],
       compute: (v) => {
         return [{ label: 'SENSITIVITY (dBV/Pa)', value: 20 * Math.log10(n(v.mvpa) / 1000), quantity: 'number', meaning: 'number:mic-sens' }];
@@ -277,16 +277,16 @@ const RFLINK: Workspace = {
   section: 'mics',
   reportPrefix: 'RF',
   intro:
-    'Wireless mics and IEMs live or die by their RF link budget. Free-space path loss grows with ' +
+    'Wireless mics and in-ear monitors (IEMs) need enough signal at the receiver, and the RF link budget shows whether enough gets there. Free-space path loss grows with ' +
     'distance and frequency; add the transmit power and antenna gains, subtract the loss, and ' +
-    'compare to the receiver’s sensitivity to get your link margin. Enter frequency in MHz.',
+    'compare the result with the receiver’s sensitivity to get your link margin. Enter frequency in MHz.',
   whyItMatters:
-    'A positive, comfortable margin is the difference between a rock-solid show and dropouts when ' +
-    'someone walks behind a wall. Higher bands (like today’s crowded UHF) lose more over the same distance, and ' +
-    'antenna gain and cable loss are the levers you actually control.',
+    'With a positive, comfortable margin, the signal holds instead of dropping out when ' +
+    'someone walks behind a wall. Higher bands lose more over the same distance (UHF loses more than VHF, for example). ' +
+    'Antenna gain and cable loss are two things you can control.',
   example:
     'A 550 MHz link at 50 m: FSPL = 20·log₁₀(50) + 20·log₁₀(550×10⁶) − ' + FSPL_K_TXT + ' ≈ 61.2 dB. With +10 dBm ' +
-    'TX, +2 dB each antenna, and a −95 dBm receiver: Prx ≈ −47.2 dBm → ≈ 47.8 dB of margin.',
+    'TX, +2 dB each antenna, and a −95 dBm receiver: Prx ≈ −47.2 dBm, which leaves ≈ 47.8 dB of margin.',
   mistakes: [
     'Budgeting for line-of-sight only — bodies, walls, and trusses add loss the free-space number ignores; keep generous margin.',
     'Forgetting higher frequencies lose more — the same distance costs more dB at 600 MHz than at 500 MHz.',
@@ -294,7 +294,7 @@ const RFLINK: Workspace = {
   ],
   warnings:
     'Free-space (Friis) path loss only: FSPL(dB) = 20·log₁₀(4πd/λ) = 20·log₁₀(d) + 20·log₁₀(f) − ' + FSPL_K_TXT + ' ' +
-    '(d in m, f in Hz; the same as + 32.45 with d in km and f in MHz). It assumes clear line of sight, ' +
+    '(d in m, f in Hz; with d in km and f in MHz, the last term is + 32.45 instead). It assumes clear line of sight, ' +
     'matched polarization and the far field — distances under one wavelength are refused. Real ' +
     'environments add ground reflection, multipath, body and obstruction loss, and noise — always ' +
     'keep margin well above zero. Enter frequency in MHz; powers in dBm.',

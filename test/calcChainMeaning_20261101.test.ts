@@ -19,6 +19,7 @@
  * LOADER NOTE: the registry uses Metro-style extensionless imports; the hook
  * below resolves them for node (local to this test process).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -297,16 +298,16 @@ describe('every entry point uses the meaning rule; projects keep kind + unit', (
 describe('the guide says what the screen does', () => {
   const text = src('calcScreenGuides.ts');
   it('workflow lines promise a meaning match, and no longer ask the learner to police the kind rule', () => {
-    assert.ok(text.includes('a later step is offered an earlier answer only when it means the same thing: an RT60 fills an RT60, but a voltage drop never fills a supply voltage.'));
-    assert.ok(text.includes('A step is offered only answers that mean the same thing as its input: a power fills a power, but a calculated RT60 never fills a target RT60'));
+    assert.ok(text.includes('a later step offers you an earlier answer only when it means the same thing as the input: an RT60 answer can fill an RT60 box, but a voltage drop never goes into a supply voltage box.'));
+    assert.ok(text.includes('A step offers only answers that mean the same thing as its input: a power answer can fill a power box, but a calculated RT60 never goes into a target RT60 box.'));
     assert.ok(text.includes('fills an input with an earlier step’s answer that means the same thing.'));
-    assert.ok(text.includes('An answer is offered only where it means the same thing: a distance never fills a time, and a voltage drop never fills a supply voltage.'));
+    assert.ok(text.includes('An answer is offered only where it means the same thing: a distance never goes into a time box, and a voltage drop never goes into a supply voltage box.'));
     assert.doesNotMatch(text, /Same kind is not always the same thing/);
     assert.doesNotMatch(text, /the same kind is not always the same thing/);
   });
   it('project values: still offered by kind, so the guide still says to check the name', () => {
-    assert.ok(text.includes('A project value is offered only to an input of the same kind: a power never fills a voltage. Check it’s the same thing before you tap ⤵ USE.'));
-    assert.ok(text.includes('so its values offer ⤵ USE … (PROJECT) on inputs of the same kind.'));
+    assert.ok(text.includes('A project value is offered only to an input of the same kind: a power value never goes into a voltage box. Check that it means the same thing as the input before you tap ⤵ USE.'));
+    assert.ok(text.includes('so an input offers ⤵ USE … (PROJECT) for each project value of the same kind.'));
   });
 });
 
@@ -353,7 +354,7 @@ describe('J5a — SEND → shows only beside an answer some input takes', () => 
     }
   });
   it('the guide still names SEND → only where a taker exists', () => {
-    assert.ok(src('calcScreenGuides.ts').includes('SEND → (if an input takes it) passes it on'));
+    assert.ok(src('calcScreenGuides.ts').includes('SEND → (shown when another calculation can use the number) passes it on'));
   });
 });
 
@@ -431,7 +432,7 @@ describe('J5c — a saved import that no longer fits says so, and is never resto
     assert.match(run, /if \(was\.kind === 'prior-step' && liveImport\(computed, was, f\)\?\.fits === false\) return;/);
   });
   it('the guide says what the field does', () => {
-    assert.ok(src('calcScreenGuides.ts').includes('If a saved import no longer fits, it says so: type a value.'));
+    assert.ok(src('calcScreenGuides.ts').includes('If a saved import no longer fits, a note under the box says so, and you type a value instead.'));
   });
 });
 

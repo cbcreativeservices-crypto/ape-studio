@@ -99,7 +99,7 @@ export function outUse(o: ConsoleOut): string {
   if (o === 'mainL') return 'The house mix, left side.';
   if (o === 'mainR') return 'The house mix, right side.';
   if (o === 'mainMono') return 'The house mix with left and right summed — the same signal everywhere.';
-  if (outFamily(o) === 'mtx') return `${outName(o)}: whole buses mixed again, with their own level and delay.`;
+  if (outFamily(o) === 'mtx') return `${outName(o)}: a new mix of whole buses, with its own level and delay.`;
   switch (auxPurpose(o)) {
     case 'monitor':
       return `${outName(o)}: a monitor mix for one position.`;

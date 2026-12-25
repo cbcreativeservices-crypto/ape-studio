@@ -19,6 +19,7 @@
  *     walk reads the page's `monoSource` and `srcHz` (engine fix 2026-11-30).
  * Every claim a card or a NOTICE makes is re-run here on the model, over every
  * setting its done rule and requirements allow.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -485,7 +486,7 @@ describe('2. every claim, checked against the model on every setting where it sh
       assert.ok(shareOf(wider, 1000) > shareOf(st, 1000));
     }
   });
-  it('PAN: "L turns the right channel off, and R the left. At OUT, one line goes flat and the other grows. The graph shows the SIDE before PAN, so it stays." on EVERY setting (it needs nothing)', () => {
+  it('PAN: "L turns the right channel off, and R the left. At OUT, one line goes flat and one grows. The graph stays the same: it shows the SIDE before PAN." on EVERY setting (it needs nothing)', () => {
     assert.deepEqual(card('pan').requires, []);
     for (const st of ALL_STATES.filter((x) => x.pan === 0 && x.width % 25 === 0)) {
       const c = outOf(st);
@@ -682,7 +683,7 @@ describe('3. content', () => {
       'Drag the WIDTH slider to 100%, then all the way to 200%.',
       'WIDTH is already at 200%, as its readout shows. Tap MONO CHECK if its settings are closed, and pick ON.',
       'Tap MONO CHECK if its settings are closed, and pick OFF. Then tap PAN and pick L.',
-      'Tap PAN if its settings are closed, and pick CENTER. Tap SOURCE and pick PINK NOISE · MONO. Then drag WIDTH toward 0%.',
+      'Tap PAN if its settings are closed, and pick CENTER. Tap SOURCE and pick PINK NOISE · MONO. Then drag WIDTH down to 100%.',
       'Tap SOURCE if its settings are closed, and pick PINK NOISE · STEREO. Then tap BASS and pick OFF, then 120 Hz.',
     ]);
     // A step that owns the open SOURCE settings keeps its DO at 118 characters or under (the card sits beside the graph).
@@ -719,19 +720,19 @@ describe('3. content', () => {
       next: 'You’ll set the width yourself and see each change as it happens.',
     });
     assert.deepEqual(Object.fromEntries(walk.tour.map((c) => [c.id, [c.title, c.line]])), {
-      display: ['THE DISPLAY', 'The display shows a stereo sound. It has two channels, one for each speaker, L (left) and R (right). Both enter at IN, pass the green M/S (MID/SIDE) WIDTH stage and leave at OUT.'],
+      display: ['THE DISPLAY', 'The display shows a stereo sound. It has two channels, one for each speaker, L (left) and R (right). Both enter at IN, go through the green M/S (MID/SIDE) WIDTH stage and leave at OUT.'],
       lr: ['L AND R', 'L is drawn in amber and R in blue. Each is a wave, rising and falling. They are jagged since this sound is a noise, a steady hiss. L and R are partly alike, so the lines are close only in places.'],
       midside: ['MID AND SIDE', 'A stereo sound can be split into two parts. The MID is what L and R share. The SIDE is where they differ. The green stage changes only the SIDE. Then it turns the MID and SIDE back into L and R.'],
       graph: ['THE GRAPH', 'The graph’s green line shows the SIDE as it leaves the green stage. The dashed line is 100%, as much as came in. At 0% there is none, so the stage sends L and R the same sound. 200% is twice as much.'],
       scale: ['HOW TO READ IT', 'A frequency is how fast a sound vibrates, in Hz (hertz), the number of times each second. The graph runs from low, deep sounds at 20 Hz to high, bright ones at 20k (20,000 Hz).'],
       noise: ['THE FILLED AREA', 'A noise, like PINK NOISE, has every frequency at once, from low to high. So it has SIDE at every frequency, and the graph is filled in under its line. The waves are jagged for the same reason.'],
       readouts: ['THE READOUTS', 'The readouts show WIDTH, PAN, BASS and MONO CHECK. These four settings change how the sound spreads between left and right. Long-press one for its lesson.'],
-      width: ['WIDTH', 'WIDTH turns the SIDE up or down. The MID stays the same. Drag the slider from 0% to 200%. More SIDE sounds wider, pulls the two lines at OUT apart and raises the graph’s line. Less does the reverse.'],
-      pan: ['PAN', 'Tap PAN. A row of settings opens. Pick L, CENTER or R. L turns the right channel off, and R the left. At OUT, one line goes flat and the other grows. The graph shows the SIDE before PAN, so it stays.'],
+      width: ['WIDTH', 'WIDTH turns the SIDE up or down. The MID stays the same. Drag the slider from 0% to 200%. More SIDE sounds wider, pulls the lines at OUT apart and raises the graph’s line. Less SIDE does the reverse.'],
+      pan: ['PAN', 'Tap PAN. A row of settings opens. Pick L, CENTER or R. L turns the right channel off, and R the left. At OUT, one line goes flat and one grows. The graph stays the same: it shows the SIDE before PAN.'],
       bass: ['BASS', 'Tap BASS. A row of settings opens. Pick OFF or 120 Hz (hertz). 120 Hz takes the SIDE out of the bass, the deep sounds, so they turn mono. The graph’s line bends down toward 20 Hz.'],
       monocheck: ['MONO CHECK', 'Tap MONO CHECK. A row of settings opens. Pick OFF or ON. ON adds L and R into one, called mono, as a single phone speaker does. At OUT, the two lines become one. On the graph, the line drops to 0%.'],
       src: ['SOURCE', 'Tap SOURCE. A row of settings opens. Pick PINK NOISE · STEREO, SINE 440 Hz · STEREO or PINK NOISE · MONO. IN shows the one you pick. PINK NOISE · MONO is the same in L and R, so it has no SIDE.'],
-      tone: ['THE DOT', 'SINE 440 Hz · STEREO is a smooth wave with one frequency. R is the same wave as L, a little later. On the graph, only the white dot is this sound. The reading that starts with 440 Hz gives its SIDE.'],
+      tone: ['THE DOT', 'SINE 440 Hz · STEREO is a smooth wave with one frequency. R is the same wave as L, a little later. Only the white dot on the graph shows this sound. The reading that starts with 440 Hz gives its SIDE.'],
       play: ['PLAY', 'Tap the play button at the top to hear the sound, and tap it again to stop. The display is a model. It is worked out from the settings, not measured, so it moves with the sound on or off.'],
     });
     assert.deepEqual(Object.fromEntries(Object.entries(STEREO_NEEDS).map(([k, r]) => [k, [r.restore, r.tap]])), {
@@ -740,7 +741,7 @@ describe('3. content', () => {
       widthUp: ['Drag the WIDTH slider above 0%. At WIDTH 0% the two lines at OUT are already one: the sound is mono.', ['lane:width']],
       bassMonoOff: ['Tap MONO CHECK if its settings are closed, and pick OFF. BASS is LOCKED while MONO CHECK is ON, since no SIDE is left.', ['key:monocheck', 'chip:monocheck']],
       bassWidthUp: ['Drag the WIDTH slider above 0%. BASS is LOCKED at WIDTH 0%, since no SIDE is left.', ['lane:width']],
-      bassOff: ['Tap BASS if its settings are closed, and pick OFF. On BASS 120 Hz (hertz) the graph’s line bends: the deep sounds turn mono. While BASS reads LOCKED, drag the WIDTH slider above 0% to unlock it.', ['key:bass', 'chip:bass', 'lane:width']],
+      bassOff: ['Tap BASS if its settings are closed, and pick OFF. At BASS 120 Hz (hertz) the graph’s line bends: the deep sounds turn mono. While BASS reads LOCKED, drag the WIDTH slider above 0% to unlock it.', ['key:bass', 'chip:bass', 'lane:width']],
       stereoSrc: ['Tap SOURCE if its settings are closed, and pick PINK NOISE · STEREO. PINK NOISE · MONO has no SIDE, so WIDTH has nothing to widen.', ['key:src', 'chip:src']],
       fillMonoOff: ['Tap MONO CHECK if its settings are closed, and pick OFF. ON adds L (left) and R (right) into one, so no SIDE is left to fill in.', ['key:monocheck', 'chip:monocheck']],
       fillWidthUp: ['Drag the WIDTH slider above 0%. At WIDTH 0% no SIDE is left, so the sound is mono and the graph has nothing to fill in.', ['lane:width']],
@@ -1224,7 +1225,7 @@ describe('7. the text is always true for what is on screen', () => {
     assert.deepEqual(moved.lead, [
       'First, tap PAN if its settings are closed, and pick CENTER. At PAN L (left) or R (right) one channel is turned off, and its line at OUT stays flat.',
       'Then tap MONO CHECK if its settings are closed, and pick OFF. ON draws L (left) and R (right) as one line: the sound turns mono.',
-      'Then tap BASS if its settings are closed, and pick OFF. On BASS 120 Hz (hertz) the graph’s line bends: the deep sounds turn mono. While BASS reads LOCKED, drag the WIDTH slider above 0% to unlock it.',
+      'Then tap BASS if its settings are closed, and pick OFF. At BASS 120 Hz (hertz) the graph’s line bends: the deep sounds turn mono. While BASS reads LOCKED, drag the WIDTH slider above 0% to unlock it.',
     ]);
     assert.deepEqual(moved.tap, ['key:pan', 'chip:pan', 'key:monocheck', 'chip:monocheck', 'key:bass', 'chip:bass', 'lane:width']);
     assert.equal(moved.text, step('stereo.mono').do);
@@ -1571,8 +1572,8 @@ describe('9. words: every instruction names what to tap, what opens, what to pic
   });
   it('each tour claim names every option it is true for (checked against the model in section 2)', () => {
     // PAN: L and R each flatten one line (CENTER is named as the third option, not the flattener).
-    assert.match(card('pan').line, /L turns the right channel off, and R the left\. At OUT, one line goes flat and the other grows\./);
-    assert.match(card('pan').line, /The graph shows the SIDE before PAN, so it stays\.$/);
+    assert.match(card('pan').line, /L turns the right channel off, and R the left\. At OUT, one line goes flat and one grows\./);
+    assert.match(card('pan').line, /The graph stays the same: it shows the SIDE before PAN\.$/);
     // BASS: only 120 Hz bends the line.
     assert.match(card('bass').line, /120 Hz takes the SIDE out of the bass, the deep sounds, so they turn mono\. The graph’s line bends down toward 20 Hz\.$/);
     // MONO CHECK: only ON joins them.

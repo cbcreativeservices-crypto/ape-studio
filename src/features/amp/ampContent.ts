@@ -32,37 +32,37 @@ export const AMP_MODULES: AmpModuleDef[] = [
     id: 'devices', num: 2, title: 'Transistors, Tubes, and Transformers',
     blurb: 'The active device that controls power vs the transformer that trades voltage for current.',
     objective: 'Find out why a transistor or a tube can add power, and a transformer can’t.',
-    takeaway: 'A transistor or tube can actively control power. A transformer changes voltage, current, isolation, or impedance relationships without creating power.',
+    takeaway: 'A transistor or tube can actively control power. A transformer can change voltage, current, and impedance, and it can isolate two circuits, but it never creates power.',
   },
   {
     id: 'bias', num: 3, title: 'Bias, Conduction, and Push-Pull',
-    blurb: 'Operating point, conduction angle, device handoff — the setup for the classes.',
+    blurb: 'Operating point, conduction angle, and device handoff — the ideas behind the amplifier classes.',
     objective: 'Watch how bias decides when a device conducts, how two devices hand the waveform back and forth, and where crossover distortion comes from.',
-    takeaway: 'Bias determines how the active devices begin operating, and conduction overlap determines what happens when one device hands the waveform to another.',
+    takeaway: 'Bias sets when each device conducts. How much the two devices overlap decides how smoothly one hands the waveform to the other.',
   },
   {
     id: 'classes', num: 4, title: 'Amplifier Class Explorer',
-    blurb: 'A, B, AB, and C on the same signal, load, and layout — no “best,” just trade-offs.',
+    blurb: 'A, B, AB, and C with the same signal and load, drawn the same way — no “best,” just trade-offs.',
     objective: 'Compare Class A, B, AB and C side by side, on the same signal and the same terms.',
-    takeaway: 'Each class is an operating arrangement with its own conduction, idle power, heat, and distortion trade — not a quality ranking.',
+    takeaway: 'Each class is a way of running the output devices, with its own trade-offs in conduction, idle power, heat, and distortion. The letters are not a quality ranking.',
   },
   {
     id: 'classd', num: 5, title: 'Inside Class D',
     blurb: 'Modulation, switching, filtering — and why Class D is not automatically “digital.”',
     objective: 'Follow audio through a switching amplifier: turned into fast pulses, switched, then filtered back into sound.',
-    takeaway: 'Class D encodes the audio into a switching process and recovers the audio at the load with high potential efficiency.',
+    takeaway: 'Class D turns the audio into fast switching pulses, then recovers the audio for the speaker. It can be very efficient.',
   },
   {
     id: 'supply', num: 6, title: 'Power Supplies, Limits, and Clipping',
     blurb: 'Rails, sag, and why every amplifier runs out of voltage somewhere.',
     objective: 'See how the power supply and its rails set how much an amplifier can deliver.',
-    takeaway: 'The power supply and output stage establish the voltage, current, heat, and sustained-power limits of the amplifier.',
+    takeaway: 'The power supply and output stage set how much voltage, current, heat, and sustained power the amplifier can handle.',
   },
   {
     id: 'realworld', num: 7, title: 'Real-World Amplifier Operation',
     blurb: 'Gain structure, speaker loads, bridge mode, cooling, cabling, and reading a spec sheet.',
-    objective: 'Learn how working engineers run an amplifier and speakers: the right order, sensible levels, no surprises.',
-    takeaway: 'Most amplifier trouble is operating trouble: gain structure, load, connections, and cooling decide what the circuit can safely deliver.',
+    objective: 'Learn how working engineers run an amplifier and speakers: the right power-on and power-off order, sensible levels, and no surprises.',
+    takeaway: 'Most amplifier trouble comes from how the amplifier is used. Gain structure, load, connections, and cooling decide what it can safely deliver.',
   },
   {
     id: 'apply', num: 8, title: 'Diagnose and Apply',
@@ -90,8 +90,8 @@ export const MISCONCEPTIONS: Misconception[] = [
   {
     id: 'd-is-digital', moduleId: 'classd', verdict: 'false',
     statement: 'Class D means digital.',
-    correction: 'The D is just the next letter — Class D is a switching topology, classically driven by analog modulation.',
-    detail: 'It is appealing because switching waveforms look binary. But a classic Class D amplifier compares the analog audio with a carrier and switches accordingly — no sampling, no numbers. Some products add digital control, which is an implementation choice, not the class definition.',
+    correction: 'The D is just the next letter after C. Class D is a switching design, and the classic version controls the switching with an analog signal.',
+    detail: 'The myth is tempting because switching waveforms look binary. But a classic Class D amplifier compares the analog audio with a carrier and switches accordingly — no sampling, no numbers. Some products add digital control, which is an implementation choice, not the class definition.',
   },
   {
     id: 'a-sounds-best', moduleId: 'classes', verdict: 'false',
@@ -113,9 +113,9 @@ export const MISCONCEPTIONS: Misconception[] = [
   },
   {
     id: 'gain-sets-watts', moduleId: 'realworld', verdict: 'false',
-    statement: 'The amplifier gain control directly controls its available wattage.',
+    statement: 'An amplifier’s gain control sets how many watts the amplifier can deliver.',
     correction: 'The front-panel control sets input sensitivity/attenuation. The maximum output is set by the design and its supply.',
-    detail: 'Turning the knob down means a hotter input is needed to reach full output — it does not shrink the amplifier. Gain structure decides which stage clips first, not how many watts exist.',
+    detail: 'Turning the knob down means the amplifier needs a stronger input signal to reach full output — it does not make the amplifier less powerful. Gain structure decides which stage clips first, not how many watts the amplifier can deliver.',
   },
   {
     id: 'always-8-ohms', moduleId: 'realworld', verdict: 'false',
@@ -126,7 +126,7 @@ export const MISCONCEPTIONS: Misconception[] = [
   {
     id: 'watt-match', moduleId: 'realworld', verdict: 'false',
     statement: 'Amplifier and speaker wattage must match exactly.',
-    correction: 'Ratings guide sensible pairing; exact matching neither exists as a rule nor guarantees safety.',
+    correction: 'Ratings help you choose a sensible pair. No rule says they must match exactly, and an exact match does not guarantee safety.',
     detail: 'What matters is how the system is operated: program material, headroom, clipping, limiting, and duration. A “matched” pair driven hard into clipping is riskier than a sensible mismatch operated cleanly.',
   },
   {
@@ -156,13 +156,13 @@ export const MISCONCEPTIONS: Misconception[] = [
   {
     id: 'lower-z-better', moduleId: 'realworld', verdict: 'false', safety: true,
     statement: 'Lower speaker impedance always produces better performance.',
-    correction: 'Lower impedance demands more current and heat from the amplifier; below its rating it invites protection or damage.',
+    correction: 'Lower impedance draws more current and makes the amplifier run hotter. A load below the amplifier’s rated minimum can trip its protection or damage it.',
     detail: 'More current can mean more power — until the supply sags, the output stage current-limits, or thermal protection engages. Use the loads the amplifier is rated for.',
   },
   {
     id: 'common-ground', moduleId: 'realworld', verdict: 'false', safety: true,
     statement: 'All negative speaker terminals are common ground.',
-    correction: 'Never assume output negatives are common — bridged and some other topologies drive both terminals.',
+    correction: 'Never assume output negatives are common — bridged outputs and some other designs drive both terminals.',
     detail: 'On bridged outputs and several amplifier designs, the “negative” terminal carries signal. Tying negatives together can short output stages. Follow the manufacturer’s wiring exactly.',
   },
   {
@@ -185,7 +185,7 @@ export const MISCONCEPTIONS: Misconception[] = [
     id: 'peak-continuous', moduleId: 'realworld', verdict: 'false',
     statement: 'Peak and continuous power ratings are directly interchangeable.',
     correction: 'A rating means little without its test conditions — load, bandwidth, distortion, duration, channels driven.',
-    detail: '“Peak,” “max,” “music power,” and “PMPO” describe short or generous conditions. Compare continuous ratings taken under stated conditions; treat unconditioned numbers as marketing.',
+    detail: '“Peak,” “max,” “music power,” and “PMPO” describe short or generous conditions. Compare continuous ratings taken under stated conditions; treat numbers with no stated conditions as marketing.',
   },
 ];
 
@@ -244,17 +244,17 @@ export const AMP_CHECKS: AmpCheck[] = [
   },
   {
     id: 'd-xfmr', moduleId: 'devices', scored: true,
-    q: 'A transformer steps voltage up 1:2. What happens to the ideal available current?',
+    q: 'An ideal transformer steps voltage up 1:2. What happens to the available current?',
     options: ['It doubles too', 'It stays the same', 'It halves', 'It becomes DC'],
     correct: 2,
     explain: 'Ideal transformers conserve power: double the voltage means half the available current. Vp/Vs = Np/Ns, and power out never exceeds power in.',
   },
   {
     id: 'd-70v', moduleId: 'devices',
-    q: 'Why do 70 V / 100 V distributed audio systems use transformers at each speaker?',
+    q: 'Why do 70 V / 100 V distributed audio systems use a transformer at each speaker?',
     options: ['To create extra watts locally at each speaker', 'To step the distribution voltage down and set each speaker’s power tap', 'To convert the audio to radio frequency for the long run', 'To ground the line at every speaker position'],
     correct: 1,
-    explain: 'The line runs at high voltage/low current so long runs lose little power; each speaker’s transformer taps down to the level that speaker should draw.',
+    explain: 'The line runs at high voltage and low current, so little power is lost over a long run. Each speaker’s transformer steps the voltage down, and its tap sets how much power that speaker draws.',
   },
   // Module 3
   {
@@ -276,7 +276,7 @@ export const AMP_CHECKS: AmpCheck[] = [
     q: 'Raising output-stage bias past the point where the crossover notch disappears mainly…',
     options: ['Increases idle current and heat', 'Raises the maximum output power', 'Lowers the voltage gain of the stage', 'Filters the switching out of the output'],
     correct: 0,
-    explain: 'Once the handoff is clean, extra overlap buys little — it just burns more idle current and makes more heat. That is the AB trade you tuned.',
+    explain: 'Once the handoff is clean, extra overlap buys little — it just burns more idle current and makes more heat. That is the trade-off in Class AB.',
   },
   // Module 4
   {
@@ -284,7 +284,7 @@ export const AMP_CHECKS: AmpCheck[] = [
     q: 'With no input signal, a Class A output stage…',
     options: ['Draws almost nothing from the supply', 'Still draws substantial current and makes heat', 'Switches its output device off completely', 'Oscillates at its tuned frequency'],
     correct: 1,
-    explain: 'Class A holds its device in continuous conduction, so quiescent current — and dissipation — flow even in silence. That is where its efficiency goes.',
+    explain: 'Class A keeps its device conducting all the time, so idle (quiescent) current flows and makes heat even in silence. That is why its efficiency is low.',
   },
   {
     id: 'c-classc', moduleId: 'classes', scored: true,
@@ -295,7 +295,7 @@ export const AMP_CHECKS: AmpCheck[] = [
   },
   {
     id: 'c-eff', moduleId: 'classes',
-    q: 'The 78.5% often quoted for Class B is…',
+    q: 'The 78.5% efficiency often quoted for Class B is…',
     options: ['A guaranteed figure for any Class B amplifier', 'The theoretical push-pull maximum at full output', 'Its efficiency at any output level', 'A measurement standard set by regulators'],
     correct: 1,
     explain: 'It is the ideal ceiling at full drive. Real amplifiers sit below it — and every class is much less efficient at low output levels.',
@@ -306,7 +306,7 @@ export const AMP_CHECKS: AmpCheck[] = [
     q: 'In the PWM model, what does the comparator compare?',
     options: ['The left and right audio channels against each other', 'The audio waveform against a high-frequency carrier', 'Output voltage against output current', 'The output waveform against the supply rails'],
     correct: 1,
-    explain: 'Audio above the triangle carrier → switch high; below → switch low. The audio ends up encoded in the pulse WIDTHS, ready to be recovered by the filter.',
+    explain: 'When the audio is above the triangle carrier, the output switches high. When it is below, the output switches low. The audio ends up encoded in the pulse WIDTHS, ready for the filter to recover.',
   },
   {
     id: 'cd-filter', moduleId: 'classd', scored: true,
@@ -318,9 +318,9 @@ export const AMP_CHECKS: AmpCheck[] = [
   {
     id: 'cd-digital', moduleId: 'classd',
     q: 'Is a Class D amplifier necessarily digital?',
-    options: ['Yes — the D in Class D stands for digital', 'No — it is a switching topology; classic designs are fully analog', 'Yes — pulse-width modulation is a digital format', 'Only when the carrier runs above 1 kHz'],
+    options: ['Yes — the D in Class D stands for digital', 'No — it is a switching design; classic versions are fully analog', 'Yes — pulse-width modulation is a digital format', 'Only when the carrier runs above 1 kHz'],
     correct: 1,
-    explain: 'The letter D just followed C. Comparing analog audio to an analog triangle is not sampling or quantization — it is analog switching control.',
+    explain: 'D is simply the next letter after C. Comparing analog audio with an analog triangle wave is not sampling or quantization — it is analog switching control.',
   },
   // Module 6
   {
@@ -328,7 +328,7 @@ export const AMP_CHECKS: AmpCheck[] = [
     q: 'An amplifier clips when…',
     options: ['The input signal is digital rather than analog', 'The requested output exceeds what the supply rails can deliver', 'The loudspeaker is too sensitive for the amplifier', 'The gain knob is turned past 12 o’clock'],
     correct: 1,
-    explain: 'The output can never swing past its rails. Ask for more voltage than the rails hold and the peaks flatten — that flat top IS the rails.',
+    explain: 'The output can never swing past its rails. Ask for more voltage than the rails can give and the peaks flatten. The flat top shows you where the rails are.',
   },
   {
     id: 's-sag', moduleId: 'supply',
@@ -350,7 +350,7 @@ export const AMP_CHECKS: AmpCheck[] = [
     q: 'Two 8 Ω speakers wired in parallel present…',
     options: ['16 Ω', '8 Ω', '4 Ω', '2 Ω'],
     correct: 2,
-    explain: '1/Z = 1/8 + 1/8 → 4 Ω. Parallel loads always drop below the smallest branch — and demand more current from the amplifier.',
+    explain: '1/Z = 1/8 + 1/8, so Z = 4 Ω. The total of parallel loads is always lower than the smallest one, and it draws more current from the amplifier.',
   },
   {
     id: 'r-bridge', moduleId: 'realworld', scored: true, keepOrder: true,
@@ -406,7 +406,7 @@ export const SAFETY_POINTS: string[] = [
   'Internal capacitors can retain charge after disconnection.',
   'This lab is not a repair or construction guide.',
   'Never open or service powered equipment without proper qualifications.',
-  'Confirm load and bridge-mode requirements from the manufacturer.',
+  'Confirm the manufacturer’s load and bridge-mode requirements.',
   'Never short amplifier outputs.',
   'Never connect amplifier outputs together unless a specifically documented system supports it.',
   'Do not assume output negative terminals are grounded.',
@@ -428,7 +428,7 @@ export const RACK_FINDINGS: { key: RackFinding; label: string }[] = [
   { key: 'blocked-vent', label: 'Blocked ventilation' },
   { key: 'output-miswired', label: 'Speaker output connected incorrectly' },
   { key: 'instrument-cable', label: 'Instrument cable used as speaker cable' },
-  { key: 'upstream-clip', label: 'Existing upstream clipping' },
+  { key: 'upstream-clip', label: 'Clipping upstream of the amplifier' },
   { key: 'normal', label: 'Normal, correct operation' },
 ];
 
@@ -446,34 +446,34 @@ export const RACK_SCENARIOS: RackScenario[] = [
     id: 'rk-parallel', title: 'Rack 1',
     readout: [
       ['Load per channel', 'three 8 Ω cabinets in parallel'], ['Mode', 'Stereo, amplifier rated to 4 Ω'], ['Speaker cable', '12 AWG speaker cable'],
-      ['Ventilation', 'Front and rear clear'], ['Input', '−6 dB below mixer clip'], ['Front panel', 'CLIP dark · PROTECT dark'], ['Power sequence', 'Amps last on, first off'],
+      ['Ventilation', 'Front and rear clear'], ['Input', '6 dB below mixer clip'], ['Front panel', 'CLIP dark · PROTECT dark'], ['Power sequence', 'Amps last on, first off'],
     ].map(([label, value]) => ({ label, value })),
     answer: 'load-below',
-    explain: 'Three 8 Ω cabinets in parallel is 8 ÷ 3 ≈ 2.7 Ω — below the 4 Ω this amplifier is rated to in stereo. Nothing is lit yet because the show is quiet; the first loud passage will pull current the amplifier is not rated for.',
+    explain: 'Three 8 Ω cabinets in parallel is 8 ÷ 3 ≈ 2.7 Ω — below the 4 Ω minimum this amplifier is rated for in stereo. Nothing is lit yet because the show is quiet; the first loud passage will pull current the amplifier is not rated for.',
   },
   {
     id: 'rk-bridge', title: 'Rack 2',
     readout: [
       ['Load', 'one 8 Ω subwoofer'], ['Mode', 'Bridge — wired to CH1+ and CH2+ per the manual'], ['Speaker cable', '10 AWG speaker cable'],
-      ['Ventilation', 'Clear'], ['Input', '−10 dB below mixer clip, CH1 only'], ['Front panel', 'CLIP dark · PROTECT dark'], ['Power sequence', 'Correct'],
+      ['Ventilation', 'Clear'], ['Input', '10 dB below mixer clip, CH1 only'], ['Front panel', 'CLIP dark · PROTECT dark'], ['Power sequence', 'Correct'],
     ].map(([label, value]) => ({ label, value })),
     answer: 'normal',
-    explain: 'Everything checks out: a documented bridge wiring, an 8 Ω load that meets the usual bridged minimum, real speaker cable, clear airflow, healthy input level. Not every rack has a fault — knowing when to leave it alone is a skill. On a speakON output, which pins carry the bridged signal differs from amplifier to amplifier: check the amp’s manual, as this rack did.',
+    explain: 'Everything checks out: bridge wiring that follows the manual, an 8 Ω load that meets the usual bridged minimum, real speaker cable, clear airflow, and a healthy input level. Not every rack has a fault — knowing when to leave it alone is a skill. On a speakON output, which pins carry the bridged signal differs from amplifier to amplifier: check the amp’s manual, as was done for this rack.',
   },
   {
     id: 'rk-vent', title: 'Rack 3',
     readout: [
       ['Load', '8 Ω per channel'], ['Mode', 'Stereo'], ['Speaker cable', '12 AWG speaker cable'],
-      ['Ventilation', 'Rack rear door closed, road-case foam against the intake'], ['Input', '−8 dB below mixer clip'], ['Front panel', 'THERMAL amber after 40 minutes'], ['Power sequence', 'Correct'],
+      ['Ventilation', 'Rack rear door closed, road-case foam against the intake'], ['Input', '8 dB below mixer clip'], ['Front panel', 'THERMAL amber after 40 minutes'], ['Power sequence', 'Correct'],
     ].map(([label, value]) => ({ label, value })),
     answer: 'blocked-vent',
-    explain: 'The load and levels are fine; the amplifier simply cannot breathe. Heat builds until thermal limiting engages. Open the airflow path — the amber indicator is the amplifier asking for exactly that.',
+    explain: 'The load and levels are fine; the problem is blocked airflow. Heat builds until thermal limiting engages, and the amber THERMAL light is the warning. Open the airflow path.',
   },
   {
     id: 'rk-miswire', title: 'Rack 4',
     readout: [
       ['Load', '8 Ω per channel'], ['Mode', 'Stereo'], ['Speaker cable', '12 AWG'], ['Wiring', 'Both channels’ negative terminals tied together at the patch panel “for a common ground”'],
-      ['Ventilation', 'Clear'], ['Input', '−8 dB'], ['Front panel', 'PROTECT lit on power-up'], ['Power sequence', 'Correct'],
+      ['Ventilation', 'Clear'], ['Input', '8 dB below mixer clip'], ['Front panel', 'PROTECT lit on power-up'], ['Power sequence', 'Correct'],
     ].map(([label, value]) => ({ label, value })),
     answer: 'output-miswired',
     explain: 'Output negatives are not guaranteed to be ground — on many designs they carry signal. Tying them together can short output stages, which is why PROTECT lit immediately. Undo the “common ground” and wire each channel independently.',
@@ -482,16 +482,16 @@ export const RACK_SCENARIOS: RackScenario[] = [
     id: 'rk-cable', title: 'Rack 5',
     readout: [
       ['Load', '8 Ω per channel'], ['Mode', 'Stereo'], ['Speaker cable', 'Shielded ¼" instrument cable, 15 m runs'],
-      ['Ventilation', 'Clear'], ['Input', '−8 dB'], ['Front panel', 'CLIP dark · PROTECT dark'], ['Symptom', 'Cable warm to the touch, weak low end'],
+      ['Ventilation', 'Clear'], ['Input', '8 dB below mixer clip'], ['Front panel', 'CLIP dark · PROTECT dark'], ['Symptom', 'Cable warm to the touch, weak low end'],
     ].map(([label, value]) => ({ label, value })),
     answer: 'instrument-cable',
-    explain: 'Instrument cable is thin shielded signal wire. Over 15 m at speaker currents it wastes power as heat in the conductor and its resistance robs damping — the warm cable and soft bass are the giveaways. Use proper speaker cable sized for the run.',
+    explain: 'Instrument cable is thin shielded signal wire. Over 15 m at speaker currents, it wastes power as heat in the conductor, and its resistance weakens the amplifier’s control of the speaker cone (damping). The warm cable and weak bass are the giveaways. Use proper speaker cable sized for the run.',
   },
   {
     id: 'rk-upstream', title: 'Rack 6',
     readout: [
       ['Load', '8 Ω per channel'], ['Mode', 'Stereo'], ['Speaker cable', '12 AWG'], ['Ventilation', 'Clear'],
-      ['Input', 'Mixer master meters pinned red; amplifier input attenuators at −20 dB'], ['Front panel', 'CLIP dark'], ['Symptom', 'Harsh, distorted sound at modest volume'],
+      ['Input', 'Mixer master meters pinned in the red; amplifier input attenuators at −20 dB'], ['Front panel', 'CLIP dark'], ['Symptom', 'Harsh, distorted sound at modest volume'],
     ].map(([label, value]) => ({ label, value })),
     answer: 'upstream-clip',
     explain: 'The amplifier’s CLIP light is dark because the amplifier is NOT clipping — it is faithfully reproducing a signal that was already clipped at the mixer. Turning the amplifier down cannot fix distortion that happened upstream; fix the mixer gain structure.',
@@ -500,10 +500,10 @@ export const RACK_SCENARIOS: RackScenario[] = [
     id: 'rk-normal2', title: 'Rack 7',
     readout: [
       ['Load', '4 Ω per channel (two 8 Ω cabinets in parallel)'], ['Mode', 'Stereo, amplifier rated to 4 Ω'], ['Speaker cable', '12 AWG'],
-      ['Ventilation', 'Clear, 1U gap above'], ['Input', '−6 dB below mixer clip'], ['Front panel', 'CLIP flickers on the loudest peaks only'], ['Power sequence', 'Correct'],
+      ['Ventilation', 'Clear, 1U gap above'], ['Input', '6 dB below mixer clip'], ['Front panel', 'CLIP flickers on the loudest peaks only'], ['Power sequence', 'Correct'],
     ].map(([label, value]) => ({ label, value })),
     answer: 'normal',
-    explain: 'A 4 Ω load on an amplifier rated for it, real cable, and airflow. A CLIP light that only flickers briefly on the very loudest peaks may be acceptable on some amplifiers (check its manual), and many engineers would still trim the input a little for headroom. A CLIP light that stays lit, or lights on ordinary passages, is not acceptable.',
+    explain: 'Nothing is wrong here: the amplifier is rated for a 4 Ω load, the cable is real speaker cable, and the airflow is clear. A CLIP light that only flickers briefly on the very loudest peaks may be acceptable on some amplifiers (check the manual), and many engineers would still trim the input a little for headroom. A CLIP light that stays lit, or lights on ordinary passages, is not acceptable.',
   },
 ];
 
@@ -512,10 +512,10 @@ export const RACK_SCENARIOS: RackScenario[] = [
 export type SpecCondition = 'load' | 'channels' | 'bandwidth' | 'thd' | 'duration';
 
 export const SPEC_CONDITIONS: { key: SpecCondition; label: string; why: string }[] = [
-  { key: 'load', label: 'Load impedance', why: 'Power into 4 Ω and into 8 Ω are different numbers for the same amplifier.' },
-  { key: 'channels', label: 'Channels driven', why: 'One channel driven flatters the supply; all channels driven is the honest case.' },
-  { key: 'bandwidth', label: 'Frequency range', why: '“1 kHz only” hides what happens at 20 Hz where the supply works hardest.' },
-  { key: 'thd', label: 'Distortion threshold', why: 'Power “at 10% THD” is a clipped, unusable rating; 0.1% or 1% is meaningful.' },
+  { key: 'load', label: 'Load impedance', why: 'The same amplifier has one power figure into 4 Ω and a different one into 8 Ω.' },
+  { key: 'channels', label: 'Channels driven', why: 'With only one channel driven, the supply has an easy job and the number looks better. Driving all channels is the honest test.' },
+  { key: 'bandwidth', label: 'Frequency range', why: '“1 kHz only” hides what happens at 20 Hz, where the supply works hardest.' },
+  { key: 'thd', label: 'Distortion threshold', why: 'A power rating “at 10% THD” is measured with the output badly clipped, so it is not usable power. A rating at 0.1% or 1% is meaningful.' },
   { key: 'duration', label: 'Continuous vs burst', why: 'Short bursts avoid heat and supply sag; continuous ratings are what you can lean on.' },
 ];
 
@@ -531,8 +531,8 @@ export const SPEC_SHEETS: SpecSheet[] = [
   {
     id: 'sp-marketing',
     lines: ['“1200 W PEAK POWER!”', 'Bridgeable', 'Frequency response 20 Hz – 20 kHz'],
-    missing: ['load', 'channels', 'thd', 'duration'],
-    verdict: 'A peak figure with no load, no channel count, no distortion threshold and no duration is marketing, not a rating. The frequency-response line describes bandwidth, not power test conditions.',
+    missing: ['load', 'channels', 'bandwidth', 'thd', 'duration'],
+    verdict: 'A peak figure with no load, no channel count, no frequency range, no distortion threshold and no duration is marketing, not a rating. The frequency-response line shows which frequencies the amplifier passes. It does not say the 1200 W was measured across that range.',
   },
   {
     id: 'sp-proper',
@@ -544,7 +544,7 @@ export const SPEC_SHEETS: SpecSheet[] = [
     id: 'sp-partial',
     lines: ['500 W RMS', '4 Ω', 'THD 0.05% at 1 kHz'],
     missing: ['channels', 'bandwidth', 'duration'],
-    verdict: '“RMS watts” is shorthand for continuous power under conditions — but which? No channel count, a single 1 kHz test tone instead of full bandwidth, and no statement of duration. Better than a peak claim; still not complete.',
+    verdict: '“RMS watts” usually means continuous power, but this sheet never says how long the test ran. It also gives no channel count, and it uses a single 1 kHz test tone instead of full bandwidth. It is better than a peak claim, but still not complete.',
   },
 ];
 
@@ -561,11 +561,11 @@ export type WaveKind =
 export const WAVE_KINDS: { key: WaveKind; label: string; evidence: string; alsoAccept?: WaveKind[] }[] = [
   { key: 'clean', label: 'Clean output', evidence: 'A smooth sine that follows the input with room below the rail lines — nothing flattened, nothing missing at zero.', alsoAccept: ['classd-filtered'] },
   { key: 'voltage-clip', label: 'Voltage clipping', evidence: 'Flat tops sitting at the rail lines (a real output stage stops a volt or two short of them). The supply ran out of volts.' },
-  { key: 'crossover', label: 'Crossover distortion', evidence: 'A flat step or kink right at the zero crossing; the peaks are untouched. Output-stage handoff, not the rails.' },
+  { key: 'crossover', label: 'Crossover distortion', evidence: 'A flat step or kink right at the zero crossing; the peaks are untouched. The cause is the handoff in the output stage, not the rails.' },
   { key: 'current-limit', label: 'Current limiting', evidence: 'Flat tops BELOW the rail lines with voltage to spare above them. The output stage would not pass more current.' },
   { key: 'sag', label: 'Supply sag', evidence: 'Clipping that begins below the nominal rails because the rails themselves drooped under sustained load — the rail lines have moved inward.' },
   { key: 'classd-raw', label: 'Class D switching (before the filter)', evidence: 'Only two levels, pulses of changing width — the audio is in the widths, not the height.' },
-  { key: 'classd-filtered', label: 'Normal filtered Class D output', evidence: 'A clean audio waveform — the switching has been averaged away. Indistinguishable from any clean output at this zoom, which is the point.', alsoAccept: ['clean'] },
+  { key: 'classd-filtered', label: 'Normal filtered Class D output', evidence: 'A clean audio waveform — the switching has been averaged away. At this zoom it looks the same as any clean output, because the filter has done its job.', alsoAccept: ['clean'] },
   { key: 'protect', label: 'Protection / mute', evidence: 'A flat line at zero with input still present: the output relay has opened. Nothing is reaching the load.' },
 ];
 
@@ -590,8 +590,8 @@ export const APP_SCENARIOS: AppScenario[] = [
     id: 'ap-portable', title: 'Battery-powered portable speaker',
     brief: 'Runs on a small battery for hours; must stay cool inside a sealed enclosure.',
     accepted: ['D'],
-    reasoning: { D: 'Efficiency is the whole game on a battery: Class D wastes the least energy as heat and needs little heatsinking in a sealed box.' },
-    rejected: { A: 'Class A burns most of the battery as heat even at idle.', AB: 'Workable, but its dissipation shortens battery life and needs a heatsink the enclosure cannot spare.', C: 'Not an audio amplifier.', TUBE: 'Heater power and heat alone rule it out.' },
+    reasoning: { D: 'Efficiency matters most on a battery: Class D wastes the least energy as heat and needs little heatsinking in a sealed box.' },
+    rejected: { A: 'Class A burns most of the battery as heat even at idle.', AB: 'Workable, but its dissipation shortens battery life and needs a heatsink the enclosure has no room for.', C: 'Not an audio amplifier.', TUBE: 'Heater power and heat alone rule it out.' },
   },
   {
     id: 'ap-sub', title: 'Touring subwoofer amplifier',
@@ -604,8 +604,8 @@ export const APP_SCENARIOS: AppScenario[] = [
     id: 'ap-monitor', title: 'Studio-monitor amplifier',
     brief: 'Moderate power, low distortion at low levels, sits on a desk near the listener.',
     accepted: ['AB', 'D'],
-    reasoning: { AB: 'Properly biased AB is linear at low levels, quiet, and moderate power keeps heat manageable — a classic choice.', D: 'A well-implemented Class D with a good filter and feedback is equally valid and runs cooler; implementation quality decides, not the class letter.' },
-    rejected: { A: 'Defensible in a purist design, but the heat and idle draw on a desk are a real cost for no guaranteed benefit.', C: 'Not an audio amplifier.', TUBE: 'Possible, but heat, output transformer and maintenance make it an unusual monitor choice.' },
+    reasoning: { AB: 'Properly biased AB is quiet and linear at low levels, and moderate power keeps the heat manageable — a classic choice.', D: 'A well-implemented Class D with a good filter and feedback is equally valid and runs cooler; implementation quality decides, not the class letter.' },
+    rejected: { A: 'Some purist designs do this, but the heat and idle power draw on a desk are a real cost for no guaranteed benefit.', C: 'Not an audio amplifier.', TUBE: 'Possible, but the heat, the output transformer, and the maintenance make it an unusual choice for a monitor.' },
   },
   {
     id: 'ap-classroom', title: 'Educational Class A circuit',
@@ -618,22 +618,22 @@ export const APP_SCENARIOS: AppScenario[] = [
     id: 'ap-rf', title: 'RF transmitter output stage',
     brief: 'One carrier frequency, high efficiency, driving an antenna through a tuned network.',
     accepted: ['C', 'D'],
-    reasoning: { C: 'A single tuned frequency is exactly what Class C recovers — its tank rings at the carrier and the short pulses keep dissipation low.', D: 'Switching-mode RF amplifiers exist for the same efficiency reasons; defensible at some frequencies.' },
+    reasoning: { C: 'A single tuned frequency is exactly what Class C recovers — its tank rings at the carrier and the short pulses keep dissipation low.', D: 'Switching RF amplifiers exist because they waste little power, so this choice is defensible at some frequencies.' },
     rejected: { A: 'Works but wastes most of the power as heat.', AB: 'Linear RF amplifiers exist, but for a constant carrier the efficiency of C wins.', TUBE: 'Tubes are used in RF — but the question is the operating class; a tube can run Class C.' },
   },
   {
     id: 'ap-guitar', title: 'Tube guitar amplifier',
     brief: 'The player wants the classic overdrive character and feel of a tube output stage.',
     accepted: ['TUBE', 'AB', 'A'],
-    reasoning: { TUBE: 'The brief names the device: tube stages (usually push-pull AB, sometimes single-ended A) with an output transformer deliver the sought-after saturation behavior.', AB: 'Most tube guitar amplifiers run their output tubes in push-pull Class AB.', A: 'Small single-ended tube amplifiers run Class A — the low-watt classic.' },
+    reasoning: { TUBE: 'The brief names the device: tube stages (usually push-pull AB, sometimes single-ended A) with an output transformer give the overdrive sound and feel the player wants.', AB: 'Most tube guitar amplifiers run their output tubes in push-pull Class AB.', A: 'Small single-ended tube amplifiers run Class A — the low-watt classic.' },
     rejected: { D: 'Can model the sound, but the brief asks for the tube stage itself.', C: 'Not an audio amplifier.' },
   },
   {
     id: 'ap-install', title: 'Compact multichannel installation amplifier',
     brief: 'Eight channels in one rack unit, running all day in a closed equipment closet.',
     accepted: ['D'],
-    reasoning: { D: 'Eight channels of linear amplification would not fit the heat budget of one rack unit in a closet; switching stages make the density and the always-on duty possible.' },
-    rejected: { A: 'Heat and size are impossible here.', AB: 'Eight AB channels in 1U would thermally limit constantly.', C: 'Not an audio amplifier.', TUBE: 'Neither the size nor the maintenance fits.' },
+    reasoning: { D: 'Eight channels of linear amplification would not fit the heat budget of one rack unit in a closet; switching stages run cool enough to be packed that tightly and left on all day.' },
+    rejected: { A: 'It would be far too hot and too big for one rack unit.', AB: 'Eight AB channels in 1U would be in thermal limiting constantly.', C: 'Not an audio amplifier.', TUBE: 'Neither the size nor the maintenance fits.' },
   },
 ];
 
@@ -667,7 +667,7 @@ export const FAULT_COPY: Record<FaultId, { title: string; detected: string; acti
     title: 'LOAD BELOW RATED MINIMUM',
     detected: 'The connected load is below the amplifier’s minimum impedance rating.',
     action: 'Current demand rises beyond design limits; expect protection, limiting, or heat.',
-    check: 'Recount the speakers and wiring — parallel loads drop fast. Bridge mode halves the per-channel load again.',
+    check: 'Recount the speakers and recheck the wiring — every speaker added in parallel lowers the total impedance. Bridge mode also halves the impedance each channel sees.',
   },
   'overcurrent': {
     title: 'OVERCURRENT',
@@ -685,7 +685,7 @@ export const FAULT_COPY: Record<FaultId, { title: string; detected: string; acti
     title: 'THERMAL SHUTDOWN',
     detected: 'Heatsink temperature passed the shutdown threshold.',
     action: 'Output mutes until the amplifier cools.',
-    check: 'Clear the ventilation path, reduce sustained level, verify the load. Repeated resets without a fix cook the amplifier.',
+    check: 'Clear the ventilation path, reduce the sustained level, and verify the load. Repeated resets without a fix cook the amplifier.',
   },
   'thermal-limiting': {
     title: 'THERMAL LIMITING',

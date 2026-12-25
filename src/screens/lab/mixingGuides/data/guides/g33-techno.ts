@@ -11,18 +11,18 @@ export const GUIDE: MixingGuide = {
   "id": "techno",
   "num": 33,
   "title": "Techno",
-  "expects": "The audience wants hypnosis, repetition and a body-felt kick, not a show.",
+  "expects": "The audience wants a hypnotic, repeating groove and a kick they feel in the body, not a show.",
   "glance": {
     "origin": "Detroit, USA, mid-1980s (Juan Atkins, Derrick May, Kevin Saunderson); Berlin after the Wall fell in 1989 (Hard Wax, Tresor 1991, Ostgut, Berghain 2004)",
-    "tempo": "120–135 BPM classic Detroit and Berlin; dub (echo-heavy remix style) techno 115–125; peak-time 128–138; hard/industrial 140–160+",
+    "tempo": "120–135 BPM classic Detroit and Berlin; dub techno (with the heavy echo of dub remixes) 115–125; peak-time 128–138; hard/industrial 140–160+",
     "ensemble": "Solo DJ (2–4 decks, mixer) or solo/duo live act (drum machine, synths, sampler/laptop, effects, DJ-style mixer)",
-    "priority": "The kick and the low end: a mono, solid, physical four-on-the-floor that never distorts over hours",
+    "priority": "The kick and the low end: a solid, physical kick on every beat (four-on-the-floor), in mono, that stays free of distortion for hours",
     "liveSpl": "Dancefloor typically 98–103 dBA LAeq,15min, 115–125 dBC; German rules cap the loudest audience position at 99 dBA LAeq,30min",
     "studioLoudness": "Club masters commonly −9 to −6 LUFS-I (hard techno louder); vinyl around −9 LUFS short-term max; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Techno is functional dance music for long nights: a DJ or live act holds a room for two to eight hours, and at Berghain a party can run from Saturday night to Monday morning. Its roots are political and futurist. The Belleville Three fused Kraftwerk, electro and funk in post-industrial Detroit, and Underground Resistance framed techno as resistance and self-ownership. Berlin added post-reunification warehouse culture: bunkers and power stations, stickers over phone cameras, an inward-looking dancefloor. The audience wants hypnosis, repetition and a body-felt kick, not a show. Listeners notice at once when the kick distorts or loses weight, the system turns harsh at 2–5 kHz after hour three, the low end doubles up in a transition, a live act jumps in level over the previous DJ, or the room is loud but not deep."
+      "text": "Techno is functional dance music for long nights: a DJ or live act holds a room for two to eight hours, and at Berghain a party can run from Saturday night to Monday morning. Its roots are political and futurist. The Belleville Three (Juan Atkins, Derrick May and Kevin Saunderson) fused Kraftwerk, electro and funk in post-industrial Detroit, and Underground Resistance framed techno as resistance and self-ownership. Berlin added post-reunification warehouse culture: bunkers and power stations, stickers over phone cameras, an inward-looking dancefloor. The audience wants a hypnotic, repeating groove and a kick they feel in the body, not a show. Listeners notice at once when the kick distorts or loses weight, the system turns harsh at 2–5 kHz after hour three, the low end doubles up in a transition, a live act jumps in level over the previous DJ, or the room is loud but not deep."
     }
   ],
   "instruments": [
@@ -64,7 +64,7 @@ export const GUIDE: MixingGuide = {
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: kick, sub/bass, hats and percussion, claps and stabs, synths and pads, atmospheres and FX returns. The kick owns the beat (fundamental typically 45–65 Hz, punch at 80–120 Hz). The bass or rumble lives between kicks, ducked so the two never sum. Everything below about 100–120 Hz is mono. Hats and percussion carry the groove and can spread wide; pads and reverbs fill the sides. Most club dancers are off-axis, so keep key information near the center. A techno system usually runs subs several dB hotter than a rock tuning, but pull back 200–400 Hz to stay clear in concrete rooms."
+      "text": "Hierarchy, loudest to quietest: kick, sub/bass, hats and percussion, claps and stabs, synths and pads, atmospheres and FX returns. The kick owns the beat (fundamental typically 45–65 Hz, punch at 80–120 Hz). The bass or rumble lives between kicks, ducked so the two never pile up. Everything below about 100–120 Hz is mono. Hats and percussion carry the groove and can spread wide; pads and reverbs fill the sides. Most club dancers are off-axis, so keep key information near the center. A techno system usually runs subs several dB hotter than a rock tuning, but pull back 200–400 Hz to stay clear in concrete rooms."
     }
   ],
   "eq": {
@@ -109,7 +109,7 @@ export const GUIDE: MixingGuide = {
         "source": "Chord stabs / pads",
         "cut": "HPF 150–250 Hz; carve 2–4 kHz if competing with hats",
         "boost": "Usually none; sweep a band-pass filter at 300 Hz–3 kHz for movement",
-        "notes": "Dub (echo-heavy remix style) stabs often band-passed around 450 Hz before delay"
+        "notes": "Dub stabs are often band-passed around 450 Hz before the delay"
       },
       {
         "source": "Noise / FX / risers",
@@ -134,7 +134,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "6:1–10:1",
         "attackRelease": "1–5 ms / 40–80 ms",
         "gainReduction": "8–12 dB on the parallel path",
-        "notes": "Blend 15–30% for density; dry keeps the transient"
+        "notes": "Blend 15–30% for density; the dry signal keeps the transient"
       },
       {
         "source": "Sidechain duck (bass, pads, reverbs)",
@@ -187,7 +187,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Saturation is a core tone tool on the kick, reverb tail and drum bus. Gates are rare except on noisy hardware."
+        "text": "Saturation is one of the main ways to shape the tone of the kick, reverb tail and drum bus. Gates are rare except on noisy hardware."
       }
     ]
   },
@@ -200,7 +200,7 @@ export const GUIDE: MixingGuide = {
         "amount": "Moderate–heavy in warehouse/hypnotic styles"
       },
       {
-        "effect": "Dub (echo-heavy remix style) chord delay",
+        "effect": "Dub chord delay",
         "appliedTo": "Stabs, chords",
         "setting": "Dotted 1/8 (same as 3/16), 40–70% feedback, band-pass 300 Hz–3 kHz, fed into a short reverb",
         "amount": "Heavy, ridden live"
@@ -213,7 +213,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "effect": "Plate / short room",
-        "appliedTo": "Clap, kick depth",
+        "appliedTo": "Clap, and kick for depth",
         "setting": "0.6–1.2 s, 10–30 ms pre-delay",
         "amount": "Subtle"
       },
@@ -227,7 +227,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Filter sweeps",
         "appliedTo": "Bass, chords, whole mix (DJ mixer)",
         "setting": "HPF/LPF with moderate resonance",
-        "amount": "Performance tool"
+        "amount": "As much as the performance needs"
       },
       {
         "effect": "Bitcrush / distortion",
@@ -238,19 +238,19 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Mono any reverb or delay content below 150 Hz. On a live act, keep returns on the mixer so the artist can throw them by hand."
+        "text": "Make any reverb or delay below 150 Hz mono. For a live act, keep returns on the mixer so the artist can throw them by hand."
       }
     ]
   },
   "vocals": [
     {
-      "text": "Most techno is instrumental. Vocals appear as samples, spoken phrases, chopped loops or processed shouts rather than a lead singer. Treat them as another instrument: HPF 150–200 Hz, band-limit or distort for character, and send to tempo delays. Intelligibility matters only for a hook phrase, and pitch correction is irrelevant unless the vocal is tonal. Live, a talk mic is rarely used; if needed, use a dynamic mic with a 150 Hz HPF on a fader the booth controls. Many Berlin clubs prefer no microphone at all."
+      "text": "Most techno is instrumental. Vocals appear as samples, spoken phrases, chopped loops or processed shouts rather than a lead singer. Treat them as another instrument: HPF 150–200 Hz, band-limit or distort for character, and send to tempo delays. Intelligibility matters only for a hook phrase, and pitch correction does not matter unless the vocal is sung. Live, a talk mic is rarely used; if needed, use a dynamic mic with a 150 Hz HPF on a fader the booth controls. Many Berlin clubs prefer no microphone at all."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Large-club dancefloors commonly sit at 98–103 dBA LAeq with 115–125 dBC; a C-minus-A gap above about 20 dB means the sub is doing most of the work, which suits techno up to a point. Smaller nightclubs often average nearer 96 dBA. The ear is most sensitive, and most easily harmed, around 2–5 kHz, so harsh upper mids cost the most. German rules set 99 dBA LAeq,30min at the loudest audience position and a 135 dBC peak. Small venues may use cut-off limiters set at 85–100 dBA, so check before the night. Keep booth monitors low; they leak into the room and push DJs to redline. Nights of 6–10 hours make cumulative dose the real risk: offer earplugs and run quieter at opening and closing."
+      "text": "Large-club dancefloors commonly sit at 98–103 dBA LAeq with 115–125 dBC; a dBC reading more than about 20 dB above the dBA reading means the sub is doing most of the work, which suits techno up to a point. Smaller nightclubs often average nearer 96 dBA. The ear is most sensitive, and most easily harmed, around 2–5 kHz, so harsh upper mids do the most harm. German rules set 99 dBA LAeq,30min at the loudest audience position and a 135 dBC peak. Small venues may use cut-off limiters (they switch off the power when it gets too loud) set at 85–100 dBA, so check before the night. Keep booth monitors low; they leak into the room and push DJs to redline. Nights of 6–10 hours make the total sound dose over the whole night the real risk: offer earplugs and run quieter at opening and closing."
     },
     {
       "label": "Studio / streaming:",
@@ -277,7 +277,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Effects",
         "live": "DJ mixer FX and live-act sends; FOH adds none",
-        "studio": "Rumble, dub (echo-heavy remix style) delays, reverbs designed and automated per section"
+        "studio": "Rumble, dub delays and reverbs, designed and automated for each section"
       },
       {
         "area": "Dynamics",
@@ -303,7 +303,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Watch the DJ mixer: redlined masters drive the club limiter into distortion. Agree on a target around 0 VU (green-to-yellow meters).",
+      "text": "Watch the DJ mixer: a master output in the red drives the club limiter into distortion. Agree with the DJ on a target around 0 VU (where the meters go from green to yellow).",
       "bullet": true
     },
     {
@@ -323,7 +323,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Avoid cramming the mix. Techno breathes through space between kicks; fewer, better elements hit harder.",
+      "text": "Avoid cramming the mix. Techno needs space between the kicks, and a few good elements hit harder than many weak ones.",
       "bullet": true
     }
   ],
@@ -332,7 +332,7 @@ export const GUIDE: MixingGuide = {
     "Rhythim Is Rhythim, “Strings of Life”, 1987",
     "X-101 (Underground Resistance), “Sonic Destroyer”, 1991",
     "Basic Channel, “Phylyps Trak”, 1993",
-    "Robert Hood, “Minimal Nation”, 1994",
+    "Robert Hood, Minimal Nation, 1994",
     "Jeff Mills, “The Bells”, 1997",
     "Ben Klock, “Subzero”, 2009",
     "Paula Temple, “Colonized”, 2013"

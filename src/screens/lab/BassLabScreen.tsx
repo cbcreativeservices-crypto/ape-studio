@@ -132,9 +132,9 @@ const midiName = (m: number) => `${NOTE_NAMES[m % 12]}${Math.floor(m / 12) - 1}`
 
 const INTRO =
   'A vibrating string turns fractions into music. Fret the string and the vibrating length ' +
-  'shrinks by an exact ratio — halve it and the pitch jumps an octave. Touch a node instead ' +
-  'and the string rings a natural harmonic. The simple fractions of a string ARE the ' +
-  'consonant intervals.';
+  'shrinks by an exact ratio — halve it and the pitch jumps an octave. Lightly touch a node (a point that stays still) instead ' +
+  'and the string rings a natural harmonic. Simple fractions of a string give the ' +
+  'consonant intervals, the ones that sound smooth together.';
 
 type Mode = 'fretted' | 'harmonics';
 
@@ -422,7 +422,7 @@ export function BassLabScreen() {
       title="BASS GUITAR LAB"
       subtitle="Strings · Frets · Harmonics · Intervals"
       intro={INTRO}
-      exploreCaption="Tap the fretboard — between two frets or at a node — to choose a note (or use the FRET fader / NODE choices) — then read the fraction, watch the standing wave, and play it."
+      exploreCaption="To choose a note, tap the fretboard between two frets or at a node, or use the FRET fader or NODE choices. Then read the numbers, watch the standing wave, and play the note."
       // Screen Guide (2026-10-31): "this screen, explained" — LEARN, CHECK and
       // EXPLORE in the MODE showing (bassScreenGuides.ts). A CONCEPT lab (the
       // board is drawn from the equations, PLAY is a recording, no mic and no
@@ -494,8 +494,8 @@ export function BassLabScreen() {
             label: 'MODE',
             valueLabel: mode === 'fretted' ? 'FRETTED' : 'HARM',
             options: [
-              { id: 'fretted', label: 'FRETTED', blurb: 'Press behind a fret to SHORTEN the string: the whole series shifts up together — a new fundamental, normal notes.', onLongPress: () => openLesson('fret') },
-              { id: 'harmonics', label: 'NATURAL HARMONICS', blurb: 'Touch a node lightly and the OPEN string keeps its length but only vibrates in parts — the chimey overtones, no fundamental.', onLongPress: () => openLesson('harmonic_node') },
+              { id: 'fretted', label: 'FRETTED', blurb: 'Press behind a fret to SHORTEN the string. Its fundamental and all its harmonics move up together, and you hear a normal note.', onLongPress: () => openLesson('fret') },
+              { id: 'harmonics', label: 'NATURAL HARMONICS', blurb: 'Touch a node (a still point) lightly. The OPEN string keeps its length but vibrates only in equal parts, so you hear a chimey harmonic without the open string’s fundamental.', onLongPress: () => openLesson('harmonic_node') },
             ],
             selectedId: mode,
             onSelect: (id) => setMode(id as Mode),
@@ -565,8 +565,8 @@ export function BassLabScreen() {
         <Text style={styles.sectionHead}>WHAT YOU’RE SEEING</Text>
         <Text style={styles.caption}>
           {mode === 'fretted'
-            ? 'Frets crowd toward the bridge because each semitone is the same RATIO (2^(1/12)) — equal ratios, shrinking spacings. The wave is drawn on the vibrating length (fret → bridge).'
-            : `Touching at ${node.frac} damps every vibration mode (harmonic) WITHOUT a node there — harmonic ${node.n} (and its multiples) survives. Nodes are marked; the string rings over its FULL length.`}
+            ? 'Frets crowd toward the bridge because each semitone is the same RATIO (2^(1/12)), so each step is the same share of a shorter string. The wave is drawn on the vibrating length, from the fret to the bridge.'
+            : `Touching at ${node.frac} stops every harmonic WITHOUT a node there, so only harmonic ${node.n} and its multiples survive. Nodes are marked; the string rings over its FULL length.`}
         </Text>
       </View>
 
@@ -578,8 +578,8 @@ export function BassLabScreen() {
         {mode === 'fretted' ? (
           <Text style={styles.readRow}>
             Vibrating length: {(vibFrac * 100).toFixed(1)}% of the string
-            {fracInfo ? `  (${fracInfo.frac} → ratio ${fracInfo.ratio})` : ''} — {INTERVALS[fret]} above the open
-            string ({fret} semitone{fret === 1 ? '' : 's'}).
+            {fracInfo ? `  (${fracInfo.frac} → ratio ${fracInfo.ratio})` : ''}. Interval from the open
+            string: {INTERVALS[fret]} ({fret} semitone{fret === 1 ? '' : 's'}).
           </Text>
         ) : (
           <Text style={styles.readRow}>
@@ -588,9 +588,9 @@ export function BassLabScreen() {
         )}
         <Text style={styles.readRow}>
           {mode === 'fretted'
-            ? 'String wave: λ = 2 × vibrating length (one lobe over fret → bridge).'
+            ? 'String wave: λ = 2 × vibrating length (one lobe from fret to bridge).'
             : `String wave: λ = 2 × full length ÷ ${node.n} (harmonic ${node.n} rings in ${node.n} lobes over the whole string).`}
-          {' '}Sound wave in air: λ = {SPEED_OF_SOUND}/{soundHz.toFixed(0)} ≈ {airWavelen.toFixed(2)} m
+          {' '}Sound wave in air: λ = {SPEED_OF_SOUND}/{soundHz.toFixed(3)} ≈ {airWavelen.toFixed(2)} m
         </Text>
       </View>
 
@@ -621,7 +621,7 @@ export function BassLabScreen() {
             {/* The guard filter is on the string model only — the recording
                 plays unfiltered, so its line names no filter and no dB. */}
             {source === 'model'
-              ? `The string model plays through a ${SPEAKER_HPF_HZ} Hz high-pass filter on the phone speaker: its ${soundHz.toFixed(0)} Hz fundamental is reduced by ${Math.abs(speakerGuardDb(soundHz)).toFixed(1)} dB — you mostly hear its harmonics. Use headphones for the true low end.`
+              ? `The string model plays through a ${SPEAKER_HPF_HZ} Hz high-pass filter on the phone speaker: its ${soundHz.toFixed(0)} Hz fundamental is reduced by ${Math.abs(speakerGuardDb(soundHz)).toFixed(1)} dB${mode === 'fretted' && additiveReady ? ' — you mostly hear its harmonics' : ', and this tone has no other harmonics to hear, so it may be very quiet'}. Use headphones for the true low end.`
               : `A phone speaker barely reproduces a ${soundHz.toFixed(0)} Hz fundamental — you mostly hear its harmonics. Use headphones for the true low end.`}
           </Text>
         ) : null}
@@ -633,7 +633,7 @@ export function BassLabScreen() {
         spec={{
           question: 'Fretting at the 7th fret and touching the node at 1/3 both raise the pitch. What\u2019s the difference?',
           options: [
-            'Fretting shortens the string; the touch keeps full length but forces 3 lobes',
+            'Fretting shortens the string; a touch keeps the full length but forces 3 lobes',
             'Nothing: both make the same note in the same way on the string',
             'The harmonic is the same note, only quieter and a little duller',
           ],
@@ -641,16 +641,16 @@ export function BassLabScreen() {
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
             1: 'Switch MODE between FRETTED and NATURAL HARMONICS and watch the string: the lobes are not the same.',
-            2: 'Loudness is not what the picture shows changing. Switch MODE and compare the vibrating length and the lobes.',
+            2: 'The picture does not show loudness. Switch MODE and compare the vibrating length and the lobes.',
           },
           reveal:
-            'The fret moves the nut: a shorter string with its own full harmonic series. The node touch keeps the whole string ringing but kills every vibration mode (harmonic) WITHOUT a node there — only H3, H6, H9 survive. Same pitch class, different physics, different tone.',
+            'Fretting works like moving the nut: you get a shorter string with its own full harmonic series. Touching the node keeps the whole string ringing but stops every harmonic WITHOUT a node there, so only H3, H6, H9 and so on survive. Both notes have the same letter name, but the harmonic is an octave higher and has a different tone.',
           wrongHint: 'Switch MODE and watch the lobes: 1 big lobe vs 3 equal ones.',
         }}
       />
       <CheckQuestion
         spec={{
-          question: 'The 5th harmonic\u2019s readout shows \u2248G\u266F3 \u221214\u00A2. Why the \u2248?',
+          question: 'On STRING E, the 5th harmonic\u2019s readout shows \u2248G\u266F3 \u221214\u00A2. Why the \u2248?',
           options: [
             '5 × the fundamental lands 14 cents flat of the tempered note',
             'The string is slightly out of tune with the rest of the bass',
@@ -663,7 +663,7 @@ export function BassLabScreen() {
             2: 'FREQ shows the exact value. Compare 5 × 41.2 = 206.0 Hz with the tempered G♯3 at 207.65 Hz.',
           },
           reveal:
-            'Harmonics are EXACT integer multiples — it is the piano\u2019s equal-tempered grid that bends notes to fit 12 keys. H5 (a pure major third) sits 14\u00A2 flat of the tempered third: the string is honest, the keyboard compromises.',
+            'Harmonics are EXACT whole-number multiples of the fundamental. A piano is tuned in 12 equal steps per octave, so most of its notes do not land exactly on them. H5 (a pure major third) sits 14\u00A2 flat of the piano\u2019s major third, so the \u2248 says the note name is only close.',
           wrongHint: 'Compare 5 \u00D7 41.2 = 206.0 Hz with the tempered G\u266F3 at 207.65 Hz.',
         }}
       />

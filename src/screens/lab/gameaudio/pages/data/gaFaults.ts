@@ -104,7 +104,7 @@ export const FAULTS: readonly FaultDef[] = [
       'The next line is marked FAULT, and it names a file.',
       'Open FIX and choose DOOR FILE. The door event can point at one of two files. One of them is not in the build.',
     ],
-    why: 'The game posted the event correctly. The file the event pointed to was not in the build, so the door layer could not play. Only the rattle layer played. The picture changed all the same; only the log showed the problem. Your second press proved the fix: its START line names the door’s file.',
+    why: 'The game posted the event correctly. The file the event pointed to was not in the build, so the door layer could not play. Only the rattle layer played. The picture changed all the same; only the log showed why the sound was missing. Your second press proved the fix: its START line names the door’s file.',
     need: 1,
     prove: 1,
     retest: 'In TEST, press the door key again. Read the START line: it now names the door’s file.',
@@ -116,7 +116,7 @@ export const FAULTS: readonly FaultDef[] = [
   },
   {
     id: 'wrongBus',
-    title: 'FAULT 2 · THE GUIDE SPEAKS, NOTHING TURNS DOWN',
+    title: 'FAULT 2 · THE GUIDE SPEAKS, BUT NOTHING GETS QUIETER',
     goal: 'Fault 2 fixed: the guide’s voice',
     symptom: 'Start the fault. In TEST, switch GENERATOR 1 on so that something is playing, then press GUIDE LINE. The caption appears and the line starts, but the log prints no DUCK line and the generator stays at full level. Read which bus the line went to.',
     hints: [
@@ -124,7 +124,7 @@ export const FAULTS: readonly FaultDef[] = [
       'This one ends “→ EFFECTS bus”.',
       'The duck acts only for a line on the DIALOGUE bus. Open FIX and choose VOICE BUS.',
     ],
-    why: 'The line itself was fine, and it played. It was sent to the effects bus, so the mix did not treat it as speech and nothing turned down. A good sound can still fail through its routing. Played again after the fix, the line went to the DIALOGUE bus and the log printed DUCK on.',
+    why: 'The line itself was fine, and it played. It was sent to the effects bus, so the mix did not treat it as speech and nothing was turned down. A good sound can still fail through its routing. Played again after the fix, the line went to the DIALOGUE bus and the log printed DUCK on.',
     need: 1,
     prove: 1,
     retest: 'In TEST, press GUIDE LINE again (if the guide is still speaking, wait until the line ends). Read the bus at the end of its START line, and the DUCK line.',
@@ -141,7 +141,7 @@ export const FAULTS: readonly FaultDef[] = [
     symptom: 'Start the fault. In TEST, press STEP: GUIDE three times or more and read the START lines. Each one names the same take, and each step sounds exactly like the one before.',
     hints: [
       'Each footstep START line names its take, for example “take 1 of 4”.',
-      'With the fault in, the take number does not change.',
+      'While the fault is active, the take number does not change.',
       'Open FIX and choose TAKES.',
     ],
     why: 'Four takes were in the build, but the event played only the first. The ear notices an exact repeat very quickly. With variation on, the take changes from step to step, and level and pitch move a little each time.',

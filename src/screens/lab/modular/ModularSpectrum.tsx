@@ -84,7 +84,7 @@ export function ModularSpectrum({
             {/* frequency axis */}
             {[100, 1000, 10000].map((f) => (
               <SvgText key={f} x={xOf(f)} y={H - 5} fill={colors.textMuted} fontSize={9} fontFamily={fonts.barlowCondensedMedium} textAnchor="middle">
-                {f >= 1000 ? `${f / 1000}k` : `${f}`} Hz
+                {f >= 1000 ? `${f / 1000} k` : `${f} `}Hz
               </SvgText>
             ))}
             {/* The VCO's harmonics (grey) and what survives the VCF (amber). */}

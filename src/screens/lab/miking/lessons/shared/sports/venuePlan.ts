@@ -330,7 +330,7 @@ export const reachable = (arc: TurnArc, p: P2): boolean => inArc(arc, degOf({ x:
 
 export type CoverageTag = 'detail' | 'ambience' | 'unavailable';
 export const COVERAGE_WORDS: Readonly<Record<CoverageTag, { label: string; short: string; blurb: string }>> = {
-  detail: { label: 'Useful detail', short: 'DETAIL', blurb: 'An action mic gives usable detail here, after listening.' },
+  detail: { label: 'Useful detail', short: 'DETAIL', blurb: 'An action mic gives usable detail here. On a real day, listen to confirm it.' },
   ambience: { label: 'Ambience only', short: 'AMBIENCE', blurb: 'Only the ambience bed carries this zone: no action mic reaches it well.' },
   unavailable: { label: 'Unavailable', short: 'NONE', blurb: 'Nothing covers it from an approved place: say so, and plan the handoff.' },
 };
@@ -345,9 +345,9 @@ export const CLEAR_ZONE_WORDS = 'typical clear zone — check your event’s rul
 /** A badge's words (one meaning each). */
 export const BADGE_WORDS: Readonly<Record<Badge['kind'], string>> = {
   noAttach: 'No mic, camera or anything else attached here.',
-  approvalOnly: 'Only with express approval and a reviewed fixture.',
+  approvalOnly: 'Attach a mic or anything else here only with express approval and a reviewed fixture to hold it.',
   noHardware: 'No hardware facing the play.',
-  liveBall: 'May be live-ball territory: a ball can arrive here.',
+  liveBall: 'This may be live-ball territory, and a ball can arrive here.',
 };
 
 /* ── Lab 7b group 3 (lab7-g6): more surfaces and the plan silhouettes ── */

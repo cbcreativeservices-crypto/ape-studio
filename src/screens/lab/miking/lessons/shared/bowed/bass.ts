@@ -64,7 +64,7 @@ const base = (right: 'pluck' | 'bow'): BowedModelOpts => ({
   front: ax.z,
   clearance: CLEAR.body,
   surfaces,
-  variants: [{ id: 'standing', label: 'STANDING', blurb: 'The bassist stands behind the bass, its back resting against the body, the endpin on the floor.' }],
+  variants: [{ id: 'standing', label: 'STANDING', blurb: 'The bassist stands behind the bass. The back of the bass rests against the bassist’s body, and the endpin is on the floor.' }],
 });
 
 export const BASS_PLUCK_MODEL: InstrumentModel = bowedModel(BASS_PLUCK, base('pluck'));
@@ -91,8 +91,8 @@ export const BASS_FRONT: ZoneT = {
   aim: { maxOffAxis: 25, prov: ill('aimed back at the bridge area: within 25°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: { side: zoneSection('side', ABOVE, ax.z, 25, 152.4, 304.8), top: zoneSection('top', ABOVE, ax.z, 25, 152.4, 304.8) },
-  tendency: 'A well-defined, natural bass: the note, the body and the finger (or bow) together. It hears the room and the neighbors too.',
-  checks: ['Clear of the hands and the bassist’s movement', 'Several notes, low and high — one note booming?', 'Drum and neighbor spill, and where the pattern rejects it'],
+  tendency: 'A well-defined, natural bass: the note, the body and the finger (or bow) together. The mic also picks up the room and the instruments nearby.',
+  checks: ['Clear of the hands and the bassist’s movement', 'Several notes, low and high — one note booming?', 'Spill from the drums and other instruments, and where the pattern rejects it'],
 };
 
 export const BASS_FHOLE: ZoneT = {
@@ -129,7 +129,7 @@ export const BASS_UNDER: ZoneT = {
   aim: { maxOffAxis: 60, prov: ill('aimed back at the bridge and top: within 60°') },
   requires: { micTypeIds: ['strMini'] },
   draw: { side: zoneDisc('side', UNDER, 34), top: zoneDisc('top', UNDER, 34) },
-  tendency: 'The low end and body together with the string’s bite, close and steady as the bassist moves — colored more by the one spot it is near. Aimed toward an f-hole, more level.',
+  tendency: 'The low end and body together with the string’s bite, close and steady as the bassist moves. The sound is colored more by the one spot the mic is near. Aiming the mic toward an f-hole gives more level.',
   checks: ['A clip made for the bass, on the strings, not the bridge', 'Clear of the fingers, the strings and the bow path', 'The cable kept from rubbing as the bassist moves'],
 };
 

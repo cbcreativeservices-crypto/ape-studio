@@ -1,6 +1,7 @@
 /**
  * D56 (2026-11-05) — the Meters lab says what it does, and Audio Community is
  * off Profile until the next store build and the forum go live.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -51,7 +52,7 @@ describe('Waterfall', () => {
     assert.doesNotMatch(B, /'Pick CLASSROOM\. Every ridge/);
   });
   it('the caption stays true at any DAMPING: under the mark, never "just under"', async () => {
-    assert.match(B, /250 Hz mode stays under the mark here/);
+    assert.match(B, /No ridge is marked yet: at this setting this room’s 250 Hz ring does not stand out enough to be marked/);
     assert.doesNotMatch(B, /just under the mark/);
     const E = await import('../src/screens/lab/meter/meterEngine.ts');
     const at = (damping01: number) => E.waterfallRidge({ room: 'classroom', damping01, eqGains: {}, eqFilter: 'bell220q6', qRing: false, reverb: 'none' });
@@ -103,7 +104,7 @@ describe('Well text matches the meter', () => {
     assert.match(V, /SHORT-TERM · SPED UP/);
   });
   it('Waveform: Ø POL promises only what it does; Whistle matches its picture', () => {
-    assert.match(A, /with DC at 0 %, tap the Ø POL key/);
+    assert.match(A, /With DC at 0 %, tap the Ø POL key/);
     assert.match(flat(code('src/screens/lab/meter/modules/modMeterA.tsx')), /\(invert \? -v : v\) \* g \+ dcOff/);
     assert.match(B, /wavering only slightly with vibrato/);
   });

@@ -44,7 +44,7 @@ import { GUIDE_20 } from './guides/guide20';
 /** Every guide ends by sending the student to the page's three questions. */
 export const EW_END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
 /** True on every page (a page may have a key no step uses, so the end card never claims "every control"). */
-export const EW_FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+export const EW_FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 /** One line per lesson with a finished guide (the lab's lead adds the line). */
 const GUIDES: readonly EwGuide[] = [

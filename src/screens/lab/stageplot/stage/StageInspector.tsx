@@ -121,14 +121,14 @@ export function StageInspector({
 
       {/* ── name ── */}
       {o.kind === 'performer' && performer ? (
-        <Note>{`The plot prints this performer’s name from Setup: ${performer.name || 'not named yet'}.`}</Note>
+        <Note>{`Name from Setup, printed on the plot: ${performer.name || 'not named yet'}.`}</Note>
       ) : box ? (
         <TextField
           label="Name of this stage box"
           value={box.name}
           onCommit={(t) => (t.trim() && t.trim() !== box.name ? ed.apply((q) => spUpdateBox(q, box.id, { name: t.trim() })) : undefined)}
           placeholder="SB1"
-          hint="The plot prints it beside the box, and the input list says it with each socket (SB1 · 7)."
+          hint="The plot prints it beside the box, and the input list shows it with each socket (SB1 · 7)."
         />
       ) : (
         <>
@@ -181,7 +181,7 @@ export function StageInspector({
           </View>
           {typedSaid?.part === 'size' ? <Note tone="warning">{typedSaid.text}</Note> : null}
           <TextField label="Height or size note" value={o.sizeNote} onCommit={(t) => set({ sizeNote: t })} placeholder={o.kind === 'riser' ? 'For example: 12 in high' : 'In your own words'} />
-          <Text style={styles.hint}>On the drawing, drag the round handle at its corner to size it.</Text>
+          <Text style={styles.hint}>On the drawing, drag the round handle at this object’s corner to change its size.</Text>
         </>
       ) : null}
 
@@ -315,12 +315,12 @@ export function StageInspector({
       </Text>
       {group.length ? (
         <>
-          <Text style={styles.line}>{`Grouped with ${group.map((g) => stageListName(p, g)).join(', ')}. A group moves, duplicates and is removed together.`}</Text>
+          <Text style={styles.line}>{`Grouped with ${group.map((g) => stageListName(p, g)).join(', ')}. The objects in a group are moved, duplicated and removed together.`}</Text>
           <Button label="UNGROUP" a11yLabel={`Ungroup ${name} and the objects grouped with it`} onPress={() => ed.apply((q) => spUngroup(q, id))} />
         </>
       ) : others.length ? (
         <MoreDetails title="Group it with other objects">
-          <Text style={styles.hint}>A group moves, duplicates and is removed together: a drummer, the kit and the riser under them, for example.</Text>
+          <Text style={styles.hint}>The objects in a group are moved, duplicated and removed together: a drummer, the kit and the riser under them, for example.</Text>
           {others.map((x) => (
             <Switch key={x.id} label={stageListName(p, x)} hint={`${stageObjectKindName(x.kind)} · ${spLocationWord(x, p.stage)}`} value={groupPick.includes(x.id)} onChange={(on) => setGroupPick((cur) => (on ? [...cur.filter((c) => c !== x.id), x.id] : cur.filter((c) => c !== x.id)))} />
           ))}
@@ -374,10 +374,10 @@ export function StageInspector({
         label={group.length ? 'REMOVE THE GROUP FROM THE STAGE' : 'REMOVE FROM THE STAGE'}
         question={
           group.length
-            ? `Remove ${name} and the ${group.length === 1 ? 'object' : `${group.length} objects`} grouped with it from the stage? They leave the drawing only: performers, inputs and monitor devices stay in your lists. To remove one object alone, choose UNGROUP first.`
-            : `Remove ${name} from the stage? It leaves the drawing only: performers, inputs and monitor devices stay in your lists.`
+            ? `Remove ${name} and the ${group.length === 1 ? 'object' : `${group.length} objects`} grouped with it from the stage? Only the drawing changes: performers, inputs and monitor devices stay in your lists. To remove one object alone, choose UNGROUP first.`
+            : `Remove ${name} from the stage? Only the drawing changes: performers, inputs and monitor devices stay in your lists.`
         }
-        yes="YES, REMOVE IT"
+        yes="YES, REMOVE"
         onRemove={() => {
           ed.select(null);
           ed.apply((q) => spRemoveObjects(q, [id]));

@@ -53,9 +53,9 @@ export function showsHzOrDb(values: readonly string[]): boolean {
 export const UNITS_CHIP_LABEL = 'Hz? dB? WHAT THEY MEAN ›';
 export const UNITS_TITLE = 'WHAT Hz AND dB MEAN';
 export const UNITS_LINES: readonly { term: string; text: string }[] = [
-  { term: 'Hz (hertz)', text: 'How many times a second the wave repeats. Low numbers are low notes, high numbers are high notes; 1 kHz is 1,000 Hz.' },
-  { term: 'dB (decibels)', text: 'How much stronger or weaker, compared with a reference. +6 dB is about twice the signal, −6 dB about half.' },
-  { term: 'The letters after dB', text: 'Name that reference: dBFS is the top of a digital meter, dB SPL is pressure in the air, dBu is voltage in a cable.' },
+  { term: 'Hz (hertz)', text: 'How many times a second the wave repeats. Low numbers are low notes, and high numbers are high notes. 1 kHz is 1,000 Hz.' },
+  { term: 'dB (decibels)', text: 'How much stronger or weaker a signal is, compared with a set level called the reference. +6 dB is about twice the signal, −6 dB about half.' },
+  { term: 'The letters after dB', text: 'They name that reference. dBFS is measured from the top of a digital meter, dB SPL from a set sound pressure in the air, and dBu from a set voltage in a cable.' },
 ];
 
 /** The id a stage's captions count under: its own, else the captions joined

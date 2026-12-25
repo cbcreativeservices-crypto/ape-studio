@@ -114,7 +114,7 @@ function PageSubFeeds({ ctx }: { ctx: PageCtx }) {
       }}
       caption="Switch FEED and watch which channels reach the sub. On the aux feed, send the vocal by mistake."
       wellTop={
-        feed === 'aux' && vocalSend ? <VerdictLine ok={false} warn>The vocal is in the subwoofers — one of the TROUBLESHOOT faults. The crossover is blameless; the send is the fault.</VerdictLine> : null
+        feed === 'aux' && vocalSend ? <VerdictLine ok={false} warn>The vocal is in the subwoofers — one of the TROUBLESHOOT faults. The crossover is working as it should; the vocal’s aux send is the cause.</VerdictLine> : null
       }
     >
       <ChapterTag n={5}>SUBWOOFER DEPLOYMENT AND ROUTING</ChapterTag>
@@ -128,10 +128,10 @@ function PageSubFeeds({ ctx }: { ctx: PageCtx }) {
         <Body>CONTROL · {f.control}</Body>
         <Body>WHEN · {f.when}</Body>
       </Card>
-      <KeyFact>A subwoofer reproduces from about 30–40 Hz up to the crossover at 80–120 Hz and nothing else. Crossover-fed subs get everything below that from every channel. Aux-fed subs get only the channels you send; matrix-fed subs get the buses you choose (a matrix taking MAIN sends the whole mix) — which is why an accidental vocal send puts a singer’s chest in the subwoofers with the crossover blameless.</KeyFact>
+      <KeyFact>A subwoofer reproduces from about 30–40 Hz up to the crossover at 80–120 Hz and nothing else. Crossover-fed subs get everything below that from every channel. Aux-fed subs get only the channels you send; matrix-fed subs get the buses you choose (a matrix taking MAIN sends the whole mix). So a vocal sent to the sub aux by accident puts the low part of the singer’s voice in the subwoofers, even when the crossover is set correctly.</KeyFact>
       <Card>
         <Eyebrow>ALSO IN THE CHAIN</Eyebrow>
-        <Body>High-pass and low-pass filters make the crossover; a powered subwoofer’s internal crossover does the same job without a processor, and many hand the tops a high-passed feed from their own output — some pass the full range, so check yours. Polarity and delay between the subs and the tops are set at the crossover point — the alignment page covers that.</Body>
+        <Body>High-pass and low-pass filters make the crossover; a powered subwoofer’s internal crossover does the same job without a processor. Many powered subwoofers also send the tops a high-passed feed from their own output, but some pass the full range, so check yours. Polarity and delay between the subs and the tops are set at the crossover point — the alignment page covers that.</Body>
       </Card>
     </SoundSystemsRackLayout>
   );
@@ -150,7 +150,7 @@ const SUB_LAYOUTS: Record<SubLayout, { name: string; beams: PlotBeam[]; placed: 
     beams: [subBeam('subL', { gain: 0.6 }), subBeam('subR', { gain: 0.6 })],
     orient: 'One sub under each main. Two sources of the same low-frequency signal, a room-width apart.',
     what: 'Subs under each main. The most common layout because it is the easiest to rig.',
-    cost: 'Down the center line the two arrive together and add — the power alley; off to the sides they arrive at different times and cancel at some frequencies. Real rooms add their boundaries and modes to this.',
+    cost: 'Down the center line the two arrive together and add — the power alley; off to the sides they arrive at different times and cancel at some frequencies. In a real room, the walls, floor and ceiling and the room’s own resonances (its modes) change this too.',
     pattern: 'OMNI ×2',
     rig: 'GROUND',
   },
@@ -170,7 +170,7 @@ const SUB_LAYOUTS: Record<SubLayout, { name: string; beams: PlotBeam[]; placed: 
     beams: [subBeam('subL', { pattern: 'cardioid', gain: 0.55 }), subBeam('subR', { pattern: 'cardioid', gain: 0.55 })],
     orient: 'Left and right stacks with one box in each turned to face the stage: the glow now stops behind the stack.',
     what: 'One box in each stack turned to face the stage, delayed and polarity-flipped so its output cancels behind the stack and adds in front.',
-    cost: 'A quieter stage — 15–20 dB less low-frequency spill into the microphones — for one cabinet’s worth of output in front. Needs a processor with per-output delay and polarity.',
+    cost: 'You get a quieter stage, with 15–20 dB less low-frequency spill into the microphones, but you give up about one cabinet’s worth of output in front. Needs a processor with per-output delay and polarity.',
     pattern: 'CARDIOID',
     rig: 'GROUND',
   },
@@ -190,7 +190,7 @@ const SUB_LAYOUTS: Record<SubLayout, { name: string; beams: PlotBeam[]; placed: 
     beams: [subBeam('subL', { gain: 0.45, rig: 'flown' }), subBeam('subR', { gain: 0.45, rig: 'flown' })],
     orient: 'Subs hung beside the main arrays: quieter at the barrier, more even front-to-back.',
     what: 'Subs hung beside or behind the main arrays.',
-    cost: 'More even front-to-back — the front rows are no longer standing on the cabinets — at the price of the floor’s boundary gain. Ground-stacked subs are louder for the same box; flown subs are more even.',
+    cost: 'The level is more even front-to-back, because the front rows are no longer right beside the cabinets. The price is losing the boundary gain, the extra level a sub gets from sitting on the floor. Ground-stacked subs are louder for the same box; flown subs are more even.',
     pattern: 'OMNI ×2',
     rig: 'FLOWN',
   },
@@ -238,8 +238,8 @@ function PageSubPlacement({ ctx }: { ctx: PageCtx }) {
         // prints in full above the plan now (owner 2026-09-29).
         bezel: [
           { k: 'SUBS', v: `${l.placed.length}`, flex: 0.6 },
-          { k: 'PATTERN', caption: 'mic pickup', v: l.pattern, tint: '#6fa8ff', flex: 1.2 },
-          { k: 'RIG', caption: 'flown or stack', v: l.rig, flex: 0.9 },
+          { k: 'PATTERN', caption: 'bass spread', v: l.pattern, tint: '#6fa8ff', flex: 1.2 },
+          { k: 'RIG', caption: 'flown/ground', v: l.rig, flex: 0.9 },
         ],
         stage: (w, h) => (
           <TitledStage w={w} h={h} aspect={PLOT_W / PLOT_H} title={l.name}>
@@ -252,7 +252,7 @@ function PageSubPlacement({ ctx }: { ctx: PageCtx }) {
     >
       <ChapterTag n={5}>SUBWOOFER PLACEMENT AND ARRAYS</ChapterTag>
       <Body>{l.orient}</Body>
-      <Body>The blue glow is the low-frequency field in this conceptual model — only the mains’ subs are playing here. Real rooms add their boundaries and their modes: measure before you trust a layout.</Body>
+      <Body>The blue glow is the low-frequency field in this conceptual model — only the subwoofers are playing here. In a real room, the room’s surfaces and resonances change the result, so measure before you trust a layout.</Body>
       <FieldKey />
       <GoalChips goals={goals} latched={latched} />
       <Card tone="math">
@@ -260,7 +260,7 @@ function PageSubPlacement({ ctx }: { ctx: PageCtx }) {
         <Body>{l.what}</Body>
         <Body>THE TRADE · {l.cost}</Body>
       </Card>
-      <KeyFact>Low frequencies are long: a 60 Hz wave is nearly six meters. Two subwoofers a room-width apart are, to that wave, two sources that cannot help interfering. Preventing low-frequency build-up is mostly geometry: fewer separated sources, boundaries used deliberately, and a high-pass filter on every channel that has no business below 100 Hz.</KeyFact>
+      <KeyFact>Low frequencies have long waves: a 60 Hz wave is nearly six meters long. Two subwoofers a room-width apart are, to that wave, two sources that cannot help interfering. Preventing low-frequency build-up is mostly geometry: fewer separated sources, boundaries used deliberately, and a high-pass filter on every channel that has no useful sound below 100 Hz.</KeyFact>
       <DeeperRow>
         <LabLink route="WaveLab" label="Wave Physics — interference and standing waves" />
         <CalcLink id={CALC_LINKS.comb.workspace} label="Comb filter from a path difference" />
@@ -272,10 +272,10 @@ function PageSubPlacement({ ctx }: { ctx: PageCtx }) {
 /* ── 10 · Stage monitors ────────────────────────────────────────────────── */
 
 const MONITOR_KINDS: readonly { id: string; kind: GearKind; slot: SlotId; name: string; blurb: string; feed: string }[] = [
-  { id: 'wedge', kind: 'wedge', slot: 'mon2', name: 'Floor wedge', feed: 'ONE AUX · PRE', blurb: 'On the floor at the lip, angled up at one performer, fed from one aux send. Its whole design is to be heard by the person in front of it and rejected by the microphone above it — which is why it sits in the microphone’s null: directly behind a cardioid, about 110–125° off-axis for a super- or hypercardioid, which has a small rear lobe.' },
+  { id: 'wedge', kind: 'wedge', slot: 'mon2', name: 'Floor wedge', feed: 'ONE AUX · PRE', blurb: 'On the floor at the lip, angled up at one performer, fed from one aux send. It is meant to be heard by the person in front of it and rejected by the microphone above it. That is why it sits in the microphone’s null: directly behind a cardioid, about 110–125° off-axis for a super- or hypercardioid, which has a small rear lobe.' },
   { id: 'side', kind: 'wedge', slot: 'sideFillL', name: 'Side fill', feed: 'STEREO AUX', blurb: 'A larger cabinet at the wing, firing across the stage with a general mix so performers who move still hear the band. Left and right side fills are usually a pair on one stereo mix.' },
   { id: 'drum', kind: 'poweredSub', slot: 'drumFill', name: 'Drum fill', feed: 'ONE AUX · PRE', blurb: 'A sub-and-top stack beside the drummer, aimed at the throne: the one performer who needs to feel the kick and bass as well as hear them.' },
-  { id: 'iem', kind: 'iemPack', slot: 'stageC', name: 'In-ear monitors', feed: 'STEREO AUX · TX', blurb: 'Sealed earphones from a bodypack — wired or wireless. No wedge on the floor, no spill into the microphones, a stereo mix if the transmitter is stereo. Isolation is the point, and also the hazard.' },
+  { id: 'iem', kind: 'iemPack', slot: 'stageC', name: 'In-ear monitors', feed: 'STEREO AUX · TX', blurb: 'Sealed earphones from a bodypack — wired or wireless. No wedge on the floor, no spill into the microphones, a stereo mix if the transmitter is stereo. Isolation is the main benefit, and also the hazard.' },
 ];
 
 function PageMonitors({ ctx }: { ctx: PageCtx }) {
@@ -294,7 +294,7 @@ function PageMonitors({ ctx }: { ctx: PageCtx }) {
     flipFader({
       id: 'monitor',
       label: 'MONITOR',
-      title: 'THE MONITOR WORLD',
+      title: 'FOUR KINDS OF MONITOR',
       items: MONITOR_KINDS,
       selectedId: sel,
       onSelect: pick,
@@ -341,7 +341,7 @@ function PageMonitors({ ctx }: { ctx: PageCtx }) {
       <KeyFact>The audience hears one mix. Each performer needs a different one — more of themselves, less of the drummer, a click nobody else may hear. Monitoring is a second sound system pointed the other way, and its sends are normally PRE-FADER, so the house fader does not move a wedge. Each aux is usually one performer’s mix — one or more wedges, or one in-ear transmitter; a stereo in-ear mix needs a stereo aux and a stereo transmitter.</KeyFact>
       <Card tone="warn">
         <Eyebrow>HEARING SAFETY — IN-EAR LEVELS</Eyebrow>
-        <Body>Sealed in-ears remove the room, so a performer reaches for level to feel the band. The limiter on the bodypack is not optional, and the mix should be built so the performer is comfortable at a moderate setting. A wedge is loud in a room; an in-ear is loud in an ear canal.</Body>
+        <Body>Sealed in-ears block out the sound of the room, so a performer is tempted to turn the level up to feel the band. The limiter on the bodypack is not optional, and the mix should be built so the performer is comfortable at a moderate setting. A wedge is loud in a room; an in-ear is loud in an ear canal.</Body>
       </Card>
     </SoundSystemsRackLayout>
   );
@@ -381,7 +381,7 @@ function PageMonitorWorld({ ctx }: { ctx: PageCtx }) {
       valueLabel: mode === 'analog' ? 'Analog' : 'Digital',
       options: [
         { id: 'analog', label: 'Analog split', blurb: 'A transformer-isolated splitter sends each microphone to both consoles; each has its own preamp and its own gain. Phantom power comes only from the console on the DIRECT side — the isolated outputs do not pass it.' },
-        { id: 'digital', label: 'Digital gain sharing', blurb: 'One stagebox, one preamp per microphone, two consoles on the network — whoever owns the gain changes it for both, and gain compensation trims the other.' },
+        { id: 'digital', label: 'Digital gain sharing', blurb: 'One stagebox, one preamp per microphone, two consoles on the network — whoever owns the gain changes it for both, and gain compensation trims the level back at the other console.' },
       ],
       selectedId: mode,
       onSelect: (id) => {
@@ -395,12 +395,12 @@ function PageMonitorWorld({ ctx }: { ctx: PageCtx }) {
     <SoundSystemsRackLayout
       rack={{
         size: 'M',
-        modelNote: 'A drawing of one microphone split between two consoles.',
+        modelNote: 'A drawing of three sources shared by two consoles.',
         initialParam: 'gain',
         bezel: [
           { k: 'SPLIT', caption: 'mic splitter', v: mode === 'analog' ? 'ANALOG' : 'GAIN SHARE', tint: colors.cyanBright, flex: 1.3 },
           { k: 'MON PREAMP', caption: 'monitor gain', v: gainMove ? `+${gainDb} dB` : 'AS SET', flex: 1.1 },
-          { k: 'FOH HEARS', caption: 'the house desk', v: !gainMove ? 'AS SET' : mode === 'analog' ? 'UNCHANGED' : `TRIM −${gainDb}`, tint: colors.green, flex: 1.2 },
+          { k: 'FOH HEARS', caption: 'house console', v: !gainMove ? 'AS SET' : mode === 'analog' ? 'UNCHANGED' : `TRIM −${gainDb}`, tint: colors.green, flex: 1.2 },
           { k: 'CHECKS', kNarrow: 'DONE', v: leftWord(solved, 2, 'BOTH DONE'), flex: 0.8 },
         ],
         stage: (w, h) => (
@@ -413,12 +413,12 @@ function PageMonitorWorld({ ctx }: { ctx: PageCtx }) {
       caption="Slide MON GAIN to have the monitor engineer raise a preamp, then switch the SPLIT. Read what happens at front of house."
     >
       <ChapterTag n={6}>MONITOR CONSOLE, SPLITS AND TALKBACK</ChapterTag>
-      <Body>Three sources feeding TWO consoles — the house console at front of house and the monitor console at side stage — by one of the two ways the split is made.</Body>
+      <Body>Here three sources feed TWO consoles: the house console at front of house and the monitor console at side stage. The split between them can be made in two ways.</Body>
       <Prompt>Switch the split, then have the monitor engineer raise a gain. Read what happens at front of house.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <Card>
         <Eyebrow>ANALOG SPLIT</Eyebrow>
-        <Body>A transformer-isolated splitter sends each microphone to both consoles. Each console has its own preamp and its own gain — independent, but two preamps loading one microphone, and twice the cabling. A gain move at monitors is invisible at front of house. Phantom power comes only from the console on the splitter’s DIRECT (hard-wired) side; the transformer-isolated outputs do not pass it, so phantom switched on at the isolated-side console never reaches the microphone.</Body>
+        <Body>A transformer-isolated splitter sends each microphone to both consoles. Each console has its own preamp and its own gain. The two gains are independent, but two preamps load one microphone, and there is twice the cabling. A gain move at monitors is invisible at front of house. Phantom power comes only from the console on the splitter’s DIRECT (hard-wired) side; the transformer-isolated outputs do not pass it, so phantom switched on at the isolated-side console never reaches the microphone.</Body>
       </Card>
       <Card>
         <Eyebrow>DIGITAL GAIN SHARING</Eyebrow>
@@ -426,7 +426,7 @@ function PageMonitorWorld({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>TALKBACK</Eyebrow>
-        <Body>A microphone at each console routed to the monitor mixes (and to each other) so the engineers can speak to the stage without going through the house. Its routing is checked like any other: which wedges hear it, and never the main mix. On a small show, one console does both jobs and all of this collapses into one operator’s aux sends.</Body>
+        <Body>Talkback is a microphone at each console, routed to the monitor mixes (and to the other console), so the engineers can speak to the stage without going through the house. Check its routing like any other: know which wedges hear it, and never send it to the main mix. On a small show, one console does both jobs and all of this collapses into one operator’s aux sends.</Body>
       </Card>
       <UnderstandingCheck
         question="With digital gain sharing, the monitor engineer raises a preamp gain by 6 dB. What keeps the house mix from jumping 6 dB?"
@@ -492,7 +492,7 @@ function PageWiring({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       <ChapterTag n={7}>WIRING AND SYSTEM CONNECTIONS</ChapterTag>
-      <Body>Six proposed connections. Decide whether each one carries signal, then read the verdict — the same check that judges every cable in BUILD mode.</Body>
+      <Body>Six proposed connections. Decide whether each pair may be connected, then read the verdict — the same check that judges every cable in BUILD mode.</Body>
       <Prompt>May these connect?</Prompt>
       <GoalChips goals={goals} latched={latched} />
       {PAIRS.map((p, i) => {
@@ -534,7 +534,7 @@ function PageWiring({ ctx }: { ctx: PageCtx }) {
         ))}
         <CableLegend levels={['mic', 'line', 'speaker', 'digital', 'wireless']} />
       </Card>
-      <KeyFact>Five signal levels travel on cables (sound in the air and radio links are the other two the lab tracks), and a connector’s shape never tells you which one it carries. Speaker level into a line or mic input can damage the input. Mic level into a line input is 40–60 dB too quiet — a whisper you will chase with gain and noise. Line level into a passive loudspeaker barely moves the cone — a faint sound at best. Most refusals in BUILD mode are one of these three sentences; the rest are housekeeping — a full input, a loop, a link that already exists, or a device with no signal output.</KeyFact>
+      <KeyFact>Five signal levels travel on cables (sound in the air and radio links are the other two the lab tracks), and a connector’s shape never tells you which one it carries. Speaker level into a line or mic input can damage the input. Mic level into a line input is 40–60 dB too quiet, and turning up the gain to fix it brings up the noise too. Line level into a passive loudspeaker barely moves the cone — a faint sound at best. Most refusals in BUILD mode come from one of these three mistakes. The rest have simpler reasons: a full input, a loop, a link that already exists, or a device with no signal output.</KeyFact>
       <Card>
         <Eyebrow>THE REST OF THE CHAPTER LIVES IN THE CABLE LABS</Eyebrow>
         <Body>Balanced and unbalanced signals, XLR/TRS/TS/speakON/Ethernet, correct amplifier-to-loudspeaker wiring, clocking and sample rate, cable routing and strain relief, signal cables kept apart from power, ground loops and isolation, redundancy, labeling and documentation.</Body>
@@ -592,7 +592,7 @@ function LoadRig({ ohms, count, bridged, verdict }: { ohms: number; count: numbe
     return `M 78 ${py} L ${rx - r} ${py} Q ${rx} ${py} ${rx} ${py - r} L ${rx} ${ly + r} Q ${rx} ${ly} ${rx + r} ${ly} L ${cx - r} ${ly} Q ${cx} ${ly} ${cx} ${ly + r} L ${cx} ${cabTop}`;
   });
   return (
-    <Svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ aspectRatio: W / H }} accessibilityLabel={`${count} cabinet${count === 1 ? '' : 's'} of ${ohms} ohms in parallel on ${bridged ? 'amplifier channels A and B, linked and bridged' : 'one amplifier channel'}; the load is ${verdict}`}>
+    <Svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ aspectRatio: W / H }} accessibilityLabel={`${count} cabinet${count === 1 ? '' : 's'} of ${ohms} ohms${count === 1 ? '' : ' in parallel'} on ${bridged ? 'amplifier channels A and B, linked and bridged' : 'one amplifier channel'}; the load is ${verdict}`}>
       <GearInSvg kind="amp" id="lr-amp" x={44} y={RIG_Y} size={RIG_AMP} power={verdict === 'unsafe' ? 'off' : 'on'} />
       <SvgText x={44} y={RIG_Y + 26} fontSize={8.5} fill={verdict === 'unsafe' ? colors.red : colors.textSecondary} textAnchor="middle" fontFamily={fonts.oswaldMedium}>{verdict === 'unsafe' ? `${ampWords} · PROTECT` : ampWords}</SvgText>
       {cabs.map((i) => {
@@ -696,8 +696,8 @@ function PageLoads({ ctx }: { ctx: PageCtx }) {
       <GoalChips goals={goals} latched={latched} />
       <Card tone="math">
         <Eyebrow>WHY THE LOAD FALLS</Eyebrow>
-        <Body>A passive loudspeaker is a load. Parallel cabinets share the amplifier’s voltage and each draws its own current; the total impedance is always below the lowest cabinet, and the amplifier must deliver the sum of the currents. Bridging joins two channels into one with twice the voltage swing — and DOUBLES the minimum impedance (twice the per-channel minimum, often 8 Ω), so a load below the bridged minimum is the classic mistake.</Body>
-        <Body>This amplifier’s ratings — {AMP.at8} W at 8 Ω, {AMP.at4} W at 4 Ω, {AMP.bridged8} W bridged at 8 Ω, {AMP.minOhms} Ω minimum — are an example. Read YOUR amplifier’s table; never assume the ratio.</Body>
+        <Body>A passive loudspeaker is a load. Parallel cabinets share the amplifier’s voltage and each draws its own current; the total impedance is always lower than any one cabinet’s impedance, and the amplifier must deliver the sum of the currents. Bridging joins two channels into one with twice the voltage swing — and DOUBLES the minimum impedance (twice the per-channel minimum, often 8 Ω), so a load below the bridged minimum is the classic mistake.</Body>
+        <Body>This amplifier’s ratings — {AMP.at8} W at 8 Ω, {AMP.at4} W at 4 Ω, {AMP.bridged8} W bridged at 8 Ω, {AMP.minOhms} Ω minimum — are an example. Read YOUR amplifier’s table; never assume that the watts double when the ohms halve.</Body>
       </Card>
       <FormulaFold formula="Ztot = 1 ÷ Σ(1/Zi)">
         <CalcLink id={CALC_LINKS.parallel.workspace} label="Parallel loads" />
@@ -728,7 +728,7 @@ function PowerBand({ amp, match, dist, spl, w, h }: { amp: number; match: 'under
   // To scale, from the cabinet at the line's left end.
   const out = (m: number) => (m / LISTENER_MAX_M) * 100;
   return (
-    <View style={[styles.bandStage, { width: w, height: h }]} accessible accessibilityLabel={`Amplifier ${amp} watts against a cabinet rated ${CABINET.continuous} watts continuous and ${CABINET.program} watts program: ${justOver ? 'just over the band, fine with the limiter set' : match === 'ok' ? 'in the band' : match === 'under' ? 'under' : 'over'}. Listener ${dist} meters from the cabinet: ${spl.toFixed(1)} dB SPL`}>
+    <View style={[styles.bandStage, { width: w, height: h }]} accessible accessibilityLabel={`Amplifier ${amp} watts against a cabinet rated ${CABINET.continuous} watts continuous and ${CABINET.program} watts program: ${justOver ? 'just over the band, fine with the limiter set' : match === 'ok' ? 'in the band' : match === 'under' ? 'under the band' : 'over the band'}. Listener ${dist} meters from the cabinet: ${spl.toFixed(1)} dB SPL`}>
       <View style={styles.bandRow}>
         <View style={styles.bandEnd}>
           <GearGlyph kind="amp" size={glyph} label="Amplifier" legends={false} />
@@ -744,7 +744,7 @@ function PowerBand({ amp, match, dist, spl, w, h }: { amp: number; match: 'under
             <Text style={[styles.bandText, { color: colors.green }]}>{CABINET.continuous}–{CABINET.program} W · THE BAND</Text>
             <Text style={styles.bandText}>{AMP_MAX_W} W</Text>
           </View>
-          <Text style={[styles.bandVerdict, { color: tint }]}>{justOver ? '● JUST OVER — OK WITH THE LIMITER SET' : match === 'ok' ? '● IN THE BAND' : match === 'under' ? '△ UNDERPOWERED — CLIPS FIRST' : '△ OVERSIZED — HEADROOM IS YOURS TO KEEP'}</Text>
+          <Text style={[styles.bandVerdict, { color: tint }]}>{justOver ? '● JUST OVER — OK WITH THE LIMITER SET' : match === 'ok' ? '● IN THE BAND' : match === 'under' ? '△ UNDERPOWERED — CLIPS FIRST' : '△ OVERSIZED — KEEP THE EXTRA AS HEADROOM'}</Text>
         </View>
         <View style={styles.bandEnd}>
           <GearGlyph kind="passiveSpeaker" size={glyph} label="Cabinet" legends={false} />
@@ -839,9 +839,9 @@ function PagePower({ ctx }: { ctx: PageCtx }) {
           <Readout k="LISTENER AT" v={`${dist} m`} />
           <Readout k="WITH 6 dB HEADROOM" v={`${spl.toFixed(1)} dB SPL`} tint={colors.amber} />
         </ReadoutRow>
-        <Body>Free-field, one cabinet, 6 dB kept in reserve for peaks — the MINIMUM; music with real dynamics wants 10–12. Every doubling of power buys 3 dB; every doubling of distance costs 6. That asymmetry is why coverage is solved with placement and count before it is solved with watts.</Body>
+        <Body>This is for one cabinet in a free field (no walls to reflect the sound), with 6 dB kept in reserve for peaks. That is the MINIMUM; music with wide dynamics needs 10–12 dB. Every doubling of power adds 3 dB; every doubling of distance loses 6 dB. That is why you plan the placement and number of cabinets before you add watts.</Body>
       </Card>
-      <KeyFact>A loudspeaker carries three power numbers — continuous, program and peak — and an amplifier carries one per load. Matching them is a band, not a bullseye: an amplifier between the continuous and program ratings, run clean. The wrong side of the band is not the side most people expect — an underpowered amplifier driven into clipping kills more high-frequency drivers than a big one run with headroom.</KeyFact>
+      <KeyFact>A loudspeaker carries three power numbers — continuous, program and peak — and an amplifier carries one per load. To match them, aim for a band: an amplifier rated between the cabinet’s continuous and program ratings, run clean. The wrong side of the band is not the side most people expect — an underpowered amplifier driven into clipping kills more high-frequency drivers than a big one run with headroom.</KeyFact>
       <Card>
         <Eyebrow>PROTECTING HIGH-FREQUENCY DRIVERS</Eyebrow>
         <Body>Tweeters die from clipped amplifiers and from sustained feedback far more often than from clean power. The processor’s limiter, set for the cabinet; a powered loudspeaker’s input gain left at its nominal mark; and an operator who reduces gain before the clip light stays on — these are the protections. Sensitivity and maximum SPL on the data sheet tell you how loud a cabinet CAN go; headroom tells you how loud you should ASK it to go.</Body>
@@ -879,7 +879,7 @@ function PageDeployment({ ctx }: { ctx: PageCtx }) {
           </Pressable>
         );
       })}
-      <KeyFact>Step 9 is the one that saves loudspeakers: routing is verified on meters and headphones with the amplifiers OFF. A wrong output at full level is a destroyed driver in under a second. Steps 11–13 are one common show-day order — outputs first, then inputs, then gain — and small gigs fold them into a single pass.</KeyFact>
+      <KeyFact>Step 9 is the one that saves loudspeakers: routing is verified on meters and headphones with the amplifiers OFF. A wrong output at full level destroys a driver in under a second. Steps 11–13 are one common show-day order — outputs first, then inputs, then gain — and small gigs fold them into a single pass.</KeyFact>
       <DeeperRow>
         <LabLink route="SoundSystemsOperate" label="OPERATE mode — power up, line check, gain" />
         <LabLink route="PreProdLab" label="Audio Pre-Production" />

@@ -53,14 +53,14 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
     },
     seeing: [
       'Sound goes IN, through LIMIT, and OUT. The loud start of each note is over the dashed CEILING line, so it is turned down to the line; the held part under it gets through untouched.',
-      'The GR graph (0 to −30 dB) shows how much the sound is turned down: 0 dB is nothing. It dips at each peak, then climbs back.',
+      'The GR graph (0 to −30 dB) shows how much the sound is turned down: 0 dB means not at all. It dips at each peak and climbs back.',
       'GR is gain reduction; with the sound stopped it shows MODEL. The SOUND EVENT is a model of one note.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the limiter; ■ stops it. The CEILING slider goes from −45 to −15 dB.',
       'RLS (release): 30, 120 or 500 ms. SOURCE: SOUND EVENT 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE. GR PEAK, on the GR graph, shows the most a sound event is turned down.',
       'With CLICK chosen, close the SOURCE row with ✕ and drag the slider to set the click’s tempo, 60 to 240 BPM; a slower tempo slows the picture too, so it keeps step with what you hear.',
-      'Long-press a key or readout for its lesson. LAB NOTES below: intro, GAIN REDUCTION meter, DESIGNED RESPONSE curve, THE AUDIO PATH (ends with a note on true peak), two CHECK YOURSELF questions, GUIDED LESSON.',
+      'Long-press a key or readout for its lesson. LAB NOTES below has the intro, GAIN REDUCTION meter, DESIGNED RESPONSE curve, THE AUDIO PATH (with a note on true peak), two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
     changes: [
       'Sound over the ceiling is turned down to it almost at once. Sound under it is left alone once GR is back at 0 dB. A sharp click can get a few dB past: this limiter can’t look ahead.',
@@ -69,7 +69,7 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
     ],
     teaches: [
       'A limiter is a compressor with a very high ratio. Its ceiling holds the output down.',
-      'It sits last in a chain as the safety net. A GR of 0 is fine: nothing went over.',
+      'It usually sits last in a chain, as the safety net. A GR of 0 is fine: nothing went over.',
       'Without lookahead, a sharp click can get a few dB over the ceiling, and peaks between samples can go over too.',
       'GR is subtraction: input peak minus ceiling.',
     ],
@@ -83,20 +83,20 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
   // ── LEARN — the reading page ──────────────────────────────────────────────
   learn: {
     intro: {
-      learning: 'The vocabulary of limiting (ceiling, drive, release, lookahead, true peak) and why a master’s ceiling sits near −1 dBTP while this lab’s sit far lower.',
-      start: 'Open CONTROLS and read the CEILING and RLS entries. Then switch to EXPLORE and play SINE 440 Hz at CEILING −35 dB to check the GR sum the lesson works out.',
+      learning: 'The vocabulary of limiting (ceiling, drive, release, lookahead, true peak) and why a master’s ceiling sits near −1 dBTP while this lab’s ceilings sit far lower.',
+      start: 'Open CONTROLS and read the CEILING and RLS entries. Then switch to EXPLORE and play SINE 440 Hz at CEILING −35 dB to check the GR number the lesson works out.',
     },
     seeing: [
       'This is the lab’s guided lesson as one page to read. Nothing on it moves, but ▶ in the header still plays or stops the sound.',
-      'First what a limiter is. Then CONTROLS: CEILING, RLS and GR, all on EXPLORE. The last row, On real limiters (for later), sums up Drive, Lookahead, true peak and the rest.',
-      'Then COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT.',
+      'It starts with what a limiter is. Then CONTROLS: CEILING, RLS and GR, all on EXPLORE. The last row, On real limiters (for later), sums up Drive, Lookahead, true peak and the rest.',
+      'It ends with COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT.',
     ],
     control: [
       'Scroll to read. The tabs under the title switch between LEARN, EXPLORE (the live limiter) and CHECK (four questions).',
-      'On EXPLORE, long-press any key or readout to open just its entry as a sheet. ⓘ GUIDED LESSON at the end of LAB NOTES opens this whole lesson.',
+      'On EXPLORE, long-press any key or readout to open just its entry. ⓘ GUIDED LESSON at the end of LAB NOTES opens this whole lesson.',
     ],
     changes: [
-      'Read this beside EXPLORE: CEILING and RLS are keys there.',
+      'After reading, try EXPLORE: CEILING is a slider there, and RLS is a key.',
       'The lesson’s ceiling figures (around −1 dBTP) are for a finished master; this lab’s ceilings sit far lower because its sources peak at −20 dBFS.',
       'FORMULA / CONCEPT: a limiter is a compressor with the ratio taken toward ∞ (infinity). It keeps every peak under the ceiling only if it sees peaks coming early (lookahead). This lab has none.',
     ],
@@ -106,7 +106,7 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
       'Why a final master leaves a margin under 0 dBFS: the real wave between samples can peak higher than the samples.',
     ],
     tryThis: [
-      'Work the sum: a source peaking at −20 dBFS under a −35 dB ceiling is held down 15 dB. On EXPLORE, play SINE 440 Hz at CEILING −35 dB: GR reads about 15.',
+      'Do the math: a source that peaks at −20 dBFS is 15 dB over a −35 dB ceiling, so it is turned down 15 dB. On EXPLORE, play SINE 440 Hz at CEILING −35 dB: GR reads about 15 dB.',
       'Open COMMON MISTAKES and read the line on release, then on EXPLORE play CLICK 120 at CEILING −45 dB and compare RLS 30 ms with 500 ms on the GR graph.',
     ],
   },
@@ -118,7 +118,7 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
       start: 'Read each question and tap an answer. If one stumps you, switch to EXPLORE or LEARN to look it up, then come back.',
     },
     seeing: [
-      'CHECK YOUR UNDERSTANDING: four questions on this lab — the ceiling rule, a GR sum, where a limiter goes in a chain, and true peak.',
+      'CHECK YOUR UNDERSTANDING: four questions on this lab — the ceiling rule, working out GR, where a limiter goes in a chain, and true peak.',
       'A ✓ replaces a question’s number once it is right. The line under the title says how many you still need to get right.',
     ],
     control: [
@@ -127,7 +127,7 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
     ],
     changes: [
       'A first wrong pick gets a pointer, not the answer, so you still work it out.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
       'Get all four right and the check is passed. A pass is kept: you never need to take the check twice.',
     ],
     teaches: [
@@ -135,7 +135,7 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
       'Where a limiter belongs in a chain, and why a final master is not limited right up to 0 dBFS.',
     ],
     tryThis: [
-      'Unsure about the GR sum? On EXPLORE, play SINE 440 Hz at CEILING −30 dB: GR reads about 10 dB, as the tone peaks at −20 dBFS. Work the question’s numbers the same way.',
+      'Unsure how to work out GR? On EXPLORE, play SINE 440 Hz at CEILING −30 dB: GR reads about 10 dB, as the tone peaks at −20 dBFS. Work the question’s numbers the same way.',
       'Unsure about true peak? On LEARN, open COMMON MISTAKES and read the line on 0 dBFS: it explains what the real wave does between samples.',
     ],
   },

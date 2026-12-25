@@ -56,7 +56,7 @@ const stateCaption = (id: string): string => {
 
 /** LOAD's lock reason with SERIES and PARALLEL: the lesson's own words (state e04_load_locked). */
 export const LOAD_LOCK_04 = stateCaption('e04_load_locked');
-export const POT_LOCK_04 = 'POT moves the potentiometer’s wiper, and only CIRCUIT POT has one. Pick POT under CIRCUIT with POWER OFF first.';
+export const POT_LOCK_04 = 'POT moves the potentiometer’s wiper, and only the POT circuit has one. Set POWER to OFF, then pick POT under CIRCUIT.';
 
 const layoutOf = (v: BenchValues): Layout04 => {
   const c = pick(v, 'circuit');
@@ -378,7 +378,7 @@ export function model04(v: BenchValues): Model04 {
     const lo = fmtVolts(diff(c, outNet, 'REF'));
     const what = layout === 'pot' ? 'part of the track' : 'resistor';
     bezel.push(
-      { k: layout === 'series' ? 'MID' : 'OUT', v: o, vA11y: `${layout === 'series' ? 'the midpoint' : 'OUT'} reads ${spoken(o)} from 0 V REF` },
+      { k: layout === 'series' ? 'MID' : 'OUT', v: o, vA11y: `${layout === 'series' ? 'the midpoint' : 'OUT'} reads ${spoken(o)} measured from 0 V REF` },
       { k: 'V UPPER', kNarrow: 'V UP', v: up, vA11y: `${spoken(up)} across the upper ${what}` },
       { k: 'V LOWER', kNarrow: 'V LOW', v: lo, vA11y: `${spoken(lo)} across the lower ${what}` },
     );
@@ -472,11 +472,11 @@ export function model04(v: BenchValues): Model04 {
         ? `Parallel: a ${src} source with two ${R} resistors, each joined straight across the source.`
         : layout === 'divider'
           ? `Divider: a ${src} source and two ${R} resistors in series, with OUT taken from the point between them${loadClause}.`
-          : `Potentiometer: a ${scene.pot!.trackText} potentiometer across a ${src} source, with its wiper at POT ${scene.pot!.percentText} as OUT${loadClause}.`;
+          : `Potentiometer: a ${scene.pot!.trackText} potentiometer across a ${src} source, with OUT taken from its wiper at POT ${scene.pot!.percentText}${loadClause}.`;
   const reads = bezel
     .slice(1)
     .map((b) => b.vA11y)
     .join(', ');
-  const second = `POWER is ${powered ? 'ON' : 'OFF'}: the source gives ${iTxt}, ${reads}.`;
+  const second = `POWER is ${powered ? 'ON' : 'OFF'}: the source gives ${iTxt}. The other readouts: ${reads}.`;
   return { states, bezel, summary: `${first} ${second}`, keyHere, scene };
 }

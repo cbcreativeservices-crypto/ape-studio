@@ -335,8 +335,8 @@ export function StageArea() {
       // out there: ZOOM IN from the whole stage already centers on the
       // selected object (stageZoomTo)
       nudges: [
-        { label: 'ZOOM OUT', onPress: () => zoomBy(-0.5), a11y: 'Zoom out by half a step' },
-        { label: 'ZOOM IN', onPress: () => zoomBy(0.5), a11y: 'Zoom in by half a step' },
+        { label: 'ZOOM OUT', onPress: () => zoomBy(-0.5), a11y: 'Zoom out a little' },
+        { label: 'ZOOM IN', onPress: () => zoomBy(0.5), a11y: 'Zoom in a little' },
         { label: 'FIT STAGE', onPress: fit, a11y: 'Show the whole stage in the drawing' },
         ...(sel && !narrow ? [{ label: 'FIND OBJECT', onPress: () => setView((cur) => ({ zoom: Math.max(2, cur.zoom), cx: sel.x, cy: sel.y })), a11y: `Zoom in on ${selName}` }] : []),
       ],
@@ -422,9 +422,9 @@ export function StageArea() {
                 leftOut > 0 ? `At this size, ${leftOut === 1 ? '1 equipment name is' : `${leftOut} equipment names are`} hidden so that no name covers another name or drawing.${numbersOut > 0 ? '' : ' The equipment keeps its channel numbers and mix codes.'}${crowded > 0 || peopleOut > 0 || shortNames.count > 0 ? '' : ' Every performer is named.'}` : '',
                 shortNames.count > 0 ? `${shortNames.count === 1 ? '1 performer’s name is' : `${shortNames.count} performers’ names are`} shortened at this size: ${shortNames.words}.` : '',
                 peopleOut > 0 ? `At this size, ${peopleOut === 1 ? '1 performer’s name is' : `${peopleOut} performers’ names are`} hidden so that no name covers another name or drawing, or runs past the edge of the stage.` : '',
-                numbersOut > 0 ? `At this size, ${numbersOut === 1 ? '1 piece of equipment shows' : `${numbersOut} pieces of equipment show`} no channel number or mix code: there is no clear spot beside ${numbersOut === 1 ? 'its' : 'their'} own symbol, inside the stage.` : '',
+                numbersOut > 0 ? `At this size, ${numbersOut === 1 ? '1 piece of equipment shows' : `${numbersOut} pieces of equipment show`} no channel number or mix code: there is no clear spot inside the stage beside ${numbersOut === 1 ? 'its symbol' : 'their symbols'}.` : '',
                 crowded > 0 ? `${crowded === 1 ? '1 performer’s name touches' : `${crowded} performers’ names touch`} another label at this size.` : '',
-                codesOut > 0 ? `${codesOut === 1 ? '1 performer is' : `${codesOut} performers are`} named without ${codesOut === 1 ? 'their mix code' : 'their mix codes'} at this size. Each code is still on that performer’s monitor.` : '',
+                codesOut > 0 ? `${codesOut === 1 ? '1 performer is' : `${codesOut} performers are`} named without ${codesOut === 1 ? 'their mix code' : 'their mix codes'} at this size. A performer’s code is still shown on their monitor.` : '',
                 'Press ZOOM IN to see every name and number. In FULL SCREEN, turn the phone sideways for a larger stage.',
               ]
                 .filter(Boolean)
@@ -438,7 +438,7 @@ export function StageArea() {
 
           {toPlace ? (
             <Note tone="warning">
-              <Text style={styles.noteText}>{`${placeName} is in your lists, and it is not on the stage yet.`}</Text>
+              <Text style={styles.noteText}>{`${placeName} is in your lists, but it is not on the stage yet.`}</Text>
               <Button tone="primary" label="PLACE ON THE STAGE" a11yLabel={`Place ${placeName} on the stage`} onPress={() => add((q, at) => stagePlace(q, toPlace, at))} />
             </Note>
           ) : null}
@@ -448,7 +448,7 @@ export function StageArea() {
               <Text style={styles.heading} accessibilityRole="header">
                 NOT ON THE STAGE YET
               </Text>
-              <Text style={styles.caption}>These are in your lists and are not on the stage yet. Placing one adds a drawing only: no input and no monitor device is added.</Text>
+              <Text style={styles.caption}>These are in your lists but are not on the stage yet. Placing one adds a drawing only: no input and no monitor device is added.</Text>
               <View style={styles.buttons}>
                 {unplaced.map((u) => (
                   <Button key={`${u.kind}:${u.id}`} label={`PLACE ${u.name.toUpperCase()} ON THE STAGE`} a11yLabel={`Place ${u.name} on the stage${u.detail ? ` (${u.detail})` : ''}`} onPress={() => add((q, at) => stagePlace(q, { kind: u.kind, id: u.id }, at))} />
@@ -470,7 +470,7 @@ export function StageArea() {
             <Text style={styles.heading} accessibilityRole="header">
               OBJECTS ON THE STAGE
             </Text>
-            <Text style={styles.caption}>Every object, from the top of the drawing to the bottom. Choose a row to move it with buttons or typed numbers: nothing here needs a drag.</Text>
+            <Text style={styles.caption}>Every object, from the top of the drawing to the bottom. Choose a row to move that object with buttons or typed numbers. You do not have to drag anything.</Text>
             <StageObjectList project={p} selectedId={selId} onSelect={selectFromList} />
           </View>
 

@@ -55,7 +55,7 @@ export const PA_C = v3(1800, -1600, -3000);
 export const B09_VARIANTS: Variant[] = [
   { id: 'booth', label: 'BOOTH', blurb: 'A commentary booth: two commentators side by side, both on closed-ear headsets with a boom mic, a window to the field in front.', phrase: 'in a commentary booth' },
   { id: 'open', label: 'OPEN', blurb: 'An open position: the commentator at a rail with nothing between them and the stadium — the crowd in front, a PA cluster high to the front-left.', phrase: 'at an open position, in the stadium' },
-  { id: 'studio', label: 'QUIET BOOTH', blurb: 'A quiet, enclosed booth or a studio calling from a screen: a broadcast dynamic on a desk arm.', phrase: 'in a quiet booth' },
+  { id: 'studio', label: 'QUIET BOOTH', blurb: 'A quiet, enclosed booth or a studio where the commentator calls the game from a screen, with a broadcast dynamic on a desk arm.', phrase: 'in a quiet booth' },
 ];
 
 export const B09_VIEWS: Record<'booth' | 'open' | 'studio', { side: ViewBox; top: ViewBox }> = {
@@ -80,13 +80,13 @@ export const SHOULDER_A: Vec3 = onTalker(CALLER, SHOULDER_R);
 
 const parts: Part[] = [
   ...talkerParts(CALLER, IDS_A, { who: 'the commentator', mouthRole: 'Where the commentator’s voice leaves — almost all of it. Every distance here is measured from the lips to the front of the mic.', headRole: 'The head follows the play, looks down at the notes and the screen, and turns to the analyst. A headset boom turns with it; a mic on an arm does not.' }),
-  ...talkerParts(ANALYST, IDS_B, { who: 'the analyst', headRole: 'The second voice, 0.9 m to the commentator’s right: their voice reaches the commentator’s mic too — later and lower.' }, ['booth']),
-  { id: 'b9.desk', label: 'the commentary desk', short: 'desk', role: 'A hard top under the mouths: notes, a screen and cables on it. A mic low over it hears its reflection; a headset boom stays well above it.', solid: { kind: 'box', ...DESK }, prov: DD },
-  { id: 'b9.screen', label: 'the screen', short: 'screen', role: 'The replay and the statistics. The mic and its arm keep out of the line from the eyes to it.', solid: { kind: 'box', min: v3(SCREEN.x - 20, DESK_TOP_Y - 230, SCREEN.z - 170), max: v3(SCREEN.x + 20, DESK_TOP_Y, SCREEN.z + 170) }, variants: ['booth', 'studio'], prov: DD },
-  { id: 'b9.notes', label: 'the notes', short: 'notes', role: 'Papers on the desk: page turns are a noise to check, and reading down takes the mouth off a fixed mic’s axis.', prov: DD },
-  { id: 'b9.window', label: 'the window to the field', short: 'window', role: 'The booth’s glass: it keeps some of the crowd out — and reflects the voice back. With the window open, the crowd and the PA come straight in.', variants: ['booth', 'studio'], prov: DD },
-  { id: 'b9.rail', label: 'the open rail', short: 'rail', role: 'Nothing between the commentator and the stadium: the crowd, the wind and the PA reach the mic as they are.', variants: ['open'], prov: DD },
-  { id: 'b9.pa', label: 'the PA cluster', short: 'PA', role: 'High to the front-left, facing the crowd: an open position hears the PA as well as the crowd. A pattern’s side null can be aimed at it; no pattern makes it vanish.', variants: ['open'], prov: DD },
+  ...talkerParts(ANALYST, IDS_B, { who: 'the analyst', headRole: 'The second voice, 0.9 m to the commentator’s right: their voice reaches the commentator’s mic too — later and quieter.' }, ['booth']),
+  { id: 'b9.desk', label: 'the commentary desk', short: 'desk', role: 'A hard top below the mouths, with notes, a screen and cables on it. A mic low over the desk also hears the voice bounce off it; a headset boom stays well above it.', solid: { kind: 'box', ...DESK }, prov: DD },
+  { id: 'b9.screen', label: 'the screen', short: 'screen', role: 'It shows the replay and the statistics. Keep the mic and its arm out of the commentator’s line of sight to the screen.', solid: { kind: 'box', min: v3(SCREEN.x - 20, DESK_TOP_Y - 230, SCREEN.z - 170), max: v3(SCREEN.x + 20, DESK_TOP_Y, SCREEN.z + 170) }, variants: ['booth', 'studio'], prov: DD },
+  { id: 'b9.notes', label: 'the notes', short: 'notes', role: 'Papers on the desk: page turns are a noise to check, and looking down to read takes the mouth off a fixed mic’s axis.', prov: DD },
+  { id: 'b9.window', label: 'the window to the field', short: 'window', role: 'The booth’s glass keeps much of the crowd out, but it also reflects the voice back. With the window open, the crowd and the PA come straight in.', variants: ['booth', 'studio'], prov: DD },
+  { id: 'b9.rail', label: 'the open rail', short: 'rail', role: 'Nothing between the commentator and the stadium: the crowd, the wind and the PA reach the mic directly.', variants: ['open'], prov: DD },
+  { id: 'b9.pa', label: 'the PA cluster', short: 'PA', role: 'High to the front-left, facing the crowd: a mic at an open position hears the PA as well as the crowd. A pattern’s side null can be aimed at it; no pattern makes it vanish.', variants: ['open'], prov: DD },
   { id: 'b9.crowd', label: 'the crowd', short: 'crowd', role: 'In front and below. Its noise reaches every commentary mic: a close mic keeps the voice ahead of it. The crowd’s own mics are separate.', prov: DD },
   arm.part,
   REACH_PART,

@@ -174,7 +174,7 @@ export function makeBowedSoundPage(cfg: BowedSoundConfig): (p: PageProps) => Rea
         value: (swing + 1) / 2,
         home: 1,
         onChange: (v) => setSwing(Math.round((v * 2 - 1) * 20) / 20),
-        format: () => (Math.abs(swing) < 0.05 ? 'passing through straight' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
+        format: () => (Math.abs(swing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
         formatShort: () => `${Math.round(swing * 100)} %`,
       },
       {
@@ -221,7 +221,7 @@ export function makeBowedSoundPage(cfg: BowedSoundConfig): (p: PageProps) => Rea
             { k: 'PHASE', v: `${Math.round(phase * 100)} %`, flex: 0.8 },
             { k: 'UNDER THE BOW', v: state === 'stick' ? 'STICKING' : 'SLIPPING', tint: state === 'slip' ? '#ffc64d' : undefined, flex: 1.3 },
             { k: 'CORNER', v: corner.outbound ? 'TO THE NUT' : 'TO THE BRIDGE', flex: 1.3 },
-            { k: 'SLIPS FOR', v: `${Math.round(point.at * 100)} %`, sub: 'per cycle', flex: 1 },
+            { k: 'SLIPS FOR', v: `${Math.round(point.at * 100)} %`, sub: 'of each cycle', flex: 1 },
           ]
         : [
             { k: 'PHASE', v: `${Math.round(phase * 100)} %`, flex: 0.8 },
@@ -249,7 +249,7 @@ export function makeBowedSoundPage(cfg: BowedSoundConfig): (p: PageProps) => Rea
         well: (
           <>
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-            <Landing looking="Across the instrument at the bridge, looking along the strings" prompt="Go EVENT by EVENT through it, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
+            <Landing looking="Across the instrument at the bridge, looking along the strings" prompt="Go EVENT by EVENT through the drawing, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
             <Card>
               <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stage.text}</Point>
             </Card>
@@ -272,7 +272,7 @@ export function makeBowedSoundPage(cfg: BowedSoundConfig): (p: PageProps) => Rea
               swing={swing}
               at={point.at}
               excite={cfg.excite}
-              accessibilityLabel={`${cfg.stringName}, from the bridge to the nut, in shape ${shapeN}: ${nodes.length ? `${nodes.length} still points` : 'no still points'}, ${shapeN} times the open string's pitch. Under ${bowWord}, ${point.label.toLowerCase()}, it moves ${sharePct} percent of its peak.`}
+              accessibilityLabel={`${cfg.stringName}, from the bridge to the nut, in shape ${shapeN}: ${nodes.length ? `${nodes.length} still point${nodes.length > 1 ? 's' : ''}` : 'no still points'}, at ${shapeN === 1 ? '' : `${shapeN} times `}the open string’s pitch. With ${cfg.excite === 'bow' ? 'BOW AT' : 'PLUCK AT'} set to “${point.label.toLowerCase()}”, the string there moves ${sharePct} percent of its peak.`}
             />
           ),
           badge: 'A simplified string, fixed at the bridge and the nut · motion drawn much larger · silent',
@@ -282,10 +282,10 @@ export function makeBowedSoundPage(cfg: BowedSoundConfig): (p: PageProps) => Rea
         },
         well: (
           <>
-            <Landing looking={`${cfg.stringName} · shape ${shapeN}`} prompt={`Step through SHAPE, then try each place for ${bowWord}. Which shapes does ${bowWord} leave still?`} />
+            <Landing looking={`${cfg.stringName} · shape ${shapeN}`} prompt={`Step through SHAPE, then try each place for ${bowWord}. Which shapes move the least under ${bowWord}?`} />
             <Card>
               <Point title={`SHAPE ${shapeN} · ${shapeN} × THE PITCH`}>
-                {`A string vibrates in several shapes at once; this is one of them. Its pitch is ${shapeN === 1 ? 'the note itself' : `${shapeN} times the note’s — a whole number, which is why a string sounds clearly pitched (a drumhead’s shapes are not whole-number multiples)`}. Under ${bowWord} the string moves ${sharePct} % of this shape’s peak. ${share < 0.05 ? `That is a still point of this shape: ${bowWord} cannot drive it there, so this overtone goes missing.` : `That is not a still point, so ${bowWord} can drive this shape. Move ${bowWord} along the string and a different set of shapes gets a still point under it — the overtones change.`}`}
+                {`A string vibrates in several shapes at once; this is one of them. Its pitch is ${shapeN === 1 ? 'the note itself' : `${shapeN} times the note’s — a whole number, which is why a string sounds clearly pitched (the pitches of a drumhead’s shapes are not whole-number multiples)`}. Under ${bowWord} the string moves ${sharePct} % of this shape’s peak. ${share < 0.05 ? `That is a still point of this shape: ${bowWord} cannot drive it there, so this overtone (one of the higher sounds inside the note) goes missing.` : `That is not a still point, so ${bowWord} can drive this shape. Move ${bowWord} along the string and it drives some shapes more and others less, so the overtones change.`}`}
               </Point>
             </Card>
             <Note>{cfg.shapesNote}</Note>
@@ -294,7 +294,7 @@ export function makeBowedSoundPage(cfg: BowedSoundConfig): (p: PageProps) => Rea
       },
       {
         key: 'keepsGoing',
-        title: cfg.excite === 'bow' ? 'How the bow keeps it going' : 'How a pluck rings',
+        title: cfg.excite === 'bow' ? 'How the bow keeps the string moving' : 'How a pluck rings',
         kind: 'COMPARE',
         layout: 'rack',
         rack: {
@@ -308,7 +308,7 @@ export function makeBowedSoundPage(cfg: BowedSoundConfig): (p: PageProps) => Rea
               accessibilityLabel={
                 cfg.excite === 'bow'
                   ? `The bowed string, ${Math.round(phase * 100)} percent through one cycle: two straight lines meeting at a corner that is traveling toward the ${corner.outbound ? 'nut' : 'bridge'}. Under the bow the string is ${state === 'stick' ? 'sticking to the hair' : 'slipping back'}.`
-                  : `The plucked string, ${Math.round(phase * 100)} percent through one cycle: the starting triangle has split into two corners traveling apart.`
+                  : `The plucked string, ${Math.round(phase * 100)} percent through one cycle: the starting triangle splits into two corners that travel in opposite directions.`
               }
             />
           ),
@@ -319,7 +319,7 @@ export function makeBowedSoundPage(cfg: BowedSoundConfig): (p: PageProps) => Rea
         },
         well: (
           <>
-            <Landing looking={cfg.excite === 'bow' ? 'One cycle of a bowed string' : 'One cycle of a plucked string'} prompt={`Drag PHASE through one cycle, by hand. Then move the ${cfg.excite === 'bow' ? 'bow' : 'pluck'} point and drag again.`} />
+            <Landing looking={cfg.excite === 'bow' ? 'One cycle of a bowed string' : 'One cycle of a plucked string'} prompt={`Drag PHASE through one cycle. Then pick another place for the ${cfg.excite === 'bow' ? 'bow' : 'pluck'} and drag PHASE again.`} />
             <Card>
               <Point title={cfg.excite === 'bow' ? (state === 'stick' ? 'STICKING' : 'SLIPPING') : 'TWO CORNERS'}>
                 {cfg.excite === 'bow'

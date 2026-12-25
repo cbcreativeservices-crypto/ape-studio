@@ -128,10 +128,10 @@ export function gaStepTakes(since: GaFacts): Record<string, number> {
 export const GA_CAPSTONE: readonly GaCapstoneReq[] = [
   {
     id: 'steps',
-    chip: 'Footsteps on two surfaces, two takes on one',
+    chip: 'Footsteps on two surfaces, one with two takes',
     hint: 'MOVE: press STEP FORWARD twice on the stone path. Then choose GO: GRAVEL and press STEP FORWARD again.',
-    label: 'Footsteps on two surfaces, two takes on one',
-    why: 'One footstep event served every surface. A switch chose the surface and a random choice chose the take.',
+    label: 'Footsteps on two surfaces, one with two takes',
+    why: 'One footstep event served every surface. A switch chose the surface, and the take was picked at random.',
     met: (_s, since) => {
       const takes = Object.values(gaStepTakes(since));
       return takes.filter((t) => t >= 1).length >= 2 && takes.some((t) => t >= 2);
@@ -164,9 +164,9 @@ export const GA_CAPSTONE: readonly GaCapstoneReq[] = [
   {
     id: 'duck',
     chip: 'A line that ducks the mix',
-    hint: 'SOUNDS: press GUIDE LINE. The log prints DUCK on while the line speaks.',
+    hint: 'SOUNDS: press GUIDE LINE. The log prints DUCK on while the line plays.',
     label: 'A guide line that ducked the mix',
-    why: 'Dialogue has its own bus. While the line spoke, music, ambience and effects were turned down, then came back.',
+    why: 'Dialogue has its own bus. While the line played, music, ambience and effects were turned down, then came back up.',
     met: (_s, since) => n(since, 'duck') > 0,
   },
   {
@@ -174,7 +174,7 @@ export const GA_CAPSTONE: readonly GaCapstoneReq[] = [
     chip: 'A music change that lands on a bar',
     hint: 'MUSIC: switch MUSIC on, then choose ALERT. The change waits for the next bar line.',
     label: 'One music change applied on a bar',
-    why: 'The change was asked for immediately and applied on the next bar line, so the music stayed in time.',
+    why: 'After you asked for the change, it waited for the next bar line, so the music stayed in time.',
     met: (_s, since) => n(since, CAP_MUSIC_BAR) > 0,
   },
   {
@@ -202,7 +202,7 @@ export function gaCapstoneNextHint(done: readonly boolean[]): { id: GaCapstoneRe
 
 /** One relevant test per listening setup (page 3's list has none of its own). */
 export const GA_LISTENING_TEST: Readonly<Record<GaListeningId, string>> = {
-  speaker: 'Play the busiest moment on the small speaker. Confirm the warning and the speech are still clear with weak low notes.',
+  speaker: 'Play the busiest moment on the small speaker. Confirm the warning and the speech are still clear even though the low notes are weak.',
   headphones: 'Walk around one source. Confirm it moves smoothly between left and right, and that speech stays clear at a low level.',
   tv: 'Listen from across a room that has some noise in it. Confirm every spoken line can be understood.',
   soundbar: 'Play the scene with the soundbar’s widening on, then off. Confirm speech stays clear in both.',

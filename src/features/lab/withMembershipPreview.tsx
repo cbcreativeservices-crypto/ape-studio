@@ -73,7 +73,7 @@ function GateHold({ onBack }: { onBack?: () => void }) {
   useEffect(() => {
     if (!slow || Platform.OS !== 'ios') return;
     AccessibilityInfo.announceForAccessibility(
-      'Still checking your membership. A go back button is available.',
+      'Still checking your membership. You can use the Go back button.',
     );
   }, [slow]);
 

@@ -107,7 +107,7 @@ export function motionOf(s: TmbState): { a: Vec3; b: Vec3; r: number } {
 const BOTH = ['orchSdc', 'smallDynCard'];
 const NEAR = TMB_DIMS.near.mm;
 const FAR = TMB_DIMS.far.mm;
-const BAND = 'Start about 15–30 cm (6–12 in) from the tambourine itself, as it is played';
+const BAND = 'Start about 15–30 cm (6–12 in) from the tambourine in its normal playing position';
 
 function zonesFor(s: TmbState): DocumentedZone[] {
   const v = s.id;
@@ -133,7 +133,7 @@ function zonesFor(s: TmbState): DocumentedZone[] {
     variants: [v],
     micTypeIds: BOTH,
     clear: { line: `clear.${v}`, min: 30 },
-    tendency: 'The jingles’ sparkle and attack, focused. Check every accent and the whole motion — and, if it is too bright, try more distance or a different angle.',
+    tendency: 'The jingles’ sparkle and attack tend to sound focused here. Check every accent and the whole motion. If the sound is too bright, try more distance or a different angle.',
     checks: ['The loudest accent and the whole swing', 'Brightness on the hardest strokes', 'Peaks on a peak meter'],
   });
   const above = targetZone({
@@ -156,8 +156,8 @@ function zonesFor(s: TmbState): DocumentedZone[] {
     variants: [v],
     micTypeIds: BOTH,
     clear: { line: `clear.${v}`, min: 30 },
-    tendency: 'A view down onto the jingles: compare its attack and shimmer with the front position by ear. Check the hand and the arm stay clear.',
-    checks: ['The arm and the hand below it', 'The level through the whole part', 'Peaks on the hardest strokes'],
+    tendency: 'A view down onto the jingles: compare the attack and shimmer here with the front position by ear. Check the hand and the arm stay clear.',
+    checks: ['The arm and the hand below the mic', 'The level through the whole part', 'Peaks on the hardest strokes'],
   });
   if (v !== 'struck') return [front, above];
   // Struck into the hand, the space above and in front is the strike's own
@@ -183,8 +183,8 @@ function zonesFor(s: TmbState): DocumentedZone[] {
     variants: ['struck'],
     micTypeIds: BOTH,
     clear: { line: 'clear.struck', min: 30 },
-    tendency: 'The jingles from the side, away from the strike toward the other hand — compare it with the front for brightness and steadiness.',
-    checks: ['The right arm and the grip beside it', 'The strike’s path stays clear', 'Brightness against the front position'],
+    tendency: 'The jingles from the side, clear of the strike into the other hand. Compare this position with the front for brightness and steadiness.',
+    checks: ['The right arm and the gripping hand beside the mic', 'The strike’s path stays clear', 'Brightness against the front position'],
   });
   return [front, side];
 }

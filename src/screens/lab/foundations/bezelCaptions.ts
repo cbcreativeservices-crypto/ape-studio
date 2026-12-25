@@ -34,7 +34,7 @@ export const WAVE_CAPTIONS: Readonly<Record<string, string>> = {
   DEPTH: 'well depth',
   'MIN ƒ': 'works above',
   'c GROUND': 'sound speed',
-  'c @': 'speed up high',
+  'c @': 'speed high up',
   BEND: 'ray bends',
   'H @': 'ray height',
   λ: 'one wave long',
@@ -128,7 +128,7 @@ export const SPEAKER_CAPTIONS: Readonly<Record<string, string>> = {
 export const ROOM_CAPTIONS: Readonly<Record<string, string>> = {
   'RATIO S:M:L': 'room shape',
   MODE: 'room note',
-  'AT EARS': 'note at you',
+  'AT EARS': 'level at you',
   'EARLY <15ms': 'quick echoes',
   '1ST': 'first echo',
   TREATED: 'paths treated',
@@ -140,7 +140,7 @@ export const ROOM_CAPTIONS: Readonly<Record<string, string>> = {
   SETUP: 'which setup',
   'DIPS+PEAKS': 'bass at you',
   'STRONG <15ms': 'strong echoes',
-  'WARNINGS !': 'look at first',
+  'WARNINGS !': 'check first',
 };
 
 /** Adds the caption for each cell from a dictionary; a cell's own caption wins. */

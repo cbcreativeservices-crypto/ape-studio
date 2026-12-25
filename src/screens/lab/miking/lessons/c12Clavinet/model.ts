@@ -43,7 +43,7 @@ export const CLAV_ZONES: DocumentedZone[] = [
   {
     id: 'cl.centre',
     label: 'Close, at the center of the speaker',
-    band: 'Try the mic 2–15 cm (1–6 in) from the grille, aimed at the center of the speaker.',
+    band: 'Try the mic 2–15 cm (0.8–6 in) from the grille, aimed at the center of the speaker.',
     kind: 'sourced',
     src: 'S-PGA27',
     quote: 'Aim towards the center of the speaker for a clear, aggressive sound',
@@ -59,13 +59,13 @@ export const CLAV_ZONES: DocumentedZone[] = [
       top: { u0: G + 20, u1: G + 150, v0: -30, v1: 30 },
     },
     start: { p: { x: G + 60, y: 0, z: 0 }, az: 0, el: 0 },
-    tendency: 'More bite and upper-mid edge — the clavinet’s attack forward. It can turn sharp or abrasive with a bright pickup setting or a fuzz.',
+    tendency: 'More bite and upper-mid edge, with the clavinet’s attack brought forward. It can turn sharp or abrasive with a bright pickup setting or a fuzz.',
     checks: ['Compare with the dust-cap line at matched level', 'Listen to the loudest passages: still not harsh?'],
   },
   {
     id: 'cl.edge',
     label: 'Close, toward the cone’s edge',
-    band: 'Try the mic 2–15 cm (1–6 in) from the grille, moved out toward the edge of the cone.',
+    band: 'Try the mic 2–15 cm (0.8–6 in) from the grille, moved out toward the edge of the cone.',
     kind: 'sourced',
     src: 'S-PGA27',
     quote: 'towards the edge of the speaker for a mellow sound',
@@ -81,7 +81,7 @@ export const CLAV_ZONES: DocumentedZone[] = [
       top: { u0: G + 20, u1: G + 150, v0: -R_SUR - 10, v1: R_SUR + 10 },
     },
     start: { p: { x: G + 60, y: -110, z: 0 }, az: 0, el: 0 },
-    tendency: 'A smoother, rounder attack — but the percussive bite the part may need can go with it.',
+    tendency: 'A smoother, rounder attack — but you may lose the percussive bite the part needs.',
     checks: ['Does the attack still cut through the band?', 'Move back toward the center a little at a time'],
   },
   {
@@ -109,7 +109,7 @@ export const CLAV_ZONES: DocumentedZone[] = [
   {
     id: 'cl.back',
     label: 'A little farther back',
-    band: 'Try the mic 15–30 cm (6–12 in) back from the speaker, on its axis.',
+    band: 'Try the mic 15–30 cm (6–12 in) back from the grille, on the speaker’s axis.',
     kind: 'sourced',
     src: 'S-SM57-UG',
     quote: '15 to 30 cm (6 to 12 in.) away from speaker and on-axis with speaker cone',
@@ -130,7 +130,7 @@ export const CLAV_ZONES: DocumentedZone[] = [
   {
     id: 'cl.rear',
     label: 'Behind the open back',
-    band: 'With an open-backed amp, and only where the back is safe: a mic behind it, aimed at the back of the speaker — then check its polarity against the front mic.',
+    band: 'With an open-backed amp, and only where it is safe behind the amp, try a mic behind it, aimed at the back of the speaker. Then check its polarity against the front mic.',
     kind: 'sourced',
     src: 'S-MILLS',
     quote: 'Don\'t forget to swap the polarity',
@@ -146,7 +146,7 @@ export const CLAV_ZONES: DocumentedZone[] = [
       top: { u0: COMBO.x0 - 150, u1: COMBO.x0 - 50, v0: -90, v1: 90 },
     },
     start: { p: { x: COMBO.x0 - 100, y: 0, z: 0 }, az: 180, el: 0 },
-    tendency: 'Thicker and duller than the front, and its polarity is the opposite of a front mic’s — flip one of them, then judge the blend in mono.',
+    tendency: 'Thicker and duller than the front, and its polarity is the opposite of a front mic’s — try flipping one of them, then judge the blend in mono.',
     checks: ['Clear of the hot chassis and the tubes', 'Clear of the wall behind', 'Polarity checked against the front mic'],
   },
 ];

@@ -214,7 +214,7 @@ export function GalleryArt({
             <LabChip label={canRedo ? `Redo (${hist.list.length - 1 - hist.i}) ›` : 'Redo — nothing to redo ›'} selected={false} onPress={canRedo ? redo : () => {}} onLongPress={() => onHelp('art_fill')} />
             <LabChip label="Clear all fills" selected={false} onPress={() => patch({ fills: [] })} onLongPress={() => onHelp('art_fill')} />
           </View>
-          <Text style={styles.trayBlurb}>Tap a region on the figure to fill it with this color. Regions are the areas between nodal lines — the parts of the plate that move together.</Text>
+          <Text style={styles.trayBlurb}>Tap a region on the figure to fill it with this color. Regions are the areas between nodal lines — the parts of the surface that move together.</Text>
         </View>
       ),
     },
@@ -231,7 +231,7 @@ export function GalleryArt({
             <LabChip label="Solid" selected={style === 'solid'} onPress={() => setStyle('solid')} onLongPress={() => onHelp('art_style')} />
             <LabChip label="Gradient" selected={style === 'gradient'} onPress={() => setStyle('gradient')} onLongPress={() => onHelp('art_style')} />
           </View>
-          <Text style={styles.trayBlurb}>{style === 'gradient' ? 'Gradient shades each region from its center outward — the color at the middle, 45 % darker at the edge. Reads as height: antinode in the middle, still line at the edge.' : 'Solid paints the region flat.'}</Text>
+          <Text style={styles.trayBlurb}>{style === 'gradient' ? 'Gradient shades each region from its center outward — the color at the middle, 45 % darker at the edge. Each region looks like a small hill: the spot that moves most is in the middle, and the still line is at the edge.' : 'Solid paints the region flat.'}</Text>
           <Text style={styles.trayHead}>NODAL LINES</Text>
           <View style={styles.swatches}>
             {[...LINE_COLORS, fillColor].map((c, i) => (
@@ -271,7 +271,7 @@ export function GalleryArt({
       id: 'sym',
       label: 'SYM',
       valueLabel: art.symmetry <= 1 ? 'Off' : `${art.symmetry}×`,
-      options: SYMS.map((k) => ({ id: `${k}`, label: k === 1 ? 'Off' : `${k}-fold`, blurb: k === 1 ? 'Each tap fills one region.' : `Fill one region and its ${k - 1} rotated partners fill with it — the pattern’s own symmetry does the work.` })),
+      options: SYMS.map((k) => ({ id: `${k}`, label: k === 1 ? 'Off' : `${k}-fold`, blurb: k === 1 ? 'Each tap fills one region.' : `Fill one region and the app also fills its ${k - 1} rotated partner${k === 2 ? '' : 's'}.` })),
       selectedId: `${art.symmetry}`,
       onSelect: (id) => patch({ symmetry: Number(id) }),
       sticky: true,
@@ -307,7 +307,7 @@ export function GalleryArt({
           </View>
           <ExportPanel subject={{ kind: 'pattern', pattern, geometry, artwork: art }} onHelp={onHelp} />
           <Pressable style={styles.lessonRow} onPress={() => onHelp('gallery')} accessibilityRole="button" accessibilityLabel="Open the guided lesson">
-            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
           </Pressable>
         </View>
       </RackUnit>

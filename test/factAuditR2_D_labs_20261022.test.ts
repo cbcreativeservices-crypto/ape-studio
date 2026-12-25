@@ -4,6 +4,7 @@
  * Pins a sample of the corrected wording: the new text is present and the
  * wrong claim is gone. Source is read with CRLF normalised.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -19,7 +20,7 @@ const PINS: Pin[] = [
   { id: 'F003503', file: 'amp/modules/mod3Bias.tsx', has: 'runs hottest with no signal', gone: 'Idle current and heat are moderate' },
   { id: 'F003822', file: 'cable/data/connectors.analog.ts', has: 'Many fixtures use 3-pin XLR anyway, though the standard forbids it', gone: 'some fixtures use XLR-shell connectors' },
   { id: 'F005548', file: 'cable/data/lesson02.ts', has: 'pick up less of each other’s signal (crosstalk)', gone: 'twisted at its own rate to reject interference' },
-  { id: 'F005782', file: 'cable/data/lesson07.ts', has: 'Some TRUE1 models are rated to break a live load', gone: 'the rule for both is the same' },
+  { id: 'F005782', file: 'cable/data/lesson07.ts', has: 'Some TRUE1 models are rated to be disconnected under a live load', gone: 'the rule for both is the same' },
   { id: 'F005937', file: 'cable/data/lesson08.ts', has: 'Plugging or unplugging a live line can pop loudly through the system — and here the pop goes straight into a power amplifier', gone: 'The contacts bridge on the way in and out, popping through the system — and here' },
   { id: 'F006186', file: 'cable/data/lesson09.ts', has: 'so the fuse blows or the breaker trips; without it, a fault can leave the metal chassis live', gone: 'keeps a fault from energizing the equipment chassis' },
   { id: 'F006420', file: 'cable/data/lesson11.ts', has: 'its current rating must be at or above what the device needs', gone: 'must match on every item — voltage, DC type, polarity symbol, current' },
@@ -32,7 +33,7 @@ const PINS: Pin[] = [
   { id: 'F089322', file: 'calc/workspaces/dynamics.ts', has: 'real gain reduction is MORE than this model shows', gone: 'is less than this model shows' },
   { id: 'F089451', file: 'calc/workspaces/levels.ts', has: 'IEC 60268-3 for amplifiers, IEC 60268-5 for loudspeakers', gone: 'IEC 60268-3/-5' },
   { id: 'F089677', file: 'calc/workspaces/loudness.ts', has: 'The window length, not the step, is what makes the two meters react at different speeds', gone: 'block step (75% overlap) that makes the two meters' },
-  { id: 'F090073', file: 'calc/workspaces/roomsMusic.ts', has: 'the MIDI number minus the nearest whole note, times 100', gone: 'the fractional part times 100' },
+  { id: 'F090073', file: 'calc/workspaces/roomsMusic.ts', has: 'the MIDI number minus the nearest whole number, times 100', gone: 'the fractional part times 100' },
   { id: 'F090651', file: 'calc/workspaces/splSafety.ts', has: 'ten raised to the power of (the target increase in dB divided by ten)', gone: 'raised to the target increase in dB, divided by ten' },
   { id: 'F008935', file: 'cymatics/LiquidStudioScreen.tsx', has: 'under the raised crests, which act like small lenses', gone: 'where the surface is concave' },
   { id: 'F000591', file: 'foundations/FoundationsCourseScreen.tsx', has: 'Your eardrum is ~1 cm across.', gone: 'Your eardrum is ~6 mm.' },

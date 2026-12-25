@@ -17,7 +17,7 @@ export const B08_MODEL = sceneModel({
   id: 'b08-audience',
   name: 'a studio audience with its crowd mics',
   prefix: 'au',
-  variant: { id: 'studio', label: 'STUDIO AUDIENCE', blurb: 'A small studio audience: one raked section in front of the stage, a PA at each front corner, a rigging bar above the front rows.', phrase: 'with a studio audience' },
+  variant: { id: 'studio', label: 'STUDIO AUDIENCE', blurb: 'A small studio audience: one raked section in front of the stage, a PA at each front corner, a rigging bar high up, just in front of the front row.', phrase: 'with a studio audience' },
   src: 'LESSON-B08',
   parts: [
     { id: 'S', label: 'the middle of the audience section', short: 'section', role: 'Where a crowd mic aims: the faces and upper bodies of a representative section.', lesson: false },

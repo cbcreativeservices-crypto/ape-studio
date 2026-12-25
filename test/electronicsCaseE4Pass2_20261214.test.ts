@@ -21,6 +21,7 @@
  *      and the kits' minHeight;
  *   4. caseC.tsx: no Math, no engine import, no number formatting, two panels, one KEY cell per figure.key line;
  *   5. the case text: the MODEL line in plain words, no "about" on an exact number, the KEY names what is drawn.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -326,7 +327,7 @@ describe('2. the instrument panel with this bench’s own content, at 338 and 35
     assert.deepEqual(pick(at('rail', J1)), [['POINT', 'RAIL', null], ['PEAKS', '31 PEAKS', 'LARGEST 219.5 mV'], ['SHOULD', '18 PEAKS', 'LARGEST 22.45 mV']]);
     assert.deepEqual(pick(at('output', J1, true)), [['POINT', 'OUTPUT', null], ['PEAKS', 'NONE', null], ['SHOULD', 'NONE', null]]);
     assert.match(at('rail', J1).bezel[2].vA11y, /100 hertz to 1\.8 kilohertz|18 peaks/i, 'SHOULD’s spoken words keep the run');
-    assert.match(at('output', J1).bezel[1].vA11y, /peaks at 100 hertz, 200 hertz and 300 hertz above the noise floor/);
+    assert.match(at('output', J1).bezel[1].vA11y, /^above the noise floor, the spectrum shows peaks at 100 hertz, 200 hertz and 300 hertz$/);
     for (const { m } of VIEWS) {
       const ins = m.scene.instrument;
       if (ins.kind === 'scope') assert.equal(ins.display, m.reading.display);

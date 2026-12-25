@@ -102,11 +102,11 @@ export const LESSON_19: ElectronicsLessonDef = {
   section: 'E',
   title: 'Circuit boards and part identification',
   purpose:
-    'You’ll see how the parts on a schematic become parts, tracks and test points on a circuit board, and how a clue on the board and one reading find a board fault.',
+    'You’ll see how the parts on a schematic become parts, tracks and test points on a circuit board, and how a clue on the board and one reading lead you to a fault.',
   points: [
     'A reference designator is the label printed beside each part. It usually starts with a letter for the kind of part: R resistor, C capacitor, L inductor, D diode, Q transistor, U integrated circuit (a chip). Makers vary, so the parts list has the final word.',
     'Through-hole parts have leads that pass through holes in the board; surface-mount parts sit on pads on the surface. Tracks are the copper paths between parts. A via is a plated hole that joins a track on one layer to the other layer. A plane is a wide sheet of copper, often the 0 V return. A test point is a pad placed for measuring.',
-    'Current always comes back to where it started. A bypass capacitor (a small capacitor from a chip’s supply pin to 0 V) sits close to a chip’s supply pin so the chip’s quick bursts of current flow around a small loop. Far from the chip, the loop is long, and a long loop lets noise onto the supply and can make the circuit misbehave.',
+    'Current always comes back to where it started. A bypass capacitor (a small capacitor from a chip’s supply pin to 0 V) sits close to that pin, so the chip’s quick bursts of current flow around a small loop. If the capacitor is far from the chip, the loop is long, and a long loop lets noise onto the supply and can make the circuit misbehave.',
     'The circuit’s own 0 V reference, often marked GND, is the circuit ground. The protective earth is the ground pin of a wall plug. They are different things: whether and where they meet is the designer’s choice, shown in the service documents. Good layout depends on the circuit, so no single grounding rule fits every board.',
     'A maker’s data sheet gives a part’s pin layout, the limits it must never exceed, and the conditions it is meant to run at. A replacement part is chosen from the data sheet and the parts list, never by how it looks.',
   ],
@@ -117,24 +117,24 @@ export const LESSON_19: ElectronicsLessonDef = {
       'R1 to R6: resistors',
       'C1 to C4: capacitors; C3 and C4 are electrolytic, with a stripe on the − lead',
       '+ on the board: where an electrolytic capacitor’s + lead goes',
-      'U1: the op-amp chip. This board’s pins: 2 − input, 3 + input, 4 0 V, 6 output, 7 +9 V',
+      'U1: the op-amp chip. This board’s pins: 2 is the − input, 3 is the + input, 4 is 0 V, 6 is the output, 7 is +9 V',
       'J1 IN, J2 OUT, J3 POWER: the board’s connectors',
-      'TP1 to TP4: test points. TP1 +9 V, TP2 bias, TP3 U1’s output, TP4 0 V',
+      'TP1 to TP4: test points. TP1 is +9 V, TP2 is the 4.5 V bias line, TP3 is U1’s output, TP4 is 0 V',
       'Ring with a dot: a via, a plated hole joining the two layers',
       'Shaded copper: the 0 V plane on the bottom layer',
       'Bright outline: the selected part and every track joined to it',
-      'Bright loop: the return path, the way the current gets back to the supply',
+      'Bright loop: the return path, the way the current gets back to where it started',
       'R3’s bands: brown, black, orange means 1, 0 and three zeros, 10 kΩ. Yellow in the third place means four zeros, 100 kΩ. A selected resistor’s bands are also written in words.',
       'BOTTOM LAYER: drawn as seen through the board from above, so every part keeps its place',
     ],
   },
   model:
-    'MODEL: ideal parts and an ideal op-amp whose output can reach 0 V and +9 V. The meter on V DC has a real meter’s 10 MΩ input. With POWER OFF, Ω readings are shown once they settle, with no path through U1 or any capacitor. Any spikes in the scope view are a drawing with no scale: on a real board a missing bypass capacitor may show nothing at this light load, or may let the chip break into a fast oscillation (a fast, unwanted swing of its own), and the drawn spikes stand for that. A real board reads a little differently.',
+    'MODEL: ideal parts and an ideal op-amp whose output can reach 0 V and +9 V. The meter on V DC has a real meter’s 10 MΩ input. With POWER OFF, Ω readings are shown once they settle, with no path through U1 or any capacitor. Any spikes in the scope view are a drawing with no scale. On a real board, a missing bypass capacitor may show nothing at this light load, or it may let the chip break into oscillation (a fast, unwanted swing of its own). The drawn spikes stand for that oscillation. A real board reads a little differently.',
   interaction: {
     kind: 'simulator',
     unit: 'e19_board',
     intro:
-      'Six boards are built from the same schematic. One is good, and each of the others has one fault. For each faulty board, find the clue on the board, select the part where it is, then take the one reading that confirms the fault.',
+      'Six boards are built from the same schematic. One is good, and each of the others has one fault. For each faulty board, find the clue on the board, select the part where you see it, then take the one reading that confirms the fault.',
     controls: [
       {
         id: 'select',
@@ -152,7 +152,7 @@ export const LESSON_19: ElectronicsLessonDef = {
         id: 'show',
         label: 'SHOW',
         range: 'BOARD / SCHEMATIC / RETURN PATH',
-        note: 'BOARD and SCHEMATIC switch the drawing. RETURN PATH also lights the way current from the selected part gets back to the supply.',
+        note: 'BOARD and SCHEMATIC switch the drawing. RETURN PATH also lights the path that current from the selected part takes back to where it started.',
       },
       {
         id: 'board',
@@ -220,37 +220,37 @@ export const LESSON_19: ElectronicsLessonDef = {
         id: 'e19_return_open',
         label: 'Return path broken by the crack',
         caption:
-          'On board D the crack leaves TP3’s return loop open: the copper between U1 and TP3 is broken, so no current can flow round the loop, and no return path is lit.',
+          'On board D the crack leaves TP3’s return loop open: the copper between U1 and TP3 is broken, so no current can flow around the loop, and no return path is lit.',
       },
       {
         id: 'e19_fault_search',
         label: 'A board with one fault',
         caption:
-          'This board has one fault. Look for its clue on the top and bottom layers, select the part where it is, then take the one reading that confirms it. The BOARD C readout shows what the good board reads at the same spot.',
+          'This board has one fault. Look for its clue on the top and bottom layers, select the part where you see it, then take the one reading that confirms the fault. The BOARD C readout shows what the good board reads at the same spot.',
       },
       {
         id: 'e19_ohms_refused',
         label: 'Ω refused with POWER ON',
         caption: 'The meter shows no Ω reading while the board is powered.',
         alert:
-          'Ω is refused while POWER is ON. On a powered board a resistance reading means nothing and can damage the meter. Tap POWER and pick OFF first.',
+          'The bench will not take an Ω reading while POWER is ON. On a powered board a resistance reading means nothing and can damage the meter. Tap POWER and pick OFF first.',
       },
     ],
   },
   task: [
     {
       id: 'e19_t1',
-      text: 'On BOARD A, find the clue on the board, select the part where it is, and take the Ω reading that confirms it, with POWER OFF.',
+      text: 'On BOARD A, find the clue on the board, select the part where you see it, and take the Ω reading that confirms the fault, with POWER OFF.',
       proof: ['e19_a_found'],
     },
     {
       id: 'e19_t2',
-      text: 'On BOARD B and then on BOARD F, find each clue, select the part where it is, and take the Ω reading that confirms it, with POWER OFF.',
+      text: 'On BOARD B and then on BOARD F, find each clue, select the part where you see it, and take the Ω reading that confirms the fault, with POWER OFF.',
       proof: ['e19_b_found', 'e19_f_found'],
     },
     {
       id: 'e19_t3',
-      text: 'On BOARD D, look on both layers for the clue, select the spot where it is, and take the Ω reading that confirms it, with POWER OFF.',
+      text: 'On BOARD D, look on both layers for the clue, select the spot where you see it, and take the Ω reading that confirms the fault, with POWER OFF.',
       proof: ['e19_d_found'],
     },
     {
@@ -285,12 +285,12 @@ export const LESSON_19: ElectronicsLessonDef = {
     {
       id: 'e19_q2',
       prompt:
-        'A part’s data sheet has two tables: limits the part must never exceed, and the conditions it is meant to run at. Where should a circuit keep the part?',
+        'A part’s data sheet has two tables: limits the part must never exceed, and the conditions it is meant to run at. In what range should a circuit run the part?',
       choices: [
         {
           id: 'a_conditions',
           text: 'Inside the conditions it is meant to run at.',
-          why: 'Right. The maker promises the part works as described inside its operating conditions. The limits are a line never to reach, not a target: they only mark where damage can start.',
+          why: 'Right. The maker promises the part works as described inside its operating conditions. The limits are not a target: they mark where damage can start, so the part should never reach them.',
         },
         {
           id: 'b_at_limits',
@@ -316,7 +316,7 @@ export const LESSON_19: ElectronicsLessonDef = {
         },
         {
           id: 'b_not_by_itself',
-          text: 'Not by itself: the service documents show how the two join.',
+          text: 'Not by itself: the service documents show whether they join.',
           why: 'Right. GND is the circuit’s own reference. Whether and where it joins the chassis and the protective earth is the designer’s choice, and the service documents show it.',
         },
         {
@@ -337,7 +337,7 @@ export const LESSON_19: ElectronicsLessonDef = {
       title: 'Reading a data sheet',
       body: [
         'Check the exact part name and the revision date first, so you know the pages match the part in your hand.',
-        'The pin layout drawing shows which pin is which, seen from a side the drawing names. The limits table gives values the part must never exceed. The operating conditions table gives the range it is meant to run in.',
+        'The pin layout drawing shows which pin is which. It also says which side of the part you are looking at. The limits table gives values the part must never exceed. The operating conditions table gives the range it is meant to run in.',
         'A product’s service documents add the schematic, the parts list and the readings each test point should show.',
       ],
     },
@@ -416,7 +416,7 @@ export const LESSON_19: ElectronicsLessonDef = {
       anchor: ['ew.19.board', 'ew.19.drawing'],
       do: 'Tap BOARD and pick D.',
       notice: 'On board D’s bottom layer, the track from U1’s pin 6 to TP3 has a hairline crack.',
-      why: 'A cracked track is an open circuit: the copper no longer joins its two ends. The crack is easy to miss on the layer you are not looking at.',
+      why: 'A cracked track is an open circuit: the copper no longer joins its two ends. The crack is easy to miss if you look only at the top layer.',
       target: { control: 'board', value: 'd' },
     },
     {

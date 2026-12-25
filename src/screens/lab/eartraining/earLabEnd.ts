@@ -40,7 +40,7 @@ export function earAnswersUnlocked(plays: readonly number[]): boolean {
 /** The line under the clips while the answers are still locked. */
 export function earPlayFirstLine(soundOff: boolean): string {
   return soundOff
-    ? 'This drill needs sound, and sound is off. The answers open once you have played every clip. Turn sound on (Profile › AUDIO OUTPUT) to practice, or go to the drill list; nothing here is lost.'
+    ? 'This drill needs sound, and sound is off. The answers open once you have played every clip. Turn sound on (Profile › AUDIO OUTPUT) to practice, or go back to the module list; nothing here is lost.'
     : 'Play every clip first. The answers open once you have heard each one.';
 }
 
@@ -55,7 +55,7 @@ export function earModuleTried(p: EarModuleProgress | undefined): boolean {
 }
 
 // NEW COPY — owner review.
-const TO_COUNT = `Clear level ${REQUIRED_EAR_LEVEL} at 80 % over 20 answers to count`;
+const TO_COUNT = `Clear level ${REQUIRED_EAR_LEVEL} at 80 % over 20 answers to make it count`;
 
 /** One row per module, in lab order, with its practice state in words. */
 export function earEndUnits(
@@ -67,7 +67,7 @@ export function earEndUnits(
     let detail: string;
     if (earModuleCredited(p)) {
       // Phase 3 (owner 2026-11-14): no "N of total" progress; the level is named alone.
-      detail = `Level ${Math.min(p!.mastered, m.levels)} cleared — practice on for the higher levels`;
+      detail = `Level ${Math.min(p!.mastered, m.levels)} cleared — you can keep practicing`;
     } else if (earModuleTried(p)) {
       const n = p!.total;
       detail = `Tried · level ${Math.min(p!.level, m.levels)} · ${n} answer${n === 1 ? '' : 's'} · ${TO_COUNT.toLowerCase()}`;

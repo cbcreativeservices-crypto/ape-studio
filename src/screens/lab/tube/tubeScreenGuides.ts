@@ -39,12 +39,12 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
   inside: {
     intro: {
       learning: 'What each part of a vacuum tube does — heater, cathode, plate, grids, glass and vacuum — and why the tube stops working when one is missing.',
-      start: 'In PARTS, tap CONTROL GRID and watch CURRENT jump to WIDE OPEN. Then tap HIDE ALL and add the parts back one at a time, reading the line below the drawing each time.',
+      start: 'In PARTS, tap CONTROL GRID and watch CURRENT jump to WIDE OPEN. Next, tap SHOW ALL, then HIDE ALL. Add the parts back one at a time, reading the line below the drawing each time.',
     },
     seeing: [
-      'You’re looking inside a cut-open vacuum tube: a pentode, with three grids, heater, cathode and plate inside the glass. Colors match the Tube Reference cards. It’s an illustration, not measured data.',
-      'Watch PARTS (parts showing), EMISSION (are electrons leaving the cathode?) and CURRENT: NONE, METERED or WIDE OPEN.',
-      'Hide a part and the line below names what broke; under it, a note on the last part you tapped.',
+      'This is a pentode, cut open: a vacuum tube with three grids, a heater, a cathode and a plate. Colors match the Tube Reference cards. It’s an illustration, not measured data.',
+      'Watch PARTS (parts showing), EMISSION (are electrons leaving the cathode?) and CURRENT: NONE, METERED (the grid controls it) or WIDE OPEN.',
+      'Hide a part and the line below says what fails. Under it is a note on the last part you tapped.',
     ],
     control: [
       'Use the PARTS key (it reads START HERE until you tap a part): one chip per part, in build order — GLASS, VACUUM, HEATER, CATHODE, PLATE, CONTROL GRID, SCREEN GRID, SUPPRESSOR. Tap a chip to hide or show it.',
@@ -54,9 +54,9 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
       'Use the strip under the title to move between modules. ‹ leaves the lab.',
     ],
     changes: [
-      'Hide a part and the readouts (in ⚡ E-VIEW, the electrons too) show its job. The line below names the first missing part, in build order.',
+      'Hide a part: the readouts (in ⚡ E-VIEW, the electrons too) show what it did. The line below names the first missing part, in build order.',
       'No HEATER or CATHODE: nothing boils electrons off; EMISSION reads OFF.',
-      'No GLASS or VACUUM: air fills it; electrons keep hitting gas molecules, so CURRENT reads NONE.',
+      'No GLASS or VACUUM: air gets in. Electrons keep hitting gas molecules, so CURRENT reads NONE.',
       'No PLATE: nothing pulls electrons across. No CONTROL GRID: nothing controls the flow; it runs WIDE OPEN.',
     ],
     teaches: [
@@ -83,16 +83,16 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
       'The numbered line below the drawing describes each step, from 1 · Cold to 5 · Steady current.',
     ],
     control: [
-      'Slide the WARM-UP fader (0–100%) to set how hot the heater is. Its readout adds cold, warming… or conducting.',
+      'Slide the WARM-UP fader (0–100%) to set how hot the heater is. Its readout also says “cold,” “warming…” or “conducting.”',
       dockTail('WARM-UP'),
     ],
     changes: [
       'Below 15% the heater is cold and nothing moves.',
-      'As it warms, the cathode boils off electrons (thermionic emission) and the positive plate collects them. At first it’s a trickle too small to read: PLATE I 0%.',
-      'Above 70%, emission climbs and PLATE I with it, to 100% at full heat. The cathode now makes more than the plate takes. The extra waits as a cloud (space charge), and the plate voltage sets the current.',
+      'As it warms, the cathode boils off electrons (thermionic emission) and the positive plate collects them. At first too few arrive to move PLATE I off 0%.',
+      'Above 70%, emission climbs and PLATE I with it, to 100% at full heat. The cathode now frees more electrons than the plate takes. The rest wait as a cloud (space charge), and the plate voltage sets the current.',
     ],
     teaches: [
-      'No heat, no electrons, no current, no sound. That’s why tube gear needs time to warm up before it works properly.',
+      'Without heat, the cathode gives off no electrons, so no current flows and there is no sound. That’s why tube gear needs time to warm up before it works properly.',
       'Thermionic emission: a hot cathode releases electrons, and a positive plate pulls them across.',
       'Why the vacuum matters: electrons fly freely only because nothing is in their way.',
     ],
@@ -115,7 +115,7 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
       'Below the drawing, CHECK YOURSELF asks how the grid does its job.',
     ],
     control: [
-      'Slide the GRID V fader to set how far the grid lets the stream through: 0% open is the most negative, 100% open the least. ◂ CLOSES and OPENS ▸ step it. Its readout adds cut off — no current flows, partial, or full flow.',
+      'Slide the GRID V fader to set how much of the stream the grid lets through: 0% open is the most negative, 100% open the least. ◂ CLOSES and OPENS ▸ move it one step at a time. Its readout also says “partial,” “full flow” or “cut off — no current flows.”',
       'Tap ⚡ E-VIEW to add the grid’s repelling field lines.',
       dockTail('GRID V'),
     ],
@@ -132,7 +132,7 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
     tryThis: [
       'Start at 50%: PLATE I reads 26%. Slide to 75%: it reads about 59%. That’s more than double the current for a quarter of the fader’s travel.',
       'Slide below 15%: GRID reads CUT OFF and PLATE I reads 0%.',
-      'Turn on ⚡ E-VIEW and ride GRID V down: the field arrows grow longer as the grid goes more negative.',
+      'Turn on ⚡ E-VIEW and slide GRID V down: the field arrows grow longer as the grid goes more negative.',
     ],
   },
 
@@ -201,8 +201,8 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
   // ── 6 · Tube types ──────────────────────────────────────────────────────
   types: {
     intro: {
-      learning: 'Why there are three main tube types: each adds one grid to fix the last one’s weakness, from the triode to the tetrode’s screen grid and the pentode’s suppressor.',
-      start: 'Open TYPE and step from TRIODE · 1 GRID to TETRODE · 2 GRIDS to PENTODE · 3 GRIDS. Watch NEW name the grid each type adds, and read its strength and weakness below.',
+      learning: 'Why there are three main tube types: the tetrode adds a screen grid to fix the triode’s weakness, and the pentode adds a suppressor to fix the tetrode’s.',
+      start: 'Open TYPE and step from TRIODE · 1 GRID to TETRODE · 2 GRIDS to PENTODE · 3 GRIDS. Watch NEW name the grid each type adds, and read each type’s strength and weakness below.',
     },
     seeing: [
       'You see the tube cut open as a TRIODE, TETRODE or PENTODE. The newest grid glows in its own color. In ⚡ E-VIEW, red dots are secondary electrons, knocked off the plate.',
@@ -215,18 +215,18 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
       dockTail('TYPE', true),
     ],
     changes: [
-      'TRIODE: one control grid. Simple and linear, but the plate’s field reaches back through the grid, limiting gain.',
+      'TRIODE: one control grid. It keeps the signal’s shape (linear), but the plate’s field reaches through the grid, limiting gain.',
       'TETRODE: a positive screen grid shields the control grid and speeds the stream. But when the plate’s voltage swings below the screen’s, electrons knocked off the plate (red) are stolen by the screen.',
       'PENTODE: a suppressor grid beside the plate turns those strays back to the plate.',
     ],
     teaches: [
       'Each tube type adds one grid to fix the weakness of the type before it.',
       'Why the triode is the classic preamp tube and the pentode a classic output tube.',
-      'Many power tubes in the Tube Reference are beam tetrodes: beam-forming plates turn the strays back instead of a third grid.',
+      'Many power tubes in the Tube Reference are beam tetrodes: beam-forming plates, instead of a third grid, turn the strays back.',
     ],
     tryThis: [
       'Turn on ⚡ E-VIEW, then step from TRIODE to TETRODE: red dots appear. They’re secondary electrons, knocked off the plate and stolen by the screen grid.',
-      'Step to PENTODE: NEW reads G3 SUPPR, and the red dots now die at the suppressor grid.',
+      'Step to PENTODE: NEW reads G3 SUPPR, and the red dots now turn back at the suppressor grid.',
       'Turn ⚡ E-VIEW off and step through the three types again: the newest grid glows in its own color each time.',
     ],
   },
@@ -239,12 +239,12 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
     },
     seeing: [
       'On the left is a transfer curve: grid voltage in, plate current out. A dot rides it to mark the idle point.',
-      'On the right is the plate current that results, drawn right way up — not the flipped plate voltage you saw in Signal Amplification.',
+      'On the right is the plate current that results, drawn right side up. It isn’t the flipped plate voltage shown in Signal Amplification.',
       'BIAS shows the idle point. ZONE reads CUTOFF, LINEAR or SATURATION.',
       'Below: the zone in words, why biasing a real amp is technician work, and CHECK YOURSELF.',
     ],
     control: [
-      'Slide the BIAS fader (0–100%) to set where the tube idles with no signal. Its readout adds too negative, correct or too positive, and turns red outside the safe middle.',
+      'Slide the BIAS fader (0–100%) to set where the tube idles with no signal. Its readout also says “too negative,” “correct” or “too positive,” and turns red outside the safe middle.',
       dockTail('BIAS'),
     ],
     changes: [
@@ -267,15 +267,15 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
   // ── 8 · Saturation ──────────────────────────────────────────────────────
   sat: {
     intro: {
-      learning: 'What “tube sound” mostly is: soft clipping. Pushed hard, a tube rounds its peaks instead of chopping them off, adding low, gentle harmonics that blend with the note.',
+      learning: 'What “tube sound” mostly is: soft clipping. Pushed hard, a tube rounds the signal’s peaks instead of chopping them off, adding low, gentle harmonics that blend with the note.',
       start: 'At DRIVE 20%, compare the input and output waves. Then slide past 30% and past 70%, watching STATE and the peaks of the output wave.',
     },
     seeing: [
       'On the left, the tube’s transfer curve sits against a straight dashed line, the ideal. On the right are the input wave and the output wave.',
-      'DRIVE shows how hard the tube is pushed. STATE reads CLEAN, WARMING or SATURATED.',
+      'DRIVE shows how hard the tube is pushed. STATE reads CLEAN, ROUNDING or SATURATED.',
     ],
     control: [
-      'Slide the DRIVE fader (0–100%) to set the signal level into the tube. Its readout adds clean, peaks rounding, or soft clipping.',
+      'Slide the DRIVE fader (0–100%) to set the signal level into the tube. Its readout also says “clean,” “peaks rounding” or “soft clipping.”',
       dockTail('DRIVE'),
     ],
     changes: [
@@ -290,7 +290,7 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
     ],
     tryThis: [
       'At the start (20%), STATE reads CLEAN: the input and output waves have the same shape.',
-      'Slide past 30%: STATE reads WARMING and the output peaks begin to round.',
+      'Slide past 30%: STATE reads ROUNDING and the output peaks begin to round.',
       'Push past 70%: STATE reads SATURATED, and the left plot shows the swing reaching into the bend.',
     ],
   },
@@ -313,10 +313,10 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
     changes: [
       'Both do the same job, a small signal controlling a large one, with different physics.',
       'Tube: an electron cloud crosses a vacuum, controlled by a grid’s field, at hundreds of volts. It glows, needs warm-up and wears out.',
-      'Transistor: carriers (moving charges) cross semiconductor junctions, controlled by a tiny base current, at a few volts. It’s instant-on, tiny and long-lasting.',
+      'Transistor: carriers (moving charges) cross semiconductor junctions, controlled by a tiny base current, often at just a few volts. It’s instant-on, tiny and long-lasting.',
     ],
     teaches: [
-      'Why transistors won on size, cost and reliability, and why tubes survive where their soft overload is the sound.',
+      'Why transistors won on size, cost and reliability, and why tubes survive where their soft overload is the sound people want.',
       'Neither is simply “better”: you choose by the job.',
       'Every amplifier, tube or transistor, works the same way: a small signal steers a large current that comes from the power supply.',
     ],
@@ -332,7 +332,7 @@ export const TUBE_SCREEN_GUIDES: Record<TubeSectionId, ScreenGuide> = {
 export const TUBE_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A review of the tube story: parts, warm-up, the grid, gain, high voltage, tube types, bias, saturation and transistors, and the core ideas the lab’s check asks about.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'WHAT’S LEFT lists the modules still to do. Last on the list is the CHECK row. LAB COMPLETE appears once every module’s task is done and the check is passed.',
@@ -340,7 +340,7 @@ export const TUBE_END_GUIDE: ScreenGuide = {
   ],
   control: [
     'Tap a module’s row to open it. Tap the CHECK row to scroll this screen up to the check.',
-    'Answer the CHECK YOUR UNDERSTANDING questions. A wrong pick explains itself and lets you try another.',
+    'Answer the CHECK YOUR UNDERSTANDING questions. If you pick a wrong answer, the lab tells you why and lets you try again.',
     'PRACTICE AGAIN FROM THE START opens What’s Inside. It never clears what you’ve done.',
     'DONE · BACK TO LABS leaves the lab.',
   ],
@@ -367,7 +367,7 @@ export const TUBE_REFERENCE_GUIDE: ScreenGuide = {
   },
   seeing: [
     'This is the Tube Reference library: 40 tubes in four families — PREAMP & SMALL-SIGNAL TRIODES, POWER PENTODES & BEAM TETRODES, DIRECTLY-HEATED TRIODES and RECTIFIERS.',
-    'Each row gives the card number, the tube’s name with its other names and related tubes, its job and its base (the socket it plugs into).',
+    'Each row gives its number in this list, the tube’s name with its other names and related tubes, its job and its base (the socket it plugs into).',
     'An equivalent is the same tube. A “family” tube is a close relative, not always a direct swap.',
   ],
   control: [
@@ -381,7 +381,7 @@ export const TUBE_REFERENCE_GUIDE: ScreenGuide = {
   ],
   teaches: [
     'The jobs tubes do in audio gear: small-signal gain, output power and the DC supply, each with its own family.',
-    'One tube can go by several names: 12AX7, ECC83 and 7025 are the same tube.',
+    'One tube can go by several names: 12AX7 and ECC83 are the same tube. The 7025 is a low-noise version of it.',
     'Card ratings come from published data sheets; check them against your amp’s own manual. Tube amps hold deadly voltages even unplugged. Only a qualified technician should work inside one.',
   ],
   tryThis: [
@@ -409,11 +409,11 @@ export const TUBE_CARD_GUIDE: ScreenGuide = {
   ],
   changes: [
     'Each card loads over your connection; LOADING shows while it arrives.',
-    'Zoom in to read the small print, such as pin numbers and ratings, without changing page.',
+    'Zoom in to read the small print, such as pin numbers and ratings, without changing pages.',
   ],
   teaches: [
     'The pin layout shows which pin goes to each part: heater, cathode, grids and plate. The ratings show the limits the tube is built for.',
-    'Which tubes can stand in for this one; a “family” tube isn’t always a direct swap.',
+    'Which tubes can stand in for this one. A “family” tube isn’t always a direct swap.',
     'A card is a study reference, not a data sheet: ratings vary by maker and production run. Use the maker’s own data sheet for anything you build, service or power up.',
   ],
   tryThis: [

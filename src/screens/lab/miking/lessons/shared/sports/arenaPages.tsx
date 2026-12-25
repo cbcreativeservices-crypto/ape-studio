@@ -132,7 +132,7 @@ export function usePassByStep(spec: PassBySpec): MikingStep {
     if (complete && !done) onInteractive('passBy');
   }, [complete, done, onInteractive]);
   const equal = Math.abs(r.dtMs) < 0.05;
-  const words = `The source ${fmtM1(a.range)} from mic 1 (${sgn(a.vsPeakDb)} dB against its loudest point on the walk, ${Math.round(a.offAxis)}° off its axis) and ${fmtM1(b.range)} from mic 2. ${equal ? 'Both paths are equal here: the two mics hear it together.' : `Mic 2 hears it ${Math.abs(r.dtMs).toFixed(1)} ms ${r.dtMs > 0 ? 'later' : 'earlier'}; the first notch of their sum near ${r.notches[0] ? `${Math.round(r.notches[0])} Hz` : 'none'}.`}`;
+  const words = `The source is ${fmtM1(a.range)} from mic 1 (${sgn(a.vsPeakDb)} dB compared with its loudest point on the walk, ${Math.round(a.offAxis)}° off the mic’s axis) and ${fmtM1(b.range)} from mic 2. ${equal ? 'Both paths are equal here: the two mics hear it together.' : `Mic 2 hears it ${Math.abs(r.dtMs).toFixed(1)} ms ${r.dtMs > 0 ? 'later' : 'earlier'}; the first notch of their sum is near ${r.notches[0] ? `${Math.round(r.notches[0])} Hz` : 'none'}.`}`;
   return {
     key: 'passby',
     title: 'A source passing by',
@@ -194,7 +194,7 @@ export function usePassByStep(spec: PassBySpec): MikingStep {
           },
           options: [
             { id: 'across', label: 'Across the path', blurb: 'Mic 1 aimed straight across the walk, at its middle point.' },
-            { id: 'oblique', label: 'Oblique, along the path', blurb: 'Mic 1 aimed along the walk, toward the approach — from the same approved place.' },
+            { id: 'oblique', label: 'Oblique, along the path', blurb: 'Mic 1 aimed along the walk, toward the oncoming source — from the same approved place.' },
           ],
         },
         ...(spec.far
@@ -209,7 +209,7 @@ export function usePassByStep(spec: PassBySpec): MikingStep {
                 onSelect: (id: string) => setFar(id === 'far'),
                 options: [
                   { id: 'near', label: 'At its starting place', blurb: 'Mic 1 at its place in the equipment area.' },
-                  { id: 'far', label: 'Twice as far from the walk', blurb: 'The double-range trial: the same aim, twice the distance to the middle point.' },
+                  { id: 'far', label: 'Twice as far from the walk', blurb: 'The same aim, at twice the distance to the middle point.' },
                 ],
               },
             ]
@@ -223,12 +223,12 @@ export function usePassByStep(spec: PassBySpec): MikingStep {
         <Landing looking={`A walking source · mic 1 ${aim === 'across' ? 'aimed across' : 'aimed along the path'}${far ? ', twice as far' : ''}`} prompt={spec.intro} />
         <NowLine text={words} />
         <Card>
-          <Point title="THE LEVEL">{`Mic 1 is loudest where the source passes closest and on its axis; ${a.vsPeakDb < -6 ? 'here it is more than 6 dB down — the edge of its useful sector.' : 'here it is within 6 dB of that — inside its useful sector.'} Each doubling of distance costs about 6 dB in the open.`}</Point>
-          <Point title="THE DELAY">{equal ? 'Here both mics are equally far from the source: their sum has no comb. Walk on — the paths stop being equal.' : `The two mics hear the source ${Math.abs(r.dtMs).toFixed(1)} ms apart. Walk the source: the delay changes, so a delay set for one point is wrong at the next.`}</Point>
-          <Point title="THE AIM">{aim === 'across' ? 'Aimed across: a short, strong sector where the source passes in front — it leaves the mic quickly.' : 'Aimed along the path: the approach stays on the axis longer, the useful sector stretches — and more of whatever lies beyond (a crowd, a loudspeaker) sits on the axis too.'}</Point>
+          <Point title="THE LEVEL">{`Mic 1 is loudest where the source passes closest and on its axis; ${a.vsPeakDb < -6 ? 'here it is more than 6 dB down — outside its useful sector.' : 'here it is within 6 dB of that — inside its useful sector.'} Each doubling of distance costs about 6 dB in the open.`}</Point>
+          <Point title="THE DELAY">{equal ? 'Here both mics are equally far from the source: their sum has no comb-filter notches. Walk on — the paths stop being equal.' : `The two mics hear the source ${Math.abs(r.dtMs).toFixed(1)} ms apart. Walk the source: the delay changes, so a delay set for one point is wrong at the next.`}</Point>
+          <Point title="THE AIM">{aim === 'across' ? 'Aimed across: a short, strong sector where the source passes in front — it leaves the mic quickly.' : 'Aimed along the path: the source stays on the axis longer as it comes closer, so the useful sector stretches, but more of whatever lies beyond (a crowd, a loudspeaker) sits on the axis too.'}</Point>
         </Card>
         <Note tone="info">{PITCH_NOTE}</Note>
-        {complete ? <Note tone="ok">{`One fixed mic covers a moving source well only over part of its path, and two mics hear it in time only where their paths are equal. Choose a dominant mic per sector or hand off — not one delay for every point. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>Walk the source from one end to the other, and try both aims.</Body>}
+        {complete ? <Note tone="ok">{`One fixed mic covers a moving source well only over part of its path, and two mics hear it in time only where their paths are equal. Choose one main mic for each sector, or hand off from one mic to the next. Do not set one delay for every point. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>Walk the source from one end to the other, and try both aims.</Body>}
       </>
     ),
   };
@@ -366,13 +366,13 @@ export function useCoveragePlanStep({ onInteractive, done, prediction }: { onInt
     well: (
       <>
         {prediction ? <PredictCard p={prediction} value={predicted} onPick={setPredicted} /> : null}
-        <Landing looking={`The ${LAYOUTS[layout].label.toLowerCase()} layout · ${n} mic channels`} prompt="Compare the two LAYOUTS, then LOSE an input at a time: which input carries its role now — and where is there a gap?" />
+        <Landing looking={`The ${LAYOUTS[layout].label.toLowerCase()} layout · ${n} mic channels`} prompt="Compare the two LAYOUTS, then LOSE one input at a time. Which input carries its role now, and where is there a gap?" />
         <Card>
           <Point title={`${LAYOUTS[layout].label.toUpperCase()} · ${parts.join(' + ')} = ${n}`}>{LAYOUTS[layout].blurb}</Point>
           {carry ? <Point title={carry.by ? `CARRIED BY ${carry.by.short}` : 'A KNOWN GAP'}>{carry.words}</Point> : <Point title="THE DRILL">Lose one input at a time and decide, before the event, which feed replaces it and how to avoid a jump in level.</Point>}
         </Card>
-        <Body>A bigger layout is worth its extra channels only if it covers a tested gap in the smaller one — more mics also bring more spill, peaks, cable routes and timing differences to manage.</Body>
-        {complete ? <Note tone="ok">{`Both layouts compared and the drill run. Start minimal, add an input only for a tested gap — and know what survives each loss. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>{`Layouts still to look at: ${LAYOUT_IDS.length - seenLayouts.size}; roles lost so far: ${lostRoles.size} (lose at least two different roles).`}</Body>}
+        <Body>A bigger layout is worth its extra channels only if it covers a gap that testing shows in the smaller one. More mics also bring more spill, peaks, cable routes and timing differences to manage.</Body>
+        {complete ? <Note tone="ok">{`You compared both layouts and ran the drill. Start with the minimal layout, add an input only when testing shows a gap, and know what still works after each loss. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>{`Layouts still to look at: ${LAYOUT_IDS.length - seenLayouts.size}; roles lost so far: ${lostRoles.size} (lose at least two different roles).`}</Body>}
       </>
     ),
   };
@@ -431,7 +431,7 @@ export function useMsWidthStep({ sources, onInteractive, done }: { sources: read
     if (complete && !done) onInteractive('msWidth');
   }, [complete, done, onInteractive]);
   const R = 900;
-  const words = `Width k ${k.toFixed(2)}: the Side ${k > 0 ? `${sideDb(k).toFixed(1)} dB against the Mid` : 'off'}. ${src.label}: ${Math.abs(bal) < 0.05 ? 'equal in left and right' : `${Math.abs(bal).toFixed(1)} dB louder in the ${bal > 0 ? 'left' : 'right'}`}; the mono sum is the Mid alone, whatever the width.`;
+  const words = `Width k ${k.toFixed(2)}: the Side is ${k > 0 ? `${sideDb(k).toFixed(1)} dB against the Mid` : 'off'}. ${src.label}: ${Math.abs(bal) < 0.05 ? 'equal in left and right' : `${Math.abs(bal).toFixed(1)} dB louder in the ${bal > 0 ? 'left' : 'right'}`}; the mono sum is the Mid alone, whatever the width.`;
   const labels: StaticLabel[] = [
     { id: 'f', text: 'FRONT', u: 0, v: -R - 120, align: 'center', tone: 'muted' },
     { id: 'l', text: 'LEFT', u: -R - 60, v: 0, align: 'right', tone: 'amber' },
@@ -527,11 +527,11 @@ export function useMsWidthStep({ sources, onInteractive, done }: { sources: read
         <Landing looking={`Mid-Side · width ${k.toFixed(2)}`} prompt="Change the WIDTH from none to wide, and move the SOURCE. Watch the left and right pickups — and the mono sum, which never moves." />
         <NowLine text={words} />
         <Card>
-          <Point title="THE MATRIX">{`Left = Mid + k × Side; Right = Mid − k × Side. Add them and halve: (L + R) ÷ 2 = Mid — the Side cancels. Here the source gives Mid ${d.mono.toFixed(2)}, left ${d.L.toFixed(2)}, right ${d.R.toFixed(2)}.`}</Point>
-          <Point title="THE WIDTH">{k === 0 ? 'No Side at all: left and right are the same — mono in two channels.' : k > 1 ? 'Wide: the opposite-polarity rear lobe of each side’s pickup (dashed) grows large, and the image can pull to the edges. Start modest.' : 'A modest width: the left channel favors the left, the right the right, and the center stays in the center. Each side already has a small opposite-polarity rear lobe (dashed); it grows with the width.'}</Point>
-          <Point title="CHECK">Decode once, with the Side’s positive lobe facing the side you call left; then compare stereo and mono. A source at the positive lobe should appear on the intended side.</Point>
+          <Point title="THE MATRIX">{`Left = Mid + k × Side; Right = Mid − k × Side, where k is the WIDTH you set. Add them and halve: (L + R) ÷ 2 = Mid — the Side cancels. Here the source gives Mid ${d.mono.toFixed(2)}, left ${d.L.toFixed(2)}, right ${d.R.toFixed(2)}.`}</Point>
+          <Point title="THE WIDTH">{k === 0 ? 'No Side at all: left and right are the same — mono in two channels.' : k > 1 ? 'Wide: the opposite-polarity rear lobe of each side’s pickup (dashed) grows large, and the image can pull to the edges. Start with a modest width.' : 'A modest width: the left channel favors the left side, the right channel favors the right side, and the center stays in the center. Each side already has a small opposite-polarity rear lobe (dashed); it grows with the width.'}</Point>
+          <Point title="CHECK">Decode only once (turn Mid and Side into left and right), with the Side’s positive lobe facing the side you call left; then compare stereo and mono. A source at the positive lobe should appear on the intended side.</Point>
         </Card>
-        {complete ? <Note tone="ok">Width is a decision made after the capture: the mono sum keeps the Mid whatever k is. Start with a modest width, check left and right with a gentle source, and listen in mono.</Note> : <Body>Take the width to none and to wide, and try two different sources.</Body>}
+        {complete ? <Note tone="ok">You choose the width after the capture, and the mono sum is the Mid alone at every width. Start with a modest width, check left and right with a gentle source, and listen in mono.</Note> : <Body>Take the width to none and to wide, and try two different sources.</Body>}
       </>
     ),
   };
@@ -622,7 +622,7 @@ export function useDownmixStep({ onInteractive, done }: { onInteractive: (id: st
   const words =
     fmt === 'mono'
       ? `${ms.label}: in the mono sum it is ${Math.abs(change) < 0.05 ? 'as loud as' : `${Math.abs(change).toFixed(1)} dB lower than`} in its louder channel.`
-      : `${sv.label}: the stereo fold gives L′ ${Number.isFinite(toDb(f.Lp)) ? `${toDb(f.Lp).toFixed(1)} dB` : 'nothing'} and R′ ${Number.isFinite(toDb(f.Rp)) ? `${toDb(f.Rp).toFixed(1)} dB` : 'nothing'}.`;
+      : `${sv.label}: the stereo fold-down gives L′ ${Number.isFinite(toDb(f.Lp)) ? `${toDb(f.Lp).toFixed(1)} dB` : 'nothing'} and R′ ${Number.isFinite(toDb(f.Rp)) ? `${toDb(f.Rp).toFixed(1)} dB` : 'nothing'}.`;
   return {
     key: 'downmix',
     title: 'The downmix',
@@ -671,7 +671,7 @@ export function useDownmixStep({ onInteractive, done }: { onInteractive: (id: st
                 setMono(id);
                 setSeen((s) => ({ ...s, mono: new Set([...s.mono, id]) }));
               },
-              options: MONO_SOURCES.map((s) => ({ id: s.id, label: s.label, blurb: s.correlated ? 'The same signal in both channels it reaches.' : 'Different, unrelated signals in the two channels.' })),
+              options: MONO_SOURCES.map((s) => ({ id: s.id, label: s.label, blurb: s.correlated ? 'One signal, the same in every channel it reaches.' : 'Different, unrelated signals in the two channels.' })),
             }
           : {
               kind: 'options',
@@ -681,7 +681,7 @@ export function useDownmixStep({ onInteractive, done }: { onInteractive: (id: st
               selectedId: sur,
               sticky: true,
               onSelect: (id) => setSur(id as SurroundId),
-              options: SURROUND_IDS.map((s) => ({ id: s, label: SURROUND[s].label, blurb: 'One source in one channel of the five.' })),
+              options: SURROUND_IDS.map((s) => ({ id: s, label: SURROUND[s].label, blurb: 'One source in one of the five channels.' })),
             },
       ],
       initialParam: 'fmt',
@@ -692,17 +692,17 @@ export function useDownmixStep({ onInteractive, done }: { onInteractive: (id: st
         <NowLine text={words} />
         <Card>
           {fmt === 'mono' ? (
-            <Point title="THE MONO CHECK">Center speech keeps its level; a cheer in one channel drops about 6 dB; diffuse applause about 3 dB. So a mono check can thin the crowd and leave the speech — or lose a hard-panned effect. Listen at a matched loudness; a meter only helps you find the moment.</Point>
+            <Point title="THE MONO CHECK">Center speech keeps its level; a cheer in one channel drops about 6 dB; diffuse applause about 3 dB. So the mono sum can thin the crowd while the speech stays as it was, or make a hard-panned effect too quiet. Listen at a matched loudness; a meter only helps you find the moment.</Point>
           ) : (
-            <Point title="THE FOLD-DOWN">The center and the surrounds go into each side about 3 dB down (0.7071). This is one example from a broadcast guideline — every codec and renderer can differ. Keep headroom on the bus: the fold-down adds channels together.</Point>
+            <Point title="THE FOLD-DOWN">The center goes into both sides and each surround goes into its own side, all about 3 dB down (0.7071). This is one example from a broadcast guideline — every codec and renderer can differ. Keep headroom on the bus: the fold-down adds channels together.</Point>
           )}
-          <Point title="KEEP THE EVENT IN THE MAIN CHANNELS">The low-frequency effects channel is an optional extra: keep the engine, the impacts and the venue’s body in the main channels, so the event does not depend on it surviving a downmix.</Point>
+          <Point title="KEEP THE EVENT IN THE MAIN CHANNELS">The low-frequency effects channel is an optional extra: keep the engine, the impacts and the low sounds of the venue in the main channels, so the event still works if a downmix drops that extra channel.</Point>
         </Card>
         <Card>
-          <Point title="ONE DELIVERY EXAMPLE">{`A program measured at ${DELIVERY.lufs} LUFS integrated, ±${DELIVERY.liveLu} LU where live work makes the target impractical, and no true peak above ${DELIVERY.dBTP} dBTP. One broadcaster’s kind of specification — use your broadcaster’s.`}</Point>
+          <Point title="ONE DELIVERY EXAMPLE">{`A program measured at ${DELIVERY.lufs} LUFS integrated, ±${DELIVERY.liveLu} LU where live work makes the target impractical, and no true peak above ${DELIVERY.dBTP} dBTP. This is the kind of specification one broadcaster uses. Follow your own broadcaster’s.`}</Point>
           <Point title="TWO DIFFERENT METERS">An input’s peak in dBFS at a converter is not the program’s loudness. Measure the whole program, not a single input — and a limiter cannot undo a clipped preamp.</Point>
         </Card>
-        {complete ? <Note tone="ok">Every output gets its own listen — stereo, the declared mono and each downmix — before the event, not after.</Note> : <Body>Try every mono SOURCE, then the five-channel fold-down.</Body>}
+        {complete ? <Note tone="ok">Listen to every output on its own — stereo, the mono version and each downmix — before the event, not after.</Note> : <Body>Try every mono SOURCE, then the five-channel fold-down.</Body>}
       </>
     ),
   };

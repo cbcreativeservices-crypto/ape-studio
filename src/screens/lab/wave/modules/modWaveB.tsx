@@ -407,7 +407,7 @@ const COVERAGE_CHECK: CheckSpec = {
   question: 'A 90° box is aimed at the mix position. At 8 kHz the balcony is dull; at 250 Hz the whole room is even. What is going on?',
   options: [
     'The speaker is broken above 4 kHz and needs repair',
-    'Its pattern narrows as frequency rises — the high beam needed aiming',
+    'Its pattern narrows as frequency rises — the highs miss the balcony',
     'The audience absorbs only the low frequencies',
     'The balcony needs more level, not a different aim',
   ],
@@ -415,8 +415,8 @@ const COVERAGE_CHECK: CheckSpec = {
   correctIdx: 1,
   reveal:
     'Coverage is frequency-dependent: lows spill nearly omnidirectionally while highs beam. Sweep ' +
-    'the FREQ fader and watch the heat pattern widen at LF and tighten at HF — you aim the ' +
-    'HF pattern at the audience, not the cabinet at the room.',
+    'the FREQ fader and watch the heat pattern widen in the lows and tighten in the highs. Aim the ' +
+    'speaker so that its high-frequency pattern covers the audience.',
   wrongHint: 'Sweep the FREQ fader and watch the drawn pattern width change.',
 };
 
@@ -532,9 +532,9 @@ export function CoverageModule(p: WaveModuleProps) {
       }}
       readouts={
         <PanelCard>
-          <PlainModelNote>Effective coverage is the −6 dB points of the model’s directivity pattern (nominal at 1 kHz: wider in the lows, narrower in the highs).</PlainModelNote>
+          <PlainModelNote>Effective coverage (EFF) is the angle between the −6 dB points of the model’s directivity pattern (close to the rated angle near 2 kHz, wider in the lows, narrower in the highs).</PlainModelNote>
           <Text style={dstyles.caption}>
-            Drag the listener off-axis and sweep the frequency: on-axis it barely changes, off-axis the highs fall away first. Aim the HF pattern, not the cabinet.
+            Drag the listener off-axis and sweep the frequency: on-axis the level barely changes; off-axis the highs fall away first. Aim the speaker so that its high-frequency pattern covers the audience.
           </Text>
           <Text style={dstyles.caption}>
             {`Dashed lines = the −6 dB coverage edges at ${fmtHz(freq)}. Level at the listener: ${lvl.toFixed(1)} dB (relative to 1 m on-axis) · ${vsRead.v} vs on-axis at the same distance.`}
@@ -549,10 +549,10 @@ export function CoverageModule(p: WaveModuleProps) {
       mistakes={
         <Mistakes
           items={[
-            'Thinking a speaker radiates evenly — directivity NARROWS with frequency.',
+            'Thinking a speaker radiates evenly — its coverage NARROWS as frequency rises.',
             'Confusing on-axis response with off-axis (coverage) response.',
             'Ignoring that lows are nearly omnidirectional.',
-            'Aiming by the cabinet rather than the HF pattern.',
+            'Aiming the cabinet by eye instead of checking where its high-frequency pattern lands.',
           ]}
         />
       }
@@ -568,14 +568,14 @@ const ARRAY_BOX_H = 0.5;
 const ARRAY_COVERAGE = 30;
 
 const LINEARRAY_CHECK: CheckSpec = {
-  question: 'Four 0.5 m boxes ≈ a 2 m array. Down to roughly what frequency can it CONTROL its vertical coverage?',
+  question: 'Four 0.5 m boxes make an array about 2 m long. Down to roughly what frequency can it CONTROL its vertical coverage?',
   options: [
     'All the way to 40 Hz — arrays handle subs too',
     'Roughly 170 Hz — where the wavelength equals the 2 m array length',
     '2 kHz — arrays only ever control the highs',
     'Any frequency at all, with good enough DSP',
   ],
-  why: { 0: 'Compare LEN with λ at 40 Hz: the wave is far longer than the array.', 2: 'The array controls mids too. Slide FREQ down and watch where LF CTRL flips.', 3: 'Processing cannot add length. Compare LEN with λ.' },
+  why: { 0: 'Slide FREQ down to 60 Hz and compare LEN with λ: the wave is already far longer than the array.', 2: 'The array controls mids too. Slide FREQ down and watch where LF CTRL flips.', 3: 'Processing cannot add length. Compare LEN with λ.' },
   correctIdx: 1,
   reveal:
     'Pattern control needs array LENGTH ≥ wavelength: λ = c/f, so 2 m ≈ 172 Hz. Below that the ' +
@@ -694,7 +694,7 @@ export function LineArrayModule(p: WaveModuleProps) {
           {
             kind: 'fader',
             id: 'hang',
-            label: 'HEIGHT',
+            label: 'HANG',
             value: hangV,
             onChange: setHangV,
             format: () => `${yTop.toFixed(2)} m hang depth`,
@@ -718,7 +718,7 @@ export function LineArrayModule(p: WaveModuleProps) {
             file="line-array.webp"
             h={150}
             accessibilityLabel="line array loudspeaker"
-            caption="A line array — several small boxes hung in a vertical column. Because the column's length is comparable to a wavelength, the boxes couple into one tall source that controls the vertical pattern (long throw, even coverage). The section view below is this array."
+            caption="A line array — several small boxes hung in a vertical column. Because the column's length is comparable to a wavelength, the boxes couple into one tall source that controls the vertical pattern (long throw, even coverage). The section view on the display above is this array."
           />
         </PanelCard>
       }
@@ -735,7 +735,7 @@ export function LineArrayModule(p: WaveModuleProps) {
               { k: 'LEVEL @ LISTENER', v: `${lvl.toFixed(1)} dB` },
             ]}
           />
-          <PlainModelNote>Each box is one 30°-nominal source, hung at the chosen splay. The heat shows the boxes coupling in the lows and beaming in the highs.</PlainModelNote>
+          <PlainModelNote>Each box is modeled as one source with 30° nominal coverage, hung at the chosen splay. The HEAT map shows the boxes coupling in the lows and beaming in the highs.</PlainModelNote>
           <Text style={dstyles.caption}>
             SECTION VIEW — x is distance into the venue, y is height (audience floor along the bottom). Drag the listener to a seat.
           </Text>
@@ -744,10 +744,10 @@ export function LineArrayModule(p: WaveModuleProps) {
       mistakes={
         <Mistakes
           items={[
-            'Thinking stacking just makes it louder — splay/geometry SHAPES coverage; wrong splay = gaps or lobes.',
+            'Thinking stacking just makes it louder — splay/geometry SHAPES coverage; the wrong splay leaves gaps or lobes.',
             'Ignoring frequency dependence: the array couples at LF and beams at HF.',
             'Expecting a short array to control lows — it needs length ≥ wavelength.',
-            'Over- or under-splaying → coverage holes.',
+            'Over- or under-splaying, which leaves holes in the coverage.',
           ]}
         />
       }
@@ -763,20 +763,20 @@ const ALIGN_SUB = { x: 3, y: 0.8 };
 const ALIGN_MAIN = { x: 8.5, y: 1.2 };
 
 const ALIGN_CHECK: CheckSpec = {
-  question: 'You set the sub/main delay from a tape measure (3.4 m ⇒ ~10 ms) but the crossover null is still there. Most likely culprit?',
+  question: 'You set the sub/main delay from a tape measure (3.4 m, so about 10 ms) but the crossover null is still there. Most likely culprit?',
   options: [
     'The tape measure was metric, not imperial',
     'Processing delay in the main’s DSP, which no tape can see',
     'The sub simply needs more level to fill it',
     'Polarity must always be flipped along with delay',
   ],
-  why: { 0: 'Units cannot hide 10 ms. Think about time a tape measure never sees.', 2: 'More level does not close a timing gap. Watch the null as OFF BY changes.', 3: 'Polarity and delay are different tools; here the flip helped only by luck.' },
+  why: { 0: 'Metric or imperial, 3.4 m is still about 10 ms. Think about a delay that a tape cannot measure.', 2: 'More level does not close a timing gap. Watch the null as OFF BY changes.', 3: 'Polarity and delay are different tools. A flip may help at one seat, but only by luck.' },
   correctIdx: 1,
   reveal:
     'A tape measures DISTANCE; alignment is about TIME. DSP latency and filter delay add milliseconds no ' +
     'tape can see — so you verify by measurement: watch the null close in HEAT, then drag the ' +
     'listener to check that the fix holds at more than one seat.',
-  wrongHint: 'What does a tape measure fundamentally not know about the signal chain?',
+  wrongHint: 'What happens in the signal chain that a tape measure cannot show?',
 };
 
 export function DelayAlignModule(p: WaveModuleProps) {
@@ -910,8 +910,8 @@ export function DelayAlignModule(p: WaveModuleProps) {
                 {mainInv ? (
                   <Text style={dstyles.caption}>
                     {sumDb > sumUnflipped + 0.05
-                      ? `Better at this seat (SUM ${fmtSum(sumUnflipped)} → ${sumText}), by luck: a flip shifts the main by half a cycle, which only suits this seat at ${freq} Hz. Move XOVER or drag the listener and the gain comes and goes. A DELAY fixes the TIME, at every frequency.`
-                      : `Worse at this seat (SUM ${fmtSum(sumUnflipped)} → ${sumText}): a flip shifts the main by half a cycle at every frequency, but the gap here is time, not polarity. A DELAY fixes the TIME.`}
+                      ? `Better at this seat (SUM went from ${fmtSum(sumUnflipped)} to ${sumText}), but by luck: a flip shifts the main by half a cycle, which only suits this seat at ${freq} Hz. Move XOVER or drag the listener and the improvement comes and goes. A DELAY fixes the TIME, at every frequency.`
+                      : `Worse at this seat (SUM went from ${fmtSum(sumUnflipped)} to ${sumText}): a flip shifts the main by half a cycle at every frequency, but the gap here is time, not polarity. A DELAY fixes the TIME.`}
                   </Text>
                 ) : null}
                 <GlassButton
@@ -923,7 +923,7 @@ export function DelayAlignModule(p: WaveModuleProps) {
                 />
                 {reqDelay < 0 ? (
                   <Text style={dstyles.caption}>
-                    Here the listener is closer to the SUB than the main — the sub would need the delay. Drag the listener down-field (or AUTO-ALIGN sets 0).
+                    Here the listener is closer to the SUB than to the MAIN, so the sub would need the delay. Drag the listener toward the MAIN side. Until then, AUTO-ALIGN can only set 0.
                   </Text>
                 ) : null}
               </View>
@@ -961,7 +961,7 @@ export function DelayAlignModule(p: WaveModuleProps) {
             </Text>
           ) : null}
           <Text style={dstyles.caption}>
-            Watch the two balls in PRESSURE: at DELAY 0 the main’s ball reaches you first, because the main is closer. Raise DELAY and the main fires later; when DELAY equals REQ the two balls land together. Watch the null through the room close in HEAT as the mismatch approaches 0 — then DRAG THE LISTENER: an alignment that only works at one seat is not an alignment.
+            Watch the two balls in PRESSURE: at DELAY 0 the main’s ball reaches you first, because the main is closer. Raise DELAY and the main fires later; when DELAY equals REQ the two balls land together. In HEAT, watch the null across the room close up as OFF BY nears 0. Then DRAG THE LISTENER: an alignment is exact at one seat only, so check the others too.
           </Text>
         </PanelCard>
       }
@@ -996,10 +996,10 @@ const CSUB_CHECK: CheckSpec = {
     'Yes — just invert its polarity in the DSP',
     'Only above 100 Hz, where the box is directional',
   ],
-  why: { 0: 'An all-pass filter changes phase, but one box still radiates from one point. Try SOLO FRONT SUB.', 2: 'Flipping one box turns its wave upside down everywhere. Try SOLO FRONT SUB and read F − R.', 3: 'Directivity needs two sources at any frequency. Try SOLO FRONT SUB and read F − R.' },
+  why: { 0: 'An all-pass filter changes phase, but one box still radiates from one point. Try SOLO FRONT SUB.', 2: 'Flipping one box turns its wave upside down everywhere. Try SOLO FRONT SUB: the HEAT map shows an even circle.', 3: 'One sub sends bass out almost evenly in every direction, even above 100 Hz. A cardioid pattern needs two sources. Try SOLO FRONT SUB: HEAT shows an even circle.' },
   correctIdx: 1,
   reveal:
-    'Directivity comes from INTERFERENCE between separated sources. One omni sub has nothing to ' +
+    'A cardioid pattern in the bass comes from INTERFERENCE between separated sources. One omni sub has nothing to ' +
     'interfere with; two subs with the right spacing, delay and polarity create the forward ' +
     'addition and rear cancellation you see in the HEAT map.',
   wrongHint: 'What physical mechanism creates the rear null in this module?',
@@ -1147,7 +1147,7 @@ export function CardioidSubModule(p: WaveModuleProps) {
                   />
                 </View>
                 <Text style={dstyles.caption}>
-                  Set CARDIOID and sweep the frequency: the rear stays canceled across the band while the front rides up and down a little — spacing sets those limits. Set WRONG WAY near 71 Hz and watch the null land on the audience.
+                  Set CARDIOID and sweep the frequency: the rear stays canceled across the band while the front level changes by about 6 dB — the spacing sets how much. Set WRONG WAY near 71 Hz and watch the null land on the audience.
                 </Text>
               </View>
             ),
@@ -1169,7 +1169,7 @@ export function CardioidSubModule(p: WaveModuleProps) {
             file="subwoofer.webp"
             h={150}
             accessibilityLabel="subwoofer loudspeaker"
-            caption="A subwoofer — a large driver in a cabinet (often ported) for low frequencies. Two of them, one delayed and flipped in polarity, cancel behind the stack and add in front: a cardioid pattern. The free-field heat map below is that two-sub pattern."
+            caption="A subwoofer — a large driver in a cabinet (often ported) for low frequencies. Two of them, one delayed and flipped in polarity, cancel behind the stack and add in front: a cardioid pattern. The free-field HEAT map on the display above is that two-sub pattern."
           />
         </PanelCard>
       }
@@ -1199,7 +1199,7 @@ export function CardioidSubModule(p: WaveModuleProps) {
             'Wrong delay/polarity/spacing cancels in the WRONG direction — a front null instead of a rear null.',
             'Thinking one driver alone can be cardioid — it needs ≥2 sources with a time/polarity offset (some single cabinets hold two drivers to do it).',
             'Ignoring the frequency limits set by the spacing.',
-            'Expecting perfect rear rejection everywhere — it is band- and geometry-limited.',
+            'Expecting perfect rear rejection everywhere — it depends on the frequency band and the geometry.',
           ]}
         />
       }
@@ -1218,17 +1218,17 @@ const STEER_CHECK: CheckSpec = {
   question: 'You need the sub array’s beam aimed 20° toward the far corner. What does the job?',
   options: [
     'Physically tilt every cabinet 20° on its rigging',
-    'Progressive per-box delays, a couple of milliseconds each here',
+    'A delay that grows by about 2 ms from box to box',
     'Invert polarity on half of the boxes',
     'A high-shelf EQ on the outer boxes of the row',
   ],
   why: { 0: 'Here the boxes never move. Watch the amber delay bars as you slide STEER.', 2: 'A polarity flip makes a null, not a steady tilt. Watch the beam as STEER changes.', 3: 'EQ changes tone, not direction. Watch Δt/BOX as you slide STEER.' },
   correctIdx: 1,
   reveal:
-    'A linear delay gradient across the array tilts its wavefront: Δt = d·sin θ / c per box. The ' +
-    'boxes never move — DSP steers the beam. Over-steer (past ~40° in this array) and grating lobes spray energy ' +
-    'where you never asked (try it and watch HEAT).',
-  wrongHint: 'The whole point of this module: the energy moves, the boxes do not.',
+    'Delaying each box a little more than the one before tilts the wavefront: Δt = d·sin θ / c per box. The ' +
+    'boxes never move — DSP steers the beam. Steer past about 40° with FREQ at 120 Hz and grating lobes (extra beams) send energy ' +
+    'where you did not aim it (try it and watch HEAT).',
+  wrongHint: 'In this module the beam moves but the boxes stay still. What changes from box to box?',
 };
 
 export function BeamSteerModule(p: WaveModuleProps) {
@@ -1371,7 +1371,7 @@ export function BeamSteerModule(p: WaveModuleProps) {
           <PlainModelNote>Each box is delayed by Δt = d·sin θ / c (d = box spacing, θ = steer angle, c = speed of sound). A steady delay step tilts the wavefront; the cabinets never move.</PlainModelNote>
           {Math.abs(steer) > 40 ? (
             <Text style={dstyles.caption}>
-              OVER-STEERED (past ~40° either way): the delay gradient outruns the array’s geometry — at higher frequencies grating lobes appear in the HEAT map, spraying energy off-beam.
+              OVER-STEERED (past ~40° either way): the boxes are too far apart to aim this steeply. At higher frequencies, extra beams called grating lobes appear in the HEAT map and send energy off to the side.
             </Text>
           ) : null}
         </PanelCard>
@@ -1379,10 +1379,10 @@ export function BeamSteerModule(p: WaveModuleProps) {
       mistakes={
         <Mistakes
           items={[
-            'Thinking you must physically tilt the box — DSP delays steer it.',
-            'Over-steering beyond the array’s capability — grating lobes.',
-            'Confusing steering (redirect) with widening.',
-            'Ignoring the frequency dependence of steering.',
+            'Thinking you must physically tilt the box — DSP delays steer the beam.',
+            'Steering farther than the array can handle, which creates grating lobes (extra beams).',
+            'Confusing steering the beam (pointing it somewhere new) with widening it.',
+            'Forgetting that the steered beam changes with frequency.',
           ]}
         />
       }
@@ -1422,8 +1422,8 @@ const ECHO_PRESETS: (EchoPreset & { blurb: string })[] = [
   // stage. Each preset's walls now match its own description (walkthrough
   // 2026-09-26: the church was "a long stone room" drawn glass/wood/glass,
   // the gym's "hard walls" had a glass far wall and a wood side).
-  { key: 'canyon', label: 'CANYON 60 m', w: 60, h: 30, boundary: ['concrete', 'concrete', 'concrete', 'open'], wallLabels: ['ROCK', 'ROCK', 'ROCK', null], blurb: 'A rock face about 55 m from the stage, nothing to absorb: the far wall answers about a third of a second later — a full, distinct HELLO…hello. The classic echo.' },
-  { key: 'gym', label: 'GYM 24 m', w: 24, h: 15, boundary: ['concrete', 'concrete', 'glass', 'wood'], wallLabels: ['BLOCK WALL', 'BLOCK WALL', 'WINDOWS', 'WOOD BLEACHERS'], blurb: 'Hard walls 24 m apart: the far wall comes back as a slap you hear as a repeat, while the nearer side walls return fast enough to fuse. Both at once.' },
+  { key: 'canyon', label: 'CANYON 60 m', w: 60, h: 30, boundary: ['concrete', 'concrete', 'concrete', 'open'], wallLabels: ['ROCK', 'ROCK', 'ROCK', null], blurb: 'A rock face about 55 m from the stage absorbs almost nothing, so your HELLO comes back about a third of a second later as a full, separate hello. This is the classic echo.' },
+  { key: 'gym', label: 'GYM 24 m', w: 24, h: 15, boundary: ['concrete', 'concrete', 'glass', 'wood'], wallLabels: ['BLOCK WALL', 'BLOCK WALL', 'WINDOWS', 'WOOD BLEACHERS'], blurb: 'Hard walls 24 m apart: sound off the far wall comes back as a slap you hear as a repeat, while sound off the nearer side walls returns fast enough to fuse with the direct sound. You hear both at once.' },
   { key: 'church', label: 'CHURCH 30 m', w: 30, h: 14, boundary: ['concrete', 'concrete', 'concrete', 'wood'], wallLabels: ['STONE', 'STONE', 'STONE', 'WOOD DOORS'], blurb: 'A long stone room: the far-wall return is tangled with many other paths — echo blurring into reverberation.' },
   { key: 'warehouse', label: 'WAREHOUSE 40 m', w: 40, h: 22, boundary: ['concrete', 'concrete', 'concrete', 'concrete'], blurb: 'All concrete, 40 m deep: late returns that keep bouncing — echoes ON echoes.' },
 ];
@@ -1441,11 +1441,11 @@ const ECHO_CHECK: CheckSpec = {
     'Two separate syllables on every word',
     'Nothing — the reflection cancels the direct sound',
   ],
-  why: { 0: 'Check the 50 ms marker on the timeline: is 20 ms before or after it?', 2: 'A separate repeat needs a longer gap. Check the 50 ms marker.', 3: 'A reflection cancels only some frequencies; here it lands as an extra copy.' },
+  why: { 0: 'Check the 50 ms marker on the timeline: is 20 ms before or after it?', 2: 'A separate repeat needs a longer gap. Check the 50 ms marker.', 3: 'A reflection cancels only some frequencies, so you still hear the rest. Check the 50 ms marker.' },
   correctIdx: 1,
   reveal:
-    'Below roughly 50 ms the ear FUSES a reflection with the direct sound — it even reinforces ' +
-    'loudness while localization stays on the first arrival (precedence effect). Past ~50 ms, and ' +
+    'Below roughly 50 ms the ear FUSES a reflection with the direct sound. The reflection adds ' +
+    'loudness, but the sound still seems to come from the direction of the first arrival (precedence effect). Past ~50 ms, and ' +
     'loud enough, it separates into a discrete echo. Compare CHURCH and CANYON on the timeline.',
   wrongHint: 'Check the 50 ms marker on the timeline — which side of it is 20 ms?',
 };
@@ -1642,12 +1642,12 @@ export function EchoModule(p: WaveModuleProps) {
             ]}
           />
           <Text style={dstyles.caption}>
-            A room gives you both at once. The nearest surface answers within a few
-            milliseconds and fuses with the direct sound — you hear it as tone and size, not as a
-            repeat. A distant hard wall answers late enough to arrive as a separate event, and that
-            is the echo. Drag the listener: when a late reflection’s gap crosses ~50 ms its verdict flips,
-            while the nearest surface keeps answering within a few milliseconds. Pack those same late
-            reflections close together and you have reverberation instead (Module 15).
+            A big room can give you fused reflections and an echo at the same time. A reflection off a
+            nearby surface arrives soon after the direct sound and fuses with it — you hear it as tone
+            and size, not as a repeat. A distant hard wall answers late enough to arrive as a separate
+            event, and that is the echo. Drag the listener: when the first reflection’s gap crosses
+            ~50 ms, 1ST REFL changes between FUSES and ECHO. Pack the late reflections close together
+            and you have reverberation instead (Module 15).
           </Text>
         </PanelCard>
       }
@@ -1655,7 +1655,7 @@ export function EchoModule(p: WaveModuleProps) {
         <PanelCard>
           <Text style={dstyles.eyebrow}>ECHO TIMELINE — ARRIVALS AT THE LISTENER</Text>
           <ArrivalTimeline arrivals={arrivals} thresholdMs={ECHO_FUSE_MS} />
-          <PlainModelNote>Stems are arrivals: the direct sound, then the first and second reflections. Amber fuses with the direct (under 50 ms); red reads as a separate echo. The echo readout tracks the loudest red stem, not the last.</PlainModelNote>
+          <PlainModelNote>Each stem is one arrival: the direct sound first, then reflections that bounced once or twice. Amber stems fuse with the direct sound (under 50 ms); red stems are heard as separate echoes. The LOUDEST LATE ARRIVAL readout tracks the loudest red stem, not the last.</PlainModelNote>
         </PanelCard>
       }
       mistakes={
@@ -1663,7 +1663,7 @@ export function EchoModule(p: WaveModuleProps) {
           items={[
             'Confusing a discrete echo (>~50 ms, heard separately) with reverberation (dense, continuous).',
             'Thinking any reflection is an echo — it needs enough delay AND level.',
-            'Ignoring the ~50 ms Haas integration threshold below which reflections fuse with the direct sound.',
+            'Forgetting that reflections less than ~50 ms late fuse with the direct sound (the Haas effect).',
             'Assuming the FIRST reflection is the echo. It is usually the nearest wall, arriving too early to hear separately — the echo is a later, more distant return.',
           ]}
         />
@@ -1686,12 +1686,12 @@ const REVERB_CHECK: CheckSpec = {
     'Only if they are exactly the same size',
     'Yes, at least above the Schroeder frequency',
   ],
-  why: { 0: 'RT60 describes only the decay time. Look at the early arrivals in the BUILDUP timeline.', 2: 'Two rooms of one size can still differ. What else did this module show?', 3: 'That frequency splits room modes from reverb; it does not make rooms sound alike.' },
+  why: { 0: 'RT60 describes only the decay time. Look at the early arrivals in the BUILDUP timeline.', 2: 'Two rooms of the same size can still sound different. What else did this module show?', 3: 'That frequency splits room modes from reverb; it does not make rooms sound alike.' },
   correctIdx: 1,
   reveal:
-    'RT60 is one number: how long the tail takes to fall 60 dB. The BUILDUP — direct → first ' +
-    'reflections → early reflections → dense late field — carries the spatial character, and two ' +
-    'rooms can share an RT60 with completely different early energy.',
+    'RT60 is one number: how long the tail takes to fall 60 dB. The BUILDUP (the direct sound, then the ' +
+    'early reflections, then the dense late reflections) tells you what the space is like, and two ' +
+    'rooms can share an RT60 but have completely different early reflections.',
   wrongHint: 'RT60 describes only the decay TIME of the tail. What else did this module show you?',
 };
 
@@ -1806,7 +1806,7 @@ export function ReverbModule(p: WaveModuleProps) {
               module says once what RT60 is, in the ONE shared sentence
               (plainTerms.ts); the paragraph moved up and lost a clause to make room. */}
           <Text style={dstyles.caption}>
-            {PLAIN_TERMS.rt60.sentence} Reverberation is not one thing — it is the buildup: the direct sound, then discrete early reflections (spatial cues), thickening into the dense late field the model’s image sources only begin to sketch. Fiberglass shortens 2 kHz far more than 125 Hz.
+            {PLAIN_TERMS.rt60.sentence} Reverberation builds up in stages: the direct sound comes first, then separate early reflections that tell you about the space, then a dense tail of late reflections. The room drawing here shows only the start of that tail. Fiberglass shortens the decay at 2 kHz far more than at 125 Hz.
           </Text>
           <FoldedReadoutGrid
             help={p.help}
@@ -1819,14 +1819,14 @@ export function ReverbModule(p: WaveModuleProps) {
               { k: '1ST REFL GAP', v: `${gapMs.toFixed(1)} ms` },
             ]}
           />
-          <PlainModelNote>ABSORB is how many walls swap concrete for fiberglass. A Sabine model, assuming a 3 m ceiling.</PlainModelNote>
+          <PlainModelNote>ABSORB sets how many walls change from concrete to fiberglass. The RT60 times come from the Sabine formula, assuming a 3 m ceiling.</PlainModelNote>
         </PanelCard>
       }
       secondary={
         <PanelCard>
           <Text style={dstyles.eyebrow}>DECAY — LEVEL VS TIME</Text>
           <DecayCurveGraph rt60={rt500} preDelayMs={gapMs} refRt60={hardRt500} />
-          <PlainModelNote>Amber is the current room (Sabine RT60 at 500 Hz); dim is the untreated all-concrete room; the gap is the time from the direct sound to the first reflection.</PlainModelNote>
+          <PlainModelNote>The amber line is the current room (Sabine RT60 at 500 Hz). The dim line is the untreated all-concrete room. The gap is the time from the direct sound to the first reflection.</PlainModelNote>
           <Text style={dstyles.eyebrow}>THE BUILDUP — DIRECT → EARLY → LATE</Text>
           <ArrivalTimeline arrivals={arrivals} thresholdMs={80} />
         </PanelCard>
@@ -1834,9 +1834,9 @@ export function ReverbModule(p: WaveModuleProps) {
       mistakes={
         <Mistakes
           items={[
-            'Thinking reverb is “one thing” rather than the BUILDUP from discrete reflections into a diffuse field.',
+            'Thinking reverb starts all at once. It is a BUILDUP: separate reflections first, then a dense, diffuse tail.',
             'Confusing early reflections (directional spatial cues) with the late diffuse tail.',
-            'Believing more reflective surfaces always = better ambience — it can go muddy or harsh.',
+            'Believing more reflective surfaces always mean better ambience — the sound can turn muddy or harsh.',
             'Expecting RT60 to describe everything — tail shape and early energy also matter.',
           ]}
         />
@@ -1858,7 +1858,7 @@ const BUILDER_MAX_SOURCES = 4;
  *  Diagnosis — symptom → mechanism — is the skill the whole lab builds. */
 const BUILDER_CAPSTONE: CheckSpec[] = [
   {
-    question: 'Capstone 1 — the front rows sound fine, but one seat halfway back booms at 63 Hz only. Which mechanism?',
+    question: 'Capstone 1 — the front rows sound fine, but one seat halfway back booms at 63 Hz only. What is the cause?',
     options: [
       'Comb filtering — a reflection is interfering',
       'A room mode — that seat sits on an antinode of a standing wave',
@@ -1868,11 +1868,11 @@ const BUILDER_CAPSTONE: CheckSpec[] = [
     why: { 0: 'A comb changes with a small step and hits many notes. This is one low note at one seat.', 2: 'Coverage would change a range of notes across seats, and the front rows hear fine.', 3: 'Dead walls shorten the tail everywhere; they do not boost one low note at one seat.' },
     correctIdx: 1,
     reveal:
-      'One frequency, one position, boom not dropout: a STANDING WAVE antinode (Module 8). Comb filtering would carve a whole series of notches; coverage and absorption change broad bands, not one note.',
-    wrongHint: 'Turn on the HEAT layer at 63 Hz and drag the listener down the room — watch the bright and dark bands march past.',
+      'A boom at one frequency and one position points to an antinode of a STANDING WAVE, where the pressure builds up (Module 8). Comb filtering would carve a whole series of notches; coverage and absorption change broad bands, not one note.',
+    wrongHint: 'Turn on the HEAT layer at 63 Hz and drag the listener down the room — watch the loud (red) and quiet (blue) bands go by.',
   },
   {
-    question: 'Capstone 2 — a vocal sounds hollow and phasey at ONE mic position near a wall, and fine a step away. Which mechanism?',
+    question: 'Capstone 2 — a vocal sounds hollow and phasey at ONE mic position near a wall, and fine a step away. What is the cause?',
     options: [
       'Comb filtering — the wall’s reflection meets the direct sound',
       'A room mode building up at that spot',
@@ -1882,27 +1882,27 @@ const BUILDER_CAPSTONE: CheckSpec[] = [
     why: { 1: 'A room mode is a low-note pattern across the room, not a hollow sound right by one wall.', 2: 'A mic stand is thin next to a voice’s wavelengths. Think about the wall’s reflection.', 3: 'Temperature layers matter outdoors over long distances, not one step from a wall.' },
     correctIdx: 0,
     reveal:
-      'A single strong reflection a few milliseconds behind the direct sound carves a whole SERIES of evenly-spaced notches — comb filtering (Module 7). It moves when you move, which is the giveaway; a mode stays pinned to the room.',
+      'A single strong reflection a few milliseconds behind the direct sound carves a whole SERIES of evenly spaced notches — comb filtering (Module 7). It moves when you move, which is the giveaway; a mode stays pinned to the room.',
     wrongHint: 'In Module 7 the notch spacing followed 1/delay. What happens to the delay when you step away from the wall?',
   },
   {
-    question: 'Capstone 3 — the speaker is aimed at the front rows. The back half of the audience hears the highs fall off, but the lows carry fine. Which mechanism?',
+    question: 'Capstone 3 — the speaker is aimed at the front rows. The back half of the audience hears the highs fall off, but the lows carry fine. What is the cause?',
     options: [
       'Standing waves eating the highs at the back',
       'Comb filtering from the ceiling over the back',
       'Coverage — the cabinet’s pattern narrows as frequency rises',
       'The speed of sound slowing down over distance',
     ],
-    why: { 0: 'Standing waves are low notes, and here the lows are the ones carrying fine.', 1: 'A ceiling comb would change in small steps from seat to seat, not fade the highs with depth.', 3: 'Sound keeps one speed; distance alone does not take the highs first.' },
+    why: { 0: 'Standing waves mostly affect the low notes, and here the lows carry fine.', 1: 'A ceiling comb would change in small steps from seat to seat, not fade the highs with depth.', 3: 'Sound travels at the same speed all the way to the back, so its speed cannot take the highs away.' },
     correctIdx: 2,
     reveal:
-      'A loudspeaker’s pattern NARROWS with rising frequency (Module 9): lows spill everywhere while highs beam. Aim the high-frequency pattern at the audience, not the cabinet at the room.',
+      'A loudspeaker’s pattern NARROWS with rising frequency (Module 9): lows spread everywhere while highs stay in a narrow beam. Aim the speaker so that its high-frequency pattern covers the audience.',
     wrongHint: 'Sweep FREQ in Module 9 and read the coverage angle — which way does it move as pitch rises?',
   },
 ];
 
 const BUILDER_CHECK: CheckSpec = {
-  question: 'The HEAT map shows a deep null exactly at your listener at 63 Hz. The cheapest first fix?',
+  question: 'The HEAT map shows a deep null exactly at your listener at 63 Hz. What is the cheapest first fix?',
   options: [
     'Boost 63 Hz on an EQ until the seat is even',
     'Move the listener (or source) — the null is geometry',
@@ -1912,9 +1912,9 @@ const BUILDER_CHECK: CheckSpec = {
   why: { 0: 'EQ cannot fill a spot where two arrivals cancel. Drag the listener half a meter.', 2: 'A second sub in the same spot makes the same pattern. Move the listener instead.', 3: 'More level raises both arrivals and they still cancel. Drag the listener and watch the null.' },
   correctIdx: 1,
   reveal:
-    'A null is position-and-frequency-specific interference: at that spot the arrivals cancel, and ' +
-    'an EQ boost just burns headroom into a hole. Drag the listener half a meter and watch it ' +
-    'climb out — position is the cheapest acoustic tool there is.',
+    'A null happens at one position and one frequency: at that spot the arrivals cancel, and ' +
+    'an EQ boost only wastes headroom. Drag the listener half a meter and watch the level ' +
+    'come back up. Moving is the cheapest acoustic fix there is.',
   wrongHint: 'Can any amount of level fill a spot where the arrivals cancel?',
 };
 
@@ -2119,7 +2119,7 @@ export function RoomBuilderModule(p: WaveModuleProps) {
                     />
                   ))}
                 </View>
-                <PlainModelNote>Textbook-typical teaching absorption values, not ISO 354 product data.</PlainModelNote>
+                <PlainModelNote>These are typical textbook absorption values for teaching, not lab-tested (ISO 354) product data.</PlainModelNote>
               </View>
             ),
           },
@@ -2204,7 +2204,7 @@ export function RoomBuilderModule(p: WaveModuleProps) {
                     <GlassButton label="REMOVE SELECTED SOURCE" tint="teal" height={42} fontSize={12.5} onPress={removeSelected} />
                   </View>
                 ) : (
-                  <Text style={dstyles.caption}>Tap a source (chip or in the room) to edit its frequency, level, delay, polarity and aim.</Text>
+                  <Text style={dstyles.caption}>Tap a source, here or in the room, to edit its level, delay and polarity (and a speaker’s aim).</Text>
                 )}
               </View>
             ),
@@ -2227,21 +2227,21 @@ export function RoomBuilderModule(p: WaveModuleProps) {
               "learn here, measure with a calibrated instrument", 2026-09-26). */}
           <Text style={dstyles.eyebrow}>WHAT TO TRY</Text>
           <Text style={dstyles.body}>
-            • Build a cardioid: two SUBs 1.2 m apart (SRC key), rear one delayed ~3.5 ms with polarity inverted — HEAT shows energy forward, silence behind.
+            • Build a cardioid: remove the loudspeaker and place two SUBs 1.2 m apart near the middle of the room, away from the walls (SRC key). Delay the rear one ~3.5 ms and invert its polarity, then set FREQ to about 60 Hz. HEAT shows the energy going forward and a quieter area behind.
           </Text>
           <Text style={dstyles.body}>
-            • Find a comb: one SPEAKER near a GLASS wall, view ~2 kHz, then drag the listener slowly across the room and watch ARRIVALS and the level readout ripple.
+            • Find a comb: put one SPEAKER near a GLASS wall, set FREQ to about 2 kHz and turn on ARRIVALS (LAYERS key). Then drag the listener slowly across the room and watch ARRIVALS change and the level readout rise and fall.
           </Text>
           <Text style={dstyles.body}>
-            • Meet your room modes: shrink the room to ~4 × 3 m (ROOM key), view 40–120 Hz with the FREQ fader, and watch hot/cold bands snap in — then treat two walls with FIBERGLASS and watch RT60 fall.
+            • Meet your room modes: shrink the room to ~4 × 3 m (ROOM key), sweep the FREQ fader from 40 to 120 Hz, and watch loud (red) and quiet (blue) bands appear. Then set two walls to FIBERGLASS and watch RT60 fall.
           </Text>
           <Text style={dstyles.eyebrow}>OUTSIDE THE ROOM — WHAT THE NEIGHBORS HEAR</Text>
           <Text style={dstyles.body}>
             The rings beyond the walls show what each wall lets through at the frequency you are viewing. Each
-            material is treated as the whole partition: heavy concrete stops almost everything, glass and drywall let
-            the bass out, curtains and foam barely stop anything. Sweep the frequency down and watch more escape.
+            material is treated as if it were the whole wall: heavy concrete stops almost everything, glass and drywall let
+            the bass out, curtains and foam barely stop anything. Sweep the frequency down and watch more sound escape.
           </Text>
-          <PlainModelNote>What gets through uses a teaching mass-law model (transmission loss TL ≈ 20·log10(m·f) − 47 dB, m = wall mass per m²) with exaggerated fading. Real isolation depends on construction, gaps and flanking: measure it with a calibrated meter.</PlainModelNote>
+          <PlainModelNote>What gets through is worked out with a teaching mass-law model (transmission loss TL ≈ 20·log10(m·f) − 47 dB, m = wall mass per m²), and the fading is exaggerated. Real isolation depends on construction, gaps and flanking (sound that goes around the wall): measure it with a calibrated meter.</PlainModelNote>
         </PanelCard>
       }
       readouts={
@@ -2254,7 +2254,7 @@ export function RoomBuilderModule(p: WaveModuleProps) {
               { k: 'ROOM', v: `${roomW.toFixed(1)} × ${roomH.toFixed(1)} m` },
               { k: `LEVEL @ ${fmtHz(viewFreq)}`, v: lvl == null ? '—' : `${lvl.toFixed(1)} dB` },
               { k: '1ST ARRIVAL', v: arrivals.length > 0 ? `${(arrivals[0].t * 1000).toFixed(1)} ms` : '—' },
-              { k: 'EARLY (<80 ms)', v: arrivals.length > 0 ? `${Math.max(0, early)} arrivals` : '—' },
+              { k: 'EARLY (<80 ms)', v: arrivals.length > 0 ? `${Math.max(0, early)} ${early === 1 ? 'arrival' : 'arrivals'}` : '—' },
               { k: 'RT60 @ 500 Hz', v: `${rt500.toFixed(2)} s` },
               { k: 'SOURCES', v: `${sources.length}/${BUILDER_MAX_SOURCES}` },
             ]}
@@ -2266,9 +2266,9 @@ export function RoomBuilderModule(p: WaveModuleProps) {
           items={[
             'Measuring reflection angles from the surface instead of the normal.',
             'Thinking absorption and diffusion do the same job — one removes energy, the other redistributes it.',
-            'Trying to EQ away comb filtering or a modal null — both are geometry, fix position/timing.',
+            'Trying to EQ away comb filtering or a modal null — both come from geometry, so fix the position or the timing.',
             'Expecting a barrier to block bass — long wavelengths diffract around anything smaller than themselves.',
-            'Believing two sources always sum +6 dB everywhere — only where they arrive in phase.',
+            'Believing two sources give +6 dB everywhere — that happens only where they arrive in phase.',
             'Aligning a sub by tape measure alone — processing latency is invisible to the tape.',
             'Treating the image source as a real loudspeaker rather than a construction that predicts reflections.',
             'Expecting room modes to matter at 5 kHz — they dominate below the Schroeder frequency.',

@@ -715,7 +715,7 @@ export const RETURN_PATHS: Readonly<Record<BoardSpot, ReturnPathDef>> = {
 /** Board E has no C2: the chip's quick current comes all the way from J3 (the long loop). */
 export const RETURN_PATH_NO_C2: ReturnPathDef = {
   legs: RETURN_PATHS.u1.legs,
-  words: 'with no C2, from J3 along the +9 V track to U1 pin 7, through U1 to pin 4, and back through the 0 V plane to J3: a long loop',
+  words: 'from J3 along the +9 V track to U1 pin 7, through U1 to pin 4, and back through the 0 V plane to J3: a long loop, because C2 is missing',
 };
 
 export type ReturnSegment = { layer: Layer | 'inside' | 'offboard'; pts: MmPt[]; leg: ReturnLeg; conducts: boolean };

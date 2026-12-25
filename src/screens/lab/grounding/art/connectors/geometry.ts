@@ -15,8 +15,10 @@
  *     answer A2) against the connector standard's dimensioned figure and a
  *     second reference: the face and the sides were right and stay as drawn;
  *     only the ground pin's distance was off (14.1 mm drawn) and moved.
- *   • IEC C14 inlet face: PE is the middle pin, offset toward the square edge;
- *     L and N are the two pins by the chamfered corners. Which of the two is L
+ *   • IEC C14 inlet face: PE is the middle pin, offset toward the edge with the
+ *     two chamfered corners; L and N are the two pins by the square edge.
+ *     Corrected 2026-12-25 (owner approved G-01) against photos of a real C13
+ *     and C14; the chamfers were drawn on the other edge. Which of the two is L
  *     is NOT drawn (the label says "L / N"), so nothing unverified is shown.
  *   • Locking connector: a generic twist-lock face; the PE blade is the one
  *     with the bent tip. Its other two blades read "L / N" for the same reason.
@@ -50,7 +52,7 @@ export const NEMA = {
 /** IEC C14 inlet face (center x 180): outline with the two chamfered corners. */
 export const IEC = {
   bezel: { x: 146, y: 50, w: 68, h: 58, r: 4 },
-  outline: 'M152 56 L208 56 L208 92 L198 102 L162 102 L152 92 Z',
+  outline: 'M162 56 L198 56 L208 66 L208 102 L152 102 L152 66 Z',
   pe: { cx: 180, y0: 64, y1: 78 },
   pinA: { cx: 166, y0: 82, y1: 95 },
   pinB: { cx: 194, y0: 82, y1: 95 },

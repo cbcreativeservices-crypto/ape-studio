@@ -12,6 +12,8 @@
  *
  * Each scenario runs the real gaReduce, so a page's goal can only be met by
  * something the model really did.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -161,7 +163,7 @@ describe('page 16 — the bus lane and the words for a bus', () => {
     const n = s.logN;
     s = run(s, { type: 'post', event: 'vo_greeting', owner: 'guide' });
     assert.ok(lineSpeaking(s), 'DUCK reads DUCKING');
-    assert.ok(texts(s, n).includes('DUCK on: a line is speaking. Music, ambience and effects turn down'));
+    assert.ok(texts(s, n).includes('DUCK on: a line is being spoken. Music, ambience and effects turn down'));
     s = endOneShots(s);
     assert.ok(!lineSpeaking(s), 'DUCK reads READY again');
     assert.ok(texts(s, n).includes('DUCK off: the last line ended. The mix comes back'));
@@ -301,8 +303,8 @@ describe('page 17 — what the budget does, as the page and its guide say it', (
     assert.equal(gaStolenCount(s), 5);
     assert.equal(s.machines[0].on, true, 'the budget does not switch the generator off');
     assert.ok(gaPlaying(s, 'bed_room') && gaPlaying(s, 'bed_yard') && gaPlaying(s, 'fountain') && gaPlaying(s, 'generator'));
-    assert.ok(texts(s, before.logN).some((t) => t.endsWith('It is a loop: VIRTUAL until a voice is free')));
-    assert.ok(texts(s, before.logN).some((t) => t.endsWith('It is a one-shot: it stops')));
+    assert.ok(texts(s, before.logN).some((t) => t.endsWith('. Room tone is a loop: VIRTUAL until a voice is free')));
+    assert.ok(texts(s, before.logN).some((t) => t.endsWith('. Crate impact · impact is a one-shot: it stops')));
     assert.equal(gaFact(s, 'alarmSurvivedBurst'), 0, 'no alarm, no survival');
     // the impacts end: every loop has its voice again
     const after = endOneShots(s);
@@ -385,7 +387,7 @@ describe('page 17 — what the budget does, as the page and its guide say it', (
     const one = run(gaInitial(), { type: 'alarm', on: true });
     assert.ok(!budgetHeld(one, 1));
     assert.equal(run(one, { type: 'voiceLimit', limit: 1 }).voiceLimit, 1);
-    assert.ok(G17.changes.join(' ').includes('does not go below the protected voices'));
+    assert.ok(G17.changes.join(' ').includes('The limit always leaves room for the protected voices.'));
     // the guide's experiment: the alarm and the warning line, then BUDGET 1: it stays at 2
     assert.ok(G17.tryThis.join(' ').includes('It stays at 2, because two protected voices are playing'));
   });

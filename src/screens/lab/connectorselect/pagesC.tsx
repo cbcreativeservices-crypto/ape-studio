@@ -118,17 +118,17 @@ function makeScenarioPage(title: string, slice: readonly Scenario[], lead: strin
 const PageBuildA = makeScenarioPage(
   'STATION 5 · BUILD THE SYSTEM — STAGE BASICS',
   SCENARIOS.slice(0, 4),
-  'Real connections now. Every choice is judged by the four questions — and every wrong cable tells you exactly which question it failed.',
+  'Now connect some real systems. Every cable you pick is checked against the four questions, and a wrong cable shows which question it did not pass.',
 );
 const PageBuildB = makeScenarioPage(
   'STATION 5 · BUILD THE SYSTEM — MONITORS & POWER',
   SCENARIOS.slice(4, 8),
-  'Line level, speaker level, and the connection in this lab most likely to destroy equipment. Choose like it is your rig.',
+  'This page has line level, speaker level, and the one wrong choice in this lab most likely to destroy equipment. Choose as if it were your own rig.',
 );
 const PageBuildC = makeScenarioPage(
   'STATION 5 · BUILD THE SYSTEM — SOURCES & DATA',
   SCENARIOS.slice(8, 12),
-  'Turntables, televisions, computers and a digital stagebox — the modern ends of the connector world.',
+  'On this page you connect a turntable, a television, a computer and a digital stagebox.',
 );
 
 /* ── the tester rig (shared with page 13) ────────────────────────────────── */
@@ -209,7 +209,7 @@ export function TesterRig({ fault, onSolved, reduceMotion }: { fault: FaultCase;
       {/* RESEAT renders on EVERY rig (design pass: only showing it on the
           half-seated cable answered that fault by its mere presence). On a
           properly seated cable it is a harmless, truthful no-op. */}
-      <Btn label={reseated ? '✓ RESEATED' : 'RESEAT PLUG'} tone={reseated ? 'primary' : 'plain'} selected={reseated} onPress={() => setReseated(true)} a11y="Push the connector fully home" />
+      <Btn label={reseated ? '✓ RESEATED' : 'RESEAT PLUG'} tone={reseated ? 'primary' : 'plain'} selected={reseated} onPress={() => setReseated(true)} a11y="Push the connector all the way in" />
     </View>
   );
   return (
@@ -234,7 +234,7 @@ export function TesterRig({ fault, onSolved, reduceMotion }: { fault: FaultCase;
       ) : null}
       <Prompt>Diagnosis:</Prompt>
       {!canDiagnose ? (
-        <Text style={styles.gateText}>LOCKED — read at least two point pairs and INSPECT before diagnosing. A tech tests before deciding.</Text>
+        <Text style={styles.gateText}>LOCKED — test at least two pairs of points and tap INSPECT to unlock the answers. A tech tests before deciding.</Text>
       ) : null}
       {shuffled.map((opt, i) => {
         const original = order[i];
@@ -259,7 +259,7 @@ function PageTester({ ctx }: { ctx: PageCtx }) {
       <StationTag>STATION 6 · THE CABLE TESTER</StationTag>
       <Lead>A continuity tester answers one question: does a path exist between THIS point and THAT point? Pick a contact on each end; the lamp answers. A healthy cable lights every straight-through pair — 1→1, 2→2, 3→3 — and nothing else.</Lead>
       <Card tone="note">
-        <Body>Three habits separate a tech from a guesser: test EVERY pair (not just the straight ones), FLEX the cable at the strain reliefs while watching, and INSPECT before you cut anything open.</Body>
+        <Body>Three habits separate a tech from a guesser: test EVERY pair (not just the straight ones), FLEX the cable at the strain reliefs while you watch the lamp, and INSPECT before you cut anything open.</Body>
       </Card>
       {queue.map((f) => (
         <TesterRig key={f.id} fault={f} onSolved={() => setSolved((prev) => new Set(prev).add(f.id))} reduceMotion={ctx.reduceMotion} />

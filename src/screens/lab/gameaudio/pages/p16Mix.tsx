@@ -146,7 +146,7 @@ function SignalPath() {
           </View>
         </View>
       </View>
-      <Text style={styles.pathNote}>The solid row is sound. The dashed row is the game telling that path what to do: it carries no audio. A duck travels on the dashed row.</Text>
+      <Text style={styles.pathNote}>The solid row is sound. The dashed row is the game telling that path what to do: it carries no audio. The instruction to duck travels on the dashed row.</Text>
       {/* GA2 B-09: the music bus read "+2 dB" in red at ALERT; say once what 0 dB is on the strip's computed meters */}
       <Text style={styles.pathNote}>{METER_ZERO}</Text>
     </InfoCard>
@@ -222,7 +222,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         // the strip marks the bus the BUS key has chosen (scene/hud cMix)
         hudArg: sel,
         readouts: [
-          { k: 'DUCK', v: !s.options.duck ? 'OFF' : lineSpeaking(s) ? 'DUCKING' : 'READY', vA11y: !s.options.duck ? 'the duck is switched off' : lineSpeaking(s) ? 'a line is speaking and the mix is ducked' : 'the duck is ready and no line is speaking' },
+          { k: 'DUCK', v: !s.options.duck ? 'OFF' : lineSpeaking(s) ? 'DUCKING' : 'READY', vA11y: !s.options.duck ? 'the duck is switched off' : lineSpeaking(s) ? 'a line is being spoken and the mix is ducked' : 'the duck is ready and no line is being spoken' },
           { k: bus.readout, v: busNowWord(s, sel), vA11y: busNowSpoken(s, sel) },
         ],
         showNames: true,
@@ -251,10 +251,10 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <Do>In MIX, choose DUCK OFF. In SOUNDS, press GUIDE LINE again.</Do>
         <P>DUCK reads OFF, and nothing turns down.</P>
         <Do>Tap BUS, choose a bus and move its fader. In MIX, try MUTE and SOLO.</Do>
-        <P>A bus fader changes only its own group. A quiet bus still plays. A silenced source keeps one still, dashed ring.</P>
+        <P>A bus fader changes only its own group. A quiet bus still plays. A silenced source shows one motionless dashed ring.</P>
         <Do>In SOUNDS, switch ALARM on, then VISUAL CUE.</Do>
         <P>A warning sign appears by the generator: it does not depend on hearing.</P>
-        <Note tone="mistake">Solving every audibility problem by raising the master. That raises everything equally, so the balance stays and the headroom shrinks. Often, turning other things down is better.</Note>
+        <Note tone="mistake">Solving every audibility problem by raising the master. That raises everything equally, so the balance is unchanged and the headroom shrinks. Often, turning other things down is better.</Note>
       </Step>
       <Step n={4}>
         <P>Each goal is marked done when it really happens in the scene.</P>
@@ -262,7 +262,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
+          eyebrow="QUESTION"
           question="The guide’s line is hard to hear over the music and the machines. Which change makes the line clear and keeps the headroom?"
           options={[
             'Turn the other buses down during the line',

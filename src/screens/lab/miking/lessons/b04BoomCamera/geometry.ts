@@ -111,14 +111,14 @@ const POLE_TYPES = ['locBoomSgCap', 'locBoomHyper', 'locBoomFurCap'];
 const parts: Part[] = [
   { id: 'v.mouth', ...W.mouth, role: 'Where the voice leaves the talker — almost all of it. Every distance here is measured from the lips to the mic’s capsule.', prov: FIG },
   { id: 'v.nose', ...W.nose, prov: FIG },
-  { id: 'v.head', ...W.head, label: 'head and face', role: 'The head turns and reads down: a boom is re-aimed with it; nothing of the boom comes near the face.', solid: S.head, prov: FIG },
+  { id: 'v.head', ...W.head, label: 'head and face', role: 'The head turns, and it tips down when the talker reads. The boom is re-aimed with it, and no part of the boom comes near the face.', solid: S.head, prov: FIG },
   { id: 'v.chest', label: 'chest (where a lav clips)', short: 'chest', role: 'A lav for a safety track clips here, with the talker’s agreement — on its own channel.', solid: S.torso, prov: FIG },
   { id: 'player.neck', label: 'neck', short: 'neck', role: 'The neck, chin to collar.', solid: S.neck, listIn: [], prov: FIG },
-  { id: 'player.legs', label: 'the talker’s legs and feet', short: 'legs', role: 'Standing: the operator’s feet and the cables stay clear of theirs.', solid: S.legs, listIn: [], prov: FIG },
+  { id: 'player.legs', label: 'the talker’s legs and feet', short: 'legs', role: 'The talker is standing: keep the operator’s feet and the cables clear of the talker’s feet.', solid: S.legs, listIn: [], prov: FIG },
   { id: 'bc.camera', label: 'the camera', short: 'camera', role: 'What it frames decides where a boom may go: just outside the widest frame. A mic on top of it points the right way, but it is as far from the talker as the camera is — and moves back with it.', solid: { kind: 'box', ...cameraBody(CAM_CLOSE) }, variants: ['close', 'live'], prov: DD },
   { id: 'bc.cameraWide', label: 'the camera, moved back', short: 'camera', role: 'Moved back for the wider shot: its own mic went back with it, and the frame grew — the boom must stay farther away too.', solid: { kind: 'box', ...cameraBody(CAM_WIDE) }, variants: ['wide'], prov: DD },
-  { id: 'b4.operator', label: 'the boom operator', short: 'operator', role: 'A trained operator stands outside every frame on a clear path, the pole held from a rehearsed, safe place — held steady over the talker, never swung over the audience. Plan relief: a tired arm drifts into the shot.', prov: DD },
-  { id: 'b4.pa', label: 'the PA loudspeaker', short: 'PA', role: 'Live: it faces the audience, but every open mic on the stage hears its back and side. Check the boom’s working position and pattern with the system’s operator.', variants: ['live'], prov: DD },
+  { id: 'b4.operator', label: 'the boom operator', short: 'operator', role: 'A trained operator stands outside every frame on a clear path, and holds the pole from a rehearsed, safe place: steady over the talker, never swung over the audience. Plan relief: a tired arm drifts into the shot.', prov: DD },
+  { id: 'b4.pa', label: 'the PA loudspeaker', short: 'PA', role: 'Live: it faces the audience, but sound from its back and side still reaches every open mic on the stage. Check the boom’s working position and pattern with the system’s operator.', variants: ['live'], prov: DD },
   REACH_PART,
 ];
 

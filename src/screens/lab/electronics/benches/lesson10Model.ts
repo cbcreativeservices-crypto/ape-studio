@@ -247,10 +247,10 @@ export function model10(v: BenchValues): ModelOut<Scene10> {
       }
     }
     const bezel: BezelItem[] = [
-      { k: 'REACTANCE', kNarrow: 'XL', v: reactance, vA11y: `Reactance ${reactance === NO_READING ? 'no reading: the source is off' : spoken(reactance)}` },
+      { k: 'REACTANCE', kNarrow: 'XL', v: reactance, vA11y: `${reactance === NO_READING ? 'no reading: the source is off' : spoken(reactance)}` },
       limiting
-        ? { k: 'I', v: NO_READING, vA11y: 'I no reading: the current limit is holding the current', tint: LIMIT_TINT_10 }
-        : { k: 'I', v: current, vA11y: `I ${spoken(current)} through the inductor` },
+        ? { k: 'I', v: NO_READING, vA11y: 'no reading: the current limit is holding the current', tint: LIMIT_TINT_10 }
+        : { k: 'I', v: current, vA11y: `${spoken(current)} through the inductor` },
     ];
     const reads = !powered
       ? 'No current flows.'
@@ -307,10 +307,10 @@ export function model10(v: BenchValues): ModelOut<Scene10> {
   const zWhy = !powered ? 'no reading: the source is off' : dc ? 'no reading: steady DC' : loadOpen ? 'no reading: nothing is connected to the secondary' : spoken(zIn);
   const bezel: BezelItem[] = [
     limiting
-      ? { k: 'PRI', v: NO_READING, sub: NO_READING, vA11y: 'Primary no reading: the current limit is holding it', tint: LIMIT_TINT_10 }
+      ? { k: 'PRI', v: NO_READING, sub: NO_READING, vA11y: 'Primary no reading: the current limit is holding the primary current', tint: LIMIT_TINT_10 }
       : { k: 'PRI', v: pri.v, sub: pri.a, vA11y: `Primary ${spoken(pri.v)} and ${spoken(pri.a)}` },
     { k: 'SEC', v: sec.v, sub: sec.a, vA11y: `Secondary ${spoken(sec.v)} and ${spoken(sec.a)}` },
-    { k: 'Z IN', v: zIn, vA11y: `Z in ${zWhy}` },
+    { k: 'Z IN', v: zIn, vA11y: `${zWhy}` },
   ];
   const loadWords = loadOpen ? 'nothing on the secondary (LOAD OPEN)' : `a ${ohms(LOAD_OHMS_10)} load on the secondary`;
   const reads = !powered

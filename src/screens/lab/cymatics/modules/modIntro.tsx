@@ -66,8 +66,8 @@ export function IntroModule({ width, focused }: CymaticsModuleProps) {
       <Text style={P.h}>VIBRATION MOVES THINGS</Text>
       <Text style={P.body}>
         Drive a thin plate with a tone and the plate flexes at that frequency. Sand or salt on top cannot stay where the surface is
-        leaping — it is thrown off the moving regions and comes to rest where the plate is still. Liquids ripple; membranes bulge; strings
-        bow. The material changes, the physics does not.
+        shaking hard — it is thrown off the moving regions and comes to rest where the plate is still. Liquids ripple, membranes bulge and strings
+        swing from side to side. The material changes, but the physics stays the same.
       </Text>
 
       <View style={P.card}>
@@ -123,7 +123,7 @@ export function IntroModule({ width, focused }: CymaticsModuleProps) {
 
       <Text style={P.h}>WHY ONLY AT RESONANCE</Text>
       <Text style={P.body}>
-        Every plate has a set of natural ways to flex — its <Text style={P.strong}>normal modes</Text>, each with its own frequency and its own pattern of still lines. Drive the plate near one of those frequencies and that mode responds strongly and cleanly, so the figure is sharp. Between them, several modes respond weakly at once and nothing organizes.
+        Every plate has a set of natural ways to flex — its <Text style={P.strong}>normal modes</Text>, each with its own frequency and its own pattern of still lines. Drive the plate near one of those frequencies and that mode responds strongly and cleanly, so the figure is sharp. Between those frequencies, several modes respond weakly at once and no clear figure forms.
       </Text>
 
       {/* ── THE QUESTION, NOT THE ANSWER (2026-09-18, design review) ────────────

@@ -36,15 +36,15 @@ type Device = 'generic' | 'bjt' | 'mosfet' | 'tube';
 
 const DEVICE_TERMS: Record<Device, { control: string; in: string; out: string; note: string }> = {
   generic: { control: 'CONTROL INPUT', in: 'POWER IN (supply)', out: 'CONTROLLED CURRENT', note: 'A small control signal regulates a much larger flow of supply current to the load. The device spends the supply’s energy — it does not create it.' },
-  bjt: { control: 'BASE', in: 'COLLECTOR', out: 'EMITTER', note: 'Bipolar junction transistor: the base-emitter condition controls collector current. A little base current steers a lot of collector current.' },
+  bjt: { control: 'BASE', in: 'COLLECTOR', out: 'EMITTER', note: 'Bipolar junction transistor: the base controls the current that flows from collector to emitter. A small base current controls a much larger collector current.' },
   mosfet: { control: 'GATE', in: 'DRAIN', out: 'SOURCE', note: 'MOSFET: gate VOLTAGE controls drain current. Steady-state gate current is tiny — but the gate is a capacitor, so gate charge must be moved every time it switches.' },
-  tube: { control: 'CONTROL GRID', in: 'PLATE (high-voltage supply)', out: 'CATHODE', note: 'Vacuum tube: control-grid voltage governs plate current from a high-voltage supply. Same control idea as a transistor, very different circuit requirements.' },
+  tube: { control: 'CONTROL GRID', in: 'PLATE (high-voltage supply)', out: 'CATHODE', note: 'Vacuum tube: control-grid voltage governs plate current from a high-voltage supply. It uses the same control idea as a transistor, but it needs a very different circuit.' },
 };
 
 const DEVICE_LABEL: Record<Device, string> = { generic: 'Generic', bjt: 'BJT', mosfet: 'MOSFET', tube: 'Tube' };
 
 function regionFor(control: number): { label: string; short: string; sub: string } {
-  if (control < 0.15) return { label: 'OFF', short: 'OFF', sub: 'No conduction — control signal below the point where current starts.' };
+  if (control < 0.15) return { label: 'OFF', short: 'OFF', sub: 'No current flows — the control signal is below the point where current starts.' };
   if (control > 0.85) return { label: 'FULLY DRIVEN', short: 'FULL', sub: 'The device cannot pass more current — more control signal changes nothing.' };
   return { label: 'CONTROLLED CONDUCTION', short: 'CONTROL', sub: 'The useful region: output current follows the control signal.' };
 }
@@ -200,9 +200,9 @@ export function Mod2Devices() {
           well: (
             <>
               <Body>
-                Two very different parts get confused constantly. One <Text style={{ color: AMP_COLORS.output }}>controls</Text> a
+                People often confuse two very different parts: the active device and the transformer. One <Text style={{ color: AMP_COLORS.output }}>controls</Text> a
                 flow of supply energy; the other <Text style={{ color: AMP_COLORS.supply }}>transforms</Text> voltage and current
-                relationships without adding a single watt.
+                without adding a single watt.
               </Body>
 
               <SectionTitle>THE ACTIVE DEVICE</SectionTitle>
@@ -215,7 +215,7 @@ export function Mod2Devices() {
                 <Body>
                   The beginner regions above — Off, Controlled conduction, Fully driven — are deliberately generic. BJT
                   texts say cutoff / active / saturation; MOSFET texts say cutoff / saturation (meaning the CONTROLLED
-                  region!) / triode. The words collide, so this lab keeps to behavior. Tubes add a high-voltage supply and a
+                  region!) / triode. The same word can mean different things, so this lab names each region by what the device does. Tubes add a high-voltage supply and a
                   heated cathode, and usually an output transformer to match the loudspeaker.
                 </Body>
               </LearnMore>
@@ -276,13 +276,13 @@ export function Mod2Devices() {
                 />
               </LearnMore>
 
-              <SectionTitle>WHERE TRANSFORMERS EARN THEIR KEEP</SectionTitle>
+              <SectionTitle>WHERE TRANSFORMERS ARE USED</SectionTitle>
               <Card>
                 {[
-                  ['Traditional power supply', 'AC power down to the rail voltage the amplifier needs, with isolation'],
-                  ['Switch-mode supply', 'a small high-frequency transformer — same physics, far less iron'],
+                  ['Traditional power supply', 'steps the AC power down to the rail voltage the amplifier needs, with isolation'],
+                  ['Switch-mode supply', 'uses a small high-frequency transformer that works the same way but is much lighter'],
                   ['Tube-amplifier output', 'matches the tube stage’s high impedance to the loudspeaker'],
-                  ['70 V / 100 V distributed audio', 'high-voltage line for long runs; each speaker taps down its share'],
+                  ['70 V / 100 V distributed audio', 'a high-voltage line for long cable runs; a small transformer at each speaker steps it down'],
                   ['Audio isolation', 'breaks ground loops and blocks DC between equipment'],
                 ].map(([t, d]) => (
                   <Text key={t} style={styles.appLine}>

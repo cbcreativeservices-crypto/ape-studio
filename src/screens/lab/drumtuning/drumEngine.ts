@@ -284,7 +284,7 @@ export function evenness(h: HeadState, prevSpread?: number, detail: 'full' | 'br
   const outlier = Math.abs(c[hi]) >= Math.abs(c[lo]) ? high : low;
   const second = [...c].map(Math.abs).sort((a, b) => b - a)[1] ?? 0;
   const lone = Math.abs(outlier.cents) >= 20 && Math.abs(outlier.cents) > 2 * second;
-  if (spread <= 10) return { verdict: 'even', outlier: null, high, low, message: `The head reads even: every lug within ${Math.ceil(spread)} cents. Play it from the seat and listen.` };
+  if (spread <= 10) return { verdict: 'even', outlier: null, high, low, message: `The head reads even: every lug is within ${Math.ceil(spread)} ¢. Play it from the seat and listen.` };
   const trend = prevSpread != null ? (spread < prevSpread - 1 ? ' The head is becoming more even.' : spread > prevSpread + 1 ? ' That turn made it less even.' : '') : '';
   const verdict: Evenness['verdict'] = spread <= 25 ? 'close' : 'uneven';
   if (detail === 'brief') {
@@ -298,7 +298,7 @@ export function evenness(h: HeadState, prevSpread?: number, detail: 'full' | 'br
     const act = outlier.cents > 0 ? 'loosen' : 'tighten';
     return { verdict, outlier, high, low, message: `One area is noticeably ${dir}: rod ${outlier.lug + 1} sits ${Math.abs(Math.round(outlier.cents))} cents ${dir} than the rest — ${act} it ${turnWords(turnsForCents(outlier.cents, m))}.${trend}` };
   }
-  if (spread <= 25) return { verdict, outlier, high, low, message: `Close — rods ${high.lug + 1} and ${low.lug + 1} are the pair to touch: loosen ${high.lug + 1} ${moveHi}, tighten ${low.lug + 1} ${moveLo}.${trend}` };
+  if (spread <= 25) return { verdict, outlier, high, low, message: `Close: rods ${high.lug + 1} and ${low.lug + 1} are the two to adjust. Loosen rod ${high.lug + 1} ${moveHi} and tighten rod ${low.lug + 1} ${moveLo}.${trend}` };
   return { verdict, outlier, high, low, message: `Rod ${high.lug + 1} is the highest (+${Math.round(high.cents)} ¢): loosen it ${moveHi}. Rod ${low.lug + 1} is the lowest (${Math.round(low.cents)} ¢): tighten it ${moveLo}. Small, opposing moves keep the pitch where it is.${trend}` };
 }
 
@@ -841,14 +841,14 @@ export function tomInterval(rackHz: number, floorHz: number): IntervalVerdict {
   const st = semitones(rackHz, floorHz);
   const rackIn = rackHz >= DRUMS.rack.usefulHz[0] && rackHz <= DRUMS.rack.usefulHz[1];
   const floorIn = floorHz >= DRUMS.floor.usefulHz[0] && floorHz <= DRUMS.floor.usefulHz[1];
-  if (st < 0) return { kind: 'unbalanced', semitones: st, message: 'The floor tom sits ABOVE the rack tom — the kit reads upside down.' };
+  if (st < 0) return { kind: 'unbalanced', semitones: st, message: 'The floor tom is tuned HIGHER than the rack tom, so the kit sounds upside down.' };
   if (!rackIn || !floorIn) {
     const which = !rackIn ? 'rack tom' : 'floor tom';
-    return { kind: 'unbalanced', semitones: st, message: `Unbalanced: the ${which} is outside the range where it responds well (${!rackIn ? `${DRUMS.rack.usefulHz[0]}–${DRUMS.rack.usefulHz[1]}` : `${DRUMS.floor.usefulHz[0]}–${DRUMS.floor.usefulHz[1]}`} Hz here). Forcing a drum there costs tone before it buys an interval.` };
+    return { kind: 'unbalanced', semitones: st, message: `Unbalanced: the ${which} is outside the range where it responds well (${!rackIn ? `${DRUMS.rack.usefulHz[0]}–${DRUMS.rack.usefulHz[1]}` : `${DRUMS.floor.usefulHz[0]}–${DRUMS.floor.usefulHz[1]}`} Hz here). Forcing a drum out of that range hurts its tone, even if it widens the step between the toms.` };
   }
-  if (st < 2.5) return { kind: 'close', semitones: st, message: `Too close: ${st.toFixed(1)} semitones between neighboring toms. The two crowd each other — a fill reads as one drum.` };
-  if (st > 9) return { kind: 'unbalanced', semitones: st, message: `A wide step: ${st.toFixed(1)} semitones between neighboring toms. Both drums respond, but the pair no longer reads as one kit — a fill jumps instead of falling.` };
-  return { kind: 'distinct', semitones: st, message: `Distinct: ${st.toFixed(1)} semitones between neighboring toms — each drum keeps its own pitch and the fall reads as one kit.` };
+  if (st < 2.5) return { kind: 'close', semitones: st, message: `Too close: ${st.toFixed(1)} semitones between neighboring toms. The two crowd each other, so a fill sounds like one drum.` };
+  if (st > 9) return { kind: 'unbalanced', semitones: st, message: `A wide step: ${st.toFixed(1)} semitones between neighboring toms. Both drums respond well, but the pair no longer sounds like one kit. A fill jumps down instead of stepping down smoothly.` };
+  return { kind: 'distinct', semitones: st, message: `Distinct: ${st.toFixed(1)} semitones between neighboring toms — each drum keeps its own pitch, and the two still sound like one kit.` };
 }
 
 /* ── goals (Tune a drum for a sound) ─────────────────────────────────────── */
@@ -869,25 +869,25 @@ export function judgeGoal(goal: GoalId, m: GoalMeasure): GoalVerdict {
     case 'short': {
       const ok = m.t60 <= 0.55 && m.upper <= 0.25;
       lines.push(m.t60 <= 0.55 ? `Sustain ${m.t60.toFixed(2)} s — short.` : `Sustain ${m.t60.toFixed(2)} s — still ringing; more damping, or a resonant head tuned away from the batter, shortens it.`);
-      lines.push(m.upper <= 0.25 ? 'Upper partials controlled.' : 'The upper partials still ring — damping takes those first.');
+      lines.push(m.upper <= 0.25 ? 'The overtones are under control.' : 'The overtones still ring — more damping quiets those first.');
       return { met: ok, lines };
     }
     case 'open': {
       const ok = m.t60 >= 0.9 && m.upper >= 0.08;
       lines.push(m.t60 >= 0.9 ? `Sustain ${m.t60.toFixed(2)} s — open.` : `Sustain ${m.t60.toFixed(2)} s — choked; take the damping off, and listen to what tuning the two heads closer together does.`);
-      lines.push(m.upper >= 0.08 ? 'The overtones are alive.' : 'The overtones are muffled — less damping.');
+      lines.push(m.upper >= 0.08 ? 'The overtones ring clearly.' : 'The overtones are muffled — use less damping.');
       return { met: ok, lines };
     }
     case 'low': {
       const ok = m.f0 <= lowBand && m.t60 >= 0.6;
-      lines.push(m.f0 <= lowBand ? `Fundamental ${m.f0.toFixed(0)} Hz — in the low part of this drum's range.` : `Fundamental ${m.f0.toFixed(0)} Hz — still high for "low and full"; lower the batter tension (and keep it above where the head wrinkles).`);
+      lines.push(m.f0 <= lowBand ? `Main note ${m.f0.toFixed(0)} Hz — in the low part of this drum's range.` : `Main note ${m.f0.toFixed(0)} Hz — still high for "low and full"; lower the batter tension (and keep it above where the head wrinkles).`);
       lines.push(m.t60 >= 0.6 ? 'Full: the note has body.' : 'The note dies early — ease the damping.');
       return { met: ok, lines };
     }
     case 'bend': {
       const ok = m.bendCents >= 35 && m.t60 >= 0.5;
       lines.push(m.bendCents >= 35 ? `Bend ${m.bendCents.toFixed(0)} cents — a clear downward glide.` : `Bend ${m.bendCents.toFixed(0)} cents — subtle; lower tension and a harder strike deepen it, and a resonant head tuned lower than the batter leaves the late sound lower.`);
-      lines.push(m.t60 >= 0.5 ? 'Long enough to hear the glide.' : 'Too short to hear the glide — less damping.');
+      lines.push(m.t60 >= 0.5 ? 'Long enough to hear the glide.' : 'Too short to hear the glide — use less damping.');
       return { met: ok, lines };
     }
   }
@@ -929,7 +929,7 @@ export const SYMPTOMS: readonly SymptomCase[] = [
     fixes: [
       { id: 'even', label: 'Tap each lug and even the head', why: 'Two or more lugs sit at different pitches, so the head makes two slightly different notes at once — and they beat.' },
       { id: 'damp', label: 'Add a gel pad', why: 'Damping shortens the warble but does not remove its cause; the beat is still there under the gel.' },
-      { id: 'reso', label: 'Retune the resonant head', why: 'The resonant head sets sustain and the relationship, not a lug-to-lug beat on the batter.' },
+      { id: 'reso', label: 'Retune the resonant head', why: 'Retuning the resonant head changes the sustain and the pitch gap between the two heads. It cannot cure a lug-to-lug beat on the batter.' },
     ],
     clears: ['even'],
     strike: 0.6,
@@ -940,7 +940,7 @@ export const SYMPTOMS: readonly SymptomCase[] = [
     areas: ['Excessive or uneven tension', 'Head condition', 'Damping'],
     cause: ['Damping'],
     fixes: [
-      { id: 'undamp', label: 'Take the pillow out', why: 'A thick damper in a floor tom kills the fundamental along with the ring.' },
+      { id: 'undamp', label: 'Take the pillow out', why: 'A thick damper in a floor tom takes away the main note along with the ring.' },
       { id: 'tighten', label: 'Tighten the batter a quarter turn all around', why: 'More tension raises the pitch; it does not give a muffled drum its sustain back — and the drum is now higher than you left it.' },
       { id: 'wires', label: 'Loosen the snare strainer', why: 'A floor tom has no snare wires.' },
     ],
@@ -953,8 +953,8 @@ export const SYMPTOMS: readonly SymptomCase[] = [
     areas: ['Head relationship', 'Tuning range', 'Room sound', 'Damping'],
     cause: ['Head relationship'],
     fixes: [
-      { id: 'reso', label: 'Retune the resonant head away from the batter', why: 'Two heads near the same pitch exchange energy and sustain each other; moving the resonant head changes the sustain and where the ring sits.' },
-      { id: 'damp', label: 'Add a gel pad near the rim', why: 'Damping takes the high ring first and shortens it; the heads keep their relationship. A different sound from retuning the resonant head — both are legitimate fixes.' },
+      { id: 'reso', label: 'Retune the resonant head away from the batter', why: 'Two heads near the same pitch exchange energy and sustain each other; retuning the resonant head changes the sustain and the pitch of the ring.' },
+      { id: 'damp', label: 'Add a gel pad near the rim', why: 'Damping takes the high ring first and shortens it; the heads keep their relationship. It sounds different from retuning the resonant head, but both are good fixes.' },
       { id: 'even', label: 'Even the batter lugs', why: 'The batter is already even in this case — evening it again changes nothing.' },
       { id: 'tighten', label: 'Tighten both heads a quarter turn all around', why: 'Higher tension moves the ring up; it does not shorten it — and cranking every rod on a drum that is already high stretches the heads and chokes the tone.' },
     ],
@@ -967,9 +967,9 @@ export const SYMPTOMS: readonly SymptomCase[] = [
     areas: ['Snare-side head tension', 'Wire adjustment', 'Head condition', 'Hardware'],
     cause: ['Wire adjustment'],
     fixes: [
-      { id: 'strainer', label: 'Back the strainer off', why: 'A strainer wound tight raises the threshold the head must move the wires past — sensitivity drops and the sound chokes.' },
+      { id: 'strainer', label: 'Back the strainer off', why: 'When the strainer is wound too tight, a soft stroke cannot move the head enough to make the wires respond, and the sound chokes.' },
       { id: 'tighten', label: 'Tighten the batter', why: 'The batter sets feel and pitch; the wires respond to the snare-side head.' },
-      { id: 'damp', label: 'Add a felt strip', why: 'Damping shortens the ring; it does not wake the wires.' },
+      { id: 'damp', label: 'Add a felt strip', why: 'Damping shortens the ring; it does not help the wires respond.' },
     ],
     clears: ['strainer'],
     strike: 0.4,
@@ -980,8 +980,8 @@ export const SYMPTOMS: readonly SymptomCase[] = [
     areas: ['Rods', 'Lugs', 'Washers', 'Tension consistency', 'Damaged hardware'],
     cause: ['Rods', 'Washers'],
     fixes: [
-      { id: 'hardware', label: 'Fit a nylon washer / lug lock on the slipping rod', why: 'A rod that backs out under vibration needs friction or a lock; retuning alone repeats the drift.' },
-      { id: 'even', label: 'Retune the dropped lug', why: 'It evens the head for a moment — and drifts again, because the rod is backing out.' },
+      { id: 'hardware', label: 'Fit a nylon washer / lug lock on the slipping rod', why: 'A rod that backs out under vibration needs friction or a lock. If you only retune the lug, it will drift again.' },
+      { id: 'even', label: 'Retune the dropped lug', why: 'It evens the head for a moment, but the pitch at that lug drops again because the rod is backing out.' },
       { id: 'damp', label: 'Add damping', why: 'Damping changes the sound; it does nothing for a rod that will not stay put.' },
     ],
     clears: ['hardware'],

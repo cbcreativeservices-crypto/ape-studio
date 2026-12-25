@@ -31,11 +31,11 @@
  *  pre/post page, not in the builder. */
 export const CHANNEL_PATH = [
   { id: 'source', name: 'SOURCE', blurb: 'The recorded clip or live input.' },
-  { id: 'clipgain', name: 'CLIP GAIN', blurb: 'Level of the clip itself, before everything.' },
+  { id: 'clipgain', name: 'CLIP GAIN', blurb: 'The level of the recorded clip itself, set before any processor or fader.' },
   { id: 'inserts', name: 'INSERTS', blurb: 'Processors in the path — the WHOLE signal passes through.' },
   { id: 'fader', name: 'FADER / PAN', blurb: 'The channel’s level and stereo position.' },
-  { id: 'sends', name: 'SENDS', blurb: 'Adjustable COPIES split off to other destinations — tapped after the fader by default (the pre-fader exception comes later).' },
-  { id: 'bus', name: 'BUS / SUBGROUP', blurb: 'A path carrying audio onward — alone or summed with others.' },
+  { id: 'sends', name: 'SENDS', blurb: 'Adjustable COPIES split off to other destinations — tapped after the fader by default (a later page covers pre-fader sends).' },
+  { id: 'bus', name: 'BUS / SUBGROUP', blurb: 'A path that carries audio onward, from one channel or from several added together.' },
   { id: 'mixbus', name: 'MIX BUS', blurb: 'Where every path sums into the stereo mix.' },
   { id: 'output', name: 'OUTPUT', blurb: 'The monitored, exported result.' },
 ] as const;
@@ -141,7 +141,7 @@ export const PATH_TRUTHS: readonly PathTruth[] = [
     remoteGainControl: true,
     isCopy: false,
     isRenderedFile: false,
-    purpose: 'Controls the GAIN of assigned channels — no audio sums through the controller.',
+    purpose: 'Turns the GAIN of all its assigned channels up or down together.',
   },
   {
     kind: 'stem',
@@ -151,7 +151,7 @@ export const PATH_TRUTHS: readonly PathTruth[] = [
     remoteGainControl: false,
     isCopy: false,
     isRenderedFile: true,
-    purpose: 'A rendered submix delivered as an audio FILE — not another name for a bus.',
+    purpose: 'A group of tracks mixed together and exported as one audio FILE.',
   },
 ] as const;
 

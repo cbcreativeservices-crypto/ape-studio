@@ -27,7 +27,7 @@ export const C01_WEDGES: Wedge[] = [
     p: { x: 120, y: STEEL.floorY, z: 1200 },
     lift: 150,
     faces: { x: 0, y: 0, z: -1 },
-    note: 'In front of the player on the floor, about 1.2 m out, facing back at them. A mic aimed at the guitar has it behind and below — where a pattern’s rejection can help.',
+    note: 'On the floor in front of the player, about 1.2 m out, facing back at them. For a mic aimed at the guitar, the wedge is behind and below. A pattern’s rejection can help here.',
     prov: stage,
   },
   {
@@ -37,7 +37,7 @@ export const C01_WEDGES: Wedge[] = [
     p: STEEL.fit.mouth,
     lift: 0,
     faces: { x: 0, y: 0, z: 1 },
-    note: 'Just above the guitar, so in the front half of a mic aimed at the guitar: a cardioid’s null does not reach it; a figure-8’s side null can. Plan the balance too.',
+    note: 'Just above the guitar, so in front of a mic aimed at the guitar: a cardioid’s null does not reach it; a figure-8’s side null can. Plan the balance too.',
     prov: stage,
     glyph: 'none',
   },

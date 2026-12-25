@@ -99,9 +99,7 @@ export function Lesson03Body() {
 
       <Eyebrow text="THE ANALOG FAMILY — SEVEN CONNECTORS" />
       <Text style={s.body}>
-        These seven carry analog audio between the equipment you will patch most often — and two of them also serve
-        digital applications on the very same shell. Tap each name and read its record: the contacts, the cable behind
-        it, and the mistakes that come from trusting the fit.
+        These seven carry analog audio between the equipment you will patch most often — and two of them also carry digital signals, with the very same shell. Tap each name and read its record: the contacts, the cable behind it, and the mistakes people make when they trust the fit.
       </Text>
       {/* ART SLOT: owner-supplied analog-family lineup illustration (all seven
           connectors, front views) mounts here once delivered — nothing renders
@@ -119,10 +117,9 @@ export function Lesson03Body() {
         ))}
       </View>
 
-      <Eyebrow text="PINOUT INK KEY" />
+      <Eyebrow text="PINOUT COLOR KEY" />
       <Text style={s.hint}>
-        Diagram inks used in the pinouts below — always read them together with the printed contact label, never by
-        color alone.
+        These colors are used in the pinouts below. Always read them together with the printed contact label, never by color alone.
       </Text>
       <InkLegend inks={legendInks} />
 
@@ -153,13 +150,13 @@ export function Lesson03Body() {
 
       <Eyebrow text={`KNOWLEDGE CHECK · ${solvedCount} SOLVED`} />
       {!allSolved ? (
-        <Text style={s.hint}>Solve all four to complete this lesson. Wrong picks stay open — keep trying.</Text>
+        <Text style={s.hint}>Solve all four to complete this lesson. If a pick is wrong, try again.</Text>
       ) : null}
       {L03_CHECKS.map((spec, i) => (
         <CheckQuestion key={spec.question} spec={spec} onSolved={() => onSolved(i)} />
       ))}
       {allSolved ? (
-        <CheckDoneBanner text="Lesson check complete — XLR is not automatically a mic, TRS is not automatically stereo or balanced, instrument cable is not speaker cable, and an RCA shell does not certify the cable behind it." />
+        <CheckDoneBanner text="Lesson check complete — XLR does not always mean a mic signal, TRS does not always mean stereo or balanced, instrument cable is not speaker cable, and an RCA plug does not prove what cable is behind it." />
       ) : null}
 
       <RecognitionStrip rec={recognitionRecs} title="ALSO RECOGNIZE — PATCH, MULTIPIN & COMPACT" />

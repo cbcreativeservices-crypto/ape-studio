@@ -363,12 +363,12 @@ export function model09(v: BenchValues): ModelOut<Scene09> {
       states: refusal === 'unknown' ? [] : [state],
       refused: true,
       bezel: [
-        { k: 'VC', v: NO_READING, vA11y: 'VC no reading: the bench has not fitted this part', flex: BEZEL_FLEX_09.VC },
-        { k: 'I', v: NO_READING, vA11y: 'I no reading: the bench has not fitted this part', flex: BEZEL_FLEX_09.I },
-        { k: 'DC', v: NO_READING, vA11y: 'DC no reading', flex: BEZEL_FLEX_09.DC },
-        { k: 'SIGNAL', v: NO_READING, vA11y: 'Signal no reading', flex: BEZEL_FLEX_09.SIGNAL },
+        { k: 'VC', v: NO_READING, vA11y: 'no reading: the bench has not fitted this part', flex: BEZEL_FLEX_09.VC },
+        { k: 'I', v: NO_READING, vA11y: 'no reading: the bench has not fitted this part', flex: BEZEL_FLEX_09.I },
+        { k: 'DC', v: NO_READING, vA11y: 'no reading', flex: BEZEL_FLEX_09.DC },
+        { k: 'SIGNAL', v: NO_READING, vA11y: 'no reading', flex: BEZEL_FLEX_09.SIGNAL },
       ],
-      summary: `The bench refuses to fit the ${part ? `${volts(part.ratedVolts)} capacitor ${part.orientation === 'reversed' ? 'reversed' : 'the right way round'}` : 'part'}: it is drawn in its place with its leads missing, and every readout shows no reading. Pick 16 V RIGHT WAY on PART to go on.`,
+      summary: `The bench refuses to fit the ${part ? `${volts(part.ratedVolts)} capacitor${part.orientation === 'reversed' ? ' reversed' : ', because its voltage rating is below the supply’s voltage'}` : 'part'}: it is drawn in its place with its leads missing, and every readout shows no reading. Pick 16 V RIGHT WAY on PART to go on.`,
       keyHere,
       scene: {
         ...base,
@@ -407,10 +407,10 @@ export function model09(v: BenchValues): ModelOut<Scene09> {
   if (powered && (scopeShown || coupling !== 'good')) states.push(coupling === 'open' ? 'e09_coupling_open' : coupling === 'short' ? 'e09_coupling_short' : 'e09_coupling_good');
 
   const bezel: BezelItem[] = [
-    { k: 'VC', v: vc, vA11y: `VC ${spoken(vc)} across the capacitor`, flex: BEZEL_FLEX_09.VC },
-    { k: 'I', v: i, vA11y: `I ${spoken(i)} through the resistor${pt.ok && pt.amps < 0 ? ', the opposite way to charging' : ''}`, flex: BEZEL_FLEX_09.I },
-    { k: 'DC', v: cpl.dcLabel, vA11y: `DC ${spoken(cpl.dcLabel)} at the next stage's input`, flex: BEZEL_FLEX_09.DC },
-    { k: 'SIGNAL', v: cpl.signalLabel, vA11y: `Signal ${spoken(cpl.signalLabel)} peak at the next stage's input`, flex: BEZEL_FLEX_09.SIGNAL },
+    { k: 'VC', v: vc, vA11y: `${spoken(vc)} across the capacitor`, flex: BEZEL_FLEX_09.VC },
+    { k: 'I', v: i, vA11y: `${spoken(i)} through the resistor${pt.ok && pt.amps < 0 ? ', the opposite way to charging' : ''}`, flex: BEZEL_FLEX_09.I },
+    { k: 'DC', v: cpl.dcLabel, vA11y: `${spoken(cpl.dcLabel)} at the next stage's input`, flex: BEZEL_FLEX_09.DC },
+    { k: 'SIGNAL', v: cpl.signalLabel, vA11y: `${spoken(cpl.signalLabel)} peak at the next stage's input`, flex: BEZEL_FLEX_09.SIGNAL },
   ];
 
   const supplyWords = powered ? 'POWER is ON' : 'POWER is OFF';

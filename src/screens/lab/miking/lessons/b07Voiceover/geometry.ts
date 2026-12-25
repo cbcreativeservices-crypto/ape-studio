@@ -66,7 +66,7 @@ export const MONITOR_C = v3(900, DESK_TOP_Y - 150, -480);
 export const B07_VARIANTS: Variant[] = [
   { id: 'booth', label: 'BOOTH', blurb: 'A voice booth: the reader standing at a music stand that holds the script, soft panels on the wall, headphones on.', phrase: 'in a voice booth, standing at a script stand' },
   { id: 'desk', label: 'LIVE DESK', blurb: 'A studio desk for a live read: the host alone, a mic on a desk arm, a monitor loudspeaker on the desk.', phrase: 'at a studio desk, live' },
-  { id: 'guest', label: 'GUEST DESK', blurb: 'The same desk with an in-studio guest across from the host, a mic each on a desk arm.', phrase: 'at a studio desk with a guest' },
+  { id: 'guest', label: 'GUEST DESK', blurb: 'The same desk with an in-studio guest across from the host, each with a mic on a desk arm.', phrase: 'at a studio desk with a guest' },
 ];
 
 export const B07_VIEWS: Record<'booth' | 'desk' | 'guest', { side: ViewBox; top: ViewBox }> = {
@@ -85,8 +85,8 @@ const SS = SEATED_SOLIDS;
 const parts: Part[] = [
   { id: 'v.mouth', label: 'mouth and lips', short: 'mouth', role: 'Where the voice leaves the reader — almost all of it. Every distance here is measured from the lips to the front of the mic.', prov: FIGURE },
   { id: 'v.nose', label: 'nose', short: 'nose', role: 'On m, n and ng the sound leaves through the nose. A mic aimed between the nose and the mouth hears both.', prov: FIGURE },
-  { id: 'v.head', label: 'head and face', short: 'head', role: 'The head reads down to the script and looks up to the room or the guest: a mic keeps clear of the face and out of the sight line.', solid: S.head, prov: FIGURE },
-  { id: 'v.chest', label: 'chest and shoulders', short: 'chest', role: 'The breath comes from here, but the voice is read from the mouth.', solid: S.torso, prov: FIGURE },
+  { id: 'v.head', label: 'head and face', short: 'head', role: 'The reader looks down at the script and up at the room or the guest, so keep a mic clear of the face and out of the sight line.', solid: S.head, prov: FIGURE },
+  { id: 'v.chest', label: 'chest and shoulders', short: 'chest', role: 'The breath comes from here, but the voice leaves through the mouth, so every distance is measured from the lips.', solid: S.torso, prov: FIGURE },
   { id: 'player.neck', label: 'neck', short: 'neck', role: 'The neck, chin to collar.', solid: S.neck, listIn: [], prov: FIGURE },
   { id: 'player.legs', label: 'the reader’s legs and feet', short: 'legs', role: 'Where the reader stands: stands and cables keep clear of the feet.', solid: S.legs, listIn: [], variants: ['booth'], prov: FIGURE },
   { id: 'player.armR', label: 'the right forearm, on the desk', short: 'arm', role: 'Forearms rest on the desk.', solid: SS.armR, listIn: [], variants: ['desk', 'guest'], prov: FIGURE },
@@ -96,7 +96,7 @@ const parts: Part[] = [
   { id: 'b7.stand', label: 'the script stand', short: 'script', role: 'It holds the script where the reader can see it — and its hard face reflects the voice back toward the mic. Tilt it, or put the mic above it.', solid: { kind: 'box', min: v3(STAND.c.x - 86, STAND.c.y - 123, -STAND.w / 2), max: v3(STAND.c.x + 86, STAND.c.y + 123, STAND.w / 2) }, variants: ['booth'], prov: DD },
   { id: 'b7.standPole', label: 'the stand’s column', short: 'column', role: 'The music stand’s column and feet.', solid: { kind: 'capsule', a: v3(STAND.c.x + 20, STAND.c.y + 120, 0), b: v3(STAND.c.x + 20, BOOTH_FLOOR - 40, 0), r: 14 }, listIn: [], variants: ['booth'], prov: DD },
   { id: 'b7.panels', label: 'soft panels on the booth wall', short: 'panels', role: 'They soften some reflections; they do not stop outside noise. A mic farther from the mouth hears more of the booth.', variants: ['booth'], prov: DD },
-  ...talkerParts(GUEST, IDS_G, { who: 'the guest', headRole: 'An in-studio guest across the desk, on their own mic — looking at the host, so they stay inside its pickup.' }, ['guest']),
+  ...talkerParts(GUEST, IDS_G, { who: 'the guest', headRole: 'An in-studio guest across the desk, on their own mic. It is placed so the guest stays in its pickup while looking at the host.' }, ['guest']),
   { id: 'b7.desk', label: 'the desk', short: 'desk', role: 'A hard top under the mouths: it reflects the voice up into the mics.', solid: { kind: 'box', ...DESK }, variants: ['desk', 'guest'], prov: DD },
   arm.part,
   armG.part,

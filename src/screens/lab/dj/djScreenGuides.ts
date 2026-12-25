@@ -32,7 +32,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       'You’re looking down on a DJ booth: deck A on the left, the two-channel mixer in the middle, deck B on the right. The line under it shows whose ears you’re listening with.',
-      'BOOTH shows the sound status and LISTENING AS shows whose ears you hear. PLAYBACK is how loud the lab asks your phone to play, not a measured sound level.',
+      'BOOTH shows the sound status and LISTENING AS shows whose ears you’re using. PLAYBACK is how loud the lab asks your phone to play, not a measured sound level.',
       'Below sit the five steps, the A LOUD NIGHT, IN NUMBERS tile and a fault to fix.',
     ],
     control: [
@@ -43,9 +43,9 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'In the tile, pick a level from 85 to 100 dBA and a set length of 1, 2 or 4 h.',
     ],
     changes: [
-      'Each time you switch who you listen as, PLAYBACK starts LOW again, so a louder feed never arrives at full level.',
+      'Each time you change the LISTEN setting, PLAYBACK starts LOW again, so a louder feed never arrives at full level.',
       'The tile’s percentage follows the NIOSH guideline: 85 dBA is the limit for 8 hours, and every 3 dB louder halves the safe time.',
-      'So level and time trade off: a short set at a high level can use as much of the day as a long, quieter one.',
+      'So level and time trade off: a short set at a high level can use as much of the day’s allowance as a long, quieter one.',
     ],
     teaches: [
       'Safe operation comes first: start at a low level, keep STOP within reach, and bring sound up slowly.',
@@ -72,19 +72,19 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     control: [
       'Use EQUIPMENT to step through the gear: TURNTABLE, MEDIA PLAYER, MIXER, CONTROLLER + LAPTOP, STANDALONE SYSTEM, AUDIO INTERFACE, HEADPHONES and POWERED SPEAKER.',
       'Use SYSTEM to compare whole setups: VINYL, LAPTOP + CONTROLLER, STANDALONE or MODULAR PLAYERS.',
-      'With the laptop system, set SENDS TO to CONTROLLER OUTPUTS or LAPTOP’S OWN AUDIO.',
+      'With the laptop system, choose CONTROLLER OUTPUTS or LAPTOP’S OWN AUDIO under SENDS TO.',
       STOP,
     ],
     changes: [
       'Every setup does the same four jobs: something PLAYS the music, something MIXES it, something lets YOU hear the next track, and something lets the ROOM hear the mix.',
-      'What changes between systems is which device does each job. For each one, ask: which device makes the sound the room hears?',
+      'What changes between systems is which device does each job. For each system, ask: which device makes the sound the room hears?',
     ],
     teaches: [
-      'A DJ system is a set of jobs, not a set of boxes: play, mix, cue the next track privately, and feed the room.',
+      'Every DJ system has the same four jobs to do: play the music, mix it, cue the next track privately, and feed the room.',
       'Different setups split those jobs differently. One box can do several jobs, and in a laptop setup the sound can leave from the controller or from the laptop itself, but only one path feeds the room.',
     ],
     tryThis: [
-      'Pick SYSTEM → LAPTOP + CONTROLLER and set SENDS TO to LAPTOP’S OWN AUDIO: the controller’s outputs go silent.',
+      'Open SYSTEM and pick LAPTOP + CONTROLLER. Then choose LAPTOP’S OWN AUDIO under SENDS TO: the controller’s outputs go silent.',
       'Pick STANDALONE and ask yourself which functions still work with no laptop and no internet.',
     ],
   },
@@ -98,7 +98,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     seeing: [
       'You’re behind the gear: the back of deck A (or the turntable) above the back of the mixer, with the source’s white and red RCA plugs. Seen from behind, the mixer is mirrored.',
       'A green outline marks the input pair the CH1 INPUT selector is listening to.',
-      'FIND (or CH1 INPUT) shows what you’re looking for. CH1 L GETS and CH1 R GETS show what reaches each side of channel 1.',
+      'FIND names each socket to look for. After the last, it shows CH1 INPUT, the input in use. CH1 L GETS and CH1 R GETS show what reaches each side of channel 1.',
     ],
     control: [
       'SOURCE picks DECK A (PLAYER) or TURNTABLE.',
@@ -129,7 +129,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       // DJ-11: the layout moved here from the screen's step 1.
-      'You’re looking at the booth from BEHIND, so it’s mirrored. At the top, the room at 1:5 scale: the PA speakers (PA L on your left), the decks, mixer, headphones and booth monitors.',
+      'You’re looking at the booth from BEHIND, so it’s mirrored. At the top is the room at 1:5 scale: the PA speakers (PA L on your left), the decks, mixer, headphones and booth monitors.',
       'Below it, full size, is everything you plug in. A cable glows blue while audio flows through it. CABLES (left to plug in), POWERED (devices on) and PA L · R track your wiring, the power and what reaches each PA speaker.',
     ],
     control: [
@@ -140,7 +140,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       STOP,
     ],
     changes: [
-      'You hear the crowd only when the whole path is complete: player → cable → mixer input → channel → mix → MASTER → PA. One missing link anywhere means silence.',
+      'The crowd hears the music only when the whole path is complete: player, cable, mixer input, channel, mix, MASTER, then PA. One missing link anywhere means silence.',
       'Switching the mixer on or off while the speakers are on can send a thump through them, so speakers go on LAST and off FIRST.',
       'The first cable that stays dark while music plays shows where the path breaks.',
     ],
@@ -164,9 +164,9 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'ON AIR names the deck the crowd hears. DECK A or B shows the loaded track, and STATE shows PLAYING, PAUSED or AT CUE.',
     ],
     control: [
-      'BROWSE switches which deck you operate and LOADs a track. Read each track’s BPM in the crate before you pick.',
+      'BROWSE switches which deck you operate, and LOAD puts a track on it. Read each track’s BPM in the crate before you pick.',
       'PLAY and CUE run the deck you’re operating.',
-      'SEARCH moves through the track: ‹ 1 s and 1 s › step a second, ‹ JOG and JOG › step a beat.',
+      'SEARCH moves through the track: ‹ 1 s and 1 s › move one second, and ‹ JOG and JOG › move one beat.',
       STOP,
     ],
     changes: [
@@ -175,7 +175,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'A DJ works one track ahead: the crowd hears one deck while the next track is found, cued and checked on the other.',
-      'The player’s CUE is a place in the track. The mixer’s headphone CUE is a different control with the same name.',
+      'The player’s CUE marks a place in the track. The mixer’s headphone CUE is a different control with the same name.',
       'A track with a nearby BPM needs only a small tempo change to blend.',
     ],
     tryThis: [
@@ -209,7 +209,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Signals that add together can clip where they meet, at the mix bus. Turning down after that point can’t undo it.',
     ],
     tryThis: [
-      'Play deck A and slide TRIM 1 until CH1 AVG sits in −21…−15 dBFS with PK under −3.',
+      'Play deck A and slide TRIM 1 until CH1 AVG sits between −21 and −15 dBFS with PK under −3.',
       'Play deck B: CH2 reads “—”. Look at its input selector in DECKS to find why, then set TRIM 2 so CH2 AVG is within 2 dB of CH1 AVG.',
     ],
   },
@@ -218,7 +218,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     intro: {
       learning: 'How you hear the next track privately in your headphones, and how the booth monitor feed is separate from what the crowd hears.',
       // SH-11 (owner 2026-11-15: "build waves 1 thru 3"): the first step can be seen with sound off (the readouts).
-      start: 'In CUE press ▶ PLAY B, then CUE 2 with the CH2 fader down. Watch CUE BUS and PHONES L light while the crowd hears nothing of B; then listen as PHONES and as the CROWD.',
+      start: 'In CUE press ▶ PLAY B, then CUE 2 with the CH2 fader down. Watch CUE BUS, PHONES L and PHONES R show a level while the crowd hears nothing of B; then listen as PHONES and as the CROWD.',
     },
     seeing: [
       'You see part of the mixer: its booth, headphone and CUE controls, with your headphones in the PHONES jack. Beside them are the output meters and a booth monitor at half scale.',
@@ -226,12 +226,12 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     control: [
       'In CUE, press CUE 1 or CUE 2, turn SPLIT on, play the decks and set the CH2 FADER.',
-      'PHONES sets your headphone level. BLEND is the cue ↔ master knob.',
+      'PHONES sets your headphone level. BLEND is the knob that goes from cue to master.',
       'BOOTH sets the booth monitor level.',
       STOP,
     ],
     changes: [
-      'CUE is taken before the channel fader, so a cued deck is in your headphones while the crowd hears none of it.',
+      'CUE is taken before the channel fader, so you can hear a cued deck in your headphones while its fader is down and the crowd hears none of it.',
       'SPLIT puts the cue in your left ear and the room’s mix in your right, each in mono.',
       'BOOTH changes only the booth monitors; the crowd hears no change.',
     ],
@@ -248,18 +248,18 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 8 ──────────────────────────────────────────────────────────────────
   'Channel faders and crossfaders': {
     intro: {
-      learning: 'How channel faders and the crossfader share the blend, how each crossfader curve trades the two sides, and why two identical copies add up louder than two different tracks.',
+      learning: 'How channel faders and the crossfader share the blend, how each crossfader curve fades between the two sides, and why two identical copies add up louder than two different tracks.',
       start: 'In SETUP put CH1 on A and CH2 on B, then play both with DECKS. Ride the X-FADER slowly on BLEND, then on CUT.',
     },
     seeing: [
       'You see the mixer’s channel faders, the crossfader and its assign and curve switches, under a plot of the crossfader curve you chose.',
-      'CH1 → MIX and CH2 → MIX show, in dB, how much of each channel reaches the mix. The fourth cell, TWO COPIES, shows how much two identical copies add when they sum.',
+      'CH1 → MIX and CH2 → MIX show, in dB, how much of each channel reaches the mix. The third cell, ADDED, shows how much louder the mix gets when CH2 joins in. With the same track on both decks, it reads TWO COPIES.',
     ],
     control: [
       'FADERS gives you one slider for CH1 (DECK A) or CH2 (DECK B).',
-      'X-FADER: the crossfader.',
+      'X-FADER moves the mix between side A and side B.',
       'In SETUP, assign each channel to side A or B, choose the CURVE (BLEND, DIP or CUT), or tap PUT THE SAME TRACK ON BOTH DECKS, ALIGNED.',
-      'DECKS: play both.',
+      'DECKS plays both decks.',
       STOP,
     ],
     changes: [
@@ -269,7 +269,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     teaches: [
       'Channel faders set each deck’s level; the crossfader moves the mix from one side to the other.',
       'A smooth curve like BLEND suits long blends. CUT suits quick cuts, because both sides stay full until the very end.',
-      'Matching signals add up more than different ones, so a blend can be louder than either track alone.',
+      'Two tracks together can be louder than either one alone, and matching signals add up more than different ones.',
     ],
     tryThis: [
       'In SETUP put CH1 on A and CH2 on B, play both, and ride the X-FADER slowly on BLEND, then on CUT.',
@@ -289,22 +289,22 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     control: [
       'LOW 1 and LOW 2 sit side by side, so you can hand the bass from one channel to the other.',
       'EQ+FILT gives you one slider for CH1/CH2 HIGH and MID, CH1/CH2 FILTER or RESONANCE.',
-      'DECKS: play both.',
+      'DECKS plays both decks.',
       STOP,
     ],
     changes: [
-      'Each band boosts a little and cuts a lot, crossing over at about 250 Hz and 2.5 kHz here. At the end stop, a band is killed.',
+      'Each knob boosts its band a little or cuts it a lot. The bands meet at about 250 Hz and 2.5 kHz here. Turned all the way down, a knob silences its band (KILL).',
       'The FILTER is low-pass to the left, high-pass to the right and off in the center.',
       'Two bass lines at once mask each other; kill one LOW and the blend clears.',
     ],
     teaches: [
-      'An isolator EQ is built to remove a band, not to polish it, so it cuts much further than it boosts.',
+      'An isolator EQ is built to remove a whole band, so it cuts much further than it boosts.',
       'Low end from two tracks piles up and blurs, so a common starting point is to let one bass line play at a time.',
-      'Resonance adds a peak at the filter’s edge, which makes a sweep stand out. These are suggested starting points, not rules.',
+      'Resonance adds a peak at the filter’s edge, which makes a sweep stand out. The ideas on this screen are suggested starting points, not rules.',
     ],
     tryThis: [
       'Play both and turn LOW 2 down to KILL: the plot’s low end falls away; mids and highs stay.',
-      'Sweep CH1 FILTER slowly, then raise RESONANCE and sweep again: you hear the peak ride.',
+      'Sweep CH1 FILTER slowly, then raise RESONANCE and sweep again: you hear the peak move with the filter.',
     ],
   },
   // ── 10 ─────────────────────────────────────────────────────────────────
@@ -314,13 +314,13 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       start: 'Play deck A with DECKS. When A PHRASE turns to bar 1, press PLAY B, then move TEMPO B until B BPM matches A BPM.',
     },
     seeing: [
-      'Two zoomed waveforms, deck A over deck B, show their beat grids. The PHASE strip shows how close the beats are: center and green means together. Below are deck B whole, deck A’s tempo fader and the mixer’s faders.',
-      'A BPM and B BPM show each tempo, B vs A how far apart the beats land (in beats), and A PHRASE which bar of deck A’s 8-bar phrase is playing.',
+      'Two zoomed waveforms, deck A over deck B, show their beatgrids. The PHASE strip shows how close the beats are: center and green means together. Below you see all of deck B, deck A’s tempo fader and the mixer’s faders.',
+      'A BPM and B BPM show each tempo. B vs A shows how far apart the beats land (in beats), and A PHRASE shows which bar of deck A’s 8-bar phrase is playing.',
     ],
     control: [
       'TEMPO B is deck B’s tempo fader, with fine ±0.05 % steps.',
       'JOG B holds the PUSH › and ‹ BACK nudges (bigger ones too), CUE B BACK TO BAR 1 and the CH2 FADER.',
-      'PLAY B: start deck B. DECKS: play deck A.',
+      'PLAY B starts deck B. DECKS plays deck A.',
       STOP,
     ],
     changes: [
@@ -350,10 +350,10 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'B GRID BPM is the tempo deck B’s grid claims, and GRID shows the grid’s state. REAL BEATS shows how far apart the kicks really are. B BPM is deck B’s tempo.',
     ],
     control: [
-      'In GRID, choose a grid (GRID RIGHT, FIRST BEAT LATE, HALF BPM), move it (◀ ½ BEAT, ◀ ¼ …), use BPM ×2 / ÷2, or LOOP 4 BEATS.',
+      'In GRID, open PRACTICE SCENARIOS to choose a grid (GRID RIGHT, FIRST BEAT LATE, HALF BPM). You can also move the grid (◀ ½ BEAT, ◀ ¼ …), use BPM ×2 / ÷2, or LOOP 4 BEATS.',
       'SYNC B matches deck B to deck A using its grid.',
       'QUANTIZE snaps your presses to the nearest beat.',
-      'DECKS: play both.',
+      'DECKS plays both decks.',
       STOP,
     ],
     changes: [
@@ -372,7 +372,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 12 ─────────────────────────────────────────────────────────────────
   'Cue points, loops and samples': {
     intro: {
-      learning: 'How hot cues, loops and beat jumps stay in time with the music, and how to keep a sample in your headphones and off the crowd.',
+      learning: 'How hot cues, loops and beat jumps stay in time with the music, and how to keep a sample in your headphones so the crowd doesn’t hear it.',
       start: 'Play deck B with DECKS, store a hot cue on pad 1, let it play on, then press pad 1 again. Next, try a loop and a beat jump.',
     },
     seeing: [
@@ -382,8 +382,8 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     control: [
       'In HOT CUE, store a cue on a pad and press it again to jump back. CLEAR ALL empties the pads.',
       'LOOP sets loop lengths, EXIT leaves the loop, and the beat jumps move forward and back.',
-      'SAMPLER: fire a sample pad.',
-      'DECKS: play deck B.',
+      'SAMPLER holds the sample pads. Tap one to play it.',
+      'DECKS plays deck B.',
       STOP,
     ],
     changes: [
@@ -402,23 +402,23 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 13 ─────────────────────────────────────────────────────────────────
   'Effects and their routing': {
     intro: {
-      learning: 'Where an effect sits decides what it changes: one channel, the whole mix, or a send added back. And why DJ effect times are set in beats.',
+      learning: 'How an effect’s place decides what it changes (one channel, the whole mix, or a send added back), and why DJ effect times are set in beats.',
       start: 'In FX, tap FX ON, pick ECHO as the TYPE and set CH SELECT to CH1. Set FX TIME to 1 BEAT, play deck A and watch the blue band follow the white line.',
     },
     seeing: [
       'The FX SCOPE shows two sounds: the white line is the dry sound going into the effect, and the blue band is the effect’s own sound coming out.',
       'Below it, a map shows where the effect sits in the mixer.',
-      'EFFECT names the effect, SITS ON says where it is, and TIME shows its length in beats.',
+      'EFFECT names the effect, SITS ON says where it is, and TIME shows its length in milliseconds and in beats.',
     ],
     control: [
       'In FX, tap FX ON and pick a TYPE: ECHO, REVERB, FILTER or FLANGER.',
       'Use WHERE IT SITS (CH SELECT) to put it on CH1, CH2, MASTER or SEND. On a send, set the SEND knobs and RETURN TO.',
-      'The key next to FX names the knob it turns: FX TIME (in beats), FEEDBACK, or LEVEL (DRY/WET). On a send it becomes RETURN.',
+      'The key next to FX names the knob it turns: FX TIME (in beats), FEEDBACK, or LEVEL (DRY/WET). On a send, LEVEL becomes RETURN.',
       'FADER 1 is channel 1’s fader. DECKS plays the decks and holds fader 2.',
       STOP,
     ],
     changes: [
-      'On CH1 or CH2 the effect is an insert after its fader: it changes only that deck. On MASTER, it changes everything the crowd hears. On a send, a copy goes to the effect and its return is added back.',
+      'On CH1 or CH2 the effect is an insert after the fader: it changes only that deck. On MASTER, it changes everything the crowd hears. On a send, a copy goes to the effect and its return is added back.',
       'TIME follows the tempo, so at 1 beat the echoes land on the beat lines. FEEDBACK sends the echo back in for more repeats.',
       'Feed a return back into its own channel and it loops on itself, building into a roar.',
     ],
@@ -456,7 +456,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Speed and pitch are linked: change the playback speed and the pitch moves with it. One semitone is about a 6 % change in speed.',
-      'Even half a semitone can make two tracks sound out of tune together.',
+      'Even half a semitone can make two tracks sound out of tune with each other.',
       'Key lock holds the pitch at a cost: the further the tempo moves, the more you hear the stretch.',
     ],
     tryThis: [
@@ -467,14 +467,14 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 15 ─────────────────────────────────────────────────────────────────
   'Stems and source separation': {
     intro: {
-      learning: 'What stems are: a track’s drums, bass, chords and melody as separate parts. And why stems pulled out of a finished mix are never as clean as the originals.',
+      learning: 'What stems are (a track’s drums, bass, chords and melody as separate parts), and why stems pulled out of a finished mix are never as clean as the originals.',
       // SH-11: what is left is read on MELODY LEFT, so the step works with sound off.
-      start: 'Play deck A and open STEMS. With SOURCE on ORIGINAL STEMS, switch MELODY off. Then switch SOURCE to SEPARATED (SIMULATED) and read MELODY LEFT: what is still there.',
+      start: 'Play deck A and open STEMS. With SOURCE on ORIGINAL STEMS, switch MELODY off. Then switch SOURCE to SEPARATED (SIMULATED) and read MELODY LEFT to see how much of the melody is still there.',
     },
     seeing: [
       'Each lane is one stem of the track (drums, bass, chords and melody), all under one playhead. A muted part turns hatched.',
       'A STEMS and B STEMS show which parts of each deck are on.',
-      'FROM tells you where the stems come from: ORIGINAL, or SEPARATED, SIMULATED.',
+      'FROM tells you where the stems come from: ORIGINAL or SEPARATED (SIMULATED).',
     ],
     control: [
       'In STEMS, choose the deck, then switch each part on or off.',
@@ -485,22 +485,22 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'ORIGINAL stems add up exactly to the track, so a part you mute is truly gone.',
       'SEPARATED stems are a guess made from the finished mix. Mute the melody and a ghost of it stays behind, and the other parts lose a little too.',
-      'Separation here is imitated and labeled SIMULATED, so you hear those typical flaws.',
+      'This lab only imitates separation, so it is labeled SIMULATED. You still hear the flaws real separation often leaves.',
     ],
     teaches: [
       'Stems let you mix parts of two tracks, such as one track’s drums and bass under another’s chords and melody.',
       'Original stems come from the recording itself. Separated stems are an estimate, because mixed parts overlap in frequency.',
-      'Separated stems need listening before you trust them: leftover sound and lost detail show most when a part is muted.',
+      'Listen to separated stems before you trust them: leftover sound and lost detail show most when a part is muted.',
     ],
     tryThis: [
       'Play deck A, open STEMS and turn MELODY off on ORIGINAL STEMS. Then switch SOURCE to SEPARATED (SIMULATED) and listen for the ghost.',
-      'Turn A’s DRUMS and BASS off and B’s on, then bring deck B in on FADER 2: one track’s rhythm under the other’s chords and melody.',
+      'Play both decks. Turn A’s DRUMS and BASS off and B’s on, then bring deck B in on FADER 2: one track’s rhythm under the other’s chords and melody.',
     ],
   },
   // ── 16 ─────────────────────────────────────────────────────────────────
   'Laptop software and audio interfaces': {
     intro: {
-      learning: 'How a laptop DJ setup makes its sound: the software works one buffer at a time, and a bigger buffer trades fewer dropouts for more latency (delay).',
+      learning: 'How a laptop DJ setup makes its sound: the software works one buffer at a time, and a bigger buffer gives fewer dropouts but more latency (delay).',
       start: 'Play both decks. In SETUP, set OUTPUT DEVICE to MIXER USB AUDIO, then raise BUFFER until DROPOUTS stays still. Watch LATENCY grow as you go.',
     },
     seeing: [
@@ -509,13 +509,13 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     control: [
       'In SETUP, choose the OUTPUT DEVICE, the BUFFER (samples), the SAMPLE RATE and the workload.',
-      'In OUTPUT, send software decks 1 and 2 to a USB pair, and set each channel’s input selector to match.',
-      'In RIG, plug or unplug the controller’s USB and the mixer’s USB.',
+      'In OUTPUT, send each software deck (1 and 2) to its own USB pair.',
+      'In RIG, plug or unplug the controller’s USB and the mixer’s USB, and set each channel’s INPUT SELECTOR.',
       'DECKS plays both.',
       STOP,
     ],
     changes: [
-      'The software works one buffer at a time. Too small, and it can’t finish in time: you hear a dropout. Bigger is safer but adds latency.',
+      'The software works one buffer at a time. If the buffer is too small, the software can’t finish in time and you hear a dropout. A bigger buffer is safer but adds latency.',
       'The controller sends only control messages, like button presses and jog moves. The mixer’s USB carries the audio, so unplugging it silences both channels.',
     ],
     teaches: [
@@ -525,14 +525,14 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     tryThis: [
       'Play both, then set OUTPUT DEVICE to MIXER USB AUDIO and raise the buffer until DROPOUTS stays still. Note how far LATENCY grew.',
-      'In RIG unplug the controller: the music plays on. Plug it back, then unplug the mixer’s USB and hear both channels go silent.',
+      'In RIG unplug the controller: the music plays on. Plug it back in, then unplug the mixer’s USB and hear both channels go silent.',
     ],
   },
   // ── 17 ─────────────────────────────────────────────────────────────────
   'Vinyl turntables and phono audio': {
     intro: {
       learning: 'What a turntable needs to play cleanly: the right tracking force, exactly one phono stage, a connected ground wire, and speaker sound kept away from the needle.',
-      start: 'Start the PLATTER. In ARM, put the STYLUS SCALE under the needle and compare TRUE FORCE with DIAL. If they differ, zero the dial ring and set it again.',
+      start: 'Start the PLATTER and listen, then stop it. In ARM, put the STYLUS SCALE under the needle and compare TRUE FORCE with DIAL. If they differ, balance the arm, zero the dial ring, then set the force again.',
     },
     seeing: [
       'Pick one of three views: the tonearm from the side with its counterweight and dial, the phono chain from cartridge to channel, or the booth drawn to scale.',
@@ -547,25 +547,25 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       STOP,
     ],
     changes: [
-      'If the dial was never zeroed, TRUE FORCE differs from DIAL. Too light a force makes the loud moments spit.',
+      'If the dial was never zeroed, TRUE FORCE differs from DIAL. Too light a force makes the loud moments distort.',
       'A loose ground wire adds hum. Two phono stages in a row boost twice, so the sound is loud and distorted.',
       'A monitor too close feeds the turntable its own sound until it howls.',
     ],
     teaches: [
-      'Tracking force is measured, not trusted from the dial: too light and the needle loses the groove on loud passages.',
+      'Measure the tracking force instead of trusting the dial. If it is too light, the needle loses the groove on loud passages.',
       'A turntable needs exactly one phono stage, and its ground wire keeps hum out.',
-      'A needle picks up vibration as well as the groove, so speakers and the surface under a turntable can feed back into it.',
+      'A needle picks up vibration as well as the groove, so sound from the speakers, or shaking in the surface under the turntable, can feed back into it.',
     ],
     tryThis: [
-      'Start the PLATTER, then put the STYLUS SCALE under the needle and compare TRUE FORCE with DIAL.',
-      'In PHONO set the GROUND WIRE to LOOSE and listen for the buzz. Then connect it again and hear it go.',
+      'Start the PLATTER and listen, then stop it. Put the STYLUS SCALE under the needle and compare TRUE FORCE with DIAL.',
+      'Start the PLATTER again. In PHONO set the GROUND WIRE to LOOSE and listen for the buzz. Then connect it again and hear it go.',
     ],
   },
   // ── 18 ─────────────────────────────────────────────────────────────────
   'Digital vinyl systems': {
     intro: {
-      learning: 'How a digital vinyl system works: a control record plays a tone the software reads for speed, direction and, in ABSOLUTE, place, then plays the music to match.',
-      start: 'Start the PLATTER and watch the ring, then stop it: the ring collapses to a dot and the music stops. Then try a NEEDLE DROP with MODE on ABSOLUTE.',
+      learning: 'How a digital vinyl system works: a control record plays a tone. The software reads it for speed, direction and, in ABSOLUTE, place, then plays the music to match.',
+      start: 'Start the PLATTER and watch the ring, then stop it: the ring collapses to a dot and the music stops. Start the PLATTER again and try a NEEDLE DROP with MODE on ABSOLUTE.',
     },
     seeing: [
       'The ring is the control signal as the software sees it. A clean, round ring means the software can read the record.',
@@ -575,34 +575,34 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     control: [
       'PLATTER: start or stop it, NEEDLE DROP, and the PLATTER PITCH.',
       'MODE: ABSOLUTE (follows where the needle is), RELATIVE (follows only speed and direction) or INTERNAL (the software plays on its own).',
-      'CH1 IN: USB (the software’s music) or PHONO (the record itself), which carries the control tone.',
+      'CH1 IN: USB (the software’s music) or PHONO (the record itself), where you hear the control tone.',
       'SIGNAL: the preamp switch, the ground wire, the control record’s state, and CALIBRATE.',
       STOP,
     ],
     changes: [
-      'The software follows the control tone’s speed and direction. In ABSOLUTE it also follows its place, so a needle drop or a skip moves the music.',
+      'The software follows the control tone’s speed and direction. In ABSOLUTE it also follows the needle’s place on the record, so a needle drop or a skip moves the music.',
       'Hum or a clipped tone bends the ring out of shape and lowers SIGNAL.',
       'With CH1 IN on PHONO, the crowd hears the control tone itself, not the music.',
     ],
     teaches: [
       'A control record carries no music, only a tone that tells the software how the platter is moving.',
-      'ABSOLUTE copies every needle move, skips included; RELATIVE ignores where the needle sits; INTERNAL ignores the record. Switching to RELATIVE or INTERNAL keeps the music going when tracking fails.',
+      'ABSOLUTE copies every needle move, skips included; RELATIVE ignores where the needle sits; INTERNAL ignores the record. When the software loses the control tone, switching to INTERNAL keeps the music going.',
       'The control tone must stay clean: hum and clipping corrupt it.',
     ],
     tryThis: [
       'Start the PLATTER and stop it: the ring collapses to a dot and the music stops.',
-      'Do a NEEDLE DROP in ABSOLUTE and hear the music jump. Then switch MODE to RELATIVE and drop again.',
+      'Start the PLATTER again, do a NEEDLE DROP in ABSOLUTE and hear the music jump. Then switch MODE to RELATIVE and drop again.',
     ],
   },
   // ── 19 ─────────────────────────────────────────────────────────────────
   'Microphones, announcements and talkover': {
     intro: {
       learning: 'Why a mic needs far more gain than a deck, how talkover dips the music under a voice, and what makes a mic feed back through a monitor.',
-      start: 'In MIC, plug the DYNAMIC mic into MIC 1 and switch it ON. In TALK, press TALK NOW and set GAIN so speech peaks sit at −18 to −8 dBFS.',
+      start: 'In MIC, plug the DYNAMIC mic into MIC 1 and switch it ON. In TALK, play deck A, press TALK NOW and set GAIN so speech peaks sit at −18 to −8 dBFS.',
     },
     seeing: [
-      'You see the mixer’s mic section, or the room from above when you choose MIC → ROOM. Watch the MIC meter and its green bracket as you speak.',
-      'MIC PEAK is your voice’s peak. MUSIC DIP is how far the music drops. FEEDBACK shows the dB to spare, or RINGING. VOICE IN shows which feeds carry your voice.',
+      'You see the mixer’s mic section, or the room from above when you choose MIC → ROOM. Watch the MIC meter and its green bracket after you press TALK NOW.',
+      'MIC PEAK is your voice’s peak. MUSIC DIP is how far the music drops. FEEDBACK shows how many dB you have to spare before the mic rings, or RINGING. VOICE IN shows which feeds carry your voice.',
     ],
     control: [
       'GAIN sets the mic input gain in ±1 dB steps.',
@@ -622,7 +622,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Feedback depends on where the mic points and how loud the monitors are; routing decides which speakers carry the voice.',
     ],
     tryThis: [
-      'Plug the DYNAMIC mic into MIC 1, switch it ON, press TALK NOW and set GAIN so speech peaks sit at −18 to −8 dBFS. Then try SHOUT.',
+      'Plug the DYNAMIC mic into MIC 1, switch it ON, play deck A, press TALK NOW and set GAIN so speech peaks sit at −18 to −8 dBFS. Then try SHOUT.',
       'In MIC → ROOM point the mic AT A MONITOR and watch FEEDBACK. Then move the mic or lower the monitors until FEEDBACK shows 6 dB to spare.',
     ],
   },
@@ -634,7 +634,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       'Pick a view: the ROOM from above, colored by level; the HANDOFF, your mixer’s rear and the venue’s stage box; or the SYSTEM, the crossover, tops and sub.',
-      'Readouts follow the view. ROOM: FLOOR, AT THE DECKS, 4-HOUR DOSE and TT LOOP (turntable feedback). HANDOFF: DJ L · DJ R. SYSTEM: AT 100 Hz.',
+      'FLOOR, AT THE DECKS and 4-HOUR DOSE always show. The last readout follows the view: TT LOOP (turntable feedback) in ROOM, DJ L · DJ R in HANDOFF, AT 100 Hz in SYSTEM.',
       'The Sound Systems Lab covers the PA in depth; here it’s seen from the decks.',
     ],
     control: [
@@ -655,14 +655,14 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Where the speakers stand decides who gets the loudest sound: aim at the floor, not the decks, to protect the DJ’s hearing and the turntables.',
     ],
     tryThis: [
-      'In VENUE put MASTER L into DJ L and MASTER R into DJ R, with MASTER at its unity mark. Then ASK THE ENGINEER until FLOOR reads about 88 dBA, inside Screen 1’s 4-hour allowance.',
+      'In VENUE play deck A, put MASTER L into DJ L and MASTER R into DJ R, with MASTER at its unity mark. ASK THE ENGINEER for gain until FLOOR reads about 88 dBA, inside Screen 1’s 4-hour allowance.',
       'Try each placement in SETUP until 4-HOUR DOSE reads 100 % or less. That is your dose at the decks from the room alone; headphones add to it.',
     ],
   },
   // ── 21 ─────────────────────────────────────────────────────────────────
   'Recording and streaming': {
     intro: {
-      learning: 'Why a recording is taken from its own tap at its own level, so room moves don’t change the take, and why the mic must be in the recording too.',
+      learning: 'Why a recording gets its own feed (a tap) and its own level, so moving MASTER doesn’t change the take, and why the mic must be in the recording too.',
       start: 'In TAP, pick REC OUT and press RECORD. Slide MASTER: the room changes, but the RECORDER’s level holds. Then set REC GAIN and PLAY THE TAKE.',
     },
     seeing: [
@@ -695,11 +695,11 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   'Hybrid DJ systems': {
     intro: {
       learning: 'How a drum machine joins a DJ rig: one cable carries its sound, another carries clock for tempo, and starting it on the bar keeps it in step.',
-      start: 'In CLOCK, set the CLOCK switch to CH 1, then 5-PIN MIDI and EXTERNAL, then play deck A and watch MACHINE take deck A’s tempo. Then use START ON THE NEXT BAR.',
+      start: 'In CLOCK, set the CLOCK switch to CH 1, the cable to 5-PIN MIDI and the drum machine to EXTERNAL. Play deck A and watch MACHINE take its tempo. Then use START ON THE NEXT BAR.',
     },
     seeing: [
       'On the back of the mixer are MIDI OUT and its CLOCK switch. Next to it are the drum machine’s back panel and its top, where the step lights show the pattern playing.',
-      'DECK A shows its BPM. MACHINE shows the drum machine’s BPM and EXT (outside clock) or INT (itself). ITS BAR 1 shows if the machine’s bar 1 lands on deck A’s; IN THE ROOM, if the crowd hears it.',
+      'DECK A shows its BPM. MACHINE shows the drum machine’s BPM and what it follows: EXT (an outside clock) or INT (its own tempo). ITS BAR 1 shows if the machine’s bar 1 lands on deck A’s. IN THE ROOM shows if the crowd hears it.',
     ],
     control: [
       'TEMPO A sets deck A’s tempo.',
@@ -710,7 +710,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'A clock cable carries timing and no sound. An audio cable carries sound and no tempo. The machine needs both.',
-      'Clock sets the tempo, not the bar. Start the machine off the beat and it runs in tempo but out of phase.',
+      'The clock sets the tempo, not where the bar starts. Start the machine off the beat and it runs in tempo but out of phase.',
     ],
     teaches: [
       'MIDI clock is a stream of timing pulses: it tells another device how fast to play, not what to play or where the bar starts.',
@@ -718,7 +718,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'An instrument reaches the room through a mixer channel, so it gets a cue and a fader like a deck.',
     ],
     tryThis: [
-      'In CLOCK set CH 1, 5-PIN MIDI and EXTERNAL, then play deck A: MACHINE reads deck A’s tempo.',
+      'In CLOCK choose CH 1, 5-PIN MIDI and EXTERNAL, then play deck A: MACHINE reads deck A’s tempo.',
       'Use START ON THE NEXT BAR, then slide TEMPO A and watch MACHINE follow.',
     ],
   },
@@ -741,15 +741,15 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'Connect a laptop whose charger is grounded on a different circuit and you close a ground loop: a hum on CH 2.',
-      'Match levels in the headphones first. With CH 2 AVG within 2 dB of CH 1 AVG, the room changes DJs without a jump or a gap.',
+      'Match levels in the headphones first. With CH 2 AVG within 2 dB of CH 1 AVG, the room hears no jump in level when the DJs change.',
     ],
     teaches: [
       'A ground loop forms when two devices reach ground by two paths; current flows around it and you hear hum. A safe fix never removes a safety ground.',
-      'A changeover is level matching: the incoming DJ is cued and trimmed in the headphones before the fader comes up.',
+      'A smooth changeover depends on level matching: the incoming DJ’s music is cued in the headphones and trimmed before the fader comes up.',
       'Knowing which cable carries the music tells you what needs a backup.',
     ],
     tryThis: [
-      'Start DJ 1’s laptop in MIX, then PREDICT which disconnection would stop the music. Check it.',
+      'Start DJ 1’s laptop in MIX, then PREDICT which disconnection would stop the music, and check your guess.',
       'Connect DJ 2 with CH 2 down. Find the hum’s loop on the board, and break it safely.',
     ],
   },
@@ -767,7 +767,7 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'FADERS: the channel faders, with CH 1 ↓ / CH 1 ↑ steps.',
       'MIXER: inputs, trims, crossfader, headphones, MASTER and BOOTH.',
       'DECKS: play, cue and load.',
-      'EVENT: POWER, RECORD, the mic, OPEN THE DOORS, SEE, and a new or replayed event. FINISH shows what is left in the lab.',
+      'EVENT: POWER, RECORD, the mic, OPEN THE DOORS, SEE (which view is shown), and a new or replayed event. FINISH shows what is left in the lab.',
       STOP,
     ],
     changes: [
@@ -775,9 +775,9 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'The tempos are matched for you, with key lock on, so your attention stays on the system.',
     ],
     teaches: [
-      'A live event runs in order: power up safely, cue, mix and announce, with speakers on last.',
+      'A live event runs in order: power up safely with the speakers on last, then cue, mix and announce.',
       'A fault is found from evidence: follow the signal from the source, and the first place it disappears is where it breaks.',
-      'A debrief turns a fault into knowledge: what failed, how it showed, and what would prevent it.',
+      'In a debrief you learn from the fault by going over what failed, how it showed, and what would prevent it.',
     ],
     tryThis: [
       'In EVENT → POWER switch the decks and mixer on first, the speakers LAST, then start RECORD and OPEN THE DOORS.',
@@ -799,11 +799,11 @@ export const DJ_SCREEN_GUIDES: Record<string, ScreenGuide> = {
 export const DJ_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A look back over the DJ booth as one system: safe levels, the path from player to PA, and the cueing, blending and timing you’ve worked through so far.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'The title reads WHAT’S LEFT while you still have required screens to do, and LAB COMPLETE once you’ve done them all. If your saved progress can’t be read, it reads YOUR PROGRESS.',
-    'Each screen still to do is listed by name, usually with Left: and up to three goals your last visit missed, then + n more. Screens 16–18, until done, sit under OPTIONAL PATHS. Finished screens fold into one ✓ DONE line.',
+    'Each screen still to do is listed by name. Left: usually names up to three goals your last visit missed, then how many more there are. Screens 16–18, until done, sit under OPTIONAL PATHS. Finished screens fold into one ✓ DONE line.',
   ],
   control: [
     'Tap any listed screen to jump straight to it.',
@@ -814,11 +814,11 @@ export const DJ_END_GUIDE: ScreenGuide = {
   ],
   changes: [
     'A screen is done when every goal chip on it is ✓ in a single visit: its tasks, its troubleshooting exercise and, on most screens, Pass the check. Tapping NEXT doesn’t finish a screen.',
-    'Chips start empty each visit. Left: shows what your last visit this session missed (every goal if unopened).',
+    'Chips start empty each visit. Left: lists missed goals, or every goal for a screen not opened this session.',
     'Optional Screens 16–18 never hold back LAB COMPLETE. Reopening a finished screen to practice never clears its ✓ DONE.',
   ],
   teaches: [
-    'A real booth works in order: safe level and time first, then the path from player through cable and mixer to the PA.',
+    'Work through a real booth in order: set a safe listening level and time limit first, then follow the path from player through cable and mixer to the PA.',
     'On top of that path sits the DJ’s work: setting gain, cueing in headphones, blending with faders and EQ, and keeping two tracks in time.',
     'Laptop, vinyl and digital vinyl rigs use the same signal flow as the core booth.',
   ],

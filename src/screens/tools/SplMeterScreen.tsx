@@ -2204,10 +2204,10 @@ export function SplMeterScreen({ navigation }: Props) {
                     85–90, orange 90–96, red 96+). */}
                 <CollapsibleSection title="CONTROL-ROOM MONITORING · dB SPL (C-WEIGHTED)" startOpen={false} onHelp={() => help('control_room')}>
                   <Text style={styles.roomLegendBody}>
-                    In STUDIO mode the gauge stays GREEN across the whole monitoring range and lights a
-                    glowing GOLD sweet-spot band at 79–85 dB(C) — the monitor calibration levels (pink noise at −20 dBFS, one
-                    speaker, C-weighted slow), not a target for the music itself. The
-                    room-size ticks sit at 79 (small rooms, under ~1,500 ft³ / 42 m³, and most critical
+                    In STUDIO mode the gauge is GREEN from 60 to 75 dB, GOLD from 76 to 84 dB (critical balancing) and
+                    YELLOW from 85 to 95 dB. The monitor calibration levels (pink noise at −20 dBFS, one
+                    speaker, C-weighted slow) are not a target for the music itself. They
+                    are 79 (small rooms, under ~1,500 ft³ / 42 m³, and most critical
                     balance / music mixing), 82 (medium) and 85 (large). 85 is the SMPTE / THX
                     reference for large rooms; 79 and 82 are common for small and medium rooms. Lower levels are common too: 70–75 for general editing and long
                     sessions, 60–65 for detailed or background work, with brief 85–95 checks for

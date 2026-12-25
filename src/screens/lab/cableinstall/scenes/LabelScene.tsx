@@ -288,8 +288,8 @@ export function SystemArt({ w, labeled, found }: { w: number; labeled: boolean; 
       viewBox="0 0 360 150"
       accessibilityLabel={
         labeled
-          ? `Installed system, training visualization: rack R1 with switch SW1, patch panel PP2, a wall sleeve and the stage box. Three audio cables run from PP2 ports 10 to 12 to stage inputs 10 to 12, and one network cable runs from SW1 port 4 to the stage box's NET A jack. Every cable now carries a label flag at both ends: ${CABLE_FLAGS.join(', ')}.${found ? ' Cable A-012 is highlighted.' : ''} Interaction happens in the buttons below.`
-          : 'Installed system, training visualization: rack R1 with switch SW1, patch panel PP2, a wall sleeve and the stage box. Three identical unlabeled audio cables run from PP2 to stage inputs, crossing each other on the way, and one unlabeled network cable runs from the switch to the stage box. Interaction happens in the buttons below.'
+          ? `Installed system, training visualization: rack R1 with switch SW1, patch panel PP2, a wall sleeve and the stage box. Three audio cables run from stage inputs 10, 11 and 12 to PP2 ports 10, 11 and 12, and one network cable runs from SW1 port 4 to the stage box's NET A jack. Every cable now carries a label flag at both ends: ${CABLE_FLAGS.join(', ')}.${found ? ' Cable A-012 is highlighted.' : ''} Use the buttons below.`
+          : 'Installed system, training visualization: rack R1 with switch SW1, patch panel PP2, a wall sleeve and the stage box. Three identical unlabeled audio cables run from the stage inputs to PP2, crossing each other on the way, and one unlabeled network cable runs from the switch to the stage box. Use the buttons below to inspect the cables.'
       }
     >
       <Rect x={2} y={4} width={356} height={144} rx={10} fill="#101014" />
@@ -688,7 +688,7 @@ function LessonCard({ head, body }: { head: string; body: string }) {
 
 /* ── the scene ──────────────────────────────────────────────────────────── */
 /** Why STORED SLACK stops moving once confirmed (slider audit held item #18). */
-const SLACK_LOCK_REASON = 'confirmed — the loop is dressed and sized to the project note.';
+const SLACK_LOCK_REASON = 'you confirmed this setting, and it matches the project note.';
 
 export function LabelScene({ width, completed, onComplete, openSources }: CiModuleProps) {
   // A — the frustration
@@ -729,7 +729,7 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
     shake(i); // nothing identifies it — the tap gives nothing back
     const what = i === NET_CABLE ? 'Unlabeled network cable — not audio, but it says nothing about where it goes.' : 'Unlabeled cable — identical to the other audio lines.';
     AccessibilityInfo.announceForAccessibility(
-      next.size >= 3 ? `${what} Three inspected, nothing learned. Without identity, every fault is archaeology.` : what,
+      next.size >= 3 ? `${what} You inspected three cables and still do not know which one is Input 12. Without labels, every fault turns into guesswork.` : what,
     );
   };
 
@@ -779,7 +779,7 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
 
   const bHint =
     bWrong <= 1
-      ? 'Not yet — read each field against the note: the origin is where the run starts (Stage Input 12), the destination is where it lands (rack panel port), and the cable ID is the run’s own number.'
+      ? 'Not yet — check each field: the origin is where the run starts (Stage Input 12), the destination is where it ends (a port on the rack’s patch panel), and the cable ID is the run’s own number.'
       : 'Read closely: Stage Input 12 = STG-A-IN12 · Rack 1, Patch Panel 2, Port 12 = R1-PP2-12 · the cable itself is A-012.';
 
   /* ── the controls that change the drawing — rendered on the page AND docked
@@ -838,8 +838,8 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
         render={(w) => <SystemArt w={w} labeled={bDone} found={cFound} />}
       />
       <Text style={styles.tintNote}>
-        TRAINING VISUALIZATION — simplified system; the three identical audio cables ARE the point (teaching colors —
-        field colors vary; green = the network run). Numbered markers = the four physical cables below.
+        TRAINING VISUALIZATION — a simplified system. The three audio cables look identical on purpose. The colors are
+        for teaching: green is the network run, and field colors vary. The numbers match the four cable buttons below.
       </Text>
 
       {/* ── A · THE FRUSTRATION ─────────────────────────────────────────── */}
@@ -873,8 +873,8 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
         </View>
         {aDone ? (
           <LessonCard
-            head="WITHOUT IDENTITY, EVERY FAULT IS ARCHAEOLOGY"
-            body="Three cables inspected, nothing learned — the fault is unchanged and the clock is running. Nothing distinguishes one run from another: not for you today, not for the technician in five years. Professionals give every cable identity at both ends — before the system ever needs service."
+            head="WITHOUT LABELS, EVERY FAULT TURNS INTO GUESSWORK"
+            body="You inspected three cables, and you still do not know which one is Input 12. Without labels, you cannot tell the audio cables apart, and neither can a technician five years from now. Professionals label every cable at both ends before the system ever needs service."
           />
         ) : null}
       </CiSection>
@@ -885,7 +885,7 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
         <CiSection title="B · ASSIGN IDENTITY — LABEL THE RUN">
           <SpecCard text={CI_LABEL_SCHEME_NOTE} />
           <Text style={styles.lead}>
-            Label Input 12’s run to the training scheme — origin, destination, and the cable’s own ID:
+            Use the training scheme to label Input 12’s run with its origin, its destination, and the cable’s own ID:
           </Text>
           <View style={{ gap: 10 }}>
             {B_FIELDS.map((f, fi) => (
@@ -928,7 +928,7 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
             <Appear style={{ gap: 8 }}>
               <VerdictBanner
                 verdict="correct"
-                text="Both ends of the run now carry unique, readable, durable identity that matches the records: STG-A-IN12 → R1-PP2-12, cable A-012."
+                text="Both ends of the run now have a unique, readable, durable label that matches the records: STG-A-IN12 → R1-PP2-12, cable A-012."
               />
               <RuleFeedback ruleId="label-both-ends" verdict="good" openSources={openSources} />
               <RuleFeedback ruleId="label-scheme-consistent" verdict="info" openSources={openSources} />
@@ -980,12 +980,12 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
             <Appear style={{ gap: 8 }} delay={CI_MOTION.quick}>
               <VerdictBanner
                 verdict="correct"
-                text="Cable 3, in seconds — the flag says A-012, so it IS A-012. Before the labels, this exact fault produced three guesses and nothing."
+                text="You found it in seconds: cable 3 carries the flag A-012. Before the labels, the same fault took three guesses and you still had no answer."
               />
-              <Text style={styles.docEyebrow}>THE OTHER HALF OF IDENTITY — THE RECORDS</Text>
+              <Text style={styles.docEyebrow}>THE OTHER HALF OF LABELING — THE RECORDS</Text>
               <Text style={styles.docLead}>
-                The label points into the documentation. The cable schedule (slide for all columns), {CI_TRACE_TARGET}{' '}
-                highlighted:
+                The label leads you to the records. Here is the cable schedule, with {CI_TRACE_TARGET} highlighted (slide
+                sideways to see every column):
               </Text>
               <DocTable highlight={CI_TRACE_TARGET} />
               <RuleFeedback ruleId="label-docs-match" verdict="good" openSources={openSources} />
@@ -1001,15 +1001,15 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
         <CiSection title="D · SERVICE LOOPS — STORED SLACK">
           <SpecCard text={CI_SLACK_SCENARIO.brief} />
           <Text style={styles.lead}>
-            Slack is intentional. How much is right depends on the cable, the location, the service plan, and
-            project/manufacturer requirements — there is no universal service-loop length. Set this rack’s loop to the
+            Store slack on purpose. The right amount depends on the cable, the location, the service plan, and what the
+            project and the manufacturer require — no single service-loop length fits every job. Set this rack’s loop to match the
             project note:
           </Text>
           <ExpandableFigure
             width={width}
             aspect={220 / 110}
             title="SERVICE LOOP"
-            badge="Training visualization — teaching colors, not field colors."
+            badge="Training drawing — real cable colors vary."
             render={(w) => <SlackArt w={w} v={slack} />}
             controls={<View style={{ paddingHorizontal: 12 }}>{slackDock}</View>}
           />
@@ -1018,7 +1018,7 @@ export function LabelScene({ width, completed, onComplete, openSources }: CiModu
             <Appear style={{ gap: 8 }}>
               <VerdictBanner
                 verdict="correct"
-                text="Dressed, reachable, sized to the service need — one full re-termination stored without blocking the pathway. Slack is a design decision, not leftovers."
+                text="The loop is neat and easy to reach. It holds enough cable for one full re-termination and does not block the pathway. Good slack is planned."
               />
               <RuleFeedback ruleId="slack-intentional" verdict="good" openSources={openSources} />
             </Appear>

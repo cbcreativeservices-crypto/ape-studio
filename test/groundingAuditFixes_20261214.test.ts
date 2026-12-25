@@ -18,6 +18,8 @@
  *   5. the code fixes: the hum player (G-C-004, -005, -006), the what's-left
  *      line of the capstone (G-C-007), the cable picker's walk value
  *      (G-C-009), a figure label's box (G-C-010).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -114,7 +116,7 @@ const PINS: Pin[] = [
   // Lesson 5
   ['G-T-041', () => points(5), ['GFCI (ground-fault circuit interrupter, the US name)', 'RCD (residual-current device, the name in many other regions)']],
   ['G-T-042', () => points(5), ['Some devices combine a breaker and a GFCI or RCD in one unit.'], ['Combined devices exist']],
-  ['G-T-043', () => `${LESSONS[4].figure.key.join('\n')}\n${guideText('l05_faults_protection')}`, ['GFCI / RCD — current imbalance (current out not equal to current back)', 'A GFCI / RCD watches for current out not equal to current back.'], ['≠']],
+  ['G-T-043', () => `${LESSONS[4].figure.key.join('\n')}\n${guideText('l05_faults_protection')}`, ['GFCI / RCD — current imbalance (current out not equal to current back)', 'A GFCI / RCD watches for a difference between the current going out and the current coming back.'], ['≠']],
   ['G-T-044', () => `${body(5)}\n${guideText('l05_faults_protection')}`, ['The current going out on line still equals the current coming back on neutral, so a GFCI / RCD may not trip', 'read why the current going out on line still equals the current coming back on neutral'], ['Out and back are', 'out and back stay equal']],
   ['G-T-046', () => body(5), ['KEEP: no damage found, so it stays in use'], ['fit to use']],
   ['G-T-047', () => points(5), ['(or between two line conductors, on systems that have more than one)'], ['or between lines']],
@@ -141,7 +143,7 @@ const PINS: Pin[] = [
   ['G-T-076', () => stateOf(8, 's2_susceptible').caption, ['an older input design sends pin 1 through its audio circuit instead of straight to the chassis (the “pin 1 problem”), so shield current gets into the audio'], ['legacy']],
   // Lesson 9
   ['G-T-080', () => points(9), ['those fields can leak into nearby audio cables (this is called coupling)', '(capacitive coupling)', '(inductive coupling)']],
-  ['G-T-081', () => points(9), ['an enclosed wiring channel (a raceway) or an open cable tray with power']],
+  ['G-T-081', () => points(9), ['together with power in an enclosed wiring channel (a raceway) or an open cable tray']],
   ['G-T-082', () => points(9), ['Against magnetic pickup, distance and twisting do more than a shield.'], ['do more there']],
   ['G-T-083', () => LESSONS[8].takeaway, ['Choose a route that keeps interference out of the signal and keeps cables out of people’s way'], ['electrical integrity']],
   ['G-T-085', () => GUIDES.l09_routing.seeing.join('\n'), ['The guitar’s unbalanced cable goes to a DI'], ['unbalanced lead']],
@@ -155,11 +157,11 @@ const PINS: Pin[] = [
   ['G-T-097', () => stateOf(10, 'rf').caption, ['This is the sound the radio bursts leave in the audio, not the radio signal itself.'], ['artifact']],
   ['G-T-098', () => GUIDES.l10_hum_buzz.seeing.join('\n'), ['(LINEAR, an even scale)', '(LOG, a stretched scale where every octave takes the same width)']],
   // Lesson 11
-  ['G-T-100', () => points(11), ['Never connect or disconnect speaker power while the amplifier is on'], ['hot-plug']],
+  ['G-T-100', () => points(11), ['Never connect or disconnect speaker cables while the amplifier is on'], ['hot-plug']],
   ['G-T-101', () => points(11), ['whether each wire connects end to end (continuity), and whether each pin reaches the right pin at the other end'], ['pin map']],
   ['G-T-102', () => body(11), ['Turn the buzz down with EQ on the mic channels and move on', 'EQ hides part of the symptom'], ['Cut the buzz', 'EQ masks']],
   ['G-T-104', () => body(11), ['a purpose-built isolator matched to the signal is a sensible next step'], ['approved isolator']],
-  ['G-T-106', () => points(11), ['take out every part of the signal chain you do not need to hear the problem, listen to the symptom'], ['simplify the signal chain']],
+  ['G-T-106', () => points(11), ['keep only the parts of the signal chain that you need in order to hear the problem, unmute and listen to the symptom'], ['simplify the signal chain']],
   // Lesson 12
   ['G-T-110', () => points(12), ['Unplug by gripping the plug, never by pulling the cord.', 'while current flows through it (under load)'], ['when that is appropriate']],
   ['G-T-111', () => body(12), ['Switching everything off at once ignores the maker’s order'], ['speakers that are still on']],
@@ -325,14 +327,14 @@ describe('4. G-C-001: CIRCUIT only chooses where a tap puts a card', () => {
       ctl.cards,
       'Six fictional cards: mixer 1.2 A, stage box 0.5 A, two speakers 3.5 A each, subwoofer 6 A, lighting 4 A. Pick A or B with CIRCUIT, then tap a card to put it on that circuit. Tapping a placed card moves it there.',
     );
-    assert.equal(ctl.circuit, 'Tap key: A or B, the circuit the next card you tap goes on. Picking A or B moves no card.');
+    assert.equal(ctl.circuit, 'Tap key: A or B, the circuit the next card you tap goes on. Picking A or B does not move any card.');
     const g = GUIDES.l03_distribution.control.join('\n');
-    assert.ok(g.includes('CIRCUIT: A or B, the circuit the next card you tap goes on. Picking A or B moves no card.'));
+    assert.ok(g.includes('CIRCUIT: A or B, the circuit the next card you tap goes on. Picking A or B does not move any card.'));
     assert.ok(!g.includes('also moves the selected card'));
     const page = code(`${GP}pages/Lesson03Page.tsx`);
     assert.doesNotMatch(page, /moves the selected card/);
-    assert.match(page, /A: 'A card you tap under EQUIPMENT goes on Circuit A\. Picking a circuit here moves no card\.'/);
-    assert.match(page, /B: 'A card you tap under EQUIPMENT goes on Circuit B\. Picking a circuit here moves no card\.'/);
+    assert.match(page, /A: 'A card you tap under EQUIPMENT goes on Circuit A\. Picking a circuit here does not move any card\.'/);
+    assert.match(page, /B: 'A card you tap under EQUIPMENT goes on Circuit B\. Picking a circuit here does not move any card\.'/);
     assert.match(page, /blurb: CIRCUIT_BLURB\.A/);
     assert.match(page, /blurb: CIRCUIT_BLURB\.B/);
     assert.match(page, /onSelect: \(id\) => \(bump\(\), setPlacing\(\(p\) => pickCircuit\(p, id === 'B' \? 'B' : 'A'\)\)\)/);

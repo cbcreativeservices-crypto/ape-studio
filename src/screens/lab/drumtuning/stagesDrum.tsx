@@ -404,12 +404,12 @@ export type DrumPart = 'batter' | 'reso' | 'shell' | 'edge' | 'hoop' | 'rods' | 
 export const PARTS: readonly { id: DrumPart; label: string; short: string; role: string }[] = [
   { id: 'batter', label: 'Batter head', short: 'BATTER', role: 'The head you strike. Its tension sets the pitch you hear first; its evenness sets how clean the note is.' },
   { id: 'reso', label: 'Resonant head', short: 'RESO', role: 'Not struck — moved by the air the batter pushes. It shapes sustain, the sense of pitch and the bend.' },
-  { id: 'shell', label: 'Shell', short: 'SHELL', role: 'Holds the heads apart and encloses the air. Its material and depth color the sound — along with everything else here, never alone.' },
-  { id: 'edge', label: 'Bearing edges', short: 'EDGE', role: 'The shaped rims the heads sit on. The profile sets how much head touches shell — contact, sustain, ease of tuning.' },
+  { id: 'shell', label: 'Shell', short: 'SHELL', role: 'Holds the heads apart and encloses the air. Its material and depth color the sound, together with all the other parts.' },
+  { id: 'edge', label: 'Bearing edges', short: 'EDGE', role: 'The shaped edges of the shell, where the heads sit. The profile (the shape of the edge) sets how much of the head touches the shell. That affects the sustain and how easily the drum tunes.' },
   { id: 'hoop', label: 'Hoops', short: 'HOOP', role: 'Press the head down onto the bearing edge evenly all the way around. A bent hoop cannot.' },
   { id: 'rods', label: 'Tension rods', short: 'RODS', role: 'Pull the hoop down. Each rod sets the tension near it; together they set the pitch.' },
-  { id: 'lugs', label: 'Lugs', short: 'LUGS', role: 'The threaded casings on the shell the rods screw into. Worn inserts and missing washers let tuning drift.' },
-  { id: 'air', label: 'Air inside', short: 'AIR', role: 'Couples the two heads: when the batter moves in, the air pushes the resonant head. The relationship between the heads lives here.' },
+  { id: 'lugs', label: 'Lugs', short: 'LUGS', role: 'The casings fixed to the shell. The rods screw into them. A worn insert (the threaded part inside) or a missing washer lets the tuning drift.' },
+  { id: 'air', label: 'Air inside', short: 'AIR', role: 'Links the two heads: when the batter moves in, the air pushes the resonant head. Because of this air, each head affects the other.' },
 ];
 
 export const ANAT_H = 200;
@@ -518,7 +518,7 @@ export type EdgeProfile = 'single45' | 'double45' | 'round' | 'vintage';
 export const EDGES: readonly { id: EdgeProfile; label: string; short: string; contact: string; tends: string }[] = [
   { id: 'single45', label: 'Single 45°, sharp peak', short: '45° SHARP', contact: 'Smallest contact — the head touches a thin line.', tends: 'Tends toward a bright, open, long-sustaining sound; the head seats precisely but shows every flaw in the edge.' },
   { id: 'double45', label: 'Double 45°, peak slightly inboard', short: '45° DOUBLE', contact: 'Small contact with a short outer slope.', tends: 'A common modern profile: clear attack, long sustain, easy seating.' },
-  { id: 'round', label: 'Rounded (round-over)', short: 'ROUNDED', contact: 'More head in contact with the shell.', tends: 'Tends toward a warmer, shorter, fatter sound — more head energy goes into the shell, less rings on.' },
+  { id: 'round', label: 'Rounded (round-over)', short: 'ROUNDED', contact: 'More head in contact with the shell.', tends: 'Tends toward a warmer, shorter, fatter sound — more of the head’s energy goes into the shell, so less of it rings on.' },
   { id: 'vintage', label: 'Vintage: shallow slope, wide round', short: 'VINTAGE', contact: 'The most contact of the four.', tends: 'The vintage-style edge: warm, short, forgiving of a slightly uneven head.' },
 ];
 
@@ -806,7 +806,7 @@ export function SnareStage({ width, height, strainer, snareSideCents, playing, b
       <SvgText x={x1 + 6} y={162} fontSize={fs} fill={ink.text} textAnchor="end" fontFamily={fonts.barlowMedium}>butt plate</SvgText>
       {tiny ? null : <SvgText x={6} y={14} fontSize={fs} fill={ink.amber} fontFamily={fonts.oswaldMedium}>14" SNARE · SIDE VIEW</SvgText>}
       {tiny ? null : <SvgText x={W - 6} y={14} fontSize={fs} fill={ink.cyan} textAnchor="end" fontFamily={fonts.mono}>S {snareSideCents >= 0 ? '+' : ''}{snareSideCents.toFixed(0)} ¢ vs B</SvgText>}
-      {tiny ? null : <SvgText x={W / 2 - 20} y={SNARE_H - 6} fontSize={fsS} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>wires follow the snare-side head · stick = stroke</SvgText>}
+      {tiny ? null : <SvgText x={W / 2 - 20} y={SNARE_H - 6} fontSize={fsS} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>wires follow the snare-side head · stick height = stroke</SvgText>}
     </Svg>
     <HeadGlow x={x0 - 6} y={yT - 5} w={x1 - x0 + 12} h={7} sync={sync} s={sc} />
     </View>

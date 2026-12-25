@@ -112,9 +112,9 @@ export const EXAM_OUTCOME_COPY: Record<
   pass: 'You passed. This credential has been added to your record.',
   no_pass: 'You did not reach the passing score this time. You can take the Final Exam again whenever you are ready.',
   voided:
-    'This attempt was not counted because the app was left during the exam. The Final Exam is locked for fifteen minutes before you can try again.',
+    'This attempt was not counted because you left the app during the exam. The Final Exam is locked for fifteen minutes, and then you can try again.',
   timed_out:
-    'This paper arrived after the time limit, so it could not be graded. You can take the Final Exam again whenever you are ready.',
+    'Your exam arrived after the time limit, so it could not be graded. You can take the Final Exam again whenever you are ready.',
 };
 
 /**
@@ -200,9 +200,9 @@ export const EXAM_START_ERROR_COPY: Record<ExamStartError, string> = {
   // client that guessed would be wrong for anyone whose membership lapsed and
   // restarted.
   result_held:
-    'Your Final Exam has been graded and is being held until your first month of membership completes. There is nothing more to do — you do not need to sit it again.',
+    'Your Final Exam has been graded, and the result is being held until you complete your first month of membership. There is nothing more to do — you do not need to take it again.',
   already_earned: 'You have already earned this credential.',
-  award_content_incomplete: 'This award is not open for examination yet — its topics are still being published.',
+  award_content_incomplete: 'The Final Exam for this award is not open yet — its topics are still being published.',
   award_incomplete: 'Complete every required topic and the Audio Fundamentals labs before taking the Final Exam.',
   // "credential", not "certificate": programs hit this too. And say WHERE the
   // list is — no certificate screen lists labs; the Lab Requirements sheet in

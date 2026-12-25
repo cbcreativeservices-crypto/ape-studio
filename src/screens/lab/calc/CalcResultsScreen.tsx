@@ -92,7 +92,7 @@ export function CalcResultsScreen() {
       'Delete',
       () =>
         void workflowStore.deleteResult(r.id).then((ok) => {
-          if (!ok) return notify('Not deleted', 'That could not be removed from this device. Nothing was changed — try again.');
+          if (!ok) return notify('Not deleted', 'The item could not be removed from this device. Nothing was changed — try again.');
           reload();
         }),
       { destructive: true },
@@ -136,7 +136,7 @@ export function CalcResultsScreen() {
           </Text>
         ) : (
           <Text style={styles.caption}>
-            Nothing saved yet — finish a workflow run and tap SAVE RESULT on its summary.
+            Nothing saved yet — finish a workflow run and tap SAVE RESULT on its report.
           </Text>
         )}
         renderItem={({ item: r }) => {

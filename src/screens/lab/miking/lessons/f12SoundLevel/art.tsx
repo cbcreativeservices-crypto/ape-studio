@@ -42,7 +42,7 @@ const LABELS = {
     // the leader kept left of the ring at the 2 m and the facade positions
     // (owner decision X6, 2026-10-08 — it sat under the meter's ring).
     { id: 'hvac', text: 'AIR UNIT', u: 1400, v: -2650, align: 'left' as const, at: { u: 900, v: -950 } },
-    { id: 'power', text: 'POWER LINE · KEEP 3 M (10 FT) AWAY', short: 'POWER LINE', u: POWER.x, v: -POWER.h - 3500, align: 'center' as const },
+    { id: 'power', text: 'POWER LINE · KEEP 3.1 M (10 FT) AWAY', short: 'POWER LINE', u: POWER.x, v: -POWER.h - 3500, align: 'center' as const },
     { id: 'road', text: 'ROAD', u: 9000, v: -900, align: 'center' as const, at: { u: 9000, v: -100 } },
   ],
   top: [
@@ -58,7 +58,7 @@ export const F12_ART: LessonArt = {
   labels: labelsOf(LABELS),
   hitTest: hitTestOf(HITS),
   labelsYieldToMic: true,
-  figure: { aspect: METER_FIGURE_ASPECT, render: (w, h) => <MeterOnTripod w={w} h={h} label="A sound level meter on its tripod, its foam windscreen over the capsule, the capsule 1.5 meters above the ground — the height one highway method names." /> },
+  figure: { aspect: METER_FIGURE_ASPECT, render: (w, h) => <MeterOnTripod w={w} h={h} label="A sound level meter on its tripod, its foam windscreen over the capsule, the capsule 1.5 meters above the ground — the height one highway-noise method uses." /> },
   pages: F12_PAGES,
   stepCounts: F12_STEP_COUNTS,
 };

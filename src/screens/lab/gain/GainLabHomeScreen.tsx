@@ -100,7 +100,7 @@ export function GainLabHomeScreen() {
             place of the textbook paragraph about operating levels and headroom. */}
         <Text style={styles.body}>
           Sound travels through several boxes before it reaches a speaker. Each box needs the right
-          amount: too little and you hear hiss, too much and it crunches.
+          amount of signal: too little and you hear hiss, too much and the sound crunches.
         </Text>
 
         {/* UNREADABLE is not "not started" (owner 2026-10-03, "do 2"; D51):
@@ -141,7 +141,7 @@ export function GainLabHomeScreen() {
         <Text style={styles.caption}>
           The exact numbers — dBu, dBV, dBFS and nominal levels — live in the LEVELS &amp; DECIBELS
           calculator above, and 0 VU gets its own module in the Visual Audio Analysis lab. This lab teaches the
-          principle first: healthy level, adequate headroom, at every stage.
+          principle first: a healthy level with enough headroom at every stage.
         </Text>
       </ScrollView>
       )}

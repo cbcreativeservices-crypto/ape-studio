@@ -8,6 +8,7 @@
  * live in React Native / Skia files are run as written by slicing the named
  * function out of the source and transpiling it (the house harness), or were
  * moved into small pure modules the screens import.
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -353,7 +354,7 @@ describe('B6 · Amp Class C: the card says what the recovered sine does with LEV
   it('the sentence no longer claims it "does not track the input level"', () => {
     const s = src('src/screens/lab/amp/modules/mod4Classes.tsx');
     assert.doesNotMatch(s, /does not track the input level/);
-    assert.match(s, /does not follow the input in proportion: below the bias there is none, then it grows far faster than the input does\./);
+    assert.match(s, /is not in proportion to the input\. Below the bias point there is no output, and above it the output grows far faster than the input does\./);
   });
 });
 
@@ -488,7 +489,7 @@ describe('B11 · De-Esser split-band: the frame strip and the spectrum show one 
   });
   it('page 7 prints the split hiss cut it draws; the spectrum loop uses the same exact gain', () => {
     const s = src('src/screens/lab/deesser/DeEsserLabScreen.tsx');
-    assert.match(s, /split-band → body 0 dB, hiss −\$\{splitHissDb\} dB/);
+    assert.match(s, /split-band: body 0 dB, hiss −\$\{splitHissDb\} dB/);
     assert.match(s, /outMag\[i\] = inSp\.mag\[i\] \* \(s\.mode === 'broadband' \? g : splitBandGain\(inSp\.hz\[i\], s, g\)\);/);
     assert.doesNotMatch(s, /1 - w \* \(1 - g\)/);
   });

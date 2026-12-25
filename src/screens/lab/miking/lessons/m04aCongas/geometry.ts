@@ -46,7 +46,7 @@ export function standLegs(d: HandDrum): { top: Vec3; foot: Vec3 }[] {
 }
 
 const HEAD_ROLE: Record<CongaId, string> = {
-  quinto: 'The smallest and highest-pitched drum of the set, on the player’s left here. Usually rawhide (some are synthetic), struck with the hands: open tones, slaps, bass and muted strokes.',
+  quinto: 'The smallest and highest-pitched drum of the set, on the player’s left here. Its head is usually rawhide (some are synthetic), struck with the hands: open tones, slaps, bass and muted strokes.',
   conga: 'The middle drum of the set, in the center, right in front of the player. Same strokes, a voice between the quinto’s and the tumba’s.',
   tumba: 'The largest and lowest drum of the set, on the player’s right here. Same strokes, the deepest voice.',
 };
@@ -95,8 +95,8 @@ export const CONGA_MODEL: InstrumentModel = {
     { id: 'env.player', label: 'the player', shape: PLAYER_BOX, prov: ill('a standing player behind the conga; no source gives the reach') },
   ],
   variants: [
-    { id: 'floor', label: 'FLOOR', blurb: 'On the floor: all three drums stand on the floor. Their open lower ends sit on it — nothing goes under them.' },
-    { id: 'raised', label: 'RAISED', blurb: 'Raised on stands: each drum stands in its own stand, its lower opening lifted clear of the floor — which opens an optional mic near the tumba’s bottom.' },
+    { id: 'floor', label: 'FLOOR', blurb: 'All three drums stand on the floor, with their open lower ends resting on it. Nothing goes under them.' },
+    { id: 'raised', label: 'RAISED', blurb: 'Raised on stands: each drum stands in its own stand, its lower opening lifted clear of the floor. That leaves room for an optional mic near the tumba’s bottom.' },
   ],
   defaultVariant: 'floor',
   views: {
@@ -127,7 +127,7 @@ export const CONGA_WORDS: HandWords = {
   axes: {
     x: { label: 'ACROSS', blurb: 'Toward the player’s left (the quinto) or right (the tumba), measured from the conga’s center. From the audience, the player’s left is on your right.', plus: 'to player’s left of', minus: 'to player’s right of', from: 'center' },
     y: { label: 'HEIGHT', blurb: 'Up or down, measured from the drums’ lower edge. Distances in the readouts are measured from the head the zone names.', plus: 'below', minus: 'above', from: 'base' },
-    z: { label: 'FRONT–BACK', blurb: 'Toward the audience (front) or toward the player (back), measured from the drums’ centers.', plus: 'front of', minus: 'behind', from: 'center' },
+    z: { label: 'FRONT–BACK', blurb: 'Toward the audience (front) or toward the player (back), measured from the drums’ centers.', plus: 'in front of', minus: 'behind', from: 'center' },
   },
   where: { inside: 'inside a drum', outside: 'outside the drums' },
 };

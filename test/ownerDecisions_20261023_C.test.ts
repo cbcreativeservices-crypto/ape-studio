@@ -16,6 +16,7 @@
  * Every case runs the REAL field declarations, refuse() hooks, compute and
  * steps through the same order calcPanel.runCompute uses.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -195,7 +196,7 @@ describe('7f — required power above 100 kW: no number', () => {
   it('a 0 dB sensitivity gets no "1.259e13 W"', () =>
     refused(
       run('speakerpower', 'reqpower', { sens: 0, target: 105, dist: 10, headroom: 6, nspk: 1 }),
-      /^No amplifier can do this — use a more sensitive speaker, more speakers, or move them closer\.$/,
+      /^No amplifier can do this — use a more sensitive speaker, add more speakers, or move them closer\.$/,
     ));
   it('a real system still answers (97 dB, 105 dB at 10 m, 6 dB headroom ≈ 2.5 kW)', () => {
     const r = run('speakerpower', 'reqpower', { sens: 97, target: 105, dist: 10, headroom: 6, nspk: 1 });

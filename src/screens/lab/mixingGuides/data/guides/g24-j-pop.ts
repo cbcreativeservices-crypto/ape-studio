@@ -24,7 +24,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "J-pop is music for identification and devotion: fans follow a singer, group or anime franchise for years, buy physical singles, learn every lyric, and treat concerts as communal celebrations. The words matter enormously — songs are tied to drama themes, anime storylines and commercials — so the audience expects to hear every syllable. The Japanese market demands a “big vocal” even over a huge backing track. Idol audiences participate actively: penlights colored for each member, shouted “calls,” and rhythmic “mix” chants in intros and instrumental breaks, all traditionally avoided in slow, emotional songs. Anison crowds sing along to choruses and expect the record-exact sound of the TV opening. The fastest way to hear “that sounded wrong” is a vocal buried under guitars and synths, harsh sibilance, a dull or muffled top end, or a live show that sounds nothing like the bright, polished CD."
+      "text": "J-pop fans are deeply loyal: they follow a singer, group or anime franchise for years, buy physical singles, learn every lyric, and treat concerts as communal celebrations. The words matter enormously — songs are tied to drama themes, anime storylines and commercials — so the audience expects to hear every syllable. Japanese listeners expect a “big vocal” even over a huge backing track. Idol audiences participate actively: penlights colored for each member, shouted “calls” and rhythmic “mix” chants in intros and instrumental breaks. The calls and chants are traditionally avoided in slow, emotional songs. Anison crowds sing along to choruses and expect the songs to sound exactly like the TV opening. Fans are quickest to say “that sounded wrong” when they hear a vocal buried under guitars and synths, harsh sibilance, a dull or muffled top end, or a live show that sounds nothing like the bright, polished CD."
     }
   ],
   "instruments": [
@@ -45,7 +45,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Keys and synths:",
-      "text": "piano (central to ballads), bright supersaw pads, arpeggiators, chiptune and EDM elements (the electro-idol lineage).",
+      "text": "piano (central to ballads), bright supersaw pads, arpeggiators, chiptune and EDM elements (common in electro-idol music).",
       "bullet": true
     },
     {
@@ -61,17 +61,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "J-pop songs follow a recognizable form: intro, A-melo (verse), B-melo (pre-chorus), sabi (chorus), often with a key change and an “ochi-sabi” (stripped chorus) before the last big chorus. Arrangements are notoriously dense — strings, synths, guitars and countermelodies can all play at once — and frequently modulate. Anime openings are written around a roughly 89–90-second TV edit, so the full version front-loads hooks. On stage, solo artists use a band with keys and a manipulator (playback operator) position; idol groups of many members sing and dance across wide stages and long runways over tracks; bands keep a classic rock layout with sequenced extras."
+      "text": "J-pop songs follow a recognizable form: intro, A-melo (verse), B-melo (pre-chorus), sabi (chorus), often with a key change and an “ochi-sabi” (stripped chorus) before the last big chorus. Arrangements are notoriously dense — strings, synths, guitars and countermelodies can all play at once — and often change key. Anime openings are written around a roughly 89–90-second TV edit, so the full version front-loads hooks. On stage, solo artists use a band with a keyboardist and a “manipulator” (playback operator); large idol groups sing and dance to tracks across wide stages and long runways; bands keep a classic rock layout with sequenced extras."
     }
   ],
   "dynamics": [
     {
-      "text": "Recorded J-pop has small micro-dynamics and moderate macro-dynamics: the arrangement thins in the ochi-sabi (stripped chorus) and swells into the last chorus, but the master itself is heavily limited. Live, preserve the section contrast (a 4–8 dB lift from ochi-sabi to final chorus) and ride the lead vocal constantly, since idol singers’ levels change with choreography and breath. Ballads with piano and strings need real dynamic room; do not run them at the same level as the dance numbers."
+      "text": "In recorded J-pop, level changes from moment to moment (micro-dynamics) are small, and changes between sections (macro-dynamics) are moderate: the arrangement thins in the ochi-sabi (stripped chorus) and swells into the last chorus, but the master itself is heavily limited. Live, preserve the section contrast (a 4–8 dB lift from ochi-sabi to final chorus) and ride the lead vocal constantly, since idol singers’ levels change with choreography and breath. Ballads with piano and strings need real dynamic room; do not run them at the same level as the dance numbers."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal (clearly on top, more than in rock), kick and snare, bass, main synth/guitar hook, strings and pads, backing vocals and harmonies, cymbals and effects. Low end is tight rather than huge: kick owns 50–80 Hz punch, bass owns 80–250 Hz and its melodic mids; sub should support, not dominate. Keep the top bright and clear — J-pop mixes typically carry more 3–12 kHz energy than Western rock. Vocal, kick, snare and bass in the center; double rhythm guitars hard left/right; strings and pads wide; synth arps panned or stereo. For idol groups, keep all members near center with slight spreads so the unison sounds like one voice."
+      "text": "Hierarchy, loudest to quietest: lead vocal (clearly on top, more than in rock), kick and snare, bass, main synth/guitar hook, strings and pads, backing vocals and harmonies, cymbals and effects. Low end is tight rather than huge: kick owns 50–80 Hz punch, bass owns 80–250 Hz and its melodic mids; sub should support, not dominate. Keep the top bright and clear — J-pop mixes typically carry more 3–12 kHz energy than Western rock. Keep the vocal, kick, snare and bass in the center, and pan the double rhythm guitars hard left and right. Spread strings and pads wide, and place synth arps to one side or in stereo. For idol groups, keep all members near center with slight spreads so the unison sounds like one voice."
     }
   ],
   "eq": {
@@ -92,7 +92,7 @@ export const GUIDE: MixingGuide = {
         "source": "Bass",
         "cut": "HPF 35–40 Hz; −2–3 dB at 200–300 Hz",
         "boost": "+2 dB at 80–100 Hz; +2–3 dB at 800 Hz–2 kHz",
-        "notes": "Mids let busy lines and slap read at speed"
+        "notes": "The mids keep busy lines and slap clear at fast tempos"
       },
       {
         "source": "Distorted guitars",
@@ -160,7 +160,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1",
         "attackRelease": "10–20 ms / auto",
         "gainReduction": "2–4 dB",
-        "notes": "Sustains the “always on top” level"
+        "notes": "Holds the vocal steady on top of the mix"
       },
       {
         "source": "Idol member vocals",
@@ -176,7 +176,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–25 ms / 50–80 ms",
         "gainReduction": "3–5 dB",
-        "notes": "Keep transient clicks for fast grooves"
+        "notes": "Keep the sharp attack of each hit for fast grooves"
       },
       {
         "source": "Bass",
@@ -200,12 +200,12 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1",
         "attackRelease": "10–30 ms / auto",
         "gainReduction": "1–3 dB",
-        "notes": "Studio mixes often hit a limiter for client approvals"
+        "notes": "Studios often add a limiter to the copies a client hears for approval"
       }
     ],
     "notes": [
       {
-        "text": "De-ess lead vocals at 6–9 kHz for 3–6 dB; Japanese “s,” “sh” and “ts” sounds pile up in fast phrases. Multiband or dynamic EQ on the vocal at 200–400 Hz keeps proximity-heavy headset and handheld mics clean. Gate toms live; use a dynamic EQ or sidechain to dip pads and guitars 1–3 dB in the 2–5 kHz band when the vocal is present. Mastering often applies 6–10 dB of limiting — avoid baking that into the mix."
+        "text": "De-ess lead vocals at 6–9 kHz for 3–6 dB; Japanese “s,” “sh” and “ts” sounds pile up in fast phrases. Multiband compression or dynamic EQ on the vocal at 200–400 Hz keeps close headset and handheld mics from sounding boomy. Gate toms live; use a dynamic EQ or sidechain to dip pads and guitars 1–3 dB in the 2–5 kHz band when the vocal is present. Mastering often applies 6–10 dB of limiting — avoid baking that into the mix."
       }
     ]
   },
@@ -256,23 +256,23 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Live, rely on one plate, one hall and one tap-tempo delay; dome and arena reflections add their own long tail, so pull reverb returns down 3–6 dB versus a hall."
+        "text": "Live, rely on one plate, one hall and one tap-tempo delay; dome and arena reflections add their own long tail, so pull reverb returns down 3–6 dB from where you would set them in a concert hall."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The lead vocal sits clearly above the band — roughly 3–5 dB louder in perceived level than it would in a rock mix — with every mora (syllable-like sound unit) intelligible. Tone is bright and clean; many leads are light, high voices, so high-pass more and watch 2–4 kHz harshness. Pitch correction is expected and usually tight but natural on ballads; hard-tuned vocals are an aesthetic choice in technopop (Perfume) and some idol material. Chorus vocals are doubled and stacked with harmony parts; idol songs alternate solo lines and unison, so balance members to equal loudness and ride solo lines up 1–2 dB. Live, solo artists use high-end handheld condensers or dynamics; dancing idols use headset or handheld wireless, sometimes over a backing vocal track — keep the live mic audibly on top so it reads as live. Anison singers belt hard; leave 6–10 dB of headroom on the input."
+      "text": "The lead vocal sits clearly above the band — roughly 3–5 dB louder in perceived level than it would in a rock mix — with every mora (syllable-like sound unit) intelligible. Tone is bright and clean; many leads are light, high voices, so high-pass more and watch 2–4 kHz harshness. Pitch correction is expected and usually tight but natural on ballads; hard-tuned vocals are an aesthetic choice in technopop (Perfume) and some idol material. Chorus vocals are doubled and stacked with harmony parts; idol songs alternate solo lines and unison, so balance members to equal loudness and ride solo lines up 1–2 dB. Live, solo artists use high-end handheld condensers or dynamics; dancing idols use headset or handheld wireless, sometimes over a backing vocal track — keep the live mic audibly on top so the audience can tell the singing is live. Anison singers belt hard; leave 6–10 dB of headroom on the input."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Hall shows typically run 92–98 dBA LAeq,15min at FOH; arenas and domes 96–102 dBA with C-weighted levels around 110–118 dBC and peaks to about 110 dBA. Tokyo Dome reaches 150–160 m to the upper tier, with notorious reflections; recent tours use long line arrays, flown subs and immersive systems rather than delay towers. Outdoor festivals near Tokyo Bay and residential Chiba face strict neighborhood noise management. Idol crowds often include young fans — keep levels moderate and encourage ear protection. NIOSH advises no more than about 15 minutes a day at 100 dBA."
+      "text": "Hall shows typically run 92–98 dBA LAeq,15min at FOH; arenas and domes 96–102 dBA with C-weighted levels around 110–118 dBC and peaks to about 110 dBA. In the Tokyo Dome, the upper tier is 150–160 m from the stage, and the reflections are notorious; recent tours use long line arrays, flown subs and immersive systems rather than delay towers. Outdoor festivals near Tokyo Bay and residential Chiba face strict neighborhood noise limits. Idol crowds often include young fans — keep levels moderate and encourage ear protection. NIOSH advises no more than about 15 minutes a day at 100 dBA."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Japanese CD masters are among the loudest anywhere, often −8 to −5 LUFS-I with very small PLR (peak-to-loudness ratio). Most streaming services normalize to about −14 LUFS, some to −16 (−11 on some loud settings), so extreme loudness just costs punch; keep true peak at −1 dBTP, or −2 dBTP for masters louder than −14. A loudness range of 4–6 LU is typical. Deliver a separate TV-size edit for anime use, which Japanese broadcasters normalize to −24 LKFS."
+      "text": "Japanese CD masters are among the loudest anywhere, often −8 to −5 LUFS-I with a very small PLR (peak-to-loudness ratio). Most streaming services normalize to about −14 LUFS, some to −16, and a listener’s “loud” setting may use −11, so extreme loudness just costs punch; keep true peak at −1 dBTP, or −2 dBTP for masters louder than −14. A loudness range of 4–6 LU is typical. Deliver a separate TV-size edit for anime use, which Japanese broadcasters normalize to −24 LKFS."
     }
   ],
   "liveStudio": {
@@ -284,8 +284,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Playback",
-        "live": "Multitrack stems from manipulator; strings, synths and BGV tracks to match the record",
-        "studio": "All parts are the arrangement — carve with EQ and automation"
+        "live": "Multitrack stems from the manipulator; strings, synths and backing vocal tracks to match the record",
+        "studio": "Every part belongs to the arrangement — make room for each one with EQ and automation"
       },
       {
         "area": "Density",
@@ -299,8 +299,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "One plate, one hall, tap delay; less reverb in reflective arenas",
-        "studio": "Many automated sends; hard tune or vocoder where stylistic"
+        "live": "One plate, one hall, one tap-tempo delay; less reverb in reflective arenas",
+        "studio": "Many automated sends; hard tune or vocoder where the style calls for it"
       },
       {
         "area": "Space",
@@ -321,11 +321,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Get the stem split from the manipulator in advance (drums, bass, synths, strings, BGVs separately) so you can fight density live.",
+      "text": "Get the stem split from the manipulator in advance (drums, bass, synths, strings and backing vocals separately) so you can fight density live.",
       "bullet": true
     },
     {
-      "text": "Do not let supersaw pads and distorted guitars occupy 2–5 kHz with the vocal — use dynamic EQ or sidechain ducking.",
+      "text": "Do not let supersaw pads and distorted guitars crowd the vocal at 2–5 kHz — use dynamic EQ or sidechain ducking.",
       "bullet": true
     },
     {

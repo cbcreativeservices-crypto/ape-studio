@@ -22,8 +22,8 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
   purpose:
     'Protective equipment only helps when it matches the real hazard, fits, and is in good condition. It is the last layer, added after the hazard itself has been controlled as far as possible.',
   points: [
-    'Control the task first, then choose PPE. Protective equipment is the last line of defense and never makes an uncontrolled major hazard acceptable.',
-    'Hearing protection must fit, be in good condition, work with what you need to hear, and block enough sound without cutting you off more than necessary.',
+    'Control the task first, then choose PPE (personal protective equipment). Protective equipment is the last line of defense and never makes an uncontrolled major hazard acceptable.',
+    'Hearing protection must fit, be in good condition, and block enough sound without cutting you off from what you need to hear.',
     'Match equipment to the task: protective footwear and suitable handling gloves for moving gear; eye protection where particles can fly; head protection where an area requires it; high-visibility clothing around vehicles. Breathing protection is only for a task that calls for it, under a program that includes a medical check, a fit test and training.',
     'Gloves can catch in moving machinery, so they are not worn everywhere. No ordinary glove or general-purpose PPE protects against live electricity, and none permits work on energized equipment.',
     'Use the right tool for the job, inspect it first, secure the work, and never improvise cutting or prying. Cut cable ties with a flush cutter, away from people, with eye protection, and take damaged tools out of use.',
@@ -48,7 +48,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
     kind: 'cards',
     unit: 's04_task',
     intro:
-      'Prepare for six fictional tasks, then a quick tool check. For each, look at the task controls first, then choose protection that matches the hazard. One choice on each card fits; the wrong ones are missing protection, the wrong protection, damaged protection, or PPE used instead of a control.',
+      'Prepare for six fictional tasks, then a quick tool check. For each, look at the task controls first, then choose protection that matches the hazard. One choice on each card fits. In the others, protection is missing, wrong or damaged, or PPE is used instead of a control.',
     cards: [
       {
         id: 's04_card_drums',
@@ -228,7 +228,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
           {
             id: 'b_flush',
             text: 'Flush cutter, eye protection on, the cut aimed away from the crew member, and the clipped end picked up',
-            why: 'Right. The right tool leaves a flatter, less sharp end, eye protection guards your eyes from the flying piece, and the cut points away from people.',
+            why: 'Right. The right tool leaves a flatter, less sharp end. Eye protection guards your eyes from the flying piece, and the cut points away from people.',
           },
         ],
         correctId: 'b_flush',
@@ -251,7 +251,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
           {
             id: 'c_careful',
             text: 'Use it carefully for today only, then throw it out after the job',
-            why: 'Care does not stop a cracked tool failing. Remove it and use another.',
+            why: 'Being careful does not stop a cracked tool from failing. Remove it and use another.',
           },
         ],
         correctId: 'b_remove',
@@ -320,7 +320,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         {
           id: 'a_inspect',
           text: 'Check it is the right tool and inspect it for damage; remove it from use if it is defective',
-          why: 'Right. The right tool in good condition comes before the task starts.',
+          why: 'Right. Make sure you have the right tool, in good condition, before the task starts.',
         },
       ],
       correctId: 'a_inspect',
@@ -342,14 +342,14 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         {
           id: 'b_quick',
           text: 'Only for a quick crossing, looking up as you go',
-          why: 'A quick crossing is still being under the work. Stay out.',
+          why: 'Even a quick crossing puts you under the work. Stay out.',
         },
       ],
       correctId: 'c_no',
     },
   ],
   checkUnit: 's04_check',
-  takeaway: 'Choose protection that matches the hazard and never substitute PPE for removing it.',
+  takeaway: 'Choose protection that matches the hazard, and never use PPE in place of removing the hazard.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
   glossary: ['Cable Tie'],
   details: [
@@ -412,7 +412,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       anchor: ['sa.04.card_drums', 'sa.04.panels'],
       do: 'On the card “Recording session with loud drums”, pick how to prepare.',
       notice: 'The answer has the drummer stop while mics are moved, and limits the time in the room. The earplugs come after that.',
-      why: 'Less exposure comes first. Then hearing protection that fits and still lets speech through.',
+      why: 'Less exposure comes first, then hearing protection that fits and still lets speech through.',
       target: { control: 's04_card_drums', value: 'b_plan_plugs' },
       showMe: false,
     },

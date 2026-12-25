@@ -119,13 +119,13 @@ export const AIM_TRIALS = [0, 10, 20] as const;
 export const AIM_WORDS: Readonly<Record<(typeof AIM_TRIALS)[number], string>> = {
   0: 'On the axis: the reflected sound meets at the element — the most high-frequency detail from the target.',
   10: 'A small aim error: the reflections no longer meet at one point. Listen for the target’s high-frequency definition fading first.',
-  20: 'Well off the axis: the bowl now favors whatever IS on its axis — perhaps the crowd beyond. The target is mostly heard directly, duller.',
+  20: 'Well off the axis: the bowl now favors whatever IS on its axis — perhaps the crowd beyond. The target is heard mostly without the bowl’s help, so it sounds duller.',
 };
 
 /** The element slid along the axis (mm, + = out of the bowl), the trial range. */
 export const FOCUS_SLIDE = 20;
 export function focusWords(offsetMm: number): string {
   const a = Math.abs(Math.round(offsetMm));
-  if (a === 0) return 'At the maker’s focal reference: the reflected sound meets at the element.';
-  return `${a} mm ${offsetMm > 0 ? 'out of' : 'into'} the bowl from the focus: higher frequencies weaken first. Measure the focus from the surface the maker names — never an estimated center — and recheck it after travel.`;
+  if (a === 0) return 'The element is at the maker’s focal reference: the point where the bowl gathers sound that arrives on its axis.';
+  return `The element is ${a} mm ${offsetMm > 0 ? 'too far out of' : 'too deep in'} the bowl: higher frequencies weaken first. Measure the focus from the surface the maker names, never from a center you guessed, and recheck it after travel.`;
 }

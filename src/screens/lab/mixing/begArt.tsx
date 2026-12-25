@@ -331,7 +331,7 @@ export function PrepArt({ opened }: { opened: ReadonlySet<string> }) {
   return (
     <ArtFrame
       h={y0 + (refs ? 52 : 18) + 4}
-      a11y={`A DAW session window. ${named ? 'Tracks are named KICK, SNARE, BASS, GTR, LEAD and colored' : 'Tracks are still called Audio_07, Audio_02 and so on'}. ${clean ? 'The unused duplicate track with its cough clip is gone.' : 'An unused duplicate track with a cough clip is still there.'} ${clip ? 'The quiet verse clip on the lead is lifted by clip gain to match the chorus.' : 'The lead verse clip sits 9 dB under the chorus clip.'} ${phase ? 'The kick polarity was checked.' : ''} The master meter peaks at ${masterPk} dBFS. ${refs ? 'Two reference tracks sit below, muted.' : ''}`}
+      a11y={`A DAW session window. ${named ? 'Tracks are colored and named KICK, SNARE, BASS, GTR and LEAD' : 'Tracks are still called Audio_07, Audio_02 and so on'}. ${clean ? 'The unused duplicate track with its cough clip is gone.' : 'An unused duplicate track with a cough clip is still there.'} ${clip ? 'The quiet verse clip on the lead is lifted by clip gain to match the chorus.' : 'The lead verse clip sits 9 dB under the chorus clip.'} ${phase ? 'The kick polarity was checked.' : ''} The master meter peaks at ${masterPk} dBFS. ${refs ? 'Two reference tracks sit below, muted.' : ''}`}
     >
       {/* title bar */}
       <Rect x={1} y={1} width={338} height={20} rx={9} fill="#1b1d23" />
@@ -799,7 +799,7 @@ export function CompArt({ settings }: { settings: CompSettings | null }) {
       h={298}
       a11y={
         settings
-          ? `The snare compressor: threshold ${settings.thresholdDb} dB, ${settings.ratio} to 1, attack ${settings.attackMs} milliseconds, release ${settings.releaseMs} milliseconds. One real snare hit, dry in gray and compressed in amber, level-matched: ${settings.attackMs < 5 ? 'the fast attack clamps the front of the hit, so the crack is flattened' : 'the slow attack lets the first crack through before the gain comes down on the body'}. The gain reduction dips up to ${Math.round(-deepest)} dB.`
+          ? `The snare compressor: threshold ${settings.thresholdDb} dB, ${settings.ratio} to 1, attack ${settings.attackMs} milliseconds, release ${settings.releaseMs} milliseconds. One real snare hit, dry in gray and compressed in amber, level-matched: ${settings.attackMs < 5 ? 'the fast attack clamps the front of the hit, so the crack is flattened' : 'the slow attack lets the first crack through before the gain comes down on the body'}. The gain drops by up to ${Math.round(-deepest)} dB.`
           : 'The snare compressor, bypassed. One real snare hit, dry; the gain line is flat at 0 dB.'
       }
     >
@@ -866,7 +866,7 @@ export function SpaceArt({ settings, on }: { settings: MixSettings; on: boolean 
   return (
     <ArtFrame
       h={262}
-      a11y={`Five channel strips with one green send knob each, wired to a single plate reverb return. ${on ? ids.map((id) => `${track(id).name} send ${settings[id]?.verbSendDb == null ? 'off' : `${fmtDb(settings[id]!.verbSendDb!)} dB`}`).join(', ') : 'Every send is off: bone dry.'}. The return feeds the mix bus beside the channels' own outputs.`}
+      a11y={`Five channel strips with one green send knob each, wired to a single plate reverb return. ${on ? ids.map((id) => `${track(id).name} send ${settings[id]?.verbSendDb == null ? 'off' : `${fmtDb(settings[id]!.verbSendDb!)} dB`}`).join(', ') : 'Every send is off: bone dry'}. The return feeds the mix bus beside the channels' own outputs.`}
     >
       {strips.map((s, i) => {
         const v = on ? settings[s.id]?.verbSendDb : undefined;

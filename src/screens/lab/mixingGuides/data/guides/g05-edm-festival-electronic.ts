@@ -14,13 +14,13 @@ export const GUIDE: MixingGuide = {
     "origin": "Europe (Netherlands, Sweden, Belgium, UK) and US festival circuit, late 2000s–2010s; big-room and electro peaked around 2012–2016 and the sound persists in festival-pop crossovers",
     "tempo": "126–132 BPM (big room, electro, progressive house); 124–128 for melodic progressive; occasional 150 BPM “festival trap/hardstyle” switch-ups inside sets",
     "ensemble": "Solo DJ/producer or duo on DJ media players/laptop + stereo or stem playback; sometimes a live vocalist, MC, or guest instrumentalist",
-    "priority": "Kick-and-sub relationship: a short, tuned, punchy kick that the bass ducks around, translating to a massive sub array without mud",
+    "priority": "Kick-and-sub relationship: a short, tuned, punchy kick that the bass ducks around, so the low end stays clear on a massive sub array",
     "liveSpl": "About 98–103 dBA LAeq,15min at FOH, often 115–121 dBC; respect local caps (e.g. 100 or 103 dBA)",
     "studioLoudness": "Club/release masters commonly −7 to −5 LUFS short-term at the drop (−8 to −6 LUFS-I); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Festival EDM is functional euphoria: it exists to move tens of thousands of people at once through shared peak moments — build, riser, silence, drop. The audience wants sub-bass felt in the chest, a singable lead hook, and a chorus to shout back in the breakdown. The mix must make the drop feel bigger than everything before it. What reads as “wrong” to this crowd: a drop that feels smaller or quieter than the build, a soft or flabby kick, a sub that disappears or booms on one note, harsh supersaws that hurt at volume, and gaps or level jumps between tracks in a DJ set."
+      "text": "Festival EDM is made to move tens of thousands of people at once through shared peak moments: build, riser, silence, drop. The audience wants sub-bass felt in the chest, a singable lead hook, and a chorus to shout back in the breakdown. The mix must make the drop feel bigger than everything before it. What sounds “wrong” to this crowd: a drop that feels smaller or quieter than the build, a soft or flabby kick, a sub that disappears or booms on one note, harsh supersaws that hurt at volume, and gaps or level jumps between tracks in a DJ set."
     }
   ],
   "instruments": [
@@ -35,12 +35,12 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Micro-dynamics are tightly controlled (sidechain, limiting, clipping), but macro-dynamics are the point: the drop must feel like the loudest moment. Sit intros, breakdowns and builds 1–2 dB below the drop rather than pushing the limiter harder. Live, FOH effectively masters on the fly, smoothing level jumps between tracks and keeping the system within limits without squashing the drop."
+      "text": "Micro-dynamics are tightly controlled (sidechain, limiting, clipping), but macro-dynamics (the level changes from section to section) are the point: the drop must feel like the loudest moment. Sit intros, breakdowns and builds 1–2 dB below the drop rather than pushing the limiter harder. Live, FOH effectively masters on the fly, smoothing level jumps between tracks and keeping the system within limits without squashing the drop."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy (loudest to quietest at the drop): kick → sub/bass → lead hook → clap/snare → vocal chop or topline → pads/chords → hats/percussion → FX and reverb returns. In breakdowns the vocal or lead moves to the top. Low end: the kick owns the transient and roughly 50–70 Hz punch for a few tens of milliseconds; the bass is ducked under it by sidechain, then fills in. Tune the kick to the song key. Keep everything below about 120–150 Hz in mono, kick and sub dead center. Pan percussion and doubled saw layers wide; keep the main lead core, clap, and vocal center. Width lives above roughly 200 Hz."
+      "text": "Hierarchy (loudest to quietest at the drop): kick, sub/bass, lead hook, clap/snare, vocal chop or topline, pads/chords, hats/percussion, then FX and reverb returns. In breakdowns the vocal or lead moves to the top. Low end: the kick owns the transient and the punch at roughly 50–70 Hz for a few tens of milliseconds; the bass is ducked under it by sidechain, then fills in. Tune the kick to the song key. Keep everything below about 120–150 Hz in mono, kick and sub dead center. Pan percussion and doubled saw layers wide; keep the main lead core, clap, and vocal center. Keep stereo width to the frequencies above roughly 200 Hz."
     }
   ],
   "eq": {
@@ -104,7 +104,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1–10:1 (or volume-shaper envelope)",
         "attackRelease": "0.1–1 ms / 80–200 ms, timed to the beat",
         "gainReduction": "6–15 dB on bass; 3–8 dB on pads",
-        "notes": "Tight release for clarity; longer for audible pump. Volume-shaper tools give more precise timing"
+        "notes": "Short release for clarity; longer release for an audible pump. Volume-shaper tools give more precise timing"
       },
       {
         "source": "Kick",
@@ -157,7 +157,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Gates are rarely needed, since almost every source is line level; the exceptions are MC and live vocal mics. Live, run a bus compressor or multiband plus a safety limiter on the DJ mixer input — never rely on the DJ’s red-lined mixer output."
+        "text": "Gates are rarely needed, since almost no source is an open mic; the exceptions are MC and live vocal mics. Live, run a bus compressor or multiband plus a safety limiter on the FOH channel the DJ mixer feeds, and never rely on the DJ to keep that mixer’s output out of the red."
       }
     ]
   },
@@ -185,7 +185,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Sidechained reverb/delay returns",
         "appliedTo": "All big returns",
         "setting": "Duck 3–6 dB from the kick or vocal",
-        "amount": "Keeps space without washing out the drop"
+        "amount": "Enough to keep a sense of space without washing out the drop"
       },
       {
         "effect": "Riser / filter sweep",
@@ -216,7 +216,7 @@ export const GUIDE: MixingGuide = {
   "loudness": [
     {
       "label": "Live:",
-      "text": "Big festival main stages typically run around 98–103 dBA LAeq,15min at FOH, with peaks to 110–115 dBA. Dance music carries far more low end than other genres — a dBC reading about 18 dB above dBA (at 98 dBA) is typical, so expect roughly 115–121 dBC at FOH. Common caps: the WHO safe-listening limit of 100 dBA LAeq,15min; 103 dBA LAeq,15min in some countries (with health bodies pushing for 100 or lower); 100 dBA over 60 min with a 125 dBA maximum in others. Some festivals add a dBC cap, and offsite limits often bind first because sub energy travels. Run about 3 dB under the cap, use directional sub arrays, and keep the kick short."
+      "text": "Big festival main stages typically run around 98–103 dBA LAeq,15min at FOH, with peaks to 110–115 dBA. Dance music carries far more low end than other genres — a dBC reading about 18 dB above dBA (at 98 dBA) is typical, so expect roughly 115–121 dBC at FOH. Common caps: the WHO safe-listening limit of 100 dBA LAeq,15min; 103 dBA LAeq,15min in some countries (with health bodies pushing for 100 or lower); 100 dBA over 60 min with a 125 dBA maximum in others. Some festivals add a dBC cap, and noise limits outside the venue are often reached first because sub energy travels. Run about 3 dB under the cap, use directional sub arrays, and keep the kick short."
     },
     {
       "label": "Studio / streaming:",
@@ -228,7 +228,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Low end",
         "live": "Subs reach below 30 Hz with huge headroom; tame resonant tracks with dynamic EQ around 40–60 Hz",
-        "studio": "Must translate on earbuds and car; add harmonics so bass is heard on small speakers"
+        "studio": "Must translate to earbuds and car speakers; add harmonics so bass is heard on small speakers"
       },
       {
         "area": "Source",
@@ -237,7 +237,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Level consistency",
-        "live": "Tracks vary by 3–6 dB in loudness; ride a bus compressor/multiband to “live master” the set",
+        "live": "Tracks vary by 3–6 dB in loudness; use a bus compressor/multiband to “live master” the set",
         "studio": "Mastered to a single target per track"
       },
       {
@@ -247,8 +247,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Stereo image",
-        "live": "Mono-compatible; much of the crowd hears one side; center fills and delays",
-        "studio": "Wide saw and pad layers, but mono check"
+        "live": "Keep it mono-compatible, since much of the crowd hears only one side; use center fills and delays",
+        "studio": "Wide saw and pad layers, but check in mono"
       },
       {
         "area": "Loudness ceiling",
@@ -257,7 +257,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Signal chain",
-        "live": "Use the DJ mixer’s digital output, keep headroom, limiter as safety",
+        "live": "Use the DJ mixer’s digital output, keep headroom and use a limiter for safety",
         "studio": "Gain-stage kick/bass around −10 dBFS before bus processing"
       }
     ],
@@ -277,7 +277,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Reduce section levels before the drop instead of pushing the master harder — contrast is louder than limiting.",
+      "text": "Reduce section levels before the drop instead of pushing the master harder. The contrast makes the drop feel louder than more limiting would.",
       "bullet": true
     },
     {
@@ -297,7 +297,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Live: watch dBC as well as dBA; turning sub down 2–3 dB often fixes an offsite complaint with little crowd impact.",
+      "text": "Live: watch dBC as well as dBA; turning the subs down 2–3 dB often fixes a noise complaint from outside the venue, and the crowd barely notices.",
       "bullet": true
     }
   ],

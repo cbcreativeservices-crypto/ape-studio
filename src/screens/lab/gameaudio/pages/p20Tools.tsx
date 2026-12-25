@@ -128,7 +128,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
     label: 'TOOL',
     valueLabel: tool ? TOOL_SHORT[tool] : 'ANY',
     valueA11y: tool ? (GA_TOOLS.find((t) => t.id === tool)?.spoken ?? '') : 'any tool',
-    options: [{ id: 'any', label: 'ANY TOOL', blurb: 'The windows print this lab’s own words for each idea.' }, ...GA_TOOLS.map((t) => ({ id: t.id, label: t.label, blurb: `The windows print the closest name ${t.spoken} gives each idea. A dashed ring means it has no single name.` }))],
+    options: [{ id: 'any', label: 'ANY TOOL', blurb: 'The windows print this lab’s own words for each idea.' }, ...GA_TOOLS.map((t) => ({ id: t.id, label: t.label, blurb: `The windows print the closest name ${t.spoken} gives each idea. A dashed ring means the tool has no single name for that idea.` }))],
     selectedId: tool ?? 'any',
     onSelect: (id) => setTool(id === 'any' ? null : (id as GaToolId)),
     sticky: true,
@@ -163,9 +163,9 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </DocSection>
 
       <DocSection title="What each idea is called">
-        <P>Each name is the closest idea in that tool, not an exact equal. A dash means no close idea of its own: the line beside it says what to look for instead.</P>
+        <P>Each name is the closest idea in that tool, not an exact match. A dash means the tool has no close match. The line beside the dash says what to look for instead.</P>
         <CollapsibleSection title="MORE DETAIL · ENGINES, VERSIONS AND WWISE WORDS" startOpen={false}>
-          <P>For Unity and Unreal Engine, a card gives the engine’s own audio. Names change between versions.</P>
+          <P>For Unity and Unreal Engine, a card gives the names used in the engine’s own audio tools. Names change between versions.</P>
           <P>Unreal Engine builds a sound in two ways: the older Sound Cue and the newer MetaSound. A card names the closer one.</P>
           <P>In Wwise, Game Syncs are Switches, States, Game Parameters (linked by RTPCs) and Triggers. A Wwise Trigger starts a music stinger. This lab says trigger for anything that starts a sound.</P>
         </CollapsibleSection>
@@ -222,7 +222,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         question="In FMOD Studio, one footstep event has to sound different on gravel. Which name do you look for?"
         options={['Labeled parameter', 'Multi instrument', 'Studio Event Emitter', 'Group bus']}
         correct={0}
-        explain="FMOD Studio does the work of a switch with a labeled parameter: a parameter whose values are names, such as stone and gravel. A local one is kept for each event instance."
+        explain="In FMOD Studio, a labeled parameter does the work of a switch. Its values are names, such as stone and gravel. A local parameter keeps a separate value for each event instance."
         wrong={[
           undefined,
           'A multi instrument picks one of several takes. It does not know the surface.',

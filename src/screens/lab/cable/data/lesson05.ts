@@ -27,10 +27,10 @@ export const FOUR_CONNECTIONS: SpeakerConnection[] = [
   {
     id: 'line_to_powered',
     title: 'LINE-LEVEL OUT → POWERED LOUDSPEAKER',
-    travels: 'Line-level audio — the mixer’s working level. The cabinet amplifies inside, after its input.',
+    travels: 'Line-level audio — the mixer’s working level. The amplifier is inside the cabinet, after its input.',
     // xlr3.typicalDestinations: 'Powered loudspeaker inputs';
     // speakon_nl2.commonMistakes: 'a line-level feed to a POWERED loudspeaker (typically XLR)'.
-    servedBy: 'Typically XLR — powered loudspeaker inputs are a standard balanced-line destination.',
+    servedBy: 'Typically XLR — a powered loudspeaker input normally takes a balanced line-level signal.',
     // speakon_nl2.limitations: 'Carries amplifier output only — it is not how a
     // line-level feed reaches a powered loudspeaker.'
     detail:
@@ -54,7 +54,7 @@ export const FOUR_CONNECTIONS: SpeakerConnection[] = [
     servedBy: 'Two or more heavier unshielded conductors, sized for the current, the run length and the load.',
     // speakon_nl2.constructionNote, quote-faithful.
     detail:
-      'Not shielded small-conductor instrument or microphone cable. The connector does not enforce this: a speakON-style shell can be fitted to the wrong cable, so the cable itself must be verified, not assumed from the plug.',
+      'Never use shielded instrument or microphone cable here; its conductors are too small. The connector cannot stop this mistake: a speakON-style shell can be fitted to the wrong cable, so always check the cable itself and never judge it by the plug.',
   },
   {
     id: 'powered_ac',
@@ -63,10 +63,10 @@ export const FOUR_CONNECTIONS: SpeakerConnection[] = [
     // mains_wall / iec_c13_c14 / powercon_xx / powercon_true1
     // typicalDestinations all list powered loudspeakers.
     servedBy:
-      'A regional wall plug feeding a detachable cordset into the cabinet’s power inlet — IEC C13/C14, or a locking powerCON-family / TRUE1 inlet.',
+      'A detachable power cord (cordset) with your region’s wall plug on one end. The other end fits the cabinet’s power inlet — IEC C13/C14, or a locking powerCON-family / TRUE1 inlet.',
     // speakon safety caution + notInterchangeableWith consequence, quote-faithful.
     detail:
-      'Signal input and power input are SEPARATE connections on a powered loudspeaker. A speakON-style connector carries loudspeaker output only — it is never an AC power connector; the twist-lock resemblance to power connectors is a look-alike, not an equivalence, and no adapter between them is ever acceptable.',
+      'Signal input and power input are SEPARATE connections on a powered loudspeaker. A speakON-style connector carries loudspeaker output only — it is never an AC power connector; its twist lock looks like the one on some power connectors, but the two connectors are never interchangeable, and no adapter between them is ever acceptable.',
   },
 ];
 
@@ -103,7 +103,7 @@ export const CABLE_COMPARE_ROWS: CompareRow[] = [
   {
     label: 'THE PLUG',
     instrument: '1/4-inch TS',
-    speaker: 'The physically identical 1/4-inch TS',
+    speaker: 'The same 1/4-inch TS plug',
   },
   {
     label: 'INSIDE THE JACKET',
@@ -112,14 +112,14 @@ export const CABLE_COMPARE_ROWS: CompareRow[] = [
   },
   {
     label: 'BUILT TO MOVE',
-    instrument: 'A tiny high-impedance instrument signal, quietly',
+    instrument: 'A tiny high-impedance instrument signal, with little added noise',
     speaker: 'Amplifier current to a passive cabinet',
   },
   {
     label: 'ON THE WRONG JOB',
     instrument:
-      'On a loudspeaker run it loses power in its small conductor and can heat at higher power — a reliability problem that can become cable failure and put the amplifier at risk.',
-    speaker: 'On an instrument it has no shield, so it collects hum and buzz — noise, not damage.',
+      'On a loudspeaker run it loses power in its small conductor and can get hot at higher power. The cable can fail, and that can put the amplifier at risk.',
+    speaker: 'On an instrument it picks up hum and buzz, because it has no shield. That is noise, not damage.',
   },
 ];
 
@@ -165,7 +165,7 @@ export const ROUTING_SCENARIOS: RoutingScenario[] = [
     correct: 'line_xlr',
     // speakon_nl2.commonMistakes + limitations; xlr3.typicalDestinations.
     explain:
-      'A powered loudspeaker amplifies inside the cabinet, so its signal input takes line-level audio — typically on XLR. A speakON-style cable carries amplifier output only; it is not how a line-level feed reaches a powered loudspeaker. The cabinet’s power arrives separately, on its own AC power connection.',
+      'A powered loudspeaker has its amplifier inside the cabinet, so its signal input takes line-level audio — typically on XLR. A speakON-style cable carries amplifier output only; it is not how a line-level feed reaches a powered loudspeaker. The cabinet’s power arrives separately, on its own AC power connection.',
     wrongHint:
       'The amplifier is INSIDE this cabinet. Think about what its SIGNAL input needs — its power arrives on a different connection entirely.',
   },
@@ -183,7 +183,7 @@ export const ROUTING_SCENARIOS: RoutingScenario[] = [
     // xlr3.typicalDestinations ('Amplifier and processor inputs');
     // speakon_nl2.commonMistakes (amp output into line input risks damage).
     explain:
-      'Amplifier inputs are line-level destinations: the mixer feeds the amplifier at line level, and the amplifier raises it to loudspeaker level at its OUTPUT terminals. Sent the wrong way, an amplifier output driven into a line-level input risks damaging that input.',
+      'An amplifier input takes a line-level signal: the mixer feeds the amplifier at line level, and the amplifier raises it to loudspeaker level at its OUTPUT terminals. Never connect it the other way: an amplifier output driven into a line-level input risks damaging that input.',
     wrongHint:
       'Loudspeaker level is what LEAVES this device — what arrives at its input is still the mixer’s working level.',
   },
@@ -202,11 +202,11 @@ export const ROUTING_SCENARIOS: RoutingScenario[] = [
     // speakon_nl2: pinout roles, hotPlug rationale ('NOT FOR INTERRUPTING
     // CURRENT'), locking.howToConfirm — quote-faithful.
     explain:
-      'Amplifier output travels over loudspeaker cable — heavier unshielded conductors — with amplifier + on 1+ and − on 1−. Mute or power down before connecting or disconnecting: no speakON-style connector is rated to break a driven load. Then insert fully, twist clockwise until it stops with a positive click, and confirm the lock — a firm tug should not pull it straight out — in the same muted or powered-down state you connected it in.',
+      'Amplifier output travels over loudspeaker cable — heavier unshielded conductors — with amplifier + on 1+ and − on 1−. Mute or power down before connecting or disconnecting: no speakON-style connector is rated to be connected or disconnected while the amplifier is driving the loudspeaker. Then insert it fully, twist clockwise until it stops with a positive click, and confirm the lock: a firm tug should not pull it straight out. Stay muted or powered down until the lock is confirmed.',
     // speakon_nl4 full_range_1ch pinout + speakon_nl2.notInterchangeableWith
     // (2-pole mates with 4-pole chassis, circuit 1 only).
     acceptExplain:
-      'Also correct in the field: a 4-pole lead serves a full-range cabinet on circuit 1 (1+/1−), and 2-pole cable connectors even mate with 4-pole chassis connectors, engaging circuit 1 only. The same rules hold: mute or power down first — no speakON-style connector is rated to break a driven load — then insert, twist to the positive click, and confirm the lock with a firm tug while the line is still muted or powered down.',
+      'Also correct in the field: a 4-pole lead serves a full-range cabinet on circuit 1 (1+/1−), and 2-pole cable connectors even mate with 4-pole chassis connectors, engaging circuit 1 only. The same rules hold: mute or power down first — no speakON-style connector is rated to be connected or disconnected while the amplifier is driving the loudspeaker — then insert, twist to the positive click, and confirm the lock with a firm tug while the line is still muted or powered down.',
     wrongHint:
       'A passive cabinet needs the amplifier’s output, over cable built for that current — two heavier unshielded conductors, not a shielded signal cable.',
   },
@@ -224,7 +224,7 @@ export const ROUTING_SCENARIOS: RoutingScenario[] = [
     // speakon_nl4 biamp_2ch pinout (equipment-dependent) + verifyAgainst,
     // and speakon_nl2.notInterchangeableWith consequence — quote-faithful.
     explain:
-      'In bi-amp mode the crossover comes BEFORE the amplifier: it splits the signal into low and high bands and feeds each band to its own amp channel. The cabinet then takes those two channels in one 4-pole lead: circuit 1 on 1+/1−, circuit 2 on 2+/2−. Which section sits on which circuit varies by model and system — beyond 1+/1−, read it from the loudspeaker documentation, never assume. A 2-pole lead engages circuit 1 only: one driver section plays, the other stays silent. There is no crossover inside the cabinet, so if circuit 1 is the HF section, a full-range feed down that lead can damage it — check the pinout.',
+      'In bi-amp mode the crossover comes BEFORE the amplifier: it splits the signal into low and high bands and feeds each band to its own amp channel. The cabinet then takes those two channels in one 4-pole lead: circuit 1 on 1+/1−, circuit 2 on 2+/2−. Which driver section is on which circuit varies by model and system. Read it from the loudspeaker documentation; never assume. A 2-pole lead engages circuit 1 only: one driver section plays, the other stays silent. In bi-amp mode, no crossover inside the cabinet protects the drivers, so if circuit 1 is the high-frequency (HF) section, a full-range feed down that lead can damage it — check the pinout.',
     wrongHint:
       'Two amplifier channels must reach this cabinet down one lead. Count the circuits the lead has to carry — a 2-pole connector carries exactly one.',
   },
@@ -242,7 +242,7 @@ export const ROUTING_SCENARIOS: RoutingScenario[] = [
     // iec_c13_c14 / powercon records (de-energize first) + speakon safety
     // caution and adapter consequence — quote-faithful.
     explain:
-      'The cabinet’s power is its own separate AC power connection — a cordset matched to its inlet (IEC C13/C14 or a locking powerCON-family inlet), connected de-energized. A speakON-style connector carries loudspeaker output only: it is never an AC power connector, and no adapter between loudspeaker and AC power connections is ever acceptable.',
+      'The cabinet has its own separate AC power connection: a cordset matched to its inlet (IEC C13/C14 or a locking powerCON-family inlet). Always connect it de-energized (with the power off). A speakON-style connector carries loudspeaker output only: it is never an AC power connector, and no adapter between loudspeaker and AC power connections is ever acceptable.',
     wrongHint:
       'This is the POWER side of the cabinet. Signal and power are two separate connections on a powered loudspeaker — and loudspeaker connectors never carry AC power.',
   },
@@ -250,4 +250,4 @@ export const ROUTING_SCENARIOS: RoutingScenario[] = [
 
 /** Lesson takeaway (LessonBanner idiom). */
 export const L05_LESSON =
-  'Line level into a powered cabinet, amplifier output into a passive one, the loudspeaker cable that carries it, and the AC power that runs the cabinet are four different connections. The connector never enforces the cable behind it — verify what travels, confirm the lock de-energized, and never let loudspeaker and AC power connectors trade jobs.';
+  'Line level into a powered cabinet, amplifier output into a passive one, the loudspeaker cable that carries it, and the AC power that runs the cabinet are four different connections. The connector never guarantees the cable behind it. Check what each cable carries, confirm the lock while the line is de-energized (power off), and never use a loudspeaker connector for AC power or an AC power connector for a loudspeaker.';

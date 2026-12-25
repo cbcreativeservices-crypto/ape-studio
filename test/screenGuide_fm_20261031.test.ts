@@ -15,6 +15,7 @@
  *   5. wiring: LabShell gets the per-tab guide function, and the chip
  *      decision is pinned — a CONCEPT lab, so `accuracy={false}`.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -301,7 +302,7 @@ describe('4. the TRY THIS numbers are what the screen prints', () => {
     assert.ok(Math.abs(besselJ(0, 2) + besselJ(1, 2) - 0.801) < 0.001);
     assert.ok(Math.abs(besselJ(1, 2) - besselJ(2, 2) - 0.224) < 0.001);
     assert.match(code('modules/ape-dsp/ios/core/Generator.hpp'), /std::sin\(2\.0 \* kPi \* fmPhC_ \+ I \* std::sin\(2\.0 \* kPi \* fmPhM_\)\)/);
-    assert.match(FM_SCREEN_GUIDES.explore.seeing.join(' '), /reflected below 0 Hz, folded up; on a stick, they combine/);
+    assert.match(FM_SCREEN_GUIDES.explore.seeing.join(' '), /folded up from below 0 Hz; if two sticks meet, they combine/);
     assert.doesNotMatch(FM_SCREEN_GUIDES.explore.seeing.join(' '), /adds to/);
   });
   // Review 2026-10-31 (vetted): STRIKE has no helpKey, so the long-press line
@@ -315,7 +316,7 @@ describe('4. the TRY THIS numbers are what the screen prints', () => {
   it('PLUCK / BELL: the graph shows the strike, the sound dulls', () => {
     assert.match(s, /<SidebandGraph fc=\{carrier\} fm=\{fm\} index=\{index\}/);
     assert.match(s, /fm: \{ ratio, index, decaySec: env\.decaySec \}/);
-    assert.match(FM_SCREEN_GUIDES.explore.control.join(' '), /The graph keeps the strike’s bright start while the sound dulls toward the carrier/);
+    assert.match(FM_SCREEN_GUIDES.explore.control.join(' '), /The graph keeps the bright start; the sound dulls toward the carrier/);
   });
 });
 
@@ -347,7 +348,7 @@ describe('5. wiring + the accuracy-chip decision', () => {
     assert.match(s, /badge:\s*env\.decaySec > 0\s*\? 'SIDEBAND SPECTRUM — BESSEL AMPLITUDES Jₖ\(I\) · AT THE STRIKE'\s*: 'SIDEBAND SPECTRUM — BESSEL AMPLITUDES Jₖ\(I\) · EACH AT FC ± k·FM'/);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item FM-01): the caption drops
     // "Bessel" and the dashed case (now in the ⓘ); PLUCK/BELL still say the sticks show the strike.
-    assert.match(s, /exploreCaption=\{\s*env\.decaySec > 0\s*\? '[^']*The sticks show the strike[^']*'\s*: '[^']*each stick is one tone[^']*'/);
+    assert.match(s, /exploreCaption=\{\s*env\.decaySec > 0\s*\? '[^']*The sticks show the sound at the strike[^']*'\s*: '[^']*each stick is one tone[^']*'/);
     assert.doesNotMatch(s, /exploreCaption=\{[^}]*Bessel/);
     assert.doesNotMatch(s, /exact spectrum|THE MATH THE VOICE PLAYS|EXACT BESSEL/);
     const lessons = read('src/features/lab/guidedLessons/content.ts');

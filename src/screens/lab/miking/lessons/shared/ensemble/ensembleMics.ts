@@ -32,7 +32,7 @@ export const ENSEMBLE_MIC_TYPES: Record<string, MicType> = {
     mount: 'stand',
     examples: [{ model: 'small omni pressure condensers (the orchestral A/B example; the tree’s three omnis)', fact: 'omni capsules for a spaced pair and a tree; body drawn as the kit lessons’ pencil (104 mm, Ø 21 drawing default).', src: 'DPA-AB-ORCH' }],
     art: 'sdc',
-    blurb: 'A small condenser that hears all around: the usual choice for a spaced pair, a tree and outriggers — the ensemble with its room. Needs phantom power.',
+    blurb: 'A small condenser that hears all around: the usual choice for a spaced pair, a tree and outriggers (extra mics far out to each side). It hears the ensemble together with its room. Needs phantom power.',
   },
   arrCard: {
     id: 'arrCard',
@@ -49,7 +49,7 @@ export const ENSEMBLE_MIC_TYPES: Record<string, MicType> = {
     mount: 'stand',
     examples: [{ model: 'matched small cardioid condensers (X/Y, ORTF; section supports)', fact: 'cardioid pencils for a coincident or near-coincident pair, and for a section support aimed across three or four players.', src: 'DPA-MULTI' }],
     art: 'sdc',
-    blurb: 'A small condenser that favors what is in front of it: a coincident or near-coincident pair, or a support aimed across a few players. Needs phantom power.',
+    blurb: 'A small condenser that favors what is in front of it. Use it for a coincident or near-coincident pair, or as a support aimed across a few players. Needs phantom power.',
   },
   arrFig8: {
     id: 'arrFig8',
@@ -67,6 +67,6 @@ export const ENSEMBLE_MIC_TYPES: Record<string, MicType> = {
     mount: 'stand',
     examples: [{ model: 'a figure-8 condenser (M/S Side)', fact: 'hears front and back, rejects its sides; the Side mic of an M/S pair faces left and right.', src: 'UA-MS' }],
     art: 'sideLdc',
-    blurb: 'Hears front and back equally, with opposite polarity, and rejects its sides: turned sideways over a Mid mic it is the Side of an M/S pair. Needs phantom power.',
+    blurb: 'Hears front and back equally, with opposite polarity, and rejects its sides. Turned sideways over a Mid mic, it is the Side of an M/S pair. Needs phantom power.',
   },
 };

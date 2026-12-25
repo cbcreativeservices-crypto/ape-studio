@@ -78,7 +78,7 @@ const PAIR_TYPES = ['arrCard', 'arrOmni', 'arrFig8'];
 const tptZone = (id: string, variant: string, sid: string, start: MicPose): DocumentedZone =>
   targetZone({
     id,
-    label: 'Close on the trumpet, a little off the bell',
+    label: 'Close on the trumpet, a little off the bell’s axis',
     band: 'About 30–50 cm (12–20 in) from the bell, a little off its axis, aimed at the bell — then move it while the player plays.',
     src: 'DPA-TPT',
     quote: '30–50 cm from the bell, slightly off axis (horn_section/SOURCES.md; Batch 3 trumpet)',
@@ -91,8 +91,8 @@ const tptZone = (id: string, variant: string, sid: string, start: MicPose): Docu
     start,
     variants: [variant],
     micTypeIds: ['instDynCard', 'sdcCard'],
-    tendency: 'On the axis: brighter and more biting. A little off it: softer edges — with the same distance.',
-    checks: ['The loudest passage: no overload', 'Brightness on and off the axis', 'The sax and trombone in it'],
+    tendency: 'On the axis: brighter and more biting. A little off it: softer edges, at the same distance.',
+    checks: ['The loudest passage: no overload', 'Brightness on and off the axis', 'How much sax and trombone the mic hears'],
     prov: ill('off the bell’s axis up to 30°: the lab’s cone'),
   });
 
@@ -130,7 +130,7 @@ export const E10_ZONES: DocumentedZone[] = [
     variants: ['line'],
     micTypeIds: ['saxDynSuper', 'instDynCard'],
     tendency: 'The body and the bell together: fuller and more even across the range. Toward the bell: more focus; toward the body: more warmth and key noise.',
-    checks: ['Low and high notes', 'Key noise', 'The trumpet beside it'],
+    checks: ['Low and high notes', 'Key noise', 'How much trumpet the mic hears'],
     prov: ill('beside the bell on the right, up to 35° round it: the lab’s cone (G5-OR-3)'),
   }),
   targetZone({
@@ -149,7 +149,7 @@ export const E10_ZONES: DocumentedZone[] = [
     variants: ['line'],
     micTypeIds: ['instDynCard', 'lbRibbon'],
     tendency: 'The trombone with its low notes and some bite; clear of the slide at every position.',
-    checks: ['The slide at full extension', 'Low notes and headroom', 'The bass trombone beside it'],
+    checks: ['The slide at full extension', 'Low notes and headroom', 'How much bass trombone the mic hears'],
     prov: ill('above and beside the slide, up to 30° round it: the lab’s cone'),
   }),
   mainZone({
@@ -186,7 +186,7 @@ export const E10_MODEL = ensembleModel({
 
 /** A floor wedge in front of the trumpet, facing the player (a drawing default). */
 export const E10_WEDGES: Wedge[] = [
-  { id: 'mon', label: 'a floor monitor in front of the trumpet', short: 'MONITOR', p: v3(-1300, 0, 1300), lift: 300, faces: unit(v3(-0.15, 0, -1)), note: 'A floor wedge facing the trumpet player: turn the close mic so the wedge sits in its rejection.', prov: ill('a typical position: a drawing default') },
+  { id: 'mon', label: 'a floor monitor in front of the trumpet', short: 'MONITOR', p: v3(-1300, 0, 1300), lift: 300, faces: unit(v3(-0.15, 0, -1)), note: 'A floor wedge facing the trumpet player: turn the close mic so its rejection faces the wedge.', prov: ill('a typical position: a drawing default') },
 ];
 
 /* ── STARTING SETUPS ── */
@@ -198,16 +198,16 @@ const arRig = (id: 'xy' | 'ab' | 'ms', c: Vec3, params = {}, tilt = 10) => ({ id
 export const AR_BACK = v3(0, -1750, HORN_ARC.c.z + 150);
 
 export const E10_SETUPS: EnsembleSetup[] = [
-  { id: 'lnClose', role: 'ONE MIC PER PLAYER · CLOSE', title: 'A close mic on each player', variants: ['line'], singles: LINE_CLOSE, mics: 'Cardioid dynamics on the trumpet and both trombones, a supercardioid dynamic beside the sax — each on its own short boom stand.', start: 'Trumpet 30–50 cm (12–20 in) from the bell, a little off its axis; sax 30–60 cm out on the player’s right, aimed a third of the way up; trombones 30–60 cm from the bell, above and beside the slide.', line: 'Control for the PA and later balance; each mic also hears its neighbors. The mics are about 2:1, not 3:1 — check them together, in mono.', core: true, view: 'plan' },
-  { id: 'lnPairs', role: 'ONE MIC FOR TWO PLAYERS', title: 'A shared mic on each pair of players', variants: ['line'], singles: [sgl('p1', LN_PAIR1, 'TRUMPET + SAX', { art: 'sdc' }), sgl('p2', LN_PAIR2, 'TROMBONES', { art: 'sdc' })], mics: 'Two cardioid small condensers on tall stands, each aimed at the middle of two players.', start: 'About 0.8–1.2 m (2.5–4 ft) from the two players’ shared middle, a little above the bells.', line: 'Fewer open mics and a natural blend for each pair; one player can dominate — the players set the balance.', core: true, view: 'plan' },
-  { id: 'lnPair', role: 'SECTION PAIR · COINCIDENT', title: 'An X/Y pair in front of the line', variants: ['line'], rig: lnRig('xy', { angle: 110 }), mics: 'Two matched cardioid small condensers, capsules together, on one tall stand.', start: 'About 1.2–1.8 m (4–6 ft) in front of the line and about 2 m up, aimed at its middle; 110° to take in all four.', line: 'The section as one sound with some room — useful for a recording or a stream; on a loud stage it hears the PA too.', core: true, view: 'section' },
+  { id: 'lnClose', role: 'ONE MIC PER PLAYER · CLOSE', title: 'A close mic on each player', variants: ['line'], singles: LINE_CLOSE, mics: 'Cardioid dynamics on the trumpet and both trombones, a supercardioid dynamic beside the sax — each on its own short boom stand.', start: 'Trumpet 30–50 cm (12–20 in) from the bell, a little off its axis; sax 30–60 cm out on the player’s right, aimed a third of the way up the horn; trombones 30–60 cm from the bell, above and beside the slide.', line: 'Control for the PA and later balance; each mic also hears its neighbors. The spacing is about 2:1, not 3:1: the mics are only about twice as far from each other as from their players. Check them together, in mono.', core: true, view: 'plan' },
+  { id: 'lnPairs', role: 'ONE MIC FOR TWO PLAYERS', title: 'A shared mic on each pair of players', variants: ['line'], singles: [sgl('p1', LN_PAIR1, 'TRUMPET + SAX', { art: 'sdc' }), sgl('p2', LN_PAIR2, 'TROMBONES', { art: 'sdc' })], mics: 'Two cardioid small condensers on tall stands, each aimed at the point midway between two players.', start: 'About 0.8–1.2 m (2.5–4 ft) from the point midway between the two players, a little above the bells.', line: 'Fewer open mics and a natural blend for each pair; one player can dominate — the players set the balance.', core: true, view: 'plan' },
+  { id: 'lnPair', role: 'SECTION PAIR · COINCIDENT', title: 'An X/Y pair in front of the line', variants: ['line'], rig: lnRig('xy', { angle: 110 }), mics: 'Two matched cardioid small condensers, capsules together, on one tall stand.', start: 'About 1.2–1.8 m (4–6 ft) in front of the line and about 2 m up, aimed at its middle. Set 110° between the two mics to take in all four players.', line: 'The section as one sound with some room — useful for a recording or a stream; on a loud stage it hears the PA too.', core: true, view: 'section' },
   { id: 'lnExpanded', role: 'CLOSE MICS + SECTION PAIR', title: 'Close mics and the pair', variants: ['line'], rig: lnRig('xy', { angle: 110 }), singles: LINE_CLOSE, mics: 'The four close mics plus the X/Y pair.', start: 'Each mic at its own starting point; then the pair faded up from silence under them.', line: 'The most control; treat it as one system — solo and mute each mic, listen in mono, and check the pair adds something.', core: true, view: 'front' },
-  { id: 'lnOrtf', role: 'SECTION PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the line', variants: ['line'], rig: lnRig('ortf'), mics: 'Two cardioid small condensers 17 cm (6.7 in) apart, 110° between them.', start: 'The same place as the X/Y; move the whole pair, never its spacing.', line: 'A wider picture from time and level; check the ends of the line and the mono sum.', core: false, view: 'plan' },
+  { id: 'lnOrtf', role: 'SECTION PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the line', variants: ['line'], rig: lnRig('ortf'), mics: 'Two cardioid small condensers 17 cm (6.7 in) apart, 110° between them.', start: 'Put it where the X/Y pair goes, in front of the horns and above them; move the whole pair, but never change its spacing.', line: 'A wider picture from time and level differences; check the ends of the line and the mono sum.', core: false, view: 'plan' },
   { id: 'arcOne', role: 'ONE SECTION MIC', title: 'One mic at the center of the arc', variants: ['arc'], singles: [{ key: 'one', p: AR_C, aim: unit(sub(AR_MID, AR_C)), pattern: 'cardioid', label: 'SECTION MIC', art: 'sdc' }], mics: 'One cardioid condenser on a stand at the center, facing the middle of the arc.', start: 'At the center, about 1.5 m (5 ft) from every player, a little above the bells — the players arrange themselves for the balance.', line: 'The simplest plan: blend and no phase problems between mics. Stronger players sit a little farther back if they need to.', core: true, view: 'plan' },
   { id: 'arcXY', role: 'SECTION PAIR · COINCIDENT', title: 'An X/Y pair at the center of the arc', variants: ['arc'], rig: arRig('xy', AR_C, { angle: 110 }), mics: 'Two matched cardioid small condensers, capsules together, 110° apart.', start: 'At the center, about 1.5 m from every player, about 1.3 m up — angled to take in all four.', line: 'The section’s blend in stereo, with the room; a dependable mono sum.', core: true, view: 'section' },
   { id: 'arcAB', role: 'SECTION PAIR · SPACED', title: 'A spaced pair, a little higher', variants: ['arc'], rig: arRig('ab', AR_BACK, { spacing: 500 }, 20), mics: 'Two omni small condensers, 50 cm (20 in) apart on one bar.', start: 'Above the center, about 1.75 m up, so every player stays about 1.5–1.8 m away.', line: 'More room and width; listen for a weak middle and check mono.', core: true, view: 'section' },
-  { id: 'arcExpanded', role: 'CLOSE MICS + SECTION PAIR', title: 'Close mics on each player and the pair', variants: ['arc'], rig: arRig('xy', AR_C, { angle: 110 }), singles: ARC_CLOSE, mics: 'The X/Y pair at the center, plus a mic on each player: dynamics on the trumpet and trombone, a supercardioid beside the sax, a condenser above the tuba.', start: 'Each close mic at its own starting point — the tuba about 60 cm above its bell, a little to the side.', line: 'Isolated tracks for later balance, with the pair for the blend; listen in mono and to each mic alone.', core: true, view: 'plan' },
-  { id: 'arcMS', role: 'SECTION PAIR · MID-SIDE', title: 'A Mid-Side pair at the center', variants: ['arc'], rig: arRig('ms', AR_C), mics: 'A forward cardioid (Mid) and a sideways figure-8 (Side) just above it.', start: 'The same place; Left = Mid + Side, Right = Mid − Side.', line: 'Width set later in the matrix; the mono sum is the Mid alone.', core: false, view: 'plan' },
+  { id: 'arcExpanded', role: 'CLOSE MICS + SECTION PAIR', title: 'Close mics on each player and the pair', variants: ['arc'], rig: arRig('xy', AR_C, { angle: 110 }), singles: ARC_CLOSE, mics: 'The X/Y pair at the center, plus a mic on each player: dynamics on the trumpet and trombone, a supercardioid beside the sax, a condenser above the tuba.', start: 'Each close mic at its own starting point — the tuba about 60 cm above its bell, a little to the side.', line: 'Separate tracks for later balance, with the pair for the blend; listen in mono and to each mic alone.', core: true, view: 'plan' },
+  { id: 'arcMS', role: 'SECTION PAIR · MID-SIDE', title: 'A Mid-Side pair at the center', variants: ['arc'], rig: arRig('ms', AR_C), mics: 'A forward cardioid (Mid) and a sideways figure-8 (Side) just above it.', start: 'The same place as the X/Y pair; Left = Mid + Side, Right = Mid − Side.', line: 'You set the width later, when Mid and Side are turned into left and right; the mono sum is the Mid alone.', core: false, view: 'plan' },
 ];
 
 export const E10_PLACE: PlaceZone[] = [

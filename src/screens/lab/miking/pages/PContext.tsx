@@ -264,7 +264,7 @@ export function PContext({ lesson, art, answers, onAnswered, onInteractive, inte
       selectedId: pattern,
       onSelect: (id) => choosePattern(id as PatternId),
       sticky: true,
-      options: PATTERNS.map((p) => ({ id: p.id, label: p.label, blurb: nullAngles(p.id).length ? `${X.micNoun} with a ${p.id} pattern, drawn as a simplified shape. Its null sits at ≈ ${Math.round(nullAngles(p.id)[0])}° off the front axis.` : `${X.micNoun} with an ${p.id} pattern: it hears every direction about equally — it has no null to aim.` })),
+      options: PATTERNS.map((p) => ({ id: p.id, label: p.label, blurb: nullAngles(p.id).length ? `${X.micNoun} with a ${p.id === 'figure8' ? 'figure-8' : p.id} pattern, drawn as a simplified shape. Its null sits at ≈ ${Math.round(nullAngles(p.id)[0])}° off the front axis.` : `${X.micNoun} with an ${p.id} pattern hears every direction about equally, so it has no null to aim.` })),
     },
     {
       kind: 'options',
@@ -295,14 +295,14 @@ export function PContext({ lesson, art, answers, onAnswered, onInteractive, inte
       ]
     : [
         { k: 'SCENARIO', v: 'STUDIO' },
-        { k: 'PATTERN', v: pattern.toUpperCase() },
+        { k: 'PATTERN', v: pattern.toUpperCase().replace('FIGURE8', 'FIGURE-8') },
       ];
   const label = sceneLabel(
     rig,
     view,
     ['A'],
     live
-      ? `${wedge.label}, ${Math.round(theta)} degrees off the mic's front axis: ${shield ? `the ${shield.label} lies in the path, which this free-field (open-air) pattern ignores` : fmtIdealPickup(db)}${inNull && !shield ? ', in the rejection region' : ''}.`
+      ? `${wedge.label}, ${Math.round(theta)} degrees off the mic's front axis: ${shield ? `the direct path is blocked by the ${shield.label.replace(/^the /, '')}, and this open-air pattern ignores that` : fmtIdealPickup(db)}${inNull && !shield ? ', in the rejection region' : ''}.`
       : 'Studio: no monitor.',
   );
   const pred = lesson.predictions.context;
@@ -346,7 +346,7 @@ export function PContext({ lesson, art, answers, onAnswered, onInteractive, inte
           <Landing looking={`${X.looking} · ${wedge.short.toLowerCase()}`} prompt={X.prompt} />
           <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? X.activityDone : 'not yet'}.`}</Body>
           {shield ? (
-            <Note tone="warn">{`The ${shield.label} lies between this mic and the ${wedge.short.toLowerCase()}. ${wedge.note} The free-field pattern (open air, nothing in the way) ignores that shielding, so no pickup number is shown.`}</Note>
+            <Note tone="warn">{`The sound from this source has to pass the ${shield.label.replace(/^the /, '')} to reach the mic. ${wedge.note} The pattern shown is for open air, with nothing in the way. It ignores that shielding, so no pickup number is shown.`}</Note>
           ) : X.frontIds.includes(wedge.id) ? (
             <Note tone="warn">{wedge.note}</Note>
           ) : null}
@@ -356,12 +356,12 @@ export function PContext({ lesson, art, answers, onAnswered, onInteractive, inte
               <Note tone="ok">{X.cardioidReveal}</Note>
             ) : !nulls.length ? (
               // Omni: no null at all, so the generic "rejects most at …" line would print NaN.
-              <Note tone="ok">{`What you just saw: an omni hears every direction about equally (${fmtDb(gainDb(pattern, 180))} straight behind, the same as in front) — it has no null to aim, so turning it rejects nothing. Distance and placement do that work.`}</Note>
+              <Note tone="ok">{`What you just saw: an omni hears every direction about equally (${fmtDb(gainDb(pattern, 180))} straight behind, the same as in front) — it has no null to aim, so turning it rejects nothing. Use distance and placement to keep unwanted sound down instead.`}</Note>
             ) : pattern === 'figure8' ? (
               // Figure-8: the null is at the SIDES (90°) and the rear lobe is full pickup.
               <Note tone="ok">{`What you just saw: a figure-8 rejects most at its sides (≈ ${Math.round(nulls[0])}° off the front axis), and its rear hears as much as its front (${fmtDb(gainDb(pattern, 180))} there). Its rear is not a rejection zone.`}</Note>
             ) : (
-              <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but OFF the axis — and has a pickup lobe directly behind (${fmtDb(gainDb(pattern, 180))} there). The rear is not a universal rejection zone.`}</Note>
+              <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but OFF the axis — and has a pickup lobe directly behind (${fmtDb(gainDb(pattern, 180))} there). So straight behind is not always where a mic hears least.`}</Note>
             )
           ) : null}
           <Note>{X.shieldNote}</Note>

@@ -653,10 +653,10 @@ export function HarmonicStems({
               <Text style={styles.sheetNote}>
                 {canSolo
                   ? detail.n === soloN
-                    ? `SOLO H${detail.n} · ${detail.n * f0} Hz sine — this harmonic alone as a real sine; ${
+                    ? `SOLO H${detail.n} · ${detail.n * f0} Hz sine — this harmonic is playing alone; ${
                         // Same split as HarmonicsView's SOLO status: engine ≥ 3 has the additive mixture.
                         ApeDsp.engineVersion() >= 3
-                          ? 'the header ▶ sounds the full mixture.'
+                          ? 'the header ▶ plays the full mixture.'
                           : 'this version of the app can’t play the full mixture.'
                       }`
                     : 'SOLO plays this harmonic alone as a real sine at its exact frequency.'

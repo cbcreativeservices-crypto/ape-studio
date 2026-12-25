@@ -118,7 +118,7 @@ export function GroupsArt({ comp, pull }: { comp: GroupComp; pull: GroupPull }) 
       h={364}
       a11y={`Kick, snare and percussion channel strips wire into a drum subgroup, which feeds the mix bus. A VCA strip is linked to the three channels by a dashed control line only — no audio reaches it. ${
         comp === 'bus' ? 'One compressor sits on the drum subgroup insert.' : comp === 'each' ? 'A compressor sits on each drum channel insert.' : 'No compressor anywhere.'
-      } ${pull === 'vca' ? 'The VCA is pulled down 6 dB: each channel plays 6 dB lower, shown as a dashed ghost cap, and its post-fader send drops with it.' : pull === 'sub' ? 'The subgroup fader is pulled down 6 dB, after the subgroup compressor; the channels and their sends are untouched.' : ''}`}
+      } ${pull === 'vca' ? 'The VCA is pulled down 6 dB: each channel plays 6 dB lower, shown as a see-through second fader cap, and its post-fader send drops with it.' : pull === 'sub' ? 'The subgroup fader is pulled down 6 dB, after the subgroup compressor; the channels and their sends are untouched.' : ''}`}
     >
       {/* the VCA's control link: dashed, no arrowhead of audio — it moves gain */}
       <Wire pts={[{ x: vca.x + vca.w / 2, y: vca.y }, { x: vca.x + vca.w / 2, y: ctlY }, { x: chs[0].x + 23, y: ctlY }]} color={ART.control} dashed arrow={false} width={1.2} />
@@ -186,18 +186,18 @@ export function groupsPullReadout(pull: GroupPull, comp: GroupComp): string {
         : comp === 'each'
           ? ' Each channel’s own compressor sits BEFORE its fader, so it works exactly as before.'
           : '';
-    return `VCA −6 dB: each drum CHANNEL plays 6 dB lower (the yellow ghost caps) — so its post-fader reverb send drops 6 dB too.${c}`;
+    return `VCA −6 dB: each drum CHANNEL plays 6 dB lower (the see-through yellow fader caps) — so its post-fader reverb send drops 6 dB too.${c}`;
   }
   if (pull === 'sub') {
     const c =
       comp === 'bus'
-        ? ' The fader sits AFTER the drum bus compressor, so its drive is untouched.'
+        ? ' The fader sits AFTER the drum bus compressor, so the compressor works just as hard as before.'
         : comp === 'each'
           ? ' The channels’ own compressors are upstream and untouched.'
           : '';
     return `SUBGROUP −6 dB: the summed drums drop 6 dB at the drum bus fader — the channels and their sends are untouched.${c}`;
   }
-  return 'Pull one or the other 6 dB and watch where the gain change happens.';
+  return 'Pull one or the other down 6 dB and watch where the gain change happens.';
 }
 
 /* ════ p5 · advanced aux routing ══════════════════════════════════════════ */
@@ -362,7 +362,7 @@ export function ParallelArt({ mode }: { mode: ParallelMode }) {
         </G>
       ) : (
         <T x={190} y={110} color={ART.inkDim} ls={0.8}>
-          EMPTY INSERT — THE DRUM GOES STRAIGHT ON
+          EMPTY INSERT — STRAIGHT TO THE FADER
         </T>
       )}
       {wet ? <CompFace x={comp.x} y={comp.y} w={comp.w} settings={CRUSH} title={mode === 'parallel' ? 'PARALLEL PATH · MAKE-UP: AUTO' : 'IN SERIES · MAKE-UP: AUTO'} /> : null}
@@ -400,7 +400,7 @@ export function BusChainArt({ chain }: { chain: BusChain }) {
       h={216}
       a11y={
         on
-          ? `Mix bus chain: a compressor at threshold ${chain.comp!.thresholdDb} dB, ratio ${chain.comp!.ratio} to 1, attack ${chain.comp!.attackMs} milliseconds, release ${chain.comp!.releaseMs} milliseconds, then ${chain.driveDb} dB of soft drive. The curve shows output against input: above the threshold the line bends to 1 over ${chain.comp!.ratio}.`
+          ? `Mix bus chain: a compressor at threshold ${chain.comp!.thresholdDb} dB, ratio ${chain.comp!.ratio} to 1, attack ${chain.comp!.attackMs} milliseconds, release ${chain.comp!.releaseMs} milliseconds, then ${chain.driveDb} dB of soft drive. The curve shows output against input: above the threshold, the output rises only 1 dB for every ${chain.comp!.ratio} dB of input.`
           : 'Mix bus chain bypassed: no compressor, no drive; the curve is a straight one-to-one line.'
       }
     >
@@ -483,7 +483,7 @@ export function NullTestArt({ result }: { result: { linear: number; withBus: num
       <Strip {...full} name="FULL MIX" db={0} cap="master" pan={null} inserts={['COMP']} insertOn={0} />
       <Btn x={full.x + full.w / 2 - 3} y={full.y + 24} lit={ART.amber} />
       <T x={full.x + full.w / 2} y={14} color={ART.amber} ls={0.3}>
-        COMP: 2ND RUN ONLY
+        COMP: 2ND TEST ONLY
       </T>
       {/* the residue meters */}
       {meters.map((m) => (

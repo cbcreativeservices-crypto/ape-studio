@@ -49,7 +49,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['MIC-LEVEL AUDIO', 'LINE-LEVEL AUDIO', 'LOUDSPEAKER-LEVEL AUDIO', 'DIGITAL AUDIO'],
         correct: 'MIC-LEVEL AUDIO',
         explain:
-          'A microphone puts out mic-level analog audio — thousandths of a volt, the most fragile signal in the room. The mixer’s preamp raises it to working level; every later choice protects that signal on its way there.',
+          'A microphone puts out mic-level analog audio — thousandths of a volt, the most fragile signal in the room. The mixer’s preamp raises it to working level. Each choice that follows protects the signal on its way to the mixer.',
         hint: 'Think about the LEVEL of what leaves a microphone before any electronics have touched it.',
       },
       {
@@ -57,19 +57,19 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['3-PIN XLR', '1/4-INCH TS', 'RCA (PHONO)', 'SPEAKON-STYLE TWIST-LOCK'],
         correct: '3-PIN XLR',
         explain:
-          'The de-facto professional standard for microphone connections: a balanced connection that rejects interference over long runs, in a rugged latching shell that will not pull out by accident.',
+          'The 3-pin XLR is the professional standard for microphones. It makes a balanced connection that rejects interference over long runs, and its rugged latching shell will not pull out by accident.',
         hint: 'The professional microphone connection is balanced — and it latches.',
       },
       {
-        prompt: 'What construction belongs behind those plugs?',
+        prompt: 'What cable construction belongs between those plugs?',
         options: ['SHIELDED TWISTED PAIR', 'TWO HEAVY UNSHIELDED CONDUCTORS', '75-OHM COAX', 'FOUR TWISTED PAIRS'],
         correct: 'SHIELDED TWISTED PAIR',
         explain:
-          'Conventional microphone cable is a shielded twisted pair — two conductors for the balanced pair plus an overall shield. The connector does not guarantee the construction: an unknown cable is verified, not assumed.',
+          'Conventional microphone cable is a shielded twisted pair — two conductors for the balanced pair plus an overall shield. The connector does not guarantee the construction, so check an unknown cable before you trust it.',
         hint: 'A balanced pair needs two signal conductors — and a shield around them.',
       },
       {
-        prompt: 'Phantom power is on and the channel is live. Before unplugging?',
+        prompt: 'Phantom power is on and the channel is live. What do you do before unplugging?',
         options: ['MUTE, PHANTOM OFF, PAUSE, THEN UNPLUG', 'JUST PULL — THE LATCH RELEASED', 'ONLY NUDGE THE MASTER FADER DOWN', 'NOTHING — XLR IS HOT-SAFE'],
         correct: 'MUTE, PHANTOM OFF, PAUSE, THEN UNPLUG',
         explain:
@@ -91,31 +91,31 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['INSTRUMENT-LEVEL AUDIO', 'MIC-LEVEL AUDIO', 'LINE-LEVEL AUDIO', 'LOUDSPEAKER-LEVEL AUDIO'],
         correct: 'INSTRUMENT-LEVEL AUDIO',
         explain:
-          'A passive pickup produces instrument-level audio that wants a high-impedance input — exactly what a DI box provides before converting the signal for the mic line.',
-        hint: 'Usually stronger than mic level and weaker than line level (active pickups can reach line level) — and picky about the input that receives it.',
+          'A passive pickup produces instrument-level audio that needs a high-impedance input, which is what a DI box provides before converting the signal for the mic line.',
+        hint: 'Usually stronger than mic level and weaker than line level (active pickups can reach line level). It needs the right kind of input.',
       },
       {
         prompt: 'Which connector?',
         options: ['1/4-INCH TS', '3-PIN XLR', '3.5 MM TRS (MINI)', 'RCA (PHONO)'],
         correct: '1/4-INCH TS',
         explain:
-          'The universal instrument-world connector — rugged, simple, and exactly what DI box inputs expect. Two contacts: the tip carries the signal, the sleeve doubles as return path and shield.',
-        hint: 'The instrument world runs on one rugged two-contact plug.',
+          'The 1/4-inch TS plug is the usual connector for instruments. It is rugged and simple, and it fits the input of a DI box. It has two contacts: the tip carries the signal, and the sleeve is both the return path and the shield.',
+        hint: 'Most electric instruments use the same rugged plug with two contacts.',
       },
       {
         prompt: 'Which cable construction?',
         options: ['SHIELDED INSTRUMENT CABLE', 'UNSHIELDED SPEAKER CABLE', 'FOUR TWISTED PAIRS', 'OPTICAL FIBER'],
         correct: 'SHIELDED INSTRUMENT CABLE',
         explain:
-          'Instrument cable is a single small-gauge conductor inside a shield, built to move a tiny high-impedance signal quietly. A speaker cable wearing the identical TS plug is two heavier unshielded conductors — the jacket printing and the construction tell them apart, never the plug.',
+          'Instrument cable is a single small-gauge conductor inside a shield, built to carry a tiny high-impedance signal without picking up much noise. A speaker cable can have the same TS plug, but inside are two heavier conductors with no shield. The jacket printing and the construction tell the two cables apart, never the plug.',
         hint: 'A tiny high-impedance signal needs a shield around it.',
       },
       {
-        prompt: 'A lead in the bag has identical TS plugs, but its jacket reads SPEAKER. Use it?',
+        prompt: 'A cable in the bag has identical TS plugs, but its jacket reads SPEAKER. Should you use it?',
         options: ['NO — NO SHIELD, IT WILL HUM', 'YES — THE PLUGS MATCH', 'YES, IF THE RUN IS SHORT'],
         correct: 'NO — NO SHIELD, IT WILL HUM',
         explain:
-          'A speaker cable used for an instrument has no shield, so it hums and buzzes — noise, not damage. The identical plug is exactly why the jacket printing must be read before patching.',
+          'A speaker cable used for an instrument has no shield, so it hums and buzzes. It adds noise but does no damage. The plugs look the same, so always read the jacket printing before patching.',
         hint: 'Same plug, different cable — what does a missing shield do to a tiny signal?',
       },
     ],
@@ -133,32 +133,32 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['MIC-LEVEL AUDIO (BALANCED)', 'INSTRUMENT-LEVEL AUDIO', 'LOUDSPEAKER-LEVEL AUDIO', 'NETWORKED AUDIO'],
         correct: 'MIC-LEVEL AUDIO (BALANCED)',
         explain:
-          'The DI converts the instrument signal for the mic line — a balanced output ready for a stage box channel and the console preamp at the far end of the snake.',
+          'The DI turns the instrument signal into a balanced, mic-level signal. It is ready for a stage box channel and the mixer’s preamp at the far end of the snake (the multi-channel cable from the stage box).',
         hint: 'A DI converts the signal FOR a specific kind of line — which one?',
       },
       {
-        prompt: 'Which connector into the stage box channel?',
+        prompt: 'Which connector goes into the stage box channel?',
         options: ['3-PIN XLR', '1/4-INCH TS', 'ETHERNET 8P8C', 'RCA (PHONO)'],
         correct: '3-PIN XLR',
         explain:
           'DI box outputs feed stage box and snake channels on 3-pin XLR — the balanced professional standard, with contacts recessed and protected inside a rugged body.',
-        hint: 'Stage box channels speak the professional balanced standard.',
+        hint: 'Stage box channels use the professional balanced connector.',
       },
       {
-        prompt: 'Construction for the run across the stage?',
+        prompt: 'Which cable construction suits the run across the stage?',
         options: ['SHIELDED TWISTED PAIR', 'UNSHIELDED SPEAKER CABLE', '75-OHM COAX'],
         correct: 'SHIELDED TWISTED PAIR',
         explain:
-          'Shielded twisted pair — the balanced connection rejects interference over long cable runs, which is the whole point of getting onto the mic line in the first place.',
+          'The balanced connection on a shielded twisted pair rejects interference over long cable runs. That is a main reason to use a DI box.',
         hint: 'The reason to go balanced is what happens over DISTANCE.',
       },
       {
-        prompt: 'The lead crosses the stage floor under foot traffic. What retention does XLR give you?',
+        prompt: 'The lead crosses the stage floor where people walk. What holds an XLR plug in place?',
         options: ['A LATCH — CLICK IN, THEN CHECK', 'FRICTION ONLY — TAPE IT DOWN', 'A TWIST-LOCK COLLAR', 'A SCREW RING'],
         correct: 'A LATCH — CLICK IN, THEN CHECK',
         explain:
-          'XLR latches: push in until the latch clicks, and a locked plug will not pull free without pressing the release tab. That is what keeps a floor run connected under traffic.',
-        hint: 'One of these families clicks in and holds until a release tab is pressed.',
+          'Push an XLR plug in until the latch clicks. Once it is locked, it will not pull free unless you press the release tab. That keeps a cable on the floor connected when people walk by.',
+        hint: 'One of these clicks in and holds until you press a release tab.',
       },
     ],
   },
@@ -175,7 +175,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['LINE-LEVEL AUDIO', 'LOUDSPEAKER-LEVEL AUDIO', 'AC POWER', 'NETWORKED AUDIO'],
         correct: 'LINE-LEVEL AUDIO',
         explain:
-          'A powered loudspeaker amplifies INSIDE the cabinet, so the mixer sends it line-level audio. Its power arrives separately, from the wall — two connections, two different things traveling.',
+          'A powered loudspeaker amplifies INSIDE the cabinet, so the mixer sends it line-level audio. Its power comes separately, from the wall. So the cabinet has two connections, one for the signal and one for the power.',
         hint: 'Where does the amplification happen in a POWERED cabinet?',
       },
       {
@@ -183,23 +183,23 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['3-PIN XLR', 'SPEAKON-STYLE TWIST-LOCK', 'POWERCON-FAMILY', 'BANANA PLUGS'],
         correct: '3-PIN XLR',
         explain:
-          'A line-level feed to a powered loudspeaker typically rides 3-pin XLR into the cabinet’s input panel. speakON-style connectors carry amplifier output only — they are not how line level reaches a powered box.',
+          'A line-level feed to a powered loudspeaker typically uses 3-pin XLR at the cabinet’s input panel. speakON-style connectors carry amplifier output only — they are not how line level reaches a powered box.',
         hint: 'This is a line-level SIGNAL connection — not amplifier output, and not AC power.',
       },
       {
-        prompt: 'Construction?',
+        prompt: 'Which cable construction?',
         options: ['SHIELDED TWISTED PAIR', 'TWO HEAVY UNSHIELDED CONDUCTORS', 'FOUR TWISTED PAIRS'],
         correct: 'SHIELDED TWISTED PAIR',
         explain:
           'A balanced shielded twisted pair carries the line feed and rejects interference across the room. Heavy unshielded conductors belong to amplifier outputs — a different connection entirely.',
-        hint: 'Line level over distance wants the same construction every balanced signal does.',
+        hint: 'A line-level signal on a long run needs the same construction as any balanced signal.',
       },
       {
-        prompt: 'Someone offers a speakON-style lead — “it locks, even better.” Use it?',
+        prompt: 'Someone offers you a speakON-style lead and says, “It locks, so it is even better.” Should you use it?',
         options: ['NO — WRONG CONNECTION ENTIRELY', 'YES — LOCKING IS ALWAYS BETTER', 'YES, WITH AN ADAPTER'],
         correct: 'NO — WRONG CONNECTION ENTIRELY',
         explain:
-          'A line-level feed to a powered loudspeaker and an amplifier output to a passive one are different connections. speakON-style connectors carry amplifier output only — a different shell entirely that cannot land on a mic or line input. The answer is the correct lead, never an adapter.',
+          'A line-level feed to a powered loudspeaker and an amplifier output to a passive one are different connections. speakON-style connectors carry amplifier output only, and their shell does not fit a mic or line input. Use the correct lead, never an adapter.',
         hint: 'Twist-locks of that family carry amplifier output — what is THIS connection carrying?',
       },
     ],
@@ -217,28 +217,28 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['LINE-LEVEL AUDIO', 'LOUDSPEAKER-LEVEL AUDIO', 'MIC-LEVEL AUDIO', 'AC POWER'],
         correct: 'LINE-LEVEL AUDIO',
         explain:
-          'Line level is the working level professional gear trades in — the mixer’s output feeds the amplifier’s input at line level. Loudspeaker level does not exist until the amplifier has done its work.',
+          'Line level is the normal working level between pieces of professional gear. The mixer’s output feeds the amplifier’s input at line level. Loudspeaker level does not exist until the amplifier has done its work.',
         hint: 'Loudspeaker level only exists AFTER this box does its job.',
       },
       {
-        prompt: 'Which connector into the amplifier?',
+        prompt: 'Which connector goes into the amplifier?',
         options: ['3-PIN XLR', '1/4-INCH TRS (BALANCED)', '1/4-INCH TS', 'SPEAKON-STYLE TWIST-LOCK'],
         correct: '3-PIN XLR',
         accept: ['1/4-INCH TRS (BALANCED)'],
         explain:
-          'Mixer outputs feed amplifier and processor inputs on 3-pin XLR — balanced and latching. Also defensible: a balanced 1/4-inch TRS line connection where the equipment provides it; the trade-off is friction-only retention, no latch.',
+          'Mixer outputs feed amplifier and processor inputs on 3-pin XLR — balanced and latching. Also acceptable: a balanced 1/4-inch TRS line connection where the equipment provides it. The trade-off is that only friction holds the plug in, because it has no latch.',
         hint: 'Balanced line comes in two common shapes — one latches, one does not. Neither has just two contacts.',
       },
       {
-        prompt: 'Construction?',
+        prompt: 'Which cable construction?',
         options: ['SHIELDED TWISTED PAIR', 'TWO HEAVY UNSHIELDED CONDUCTORS', 'OPTICAL FIBER'],
         correct: 'SHIELDED TWISTED PAIR',
         explain:
-          'Balanced line runs ride a shielded twisted pair — two conductors plus shield. Save the heavy unshielded conductors for the OTHER side of the amplifier.',
+          'Balanced line signals travel on a shielded twisted pair: two conductors plus a shield. Save the heavy unshielded conductors for the OTHER side of the amplifier.',
         hint: 'This is still a signal connection — the loudspeaker side comes later.',
       },
       {
-        prompt: 'Patching this line during show prep — the discipline?',
+        prompt: 'You are patching this line during show prep. What is the right way to do it?',
         options: ['MUTE THE CHANNEL FIRST', 'PATCH IT HOT — LINE LEVEL IS HARMLESS', 'YANK IT FAST SO THE POP IS SHORT'],
         correct: 'MUTE THE CHANNEL FIRST',
         explain:
@@ -269,23 +269,23 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         correct: 'SPEAKON-STYLE TWIST-LOCK',
         accept: ['BINDING POSTS / BANANA PLUGS'],
         explain:
-          'speakON-style connectors are built for the job: enclosed, touch-protected contacts and a positive twist-lock. Also defensible: binding posts taking bananas, spades or bare wire on hi-fi and studio amplifiers — the trade-off is exposed conductors, no lock, and a power-down-first handling rule.',
-        hint: 'Amplifier output wants enclosed locking contacts — or the exposed-terminal tradition that demands far more care.',
+          'speakON-style connectors are built for the job: enclosed, touch-protected contacts and a positive twist-lock. Also acceptable: binding posts on hi-fi and studio amplifiers, which take banana plugs, spade terminals or bare wire. The trade-off is that the conductors are exposed and nothing locks, so you must always power down first.',
+        hint: 'Look for enclosed contacts that lock. Exposed terminals also work, but they need far more care.',
       },
       {
-        prompt: 'Cable construction?',
+        prompt: 'Which cable construction?',
         options: ['TWO HEAVY UNSHIELDED CONDUCTORS', 'SHIELDED INSTRUMENT CABLE', 'SHIELDED TWISTED PAIR', 'FOUR TWISTED PAIRS'],
         correct: 'TWO HEAVY UNSHIELDED CONDUCTORS',
         explain:
-          'Loudspeaker cable is two heavier unshielded conductors, sized for the current, the run length and the load. The connector does not enforce this — the cable itself must be verified, not assumed from the plug.',
-        hint: 'Amplifier current needs conductor, not shielding.',
+          'Loudspeaker cable is two heavier unshielded conductors, sized for the current, the run length and the load. The connector does not guarantee this, so check the cable itself and do not judge it by the plug.',
+        hint: 'Amplifier current needs thick wire, not shielding.',
       },
       {
-        prompt: 'Connecting the cabinet — the safe sequence?',
+        prompt: 'What is the safe order for connecting the cabinet?',
         options: ['MUTE OR POWER DOWN → CONNECT → CONFIRM THE LOCK', 'CONNECT WHILE DRIVEN — IT LOCKS ANYWAY', 'VOLUME AT HALF IS ENOUGH'],
         correct: 'MUTE OR POWER DOWN → CONNECT → CONFIRM THE LOCK',
         explain:
-          'Stop the signal before making or breaking a loudspeaker line — separating a driven line can arc across the contacts, and no speakON-style connector is rated to break a driven load (“NOT FOR INTERRUPTING CURRENT”). Insert, twist until it clicks, then confirm with a gentle tug while the line is still muted.',
+          'Stop the signal before you connect or disconnect a loudspeaker line. Pulling the plug while the amplifier is driving the loudspeaker can cause an arc across the contacts, and no speakON-style connector is rated to be connected or disconnected that way (the maker’s instructions say “NOT FOR INTERRUPTING CURRENT”). Insert, twist until it clicks, then confirm with a firm tug while the line is still muted.',
         hint: 'What happens across contacts that separate while a loudspeaker line is driven?',
       },
     ],
@@ -304,15 +304,15 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         correct: 'DIGITAL AUDIO AS DATA',
         accept: ['POWER + DATA TOGETHER'],
         explain:
-          'The audio crosses as computer data — digital audio over USB. Also defensible: many interfaces draw their power back up the very same cable, which makes the connection a power-and-data hybrid.',
-        hint: 'No analog level fits here — think about what a computer port actually speaks.',
+          'The audio crosses as computer data — digital audio over USB. POWER + DATA TOGETHER is also a fair answer: many interfaces draw their power from the computer over the same cable that carries the data.',
+        hint: 'No analog level fits here — think about what a computer port actually sends and receives.',
       },
       {
         prompt: 'Which connector family?',
         options: ['USB — TYPE-C OR TYPE-B, PER THE INTERFACE', 'HDMI', 'TOSLINK OPTICAL', 'ETHERNET 8P8C'],
         correct: 'USB — TYPE-C OR TYPE-B, PER THE INTERFACE',
         explain:
-          'Audio interfaces connect over USB: many wear USB-C, desktop units often wear the squarish Type-B, and the host end of the cable is Type-A or C. The interface’s own USB port decides which cable — either way, the connection does the same job.',
+          'Audio interfaces connect over USB: many have USB-C, desktop units often have the squarish Type-B, and the computer end of the cable is Type-A or Type-C. The interface’s own USB port decides which cable you need. Either way, the connection does the same job.',
         hint: 'The peripheral end matches the interface; the host end matches the computer.',
       },
       {
@@ -320,16 +320,16 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['A DATA-CAPABLE CABLE, NOT CHARGE-ONLY', 'THE THICKEST CABLE AVAILABLE', 'ANY CABLE THAT FITS THE PORTS'],
         correct: 'A DATA-CAPABLE CABLE, NOT CHARGE-ONLY',
         explain:
-          'Charge-only cables omit the data pair entirely and look identical from outside. One on an audio interface powers the device but never connects it — test or label cables so the data cables stay identifiable.',
-        hint: 'Two identical-looking USB cables can differ by an entire missing pair.',
+          'Charge-only cables omit the data pair entirely and look identical from outside. With a charge-only cable, an audio interface gets power but never connects to the computer. Test or label your cables so you can tell which ones carry data.',
+        hint: 'Two USB cables can look identical even though one of them is missing a whole pair of wires.',
       },
       {
-        prompt: 'Mid-session you need to unplug the interface. What first?',
+        prompt: 'Mid-session you need to unplug the interface. What do you do first?',
         options: ['STOP THE AUDIO SOFTWARE, THEN UNPLUG', 'JUST PULL — USB IS HOT-PLUGGABLE', 'SHUT THE WHOLE COMPUTER DOWN'],
         correct: 'STOP THE AUDIO SOFTWARE, THEN UNPLUG',
         explain:
           'USB is designed for live connection and removal — but close or stop the audio software gracefully before unplugging an audio interface, to avoid dropouts and driver errors.',
-        hint: 'The connector is hot-safe by design; the SESSION is what needs protecting.',
+        hint: 'A USB connector is made to be unplugged while the computer is running. It is your SESSION that needs protecting.',
       },
     ],
   },
@@ -355,23 +355,23 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         correct: '1/4-INCH TRS (BALANCED)',
         accept: ['3-PIN XLR'],
         explain:
-          'Both balanced choices are correct: 1/4-inch TRS from the interface’s line outputs, or 3-pin XLR where both ends provide it. The trade-off — XLR adds a latch; TRS is more compact but friction-only. A TS plug would seat too, but it grounds the ring and the connection silently runs unbalanced.',
-        hint: 'Two balanced shapes are defensible here — the two-contact plug is not one of them.',
+          'Both balanced choices are correct: 1/4-inch TRS from the interface’s line outputs, or 3-pin XLR where both ends provide it. The trade-off: XLR adds a latch, while TRS is more compact but only friction holds it in. A TS plug would fit too, but it grounds the ring, so the connection becomes unbalanced without any warning.',
+        hint: 'Two balanced connectors work here — the two-contact plug is not one of them.',
       },
       {
-        prompt: 'Construction?',
+        prompt: 'Which cable construction?',
         options: ['SHIELDED TWISTED PAIR', 'UNSHIELDED SPEAKER CABLE', 'OPTICAL FIBER'],
         correct: 'SHIELDED TWISTED PAIR',
         explain:
-          'Balanced use conventionally rides a shielded twisted pair — two conductors plus shield. Speaker cable belongs to amplifier outputs, and a powered monitor’s input is a line input.',
+          'A balanced signal normally travels on a shielded twisted pair: two conductors plus a shield. Speaker cable belongs to amplifier outputs, and a powered monitor’s input is a line input.',
         hint: 'Line level in, amplification inside — which side of the amplifier is this cable on?',
       },
       {
-        prompt: 'Connecting the monitors — discipline?',
+        prompt: 'What is the right way to connect the monitors?',
         options: ['MUTE OR TURN THE LEVEL DOWN FIRST', 'CONNECT HOT AT WORKING VOLUME', 'NO RULE — LINE LEVEL IS TOO SMALL TO MATTER'],
         correct: 'MUTE OR TURN THE LEVEL DOWN FIRST',
         explain:
-          'The contacts bridge on the way in and out, popping through the system — and monitors point straight at your ears. Mute the channel or turn the level down before connecting or disconnecting.',
+          'As a plug goes in or out, it can briefly join contacts that should stay apart. That sends a pop through the system — and monitors point straight at your ears. Mute the channel or turn the level down before connecting or disconnecting.',
         hint: 'The pop goes wherever the output points — where does THIS output point?',
       },
     ],
@@ -389,7 +389,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['CLOCK / SYNC — NO AUDIO AT ALL', 'DIGITAL AUDIO', 'CONTROL DATA', 'LINE-LEVEL AUDIO'],
         correct: 'CLOCK / SYNC — NO AUDIO AT ALL',
         explain:
-          'Word clock carries no audio — it is the timing pulse that keeps every digital device sampling in step. Losing it causes clicks and drift, not silence in the audio.',
+          'Word clock carries no audio — it is the timing pulse that keeps every digital device sampling in step. Losing it can cause clicks, drift, dropouts or brief mutes in the audio.',
         hint: 'This cable never carries a single sample of audio.',
       },
       {
@@ -397,24 +397,24 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['BNC', 'RCA (PHONO)', '3-PIN XLR', 'TOSLINK OPTICAL'],
         correct: 'BNC',
         explain:
-          'BNC is the standard connector for word clock — a bayonet lock that is fast, positive and vibration-resistant: push, quarter-twist to the stop, and a gentle pull-back confirms it.',
+          'BNC is the standard connector for word clock — a secure bayonet lock that is quick to use and resists vibration. Push it on, give it a quarter twist to the stop, then pull back gently to check that it is locked.',
         hint: 'The clock connector locks with a quarter-twist bayonet collar.',
       },
       {
-        prompt: 'Which cable behind it?',
+        prompt: 'Which cable goes with it?',
         options: ['75-OHM COAX, AS THE SYSTEM SPECIFIES', 'ANY COAX WITH THE RIGHT PLUG', 'SHIELDED TWISTED PAIR', 'FOUR TWISTED PAIRS'],
         correct: '75-OHM COAX, AS THE SYSTEM SPECIFIES',
         explain:
-          'Word clock I/O is commonly a 75-ohm system, and 50-ohm and 75-ohm cables look nearly identical and mate physically. Impedance is invisible to the eye and to a continuity tester alike — the jacket printing and the equipment manuals govern.',
+          'Word clock I/O is commonly a 75-ohm system. But 50-ohm and 75-ohm cables look nearly identical, and their connectors fit each other. You cannot see impedance, and a continuity tester cannot measure it, so go by the jacket printing and the equipment manuals.',
         hint: 'The property that matters here cannot be seen — or measured with a continuity tester.',
       },
       {
-        prompt: 'One more check before the session?',
-        options: ['TERMINATION PER THE MANUALS; PATCH ONLY BETWEEN TAKES', 'NOTHING — CLOCK LINES ARE CASUAL', 'RE-PATCH FREELY DURING TAKES'],
+        prompt: 'What care does the clock line need?',
+        options: ['TERMINATION PER THE MANUALS; PATCH ONLY BETWEEN TAKES', 'NONE — CLOCK LINES ARE NOT SENSITIVE', 'RE-PATCH FREELY DURING TAKES'],
         correct: 'TERMINATION PER THE MANUALS; PATCH ONLY BETWEEN TAKES',
         explain:
-          'Whether a clock chain needs a termination at the last device — or a device self-terminates via a switch — varies by product: the manuals govern. And re-patch clock lines only between takes: every slaved device unlocks and re-locks when the line is interrupted, producing clicks, dropouts or brief mutes.',
-        hint: 'Two words: termination — and the TIMING of the patch itself.',
+          'Some clock chains need a termination (a load that closes off the end of the line) at the last device, and some devices have a switch for it. It varies by product, so follow the manuals. Re-patch clock lines only between takes: when the line is interrupted, every device that follows the clock loses its lock and has to lock again, which causes clicks, dropouts or brief mutes.',
+        hint: 'Two things matter: the termination, and the TIMING of the patch itself.',
       },
     ],
   },
@@ -440,7 +440,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         correct: '8P8C MODULAR (ETHERNET)',
         accept: ['ETHERCON-STYLE LOCKING SHELL'],
         explain:
-          'The connection is Ethernet on the 8P8C modular plug. Also defensible — and the stage-worthy choice: an etherCON-style locking shell around the same connection. It adds a positive lock and impact protection, and changes nothing electrical.',
+          'The connection is Ethernet on the 8P8C modular plug. Also acceptable — and the better choice for the stage: an etherCON-style locking shell around the same connection. It adds a positive lock and impact protection, and changes nothing electrical.',
         hint: 'It is a network connection — with an optional stage-armored version of the same plug.',
       },
       {
@@ -448,16 +448,16 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['THE CATEGORY THE SYSTEM CALLS FOR, WIREMAP-TESTED', 'ANY CORD WITH THE RIGHT PLUG', 'A TELEPHONE CORD — IT FITS', 'COAX WITH ADAPTERS'],
         correct: 'THE CATEGORY THE SYSTEM CALLS FOR, WIREMAP-TESTED',
         explain:
-          'Cable category (Cat 5e, 6, 6A…) sets the speed and distance a run supports, and the plug looks identical on every grade. The wiremap matters too: a split pair passes simple continuity yet fails at speed. Some audio transports carry stricter cable and length requirements than office networking — the system manual governs.',
+          'Cable category (Cat 5e, 6, 6A…) sets the speed and distance a run supports, and the plug looks identical on every grade. The wiremap (which wire goes to which pin) matters too: if the wires are paired wrongly (a split pair), the cable can pass a simple continuity test and still fail at full speed. Some audio transports carry stricter cable and length requirements than office networking, so follow the system manual.',
         hint: 'The plug is identical on every grade of this cable — so what actually differs?',
       },
       {
-        prompt: 'Both ends have the port. Compatibility proven?',
+        prompt: 'Both ends have the same port. Does that prove they are compatible?',
         options: ['NO — THE PROTOCOL DECIDES; CHECK LABELS AND DOCS', 'YES — MATCHING PORTS MEAN MATCHING SYSTEMS', 'YES, IF THE LINK LIGHT COMES ON'],
         correct: 'NO — THE PROTOCOL DECIDES; CHECK LABELS AND DOCS',
         explain:
           'The connector proves nothing about the protocol: audio-over-IP systems, digital snake protocols and plain office networking all use the same plug. A link may even show activity yet pass no usable audio — identify ports from labels and documentation, not shape.',
-        hint: 'The lab’s principle at full strength: fitting proves what, exactly?',
+        hint: 'Remember the main idea of this lab: what does a good fit really prove?',
       },
     ],
   },
@@ -482,11 +482,11 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['MIDI 5-PIN DIN', '3-PIN XLR', 'RCA (PHONO)', 'BNC'],
         correct: 'MIDI 5-PIN DIN',
         explain:
-          'The MIDI 5-pin DIN — a one-way, opto-isolated current loop that has kept decades of instruments interoperating. The cable can physically resemble audio cabling; the systems are unrelated.',
-        hint: 'Five slim pins in a round shell, with decades of instruments behind it.',
+          'The MIDI 5-pin DIN has connected instruments for decades. Its signal goes one way only, and it is opto-isolated: it crosses inside the receiver as light, not as electricity. The cable can look like an audio cable, but the two systems are unrelated.',
+        hint: 'Look for five slim pins in a round shell. Instruments have used this plug for decades.',
       },
       {
-        prompt: 'Which ports do the two ends land on?',
+        prompt: 'Which ports do the two ends plug into?',
         options: ['CONTROLLER OUT → SYNTH IN', 'OUT TO OUT', 'IN TO IN', 'EITHER WAY — IT IS SYMMETRIC'],
         correct: 'CONTROLLER OUT → SYNTH IN',
         explain:
@@ -494,7 +494,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         hint: 'One direction per cable — the port names say which way.',
       },
       {
-        prompt: 'The only DIN-5 cable on hand is unlabeled, from a box of vintage leads. Trust it?',
+        prompt: 'The only DIN-5 cable on hand is unlabeled, from a box of vintage leads. Should you trust it?',
         options: ['MAP IT FIRST — CONTINUITY 4→4, 5→5, 2→2', 'YES — DIN-5 IS DIN-5', 'CUT IT OPEN AND LOOK'],
         correct: 'MAP IT FIRST — CONTINUITY 4→4, 5→5, 2→2',
         explain:
@@ -516,7 +516,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['DIGITAL AUDIO, SENT BACK DOWN THE LINK', 'ANALOG LINE-LEVEL AUDIO', 'NETWORKED AUDIO', 'AC POWER'],
         correct: 'DIGITAL AUDIO, SENT BACK DOWN THE LINK',
         explain:
-          'ARC/eARC reverses AUDIO back down an HDMI link — the TV returns digital audio to the soundbar over the same cable that normally carries picture toward a display.',
+          'ARC/eARC sends AUDIO back down an HDMI link — the TV returns digital audio to the soundbar over the same cable that normally carries picture toward a display.',
         hint: 'The unusual thing about this connection is its DIRECTION.',
       },
       {
@@ -524,8 +524,8 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['HDMI', 'TOSLINK OPTICAL', 'RCA (PHONO)', 'USB TYPE-A'],
         correct: 'HDMI',
         explain:
-          'eARC is an HDMI feature: the audio return channel rides the HEAC contacts (the HDMI Ethernet and Audio Return Channel pins) of an HDMI link between equipment that supports it.',
-        hint: 'The feature’s full name is Audio Return Channel — a channel of which link?',
+          'eARC is an HDMI feature. When both devices support it, the return audio travels on the HEAC contacts (the HDMI Ethernet and Audio Return Channel pins) of the HDMI link.',
+        hint: 'ARC is short for Audio Return Channel — a channel of which link?',
       },
       {
         prompt: 'Which ports on the two devices?',
@@ -533,15 +533,15 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         correct: 'THE PORTS LABELED ARC/eARC ON BOTH',
         explain:
           'Audio return only works between ports specifically labeled ARC or eARC, on both devices. Plugging into any handy HDMI input and expecting return audio is the classic mistake.',
-        hint: 'Read the port labels — this feature does not live on every socket.',
+        hint: 'Read the port labels — not every socket has this feature.',
       },
       {
-        prompt: 'Cable and mounting care?',
+        prompt: 'How should you choose this cable and plug it in?',
         options: ['CERTIFIED BANDWIDTH CLASS + SUPPORT THE CABLE’S WEIGHT', 'ANY HDMI CABLE — THEY ARE ALL ALIKE', 'HANG ADAPTERS OFF THE TV PORT AS NEEDED'],
         correct: 'CERTIFIED BANDWIDTH CLASS + SUPPORT THE CABLE’S WEIGHT',
         explain:
-          'The plug looks identical across every bandwidth class — check the cable’s certified class against what the link needs. And support the cable: heavy cables levering on friction-fit ports work equipment sockets loose, and the socket costs far more than the cable.',
-        hint: 'Two chronic HDMI weaknesses: what the cable can carry, and what its weight does to the socket.',
+          'The plug looks identical across every bandwidth class — check the cable’s certified class against what the link needs. And support the cable: only friction holds an HDMI plug in, so a heavy cable can slowly work the socket loose. The socket costs far more than the cable.',
+        hint: 'Two common HDMI problems: what the cable can carry, and what its weight does to the socket.',
       },
     ],
   },
@@ -558,7 +558,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['AC POWER', 'LOUDSPEAKER-LEVEL AUDIO', 'LOW-VOLTAGE DC POWER', 'LINE-LEVEL AUDIO'],
         correct: 'AC POWER',
         explain:
-          'This is wall power — AC power. It shares nothing with the line-level signal feed the same cabinet also needs: two connections, two different things traveling.',
+          'This is wall power — AC power. It is completely separate from the line-level signal that the same cabinet also needs, so the cabinet has two connections.',
         hint: 'The powered speaker needs two cables — this is the one from the WALL.',
       },
       {
@@ -567,7 +567,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         correct: 'IEC C13 INTO THE C14 INLET',
         accept: ['POWERCON-FAMILY, IF THAT IS THE INLET'],
         explain:
-          'The cabinet’s inlet decides: many powered loudspeakers take a C13/C14 cordset, and touring cabinets often wear a locking powerCON-family inlet instead — same AC power seriousness, better retention. A speakON-style connector is never an AC power connector, whatever it visually resembles.',
+          'The cabinet’s inlet decides: many powered loudspeakers take a C13/C14 cordset, and touring cabinets often have a locking powerCON-family inlet instead. The AC power is just as dangerous, but the plug is held more securely. A speakON-style connector is never an AC power connector, no matter what it looks like.',
         hint: 'Match the cabinet’s power INLET — and remember which twist-lock family is AC power and which is loudspeaker.',
       },
       {
@@ -575,16 +575,16 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['A CORD WHOSE PRINTED RATING SUITS THE LOAD, UNDAMAGED', 'ANY IEC CORD — THEY ALL FIT', 'THE ONE WITH TAPE OVER THE JACKET NICK'],
         correct: 'A CORD WHOSE PRINTED RATING SUITS THE LOAD, UNDAMAGED',
         explain:
-          'The identical coupler ships on cords of very different gauge and regional voltage — the printed rating on the cord jacket governs, never the shape. And damaged power cords leave service immediately; tape is not a repair.',
+          'The same coupler comes on cords with very different wire gauges and voltage ratings. Go by the rating printed on the cord jacket, never by the shape of the coupler. And take a damaged power cord out of service immediately; tape is not a repair.',
         hint: 'The coupler is identical across many cords — where is the real rating written?',
       },
       {
-        prompt: 'The safe sequence?',
+        prompt: 'What is the safe sequence?',
         options: ['SWITCH OFF → CONNECT → THEN POWER UP', 'CONNECT UNDER LOAD — IT IS BUILT FOR THAT', 'PULL IT BY THE CORD WHEN DONE'],
         correct: 'SWITCH OFF → CONNECT → THEN POWER UP',
         explain:
-          'Making or breaking a coupler while it carries current can arc and pit the contacts. Switch the equipment off, connect, then power up — a fault shows itself at switch-on rather than at full load. And unplug by gripping the plug body, never by pulling the cord.',
-        hint: 'What happens at the contacts if a plug is made or broken under LOAD?',
+          'Connecting or disconnecting a coupler while it carries current can cause an arc that pits the contacts. Switch the equipment off, connect, then power up. That way, a fault shows up when you switch on, not later at full load. And unplug by gripping the plug body, never by pulling the cord.',
+        hint: 'What happens at the contacts if a plug is connected or disconnected under LOAD?',
       },
     ],
   },
@@ -601,7 +601,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['LOW-VOLTAGE DC POWER', 'AC POWER', 'POWER + DATA TOGETHER', 'CONTROL DATA'],
         correct: 'LOW-VOLTAGE DC POWER',
         explain:
-          'Low-voltage DC for a small device — where voltage, polarity and current capacity must all match the device. The danger here is mainly to equipment, not to people.',
+          'This is low-voltage DC for a small device. The voltage and polarity must match the device, and the supply’s current rating must be at least what the device needs. The danger here is mainly to equipment, not to people.',
         hint: 'Small device, external supply — what kind of power reaches the equipment jack?',
       },
       {
@@ -610,23 +610,23 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         correct: 'DC BARREL',
         accept: ['USB-C, WHERE THE DEVICE TAKES USB PD'],
         explain:
-          'The DC barrel is the classic small-device power connector. Also defensible: USB-C on devices built to take USB PD power — with the advantage that voltage rises only after negotiation, where a barrel delivers whatever the supply produces the instant the tip touches.',
-        hint: 'Two low-voltage DC deliveries exist — one simple and classic, one negotiated.',
+          'The DC barrel is the classic small-device power connector. USB-C is also a good answer on devices built to take USB PD power. Its advantage is that the voltage rises only after the supply and the device agree on it (this is called negotiation). A barrel delivers whatever the supply produces the instant the tip touches.',
+        hint: 'There are two common ways to deliver low-voltage DC — a simple, classic one, and one where the supply and the device agree on the voltage first.',
       },
       {
         prompt: 'What must match before connecting?',
         options: ['VOLTAGE, DC TYPE, POLARITY SYMBOL, CURRENT — BOTH LABELS', 'JUST THE PLUG SIZE', 'JUST THE VOLTAGE NUMBER'],
         correct: 'VOLTAGE, DC TYPE, POLARITY SYMBOL, CURRENT — BOTH LABELS',
         explain:
-          'Fit proves nothing: identical barrels ship on supplies of many voltages, in both polarities, and some adapters output AC. Match every label item — voltage, DC (or AC) type, the polarity symbol, and a supply current rating at or above the device’s requirement. And 9 V pedal supplies are commonly center-NEGATIVE.',
-        hint: 'Several separate facts live on those two labels — the plug carries none of them.',
+          'A plug that fits proves nothing: the same barrel is used on supplies of many voltages, with either polarity, and some adapters put out AC. Match every label item — voltage, DC (or AC) type, the polarity symbol, and a supply current rating at or above the device’s requirement. Take extra care with guitar pedals: their 9 V supplies are commonly center-NEGATIVE.',
+        hint: 'The two labels tell you several separate things — the plug tells you none of them.',
       },
       {
-        prompt: 'Connection sequence?',
+        prompt: 'What is the right connection sequence?',
         options: ['VERIFY LABELS → CONNECT BARREL → ENERGIZE SUPPLY', 'ENERGIZE FIRST, THEN TOUCH THE TIP TO TEST', 'IF IT FITS SNUGLY, IT IS FINE'],
         correct: 'VERIFY LABELS → CONNECT BARREL → ENERGIZE SUPPLY',
         explain:
-          'A barrel connector has no negotiation and no breaking capacity — whatever the supply delivers hits the device the instant the tip touches. Verify both labels first, and prefer connecting the barrel before energizing the supply.',
+          'A barrel connector cannot negotiate the voltage, and it is not rated to be connected or disconnected while live. Whatever the supply delivers hits the device the instant the tip touches. Verify both labels first, then connect the barrel before you energize the supply.',
         hint: 'What happens at the instant a live barrel tip touches the jack?',
       },
     ],
@@ -635,4 +635,4 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
 
 /** Lesson takeaway (LessonBanner idiom). */
 export const L08_LESSON =
-  'A defensible cable choice is a chain of verified answers: what travels, which connector, which construction, and the requirement that makes the connection reliable and safe. Where two cables both work, know the trade-off you accepted.';
+  'To make a cable choice you can defend, check four things: what travels, which connector, which construction, and what the connection needs to be reliable and safe. Where two cables both work, know the trade-off you accepted.';

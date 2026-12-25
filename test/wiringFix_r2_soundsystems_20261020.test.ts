@@ -2,6 +2,8 @@
  * Round-2 grade fixes, Sound Systems Lab (2026-10-20) — ratchets for
  * SS-R2-01 … SS-R2-18 (SS-R2-08 is the owner's and unchanged). Each block
  * fails if the wrong logic or wording comes back.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -156,7 +158,7 @@ describe('r2_soundsystems', () => {
   });
   it('SS-R2-16: the centre sub never takes MAIN L alone', () => {
     assert.deepEqual(unmet('mono-music', repoint(referenceBuild('mono-music').s, 'subC', 'mainL')), ['feeds']);
-    assert.match(cap('mono-music').requirements.find((q) => q.id === 'feeds')!.text, /the sub on MONO, Aux 6 or Matrix 1/);
+    assert.match(cap('mono-music').requirements.find((q) => q.id === 'feeds')!.text, /the sub on MAIN MONO, Aux 6 or Matrix 1/);
   });
   it('all ten reference builds pass', () => {
     for (const c of CAPSTONES) {

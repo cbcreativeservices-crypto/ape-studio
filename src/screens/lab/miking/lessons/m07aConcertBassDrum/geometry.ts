@@ -68,7 +68,7 @@ export const CBD_MODEL: InstrumentModel = {
   regions: [
     { id: 'r.strike', partId: 'cbd.playing', label: 'mallet strike', anchor: CBD_ANCHORS['cbd.strike'], prov: ill('the strike area is the player’s choice; drawn in the middle region'), note: 'The mallet strikes the playing head: the transient — the attack — starts here.' },
     { id: 'r.far', partId: 'cbd.far', label: 'far head', anchor: CBD_ANCHORS['cbd.far.center'], prov: SPEC.d.prov, note: 'The air inside drives the far head: it rings with the playing head and radiates on the far side.' },
-    { id: 'r.shell', partId: 'cbd.shell', label: 'shell', anchor: { x: MID_X, y: -R, z: 0 }, prov: SPEC.depth.prov, note: 'Heads, air and shell ring together; tuning and damping shape how long.' },
+    { id: 'r.shell', partId: 'cbd.shell', label: 'shell', anchor: { x: MID_X, y: -R, z: 0 }, prov: SPEC.depth.prov, note: 'The heads, the air and the shell ring together. Tuning and damping change how long they ring.' },
   ],
   surfaces: [
     { id: 'playing', partId: 'cbd.playing', label: 'the playing head', point: { x: 0, y: 0, z: 0 }, normal: { x: 1, y: 0, z: 0 }, minus: { words: 'inside the drum from', key: 'INSIDE FROM' } },

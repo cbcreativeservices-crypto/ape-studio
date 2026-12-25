@@ -50,23 +50,23 @@ export const FM_SCREEN_GUIDES: Record<FmScreenId, ScreenGuide> = {
     intro: {
       // FM-04 (owner 2026-11-15, "build waves 1 thru 3"): the plain idea first; drag INDEX first, play second.
       learning: 'FM shakes one tone with another, which makes new tones. RATIO sets where they land, in tune or bell-like; INDEX sets how many are strong.',
-      start: 'Drag INDEX from 0 to 8 and watch amber sticks, the new tones, spread out from the green note. Then tap ▶ and switch RATIO between 1 and 1.41 ✳ to hear in tune turn to bell.',
+      start: 'Drag INDEX from 0 to 8 and watch amber sticks, the new tones, spread out from the green note. Then tap ▶ and switch RATIO between 1 and 1.41 ✳ to hear an in-tune sound turn into a bell.',
     },
     seeing: [
-      'The SIDEBAND SPECTRUM: a stick per tone, height = strength (Bessel math): |J| 1 is full, 0.5 half.',
-      'Green: the note (fc). Amber: new tones FM adds. Faint lines: in-tune spots. Dim dashed: reflected below 0 Hz, folded up; on a stick, they combine. Red dashed: ALIASED past Nyquist, 24 kHz (half of 48 kHz).',
+      'The SIDEBAND SPECTRUM: a stick per tone, taller if stronger (Bessel math): |J| 1 is full, 0.5 half.',
+      'Green: the note (fc). Amber: new tones FM adds. Faint lines: in-tune spots. Dim dashed: folded up from below 0 Hz; if two sticks meet, they combine. Red dashed: ALIASED past Nyquist, 24 kHz (half of 48 kHz).',
       'FC: the note. MOD: the shaker’s pitch. I: index. BW: estimated spread, red once its top passes 24 kHz.',
     ],
     control: [
       'Tap ▶ in the header, or tap the display, to strike the voice; ■ stops it. STRIKE in the dock strikes it again.',
       'Slide INDEX (0 to 8) to set how hard the modulator pushes the carrier. Its slider is in the dock from the start.',
       'FC picks the carrier: 110, 220 or 440 Hz. RATIO sets the modulator as carrier × 0.5, 1, 1.41 ✳, 2, 3.5 or 7; ✳ marks the bell-like ratio.',
-      'ENV: SUSTAIN holds the index; PLUCK and BELL let it fall after each strike. The graph keeps the strike’s bright start while the sound dulls toward the carrier. While it plays, a change strikes again.',
+      'ENV: SUSTAIN holds the index; PLUCK and BELL let it fall after each strike. The graph keeps the bright start; the sound dulls toward the carrier. While PLUCK or BELL plays, a change strikes it again.',
       'Long-press INDEX, FC, RATIO, ENV or a readout to read about it. LAB NOTES below hold two quick questions; ▴ HIDE DISPLAY gives them room.',
     ],
     changes: [
-      'The sidebands sit at FC ± 1, 2, 3… × MOD, so MOD sets their spacing. Simple ratios put them on the faint lines, a clear pitch; 1.41 ✳ puts them in between, a bell.',
-      'Raise INDEX and energy spreads into more pairs. Bessel heights rise and fall, so one stick can shrink as I grows.',
+      'The sidebands sit at FC ± 1, 2, 3… × MOD, so MOD sets their spacing. Simple ratios put them on the faint lines for a clear pitch; 1.41 ✳ puts them between, for a bell.',
+      'Raise INDEX and energy spreads into more pairs. Bessel heights rise and fall, so a stick can shrink as INDEX grows.',
       'BW = 2 × MOD × (I + 1) estimates where most energy sits. Weaker sticks reach past it, and any past 24 kHz fold back: aliasing.',
     ],
     teaches: [
@@ -78,7 +78,7 @@ export const FM_SCREEN_GUIDES: Record<FmScreenId, ScreenGuide> = {
     tryThis: [
       'Tap ▶ (FC 220, RATIO 2, I 2.0: BW 2.6 kHz). Ride INDEX to 0: one green stick, the carrier alone. Then ride up to 8: amber pairs spread out and BW reaches 7.9 kHz.',
       'At I 2.0, switch RATIO between 1 and 1.41 ✳: MOD reads 220 Hz, then 310 Hz. At 1 the sticks land on multiples of 220 Hz; at 1.41 ✳ they fall between, and the tone turns to a clang.',
-      'Set RATIO 1.41 ✳ and INDEX to I = 2.4: the green carrier stick vanishes, because its Bessel height is almost zero there. More index is not more of every part.',
+      'Set RATIO 1.41 ✳ and INDEX to I = 2.4: the green carrier stick vanishes, because its Bessel height is almost zero there. Raising INDEX does not make every stick taller.',
     ],
   },
 
@@ -101,7 +101,7 @@ export const FM_SCREEN_GUIDES: Record<FmScreenId, ScreenGuide> = {
     changes: [
       'Nothing on this page moves. It explains what the SIDEBAND SPECTRUM shows you on EXPLORE.',
       'Each CONTROLS entry takes one part of the rack, such as FC or ENV, and says what it does to the sound.',
-      'Each COMMON MISTAKES line pairs a wrong idea with the reason: for example, that more index always makes every sideband louder.',
+      'Each COMMON MISTAKES line gives a wrong idea, such as “more index makes every sideband louder,” and then says why it is wrong.',
     ],
     teaches: [
       'The words of FM: carrier, modulator, ratio, index, sideband, Bessel amplitude, Carson bandwidth, aliasing.',
@@ -117,7 +117,7 @@ export const FM_SCREEN_GUIDES: Record<FmScreenId, ScreenGuide> = {
   // ── CHECK — LabShell's understanding check ────────────────────────────────
   check: {
     intro: {
-      learning: 'A review of FM’s core ideas: where sidebands sit, what the index changes, what an uneven ratio does to the tone, and what is left at index 0.',
+      learning: 'A review of FM’s core ideas: where sidebands sit, what the index changes, what a ratio like 1.41 ✳ does to the tone, and what is left at index 0.',
       start: 'Read each question and tap an answer. Unsure? Switch to EXPLORE, try the idea on the SIDEBAND SPECTRUM, then come back to CHECK.',
     },
     seeing: [
@@ -128,8 +128,8 @@ export const FM_SCREEN_GUIDES: Record<FmScreenId, ScreenGuide> = {
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
       'A right answer locks in, and its explanation stays open to read.',
-      'Use the tabs under the title to look something up on LEARN or EXPLORE; answers already right stay right when you return. Leave the lab before every answer is right and the check starts over.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: the check’s status and the way back to labs.',
+      'Use the tabs under the title to look something up on LEARN or EXPLORE; answers already right stay right when you return. If you leave the lab before every answer is right, the check starts over.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows the check’s status and the way back to labs.',
     ],
     changes: [
       'A wrong pick points you back at the SIDEBAND SPECTRUM; a second wrong pick shows the full explanation too.',
@@ -138,7 +138,7 @@ export const FM_SCREEN_GUIDES: Record<FmScreenId, ScreenGuide> = {
     ],
     teaches: [
       'Any FM tone comes down to where its sidebands sit, how strong they are, whether they line up on a harmonic series, and what is left at index 0.',
-      'Each of these shows directly in an FM tone’s spectrum: sideband spacing, sideband height, and how many sidebands there are.',
+      'An FM tone’s spectrum shows three things directly: sideband spacing, sideband height, and how many sidebands there are.',
     ],
     tryThis: [
       'Unsure where sidebands sit? Try a different pair on EXPLORE: FC 440 and RATIO 0.5, so MOD reads 220 Hz. Find the amber pair nearest the green carrier and read where it sits.',
@@ -156,10 +156,10 @@ export const FM_SCREEN_GUIDES: Record<FmScreenId, ScreenGuide> = {
 export const FM_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'Where you stand in the FM lab: whether the check is passed, what is left, and how to get back to the rack to keep exploring sidebands.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. ‹ BACK TO THE LAB returns to the rack.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. ‹ BACK TO THE LAB returns to the rack.',
   },
   seeing: [
-    'Under Where you are: the lab’s name, then WHAT’S LEFT, or LAB COMPLETE once you’ve passed the check. If saved progress can’t be read, it says YOUR PROGRESS.',
+    'Under “Where you are” is the lab’s name, then WHAT’S LEFT, or LAB COMPLETE once you’ve passed the check. If saved progress can’t be read, you see YOUR PROGRESS.',
     'While the check is still to do, one row shows CHECK · Understanding check. Once passed, it folds into a ✓ CREDITED line (✓ DONE when you’re not signed in); REVIEW ▾ opens it.',
     'The line under the title says what’s left and whether your work is saved.',
   ],
@@ -170,7 +170,7 @@ export const FM_END_GUIDE: ScreenGuide = {
   ],
   changes: [
     'The check counts once every answer is right.',
-    'If you’re signed out, the line under the title says whether signing in can still keep it.',
+    'If you’re signed out, the line under the title says whether you can still save your progress by signing in.',
   ],
   teaches: [
     'An FM tone is built from a carrier, a modulator and the sidebands they make.',

@@ -51,8 +51,8 @@ const HAND: VoiceZoneSpec = {
   mount: 'clip',
   variants: ['sideline', 'twoMics'],
   start: { d: [100, 110, 90, 120, 80, 130], deg: 20, spread: 10, at: 'mouth' },
-  tendency: 'The speaker clearly ahead of the crowd and the other voice. Closer adds breath and handling; farther, or left between two people, the crowd rises with the gain.',
-  checks: ['The first syllable after every handoff', 'The flag and the mic clear of faces and the lens', 'Wind, handling noise and a shout’s headroom'],
+  tendency: 'The speaking voice clearly louder than the crowd and the other voice. Moving closer adds breath and handling noise. If the mic is farther away, or left between two people, turning up the gain brings up the crowd too.',
+  checks: ['The first syllable after every handoff', 'The flag and the mic clear of faces and the lens', 'Wind, handling noise and headroom for a shout'],
 };
 
 const { variants: _bothSets, ...HAND_ONE } = HAND;
@@ -60,16 +60,16 @@ const REP: VoiceZoneSpec = {
   ...HAND_ONE,
   id: 'b10.reporter',
   label: 'The reporter’s own handheld at their mouth',
-  band: 'When a handoff is not practical: the reporter keeps their own handheld under about 15 cm from their mouth, a little below the breath — each mic on its own channel, the unused one kept down.',
+  band: 'When a handoff is not practical, the reporter keeps their own handheld under about 15 cm from their mouth, a little below the breath — each mic on its own channel, the unused one kept down.',
   variant: 'twoMics',
-  tendency: 'Each voice strongest in its own mic, the other voice later and lower in it. Two open mics hear more crowd than one.',
-  checks: ['Each channel alone while the other speaks', 'The unused mic kept down', 'A mic dropped from mouth level in the excitement'],
+  tendency: 'Each voice is strongest in its own mic, and the other voice reaches that mic later and quieter. Two open mics hear more crowd than one.',
+  checks: ['Each channel alone while the other person speaks', 'The unused mic kept down', 'A mic dropped from mouth level in the excitement'],
 };
 
 const HEADSET: VoiceZoneSpec = {
   id: 'b10.headset',
   label: 'The reporter’s headset boom at the mouth corner',
-  band: 'For a regular reporter, an idea to try: a headset boom at the outside corner of their mouth keeps their questions at one distance while they move — and leaves the handheld for the guest.',
+  band: 'For a reporter who does this often, an idea to try: a headset boom at the outside corner of their mouth keeps their questions at one distance while they move — and leaves the handheld for the guest.',
   kind: 'sourced',
   src: 'S-SM2',
   quote: 'as close as possible to the outside corner of the mouth (not directly in front.) (the B10 lesson L21: "A well-fitted boom near the mouth can stabilize the reporter’s speech")',
@@ -100,7 +100,7 @@ const BOOM: VoiceZoneSpec = {
   mount: 'clip',
   variant: 'postEvent',
   start: { d: [900, 920, 880, 950, 850, 1000], deg: 45, spread: 4, at: 'mouth' },
-  tendency: 'A natural voice with a little more of the space, nothing on the guest’s body. Farther away, the crowd, the PA and the head turns defeat its narrow pickup.',
+  tendency: 'A natural voice with a little more of the space, nothing on the guest’s body. Farther away, its narrow pickup cannot keep out the crowd and the PA or make up for the guest’s head turns.',
   checks: ['Out of the frame as the shot changes', 'Re-aimed as the guest turns', 'The pole’s sweep clear of people, the lens, cables and exits'],
 };
 
@@ -109,7 +109,7 @@ function lavZone(): DocumentedZone {
   const base = voiceZone(B10_MODEL, FRAME_V, {
     id: 'b10.lav',
     label: 'A body mic on a scheduled guest — only with approval',
-    band: 'For a scheduled post-event guest, with their and the event’s approval: a body mic at the breastbone, the capsule clear of rubbing fabric, straps, badges and protective gear — here about 21 cm from the lips.',
+    band: 'For a scheduled post-event guest, with approval from the guest and the event: a body mic at the breastbone, the capsule clear of rubbing fabric, straps, badges and protective gear — here about 21 cm from the lips.',
     kind: 'sourced',
     src: 'SHURE-LAV',
     quote: 'Place the shirt microphone above the sternum (the B10 lesson L17, L31: fit with consent/approval, clear of fabric, straps, badges and protective gear)',
@@ -123,8 +123,8 @@ function lavZone(): DocumentedZone {
     variant: 'postEvent',
     start: { d: [Math.hypot(LAV_P.x, LAV_P.y)], deg: (Math.atan2(LAV_P.y, LAV_P.x) * 180) / Math.PI, spread: 2, at: 'mouth' },
     noDraw: true,
-    tendency: 'One distance however the shot changes — but it does not turn with the head, and exertion, sweat, wind and a moving jersey show in it.',
-    checks: ['Approval first; nothing on regulated gear', 'Rub, sweat and breath after exertion; a walk and a turn', 'The pack, the cable’s strain relief, the radio channel'],
+    tendency: 'One steady distance, however the shot changes. But the mic does not turn with the head, and exertion, sweat, wind and a moving jersey can all affect its sound.',
+    checks: ['Approval first; nothing on regulated gear', 'Rubbing, sweat and breath after exertion, checked with a walk and a turn', 'The pack, the cable’s strain relief, the radio channel'],
   }, MIC_TYPES);
   return { ...base, start: { p: LAV_P, ...aimOf(sub(LIP, LAV_P)) } };
 }

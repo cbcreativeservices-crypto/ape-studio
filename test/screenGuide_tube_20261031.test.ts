@@ -21,6 +21,8 @@
  *   3. each pinned on-screen name is in the guide AND in that screen's code;
  *   4. the TRY THIS numbers are the numbers the screen prints;
  *   5. wiring + the chip decisions.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -150,7 +152,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     bias: { src: fnBlock(LAB_SRC, 'BiasSection'), names: ['BIAS', 'ZONE', 'CUTOFF', 'SATURATION', 'LINEAR', 'too negative', 'too positive', 'correct'] },
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item SH-27): the DRIVE lane's
     // words were cut at 390 ("clean — straight-lin…"); now short enough to show whole.
-    sat: { src: fnBlock(LAB_SRC, 'SaturationSection'), names: ['DRIVE', 'STATE', 'CLEAN', 'WARMING', 'SATURATED', 'clean', 'peaks rounding', 'soft clipping'] },
+    sat: { src: fnBlock(LAB_SRC, 'SaturationSection'), names: ['DRIVE', 'STATE', 'CLEAN', 'ROUNDING', 'SATURATED', 'clean', 'peaks rounding', 'soft clipping'] },
     versus: { src: fnBlock(LAB_SRC, 'VersusSection'), names: ['TUBE', 'VACUUM', 'TRANSISTOR', 'JUNCTION'] },
     reference: { src: REF_SRC, names: ['✕'] },
     card: { src: CARD_SRC, names: ['PAGE', 'RETRY', 'LOADING', 'Preamp Triode', 'Power Output', 'Directly-Heated Triode', 'Rectifier'] },
@@ -292,7 +294,7 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     const viz = read('src/screens/lab/tube/viz.tsx');
     assert.match(viz, /if \(!electronView \|\| !emitting\) return p(?:\.build\(\))?;/);
     assert.match(LAB_SRC, /const \[electron, setElectron\] = useState\(false\);/);
-    assert.match(MODULES.inside.changes.join(' '), /the readouts \(in ⚡ E-VIEW, the electrons too\) show its job/);
+    assert.match(MODULES.inside.changes.join(' '), /the readouts \(in ⚡ E-VIEW, the electrons too\) show what it did\./);
   });
   it('BIAS: below 22% CUTOFF, above 80% SATURATION, 50% LINEAR', () => {
     const body = fnBlock(LAB_SRC, 'BiasSection');
@@ -305,13 +307,13 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     assert.match(MODULES.bias.changes.join(' '), /Below 22%[\s\S]*CUTOFF[\s\S]*Above 80%[\s\S]*SATURATION/);
     assert.match(MODULES.bias.tryThis.join(' '), /50%: ZONE reads LINEAR/);
   });
-  it('DRIVE: starts at 20% CLEAN, WARMING from 30%, SATURATED from 70%', () => {
+  it('DRIVE: starts at 20% CLEAN, ROUNDING from 30%, SATURATED from 70%', () => {
     const body = fnBlock(LAB_SRC, 'SaturationSection');
     assert.match(body, /const \[drive, setDrive\] = useState\(0\.2\);/);
-    assert.match(body, /const state = drive < 0\.3 \? 'CLEAN' : drive < 0\.7 \? 'WARMING' : 'SATURATED';/);
+    assert.match(body, /const state = drive < 0\.3 \? 'CLEAN' : drive < 0\.7 \? 'ROUNDING' : 'SATURATED';/);
     const t = MODULES.sat.tryThis.join(' ');
     assert.match(t, /At the start \(20%\), STATE reads CLEAN/);
-    assert.match(t, /Slide past 30%: STATE reads WARMING/);
+    assert.match(t, /Slide past 30%: STATE reads ROUNDING/);
     assert.match(t, /Push past 70%: STATE reads SATURATED/);
     assert.doesNotMatch(t, /or more/, 'a displayed 30% can still be 0.295 = CLEAN');
   });

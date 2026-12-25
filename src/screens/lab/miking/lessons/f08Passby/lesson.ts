@@ -23,57 +23,57 @@ import { F08_COPY } from './copy.ts';
 const pages: LessonPages = {
   instrument: {
     title: 'Meet the pass-by',
-    goal: 'Meet a moving source as something to mic: an approach, a closest point and a departure — and the safe place beside its path you listen from.',
+    goal: 'Meet a moving source from a microphone’s point of view: an approach, a closest point and a departure — and the safe place beside its path where you listen.',
     credit: { scenarios: [], note: 'Credited when you move on from the last step — explore as much as you like; there is nothing to answer here.' },
     takeaway: 'A pass-by is a whole movement: lead-in, closest point and tail. The path and the safe mic zone are drawn before anything else.',
   },
   sound: {
-    title: 'A pass, scrubbed',
+    title: 'A pass, moment by moment',
     goal: 'Move a walker along the path with your finger and see three separate cues: the level arc, the angle off a mic’s axis, and the small pitch shift of a steady tone.',
     credit: { scenarios: ['pb.snd.1', 'pb.snd.2', 'pb.snd.3'], note: 'Answer the three checks.' },
     takeaway: 'The level rises to the closest point and falls; a directional mic adds its own change off its axis; a steady tone shifts a little up then down. Three different cues — one can happen without the others.',
   },
   setting: {
     title: 'Before any mic',
-    goal: 'Draw the path, the safe mic zone and the operator’s station before rigging — and keep every person and every stand outside the source’s envelope.',
+    goal: 'Draw the path, the safe mic zone and the operator’s station before rigging — and keep every person and every stand outside the source’s envelope: its path plus the space it needs if it strays or has to stop.',
     credit: { scenarios: ['pb.set.1', 'pb.set.2', 'pb.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'Path first, then the mic zone outside its envelope. A walking pass on a closed path for practice; a vehicle only as a paper plan; a stand or a cone is never traffic control.',
+    takeaway: 'Draw the path first, then the mic zone outside its envelope. Practice with a walking pass on a closed path, and plan a vehicle pass only on paper. A stand or a cone is never traffic control.',
   },
   microphone: {
     title: 'Choose the microphones',
     goal: 'Choose by properties — an omni for steady coverage, a cardioid or shotgun aimed at the crossing — and see how a narrow pattern can lose the ends of a pass.',
-    credit: { scenarios: ['pb.mic.1', 'pb.mic.2', 'pb.mic.3', 'pb.rec.1'], note: 'Answer the four checks (one reaches back to the pass).' },
+    credit: { scenarios: ['pb.mic.1', 'pb.mic.2', 'pb.mic.3', 'pb.rec.1'], note: 'Answer the four checks (one is a review of an earlier page).' },
     takeaway: 'An omni follows distance alone; a directional mic adds its own off-axis change, and a narrow one can make the pass seem to vanish. Choose by the coverage you need.',
   },
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic about 1.5 m up, 2–4 m back from the path’s line, outside its envelope — then try the tracked station and a start or end mic.',
     credit: { scenarios: ['pb.place.1', 'pb.place.2', 'pb.place.3', 'pb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the envelope, in two different starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
-    takeaway: 'A setback is a place to begin, measured from the path’s line — not a rule. Closer steepens the arc and needs more headroom; the envelope stays clear whatever the sound.',
+    takeaway: 'A setback is a place to begin, measured from the path’s line — not a rule. Moving closer makes the level arc steeper and needs more headroom. Keep the envelope clear, however good a closer spot might sound.',
   },
   context: {
     title: 'Fixed or tracked, studio or live',
-    goal: 'See a fixed pair let the pass cross the image while one mono mic keeps it in place — and why a tracked mic and a fixed array are two viewpoints, not rivals.',
+    goal: 'See how a fixed pair lets the pass cross the stereo image while one mono mic keeps it in one place — and why a tracked mic and a fixed pair are two viewpoints, with no single right choice.',
     credit: { scenarios: ['pb.ctx.1', 'pb.ctx.2', 'pb.ctx.3', 'pb.rec.3'], interactive: 'imageSwept', note: 'Drag the source with two different pairs, and answer the four checks.' },
-    takeaway: 'A fixed pair shows the crossing; a tracked mono mic holds the subject; two channels are not stereo by themselves. Live, a fixed safe array beats an operator stepping toward the action.',
+    takeaway: 'A fixed pair shows the crossing; a tracked mono mic holds the subject; two channels are not stereo by themselves. Live, use a fixed, safe array or track from a safe station. An operator never steps toward the action.',
   },
   twoMic: {
     title: 'Start and end mics',
-    goal: 'See two separate mics along the route as two perspectives — loud where the other is far — and why their time difference keeps changing as the source moves.',
+    goal: 'See two separate mics along the route as two perspectives — each one loud while the walker is far from the other — and why their time difference keeps changing as the source moves.',
     credit: { scenarios: ['pb.two.1', 'pb.two.2', 'pb.two.3', 'pb.two.4'], interactive: 'pairScrubbed', note: 'Drag the source the whole way with the start and end mics, and answer the four checks.' },
-    takeaway: 'Separate mics are separate perspectives unless planned as a stereo pair. Their time difference changes all along the pass: summed, they comb, and no single delay fixes the whole pass.',
+    takeaway: 'Separate mics are separate perspectives unless planned as a stereo pair. Their time difference changes all along the pass: added together, they cause comb filtering, and no single delay fixes the whole pass.',
   },
   troubleshoot: {
     title: 'Troubleshoot',
     goal: 'Match each symptom to the first things to check.',
-    credit: { scenarios: [], interactive: 'symptoms', note: 'Choose the first checks for all six symptoms (a retry is explained, never penalized).' },
+    credit: { scenarios: [], interactive: 'symptoms', note: 'Choose the first checks for all six symptoms (a wrong choice is explained, and you can try again without a penalty).' },
     takeaway: 'Check the physical cause first — the position, the headroom, the aim, the wind protection, the routing — before reaching for a limiter or a filter.',
   },
   practice: {
     title: 'Practice',
     goal: 'Put a walking-pass session in order, choose and justify setups for a walking pass and a vehicle paper plan, and say what a pitch change can and cannot prove.',
     credit: { scenarios: ['pb.prac.order', 'pb.prac.gain', 'pb.prac.setup1', 'pb.prac.setup2', 'pb.prac.3', 'pb.mix.1', 'pb.mix.2', 'pb.mix.3'], note: 'Put the session in order, answer the headroom check, complete both briefs, and answer the four reasoning cards. The field log is optional — it needs a real, closed route.' },
-    takeaway: 'The path drawn and kept clear, the whole pass captured with headroom for its closest moment, the perspective named, mono checked — and a vehicle only ever on paper here. More than one setup can pass.',
+    takeaway: 'To pass, draw the path and keep it clear, capture the whole pass with headroom for its closest moment, name the perspective, and check mono. Here, a vehicle is only ever on paper. More than one setup can pass.',
   },
 };
 
@@ -98,7 +98,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A steady tone moves past at walking pace. What happens to its pitch?',
     options: ['A little higher, then a little lower', 'Much higher, then very much lower', 'A little lower, then a little higher'],
     correct: 'A little higher, then a little lower',
-    explain: 'Approaching it arrives a little higher, receding a little lower — at walking pace only about 7 cents either way in the ideal model: hard to hear.',
+    explain: 'As the source approaches, the tone arrives a little higher; as it moves away, a little lower. At walking pace that is only about 7 cents either way in the ideal model, which is hard to hear.',
     why: {
       'Much higher, then very much lower': 'At walking pace the shift is tiny — a few cents.',
       'A little lower, then a little higher': 'Backwards: approaching raises the pitch; receding lowers it.',
@@ -132,12 +132,12 @@ const scenarios: MikingScenario[] = [
     id: 'pb.set.2',
     page: 'setting',
     prompt: 'Where do the stand and cable go for a walking pass?',
-    options: ['Outside the path and its envelope', 'At the path’s edge, cable across it', 'In the path, the walker steps around'],
+    options: ['Outside the path and its envelope', 'At the path’s edge, cable across it', 'In the path; the walker steps around it'],
     correct: 'Outside the path and its envelope',
-    explain: 'Keep mics, stands, cables and crew outside the travel path, including the walker’s possible deviation and stopping room.',
+    explain: 'Keep mics, stands, cables and crew outside the travel path, including the extra room the walker may need to drift off the line or to stop.',
     why: {
       'At the path’s edge, cable across it': 'A cable across the path is a trip hazard; route it away from the path.',
-      'In the path, the walker steps around': 'Nothing goes in the path: the walker watches the route, not the mic.',
+      'In the path; the walker steps around it': 'Nothing goes in the path: the walker watches the route, not the mic.',
     },
   },
   {
@@ -146,7 +146,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Can a stand with a cone beside it make a roadside position safe?',
     options: ['No — a cone is not traffic control', 'Yes — if the cone is bright orange', 'Yes — for a few minutes at a time'],
     correct: 'No — a cone is not traffic control',
-    explain: 'Passing traffic is a serious hazard and a practice session cannot create its own traffic control with a stand or a cone. Never set up on an active roadway.',
+    explain: 'Passing traffic is a serious hazard, and a practice session cannot create its own traffic control with a stand or a cone. Never set up on an active roadway.',
     why: {
       'Yes — if the cone is bright orange': 'Its color does not make a cone traffic control.',
       'Yes — for a few minutes at a time': 'A short time on an active road is still on an active road.',
@@ -167,13 +167,13 @@ const scenarios: MikingScenario[] = [
   {
     id: 'pb.mic.1',
     page: 'microphone',
-    prompt: 'You want an even pickup pattern across the whole pass. A fair first choice?',
+    prompt: 'You want even coverage across the whole pass. What is a fair first choice?',
     options: ['A fixed omni beside the path', 'A narrow shotgun aimed at one spot', 'A figure-8 with its side to the path'],
     correct: 'A fixed omni beside the path',
-    explain: 'An omni hears about equally all around: the level follows distance alone, with no off-axis change. A directional mic aimed at the crossing is the other fair choice.',
+    explain: 'An omni hears about equally all around: the level follows distance alone, with no off-axis change. If the crossing matters more than even coverage, a directional mic aimed there can be a fair choice too.',
     why: {
       'A narrow shotgun aimed at one spot': 'A narrow mic can lose the ends of the pass off its axis.',
-      'A figure-8 with its side to the path': 'Its sides are its nulls: the crossing would sit in its rejection.',
+      'A figure-8 with its side to the path': 'Its nulls are at its sides, so it would pick up very little at the crossing.',
     },
   },
   {
@@ -182,7 +182,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A fixed shotgun makes the pass seem to vanish before it ends. Why?',
     options: ['The walker leaves its narrow axis', 'The walker slows down at the end', 'Shotguns cut off after a few seconds'],
     correct: 'The walker leaves its narrow axis',
-    explain: 'Off its axis a narrow mic hears much less, and its tone changes. Use a broader pattern when coverage matters, or document a tracked perspective.',
+    explain: 'Off its axis a narrow mic hears much less, and its tone changes. Use a broader pattern when coverage matters, or follow the walker with the mic and label the take as tracked.',
     why: {
       'The walker slows down at the end': 'Slowing barely changes the level; leaving the axis does.',
       'Shotguns cut off after a few seconds': 'A mic has no timer: the angle changed.',
@@ -191,12 +191,12 @@ const scenarios: MikingScenario[] = [
   {
     id: 'pb.mic.3',
     page: 'microphone',
-    prompt: 'A tracked shotgun follows the walker. What tends to change?',
-    options: ['It holds the walker; handling can creep in', 'It adds a Doppler shift of its very own', 'It turns the pass into a real stereo image'],
-    correct: 'It holds the walker; handling can creep in',
-    explain: 'Kept on its axis, the walker stays present: the level follows distance alone, with no off-axis fall; handling noise can creep in, and off-axis color if the aim lags.',
+    prompt: 'A tracked shotgun follows the walker. What tends to happen?',
+    options: ['It holds the walker; handling noise may rise', 'It adds a Doppler shift of its own', 'It turns the pass into a real stereo image'],
+    correct: 'It holds the walker; handling noise may rise',
+    explain: 'The walker stays on the mic’s axis, so the level follows distance alone, with no off-axis drop. Handling noise can creep in, and the tone can change if the aim lags.',
     why: {
-      'It adds a Doppler shift of its very own': 'The operator turns but does not travel: no added pitch shift.',
+      'It adds a Doppler shift of its own': 'The operator turns but does not travel: no added pitch shift.',
       'It turns the pass into a real stereo image': 'One tracked mic is still mono: the mix decides where it sits.',
     },
   },
@@ -206,7 +206,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'You move the fixed mic closer to the path. What tends to change?',
     options: ['A steeper arc, a louder closest moment', 'A gentler arc and more of the place', 'Nothing but the level of the whole pass'],
     correct: 'A steeper arc, a louder closest moment',
-    explain: 'Closer, the distance changes more along the pass: the arc steepens and the closest moment jumps out — leave more headroom.',
+    explain: 'With the mic closer, the distance changes more along the pass. The arc gets steeper and the closest moment jumps out, so leave more headroom.',
     why: {
       'A gentler arc and more of the place': 'That is what moving FARTHER tends to do.',
       'Nothing but the level of the whole pass': 'The shape of the arc changes, not just its level.',
@@ -240,11 +240,11 @@ const scenarios: MikingScenario[] = [
     id: 'pb.rec.2',
     page: 'placement',
     prompt: 'FROM EARLIER · What do you draw before you rig?',
-    options: ['The path, the mic zone, the station', 'Only the single best mic spot on its own', 'The mixer’s channel layout only'],
+    options: ['The path, the mic zone, the station', 'Only the single best spot for the mic', 'The mixer’s channel layout only'],
     correct: 'The path, the mic zone, the station',
     explain: 'Approach, closest point, departure, the safe mic zone outside the envelope and the operator’s station come first.',
     why: {
-      'Only the single best mic spot on its own': 'The path and its envelope decide where a mic may go at all.',
+      'Only the single best spot for the mic': 'The path and its envelope decide where a mic may go at all.',
       'The mixer’s channel layout only': 'Routing matters, but the path and the safe zone come first.',
     },
   },
@@ -256,7 +256,7 @@ const scenarios: MikingScenario[] = [
     correct: 'It travels from one side to the other',
     explain: 'The level difference between the two cardioids follows the walker: the image crosses smoothly, and the pair holds up in mono.',
     why: {
-      'It stays in the middle the whole time': 'That is a mono mic. A pair places the source by its direction.',
+      'It stays in the middle the whole time': 'That is what a single mono mic gives you. A pair places the source by its direction.',
       'It jumps between left and right': 'A coincident pair moves the image smoothly, without a hole.',
     },
   },
@@ -269,15 +269,15 @@ const scenarios: MikingScenario[] = [
     explain: 'Two channels are stereo only when their spacing, orientation, routing and blend are planned as an array. Otherwise they are two perspectives.',
     why: {
       'Two channels make stereo by default': 'Two separate mics are two perspectives unless planned as a pair.',
-      'It is, if the two mics match exactly': 'Matching helps, but the geometry and routing make a pair.',
+      'It is, if the two mics match exactly': 'Matching helps, but the spacing, the angles and the routing make a pair.',
     },
   },
   {
     id: 'pb.ctx.3',
     page: 'context',
     prompt: 'Live: the subject wanders off the planned path. What is a fair response?',
-    options: ['Track from the safe station, on cues', 'Step toward them to catch the sound', 'Move the stand into their new path'],
-    correct: 'Track from the safe station, on cues',
+    options: ['Track from the safe station, using cues', 'Step toward them to catch the sound', 'Move the stand into their new path'],
+    correct: 'Track from the safe station, using cues',
     explain: 'An operator may track from a safe station with intercom or visual cues — never by stepping toward the action.',
     why: {
       'Step toward them to catch the sound': 'Stepping toward the action is the hazard.',
@@ -302,7 +302,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A start mic and an end mic hear the walker. What are they?',
     options: ['Two separate perspectives', 'A stereo pair by default', 'One mic and its spare'],
     correct: 'Two separate perspectives',
-    explain: 'Each is loud where the other is far: two perspectives, each its own labeled channel — unless planned as a stereo pair.',
+    explain: 'Each is loud while the walker is far from the other: two perspectives, each on its own labeled channel — unless planned as a stereo pair.',
     why: {
       'A stereo pair by default': 'Two channels are not stereo by themselves.',
       'One mic and its spare': 'Each hears a different part of the pass.',
@@ -311,10 +311,10 @@ const scenarios: MikingScenario[] = [
   {
     id: 'pb.two.2',
     page: 'twoMic',
-    prompt: 'Summed, the start and end mics sound hollow, and it changes along the pass. Why?',
+    prompt: 'Added together, the start and end mics sound hollow, and the hollow sound changes along the pass. Why?',
     options: ['Their time difference keeps changing', 'One mic has its polarity reversed', 'The walker’s steps get louder'],
     correct: 'Their time difference keeps changing',
-    explain: 'The source reaches the two mics at different times, and that difference changes as it moves: the comb’s notches move along the pass.',
+    explain: 'The sound reaches the two mics at different times, and that difference changes as the walker moves: the comb’s notches move along the pass.',
     why: {
       'One mic has its polarity reversed': 'A polarity flip changes the sign, not the moving time difference.',
       'The walker’s steps get louder': 'Level alone does not make a comb: the time difference does.',
@@ -324,12 +324,12 @@ const scenarios: MikingScenario[] = [
     id: 'pb.two.3',
     page: 'twoMic',
     prompt: 'Can one fixed delay align the start and end mics for the whole pass?',
-    options: ['Only for one point along the pass', 'Set at the closest point, it holds', 'With a polarity flip for the rest'],
+    options: ['Only for one point along the pass', 'Yes, if set at the closest point', 'Yes, with a polarity flip for the rest'],
     correct: 'Only for one point along the pass',
     explain: 'Any one alignment is true for one place on the path. Choose a blend by listening, or keep the two perspectives separate.',
     why: {
-      'Set at the closest point, it holds': 'It would be right only there; elsewhere the difference has changed.',
-      'With a polarity flip for the rest': 'Polarity flips the sign; it never removes a delay.',
+      'Yes, if set at the closest point': 'It would be right only there; elsewhere the difference has changed.',
+      'Yes, with a polarity flip for the rest': 'Flipping polarity turns the signal upside down; it never removes a delay.',
     },
   },
   {
@@ -338,9 +338,9 @@ const scenarios: MikingScenario[] = [
     prompt: 'Two recorders capture one pass. What makes them line up later?',
     options: ['A synced clock and a common event', 'Pressing record at the same moment', 'The same make of recorder in both'],
     correct: 'A synced clock and a common event',
-    explain: 'Synchronize and log the clocks or timecode, and a common event both recorders hear.',
+    explain: 'Synchronize and log the clocks or timecode, and record a common event that both recorders hear.',
     why: {
-      'Pressing record at the same moment': 'Hands are never that exact; log a clock and a common event.',
+      'Pressing record at the same moment': 'Hands are never that exact; sync the clocks and record a common event.',
       'The same make of recorder in both': 'Matching recorders does not sync their clocks.',
     },
   },
@@ -374,7 +374,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The pitch seemed to drop as a car passed. What can you claim?',
     options: ['Maybe Doppler, maybe the engine', 'A measured Doppler of 98 cents', 'Proof of the car’s exact speed'],
     correct: 'Maybe Doppler, maybe the engine',
-    explain: 'An uncontrolled pass never proves a Doppler number: the engine’s own speed changes pitch too. Describe it, do not measure it.',
+    explain: 'An uncontrolled pass never proves a Doppler number: the engine’s own speed changes pitch too. Describe what you heard; do not give it a number.',
     why: {
       'A measured Doppler of 98 cents': 'A number from the ideal model is not a measurement of an uncontrolled pass.',
       'Proof of the car’s exact speed': 'The pitch cannot prove the speed: the engine changes pitch on its own.',
@@ -398,7 +398,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A high-pass filter cleans the wind from a truck pass. What else can it remove?',
     options: ['The truck’s real low-end body', 'Only the wind and nothing else', 'The Doppler shift of the pass'],
     correct: 'The truck’s real low-end body',
-    explain: 'A filter can clean wind but remove the vehicle’s real low frequencies. Record a clean, protected raw channel and log any filter.',
+    explain: 'A filter can reduce wind noise, but it can also remove the vehicle’s real low frequencies. Record a clean, protected raw channel and log any filter.',
     why: {
       'Only the wind and nothing else': 'A filter cannot tell wind from the vehicle’s own low end.',
       'The Doppler shift of the pass': 'A filter does not change pitch.',
@@ -420,19 +420,19 @@ const symptoms: Symptom[] = [
     id: 'pb.sym.vanish',
     observation: 'The pass seems to vanish before it ends',
     firstChecks: 'The pattern and the aim — a narrow mic loses the ends; a broader pattern or a tracked perspective.',
-    options: ['The pattern and its aim', 'The recorder’s format', 'The time of the take'],
+    options: ['The pattern and its aim', 'The recorder’s format', 'The day and time of the take'],
     correct: 'The pattern and its aim',
-    explain: 'A narrow pattern drops the ends of the pass off its axis. Use a broader pattern when coverage matters.',
-    why: { 'The recorder’s format': 'The format does not lose the ends; the angle does.', 'The time of the take': 'The time is not the cause; the pattern is.' },
+    explain: 'The ends of the pass fall outside a narrow pattern. Use a broader pattern when you need the whole pass.',
+    why: { 'The recorder’s format': 'The format does not make the ends fade; the mic’s pattern and aim do.', 'The day and time of the take': 'The day and time are not the cause; the pattern is.' },
   },
   {
     id: 'pb.sym.hole',
     observation: 'A spaced pair sounds thin in mono as the source crosses',
     firstChecks: 'The spacing and the mono fold-down; compare an X/Y or M/S pair for a mono delivery.',
-    options: ['The spacing and the mono fold', 'The walker’s shoes and route', 'The stand’s color and height'],
-    correct: 'The spacing and the mono fold',
-    explain: 'Time differences between spaced capsules comb in mono and change through the pass.',
-    why: { 'The walker’s shoes and route': 'They change the sound, not the mono comb.', 'The stand’s color and height': 'Neither causes a comb.' },
+    options: ['The spacing and the mono sum', 'The walker’s shoes and route', 'The stand’s color and height'],
+    correct: 'The spacing and the mono sum',
+    explain: 'The sound reaches spaced capsules at different times. In mono that causes comb filtering, and it changes through the pass.',
+    why: { 'The walker’s shoes and route': 'They change the sound, not the mono comb.', 'The stand’s color and height': 'Neither one makes the two mics hear the walker at different times.' },
   },
   {
     id: 'pb.sym.handling',
@@ -440,7 +440,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'The grip, the suspension and the cable; a smooth swing with feet planted.',
     options: ['The grip, suspension and cable', 'More gain on the tracked channel', 'A narrower interference tube'],
     correct: 'The grip, suspension and cable',
-    explain: 'Handling travels through the pole: use the suspension, secure the cable and swing smoothly.',
+    explain: 'Handling noise travels through the pole: use the suspension, secure the cable and swing smoothly.',
     why: { 'More gain on the tracked channel': 'Gain raises the thumps too.', 'A narrower interference tube': 'The tube does not stop handling noise.' },
   },
   {
@@ -449,17 +449,17 @@ const symptoms: Symptom[] = [
     firstChecks: 'The wind protection and the stands’ stability; then a sheltered position.',
     options: ['The wind protection first', 'A filter on all of the channels', 'A closer, louder walker'],
     correct: 'The wind protection first',
-    explain: 'Wind can overwhelm the quiet lead-in. Protect the mic and secure the stand; a filter takes real low end too.',
+    explain: 'Wind can overwhelm the quiet lead-in. Protect the mic and secure the stand; a filter also removes real low end.',
     why: { 'A filter on all of the channels': 'It removes real low end and cannot undo buffeting.', 'A closer, louder walker': 'It does not stop wind on the capsule.' },
   },
   {
     id: 'pb.sym.swap',
     observation: 'The walker crosses from right to left on playback, but walked left to right',
     firstChecks: 'The channel labels and the pair’s orientation — check with a known source.',
-    options: ['The labels and orientation', 'The speed of the walk past it', 'The height of the stand used'],
+    options: ['The labels and orientation', 'The speed of the walk', 'The height of the stand'],
     correct: 'The labels and orientation',
     explain: 'Label the channels and check left and right with a known source before the passes.',
-    why: { 'The speed of the walk past it': 'Speed does not swap sides.', 'The height of the stand used': 'Height does not swap sides.' },
+    why: { 'The speed of the walk': 'Speed does not swap sides.', 'The height of the stand': 'Height does not swap sides.' },
   },
 ];
 
@@ -470,7 +470,7 @@ const orderTasks: OrderTask[] = [
     prompt: 'Tap the steps of a walking-pass session in the order you would do them.',
     steps: [
       { text: 'Scout a closed route with no traffic; agree on it with the walker', early: 'Start with a safe, permitted route.' },
-      { text: 'Draw the path, its envelope, the mic zone and the station', early: 'Draw before you rig.' },
+      { text: 'Draw the path, its envelope, the mic zone and the station', early: 'Scout the route first, then draw its path.' },
       { text: 'Rig a protected mic outside the envelope', early: 'Rig once the zone is known.' },
       { text: 'Rehearse once; set headroom for the closest moment', early: 'Set levels on a rehearsal, once the mic is up.' },
       { text: 'Record the whole pass, lead-in to tail', early: 'Record once the headroom is safe.' },
@@ -484,21 +484,21 @@ const setupTasks: SetupTask[] = [
   {
     id: 'pb.prac.setup1',
     page: 'practice',
-    brief: 'BRIEF 1 · A walking pass for a film: a stationary viewer by a park path closed to traffic. Stereo, must fold to mono.',
+    brief: 'BRIEF 1 · A walking pass for a film: a stationary viewer by a park path closed to traffic. The recording is stereo and must also work in mono.',
     setups: [
-      { id: 'a', label: 'An X/Y pair 3 m from the path’s line, outside the envelope', ok: true, power: 'phantom', feedback: 'A suggested starting point: the walker crosses the image and the pair holds in mono.' },
-      { id: 'b', label: 'An M/S pair at the same spot, Mid and Side labeled', ok: true, power: 'phantom', feedback: 'A fair choice: decoded, it crosses the image; in mono the Mid remains.' },
-      { id: 'c', label: 'A stand at the path’s edge, its cable across the path', ok: false, power: 'phantom', feedback: 'The cable across the path is a trip hazard; route it away.' },
+      { id: 'a', label: 'An X/Y pair 3 m from the path’s line, outside the envelope', ok: true, power: 'phantom', feedback: 'A suggested starting point: the walker crosses the image and the pair holds up in mono.' },
+      { id: 'b', label: 'An M/S pair at the same spot, Mid and Side labeled', ok: true, power: 'phantom', feedback: 'A fair choice: once the pair is decoded, the walker crosses the image; in mono, only the Mid remains.' },
+      { id: 'c', label: 'A stand at the path’s edge, its cable across the path', ok: false, power: 'phantom', feedback: 'A stand at the path’s edge is inside the envelope, and a cable across the path is a trip hazard. Keep both clear of the path and its envelope.' },
       { id: 'd', label: 'Spaced omnis 4 m apart on either side of the path', ok: false, power: 'phantom', feedback: 'One mic sits on the far side, so its cable crosses the path — and wide spacing combs in mono.' },
-      { id: 'e', label: 'A tracked shotgun, the operator walking alongside', ok: false, power: 'phantom', feedback: 'The operator stays at a fixed station — and the brief asked for a stationary viewer.' },
+      { id: 'e', label: 'A tracked shotgun, the operator walking alongside', ok: false, power: 'phantom', feedback: 'The operator must stay at a fixed station, not walk alongside. The brief also asks for a stationary viewer.' },
     ],
     reasons: [
-      { id: 'r.env', label: 'Everything stays outside the envelope', role: 'required', feedback: 'Clearance is part of every passing setup.' },
-      { id: 'r.mono', label: 'The pair holds up in mono', role: 'required', feedback: 'The brief needs mono: say how.' },
+      { id: 'r.env', label: 'Everything stays outside the envelope', role: 'required', feedback: 'A setup passes only if its mics, stands and cables stay clear.' },
+      { id: 'r.mono', label: 'The pair holds up in mono', role: 'required', feedback: 'The brief also asks for mono, so your reasons must cover it.' },
       { id: 'r.whole', label: 'The whole pass is captured, lead-in to tail', role: 'optional', feedback: 'A fair reason for any pass-by.' },
-      { id: 'r.brand', label: 'It is the brand sound recordists use', role: 'wrong', feedback: 'A brand is not part of passing: choose by properties.' },
+      { id: 'r.brand', label: 'It is the brand that sound recordists use', role: 'wrong', feedback: 'The brand does not count here: choose a mic by its properties.' },
     ],
-    explain: 'More than one setup passes. What passes is the reasoning: everything outside the envelope, a pair that crosses the image and holds in mono, and the whole pass captured.',
+    explain: 'More than one setup passes. What counts is the reasoning: everything outside the envelope, the walker crossing the image, a pair that holds up in mono, and the whole pass captured.',
   },
   {
     id: 'pb.prac.setup2',
@@ -507,26 +507,26 @@ const setupTasks: SetupTask[] = [
     setups: [
       { id: 'a', label: 'A fixed pair behind the crew line, outside the envelope', ok: true, power: 'phantom', feedback: 'A suggested plan: the pass from a stationary listener’s place, everyone behind the line.' },
       { id: 'b', label: 'A fixed omni behind the line, headroom for the peak', ok: true, power: 'phantom', feedback: 'A fair plan: steady coverage, with headroom for the loudest moment.' },
-      { id: 'c', label: 'A stand at the route’s edge for a closer sound', ok: false, power: 'phantom', feedback: 'Inside the envelope and the stopping room: never.' },
+      { id: 'c', label: 'A stand at the route’s edge for a closer sound', ok: false, power: 'phantom', feedback: 'That is inside the envelope and the stopping room. Never put a stand there.' },
       { id: 'd', label: 'A boom held over the route as the car passes', ok: false, power: 'phantom', feedback: 'No boom over a route with a moving vehicle without qualified production control.' },
-      { id: 'e', label: 'Ask the driver to speed up for a bigger shift', ok: false, power: 'phantom', feedback: 'Never ask the driver for a new speed on the spot: the safety lead sets speeds in the plan.' },
+      { id: 'e', label: 'Ask the driver to speed up for a bigger pitch shift', ok: false, power: 'phantom', feedback: 'Never ask the driver for a new speed on the spot: the safety lead sets speeds in the plan.' },
     ],
     reasons: [
-      { id: 'r.line', label: 'All crew and mics stay behind the setback line', role: 'required', feedback: 'Say where the people and the mics stand.' },
+      { id: 'r.line', label: 'All crew and mics stay behind the setback line', role: 'required', feedback: 'Your reasons must say where the people and the mics stand.' },
       { id: 'r.lead', label: 'The safety lead approves the plan and the stop signal', role: 'required', feedback: 'A vehicle session has a safety lead and a stop signal.' },
-      { id: 'r.ears', label: 'Hearing protection that keeps awareness', role: 'optional', feedback: 'A fair reason near a loud vehicle.' },
-      { id: 'r.speed', label: 'A faster pass gives a better shift', role: 'wrong', feedback: 'Never ask the driver for a new speed on the spot: the safety lead sets speeds in the plan.' },
+      { id: 'r.ears', label: 'Hearing protection that still lets you hear warnings', role: 'optional', feedback: 'A fair reason near a loud vehicle.' },
+      { id: 'r.speed', label: 'A faster pass gives a better pitch shift', role: 'wrong', feedback: 'Never ask the driver for a new speed on the spot: the safety lead sets speeds in the plan.' },
     ],
-    explain: 'Two plans pass. What passes is the reasoning: everyone behind the line, a safety lead and a stop signal, headroom for the loudest moment — and the pass left to the professionals.',
+    explain: 'Two plans are right. What counts is the reasoning: everyone stays behind the line, a safety lead and a stop signal are in place, there is headroom for the loudest moment, and the pass itself is left to the professionals.',
   },
 ];
 
 const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you drag: where along the path is the level highest?', options: ['At the closest point', 'At the start', 'At the end'], after: 'Now drag SOURCE the whole way and watch LEVEL and PITCH.' },
   microphone: { prompt: 'Before you move anything: where does a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'In front of it'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
-  placement: { prompt: 'Predict: you move the mic closer to the path. What changes?', options: ['A steeper arc', 'A gentler arc', 'Nothing'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Which shows the walker crossing from left to right?', options: ['A fixed pair', 'One tracked mic', 'Both the same'], after: 'Now drag SOURCE with each PAIR, then with ONE MIC.' },
-  twoMic: { prompt: 'As the walker moves, the time between the start and end mics…', options: ['Keeps changing', 'Stays fixed', 'Is always zero'], after: 'Now drag SOURCE and watch Δt.' },
+  placement: { prompt: 'Predict: you move the mic closer to the path. What happens to the level arc?', options: ['It gets steeper', 'It gets gentler', 'It stays the same'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
+  context: { prompt: 'Which shows the source crossing from left to right?', options: ['A fixed pair', 'One tracked mic', 'Both the same'], after: 'Now drag SOURCE with each PAIR, then with ONE MIC.' },
+  twoMic: { prompt: 'As the walker moves, the time difference between the start and end mics…', options: ['Keeps changing', 'Stays fixed', 'Is always zero'], after: 'Now drag SOURCE and watch Δt, the time difference between the two mics.' },
 };
 
 const diagnostic: DiagnosticItem[] = [
@@ -534,7 +534,7 @@ const diagnostic: DiagnosticItem[] = [
     id: 'pb.q.1',
     covers: 'setting',
     critical: true,
-    prompt: 'Can a stand and a cone make a roadside spot safe?',
+    prompt: 'Are a stand and a cone enough to make a roadside spot safe?',
     options: ['They are not traffic control', 'They are, if bright enough', 'They are, for a quick take only'],
     correct: 'They are not traffic control',
     explain: 'A stand or a cone is not traffic control. Never set up on an active roadway.',
@@ -547,7 +547,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'What may be inside a moving source’s envelope?',
     options: ['Nothing and nobody', 'A stand, if it is short', 'The operator, if careful'],
     correct: 'Nothing and nobody',
-    explain: 'Mics, stands, cables and crew stay outside the path, its possible deviation and its stopping room.',
+    explain: 'Mics, stands, cables and crew stay outside the path and the space the source needs if it strays or has to stop.',
     why: { 'A stand, if it is short': 'Nothing goes inside the envelope.', 'The operator, if careful': 'Nobody goes inside it.' },
   },
   {
@@ -562,7 +562,7 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'pb.q.4',
     covers: 'sound',
-    prompt: 'A steady tone approaching sounds…',
+    prompt: 'As a steady tone comes toward you, it sounds…',
     options: ['A little higher', 'A little lower', 'Exactly the same'],
     correct: 'A little higher',
     explain: 'Approaching raises the pitch a little; receding lowers it.',
@@ -584,7 +584,7 @@ const diagnostic: DiagnosticItem[] = [
     options: ['Real motion does; a pan does not', 'A wide enough pan will do it', 'A fast enough pan does it'],
     correct: 'Real motion does; a pan does not',
     explain: 'Panning moves the image; a Doppler shift needs real relative motion.',
-    why: { 'A wide enough pan will do it': 'Width does not change pitch.', 'A fast enough pan does it': 'A fast pan moves faster across the speakers — no pitch shift.' },
+    why: { 'A wide enough pan will do it': 'Width does not change pitch.', 'A fast enough pan does it': 'A fast pan moves the image across the speakers more quickly, but the pitch stays the same.' },
   },
 ];
 
@@ -592,8 +592,8 @@ export const F08_LESSON: Lesson = {
   id: 'F08',
   labId: 'field',
   title: 'Moving Sounds and Pass-bys',
-  subtitle: 'The path drawn first: a mic 2–4 m back and outside the envelope, fixed or tracked, the whole pass with headroom — a vehicle pass planned on paper only',
-  noun: { one: 'pass-by', many: 'pass-bys', subject: 'pass-by' },
+  subtitle: 'The path drawn first: a mic 2–4 m back, outside the space the moving source needs, fixed or tracked, with headroom for the whole pass — a vehicle pass planned on paper only',
+  noun: { one: 'pass-by', many: 'pass-bys', about: 'recording a moving source as it passes the mic', subject: 'pass-by' },
   model: F08_MODEL,
   micTypeIds: ['arrOmni', 'arrCard', 'arrFig8', 'shotgunShort', 'shotgunPole'],
   zones: F08_ZONES,
@@ -613,24 +613,24 @@ export const F08_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'The approach', text: 'Far away, getting nearer: the level rises.' },
-      { title: 'The closest point', text: 'The loudest moment, and where a steady tone is at its own pitch.' },
-      { title: 'The departure', text: 'Farther again: the level falls, the pitch a little lower.' },
+      { title: 'The closest point', text: 'The loudest moment, and the point where you hear a steady tone at its true pitch.' },
+      { title: 'The departure', text: 'Farther away again: the level falls, and the pitch is a little lower.' },
     ],
     attack: 'The closest moment is the loudest.',
-    body: 'The lead-in and the tail tell the listener how far and how fast.',
+    body: 'The lead-in and the tail tell the listener how far away the source is and how fast it moves.',
     head: { diameterMm: 0, rods: 0, label: 'the moving source', strikeSrc: 'LESSON-F08' },
   },
   setting: {
     items: [
       { id: 'env', label: 'the path’s envelope', short: 'ENVELOPE', note: 'The envelope is the path plus the space the source needs if it strays or has to stop. Keep mics, stands, cables and crew out of it.', prov: { kind: 'sourced', src: 'LESSON-F08', quote: 'Keep microphones, stands, crew and cables outside active traffic and travel paths, including the subject’s possible deviation and stopping area (L37)' }, tag: 'KEEP CLEAR', scene: 'all' },
-      { id: 'traffic', label: 'traffic', short: 'TRAFFIC', note: 'Never on an active roadway; a stand or a cone is not traffic control.', prov: { kind: 'sourced', src: 'OSHA-WZ', quote: 'workers are exposed to hazards from passing motor vehicle traffic' }, tag: 'SAFETY', scene: 'all' },
+      { id: 'traffic', label: 'traffic', short: 'TRAFFIC', note: 'Never set up on an active roadway; a stand or a cone is not traffic control.', prov: { kind: 'sourced', src: 'OSHA-WZ', quote: 'workers are exposed to hazards from passing motor vehicle traffic' }, tag: 'SAFETY', scene: 'all' },
     ],
-    stage: 'LIVE: a fixed, safe array on a predictable route, only the needed channels routed, and the gain before feedback checked.',
-    studio: 'FILM: the whole pass, its perspective named — fixed, tracked or separate positions.',
+    stage: 'LIVE: a fixed, safe array can cover a predictable route. Send out only the channels you need, and check the gain before feedback.',
+    studio: 'FILM: record the whole pass, and name its perspective: fixed, tracked or separate positions.',
   },
   diagnostic,
   practice: {
-    task: 'Choose setups for a walking pass and a vehicle paper plan, and say what a pitch change can and cannot prove. With a consenting walker on a closed route, you can keep a field log below.',
+    task: 'Choose setups for a walking pass and a vehicle paper plan, and say what a pitch change can and cannot prove. If you have a walker who agrees and a closed route, you can keep a field log on the OBSERVATION SHEET in the next step, Mixed review.',
     fields: fieldLog([logText('path', 'The path: approach, closest point, departure, and its envelope'), logChoice('view', 'Perspective', ['Fixed mono', 'Fixed pair', 'Tracked mono', 'Start + end mics'])], { compare: true }),
   },
   unknowns: [
@@ -641,6 +641,6 @@ export const F08_LESSON: Lesson = {
   ],
   live: { wedges: [] },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — possible starting points and ideas to consider, not rules. Every route, source and day is different: move the mic between passes, experiment, and trust your ears and the place around you. Experimentation is encouraged. The lab is silent and draws a simplified picture: a straight path, each source as a point in open air, textbook patterns, and the ideal pitch shift of a steady tone — a real pass never proves a Doppler number. Mics are drawn larger than life on the plans. A vehicle appears only as a paper plan.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — possible starting points and ideas to consider, not rules. Every route, source and day is different: move the mic between passes, experiment, and trust your ears and the place around you. Experimentation is encouraged. The lab is silent and draws a simplified picture: a straight path, each source as a point in open air, textbook patterns, and the ideal pitch shift of a steady tone. A real pass never proves an exact Doppler shift. Mics are drawn larger than life on the plans. A vehicle appears only as a paper plan.',
   copy: F08_COPY,
 };

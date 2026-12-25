@@ -620,7 +620,7 @@ export const SECTION_CAPTION: Record<SectionId, string> = {
   optical_fiber: 'Drawn to scale: Ø 3 mm fiber patch cord. The glass is only 0.125 mm across, so the lens shows it enlarged: cladding around a 0.05 mm core.',
   aes3_110: 'Ø 5.6 mm 110-ohm digital pair: foamed insulation, foil shield and a drain wire.',
   dmx_120: 'Ø 6 mm 120-ohm data pair: foamed insulation, foil and braid.',
-  audio_coax: 'Ø 4.5 mm audio interconnect: one conductor and a braid — not impedance-controlled.',
+  audio_coax: 'Ø 4.5 mm audio interconnect: one conductor and a braid, not built to a set impedance.',
   rg58_50: 'Ø 5 mm 50-ohm coax: solid dielectric, thicker center.',
   insert_y: 'Two small shielded cables side by side — send and return.',
 };
@@ -649,7 +649,7 @@ export const SECTION_SHORT: Record<SectionId, string> = {
  */
 export function CableSectionFigure({ id, revealed, names, controls }: { id: CableSectionId; revealed: number; names: string[]; controls?: ReactNode }) {
   const uid = useArtUid();
-  const a11y = `Drawing of ${names.length}-layer cable, ${revealed === 0 ? 'unopened' : `${revealed} of ${names.length} layers peeled`}.`;
+  const a11y = `Drawing of a ${names.length}-layer cable, ${revealed === 0 ? 'unopened' : `${revealed} of ${names.length} layers peeled`}.`;
   return (
     <ExpandableFigure
       aspect={VB_W / VB_H}

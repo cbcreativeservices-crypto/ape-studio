@@ -380,12 +380,13 @@ export function DspRear({ xs, dress }: { xs: number[]; dress: boolean }) {
   );
 }
 
-/** IEC C14 chassis inlet (rear), 30 × 22 mm on its plate. */
+/** IEC C14 chassis inlet (rear), 30 × 22 mm on its plate. The two cut corners sit beside the middle
+ *  (protective earth) pin (owner G-01, 2026-12-25). */
 export function IecInlet({ x, y }: { x: number; y: number }) {
   return (
     <G>
       <Rect x={x} y={y} width={14} height={11} rx={1} fill="#26282d" stroke="#0a0a0c" strokeWidth={0.45} />
-      <Path d={`M${x + 2.2} ${y + 2} H${x + 11.8} V${y + 6.6} L${x + 9.6} ${y + 9} H${x + 4.4} L${x + 2.2} ${y + 6.6} Z`} fill="#050506" stroke="#6e727a" strokeWidth={0.35} />
+      <Path d={`M${x + 4.4} ${y + 2} H${x + 9.6} L${x + 11.8} ${y + 4.4} V${y + 9} H${x + 2.2} V${y + 4.4} Z`} fill="#050506" stroke="#6e727a" strokeWidth={0.35} />
       <Path d={`M${x + 4.6} ${y + 4} v3 M${x + 7} ${y + 3.4} v3 M${x + 9.4} ${y + 4} v3`} stroke="#c9a13c" strokeWidth={0.7} />
     </G>
   );

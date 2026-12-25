@@ -235,7 +235,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       // START HERE (owner 2026-08-12): the app-wide blue→red level/amplitude
       // color language, taught once. First lab in Audio Fundamentals, before
       // any other visual audio lab.
-      { name: 'Understanding Level & Amplitude', blurb: 'The blue→red color language every Academy display uses for level and amplitude — learn it once, recognize it everywhere.', route: 'AmplitudeLab', key: 'af_amplitude', startHere: true, tileBlurb: 'The blue→red colors every display here uses for level.' },
+      { name: 'Understanding Level & Amplitude', blurb: 'The blue-to-red color language that every Academy display uses for level and amplitude. Learn it here, and you will recognize it on every display.', route: 'AmplitudeLab', key: 'af_amplitude', startHere: true, tileBlurb: 'The blue-to-red colors every display here uses for level.' },
       { name: 'Foundations of Sound', blurb: 'Air, waves, amplitude, wavelength, phase, harmonics — sound made visible, module by module.', route: 'FoundationsCourse', key: 'af_foundations', tileBlurb: 'What sound is, made visible: waves, wavelength, harmonics.' },
       { name: 'Sound Playground', blurb: 'A sandbox for every Foundations control and display at once.', route: 'FoundationsPlayground', key: 'af_sound_playground', member: true },
       { name: 'Microphone Principles', blurb: 'Pickup patterns, proximity, off-axis, plosives, stereo pairs — and what cupping the mic really does.', route: 'MicLab', key: 'af_mic_principles', member: true, tileBlurb: 'How a mic hears: pickup patterns, distance and angle.' },
@@ -275,17 +275,17 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       // Audio Analysis is free, and its ten display modules with it; Signal
       // Detective stays members-only (MeterModule is gated by module id).
       { name: 'Visual Audio Analysis', blurb: 'Waveform, spectrum, spectrogram, waterfall, phase, correlation, LUFS, peak, RMS, VU.', route: 'MeterLab', key: 'af_visual_analysis', tileBlurb: 'What each meter and display shows about a signal.' },
-      { name: 'Signal Chain Builder', blurb: 'This rack’s fixed order: Generator → Low Cut → EQ → Comp → Gate → Dist → Mod → Delay → Reverb → Stereo → Limiter → Output. The order is built into this rack’s audio engine; most engineers would gate before the compressor, so the compressor doesn’t lift the noise the gate is there to remove.', route: 'SignalChainLab', key: 'af_signal_chain', member: true, tileBlurb: 'Why the order of the processors in a chain matters.' },
+      { name: 'Signal Chain Builder', blurb: 'The rack in this lab runs in a fixed order: Generator → Low Cut → EQ → Comp → Gate → Dist → Mod → Delay → Reverb → Stereo → Limiter → Output. Most engineers would put the gate before the compressor, so the compressor doesn’t raise the noise that the gate is there to remove.', route: 'SignalChainLab', key: 'af_signal_chain', member: true, tileBlurb: 'Why the order of the processors in a chain matters.' },
       // FLAGSHIP (owner spec 2026-08-15): connectors, cables, selection,
       // inspection, virtual tester, system challenges, safety-gated final.
       // Placed after the signal-flow labs, before Gain Staging (owner ruling).
       // Owner 2026-08-23: now member-only along with the rest of Signal.
-      { name: 'Cable & Connector Fundamentals', blurb: 'Identify it. Understand it. Connect it safely — what every connector carries, what’s inside the cable, and what happens when the wrong one is used.', route: 'CableLab', key: 'af_cables', member: true, tileBlurb: 'What each connector carries, and what is inside the cable.' },
+      { name: 'Cable & Connector Fundamentals', blurb: 'What every connector carries, what’s inside the cable, how to connect it safely, and what happens when the wrong one is used.', route: 'CableLab', key: 'af_cables', member: true, tileBlurb: 'What each connector carries, and what is inside the cable.' },
       // Audio Connectors & Cable Selection (owner brief 2026-09-11): the
       // selection-and-diagnosis companion to the fundamentals lab — same
       // verified connector records, new stations (same-connector/different-job
       // matrix, build-the-system scenarios, fault finder, job-final).
-      { name: 'Audio Connectors & Cable Selection', blurb: 'The shape never tells you the signal — pick the right cable for real systems, refuse the unsafe ones, and find the fault when it hides.', route: 'ConnectorSelectLab', key: 'af_connector_select', member: true, tileBlurb: 'The shape never tells you the signal: the right cable.' },
+      { name: 'Audio Connectors & Cable Selection', blurb: 'A connector’s shape never tells you what signal it carries. Pick the right cable for real systems, refuse the unsafe ones, and track down hidden faults.', route: 'ConnectorSelectLab', key: 'af_connector_select', member: true, tileBlurb: 'A connector’s shape never tells you what signal it carries.' },
       // LIVE (owner 2026-08-07): own home + 8 modules (Signal X-Ray et al).
       { name: 'Gain Staging', blurb: 'Set levels right at every stage — headroom, noise floor, unity gain through the chain.', route: 'GainLabHome', key: 'af_gain_staging', member: true, tileBlurb: 'Levels at every stage: headroom, noise floor and unity gain.' },
       { name: 'Digital Audio Systems', blurb: 'Sampling, Nyquist, aliasing, bit depth, quantization, dither, A/D and D/A conversion.', route: 'DigitalLab', key: 'af_digital_audio', member: true, tileBlurb: 'How sound becomes numbers, and what can go wrong.' },
@@ -365,12 +365,12 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     id: 'production',
     glyph: '🎬',
     name: 'Production Workflow',
-    description: 'Planning a production before it starts, the studio it runs in — room, monitoring and patching — and finishing it after the recording stops.',
+    description: 'Planning a production before it starts, setting up the studio it runs in — room, monitoring and patching — and finishing it after the recording stops.',
     section: 'training',
     kind: 'list',
     labs: [
-      { name: 'Audio Pre-Production', blurb: 'Turn a vague brief into a production a crew can actually run — scope, deliverables, people, schedule and budget — and leave with a Production Packet that shows its own gaps.', route: 'PreProdLab', params: { lab: 'preprod' }, member: true, tileBlurb: 'From a vague brief to a plan a crew can actually run.' },
-      { name: 'Audio Post-Production', blurb: 'Take a folder of recordings through to a delivery somebody has accepted — ingest, sync, edit, mix, finish to specification, and prove the files arrived intact — leaving a Delivery Package and an archive that can still be opened years later.', route: 'PostProdLab', params: { lab: 'postprod' }, member: true, tileBlurb: 'From a folder of recordings to an accepted delivery.' },
+      { name: 'Audio Pre-Production', blurb: 'Turn a vague brief into a production a crew can actually run — scope, deliverables, people, schedule and budget — and leave with a Production Packet that shows what is still missing.', route: 'PreProdLab', params: { lab: 'preprod' }, member: true, tileBlurb: 'From a vague brief to a plan a crew can actually run.' },
+      { name: 'Audio Post-Production', blurb: 'Take a folder of recordings all the way to an accepted delivery: ingest, sync, edit, mix, finish to specification, and prove the files arrived intact. You leave with a Delivery Package and an archive that can still be opened years later.', route: 'PostProdLab', params: { lab: 'postprod' }, member: true, tileBlurb: 'From a folder of recordings to an accepted delivery.' },
       // Moved from Audio Fundamentals (owner 2026-11-21, D74: Fundamentals holds only
       // what EVERY student needs). They keep their af_ keys (IMMUTABLE: student
       // progress is keyed by them); the server labs row's area moves to 'training'
@@ -380,7 +380,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       // (superseded 2026-11-21 D74: moved to Training, key unchanged). Its seed, docs/APE_PATCHBAY_LAB_SEED_2026_09_10.sql,
       // was run (live `labs` row dated 2026-09-11, checked 2026-10-27), so the
       // credit is live.
-      { name: 'Patchbay Signal Flow & Normalling', blurb: 'On most bays, top is the source and bottom is the destination — thru, full-normal and half-normal, the switching contact that makes them real, and the patch that changes everything.', route: 'PatchbayLab', key: 'af_patchbay', member: true, tileBlurb: 'How a patchbay connects things, and what a patch changes.' },
+      { name: 'Patchbay Signal Flow & Normalling', blurb: 'On most bays, the top row is the source and the bottom row is the destination. The lab covers thru, full-normal and half-normal, the switching contact that makes normalling work, and what a patch changes.', route: 'PatchbayLab', key: 'af_patchbay', member: true, tileBlurb: 'How a patchbay connects things, and what a patch changes.' },
       // Room Design & Monitoring Lab (owner spec 2026-10-01): the planning
       // tool that expands the Wave lab's room work — model your room, place
       // the monitors and the listening position, explore, treat, review.
@@ -396,11 +396,11 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     id: 'livesound',
     glyph: '📣',
     name: 'Live Sound Reinforcement',
-    description: 'Complete-system thinking — design, wire, route, operate, tune and troubleshoot a live sound reinforcement system from an empty venue.',
+    description: 'Start with an empty venue, then design, wire, route, operate, tune and troubleshoot a complete live sound reinforcement system.',
     section: 'training',
     kind: 'list',
     labs: [
-      { name: 'Sound Systems Lab', blurb: 'Begin with an empty venue; finish having designed, wired, routed, tested, tuned and troubleshot a complete live sound reinforcement system — fourteen chapters, a venue builder, a live console, an operating walk-through and a twenty-two-fault bench.', route: 'SoundSystemsLab', member: true, tileBlurb: 'A live sound system, from an empty venue to a working show.' },
+      { name: 'Sound Systems Lab', blurb: 'Begin with an empty venue, then design, wire, route, test, tune and troubleshoot a complete live sound reinforcement system. The lab has fourteen chapters, a venue builder, a live console, an operating walk-through and a bench with twenty-two faults to find.', route: 'SoundSystemsLab', member: true, tileBlurb: 'A live sound system, from an empty venue to a working show.' },
       // DJ Systems Lab (owner GO 2026-10-18): 24 screens on one shared
       // two-deck booth (all in builds 39/23). Members only — nothing free for
       // a guest. Credit [MD:R3]: like every training lab it has no leaf `key`
@@ -419,7 +419,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       // and they are required only on the credentials whose job uses them.
       { name: 'Speaker Placement & Coverage', blurb: 'Dispersion, aim, height and tilt — who stands in the beam, drawn as a live coverage map.', route: 'SpeakerLab', key: 'af_speaker_coverage', member: true, tileBlurb: 'Aim, height and tilt: who a speaker reaches, on a live map.' },
       // Professional installation practice (owner brief 2026-08-24).
-      { name: 'Cable Dressing & Installation', blurb: 'Route it. Support it. Protect it. Make it serviceable — professional installation decisions from plan to final inspection.', route: 'CableInstallLab', key: 'af_cable_install', member: true, tileBlurb: 'How installers route, support and protect cable.' },
+      { name: 'Cable Dressing & Installation', blurb: 'How to route, support and protect cable and keep it easy to service — professional installation decisions from plan to final inspection.', route: 'CableInstallLab', key: 'af_cable_install', member: true, tileBlurb: 'How installers route, support and protect cable.' },
     ],
   },
   // Game Audio (owner plan 2026-11-12, listed 2026-11-13 [MD:D60] (e)): a
@@ -433,7 +433,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     section: 'training',
     kind: 'list',
     labs: [
-      { name: 'Game Audio Lab', blurb: 'How a game asks for sound, and how the audio side answers — events and game information, variation and loops, distance and walls, music and dialogue, the mix and its budgets, testing, and the real tools.', route: 'GameAudioLab', member: true, tileBlurb: 'How a game asks for sound, and how the audio side answers.' },
+      { name: 'Game Audio Lab', blurb: 'How a game asks for sound, and how the audio side answers — events and game information, variation and loops, distance and walls, music and dialogue, the mix, how many sounds a game can handle at once, testing, and the real tools.', route: 'GameAudioLab', member: true, tileBlurb: 'How a game asks for sound, and how the audio side answers.' },
     ],
   },
   {
@@ -446,7 +446,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     labs: [
       { name: 'Equalizer', blurb: 'One EQ band: bell, shelves or pass filters, with frequency, gain and Q.', route: 'EqLab' },
       // LIVE (slice 1, owner 2026-08-07): its own home + Seeing Frequency module.
-      { name: 'EQ Lab', blurb: 'See, hear, manipulate and diagnose frequency content — live spectrum, filters, training.', route: 'EqLabHome', tileBlurb: 'See and hear what EQ does to frequency content.' },
+      { name: 'EQ Lab', blurb: 'See and hear frequency content, change it, and find what is wrong with it — live spectrum, filters, training.', route: 'EqLabHome', tileBlurb: 'See and hear what EQ does to frequency content.' },
     ],
   },
   {
@@ -517,12 +517,12 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     kind: 'list',
     labs: [
       { name: 'Oscillators', blurb: 'Sine, square, saw, triangle, pulse: shape and harmonic recipe.', route: 'OscillatorLab' },
-      { name: 'Noise', blurb: 'White → violet colors, slopes, energy per octave.', route: 'NoiseLab' },
+      { name: 'Noise', blurb: 'Noise colors from white to violet, slopes, energy per octave.', route: 'NoiseLab' },
       { name: 'Harmonics', blurb: 'Additive synthesis, spectrum, Fourier.', route: 'HarmonicLab' },
       { name: 'FM Synthesis', blurb: 'Carrier + modulator: ratio, index, and sidebands.', route: 'FmLab' },
       { name: 'Modular Synth', blurb: 'VCO · VCF · VCA · LFO · envelope · sequencer — signal flow and patching.', route: 'ModularLab' },
       // LIVE (owner brief 2026-09-02): the Sound Envelope & Transients Lab.
-      { name: 'Sound Envelope & Transients Lab', blurb: 'Attack, transient, decay, sustain, release, duration — how a sound evolves over time at its source.', route: 'EnvelopeLab', tileBlurb: 'How a sound starts, holds and fades over time.' },
+      { name: 'Sound Envelope & Transients Lab', blurb: 'Attack, transient, decay, sustain, release, duration — how a sound evolves over time at its source.', route: 'EnvelopeLab', tileBlurb: 'How a sound starts, sustains and fades over time.' },
       // REMOVED 2026-09-17 (owner): 'Sample Lab' placeholder — returns in a
       // future update. See the note on DEV_NOTE.
     ],
@@ -536,7 +536,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     kind: 'list',
     labs: [
       { name: 'Stereo Imaging', blurb: 'Pan, width, Mid/Side, mono-fold.', route: 'StereoLab' },
-      { name: 'Binaural Panner', blurb: 'Move sound objects around your head — binaural headphone mix.', route: 'BinauralLab' },
+      { name: 'Binaural Panner', blurb: 'Move sound objects around your head in a binaural mix for headphones.', route: 'BinauralLab' },
     ],
   },
   {
@@ -552,17 +552,17 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       // 2026-11-23: "it demonstrates pitch moovement/placement on the bass...
       // Better there than Instruments and Recording"). It sits before Tuning &
       // Temperament because its end screen sends the learner there next.
-      { name: 'Bass Guitar Physics', blurb: 'String division, wavelength, harmonics, fret fractions ↔︎ intervals.', route: 'BassLab' },
+      { name: 'Bass Guitar Physics', blurb: 'String division, wavelength, harmonics, and how frets make musical intervals.', route: 'BassLab' },
       // LIVE (owner build spec 2026-09-02): the former 'Tunings Lab'
       // placeholder, built as the fourteen-chapter Tuning & Temperament Lab.
-      { name: 'Tuning & Temperament Lab', blurb: 'How musical scales are built, heard, and compared — pure fifths, the comma, Just, meantone, and equal temperament.', route: 'TuningLab', tileBlurb: 'How musical scales are built, heard and compared.' },
+      { name: 'Tuning & Temperament Lab', blurb: 'How musical scales are built, heard, and compared — pure fifths, the comma, just intonation, meantone, and equal temperament.', route: 'TuningLab', tileBlurb: 'How musical scales are built, heard and compared.' },
       // Drum Tuning Lab (owner spec 2026-10-01; moved here from Instruments &
       // Recording by the owner the same day): prepare, tune, listen to and
       // troubleshoot acoustic drums on a synthesized membrane model — seven
       // chapters, each with a named interactive. Member-only like its
       // neighbours (the training section); `member: true` stated anyway so
       // the gate never depends on the section alone.
-      { name: 'Drum Tuning Lab', blurb: 'Prepare, tune, listen to and troubleshoot acoustic drums — turn one rod and hear the warble, even out a head lug by lug, compare batter/resonant relationships, tune a snare, toms and a kick for a stated sound, build the tom range, diagnose by symptom.', route: 'DrumTuningLab', member: true, tileBlurb: 'How acoustic drums are tuned, lug by lug, head by head.' },
+      { name: 'Drum Tuning Lab', blurb: 'Prepare, tune, listen to and troubleshoot acoustic drums — turn one rod and hear the warble, even out a head lug by lug, compare batter/resonant relationships, tune a snare, toms and a kick for the sound you want, build the tom range, diagnose by symptom.', route: 'DrumTuningLab', member: true, tileBlurb: 'How acoustic drums are tuned, lug by lug, head by head.' },
     ],
   },
   {
@@ -584,8 +584,8 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       // LIVE Phase 1 (owner GO 2026-09-16, spec docs/APE_CYMATICS_LAB_SPEC_2026_09_16.md):
       // standalone lab home + Chladni Plate Studio + theory/integrity modules
       // + guided experiments. Liquid / membrane / harmony / art phases follow.
-      { name: 'Cymatics Lab: Sound Made Visible', blurb: 'Chladni plates, a liquid dish on a shaker, a drumhead and a loudspeaker cone — build a plate, drive it with a tone, watch sand find the still lines; shake a liquid past its Faraday threshold; tune a drum and hear why a timpani has a pitch; sweep a cone into breakup; save, color, compare and print your patterns. Why a frequency has no shape of its own.', route: 'CymaticsLab', tileBlurb: 'Sound made visible on plates, liquid, drums and cones.' },
-      { name: 'Harmonograph', blurb: 'Frequency ratios ↔︎ musical intervals, drawn as living Lissajous curves.', route: 'HarmonographLab' },
+      { name: 'Cymatics Lab: Sound Made Visible', blurb: 'Chladni plates, a liquid dish on a shaker, a drumhead and a loudspeaker cone — build a plate, drive it with a tone, watch sand find the still lines; shake a liquid hard enough to form standing waves, called Faraday waves; tune a drum and hear why a timpani has a pitch; sweep a cone into breakup; save, color, compare and print your patterns. Find out why a frequency has no shape of its own.', route: 'CymaticsLab', tileBlurb: 'Sound made visible on plates, liquid, drums and cones.' },
+      { name: 'Harmonograph', blurb: 'How frequency ratios make musical intervals, drawn as moving Lissajous curves.', route: 'HarmonographLab' },
     ],
   },
   {
@@ -595,7 +595,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     id: 'instruments',
     glyph: '🎤',
     name: 'Miking Techniques',
-    description: 'Choosing a microphone and placing it on instruments, voices, ensembles, broadcast and field work.',
+    description: 'Choosing a microphone and placing it for instruments, voices, ensembles, broadcast and field work.',
     section: 'training',
     kind: 'list',
     // Microphone Selection first in the group (quick win 12, 2026-11-14).
@@ -641,13 +641,13 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     section: 'training',
     kind: 'list',
     // LIVE (owner brief 2026-09-02): "How Human Speech Works" — visual, paged.
-    labs: [{ name: 'Speech & Voice Lab', blurb: 'How human speech works — anatomy, voicing, vowels and formants, consonants, plosives, sibilance, distance, voices, problems.', route: 'SpeechLab', tileBlurb: 'How human speech works: voicing, vowels, consonants.' }],
+    labs: [{ name: 'Speech & Voice Lab', blurb: 'How human speech works — anatomy, voicing, vowels and formants, consonants, plosives, sibilance, mic distance, how voices differ, and common speech problems.', route: 'SpeechLab', tileBlurb: 'How human speech works: voicing, vowels, consonants.' }],
   },
   {
     id: 'electronics',
     glyph: '⚡',
     name: 'Audio Electronics',
-    description: 'Inside the analog gear — circuits, tubes, and cabling.',
+    description: 'Inside the analog gear — circuits, tubes, and amplifiers.',
     section: 'training',
     kind: 'list',
     labs: [
@@ -659,7 +659,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       ...(electronicsBenchVisible()
         ? [{ name: 'Electronics Workbench', blurb: 'Circuits, parts and bench measurements for audio work: read a schematic, measure safely, and find the fault on a service bench.', route: 'ElectronicsWorkbenchLab' as const, member: true, tileBlurb: 'Circuits, parts and safe bench measurements.' }]
         : []),
-      { name: 'Vacuum Tube Fundamentals', blurb: 'How a tube amplifies by controlling electron flow — with an Electron View that shows the invisible.', route: 'TubeLab', tileBlurb: 'How a tube amplifies by steering a flow of electrons.' },
+      { name: 'Vacuum Tube Fundamentals', blurb: 'How a tube amplifies by controlling electron flow — with an Electron View that shows the electrons moving.', route: 'TubeLab', tileBlurb: 'How a tube amplifies by steering a flow of electrons.' },
       // The planned 'Cable Troubleshooting Lab' and 'Audio Connectors and
       // Connections Lab' rows were REMOVED (owner ruling 2026-08-15) —
       // superseded by the free Cable & Connector Fundamentals lab (CableLab).
@@ -696,7 +696,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     glyph: 'Σ',
     accent: 'purple',
     name: 'Audio Calculator Laboratory',
-    description: 'Professional audio math — with the reasoning, not just the result.',
+    description: 'Professional audio math, with the reasoning behind each result.',
     section: 'training',
     // Always open, to every tier (owner 2026-09-01) — free accounts are limited
     // by the weekly calculation cap, not by a lock on the lab.
@@ -713,7 +713,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       return calcFunctionCount();
     },
     countLabel: (n) => `${n} Calculators`,
-    hubBlurb: 'SPL, dB, speaker power, delay, wavelength, room modes, cable loss, Ohm’s law, digital audio, coverage — chained.',
+    hubBlurb: 'SPL, dB, speaker power, delay, wavelength, room modes, cable loss, Ohm’s law, digital audio and coverage. Carry a result from one calculator into the next.',
   },
 ];
 

@@ -15,7 +15,7 @@ function parts(s: ShakerState): Part[] {
   const b = v3(P0.x + s.axis.x * HALF, P0.y, P0.z + s.axis.z * HALF);
   return [
     { id: `shk.shell.${s.id}`, label: 'shell (a clear tube)', short: 'shell', role: 'The closed tube the player holds. Its walls and end caps are what the fill strikes: they ring briefly and pass the sound to the air.', moving: true, prov: SHELL_PROV, solid: { kind: 'cyl', a, b, r: R_SHELL } },
-    { id: `shk.fill.${s.id}`, label: 'fill (beads or grains inside)', short: 'fill', role: 'The loose fill inside. It lags behind each change of direction and hits the end and the walls — the attack — and slides and rubs along the wall in between — the wash.', prov: ill('the fill is drawn as beads; the material and amount vary by model') },
+    { id: `shk.fill.${s.id}`, label: 'fill (beads or grains inside)', short: 'fill', role: 'The loose fill inside. It lags behind each change of direction, then hits the end and the walls: that is the attack. In between, it slides and rubs along the wall: that is the wash.', prov: ill('the fill is drawn as beads; the material and amount vary by model') },
     { id: `shk.caps.${s.id}`, mark: { as: [`shk.shell.${s.id}`] }, label: 'end caps', short: 'caps', role: 'The two closed ends. When the stroke reverses, the fill lands on one of them: that is where most of the accent starts.', prov: SHELL_PROV },
   ];
 }
@@ -28,7 +28,7 @@ function state(s: ShakerState, label: string, blurb: string, phrase: string): St
     motion: { ...m, label: 'the shake', prov: SHK_DIMS.sweep.prov },
     arms: [{ id: 'arm.R', label: 'right', arm: s.arm, sweep: 30 }],
     ref: { id: `p0.${s.id}`, partId: `shk.shell.${s.id}`, label: 'the middle of the playing area', point: P0, normal: v3(1, 0, 0) },
-    regions: [{ id: `r.shell.${s.id}`, partId: `shk.shell.${s.id}`, label: 'shell', anchor: P0, prov: SHELL_PROV, note: 'The whole shell radiates: the fill’s impacts on the caps and walls, passed to the air.' }],
+    regions: [{ id: `r.shell.${s.id}`, partId: `shk.shell.${s.id}`, label: 'shell', anchor: P0, prov: SHELL_PROV, note: 'The whole shell sends out sound: it passes the fill’s impacts on the caps and walls to the air.' }],
   };
 }
 

@@ -8,6 +8,7 @@
  *
  * Every test here would have failed before its fix.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -70,14 +71,14 @@ describe('Mastering M3 step 3: + CONNECT no longer builds the chain by itself', 
     assert.doesNotMatch(m, /firstUnplaced/);
     assert.match(m, /const add = \(\) => setChain\(\(c\) => \(c\.length >= 5 \|\| c\.includes\(next\) \? c : \[\.\.\.c, next\]\)\);/);
     assert.doesNotMatch(m, /moves on to the next unplaced device by itself/);
-    assert.match(m, /Then choose the next DEVICE yourself: the order is the decision\./);
+    assert.match(m, /Then choose the next DEVICE yourself\. Your job is to find the right order\./);
   });
 
   it('the screen guide says the same', () => {
     const g = read(`${MA}/masteringScreenGuides.ts`);
     assert.doesNotMatch(g, /The choice then moves on to the next device not yet placed/);
     assert.doesNotMatch(g, /Press \+ CONNECT five times/);
-    assert.match(g, /The choice stays on the device you just placed: picking the next one is your decision\./);
+    assert.match(g, /DEVICE stays on the one you just placed, so pick the next one yourself\./);
   });
 });
 
@@ -163,7 +164,7 @@ describe('Advanced Mixing page 2: a fourth pick says so; the page-20 promise is 
 
   it('page 2 promises what page 20 does, and page 20 shows the contract before the work', () => {
     assert.doesNotMatch(code(`${MX}/pagesAdvA.tsx`), /the final page will hold you to them/);
-    assert.match(code(`${MX}/pagesAdvA.tsx`), /page 20, the final repair, puts them in front of you before you start it\./);
+    assert.match(code(`${MX}/pagesAdvA.tsx`), /Page 20, the final repair, shows them to you again before you start\./);
     const d = code(`${MX}/pagesAdvD.tsx`);
     const card = d.indexOf('YOUR PAGE-2 CONTRACT');
     assert.ok(card > 0 && card < d.indexOf('STEP 1 — DIAGNOSE THE HANDOFF'), 'the contract sits above step 1');
@@ -240,8 +241,8 @@ describe('Production counters and messages', async () => {
     assert.match(h, /\{` · stage \$\{s\.num\}`\}/);
   });
 
-  it('a stage row says decided, so "0 required" no longer reads as "nothing required"', () => {
-    assert.match(code(`${PR}/ReadinessMeter.tsx`), /required decided · \$\{stage\.answeredAll\} answered/);
+  it('a stage row says done, so "0 required" no longer reads as "nothing required"', () => {
+    assert.match(code(`${PR}/ReadinessMeter.tsx`), /required done · \$\{stage\.answeredAll\} answered/);
   });
 });
 
@@ -283,7 +284,7 @@ describe('Phase 2 · Mixing labs: each unfinished row names its own goals', () =
     assert.equal(new Set(lines).size, 20);
   });
   it('the end guides’ WHERE TO START no longer depends on the learner’s state', async () => {
-    const want = /^Read WHERE TO START at the top: it names the next thing to do from where you are\./;
+    const want = /^Read WHERE TO START at the top: it tells you what to do next\./;
     const B = await import(`../${MX}/beginningMixingScreenGuides.ts`);
     const A = await import(`../${MX}/advancedMixingScreenGuides.ts`);
     const M = await import(`../${MA}/masteringScreenGuides.ts`);

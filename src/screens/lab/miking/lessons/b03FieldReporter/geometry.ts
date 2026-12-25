@@ -89,7 +89,7 @@ export const LAV = BODY_MOUNTS.sternum;
 
 export const B03_VARIANTS: Variant[] = [
   { id: 'street', label: 'STREET', blurb: 'On the street: one handheld in the reporter’s hand, the camera beside the reporter, the curb and the traffic behind the guest.', phrase: 'on the street' },
-  { id: 'twoMics', label: 'TWO MICS', blurb: 'The same place with a mic each: the reporter keeps a handheld at their own mouth, the guest wears a lav — each on its own channel.', phrase: 'with a mic each' },
+  { id: 'twoMics', label: 'TWO MICS', blurb: 'The same place with a mic each: the reporter keeps a handheld at their own mouth and the guest wears a lav — each mic on its own channel.', phrase: 'with a mic each' },
   { id: 'event', label: 'LIVE EVENT', blurb: 'At a live event: the same interview, and a local loudspeaker on a pole beyond the reporter, facing the crowd.', phrase: 'at a live event with a loudspeaker' },
 ];
 
@@ -108,19 +108,19 @@ const voiceR = talkerVoice(REPORTER, IDS_R);
 const parts: Part[] = [
   { id: 'v.mouth', ...W.mouth, role: 'Where the guest’s voice leaves — almost all of it. Every distance here is measured from the lips to the front of the mic.', prov: FIG },
   { id: 'v.nose', ...W.nose, prov: FIG },
-  { id: 'v.head', ...W.head, label: 'the guest’s head', role: 'The guest turns to the reporter, to the camera, to someone beside them. The mic follows the mouth — and asks before it comes close to a face.', solid: S.head, prov: FIG },
+  { id: 'v.head', ...W.head, label: 'the guest’s head', role: 'The guest may turn to the reporter, to the camera or to someone beside them. The mic follows the mouth — and the reporter asks before bringing it close to a face.', solid: S.head, prov: FIG },
   { id: 'v.chest', label: 'the guest’s chest', short: 'chest', role: 'A lav clips here for a second channel — only with the guest’s agreement.', solid: S.torso, prov: FIG },
   { id: 'player.neck', label: 'neck', short: 'neck', role: 'The neck, chin to collar: the voice leaves from just above it; aim the handheld at the mouth, not the chin.', solid: S.neck, listIn: [], prov: FIG },
   { id: 'player.legs', label: 'the guest’s legs', short: 'legs', role: 'Where the guest stands: cables stay behind the operator, away from feet.', solid: S.legs, listIn: [], prov: FIG },
-  { id: 'b3R.mouth', label: 'the reporter: mouth', short: 'mouth', role: 'Where the reporter’s questions leave. One handheld is moved here for the question, then to the guest before the answer.', prov: FIG },
+  { id: 'b3R.mouth', label: 'the reporter: mouth', short: 'mouth', role: 'Where the reporter’s voice leaves. One handheld is moved here for the question, then to the guest before the answer.', prov: FIG },
   { id: 'b3R.head', label: 'the reporter', short: 'reporter', role: 'The reporter holds the mic and moves it to whoever is speaking — the flag and the grille clear of faces and the lens, the arm never stretched off balance.', solid: RS.head, prov: FIG },
   { id: 'b3R.chest', label: 'the reporter: chest', short: 'chest', role: 'The reporter’s body: it blocks and shadows sound from behind, so keep the handheld in front of it.', solid: RS.torso, listIn: [], prov: FIG },
   { id: 'b3R.neck', label: 'the reporter: neck', short: 'neck', role: 'The reporter’s neck: the voice leaves from just above it; aim the handheld at the mouth, not the chin.', solid: RS.neck, listIn: [], prov: FIG },
-  { id: 'b3R.legs', label: 'the reporter: legs', short: 'legs', role: 'Standing: keep cables clear of the reporter’s feet.', solid: RS.legs, listIn: [], prov: FIG },
+  { id: 'b3R.legs', label: 'the reporter: legs', short: 'legs', role: 'The reporter is standing: keep cables clear of their feet.', solid: RS.legs, listIn: [], prov: FIG },
   { id: 'b3.camera', label: 'the camera', short: 'camera', role: 'Beside the reporter, on the guest’s right: the mic and its flag stay out of the lens’s way. A mic on the camera would be far from both voices.', solid: { kind: 'box', ...CAMERA_BOX }, prov: DD },
-  { id: 'b3.road', label: 'the road behind the guest', short: 'road', role: 'Traffic: the loudest noise here, and a vehicle path nobody stands in — the reporter, the guest and the camera operator stay on the sidewalk.', variants: ['street', 'twoMics'], prov: DD },
-  { id: 'b3.pa', label: 'the local loudspeaker', short: 'loudspeaker', role: 'At a live event every open mic hears it. Two things decide how close the mic gets to feedback: what goes to it, and where a directional handheld’s rejection is aimed.', variants: ['event'], prov: DD },
-  { id: 'clamp', label: 'how far the hand or the clip reaches', short: 'reach', role: 'A hand holds a mic only an arm’s length from the shoulder — never stretched until the stance is unstable; a clip grips where it is.', listIn: [], prov: ill('an arm’s reach (63 cm) and a clip’s (4 cm): drawing defaults') },
+  { id: 'b3.road', label: 'the road behind the guest', short: 'road', role: 'The traffic is the loudest noise here. The road is for vehicles, and nobody stands in it: the reporter, the guest and the camera operator stay on the sidewalk.', variants: ['street', 'twoMics'], prov: DD },
+  { id: 'b3.pa', label: 'the local loudspeaker', short: 'loudspeaker', role: 'At a live event every open mic hears it. Two things decide how close the mic gets to feedback: what goes to the loudspeaker, and where a directional handheld’s rejection is aimed.', variants: ['event'], prov: DD },
+  { id: 'clamp', label: 'how far the hand or the clip reaches', short: 'reach', role: 'A hand can hold a mic no farther than an arm’s length from the shoulder. Never stretch so far that your stance becomes unstable. A clip holds the mic right where it is attached.', listIn: [], prov: ill('an arm’s reach (63 cm) and a clip’s (4 cm): drawing defaults') },
 ];
 
 const HELD = ['repOmni', 'bcFlagCard'];

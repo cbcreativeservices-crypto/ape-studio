@@ -521,7 +521,7 @@ registerActivityChecks({
     },
     {
       id: 'spec-settled',
-      label: 'The specification is no longer purely verbal, with rate, depth and channels settled',
+      label: 'The specification comes from a written source, and the sample rate, bit depth and channels are settled',
       met: (c) =>
         !['verbal', 'assumed', 'none'].includes(str(c.get('brief', 'spec_source'))) &&
         RATE(c.get('brief', 'target_sample_rate')) !== null &&
@@ -614,7 +614,7 @@ registerActivityChecks({
     },
     {
       id: 'every-row-settled',
-      label: 'Every source has a real sync method and a known hold state',
+      label: 'Every source has a real sync method, and you know whether it holds sync to the end',
       met: (c) => {
         const table = rows(c.get('session', 'sync_table'));
         if (table.length === 0) return false;
@@ -626,7 +626,7 @@ registerActivityChecks({
     },
     {
       id: 'real-sync-source',
-      label: 'A synchronization source beyond doing it by hand is recorded',
+      label: 'At least one sync source other than lining up by hand is listed',
       met: (c) => {
         const sources = many(c.get('session', 'sync_sources'));
         return ['embedded_tc', 'recorded_tc', 'slate', 'scratch', 'waveform', 'reports'].some((s) =>
@@ -639,7 +639,7 @@ registerActivityChecks({
   'repair-without-overprocessing': [
     {
       id: 'every-problem-decided',
-      label: 'Every problem has an action against it',
+      label: 'Every problem has a chosen action',
       met: (c) => {
         const list = rows(c.get('edit', 'problem_list'));
         return list.length > 0 && list.every((r) => cell(r, 'pb_action') !== '');
@@ -647,7 +647,7 @@ registerActivityChecks({
     },
     {
       id: 'no-heavy-repair-on-subtle',
-      label: 'Nothing barely audible is being repaired, re-recorded or replaced with ADR',
+      label: 'No barely audible problem is being repaired, re-recorded or replaced with ADR',
       met: (c) =>
         !rows(c.get('edit', 'problem_list')).some(
           (r) =>
@@ -662,7 +662,7 @@ registerActivityChecks({
     },
     {
       id: 'listens-to-what-is-removed',
-      label: 'Repairs are compared level-matched, and to the removed signal',
+      label: 'Repairs are compared at matched levels, and the removed signal is listened to on its own',
       met: (c) => {
         const how = many(c.get('edit', 'comparison_method'));
         return how.includes('difference') && how.includes('level_matched');
@@ -675,12 +675,12 @@ registerActivityChecks({
     },
     {
       id: 'breaths-survive',
-      label: 'Breaths are no longer being removed wholesale',
+      label: 'The breaths are not all being removed',
       met: (c) => str(c.get('edit', 'breaths_kept')) !== 'removed',
     },
     {
       id: 'preferred-take-has-a-reason',
-      label: 'The preferred take records a reason beyond being the quietest',
+      label: 'The preferred take was chosen for more than being the quietest',
       met: (c) =>
         rows(c.get('edit', 'take_log'))
           .filter((r) => cell(r, 'tk_verdict') === 'preferred')
@@ -717,14 +717,14 @@ registerActivityChecks({
     },
     {
       id: 'replacement-matched',
-      label: 'The replacement line has a matching plan and was heard in the full scene',
+      label: 'There is a plan to match the replacement line to the original, and the line was heard in the full scene',
       met: (c) =>
         many(c.get('build', 'match_plan')).length > 0 &&
         str(c.get('build', 'match_verified')) === 'in_context',
     },
     {
       id: 'atmosphere-continuous',
-      label: 'The atmosphere runs as a continuous bed and no longer loops plainly',
+      label: 'The atmosphere runs as a continuous bed and no longer has an obvious loop',
       met: (c) =>
         str(c.get('build', 'ambience_continuous')) !== 'per_clip' &&
         str(c.get('build', 'loop_variation')) !== 'looped',
@@ -738,12 +738,12 @@ registerActivityChecks({
     },
     {
       id: 'music-and-speech-managed',
-      label: 'Something manages the relationship between music and speech',
+      label: 'You have chosen at least one way for music and speech to share the space',
       met: (c) => many(c.get('build', 'music_speech_relationship')).filter((m) => m !== 'none').length > 0,
     },
     {
       id: 'correction-settled',
-      label: 'The tuning is agreed or abandoned, with a scale, a choice of what to protect, and a comparison',
+      label: 'Either the tuning is dropped, or it is agreed, with a choice of what to protect, a comparison, and a scale if the lab asks for one',
       met: (c) => {
         const scope = many(c.get('build', 'correction_scope'));
         if (scope.length === 0) return true; // abandoned is a valid answer
@@ -794,12 +794,12 @@ registerActivityChecks({
     },
     {
       id: 'master-processing-settled',
-      label: 'Master processing is no longer heavy with stems printed beneath it',
+      label: 'Master processing is no longer heavy, so the stems can add up to the mix',
       met: (c) => str(c.get('mix', 'master_processing')) !== 'heavy',
     },
     {
       id: 'prints-checked',
-      label: 'Every print has been checked and a verification list exists',
+      label: 'Every print has been checked, and what it was checked for is recorded',
       met: (c) => {
         const prints = rows(c.get('mix', 'prints_made'));
         if (prints.length === 0) return false;
@@ -811,7 +811,7 @@ registerActivityChecks({
     },
     {
       id: 'mix-hygiene',
-      label: 'A separate mix version, a gain structure, a cross-check, level-matched comparisons and a steady monitoring level',
+      label: 'There is a separate mix version, a gain structure, a check on other systems, level-matched comparisons and a steady monitoring level',
       met: (c) =>
         str(c.get('mix', 'mix_version_created')) === 'yes' &&
         str(c.get('mix', 'headroom_plan')) !== '' &&
@@ -842,7 +842,7 @@ registerActivityChecks({
     },
     {
       id: 'not-squeezed-flat',
-      label: 'The correction is no longer compression or limiting on a program with little loudness range left',
+      label: 'A program with little loudness range left is no longer being compressed or limited',
       met: (c) => {
         const lra = num(c.get('finish', 'measured_lra'));
         const action = str(c.get('finish', 'loudness_action'));
@@ -862,7 +862,7 @@ registerActivityChecks({
     },
     {
       id: 'dither-decided',
-      label: 'Dither is decided rather than left unconsidered, and applied at most once',
+      label: 'A decision about dither is recorded, and dither is applied at most once',
       met: (c) => {
         const d = str(c.get('finish', 'dither_applied'));
         return d !== '' && d !== 'not_considered' && d !== 'multiple';
@@ -884,7 +884,7 @@ registerActivityChecks({
     },
     {
       id: 'captions-and-collection',
-      label: 'Caption timing is verified against the final master, and the episode is compared across the series',
+      label: 'Caption timing is verified against the final master, and the episode is compared with the rest of the series',
       met: (c) =>
         ['yes', 'na'].includes(str(c.get('finish', 'access_timing_checked'))) &&
         many(c.get('finish', 'collection_checks')).length > 0,
@@ -938,14 +938,14 @@ registerActivityChecks({
     },
     {
       id: 'names-and-conversion',
-      label: 'Filenames are checked against the convention and the conversion has an order',
+      label: 'Filenames are checked against the convention, and the order of any conversion is decided',
       met: (c) =>
         str(c.get('deliver', 'naming_matches_spec')) === 'yes' &&
         !['unplanned', ''].includes(str(c.get('deliver', 'conversion_needed'))),
     },
     {
       id: 'verified-at-the-destination',
-      label: 'The delivered files were reopened from the destination and receipt confirmed by a person',
+      label: 'The delivered files were reopened from the destination, and a person confirmed receipt',
       met: (c) =>
         has(c, 'deliver', 'verify_steps', 'reopen') &&
         str(c.get('deliver', 'verified_from_destination')) === 'destination' &&
@@ -953,7 +953,7 @@ registerActivityChecks({
     },
     {
       id: 'manifest-and-note',
-      label: 'A delivery manifest exists and the completed note is verified in the export',
+      label: 'A delivery manifest exists, and every completed note is verified in the export',
       met: (c) =>
         many(c.get('deliver', 'manifest_contents')).length > 0 &&
         rows(c.get('deliver', 'notes_log')).every(
@@ -962,7 +962,7 @@ registerActivityChecks({
     },
     {
       id: 'archive-is-an-archive',
-      label: 'Two copies in recorded locations, a tested restore, an agreed retention period, and the session, originals, masters and README',
+      label: 'The archive has two copies in recorded locations, a tested restore, an agreed retention period, and the session, originals, masters and README',
       met: (c) => {
         const contents = many(c.get('deliver', 'archive_contents'));
         const copies = num(c.get('deliver', 'archive_copies'));

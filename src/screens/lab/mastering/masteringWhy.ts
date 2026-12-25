@@ -31,9 +31,9 @@ const TOOL_WHY: Readonly<Record<(typeof TOOL_OPTIONS)[number], string>> = {
   'Narrow corrective EQ': 'A narrow EQ fixes one frequency that rings or pokes out. Is this goal about one frequency?',
   'Gentle compression': 'Gentle compression shapes the density of the whole song, moment to moment. Is the goal about how the song holds together?',
   'Peak limiter': 'A limiter catches peaks. Is this goal about peaks that hit too high?',
-  'Stereo width / M-S tool': 'A width tool changes how wide the song spreads. Change width only after you know how it folds to mono.',
+  'Stereo width / M-S tool': 'A width tool changes how wide the song spreads. Is this goal about width?',
   'Level trim + loudness meter': 'A level trim changes how loud the whole song plays. Is this goal about level?',
-  'Phase correlation / mono check': 'A mono check verifies how the song folds down. It helps when the doubt is about width, and this goal is not.',
+  'Phase correlation / mono check': 'A mono check verifies how the song folds down. It helps when you have a doubt about width, and this goal is not about width.',
   'Listen on another system first': 'A second system answers a doubt about your room. Here the goal itself is already clear.',
 };
 
@@ -47,7 +47,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
   // ── Module 1 · Mix issue or mastering issue? ─────────────────────────────
   t1: {
     [MIX]: 'The whole mix leans dull on every system. Nothing points at one instrument, so the mixer has nothing particular to change.',
-    [INFO]: 'The situation is already clear: one broad tone lean, heard on every system, against the client’s own reference.',
+    [INFO]: 'The situation is already clear: the whole mix is a little dull next to the client’s own reference, on every system.',
   },
   t2: {
     [MASTER]: 'Mastering works on the finished stereo file. Lifting the vocal’s range there also lifts every instrument that lives in it.',
@@ -102,11 +102,11 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
     'The first has less bass and a little less air': 'At a lower level the ear hears less bass and air. That may be the level, not the version.',
   },
   m2: {
-    'As loud as the client likes it, so they hear what they paid for': 'Loud for hours tires the ears and risks hearing. Judgments made that loud do not repeat tomorrow.',
-    'As quiet as possible, so nothing fatigues over the day': 'Very quiet listening makes everything read thin, so tone decisions lean the wrong way.',
+    'As loud as the client likes it, so they hear what they paid for': 'Listening loud for hours tires your ears and can damage your hearing. Decisions made that loud often do not hold up the next day.',
+    'As quiet as possible, so nothing fatigues over the day': 'Very quiet listening makes everything sound thin, so tone decisions lean the wrong way.',
   },
   m3: {
-    'The reference, because they take the room and its modes out of the picture': 'Headphones remove the room but also change how bass, width and level are heard. They check a decision.',
+    'The reference, because they take the room and its modes out of the picture': 'Headphones remove the room but also change how bass, width and level are heard. Use them to check a decision.',
     'Never used — a mastering room has monitors for a reason': 'They are useful: detail, clicks and edits show up well on them.',
   },
   m4: {
@@ -120,7 +120,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
 
   // ── Module 4 · Choose a tool for the job (eight options) ─────────────────
   k1: toolCard('Broad EQ (shelf or tilt)', {
-    'Narrow corrective EQ': 'The lean is across the whole song, not one ringing frequency. A narrow cut is too small a brush.',
+    'Narrow corrective EQ': 'The lean is across the whole song, not one ringing frequency. A narrow cut would leave most of the song dull.',
     'Level trim + loudness meter': 'Turning it up makes it louder, not less dull. The tone stays the same.',
   }),
   k2: toolCard('Level trim + loudness meter', {
@@ -129,7 +129,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
   }),
   k3: toolCard('Peak limiter', {
     'Gentle compression': 'Compression works on the whole song. The problem is one moment in the bridge.',
-    'Level trim + loudness meter': 'Turning the whole song down to suit one peak costs every other moment.',
+    'Level trim + loudness meter': 'Turning the whole song down to suit one peak makes every other moment quieter too.',
   }),
   k4: toolCard('Narrow corrective EQ', {
     'Broad EQ (shelf or tilt)': 'A broad move changes everything near the ring. The problem sits at one frequency.',
@@ -141,7 +141,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
     'Peak limiter': 'A limiter catches the highest peaks only. The song feels loose everywhere, not just at its peaks.',
   }),
   k7: toolCard('Listen on another system first', {
-    'Broad EQ (shelf or tilt)': 'If the room is flattering the bass, any EQ you make here fixes the room, not the song.',
+    'Broad EQ (shelf or tilt)': 'If the room is exaggerating the bass, any EQ move you make here corrects for the room, not the song.',
   }),
 
   // ── Module 5 · Workflow decisions ────────────────────────────────────────
@@ -173,7 +173,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
   },
   l2: {
     'The loudest moment of the program, on a slow meter': 'That is the highest short-term loudness. Integrated loudness averages the whole piece, leaving out silence and very quiet parts.',
-    'The RMS of the left channel over the whole program': 'It uses both channels, weights the frequencies the way ears do, and leaves silent gaps out.',
+    'The RMS of the left channel over the whole program': 'Integrated loudness uses both channels, weights the frequencies the way ears do, and leaves silent gaps out.',
   },
   l3: {
     'No — normalization undoes whatever the limiter did': 'Normalization only turns the volume up or down. Squashed peaks stay squashed.',
@@ -185,12 +185,12 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
   },
   l5: {
     'Add bass to the master until the earbuds sound right': 'Then the master suits only those earbuds and sounds heavy on most other systems.',
-    'The master is wrong and goes back to the start': 'Earbuds often sound thinner than a full room. One small system does not overrule the reference.',
+    'Start the master over, since it must be wrong': 'Earbuds often sound thinner than a full room. One small system does not overrule the reference.',
   },
 
   // ── Module 7 · Release decisions ─────────────────────────────────────────
   d1: {
-    '24-bit, 48 kHz, stereo (the session format)': 'A CD player cannot play that format. The CD standard is fixed and older than the session.',
+    '24-bit, 48 kHz, stereo (the session format)': 'A CD player cannot play that format. The CD standard is fixed, whatever format the session uses.',
     'Whatever the DAW exports by default': 'Defaults differ between programs. The CD format is one fixed standard you look up.',
   },
   d2: {
@@ -202,7 +202,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
     'Impossible — vinyl needs a separate mix from the start': 'The same mix can be cut to vinyl; what changes is the master supplied for the cut.',
   },
   d4: {
-    'Two limiter brands with different release curves': 'Look at the names again: they come from broadcast bodies, not equipment makers.',
+    'Two limiter brands with different release curves': 'Look at the names again: they come from broadcasting organizations, not equipment makers.',
     'Streaming services with their own normalization': 'They come from broadcasting: television and radio, not streaming services.',
   },
   d5: {

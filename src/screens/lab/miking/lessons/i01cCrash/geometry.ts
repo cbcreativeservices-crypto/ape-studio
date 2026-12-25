@@ -16,7 +16,7 @@ const OWN: Part[] = [
   { id: 'crash.bow', label: 'bow', short: 'bow', role: 'The wide middle of the plate. Thin crashes flex and swing; heavy ones ring longer and louder.', prov: { kind: 'sourced', src: 'ZIL-L11', quote: 'There are many models of crash cymbals, from thick and heavy to thin and light.' } },
   { id: 'crash.bell', label: 'bell', short: 'bell', role: 'The raised center, held by the felts. A crash is seldom played there.', prov: areas },
   { id: 'crash.mount', label: 'felts, sleeve and wing nut', short: 'mount', role: 'The crash sits loose between two felts on its sleeve, so it can move — that is why it swings and rocks after a stroke.', prov: { kind: 'sourced', src: 'ZIL-L11', quote: 'The cymbal should be able to move freely, so avoid over tightening the wing nut.' } },
-  { id: 'crash.stand', label: 'boom stand', short: 'stand', role: 'A tripod, a tube and a boom reaching in over the drums. A mic underneath keeps clear of the boom.', prov: C1.spec.d.prov },
+  { id: 'crash.stand', label: 'boom stand', short: 'stand', role: 'A tripod, a tube and a boom reaching in over the drums. If you put a mic underneath, keep it clear of the boom.', prov: C1.spec.d.prov },
 ];
 
 export const CRASH_MODEL: InstrumentModel = cymbalModel({
@@ -35,9 +35,9 @@ export const CRASH_MODEL: InstrumentModel = cymbalModel({
     crash2: { side: { u0: -140, u1: 940, v0: -1450, v1: -250 }, top: { u0: -140, u1: 940, v0: -60, v1: 1020 } },
   },
   roles: {
-    'kit.tom1': 'Under the 16 in crash: its mic hears the crash — and a crash mic aimed down hears the tom.',
-    'kit.tom2': 'Under the 18 in crash: its mic hears the crash — and a crash mic aimed down hears the tom.',
-    'cym.hihat': 'Below the 16 in crash’s player side: the hats and their stick are right there.',
+    'kit.tom1': 'Under the 16 in crash: the tom’s mic hears the crash, and a crash mic aimed down hears the tom.',
+    'kit.tom2': 'Under the 18 in crash: the tom’s mic hears the crash, and a crash mic aimed down hears the tom.',
+    'cym.hihat': 'Below the 16 in crash, on the player’s side: the hi-hats and the stick that plays them are right there.',
     'kit.throne': 'The player sits here: a crash is struck with a glancing blow that follows through past the edge.',
   },
   listed: ['kit.tom1', 'kit.tom2', 'cym.hihat', 'kit.throne'],

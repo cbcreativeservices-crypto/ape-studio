@@ -17,6 +17,7 @@
  *     each other;
  *   • a symbol never adds an input by itself.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -795,7 +796,7 @@ describe('names and numbers on the stage', () => {
     assert.match(area, /leftOut > 0 \? `At this size, \$\{leftOut === 1 \? '1 equipment name is' : `\$\{leftOut\} equipment names are`\} hidden so that no name covers another name or drawing\.\$\{numbersOut > 0 \? '' : ' The equipment keeps its channel numbers and mix codes\.'\}\$\{crowded > 0 \|\| peopleOut > 0 \|\| shortNames\.count > 0 \? '' : ' Every performer is named\.'\}`/);
     assert.match(area, /peopleOut > 0 \? `At this size, \$\{peopleOut === 1 \? '1 performer’s name is' : `\$\{peopleOut\} performers’ names are`\} hidden so that no name covers another name or drawing, or runs past the edge of the stage\.` : ''/);
     assert.match(area, /shortened at this size: \$\{shortNames\.words\}\./);
-    assert.match(area, /performers are`\} named without \$\{codesOut === 1 \? 'their mix code' : 'their mix codes'\} at this size\. Each code is still on that performer’s monitor\./);
+    assert.match(area, /performers are`\} named without \$\{codesOut === 1 \? 'their mix code' : 'their mix codes'\} at this size\. A performer’s code is still shown on their monitor\./);
     // owner 2026-11-13: build them all — names stay inside the stage: numbers are left out at small sizes too
     assert.match(area, /'Press ZOOM IN to see every name and number\. In FULL SCREEN, turn the phone sideways for a larger stage\.'/);
     assert.doesNotMatch(area, /some names sit close together|to read every name/);

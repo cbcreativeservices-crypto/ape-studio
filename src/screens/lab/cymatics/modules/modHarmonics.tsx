@@ -67,7 +67,7 @@ export function HarmonicsModule({ help }: CymaticsModuleProps) {
   const ladders: Ladder[] = [
     { id: 'string', name: 'String', what: 'a solid string under tension', ratios: [1, 2, 3, 4, 5, 6], harmonic: true, note: 'Modes at f, 2f, 3f… — a harmonic series. This is why a plucked string has a clear pitch.' },
     { id: 'pipe', name: 'Air column (open)', what: 'air in an open pipe', ratios: [1, 2, 3, 4, 5, 6], harmonic: true, note: 'Also harmonic. A cylindrical pipe closed at one end keeps only the odd members: f, 3f, 5f.' },
-    { id: 'membrane', name: 'Circular membrane', what: 'a stretched membrane (drumhead)', ratios: [1, 1.594, 2.136, 2.296, 2.653, 2.918], harmonic: false, note: 'Bessel-function modes: 1 : 1.59 : 2.14 : 2.30 : 2.65 : 2.92 — not integers. A drum has a vaguer pitch for exactly this reason.' },
+    { id: 'membrane', name: 'Circular membrane', what: 'a stretched membrane (drumhead)', ratios: [1, 1.594, 2.136, 2.296, 2.653, 2.918], harmonic: false, note: 'Its modes sit at 1 : 1.59 : 2.14 : 2.30 : 2.65 : 2.92 (Bessel-function modes) — not whole numbers. That is why a drum’s pitch is less clear.' },
     { id: 'plate', name: 'Free metal plate', what: 'a thin solid plate, edges free', ratios: plateRatios, harmonic: false, note: 'Inharmonic and spread out. These are the Chladni modes — the ratios come straight from this lab’s plate model.' },
   ];
   // Owner rule 2026-10-10: every lab control lives in the bottom dock. The
@@ -105,7 +105,7 @@ export function HarmonicsModule({ help }: CymaticsModuleProps) {
       options: ladder.ratios.map((r, i) => ({
         id: String(i),
         label: `Mode ${i + 1} · ${r.toFixed(2)}× · ${formatHz(F0 * r)}`,
-        blurb: i === 0 ? 'The first mode — the same frequency on every ladder, so the ratios compare.' : `${r.toFixed(3)} times the first mode.`,
+        blurb: i === 0 ? 'The first mode — the same frequency on every ladder, so you can compare the ratios.' : `${r.toFixed(3)} times the first mode.`,
       })),
       selectedId: sel && sel.ladder === ladder.id ? String(ladder.ratios.indexOf(sel.ratio)) : null,
       onSelect: (id) => void play(ladder.id, ladder.ratios[Number(id)]),
@@ -147,7 +147,7 @@ export function HarmonicsModule({ help }: CymaticsModuleProps) {
       caption="Open LADDER to pick what vibrates, then MODE to hear each of its natural frequencies. The display shows all four ladders on one axis."
     >
       <Text style={P.body}>
-        Four things that vibrate, each drawn as a ladder of its natural frequencies on the same axis (the first mode of each is set to{' '}
+        Here are four things that vibrate. Each is drawn as a ladder of its natural frequencies on the same axis (the first mode of each is set to{' '}
         {F0} Hz so the <Text style={P.strong}>ratios</Text> can be compared). Choose a ladder and a mode in the dock to hear it.
       </Text>
       <View style={[P.card, { borderColor: 'rgba(255,198,77,.5)' }]}>
@@ -173,8 +173,8 @@ export function HarmonicsModule({ help }: CymaticsModuleProps) {
       <Text style={P.h}>SO WHAT DO CHLADNI FIGURES SHOW?</Text>
       <Text style={P.body}>
         Resonance and normal modes. A plate’s modes are not spaced like a string’s harmonics, so a Chladni figure is not a picture of a
-        musical interval or chord. Musical ratios and plate modes are related through vibration and resonance — but a chord does not own a
-        cymatic symbol. Frequency ratios are a separate subject from plate modes; this lab keeps them apart on purpose.
+        musical interval or chord. Musical ratios and plate modes are related through vibration and resonance — but no chord has a
+        cymatic symbol of its own. Frequency ratios are a separate subject from plate modes; this lab keeps them apart on purpose.
       </Text>
     </CymaticsRackLayout>
   );

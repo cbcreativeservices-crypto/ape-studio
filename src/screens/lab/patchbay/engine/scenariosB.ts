@@ -70,7 +70,7 @@ export const WRONG_PATCH_CASES: WrongPatchCase[] = [
     },
     question: 'Look at the diagram. Why is this wiring dangerous?',
     options: [
-      'Its output now feeds its own input by default',
+      'The compressor’s output now feeds its own input',
       'Nothing is dangerous — no cables are patched',
       'The compressor will run out of headroom',
       'The normal will wear out the jack contacts',
@@ -82,7 +82,7 @@ export const WRONG_PATCH_CASES: WrongPatchCase[] = [
       undefined,
       'That is exactly the trap: a NORMAL is a connection that exists with no cables. Read the green path in the diagram.',
       'Headroom isn’t the issue — trace where the output arrives.',
-      'Contacts don’t wear from carrying a normal. Trace the path: where does the output arrive?',
+      'Contacts don’t wear out from carrying signal. Trace the path: where does the output arrive?',
     ],
   },
   {
@@ -99,11 +99,11 @@ export const WRONG_PATCH_CASES: WrongPatchCase[] = [
     ],
     correct: 0,
     explain:
-      'Patching runs SOURCE / OUTPUT → DESTINATION / INPUT. Two bottom-row jacks are two inputs: nothing in that cord is producing signal. Signal falls downhill — a patch must start at a top-row source. And both bottom plugs broke their normals: Interface In 1 and Console Line 1 have lost their normal sources too.',
+      'A patch runs from a SOURCE (an output) to a DESTINATION (an input). Two bottom-row jacks are two inputs, so nothing is sending signal into that cord. Signal falls downhill — a patch must start at a top-row source. And both bottom plugs broke their normals: Interface In 1 and Console Line 1 have lost their normal sources too.',
     wrong: [
       undefined,
       'The cord is fine. Check what KIND of jack each end is plugged into.',
-      'A bottom jack accepts a source on its own — when the far end IS a source. What row is the far end in?',
+      'A bottom jack works without its top jack, as long as the other end of the cord is in a source. Which row is the other end in?',
       'No gear is misbehaving. Check the direction rule from page one.',
     ],
   },
@@ -118,7 +118,7 @@ export const WRONG_PATCH_CASES: WrongPatchCase[] = [
       destLabel: 'INTERFACE IN 1',
       expected: { destinationHears: 'nothing', normalBroken: true },
     },
-    question: 'Diagnose it.',
+    question: 'What went wrong here?',
     options: [
       'The top insertion broke the normal',
       'The meter is loading down the signal',
@@ -130,9 +130,9 @@ export const WRONG_PATCH_CASES: WrongPatchCase[] = [
       'Full-normal breaks on EITHER insertion. The engineer expected half-normal tap behavior from a full-normal bay — the diagram shows the opened contact and the silent destination.',
     wrong: [
       undefined,
-      'A meter is a high-impedance destination — it isn’t stealing the signal. What did the insertion do to the internal contact?',
+      'A meter has a high input impedance, so it takes almost nothing from the signal. What did the insertion do to the internal contact?',
       'Cords aren’t directional. The break happened inside the bay, not in the cable.',
-      'The input is fine — nothing is arriving at it. Trace why.',
+      'The input is fine — nothing is arriving at it. Trace the path to find out why.',
     ],
   },
   {
@@ -158,7 +158,7 @@ export const WRONG_PATCH_CASES: WrongPatchCase[] = [
       'On half-normal the top does not break, but the BOTTOM still does. The patched source takes over the destination; the original source keeps running — into an open contact.',
     wrong: [
       undefined,
-      'The common bay never ties two sources into one input — the bottom insertion physically opens the normal first. (Two outputs wired together are not a mix.)',
+      'The common bay never ties two sources into one input — the plug in the bottom jack opens the normal contact as it goes in. (Two outputs wired together are not a mix.)',
       'The top jack is empty; nothing routed the synth away. The change happened at the BOTTOM contact.',
       '“Mute” isn’t a patchbay concept — a specific contact opened. Which one?',
     ],
@@ -187,7 +187,7 @@ export const DESIGN_ROWS: DesignRow[] = [
     context: 'Your main recording path. Mid-take you often feed a tuner or analyzer.',
     verdicts: {
       half: { ok: true, note: 'The classic choice: recording runs by default, and the top jack taps a copy to the analyzer without interrupting a take.' },
-      full: { ok: true, note: 'Workable — recording runs by default — but every tap now costs you the take. Half-normal would give you the split for free.' },
+      full: { ok: true, note: 'This works, because recording runs by default, but every tap now costs you the take. With half-normal, a tap would leave the take running.' },
       thru: { ok: false, note: 'Your primary path would need a patch cord every single session. Default routes are what normals are for.' },
     },
   },
@@ -208,7 +208,7 @@ export const DESIGN_ROWS: DesignRow[] = [
     verdicts: {
       half: { ok: false, note: 'Any normal here points the compressor’s output at its own input — a feedback loop with no cables patched. Processor pairs stay THRU.' },
       full: { ok: false, note: 'Any normal here points the compressor’s output at its own input — a feedback loop with no cables patched. Processor pairs stay THRU.' },
-      thru: { ok: true, note: 'Exactly. A processor’s own OUT → IN pair stays THRU. It joins a chain by cable, or through a normal from another row designed for it (many studios normal outboard into a console insert on purpose).' },
+      thru: { ok: true, note: 'Exactly. A processor’s own OUT → IN pair stays THRU. It joins a chain by cable, or through other pairs that were wired for that job. (Many studios normal their outboard gear into a console insert on purpose.)' },
     },
   },
   {
@@ -224,11 +224,11 @@ export const DESIGN_ROWS: DesignRow[] = [
   {
     id: 'g5',
     pair: 'SPARE PAIR (future gear)',
-    context: 'Nothing is connected to the rears yet.',
+    context: 'Nothing is connected to the rear jacks yet.',
     verdicts: {
-      half: { ok: false, note: 'A normal between two empty rears is a surprise waiting for whatever gets wired later. Keep spares neutral.' },
-      full: { ok: false, note: 'A normal between two empty rears is a surprise waiting for whatever gets wired later. Keep spares neutral.' },
-      thru: { ok: true, note: 'Neutral and predictable — the pair does nothing until future-you decides what it should do.' },
+      half: { ok: false, note: 'A normal between two unused rear jacks can surprise whoever wires gear there later. Keep spare pairs neutral.' },
+      full: { ok: false, note: 'A normal between two unused rear jacks can surprise whoever wires gear there later. Keep spare pairs neutral.' },
+      thru: { ok: true, note: 'Neutral and predictable — the pair does nothing until you decide what it should do.' },
     },
   },
   {
@@ -236,8 +236,8 @@ export const DESIGN_ROWS: DesignRow[] = [
     pair: 'INTERFACE OUT 1 → MONITOR CTRL INPUT',
     context: 'Your mix bus must reach the monitor controller whenever the studio powers on.',
     verdicts: {
-      half: { ok: true, note: 'Monitoring by default, plus a free top tap for a meter or a second feed.' },
-      full: { ok: true, note: 'Monitoring by default; taps will cost you the monitors, which some rooms accept for simplicity.' },
+      half: { ok: true, note: 'Monitoring by default, plus a top tap for a meter or a second feed.' },
+      full: { ok: true, note: 'Monitoring by default, but a top tap will silence the monitors. Some rooms accept that to keep things simple.' },
       thru: { ok: false, note: 'No sound until someone patches the monitor path — a daily annoyance with no upside.' },
     },
   },
@@ -267,12 +267,12 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
     id: 'a1',
     eyebrow: 'IDENTIFY THE CONFIGURATION',
     question:
-      'With no cables anywhere, a pair carries signal top → bottom. You patch the TOP; the destination keeps playing and your cable carries a copy. The configuration?',
+      'With no cables anywhere, a pair carries signal from top to bottom. You patch the TOP; the destination keeps playing and your cable carries a copy. Which configuration is it?',
     options: ['Full-normal', 'Half-normal (common bay)', 'Thru'],
     correct: 1,
-    explain: 'A default path plus a non-breaking top tap is the half-normal signature.',
+    explain: 'The pair has a default path, and its top jack takes a copy without breaking that path. That is half-normal.',
     wrong: [
-      'A full-normal bay would have silenced the destination the moment the top plug seated.',
+      'A full-normal bay would have silenced the destination as soon as the top plug went in.',
       undefined,
       'Thru has no default path — yet this pair carried signal with an empty bay.',
     ],
@@ -281,20 +281,20 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
     id: 'a2',
     eyebrow: 'IDENTIFY THE CONFIGURATION',
     question:
-      'A pair passes nothing with an empty bay, no matter what the source does. Patching top→bottom with one cord completes the route. The configuration?',
+      'A pair passes nothing with an empty bay, no matter what the source does. Patching from top to bottom with one cord completes the route. Which configuration is it?',
     options: ['Full-normal', 'Half-normal (common bay)', 'Thru'],
     correct: 2,
-    explain: 'No default connection, cords make every route: thru.',
+    explain: 'There is no default connection, and every route needs a cord. That is thru.',
     wrong: [
-      'Full-normal ships with its route connected — this pair shipped with silence.',
-      'Half-normal also ships connected. This pair needed a cord for its FIRST route.',
+      'A full-normal pair already has its route connected, but this pair passed nothing.',
+      'A half-normal pair is also connected by default. This pair needed a cord for its FIRST route.',
       undefined,
     ],
   },
   {
     id: 'a3',
     eyebrow: 'PREDICT — TOP JACK',
-    question: 'FULL-NORMAL pair, working route. You patch the TOP to a tuner. What does the destination receive?',
+    question: 'A FULL-NORMAL pair is carrying signal. You patch the TOP to a tuner. What does the destination receive?',
     options: ['Nothing at all', 'The source, unchanged', 'The tuner’s output'],
     correct: 0,
     explain: 'Either insertion on a full-normal pair opens the contact; the destination loses its feed.',
@@ -309,11 +309,11 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
   {
     id: 'a4',
     eyebrow: 'PREDICT — TOP JACK',
-    question: 'HALF-NORMAL (common) pair, working route. You patch the TOP to a meter. What does the destination receive?',
+    question: 'A HALF-NORMAL (common) pair is carrying signal. You patch the TOP to a meter. What does the destination receive?',
     options: ['Nothing — the tap silenced it', 'The source — and the meter reads a copy', 'The meter’s output'],
     correct: 1,
-    explain: 'The non-breaking top is the whole point: original route intact, meter fed in parallel.',
-    wrong: ['That is full-normal behavior — on the common half-normal bay the top does not break.', undefined, 'Meters read; they don’t feed.'],
+    explain: 'The top jack does not break the normal, so the original route keeps running and the meter gets a copy.',
+    wrong: ['That is full-normal behavior — on the common half-normal bay the top does not break.', undefined, 'A meter only reads signal; it doesn’t send any back.'],
     render: {
       state: { config: 'half', breakSide: 'bottom', topPlugged: true, bottomPlugged: false },
       sourceLabel: 'CONSOLE OUT 2',
@@ -324,7 +324,7 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
   {
     id: 'a5',
     eyebrow: 'PREDICT — BOTTOM JACK',
-    question: 'HALF-NORMAL (common) pair. You patch a sampler into the BOTTOM front jack. What happens?',
+    question: 'On a HALF-NORMAL (common) pair, you patch a sampler into the BOTTOM front jack. What happens?',
     options: [
       'The sampler and the original source arrive mixed together',
       'The sampler replaces the original source at the destination',
@@ -333,9 +333,9 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
     correct: 1,
     explain: 'The bottom is the breaking side: your patch takes over the destination; the original dead-ends.',
     wrong: [
-      'The bottom contact opens BEFORE your signal lands — the common bay never ties two outputs into one input.',
+      'The plug opens the bottom contact as it goes in — the common bay never ties two outputs into one input.',
       undefined,
-      'The TAP is the top jack’s trick. The bottom replaces.',
+      'The top jack is the tap. A plug in the bottom jack replaces the source.',
     ],
     render: {
       state: { config: 'half', breakSide: 'bottom', topPlugged: false, bottomPlugged: true },
@@ -348,7 +348,7 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
     id: 'a6',
     eyebrow: 'FIND THE BROKEN NORMAL',
     question:
-      'On a full-normal bay, Interface In 1 went silent mid-session. One cord hangs from the TOP of its pair to an analyzer someone left connected. The fix?',
+      'On a full-normal bay, Interface In 1 went silent mid-session. One cord runs from the TOP jack of its pair to an analyzer that someone left connected. What is the fix?',
     options: [
       'Pull the forgotten top cord',
       'Replace the interface input',
@@ -360,7 +360,7 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
     wrong: [
       undefined,
       'The input is healthy — it is receiving nothing. Look at the bay.',
-      'That routes something NEW into the input; the question is why the DEFAULT died.',
+      'That routes something NEW into the input; the question is why the DEFAULT route stopped.',
       'No gear failed. A metal contact is being held open — by what?',
     ],
   },
@@ -375,28 +375,28 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
       'Re-plug the console output directly into the analyzer',
     ],
     correct: 0,
-    explain: 'The half-normal top is a tap: recording continues, the analyzer gets its copy.',
+    explain: 'The half-normal top is a tap: the recording continues, and the analyzer gets a copy.',
     wrong: [
       undefined,
       'The bottom insertion BREAKS the normal — that kills the recording you were protecting.',
-      'That removes the recording feed entirely — the patchbay exists so you never re-plug rears mid-session.',
+      'That removes the recording feed entirely — the patchbay exists so you never have to re-plug rear connections mid-session.',
     ],
   },
   {
     id: 'a8',
     eyebrow: 'REPLACE THE DEFAULT SOURCE',
     question:
-      'The client wants the DRUM MACHINE — not the console — feeding Interface In 2 for one song. Fastest correct move on the common half-normal bay?',
+      'The client wants the DRUM MACHINE — not the console — feeding Interface In 2 for one song. What is the fastest correct move on the common half-normal bay?',
     options: [
       'Patch the drum machine into pair 02’s BOTTOM front jack',
       'Patch the drum machine into pair 02’s TOP front jack',
       'Unscrew the rear connections and swap them',
     ],
     correct: 0,
-    explain: 'The breaking bottom exists for exactly this: your patch replaces the normal source for as long as the cord stays in.',
+    explain: 'This is what the bottom jack is for: your patch breaks the normal and replaces the source for as long as the cord stays in.',
     wrong: [
       undefined,
-      'The TOP presents the console’s signal outward — it doesn’t accept a new source for the destination.',
+      'The TOP jack sends the console’s signal out — it doesn’t accept a new source for the destination.',
       'Rear rewiring for a one-song change is what patch cords were invented to avoid.',
     ],
   },
@@ -412,27 +412,27 @@ export const ASSESSMENT_ITEMS: AssessmentItem[] = [
     ],
     correct: 0,
     explain:
-      'A normal is a connection that exists by default — output into its own input is a feedback loop that starts as soon as there is enough gain. Processor pairs stay thru.',
+      'A normal is a connection that exists by default. When an output feeds its own input, that is a feedback loop, and it starts as soon as there is enough gain. Processor pairs stay thru.',
     wrong: [
       undefined,
       'Thru is the SAFE choice for a processor pair — no default connection at all.',
       'That is the ordinary recording default — no loop; the two devices are different boxes.',
-      'A thru spare connects nothing. Nothing can loop.',
+      'A spare thru pair connects nothing, so nothing can loop.',
     ],
   },
   {
     id: 'a10',
     eyebrow: 'CHOOSE THE CONFIGURATION',
     question:
-      'A broadcast room wants its air chain to survive an empty bay, but engineers must monitor the feed mid-air without ever interrupting it. The air-chain pairs should be…',
+      'A broadcast room wants its air chain (the path to the transmitter) to keep running with an empty bay. Engineers must also be able to monitor the live feed without ever interrupting it. The air-chain pairs should be…',
     options: ['Half-normal (common: top taps, bottom breaks)', 'Full-normal', 'Thru'],
     correct: 0,
     explain:
-      'Default route + non-breaking taps is exactly the half-normal trade. (On an unfamiliar bay, still verify which side breaks before trusting it on air.)',
+      'Half-normal gives you both: a default route, and a top tap that does not interrupt it. (On an unfamiliar bay, still verify which side breaks before trusting it on air.)',
     wrong: [
       undefined,
       'Full-normal survives the empty bay, but the first monitoring tap takes you off the air.',
-      'Thru dies the moment the bay is empty — no default route at all.',
+      'A thru pair passes nothing when the bay is empty — it has no default route at all.',
     ],
   },
 ];

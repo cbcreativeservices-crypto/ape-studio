@@ -82,9 +82,9 @@ const DEFAULT_SOURCES: Source[] = [
 ];
 
 const INTRO =
-  'Your brain finds a sound with two ear signals: the far ear hears LATER (time difference) ' +
+  'Your brain finds a sound with two ear signals: the far ear hears it LATER (time difference) ' +
   'and DARKER (head shadow). This lab synthesizes those cues — place up to three sound ' +
-  'objects around your head and hear them localize. Headphones required: on speakers the ' +
+  'objects around your head and hear where each one seems to be. Headphones required: on speakers the ' +
   'channels mix in the air and the illusion collapses.';
 
 export function BinauralLabScreen() {
@@ -245,7 +245,7 @@ export function BinauralLabScreen() {
           modelNote: 'This is a simple model of a head, not measurements of real ears (HRTF).',
           // Phase 2 (S3 silent path): the two cues are numbers on the frame
           // and in THE TWO CUES, so a sound-off learner can follow every move.
-          soundOffLine: 'Sound off? The frame shows the cues your ears would use: drag an object and watch ITD, how much later the far ear hears it.',
+          soundOffLine: 'Sound off? The display shows the cues your ears would use: drag an object and watch ITD, how much later the far ear hears it.',
           onGuide: () => openLesson('display'),
           bezel: [
             {
@@ -376,9 +376,9 @@ export function BinauralLabScreen() {
                 <Text style={styles.caption}>
                   {sel.type === BIN_SRC.sine
                     ? sel.freq <= 440
-                      ? 'Your ears place a smooth low tone only VAGUELY over headphones — but not because the timing cue is weak. In real hearing, below ~1.5 kHz the head casts almost no shadow, so timing (ITD) does most of the work, and it does it well. This lab’s simplified model still applies its level drop (to −8 dB at the side) at every frequency, so here a low tone carries a level cue too. What a steady sine lacks is onsets and spectral detail, so it sits to the left or right but never seems to come from outside you: the image stays inside your head rather than out in the room.'
-                      : 'A higher tone gives the head shadow more to work with — the far ear is darkened more, so level difference carries more of the location.'
-                    : 'Broadband noise feeds BOTH cues at once — timing at the low end, shadow at the top. The easiest source to place.'}
+                      ? 'Your ears place a smooth low tone only VAGUELY over headphones — but not because the timing cue is weak. In real hearing, a tone this low bends around the head and leaves almost no shadow, so timing (ITD) does most of the work, and it does it well. This lab’s simplified model still applies its level drop (to −8 dB at the side) at every frequency, so here a low tone carries a level cue too. A steady sine has no sharp starts (onsets) and only one frequency, so it sits to the left or right but seems to stay inside your head, not out in the room.'
+                      : 'The head blocks more of a higher tone, so the far ear hears it quieter, and the level difference tells you more about where it is.'
+                    : 'Broadband noise feeds BOTH cues at once: timing at the low end, shadow at the top. That makes it the easiest source to place.'}
                 </Text>
                 {sel.type === BIN_SRC.sine ? (
                   <>
@@ -413,7 +413,7 @@ export function BinauralLabScreen() {
       {sources.every((src) => !src.on) ? (
         // Every object OFF used to mean PLAY silently mixed silence (fix
         // 2026-08-31). NEW COPY — owner review.
-        <Text style={styles.caption}>All three objects are OFF — PLAY would mix silence. Flip one ON in the OBJ tray.</Text>
+        <Text style={styles.caption}>All three objects are OFF, so PLAY would make no sound. Switch one ON in the OBJ tray.</Text>
       ) : null}
       <View style={{ gap: 6 }}>
         <Text style={styles.sectionHead}>THE TWO CUES</Text>
@@ -426,7 +426,7 @@ export function BinauralLabScreen() {
       </View>
 
       <View style={{ gap: 6 }}>
-        <Text style={styles.sectionHead}>THE MIX, HONESTLY</Text>
+        <Text style={styles.sectionHead}>THE MIX LEVEL</Text>
         {/* AUDIO — engine-gated ≥ v7, honest below. PLAY lives in the
             header (▶); the honest level captions stay here. */}
         {engineReady ? (
@@ -436,7 +436,7 @@ export function BinauralLabScreen() {
                 PLAY (header ▶) mixes all enabled objects to one binaural bus at {SRC_LEVEL_DB}{' '}
                 dBFS each · uncalibrated.
                 {busNorm < 0.999
-                  ? ` Bus norm ${busNorm.toFixed(2)} — the objects together are too loud, so the whole mix is turned down.`
+                  ? ` Bus norm ${busNorm.toFixed(2)} — the mix would be too loud, so its level is multiplied by this number to turn it down.`
                   : ''}
               </Text>
               {genError ? <Text style={styles.error}>{genError}</Text> : null}
@@ -487,7 +487,7 @@ export function BinauralLabScreen() {
           ],
           correctIdx: 0,
           reveal:
-            'Noise spans the spectrum: its low end carries the timing cue, its top end casts a real head shadow, and its onsets give the brain something to time. A smooth low tone still carries a good timing cue — it is the missing onsets and spectral detail that leave it sitting inside your head. That is why finding a humming subwoofer by ear is so hard.',
+            'Noise covers the whole spectrum. Its low end carries the timing cue, the head blocks its highs (the head shadow), and its constant small changes give your brain something to time. A smooth low tone still carries a good timing cue, but it has no sharp starts and only one frequency, so over headphones it seems to sit inside your head. A humming subwoofer is hard to find for another reason: at such low frequencies both ears hear almost the same sound, and reflections in the room blur the rest.',
           // A path that works with sound off too (phase 2, S3 "can't listen
           // now"): the reason in words, then the listening test.
           // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.

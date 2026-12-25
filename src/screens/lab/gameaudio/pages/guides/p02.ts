@@ -12,12 +12,12 @@ export const G02: ScreenGuide = {
   seeing: [
     'You are looking down on a courtyard and a workshop. You are the figure on the stone path; the generator is in the workshop.',
     'Rings around the generator show its sound where you stand: bluer when faint, toward red when loud. They leave more often as SPEED rises.',
-    'DOOR and SPEED show the scene. PLAYING counts instances, VOICES counts the sound files they are playing, and SOUND says whether you can hear them.',
+    'DOOR is OPEN or CLOSED. SPEED is the generator’s speed. PLAYING counts instances, VOICES counts their sound files, and SOUND says if you hear them.',
   ],
   control: [
     'SPEED sets the generator’s speed value from 0 to 100%. The slider controls it when the page opens.',
     'OPEN DOOR posts the door event each time you press it; the key then shows CLOSE DOOR. Opening and closing each play their own take.',
-    'GEN 1 starts and stops the generator (GENERATOR 1: the key is narrow, so its name is short).',
+    'GEN 1 starts and stops the generator. The name is short for GENERATOR 1.',
   ],
   changes: [
     'Each press of the door key adds two GAME lines: the door moved, then its event. START lines follow: the game asked by name, and the audio side answered.',
@@ -26,7 +26,7 @@ export const G02: ScreenGuide = {
   teaches: [
     'Most of a game’s sound cannot follow one fixed soundtrack, so it waits to be asked for.',
     'An event starts a sound. A parameter changes a value that a playing sound follows. Here the value is kept on the generator.',
-    'A change of value restarts nothing, which is why it has no gap.',
+    'Changing a value restarts nothing, so the sound plays on with no gap.',
   ],
   tryThis: [
     'Start the generator, then move SPEED from one end to the other. Count the START lines in the log before and after: the number stays the same.',

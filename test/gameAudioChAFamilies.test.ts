@@ -5,6 +5,8 @@
  *
  * If one of the second half's tests fails, a sentence on page 1 or page 5 is
  * no longer true and must be read again.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -327,7 +329,7 @@ describe('page 2: what the student reads when a sound reacts', () => {
     for (const v of [0.45, 0.5, 0.6, 0.7, 0.8]) s = run(s, { type: 'speed', id: 'generator-1', value: v });
     const lines = tail(s, on);
     assert.deepEqual(lines.map((l) => l.split('|')[0]), ['value']);
-    assert.match(lines[0], /^value\|PARAMETER speed = 80% on GENERATOR 1: the SAME instance i\d+ changes, nothing restarts · 5 changes$/);
+    assert.match(lines[0], /^value\|PARAMETER speed = 80% on GENERATOR 1: the SAME instance i\d+ changes, and nothing restarts · 5 changes$/);
     assert.equal(gaFact(s, 'speedWhilePlaying') - gaFact(on, 'speedWhilePlaying'), 5);
     assert.deepEqual(s.inst.map((i) => i.id), on.inst.map((i) => i.id), 'the same instance');
     assert.match(PAGE2, /The log prints one VALUE line that counts the changes, and no new START\./);

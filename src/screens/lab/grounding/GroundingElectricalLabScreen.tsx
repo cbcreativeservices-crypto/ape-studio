@@ -63,7 +63,7 @@ export const GROUNDING_LAB_SUBTITLE = 'Electricity, power and grounding in profe
  *  has no quick checks, so the line names its own rule too (audit G-C-007).
  *  The second sentence is the hands-on rule (owner answers D1 + D5, 2026-12-15):
  *  the lessons with controls in the dock (pages/handsOnGoal.ts). */
-const HANDS_ON = 'A lesson counts once every one of its quick checks is answered correctly. A lesson with controls in the dock also needs one hands-on step; that lesson names the step under its quick checks. The capstone counts once you pass it. NEXT moves on without counting a page.';
+const HANDS_ON = 'A lesson counts once every one of its quick checks is answered correctly. A lesson with controls in the dock also needs one hands-on step; that lesson names the step under its quick checks. The capstone counts once you pass it. NEXT moves on without counting the page.';
 
 /** The capstone row's own what's-left line (audit G-C-007, 2026-12-14): it
  *  counts on a pass, never on quick checks (CapstonePage → evaluateCapstone). */

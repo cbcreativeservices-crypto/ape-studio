@@ -175,7 +175,7 @@ export function VowelChart({ v, controls }: { v: Vowel; controls?: ReactNode }) 
   const ring = useAnimatedProps(() => ({ cx: x0 + b.value * wq + (1 - hgt.value) * (1 - b.value) * shift, cy: 26 + (1 - hgt.value) * 92 }));
   return (
     <ExpandableFigure aspect={W / H} title="VOWEL" controls={controls} render={(w, h) => (
-    <View accessible accessibilityLabel={`${v.letter}: tongue ${v.height > 0.6 ? 'high' : v.height > 0.3 ? 'mid' : 'low'} and ${v.back > 0.6 ? 'back' : v.back > 0.3 ? 'central' : 'front'}, jaw ${jawOpen > 0.6 ? 'open' : jawOpen > 0.4 ? 'half open' : 'nearly closed'}, lips ${v.rounded ? 'rounded' : v.id === 'i' ? 'spread' : 'unrounded'}. Side view of the mouth and front view of the lips.`} style={{ width: w, height: h }}>
+    <View accessible accessibilityLabel={`${v.letter}: tongue ${v.height > 0.6 ? 'high' : v.height > 0.3 ? 'mid' : 'low'} and ${v.back > 0.6 ? 'back' : v.back > 0.3 ? 'central' : 'front'}, jaw ${jawOpen > 0.6 ? 'open' : jawOpen > 0.4 ? 'half open' : 'nearly closed'}, lips ${v.rounded ? 'rounded' : v.id === 'i' ? 'spread' : v.id === 'e' ? 'slightly spread' : 'unrounded'}. Side view of the mouth and front view of the lips.`} style={{ width: w, height: h }}>
       <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={w} height={h} viewBox={`0 0 ${W} ${H}`}>
         <Defs>
           {/* the face fades out above the nose — a crop, not a box */}
@@ -192,7 +192,7 @@ export function VowelChart({ v, controls }: { v: Vowel; controls?: ReactNode }) 
         <SvgText x={px(1, 1)} y={py(1) - 14} fontSize={9} fill={colors.textMuted} textAnchor="end" fontFamily={F}>BACK</SvgText>
         <SvgText x={px(0, 1) - 6} y={py(1) + 4} fontSize={9} fill={colors.textMuted} textAnchor="end" fontFamily={F}>HIGH</SvgText>
         <SvgText x={px(0, 0) - 6} y={py(0) + 3} fontSize={9} fill={colors.textMuted} textAnchor="end" fontFamily={F}>LOW</SvgText>
-        <SvgText x={x0} y={py(0) + 22} fontSize={9} fill={colors.textMuted} fontFamily={F}>tongue position · jaw opens as it drops</SvgText>
+        <SvgText x={x0} y={py(0) + 22} fontSize={9} fill={colors.textMuted} fontFamily={F}>tongue position · low tongue = open jaw</SvgText>
         <ACircle animatedProps={ring} cx={px(rest.back, rest.height)} cy={py(rest.height)} r={14} fill="none" stroke={colors.cyanBright} strokeWidth={1.2} opacity={0.6} />
         {VOWELS.map((o) => {
           const on = o.id === v.id;

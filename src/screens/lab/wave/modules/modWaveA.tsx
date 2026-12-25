@@ -273,8 +273,8 @@ const REFLECTION_MATS: MaterialKey[] = ['concrete', 'glass', 'wood', 'drywall', 
 const REFLECTION_MISTAKES = [
   'Measuring the reflection angle from the surface instead of the NORMAL.',
   'Thinking reflection is lossless — energy is absorbed at each bounce.',
-  'Treating the image source as a real second source rather than a modeling construct.',
-  'Forgetting the path-length difference creates the time delay behind comb filtering.',
+  'Treating the image source as a real second speaker — it is only a way to work out the bounce.',
+  'Forgetting that the path-length difference creates the time delay behind comb filtering.',
 ];
 
 const REFLECTION_CHECK: CheckSpec = {
@@ -289,7 +289,7 @@ const REFLECTION_CHECK: CheckSpec = {
   why: { 0: 'The wall makes no sound of its own. Count the speakers in the room.', 2: 'The listener emits nothing. The rays start behind the wall, mirrored from the speaker.', 3: 'It is drawn on purpose: it predicts where and when each bounce arrives.' },
   correctIdx: 1,
   reveal:
-    'No second loudspeaker exists. Mirroring the source across the wall turns the bent reflection path into ONE straight line — handing you path length, arrival time and level in a single construction. Treating it as a real source is this module’s classic mistake.',
+    'No second loudspeaker exists. Mirroring the source across the wall turns the bent reflection path into ONE straight line. That one line gives you the path length, the arrival time and the level. Treating it as a real source is this module’s classic mistake.',
   wrongHint: 'Nothing new is emitting sound — the wall only redirects what the one source made.',
 };
 
@@ -437,10 +437,9 @@ export function ReflectionModule(p: WaveModuleProps) {
           <Text style={dstyles.body}>
             Angle in equals angle out — measured from the NORMAL, the line perpendicular to the wall,
             never from the surface itself. A ray grazing along a wall has a large angle of incidence,
-            not a small one. And no bounce is free: the wall keeps a share of the energy (α), so every
-            reflection arrives late AND weakened — the REFLECTION LOSS readout is that per-bounce toll.
+            not a small one. Every bounce also costs energy: the wall keeps a share of it (α). So a reflection arrives late because its path is longer, and weaker because the wall took some of it. The REFLECTION LOSS readout shows how much each bounce loses.
           </Text>
-          <Text style={dstyles.eyebrow}>THE IMAGE SOURCE — A CONSTRUCT, NOT A SOURCE</Text>
+          <Text style={dstyles.eyebrow}>THE IMAGE SOURCE — A MODEL, NOT A REAL SOURCE</Text>
           <Text style={dstyles.body}>
             The RAYS layer builds each reflection by mirroring the source across the wall and drawing a
             straight line from that IMAGE. It is a modeling device that predicts path length, delay and
@@ -448,7 +447,7 @@ export function ReflectionModule(p: WaveModuleProps) {
             is the exact time offset that carves comb filters in Module 7.
           </Text>
           <Text style={dstyles.caption}>
-            Drag the source and the listener on the display — the rays and arrival numbers re-solve instantly.
+            Drag the source and the listener on the display — the rays and arrival numbers update right away.
           </Text>
         </PanelCard>
       }
@@ -472,10 +471,10 @@ const ABSORB_MATS: MaterialKey[] = [
 ];
 
 const ABSORB_MISTAKES = [
-  'Thinking any absorber soaks up everything — absorption is FREQUENCY-DEPENDENT; thin porous absorbers work highs, not lows.',
-  'Trying to absorb bass with thin foam — lows need thick/tuned membrane/Helmholtz absorbers or distance from the boundary.',
+  'Thinking any absorber soaks up everything — absorption is FREQUENCY-DEPENDENT; thin porous absorbers soak up highs, not lows.',
+  'Trying to absorb bass with thin foam — lows need thick absorbers, tuned traps (membrane or Helmholtz) or an air gap behind the panel.',
   'Confusing absorption (reduces reflections inside) with soundproofing/isolation (stops transmission).',
-  'Over-absorbing → a dead, unnatural room.',
+  'Over-absorbing, which leaves a dead, unnatural room.',
 ];
 
 const ABSORB_CHECK: CheckSpec = {
@@ -489,7 +488,7 @@ const ABSORB_CHECK: CheckSpec = {
   why: { 0: 'Read α @ 125 Hz with ACOUSTIC FOAM: thin foam takes little of the lows.', 2: 'Foam takes energy away; it cannot add bass. Compare α 125 Hz with α 4 kHz.', 3: 'Absorption is not soundproofing: foam tames echoes, not sound passing through the walls.' },
   correctIdx: 1,
   reveal:
-    'Check foam’s α row: 0.11 at 125 Hz vs 0.98–0.99 above 2 kHz. Thin porous absorbers work where air particle velocity is high — roughly a quarter wavelength off the wall. At 60 Hz that is about 1.4 m out; a 5 cm panel sits in nearly still air and does almost nothing. Bass needs thickness, depth, or tuned traps.',
+    'Check foam’s α: 0.11 at 125 Hz, but 0.98–0.99 from 2 kHz up. Thin porous absorbers work where air particle velocity is high — roughly a quarter wavelength off the wall. At 60 Hz that is about 1.4 m out; a 5 cm panel sits in nearly still air and does almost nothing. Bass needs thickness, an air gap, or tuned traps.',
   wrongHint: 'Read the α @ 125 Hz cell with FOAM selected — then the α @ 4 kHz cell.',
 };
 
@@ -606,11 +605,10 @@ export function AbsorptionModule(p: WaveModuleProps) {
             {/* WA-05 (owner 2026-11-15, "build waves 1 thru 3", D62): RT60 in the ONE shared
                 sentence (plainTerms.ts), first, before its first use; a sentence out to make room. */}
             {PLAIN_TERMS.rt60.sentence} Slide the frequency down with a porous material selected (foam, fiberglass, curtains,
-            carpet) and watch α collapse: those materials absorb by friction where air particle
+            carpet) and watch α (the share of the sound absorbed) drop: those materials absorb by friction where air particle
             VELOCITY is high — about a quarter wavelength off the wall. At 4 kHz that is ~2 cm; at
             125 Hz it is ~69 cm. That is why
-            the RT60 table stays long at 125 Hz while the mids and highs die — and why real bass
-            control means thickness, air gaps, or tuned membrane/Helmholtz traps.
+            the RT60 table shows a long decay time at 125 Hz while the mids and highs die away quickly. It is also why real bass control means thickness, air gaps or tuned traps (membrane or Helmholtz).
           </Text>
           <Text style={dstyles.eyebrow}>ABSORPTION ≠ SOUNDPROOFING</Text>
           <Text style={dstyles.body}>
@@ -625,7 +623,7 @@ export function AbsorptionModule(p: WaveModuleProps) {
         <PanelCard>
           <Text style={dstyles.eyebrow}>ABSORPTION & DECAY</Text>
           <FoldedReadoutGrid items={readouts} help={p.help} helpKey="absorption" />
-          <PlainModelNote>The reverb time (Sabine) treats this 2-D room as 3 m tall and uses textbook teaching absorption values, not ISO 354 product data.</PlainModelNote>
+          <PlainModelNote>The reverb time (Sabine) treats this 2-D room as 3 m tall and uses typical textbook absorption values, not ISO 354 product data.</PlainModelNote>
         </PanelCard>
       }
       mistakes={<MistakesCard items={ABSORB_MISTAKES} />}
@@ -645,7 +643,7 @@ const DIFFUSION_MISTAKES = [
 ];
 
 const DIFFUSION_CHECK: CheckSpec = {
-  question: 'You swap an absorber panel for a diffuser of the same size. The total reflected energy…',
+  question: 'You put a diffuser on a flat, hard wall. The total reflected energy…',
   options: [
     'Drops to nearly zero — diffusers are better absorbers',
     'Stays almost the same, but spreads over many directions and times',
@@ -686,7 +684,7 @@ export function DiffusionModule(p: WaveModuleProps) {
   const readouts = [
     { k: 'TOP WALL', v: diffuser ? 'DIFFUSER' : 'FLAT — SPECULAR' },
     { k: 'DIFFUSER DEPTH', v: fmtM(depth), helpKey: 'diffusion_depth' },
-    { k: 'LOWEST SCATTERED ƒ', v: `${fmtHz(fLow)} (c / 2·depth)` },
+    { k: 'LOWEST SCATTERED ƒ', v: `${fmtHz(fLow)} = c / (2 × depth)` },
     {
       k: `THIS ƒ (${fmtHz(freq)})`,
       v: !diffuser ? 'ONE SPECULAR RAY' : scatters ? 'SCATTERED — MANY DIM RAYS' : 'SPECULAR — BELOW DESIGN ƒ',
@@ -785,17 +783,15 @@ export function DiffusionModule(p: WaveModuleProps) {
           <Text style={dstyles.body}>
             A flat hard wall returns one strong mirror-image (SPECULAR) reflection. A diffuser breaks
             that single ray into many weaker ones fanning from the bounce point, smeared slightly in
-            time — the ENERGY RETURNED readout proves nothing was absorbed. That is the whole point:
-            keep the room alive while killing the harsh discrete slap. If you want energy GONE, that
+            time — the ENERGY RETURNED readout stays the same, so the diffuser took nothing away. That is the whole point: a diffuser keeps the room lively and breaks up the harsh single slap. If you want energy GONE, that
             is absorption (Module 2) — a different tool for a different problem.
           </Text>
           <Text style={dstyles.eyebrow}>DEPTH SETS THE LOW LIMIT — AND DISTANCE MATTERS</Text>
           <Text style={dstyles.body}>
-            A diffuser only scatters waves short enough to feel its wells: the lowest scattered
+            A diffuser only scatters waves short enough to notice its wells (the slots in its face): the lowest scattered
             frequency is roughly c / (2 × depth). Slide the depth and watch the limit move — below it
-            the surface acts like a plain flat wall. And give the scattered field room to form: seated
-            against the diffuser you hear the wells individually, not a diffuse blend. Keep roughly a
-            wavelength or more of distance.
+            the surface acts like a plain flat wall. Distance matters too: right up against the diffuser you hear each well by itself, not one even blend. As a rough
+            guide, stay at least one wavelength of that lowest scattered frequency away; farther is better.
           </Text>
         </PanelCard>
       }
@@ -803,7 +799,7 @@ export function DiffusionModule(p: WaveModuleProps) {
         <PanelCard>
           <Text style={dstyles.eyebrow}>DIFFUSER STATUS</Text>
           <FoldedReadoutGrid items={readouts} help={p.help} helpKey="diffusion" />
-          <PlainModelNote>The drawing shows the mirror (specular) ray. A diffuser fans that same energy into many dim rays from the bounce point: spread, not removed.</PlainModelNote>
+          <PlainModelNote>With a flat wall, the drawing shows one mirror (specular) ray. A working diffuser fans that same energy into many dim rays from the bounce point: spread, not removed.</PlainModelNote>
         </PanelCard>
       }
       mistakes={<MistakesCard items={DIFFUSION_MISTAKES} />}
@@ -818,15 +814,15 @@ export function DiffusionModule(p: WaveModuleProps) {
 const REFRACTION_MISTAKES = [
   'Thinking sound only travels straight — gradients bend it.',
   'Confusing refraction (gradual bending through a medium) with reflection or diffraction.',
-  'Not grasping why sound carries far at night/over water — the inversion bends it DOWN.',
-  'Assuming wind "blows sound" — it is the GRADIENT that makes sound carry differently upwind and downwind.',
+  'Forgetting why sound carries far at night and over water: the inversion bends it DOWN.',
+  'Assuming the wind blows the sound along — it is the GRADIENT (faster wind higher up) that makes sound carry differently upwind and downwind.',
 ];
 
 const REFRACTION_CHECK: CheckSpec = {
   question: 'An outdoor concert across a lake sounds startlingly close at night. Why?',
   options: [
     'Water reflects sound like a mirror straight to you',
-    'Cool air near the water under warmer air bends the sound back down',
+    'Cool air near the water, under warmer air, bends the sound back down',
     'Night air is denser, so sound is simply louder',
     'The wind carries the sound at its own speed',
   ],
@@ -834,7 +830,7 @@ const REFRACTION_CHECK: CheckSpec = {
   correctIdx: 1,
   reveal:
     'A temperature INVERSION: the water cools the air at the surface while the air above stays warm. Sound runs faster in the warm layer aloft, so wavefronts tilt and rays curve back DOWN instead of lifting away — energy that would have escaped overhead returns to ear level, kilometer after kilometer.',
-  wrongHint: 'Think about which layer of air is faster — and which way that bends the ray.',
+  wrongHint: 'Think about which layer of air carries sound faster — and which way that bends the ray.',
 };
 
 export function RefractionModule(p: WaveModuleProps) {
@@ -925,20 +921,17 @@ export function RefractionModule(p: WaveModuleProps) {
         <PanelCard>
           <Text style={dstyles.eyebrow}>WHY SOUND CARRIES AT NIGHT AND OVER WATER</Text>
           <Text style={dstyles.body}>
-            Sound runs faster in warm air. Daytime (LAPSE — warm ground, cool aloft) the upper part of
+            Sound runs faster in warm air. In the daytime (LAPSE — warm ground, cool air above), the upper part of
             each wavefront lags, tilting rays UP and away: the show gets quiet two fields over. At
             night, and especially over water, the surface air cools under a warm layer (INVERSION):
             now the wavefront tops run faster, rays curve back DOWN, and sound that should have
-            escaped overhead lands at ear level far away. Same source, same level — the atmosphere is
-            the lens.
+            escaped overhead lands at ear level far away. The speaker and its level have not changed; the air bends the sound like a lens.
           </Text>
           <Text style={dstyles.eyebrow}>WIND BARELY PUSHES SOUND — GRADIENTS BEND IT</Text>
           <Text style={dstyles.body}>
-            Wind moves at a few m/s; sound at ~343 m/s — the breeze does carry sound, but only nudges its speed. What
-            matters is wind SHEAR: wind is faster aloft, so downwind the effective sound speed grows
+            Wind moves at a few m/s; sound at ~343 m/s — the breeze does carry sound, but only nudges its speed. What matters is the wind GRADIENT, also called wind SHEAR: wind is faster higher up, so downwind the effective sound speed grows
             with height (bends rays down — louder) while upwind it shrinks with height (bends rays up
-            — quieter). The upwind/downwind asymmetry at every outdoor show is mostly refraction, not
-            transport.
+            — quieter). The difference between upwind and downwind at an outdoor show comes mostly from this bending, not from the wind carrying the sound.
           </Text>
         </PanelCard>
       }
@@ -960,7 +953,7 @@ export function RefractionModule(p: WaveModuleProps) {
 
 const DIFFRACTION_MISTAKES = [
   'Thinking a barrier fully blocks sound — lows WRAP AROUND; the highs are shadowed most.',
-  'Weak wavelength intuition — long wavelengths diffract around objects near/smaller than the wavelength.',
+  'Forgetting to compare sizes — waves bend around objects about one wavelength in size or smaller.',
   'Expecting a small object to block bass.',
   'Believing a "shadow zone" is silence — it is attenuation, mostly of highs.',
 ];
@@ -976,7 +969,7 @@ const DIFFRACTION_CHECK: CheckSpec = {
   why: { 0: 'A shadow zone is not silence. Slide FREQ and watch LOSS change.', 2: 'Check λ: the hiss has a short wavelength, far smaller than the barrier.', 3: 'Read LOSS with the barrier up: it is far from 0 dB.' },
   correctIdx: 1,
   reveal:
-    'Wavelength decides. An 80 Hz rumble is ~4.3 m long — comparable to the barrier itself — and wraps over the edge losing only about 9 dB. A 4 kHz hiss is 8.6 cm and casts a real shadow. Compare the LOSS @ 80 Hz and LOSS @ 8 kHz readouts: the shadow zone is a high-frequency dimmer, never an off switch.',
+    'Wavelength decides. An 80 Hz rumble is ~4.3 m long — comparable to the barrier itself — and wraps over the edge losing only about 9 dB. A 4 kHz hiss is only 8.6 cm long, so the barrier casts a real shadow. Compare the LOSS @ 80 Hz and LOSS @ 8 kHz readouts: the shadow zone turns the highs down, but it is never silent.',
   wrongHint: 'Which wavelength is comparable to the barrier — the rumble’s or the hiss’s?',
 };
 
@@ -1063,13 +1056,11 @@ export function DiffractionModule(p: WaveModuleProps) {
             frequency: at 80 Hz (λ ≈ 4.3 m) the detour over a 4 m wall is only a fraction of a
             wavelength, so the loss stays modest — about 9 dB here, and the rumble still arrives. At
             8 kHz (λ ≈ 4 cm) the same detour is more than a dozen wavelengths and the shadow gets deep — nearly
-            three times the loss. One barrier, one
-            geometry — the wavelength alone decides who gets through.
+            three times the loss. The barrier has not changed. The wavelength alone decides how much sound gets past it.
           </Text>
           <Text style={dstyles.eyebrow}>A SHADOW ZONE IS NOT SILENCE</Text>
           <Text style={dstyles.body}>
-            Even at its best, the barrier ATTENUATES — the Maekawa numbers top out around 20-something
-            dB, and mostly on the highs. Behind any wall you keep the rumble and lose the sparkle.
+            Even at its best, the barrier only ATTENUATES (reduces) the sound, and mostly the highs. Behind any wall you keep the rumble and lose the sparkle.
             That is also why a pillar in front of the PA punches a hole in the highs for the seats
             behind it while the bass sails around as if it weren’t there.
           </Text>
@@ -1079,7 +1070,7 @@ export function DiffractionModule(p: WaveModuleProps) {
         <PanelCard>
           <Text style={dstyles.eyebrow}>MAEKAWA NUMBERS</Text>
           <FoldedReadoutGrid items={readouts} help={p.help} helpKey="diffraction" />
-          <PlainModelNote>A knife-edge barrier model (Maekawa) with fixed geometry: the source is 10 m before the barrier, the listener 10 m beyond, both at 1.5 m.</PlainModelNote>
+          <PlainModelNote>A knife-edge barrier model (Maekawa) with fixed geometry: the source is 10 m before the barrier, the listener 10 m beyond, both 1.5 m above the ground.</PlainModelNote>
         </PanelCard>
       }
       mistakes={<MistakesCard items={DIFFRACTION_MISTAKES} />}
@@ -1092,24 +1083,24 @@ export function DiffractionModule(p: WaveModuleProps) {
 // MODULE 6 — INTERFERENCE LABORATORY (§9.6)
 
 const INTERFERENCE_MISTAKES = [
-  'Treating constructive/destructive as simply "loud/quiet" regardless of frequency + position.',
-  'Thinking nulls are everywhere — they are POSITION + FREQUENCY specific.',
-  'Forgetting that moving the listener changes the pattern.',
-  'Assuming two sources always sum to +6 dB (only in-phase at that point).',
+  'Calling a spot simply "loud" or "quiet" — whether waves add or cancel depends on the frequency and the position.',
+  'Thinking a null covers the whole room — each null belongs to one POSITION and one FREQUENCY.',
+  'Forgetting that when the listener moves, different frequencies add and cancel.',
+  'Assuming two sources always add up to +6 dB — they do that only where they arrive in phase.',
 ];
 
 const INTERFERENCE_CHECK: CheckSpec = {
-  question: 'You find a dead spot at 500 Hz between two speakers. You step half a meter sideways. Now what?',
+  question: 'You find a dead spot at 500 Hz between two speakers. You step half a meter sideways. What do you hear now?',
   options: [
     'Still dead — a null kills that frequency everywhere in the room',
-    'The null moves — cancellation depends on THIS position and THIS frequency',
+    'You can step out of the null — cancellation depends on THIS position and THIS frequency',
     'All frequencies are now canceled',
     'Both speakers get louder',
   ],
   why: { 0: 'A null depends on two path lengths. Step aside and watch Δ PATH change.', 2: 'Your step changed the paths, not the speakers. Other notes line up differently.', 3: 'The speakers did not change. Watch vs 1 SPKR as you drag the listener.' },
   correctIdx: 1,
   reveal:
-    'A null is a place where the two path lengths differ by an odd half-wavelength AT THAT FREQUENCY. Step aside and the path difference changes: the 500 Hz null relocates while other frequencies null where you just stood. Drag the listener through the HEAT map and watch the bands slide under it.',
+    'A null is a place where the two path lengths differ by an odd half-wavelength AT THAT FREQUENCY. Step aside and the path difference changes: 500 Hz comes back, and other frequencies cancel at your new spot instead. Drag the listener through the WAVE FIELD map and watch it cross the loud and quiet bands.',
   wrongHint: 'What did your step change — the sources, or the two path lengths?',
 };
 
@@ -1250,22 +1241,20 @@ export function InterferenceModule(p: WaveModuleProps) {
       }}
       explain={
         <PanelCard>
-          <Text style={dstyles.eyebrow}>NULLS ARE APPOINTMENTS — A PLACE AND A FREQUENCY</Text>
+          <Text style={dstyles.eyebrow}>EVERY NULL HAS A PLACE AND A FREQUENCY</Text>
           <Text style={dstyles.body}>
             Where the two paths differ by whole wavelengths the waves arrive in step and ADD — up to
             +6 dB over one source. Where they differ by an odd half-wavelength they arrive opposed and
-            CANCEL. Neither is a property of the room or the speakers alone: change the frequency, the
-            delay, the polarity, or simply where you stand, and the whole HEAT map redraws. A null is
-            not "the sound is quiet" — it is "these two arrivals disagree HERE, at THIS frequency."
+            CANCEL. Neither is a property of the room or the speakers alone: change the frequency, the delay or the polarity and the whole WAVE FIELD map redraws. Move the listener and it lands on a different part of that map. A null means the two arrivals cancel HERE, at THIS frequency.
           </Text>
-          <Text style={dstyles.eyebrow}>+6 dB IS EARNED, NOT AUTOMATIC</Text>
+          <Text style={dstyles.eyebrow}>+6 dB IS NOT AUTOMATIC</Text>
           <Text style={dstyles.body}>
             Two sources only sum fully where they arrive in phase. Every other spot gets something
-            between +6 dB and a dead null — which is exactly why system techs walk the venue instead
+            between +6 dB and a dead null, so system techs walk the venue instead
             of trusting one measurement position.
           </Text>
           <Text style={dstyles.caption}>
-            Drag BOTH sources and the listener on the display. Source 2 carries the DELAY and POL Ø controls.
+            Drag BOTH sources and the listener on the display. The DELAY and POL Ø S2 controls act on SPEAKER S2.
           </Text>
         </PanelCard>
       }
@@ -1286,10 +1275,10 @@ export function InterferenceModule(p: WaveModuleProps) {
 // MODULE 7 — COMB FILTERING LABORATORY (§9.7)
 
 const COMB_MISTAKES = [
-  'Thinking comb filtering is a tone problem to EQ AWAY — it is position/time-based: fix geometry/timing.',
+  'Trying to EQ comb filtering AWAY — it comes from position and timing, so fix those instead.',
   'Not realizing a tiny movement shifts the notch frequencies drastically.',
   'Confusing comb filtering (delay+sum) with resonance/room modes.',
-  'Ignoring it with two open mics: on one source, match their distances; on two sources, use the 3:1 rule.',
+  'Ignoring comb filtering when two mics are open: on one source, match their distances; on two sources, use the 3:1 rule.',
 ];
 
 const COMB_CHECK: CheckSpec = {
@@ -1303,8 +1292,8 @@ const COMB_CHECK: CheckSpec = {
   why: { 0: 'EQ cannot fill a cancellation: a boost raises both copies alike. Press MIC → instead.', 2: 'A compressor works on level over time, not on dips across frequency.', 3: 'Louder keeps the very same dips. Watch the comb as you press MIC →.' },
   correctIdx: 1,
   reveal:
-    'The notches exist because a delayed copy sums with the direct sound — they are set by the PATH GEOMETRY, and they move the moment the mic does. EQ boost pushes energy into frequencies that still cancel (and wrecks everything at other positions). Press ← MIC or MIC → and watch every notch jump: that is the fix, six inches of it.',
-  wrongHint: 'The notches are made of time, not tone. What changes the time?',
+    'The notches exist because a delayed copy sums with the direct sound — they are set by the PATH GEOMETRY, and they move the moment the mic does. An EQ boost pushes energy into frequencies that still cancel, and it makes other positions sound worse. Press ← MIC or MIC → and watch every notch jump: that six-inch move is the fix.',
+  wrongHint: 'The notches come from a time difference. What changes that difference?',
 };
 
 export function CombModule(p: WaveModuleProps) {
@@ -1434,7 +1423,7 @@ export function CombModule(p: WaveModuleProps) {
           <Text style={dstyles.body}>
             The direct sound and its one reflection sum at every frequency — in phase they add, an odd
             half-cycle apart they cancel. The result is a comb: the first notch sits at 1/(2Δt) and
-            its brothers repeat every 1/Δt above it. Move the wall and the whole comb stretches; press
+            the other notches repeat every 1/Δt above it. Move the wall farther away and the notches crowd together; press
             ← MIC or MIC → — six inches, 0.15 m — and every notch jumps to a new frequency. That is the
             key lesson here: you cannot EQ a comb away, but you can MOVE it away.
           </Text>
@@ -1442,8 +1431,7 @@ export function CombModule(p: WaveModuleProps) {
           <Text style={dstyles.body}>
             A mic near a music stand, a podium mic over a hard desk, two open mics on one source (match
             their distances), two mics on two sources (keep each mic at least 3× farther from the other
-            source than from its own — the 3:1 rule), a speaker against a bare wall. Comb filtering is delay-plus-sum, not resonance: the room stores nothing here —
-            unlike the standing waves of Module 8.
+            source than from its own — the 3:1 rule), a speaker against a bare wall. Comb filtering is a sound added to a delayed copy of itself, not a resonance. Nothing builds up in the room here, unlike the standing waves of Module 8.
           </Text>
           <Text style={dstyles.caption}>← MIC / MIC → nudge the mic 0.15 m — six inches — per press.</Text>
         </PanelCard>
@@ -1487,9 +1475,9 @@ const MODE_BLURB: Readonly<Record<string, string>> = {
 };
 
 const STANDING_MISTAKES = [
-  'Thinking modes are about absorption — they are about DIMENSIONS/GEOMETRY.',
+  'Thinking modes come from absorption — they come from the room’s DIMENSIONS.',
   'Confusing NODES (pressure min) with ANTINODES (pressure max) — a mic at a node misses that frequency.',
-  'Believing bass traps "remove" modes — they DAMP, not eliminate.',
+  'Believing bass traps "remove" modes — they DAMP them but do not eliminate them.',
   'Expecting modes to matter at high frequencies — they dominate the low end, below the Schroeder frequency.',
 ];
 
@@ -1504,7 +1492,7 @@ const STANDING_CHECK: CheckSpec = {
   why: { 0: 'A node is the quiet stripe, not the loud one. Drag the listener onto the dark band and read PRESSURE.', 2: 'One mode loses its pressure at a node; other notes have their own patterns.', 3: 'Modes fill the whole room. Drag the listener across the map and watch VERDICT.' },
   correctIdx: 1,
   reveal:
-    'A node is the mode’s pressure MINIMUM: at that spot the 80 Hz component barely exists to be captured, however loud it booms elsewhere. Antinodes (walls, corners) are the maxima. Drag the listener across the map and watch the verdict flip — that is why moving a mic or a chair half a meter can transform the bass.',
+    'A node is the mode’s pressure MINIMUM: at that spot there is almost no 80 Hz to record, however loud it booms elsewhere. Antinodes (walls, corners) are the maxima. Drag the listener across the map and watch the verdict flip — that is why moving a mic or a chair half a meter can transform the bass.',
   wrongHint: 'Node = pressure minimum. What does a pressure mic capture there?',
 };
 
@@ -1625,15 +1613,14 @@ export function StandingWaveModule(p: WaveModuleProps) {
             Drag the listener across the map and watch VERDICT swing from ANTINODE (loudest) to NODE (quiet) without
             the source changing at all. A mic at a node simply misses that frequency; a listening
             chair at an antinode drowns in it. Resize the room and every mode frequency moves —
-            modes are made of DIMENSIONS, not materials.
+            modes are set by the room’s DIMENSIONS, not its materials.
           </Text>
-          <Text style={dstyles.eyebrow}>TRAPS DAMP · SCHROEDER BOUNDS</Text>
+          <Text style={dstyles.eyebrow}>BASS TRAPS AND THE SCHROEDER FREQUENCY</Text>
           <Text style={dstyles.body}>
             Bass traps do not delete a mode — they absorb energy each cycle so it rings down faster
             and its peaks flatten: DAMPED, never eliminated. The geometry (and thus the frequency)
             stays. And modes are a LOW-frequency story: above the Schroeder frequency (estimated in
-            the readouts from this room’s RT and volume) the mode density is so high that discrete
-            patterns blur into a statistical reverberant field — nobody chases a single mode at
+            the readouts from this room’s RT60 and volume) the modes sit so close together that the separate patterns blur into ordinary reverberation — nobody chases a single mode at
             5 kHz.
           </Text>
         </PanelCard>

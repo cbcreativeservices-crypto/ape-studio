@@ -33,11 +33,11 @@ export function ExperimentsModule(_p: CymaticsModuleProps) {
   return (
     <View style={{ gap: 12 }}>
       <Text style={P.body}>
-        Seventeen structured activities — ten on the Chladni plate, four in the liquid dish, three on the drumhead and loudspeaker. Each one opens the studio already set up, with its prediction and its steps at the top of the studio’s screen, where you check them off as you work. ‹ EXPERIMENT and EXPERIMENT › there carry you through the series, so you run all seventeen without coming back to this list.
+        Seventeen structured activities — ten on the Chladni plate, four in the liquid dish, three on the drumhead and loudspeaker. Each one opens the studio already set up, with its prediction and its steps at the top of the studio’s screen, where you check them off as you work. Use ‹ EXPERIMENT and EXPERIMENT › there to move through the series, so you can run all seventeen without coming back to this list.
       </Text>
       <Pressable style={styles.startBtn} onPress={() => open(EXPERIMENTS[0])} accessibilityRole="button" accessibilityLabel={`Start the series with experiment 1, ${EXPERIMENTS[0].title}`}>
         <Text style={styles.startText}>START THE SERIES ›</Text>
-        <Text style={styles.startSub}>Opens #1 · {EXPERIMENTS[0].title} — then EXPERIMENT › in the studio</Text>
+        <Text style={styles.startSub}>Opens #1 · {EXPERIMENTS[0].title} — then tap EXPERIMENT › in the studio to go on</Text>
       </Pressable>
       <Text style={P.caption}>Or jump in anywhere:</Text>
       {EXPERIMENTS.map((e) => (
@@ -70,9 +70,9 @@ export function ExperimentsModule(_p: CymaticsModuleProps) {
             style={styles.btn}
             onPress={() => open(e)}
             accessibilityRole="button"
-            accessibilityLabel={`Set up the ${e.studio === 'liquid' ? 'dish' : e.studio === 'membrane' ? 'drum' : 'plate'} for experiment ${e.num}`}
+            accessibilityLabel={`Set up the ${e.studio === 'liquid' ? 'dish' : e.studio === 'membrane' ? (e.id === 'speaker-breakup' ? 'loudspeaker' : 'drum') : 'plate'} for experiment ${e.num}`}
           >
-            <Text style={styles.btnText}>{e.studio === 'liquid' ? 'SET UP THE DISH ›' : e.studio === 'membrane' ? 'SET UP THE DRUM ›' : 'SET UP THE PLATE ›'}</Text>
+            <Text style={styles.btnText}>{e.studio === 'liquid' ? 'SET UP THE DISH ›' : e.studio === 'membrane' ? (e.id === 'speaker-breakup' ? 'SET UP THE LOUDSPEAKER ›' : 'SET UP THE DRUM ›') : 'SET UP THE PLATE ›'}</Text>
           </Pressable>
         </View>
       ))}

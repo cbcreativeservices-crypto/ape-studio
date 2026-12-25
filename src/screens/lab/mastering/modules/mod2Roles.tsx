@@ -31,8 +31,8 @@ export function Mod2Roles({ onAnswered }: ModuleProps) {
             <>
               <CompareTable left="MIXING ENGINEER" right="MASTERING ENGINEER" rows={ROWS} />
               <Card>
-                <Point title="The roles can overlap">In smaller projects one person may do both. What still changes is the listening perspective — the finished program, fresh — and the available control: a stereo file, not a session.</Point>
-                <Point title={'Mastering is not simply "making it louder"'}>Level is one decision among many, judged at matched loudness like every other.</Point>
+                <Point title="The roles can overlap">In smaller projects one person may do both. Two things still change: you hear the finished program with fresh ears, and you control a stereo file, not a session.</Point>
+                <Point title={'Mastering is not simply "making it louder"'}>Level is only one decision among many. Compare every change at matched loudness, so that a version does not win just because it is louder.</Point>
               </Card>
             </>
           ),
@@ -79,8 +79,8 @@ export function Mod2Roles({ onAnswered }: ModuleProps) {
             <>
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
-                <Body>• The mixer works inside the session; the mastering engineer works on the finished program.</Body>
-                <Body>• Independent control of an element belongs to the mix — or to stems, by agreement.</Body>
+                <Body>• The mixing engineer works inside the session; the mastering engineer works on the finished program.</Body>
+                <Body>• Changing one element on its own is a job for the mix, or for stems if everyone agrees to use them.</Body>
                 <Body>• Translation, consistency, technical quality and delivery are the mastering focus.</Body>
               </Card>
               <KeyTerms terms={KEY_TERMS.roles} />

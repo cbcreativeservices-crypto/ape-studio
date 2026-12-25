@@ -43,7 +43,7 @@ type PageFn = (p: PageProps) => ReactNode;
 
 function B16Meet(p: PageProps) {
   const { lesson, journey } = p;
-  const tour = usePlanTourStep({ sports: MOTOR_HORSE_WATER, title: 'The venues', prompt: 'Step through LAYER on each SPORT: where the action runs, what stays clear, the routes people and animals need, the places a mic may be approved, and what nothing is attached to.', a11yLead: 'A plan of' });
+  const tour = usePlanTourStep({ sports: MOTOR_HORSE_WATER, title: 'The venues', prompt: 'Step through LAYER on each SPORT: where the action runs, what stays clear, the routes people and animals need, the places a mic may be approved, and where nothing may be attached.', a11yLead: 'A plan of the venue:' });
   const range = useRangeStep({ scene: PRACTICE_SMALL, from: PS.M1, fromH: PS.h, fromLabel: 'M1', prediction: lesson.predictions.meet, prompt: 'Step through TARGET: the approach, the closest point and the departure of one walk, from one equipment area.' });
   const box = PRACTICE_SMALL.frame;
   const steps: MikingStep[] = [
@@ -76,8 +76,8 @@ function B16Setups(p: PageProps) {
   const setups = useSetupsStep({ p, scene: PRACTICE_SMALL, setups: B16_SETUPS, prompt: 'Step through SETUP: find each mic at its approved place with its aim, and check the corner box for the mic itself at its height — or the hydrophone in its container.' });
   const steps: MikingStep[] = [
     setups,
-    hearsStep(p.lesson, 'A fixed mic hears a moving source change in distance, angle and state all at once — and whatever else shares the axis:'),
-    beforeStep(p, ROWS, <Note tone="warn">Near horses: no flash, no loud test tones, no abrupt movement — follow the stewards. A quiet track or a missing engine is not a release: install and retrieve only in a released period.</Note>),
+    hearsStep(p.lesson, 'A fixed mic hears a moving source change in distance, angle and sound all at once. It also hears whatever else is on its axis:'),
+    beforeStep(p, ROWS, <Note tone="warn">Near horses: no flash, no loud test tones, no abrupt movement — follow the stewards. A quiet track, or no engine sound, does not mean the area is released: install and retrieve gear only in a released period, when the event opens the area to crew.</Note>),
   ];
   return <PageSteps steps={steps} />;
 }
@@ -90,17 +90,17 @@ const POOL = sportPlan('pool');
 const POOL_FAR = POOL.footprints.find((f) => f.id === 'far')!.rect;
 const JMP_P2 = JMP.footprints.find((f) => f.id === 'p2')!.rect;
 const METHODS_RAW: Method[] = [
-  { id: 'fixed', label: 'A fixed directional', short: 'FIXED', gives: 'One track sector, one landing region, one pool segment — from an approved place.', limit: 'Range, height and angle change as the source moves: near and far coverage is unequal. Its rejection depends on frequency; it has no universal reach.', mics: [MEDIA_SG], scene: CIR, box: { x0: -12, y0: -16, x1: 60, y1: 30 }, note: 'Aim obliquely along the segment for the approach, or across it for a short contact region.' },
-  { id: 'mono', label: 'Fixed mono ambience', short: 'MONO', gives: 'A stable identity for the event, and the fallback when detail is lost.', limit: 'Less sense of the path; a nearby loudspeaker or spectator can dominate it.', mics: [{ id: 'mn', kind: 'compact', label: 'mono ambience', at: { x: (POOL_FAR.x0 + POOL_FAR.x1) / 2, y: (POOL_FAR.y0 + POOL_FAR.y1) / 2 }, h: 1.6, aimAt: p2(25, 12.5), aimH: 1.0, pattern: 'cardioid' }], scene: POOL, note: 'Keep it useful when every detail channel is muted.' },
-  { id: 'xy', label: 'Coincident stereo', short: 'COINCIDENT', gives: 'The approach and the departure, or a wider venue view, as left and right.', limit: 'Its orientation and the downmix matter; a moving source can change level more than position.', mics: [{ id: 'xy', kind: 'xy', label: 'coincident pair', at: { x: (POOL_FAR.x0 + POOL_FAR.x1) / 2, y: (POOL_FAR.y0 + POOL_FAR.y1) / 2 }, h: 1.6, aimAt: p2(25, 12.5), aimH: 1.0, pattern: 'cardioid' }], scene: POOL, note: 'Log the pattern, the angle, the orientation and the reference axis.' },
-  { id: 'ab', label: 'Spaced stereo', short: 'SPACED', gives: 'A wide perspective, with arrival differences between the two mics.', limit: 'The mono sum can color a shared action sound; the spacing decides how much.', mics: [{ id: 'ab', kind: 'ab', label: 'spaced pair', at: { x: (JMP_P2.x0 + JMP_P2.x1) / 2, y: (JMP_P2.y0 + JMP_P2.y1) / 2 }, h: 1.6, aimAt: p2(40, 30), aimH: 1.2, pattern: null }], scene: JMP, note: 'Log the separation, and check correlated action in mono.' },
-  { id: 'hydro', label: 'An optional hydrophone', short: 'HYDROPHONE', gives: 'Underwater pressure: a different medium and a different perspective.', limit: 'Flow, bubbles and the container’s own sound; the dB figures of water and air are not comparable — equal level is not equal pressure.', mics: [HYDRO], scene: containerPlan(), note: 'Not the default aquatic mic: above-water pickup is. The connectors stay dry.' },
+  { id: 'fixed', label: 'A fixed directional', short: 'FIXED', gives: 'One track sector, one landing region or one pool segment — from an approved place.', limit: 'Range, height and angle change as the source moves: near and far coverage is unequal. Its rejection depends on frequency; it has no universal reach.', mics: [MEDIA_SG], scene: CIR, box: { x0: -12, y0: -16, x1: 60, y1: 30 }, note: 'Aim obliquely along the segment for the approach, or across it for a short contact region.' },
+  { id: 'mono', label: 'Fixed mono ambience', short: 'MONO', gives: 'A steady sound of the whole event, and the fallback when detail is lost.', limit: 'Less sense of movement along the path; a nearby loudspeaker or spectator can dominate it.', mics: [{ id: 'mn', kind: 'compact', label: 'mono ambience', at: { x: (POOL_FAR.x0 + POOL_FAR.x1) / 2, y: (POOL_FAR.y0 + POOL_FAR.y1) / 2 }, h: 1.6, aimAt: p2(25, 12.5), aimH: 1.0, pattern: 'cardioid' }], scene: POOL, note: 'Check that it still works on its own when every detail channel is muted.' },
+  { id: 'xy', label: 'Coincident stereo', short: 'COINCIDENT', gives: 'The approach and the departure, or a wider venue view, as left and right.', limit: 'Its orientation and the downmix matter; a moving source can seem to change in level more than in position.', mics: [{ id: 'xy', kind: 'xy', label: 'coincident pair', at: { x: (POOL_FAR.x0 + POOL_FAR.x1) / 2, y: (POOL_FAR.y0 + POOL_FAR.y1) / 2 }, h: 1.6, aimAt: p2(25, 12.5), aimH: 1.0, pattern: 'cardioid' }], scene: POOL, note: 'Log the pattern, the angle, the orientation and the reference axis.' },
+  { id: 'ab', label: 'Spaced stereo', short: 'SPACED', gives: 'A wide perspective, with arrival differences between the two mics.', limit: 'The mono sum can color a shared action sound; the spacing decides how much.', mics: [{ id: 'ab', kind: 'ab', label: 'spaced pair', at: { x: (JMP_P2.x0 + JMP_P2.x1) / 2, y: (JMP_P2.y0 + JMP_P2.y1) / 2 }, h: 1.6, aimAt: p2(40, 30), aimH: 1.2, pattern: null }], scene: JMP, note: 'Log the separation, and check in mono any action sound that reaches both mics.' },
+  { id: 'hydro', label: 'An optional hydrophone', short: 'HYDROPHONE', gives: 'Underwater pressure: a different medium and a different perspective.', limit: 'Flow, bubbles and the container’s own sound; the dB figures of water and air are not comparable: the same dB number is not the same pressure.', mics: [HYDRO], scene: containerPlan(), note: 'Not the usual mic for aquatic events: start with a mic above the water. The connectors stay dry.' },
 ];
 /** A method drawn on a venue outline shows no close-up (its height is a drawing default); the hydrophone keeps its section, beside the plan. */
 const METHODS: Method[] = METHODS_RAW.map((m) => (!m.scene ? m : m.mics[0]?.kind === 'hydrophone' ? { ...m, box: withInsetRoom(m.box ?? m.scene.frame) } : { ...m, noCloseUp: true }));
 
 function B16Microphone(p: PageProps) {
-  const methods = useMethodsStep({ scene: PRACTICE_SMALL, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD: what it gives, and what limits it.', done: 'Directional detail, stereo trajectories and a stable ambience serve different perspectives — and water is a different medium altogether. Choose the perspective first, then the mic.' });
+  const methods = useMethodsStep({ scene: PRACTICE_SMALL, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD to see what it gives and what limits it.', done: 'Close detail, movement across the stereo picture and a steady ambience each give a different perspective — and water is a different medium altogether. Choose the perspective first, then the mic.' });
   return <PageSteps steps={[methods, checkStep(p, 'microphone')]} />;
 }
 
@@ -113,7 +113,7 @@ function B16Placement(p: PageProps) {
     title: 'a short shotgun at M1, across the walk',
     pieces: [
       { key: 'WHERE', value: 'M1', title: 'WHERE TO BEGIN', text: 'In equipment area M1, beside the middle of the walk — the stand, the cable loop and the windshield inside the area.' },
-      { key: 'HEIGHT', value: '≈ 1 m', title: 'THE HEIGHT', text: 'The capsule about 1 m up, near the clap height. There is no universal trackside height: a real one follows the assigned access and its protection.' },
+      { key: 'HEIGHT', value: '≈ 1 m', title: 'THE HEIGHT', text: 'The capsule about 1 m up, near the clap height. There is no universal trackside height: a real one depends on the place you are given and how it is protected.' },
       { key: 'AIM', value: 'ACROSS', title: 'THE AIM', text: 'Across the walk, at B: a short, strong sector. Aimed along the walk instead, the approach stays on the axis longer.' },
       { key: 'RANGE', value: '2.0 m', title: 'THE RANGE', text: 'About 2 m at the closest point, about 2.83 m at A and C. Keep the gain fixed for the whole walk.' },
       { key: 'CLEAR', value: 'IN AREA', title: 'CLEARANCE', text: 'Nothing in the walking path; a real course, arena or deck adds its run-off, gates and routes.' },
@@ -132,7 +132,7 @@ function B16Placement(p: PageProps) {
     place,
     ...placementLearnStep(
       p,
-      'After our research, each blue starting point is where we suggest you begin — from the approved equipment area, the axis across the walk or along it. They are starting points, not rules: compare one change at a time and use your ears. Experimentation is encouraged.',
+      'After our research, each blue starting point is where we suggest you begin — from the approved equipment area, with the mic’s axis across the walk or along it. They are starting points, not rules: compare one change at a time and use your ears. Experimentation is encouraged.',
       'For a real course, arena or pool, replace these practice distances with the approved survey — and never move toward the action, over a barrier or into a run-off to get closer.',
     ),
   ];

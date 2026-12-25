@@ -30,6 +30,7 @@
  * A11 Adding sources › needed: 0 dB read "You need 1 sources (next whole
  *     number above 1×)"; an exact 4× read "above 4×".
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -213,16 +214,16 @@ describe('A8 — an overloaded 70 V amp has no NEGATIVE capacity', () => {
   });
 });
 
-describe('A9 — a 0 dB bell is not "still audibly shifting energy"', () => {
+describe('A9 — a 0 dB bell does not "still change the level"', () => {
   it('0 dB says the bell changes nothing', () => {
     const v = { fc: 1000, q: 1.41, gain: 0 };
     const t = row(outs('qbw', 'paramReach', v), 'AUDIBLE REACH')?.text ?? '';
-    assert.doesNotMatch(t, /still audibly shifting/);
+    assert.doesNotMatch(t, /still audibly shifting|still changes the level/);
     assert.match(t, /changes nothing/);
-    assert.doesNotMatch(steps('qbw', 'paramReach', v), /expect the move to be audible/);
+    assert.doesNotMatch(steps('qbw', 'paramReach', v), /expect the (move|change) to be audible/);
   });
   it('a 9 dB boost keeps its reach wording', () => {
-    assert.match(row(outs('qbw', 'paramReach', { fc: 1000, q: 1.41, gain: 9 }), 'AUDIBLE REACH')?.text ?? '', /boost of 9 dB is still audibly shifting/);
+    assert.match(row(outs('qbw', 'paramReach', { fc: 1000, q: 1.41, gain: 9 }), 'AUDIBLE REACH')?.text ?? '', /boost of 9 dB still changes the level beyond/);
   });
 });
 
@@ -241,6 +242,6 @@ describe('A11 — sources needed: whole multiples are not "rounded above"', () =
     assert.doesNotMatch(t, /above 1×/);
   });
   it('6 dB still needs 4 sources (3.981×)', () => {
-    assert.match(row(outs('spladd', 'needed', { delta: 6 }), 'PRACTICAL ANSWER')?.text ?? '', /^You need 4 sources \(3\.981× rounded up/);
+    assert.match(row(outs('spladd', 'needed', { delta: 6 }), 'PRACTICAL ANSWER')?.text ?? '', /^You need 4 sources \(the exact multiple is 3\.981×\)/);
   });
 });

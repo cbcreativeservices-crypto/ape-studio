@@ -134,7 +134,7 @@ export const FLANGER_WALK: Walk = {
   // The opening card (rule 2): calm, no controls or screen parts named.
   walkIntro: {
     learn: 'How a very short delay makes quiet dips in a sound, and how moving them sounds like a jet.',
-    next: 'You’ll set how the delay moves yourself, and see each change as it happens.',
+    next: 'You’ll set how the delay moves, and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
@@ -143,7 +143,7 @@ export const FLANGER_WALK: Walk = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, noise (a steady hiss) goes IN, through the FLANGER and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.',
+        line: 'On the display, noise (a steady hiss) goes IN, through the FLANGER, and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.',
         introduces: ['display'],
         // True on either source and at every setting: assumes nothing.
         requires: [],
@@ -180,7 +180,7 @@ export const FLANGER_WALK: Walk = {
       anchor: ['flanger.out', 'flanger.in'],
       hide: ['flanger.graph'],
       title: 'IN LEVEL',
-      line: 'The dotted line on OUT is IN LEVEL: how loud the noise was going in, level with 0 dB on IN. Where the bold line is under IN LEVEL, the flanger made that frequency quieter. Above IN LEVEL, louder.',
+      line: 'The dotted line on OUT is IN LEVEL: how loud the noise was going in, level with 0 dB on IN. Where the bold line is under IN LEVEL, that frequency is now quieter. Above IN LEVEL, it is louder.',
       requires: [FLANGER_NEEDS.pink],
     },
     {
@@ -203,7 +203,7 @@ export const FLANGER_WALK: Walk = {
       id: 'graph',
       anchor: 'flanger.graph',
       title: 'THE COPY DELAY GRAPH',
-      line: 'The COPY DELAY graph shows how late the copy is, in ms, over the last 10 seconds. Higher means later. The delay never rests: it swings up and down. NOW is at the right edge.',
+      line: 'The COPY DELAY graph shows how late the copy is, in ms, over the last 10 seconds. Higher means later. The delay keeps changing: it swings up and down. NOW is at the right edge.',
       requires: [],
     },
     {
@@ -303,7 +303,7 @@ export const FLANGER_WALK: Walk = {
       id: 'hollow',
       anchor: ['key:fdbk', 'bezel:fdbk', 'flanger.out'],
       title: 'FDBK: −70% HOLLOW',
-      line: '−70% HOLLOW flips the copy upside down each trip through the delay. On MIX 50% EVEN the bold line is almost flat: shallow dips sit where the tops were. On MIX 100% tall tops stand where the dips were.',
+      line: '−70% HOLLOW flips the copy upside down each trip through the delay. On MIX 50% EVEN the bold line is almost flat: shallow dips sit where the tops were. On MIX 100%, tall tops sit where the dips were.',
       requires: [],
     },
     controlCard(

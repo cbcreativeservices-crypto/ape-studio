@@ -14,6 +14,8 @@
  *    does is flagged with one plain reason.
  *  - BUILD: each cable its own key and lane, its own OUTPUT key, its own tag
  *    plate on the plot.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import './_mikingTsxLoader.ts';
 import { describe, it } from 'node:test';
@@ -123,7 +125,7 @@ describe('R5-SS: the in-ear transmitter never fed from the loudspeaker processor
     assert.equal(iemTxFromProcessor(s), true);
     assert.ok(grade(s, cs).unmet.includes('feeds'));
     assert.equal(feedsWhy(s, cs), IEM_FROM_PROCESSOR_WHY);
-    assert.match(IEM_FROM_PROCESSOR_WHY, /^The in-ear transmitter is fed from the loudspeaker processor — that carries the house mix with its EQ, delay and limiting for the PA, not the performer’s in-ear mix\./);
+    assert.match(IEM_FROM_PROCESSOR_WHY, /^Your in-ear transmitter is connected to the loudspeaker processor\. The processor carries the house mix, not the performer’s in-ear mix, and its EQ, delay and limiting are set for the PA\./);
     assert.ok(!IEM_FROM_PROCESSOR_WHY.includes('\n'), 'one line');
   });
 
@@ -241,7 +243,7 @@ describe('R5-SS: BUILD shows both cables — two lanes, two tags, two OUTPUT key
     const sysSrc = src('features/soundsystems/system.ts');
     assert.doesNotMatch(sysSrc, /'Already connected — tap the link to remove it\.'/);
     const b = src('screens/lab/soundsystems/pagesBuild.tsx');
-    assert.match(b, /Tap the same two devices again for a second cable where the far one has a free input — a stereo in-ear feed is two cables from the stagebox to the transmitter, Aux 9 and Aux 10, each with its own OUTPUT key — never the same output twice\./);
+    assert.match(b, /If the second device has a free input, tap the same two devices again to run a second cable\. For example, a stereo in-ear feed is two cables from the stagebox to the transmitter, Aux 9 and Aux 10\. Each cable has its own OUTPUT key, and the two never carry the same output\./);
     const caps = src('features/soundsystems/capstones.ts');
     assert.match(caps, /the In-ears L\/R pair: Aux 9 \+ 10, two cables from the stagebox\)/);
   });

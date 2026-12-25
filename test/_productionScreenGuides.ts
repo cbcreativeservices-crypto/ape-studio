@@ -8,6 +8,7 @@
  * what the engine (readStage / readProject / checkActivity) produces for those
  * answers. Each test file supplies its lab's experiments as data.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -329,7 +330,7 @@ export function runProductionGuideSuite(opts: {
         const seeing = gd.seeing.join(' ');
         assert.ok(seeing.includes(`STAGE ${s.num} · EXERCISE`), a.activityId);
         assert.ok(seeing.includes(`“${a.title}”`), `${a.activityId}: title`);
-        assert.ok(seeing.includes(`offered on ${offered(a.onlyFor)}.`), `${a.activityId}: offered on`);
+        assert.ok(seeing.includes(`offered for ${offered(a.onlyFor)}.`), `${a.activityId}: offered for`);
         // Course-navigation lines left WHAT THIS TEACHES (owner 2026-11-08); a "Practice for Stage n" kept in an intro names the right stage.
         assert.ok(!gd.teaches.join(' ').includes('Practice for Stage'), `${a.activityId}: navigation line in WHAT THIS TEACHES`);
         const pr = (gd as unknown as { intro?: { learning: string } }).intro?.learning.match(/Practice for Stage (\d+)/);

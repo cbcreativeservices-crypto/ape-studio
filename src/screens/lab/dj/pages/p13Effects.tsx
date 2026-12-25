@@ -35,8 +35,8 @@ import { Choices, EvidenceCheck, TrayNote, deckBeatTimes, s2Of, s2styles, useChu
 import type { Box } from '../geometry/boothGeometry';
 
 const TERMS = [
-  { term: 'Insert', def: 'The effect sits IN one channel’s path: all of that channel goes through it. On this mixer it is after the fader, so pulling the fader lets an echo ring on.' },
-  { term: 'Send / return', def: 'On this mixer, each channel’s SEND knob feeds the effect a COPY; the RETURN adds only the effect back (set an outboard unit to 100 % wet). The dry sound never changes — one reverb can serve both decks. Many mixers have one send with a channel select instead.' },
+  { term: 'Insert', def: 'The effect sits IN one channel’s path: all of that channel goes through it. On this mixer it is after the fader, so pulling the fader down lets an echo ring on.' },
+  { term: 'Send / return', def: 'On this mixer, each channel’s SEND knob feeds the effect a COPY; the RETURN adds only the effect back (if you use a separate effects box, set it to 100 % wet). The dry sound never changes — one reverb can serve both decks. Many mixers have one send with a channel select instead.' },
   { term: 'Dry / wet', def: 'Dry is the sound without the effect, wet is the effect alone. This mixer’s LEVEL knob keeps the dry full up to its center, then fades it as the wet takes over.' },
   { term: 'Feedback', def: 'How much of an echo’s output goes back in. None: one repeat (a plain delay). More: repeats that keep going and fade more slowly.' },
 ] as const;
@@ -45,9 +45,9 @@ export const GOALS_FX = ['Echo on every beat', 'Echo out deck A', 'One reverb on
 
 const TYPE_BLURB: Record<FxType, string> = {
   ECHO: 'Repeats of the sound, spaced in beats. FEEDBACK sets how many.',
-  REVERB: 'A room’s tail. TIME sets how long it takes to die away.',
-  FILTER: 'A resonant low-pass sweeping up and down, one sweep per TIME (in beats).',
-  FLANGER: 'A tiny moving delay: a jet-like comb sweep, one per TIME (in beats).',
+  REVERB: 'The sound that lingers in a room (its tail). TIME sets how long it takes to die away.',
+  FILTER: 'A resonant low-pass sweeping up and down. TIME sets how many beats one sweep takes.',
+  FLANGER: 'A tiny moving delay that makes a jet-like sweep. TIME sets how many beats one sweep takes.',
 };
 const ROUTE_BLURB: Record<FxRoute, string> = {
   CH1: 'INSERT on channel 1 (deck A): after its fader, before the crossfader.',
@@ -95,7 +95,7 @@ function FxStage({ w, h, booth, motion, segs, focus, flow, loop }: { w: number; 
       screenOverlay={(W, H, _xf, k) => (
         <FxScope b={{ x: 6, y: 4, w: W - 12, h: scopeH(H, k) - 8 }} segs={segs} beatTimes={beats} delaySec={fx.type === 'ECHO' ? fxTimeSec(fx, bpm) : null} k={Math.sqrt(k)} title={`FX SCOPE · ${fx.type}${fx.on ? '' : ' (OFF)'}`} spanSec={full ? FX_SPAN_FULL_S : FX_SPAN_GLASS_S} />
       )}
-      a11y={`You are looking at the effect’s scope (the level going into the effect and coming out of it, over the last three seconds) above a map of where the effect sits: ${fx.type} ${fx.on ? 'on' : 'off'}, routed to ${fx.route === 'SEND' ? `the send, returning to ${fx.returnTo === 'BUS' ? 'the mix bus' : 'channel 2'}` : fx.route === 'MASTER' ? 'the master' : `channel ${fx.route === 'CH1' ? 1 : 2}`}.${loop ? ' The return is making a loop.' : ''}`}
+      a11y={`You are looking at the effect’s scope (the level going into the effect and coming out of it, over the last few moments) above a map of where the effect sits: ${fx.type} ${fx.on ? 'on' : 'off'}, routed to ${fx.route === 'SEND' ? `the send, returning to ${fx.returnTo === 'BUS' ? 'the mix bus' : 'channel 2'}` : fx.route === 'MASTER' ? 'the master' : `channel ${fx.route === 'CH1' ? 1 : 2}`}.${loop ? ' The return is making a loop.' : ''}`}
     >
       <FxRouteMap x={0} y={0} fx={fx} live={live} loop={loop} flow={flow} />
       {full ? (
@@ -229,8 +229,8 @@ function PageEffects({ ctx }: { ctx: PageCtx }) {
     chooser: {
       title: 'FX KNOB — WHICH ONE',
       options: [
-        { id: 'time', label: 'TIME (BEAT)', blurb: fx.type === 'REVERB' ? 'How long the reverb’s tail lasts.' : 'In beats, at the deck’s tempo: the echo’s spacing, or one sweep.' },
-        { id: 'feedback', label: 'FEEDBACK', blurb: 'ECHO: how many repeats. FLANGER: how sharp. Nothing on REVERB or FILTER.' },
+        { id: 'time', label: 'TIME (BEAT)', blurb: fx.type === 'REVERB' ? 'How long the reverb’s tail lasts.' : 'In beats, at the deck’s tempo: the gap between echoes, or the length of one sweep.' },
+        { id: 'feedback', label: 'FEEDBACK', blurb: 'ECHO: how many repeats. FLANGER: how sharp. It does nothing on REVERB or FILTER.' },
         { id: 'level', label: fx.route === 'SEND' ? 'RETURN' : 'LEVEL (DRY/WET)', blurb: fx.route === 'SEND' ? 'How much of the effect comes back into the mix; the dry never changes.' : 'Dry full up to the center, then the wet takes over.' },
       ],
       selectedId: focus,
@@ -250,7 +250,7 @@ function PageEffects({ ctx }: { ctx: PageCtx }) {
         render: (w, h) => <FxStage w={w} h={h} booth={booth} motion={motion} segs={segs} focus={focus} flow={audio.flowMotion} loop={loop} />,
         bezel: [
           { k: 'EFFECT', v: `${fx.type} ${fx.on ? 'ON' : 'OFF'}`, tint: fx.on ? colors.amber : colors.textSub, flex: 1.3 },
-          { k: 'SITS ON', caption: 'effect place', v: routeWord, tint: loop ? '#ff8a7e' : colors.textPrimary },
+          { k: 'SITS ON', caption: 'signal path', v: routeWord, tint: loop ? '#ff8a7e' : colors.textPrimary },
           { k: 'TIME', v: fx.type === 'REVERB' ? fxTimeWord(fx.type, fx.time) : `${Math.round(fxTimeSec(fx, bpm) * 1000)} ms`, sub: fx.type === 'REVERB' ? 'DECAY' : fxTimeWord(fx.type, fx.time), tint: colors.textPrimary },
           peakShort('BUS PEAK', busPk == null ? null : busPk <= -59.9 ? -Infinity : busPk),
         ],
@@ -267,9 +267,9 @@ function PageEffects({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Step n={1}>
-        <Look>You are looking at the FX SCOPE — the dry sound going INTO the effect (a white line) and the effect’s own sound coming OUT of it (the blue band) over the last seconds — above a map of where the effect sits in the mixer’s signal path. FULL SCREEN adds the mixer’s effects panel.</Look>
+        <Look>You are looking at the FX SCOPE — the dry sound going INTO the effect (a white line) and the effect’s own sound coming OUT of it (the blue band) over the last few moments — above a map of where the effect sits in the mixer’s signal path. FULL SCREEN adds the mixer’s effects panel.</Look>
         <P>An effect’s sound depends on WHERE it sits: on one channel (an insert), on everything the crowd hears (MASTER), or on a send whose return you add back.</P>
-        <P>Its TIME follows the tempo — on this mixer, the tempo of the deck whose channel it sits on (deck A when it sits on MASTER or SEND). Many units read the mixer’s BPM counter or let you TAP the tempo, so check its BPM before you trust an echo. LEVEL sets the effect against the dry sound.</P>
+        <P>Its TIME follows the tempo — on this mixer, the tempo of the deck whose channel it sits on (deck A when it sits on MASTER or SEND). Many units read the mixer’s BPM counter or let you TAP the tempo, so check that the BPM is right before you trust an echo. LEVEL sets the effect against the dry sound.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
@@ -285,14 +285,14 @@ function PageEffects({ ctx }: { ctx: PageCtx }) {
       <Step n={4}>
         <Do>1. Put an echo on every beat (FX TIME at 1 BEAT, some FEEDBACK).</Do>
         <GoalChips goals={goals.slice(0, 1)} latched={latched.slice(0, 1)} />
-        <Do>2. An ECHO OUT: deck A playing with the echo on, pull FADER 1 all the way down — the repeats ring on in time after the music stops.</Do>
+        <Do>2. Do an ECHO OUT: with deck A playing and the echo on, pull FADER 1 all the way down. The repeats ring on in time after the music stops.</Do>
         <GoalChips goals={goals.slice(1, 2)} latched={latched.slice(1, 2)} />
-        <Do>3. One REVERB on both decks with the SENDs (both decks up, SEND 1 and SEND 2 on, RETURN TO the mix bus).</Do>
+        <Do>3. Put one REVERB on both decks with the SENDs (both decks up, SEND 1 and SEND 2 on, RETURN TO the mix bus).</Do>
         <GoalChips goals={goals.slice(2, 3)} latched={latched.slice(2, 3)} />
         <Do>4. Sweep the whole mix with a FILTER or FLANGER on the MASTER.</Do>
         <GoalChips goals={goals.slice(3, 4)} latched={latched.slice(3, 4)} />
-        <P>An echo out is one way to leave a track; a filter sweep or a plain cut are others. These are starting points to try, not rules.</P>
-        <Note>FX OFF stops feeding the effect, and what it holds rings out (on this mixer — many have a TRAILS switch; some cut the tail).</Note>
+        <P>An echo out is one way to leave a track; a filter sweep and a plain cut are others. These are starting points to try, not rules.</P>
+        <Note>FX OFF stops feeding the effect, and on this mixer the sound still inside it rings out. Many mixers have a TRAILS switch for this, and some cut the tail off.</Note>
       </Step>
       <Step n={5}>
         <Do>On your own: with both decks up, put the effect on deck B only, while deck A carries on dry.</Do>

@@ -29,7 +29,7 @@ export const GA_PAGE_LEFT: readonly string[] = [
   'Still to do: play six kinds of sound, solo two categories, solo the ALARM’s category while it runs, and pass the check.',
   'Still to do: play the door through the whole chain, break the chain, restore the file so the door plays again, and pass the check.',
   'Still to do: run two generators from one event at different speeds, stop one, remove generator 2 while it runs, and pass the check.',
-  'Still to do: step as you and as the guide, step on a new surface, move SPEED while the generator runs, change MOOD, and pass the check.',
+  'Still to do: take a step as YOU and one as the guide, step on a new surface, move SPEED while the generator runs, change MOOD, and pass the check.',
   'Still to do: take three steps with variation off, play three different takes on one surface, open the door, and pass both checks.',
   'Still to do: cross the doorway twice with the scene running, and pass the check.',
   'Still to do: stay in the courtyard until the raw cut passes its join, silence every loop with ■ STOP, and pass the check.',
@@ -41,9 +41,9 @@ export const GA_PAGE_LEFT: readonly string[] = [
   'Still to do: play a line that ducks the mix and one with DUCK off, change one bus (fader, MUTE or SOLO), show the VISUAL CUE while the alarm runs, and pass the check.',
   'Still to do: fill the budget until a voice is STOLEN, keep the alarm through a burst, lower BUDGET until a sound is REFUSED, and pass the check.',
   'Still to do: send an action again and see it ignored, send it again with ID CHECK off, send one alert to each player, and pass the check.',
-  'Still to do: find, fix and test again each of the five faults (the door, the guide’s voice, the footsteps, the surface, the loop), and pass the check.',
+  'Still to do: find, fix and retest each of the five faults (the door, the guide’s voice, the footsteps, the surface, the loop), and pass the check.',
 ];
 
 /** The rule the hands-on pages share, printed ONCE above the end screen's
  *  list under HOW A PAGE COUNTS (a full sentence: it stands alone there). */
-export const GA_HANDS_ON = 'A page counts once its practice goals and its check are done in one visit; NEXT moves on without counting it.';
+export const GA_HANDS_ON = 'A page counts when you finish its practice goals and its check in one visit. NEXT moves on without counting the page.';

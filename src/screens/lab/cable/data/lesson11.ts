@@ -113,7 +113,7 @@ function cable(
 }
 
 const Q1 = 'WHAT TRAVELS HERE?';
-const Q2 = 'WHICH CABLE MAKES IT?';
+const Q2 = 'WHICH CABLE CARRIES IT?';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CHALLENGE A — small live show
@@ -129,12 +129,12 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'mic_level',
         'correct',
-        'A microphone puts out mic-level analog audio — thousandths of a volt, the most fragile signal in the room. The stage box carries it toward a preamp that raises it to working level.',
+        'A microphone puts out mic-level analog audio — thousandths of a volt, the most fragile signal in the room. The stage box has a preamp that raises it to working level.',
       ),
       travels(
         'line_level',
         'wrong',
-        'You picked LINE-LEVEL AUDIO. A microphone does not produce line level — its output is thousandths of a volt, far below the working level professional gear trades in. Treated as line level, it arrives faint and has to be gained up. What must travel here is MIC-LEVEL AUDIO.',
+        'You picked LINE-LEVEL AUDIO. A microphone does not produce line level — its output is thousandths of a volt, far below the line level that professional gear uses. Treated as line level, it arrives faint and needs extra gain. What must travel here is MIC-LEVEL AUDIO.',
         'noise',
       ),
       travels(
@@ -146,7 +146,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'digital_audio',
         'wrong',
-        'You picked DIGITAL AUDIO. This microphone’s output is analog — a continuously varying mic-level voltage, not data. An XLR shell CAN carry AES3 digital, which is exactly why you identify what travels before trusting the plug. What must travel here is MIC-LEVEL AUDIO.',
+        'You picked DIGITAL AUDIO. This microphone’s output is analog — a continuously varying mic-level voltage, not data. An XLR shell CAN carry AES3 digital, so identify what travels before you trust the plug. What must travel here is MIC-LEVEL AUDIO.',
         'no_signal',
       ),
     ],
@@ -156,7 +156,7 @@ const A_PICKS: ConnectionPick[] = [
         'xlr',
         '3-pin XLR microphone cable',
         'correct',
-        'A balanced XLR microphone cable — shielded twisted pair in a latching shell, the de-facto professional standard for microphone connections. Balanced rejection matters on a run this long.',
+        'A balanced XLR microphone cable — shielded twisted pair in a latching shell, the standard professional choice for microphone connections. A balanced cable rejects interference, which matters on a long run.',
       ),
       cable(
         'ts_inst',
@@ -169,7 +169,7 @@ const A_PICKS: ConnectionPick[] = [
         'spk_lead',
         'speakON-style loudspeaker cable',
         'wrong',
-        'You picked a speakON-style loudspeaker cable. That family carries power-amplifier output only, and its shell does not even mate with microphone or line connectors — it exists so loudspeaker lines can never land where signals belong. The correct choice is a balanced XLR microphone cable.',
+        'You picked a speakON-style loudspeaker cable. That family carries power-amplifier output only, and its shell does not even mate with microphone or line connectors. It is made that way so a loudspeaker line can never be plugged into a mic or line input. The correct choice is a balanced XLR microphone cable.',
         'no_signal',
       ),
     ],
@@ -183,18 +183,18 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'instrument_level',
         'correct',
-        'A passive pickup produces instrument-level audio that wants a high-impedance input — exactly what the DI box provides before converting the signal for the mic line.',
+        'A passive pickup produces instrument-level audio that needs a high-impedance input, which is what the DI box provides before converting the signal for the mic line.',
       ),
       travels(
         'mic_level',
         'wrong',
-        'You picked MIC-LEVEL AUDIO. A pickup’s output is usually stronger than mic level and expects a high-impedance instrument input, not a mic preamp — the wrong input stage sounds weak and dull. What must travel here is INSTRUMENT-LEVEL AUDIO.',
+        'You picked MIC-LEVEL AUDIO. A pickup’s output is usually stronger than mic level and expects a high-impedance instrument input, not a mic preamp. Through the wrong input stage, the guitar sounds weak and dull. What must travel here is INSTRUMENT-LEVEL AUDIO.',
         'noise',
       ),
       travels(
         'line_level',
         'wrong',
-        'You picked LINE-LEVEL AUDIO. A passive pickup is weaker than line level and picky about the input that receives it — treated as line level, it lands on the wrong input stage and arrives weak and dull. What must travel here is INSTRUMENT-LEVEL AUDIO.',
+        'You picked LINE-LEVEL AUDIO. A passive pickup is weaker than line level and needs a high-impedance input. Through the wrong input stage, the guitar sounds weak and dull. What must travel here is INSTRUMENT-LEVEL AUDIO.',
         'noise',
       ),
       travels(
@@ -210,7 +210,7 @@ const A_PICKS: ConnectionPick[] = [
         'ts_inst',
         '1/4-inch TS instrument cable',
         'correct',
-        'A 1/4-inch TS instrument cable — a single shielded small-gauge conductor built to move a tiny high-impedance signal quietly.',
+        'A 1/4-inch TS instrument cable — a single shielded small-gauge conductor built to carry a tiny high-impedance signal without picking up much noise.',
       ),
       cable(
         'ts_spk',
@@ -248,7 +248,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'line_level',
         'wrong',
-        'You picked LINE-LEVEL AUDIO. The DI’s output is not the working line level gear trades in — it feeds the stage box’s mic channel, which expects a mic-level source into a preamp. What must travel here is MIC-LEVEL AUDIO.',
+        'You picked LINE-LEVEL AUDIO. The DI’s output is not at line level, the working level that professional gear uses. It feeds the stage box’s mic channel, which expects a mic-level signal for its preamp. What must travel here is MIC-LEVEL AUDIO.',
         'noise',
       ),
       travels(
@@ -264,20 +264,20 @@ const A_PICKS: ConnectionPick[] = [
         'xlr',
         '3-pin XLR microphone cable',
         'correct',
-        'DI box outputs are a standard XLR source — a balanced, latching mic-line connection, exactly what the stage box channel expects.',
+        'A DI box usually has an XLR output. That is a balanced, latching mic-line connection, exactly what the stage box channel expects.',
       ),
       cable(
         'ts_inst',
         '1/4-inch TS instrument cable',
         'wrong',
-        'You picked a TS instrument cable. It is unbalanced and unlatched — the run from the DI to the stage box is exactly where the balanced XLR mic line earns its keep. The correct choice is a balanced XLR cable.',
-        'noise',
+        'You picked a TS instrument cable. Its plug fits neither the DI’s XLR output nor the stage box’s XLR input. It is unbalanced and has no latch. The run from the DI to the stage box needs a balanced, latching XLR mic line. The correct choice is a balanced XLR cable.',
+        'no_signal',
       ),
       cable(
         'rca',
         'RCA (phono) cable',
         'wrong',
-        'You picked an RCA cable — an unbalanced consumer connector with friction-grip retention. The stage box channel is an XLR mic input; an RCA plug does not mate with it. The correct choice is a balanced XLR cable.',
+        'You picked an RCA cable — an unbalanced consumer connector held in only by friction. The stage box channel is an XLR mic input; an RCA plug does not mate with it. The correct choice is a balanced XLR cable.',
         'no_signal',
       ),
     ],
@@ -291,7 +291,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'network_audio',
         'correct',
-        'The digital stage box moves many channels as networked audio — audio riding an ordinary computer network. The network AND the protocol must both match; the ports look like any network jack.',
+        'The digital stage box moves many channels as networked audio — audio riding an ordinary computer network. Both devices must be on the same network AND use the same protocol. The ports will not tell you, because they look like any network jack.',
       ),
       travels(
         'digital_audio',
@@ -318,13 +318,13 @@ const A_PICKS: ConnectionPick[] = [
         'ethercon',
         'etherCON-style locking network trunk',
         'correct',
-        'An etherCON-style locking network trunk — electrically standard Ethernet, mechanically armored and positively latched for stage duty. Push in until the shell latch clicks, then pull back gently to confirm.',
+        'An etherCON-style locking network trunk — electrically it is standard Ethernet, in a tough locking shell made for the stage. Push in until the shell latch clicks, then pull back gently to confirm.',
       ),
       cable(
         'enet',
         'Ethernet patch cable (8P8C)',
         'accepted',
-        'Also defensible: an ordinary Ethernet patch cable is electrically the identical connection. What it gives up is the positive lock and the stage armor — an unlocked patch can vibrate or pull loose during a show. A reliability difference, not a signal difference.',
+        'An ordinary Ethernet patch cable makes the same electrical connection. What it gives up is the lock and the tough shell, so it can vibrate or pull loose during a show. The difference is in reliability, not in the signal.',
       ),
       cable(
         'xlr',
@@ -349,7 +349,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'control_data',
         'accepted',
-        'Also defensible: mixer control and remote-control traffic ride the same network line. The connection carries networked audio AND control — one more reason the protocol, not the plug, defines a network connection.',
+        'Mixer control and remote-control data travel on the same network line. The connection carries networked audio AND control — one more reason the protocol, not the plug, defines a network connection.',
       ),
       travels(
         'line_level',
@@ -370,13 +370,13 @@ const A_PICKS: ConnectionPick[] = [
         'enet',
         'Ethernet patch cable (8P8C)',
         'correct',
-        'A standard Ethernet patch cable of adequate category — the latch tab clicks home, and at front of house it sits out of stage traffic.',
+        'A standard Ethernet patch cable with a high enough category rating. Its latch tab clicks into place, and at front of house the cable is away from people walking on stage.',
       ),
       cable(
         'ethercon',
         'etherCON-style locking network trunk',
         'accepted',
-        'Equally valid: the locking shell adds mechanical protection and a positive latch, and changes nothing electrical. Pick by the exposure of the run and the connectors on the equipment.',
+        'Equally valid: the locking shell adds protection and a secure latch, and changes nothing electrical. Choose by how exposed the cable run is and which connectors the equipment has.',
       ),
       cable(
         'phone_cord',
@@ -420,7 +420,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'network_audio',
         'wrong',
-        'You picked NETWORKED AUDIO. This feed is the analog line connection the cabinet’s input expects — the network stayed behind at the mixer. What travels here is LINE-LEVEL AUDIO.',
+        'You picked NETWORKED AUDIO. This feed is the analog line connection the cabinet’s input expects. The network ends at the mixer. What travels here is LINE-LEVEL AUDIO.',
         'no_signal',
       ),
     ],
@@ -430,7 +430,7 @@ const A_PICKS: ConnectionPick[] = [
         'xlr',
         'Balanced XLR line cables',
         'correct',
-        'Balanced XLR line cables — powered loudspeaker inputs are a standard XLR destination, latched and balanced for the long run to the mains.',
+        'Balanced XLR line cables. Powered loudspeakers usually have XLR inputs, and these cables are balanced and latch in place for the long run to the mains.',
       ),
       cable(
         'spk_lead',
@@ -443,7 +443,7 @@ const A_PICKS: ConnectionPick[] = [
         'ts_inst',
         '1/4-inch TS instrument cables',
         'wrong',
-        'You picked TS instrument cables — unbalanced and unlatched. On a long main feed they give up interference rejection, and the friction plugs pull out under foot traffic. The correct choice is balanced, latching XLR line cables.',
+        'You picked TS instrument cables. They are unbalanced and have no latch. On a long main feed they give up interference rejection, and the friction plugs pull out under foot traffic. The correct choice is balanced, latching XLR line cables.',
         'unreliable',
       ),
     ],
@@ -457,7 +457,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'ac_mains',
         'correct',
-        'Wall power — AC power. It runs the cabinet’s internal amplifier and shares nothing with the signal connection beside it. It is dangerous to handle carelessly, and it never shares a connector with signal.',
+        'This is AC power from the wall. It runs the cabinet’s internal amplifier. It is dangerous to handle carelessly, and it never shares a connector with signal.',
       ),
       travels(
         'speaker_level',
@@ -474,7 +474,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'dc_power',
         'wrong',
-        'You picked LOW-VOLTAGE DC POWER. Wall receptacles supply AC power — low-voltage DC exists only after a power adapter built for a specific device. Treating an AC power line as harmless low voltage is how AC power gets handled carelessly. What travels here is AC POWER.',
+        'You picked LOW-VOLTAGE DC POWER. Wall receptacles supply AC power — low-voltage DC exists only after a power adapter built for a specific device. Never treat an AC power line as harmless low voltage. What travels here is AC POWER.',
         'danger',
       ),
     ],
@@ -484,19 +484,19 @@ const A_PICKS: ConnectionPick[] = [
         'iec',
         'IEC C13/C14 detachable power cordset',
         'correct',
-        'A detachable IEC C13/C14 cordset into the cabinet’s power inlet — three conductors: line, neutral and safety ground. The printed rating on the cord jacket governs, and a damaged power cord leaves service immediately.',
+        'A detachable IEC C13/C14 cordset into the cabinet’s power inlet — three conductors: line, neutral and safety ground. Never go over the rating printed on the cord jacket, and take a damaged power cord out of service immediately.',
       ),
       cable(
         'pcon',
         'powerCON-type locking power cordset',
         'accepted',
-        'Also defensible: many stage cabinets carry a locking powerCON-type inlet instead — the inlet on the equipment decides which cordset is right. Same seriousness either way: it is an AC power connection, de-energized before connecting or disconnecting.',
+        'Many stage cabinets have a locking powerCON-type inlet instead — the inlet on the equipment decides which cordset is right. Treat it just as seriously: it is an AC power connection, so the power must be off before you connect or disconnect it.',
       ),
       cable(
         'spk_lead',
         'speakON-style loudspeaker cable',
         'wrong',
-        'You picked a speakON-style loudspeaker cable. It is NEVER an AC power connector — the twist-lock resemblance to power connectors is a look-alike, not an equivalence, and no adapter between loudspeaker and AC power connections is ever acceptable. The correct choice is the power cordset made for the cabinet’s power inlet.',
+        'You picked a speakON-style loudspeaker cable. It is NEVER an AC power connector — its twist lock looks like the one on some power connectors, but the two connectors are never interchangeable, and no adapter between loudspeaker and AC power connections is ever acceptable. The correct choice is the power cordset made for the cabinet’s power inlet.',
         'danger',
       ),
       cable(
@@ -517,12 +517,12 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'line_level',
         'correct',
-        'The mixer’s monitor send is a line-level output feeding the amplifier’s input — the working level professional gear trades in.',
+        'The mixer’s monitor send is a line-level output feeding the amplifier’s input. Line level is the working level that professional gear uses.',
       ),
       travels(
         'speaker_level',
         'wrong',
-        'You picked LOUDSPEAKER-LEVEL AUDIO — but that is what leaves the amplifier’s OUTPUT terminals. Nothing at speaker level ever feeds an input: speaker-level voltage into an input can overdrive and damage its circuitry. What travels here is LINE-LEVEL AUDIO.',
+        'You picked LOUDSPEAKER-LEVEL AUDIO — but that is what leaves the amplifier’s OUTPUT terminals. Speaker level never feeds a mic or line input: speaker-level voltage there can overdrive and damage the circuitry. What travels here is LINE-LEVEL AUDIO.',
         'equipment_risk',
       ),
       travels(
@@ -544,20 +544,20 @@ const A_PICKS: ConnectionPick[] = [
         'xlr',
         'Balanced XLR line cable',
         'correct',
-        'A balanced XLR line cable — amplifier and processor inputs are a standard XLR destination, latched and interference-rejecting for the run to the amp rack.',
+        'A balanced XLR line cable. Amplifiers and processors usually have XLR inputs, and this cable latches and rejects interference on the run to the amp rack.',
       ),
       cable(
         'rca',
         'RCA (phono) cable',
         'wrong',
-        'You picked an RCA cable — unbalanced only, friction-grip, keep-runs-short territory. For a monitor feed crossing a stage, the balanced, latching XLR line is the correct choice.',
+        'You picked an RCA cable. It is unbalanced, it is held in only by friction, and it suits short runs only. For a monitor feed crossing a stage, the balanced, latching XLR line is the correct choice.',
         'noise',
       ),
       cable(
         'spk_lead',
         'speakON-style loudspeaker cable',
         'wrong',
-        'You picked a speakON-style loudspeaker cable — but that family carries the amplifier’s OUTPUT. Its input side is a line-level connection on XLR; one connector family per side keeps the two levels from ever meeting. The correct choice is a balanced XLR line cable.',
+        'You picked a speakON-style loudspeaker cable — but that family carries the amplifier’s OUTPUT. The amplifier’s input side is a line-level connection on XLR. Using a different connector family on each side keeps the two levels from ever meeting. The correct choice is a balanced XLR line cable.',
         'no_signal',
       ),
     ],
@@ -571,7 +571,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'speaker_level',
         'correct',
-        'An amplifier’s output is loudspeaker-level — volts of drive with real current. It goes to loudspeaker terminals, over speaker cable sized for the job — never into a mic or line input.',
+        'An amplifier’s output is loudspeaker-level audio, with enough voltage and current to drive a loudspeaker. It goes to loudspeaker terminals, over speaker cable sized for the job — never into a mic or line input.',
       ),
       travels(
         'line_level',
@@ -598,20 +598,20 @@ const A_PICKS: ConnectionPick[] = [
         'spk_lead',
         'speakON-style loudspeaker cable',
         'correct',
-        'A speakON-style loudspeaker cable — two heavier unshielded conductors sized for the current, in a twist-locking, touch-protected shell. Insert, twist until it clicks, and confirm the lock with a gentle tug — with the line muted or powered down. Many amps use speakON/¼-inch combo outputs; older ones a plain ¼-inch TS jack. Whichever jack it is, the cable must be loudspeaker cable.',
+        'A speakON-style loudspeaker cable — two heavier unshielded conductors sized for the current, in a twist-locking, touch-protected shell. First mute the line or power it down. Then insert the plug, twist until it clicks, and confirm the lock with a firm tug. Many amps have combo outputs that take speakON or 1/4-inch plugs, and older ones have a plain 1/4-inch TS jack. Whichever jack it is, the cable must be loudspeaker cable.',
       ),
       cable(
         'ts_inst',
         '1/4-inch TS instrument cable',
         'wrong',
-        'You picked a 1/4-inch TS instrument cable. Its single shielded small-gauge conductor is built for tiny signals, not amplifier current: on a loudspeaker run it loses power in the small conductor, can heat at higher power, and can fail — putting the amplifier at risk. The correct choice is a loudspeaker cable.',
+        'You picked a 1/4-inch TS instrument cable. Its single shielded small-gauge conductor is built for tiny signals, not amplifier current: on a loudspeaker run it loses power in the small conductor, can heat up at higher power, and can fail — putting the amplifier at risk. The correct choice is a loudspeaker cable.',
         'equipment_risk',
       ),
       cable(
         'iec',
         'IEC power cordset',
         'wrong',
-        'You picked a power cordset. Power cordsets carry wall power — an AC power connector never lands on loudspeaker wiring, and no adapter between loudspeaker and AC power connections is ever acceptable. The correct choice is a loudspeaker cable.',
+        'You picked a power cordset. Power cordsets carry wall power. Never connect an AC power connector to loudspeaker wiring: no adapter between loudspeaker and AC power connections is ever acceptable. The correct choice is a loudspeaker cable.',
         'danger',
       ),
       cable(
@@ -638,9 +638,9 @@ const A_ORDER: OrderStage = {
     { id: 'mains', label: 'Powered main loudspeakers', phase: 2 },
   ],
   solveExplain:
-    'Sources and processors first, amplification LAST — whatever the upstream equipment does as it wakes happens while nothing is amplifying it into the room. Within the source group the exact order is flexible; the amplification rule is not. Power-down runs in REVERSE: amplifiers and powered loudspeakers off FIRST, sources last.',
+    'Sources and processors first, amplification LAST. That way, any noise the upstream equipment makes as it starts up is not amplified into the room. Within the source group the exact order is flexible; the amplification rule is not. Power-down runs in REVERSE: amplifiers and powered loudspeakers off FIRST, sources last.',
   wrongExplain:
-    'Not yet. The rule: every source and processor powers up BEFORE anything that amplifies — the power amplifier and the powered mains come up last, so nothing upstream is amplified into the room as it wakes. Within the source group the exact order is flexible. The sequence has been cleared — order it again.',
+    'Not yet. The rule: every source and processor powers up BEFORE anything that amplifies — the power amplifier and the powered mains come up last, so no startup noise from the upstream equipment is amplified into the room. Within the source group the exact order is flexible. The sequence has been cleared — order it again.',
 };
 
 const A_FAULTS: FaultStage = {
@@ -654,42 +654,42 @@ const A_FAULTS: FaultStage = {
       label: 'Vocal mic 1 → Stage box CH 1 — balanced XLR microphone cable',
       fault: false,
       okExplain:
-        'That line is sound: a mic-level source on a balanced, latching XLR microphone cable — the standard mic connection.',
+        'That line is correct: a mic-level source on a balanced, latching XLR microphone cable — the standard mic connection.',
     },
     {
       id: 'af_mic2',
       label: 'Vocal mic 2 → Stage box CH 2 — balanced XLR microphone cable',
       fault: false,
       okExplain:
-        'That line is sound: same as channel 1 — mic level on a balanced XLR mic cable into the stage box.',
+        'That line is correct: same as channel 1 — mic level on a balanced XLR mic cable into the stage box.',
     },
     {
       id: 'af_gtr',
       label: 'Electric guitar → DI box → Stage box CH 3 — TS instrument cable into the DI, XLR out',
       fault: false,
       okExplain:
-        'That line is sound: instrument level rides shielded instrument cable into the DI, which converts it for the mic line on a balanced XLR.',
+        'That line is correct: instrument level travels on a shielded instrument cable into the DI, which converts it for the mic line on a balanced XLR.',
     },
     {
       id: 'af_net',
       label: 'Stage box → Network switch → Digital mixer — locking network trunk lines',
       fault: false,
       okExplain:
-        'That line is sound: networked audio on locked etherCON-style trunk connections — electrically standard Ethernet with stage-worthy retention.',
+        'That line is correct: networked audio on locked etherCON-style trunk connections — electrically standard Ethernet, with a lock that suits stage use.',
     },
     {
       id: 'af_comp',
       label: 'Computer (playback) → Network switch — Ethernet patch cable',
       fault: false,
       okExplain:
-        'That line is sound: the computer joins the audio network on a standard Ethernet patch cable — the protocol, not the plug, is what makes it audio.',
+        'That line is correct: the computer joins the audio network on a standard Ethernet patch cable — the protocol, not the plug, is what lets it carry audio.',
     },
     {
       id: 'af_mains',
       label: 'Mixer main outputs → Powered mains — balanced XLR line cables; power from the wall on IEC cordsets',
       fault: false,
       okExplain:
-        'That line is sound: line level to the powered cabinets on XLR, power arriving separately from the wall — signal and power on separate connections, as they must be.',
+        'That line is correct: line level to the powered cabinets on XLR, power arriving separately from the wall — signal and power on separate connections, as they must be.',
     },
     {
       id: 'af_amp_mon',
@@ -702,7 +702,7 @@ const A_FAULTS: FaultStage = {
           label: 'Wrong cable construction: an instrument cable cannot carry amplifier current',
           verdict: 'correct',
           explain:
-            'Exactly. An instrument cable is a single shielded small-gauge conductor built for tiny signals. Under amplifier current it loses power in the small conductor, can heat at higher power, and can fail — a reliability problem that puts the amplifier at risk. This run needs loudspeaker cable: two heavier unshielded conductors sized for the job.',
+            'Exactly. An instrument cable is a single shielded small-gauge conductor built for tiny signals. Under amplifier current it loses power in the small conductor, can heat up at higher power, and can fail — a reliability problem that puts the amplifier at risk. This run needs loudspeaker cable: two heavier unshielded conductors sized for the job.',
           consequence: 'equipment_risk',
         },
         {
@@ -710,7 +710,7 @@ const A_FAULTS: FaultStage = {
           label: 'The plugs will not fit the amplifier or the monitor',
           verdict: 'wrong',
           explain:
-            'They fit — many amps use speakON/¼-inch combo outputs, and older amps and cabinets a plain ¼-inch TS jack, so an instrument cable plugs right in. That is what makes this the classic wrong-cable trap. Fitting is never proof of correctness; the cable construction is the problem here.',
+            'They fit — many amps have combo outputs that take speakON or 1/4-inch plugs, and older amps and cabinets have a plain 1/4-inch TS jack, so an instrument cable plugs right in. That is what makes this the classic wrong-cable trap. Fitting is never proof of correctness; the cable construction is the problem here.',
         },
         {
           id: 'why_hum',
@@ -743,19 +743,19 @@ const B_PICKS: ConnectionPick[] = [
       travels(
         'instrument_level',
         'wrong',
-        'You picked INSTRUMENT-LEVEL AUDIO — a pickup’s output wanting a high-impedance instrument input. A microphone’s output is weaker still: mic level, into the mic-gain path. What must travel here is MIC-LEVEL AUDIO.',
+        'You picked INSTRUMENT-LEVEL AUDIO — a pickup’s output, which needs a high-impedance instrument input. A microphone’s output is weaker still. It is mic level, and it goes into the mic-gain path. What must travel here is MIC-LEVEL AUDIO.',
         'noise',
       ),
       travels(
         'line_level',
         'wrong',
-        'You picked LINE-LEVEL AUDIO. A microphone produces thousandths of a volt — far below line level; sending it into a line path leaves it faint, so it has to be gained up. What must travel here is MIC-LEVEL AUDIO.',
+        'You picked LINE-LEVEL AUDIO. A microphone produces thousandths of a volt — far below line level; sending it into a line path leaves it faint, so it needs extra gain. What must travel here is MIC-LEVEL AUDIO.',
         'noise',
       ),
       travels(
         'digital_audio',
         'wrong',
-        'You picked DIGITAL AUDIO. The microphone’s output is analog — the conversion to data happens inside the interface, one connection later. What must travel here is MIC-LEVEL AUDIO.',
+        'You picked DIGITAL AUDIO. The microphone’s output is analog — the conversion to data happens later, inside the interface. What must travel here is MIC-LEVEL AUDIO.',
         'no_signal',
       ),
     ],
@@ -765,13 +765,13 @@ const B_PICKS: ConnectionPick[] = [
         'xlr',
         '3-pin XLR microphone cable',
         'correct',
-        'A balanced XLR microphone cable into the combo receptacle’s XLR path — the mic-gain path, with phantom power routed as the interface documentation defines.',
+        'A balanced XLR microphone cable into the combo receptacle’s XLR path — the mic-gain path. The interface’s manual explains how it supplies phantom power.',
       ),
       cable(
         'ts_inst',
         '1/4-inch TS instrument cable',
         'wrong',
-        'You picked a TS instrument cable. A 1/4-inch plug enters the combo’s OTHER electrical path — typically line or instrument gain, with phantom conventionally on the XLR pins only. The mic belongs on the XLR path, on a balanced microphone cable.',
+        'You picked a TS instrument cable. A 1/4-inch plug uses the combo’s OTHER electrical path, typically for line or instrument signals. Phantom power is normally on the XLR pins only. The mic belongs on the XLR path, on a balanced microphone cable.',
         'noise',
       ),
       cable(
@@ -792,24 +792,24 @@ const B_PICKS: ConnectionPick[] = [
       travels(
         'instrument_level',
         'correct',
-        'A passive pickup produces instrument-level audio that wants a high-impedance input — exactly what the DI box provides before converting the signal for the mic line.',
+        'A passive pickup produces instrument-level audio that needs a high-impedance input, which is what the DI box provides before converting the signal for the mic line.',
       ),
       travels(
         'mic_level',
         'wrong',
-        'You picked MIC-LEVEL AUDIO. A pickup’s output is usually stronger than mic level and expects a high-impedance instrument input — the wrong input stage sounds weak and dull. What must travel here is INSTRUMENT-LEVEL AUDIO.',
+        'You picked MIC-LEVEL AUDIO. A pickup’s output is usually stronger than mic level and expects a high-impedance instrument input. Through the wrong input stage, the guitar sounds weak and dull. What must travel here is INSTRUMENT-LEVEL AUDIO.',
         'noise',
       ),
       travels(
         'line_level',
         'wrong',
-        'You picked LINE-LEVEL AUDIO. A passive pickup is weaker than line level and picky about the input that receives it. What must travel here is INSTRUMENT-LEVEL AUDIO.',
+        'You picked LINE-LEVEL AUDIO. A passive pickup is weaker than line level and needs a high-impedance instrument input. What must travel here is INSTRUMENT-LEVEL AUDIO.',
         'noise',
       ),
       travels(
         'headphone_level',
         'wrong',
-        'You picked HEADPHONE AUDIO — a small amplifier’s output for driving earcups. A pickup is not an amplifier output of any kind. What must travel here is INSTRUMENT-LEVEL AUDIO.',
+        'You picked HEADPHONE AUDIO — a small amplifier’s output for driving headphones. A pickup is not an amplifier output of any kind. What must travel here is INSTRUMENT-LEVEL AUDIO.',
         'no_signal',
       ),
     ],
@@ -819,13 +819,13 @@ const B_PICKS: ConnectionPick[] = [
         'ts_inst',
         '1/4-inch TS instrument cable',
         'correct',
-        'A 1/4-inch TS instrument cable — a single shielded small-gauge conductor built to move a tiny high-impedance signal quietly.',
+        'A 1/4-inch TS instrument cable — a single shielded small-gauge conductor built to carry a tiny high-impedance signal without picking up much noise.',
       ),
       cable(
         'ts_spk',
         'Speaker cable with 1/4-inch TS plugs',
         'wrong',
-        'You picked a loudspeaker cable with identical TS plugs. It has no shield — two heavier unshielded conductors built for amplifier current — so the instrument signal riding it collects hum and buzz. The correct choice is a shielded TS instrument cable.',
+        'You picked a loudspeaker cable with identical TS plugs. It has no shield, just two heavier conductors built for amplifier current, so the instrument signal riding it collects hum and buzz. The correct choice is a shielded TS instrument cable.',
         'noise',
       ),
       cable(
@@ -851,7 +851,7 @@ const B_PICKS: ConnectionPick[] = [
       travels(
         'instrument_level',
         'wrong',
-        'You picked INSTRUMENT-LEVEL AUDIO — that is what ENTERED the DI. Its XLR output leaves converted for the mic line. What must travel here is MIC-LEVEL AUDIO.',
+        'You picked INSTRUMENT-LEVEL AUDIO — that is what ENTERED the DI. What leaves its XLR output has been converted for the mic line. What must travel here is MIC-LEVEL AUDIO.',
         'noise',
       ),
       travels(
@@ -873,20 +873,20 @@ const B_PICKS: ConnectionPick[] = [
         'xlr',
         '3-pin XLR microphone cable',
         'correct',
-        'DI box outputs are a standard XLR source — balanced and latching, into the combo input’s XLR path.',
+        'A DI box usually has an XLR output. The cable is balanced, it latches, and it goes into the combo input’s XLR path.',
       ),
       cable(
         'ts_inst',
         '1/4-inch TS instrument cable',
         'wrong',
-        'You picked a TS instrument cable. It would land on the combo’s 1/4-inch path — a different electrical path than the mic-gain path the DI output is meant for, and unbalanced besides. The correct choice is a balanced XLR cable.',
-        'noise',
+        'You picked a TS instrument cable. A TS plug does not fit the DI’s XLR output. At the interface it would go into the combo’s 1/4-inch path, not the mic-gain path the DI output is meant for, and it is unbalanced. The correct choice is a balanced XLR cable.',
+        'no_signal',
       ),
       cable(
         'spk_lead',
         'speakON-style loudspeaker cable',
         'wrong',
-        'You picked a speakON-style loudspeaker cable — the power-amplifier output family. It does not mate with any input path on the interface; it exists so loudspeaker lines can never land where signals belong. The correct choice is a balanced XLR cable.',
+        'You picked a speakON-style loudspeaker cable — the power-amplifier output family. It does not mate with any input on the interface. It is made that way so a loudspeaker line can never be plugged into a mic or line input. The correct choice is a balanced XLR cable.',
         'no_signal',
       ),
     ],
@@ -905,7 +905,7 @@ const B_PICKS: ConnectionPick[] = [
       travels(
         'headphone_level',
         'wrong',
-        'You picked HEADPHONE AUDIO — a small amplifier’s output, from the headphone jack. The line outputs are a different connection at line level; mixing the two up is one of this room’s classic miswires. What travels here is LINE-LEVEL AUDIO.',
+        'You picked HEADPHONE AUDIO — a small amplifier’s output, from the headphone jack. The line outputs are a different connection at line level; mixing the two up is a common studio wiring mistake. What travels here is LINE-LEVEL AUDIO.',
         'noise',
       ),
       travels(
@@ -917,7 +917,7 @@ const B_PICKS: ConnectionPick[] = [
       travels(
         'digital_audio',
         'wrong',
-        'You picked DIGITAL AUDIO. The interface already converted — what leaves its line outputs is analog line level, which is what the monitors’ inputs expect. What travels here is LINE-LEVEL AUDIO.',
+        'You picked DIGITAL AUDIO. The interface has already converted the data. What leaves its line outputs is analog line level, which is what the monitors’ inputs expect. What travels here is LINE-LEVEL AUDIO.',
         'no_signal',
       ),
     ],
@@ -939,7 +939,7 @@ const B_PICKS: ConnectionPick[] = [
         'rca_unbal',
         'Unbalanced TS-to-RCA cables',
         'accepted',
-        'Also defensible where the monitors provide RCA inputs: a TS plug at the interface’s line output (most interface outputs accept one — check the manual), an RCA plug at the monitor. It works, but unbalanced — keep the runs short and expect less interference rejection than the balanced choice gives you. That trade-off is the balanced-vs-unbalanced decision in one sentence.',
+        'This works where the monitors provide RCA inputs: a TS plug at the interface’s line output (most interface outputs accept one — check the manual), an RCA plug at the monitor. It is unbalanced, though, so keep the runs short and expect less interference rejection than the balanced choice gives you.',
       ),
       cable(
         'spk_lead',
@@ -959,7 +959,7 @@ const B_PICKS: ConnectionPick[] = [
       travels(
         'headphone_level',
         'correct',
-        'Headphone audio — a small amplifier’s output, enough to drive earcups. Headphone outputs can reach levels harmful to hearing: set the volume low before putting headphones on, then raise it.',
+        'Headphone audio — a small amplifier’s output, enough to drive headphones. Headphone outputs can reach levels harmful to hearing: set the volume low before putting headphones on, then raise it.',
       ),
       travels(
         'line_level',
@@ -970,17 +970,17 @@ const B_PICKS: ConnectionPick[] = [
       travels(
         'speaker_level',
         'wrong',
-        'You picked LOUDSPEAKER-LEVEL AUDIO. A headphone amplifier’s voltage is often near line level; the difference is the current it delivers into low-impedance earcups — still far less than a loudspeaker needs. What travels here is HEADPHONE AUDIO.',
+        'You picked LOUDSPEAKER-LEVEL AUDIO. A headphone amplifier’s voltage is often near line level; the difference is the current it delivers into low-impedance headphones — still far less than a loudspeaker needs. What travels here is HEADPHONE AUDIO.',
         'no_signal',
       ),
       travels(
         'dc_power',
         'wrong',
-        'You picked LOW-VOLTAGE DC POWER. No power rides a headphone line — it carries audio from a small amplifier to the earcups. What travels here is HEADPHONE AUDIO.',
+        'You picked LOW-VOLTAGE DC POWER. This line is not a DC power feed. It carries audio from a small amplifier to the headphones. What travels here is HEADPHONE AUDIO.',
         'no_signal',
       ),
     ],
-    q2Label: 'WHICH CONNECTION MAKES IT?',
+    q2Label: 'WHICH CONNECTION CARRIES IT?',
     q2: [
       cable(
         'trs_st',
@@ -992,7 +992,7 @@ const B_PICKS: ConnectionPick[] = [
         'trrs',
         '3.5 mm TRRS headset plug (via adapter)',
         'wrong',
-        'You picked a TRRS headset plug. Its fourth contact is a microphone path this stereo jack does not provide — playback may work, but the mic is unavailable, and on many combinations the ground lands on the wrong contact: the sound turns thin, with the vocal and other center sounds nearly gone. The correct choice is the headphones’ own TRS stereo plug.',
+        'You picked a TRRS headset plug. Its fourth contact is a microphone path this stereo jack does not provide — playback may work, but the mic is unavailable, and with many combinations of plug and jack, the ground lands on the wrong contact: the sound turns thin, with the vocal and other center sounds nearly gone. The correct choice is the headphones’ own TRS stereo plug.',
         'unreliable',
       ),
       cable(
@@ -1013,18 +1013,18 @@ const B_PICKS: ConnectionPick[] = [
       travels(
         'dc_power',
         'correct',
-        'Low-voltage DC power from the adapter — voltage, polarity and current capacity must all match the device, and only the printed labels say what they are: on the supply, and beside the device jack.',
+        'Low-voltage DC power from the adapter — voltage and polarity must match the device, and the current rating must be at or above what the device needs. Only the printed labels tell you these values: one on the supply, one beside the device jack.',
       ),
       travels(
         'ac_mains',
         'wrong',
-        'You picked AC POWER. AC power stops at the adapter — the wall side. What travels from the adapter to the device is low-voltage DC. (Some adapters DO output AC from the same barrel — the label states which; one more reason the label, never the plug, governs.)',
+        'You picked AC POWER. AC power is only on the wall side of the adapter. What travels from the adapter to the device is low-voltage DC. (Some adapters DO output AC through the same kind of barrel plug, so always go by the label, never the plug.)',
         'equipment_risk',
       ),
       travels(
         'hybrid_power_data',
         'wrong',
-        'You picked POWER + DATA TOGETHER. A barrel connector carries power only — there is no data path in it. Power-plus-data is USB or PoE territory. What travels here is LOW-VOLTAGE DC POWER.',
+        'You picked POWER + DATA TOGETHER. A barrel connector carries power only — there is no data path in it. USB and PoE (Power over Ethernet) can carry power and data together. What travels here is LOW-VOLTAGE DC POWER.',
         'no_signal',
       ),
       travels(
@@ -1034,13 +1034,13 @@ const B_PICKS: ConnectionPick[] = [
         'no_signal',
       ),
     ],
-    q2Label: 'WHICH SUPPLY MAKES IT?',
+    q2Label: 'WHICH SUPPLY PROVIDES IT?',
     q2: [
       cable(
         'dc_match',
         'The DC barrel supply whose label matches the device label',
         'correct',
-        'The supply whose printed output matches the label beside the device jack — voltage, DC type, polarity symbol, and a current rating at or above the device’s requirement. Every item, every time; the plug fitting proves none of it.',
+        'The supply whose printed output matches the label beside the device jack — voltage, DC type, polarity symbol, and a current rating at or above the device’s requirement. Check every item, every time. A plug that fits proves none of it.',
       ),
       cable(
         'dc_fits',
@@ -1053,7 +1053,7 @@ const B_PICKS: ConnectionPick[] = [
         'usbc_pd',
         'A USB-C Power Delivery source',
         'wrong',
-        'You picked a USB-C PD source. Some interfaces do accept USB-C power — the documentation defines that — but this inlet is a barrel jack: a USB-C plug does not mate with it, and capability lives in the equipment, not the plug shape. The correct choice is the labeled barrel supply.',
+        'You picked a USB-C PD source. Some interfaces do accept USB-C power, and the manual will say so. But this inlet is a barrel jack, and a USB-C plug does not mate with it. What a port can do depends on the equipment, not the plug shape. The correct choice is the barrel supply whose label matches the device label.',
         'no_signal',
       ),
     ],
@@ -1063,7 +1063,7 @@ const B_PICKS: ConnectionPick[] = [
 const B_DATA: PickStage = {
   kind: 'picks',
   title: 'DATA & CONTROL',
-  intro: 'Data and control have direction. For each connection, pick what travels — then which way around it runs.',
+  intro: 'Data and control connections have a direction. For each one, pick what travels, then which way around it connects.',
   picks: [
     {
       id: 'b_usb',
@@ -1074,12 +1074,12 @@ const B_DATA: PickStage = {
         travels(
           'digital_audio',
           'correct',
-          'The audio crosses as computer data — digital audio over USB. The interface converts; the computer records data.',
+          'The audio crosses as computer data — digital audio over USB. The interface converts the audio, and the computer records the data.',
         ),
         travels(
           'hybrid_power_data',
           'accepted',
-          'Also defensible: many interfaces draw their power back up the very same cable, which makes the connection a power-and-data hybrid.',
+          'POWER + DATA TOGETHER is also a fair answer: many interfaces draw their power from the computer over the same cable that carries the data.',
         ),
         travels(
           'line_level',
@@ -1106,7 +1106,7 @@ const B_DATA: PickStage = {
           'usb_rev',
           'Type-B end to the computer, Type-A end to the interface',
           'wrong',
-          'Backwards. Type-B is the PERIPHERAL end — the fixed socket on the interface — so the other end of this cable (A, or C on a C-to-B cable) is the host end, facing the computer. The keying makes the reversal physically impossible to force: the shapes will not mate the wrong way around. The correct answer is A/C to the computer, B to the interface.',
+          'Backwards. Type-B is the PERIPHERAL end, and it goes into the socket on the interface. The other end of this cable (A, or C on a C-to-B cable) is the host end, facing the computer. The two plugs have different shapes on purpose, so the cable will not connect the wrong way around. The correct answer is A/C to the computer, B to the interface.',
           'no_signal',
         ),
         cable(
@@ -1132,13 +1132,13 @@ const B_DATA: PickStage = {
         travels(
           'digital_audio',
           'wrong',
-          'You picked DIGITAL AUDIO. A MIDI cable carries instructions, never audio — the audio appears wherever those instructions drive an instrument, through its own audio outputs. What travels here is CONTROL DATA.',
+          'You picked DIGITAL AUDIO. A MIDI cable carries instructions, never audio — the sound comes from the instrument that receives those instructions, through its own audio outputs. What travels here is CONTROL DATA.',
           'no_signal',
         ),
         travels(
           'mic_level',
           'wrong',
-          'You picked MIC-LEVEL AUDIO. A MIDI cable can share the shielded two-conductor construction of a mic cable, but the systems are unrelated — what rides it is a one-way digital current loop of instructions. What travels here is CONTROL DATA.',
+          'You picked MIC-LEVEL AUDIO. A MIDI cable can share the shielded two-conductor construction of a mic cable, but the systems are unrelated — MIDI sends its instructions one way, as digital pulses of current. What travels here is CONTROL DATA.',
           'no_signal',
         ),
         travels(
@@ -1154,20 +1154,20 @@ const B_DATA: PickStage = {
           'midi_ok',
           'Controller MIDI OUT → Interface MIDI IN',
           'correct',
-          'Data flows one way: OUT of the sender, INTO the receiver — OUT→IN (a THRU jack passes on a copy of IN, so THRU→IN is right for a chain too). The controller performs, so its OUT feeds the interface’s IN. Two-way communication would take a second cable.',
+          'Data flows one way: OUT of the sender and INTO the receiver. (A THRU jack passes on a copy of what reaches IN, so THRU to IN is right for a chain too.) The controller is the sender, so its OUT feeds the interface’s IN. Two-way communication would take a second cable.',
         ),
         cable(
           'midi_rev',
           'Controller MIDI IN → Interface MIDI OUT',
           'wrong',
-          'That direction carries data INTO the controller — the interface would be the sender. The controller’s performance leaves through its OUT, into the interface’s IN. The correct hookup is OUT→IN, controller to interface.',
+          'That direction carries data INTO the controller — the interface would be the sender. The controller’s performance leaves through its OUT, into the interface’s IN. The correct hookup is the controller’s OUT to the interface’s IN.',
           'no_signal',
         ),
         cable(
           'midi_oo',
           'Controller MIDI OUT → Interface MIDI OUT',
           'wrong',
-          'OUT to OUT does nothing — and harms nothing; both ends are senders. Data flows OUT→IN: the controller’s OUT into the interface’s IN.',
+          'OUT to OUT does nothing, because both ends are senders. It does no harm either. Data flows from OUT to IN: the controller’s OUT into the interface’s IN.',
           'no_signal',
         ),
       ],
@@ -1186,21 +1186,21 @@ const B_FAULTS: FaultStage = {
       label: 'Vocal mic → Interface input 1 — balanced XLR microphone cable into the combo’s XLR path',
       fault: false,
       okExplain:
-        'That line is sound: mic level on a balanced XLR cable into the mic-gain path, with phantom routed as the interface documentation defines.',
+        'That line is correct: mic level on a balanced XLR cable into the mic-gain path, with phantom power supplied as the interface manual describes.',
     },
     {
       id: 'bf_gtr',
       label: 'Electric guitar → DI box → Interface input 2 — TS instrument cable in, XLR out',
       fault: false,
       okExplain:
-        'That line is sound: instrument level on shielded instrument cable into the DI, converted for the mic line on a balanced XLR.',
+        'That line is correct: instrument level on shielded instrument cable into the DI, converted for the mic line on a balanced XLR.',
     },
     {
       id: 'bf_usb',
       label: 'Interface ↔ Computer — USB cable, Type-B end at the interface',
       fault: false,
       okExplain:
-        'That line is sound: digital audio travels on it as data, with the Type-B peripheral end at the interface and the host end at the computer.',
+        'That line is correct: digital audio travels on it as data, with the Type-B peripheral end at the interface and the host end at the computer.',
     },
     {
       id: 'bf_monL',
@@ -1213,7 +1213,7 @@ const B_FAULTS: FaultStage = {
           label: 'A stereo headphone feed into a balanced input cancels the center of the mix',
           verdict: 'correct',
           explain:
-            'Exactly. A headphone jack is an unbalanced STEREO output on one TRS plug. Into the monitor’s balanced input, left lands on the + leg and right on the − leg — and a balanced input amplifies the difference between its legs, so center-panned content largely cancels: thin, hollow sound with the vocal and bass nearly missing. Wrong connection, no damage. Feed each monitor from a line output.',
+            'Exactly. A headphone jack is an unbalanced STEREO output on one TRS plug. Into the monitor’s balanced input, left lands on the + leg and right on the − leg — and a balanced input amplifies the difference between its legs, so center-panned content largely cancels: thin, hollow sound with the vocal and bass nearly missing. The connection is wrong, but it does no damage. Feed each monitor from a line output.',
           consequence: 'noise',
         },
         {
@@ -1221,7 +1221,7 @@ const B_FAULTS: FaultStage = {
           label: 'Headphone level will damage the monitor’s input',
           verdict: 'wrong',
           explain:
-            'No — this is a wrong connection, not a damaging one. The problem is wiring arithmetic: stereo on one plug meeting a balanced input that amplifies the difference between its legs. The fix is routing, not repair.',
+            'No — this is a wrong connection, not a damaging one. The problem is how it is wired: stereo on one plug goes into a balanced input, which amplifies the difference between its legs. Feed the monitor from a line output instead. Nothing needs repair.',
         },
         {
           id: 'bwhy_fit',
@@ -1237,13 +1237,13 @@ const B_FAULTS: FaultStage = {
       label: 'Powered monitor RIGHT — fed from interface line output 2 with a balanced TRS cable',
       fault: false,
       okExplain:
-        'That line is sound: a line output into the powered monitor’s balanced input on a balanced TRS cable. (Its LEFT-side partner is worth a second look.)',
+        'That line is correct: a line output into the powered monitor’s balanced input on a balanced TRS cable. (Its LEFT-side partner is worth a second look.)',
     },
     {
       id: 'bf_midi',
       label: 'MIDI controller MIDI OUT → Interface MIDI IN — 5-pin DIN cable',
       fault: false,
-      okExplain: 'That line is sound: control data flowing OUT→IN, the direction MIDI data moves (THRU only repeats what reaches IN).',
+      okExplain: 'That line is correct: control data flowing from OUT to IN, the direction MIDI data moves (THRU only repeats what reaches IN).',
     },
     {
       id: 'bf_dc',
@@ -1256,7 +1256,7 @@ const B_FAULTS: FaultStage = {
           label: 'The supply label does not match the device label — wrong voltage AND polarity',
           verdict: 'correct',
           explain:
-            'Exactly. The supply must match the device on voltage, DC type and polarity symbol, and its current rating must be at or above what the device needs. This one misses on voltage AND polarity, and a full fit with the wrong electrical spec can damage the device immediately. The barrel fitting proves nothing.',
+            'Exactly. The supply must match the device on voltage, DC type and polarity symbol, and its current rating must be at or above what the device needs. This one is wrong on voltage AND polarity. A supply that fits but has the wrong voltage or polarity can damage the device immediately. A barrel that fits proves nothing.',
           consequence: 'equipment_risk',
         },
         {
@@ -1264,14 +1264,14 @@ const B_FAULTS: FaultStage = {
           label: 'The barrel is the wrong size for the jack',
           verdict: 'wrong',
           explain:
-            'It fits — that is the point. Barrel plugs carry no electrical information at all; identical plugs ship on 5 V, 9 V, 12 V and higher supplies, in both polarities. The label governs, never the fit.',
+            'It does fit, and that is the problem. Barrel plugs carry no electrical information at all; identical plugs ship on 5 V, 9 V, 12 V and higher supplies, in both polarities. Go by the label, never by the fit.',
         },
         {
           id: 'bwhy_close',
           label: 'Only the voltage matters, and 12 V is close enough to 9 V',
           verdict: 'wrong',
           explain:
-            'Voltage, polarity and DC-vs-AC type must ALL match, and the current rating must be at or above the device’s need — this supply is wrong on two of them. Overvoltage and reversed polarity are each individually able to damage equipment.',
+            'Voltage, polarity and DC-vs-AC type must ALL match, and the current rating must be at or above the device’s need — this supply is wrong on two of them. Too much voltage can damage equipment on its own, and so can reversed polarity.',
         },
       ],
     },
@@ -1293,7 +1293,7 @@ export const CHALLENGE_A: ChallengeDef = {
       kind: 'picks',
       title: 'SIGNAL PATH',
       intro:
-        'Every connection below names its two ends. Pick what must travel between them, then the cable that makes the connection. Wrong picks stay open — keep trying.',
+        'Every connection below names its two ends. Pick what must travel between them, then the cable that makes the connection. If a pick is wrong, try again.',
       picks: A_PICKS,
     },
     A_ORDER,
@@ -1314,7 +1314,7 @@ export const CHALLENGE_B: ChallengeDef = {
       kind: 'picks',
       title: 'SIGNAL PATH',
       intro:
-        'Route the studio: for each connection, pick what travels, then the cable. The monitor feed asks for a balanced-vs-unbalanced decision — choose what you can defend.',
+        'Route the studio: for each connection, pick what travels, then the cable. For the monitor feed, choose between a balanced and an unbalanced cable, and be ready to say why.',
       picks: B_PICKS,
     },
     B_DATA,
@@ -1326,4 +1326,4 @@ export const CHALLENGE_B: ChallengeDef = {
 
 /** Lesson takeaway (LessonBanner idiom). */
 export const L11_LESSON =
-  'A system is cabled correctly when every connection can answer the core question — what travels here, on which cable, in which direction — with power and signal kept separate, amplification powered up last and down first, and no choice defended by “it fits.”';
+  'A system is cabled correctly when you can say, for every connection, what travels, on which cable, and in which direction. Power and signal stay separate, amplifiers are powered up last and down first, and “it fits” is never the reason for a choice.';

@@ -27,7 +27,7 @@ export const MEASURE_SHEET: SheetField[] = [
   choice('field', 'Field response and orientation', ['Free field, aimed as its data says', 'Pressure (coupler or flush)', 'Random incidence', 'Not known — relative only']),
   text('cal', 'Calibrator, adapter, stated level, before and after (unadjusted)'),
   text('position', 'Position and source state (height, distance, orientation, grid or windscreen)'),
-  text('notes', 'Drift action, correction data, and the claim’s limit'),
+  text('notes', 'What you did about drift, the correction data, and the claim’s limit'),
 ];
 
 /** F12 — the field sheet for a sound-level survey. */
@@ -58,13 +58,13 @@ export const SYSTEM_SHEET: SheetField[] = [
   choice('tap', 'Reference tap', ['Before the processor', 'After the processor', 'No reference — level only']),
   text('timing', 'Delay, window, smoothing, and the frequency range the window supports'),
   text('points', 'Points: axis and repeat, off axis, listener center, edge or overlap'),
-  text('notes', 'Position-to-position finding, and the limits of the claim'),
+  text('notes', 'What changed from position to position, and the limits of the claim'),
 ];
 
 /** F15 — the product field sheet. */
 export const PRODUCT_SHEET: SheetField[] = [
   ...COMMON,
-  text('device', 'Device, its guards and the exclusion zone; the operator who agreed'),
+  text('device', 'Device, its guards and the exclusion zone; the operator who agreed to the test'),
   text('cycle', 'Load, speed and cycle; start, steady and stop marked'),
   text('runs', 'Runs: device off, A and its repeat, B, C, back to A'),
   choice('channels', 'Channels', ['Airborne only', 'Airborne and vibration, side by side']),

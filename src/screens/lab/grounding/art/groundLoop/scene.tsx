@@ -90,14 +90,14 @@ const BAR_INK = ['#5bff85', '#b6f25a', '#ffc64d', '#ff9a3c', '#ff6b5e'] as const
 
 export function loopSummary(st: LoopStageState): string {
   const m = groundLoopModel(st.scenario);
-  const loops = m.loops.length === 0 ? 'No loop path is complete.' : m.loops.map((l) => (l === 'usb' ? 'A second loop runs through the laptop’s USB link and its charger.' : 'A loop runs through both PE connections, the building’s protective earth and the cable shield.')).join(' ');
+  const loops = m.loops.length === 0 ? 'No loop path is complete.' : m.loops.map((l) => (l === 'usb' ? 'A loop runs through the laptop’s USB link and its charger.' : 'A loop runs through both PE connections, the building’s protective earth and the cable shield.')).join(' ');
   return [
     st.caption,
     'The mixer and the powered speaker each keep protective earth on their own power cords.',
     loops,
     m.brokenAt ? 'The isolator breaks the shield path in the cable.' : '',
     pin1ViaAudio(st.scenario) && !st.caption.includes('AUDIO CIRCUIT') ? 'Inside the powered speaker, pin 1 runs into the audio circuit, not straight to the chassis.' : '',
-    `Modeled noise, an illustrative model: ${m.word.toLowerCase()}, ${barsLit(m.bars)}.`,
+    `Modeled noise, for illustration only: ${m.word.toLowerCase()}, ${barsLit(m.bars)}.`,
   ]
     .filter(Boolean)
     .join(' ');

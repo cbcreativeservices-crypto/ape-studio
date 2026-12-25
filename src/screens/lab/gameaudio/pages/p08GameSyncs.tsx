@@ -158,7 +158,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
   const fixed = wrongSeen && !global && repaired;
 
   const goals = [
-    { label: 'Step as you and as the guide', hit: kinds('step:player:') > 0 && kinds('step:guide:') > 0 },
+    { label: 'Take a step as YOU and one as the guide', hit: kinds('step:player:') > 0 && kinds('step:guide:') > 0 },
     { label: 'Step on a new surface, then step as the guide: its surface stays', hit: localSeen },
     { label: 'Move SPEED while the generator runs', hit: since('speedWhilePlaying') > 0 },
     { label: 'Change MOOD, the state of the whole game', hit: since('mood:alert') + since('mood:calm') > 0 },
@@ -232,19 +232,19 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <P>A game sends the audio side four kinds of information. A trigger is one thing that happens: a foot touches the ground. A switch is one choice from a list, held by each object: the surface under each character. A parameter is a changing number: the generator’s speed. A state is a mode for the whole game: calm or alert.</P>
         <Terms items={TERMS} />
         <ProNote hint="Pro note: what Wwise and FMOD call these four.">
-          <P>These words are general. Wwise groups switches, states, parameters and triggers as Game Syncs. Its link from a game number to a sound setting is an RTPC, and its list of switch choices is a Switch Group. FMOD Studio does these jobs with parameters. A Wwise Trigger starts a music stinger. A footstep there is an Event.</P>
+          <P>These words are general. Wwise groups switches, states, parameters and triggers as Game Syncs. Its link from a game number to a sound setting is an RTPC, and its list of switch choices is a Switch Group. FMOD Studio does these jobs with parameters. A Wwise Trigger starts a music stinger, a short burst of music. A footstep is an Event.</P>
           <Terms items={PRO_TERMS} />
         </ProNote>
       </Step>
       <Step n={2}>
         <Do parts={['Open STEP. Press STEP: YOU and STEP: GUIDE.', 'Choose GRAVEL and press both again.', 'Close the tray and read the log.']} />
-        <P>Each press is one trigger. One footstep event answers both characters, and the switch decides which sound plays. Yours reads gravel. The guide’s still reads wood: a switch is local.</P>
+        <P>Each press is one trigger. Both characters use one footstep event. The switch decides which sound plays. Yours reads gravel. The guide’s still reads wood: a switch is local.</P>
         <SyncTable rows={rows} state={s.mood.toUpperCase()} />
         <ActivityLog state={s} lines={8} only={CHB_P08_LOG} />
       </Step>
       <Step n={3}>
         <Do parts={['Tap SPEED, choose GENERATOR 1 · ON and move the slider.', 'In MOOD, choose ALERT.', 'Start the fault on the TROUBLESHOOT card.']} />
-        <P>Speed is local too: it is kept on one generator, and its instance follows it. MOOD is a state: one STATE line changes it for every object, and the whole picture shows it. The question “one object or the whole game?” is called scope.</P>
+        <P>Speed is local too: it is kept on one generator, and its instance follows it. MOOD is a state: one change reaches every object. The log prints one STATE line, and the picture changes. Scope is how far a value reaches: one object or the whole game.</P>
       </Step>
       <Step n={4}>
         <P>Do each of these once. Each one is marked done when it really happens in the scene.</P>
@@ -265,7 +265,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
             'The guide has not moved. Its switch is following your position, and the table marks that row.',
             'Open SCOPE in the dock. It shows how the surface switch is set. Then press STEP: GUIDE again and read the log.',
           ]}
-          why="A switch belongs to one game object. Here it was set once for everyone, so every character used the surface under you. Set for each character, the footstep event reads the surface under the feet that stepped."
+          why="A switch belongs to one game object. Here it was set once for everyone, so every character used the surface under you. When the switch is set for each character, the footstep event reads the surface under the character that stepped."
         />
         {global || (wrongSeen && !fixed) ? <ActivityLog state={s} lines={4} only={CHB_P08_LOG} /> : null}
         {/* below the card, so it is not the card's answer before the card (R2-GA1-01) */}
@@ -287,7 +287,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
           wrong={[
             undefined,
             'That describes a global value. A switch is held by each object, so your move changes only your own.',
-            'A switch does not keep the value the scene started with.',
+            'Stone was the surface under you, not under the guide. Ask whose switch the guide’s footstep reads.',
             'A state is a different kind of information. A footstep needs only its trigger and the switch of the character that stepped.',
           ]}
           onCorrect={() => setCheck(true)}

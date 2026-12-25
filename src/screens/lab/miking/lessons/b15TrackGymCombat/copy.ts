@@ -14,9 +14,9 @@ export const B15_COPY: Partial<LessonCopy> = {
   sceneSubject: { room: 'a practice room with three source points and two equipment areas' },
   viewTag: { side: 'SIDE · ALONG THE WALK', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { plus: 'along the walk toward C', minus: 'along the walk toward A', label: 'ALONG', blurb: 'Along the walking line (x).' },
-    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Heights are read from the floor.' },
-    z: { plus: 'back from the walk', minus: 'toward the walk', label: 'OUT · IN', blurb: 'Back from the walking line or toward it (z).' },
+    x: { plus: 'along the walk toward C', minus: 'along the walk toward A', label: 'ALONG', blurb: 'Along the walking line.' },
+    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down. Heights are read from the floor.' },
+    z: { plus: 'back from the walk', minus: 'toward the walk', label: 'OUT · IN', blurb: 'Back from the walking line or toward it.' },
   },
   instrument: {
     figureBadge: 'The practice room from above',
@@ -29,7 +29,7 @@ export const B15_COPY: Partial<LessonCopy> = {
   placement: {
     workedZone: { room: 'tg.sg.B' },
     workedLine: 'This starting point also reads how far the mic is from the walking line.',
-    workedAim: 'Put the axis on the source point — the lab counts it within about {tol}°.',
+    workedAim: 'Put the axis on the source point — the lab accepts an aim within about {tol}°.',
     workedClear: 'In its equipment area, nothing reaching into the walking path.',
     blocked: {},
     reveal: '',
@@ -43,7 +43,7 @@ export const B15_COPY: Partial<LessonCopy> = {
       intro: 'After our research, each starting point is where we suggest you begin — from an approved equipment area, the axis on a named source point. They are starting points, not rules. Experimentation is encouraged.',
       separate: 'Range, height and aim are separate decisions; change one at a time and log each.',
       clearance: 'Only an approved place: never the walking path, a route or a camera’s view.',
-      tendencies: 'Nearer and on the axis tends to bring more detail; farther or off the axis, more of the room. Tendencies, to check by ear.',
+      tendencies: 'Moving nearer and onto the axis tends to bring more detail; moving farther away or off the axis, more of the room. These are tendencies to check by ear.',
     },
   },
   twoMic: {
@@ -53,16 +53,16 @@ export const B15_COPY: Partial<LessonCopy> = {
     B: { typeId: 'shotgunShort', pattern: 'supercardioid', zone: 'tg.far.B' },
     learn: [
       'Both mics hear the same action at different times when their paths differ, and the difference changes as the source moves.',
-      'Choose a dominant detail feed or a controlled handoff when the blend is worse. Polarity flips the sign; it never removes a delay.',
+      'Choose a dominant detail feed or a controlled handoff when the blend is worse. Flipping polarity turns the signal upside down; it never removes a delay.',
     ],
     warn: 'This simplified picture treats the source as one point and both mics as hearing it along straight paths; a real venue adds the crowd, the PA and reflections.',
   },
-  practice: { gain: 'tg.prac.gain', second: 'tg.prac.3', mixed: ['tg.mix.1', 'tg.mix.2', 'tg.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: surfaces, two mics in time, and the music feed.' },
+  practice: { gain: 'tg.prac.gain', second: 'tg.prac.3', mixed: ['tg.mix.1', 'tg.mix.2', 'tg.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the surface under a boundary mic, the delay between two mics, and the music feed.' },
   terms: {
     instrument: 'the practice room',
     aimRef: 'the source point',
-    startIntro: 'This lesson is about action sound at a track start, in gymnastics and in combat sports: fixed detail from approved places, a stable venue view — and what each can cover.',
-    startNew: 'Good — NEXT takes you through the practice room and the venues first. You can change how you started here at any time.',
+    startIntro: 'This lesson is about the sound of the action at a track start, in gymnastics and in combat sports. You will learn what fixed mics in approved places can cover, and what a wider, steady view of the venue can cover.',
+    startNew: 'Good — NEXT takes you through the practice room and the venues first. You can change this choice here at any time.',
     refTitle: 'MEASURED TO',
     otherRef: 'Ranges are read from the capsule to the source point, at its height.',
     noAim: 'This starting point gives no aim: aim into the named sector.',
@@ -70,6 +70,6 @@ export const B15_COPY: Partial<LessonCopy> = {
     standMount: 'Mount: an independent stand in the equipment area, out of every route',
     inPath: 'in the way',
     facing: 'facing the sector',
-    observation: 'For a real, approved practice: write positions, ranges, heights and aims, peaks and margin, what each mic gave — observations, not predictions.',
+    observation: 'For a real, approved practice: write down the positions, ranges, heights and aims, the peaks and margin, and what each mic gave you. Write what you observed, not what you predicted.',
   },
 };

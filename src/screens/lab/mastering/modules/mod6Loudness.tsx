@@ -30,7 +30,7 @@ const DRIVE_PREVIEW_NOTE = 'ESTIMATE · RENDERS WHEN YOU LET GO';
 /** The LISTEN step's index in the steps below (pinned by test/perfDecisionsC_20261004). */
 const LISTEN_STEP = 1;
 const METER_SIGNALS: readonly { id: SignalKey; name: string; blurb: string }[] = [
-  { id: 'music', name: SIGNAL_LABELS.music, blurb: 'A full mix: the peak sits about 10 dB above the loudness. That gap is what a limiter spends.' },
+  { id: 'music', name: SIGNAL_LABELS.music, blurb: 'A full mix: the peak sits about 10 dB above the loudness. A limiter makes that gap smaller.' },
   { id: 'speech', name: SIGNAL_LABELS.speech, blurb: 'Bursts and gaps: the integrated number sits well below the peaks.' },
   { id: 'kick', name: SIGNAL_LABELS.kick, blurb: 'Huge peak, low average. At GAIN 0 its peak is already over 0 dBFS, so it would clip: ride GAIN down to −2.0.' },
   { id: 'organ', name: SIGNAL_LABELS.organ, blurb: 'Sustained: the peak sits about 11 dB above the loudness, far closer than on Speech or Kick drum.' },
@@ -38,7 +38,7 @@ const METER_SIGNALS: readonly { id: SignalKey; name: string; blurb: string }[] =
 
 type MeterKind = 'peak' | 'loudness';
 const METER_KINDS: readonly { key: MeterKind; label: string; short: string; blurb: string }[] = [
-  { key: 'peak', label: 'Sample peak meter', short: 'PEAK', blurb: 'Sample peak per channel with an OVER lamp — one instant at a time, and a crest-factor line underneath.' },
+  { key: 'peak', label: 'Sample peak meter', short: 'PEAK', blurb: 'Shows the sample peak of each channel, one instant at a time, with an OVER lamp and a crest-factor line (peak minus average) underneath.' },
   { key: 'loudness', label: 'Loudness meter (BS.1770-style)', short: 'LUFS', blurb: 'Momentary, short-term and INTEGRATED loudness, plus loudness range — how loud the piece is, not how high its peak is. No target line: the right number depends on content and destination.' },
 ];
 
@@ -179,12 +179,12 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
           },
           well: (
             <>
-              <Body>These are the Visual Audio Analysis lab's own meters. Ride GAIN: the PEAK, TRUE PK and LUFS readouts all move by the same amount — a gain change moves these three together and leaves the gap between them alone — and the meter face moves with them. Switch FACE between the sample peak meter and the loudness meter; change SIGNAL to see how the GAP between peak and loudness depends on the material (that gap is what a limiter spends). The loudness meter here draws no target line on purpose.</Body>
+              <Body>These are the Visual Audio Analysis lab's own meters. Ride GAIN: the PEAK, TRUE PK and LUFS readouts all move by the same amount, so the gap between them stays the same, and the meter face moves with them. Switch FACE between the sample peak meter and the loudness meter; change SIGNAL to see how the GAP between peak and loudness depends on the material (a limiter makes that gap smaller). The loudness meter here draws no target line on purpose.</Body>
               <Card>
                 <Point title="Peak level (dBFS)">The highest sample. It tells you about one instant, not about how loud the piece is.</Point>
-                <Point title="True peak (dBTP)">An estimate of the reconstructed waveform BETWEEN samples (oversampled). It can exceed the sample peak; converters and lossy encoders see it.</Point>
-                <Point title="Integrated loudness (LUFS / LKFS)">A gated, frequency-weighted average of the whole program — the ITU-R BS.1770 measurement the loudness world shares. One number for how loud the piece is.</Point>
-                <Point title="Dynamic range">For a finished song: how far the peaks sit above the average (PLR, crest factor) and how much the loudness moves over time (loudness range). For equipment, the same words mean the distance from the noise floor to the loudest clean level. Limiting spends mostly the first; compression is what shrinks the second.</Point>
+                <Point title="True peak (dBTP)">An estimate of the reconstructed waveform BETWEEN samples (oversampled). It can be higher than the sample peak, and converters and lossy encoders have to handle it.</Point>
+                <Point title="Integrated loudness (LUFS / LKFS)">An average of the whole program that is gated (very quiet parts are left out) and frequency-weighted (closer to how we hear). It follows the shared standard, ITU-R BS.1770, and gives one number for how loud the piece is.</Point>
+                <Point title="Dynamic range">In a finished song, dynamic range can mean two things: how far the peaks sit above the average (PLR, crest factor), and how much the loudness moves over time (loudness range). Limiting mostly reduces the first, and compression reduces the second. For equipment, the same words mean the distance from the noise floor to the loudest clean level.</Point>
               </Card>
             </>
           ),
@@ -221,11 +221,11 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
                   honesty notes fold under GO DEEPER (Module 1 step 3's pattern).
                   Every word is kept; only the order and the fold change. */}
               <Card tone="accent">
-                <Point title="There is no fixed target in this lab">The correct loudness depends on the content and the destination. A dense rock mix and a solo piano piece do not share a number; destinations publish their requirements and change them. The lab shows you the trade; the spec sheet of the day gives you the number.</Point>
+                <Point title="There is no fixed target in this lab">The correct loudness depends on the content and the destination. A dense rock mix and a solo piano piece do not share a number; destinations publish their requirements and change them. The lab shows you the trade-off; the destination's current spec gives you the number.</Point>
               </Card>
               <Body>DRIVE pushes the mix into a peak limiter whose ceiling is {CEILING} dBFS. QUIETER is the same limiter with no drive. With MATCH LEVEL on, both are played at the loudness of the quieter one, so what remains is the dynamics.</Body>
               <Card tone="warn">
-                <Point title="Before you switch MATCH off">{unmatchedWarning(current ? q?.lufs : undefined, current ? l?.lufs : undefined, 'LOUDER')} Unmatched, nothing replays by itself after a DRIVE change — you press ▶ each time.</Point>
+                <Point title="Before you switch MATCH off">{unmatchedWarning(current ? q?.lufs : undefined, current ? l?.lufs : undefined, 'LOUDER')} With MATCH off, nothing replays by itself after a DRIVE change. Press ▶ each time.</Point>
               </Card>
               <GoDeeper title="HOW THIS COMPARISON WORKS">
               <Body>With MATCH LEVEL on, the louder version is turned down by the difference between the two loudness estimates (BS.1770-style, K-weighted), in LU (1 LU = 1 dB). The gain-reduction strip shows where the limiter worked; TRUE PK shows what a sample-peak ceiling lets through between samples.</Body>
@@ -237,8 +237,8 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
                 </Card>
               ) : null}
               <Card>
-                <Point title="The faceplate on the glass">The limiter at the settings the shown version used: INPUT is DRIVE (0 dB for QUIETER), CEILING {CEILING} dBFS, RELEASE 80 ms; GR lights to the deepest gain reduction.</Point>
-                <Point title="This lab's limiter, honestly">A miniature: a plain sample-peak clamp with no look-ahead. It watches only the samples, which is why TRUE PK can read over the ceiling. Most mastering limiters add look-ahead and true-peak detection (oversampling), often as a mode you switch on — that is what holds a −1 dBTP ceiling in practice.</Point>
+                <Point title="The faceplate on the display">The limiter at the settings the shown version used: INPUT is DRIVE (0 dB for QUIETER), CEILING {CEILING} dBFS, RELEASE 80 ms; GR lights to the deepest gain reduction.</Point>
+                <Point title="What this lab's limiter leaves out">This is a very simple limiter: a plain sample-peak clamp with no look-ahead. It watches only the samples, which is why TRUE PK can read over the ceiling. Most mastering limiters add look-ahead and true-peak detection (oversampling), often as a mode you switch on — that is what holds a −1 dBTP ceiling in practice.</Point>
               </Card>
               </GoDeeper>
             </>
@@ -250,11 +250,11 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
             <>
               <SectionTitle>PLAYBACK LOUDNESS NORMALIZATION</SectionTitle>
               <Card>
-                <Body>Many services and players turn every track to a similar playback loudness. That does not make careful mastering irrelevant: normalization is a playback gain. Aggressive processing still changes the dynamics and the sound. A heavily limited master can end up played at the same loudness as, or quieter than, a dynamic one, having spent its transients for nothing — and services differ on whether they turn quiet masters up.</Body>
+                <Body>Many services and players turn every track to a similar playback loudness. Careful mastering still matters, because normalization only turns the playback level up or down. Aggressive processing still changes the dynamics and the sound. A heavily limited master can end up playing at the same loudness as a dynamic one, or even quieter. In that case, it lost its transients for nothing. Services also differ on whether they turn quiet masters up.</Body>
               </Card>
               <SectionTitle>TRANSLATION CHECKS</SectionTitle>
               <Card>
-                <Point title="Headphones, small speakers, a car, a phone">Each reveals something the room did not: a bass decision, a width decision, a vocal that disappears. They are translation CHECKS — observations to carry back to the accurate room, where the decision is made.</Point>
+                <Point title="Headphones, small speakers, a car, a phone">Each one can reveal something the room did not: a bass problem, a width problem, or a vocal that disappears. They are translation CHECKS — observations to carry back to the accurate room, where the decision is made.</Point>
                 <Point title="Not substitutes">None of them replaces an accurate monitoring room. A master "fixed" on earbuds is a master made only for earbuds.</Point>
               </Card>
               <Body>Measuring loudness and knowing how each service plays music back are part of the job. Neither one gives you a single target that fits every release.</Body>
@@ -298,10 +298,10 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
             <>
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
-                <Body>• Peak, true peak, integrated loudness, dynamic range: four different questions.</Body>
+                <Body>• Peak, true peak, integrated loudness and dynamic range answer four different questions.</Body>
                 <Body>• The right loudness depends on content and destination; verify the current spec.</Body>
-                <Body>• Normalization is a playback gain. Limiting is a permanent decision about dynamics.</Body>
-                <Body>• Translation checks inform; the room decides.</Body>
+                <Body>• Normalization only changes the playback level. Limiting changes the dynamics permanently.</Body>
+                <Body>• Use translation checks to find problems, then go back to your accurate room to make the decision.</Body>
               </Card>
               <KeyTerms terms={KEY_TERMS.loudness} />
             </>

@@ -12,17 +12,17 @@ const HL_STEPS = [12, 7, 4, 2, 1]; // semitones per level
 
 const INTERVALS: { semi: number; label: string; truth: string }[] = [
   { semi: 0, label: 'Unison', truth: 'Unison — the same note twice.' },
-  { semi: 1, label: 'Minor 2nd', truth: 'Minor 2nd — one semitone, maximum rub.' },
+  { semi: 1, label: 'Minor 2nd', truth: 'Minor 2nd — one semitone apart. Played together, the two notes clash.' },
   { semi: 2, label: 'Major 2nd', truth: 'Major 2nd — a whole step.' },
   { semi: 3, label: 'Minor 3rd', truth: 'Minor 3rd — the sad third.' },
   { semi: 4, label: 'Major 3rd', truth: 'Major 3rd — the bright third.' },
-  { semi: 5, label: 'Perfect 4th', truth: 'Perfect 4th — "Here Comes the Bride".' },
-  { semi: 6, label: 'Tritone', truth: 'Tritone — six semitones, maximally unstable.' },
+  { semi: 5, label: 'Perfect 4th', truth: 'Perfect 4th — the first jump in "Here Comes the Bride".' },
+  { semi: 6, label: 'Tritone', truth: 'Tritone — six semitones, with a tense, unstable sound.' },
   { semi: 7, label: 'Perfect 5th', truth: 'Perfect 5th — the power-chord interval.' },
   { semi: 8, label: 'Minor 6th', truth: 'Minor 6th — eight semitones.' },
   { semi: 9, label: 'Major 6th', truth: 'Major 6th — nine semitones.' },
-  { semi: 10, label: 'Minor 7th', truth: 'Minor 7th — the dominant-seventh color.' },
-  { semi: 11, label: 'Major 7th', truth: 'Major 7th — one shy of the octave, leaning hard.' },
+  { semi: 10, label: 'Minor 7th', truth: 'Minor 7th — the interval that gives a dominant seventh chord its color.' },
+  { semi: 11, label: 'Major 7th', truth: 'Major 7th — one semitone short of the octave, with a strong pull up to it.' },
   { semi: 12, label: 'Octave', truth: 'Octave — double the frequency, same note name.' },
 ];
 
@@ -40,11 +40,11 @@ export const M11_PITCH: EarModule = {
   id: 'pitch',
   num: '11',
   title: 'Pitch Recognition',
-  blurb: 'Which note is higher — down to a single semitone — then name the interval.',
+  blurb: 'Pick the higher of two notes, even when they are one semitone apart. Then name the interval between two notes.',
   phones: 'any',
-  playbackNote: 'Complex tones carry pitch on any playback.',
+  playbackNote: 'These notes have many harmonics, so you can hear their pitch on any speaker or headphones.',
   // NEW COPY
-  listenFor: 'Hum the first note, then the second — does it land above or below? For intervals, sing the two notes as one step.',
+  listenFor: 'Hum the first note, then the second — does it land above or below? For intervals, sing from the first note to the second and feel the size of the jump.',
   levels: 5,
   levelNames: ['Octave apart + 3 intervals', '7 semitones + 5 intervals', '4 semitones + 8 intervals', '2 semitones, every interval', '1 semitone, every interval'], // NEW COPY (L4/L5: 13 chips, unison to octave)
   makeTrial: (level, seed) => {
@@ -63,11 +63,11 @@ export const M11_PITCH: EarModule = {
         question: 'Which note is higher?',
         answers: [{ label: 'A is higher' }, { label: 'B is higher' }],
         correct: firstHigher ? 0 : 1,
-        reveal: `${step} semitone${step > 1 ? 's' : ''} apart. Complex tones, not sines — richer harmonics give the pitch more to grab.`,
+        reveal: `${step} semitone${step > 1 ? 's' : ''} apart. These notes are not plain sine waves. Their extra harmonics make the pitch easier to hear.`,
         seeIt: {
           kind: 'spectrum',
           clips: [0, 1],
-          caption: 'Two harmonic stacks — the higher note’s whole comb shifts right.',
+          caption: 'Each note is a stack of harmonics. The higher note’s whole stack sits farther right.',
         },
       };
     }
@@ -85,7 +85,7 @@ export const M11_PITCH: EarModule = {
         { label: 'A', buf: note(root) },
         { label: 'B', buf: note(root * Math.pow(2, iv.semi / 12)) },
       ],
-      question: 'What interval is A up to B?',
+      question: 'What is the interval from A up to B?',
       answers: deck.map((d) => ({ label: d.label })),
       correct: idx,
       near: near && near.length ? near : undefined,
@@ -95,7 +95,7 @@ export const M11_PITCH: EarModule = {
       seeIt: {
         kind: 'spectrum',
         clips: [0, 1],
-        caption: 'Interval = the ratio between the stacks. An octave lands every harmonic of the upper note on a harmonic of the lower one.',
+        caption: 'The interval is the ratio between the two notes’ frequencies. When they are an octave apart, every harmonic of the upper note lands on a harmonic of the lower one.',
       },
     };
   },

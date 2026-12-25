@@ -367,7 +367,7 @@ const MapCard = memo(
             {line.text}
           </SvgText>
         ))}
-        {onTap ? <Rect x={bx.x0 - 3} y={bx.y0 - 4} width={CW + 6} height={CH + 8} fill="transparent" onPress={() => onTap(n.id)} accessibilityLabel={`${n.label}${state === 'unknown' ? ', not probed — tap to probe' : `, reads ${state === 'ok' ? 'healthy' : state === 'none' ? 'no signal' : state}`}${n.value ? `, ${n.value}` : ''}${sel ? ', selected' : ''}`} /> : null}
+        {onTap ? <Rect x={bx.x0 - 3} y={bx.y0 - 4} width={CW + 6} height={CH + 8} fill="transparent" onPress={() => onTap(n.id)} accessibilityLabel={`${n.label}${state === 'unknown' ? ', not probed — tap to probe' : `, reading: ${state === 'ok' ? 'healthy' : state === 'none' ? 'no signal' : state === 'clip' ? 'clipping' : state === 'flag' ? 'problem' : state}`}${n.value ? `, ${n.value}` : ''}${sel ? ', selected' : ''}`} /> : null}
       </G>
     );
   },
@@ -450,7 +450,7 @@ export function ReadingKey() {
   return (
     <View style={styles.key} accessibilityRole="list">
       {rows.map((r) => (
-        <View key={r.s} style={styles.keyItem} accessible accessibilityLabel={`${r.w} reading`}>
+        <View key={r.s} style={styles.keyItem} accessible accessibilityLabel={`Color key: ${r.w}`}>
           <View style={[styles.dot, { backgroundColor: STATE_COLOR[r.s] }]} />
           <Text style={styles.keyText}>{r.w}</Text>
         </View>

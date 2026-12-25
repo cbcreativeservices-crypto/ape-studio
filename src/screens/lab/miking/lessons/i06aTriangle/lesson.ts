@@ -21,27 +21,27 @@ const W: MetalWords = { p: 'tri', the: 'the triangle', player: 'percussionist', 
 const pages: LessonPages = {
   instrument: {
     title: 'Meet the triangle',
-    goal: 'Get to know the triangle — what it is, where you meet it, what it does in the music, its parts and how it is held — before any microphone.',
+    goal: 'Get to know the triangle — what it is, where you meet it, what it does in the music, its parts and how it is held — before you choose a microphone.',
     credit: { scenarios: [], note: 'Credited when you move on from the last step — explore as much as you like; there is nothing to answer here.' },
-    takeaway: 'A steel rod bent into a triangle with one open corner, hung freely from a clip and struck with a steel beater. It rings long and bright with no single fixed pitch — and the end of each note is played too.',
+    takeaway: 'A steel rod bent into a triangle with one open corner, hung freely from a clip and struck with a steel beater. It rings long and bright with no single fixed pitch, and the player also chooses when each note ends.',
   },
   sound: {
     title: 'How it makes its sound',
     goal: 'See how a stroke becomes sound — the bar bends, rings in many shapes at once, and sends sound out all around — and why it must hang freely.',
-    credit: { scenarios: ['tri.snd.1', 'tri.snd.2', 'tri.snd.3'], interactive: 'soundPath', note: 'Step the stroke through to the end (or play it once), and answer the three checks.' },
-    takeaway: 'The triangle is a bar, bent: struck, it rings in many shapes at once whose pitches are not whole-number multiples of the lowest — a shimmer, not one note. It rings only while it hangs freely; a hand on the metal stops it.',
+    credit: { scenarios: ['tri.snd.1', 'tri.snd.2', 'tri.snd.3'], interactive: 'soundPath', note: 'Step through the stroke to the end (or play it once), and answer the three checks.' },
+    takeaway: 'The triangle is a bent steel bar. When it is struck, it rings in many shapes at once. Their pitches are not whole-number multiples of the lowest, so you hear a shimmer, not one note. It rings only while it hangs freely; a hand on the metal stops it.',
   },
   setting: {
     title: 'Where it sits',
-    goal: 'Know where the triangle sits — the player, the beater and the damping hand, its neighbors, what a stage and a studio add — and what to do before any mic.',
+    goal: 'Know where the triangle sits — the player, the beater and the damping hand, its neighbors, what a stage and a studio add — and what to do before you place any mic.',
     credit: { scenarios: ['tri.set.1', 'tri.set.hear', 'tri.set.2'], note: 'Answer the three checks.' },
     takeaway: 'Ask for the whole passage: soft and strong strokes, rolls and cutoffs. The beater, the damping hand and the clip hand set the clearance; check the clip and both lines first. Protect your hearing.',
   },
   microphone: {
     title: 'Choose the microphone',
     goal: 'Choose a mic for the triangle by its properties — pattern, power, size, mount and peak handling — not by its brand.',
-    credit: { scenarios: ['tri.mic.1', 'tri.mic.2', 'tri.mic.3', 'tri.mic.4', 'tri.rec.1'], note: 'Answer the five checks (one reaches back to how the triangle sounds).' },
-    takeaway: 'A small condenser is a common place to start for the attack and the long ring; a dynamic can suit a loud stage. The pattern decides how much room and how many neighbors you hear. No type is required.',
+    credit: { scenarios: ['tri.mic.1', 'tri.mic.2', 'tri.mic.3', 'tri.mic.4', 'tri.rec.1'], note: 'Answer the five checks (one is a review of an earlier page).' },
+    takeaway: 'A small condenser is a common place to start for the attack and the long ring; a dynamic can suit a loud stage. The pattern decides how much of the room and the neighboring players you hear. No type is required.',
   },
   placement: {
     title: 'Placement Studio',
@@ -51,27 +51,27 @@ const pages: LessonPages = {
   },
   context: {
     title: 'Studio or live',
-    goal: 'Aim the mic so its pattern’s rejection faces a loud monitor — and know when the triangle needs its own mic at all.',
-    credit: { scenarios: ['tri.ctx.1', 'tri.ctx.2', 'tri.ctx.studio', 'tri.rec.3'], interactive: 'wedgeInNull', note: 'LIVE: aim the mic (or change its pattern) until the wedge sits in the rejection. STUDIO: answer the decision card. Then the checks.' },
-    takeaway: 'On a quiet stage a shared percussion mic may be enough; on a loud one a closer directional spot, outside the beater’s path, with a null aimed at the loudest monitor. If a quiet passage is buried, fix the balance on stage before raising gain.',
+    goal: 'Aim the mic so the direction it rejects most faces a loud monitor — and know whether the triangle needs its own mic at all.',
+    credit: { scenarios: ['tri.ctx.1', 'tri.ctx.2', 'tri.ctx.studio', 'tri.rec.3'], interactive: 'wedgeInNull', note: 'LIVE: aim the mic (or change its pattern) until the wedge sits where the mic rejects the most sound. STUDIO: answer the decision card. Then answer the checks.' },
+    takeaway: 'On a quiet stage a shared percussion mic may be enough; on a loud one, try a closer directional spot, outside the beater’s path, with a null aimed at the loudest monitor. If a quiet passage is buried, fix the balance on stage before raising gain.',
   },
   twoMic: {
     title: 'Two microphones',
     goal: 'Add a farther, wider mic to the spot: see what polarity does and does not change, and judge the pair in mono.',
     credit: { scenarios: ['tri.two.1', 'tri.two.2', 'tri.two.3', 'tri.two.4'], interactive: 'polarityVsDelay', note: 'Flip mic B’s polarity both ways AND move a mic so the delay changes, then answer the four checks.' },
-    takeaway: 'Polarity flips the sign; it does not remove a delay. A spot and a wider mic hear the triangle at different times — judge them together in mono, and keep the second only if it adds something.',
+    takeaway: 'Flipping polarity turns the signal upside down; it does not remove a delay. A spot and a wider mic hear the triangle at different times — judge them together in mono, and keep the second only if it adds something.',
   },
   troubleshoot: {
     title: 'Troubleshoot',
     goal: 'Match each symptom to the first things to check.',
-    credit: { scenarios: [], interactive: 'symptoms', note: 'Choose the first checks for all seven symptoms (a retry is explained, never penalized).' },
-    takeaway: 'Look at the instrument first — a freely hanging suspension, the beater and the playing spot, a rattling clip — then the mic’s angle and distance, other open mics and the monitors, before reaching for EQ or a gate.',
+    credit: { scenarios: [], interactive: 'symptoms', note: 'Choose the first checks for all eight symptoms (a wrong choice is explained, and you can try again without a penalty).' },
+    takeaway: 'Look at the instrument first — whether it hangs freely, the beater, the playing spot, and any rattle from the clip — then the mic’s angle and distance, other open mics and the monitors, before reaching for EQ or a gate.',
   },
   practice: {
     title: 'Practice',
-    goal: 'Set up one mic in the right order, choose and justify a setup for two different briefs, and say what would justify a second mic.',
+    goal: 'Set up one mic in the right order, choose and justify a setup for each of two briefs, and say what would justify a second mic.',
     credit: { scenarios: ['tri.prac.order', 'tri.prac.gain', 'tri.prac.setup1', 'tri.prac.setup2', 'tri.prac.3', 'tri.mix.1', 'tri.mix.2', 'tri.mix.3'], note: 'Put the setup in order, answer the gain check, complete both setup briefs, and answer the four reasoning cards. The observation sheet is optional.' },
-    takeaway: 'A freely hanging, safe suspension, equipment clear of the whole gesture, the player’s tone told apart from the mic’s balance, and a studio or live setup that passes the real passage — more than one setup can pass.',
+    takeaway: 'To pass, keep the triangle hanging freely and safely, keep the equipment clear of the whole gesture, tell apart the player’s tone and the mic’s balance, and choose a studio or live setup that suits the real passage. More than one setup can pass.',
   },
 };
 
@@ -84,10 +84,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'Why does a triangle sound like a shimmer rather than one clear note?',
     options: ['Its bar rings in many shapes whose pitches are not whole-number multiples of the lowest', 'The open corner lets air rush out of the triangle and whistle at its own pitch', 'The beater bounces several times on the bar on each single stroke'],
     correct: 'Its bar rings in many shapes whose pitches are not whole-number multiples of the lowest',
-    explain: 'A struck bar rings in many shapes at once. For a bar held at neither end their pitches sit about 1 : 2.76 : 5.40 … — not the 1 : 2 : 3 of a plain note — so the ear hears a bright shimmer with no single fixed pitch.',
+    explain: 'A struck bar rings in many shapes at once. For a bar that is not held at either end, their pitches sit at about 1 : 2.76 : 5.40 … — not the 1 : 2 : 3 of a clear note — so the ear hears a bright shimmer with no single fixed pitch.',
     why: {
       'The open corner lets air rush out of the triangle and whistle at its own pitch': 'There is no air column: the metal bar itself vibrates. The open corner lets the bar ring freely around its bends.',
-      'The beater bounces several times on the bar on each single stroke': 'One clean stroke still shimmers: the shimmer is in the bar’s own shapes.',
+      'The beater bounces several times on the bar on each single stroke': 'One clean stroke still shimmers: the shimmer comes from the many shapes the bar rings in.',
     },
   },
   {
@@ -96,9 +96,9 @@ const scenarios: MikingScenario[] = [
     prompt: 'The player holds the triangle by its metal instead of by the clip. What happens?',
     options: ['The hand damps the bar, so the ring dies away much sooner', 'Nothing changes: the hand is far too soft to affect steel', 'It rings longer, because the hand holds it steadier'],
     correct: 'The hand damps the bar, so the ring dies away much sooner',
-    explain: 'A hand on the metal soaks up its motion: overtones and ring are lost. That is why it hangs freely from a clip and a thin line — and why players close their fingers around it to stop a note on purpose.',
+    explain: 'A hand on the metal soaks up its motion: overtones and ring are lost. That is why the triangle hangs freely from a clip and a thin line — and why players close their fingers around the metal to stop a note on purpose.',
     why: {
-      'Nothing changes: the hand is far too soft to affect steel': 'A soft hand is exactly what damps: players stop the ring this way on purpose.',
+      'Nothing changes: the hand is far too soft to affect steel': 'Even a soft hand damps the steel: players stop the ring this way on purpose.',
       'It rings longer, because the hand holds it steadier': 'Holding the metal damps it; hanging freely lets it ring.',
     },
   },
@@ -133,10 +133,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'Before the first stroke, what do you check on the triangle itself?',
     options: ['The clip, and both the main line and the catch line', 'That the triangle is held tightly by its metal', 'That the open corner faces the mic for the brightest sound'],
     correct: 'The clip, and both the main line and the catch line',
-    explain: 'A worn line can drop the instrument; the catch line is the backup. Leave the instrument’s care to the player — just ask.',
+    explain: 'A worn line can drop the instrument; the catch line is the backup. Leave the instrument’s care to the player: ask them to check the clip and both lines.',
     why: {
       'That the triangle is held tightly by its metal': 'Held by its metal, it is damped. It hangs from a clip and a thin line.',
-      'That the open corner faces the mic for the brightest sound': 'The open corner’s side is the player’s technique (on the left for a right-handed player), not a mic choice.',
+      'That the open corner faces the mic for the brightest sound': 'The player decides which side the open corner is on (the left for a right-handed player). It is not a mic choice.',
     },
   },
   {
@@ -145,7 +145,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Through a condenser, strong strokes sound painfully sharp. What do you look at first?',
     options: ['The beater and the playing spot, then the mic’s angle', 'A bigger condenser, which will soften the attack of each stroke', 'Lower gain, so the sharpness goes away'],
     correct: 'The beater and the playing spot, then the mic’s angle',
-    explain: 'Beater mass and where the bar is struck change the attack before the mic does. Then compare a safer off-axis or a slightly wider view, at matched level.',
+    explain: 'Beater mass and where the bar is struck change the attack before the mic does. Then compare an off-axis angle or a slightly wider view, clear of the beater, at matched level.',
     why: {
       'A bigger condenser, which will soften the attack of each stroke': 'Diaphragm size alone is not a reliable tone control. Start with the source, then angle and distance.',
       'Lower gain, so the sharpness goes away': 'Gain changes the level, not the balance: the sharpness stays, only quieter.',
@@ -157,7 +157,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The meter looks modest, but the strongest strokes distort. Why can that happen?',
     options: ['A slow meter can miss the brief peaks that overload the input', 'The mic distorts when the meter reads too low', 'A modest meter reading means the mic is faulty somewhere inside'],
     correct: 'A slow meter can miss the brief peaks that overload the input',
-    explain: 'A struck triangle’s attack is very brief; a slow average meter reads low while the peak overloads the input. Watch a peak meter, and check every stage.',
+    explain: 'A struck triangle’s attack is very brief; a slow average meter reads low while the peak overloads the input. Watch a peak meter, and check every gain stage.',
     why: {
       'The mic distorts when the meter reads too low': 'Low level does not cause distortion; brief peaks the meter misses do.',
       'A modest meter reading means the mic is faulty somewhere inside': 'Nothing is broken: the meter is too slow for the peaks.',
@@ -183,7 +183,7 @@ const scenarios: MikingScenario[] = [
     correct: 'How much of the room and the neighbors it hears',
     explain: 'The pattern decides how much sound from other directions — the room, the drums, the monitors — reaches the mic. The ring and the pitch belong to the triangle.',
     why: {
-      'How long the triangle keeps ringing after each stroke': 'The ring is the instrument’s; a mic can only hear more or less of it against the room.',
+      'How long the triangle keeps ringing after each stroke': 'The ring belongs to the instrument; a mic can only hear more or less of it compared with the room.',
       'Which pitch the triangle sounds when struck': 'The mic does not change how the triangle vibrates, or its pitch.',
     },
   },
@@ -193,7 +193,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · Why point the mic at the whole triangle rather than at the beater’s spot?',
     options: ['The whole rod rings, so the ring comes from all of it', 'The beater’s spot is the only place sound comes from', 'Sound comes out of the open corner like a pipe'],
     correct: 'The whole rod rings, so the ring comes from all of it',
-    explain: 'The attack starts where the beater lands, but the whole bent bar rings. Aimed at it all — and away from the beater’s path — the mic hears attack and ring together.',
+    explain: 'The attack starts where the beater lands, but the whole bent bar rings. Aimed at the whole triangle — and kept out of the beater’s path — the mic hears attack and ring together.',
     why: {
       'The beater’s spot is the only place sound comes from': 'The stroke starts there; the ring comes from the whole rod.',
       'Sound comes out of the open corner like a pipe': 'There is no air column: the metal radiates all along its length.',
@@ -205,7 +205,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A starting point says about 30–60 cm. What is it measured from?',
     options: ['The triangle itself, where it is played', 'The player’s chest, wherever the triangle hangs', 'The floor, so the stand height is set first'],
     correct: 'The triangle itself, where it is played',
-    explain: 'The distance belongs to the instrument in its playing position — and the mic must still stay outside the beater’s path and the hands. The number is not a safety clearance.',
+    explain: 'The distance is measured from the instrument in its playing position, and the mic must still stay outside the beater’s path and the hands. The number is not a safety clearance.',
     why: {
       'The player’s chest, wherever the triangle hangs': 'The triangle hangs out in front of the chest; measure from the instrument as played.',
       'The floor, so the stand height is set first': 'The floor says nothing about the distance to the sound.',
@@ -215,8 +215,8 @@ const scenarios: MikingScenario[] = [
     id: 'tri.place.2',
     page: 'placement',
     prompt: 'For more level, could you put the mic inside the triangle’s open space?',
-    options: ['No — it is in the beater’s path and the motion', 'Yes — inside, it hears all three sides equally', 'Yes, as long as the mic is a small one'],
-    correct: 'No — it is in the beater’s path and the motion',
+    options: ['No — it is in the way of the beater and hands', 'Yes — inside, it hears all three sides equally', 'Yes, as long as the mic is a small one'],
+    correct: 'No — it is in the way of the beater and hands',
     explain: 'The beater, rolls and the damping hand all work around the bars. Get closer from outside the whole gesture — never inside the triangle or the beater’s path.',
     why: {
       'Yes — inside, it hears all three sides equally': 'Even if it did, the beater and the hands work there. Clearance comes first.',
@@ -229,10 +229,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'You move the mic from 30 to 60 cm. What tends to change?',
     options: ['More room and blend, less isolation', 'A fuller attack with less of the room', 'Nothing: the ring stays the same'],
     correct: 'More room and blend, less isolation',
-    explain: 'Farther away the attack and the ring blend with the room, and the neighbors come up too. Closer tends the other way. Tendencies to check by ear, at matched level.',
+    explain: 'Farther away, the attack and the ring blend with the room, and the neighbors come up too. Moving closer tends to do the opposite. These are tendencies, so check them by ear at matched level.',
     why: {
       'A fuller attack with less of the room': 'That is the closer position’s tendency.',
-      'Nothing: the ring stays the same': 'The triangle’s ring is the same; what the mic hears of it against the room changes.',
+      'Nothing: the ring stays the same': 'The triangle’s ring is the same, but from farther away the mic hears less of it compared with the room.',
     },
   },
   {
@@ -243,7 +243,7 @@ const scenarios: MikingScenario[] = [
     correct: 'No — it must clear the beater, the rolls and both hands',
     explain: 'The triangle is small; the gesture around it is not. Check the beater’s whole path, rolls, the damping hand and the clip hand with the player.',
     why: {
-      'Yes — the triangle is so small that this is plenty of room': 'Small instrument, big gesture: the beater and the hands sweep much more space.',
+      'Yes — the triangle is so small that this is plenty of room': 'The triangle is small, but the beater and the hands sweep through a much bigger space.',
       'Yes, as long as the cable is taped down': 'Taping the cable is good practice, but the stand must still clear the whole gesture.',
     },
   },
@@ -256,7 +256,7 @@ const scenarios: MikingScenario[] = [
     explain: 'On a quiet stage a shared percussion mic may give enough triangle. Add a spot only when it is needed — each open mic adds spill and feedback risk.',
     why: {
       'Yes — each small instrument needs its own spot mic': 'More open mics mean more spill and less gain before feedback. Listen first.',
-      'No — a triangle is too quiet for a PA to help': 'A loud stage may need it reinforced; the point is to decide by listening.',
+      'No — a triangle is too quiet for a PA to help': 'A PA can make a quiet instrument louder, and a loud stage may need that. Decide by listening.',
     },
   },
   {
@@ -268,19 +268,19 @@ const scenarios: MikingScenario[] = [
     explain: 'Changing the stage layout, competing levels or the musical balance helps more than gain, which raises the spill and the feedback risk too. Harder strokes change the music.',
     why: {
       'Turn the triangle mic up until it cuts through the whole band': 'More gain raises the drums in that mic as well, and brings feedback closer.',
-      'Ask the player to hit each stroke much harder': 'The dynamics are the music; fix the balance instead.',
+      'Ask the player to hit each stroke much harder': 'How hard the player strikes is part of the music; fix the balance instead.',
     },
   },
   {
     id: 'tri.ctx.studio',
     page: 'context',
-    prompt: 'An ensemble recording in one room. When does the triangle earn its own spot?',
+    prompt: 'An ensemble recording in one room. When does the triangle need its own spot mic?',
     options: ['When the main pair or overheads do not carry it well', 'As a habit, so it can be turned up later', 'When it is the loudest instrument anywhere in the room'],
     correct: 'When the main pair or overheads do not carry it well',
-    explain: 'Hear the main pair or the percussion overheads first; add a spot only for independent level, then check it with the other mics, in mono.',
+    explain: 'Hear the main pair or the percussion overheads first; add a spot only if the triangle needs its own level control, then check it with the other mics, in mono.',
     why: {
-      'As a habit, so it can be turned up later': 'A spot that is not needed adds spill and can color the sum.',
-      'When it is the loudest instrument anywhere in the room': 'Loudness is not the test; what the main mics miss is.',
+      'As a habit, so it can be turned up later': 'A spot that is not needed adds spill and can change the tone of the mix.',
+      'When it is the loudest instrument anywhere in the room': 'Loudness is not the test. Ask what the main mics are missing.',
     },
   },
   {
@@ -289,7 +289,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · Why is a live triangle spot kept out of the player’s wedge?',
     options: ['It adds feedback risk and can sound too sharp there', 'The triangle simply cannot be heard in a wedge at all', 'A wedge changes the triangle’s pitch as it rings'],
     correct: 'It adds feedback risk and can sound too sharp there',
-    explain: 'The bright, brief attack is easy to hear acoustically nearby; in a wedge it raises the feedback risk and can sound uncomfortably sharp. Send only what the player needs.',
+    explain: 'The player is close enough to hear the bright, brief attack without a monitor. In a wedge it raises the feedback risk and can sound uncomfortably sharp. Send only what the player needs.',
     why: {
       'The triangle simply cannot be heard in a wedge at all': 'It can — the question is whether it helps the player, and at what risk.',
       'A wedge changes the triangle’s pitch as it rings': 'Monitors do not change the instrument’s pitch; level and feedback are the concern.',
@@ -317,22 +317,22 @@ const scenarios: MikingScenario[] = [
     prompt: 'What would justify a second triangle mic?',
     options: ['The best single mic misses something the music needs', 'Two mics are the usual standard for a triangle', 'The triangle needs more level than one mic can give it'],
     correct: 'The best single mic misses something the music needs',
-    explain: 'One mic is often enough. A second has to earn its place — a deliberate stereo image or room in a good space — and adds spill, timing and feedback risk.',
+    explain: 'One mic is often enough. Add a second only for a clear reason, such as a deliberate stereo image or the sound of a good room. It also adds spill, a time difference and feedback risk.',
     why: {
-      'Two mics are the usual standard for a triangle': 'One well-placed mic is the usual start; a second has to earn its place.',
+      'Two mics are the usual standard for a triangle': 'One well-placed mic is the usual start; add a second only for a clear reason.',
       'The triangle needs more level than one mic can give it': 'Level comes from gain and the fader, not from another mic.',
     },
   },
   {
     id: 'tri.mix.1',
     page: 'practice',
-    prompt: 'The triangle sounds brighter this take. How do you tell if the player or the mic made it?',
+    prompt: 'The triangle sounds brighter on this take. How do you tell whether the player or the mic caused it?',
     options: ['Keep the mic still and change one thing at the source', 'Move the mic and the beater at the same time', 'Add EQ until the two takes match each other'],
     correct: 'Keep the mic still and change one thing at the source',
-    explain: 'Hold the mic steady and compare two beaters or two playing spots: if the brightness follows, it came from the player. Then compare mic positions with the source held the same.',
+    explain: 'Hold the mic steady and compare two beaters or two playing spots: if the brightness changes with them, it came from the player. Then compare mic positions with the source held the same.',
     why: {
       'Move the mic and the beater at the same time': 'Changing two things at once hides which one made the difference.',
-      'Add EQ until the two takes match each other': 'EQ hides the cause; find whether the source or the mic changed first.',
+      'Add EQ until the two takes match each other': 'EQ hides the cause; first find out whether the source or the mic changed.',
     },
   },
   cardioidNull(W),
@@ -344,8 +344,8 @@ const symptoms: Symptom[] = [
     id: 'tri.s.dull',
     observation: 'Dull, short ring',
     firstChecks: 'Is the triangle touching a hand or a thick support? Is the line in good order?',
-    options: ['Whether it hangs freely, and the line and grip', 'Turn the mic toward the triangle a little more', 'Add high-frequency EQ to bring the ring back'],
-    correct: 'Whether it hangs freely, and the line and grip',
+    options: ['How it hangs, then the line and the grip', 'Turn the mic toward the triangle a little more', 'Add high-frequency EQ to bring the ring back'],
+    correct: 'How it hangs, then the line and the grip',
     explain: 'No mic position restores overtones a poor suspension has already damped. Let it hang freely again first.',
     why: {
       'Turn the mic toward the triangle a little more': 'The ring is missing at the source; aiming cannot bring it back.',
@@ -358,19 +358,19 @@ const symptoms: Symptom[] = [
     firstChecks: 'Is the beater or the playing spot making it — or is the mic too direct?',
     options: ['The beater and spot, then a safer mic angle', 'Push the mic closer to catch more of the body', 'Cut the treble on the mixer right away'],
     correct: 'The beater and spot, then a safer mic angle',
-    explain: 'Compare suitable beaters and playing spots with the player, then a safe angle or distance — one change at a time.',
+    explain: 'Compare suitable beaters and playing spots with the player, then a mic angle or distance that stays clear of the beater — one change at a time.',
     why: {
-      'Push the mic closer to catch more of the body': 'Closer tends to give more attack, not more body.',
-      'Cut the treble on the mixer right away': 'Find whether it starts at the source or the mic before EQ.',
+      'Push the mic closer to catch more of the body': 'Moving closer tends to give more attack, not more body.',
+      'Cut the treble on the mixer right away': 'Find out whether it starts at the source or the mic before you use EQ.',
     },
   },
   {
     id: 'tri.s.rattle',
     observation: 'Clip, stand or cable rattle',
     firstChecks: 'Can you hear it in the room with the channel muted?',
-    options: ['Whether you hear it in the room when muted', 'Switch to a mic with a narrower pattern', 'Gate the channel so the rattle is cut off'],
-    correct: 'Whether you hear it in the room when muted',
-    explain: 'A rattle that happens anyway is mechanical: steady and isolate the support, and secure the cable without damping the triangle.',
+    options: ['Whether you still hear it with the channel muted', 'Switch to a mic with a narrower pattern', 'Gate the channel so the rattle is cut off'],
+    correct: 'Whether you still hear it with the channel muted',
+    explain: 'A rattle you still hear with the channel muted is mechanical: steady and isolate the support, and secure the cable without damping the triangle.',
     why: {
       'Switch to a mic with a narrower pattern': 'A rattle at the instrument is heard whatever the pattern.',
       'Gate the channel so the rattle is cut off': 'A gate would cut the ring too. Fix the mechanical cause.',
@@ -382,10 +382,10 @@ const symptoms: Symptom[] = [
     firstChecks: 'Does the instrument swing toward and away from the mic, or do the strokes differ?',
     options: ['Whether it swings, or the strokes differ', 'Compress the channel until the roll is even', 'Ask the player to roll on one bar only'],
     correct: 'Whether it swings, or the strokes differ',
-    explain: 'Rehearse the roll and cover both bars of the corner from a safe position.',
+    explain: 'A swinging triangle and uneven strokes both change the level. Rehearse the roll, then place the mic in a safe position where it hears both bars that meet at the closed corner.',
     why: {
       'Compress the channel until the roll is even': 'Processing hides a placement problem; find the physical cause first.',
-      'Ask the player to roll on one bar only': 'The roll is the player’s technique: cover both bars instead.',
+      'Ask the player to roll on one bar only': 'The roll is the player’s technique: place the mic to hear both bars instead.',
     },
   },
   tailSymptom(W),
@@ -395,10 +395,10 @@ const symptoms: Symptom[] = [
     firstChecks: 'Is the triangle-to-spill ratio too low?',
     options: ['Move the player and mic, or re-aim the pattern', 'Turn the triangle spot up much louder', 'Ask the drummer to stop playing the cymbals'],
     correct: 'Move the player and mic, or re-aim the pattern',
-    explain: 'Relocate the player and the mic, aim the pattern’s rejection at the cymbals — or use the main pickup only.',
+    explain: 'Move the player and the mic, or aim the pattern’s rejection at the cymbals. Another choice is to use only the main mics.',
     why: {
       'Turn the triangle spot up much louder': 'More gain raises the cymbals in that mic too.',
-      'Ask the drummer to stop playing the cymbals': 'The music sets what is played; change the geometry.',
+      'Ask the drummer to stop playing the cymbals': 'The music sets what is played. Change where the mic sits or points instead.',
     },
   },
   monoSymptom(W),
@@ -413,14 +413,14 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 1 · A quiet studio overdub: one triangle part with soft strokes, a roll and a damped cutoff. The room sounds good. Phantom power is available.',
     setups: [
-      { id: 'a', label: 'Small condenser about 40 cm in front and to one side, a little above, aimed at the bars', ok: true, power: 'phantom', feedback: 'A suggested starting point, clear of the beater; it needs the phantom this channel has.' },
-      { id: 'b', label: 'Small condenser about 70 cm away, seeing the whole triangle, in the good room', ok: true, power: 'phantom', feedback: 'A wider view for the shimmer — check the soft strokes and the cutoff stay clear.' },
-      { id: 'c', label: 'A mic inside the triangle’s open space, for the most level', ok: false, power: 'phantom', feedback: 'That is in the beater’s path and the rolls.' },
+      { id: 'a', label: 'Small condenser about 40 cm in front and to one side, a little above, aimed at the bars', ok: true, power: 'phantom', feedback: 'This is a suggested starting point, clear of the beater. The mic needs phantom power, which this channel has.' },
+      { id: 'b', label: 'Small condenser about 70 cm away, seeing the whole triangle, in the good room', ok: true, power: 'phantom', feedback: 'A wider view for the shimmer — check that the soft strokes and the cutoff stay clear.' },
+      { id: 'c', label: 'A mic inside the triangle’s open space, for the most level', ok: false, power: 'phantom', feedback: 'That is in the path of the beater’s strokes and rolls.' },
       { id: 'd', label: 'Ask the player to hold the triangle by its metal so it stays still', ok: false, power: 'none', feedback: 'Holding the metal damps the ring — and the player’s technique is never changed for a mic.' },
       { id: 'e', label: 'A gate on the channel to cut the room between strokes', ok: false, power: 'phantom', feedback: 'A gate would cut the ring and the damped cutoff the music needs.' },
     ],
     reasons: [DOC_REASON, CLEAR_REASON, POWER_REASON, { id: 'r.peak', label: 'Gain is set from the strongest stroke, then checked on the soft ones', role: 'optional', feedback: 'A fair reason — and good practice.' }, BRAND_REASON, PLAYER_REASON],
-    explain: 'More than one setup passes. What passes is the reasoning: a starting point measured from the triangle, outside the whole gesture, with the power the mic needs.',
+    explain: 'More than one setup passes. What counts is the reasoning: a starting point measured from the triangle, outside the whole gesture, with the power the mic needs.',
   },
   {
     id: 'tri.prac.setup2',
@@ -433,8 +433,8 @@ const setupTasks: SetupTask[] = [
       { id: 'd', label: 'A mic in the beater’s path, as close as it can get', ok: false, power: 'none', feedback: 'Never in the beater’s path — clearance comes first.' },
       { id: 'e', label: 'Ask the player to strike much harder so the mic hears it', ok: false, power: 'none', feedback: 'Harder strokes change the music; fix the balance instead.' },
     ],
-    reasons: [DOC_REASON, CLEAR_REASON, POWER_REASON, { id: 'r.null', label: 'The pattern’s rejection is aimed at the loudest monitor', role: 'optional', feedback: 'A fair live reason.' }, BRAND_REASON, PLAYER_REASON],
-    explain: 'Two setups pass. What passes is the reasoning: coverage of the real station, outside the beater’s path, powered by what this input can supply — or no spot when the shared mic carries it.',
+    reasons: [DOC_REASON, CLEAR_REASON, POWER_REASON, { id: 'r.null', label: 'The pattern’s rejection is aimed at the loudest monitor', role: 'optional', feedback: 'A fair reason for a live show.' }, BRAND_REASON, PLAYER_REASON],
+    explain: 'Two setups pass. What counts is the reasoning: a mic that covers the real station from outside the beater’s path and works without phantom power — or no spot when the shared mic carries the triangle.',
   },
 ];
 
@@ -442,8 +442,8 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: the beater strikes the base. Which part of the triangle rings?', options: ['The whole bent rod', 'Only the base', 'Only the corner by the beater'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE), then try the bar’s shapes.' },
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Off to one side of the rear'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move the mic from 30 cm to 60 cm. What changes most?', options: ['More room, less isolation', 'More attack', 'Nothing'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'The wedge sits downstage, behind and below the mic. Can a pattern’s null reach it?', options: ['Yes — with the right pattern and aim', 'No — only an omni can', 'It is already at the side'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
-  twoMic: { prompt: 'If you flip mic B’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
+  context: { prompt: 'The wedge sits downstage, behind and below the mic. Can a pattern’s null reach it?', options: ['Yes — with the right pattern and aim', 'No — only an omni can', 'The wedge is already at the mic’s side'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
+  twoMic: { prompt: 'If you flip the polarity of mic B (the second mic), what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 
 const diagnostic: DiagnosticItem[] = [
@@ -465,7 +465,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'Where is a held triangle usually struck?',
     options: ['The base, or the outside of the side by the closed corner', 'Right beside the open corner, on either of the two straight bars', 'Inside the top corner, right where the clip holds it'],
     correct: 'The base, or the outside of the side by the closed corner',
-    explain: 'The base and the outside of the side joined at the closed corner are common playing areas; players usually avoid the open corner for ordinary playing.',
+    explain: 'The base and the outside of the side that meets it at the closed corner are common playing areas; players usually avoid the open corner for ordinary playing.',
     why: {
       'Right beside the open corner, on either of the two straight bars': 'That is the spot players usually avoid for ordinary playing.',
       'Inside the top corner, right where the clip holds it': 'The clip hand is there; the base and the closed-corner side are the usual areas.',
@@ -474,13 +474,13 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'tri.q.3',
     covers: 'sound',
-    prompt: 'Why has a triangle no single fixed pitch?',
+    prompt: 'Why does a triangle have no single fixed pitch?',
     options: ['Its bar’s pitches are not whole-number multiples of the lowest', 'The open corner lets the pitch slowly leak away while it rings', 'It is retuned to a new note before each concert it plays'],
     correct: 'Its bar’s pitches are not whole-number multiples of the lowest',
-    explain: 'A struck bar rings in many shapes whose pitches are not 1 : 2 : 3 — the ear hears a shimmer, not a note.',
+    explain: 'A struck bar rings in many shapes whose pitches are not in a 1 : 2 : 3 pattern — the ear hears a shimmer, not a note.',
     why: {
-      'The open corner lets the pitch slowly leak away while it rings': 'The open corner lets the bar ring freely; the shimmer comes from its shapes.',
-      'It is retuned to a new note before each concert it plays': 'It is not tuned to a note; the shimmer is the bar’s nature.',
+      'The open corner lets the pitch slowly leak away while it rings': 'The open corner lets the bar ring freely; the shimmer comes from the many shapes the bar rings in.',
+      'It is retuned to a new note before each concert it plays': 'It is not tuned to a note; the shimmer comes from the way the bar rings.',
     },
   },
   {
@@ -489,7 +489,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'The player closes their fingers around the triangle after a note. What is that?',
     options: ['A played cutoff — part of the music', 'A mistake the mic should hide', 'A way to make the ring louder'],
     correct: 'A played cutoff — part of the music',
-    explain: 'Letting the ring decay and damping it are different musical actions. The mic should reveal the ring and the release — so no gate that cuts the tail.',
+    explain: 'Letting the ring decay and damping it are different musical actions. The mic should reveal the ring and the release, so avoid a gate that cuts the tail.',
     why: {
       'A mistake the mic should hide': 'The cutoff is played on purpose; the mic should let it be heard.',
       'A way to make the ring louder': 'Fingers on the metal stop the ring.',
@@ -499,13 +499,13 @@ const diagnostic: DiagnosticItem[] = [
     id: 'tri.q.5',
     covers: 'setting',
     critical: true,
-    prompt: 'Placing a mic near a held triangle, what comes before every distance?',
+    prompt: 'When you place a mic near a held triangle, what comes first?',
     options: ['The beater’s path, the rolls and both hands', 'The exact distance that the starting point names', 'The shortest cable run back to the stage box'],
     correct: 'The beater’s path, the rolls and both hands',
     explain: 'Clearance takes priority over every number: keep the capsule, stand and cable outside the whole gesture.',
     why: {
       'The exact distance that the starting point names': 'The numbers are starting points; the gesture’s clearance comes first.',
-      'The shortest cable run back to the stage box': 'A tidy cable matters, but never before the player’s space.',
+      'The shortest cable run back to the stage box': 'A tidy cable matters, but never more than the player’s space.',
     },
   },
   quickHearing(W),
@@ -528,7 +528,7 @@ export const I06A_LESSON: Lesson = {
   setupTasks,
   predictions,
   orient: [
-    { title: 'WHAT IT IS', text: 'A steel rod bent into a triangle, with one corner left open. It hangs freely from a clip by a thin line and is struck with a steel beater. The metal itself vibrates: an idiophone.', src: 'PAS-ECV01' },
+    { title: 'WHAT IT IS', text: 'A steel rod bent into a triangle, with one corner left open. It hangs freely from a clip by a thin line and is struck with a steel beater. The metal itself vibrates to make the sound, so the triangle is called an idiophone.', src: 'PAS-ECV01' },
     { title: 'WHERE YOU MEET IT', text: 'In orchestras, concert bands and percussion sections, in the studio and on stage — often one of several small instruments a percussionist moves between. (Whole percussion sections and the orchestra are in Miking Lab 5: Ensembles & Voice.)', src: 'LESSON-TRI' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'Bright accents, a long shimmering ring, rolls inside a closed corner — and cutoffs, when the player closes their fingers around it. The end of each note is played too.', src: 'PAS-1906' },
     { title: 'ITS SIZE', text: 'Concert triangles run from about 10 to 30 cm (4–12 in) a side; 15–23 cm (6–9 in) is typical. This lab draws an 8 in (20 cm) triangle of ½ in (13 mm) steel rod.', src: 'PAS-ECV01' },
@@ -536,29 +536,29 @@ export const I06A_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'The beater strikes', text: 'The steel beater strikes the base with a push away from the player. That brief contact is where the ATTACK begins.', byVariant: { mounted: 'A beater (or two) strikes a lower side of the mounted triangle. That brief contact is where the ATTACK begins.' } },
-      { title: 'The bar bends', text: 'The rod bends in its lowest shapes — drawn here much larger than it really moves. The triangle is a bar, bent around two corners.' },
+      { title: 'The bar bends', text: 'The rod bends in its lowest shapes. The movement is drawn here much larger than it really is. The triangle is a bar, bent around two corners.' },
       { title: 'It rings in many shapes', text: 'The whole rod rings in many shapes at once. Their pitches are not whole-number multiples of the lowest, so the ear hears a bright shimmer — no single fixed pitch.' },
       { title: 'Sound leaves all around', text: 'Sound leaves all along the rod, in many directions. Hanging freely from its line, it rings on — until the player lets it fade or closes their fingers around it.' },
     ],
-    attack: 'The start of each stroke: the steel beater’s brief contact with the bar. A mic close to where the beater lands, or aimed straight at it, tends to hear more of a metallic tick; the beater and the spot change it before the mic does.',
-    body: 'The long ring after the stroke: the whole bent bar shimmering, from all along its length — until the player lets it fade or damps it. A mic aimed at the whole triangle hears attack and ring together. Tendencies — triangles, beaters and players vary.',
+    attack: 'The start of each stroke: the steel beater’s brief contact with the bar. A mic close to where the beater lands, or aimed straight at it, tends to hear more of a metallic tick; the beater and the playing spot change it before the mic does.',
+    body: 'The long ring after the stroke: the whole bent bar shimmering, from all along its length — until the player lets it fade or damps it. A mic aimed at the whole triangle hears attack and ring together. These are tendencies: triangles, beaters and players vary.',
     head: { diameterMm: 203.2, rods: 0, label: 'an 8 in triangle', strikeSrc: 'PAS-1906' },
   },
   setting: {
     items: [
       { id: 'triangle', label: 'the triangle, in front of the chest', short: 'TRIANGLE', note: 'Hung from its clip out in front of the player’s chest, the open corner on the player’s left. The beater works on the player’s right, the clip hand above.', prov: { kind: 'illustrative', reason: 'a typical hold: the posture is a drawing default' }, tag: 'THE INSTRUMENT', scene: 'all' },
-      { id: 'player', label: 'the player, the beater and both hands', short: 'PLAYER', note: 'The beater, rolls inside the closed corner, the damping fingers and the clip hand: their whole path is the player’s space. No mic, stand or cable in it.', prov: { kind: 'illustrative', reason: 'a standing player: a drawing default' }, tag: 'KEEP CLEAR', scene: 'all' },
+      { id: 'player', label: 'the player, the beater and both hands', short: 'PLAYER', note: 'The beater, rolls inside the closed corner, the damping fingers and the clip hand: their whole path is the player’s space. Keep every mic, stand and cable out of it.', prov: { kind: 'illustrative', reason: 'a standing player: a drawing default' }, tag: 'KEEP CLEAR', scene: 'all' },
       { id: 'wedge', label: 'a floor wedge downstage', short: 'WEDGE', note: 'Live, a floor monitor on the audience side, facing back toward the player — behind a mic that faces the triangle, where a pattern’s null can help.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'MONITOR', scene: 'stage' },
       { id: 'band', label: 'the drums and louder players', short: 'DRUMS · BAND', note: 'Cymbals and drums nearby are far louder than a triangle: the reason for a closer directional spot — or a better stage balance.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'SPILL', scene: 'stage' },
       { id: 'audience', label: 'the audience and the PA', short: 'AUDIENCE · PA', note: 'Listen from here first, without amplification. The mic usually comes from this side.', prov: { kind: 'illustrative', reason: 'direction only' }, tag: 'MIC SIDE', scene: 'stage' },
-      { id: 'room', label: 'the room', short: 'THE ROOM', note: 'In a good, quiet room, a wider mic can add the shimmer’s space. Record the pauses too: clip noises and the room show up there.', prov: { kind: 'illustrative', reason: 'a generic room' }, tag: 'ROOM SOUND', scene: 'studio' },
+      { id: 'room', label: 'the room', short: 'THE ROOM', note: 'In a good, quiet room, a wider mic can add a sense of space around the shimmer. Record the pauses too: clip noises and the room show up there.', prov: { kind: 'illustrative', reason: 'a generic room' }, tag: 'ROOM SOUND', scene: 'studio' },
     ],
-    stage: 'LIVE: monitors, louder players and a PA. A quiet stage may need no triangle spot; a loud one a closer directional spot, outside the beater’s path, with its null toward the loudest wedge.',
-    studio: 'STUDIO: time to compare, and a room that may add the shimmer’s space — one mic is often enough. Record the whole phrase, pauses included.',
+    stage: 'LIVE: monitors, louder players and a PA. A quiet stage may need no triangle spot. A loud one may need a closer directional spot, outside the beater’s path, with its null toward the loudest wedge.',
+    studio: 'STUDIO: time to compare, and a room that may add a sense of space around the shimmer. One mic is often enough. Record the whole phrase, pauses included.',
   },
   diagnostic,
   practice: {
-    task: 'Keep the suspension freely hanging and safe, keep the equipment clear of the whole gesture, tell the player’s tone from the mic’s balance, and choose a studio or live setup that passes the real passage. With a player’s agreement, log what you tried below.',
+    task: 'Keep the triangle hanging safely and freely, and keep the equipment clear of the whole gesture. Work out which changes in the sound come from the player and which come from the mic. Then choose a studio or live setup that works for the real passage. With a player’s agreement, log what you tried: use the OBSERVATION SHEET in the next step, Mixed review.',
     fields: [
       { id: 'inst', label: 'Triangle (size, how it hung, beater)', kind: 'text' },
       { id: 'played', label: 'How it was played', kind: 'choice', choices: ['held', 'mounted', 'both in the piece'] },
@@ -576,7 +576,7 @@ export const I06A_LESSON: Lesson = {
   ],
   live: {
     wedges: [
-      { id: 'wedge', label: 'a floor wedge downstage, facing back toward the player', short: 'WEDGE', p: { x: 1600, y: 0, z: -350 }, lift: 150, faces: { x: -1, y: 0, z: 0.2 }, note: 'On the audience side, behind a mic that faces the triangle — the case a pattern’s null can help with.', prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' } },
+      { id: 'wedge', label: 'a floor wedge downstage, facing back toward the player', short: 'WEDGE', p: { x: 1600, y: 0, z: -350 }, lift: 150, faces: { x: -1, y: 0, z: 0.2 }, note: 'It sits on the audience side, behind a mic that faces the triangle, so a pattern’s null can help here.', prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' } },
       { id: 'side', label: 'a side-fill monitor across the stage', short: 'SIDE FILL', p: { x: 300, y: 0, z: 1600 }, lift: 150, faces: { x: 0, y: 0, z: -1 }, note: 'Off to the player’s right, out to the mic’s side: a cardioid’s null cannot reach it, but a supercardioid’s, turned toward it, can. Distance and level still do most of the work.', prov: { kind: 'illustrative', reason: 'a typical stage layout' } },
     ],
   },

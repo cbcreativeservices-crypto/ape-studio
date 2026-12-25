@@ -68,8 +68,8 @@ const ULTRA = 'Never emit unverified ultrasound for a demonstration: inaudible i
 
 const F16Before = makeBeforePage({
   points: [
-    { title: 'THE MEDIUM AND THE QUANTITY', text: 'Name them before placing a sensor: airborne pressure at several points, the direction a sound arrives from, a map of a source region, the intensity through a surface, pressure under water, or ultrasonic events.' },
-    { title: 'THE ORIGIN AND THE AXES', text: 'Mark a coordinate origin, the array’s axes, the source region and the obstacles. Write down each sensor’s identity, position, orientation, support, the environment, the sampling and the timing.' },
+    { title: 'THE MEDIUM AND THE QUANTITY', text: 'Before placing a sensor, name the medium (air or water) and the quantity you will measure: airborne pressure at several points, the direction a sound arrives from, a map of a source region, the intensity through a surface, pressure under water, or ultrasonic events.' },
+    { title: 'THE ORIGIN AND THE AXES', text: 'Mark a coordinate origin, the array’s axes, the source region and the obstacles. Write down each sensor’s identity, position, orientation and support. Write down the environment, the sampling and the timing too.' },
     { title: 'ONE CLOCK, MATCHED CHANNELS', text: 'Record every element on one synchronized clock. Check the sensitivity, the response and the matching; phase and time offsets matter even when each element looks fine alone. Keep the raw channels.' },
     { title: 'A KNOWN SOURCE FIRST', text: 'Check with a known stationary source at a modest, agreed level: the channel order, the timing and — for a map — how well it lines up with the picture.' },
   ],
@@ -90,9 +90,9 @@ function F16Microphone({ lesson, answers, onAnswered, onInteractive, interactive
     onPass: pass,
     words: {
       title: 'The array chain',
-      badge: 'Elements, clock, geometry, processing · amber = does not suit this question, with why',
+      badge: 'Elements, clock, geometry, processing · amber = does not suit this question, with the reason',
       looking: 'A two-element array',
-      prompt: 'Pick a QUESTION — which heard it first, or which hears it louder — then each link.',
+      prompt: 'Pick a QUESTION: which element heard the click first, or which one hears the side source louder. Then pick each link.',
       done: 'This chain answers the question:',
     },
   });
@@ -114,7 +114,7 @@ function F16Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       answers,
       onAnswered,
       <Card>
-        <Point title="BEAMFORMING AND HOLOGRAPHY">A beamformer steers synchronized channels toward a direction, usually most useful in the highs; near-field holography scans a dense plane close to the source, for the lows and the near field. Different geometries, different bands — one does not stand in for the other.</Point>
+        <Point title="BEAMFORMING AND HOLOGRAPHY">A beamformer steers synchronized channels toward a direction, and it is usually most useful in the highs. Near-field holography scans a plane of closely spaced points near the source, for the lows and the near field. They use different geometries and suit different bands, so one cannot replace the other.</Point>
       </Card>,
     ),
   ];
@@ -142,8 +142,8 @@ function F16Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
       answers,
       onAnswered,
       <Card>
-        <Point title="A SURVEY IS A METHOD">For a source’s sound power, a qualified operator measures the normal component over an enclosing surface — at points or by scanning — under the chosen method and its validity indicators. A quick pass over one panel is a localization aid, not a sound-power figure.</Point>
-        <Point title="BACKGROUND IS NOT HARMLESS">Intensity can help in some rooms, but outside sources, changing fields, a poor phase match or the wrong band can invalidate a result.</Point>
+        <Point title="A SURVEY IS A METHOD">For a source’s sound power, a qualified operator measures the part of the energy flow that points straight out through an enclosing surface — at points or by scanning — under the chosen method and its validity indicators. A quick pass over one panel can help you find a source, but it does not give a sound-power figure.</Point>
+        <Point title="BACKGROUND SOUND MATTERS">Intensity can help in some rooms, but outside sources, changing fields, a poor phase match or the wrong band can invalidate a result.</Point>
       </Card>,
     ),
   ];
@@ -186,7 +186,7 @@ function F16TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
       answers,
       onAnswered,
       <Card>
-        <Point title="BEFORE A SPECIALIST PROJECT">On paper first: the medium, the reference pressure or the band, the sensor, its calibration, the permissions, the placement record — and one claim the setup cannot support.</Point>
+        <Point title="BEFORE A SPECIALIST PROJECT">First put these on paper: the medium, the reference pressure or the band, the sensor, its calibration, the permissions, the placement record, and one claim the setup cannot support.</Point>
       </Card>,
     ),
   ];

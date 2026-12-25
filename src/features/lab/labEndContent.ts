@@ -62,15 +62,15 @@ export type LabEndContent = {
 // The two lines every Miking family shares (MIKING_END_GUIDE's "what this
 // teaches"): the same order of decisions, and starting points, not rules.
 const MIKING_ORDER =
-  'Miking follows the same order every time: find where the sound leaves, compare starting setups, choose the mic by its properties, then place it and keep it clear.';
-const MIKING_STARTS = 'Every position is a suggested starting point, and more than one setup can work, each for reasons that can be named.';
+  'Miking follows the same order every time: find where the sound leaves, compare starting setups, choose the mic by its properties, then place it clear of everything around it.';
+const MIKING_STARTS = 'Every position is a suggested starting point. More than one setup can work, and each one has clear reasons behind it.';
 
 export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   // ══ AUDIO FUNDAMENTALS · SOUND ═══════════════════════════════════════════
   af_amplitude: {
     recap: [
       'Every Academy display uses one color language for level: cooler colors mean less, warmer colors mean more, on each display’s own scale.',
-      'Amplitude is how big the swings are; level is that size read as a number, counted in dB (decibels).',
+      'Amplitude is how big a wave’s swings are; level is that size read as a number, counted in dB (decibels).',
       'For the same signal, PEAK reads higher and hotter than RMS, a kind of average.',
       'A waveform shows amplitude over time, a spectrum shows strength across frequency, and a spectrogram shows both at once.',
       'The color scale is a learning aid; real equipment and software use many color schemes.',
@@ -80,10 +80,10 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   af_foundations: {
     recap: [
       'Sound is a pattern of pressure changes traveling through air: each molecule only rocks around its home spot while the pattern moves on.',
-      'Amplitude is the size of the vibration and frequency its rate; equal amplitude is not equal loudness, because ears have a curve.',
-      'Doubling the frequency halves the wavelength and raises the pitch one octave: pitch is a ratio.',
+      'Amplitude is the size of the vibration and frequency its rate; equal amplitude is not equal loudness, because ears hear some frequencies better than others.',
+      'Doubling the frequency halves the wavelength and raises the pitch one octave: a step in pitch is a ratio of frequencies.',
       'Phase decides whether two copies of a sound add or cancel.',
-      'Harmonics stack into a tone’s character, its timbre, and every sound can be described as a sum of sines.',
+      'The mix of harmonics gives a tone its character, called timbre, and every sound can be described as a sum of sine waves.',
     ],
     next: { route: 'FoundationsPlayground', title: 'Sound Playground', why: 'every Foundations control acting on one sound at once' },
   },
@@ -99,9 +99,9 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   },
   af_mic_principles: {
     recap: [
-      'A mic is a small generator with a direction: it turns sound into a voltage, and its pickup pattern is a map of where it hears.',
+      'A mic is a small generator: it turns sound into a voltage, and its pickup pattern is a map of the directions it hears best.',
       'A mic’s null, the direction it hears least, decides what it ignores.',
-      'Distance sets the voice-to-room balance: close sound means more direct sound than room, not just more level.',
+      'Distance sets the voice-to-room balance: a close mic picks up more voice than room, not just a higher level.',
       'Directional mics get bassier up close, and off-axis sound is duller as well as quieter.',
       'Cupping a mic erases its null and invites feedback, the howl of a mic hearing its own speaker.',
     ],
@@ -113,7 +113,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'Sound reflects, is absorbed, scatters and bends, and bass behaves differently from highs at every step.',
       'Two copies of one sound add in some places and at some frequencies and cancel in others: interference, comb filtering and room modes.',
-      'One loudspeaker sounds different at every seat; aim, array length, delay and polarity change where its sound goes.',
+      'One loudspeaker sounds different at every seat. In a system of several loudspeakers, aim, array length, delay and polarity change where the sound goes.',
       'Moving a mic, a speaker or a listener often fixes what EQ can’t.',
     ],
     next: { route: 'MeterLab', title: 'Visual Audio Analysis', why: 'what each meter and display shows about a signal' },
@@ -122,7 +122,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'A loudspeaker works like a flashlight for sound: its position, aim and pattern decide who stands in the beam.',
       'A narrow pattern reaches deeper, while a wide one is quieter at every distance.',
-      'Height plus down-tilt evens out the front and back rows, which is why speakers fly.',
+      'Height plus down-tilt evens out the level between the front and back rows, which is why speakers are often flown (hung overhead).',
       'Where one box can’t reach everyone, front fills cover the front rows and time-aligned delay speakers cover the back.',
     ],
     next: { route: 'CableInstallLab', title: 'Cable Dressing & Installation', why: 'how professionals route, support and protect the cable to every speaker' },
@@ -142,7 +142,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   af_digital_audio: {
     recap: [
       'A converter measures a voltage two separate ways: in time (sample rate, which sets bandwidth) and in level (bit depth, which sets the noise floor).',
-      'A tone above Nyquist, half the sample rate, folds down as an alias, so the filter must come before sampling.',
+      'A tone above Nyquist, half the sample rate, folds down as an alias, so the anti-aliasing filter must come before sampling.',
       'A DAC outputs one smooth wave, not stair steps, and a peak can hide between samples.',
       'Clipping at or before the converter is permanent: floating point can’t repair it.',
       'Jitter is the right voltage measured at the wrong moment, and it matters only where a clock times a conversion.',
@@ -157,7 +157,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Every meter answers one question. Peak: will it clip? VU and LUFS: how loud does it feel? Spectrum: which frequencies? Correlation: will it survive mono?',
       'Peak, VU and LUFS meters read the same sound differently, so engineers read several displays together.',
       'A spectrum, a spectrogram and a waterfall are read by their axes first: what runs across, and what runs up.',
-      'Level and decay are different things: EQ changes how high a frequency stands, treatment changes how long it lasts.',
+      'Level and decay are different things: EQ changes how high a frequency stands, and room treatment changes how long it lasts.',
       'A correlation near −1, or a lot of Side, can make a mix thin out or cancel in mono.',
     ],
     next: { route: 'SignalChainLab', title: 'Signal Chain Builder', why: 'how one processor’s output becomes the next one’s input' },
@@ -167,19 +167,19 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Each stage works on what the one before hands it, so switching one unit in changes what every later unit does.',
       'EQ placed before a compressor changes what the compressor reacts to.',
       'This rack’s order is fixed, but most engineers gate before they compress, so the compressor doesn’t lift the noise the gate is there to remove.',
-      'The limiter goes last, and GR shows how many decibels COMP, GATE and LIMIT are turning down.',
+      'The limiter goes last. GR (gain reduction) shows how many decibels COMP, GATE and LIMIT are turning the sound down.',
     ],
     next: { route: 'CableLab', title: 'Cable & Connector Fundamentals', why: 'what travels on each cable, and what a connector does and doesn’t tell you' },
   },
   af_cables: {
     recap: [
       'Cables in an audio system carry twelve different kinds of thing, from a mic’s few thousandths of a volt to loudspeaker current, data, clock and AC power.',
-      'Professionals name what travels first, because its level and kind decide the cable; the connector comes after.',
-      'XLR is not automatically a mic, and TRS is not automatically stereo or balanced: the wiring and the gear decide.',
+      'Professionals start by naming what travels on the cable, because its level and kind decide which cable to use; the connector comes after.',
+      'An XLR connector does not automatically carry a mic signal, and a TRS plug is not automatically stereo or balanced: the wiring and the gear decide.',
       'Identical connectors can hide cables built for different jobs, and an instrument cable must never stand in for a speaker cable.',
       'Each AC conductor has one role, line (hot), neutral or safety ground, and lifting the safety ground is never the cure for hum.',
     ],
-    next: { route: 'ConnectorSelectLab', title: 'Audio Connectors & Cable Selection', why: 'the right cable for each real system, and the fault when it hides' },
+    next: { route: 'ConnectorSelectLab', title: 'Audio Connectors & Cable Selection', why: 'the right cable for each real system, and how to find a hidden fault' },
   },
   'connector-select': {
     recap: [
@@ -202,14 +202,14 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Hearing exposure adds up across the whole day: in the lab’s model, one hour at 91 dBA uses half of the recommended daily dose.',
       'Protective equipment is matched to the hazard and never stands in for removing the hazard.',
       'A load that stands upright is not necessarily stable or approved, and rigging and work at height need the right equipment, training, authorization and a verified plan.',
-      'Fatigue, weather and electrical hazards are safety issues that the show never outranks, and speaking up is part of professional teamwork.',
+      'Fatigue, weather and electrical hazards are safety issues. Safety always comes before the show, and speaking up is part of professional teamwork.',
     ],
     next: { route: 'GroundingElectricalLab', title: 'Grounding & Electrical Fundamentals', why: 'how electricity, power and grounding behave in an audio system' },
   },
   'grounding-electrical': {
     recap: [
       'Electricity follows every conductive path open to it, including a person; signal and power do different jobs and are never treated as the same thing.',
-      'A supply or cord is right only when every item on the label matches, and power is planned from nameplate currents, never from free outlets.',
+      'A supply or cord is right only when every item on its label matches what the gear needs, and power is planned from nameplate currents, never by counting free outlets.',
       'Protective earth (PE) carries fault current back to the source, so it is never removed or repurposed to solve noise; noise has signal-side fixes.',
       'Balance comes from matched impedances, not from the plug, and a shield connected to pin 1 at both ends is the standard.',
       'A hum or buzz is evidence to test, not a verdict: hazard check first, then one change at a time in the signal path, with a written record.',
@@ -218,20 +218,20 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   },
   af_cable_install: {
     recap: [
-      'Installation is a chain of decisions, route, support, protection, separation, identity and inspection, not neat-looking wire.',
+      'Installation is a chain of decisions about route, support, protection, separation, identity and inspection. Neat-looking wire is not enough.',
       'Every rule has a source: a code or regulation, an industry standard, a manufacturer requirement or professional practice.',
       'Bend, tension and restraint limits belong to each specific cable, and sag grows with the square of the gap between supports.',
-      'No single separation distance keeps signal cable quiet; power and signal stay apart, and cross near a right angle where they must meet.',
-      'A cable’s identity is labels at both ends plus records that match reality, with service slack planned, not left over.',
+      'No single separation distance keeps every signal cable quiet; power and signal stay apart, and where they must cross, they cross at close to a right angle.',
+      'A cable is identified by labels at both ends and by records that match reality. Its service slack is planned, not just what is left over.',
     ],
     next: { route: 'StagePlotLab', title: 'Stage Plot and Channel Designer', why: 'the stage plot and input list a venue’s engineer works from' },
   },
   patchbay: {
     recap: [
       'On most bays, the top jack is the source and the bottom jack is the destination.',
-      'Thru pairs connect nothing until you patch; full-normal pairs break on either jack; common half-normal pairs break only on the bottom jack.',
+      'Thru pairs connect nothing until you patch. A plug in either jack breaks a full-normal connection, but only a plug in the bottom jack breaks a common half-normal one.',
       'A normal is a spring contact inside the jack, and a plug physically opens it.',
-      'On a common half-normal pair, a top plug taps a copy without interrupting; a bottom plug replaces the source.',
+      'On a common half-normal pair, a top plug taps a copy without interrupting the signal; a bottom plug replaces the source.',
     ],
     next: { route: 'BeginningMixingLab', title: 'Beginning Mixing', why: 'a repeatable mixing process, from session prep to a balanced stereo mix' },
   },
@@ -239,7 +239,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'Gain staging means a healthy level at every stage: high enough above the noise, low enough below overload.',
       'Input gain is the first and most important gain decision, and its right setting depends on the source.',
-      'Hiss and clipping made early travel downstream; a fader lowers the level but can’t remove clipping made before it.',
+      'Hiss and clipping that start early in the chain travel downstream; a fader lowers the level but can’t remove clipping made before it.',
       'A problem is fixed at the stage where it starts, found by checking one stage at a time for the first place it appears.',
     ],
     next: { route: 'DigitalLab', title: 'Digital Audio Systems', why: 'how sound becomes numbers in a computer, and back again' },
@@ -248,10 +248,10 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   // ══ ADVANCED TRAINING · MIXING ═══════════════════════════════════════════
   'mixing-beg': {
     recap: [
-      'Mixing is a sequence of listening decisions, not a stack of plugins: every move changes level, frequency, left-right place, distance or change over time.',
+      'Mixing is a sequence of listening decisions, not a stack of plugins: every move changes level, frequency, left-right place, distance or movement over time.',
       'This lab’s suggested order: prepare, know the signal path, keep headroom, balance, subtract, pan, EQ, compress, add space, route, automate, check and export.',
-      'Headroom is the space between your peaks and the 0 dBFS ceiling, and louder tends to sound better, so levels are matched before comparing.',
-      'Cue sends are usually pre-fader and effect sends post-fader; conventions vary by desk.',
+      'Headroom is the space between your peaks and the 0 dBFS ceiling. Louder tends to sound better, so levels are matched before comparing.',
+      'Cue sends are usually pre-fader and effect sends post-fader; conventions vary from mixer to mixer.',
       'A mix is finished only after checks: matched bypass, references, quiet listening, mono and several playback systems.',
     ],
     next: { route: 'AdvancedMixingLab', title: 'Advanced Mixing', why: 'complex routing, parallel paths, phase, translation, stems and delivery' },
@@ -262,7 +262,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Shared processing needs a shared audio path: one compressor on the summed kit reacts to every drum at once.',
       'Parallel processing keeps the untouched signal in charge, with a processed copy underneath.',
       'Two mics at different distances hear one source at different times; added together, they cancel some frequencies (comb filtering), and a polarity flip can’t undo the delay.',
-      'Width added by turning up the side is energy a mono fold can’t keep.',
+      'Width added by turning up the side signal disappears when the mix is folded to mono.',
     ],
     next: { route: 'MasteringLab', title: 'Mastering Lab: From Final Mix to Release', why: 'the last listening, decision and delivery stage after the mix' },
   },
@@ -270,7 +270,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'Mastering is the last listening, decision and delivery stage, and it works on the finished stereo program, never on the separate tracks inside it.',
       'A problem with one element inside the mix calls for a mix revision, because a stereo master can’t single out one instrument.',
-      'Louder isn’t better, only louder, so fair comparisons happen at matched loudness.',
+      'Louder often sounds better even when it isn’t, so fair comparisons are made at matched loudness.',
       'Every judgment depends on the room and one moderate, repeatable monitoring level measured with a meter.',
       'A master is finished only when the right files reach the destination and pass a final check on the files themselves.',
     ],
@@ -280,7 +280,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'Each music style’s audience expects something different from a mix.',
       'Every mix decision follows from what that audience listens for: balance first, then EQ, compression, effects, vocals and loudness.',
-      'Reading styles side by side shows what one style puts up front and another keeps in the background.',
+      'Comparing the guides shows what one style puts up front and another keeps in the background.',
       'Every value is a suggested starting point, not a rule: check against a reference in the style, matched in level.',
     ],
     next: { route: 'GameAudioLab', title: 'Game Audio Lab', why: 'sound for a game: events, distance, music, dialogue and the mix' },
@@ -292,7 +292,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Pre-production decides what is made, for whom, by whom, when, for how much and how it is captured, before anyone records.',
       'A production is defined by its purpose, audience, scope, one approver and a checkable meaning of “finished”, before any gear is chosen.',
       'Every deliverable needs a format, a destination and a specification set by that destination.',
-      'The input list is the document everything on the day is patched from: each source, how it is captured, and its channel.',
+      'On production day, everything is patched from the input list: each source, how it is captured, and its channel.',
       'A plan is ready when its decisions are made and its blockers fixed or accepted in writing by a named person; a high score can’t outrank a blocker.',
     ],
     next: { route: 'GameAudioLab', title: 'Game Audio Lab', why: 'how a game asks for sound, and how the audio side answers' },
@@ -300,9 +300,9 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   postprod: {
     recap: [
       'Post-production is a chain of jobs in order: organize, edit, build, mix, finish to the specification, deliver and archive.',
-      'The originals are protected first, and a copy is proven by its content, a checksum, not a file count, before the cards are cleared.',
+      'The originals are protected first. Before the memory cards are cleared, each copy is proven by a checksum calculated from its content, not by a file count.',
       'Recorders on free-running clocks drift apart, so sync is checked at the end of the longest file.',
-      'A null test plays the stems against the approved mix with polarity flipped: if they match, the sum is silence.',
+      'A null test plays the stems against the approved mix with its polarity flipped: if they match, the sum is silence.',
       'Exported, uploaded, received, verified and accepted are five different steps; only accepted means delivered.',
     ],
     next: { route: 'GameAudioLab', title: 'Game Audio Lab', why: 'how a game asks for sound, and how the audio side answers' },
@@ -354,7 +354,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   },
   'sound-systems-troubleshoot': {
     recap: [
-      'A symptom already tells you which stations work, so the walk starts where the doubt begins, not always at the microphone.',
+      'A symptom already tells you which stations work, so start checking at the first station you are unsure of, not always at the microphone.',
       'Reading each station in signal order and stopping at the first change finds the fault with the fewest checks.',
       'Clipping, hum and over-compression are added at one stage and inherited by every later one.',
       'In a routing fault nothing is broken: the signal is healthy, but a send, an assignment or a patch points it to the wrong place.',
@@ -364,7 +364,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   },
   'dj-systems': {
     recap: [
-      'A real booth works in order: safe level and time first, then the path from player through cable and mixer to the PA.',
+      'Work through a real booth in order: set a safe listening level and time limit first, then follow the path from player through cable and mixer to the PA.',
       'A turntable needs a phono stage, which lifts a very weak signal by about 36 dB.',
       'Headphone cue is a private, pre-fader feed: the next track is heard and prepared while the room hears the other deck.',
       'Trim sets how much signal enters the channel; the fader only sets how much of it goes to the mix.',
@@ -377,7 +377,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A stage plot is drawn from above with the audience at the bottom; stage right is the performer’s right, on the left of the drawing.',
       'A source is not an input: a drum kit can need six inputs, a stereo source needs two, and an acoustic instrument can need none.',
       'A mix is what a performer hears and a monitor device is what plays it; one mix can feed several devices.',
-      'A packet joins the stage plot, input list and monitor plan from one revision, and an open question is printed, not hidden.',
+      'A packet puts the stage plot, input list and monitor plan in one document, all from the same revision. Any open question is printed, not hidden.',
       '“Ready to advance” means the document is prepared for discussion, not that the venue has agreed.',
     ],
     next: { route: 'DJSystemsLab', title: 'DJ Systems Lab', why: 'a two-deck booth as one chain, from player to PA' },
@@ -387,9 +387,9 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   // Lines 1–2 are GA_END_GUIDE.teaches lines 1–2 (SHARED_API.md S2 §3).
   'game-audio': {
     recap: [
-      'Game sound is built from behaviors that wait to be asked for: events start sounds, and switches, states and parameters shape them.',
+      'Game sounds wait until the game asks for them: events start them, and switches, states and parameters shape them.',
       'Every sound has a place in a mix and a share of a budget; priority decides what is stopped first.',
-      'A positioned sound needs an emitter, where it comes from, and a listener, where it is heard from and which way it faces.',
+      'A positioned sound needs an emitter, which marks where the sound comes from, and a listener, which marks where the ears are and which way they face.',
       'A blocked direct path, sound through a wall, reflections, reverberation and bending through a doorway are five different things.',
       'A networked game usually sends events, not audio, so each machine plays the sound for its own listener.',
     ],
@@ -418,7 +418,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'An EQ band has three settings: frequency is where it works, gain is how much, and Q is how wide.',
       'The Q number and the width move in opposite directions: Q = center frequency ÷ bandwidth, so a bigger Q is a narrower band.',
-      'A high-pass filter has no gain: it removes one end at a slope, a rate in dB per octave.',
+      'A high-pass filter has no gain setting: it cuts the lows below its cutoff at a slope, a rate in dB per octave.',
       'A boost uses up headroom, so cutting a problem is often cleaner; a parametric band reaches a problem a graphic EQ’s fixed bands can miss.',
     ],
     next: { route: 'EqLabHome', title: 'EQ Lab', why: 'seeing, shaping and diagnosing frequency content, module by module' },
@@ -431,7 +431,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Real EQs run several filters at once, and the combined curve, not any single band, is what the signal gets.',
       'A diagnosis is a method: where first, then how much, then how wide.',
     ],
-    next: { route: 'CompressionLab', title: 'Compression', why: 'from which frequencies are loud to when the sound is loud' },
+    next: { route: 'CompressionLab', title: 'Compression', why: 'controlling how loud the sound is from moment to moment' },
   },
 
   // ══ ADVANCED TRAINING · DYNAMICS ═════════════════════════════════════════
@@ -439,7 +439,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'A compressor turns down level that goes over the threshold, and the ratio sets how hard.',
       'Attack and release set how fast it grabs the hit and lets go of the tail.',
-      'GR, gain reduction, shows how many dB it is turning down right now.',
+      'GR, gain reduction, shows how many dB the compressor is turning the sound down right now.',
       'Makeup gain sets the output level, so compressed and uncompressed sound are compared at matched level.',
     ],
     next: { route: 'GateLab', title: 'Gate / Expander', why: 'the processor that works on the other side of the threshold' },
@@ -447,7 +447,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   gate: {
     recap: [
       'A gate turns down sound that falls below its threshold; sound above the threshold passes unchanged.',
-      'RANGE sets how far a closed gate turns the sound down: a partial floor lets leakage duck instead of vanishing.',
+      'RANGE sets how far a closed gate turns the sound down: a partial RANGE lowers bleed from other instruments instead of removing it.',
       'HOLD stops a gate from chattering when a decaying note hovers at the threshold. A longer RELEASE only makes each close gentler.',
     ],
     next: { route: 'LimiterLab', title: 'Limiter', why: 'a ceiling on your level: the compressor with its ratio pushed toward infinity' },
@@ -457,7 +457,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A limiter puts a ceiling on level: like a compressor with its ratio pushed toward infinity, it pulls anything over the ceiling down to it.',
       'GR shows how far the input sits over the ceiling, and a GR of 0 is fine.',
       'Engineers put nothing after a limiter that could raise the level again.',
-      'Playback and MP3 encoding rebuild the smooth wave, so a final master uses true-peak detection and leaves a margin.',
+      'When playback or MP3 encoding rebuilds the smooth wave, its peaks can rise above the samples, so a final master uses true-peak detection and leaves a margin.',
     ],
     next: { route: 'SmartProcessorsLab', title: 'Smart Processors Lab', why: 'processors that listen first, starting with the de-esser' },
   },
@@ -465,11 +465,11 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'Sibilance is the hiss of S, SH and CH: an S sits mostly at 4–10 kHz, SH and CH nearer 2–5 kHz.',
       'A de-esser is a compressor with a filtered ear: the filter steers only the decision, not the sound.',
-      'It acts only while there is an S; a static EQ cut would dull every vowel too.',
+      'A de-esser acts only while there is an S; a static EQ cut would dull every vowel too.',
       'Threshold decides when it acts and Range limits how far; a suggested starting Range is 4–6 dB.',
-      'Broadband ducks the whole voice on each S; split-band touches only the hiss, and pushed too far turns an S into a TH.',
+      'Broadband ducks the whole voice on each S; split-band touches only the hiss, but pushed too far, it turns an S into a TH.',
     ],
-    next: { route: 'DelayLab', title: 'Delay', why: 'from level over time to time itself: echoes, slapback and feedback' },
+    next: { route: 'DelayLab', title: 'Delay', why: 'an effect that works on time itself: echoes, slapback and feedback' },
   },
 
   // ══ ADVANCED TRAINING · TIME EFFECTS ═════════════════════════════════════
@@ -478,7 +478,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A delay plays a copy of your sound back later as separate echoes: TIME sets the gap, FDBK how slowly the repeats fade.',
       'Feedback changes how many repeats there are and how slowly they fade, never their spacing.',
       'A delay time can follow the tempo: one beat lasts 60,000 ÷ BPM milliseconds.',
-      'A slapback lands about 60–150 ms behind the sound and does not come back again.',
+      'A slapback is one echo, about 60–150 ms behind the sound, with no repeats after it.',
       'Repeats usually sit quieter and darker than the dry sound, as real echoes lose their highs.',
     ],
     next: { route: 'ReverbLab', title: 'Reverb', why: 'thousands of reflections blurred into one wash, and what shapes it' },
@@ -498,17 +498,17 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'Chorus mixes your dry sound with a copy delayed by 15–35 ms, and an LFO, a slow steady wobble, keeps moving that delay.',
       'The moving delay bends the copy’s pitch a little; the shimmer comes from the dry sound and the copy beating together.',
-      'At 100% the dry sound leaves the mix entirely, and with it the beating that makes the shimmer.',
-      'A flanger’s delay is only a few milliseconds, and a wide chorus needs a mono check.',
+      'At 100% MIX the dry sound is gone entirely, and with it the beating that makes the shimmer.',
+      'A flanger’s delay is only a few milliseconds, much shorter than a chorus delay. A wide chorus needs a mono check.',
     ],
     next: { route: 'FlangerLab', title: 'Flanger', why: 'a far shorter moving delay that carves sweeping notches' },
   },
   flanger: {
     recap: [
-      'A flanger mixes your sound with a copy delayed by only a few milliseconds, which cancels wherever it arrives half a cycle late.',
+      'A flanger mixes your sound with a copy delayed by only a few milliseconds, and the two cancel at every frequency where the copy arrives half a cycle late.',
       'The notches repeat at even steps in Hz, like the teeth of a comb, so this is called a comb filter.',
-      'The delay sets the notch spacing, and an LFO moves the delay so every notch slides together: the jet.',
-      'A test source needs energy at every frequency to show a flanger.',
+      'The delay sets the notch spacing, and an LFO moves the delay so all the notches slide together, which makes the jet-like whoosh.',
+      'To show all of a flanger’s notches, a test source needs energy at every frequency.',
     ],
     next: { route: 'PhaserLab', title: 'Phaser', why: 'uneven dips made with phase shift instead of delay' },
   },
@@ -517,7 +517,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A phaser sends your sound through all-pass stages: filters that pass every frequency at full strength but shift its phase.',
       'Mixed with the dry sound, any frequency shifted half a cycle cancels and leaves a dip.',
       'Every two stages make one dip, and the dips sit unevenly, unlike a flanger’s even comb.',
-      'Nothing is delayed in a phaser: an LFO slides the dips up and down, and too much resonance rings.',
+      'Nothing is delayed in a phaser. An LFO slides the dips up and down, and too much resonance makes the sound ring.',
     ],
     next: { route: 'DistortionLab', title: 'Distortion', why: 'how bending a wave adds harmonics that were never played' },
   },
@@ -537,8 +537,8 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   phase: {
     recap: [
       'A polarity flip turns a wave upside down, the same at every frequency; a delay shifts its phase by a different amount at each frequency.',
-      'An upside-down copy adds up to silence in mono.',
-      'A fixed delay between L and R combs in mono, and a polarity flip can’t remove those notches.',
+      'A sound and its upside-down copy add up to silence in mono.',
+      'A fixed delay between L and R carves a row of notches in mono (comb filtering), and a polarity flip can’t remove them.',
       'The correlation reading tells you how L and R will sound when they are added into mono.',
     ],
     next: { route: 'StereoLab', title: 'Stereo Imaging', why: 'width, pan and Mid/Side, and what a mono fold does to them' },
@@ -550,10 +550,10 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'An oscillator, a synth’s sound source, repeats one wave shape, and every repeating wave is a stack of sines called harmonics.',
       'The harmonic recipe sets the timbre, the tone color; the fundamental, F0, sets the pitch.',
       'Sine, square, triangle, saw and pulse differ in which harmonics each holds and how fast they fall.',
-      'A pulse wave’s duty cycle changes its mix of harmonics, never its pitch: at 25% every 4th harmonic goes.',
+      'A pulse wave’s duty cycle changes its mix of harmonics, never its pitch: at 25%, every 4th harmonic is missing.',
       'Digital audio can’t hold anything above Nyquist, half the sample rate; a harmonic past it lands at a wrong frequency.',
     ],
-    next: { route: 'HarmonicLab', title: 'Harmonics', why: 'a tone’s recipe built one harmonic at a time, on top of these wave shapes' },
+    next: { route: 'HarmonicLab', title: 'Harmonics', why: 'the next step after wave shapes: a tone’s recipe built one harmonic at a time' },
   },
   noise: {
     recap: [
@@ -567,7 +567,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   harmonic: {
     recap: [
       'Most steady pitched sounds are a stack of harmonics: the fundamental (F0) plus whole-number multiples of it, which move with it.',
-      'Which harmonics are there, and how loud each one is, makes the timbre: the tone color.',
+      'The timbre, or tone color, comes from which harmonics are there and how loud each one is.',
       'A sine has only the fundamental, a saw has every harmonic, and square and triangle use odd ones only.',
       'The spectrum shows timbre better than the wave’s shape.',
     ],
@@ -577,18 +577,18 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'In FM, one sine, the modulator, wobbles the phase of another, the carrier, and that creates sidebands.',
       'Sidebands sit on both sides of the carrier, at carrier ± 1, 2, 3… × modulator, so the modulator sets their spacing.',
-      'RATIO decides where they land: whole-number and simple ratios sound pitched, other ratios sound like bells.',
-      'INDEX decides how far their energy spreads, and a falling index gives FM bells and electric pianos.',
+      'RATIO decides where the sidebands land: whole-number and simple ratios sound pitched, other ratios sound like bells.',
+      'INDEX decides how far the sidebands’ energy spreads, and a falling index gives FM bells and electric pianos.',
       'Sidebands pushed past 24 kHz fold back as aliasing.',
     ],
     next: { route: 'ModularLab', title: 'Modular Synth', why: 'a whole synth voice, patched module by module' },
   },
   modular: {
     recap: [
-      'Sound travels VCO, VCF, VCA to OUT: the oscillator makes a bright wave, the filter carves harmonics away and the amplifier sets the loudness.',
+      'Sound travels from VCO to VCF to VCA to OUT: the oscillator makes a bright wave, the filter carves harmonics away and the amplifier sets the loudness.',
       'SEQ, LFO and ENV make no sound: their cables carry control voltage (CV), which turns another module’s setting.',
-      'One LFO makes different effects depending on where it goes, and above about 20 Hz it adds new tones, the sidebands of FM.',
-      'An envelope, attack, decay, sustain and release, shapes how each note starts and ends.',
+      'One LFO makes different effects depending on where it goes, and above about 20 Hz it can add new frequencies, the sidebands of FM.',
+      'An envelope (attack, decay, sustain and release) shapes how each note starts and ends.',
     ],
     next: { route: 'PhaseLab', title: 'Phase', why: 'why a polarity flip and a time delay are different, and what mono reveals' },
   },
@@ -615,11 +615,11 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   binaural: {
     recap: [
       'A sound to one side reaches the far ear later, up to about 0.7 ms: the interaural time difference (ITD).',
-      'The head blocks highs more than lows: the head shadow, or interaural level difference (ILD).',
+      'The head blocks highs more than lows. This head shadow causes the interaural level difference (ILD).',
       'Binaural works on headphones: speakers send both channels into the room, and both ears pick up both (crosstalk).',
       'The head here is a plain sphere with no outer ears, so some directions stay vague; noise is easier to place than a low, steady tone.',
     ],
-    next: { route: 'EarTrainingLab', title: 'Ear Training Lab', why: 'naming by ear the changes seen so far, then seeing them measured' },
+    next: { route: 'EarTrainingLab', title: 'Ear Training Lab', why: 'naming by ear the kinds of change you met in earlier labs, then seeing them measured' },
   },
 
   // ══ ADVANCED TRAINING · PITCH & TUNING ═══════════════════════════════════
@@ -628,26 +628,26 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Pitch correction measures each sung note, finds the nearest line on a grid, and pulls the note toward it.',
       'Pitch error is counted in cents: 100 cents make one semitone, and a cent is a ratio, not a fixed number of hertz.',
       'AMOUNT sets how much of a note’s error is removed, and SPEED how fast.',
-      'At its fastest SPEED gives the robotic “hard-tune” effect; slower, a voice’s natural glides and vibrato survive.',
+      'The fastest SPEED gives the robotic “hard-tune” effect; a slower SPEED lets a voice’s natural glides and vibrato survive.',
     ],
-    next: { route: 'HarmonographLab', title: 'Harmonograph', why: 'the same interval ratios, drawn as living figures' },
+    next: { route: 'HarmonographLab', title: 'Harmonograph', why: 'the same interval ratios, drawn as figures by a moving pen' },
   },
   tuning: {
     recap: [
-      'An interval is a frequency ratio, not a fixed gap in hertz: cents count 1200 to an octave and 100 to an equal semitone.',
+      'An interval is a frequency ratio, not a fixed gap in hertz: an octave is 1200 cents, and an equal semitone is 100.',
       'Twelve pure fifths overshoot seven octaves by the Pythagorean comma, 23.46 ¢, so the circle of pure fifths doesn’t close.',
       'Every tuning system decides where that comma goes: Just intonation, meantone and equal temperament each keep different intervals pure.',
       'Equal temperament uses twelve equal ratios: its fifth is about 1.96 ¢ narrow and its major third about 13.69 ¢ wide.',
       'Two nearly equal pitches played together beat at the difference between their frequencies.',
     ],
-    next: { route: 'AutotuneLab', title: 'Autotune', why: 'pulling a voice to that grid of notes, counted in cents' },
+    next: { route: 'AutotuneLab', title: 'Autotune', why: 'pulling a voice to the nearest note, with the error counted in cents' },
   },
   'drum-tuning': {
     recap: [
       'A drum is a system: two heads, a shell with bearing edges, hoops, rods, lugs and the air inside.',
       'Tension sets pitch, and a bigger or heavier head sits lower at the same tension.',
-      'One rod moves its own lug’s pitch and the head’s evenness, which is why tuning is done lug by lug.',
-      'The method runs in order: seat the head, finger-tighten, tighten in a star pattern, tap near each lug, adjust, then play from the seat.',
+      'Turning one rod changes the pitch at its own lug and how even the head is, which is why tuning is done lug by lug.',
+      'The method runs in order: seat the head, finger-tighten, tighten in a star pattern, tap near each lug, adjust, then play the drum from the playing position.',
       'Hardware faults often sound like tuning faults, and the ears make the final call, not a number.',
     ],
     next: { route: 'RoomDesignLab', title: 'Room Design & Monitoring', why: 'the room around your speakers: its modes, reflections and treatment' },
@@ -659,7 +659,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   cymatics: {
     recap: [
       'Sand gathers on a plate’s still lines, its nodes, and a clean figure forms only near a resonance.',
-      'A frequency has no shape of its own: the figure belongs to the object, not the tone.',
+      'A frequency has no shape of its own: the object decides which figures are possible, and the tone picks one of them.',
       'Plate and drum modes are not whole-number multiples, so their pitch is vague; a timpani’s kettle pulls its modes close to 1 : 1.5 : 2.',
       'A liquid shaken up and down answers at half the shake frequency, in Faraday waves, and needs enough push to beat damping.',
       'Every pattern here is a simulation: it shows what a physics model predicts.',
@@ -670,7 +670,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'A musical interval is a frequency ratio: 2:1 is the octave, 3:2 the fifth, 4:3 the fourth and 5:4 the major third.',
       'A simple ratio keeps bringing the pen back to where it started, so the figure closes.',
-      'A slight detune never quite closes, and it can be heard as well as seen.',
+      'With a slight detune the figure never quite closes, and the detune can be heard as well as seen.',
       'Damping and phase change the drawing, but neither changes the interval.',
     ],
     next: { route: 'CymaticsLab', title: 'Cymatics Lab: Sound Made Visible', why: 'what a vibrating plate, liquid or drumhead shows, and what it doesn’t' },
@@ -703,7 +703,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   'miking-drums': {
     recap: [
       MIKING_ORDER,
-      'The same method covers the drum kit, hand drums, concert drums and speaker cabinets, with a safe clearance kept, studio or live.',
+      'The same method covers the drum kit, hand drums, concert drums and speaker cabinets, and it always keeps a safe clearance, in the studio or live.',
       MIKING_STARTS,
     ],
     next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
@@ -711,7 +711,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   'miking-percussion': {
     recap: [
       MIKING_ORDER,
-      'Struck, shaken and scraped percussion each need the player’s whole motion kept clear, studio or live.',
+      'With struck, shaken and scraped percussion, the mic stays clear of the player’s whole motion, in the studio or live.',
       'Some instruments, like the electric pianos, offer a direct signal as well as a mic.',
       MIKING_STARTS,
     ],
@@ -720,7 +720,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   'miking-winds': {
     recap: [
       MIKING_ORDER,
-      'A wind sound starts at the lips, a reed or an air jet, and leaves through a bell, open holes, the embouchure, reeds or pipes.',
+      'A wind instrument’s sound starts at the lips, a reed or an air jet. It leaves through a bell, open holes, the embouchure hole, reeds or pipes.',
       'Starting points stay clear of the mouth, the hands, the bell, the slide, the keys, the breath and the player’s movement.',
       MIKING_STARTS,
     ],
@@ -737,8 +737,8 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   'miking-ensembles': {
     recap: [
       MIKING_ORDER,
-      'A voice is measured from the lips; an ensemble is drawn whole, with main pairs and the three-omni tree.',
-      'Support mics are added only for a named need, studio or live.',
+      'For a voice, the mic’s distance is measured from the lips. For an ensemble, a main pair or the three-omni tree covers the whole group.',
+      'In the studio or live, support mics are added only where something is missing.',
       MIKING_STARTS,
     ],
     next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
@@ -748,7 +748,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       MIKING_ORDER,
       'Foley keeps the performer’s whole movement clear; location speech works with the camera’s frame, the boom and the body mic.',
       'Headphone, surround and Ambisonic recordings depend on a channel map that keeps every channel in its right place.',
-      'A measurement mic or a meter goes where the question asked needs it, with an honest label for the result.',
+      'A measurement mic or a meter goes where it can answer the question you are asking, and the result gets an honest label.',
       MIKING_STARTS,
     ],
     next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
@@ -756,7 +756,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   'miking-broadcast': {
     recap: [
       MIKING_ORDER,
-      'On air, a voice is measured from the lips, and every open mic is counted and routed.',
+      'On air, the mic’s distance is measured from the lips, and every open mic is counted and routed.',
       'In sport, every position is approved and clear of play, and commentary, action and audience run as separate feeds.',
       MIKING_STARTS,
     ],
@@ -790,7 +790,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'An amplifier doesn’t create energy: it builds a bigger copy of the input, and the power supply pays for it.',
       'A transformer trades voltage for current and adds no power.',
-      'Each amplifier class trades efficiency, heat and distortion; there is no “best” class, and Class D is switching, not digital.',
+      'Each amplifier class is a trade-off between efficiency, heat and distortion; there is no “best” class, and Class D is switching, not digital.',
       'Lower impedance draws more current for the same voltage: I = V ÷ R, and P = Vrms² ÷ R.',
       'Every amplifier runs out of voltage or current somewhere, and each limit leaves a different shape on the waveform.',
     ],
@@ -800,11 +800,11 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   // ══ ADVANCED TRAINING · EAR TRAINING ═════════════════════════════════════
   'ear-training': {
     recap: [
-      'Frequencies sit by ear around 1 kHz as the anchor: weight and boom below it, edge and sizzle above.',
+      'To place a frequency by ear, use 1 kHz as the anchor: weight and boom sit below it, edge and sizzle above.',
       'An octave is a doubling of frequency, and three third-octave steps, each about ×1.26, make one octave.',
       'A 6 dB change is obvious; 1 dB is near the smallest change most people notice.',
       'Louder usually wins a comparison even when nothing else changed, so fair comparisons match loudness.',
-      'Each fault leaves a mark an analyzer shows: harmonics of hum from AC power, a raised noise floor, a spike or a hole.',
+      'Each fault leaves its own mark on an analyzer: AC power hum with its harmonics, a raised noise floor, a spike or a hole.',
     ],
     next: { route: 'SpeechLab', title: 'Speech & Voice Lab', why: 'how a voice is made, from the lungs to the microphone' },
   },

@@ -49,8 +49,8 @@ export const LESSON_18: ElectronicsLessonDef = {
     'Flux is a cleaning chemical inside most solder wire that helps the solder flow. The right iron setting, the right tip and how long the iron stays on a joint depend on the solder, the parts and the makers’ instructions. No single setting is right for every joint.',
     'How a joint looks is a clue, not proof. Lead-free solder can look dull and still be sound. A meter check, with the work unplugged from everything, confirms that each connection is there and that nothing is joined that should not be.',
     'Soldering makes fumes, mostly from the flux, with lead-free solder too. Before the first joint: fume extraction at the joint, eye protection, the iron in its stand whenever it is not in use, and no food or drink at the bench. Read the safety sheet that comes with the solder, and wash your hands when you finish. Never solder inside equipment that is plugged in or switched on.',
-    'On an XLR connector, pin 1 is the shield (the braid or foil wrapped around the inner wires). Pins 2 and 3 carry the signal pair (the two inner wires that carry the signal): pin 2 is signal + and pin 3 is signal −. Each wire goes to the same pin number at both ends of the cable. On a TS plug (tip and sleeve), the tip carries the signal and the sleeve is the shield and the return. Pin numbers are molded into the connector: read them there.',
-    'Sorting these drawings gives you knowledge of what to look for and what to check. Working with a real iron takes practice with a real iron, with training and supervision.',
+    'On an XLR connector, pin 1 is the shield (the braid or foil wrapped around the inner wires). Pins 2 and 3 connect to the signal pair (the two inner wires that carry the signal): pin 2 is signal + and pin 3 is signal −. Each wire goes to the same pin number at both ends of the cable. On a TS plug (tip and sleeve), the tip carries the signal and the sleeve is the shield and the return. Pin numbers are molded into the connector: read them there.',
+    'Sorting these drawings gives you knowledge of what to look for and what to check. Soldering well takes practice with a real iron, with training and supervision.',
   ],
   figure: {
     caption:
@@ -72,7 +72,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     ],
   },
   model:
-    'MODEL: drawings of joints and connectors, not photographs, and no real iron. Each drawing shows one clear fault or none; a real joint can have several faults at once.',
+    'MODEL: these are drawings of joints and connectors, not photographs, and you do not use a real iron here. Each drawing shows one clear fault or none; a real joint can have several faults at once.',
   interaction: {
     kind: 'cards',
     unit: 'e18_joints',
@@ -91,7 +91,7 @@ export const LESSON_18: ElectronicsLessonDef = {
           {
             id: 'a_good',
             text: 'It shows the signs of a good joint. Confirm it with the meter, as with every joint.',
-            why: 'Right. The solder flowed onto both the pad and the lead and follows their shape: that is what a good joint looks like. Lead-free solder often looks dull. The look is a clue; the meter check confirms the connection.',
+            why: 'Right. The solder flowed onto both the pad and the lead and follows their shape: that is what a good joint looks like. Lead-free solder often looks dull. How a joint looks is a clue; the meter check confirms the connection.',
           },
           {
             id: 'b_more',
@@ -128,7 +128,7 @@ export const LESSON_18: ElectronicsLessonDef = {
           {
             id: 'c_scrape',
             text: 'Scrape between the pads with a knife until a clear gap shows, then check the two pins with the meter.',
-            why: 'Scraping with a knife can cut tracks and lift pads, so the board is damaged even if the meter then shows the pins apart. The extra solder is removed instead, and the meter confirms the pins are apart.',
+            why: 'Scraping with a knife can cut tracks and lift pads, so the board may be damaged even if the meter then shows the pins apart. The extra solder is removed instead, and the meter confirms the pins are apart.',
           },
         ],
         correctId: 'b_bridge',
@@ -175,7 +175,7 @@ export const LESSON_18: ElectronicsLessonDef = {
           {
             id: 'b_touching',
             text: 'Fine: the ball touches the lead and sits right over the pad, so current can pass between them.',
-            why: 'The ball is stuck to the lead only and does not touch the pad. With bare copper under it, the pad may not be connected at all, or only loosely.',
+            why: 'The ball is stuck to the lead only and does not touch the pad. The pad under the ball is bare copper, so the lead may not be connected to the pad at all, or only loosely.',
           },
           {
             id: 'c_another',
@@ -206,7 +206,7 @@ export const LESSON_18: ElectronicsLessonDef = {
           {
             id: 'c_stop',
             text: 'A lifted pad and a cracked track. Stop work on that spot and report it for a qualified repair.',
-            why: 'Right. The copper has torn away from the board. Someone qualified for that board decides the repair. Repairing a lifted pad and its track is a separate job, done to the method the maker or a repair technician gives, and checked with the meter afterward.',
+            why: 'Right. The copper has torn away from the board. Someone qualified for that board decides how to repair it. Repairing a lifted pad and its track is a separate job, done by the method the maker or a repair technician gives, and checked with the meter afterward.',
           },
         ],
         correctId: 'c_stop',
@@ -236,7 +236,7 @@ export const LESSON_18: ElectronicsLessonDef = {
           {
             id: 'c_stop',
             text: 'Stop and set up first: iron in its stand, extractor on at the joint, eye protection on, drink off the bench.',
-            why: 'Right. The setup comes before the first joint, not after it. Fumes start with the first joint, a loose iron burns, and solder or flux can get into food or drink. Wash your hands when you finish.',
+            why: 'Right. The setup comes before the first joint, not after it. Fumes start with the first joint, an iron lying loose can burn you or the bench, and solder or flux can get into food or drink. Wash your hands when you finish.',
           },
         ],
         correctId: 'c_stop',
@@ -264,7 +264,7 @@ export const LESSON_18: ElectronicsLessonDef = {
           {
             id: 'c_any',
             text: 'On the XLR, any order works as long as both ends of the cable are wired the same way. On the TS plug: signal to the tip, shield to the sleeve.',
-            why: 'The TS plug half is right. On the XLR, matching ends only make the cable pass a pin-to-pin test. The cable’s shield goes on pin 1, where all equipment joins its shield to ground, so the shield carries outside noise away. Signal + goes on pin 2 and signal − on pin 3.',
+            why: 'The TS plug half is right. On the XLR, matching ends only make the cable pass a pin-to-pin test. The cable’s shield goes on pin 1, where audio equipment connects the shield to ground, so the shield carries outside noise away. Signal + goes on pin 2 and signal − on pin 3.',
           },
         ],
         correctId: 'b_right',
@@ -275,14 +275,14 @@ export const LESSON_18: ElectronicsLessonDef = {
         details: [
           'The new XLR cable is unplugged from everything, at both ends.',
           'The meter is on continuity (it beeps when two points connect). Pin 1 to pin 1, pin 2 to pin 2 and pin 3 to pin 3 each beep from one end to the other.',
-          'Pins checked against each other at one end: pin 2 and pin 3 also beep.',
+          'When the pins are checked against each other at one end, pin 2 and pin 3 also beep.',
           'A close look at the rear of that end, the cable’s female XLR connector (the end with three holes), shows one stray strand from the pin 2 wire touching the cup of pin 3.',
         ],
         choices: [
           {
             id: 'a_pass',
             text: 'Pass it: pins 1, 2 and 3 each beep from one end to the other, so every wire connects end to end.',
-            why: 'End-to-end beeps are only half of the test. Pins 2 and 3 are joined, a short circuit across the signal pair, so little or no signal gets through. No two pins may beep to each other.',
+            why: 'End-to-end beeps are only half of the test. Pins 2 and 3 are joined, a short circuit across the signal pair, so little or no signal gets through. The meter must not beep between any two different pins.',
           },
           {
             id: 'b_redo',
@@ -356,7 +356,7 @@ export const LESSON_18: ElectronicsLessonDef = {
         {
           id: 'b_knowledge',
           text: 'Knowledge of what good and faulty joints look like and how to check them.',
-          why: 'Right. The cards give knowledge. Using a real iron well takes practice with a real iron, with training and supervision: a separate step.',
+          why: 'Right. The cards give knowledge. Soldering well is a separate step: it takes practice with a real iron, with training and supervision.',
         },
         {
           id: 'c_repair',
@@ -369,7 +369,7 @@ export const LESSON_18: ElectronicsLessonDef = {
   ],
   checkUnit: 'e18_check',
   takeaway:
-    'A good joint has solder flowed onto both the pad and the lead. How a joint looks is a clue; the meter check, with the work unplugged from everything, confirms it. Fume extraction, eye protection and the iron stand are set up before the first joint.',
+    'In a good joint, the solder has flowed onto both the pad and the lead. How a joint looks is a clue; the meter check, with the work unplugged from everything, confirms it. Fume extraction, eye protection and the iron stand are set up before the first joint.',
   glossary: ['XLR Connector', 'Cable Tester', 'shield', 'Short circuit', 'Open circuit'],
   details: [
     {
@@ -398,7 +398,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 't_drawing',
       anchor: 'ew.18.drawing',
-      says: 'The drawing shows a joint, the iron in its stand with the fume extractor, and two connectors: an XLR and a TS plug (tip and sleeve). Each card below has its own drawing. No people are drawn.',
+      says: 'The drawing shows a joint, the iron in its stand with the fume extractor, and two connectors: an XLR and a TS plug (tip and sleeve). Each card below has its own drawing.',
     },
     {
       id: 't_key',
@@ -423,7 +423,7 @@ export const LESSON_18: ElectronicsLessonDef = {
       anchor: 'ew.18.e18_card_good_block',
       do: 'On the card “Joint on a resistor lead”, look at the drawing just above the card, then scroll down to its answers and pick the one that fits.',
       notice: 'The solder has flowed across the whole pad and up the lead in a low slope that follows the shape of the lead. The surface is dull, as lead-free solder often is.',
-      why: 'Shape and flow are what a good joint shows. The look is a clue; the meter check confirms the connection.',
+      why: 'To judge a joint, look at its shape and at how the solder has flowed. How a joint looks is a clue; the meter check confirms the connection.',
       target: { control: 'e18_card_good', value: 'a_good' },
       showMe: false,
     },
@@ -459,7 +459,7 @@ export const LESSON_18: ElectronicsLessonDef = {
       anchor: 'ew.18.e18_card_lifted_block',
       do: 'On the card “Pad standing off the board”, look at the drawing just above the card, then scroll down to its answers and pick the one that fits.',
       notice: 'The pad stands up off the board with a thin gap under it, and the track that runs to the pad is cracked where the copper bends up.',
-      why: 'More heat and pressure can tear a lifted pad off completely. Work on that spot stops and is reported, and someone qualified for that board decides the repair.',
+      why: 'More heat and pressure can tear a lifted pad off completely. Stop work on that spot and report the damage. Someone qualified for that board decides how to repair it.',
       target: { control: 'e18_card_lifted', value: 'c_stop' },
       showMe: false,
     },
@@ -486,7 +486,7 @@ export const LESSON_18: ElectronicsLessonDef = {
       anchor: 'ew.18.e18_card_test_block',
       do: 'On the card “Testing the finished cable”, look at the drawing just above the card, then scroll down to its answers and pick what you would do.',
       notice: 'At the REAR of the female XLR, one stray STRAND from the pin 2 wire touches the cup of pin 3, so the METER beeps from pin 2 to pin 3.',
-      why: 'End-to-end beeps are only half of the test. The joint with the stray strand is redone, then every pin is tested end to end and every pair of pins again, with no beep on any pair.',
+      why: 'End-to-end beeps are only half of the test. After the joint with the stray strand is redone, the whole test runs again: every pin end to end, then every pair of pins, with no beep on any pair.',
       target: { control: 'e18_card_test', value: 'b_redo' },
       showMe: false,
     },

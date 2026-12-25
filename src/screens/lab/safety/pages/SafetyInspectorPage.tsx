@@ -170,7 +170,7 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
                 </Text>
               ))}
             </View>
-            <Text style={styles.small}>These are the tags a hazard moves through. Inspected is not corrected; pending means controlled for now, waiting for the qualified person.</Text>
+            <Text style={styles.small}>These are the tags a hazard moves through. An inspected hazard is not corrected yet. A pending hazard is controlled for now and waits for the qualified person.</Text>
           </WalkAnchor>
           <WalkAnchor id="sa.15.decision" style={styles.legendBlock}>
             <Text style={cardStyles.groupHead}>DECISIONS</Text>
@@ -181,7 +181,7 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
                 </Text>
               ))}
             </View>
-            <Text style={styles.small}>Proceed means carry on as it is. Correct means fix it now, then carry on. Hold stops that work until the hazard is controlled or confirmed. Emergency means protect people and get help now.</Text>
+            <Text style={styles.small}>Proceed means carry on with things as they are. Correct means have it fixed now, by the right person, then carry on. Hold stops that work until the hazard is controlled or confirmed. Emergency means protect people and get help now.</Text>
           </WalkAnchor>
         </View>
 

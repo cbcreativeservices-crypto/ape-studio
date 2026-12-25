@@ -13,7 +13,7 @@ export const SP_GUIDE_MONITORS: ScreenGuide = {
     start: 'Answer any question at the top first. Then tap ADD A MIX and choose who hears it, mono or stereo, and who creates it. Its usual devices are listed before anything is added.',
   },
   seeing: [
-    'Any questions come first. Then, once there is a mix or a device, three counts: mixes, monitor feed audio channels requested from the house console, and monitor devices.',
+    'Any questions come first. Once there is a mix or a device, you see three counts: mixes, monitor feed audio channels requested from the house console, and monitor devices.',
     'The mix list is grouped by who creates each mix. The house console’s group comes first.',
     'The device list is a second list, below the mixes. Each device names the mix it is on.',
     'A click, cue or talkback input carries the label MONITOR ONLY.',
@@ -38,6 +38,6 @@ export const SP_GUIDE_MONITORS: ScreenGuide = {
   tryThis: [
     'In the four-piece example, use ADD A DEVICE to put a second wedge on M1. Read the counts: wedges go from 2 to 3, and the mixes stay at 4.',
     'Open M3 with EDIT MIX and change it from stereo to mono. The audio channels requested from the house console go from 6 to 5.',
-    'Find Click under WHAT EACH MIX NEEDS TO HEAR. Pick each mix, one after the other: only the drums mix asks to hear it.',
+    'Find Click under WHAT EACH MIX NEEDS TO HEAR. Pick each mix, one after the other: only the drums mix has it marked Primary.',
   ],
 };

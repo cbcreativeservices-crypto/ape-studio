@@ -18,10 +18,10 @@ export const LESSON_11: LessonDef = {
   purpose:
     'Good troubleshooting is a habit: check for hazards first, then gather evidence and change one thing at a time. There is no timer. What matters is the order of your reasoning.',
   points: [
-    'First, look for an electrical hazard: shock or tingle, smoke, arcing, too much heat, wet gear not rated for it, damaged power cables, or protection that keeps tripping. If you find any of these, stop, avoid contact, secure the area and tell the designated responsible person.',
-    'Only when no hazard is found: mute, take out every part of the signal chain you do not need to hear the problem, listen to the symptom, and change one variable at a time.',
+    'First, look for an electrical hazard: shock or tingle, smoke, arcing, too much heat, wet gear that is not rated for wet use, damaged power cables, or protection that keeps tripping. If you find any of these, stop, avoid contact, secure the area and tell the designated responsible person.',
+    'Only when no hazard is found: mute, keep only the parts of the signal chain that you need in order to hear the problem, unmute and listen to the symptom, and change one variable at a time.',
     'Inspect signal cables while they are disconnected. Swap in a known-good compatible cable. Compare inputs, outputs and levels. Use a purpose-built signal isolator where it fits. Then confirm the fix and write it down.',
-    'Reconnect, unmute and switch phantom in the order the manuals give. Never connect or disconnect speaker power while the amplifier is on, and never connect or disconnect AC power connectors under power unless they are rated for it.',
+    'Reconnect, unmute and switch phantom power on or off in the order the manuals give. Never connect or disconnect speaker cables while the amplifier is on, and never connect or disconnect AC power connectors under power unless they are rated for it.',
     'A cable tester checks only two things on a disconnected signal cable: whether each wire connects end to end (continuity), and whether each pin reaches the right pin at the other end. It tells you nothing about building power wiring. Faults inside equipment go to a qualified service technician.',
   ],
   figure: {
@@ -83,7 +83,7 @@ export const LESSON_11: LessonDef = {
           {
             id: 'a_gain',
             text: 'Turn the channel gain down until the crackle is too quiet to notice in the mix',
-            why: 'That hides the symptom without finding the cause, and the fault can still fail mid-show.',
+            why: 'That hides the symptom without finding the cause, and the mic can still cut out mid-show.',
           },
           {
             id: 'b_swap',
@@ -93,7 +93,7 @@ export const LESSON_11: LessonDef = {
           {
             id: 'c_wiggle',
             text: 'Keep the show going and wiggle the cable until the crackle settles down',
-            why: 'Moving it may help for a moment, but the fault stays and can fail at any time. Test, then replace.',
+            why: 'Moving it may help for a moment, but the fault is still there, and the mic can cut out at any time. Test, then replace.',
           },
         ],
         correctId: 'b_swap',
@@ -120,7 +120,7 @@ export const LESSON_11: LessonDef = {
           {
             id: 'c_route',
             text: 'Note the evidence and, with the venue’s okay, test a route away from the dimmer feeder',
-            why: 'Right. The evidence links the noise to the dimmer and the parallel run, so you test that one variable.',
+            why: 'Right. The evidence links the noise to the dimmer and the parallel run, so you test one variable: the cable route.',
           },
         ],
         correctId: 'c_route',
@@ -137,7 +137,7 @@ export const LESSON_11: LessonDef = {
           {
             id: 'a_mech',
             text: 'Treat it as mechanical transformer hum: note it and report it for qualified service, and stop using it if it gets louder or hot, or gives off a smell',
-            why: 'Right. A hum that stays on mute is acoustic, not in the signal. Internal faults are for a qualified technician.',
+            why: 'Right. A hum that is still there when the system is muted is acoustic, not in the signal. Internal faults are for a qualified technician.',
           },
           {
             id: 'b_cables',
@@ -194,8 +194,8 @@ export const LESSON_11: LessonDef = {
       choices: [
         {
           id: 'a_levels',
-          text: 'Check the channel levels first, to see whether the tingle and the hum are related to each other',
-          why: 'A tingle comes before any audio work. Levels can wait; people cannot.',
+          text: 'Check the channel levels first, to see whether a level that is set too high is causing the tingle',
+          why: 'Dealing with a tingle report comes before any audio work, because people could get hurt. The levels can wait.',
           dangerous: true,
         },
         {
@@ -241,7 +241,7 @@ export const LESSON_11: LessonDef = {
         {
           id: 'a_none',
           text: 'Nothing; if it sounds fine at the end of the soundcheck, move on to the next job on the list for today',
-          why: 'Without a check and a record, the next person starts from zero, and a restriction could be missed.',
+          why: 'Without a check and a record, the next person starts from zero and could use gear that must stay out of use.',
         },
         {
           id: 'b_doc',
@@ -258,7 +258,7 @@ export const LESSON_11: LessonDef = {
     },
   ],
   checkUnit: 'l11_check',
-  takeaway: 'Hazard check first, every time. Then evidence, one change at a time, and a written record.',
+  takeaway: 'Always check for hazards first. Then gather evidence, change one thing at a time, and keep a written record.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['Ground loop', 'Phantom Power', 'Cable Tester', 'Equipment Grounding Conductor'],
   details: [

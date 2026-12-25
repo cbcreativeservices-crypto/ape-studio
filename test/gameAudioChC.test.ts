@@ -12,6 +12,7 @@
  * the fixes of the 2026-11-12 audit round (walk W1 F01/F14, W2-03/07/15/16/
  * 21/22/24, accuracy A3/A5/B1/B4/B6, learning L-08/L-11/L-14/L-15/L-16).
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -224,7 +225,7 @@ describe('page 11 — distance and pan (chcSpace)', () => {
     let s = run(opened(), { type: 'machine', id: 'generator-1', on: true }, { type: 'face', who: 'player', facing: 270 });
     while (gaFact(s, 'virtual') === 0) s = run(s, { type: 'step', who: 'player' });
     const stateLines = s.log.filter((l) => l.kind === 'state');
-    assert.equal(stateLines[stateLines.length - 1].text, 'Generator left its maximum distance: VIRTUAL (tracked, not played)');
+    assert.equal(stateLines[stateLines.length - 1].text, 'Generator is now beyond its maximum distance: VIRTUAL (tracked, not played)');
     s = run(s, { type: 'face', who: 'player', facing: 90 }, { type: 'step', who: 'player' }, { type: 'step', who: 'player' });
     assert.ok(s.log.some((l) => l.kind === 'state' && l.text === 'Generator is back in range: played again'));
     assert.equal(chcSpace(s, 'generator-1').virtual, false);
@@ -464,8 +465,8 @@ describe('page 13 — output formats', () => {
     assert.match(src, /That filter is called an HRTF/, 'HRTF is explained where it is used');
     assert.match(src, /strip the fountain slides along the line between your ears/, 'the output strip is named for STEREO');
     // GA2 B-04: equal, but not level: the fold's pan law is said
-    assert.match(src, /In MONO both bars stay equal; to one side, both fold up to 3 dB quieter \(the pan law\)\./);
-    assert.match(G13.seeing.join(' '), /still map/);
+    assert.match(src, /In MONO both bars match\. A fountain to one side lowers both by up to 3 dB \(the pan law\)\./);
+    assert.match(G13.seeing.join(' '), /still picture of a 5\.1 speaker layout/);
   });
 
   it('a page opens on the clean scene these pages are written from, with the facts kept', () => {
@@ -557,10 +558,10 @@ describe('page 14 — music (chcMusicVoice)', () => {
     assert.ok(P14_LOG.includes('note'), 'and the page’s log shows that NOTE');
     s = run(s, { type: 'engine', evt: { e: 'music', what: 'applied', req, at: 0 } });
     assert.equal(gaFact(s, 'stingerPlayed'), 1);
-    assert.equal(s.log[s.log.length - 1].text, 'STINGER played exactly on the bar line (its hit lands on the line) → MUSIC bus (not heard: sound is off)');
+    assert.equal(s.log[s.log.length - 1].text, 'STINGER played exactly on the bar line (its hit lands right there) → MUSIC bus (not heard: sound is off)');
     assert.ok(s.inst.some((i) => i.event === 'stinger'), 'PLAYING counts the stinger while it sounds');
     assert.equal(gaVoiceCount(s), 0, 'VOICES leaves the music out (decision 5)');
-    assert.match(pageSrc('p14Music.tsx'), /PLAYING counts a stinger while it sounds\. VOICES leaves the music out: this scene simplifies\. A real engine counts each music layer as a voice\./);
+    assert.match(pageSrc('p14Music.tsx'), /PLAYING counts a stinger while it sounds\. VOICES leaves the music out for simplicity\. A real engine counts each music layer as a voice\./);
     // round 2 (R2-GA2-04): and only one that waited for a line, not CHANGE AT ▸ NOW
     assert.match(pageSrc('p14Music.tsx'), /since\('stingerOnLine'\)/, 'the goal waits for the stinger to PLAY on a line, not for the press');
   });
@@ -693,7 +694,7 @@ describe('page 15 — dialogue (chcMusicVoice)', () => {
     assert.equal(gaFact(s, 'lineRefused'), 0);
     s = run(s, greet);
     assert.equal(gaFact(s, 'lineRefused'), 1);
-    assert.ok(s.log.some((l) => l.kind === 'refused' && l.text === 'Guide: greeting REFUSED: a more important line is speaking'));
+    assert.ok(s.log.some((l) => l.kind === 'refused' && l.text === 'Guide: greeting REFUSED: a more important line is being spoken'));
     assert.ok(s.log.some((l) => l.kind === 'stop' && /^Guide: greeting \(i\d+\) INTERRUPTED by a more important line: it stops$/.test(l.text)));
     assert.equal(speakingNow(s)?.event, 'vo_warning', 'the refused line changed nothing');
     assert.match(lastSpeech(s)!, /^REFUSED · Guide: greeting REFUSED/, 'the LINES tray shows the newest result');
@@ -708,7 +709,7 @@ describe('page 15 — dialogue (chcMusicVoice)', () => {
     assert.equal(shown[shown.length - 1].text, 'SETTING language: Spanish');
   });
 
-  it('W2-16: the language swap changes the text AND the file of BOTH lines, and the START lines differ: the same line, a different file', () => {
+  it('W2-16: the language swap changes the text AND the file of BOTH lines, and the START lines differ: the same spoken line, but a different file', () => {
     for (const line of CHC_LINES) {
       const en = lineTake(line.id, 'en');
       const es = lineTake(line.id, 'es');
@@ -728,7 +729,7 @@ describe('page 15 — dialogue (chcMusicVoice)', () => {
       const esStart = s.log.find((l) => l.kind === 'start')!.text;
       assert.ok(enStart.includes(en.file) && esStart.includes(es.file) && enStart !== esStart, `${enStart} / ${esStart}`);
     }
-    assert.match(pageSrc('p15Dialogue.tsx'), /the same line, a different file/);
+    assert.match(pageSrc('p15Dialogue.tsx'), /START names the Spanish file: the same spoken line, but a different file\./);
   });
 
   it('each Spanish take IS the longer file, and the card prints each file’s length', () => {

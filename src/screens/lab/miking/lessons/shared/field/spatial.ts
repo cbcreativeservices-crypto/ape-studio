@@ -198,37 +198,37 @@ export type Destination = 'headphones' | 'surround5' | 'stereo' | 'mono';
 export type Capture = 'binaural' | 'foa' | 'dms' | 'surround50';
 export const DESTINATIONS: readonly Destination[] = ['headphones', 'surround5', 'stereo', 'mono'];
 export const DEST_WORDS: Readonly<Record<Destination, { label: string; short: string; blurb: string }>> = {
-  headphones: { label: 'Headphones', short: 'PHONES', blurb: 'One listener, a fixed point of view (or a turnable one with head tracking and a scene that supports it).' },
-  surround5: { label: 'A five-speaker layout', short: '5.0 / 5.1', blurb: 'Left, center and right in front, two surrounds behind; the “.1” in 5.1 is a separate low-frequency effects channel in delivery, not a sixth microphone.' },
+  headphones: { label: 'Headphones', short: 'PHONES', blurb: 'One listener with a fixed point of view. With head tracking, and a scene that supports it, the view can turn with the head.' },
+  surround5: { label: 'A five-speaker layout', short: '5.0 / 5.1', blurb: 'Left, center and right in front, two surrounds behind; the “.1” in 5.1 is a separate low-frequency effects channel in the finished mix, not a sixth microphone.' },
   stereo: { label: 'Stereo', short: 'STEREO', blurb: 'Two loudspeakers or a normal stream — the most common destination.' },
-  mono: { label: 'Mono', short: 'MONO', blurb: 'One channel — a phone speaker, a radio, a summed feed. Every capture should survive it.' },
+  mono: { label: 'Mono', short: 'MONO', blurb: 'One channel — a phone speaker, a radio, a summed feed. Every capture should still sound right in mono.' },
 };
 /** How each capture reaches each destination — 'native' (made for it),
  *  'render' (through a decoder or renderer chosen for it), 'downmix' (a mix
  *  down that must be checked by ear) — and what to check. */
 export const ROUTES: Readonly<Record<Capture, Readonly<Record<Destination, { how: 'native' | 'render' | 'downmix'; words: string }>>>> = {
   binaural: {
-    headphones: { how: 'native', words: 'Made for it: listen on the headphones it is for. A fixed head gives a fixed point of view.' },
-    surround5: { how: 'render', words: 'Not made for it. Some heads and processes translate; test the exact head and the exact system.' },
+    headphones: { how: 'native', words: 'Made for headphones: listen on the kind the binaural head was designed for. A fixed head gives a fixed point of view.' },
+    surround5: { how: 'render', words: 'Not made for it. Some binaural heads and processing still work on loudspeakers; test the exact head with the exact system.' },
     stereo: { how: 'downmix', words: 'Plays on two speakers, but the head’s cues may color or narrow it; compare with a plain stereo pair.' },
-    mono: { how: 'downmix', words: 'Sum the two ears and listen for color: record a separate mono or stereo if the job needs one.' },
+    mono: { how: 'downmix', words: 'Sum the two ear signals and listen for a change in tone color. Record a separate mono or stereo track if the job needs one.' },
   },
   foa: {
-    headphones: { how: 'render', words: 'Convert A-format to B-format with the mic’s own converter, then a binaural renderer — it can turn with the listener’s head.' },
+    headphones: { how: 'render', words: 'Convert A-format to B-format with the mic’s own converter, then use a binaural renderer. With head tracking, the point of view can then follow the listener’s head.' },
     surround5: { how: 'render', words: 'Convert, then decode to the five-speaker layout with a decoder set for it.' },
-    stereo: { how: 'render', words: 'Convert, then decode to stereo. Raw A-format is not stereo: never play the four tracks as channels.' },
-    mono: { how: 'render', words: 'The W channel (the all-around one, after converting) or a decoded mono — check it; a plain sum of the four raw capsule tracks is only a rough, uncorrected W.' },
+    stereo: { how: 'render', words: 'Convert, then decode to stereo. Raw A-format is not stereo: never play the four tracks as speaker channels.' },
+    mono: { how: 'render', words: 'After converting, use the W channel (the one that hears all around) or a decoded mono signal, and check it by ear. A plain sum of the four raw capsule tracks is only a rough, uncorrected W.' },
   },
   dms: {
-    headphones: { how: 'render', words: 'Decode to front and rear, then a binaural renderer, or a stereo decode for a plain headphone mix.' },
+    headphones: { how: 'render', words: 'Decode to front and rear, then use a binaural renderer. For a plain headphone mix, use a stereo decode.' },
     surround5: { how: 'render', words: 'Decode front L/R and rear Ls/Rs from the three tracks; a center can come from the front Mid.' },
-    stereo: { how: 'render', words: 'Front Mid ± Side: an ordinary M/S stereo decode, the width set in the matrix.' },
+    stereo: { how: 'render', words: 'Front Mid ± Side: an ordinary M/S stereo decode, with the width set in the matrix.' },
     mono: { how: 'downmix', words: 'The front Mid alone — the Side cancels in mono, as in any M/S pair.' },
   },
   surround50: {
-    headphones: { how: 'render', words: 'Through a binaural renderer of the five-speaker layout — or monitor it on speakers.' },
+    headphones: { how: 'render', words: 'Use a binaural renderer set for the five-speaker layout, or monitor the capture on speakers instead.' },
     surround5: { how: 'native', words: 'Made for it: one mic per loudspeaker, mapped L, C, R, Ls, Rs. Read the channel map.' },
-    stereo: { how: 'downmix', words: 'A downmix of five spaced mics: listen for color from the different arrival times.' },
+    stereo: { how: 'downmix', words: 'A downmix of five spaced mics: listen for changes in tone color, because the sound reaches each mic at a different time.' },
     mono: { how: 'downmix', words: 'The hardest test for spaced mics: their arrival times differ, so some frequencies cancel. Check it by ear.' },
   },
 };

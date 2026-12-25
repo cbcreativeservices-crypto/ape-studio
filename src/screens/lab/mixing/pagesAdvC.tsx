@@ -30,10 +30,10 @@ function PageHarmonic({ ctx }: { ctx: PageCtx }) {
   // Art fix 2026-10-16: the drawing shows the picked variant's drive.
   const [drive, setDrive] = useState<'clean' | 'warm' | 'hot'>('clean');
   const satItems = [
-    { id: 'what', name: 'What saturation adds', blurb: 'Harmonics related to the signal — density and “weight” that EQ cannot fabricate, plus soft peak rounding.' },
-    { id: 'flavors', name: 'Tape, console, tube', blurb: 'Different curves, same idea: nonlinearity as color. Whatever your DAW calls it, judge with your ears, level-matched — not by the label.' },
-    { id: 'clip', name: 'Clipping as a tool', blurb: 'A hard or soft ceiling shaving peaks. On drums, sometimes exactly right; on everything, usually regret.' },
-    { id: 'evaluate', name: 'Level-matched evaluation', blurb: 'Saturation flatters loudness meters. If it is not clearly better at MATCHED loudness, it is just distortion.' },
+    { id: 'what', name: 'What saturation adds', blurb: 'Saturation adds harmonics: overtones related to the signal. They give density and “weight” that EQ cannot create. Saturation also gently rounds off the peaks.' },
+    { id: 'flavors', name: 'Tape, console, tube', blurb: 'Each type bends the signal differently, but the idea is the same: a little distortion used as color. Whatever your DAW calls it, match the levels and judge with your ears, not by the label.' },
+    { id: 'clip', name: 'Clipping as a tool', blurb: 'Clipping shaves off peaks at a hard or soft ceiling. On drums it is sometimes exactly right. If you clip everything, you will usually regret it.' },
+    { id: 'evaluate', name: 'Level-matched evaluation', blurb: 'Saturation makes the sound louder, and louder often seems better. If the saturated sound is not clearly better at MATCHED loudness, it is just distortion.' },
   ] as const;
   const [seen, setSeen] = useState<Set<string>>(new Set());
   const heardAll = ['clean', 'warm', 'hot'].every((id) => pb.heard.includes(id));
@@ -45,28 +45,28 @@ function PageHarmonic({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Harmonic processing adds content that was never played: overtones born from nonlinearity. Used gently it reads as weight and glue; used blindly it is just distortion with confidence.</Lead>
+      <Lead>Harmonic processing adds overtones that nobody played. They appear when a device distorts the signal. Used gently, they add weight and glue. Used without listening, they are just distortion.</Lead>
       <Card>
         <Eyebrow>THE DRIVE, HEARD</Eyebrow>
         <Prompt>The full session through a soft saturator, level-matched: clean · gentle drive · hard drive. Listen for density first, then for what the hard version COSTS (the transients dull, the top fizzes).</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={(id) => setDrive(id as 'clean' | 'warm' | 'hot')} note="Level-matched on purpose — saturation’s loudness flattery is removed, so what remains is the actual color trade." />
+        <AbPlayer pb={pb} variants={variants} onPick={(id) => setDrive(id as 'clean' | 'warm' | 'hot')} note="The levels are matched on purpose. Saturation makes the mix louder. That extra level is removed here, so you hear only the change in color." />
         <DrivePlot driveDb={variants.find((v) => v.id === drive)?.busDriveDb ?? 0} />
       </Card>
       <Card>
-        <GoDeeper title="THE TOOLKIT" openWhen={latched[0]} note="The check below draws on this list; it opens by itself once the experiment above is done.">
+        <GoDeeper title="THE TOOLKIT" openWhen={latched[0]} note="The check below draws on this list. The list opens by itself once you have played every version above.">
           <ConceptList items={satItems.map((c) => ({ id: c.id, name: c.name, blurb: c.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
         </GoDeeper>
       </Card>
       <UnderstandingCheck
-        question="A saturation plugin makes the mix “bigger and more exciting” the instant it is enabled. The advanced reflex:"
-        options={['Ship it — bigger and exciting is the goal', 'Match the levels first; most of it is added loudness', 'Add a second instance for twice the size', 'Automate it louder in the chorus']}
+        question="A saturation plugin makes the mix “bigger and more exciting” the instant it is enabled. What should you do next?"
+        options={['Keep it — bigger and more exciting is the goal', 'Match the levels first; most of it is added loudness', 'Add a second instance for twice the size', 'Automate it louder in the chorus']}
         correct={1}
-        explain="Nonlinear stages add level and density together — the meter goes up WITH the harmonics. Match loudness, then re-judge: keep it only if the color itself, not the volume, earns its place."
+        explain="Saturation adds level and density together, so the meter goes up WITH the harmonics. Match the loudness, then listen again. Keep the plugin only if you like the color itself, not the extra volume."
         wrong={[
-          'The goal is a better mix at EQUAL loudness — anything sounds bigger louder.',
+          'The goal is a better mix at EQUAL loudness — anything sounds bigger when it is louder.',
           undefined,
-          'Twice the nonlinearity is rarely twice the good — and the loudness lie doubles too.',
-          'Automating an unjudged effect just moves the question to the chorus.',
+          'Twice the saturation is rarely twice as good, and it adds even more loudness to fool your ears.',
+          'You have not judged yet whether the effect helps. Automating it only puts off that decision until the chorus.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -93,37 +93,37 @@ function PageImaging({ ctx }: { ctx: PageCtx }) {
   const [view, setView] = useState<WidthView>('mixed');
   const heardAll = ['mixed', 'wide', 'widemono'].every((id) => pb.heard.includes(id));
   const goals = [
-    { label: 'Hear mixed, widened, and the mono price', hit: heardAll },
+    { label: 'Hear mixed, widened, and folded to mono', hit: heardAll },
     { label: 'Pass the check', hit: checkDone },
   ];
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Mid/side thinking splits any stereo signal into CENTER (mid) and DIFFERENCE (side). Width tools scale the side — powerful, seductive, and paid for in mono, where the side channel simply dies.</Lead>
+      <Lead>Mid/side processing splits any stereo signal into the CENTER (mid) and the DIFFERENCE between left and right (side). Width tools turn the side up or down. That is powerful and tempting, but in mono the side channel disappears.</Lead>
       <Card>
-        <Eyebrow>WIDTH AND ITS INVOICE, HEARD</Eyebrow>
+        <Eyebrow>WIDTH AND ITS COST IN MONO, HEARD</Eyebrow>
         <Prompt>AS MIXED · the same mix WIDENED 1.6× (side channel scaled up) · and the widened mix folded to MONO. Level-matched throughout.</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={(id) => setView(id as WidthView)} note="Widened sounds impressive on speakers — then the fold arrives and everything that lived in the side channel thins or vanishes. Width added by side-scaling is energy mono cannot keep." />
+        <AbPlayer pb={pb} variants={variants} onPick={(id) => setView(id as WidthView)} note="The widened mix sounds impressive on stereo speakers. Fold it to mono, and the parts that relied on the side channel thin out or vanish. Mono cannot keep width that was made by turning up the side." />
       </Card>
       <Card>
         <Eyebrow>WHERE EACH PART SITS — AND WHAT MONO COSTS IT</Eyebrow>
-        <Prompt>This session’s pans, through the same pan law and M/S width as the audio you hear. The right column is the level each part loses when the mix folds to mono.</Prompt>
+        <Prompt>This drawing shows where each part is panned, with the same pan and width settings as the audio you hear. The right column is the level each part loses when the mix folds to mono.</Prompt>
         <WidthArt view={view} />
       </Card>
       <Card tone="note">
         <Eyebrow>THE STABLE-CENTER RULE</Eyebrow>
-        <Body>Width is jewelry; the CENTER is the skeleton. Kick, bass, lead at a rock-solid center buy you the right to spend the sides freely. Frequency-aware widening (wide highs, mono lows) is the professional compromise — and every width decision gets the mono fold test before it ships.</Body>
+        <Body>Width is decoration. The CENTER holds the mix together. Keep the kick, bass and lead solid in the center, and you can be freer with the sides. A common professional compromise is to widen the highs and keep the lows in mono. Test every width decision in mono before you deliver the mix.</Body>
       </Card>
       <UnderstandingCheck
         question="A stereo widener makes the pads huge, but the club’s mono system swallows them. What actually happened?"
         options={['The club’s sound system was faulty or set up wrong that night', 'The widener put the pads in the SIDE channel, which mono drops', 'Mono systems cannot reproduce wide pad sounds at all', 'The pads needed more reverb instead of a widener']}
         correct={1}
-        explain="Mono = mid only. Whatever a widener pushes into the side channel is energy you have bet on stereo playback. The fold collects that bet."
+        explain="Mono plays only the mid. Whatever a widener pushes into the side channel is heard only in stereo, so it disappears when the mix is folded to mono."
         wrong={[
           'A perfectly healthy mono system would swallow them too — that is a clue, not a coincidence.',
           undefined,
-          'Mono reproduces plenty — ask WHERE the pads’ energy was living.',
-          'Reverb adds space, not mono-compatibility — a wet side channel folds away just as completely.',
+          'Mono can play pads just fine. Ask WHERE the widener put the sound of the pads.',
+          'Reverb adds space, but it does not help in mono. Reverb in the side channel disappears too.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -179,10 +179,10 @@ function PageAdvAutomation({ ctx }: { ctx: PageCtx }) {
     }));
   }, [variants, autoView]);
   const autoItems = [
-    { id: 'rides', name: 'Detailed rides', blurb: 'Word-level vocal rides — half a dB here, one dB there — that keep every syllable spoken TO the listener.' },
-    { id: 'group', name: 'Subgroup & VCA automation', blurb: 'Ride whole families at once: the drum bus into the chorus, the music VCA under the vocal.' },
-    { id: 'plugin', name: 'Plugin automation', blurb: 'Any parameter can move: a filter opening across a build, a delay send alive for one line.' },
-    { id: 'snapshots', name: 'Snapshots & sections', blurb: 'Verse-state and chorus-state as recallable scenes; the transitions become the performance.' },
+    { id: 'rides', name: 'Detailed rides', blurb: 'Word-level vocal rides — half a dB here, one dB there — that keep every syllable clear for the listener.' },
+    { id: 'group', name: 'Subgroup & VCA automation', blurb: 'Ride a whole group at once: push the drum bus up into the chorus, or pull the music VCA down under the vocal.' },
+    { id: 'plugin', name: 'Plugin automation', blurb: 'Any parameter can move: a filter that opens during a build, or a delay send turned up for just one line.' },
+    { id: 'snapshots', name: 'Snapshots & sections', blurb: 'Save the verse settings and the chorus settings as scenes you can recall. Then shape the move from one to the other.' },
   ] as const;
   const [seen, setSeen] = useState<Set<string>>(new Set());
   const goals = [
@@ -193,28 +193,28 @@ function PageAdvAutomation({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Beginning automation moved three parts, all of them up. Advanced automation DESIGNS the song’s sections: five elements moving in opposite directions at once, so the chorus is not merely louder — it is a different place.</Lead>
+      <Lead>Beginning automation moved three parts, all of them up. Advanced automation DESIGNS the song’s sections: five parts move at once, four up and one down, so the chorus gets louder and also feels like a different place.</Lead>
       <Card>
         <Eyebrow>SECTION DESIGN, HEARD</Eyebrow>
-        <Prompt>Level-matched: one static balance vs a designed transition — lead and guitar rise into the chorus while the keys STEP BACK, the pad enters, the percussion opens. Count the simultaneous moves.</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={(id) => setAutoView(id as 'static' | 'section')} note="The keys getting QUIETER in the chorus is the advanced move: contrast is built by giving as well as taking." />
+        <Prompt>Level-matched: one static balance vs a designed transition — lead and guitar rise into the chorus while the keys STEP BACK, the pad enters and the percussion comes up. Count how many parts move at once.</Prompt>
+        <AbPlayer pb={pb} variants={variants} onPick={(id) => setAutoView(id as 'static' | 'section')} note="The advanced move here is the keys getting QUIETER in the chorus. When one part drops, the parts that rise stand out more." />
         <AutomationLanes rides={rides} />
       </Card>
       <Card>
-        <GoDeeper title="THE MOVES" openWhen={latched[0]} note="The check below draws on this list; it opens by itself once the experiment above is done.">
+        <GoDeeper title="THE MOVES" openWhen={latched[0]} note="The check below draws on this list. The list opens by itself once you have played every version above.">
           <ConceptList items={autoItems.map((c) => ({ id: c.id, name: c.name, blurb: c.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
         </GoDeeper>
       </Card>
       <UnderstandingCheck
-        question="You need the whole rhythm section to swell 2 dB into the final chorus — drums, bass, percussion, twelve tracks. The clean tool:"
+        question="You need the whole rhythm section to swell 2 dB into the final chorus — drums, bass and percussion, twelve tracks in all. What is the cleanest way to do it?"
         options={['Draw twelve identical fader ramps by hand', 'Automate one VCA or subgroup fader for the section', 'Raise the mix bus by 2 dB at that bar', 'Compress the section harder so it feels bigger']}
         correct={1}
-        explain="One ride on the controller that owns the family — clean to write, trivial to revise, impossible to leave one of twelve behind. Bus fader works too when the routing already sums them; the mix bus does not (it lifts EVERYTHING, vocal included)."
+        explain="One fader move controls the whole group. It is quick to write and easy to change, and no track gets left behind. That fader can be a VCA, or the subgroup if the tracks already run through it. The mix bus does not work, because it lifts EVERYTHING, vocal included."
         wrong={[
-          'Twelve hand-drawn copies means twelve chances to drift on revision three.',
+          'With twelve hand-drawn ramps, every later change has to be made twelve times, and it is easy to miss one.',
           undefined,
-          'The mix bus lifts the vocal and everything else along for the ride — too blunt.',
-          'Compression changes density, not the deliberate 2 dB gesture you were asked for.',
+          'The mix bus lifts the vocal and everything else too, not only the rhythm section.',
+          'Compression changes density. It does not give you the clean 2 dB rise you were asked for.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -266,29 +266,29 @@ function PageMixBus({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>The mix bus touches EVERYTHING — which is exactly why its processing is conservative: a dB or two of linked compression (left and right turned down together), a whisper of color, headroom preserved. The boundary with mastering is a real border, not a suggestion.</Lead>
+      <Lead>The mix bus touches EVERYTHING, so its processing stays conservative: a dB or two of linked compression (left and right turned down together), a little color, and headroom left over. Mastering is a separate stage that comes after the mix.</Lead>
       <Card>
         <Eyebrow>THE BUS CHAIN, THREE WAYS</Eyebrow>
-        <Prompt>Level-matched: no chain · a conservative chain (2:1, slow attack, gentle drive — the mix “holds hands”) · an overcooked one (fast, deep, driven — the mix pants as if it just ran a race).</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={(id) => setBusView(id as 'clean' | 'gentle' | 'crushed')} note="Conservative bus processing should be MISSED when bypassed, not noticed when active. If you can hear it working, it is working too hard." />
+        <Prompt>Level-matched: no chain · a conservative chain (2:1, slow attack, gentle drive, so the parts sound glued together) · an overcooked one (fast attack, deep compression, heavy drive, so the whole mix pumps up and down).</Prompt>
+        <AbPlayer pb={pb} variants={variants} onPick={(id) => setBusView(id as 'clean' | 'gentle' | 'crushed')} note="You should MISS conservative bus processing when you bypass it, but not notice it while it is on. If you can hear it working, it is working too hard." />
         <BusChainArt chain={chain} />
       </Card>
       <Card tone="note">
         <Eyebrow>THE MASTERING BORDER</Eyebrow>
         {/* AM-02 (owner 2026-11-15: "build waves 1 thru 3", D62): one plain sentence first. */}
         <Body>The mix ends at the mix bus; mastering starts after it.</Body>
-        <Body>Mix-bus processing serves THIS mix while you can still reach every fader underneath it. Mastering serves the finished stereo file against the outside world — loudness targets, translation, sequencing. The moment your bus chain chases a LUFS number, you have started mastering with a mix engineer’s hands. Stop; leave headroom; finish the mix.</Body>
+        <Body>Mix-bus processing helps THIS mix while you can still move every fader that feeds it. Mastering gets the finished stereo file ready for the outside world: loudness targets, translation to other systems, and song order. When you push your bus chain to reach a LUFS number (a loudness reading), you have started mastering too early. Stop, leave headroom, and finish the mix.</Body>
       </Card>
       <UnderstandingCheck
         question="Your mix-bus limiter now does 6 dB of gain reduction “to hit a streaming number”. What is the honest description of this session?"
-        options={['A modern, loudness-ready mix workflow', 'A mix mastered by accident, with the mix’s tools', 'Standard mix-bus glue, just set slightly firm', 'A safe way to preview the master']}
+        options={['A modern, loudness-ready mix workflow', 'A mix being mastered by accident, with mixing tools', 'Standard mix-bus glue, just set slightly firm', 'A safe way to preview the master']}
         correct={1}
-        explain="Six dB of bus limiting IS mastering-grade processing — decided before the mix is even finished, glued over every later fader move. Mix into gentle glue, deliver headroom, and let the mastering stage (even if it is you tomorrow) work on the finished thing."
+        explain="Six dB of bus limiting IS mastering-grade processing — decided before the mix is even finished, glued over every later fader move. Mix into gentle glue, leave headroom, and let the mastering stage (even if that is you, tomorrow) work on the finished mix."
         wrong={[
-          '“Modern” is doing heavy lifting there — it is early, deep processing that every bounce will carry.',
+          'Calling it “modern” does not change the facts: it is early, deep processing that every bounce will carry.',
           undefined,
           'Listen to what six dB of gain reduction does to every transient — does that sound like “slightly firm”?',
-          'A preview limiter is fine — BYPASSED for every real decision. This one is baked in.',
+          'A preview limiter is fine if you BYPASS it for every real decision. This one is always on.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />

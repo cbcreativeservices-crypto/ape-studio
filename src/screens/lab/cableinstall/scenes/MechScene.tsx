@@ -511,7 +511,7 @@ function BendCard({
         value={t}
         onChange={(v) => setT(clamp01(v))}
         label="BEND TIGHTNESS"
-        readout={`≈ ${fmtDia(dia)}× dia · spec ≥ ${ex.minRadiusDia}×`}
+        readout={`≈ ${fmtDia(dia)}× OD · spec ≥ ${ex.minRadiusDia}×`}
         tint={tint}
         onDragActive={onDragActive}
       />
@@ -523,8 +523,8 @@ function BendCard({
             verdict={verdict}
             short={
               verdict === 'good'
-                ? `Meets the spec — ≈ ${fmtDia(dia)}× dia against this cable's ≥ ${ex.minRadiusDia}× requirement.`
-                : `Too tight for THIS cable — ≈ ${fmtDia(dia)}× dia against its ≥ ${ex.minRadiusDia}× spec. Ease the bend and check again.`
+                ? `Meets the spec — this bend is about ${fmtDia(dia)}× OD, and this cable needs at least ${ex.minRadiusDia}×.`
+                : `Too tight for THIS cable — this bend is about ${fmtDia(dia)}× OD, and the spec is at least ${ex.minRadiusDia}×. Ease the bend and check again.`
             }
             openSources={openSources}
           />
@@ -1018,14 +1018,14 @@ export function MechScene({ width, completed, onComplete, openSources }: CiModul
     setPullId(ev.id);
     const nx = new Set(pullSeen).add(ev.id);
     setPullSeen(nx);
-    say(`${ev.label}. Tension ${ev.tension} of ${CI_PULL_SPEC.maxTension} allowed. ${ev.note}`);
+    say(`${ev.label}. Tension ${ev.tension} units; the limit is ${CI_PULL_SPEC.maxTension}. ${ev.note}`);
     tryFire(bendDone, nx, landed);
   };
 
   const land = () => {
     if (landed) return;
     setLanded(true);
-    say('Restraint landed secure — held without deformation.');
+    say('The strap is secure — it holds the bundle without crushing it.');
     tryFire(bendDone, pullSeen, true);
   };
 
@@ -1044,7 +1044,7 @@ export function MechScene({ width, completed, onComplete, openSources }: CiModul
         <Text style={styles.lead}>
           Same corner, four cables. For each one: read its documentation, then set BEND TIGHTNESS until the drawn bend
           meets THAT cable's minimum radius (the dashed arc is the spec minimum, counted in OD: the cable's outside
-          diameter). Tighter than spec = the bend strains.
+          diameter). A bend tighter than the spec strains the cable.
         </Text>
         <Text style={styles.tintNote}>Cable colors here are training tints — field colors vary.</Text>
         {CI_BEND_EXERCISES.map((ex, i) => (
@@ -1063,15 +1063,15 @@ export function MechScene({ width, completed, onComplete, openSources }: CiModul
         ))}
         <Text style={styles.progressLine} accessibilityLiveRegion="polite">
           {bendsDone >= CI_BEND_EXERCISES.length ? '✓ ' : ''}
-          {bendsDone === CI_BEND_EXERCISES.length ? 'Every bend has met its spec' : `${CI_BEND_EXERCISES.length - bendsDone} bend${CI_BEND_EXERCISES.length - bendsDone === 1 ? '' : 's'} still outside spec`}
+          {bendsDone === CI_BEND_EXERCISES.length ? 'Every bend has met its spec' : `${CI_BEND_EXERCISES.length - bendsDone} bend${CI_BEND_EXERCISES.length - bendsDone === 1 ? '' : 's'} still to pass the check`}
         </Text>
         {bendsDone >= CI_BEND_EXERCISES.length ? (
           <Appear>
             <View style={styles.lessonCard}>
               <Text style={styles.lessonHead}>FOUR CABLES, FOUR ANSWERS</Text>
               <Text style={styles.lessonBody}>
-                The corner never changed — the specification did. Bend limits belong to the specific cable, which is why
-                checking its documentation is the first move every time.
+                The corner stayed the same, but each cable had its own limit. That is why you check the cable’s
+                documentation first, every time.
               </Text>
             </View>
           </Appear>
@@ -1095,10 +1095,10 @@ export function MechScene({ width, completed, onComplete, openSources }: CiModul
           }
         />
         <Text style={styles.conceptNote}>
-          Conceptual meter for judgment training — not an engineering pull calculation. Real pulls are planned from the
+          This meter is only for practice — it is not an engineering pull calculation. Real pulls are planned from the
           cable's documentation.
         </Text>
-        <Text style={styles.lead}>Try all four pull events (moments while cable is pulled through its route) and watch what each does to tension:</Text>
+        <Text style={styles.lead}>Try all four pull events (things that can happen while a cable is pulled through its route) and watch what each one does to the tension:</Text>
         <View style={styles.chipWrap}>
           {CI_PULL_SPEC.events.map((ev) => (
             <OptionChip
@@ -1111,7 +1111,7 @@ export function MechScene({ width, completed, onComplete, openSources }: CiModul
         </View>
         <Text style={styles.progressLine} accessibilityLiveRegion="polite">
           {pullSeen.size >= CI_PULL_SPEC.events.length ? '✓ ' : ''}
-          {pullSeen.size >= CI_PULL_SPEC.events.length ? 'Every pull event explored' : `${CI_PULL_SPEC.events.length - pullSeen.size} pull events still to explore`}
+          {pullSeen.size >= CI_PULL_SPEC.events.length ? 'Every pull event explored' : `${CI_PULL_SPEC.events.length - pullSeen.size} pull event${CI_PULL_SPEC.events.length - pullSeen.size === 1 ? '' : 's'} still to explore`}
         </Text>
         {activePull ? (
           <Appear key={activePull.id}>
@@ -1128,7 +1128,7 @@ export function MechScene({ width, completed, onComplete, openSources }: CiModul
       {/* ── C · RESTRAINT ───────────────────────────────────────────────── */}
       <CiSection title="C · RESTRAINT — HOLD, NEVER CRUSH">
         <Text style={styles.lead}>
-          A restraint supports and organizes the bundle. Find the tension that holds the four cables round — loose does
+          A restraint supports and organizes the bundle. Find the tension that holds the four cables without squashing them. A loose strap does
           nothing, and past secure the strap starts doing damage.
         </Text>
         <View accessible accessibilityRole="image" accessibilityLabel={`Bundle cross-section, strap tension ${zone}. ${zoneNote}`}>
@@ -1190,7 +1190,7 @@ export function MechScene({ width, completed, onComplete, openSources }: CiModul
         {landed ? (
           <Appear>
             <Text style={styles.landedLine} accessibilityLiveRegion="polite">
-              ✓ LANDED SECURE — held without deformation. That is the whole job of a restraint.
+              ✓ SECURE — the strap holds the bundle without crushing it. That is the whole job of a restraint.
             </Text>
           </Appear>
         ) : null}
@@ -1200,7 +1200,7 @@ export function MechScene({ width, completed, onComplete, openSources }: CiModul
       <Text style={[styles.progressLine, fired && { color: colors.green }]} accessibilityLiveRegion="polite">
         {fired
           ? '✓ Stage 4 complete — keep experimenting freely.'
-          : 'To complete: meet all 4 bend specs · explore all 4 pull events · land the restraint in SECURE.'}
+          : 'To complete: meet all 4 bend specs · explore all 4 pull events · set the strap tension to SECURE.'}
       </Text>
     </View>
   );

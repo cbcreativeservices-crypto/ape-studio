@@ -106,9 +106,9 @@ function missLine(trial: EarTrial, picked: number): string | null {
 
 // NEW COPY
 function roundVerdict(pct: number): string {
-  if (pct >= 0.8) return 'sharp — this pace moves you up the level ladder.';
-  if (pct >= 0.5) return 'solid. Replay the ones you missed with the answer in mind.';
-  return 'a tough round. Play each clip again after the reveal — this skill builds on repetition, not on guessing.';
+  if (pct >= 0.8) return 'sharp listening. Scores like this move you up a level.';
+  if (pct >= 0.5) return 'solid. Next round, replay each miss with the answer in mind before you move on.';
+  return 'a tough round. Play each clip again after the reveal. Hearing it with the answer in mind is how this skill grows.';
 }
 
 export function EarModuleScreen() {
@@ -458,7 +458,7 @@ export function EarModuleScreen() {
         leveledUp
           ? `Level up — ${mod.levelNames[next.level - 1] ?? `level ${next.level}`}`
           : leveledDown
-            ? 'Stepping back a level — build the streak again'
+            ? 'Stepping back a level — score 80 % over 20 answers to move up again'
             : null,
       );
       // Pre-render the next trial while the learner reads the feedback.
@@ -655,7 +655,7 @@ export function EarModuleScreen() {
           <View style={styles.ackCard}>
             <Text style={styles.ackTitle}>HEADPHONES REQUIRED</Text>
             <Text style={styles.body}>
-              This module trains the stereo image — phone speakers collapse it, so scoring only
+              This module trains your ear for the stereo image. Phone speakers collapse it, so scoring only
               counts on headphones.
             </Text>
             <Pressable style={styles.ackBtn} onPress={() => setPhonesAcked(true)} accessibilityRole="button">
@@ -690,7 +690,7 @@ export function EarModuleScreen() {
             ) : null}
             {mod.realSources ? (
               <View style={styles.srcBlock}>
-                <View style={styles.srcRow} accessibilityRole="radiogroup" accessibilityLabel="Program source">
+                <View style={styles.srcRow} accessibilityRole="radiogroup" accessibilityLabel="Sound source">
                   <Text style={styles.srcEyebrow} importantForAccessibility="no">SOURCE</Text>
                   {EAR_SOURCES.map((s) => {
                     const on = s.id === sourceId;
@@ -720,7 +720,7 @@ export function EarModuleScreen() {
             ) : null}
             {fatigued ? (
               <Text style={styles.fatigue} accessibilityRole="alert">
-                15 minutes in — ears fatigue fast on critical listening. A 5-minute break makes the next round sharper.
+                You’re 15 minutes in, and ears tire fast during careful listening. A 5-minute break makes the next round sharper.
               </Text>
             ) : null}
 
@@ -746,8 +746,8 @@ export function EarModuleScreen() {
                     <Text style={styles.playFirst} accessibilityLiveRegion="polite">{earPlayFirstLine(soundOff)}</Text>
                     {soundOff ? (
                       // Not the retired back-arrow word (labNavLaw); the header ‹ still leaves the lab.
-                      <Pressable onPress={() => safeGoBack(navigation)} accessibilityRole="button" accessibilityLabel="Go to the drill list" style={styles.playFirstBack}>
-                        <Text style={styles.playFirstBackText}>TO THE DRILL LIST ›</Text>
+                      <Pressable onPress={() => safeGoBack(navigation)} accessibilityRole="button" accessibilityLabel="Go to the module list" style={styles.playFirstBack}>
+                        <Text style={styles.playFirstBackText}>TO THE MODULE LIST ›</Text>
                       </Pressable>
                     ) : null}
                   </View>

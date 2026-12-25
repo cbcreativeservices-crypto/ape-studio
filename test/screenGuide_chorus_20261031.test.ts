@@ -15,6 +15,8 @@
  *      SHARED FxLabScreen / fxLabConfigs files (all twelve effect labs), so
  *      it was not done by this rollout: that test is TODO until it lands, and
  *      enforced from then on.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -232,7 +234,7 @@ describe('6. guide review fixes (2026-10-31, each re-checked against the code)',
     assert.ok(GUIDES.learn.seeing[0].includes('▶ in the header still plays or stops the sound'));
   });
   it('TRY THIS step 3 sets MIX back to 50% first: at MIX 100% the caption shows no spacing numbers', () => {
-    assert.match(CFG, /v\[P\.modMix\] >= 1\s*\? '100% wet removes the dry voice/);
+    assert.match(CFG, /v\[P\.modMix\] >= 1\s*\? 'At 100% wet the dry voice is gone/);
     assert.ok(GUIDES.explore.tryThis[0].includes('100% = VIBRATO'));
     // 2026-12-04 rewording: the line names MIX on 50% before it quotes the notch spacing.
     const t3 = GUIDES.explore.tryThis[2];

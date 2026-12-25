@@ -181,7 +181,7 @@ export function ProductionActivityScreen() {
           <Text style={styles.openBtnText}>{done ? 'REVIEW YOUR WORK' : lab === 'postprod' ? 'OPEN THE PROJECT AND FIX IT' : 'OPEN THE PLAN AND FIX IT'}</Text>
         </Pressable>
         <Text style={styles.openHint}>
-          You work on the real stage screen, with every check live. Come back here to see how you are doing.
+          You work on the real stage screen, and it checks your answers as you go. Come back here to see how you are doing.
         </Text>
 
         {result ? (
@@ -223,7 +223,7 @@ export function ProductionActivityScreen() {
         {debriefOpen ? (
           <View style={styles.debrief}>
             <Text style={styles.debriefHead}>
-              {done ? 'WHAT THAT WAS REALLY TEACHING' : 'THE REASONING BEHIND THIS EXERCISE'}
+              {done ? 'WHAT THIS EXERCISE TEACHES' : 'THE REASONING BEHIND THIS EXERCISE'}
             </Text>
             <Text style={styles.debriefText}>{activity.debrief}</Text>
           </View>
@@ -245,8 +245,8 @@ export function ProductionActivityScreen() {
             </Pressable>
             {!done ? (
               <Text style={styles.debriefWarn}>
-                This explains what the exercise is testing, including what is wrong in it. Read
-                it whenever you want — you learn either way.
+                This gives the answer away. It explains what the exercise tests and what needs fixing. Read
+                it whenever you want: you can still finish the exercise.
               </Text>
             ) : null}
           </>
@@ -259,7 +259,7 @@ export function ProductionActivityScreen() {
           onPress={() =>
             confirmDialog(
               'Start this exercise again?',
-              'Your repairs so far are replaced by the original broken version. You can redo the exercise as often as you like.',
+              'Your repairs so far will be replaced by the original broken version. You can redo the exercise as often as you like.',
               'Start again',
               () => void restart(),
               { destructive: true },

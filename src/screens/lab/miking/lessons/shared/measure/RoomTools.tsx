@@ -55,7 +55,7 @@ export function useDecayStep({ words, onDone }: { words: DecayWords; onDone: () 
   }, [seen, onDone]);
   const params: DockParam[] = [
     { kind: 'options', id: 'band', label: 'BAND', valueLabel: b.label, selectedId: String(bi), onSelect: (id) => setBi(Number(id)), sticky: true, options: EXAMPLE_BANDS.map((x, i) => ({ id: String(i), label: x.label, blurb: `The ${x.label} octave band of the made-up example.` })) },
-    { kind: 'fader', id: 'floor', label: 'NOISE', value: extra / 20, home: 0, onChange: (v) => setExtra(Math.round(v * 20)), format: () => (extra ? `the air handling on: the floor ${extra} dB higher` : 'a quiet room'), formatShort: () => `+${extra} dB` },
+    { kind: 'fader', id: 'floor', label: 'NOISE', value: extra / 20, home: 0, onChange: (v) => setExtra(Math.round(v * 20)), format: () => (extra ? `the air handling on: the noise floor ${extra} dB higher` : 'a quiet room'), formatShort: () => `+${extra} dB` },
     { kind: 'options', id: 'metric', label: 'FIT', valueLabel: focus, selectedId: focus, onSelect: (id) => setFocus(id as DecayMetric), options: METRICS.map((m) => ({ id: m, label: m, blurb: `From ${METRIC_RANGE[m].from} to ${METRIC_RANGE[m].to} dB, extended to 60 dB (×${METRIC_RANGE[m].factor}).` })) },
   ];
   const bezel: BezelItem[] = [
@@ -83,7 +83,7 @@ export function useDecayStep({ words, onDone }: { words: DecayWords; onDone: () 
           <Point title={`${focus} · ${fmtS(f)}`}>
             {f.ok
               ? `Fitted from ${METRIC_RANGE[focus].from} to ${METRIC_RANGE[focus].to} dB and extended to 60 dB (×${METRIC_RANGE[focus].factor}): an estimate of the time for a 60 dB decay, not the time it took to fall ${METRIC_RANGE[focus].from - METRIC_RANGE[focus].to} dB.`
-              : `Refused: its end, ${METRIC_RANGE[focus].to} dB, would sit within ${FLOOR_MARGIN_DB} dB of the floor (${model.floorDb} dB). It needs ${-METRIC_RANGE[focus].to + FLOOR_MARGIN_DB} dB of range; this band has ${-model.floorDb}. Try a valid shorter fit, a quieter time, or a louder source within safe levels. Do not fit into the noise just to force a result.`}
+              : `Refused: this fit ends at ${METRIC_RANGE[focus].to} dB, and it must stay at least ${FLOOR_MARGIN_DB} dB above the noise floor (${model.floorDb} dB). It needs ${-METRIC_RANGE[focus].to + FLOOR_MARGIN_DB} dB of range; this band has ${-model.floorDb}. Try a valid shorter fit, a quieter time, or a louder source within safe levels. Do not fit into the noise just to force a result.`}
           </Point>
           <Point title="EDT IS ITS OWN MEASURE">The early decay — the first 10 dB — can be shorter or longer than T20 and T30 in the same room: report it separately, never as a stand-in for them.</Point>
         </Card>
@@ -203,7 +203,7 @@ export function useSamplingStep({ words, Room, box, spots, onDone }: { words: Sa
             </Point>
           ))}
         </Card>
-        <Note>The method sets the real number of positions and their spacing; this is the reasoning, not a count.</Note>
+        <Note>The method sets the real number of positions and their spacing. This page shows how to choose them, not how many to use.</Note>
       </>
     ),
   };

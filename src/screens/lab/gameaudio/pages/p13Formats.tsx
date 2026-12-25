@@ -79,7 +79,7 @@ const outputKey = (s: GaState): DockParam => {
     options: [
       { id: 'stereo', label: marked('STEREO', out === 'stereo'), blurb: 'Left and right pan only. A source in front of you and one behind you sound the same.' },
       { id: 'hrtf', label: marked('HEADPHONE 3D', out === 'hrtf'), blurb: 'Your device filters each sound for each ear, the way a head would. It needs headphones. Now front and back differ.' },
-      { id: 'mono', label: marked('MONO', out === 'mono'), blurb: 'A downmix: both ears get the same signal. Distance still sets the level. Direction is gone: a sound to one side folds up to 3 dB quieter than one ahead (the pan law).' },
+      { id: 'mono', label: marked('MONO', out === 'mono'), blurb: 'A downmix: both ears get the same signal. Distance still sets the level. Direction is gone. A sound to one side also plays up to 3 dB quieter than one straight ahead (the pan law).' },
     ],
   };
 };
@@ -102,7 +102,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
   const goals = [
     { label: 'Turn with STEREO chosen', hit: turnedStereo },
     { label: 'Turn with HEADPHONE 3D chosen', hit: turned3d },
-    { label: 'Fold the output to MONO', hit: since('monoOn') > 0 },
+    { label: 'Switch the output to MONO', hit: since('monoOn') > 0 },
     { label: 'Pass the check', hit: check },
   ];
   const latched = useVisitGoals(ctx, goals);
@@ -125,8 +125,8 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <Look>Headphones have two speakers, yet a sound can seem to come from behind you. How? The strip shows what reaches each ear.</Look>
         <P>STEREO and MONO are channel-based audio: each sound is mixed into fixed channels, one for each speaker of a known layout. HEADPHONE 3D is binaural rendering: a headphone signal that seems to surround you.</P>
         <Terms items={TERMS} />
-        <ProNote hint="Pro note: surround speakers, object audio and the platforms’ own names.">
-          <P>Object-based audio is a third idea, not played here. Each sound keeps its position, and a renderer works out the signals as it plays. Game platforms have their own renderers, such as Dolby Atmos, DTS:X, Windows Sonic and Tempest 3D AudioTech.</P>
+        <ProNote hint="Pro note: surround speakers, object audio and renderer names.">
+          <P>Object-based audio is a third idea, not played here. Each sound keeps its position, and a renderer works out the signals as it plays. Game platforms offer different renderers, such as Dolby Atmos, DTS:X, Windows Sonic and Tempest 3D AudioTech.</P>
           <ChcSpeakerMap />
           <Terms items={PRO_TERMS} />
         </ProNote>
@@ -138,7 +138,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       <Step n={3}>
         <Do parts={['Put on headphones and choose HEADPHONE 3D. No headphones? Read the strip instead.', 'Turn again.', 'Choose MONO.']} />
         <P>For HEADPHONE 3D your device filters each sound the way a head and outer ears would. That filter is called an HRTF. In the strip the fountain now moves on a circle around your head: front and back differ. The filter suits some ears better than others.</P>
-        <P>In MONO both bars stay equal; to one side, both fold up to 3 dB quieter (the pan law).</P>
+        <P>In MONO both bars match. A fountain to one side lowers both by up to 3 dB (the pan law).</P>
         <ActivityLog state={p13Log(s)} lines={3} empty="No output change yet. This log shows your OUTPUT choices." />
         <Note tone="mistake">Thinking headphones need a small speaker for each direction. Two are enough: the filtering happens before the sound reaches them.</Note>
         <Note>A binaural signal needs no second 3D effect: a second one damages it.</Note>
@@ -149,7 +149,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
+          eyebrow="QUESTION"
           question="Headphones have two small speakers, one for each ear. How can a sound seem to come from behind you?"
           options={[
             'Each sound is filtered for each ear before it reaches the speakers',
@@ -158,11 +158,11 @@ function Page({ ctx }: { ctx: PageCtx }) {
             'The sound file was saved in a 3D format that holds its direction',
           ]}
           correct={0}
-          explain="Binaural rendering does its work before the speakers. It filters each sound for the left ear and for the right ear by direction, which is what the HRTF describes. The two speakers then play the result."
+          explain="Binaural rendering does its work before the speakers. It filters each sound once for the left ear and once for the right ear, to match the direction the sound comes from. That filter is the HRTF. The two speakers then play the result."
           wrong={[
             undefined,
             'Ordinary headphones have one small speaker for each ear. Direction comes from the filtering, not from extra speakers.',
-            'Nothing here sends surround channels. The 5.1 map on this page is a picture of a speaker layout.',
+            'Nothing here sends surround channels. The 5.1 picture in the Pro note on this page only shows a speaker layout.',
             'The file does not place a sound. The fountain is one ordinary file, and the renderer places it while it plays.',
           ]}
           onCorrect={() => setCheck(true)}

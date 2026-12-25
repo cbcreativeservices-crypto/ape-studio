@@ -39,7 +39,7 @@ const SPECS: VoiceZoneSpec[] = [
   {
     id: 'rp.close',
     label: 'Close, about 10 cm — a dynamic',
-    band: 'Try a dynamic about 10 cm (4 in) from the lips, on the mouth’s axis — and keep it there: about 5–15 cm (2–6 in) is the range to rehearse in.',
+    band: 'Try a dynamic about 10 cm (4 in) from the lips, on the mouth’s axis — and keep the distance steady. About 5–15 cm (2–6 in) is the range to rehearse in.',
     kind: 'sourced',
     src: R.dpaClose.src,
     quote: R.dpaClose.quote,
@@ -75,9 +75,9 @@ const SPECS: VoiceZoneSpec[] = [
     micTypeIds: ['vocLdc'],
     inches: true,
     label: 'A condenser at about 20–30 cm',
-    band: 'Try a studio condenser about 20–30 cm (8–12 in) from the lips, on the mouth’s axis, a screen in front — more open consonants and natural level movement.',
+    band: 'Try a studio condenser about 20–30 cm (8–12 in) from the lips, on the mouth’s axis, with a screen in front. This gives the consonants a more open sound and keeps the natural level changes.',
     start: { d: [254, 250, 260, 240] },
-    tendency: 'More open consonants and natural level changes, with some of the room. Room reflections, breath and S sounds come up — check the room is worth hearing.',
+    tendency: 'More open-sounding consonants and natural level changes, with some of the room. Room reflections, breath and S sounds come up — check the room is worth hearing.',
   }),
   looseRow({
     id: 'rp.loose',
@@ -91,8 +91,8 @@ const SPECS: VoiceZoneSpec[] = [
     id: 'rp.stage',
     variant: 'live',
     micTypeIds: DYN,
-    tendency: 'A strong, close voice that stays ahead of the beat and the wedge. Close for quiet lines, a little farther for shouts — the grille open, never covered.',
-    checks: ['The loudest ad-lib: back off rather than cover the grille', 'The grille kept clear: no cupping', 'Where the wedge sits against the pattern'],
+    tendency: 'A strong, close voice that stays louder in the mic than the beat and the wedge. Close for quiet lines, a little farther for shouts — the grille open, never covered.',
+    checks: ['The loudest ad-lib: back off rather than cover the grille', 'The grille kept clear: no cupping', 'Whether the wedge sits where the pattern rejects most'],
   }),
   headsetRow({ id: 'rp.headset', variant: 'live', micTypeIds: ['vocHeadset'] }),
 ];

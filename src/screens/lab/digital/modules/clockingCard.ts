@@ -41,7 +41,7 @@ export const CLOCKING_CARD = {
   ],
   wrongLabel: 'WHEN IT GOES WRONG',
   wrong:
-    'With two masters, or a device set to the wrong sample rate, the clocks drift apart. Samples get dropped or repeated. You usually hear clicks, pops or short dropouts, and some devices mute. That is a bigger fault than jitter, the tiny timing wobble shown above.',
+    'With two masters, or a device set to the wrong sample rate, the clocks do not stay together. Samples get dropped or repeated. You usually hear clicks, pops or short dropouts, and some devices mute. That is a bigger fault than jitter, the tiny timing wobble shown above.',
 } as const;
 
 /** The card's one knowledge check — same shape as foundations/bits CheckSpec. */

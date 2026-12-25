@@ -27,7 +27,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_13, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
@@ -102,7 +102,7 @@ export const GUIDE_13: EwGuide = {
       'The AMPLIFIER view: an NPN transistor, its emitter on REF, its base wired to BASE DRIVE, and RC, 1 kΩ, from its collector up to +5 V. The collector voltage is printed beside the collector wire.',
       'Under it, the graph: VC, the collector voltage over 2 ms, and V RC, the voltage lost across RC, with the 5 V top and the 200 mV floor as dashed lines. A wave that reaches a dashed line runs flat there.',
       'The SWITCH view: a MOSFET with its source on REF, and R and the LED between +5 V and the drain. The LED glows while current flows.',
-      'The readouts show IC, the collector current, VC, the collector voltage, and IB, the base current (IC ÷ 100 in this model). With a signal they show VC REST, HIGH and LOW, the top and bottom of the wave, and IB SWING, how far the base current moves (IB PEAK at CURRENT 0 mA, where it can only rise).',
+      'The readouts show IC (the collector current), VC (the collector voltage) and IB (the base current, IC ÷ 100 in this model). With a signal they show VC REST, then HIGH and LOW (the top and bottom of the wave), and IB SWING (how far the base current moves). At CURRENT 0 mA the base current can only rise, so IB PEAK takes the place of IB SWING.',
     ],
     control: [
       'POWER: OFF or ON, the 5 V supply.',
@@ -113,7 +113,7 @@ export const GUIDE_13: EwGuide = {
     changes: [
       'More collector current loses more voltage across RC, so VC falls: 5 V at 0 mA, 2.5 V at 2.5 mA, 200 mV at 4.8 mA.',
       'SIGNAL swings the current up and down, and V RC, the current × 1 kΩ, swings with it. VC swings the other way: the stage turns the wave upside down.',
-      'Rested near the 5 V top or the 200 mV floor, one side of the wave runs flat against the dashed line. You hear that as distortion.',
+      'When the collector rests near the 5 V top or the 200 mV floor, one side of the wave runs flat against the dashed line. You hear that as distortion.',
       'GATE 5 V turns the MOSFET fully on and the LED lights. GATE 0 V turns it off.',
     ],
     teaches: [

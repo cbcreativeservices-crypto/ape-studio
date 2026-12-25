@@ -126,7 +126,7 @@ export function spReview(p: SpProject): SpIssue[] {
       key: 'broken',
       rule: 'broken',
       level: 'block',
-      text: `This project has ${broken.length} link${broken.length === 1 ? '' : 's'} to something that is missing (${broken[0]}). A complete packet cannot be made from it. Open the row named, choose again what it belongs to, and the packet can be made.`,
+      text: `This project has ${broken.length} link${broken.length === 1 ? '' : 's'} to something that is missing (${broken[0]}). A complete packet cannot be made until this is fixed. Open the row named here and choose again what it belongs to.`,
       area: 'export',
       target: { kind: 'project', id: null },
       actions: ['edit'],
@@ -145,7 +145,7 @@ export function spReview(p: SpProject): SpIssue[] {
 
   // an example's own title would print "(example)" on a document sent to a venue
   if (/\(example\)\s*$/i.test(p.title)) {
-    add({ key: 'example-title', rule: 'example-title', level: 'ask', text: 'The title still says “(example)”. Change it or clear it in Setup.', packetText: 'The title of this stage plot is still an example’s.', area: 'setup', target: { kind: 'project', id: null }, actions: ['edit'] });
+    add({ key: 'example-title', rule: 'example-title', level: 'ask', text: 'The title still says “(example)”. Change it or clear it in Setup.', packetText: 'This stage plot still has the title of an example.', area: 'setup', target: { kind: 'project', id: null }, actions: ['edit'] });
   }
 
   // who should the engineer contact? (one of the seven questions a packet answers)
@@ -158,7 +158,7 @@ export function spReview(p: SpProject): SpIssue[] {
     // either (R2-SP1-07, the rest of round-1 S2-05)
     const reachable = (c.show.phone && spLooksLikePhone(c.phone)) || (c.show.email && c.email.trim().includes('@'));
     if ((p.performers.length || p.inputs.length) && (!named || !reachable)) {
-      add({ key: 'contact', rule: 'no-contact', level: 'ask', text: 'The packet shows no technical contact with a phone number or an email. The venue’s engineer has nobody to ask.', packetText: 'No technical contact is listed for this band.', area: 'setup', target: { kind: 'project', id: null }, actions: ['edit'] });
+      add({ key: 'contact', rule: 'no-contact', level: 'ask', text: 'The packet shows no technical contact with a phone number or an email. The venue’s engineer has nobody to ask.', packetText: 'No technical contact with a phone number or an email is listed for this band.', area: 'setup', target: { kind: 'project', id: null }, actions: ['edit'] });
     }
   }
 
@@ -237,7 +237,7 @@ export function spReview(p: SpProject): SpIssue[] {
   // as a duplicate channel is (round-1 bug 18, still open in round 2).
   for (const o of spDiTotals(p).overloaded) {
     const d = p.diDevices.find((x) => x.label === o.label);
-    add({ key: `dicap:${d?.id ?? o.label}`, rule: 'capacity', level: 'block', text: `${o.label} has ${o.channels} channel${o.channels === 1 ? '' : 's'} and is asked to carry ${o.used}. Move a channel to another DI device, or correct its number of channels.`, area: 'inputs', target: { kind: 'di', id: d?.id ?? null }, actions: ['edit'] });
+    add({ key: `dicap:${d?.id ?? o.label}`, rule: 'capacity', level: 'block', text: `${o.label} has ${o.channels} channel${o.channels === 1 ? '' : 's'} and is asked to carry ${o.used}. Move a channel to another DI device, or correct the number of channels on ${o.label}.`, area: 'inputs', target: { kind: 'di', id: d?.id ?? null }, actions: ['edit'] });
   }
 
   // DI devices: one that carries nothing, and a contradiction the band typed
@@ -285,7 +285,7 @@ export function spReview(p: SpProject): SpIssue[] {
       for (const c of u.feedClash) {
         const f = u.fedBy.find((x) => x.box.id === c.sub.id) as SpBoxUse['fedBy'][number];
         const many = c.with.length > 1 || c.sockets.length > 1;
-        add({ key: `feedclash:${c.sub.id}`, rule: 'box-feed-overlap', level: 'block', text: `${spBoxName(c.sub)} plugs into ${name} ${socketsWord(f.first, f.last)}, and ${c.sockets.length === 1 ? `socket ${c.sockets[0]}` : `sockets ${spSocketRuns(c.sockets)}`} of ${name} ${c.sockets.length === 1 ? 'is' : 'are'} also given to ${joinAnd(c.with)}. One socket takes one cable: move ${many ? 'them' : 'it'} to other sockets, or plug ${spBoxName(c.sub)} into other sockets of ${name}.`, area: 'inputs', target: { kind: 'box', id: c.sub.id }, actions: ['edit'], field: 'feed' });
+        add({ key: `feedclash:${c.sub.id}`, rule: 'box-feed-overlap', level: 'block', text: `${spBoxName(c.sub)} plugs into ${name} ${socketsWord(f.first, f.last)}, and ${c.sockets.length === 1 ? `socket ${c.sockets[0]}` : `sockets ${spSocketRuns(c.sockets)}`} of ${name} ${c.sockets.length === 1 ? 'is' : 'are'} also given to ${joinAnd(c.with)}. One socket takes one cable: move ${joinAnd(c.with)} to ${many ? 'other sockets' : 'another socket'}, or plug ${spBoxName(c.sub)} into other sockets of ${name}.`, area: 'inputs', target: { kind: 'box', id: c.sub.id }, actions: ['edit'], field: 'feed' });
       }
       const main = u.box.feed ? spBox(p, u.box.feed.boxId) : undefined;
       if (u.box.feed && main && u.feedPast.length) {
@@ -294,7 +294,7 @@ export function spReview(p: SpProject): SpIssue[] {
       if (u.box.feed && main && u.feedShort.length) {
         const carries = u.box.feed.last - u.box.feed.first + 1;
         const on = u.plugged.filter((x) => u.feedShort.includes(x.socket)).map((x) => x.input.label);
-        add({ key: `feedshort:${u.box.id}`, rule: 'box-feed-short', level: 'block', text: `${name} plugs into ${spBoxName(main)} ${socketsWord(u.box.feed.first, u.box.feed.last)}: that carries sockets 1–${carries} of ${name} only, and ${on.length === 1 ? `${on[0]} is` : `${joinAnd(on)} are`} on socket${u.feedShort.length === 1 ? '' : 's'} ${spSocketRuns(u.feedShort)}. Plug ${name} into more sockets of ${spBoxName(main)}, or move ${on.length === 1 ? 'it' : 'them'}.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'feed' });
+        add({ key: `feedshort:${u.box.id}`, rule: 'box-feed-short', level: 'block', text: `${name} plugs into ${spBoxName(main)} ${socketsWord(u.box.feed.first, u.box.feed.last)}: that carries ${socketsWord(1, carries)} of ${name} only, and ${on.length === 1 ? `${on[0]} is` : `${joinAnd(on)} are`} on socket${u.feedShort.length === 1 ? '' : 's'} ${spSocketRuns(u.feedShort)}. Plug ${name} into more sockets of ${spBoxName(main)}, or move ${on.length === 1 ? 'it' : 'them'}.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'feed' });
       }
       // (round 2) RETURNS: one return carries one mix, and only a return the
       // box has can carry it
@@ -303,7 +303,7 @@ export function spReview(p: SpProject): SpIssue[] {
       }
       if (u.returnsOver.length) {
         const mixes = [...new Set(u.returnsOver.map((x) => x.mix))];
-        const has = u.box.returns ? `has ${u.box.returns} return${u.box.returns === 1 ? '' : 's'}` : 'has no returns given';
+        const has = u.box.returns ? `has ${u.box.returns} return${u.box.returns === 1 ? '' : 's'}` : 'has no returns listed';
         // (round 3) the returns each mix takes on THIS box (a stereo mix's R
         // may be on another box)
         const on = (m: SpMix) => u.returnsUsed.filter((x) => x.mix === m).map((x) => x.ret);
@@ -322,23 +322,23 @@ export function spReview(p: SpProject): SpIssue[] {
       }
       if (u.box.feed && u.box.retFeed && main && u.retFeedPast.length) {
         const mn = spBoxName(main);
-        add({ key: `retfeedpast:${u.box.id}`, rule: 'box-ret-feed-past', level: 'block', text: `${name}’s returns come through ${mn} ${returnsWord(u.box.retFeed.first, u.box.retFeed.last)}, and ${mn} ${main.returns ? `has ${main.returns} return${main.returns === 1 ? '' : 's'}` : 'has no returns given'}. In ${name}’s editor, choose returns ${mn} has, or correct the number of returns ${mn} has.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'retFeed' });
+        add({ key: `retfeedpast:${u.box.id}`, rule: 'box-ret-feed-past', level: 'block', text: `${name}’s returns come through ${mn} ${returnsWord(u.box.retFeed.first, u.box.retFeed.last)}, and ${mn} ${main.returns ? `has ${main.returns} return${main.returns === 1 ? '' : 's'}` : 'has no returns listed'}. In ${name}’s editor, choose returns ${mn} has, or correct the number of returns ${mn} has.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'retFeed' });
       }
       if (u.box.feed && u.box.retFeed && main && u.retFeedShort.length) {
         const carries = u.box.retFeed.last - u.box.retFeed.first + 1;
         const mn = spBoxName(main);
         // the mixes, and the sub-snakes below it, on returns its feed does not carry
         const on = [...new Set([...u.returnsUsed.filter((x) => u.retFeedShort.includes(x.ret)).map((x) => x.mix.code), ...u.retFedBy.filter((g) => u.retFeedShort.some((r) => r >= g.first && r <= g.last)).map((g) => spBoxName(g.box))])];
-        add({ key: `retfeedshort:${u.box.id}`, rule: 'box-ret-feed-short', level: 'block', text: `${name}’s returns come through ${mn} ${returnsWord(u.box.retFeed.first, u.box.retFeed.last)}, which carry ${name} return${carries === 1 ? ' 1' : `s 1–${carries}`} only, and ${joinAnd(on)} ${on.length === 1 ? 'is' : 'are'} on ${name} · return${u.retFeedShort.length === 1 ? '' : 's'} ${spSocketRuns(u.retFeedShort)}. In ${name}’s editor, use more returns of ${mn}, or give ${joinAnd(on)} another return.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'retFeed' });
+        add({ key: `retfeedshort:${u.box.id}`, rule: 'box-ret-feed-short', level: 'block', text: `${name}’s returns come through ${mn} ${returnsWord(u.box.retFeed.first, u.box.retFeed.last)}, which ${carries === 1 ? 'carries' : 'carry'} ${name} return${carries === 1 ? ' 1' : `s 1–${carries}`} only, and ${joinAnd(on)} ${on.length === 1 ? 'is' : 'are'} on ${name} · return${u.retFeedShort.length === 1 ? '' : 's'} ${spSocketRuns(u.retFeedShort)}. In ${name}’s editor, use more returns of ${mn}, or give ${joinAnd(on)} ${on.length === 1 && u.retFeedShort.length === 1 ? 'another return' : 'other returns'}.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'retFeed' });
       }
       if (u.box.feed && main && !u.box.retFeed && u.returnsUsed.length) {
         const mixes = [...new Set(u.returnsUsed.map((x) => x.mix.code))];
-        add({ key: `retfeednone:${u.box.id}`, rule: 'box-ret-feed-none', level: 'ask', text: `${joinAnd(mixes)} ${mixes.length === 1 ? 'is' : 'are'} on a return of ${name}, a sub-snake, and you have not said which returns of ${spBoxName(main)} its returns come from. In ${name}’s editor, choose them under “Where its returns come from”.`, packetText: `Which returns of ${spBoxName(main)} carry the returns of ${name} (a sub-snake) is not said yet.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'retFeed' });
+        add({ key: `retfeednone:${u.box.id}`, rule: 'box-ret-feed-none', level: 'ask', text: `${joinAnd(mixes)} ${mixes.length === 1 ? 'is' : 'are'} on ${u.returnsUsed.length === 1 ? 'a return' : 'returns'} of ${name}, a sub-snake, and you have not said which returns of ${spBoxName(main)} its returns come from. In ${name}’s editor, choose them under “Where its returns come from”.`, packetText: `The band has not yet said which returns of ${spBoxName(main)} carry the returns of ${name} (a sub-snake).`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'retFeed' });
       }
       // (round 2) a band's own digital box works only with a console that
       // speaks its format: asked once, answered in its "Connects to" field
       if (u.box.kind === 'digital' && u.box.supplier === 'band' && !u.box.feed && !u.box.connectsTo.trim() && !u.box.connectsTbc) {
-        add({ key: `boxconsole:${u.box.id}`, rule: 'box-console', level: 'ask', text: `Which console does ${name} connect to? A digital stage box only works with a console that speaks its format. Type the console under Connects to, or mark it to be confirmed.`, packetText: `Which console ${name}, the band’s digital stage box, connects to is not said yet.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'connectsTo' });
+        add({ key: `boxconsole:${u.box.id}`, rule: 'box-console', level: 'ask', text: `Which console does ${name} connect to? A digital stage box only works with a console that speaks its format. Type the console’s name under “Connects to”, or mark it to be confirmed.`, packetText: `The band has not yet said which console ${name}, its digital stage box, connects to.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'], field: 'connectsTo' });
       }
       // a box that only carries a sub-snake is not empty
       const carriesSub = u.fedBy.some((f) => p.inputs.some((i) => i.box?.boxId === f.box.id));
@@ -399,7 +399,7 @@ export function spReview(p: SpProject): SpIssue[] {
         key: `retbandrig:${m.id}`,
         rule: 'return-band-rig',
         level: 'ask',
-        text: `${m.code} is made on your band’s own ${rig}, but it still has ${words}. Does it still need that return? If the venue’s return lines carry it to the stage, turn on “It still uses this return” in the mix. If not, choose No return yet.`,
+        text: `${m.code} is made on your band’s own ${rig}, but it still has ${words}. Does it still need that return? If the venue’s return lines carry it to the stage, turn on “This mix still uses this return” in the mix. If not, choose “No return yet”.`,
         packetText: `${m.code} (made on the band’s ${rig}) is shown on ${words}: the band has not yet said whether it needs that return.`,
         area: 'monitors',
         target: { kind: 'mix', id: m.id },
@@ -412,14 +412,14 @@ export function spReview(p: SpProject): SpIssue[] {
     // split cannot be cabled (engineer review)
     for (const m of p.mixes) {
       if (!spMixSplit(m) || spMixMaySplit(m)) continue;
-      add({ key: `retsplit:${m.id}`, rule: 'return-split-one-place', level: 'block', text: `${m.code} has its L and R on two stage boxes (${spReturnWords(p, m)}), and it goes to one place: ${m.delivery === 'wireless-iem' ? 'an in-ear transmitter takes L and R together' : m.delivery === 'wired-iem' ? 'a headphone amplifier takes L and R together' : 'its wedges stand together'}. Put both on one box: choose “Right after L” for its R.`, area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'], field: 'ret' });
+      add({ key: `retsplit:${m.id}`, rule: 'return-split-one-place', level: 'block', text: `${m.code} has its L and R on two stage boxes (${spReturnWords(p, m)}), and it goes to one place: ${m.delivery === 'wireless-iem' ? 'an in-ear transmitter takes L and R together' : m.delivery === 'wired-iem' ? 'a headphone amplifier takes L and R together' : 'its wedges stand together'}. Put both on one box: choose “Next return after L” for its R.`, area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'], field: 'ret' });
     }
   }
 
   // a riser drawn on the stage that nobody is asked for
   if (p.objects.some((o) => o.kind === 'riser') && !p.extras.some((e) => e.kind === 'riser')) {
     const o = p.objects.find((x) => x.kind === 'riser');
-    add({ key: 'riser', rule: 'riser-not-listed', level: 'ask', text: 'A riser is drawn on the stage and is not in the equipment list. Who supplies it, and what size?', area: 'inputs', target: { kind: 'object', id: o?.id ?? null }, actions: ['edit'] });
+    add({ key: 'riser', rule: 'riser-not-listed', level: 'ask', text: 'A riser is drawn on the stage and is not in the equipment list. Who supplies it, and what size is it?', area: 'inputs', target: { kind: 'object', id: o?.id ?? null }, actions: ['edit'] });
   }
 
   // monitors
@@ -439,9 +439,9 @@ export function spReview(p: SpProject): SpIssue[] {
       const wants = cues.some((i) => m.needs[i.id] === 'primary' || m.needs[i.id] === 'supporting');
       const name = m.code + (m.name ? ' ' + m.name : '');
       if (m.instructions.includes('No click') && wants) {
-        add({ key: 'click:' + m.id, rule: 'click-clash', level: 'ask', text: name + ' says “No click”, and its list of what it needs asks for the click. Which is right?', area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
+        add({ key: 'click:' + m.id, rule: 'click-clash', level: 'ask', text: name + ' says “No click”, but the list of what it needs to hear asks for the click. Which is right?', area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
       } else if (m.instructions.includes('Click required') && !wants) {
-        add({ key: 'click:' + m.id, rule: 'click-clash', level: 'ask', text: name + ' says “Click required”, and the click is not asked for in its list of what it needs. Which is right?', area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
+        add({ key: 'click:' + m.id, rule: 'click-clash', level: 'ask', text: name + ' says “Click required”, but the list of what it needs to hear does not ask for the click. Which is right?', area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
       }
     }
   }
@@ -450,7 +450,7 @@ export function spReview(p: SpProject): SpIssue[] {
   for (const m of p.mixes) {
     const name = m.code + (m.name ? ' ' + m.name : '');
     for (const c of spOwnClashes(p, m)) {
-      add({ key: `own:${m.id}:${c.instruction}`, rule: 'own-clash', level: 'ask', text: `${name} says “${c.instruction}”, and its list of what it needs keeps ${c.labels.join(', ')} out. Which is right?`, area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
+      add({ key: `own:${m.id}:${c.instruction}`, rule: 'own-clash', level: 'ask', text: `${name} says “${c.instruction}”, but the list of what it needs to hear leaves out ${c.labels.join(', ')}. Which is right?`, area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
     }
   }
 
@@ -486,7 +486,7 @@ export function spReview(p: SpProject): SpIssue[] {
       add({ key: `off:${o.id}`, rule: 'object-offstage', level: 'ask', text: `${o.label || 'An object'} is outside the stage.`, area: 'stage', target: { kind: 'object', id: o.id }, actions: ['locate', 'object-offstage-ok'] });
     }
     if (SOUND_KINDS.includes(o.kind) && !o.sourceId && !o.inputId && !o.visualOnly) {
-      add({ key: `visual:${o.id}`, rule: 'icon-no-input', level: 'ask', text: `${o.label || 'An instrument'} is drawn on the stage with no input behind it. Is it only a drawing (acoustic, or self-contained), or does it belong to a source?`, area: 'stage', target: { kind: 'object', id: o.id }, actions: ['mark-visual', 'link-source'] });
+      add({ key: `visual:${o.id}`, rule: 'icon-no-input', level: 'ask', text: `${o.label || 'An instrument'} is drawn on the stage, but no input is linked to it. Is it only a drawing (acoustic, or self-contained), or does it belong to something in your lists?`, area: 'stage', target: { kind: 'object', id: o.id }, actions: ['mark-visual', 'link-source'] });
     }
     // a choir's area microphones follow its size (round 2, live-sound
     // review): about one for every 2.5 m of its width. Asked when its source

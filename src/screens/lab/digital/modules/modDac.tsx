@@ -66,7 +66,7 @@ function PanelHead({ title, helpLabel, onHelp }: { title: string; helpLabel?: st
 function LessonRow({ onPress }: { onPress: () => void }) {
   return (
     <Pressable style={local.lessonRow} onPress={onPress} accessibilityRole="button" accessibilityLabel="Open the guided lesson">
-      <Text style={local.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+      <Text style={local.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
     </Pressable>
   );
 }
@@ -109,7 +109,7 @@ const LAYER_CHIPS: { key: LayerKey; label: string }[] = [
 ];
 
 const OS_CHOICES: (1 | 2 | 4 | 8)[] = [1, 2, 4, 8];
-const IMAGES_BADGE = 'Mirror images from the math on a squeezed (√f) frequency axis; not a measurement.';
+const IMAGES_BADGE = 'Mirror images from the math, not a measurement. The frequency axis is squeezed (√f).';
 
 export function DacModule({ width, focused, help }: DigitalModuleProps) {
   const viz = useState(() => requireVizDac())[0];
@@ -215,7 +215,7 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
         setRatio01(v);
         setStageView('isp');
       },
-      format: () => `inter-sample peak · ${(ratio * 48).toFixed(1)} kHz (${ratio.toFixed(3)} · fs)`,
+      format: () => `inter-sample peak · ${(ratio * 48).toFixed(1)} kHz (${ratio.toFixed(3)} × RATE)`,
       formatShort: () => `${(ratio * 48).toFixed(1)}k`,
       helpKey: 'isp',
     },
@@ -245,10 +245,10 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
         // S3's plain model note (phase 3, owner decision 3), not an all-caps badge.
         modelNote:
           stageView === 'isp'
-            ? 'Exact sine math: 16 samples at −0.1 dBFS; the smooth curve is what the DAC outputs.'
+            ? 'Exact sine math: 16 samples, the highest at −0.1 dBFS. The smooth curve is what the DAC outputs.'
             : stageView === 'images'
               ? IMAGES_BADGE
-              : 'A slowed model; the held steps (ZOH) are drawn as the in-between stage they are.',
+              : 'A slowed model; the held steps (ZOH) are a stage inside the converter, not the output.',
         onGuide: () => help(stageView === 'isp' ? 'isp' : stageView === 'images' ? 'oversampling' : 'reconstruction'),
         bezel:
           stageView === 'isp'
@@ -272,7 +272,7 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
                   // RATE, never FS: FS means FULL SCALE in this lab (beginner audit 2026-11-14).
                   { k: 'RATE', v: '48 kHz', helpKey: 'reconstruction' },
                   { k: 'MODE', v: mode === 'simple' ? 'SIMPLE' : mode === 'xray' ? 'X-RAY' : 'STANDARD', helpKey: 'reconstruction' },
-                  { k: 'LAYERS', v: `${layerCount}/4`, helpKey: 'reconstruction', caption: 'shown on/off' },
+                  { k: 'LAYERS', v: `${layerCount}/4`, helpKey: 'reconstruction', caption: 'shown' },
                 ],
         render: (w, h) =>
           viz && stageView === 'isp' ? (
@@ -282,7 +282,7 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
             </View>
           ) : viz && stageView === 'images' ? (
             <View style={[local.stageSwap, { width: w, height: h }]}>
-              <Text style={local.stageSwapHead}>IMAGES · MODE or LAYERS returns to the reconstruction</Text>
+              <Text style={local.stageSwapHead}>IMAGES · MODE or LAYERS returns you to the reconstruction</Text>
               <viz.ImagesView width={w} height={Math.max(120, h - 18)} os={os} />
             </View>
           ) : viz ? (
@@ -307,15 +307,12 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
         {/* ── The hero's reading ─────────────────────────────────────────── */}
         <Text style={dstyles.body}>
           The stored sample values describe exactly one band-limited signal. The DAC plus its
-          reconstruction filter OUTPUT that signal — a continuous analog waveform, made by
-          band-limited interpolation. Not straight lines between dots. Not stair steps. Toggle the
-          LAYERS and watch the reconstructed curve pass through every sample while clearing every
-          step corner — and lie exactly on the original.
+          reconstruction filter OUTPUT that signal — a continuous analog waveform, made by band-limited interpolation. It is not straight lines between dots, and it is not stair steps. Toggle the LAYERS and watch the reconstructed curve pass through every sample, cut smoothly across the steps and lie exactly on the original.
         </Text>
         <Text style={dstyles.caption}>
           The dim steps are the zero-order hold — a real intermediate voltage inside the converter,
           and a useful model. The final analog output is the bright continuous curve: below Nyquist
-          it overlays the original signal exactly. That identity is the whole point of the module.
+          it overlays the original signal exactly. That exact match is the main point of this module.
         </Text>
 
         {/* ── The DAC chain ────────────────────────────────────────────────── */}
@@ -323,9 +320,7 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
           <PanelHead title="THE D-TO-A CHAIN" helpLabel="zoh" onHelp={() => help('zoh')} />
           {viz ? <viz.DacChainStrip width={vw} running={focused} /> : <VizUnavailableCard />}
           <Text style={dstyles.caption}>
-            PCM data is clocked into the DAC element, whose held output is the stepped intermediate —
-            then the reconstruction filter turns steps into the smooth analog waveform. In this
-            classic model the step→smooth handoff happens at the filter block; an oversampling DAC
+            PCM data is clocked into the DAC element, which holds each value and makes a stepped voltage. Then the reconstruction filter turns the steps into the smooth analog waveform. In this classic model, the smoothing happens at the filter block; an oversampling DAC
             does most of the smoothing earlier, in a digital filter.
           </Text>
         </PanelCard>
@@ -344,8 +339,8 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
               1: 'Straight lines would add corners full of high frequencies the filter removes.',
             },
             reveal:
-              'The samples describe exactly one band-limited signal, and the DAC + reconstruction filter produce it — a continuous analog waveform via band-limited interpolation. The steps are an intermediate stage; connect-the-dots never happens at all.',
-            wrongHint: 'Look at the main display: the bright output curve never touches a step corner and is never a straight segment.',
+              'The samples describe exactly one band-limited signal, and the DAC + reconstruction filter produce it — a continuous analog waveform via band-limited interpolation. The steps are only a stage inside the converter, and the dots are never joined with straight lines.',
+            wrongHint: 'Look at the main display: the bright output curve has no flat steps, and no straight lines between the dots.',
           }}
         />
         {/* Two lessons on one page (phase 3, owner decision 5): reconstruction first; images, oversampling and inter-sample peaks folded here. The OVERSAMPLE RATE, TONE FREQ and PHASE dock keys still drive the display. */}
@@ -353,9 +348,8 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
           <PanelCard>
             <PanelHead title="SPECTRAL IMAGES & OVERSAMPLING" helpLabel="spectral images" onHelp={() => help('spectral_images')} />
             <Text style={dstyles.body}>
-              In the frequency domain, sampling mirrored the audio spectrum around every multiple of the
-              sample rate. The reconstruction filter's job is to remove those images. Oversample and the
-              images slide far away — so the analog filter can relax from a cliff into a gentle slope.
+              Sampling makes mirror copies (images) of the audio spectrum around every multiple of the
+              sample rate. The reconstruction filter's job is to remove those images. Oversample, and the images move much higher, so the analog filter can use a gentle slope instead of a very steep one.
               Pick an oversampling rate with OVERSAMPLE RATE in the dock.
             </Text>
             {/* The oversampling choice is the OVERSAMP dock key now. */}
@@ -371,17 +365,14 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
             />
             <Badge text={IMAGES_BADGE} />
             <Text style={dstyles.caption}>
-              Oversampling relaxes the analog filter — it adds no new information. The audio band was
-              fully described by the original samples; the extra rate only buys engineering room.
+              Oversampling makes the analog filter easier to build. It adds no new information. The original samples already described the audio band fully.
             </Text>
           </PanelCard>
 
           <PanelCard>
             <PanelHead title="INTER-SAMPLE PEAK EXPLORER" helpLabel="inter-sample peaks" onHelp={() => help('isp')} />
             <Text style={dstyles.body}>
-              A near-Nyquist sine, its samples normalized to −0.1 dBFS — every stored value is legal, and
-              a sample-peak meter approves. But the continuous waveform the DAC must reconstruct arcs
-              ABOVE 0 dBFS between the samples. Ride PHASE in the dock and watch the true peak swing while the
+              This is a sine just below Nyquist, with its highest sample set to −0.1 dBFS. No stored value is over 0 dBFS, so a sample-peak meter shows no problem. But the continuous waveform the DAC must reconstruct can rise ABOVE 0 dBFS between the samples. Ride PHASE in the dock and watch the true peak swing while the
               samples never move past the line.
             </Text>
             {/* FREQUENCY and SAMPLE PHASE are the TONE FREQ and PHASE dock keys now. */}
@@ -403,8 +394,7 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
               </Text>
             </View>
             <Text style={dstyles.caption}>
-              Exact math for a pure sine: where the samples land in phase sets the SAMPLE peak; the
-              sine's amplitude is the TRUE peak. This gap is why sample-peak meters miss what true-peak
+              Exact math for a pure sine: the sine's amplitude is the TRUE peak, and PHASE sets how close the samples come to it. This gap is why sample-peak meters miss what true-peak
               meters catch — true-peak metering oversamples to estimate the reconstructed waveform.
             </Text>
           </PanelCard>
@@ -423,8 +413,8 @@ export function DacModule({ width, focused, help }: DigitalModuleProps) {
                 2: 'Float or fixed, the curve between samples is the same. Look at the INTER-SAMPLE PEAKS view.',
               },
               reveal:
-                'Yes. Near-Nyquist content can put every sample below full scale while the continuous reconstruction arcs above it between them — inter-sample peaks. That is why true-peak (oversampled) meters exist.',
-              wrongHint: 'The explorer above shows legal samples with the reconstruction glowing red above the 0 dBFS line.',
+                'Yes. With content near Nyquist, every sample can sit below full scale while the reconstructed waveform rises above full scale between the samples. Those overshoots are called inter-sample peaks. That is why true-peak (oversampled) meters exist.',
+              wrongHint: 'In the explorer above, every sample is below the 0 dBFS line, but the reconstructed wave glows red where it goes over.',
             }}
           />
         </CollapsibleSection>
@@ -473,12 +463,12 @@ const MYTHS: { myth: string; reality: string }[] = [
       // modQuant.tsx:122, which states it correctly. On a panel introduced
       // with "if one line of this lab survives in your memory, make it one of
       // these", the app was teaching two different things in three places.
-      '144 dB is 6 × 24 — the 6 dB-per-bit rule of thumb, and it describes DYNAMIC RANGE. The ~146 dB figure is 6.02·24 + 1.76: the theoretical SNR for an UNDITHERED full-scale sine (quantization noise only), where the +1.76 dB comes from comparing the sine’s power with the power of the rounding noise. TPDF dither adds about 4.8 dB of noise, so the dithered ideal is about 141 dB. Analog noise, converter linearity and clocking set the real usable range (ENOB) well below theory — even excellent converters manage roughly 120 dB.',
+      '144 dB is 6 × 24 — the 6 dB-per-bit rule of thumb, and it describes DYNAMIC RANGE. You may also see a figure of about 146 dB. That is 6.02·24 + 1.76: the theoretical SNR for an UNDITHERED full-scale sine (quantization noise only), where the +1.76 dB comes from comparing the sine’s power with the power of the rounding noise. TPDF dither adds about 4.8 dB of noise, so the dithered ideal is about 141 dB. Analog noise, converter linearity and clocking set the real usable range (often given as ENOB, the effective number of bits) well below theory — even excellent converters manage roughly 120 dB.',
   },
   {
     myth: 'Record as hot as possible, right up to 0 dBFS, for maximum resolution.',
     reality:
-      'Modern converters’ noise floors sit far below the mic and room. Peaks around −18 to −10 dBFS keep full quality with safe headroom — while a clipped peak is destroyed forever.',
+      'Modern converters’ noise floors sit far below the noise of the mic and the room. Peaks around −18 to −10 dBFS keep full quality with safe headroom — while a clipped peak is destroyed forever.',
   },
   {
     myth: 'Convert a clipped recording to 32-bit float and the clipping can be restored.',
@@ -488,7 +478,7 @@ const MYTHS: { myth: string; reality: string }[] = [
   {
     myth: 'Higher sample rates always sound audibly better.',
     reality:
-      'Once the rate covers hearing plus filter margin, extra rate adds bandwidth you cannot hear. Careful level-matched comparisons routinely fail to distinguish it. Higher rates have real engineering uses — automatic audible improvement is not one of them.',
+      'Once the rate covers hearing plus filter margin, extra rate adds bandwidth you cannot hear. In careful comparisons at matched levels, listeners usually cannot tell the difference. Higher rates have real engineering uses, but automatically sounding better is not one of them.',
   },
 ];
 
@@ -554,7 +544,7 @@ export function ErrorsModule({ width: _width, focused, help }: DigitalModuleProp
       <View style={{ gap: 12 }}>
         {/* ── Clock & jitter — the pinned scene's reading ──────────────────── */}
         <Text style={dstyles.body}>
-          Jitter is timing variation of the sampling instants — not value rounding. Measure the
+          Jitter means the samples are taken slightly early or late. It is not the rounding of values. Measure the
           right voltage at the wrong moment and you store a wrong value; the error grows with how
           fast the signal is changing at that instant.
         </Text>
@@ -567,11 +557,10 @@ export function ErrorsModule({ width: _width, focused, help }: DigitalModuleProp
           ]}
         />
         <Text style={dstyles.caption}>
-          The whiskers show the value error: error ≈ slope × timing error — biggest where the
+          The red lines on the wave (the whiskers) show the value error: error ≈ slope × timing error — biggest where the
           waveform is steepest, zero where it is flat. Jitter matters where a clock times an actual
           conversion; file transfers and buffered, reclocked playback carry the same numbers
-          regardless of the cable. Claims that clocks and cables transform playback sound should be
-          weighed against that.
+          regardless of the cable. Keep that in mind when someone claims a clock or a cable will transform your playback sound.
         </Text>
 
         {/* Two lessons on one page (phase 3, owner decision 5): jitter first; the myth charter, the data-rate math and the four review checks folded here; clocking folds after it (DG-01). */}
@@ -579,8 +568,7 @@ export function ErrorsModule({ width: _width, focused, help }: DigitalModuleProp
           <PanelCard>
             <PanelHead title="MODULE 8 · MYTH vs REALITY" helpLabel="myths" onHelp={() => help('myths')} />
             <Text style={dstyles.body}>
-              Every classic digital-audio myth, next to what is actually true. If one line of this lab
-              stays in your memory, make it one of these.
+              Here are the classic digital-audio myths, each next to what is true. If one line of this lab stays in your memory, make it one of the REALITY lines.
             </Text>
             {MYTHS.map((m) => (
               <MythReality key={m.myth} myth={m.myth} reality={m.reality} />
@@ -600,8 +588,7 @@ export function ErrorsModule({ width: _width, focused, help }: DigitalModuleProp
             />
             <Text style={dstyles.caption}>
               Rate = sample rate × bit depth × channels. Do it once in your head and you can sanity-check
-              any session. The full calculator (with storage planning) lives in the Calculator
-              Laboratory.
+              any session. The full calculator (with storage planning) lives in the Audio Calculator Laboratory.
             </Text>
           </PanelCard>
 
@@ -625,7 +612,7 @@ export function ErrorsModule({ width: _width, focused, help }: DigitalModuleProp
           />
           <GoalCheck
             spec={{
-              question: 'A recorded waveform shows peaks sliced flat at a constant ceiling. Which stage did the damage?',
+              question: 'A recorded waveform shows peaks sliced flat at a constant ceiling. What did the damage?',
               options: [
                 'The reconstruction filter smoothing too hard',
                 'Jitter on the DAC clock',
@@ -637,8 +624,8 @@ export function ErrorsModule({ width: _width, focused, help }: DigitalModuleProp
                 1: 'Jitter makes tiny timing errors, not a flat ceiling on every peak.',
               },
               reveal:
-                'Flat-topped peaks are clipping: the signal hit the ceiling of the analog stage or the converter’s full scale. The information above the ceiling was never stored — no later stage can bring it back.',
-              wrongHint: 'The reconstruction filter and clock change timing/smoothness — neither slices amplitude flat.',
+                'Flat-topped peaks are clipping: the signal hit a hard ceiling, most often the converter’s full scale. The information above the ceiling was never stored — no later stage can bring it back.',
+              wrongHint: 'The reconstruction filter changes smoothness, and the clock changes timing. Neither one cuts peaks off flat.',
             }}
           />
           <GoalCheck
@@ -647,7 +634,7 @@ export function ErrorsModule({ width: _width, focused, help }: DigitalModuleProp
               // pass 2026-08-31): the same 48k/30k pair in both modules meant the
               // second sighting tested recognition of an answer, not retrieval of
               // the formula.
-              question: 'fs = 44.1 kHz, no anti-aliasing filter, and a 26 kHz tone reaches the sampler. What frequency lands in the file?',
+              question: 'The sample rate (fs) is 44.1 kHz, and there is no anti-aliasing filter. A 26 kHz tone reaches the sampler. What frequency lands in the file?',
               options: ['26 kHz', '22.05 kHz', '18.1 kHz', 'Nothing — it disappears'],
               correctIdx: 2,
               why: {
@@ -657,25 +644,25 @@ export function ErrorsModule({ width: _width, focused, help }: DigitalModuleProp
               },
               reveal:
                 'Above Nyquist (22.05 kHz) the tone folds: alias = |26 − 44.1| = 18.1 kHz. The samples fit an 18.1 kHz sine exactly, and it lands in-band — permanently. That is why the anti-aliasing filter sits BEFORE the sampler.',
-              wrongHint: 'Fold it around Nyquist: alias = |f − nearest multiple of fs|.',
+              wrongHint: 'The alias is the distance from the tone to the nearest multiple of the sample rate.',
             }}
           />
           <GoalCheck
             spec={{
-              question: 'You archive long spoken-word interviews and, separately, multitrack music masters. A sensible format pairing?',
+              question: 'You archive long spoken-word interviews and, separately, multitrack music masters. Which pair of formats makes sense?',
               options: [
                 'Everything at 192 kHz / 32-bit float — higher is always better',
-                'Spoken word 48 kHz / 24-bit mono; music masters 96 kHz / 24-bit — spend bandwidth where it pays',
+                'Spoken word 48 kHz / 24-bit mono; music masters 96 kHz / 24-bit',
                 'Spoken word 192 kHz for sibilance; music 44.1 kHz / 16-bit to save space',
               ],
               correctIdx: 1,
               why: {
-                0: 'Higher settings cost space and buy nothing a voice can use.',
+                0: 'Higher settings take more space, and you would hear no benefit on a voice.',
                 2: 'Speech does not need 192 kHz, and 16-bit leaves masters little headroom to work with.',
               },
               reveal:
-                'Match the format to the content: speech stays clear with far less bandwidth than music, but wants headroom (48k/24 mono is generous, and the data rate stays sane for hours of tape); music masters may justify 96k for processing margin. Blanket maximums just multiply storage without audible return.',
-              wrongHint: 'Recall the data-rate math above — every doubling of fs doubles the storage for the same minutes.',
+                'Match the format to the content: speech stays clear with far less bandwidth than music, but it still needs headroom. For speech, 48 kHz / 24-bit mono is generous, and the files stay manageable over hours of recording. Music masters may justify 96 kHz for processing margin. Using the highest setting for everything just takes more storage, with no difference you can hear.',
+              wrongHint: 'Recall the data-rate math above — every doubling of the sample rate doubles the storage for the same recording time.',
             }}
           />
         </CollapsibleSection>

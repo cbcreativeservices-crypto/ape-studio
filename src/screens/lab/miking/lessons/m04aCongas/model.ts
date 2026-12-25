@@ -150,8 +150,8 @@ export const CONGA_ZONES: DocumentedZone[] = [
     aim: aim(30, '"aiming down": ±30° of straight down is the lab’s tolerance'),
     drawn: drawAbove(HEAD_Y, JUST_ABOVE, { u0: BETWEEN.x - BETWEEN.r, u1: BETWEEN.x + BETWEEN.r }, { u0: BETWEEN.x - BETWEEN.r, u1: BETWEEN.x + BETWEEN.r, v0: BETWEEN.z - BETWEEN.r, v1: BETWEEN.z + BETWEEN.r, round: true }),
     start: { p: { x: 0, y: HEAD_Y - 100, z: 55 }, az: AZ_BACK, el: -80 },
-    tendency: 'One channel for the whole set. The conga, right under the mic, tends to come through loudest, the quinto and the tumba from the sides. Shift toward a quieter drum, or raise the mic for more blend — and listen to every stroke on all three drums.',
-    checks: ['Clearance above the player’s hands, at full intensity', 'Every stroke on all three drums: open tones, slaps, bass and muted touches', 'Which drum is loudest, and which is lost, in this one channel'],
+    tendency: 'One channel for the whole set. The conga, right under the mic, tends to come through loudest. The mic hears the quinto and the tumba from the sides. Shift toward a quieter drum, or raise the mic for more blend — and listen to every stroke on all three drums.',
+    checks: ['Clearance above the player’s hands when they play at full intensity', 'Every stroke on all three drums: open tones, slaps, bass and muted strokes', 'Which drum is loudest, and which is lost, in this one channel'],
   },
   {
     id: 'cg.pair',
@@ -169,8 +169,8 @@ export const CONGA_ZONES: DocumentedZone[] = [
     aim: aim(45, 'aimed down at the drums: ±45° of straight down is the lab’s tolerance'),
     drawn: drawAbove(HEAD_Y, FERGUSON, { u0: PAIR_BOX.x0, u1: PAIR_BOX.x1 }, { u0: PAIR_BOX.x0, u1: PAIR_BOX.x1, v0: PAIR_BOX.z0, v1: PAIR_BOX.z1 }),
     start: { p: { x: PAIR_AT[0], y: HEAD_Y - 380, z: 80 }, az: AZ_BACK, el: -75 },
-    tendency: 'Two channels that hear the whole set, each a little more of the drums under it — the set can be spread left to right in the mix. Each mic hears every drum at a different time: check the pair in mono.',
-    checks: ['Both mics the same distance from the drums either side', 'The balance of the three drums, every stroke', 'The pair summed to mono, at matched levels'],
+    tendency: 'Two channels that hear the whole set, each with a little more of the drums under it. You can spread the set left to right in the mix. Each mic hears every drum at a different time: check the pair in mono.',
+    checks: ['Each mic the same distance from the drum on each side of it', 'The balance of the three drums, every stroke', 'The pair summed to mono, at matched levels'],
   },
   ...SET.map<DocumentedZone>((d) => ({
     id: `cg.${d.id}`,
@@ -188,7 +188,7 @@ export const CONGA_ZONES: DocumentedZone[] = [
     drawn: drawAbove(HEAD_Y, FERGUSON, { u0: d.c.x - d.R, u1: d.c.x + d.R }, { u0: d.c.x - d.R, u1: d.c.x + d.R, v0: d.c.z - d.R, v1: d.c.z + d.R, round: true }),
     start: { p: { x: d.c.x, y: HEAD_Y - 260, z: d.c.z + d.R * 0.55 }, az: AZ_BACK, el: -65 },
     tendency: 'More of this drum on its own channel. Closer brings more direct sound and hand detail — and can favor one stroke; farther balances open tones, slaps and muted strokes, with more of the room and of the drums beside it.',
-    checks: ['Outside the player’s hands and wrists, at full intensity', 'The balance of strokes, closer then farther', 'Room and spill from the other two drums as you back off'],
+    checks: ['Clear of the player’s hands and wrists when they play at full intensity', 'The balance of strokes, closer then farther', 'Room and spill from the other two drums as you back off'],
   })),
   ...SET.map<DocumentedZone>((d) => ({
     id: `cg.clip.${d.id}`,
@@ -206,7 +206,7 @@ export const CONGA_ZONES: DocumentedZone[] = [
     aim: aim(60, 'aimed across the head: ±60° of straight down is the lab’s tolerance'),
     drawn: drawAbove(HEAD_Y, JUST_ABOVE, { u0: d.c.x - d.R - 40, u1: d.c.x + d.R + 40 }, { u0: d.c.x - d.R - 40, u1: d.c.x + d.R + 40, v0: d.c.z - d.R - 40, v1: d.c.z + d.R + 40, round: true }),
     start: { p: { x: d.c.x, y: HEAD_Y - 70, z: d.c.z + d.R - 25 }, az: AZ_BACK, el: -50 },
-    tendency: 'Independent control of each drum in little stage space — the mic moves with the drum. Closer can favor the stroke nearest the capsule; check the whole phrase.',
+    tendency: 'A clip-on mic gives you independent control of each drum and takes little stage space. The mic moves with the drum. Closer can favor the stroke nearest the capsule; check the whole phrase.',
     checks: ['The player agrees to a clip on the rim', 'Clear of every hand stroke and the rim hits', 'Vibration or rattle from the clamp'],
   })),
   {

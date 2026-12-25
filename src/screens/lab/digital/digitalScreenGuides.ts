@@ -32,10 +32,10 @@ export const DIGITAL_HOME_GUIDE: ScreenGuide = {
     'Read the top row left to right. It’s the whole chain: SOUND › ANALOG › SAMPLES › NUMBERS … › LOUDSPEAKER › SOUND.',
     'THE EIGHT MODULES lists the lab in order, one row each. A ✓ marks a module whose checks you’ve answered right.',
     'SHORTCUTS (at the foot): SECONDARY TOOLS and LEARNING jump to a module, a calculator or the GUIDED LESSON.',
-    'The level, float and jitter scenes are illustrations for comparing settings.',
+    'The pictures in Modules 5, 6 and 8 are illustrations for comparing settings.',
   ],
   control: [
-    'START opens the first module still to do. A module’s name shows what it covers; OPEN starts it.',
+    'START (later, CONTINUE) opens the first module still to do. A module’s name shows what it covers; OPEN starts it.',
     'Tool chips jump straight in: SAMPLE INSPECTOR opens Module 4, ALIASING EXPLORER Module 2, DITHER COMPARATOR Module 3, TRUE-PEAK EXPLORER Module 7, CLOCK & JITTER Module 8.',
     'DATA-RATE CALCULATOR, BUFFER LATENCY CALC and FFT RESOLUTION CALC open their calculators. MYTH vs REALITY and KNOWLEDGE CHECKS both open Module 8. Every module also has its own checks at the bottom.',
     'In a module, the display is on top with readouts on its frame, and the controls sit in the dock below. Scroll down for notes and checks.',
@@ -63,8 +63,8 @@ export const DIGITAL_HOME_GUIDE: ScreenGuide = {
 /** The what's-left screen (LabEndScreen) — home and last-module FINISH. */
 export const DIGITAL_END_GUIDE: ScreenGuide = {
   intro: {
-    learning: 'A review of the digital chain: measuring time, measuring level, conversion, rebuilding the wave and timing errors, and which of these ideas you still have to explore.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    learning: 'A review of the digital chain: sampling, bit depth, conversion, rebuilding the wave and timing errors. It also shows which of these ideas you still have to explore.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'This is WHAT’S LEFT: the modules of this lab still to do. When none are left, the title reads LAB COMPLETE.',
@@ -106,7 +106,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
       'AMP fader sets the level, 0.12 to 1.00 ×FS. ZOOM fader shows from 7 cycles down to 1.',
       'WAVE key: SINE, SQUARE, TRIANGLE, SAW, IMPULSE or WHITE NOISE. Each comes with a note on how hard it is to capture.',
       'MODS key: POLARITY Ø INVERT flips the voltage; ADD NOISE and ADD DISTORTION dirty the signal before it ever reaches a converter.',
-      'Long-press FREQ, AMP, ZOOM, WAVE or MODS for its guided-lesson entry.',
+      'Long-press FREQ, AMP, ZOOM, WAVE or MODS to open its explanation.',
     ],
     changes: [
       'Raise FREQ and PERIOD shrinks (PERIOD = 1 ÷ FREQ), and the picture runs faster. Only ZOOM sets how many cycles show.',
@@ -118,7 +118,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
       'Before any converter, sound is a continuously varying voltage: an analog of the air pressure.',
       'No numbers exist yet. A microphone makes a voltage, not ones and zeros.',
       'Frequency, period and level are what the converter has to capture.',
-      'PEAK is the highest point; RMS tracks its energy. Two waves with the same peak can carry very different energy.',
+      'PEAK is the wave’s highest point; RMS tracks the wave’s energy. Two waves with the same peak can carry very different energy.',
     ],
     tryThis: [
       'Slide FREQ to the top: 2000 Hz, PERIOD 0.50 ms. Slide it to the bottom: 60 Hz, PERIOD 16.67 ms.',
@@ -130,7 +130,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
   // ── 2 ─────────────────────────────────────────────────────────────────────
   sampling: {
     intro: {
-      learning: 'Sampling measures a wave at regular moments. Below Nyquist (half the sample rate) the samples capture it fully; above it, it folds down as a false lower tone, an alias.',
+      learning: 'Sampling measures a wave at regular moments. Below Nyquist (half the sample rate) the samples capture it fully; above Nyquist, it folds down to a false lower tone, an alias.',
       start: 'At 48k, push FREQ past NYQUIST and watch READS AS turn red. Then open ALIAS and tap PLAY INPUT, then PLAY PREDICTED ALIAS, to hear the fold.',
     },
     seeing: [
@@ -171,14 +171,14 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
     },
     seeing: [
       'Two cycles of a sine and the level grid it must round to. Amber is the original, blue sampled, green stored, red the rounding error.',
-      'Full scale is fixed: LEVEL moves only the sine, BITS redraws the level lines. Levels too close to draw apart (about 8 bits and up) show as a shaded band.',
+      'Full scale is fixed: LEVEL moves only the sine, and BITS redraws the level lines. Levels too close to draw apart (about 8 bits and up) show as a shaded band.',
       'Readouts: BITS, LEVELS, TH. SNR (theoretical signal-to-noise ratio) and PEAK (the sine’s level).',
     ],
     control: [
       'LEVEL fader (−40 to 0 dBFS, decibels below full scale) sets the sine’s peak level. It starts at −12.',
       'BITS key: 1, 2, 3, 4, 6, 8, 12, 16 or 24-BIT, each with a note on where it was used. It starts at 4-BIT.',
       'ERROR toggle shows only the rounding error, zoomed so ±½ step fills the panel.',
-      'DITHER key: NO DITHER, RPDF (flat random noise), TPDF (the standard dither) or NOISE-SHAPED (its noise moved up to where hearing is least sensitive). It drives the dither panel below the display.',
+      'DITHER key: NO DITHER, RPDF (flat random noise), TPDF (the standard dither) or NOISE-SHAPED (its noise moved up to where hearing is least sensitive). It changes the display to the dither charts, which are also in PART 2 · DITHER below.',
     ],
     changes: [
       'Each extra bit doubles LEVELS (2 to the power of the bits) and adds about 6 dB of TH. SNR (6.02 × bits + 1.76 dB).',
@@ -195,7 +195,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
     tryThis: [
       'Switch BITS from 4-BIT to 16-BIT: LEVELS jumps from 16 to 65,536, and TH. SNR from ≈25.8 dB to ≈98.1 dB.',
       'Set 8-BIT, turn ERROR on, and ride LEVEL from −12 to below −24 dBFS. The note under the display changes to CORRELATED distortion.',
-      'Pick TPDF in DITHER and scroll to the dither panel. The ERROR HISTOGRAM’s spikes spread out: the error is now random noise, no longer tied to the signal.',
+      'Pick TPDF in DITHER, and the display changes to the dither charts. The ERROR HISTOGRAM’s spikes spread out: the error is now random noise, no longer tied to the signal.',
     ],
   },
 
@@ -203,7 +203,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
   binary: {
     intro: {
       learning: 'A recording is a list of signed whole numbers, one per sample. Decimal, binary, hex and dBFS are different ways of writing the same value.',
-      start: 'Move SAMPLE to #7 and read DECIMAL, HEX and LEVEL. Then move to #21 and compare. Below the display, tap the SIGN switch and watch the value change sign.',
+      start: 'Move SAMPLE to #7 and read DECIMAL, HEX and LEVEL. Then move to #21 and compare. Below the display, tap the SIGN switch and watch the value drop by 32,768.',
     },
     seeing: [
       'This strip holds 28 stored samples (16-bit · 48 kHz). The one you’ve selected is marked.',
@@ -241,13 +241,13 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
       start: 'Pull INPUT to the bottom and watch ZONE read TOO LOW. Push it to the top for CLIP, both stages. Then bring it back until ZONE reads RIGHT.',
     },
     seeing: [
-      'A level scene: the wave between 0 dBFS (full scale) and the analog rail; ANLG (analog) and DIG (digital) meters.',
+      'The wave has two limits: 0 dBFS (full scale) and the analog rail. Beside it are the ANLG (analog) and DIG (digital) meters.',
       'The strip reads TOO LOW · RIGHT · TOO HIGH; its marker shows where your level sits.',
       'Readouts: PEAK (recorded peak, dBFS), SNR, HEADROOM (room left under 0 dBFS), ZONE.',
       'The noise floor here is far louder than a real converter’s, so use SNR to compare settings, not as a real figure.',
     ],
     control: [
-      'INPUT fader (−54 to +12 dB) is the analog gain into the converter: the one knob in this scene.',
+      'INPUT fader (−54 to +12 dB) is the analog gain into the converter: the only control in this scene.',
       'Open PART 2 below the display for THE CONVERSION CHAIN: tap a block to see its job, its input and output, and what its failure sounds like. SIMPLIFIED, STANDARD and X-RAY change the detail.',
       'Also in PART 2, SAMPLE & HOLD — WATCH ONE CELL WORK shows a sample being caught and held, slowed about 1000 times.',
     ],
@@ -276,7 +276,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
       start: 'Compare FLOAT BUS and FIXED at the start. Turn TRIM on and see which side comes back intact. Then move VALUE to see how a float number is built.',
     },
     seeing: [
-      'One mix bus (where tracks are summed), two fates. At left, the FLOAT INTERNAL PATH; at right, the FIXED-POINT RENDER (24-BIT) with its 0 dBFS line.',
+      'One mix bus (where tracks are summed) is sent down two paths. At left, the FLOAT INTERNAL PATH; at right, the FIXED-POINT RENDER (24-BIT) with its 0 dBFS line.',
       'Readouts: FLOAT BUS (the bus peak, dBFS), FIXED (0.0 CLIP once it’s over zero) and TRIM.',
       'Move VALUE and the display swaps to HOW A FLOAT NUMBER WORKS: SIGN, EXPONENT (decade), the power of ten, and MANTISSA (slides 1→10), the value within it.',
     ],
@@ -289,7 +289,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
     changes: [
       'Float has room above 0 dBFS: an over-zero peak is just a bigger number, so TRIM brings the wave back intact.',
       'Fixed point has no number above full scale, so everything over 0 dBFS is cut flat at the render. TRIM after that gives a quieter clipped wave.',
-      'The exponent rescales the ruler, so float stores tiny and huge values. Here it counts in decades so you can read it; real floats use powers of two.',
+      'The exponent changes the scale, so a float number can hold tiny and huge values. Here it counts in decades so you can read it; real floats use powers of two.',
     ],
     teaches: [
       'Integer (fixed-point) formats stop hard at 0 dBFS; floating point has an enormous range.',
@@ -298,7 +298,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
       'A float number is a sign, a mantissa and an exponent: the exponent sets the scale, the mantissa the detail.',
     ],
     tryThis: [
-      'At the start, FLOAT BUS reads +6.0 and FIXED 0.0 CLIP. Turn TRIM on (−12.0 dB): the float pane reads intact, the fixed pane is still clipped.',
+      'At the start, FLOAT BUS reads +6.0 and FIXED 0.0 CLIP. Turn TRIM on (−12.0 dB): the float pane reads intact, but the fixed pane is still clipped.',
       'Pull GAIN to the bottom: FLOAT BUS and FIXED both read −6.0. Below full scale, nothing clips.',
       'Ride VALUE through the middle: the SIGN flips while the EXPONENT steps by decades.',
     ],
@@ -318,7 +318,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
     control: [
       'MODE key: SIMPLIFIED (samples and the rebuilt wave, no steps), STANDARD (adds the HELD STEPS) or X-RAY (adds the DAC CLOCK ticks and the RECON LPF inset).',
       'LAYERS key turns SAMPLES, HELD STEPS, RECONSTRUCTED and ORIGINAL on or off. SIMPLIFIED hides the HELD STEPS.',
-      'OVERSAMPLE RATE key: 1×, 2×, 4× or 8× oversampling. It drives the SPECTRAL IMAGES & OVERSAMPLING panel below.',
+      'OVERSAMPLE RATE key: 1×, 2×, 4× or 8× oversampling. It changes the display to the spectral images. PART 2 below also has the SPECTRAL IMAGES & OVERSAMPLING panel.',
       'TONE FREQ (19.2–23.5 kHz) and PHASE (0–180°) faders set the near-Nyquist sine of the INTER-SAMPLE PEAK EXPLORER.',
     ],
     changes: [
@@ -343,7 +343,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
   // ── 8 ─────────────────────────────────────────────────────────────────────
   errors: {
     intro: {
-      learning: 'What jitter is: a timing error in the sample clock that becomes a value error, biggest on steep slopes, and why one clock times a whole digital system.',
+      learning: 'What jitter is: a timing error in the sample clock that becomes a value error, biggest on steep slopes, and why a whole digital system follows one clock.',
       start: 'Slide JITTER to the top and watch the whiskers grow on the steep parts of the wave. Then tap the JITTER key and switch JITTER MODE to PERIODIC.',
     },
     seeing: [
@@ -354,7 +354,7 @@ export const DIGITAL_SCREEN_GUIDES: Record<DigitalModuleId, ScreenGuide> = {
     control: [
       'JITTER fader sets the peak timing error, ±0.0 to ±8.0 ns. It starts at ±4.8 ns.',
       'Tap the JITTER key for JITTER MODE: RANDOM (each sample early or late by chance) or PERIODIC (the clock wobbles in a pattern).',
-      'Scroll down for two folds. PART 2 holds MODULE 8 · MYTH vs REALITY, DATA RATE — THE MENTAL MATH and the checks; PART 3 holds CLOCKING — ONE MASTER, THE REST FOLLOW.',
+      'Scroll down for two sections that open when you tap them. PART 2 holds MODULE 8 · MYTH vs REALITY, DATA RATE — THE MENTAL MATH and the checks; PART 3 holds CLOCKING — ONE MASTER, THE REST FOLLOW.',
     ],
     changes: [
       'Jitter is a timing error, not rounding: the right voltage measured at the wrong moment is a wrong value.',

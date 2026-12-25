@@ -99,8 +99,8 @@ const STRIKES: { id: string; label: string; r: number; theta: number }[] = [
 ];
 const VIEWS: { id: MembraneViewMode; label: string; short: string; blurb: string }[] = [
   { id: 'head', label: 'The drum', short: 'Drum', blurb: 'The head from above, lit — it bulges and dips in the mode you are driving, strobed to a few hertz.' },
-  { id: 'heat', label: 'Heat map', short: 'Heat', blurb: 'How much each point of the head moves, on the amplitude ramp: black = still, red = the most. Dark between resonances.' },
-  { id: 'phase', label: 'Phase', short: 'Phase', blurb: 'Amber rises while violet falls — the lobes on either side of a nodal diameter move in opposite directions. Neither color is on the amplitude ramp: this is direction, not level.' },
+  { id: 'heat', label: 'Heat map', short: 'Heat', blurb: 'How much each point of the head moves, shown in color: black = still, red = the most. Dark between resonances.' },
+  { id: 'phase', label: 'Phase', short: 'Phase', blurb: 'Amber rises while violet falls — the lobes on either side of a nodal diameter move in opposite directions. These two colors show direction, not how much the surface moves.' },
   { id: 'nodes', label: 'Node lines', short: 'Nodes', blurb: 'The nodal diameters and circles of the nearest mode — the lines a pinch of sand would gather on.' },
   { id: 'head3d', label: '3D head', short: '3D', blurb: 'Exaggerated head motion, strobed so you can see it (the real head moves at the drive frequency).' },
   { id: 'section', label: 'Cross-section', short: 'Slice', blurb: 'A slice through the head. Drag on the drum to move the slice.' },
@@ -280,11 +280,11 @@ function MembraneStudio() {
   // sweep already refuses to (its stops are filtered to the same range).
   const modeOptions = (isSpeaker
     ? [
-        { id: 'fs', hz: driver.fs, label: `${formatHz(driver.fs)} · resonance fs`, blurb: 'The suspension resonance: mass and suspension spring balance here, so the cone moves most easily.' },
+        { id: 'fs', hz: driver.fs, label: `${formatHz(driver.fs)} · resonance fs`, blurb: 'The suspension resonance: the cone’s mass and the spring of its suspension balance here, so the cone moves most easily.' },
         { id: 'piston', hz: driver.fs * 3, label: `${formatHz(driver.fs * 3)} · piston band`, blurb: 'Mass-controlled: the whole cone moves as one and excursion falls as 1/f², while the on-axis output stays flat (in a baffle, up to about ka = 1).' },
         { id: 'ka1', hz: 343 / (Math.PI * (driver.diameterMm / 1000)), label: `${formatHz(343 / (Math.PI * (driver.diameterMm / 1000)))} · ka = 1`, blurb: 'The wavelength equals the cone circumference: above this the driver begins to beam.' },
         { id: 'edge', hz: driver.breakupHz * 0.45, label: `${formatHz(driver.breakupHz * 0.45)} · edge flexing`, blurb: 'The surround and outer cone stop following the coil rigidly — the center leads the rim.' },
-        { id: 'breakup', hz: driver.breakupHz * 1.3, label: `${formatHz(driver.breakupHz * 1.3)} · breakup`, blurb: 'Above the first bending frequency the cone no longer moves as one: peaks, dips, distortion.' },
+        { id: 'breakup', hz: driver.breakupHz * 1.3, label: `${formatHz(driver.breakupHz * 1.3)} · breakup`, blurb: 'Above the first bending frequency the cone no longer moves as one, so its sound gets peaks, dips and distortion.' },
       ]
     : modes
         .filter((m) => m.drive > 0.05)
@@ -344,7 +344,7 @@ function MembraneStudio() {
               <LabChip key={t} label={`${(t / 1000).toFixed(0)} kN/m`} selected={spec.tensionNpm === t} onPress={() => patch({ tensionNpm: t })} onLongPress={() => openLesson('tension')} />
             ))}
           </View>
-          <Text style={styles.trayBlurb}>Tighter, smaller, lighter → higher: f ∝ √T, ∝ 1/diameter, ∝ 1/√(areal density). The fundamental is in the readouts.</Text>
+          <Text style={styles.trayBlurb}>A tighter, smaller or lighter head sounds higher: f ∝ √T, ∝ 1/diameter, ∝ 1/√(areal density). The fundamental is in the readouts.</Text>
           <Text style={styles.trayHead}>DAMPING</Text>
           <View style={styles.chips}>
             {DAMPS.map((d) => (
@@ -358,8 +358,8 @@ function MembraneStudio() {
           </View>
           <Text style={styles.trayBlurb}>
             {spec.kettle
-              ? 'The bowl’s air loads the head: the (1,1), (2,1), (3,1)… modes slide toward 1 : 1.5 : 2 : 2.5 — near-harmonic, so the ear hears a pitch (measured on real timpani; Approximated).'
-              : 'A bare head’s modes sit at 1 : 1.59 : 2.14 : 2.30 : 2.65 — not integers, so a bare head has no clear pitch.'}
+              ? 'The bowl’s air loads the head: the (1,1), (2,1), (3,1)… modes slide toward 1 : 1.5 : 2 : 2.5 (measured on real timpani, approximated here). That is close to a harmonic series, so the ear hears a pitch.'
+              : 'A bare head’s modes sit at 1 : 1.59 : 2.14 : 2.30 : 2.65 — not close to a harmonic series, so a bare head has no clear pitch.'}
           </Text>
         </View>
       ),
@@ -387,7 +387,7 @@ function MembraneStudio() {
             ))}
             <LabChip label="Drag on drum" selected={dragTarget === 'strike'} onPress={() => setDragTarget(dragTarget === 'strike' ? null : 'strike')} />
           </View>
-          <Text style={styles.trayBlurb}>A mode is driven in proportion to how much it moves under the mallet. Dead center wakes only the ring modes (the dull thud); a quarter of the way in favors the (1,1) mode the timpanist tunes to.</Text>
+          <Text style={styles.trayBlurb}>A mode is driven in proportion to how much it moves under the mallet. Dead center drives only the ring modes (the ones whose still lines are all circles), which give the dull thud. Striking a quarter of the way in favors the (1,1) mode, the one the timpanist tunes to.</Text>
         </View>
       ),
     },
@@ -517,7 +517,7 @@ function MembraneStudio() {
         title="MEMBRANE & LOUDSPEAKER"
         subtitle="Cymatics Lab: Sound Made Visible"
         // The first sentence says how the studio relates to the modules (owner 2026-11-15, D62 CY-02); "the Bessel patterns" became plain drumhead modes (CY-03).
-        intro={`${STUDIO_RELATION.membrane} A drumhead has almost no stiffness of its own, only tension, so its modes are drumhead modes whose frequencies are NOT a harmonic series: a bare drumhead has no clear pitch, and a timpani (with its kettle) does. A loudspeaker cone is the opposite: a stiff shell that moves as one piston until, at its breakup frequency, it stops obeying.`}
+        intro={`${STUDIO_RELATION.membrane} A drumhead has almost no stiffness of its own, only tension, and the frequencies of its modes do NOT form a harmonic series: a bare drumhead has no clear pitch, and a timpani (with its kettle) does. A loudspeaker cone is the opposite: a stiff shell that moves as one piston until, at its breakup frequency, its parts stop moving together.`}
         exploreCaption="Tune the head, move the mallet, sweep the modes. Then show the loudspeaker and sweep from its resonance up through breakup."
         headerAction={
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -569,7 +569,7 @@ function MembraneStudio() {
                 />
                 {/* Slider audit held item #19: a still head / cone says why — nothing drives it.
                     Below the speaker view's top labels (CUTAWAY / CONE FROM THE FRONT). */}
-                <DriveHint driving={driving} canPlay={tone.engineReady} what={isSpeaker ? 'cone' : 'drum head'} silentKey="STRIKE › SILENT DRIVE" top={isSpeaker ? 28 : 6} />
+                <DriveHint driving={driving} canPlay={tone.engineReady} what={isSpeaker ? 'cone' : 'drumhead'} silentKey="STRIKE › SILENT DRIVE" top={isSpeaker ? 28 : 6} />
                 </View>
               ) : (
                 <View style={[styles.noSkia, { width: w, height: h }]}>
@@ -650,15 +650,15 @@ function MembraneStudio() {
             </View>
             <Text style={styles.caption}>{cone.why}</Text>
             <Text style={styles.readK}>
-              excursion {Math.round(cone.excursion * 100)} % of the resonant peak · ka {cone.ka.toFixed(2)} ({cone.beamDeg != null ? `beam ≈ ${cone.beamDeg}°` : 'omnidirectional'}) · {cone.label}
+              excursion {Math.round(cone.excursion * 100)} % of the resonant peak · ka {cone.ka.toFixed(2)} ({cone.beamDeg != null ? (cone.beamDeg >= 180 ? 'beam very wide, less than 3 dB down at the sides' : `beam ≈ ${cone.beamDeg}° wide at −3 dB`) : 'omnidirectional'}) · {cone.label}
             </Text>
             <Text style={styles.body}>
-              {driver.label}: fs {driver.fs} Hz, Qts {driver.qts}, first bending frequency ≈ {driver.breakupHz < 1000 ? `${driver.breakupHz} Hz` : `${(driver.breakupHz / 1000).toFixed(1)} kHz`}. The tone you hear is what the cone is doing.
+              {driver.label}: fs {driver.fs} Hz, Qts {driver.qts}, first bending frequency ≈ {driver.breakupHz < 1000 ? `${driver.breakupHz} Hz` : `${(driver.breakupHz / 1000).toFixed(1)} kHz`}. The drawing shows how this cone moves at the drive frequency.
             </Text>
           </View>
         ) : null}
 
-        <Text style={styles.caption}>Nothing moves without a drive — press ▶ to play the tone, or STRIKE › SILENT to shake without sound. STRIKE › SWEEP walks the modes (or the cone stages). Displays are strobed to a few hertz; the real head and cone move at the drive frequency.</Text>
+        <Text style={styles.caption}>Nothing moves without a drive — press ▶ to play the tone, or STRIKE › SILENT to move the head or cone without sound. STRIKE › SWEEP goes through the modes (or the cone stages) one by one. Displays are strobed to a few hertz; the real head and cone move at the drive frequency.</Text>
 
         <View style={styles.chips}>
           <LabChip label="Guided experiments ›" selected={false} onPress={() => goToCymatics(navigation, 'CymaticsModule', { id: 'experiments' })} />

@@ -9,6 +9,7 @@
  *    (or is a fact: Red Book, BS.1770, R128 / A/85 existing).
  *  • Monitoring copy protects hearing; mastering is never "just louder".
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -95,18 +96,18 @@ describe('answer keys', () => {
       assert.ok(longest <= Math.ceil(list.length / 2), `${m.id}: the correct option is the longest in ${longest} of ${list.length} cards`);
     }
   });
-  it('the reviewed wording landed: k3 clip gain, k4 mixer unavailable, k6 un-glued, e1 brief, e2 "where", l3 services differ', () => {
+  it('the reviewed wording landed: k3 clip gain, k4 mixer unavailable, k6 loose song, e1 brief, e2 "where", l3 services differ', () => {
     const by = (id: string) => ALL_SCENARIOS.find((s) => s.id === id)!;
     assert.match(by('k3').explain, /clip-gain edit/);
     assert.match(by('k4').prompt, /the mixer is not available/);
-    assert.match(by('k6').prompt, /un-glued/);
+    assert.match(by('k6').prompt, /tighten up a loose song/);
     assert.doesNotMatch(by('k6').prompt, /never quite lifts/);
     assert.match(by('e1').prompt, /we like the drive of the references/);
-    assert.match(by('e1').explain, /information comes first/);
+    assert.match(by('e1').explain, /Get both before you process anything/);
     assert.match(by('e2').prompt, /Where is that handled\?/);
-    assert.match(by('e2').explain, /^A mastering decision — here the decision is to keep the step/);
+    assert.match(by('e2').explain, /^This is a mastering decision: keep the song quieter/);
     assert.match(by('l3').explain, /services differ on whether they turn quiet masters up/);
-    assert.match(by('t7').explain, /this is a request for information/);
+    assert.match(by('t7').explain, /^Ask for two things first/);
   });
   it('dither is the LAST process after sample-rate conversion; the streaming list says float → 24-bit is still a reduction (dither, hedged; R6); CD asks for ISRC + UPC/EAN', () => {
     const cd = DESTINATIONS.find((d) => d.id === 'cd')!;
@@ -140,9 +141,13 @@ describe('no hard-coded "the" loudness target', () => {
   it('every destination keeps its facts apart from its labelled examples, and asks to confirm the CURRENT spec', () => {
     for (const d of DESTINATIONS) {
       assert.ok(d.confirm.length >= 4, `${d.id}: a checklist`);
-      for (const e of d.examples) assert.match(e, /EXAMPLE/, `${d.id}: an example line must say so: "${e}"`);
+      // the page prints the EXAMPLE label (below); each line itself says "may", "could" or "commonly", never a rule
+      for (const e of d.examples) assert.match(e, /\b(may|could|commonly)\b/, `${d.id}: an example line must read as an example: "${e}"`);
       assert.ok(d.confirm.some((c) => /current|confirm|approved|preferences|accepted|requested/i.test(c)), `${d.id}: confirm the current requirements`);
     }
+    // the one place the examples are drawn puts the label before every line
+    assert.ok(src.includes('{dest.examples.map((e) => <Body key={e}>• EXAMPLE — {e}</Body>)}'), 'every example is labelled EXAMPLE on the page');
+    assert.equal((src.match(/\.examples\b/g) ?? []).length, 1, 'no second place draws the examples without the label');
     const cd = DESTINATIONS.find((d) => d.id === 'cd')!;
     assert.ok(cd.facts.some((f) => /16-bit, 44\.1 kHz/.test(f)), 'Red Book is stated as a fact');
     const bc = DESTINATIONS.find((d) => d.id === 'broadcast')!;

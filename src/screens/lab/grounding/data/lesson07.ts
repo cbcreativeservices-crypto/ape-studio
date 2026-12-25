@@ -20,7 +20,7 @@ export const LESSON_07: LessonDef = {
     'Standard balanced cable: the shield runs the whole length and connects to pin 1 at both ends. Well-designed gear takes pin 1 straight to its chassis where the cable enters.',
     'The shield is not the signal. The twisted signal pair on pins 2 and 3 carries the audio. Pin 1 is also not the connector shell: the metal shell is a separate part, and whether it connects to anything depends on the cable and gear design.',
     'A shield connected at one end only is a documented exception for certain older line-level setups. It is not the default, it is not guaranteed to help, and it can leave the line more open to radio interference.',
-    'A purpose-built isolation transformer separates the two sides of a signal connection. Each Class I device keeps its own protective earth (PE). PE is never lifted anywhere: not at a plug, adapter, power strip, cord or device.',
+    'A purpose-built isolation transformer separates the two sides of a signal connection. Each Class I device keeps its own protective earth (PE). PE is never lifted (disconnected) anywhere: not at a plug, adapter, power strip, cord or device.',
     'Phantom power is DC power that a mixer sends up the mic cable to run a condenser mic. It puts about +48 V (called nominal 48 V) on pins 2 and 3, each through a matched resistor, with the DC return on pin 1. A break in pin 1 cuts the power. An ordinary isolation transformer does not pass phantom through to the mic side.',
   ],
   figure: {
@@ -47,7 +47,7 @@ export const LESSON_07: LessonDef = {
     kind: 'compare',
     unit: 'l07_configs',
     intro:
-      'Tap each setup to compare it. A is the standard. B and C are special cases with clear limits. Then tap the three phantom views to follow the power path.',
+      'Tap the setups to compare them. A is the standard. B and C are special cases with clear limits. Then tap the three phantom views to follow the power path.',
     states: [
       {
         id: 'a_standard',
@@ -118,7 +118,7 @@ export const LESSON_07: LessonDef = {
         {
           id: 'a_isolator',
           text: 'A purpose-built signal isolator matched to the signal, with PE intact on every device',
-          why: 'Right. It breaks the conductive path that the signal cable adds between the two devices, while each device keeps its protective earth. Match it to the signal level and read the manual, because isolators and ground-lift switches behave differently by model.',
+          why: 'Right. It breaks the conductive path that the signal cable adds between the two devices, while each device keeps its protective earth. Match it to the signal level and read the manual, because isolators and ground-lift switches work differently from one model to the next.',
         },
         {
           id: 'b_adapter',

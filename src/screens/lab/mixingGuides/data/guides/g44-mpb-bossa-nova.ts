@@ -15,19 +15,19 @@ export const GUIDE: MixingGuide = {
   "title": "MPB / Bossa Nova",
   "expects": "Audiences listen to the words, and Brazilian crowds sing along; in a pagode roda (samba circle), singing along is the point.",
   "glance": {
-    "origin": "Rio de Janeiro’s Zona Sul (Copacabana, Ipanema), late 1950s for bossa nova; MPB (Música Popular Brasileira, Brazilian popular music) grows out of it from the mid-1960s across Brazil; pagode (informal party samba) rose from samba circles in Rio’s subúrbios (working-class suburbs; Cacique de Ramos, late 1970s)",
+    "origin": "Rio de Janeiro’s Zona Sul (Copacabana, Ipanema), late 1950s for bossa nova; MPB (Música Popular Brasileira, Brazilian popular music) grew out of it from the mid-1960s across Brazil; pagode (informal party samba) rose from samba circles in Rio’s subúrbios (working-class suburbs; Cacique de Ramos, late 1970s)",
     "tempo": "Bossa nova 120–145 BPM (felt “in two” at 60–72); MPB ballads and samba-canção (slow, torch-song samba) 60–90; samba/pagode roughly 90–110 in 2/4",
-    "ensemble": "Voice and violão (nylon-string guitar) alone; trio/quartet (guitar, piano, upright or electric bass, brushes/percussion); MPB tours 6–10 piece; pagode 5–8 players who all sing",
+    "ensemble": "Voice and violão (nylon-string guitar) alone; trio/quartet (guitar, piano, upright or electric bass, brushes/percussion); MPB touring bands of 6–10 players; pagode groups of 5–8 players who all sing",
     "priority": "The voice and the nylon-string guitar as an equal, intimate pair, with every word of Portuguese clear",
     "liveSpl": "Bossa/voice-and-guitar 82–90 dBA LAeq,15min; MPB theater 88–95 dBA; pagode/samba shows 95–100 dBA, about 110–118 dBC",
     "studioLoudness": "Bossa/MPB masters commonly −16 to −12 LUFS-I; modern pagode −10 to −8; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Bossa nova was born as apartment and small-club music: a seated singer with a guitar, the “banquinho e violão” (stool and guitar) image. João Gilberto’s idea was to put a whole samba percussion section into the right hand of a guitar and to sing softly, almost speaking, instead of the operatic radio style that preceded him. MPB, which followed in the mid-1960s with Elis Regina, Chico Buarque, Caetano Veloso, Gilberto Gil, Milton Nascimento and Gal Costa, is song-first music: sophisticated harmony and poetry, often carrying political meaning written in metaphor to slip past military-era censors. Audiences listen to the words, and Brazilian crowds sing along; in a pagode roda (samba circle), singing along is the point."
+      "text": "Bossa nova was born as apartment and small-club music: a seated singer with a guitar, the “banquinho e violão” (stool and guitar) image. João Gilberto’s idea was to put a whole samba percussion section into the guitarist’s right hand and to sing softly, almost speaking, instead of the operatic radio style that preceded him. MPB, which followed in the mid-1960s with Elis Regina, Chico Buarque, Caetano Veloso, Gilberto Gil, Milton Nascimento and Gal Costa, is song-first music: sophisticated harmony and poetry, often carrying political meaning written in metaphor to slip past military-era censors. Audiences listen to the words, and Brazilian crowds sing along; in a pagode roda (samba circle), singing along is the point."
     },
     {
-      "text": "What sounds wrong to this audience: a voice that is loud and hyped rather than close and warm; a guitar that is boomy, quacky or buried; sibilant, brittle Portuguese; percussion that turns a gentle swing into a pounding backbeat; and too much reverb smearing harmony and syncopation. A mix that is loud in a seated theater is a failure."
+      "text": "What sounds wrong to this audience: a voice that is loud and hyped rather than close and warm; a guitar that is boomy, buried or “quacky” (nasal, as piezo pickups can sound); sibilant, brittle Portuguese; percussion that turns a gentle swing into a pounding backbeat; and too much reverb smearing harmony and syncopation. In a seated theater, a mix that is too loud spoils the show."
     }
   ],
   "instruments": [
@@ -38,7 +38,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Voice:",
-      "text": "close, conversational, low in effort.",
+      "text": "close, conversational and relaxed.",
       "bullet": true
     },
     {
@@ -68,7 +68,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Winds and strings:",
-      "text": "flute, tenor sax, strings. Playback is rare outside pop-MPB.",
+      "text": "flute, tenor sax, strings. Backing tracks are rare outside pop-MPB.",
       "bullet": true
     }
   ],
@@ -77,7 +77,7 @@ export const GUIDE: MixingGuide = {
       "text": "The core is singer and guitar, sometimes the same person. A bossa trio adds piano or second guitar, bass and a drummer on brushes; the bass locks with the guitarist’s thumb and the drummer’s rimclick mimics a tamborim (small high drum). MPB bands add a percussionist with a table of small instruments to one side and winds or strings opposite. In pagode (informal party samba) the band sits in a circle (the roda) around a table; nearly everyone sings in unison choruses, and the cavaquinho (small four-string guitar) leads harmony and intros."
     },
     {
-      "text": "Arrangements breathe: voice and guitar first, the band entering on the second pass, a flute or sax solo, then near-solo voice for the last verse. In pagode the full percussion kicks in on the chorus while the audience sings."
+      "text": "Arrangements build and then thin out: voice and guitar first, the band entering on the second pass, a flute or sax solo, then near-solo voice for the last verse. In pagode the full percussion kicks in on the chorus while the audience sings."
     }
   ],
   "dynamics": [
@@ -87,10 +87,10 @@ export const GUIDE: MixingGuide = {
   ],
   "balance": [
     {
-      "text": "Hierarchy for bossa and MPB, loudest to quietest: lead voice, violão (nylon-string guitar, within 1–3 dB of the voice; João Gilberto’s 1958 sessions used separate mics so voice and guitar were picked up equally), piano/keys, bass, solo instrument in its spot, brushes/rimclick, small percussion, reverb returns. Low end: the guitarist’s thumb and the bass share the bottom — keep the guitar’s lows filtered so the bass owns 40–120 Hz, and favor upright bass note definition over boom. Kick is light or absent. Pan voice, guitar and bass center (or guitar slightly off center if a second guitar is present). Piano in stereo but narrow, percussion panned 20–60% to place the shaker and tamborim (small high drum) opposite each other, strings wide."
+      "text": "Hierarchy for bossa and MPB, loudest to quietest: lead voice, violão (nylon-string guitar, within 1–3 dB of the voice), piano/keys, bass, solo instrument in its spot, brushes/rimclick, small percussion, reverb returns. João Gilberto’s 1958 sessions used separate mics so voice and guitar were picked up equally. Low end: the guitarist’s thumb and the bass share the bottom — keep the guitar’s lows filtered so the bass owns 40–120 Hz, and favor clear upright bass notes over boom. Kick is light or absent. Pan voice, guitar and bass center (or guitar slightly off center if a second guitar is present). Piano in stereo but narrow, percussion panned 20–60% to place the shaker and tamborim (small high drum) opposite each other, strings wide."
     },
     {
-      "text": "For pagode (informal party samba) the hierarchy changes: lead singer, group chorus, cavaquinho (small four-string guitar) and banjo, pandeiro (Brazilian tambourine), tantã (low hand drum)/surdo, repique (high lead drum), then 7-string and bass. The surdo (deep samba bass drum)/tantã on beat 2 is the pulse; the bass should sit just above it."
+      "text": "For pagode (informal party samba) the hierarchy changes: lead singer, group chorus, cavaquinho (small four-string guitar) and banjo, pandeiro (Brazilian tambourine), tantã (low hand drum)/surdo, repique de mão (small high hand drum), then 7-string guitar and bass. The surdo (deep samba bass drum)/tantã on beat 2 is the pulse; the bass should sit just above it in frequency."
     }
   ],
   "eq": {
@@ -117,13 +117,13 @@ export const GUIDE: MixingGuide = {
         "source": "Upright bass",
         "cut": "HPF 35–40 Hz; −2–3 dB at 200–300 Hz",
         "boost": "+2 dB at 70–90 Hz; +1–2 dB at 700 Hz–1 kHz",
-        "notes": "Blend pickup and mic; watch feedback near 100–200 Hz"
+        "notes": "Blend pickup and mic; watch for feedback near 100–200 Hz"
       },
       {
         "source": "Piano / electric piano",
         "cut": "HPF 60–80 Hz; −2 dB at 250–400 Hz",
         "boost": "+1–2 dB at 2–4 kHz for definition",
-        "notes": "Keep out of the voice’s 2–4 kHz zone when comping"
+        "notes": "Skip the 2–4 kHz boost when comping (playing chords behind the voice)"
       },
       {
         "source": "Surdo (deep samba bass drum) / tantã (low hand drum)",
@@ -187,7 +187,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1",
         "attackRelease": "20–30 ms / 100 ms",
         "gainReduction": "2–4 dB",
-        "notes": "Evens note level without flattening the groove"
+        "notes": "Evens out note levels without flattening the groove"
       },
       {
         "source": "Piano",
@@ -232,7 +232,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Avoid gates on percussion and guitar. Use a de-esser on the voice at 6–8 kHz for 2–3 dB; Portuguese “s,” “ch” and “x” sounds are frequent. Parallel compression is useful in pagode (drums, bass, voices) but rarely in bossa nova. Master limiting for bossa should stay at 1–2 dB."
+        "text": "Avoid gates on percussion and guitar. Use a de-esser on the voice at 6–8 kHz for 2–3 dB of reduction; Portuguese “s,” “ch” and “x” sounds are frequent. Parallel compression is useful in pagode (drums, bass, voices) but rarely in bossa nova. Master limiting for bossa should stay at 1–2 dB."
       }
     ]
   },
@@ -272,7 +272,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Tremolo / chorus",
         "appliedTo": "Electric piano, clean electric guitar",
         "setting": "Slow rate (0.5–2 Hz)",
-        "amount": "Part of the tone"
+        "amount": "Enough to be part of the tone"
       }
     ],
     "notes": [
@@ -283,20 +283,20 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The voice sits on top but close, not floating above the band like pop. In bossa nova, voice and guitar sit nearly level; in MPB the voice leads by roughly 2–4 dB of perceived level. Tone should be warm and present without hyped air; soft singers like João Gilberto, Nara Leão or Bebel Gilberto rely on proximity, so manage the 150–300 Hz buildup instead of pushing highs. Pitch correction is used sparingly and should never be audible — the slightly behind-the-beat, speech-like phrasing is the style, so don’t quantize or tighten timing. Doubles are rare; pagode (informal party samba) choruses are a unison block tucked 3–6 dB under the lead."
+      "text": "The voice sits on top but close, not floating above the band as it does in pop. In bossa nova, voice and guitar sit nearly level; in MPB the voice leads by roughly 2–4 dB of perceived level. The tone should be warm and present, without a big boost in the highest frequencies. Soft singers like João Gilberto, Nara Leão or Bebel Gilberto rely on singing close to the mic, so control the 150–300 Hz buildup instead of boosting the highs. Pitch correction is used sparingly and should never be audible. The style is speech-like phrasing, slightly behind the beat, so don’t quantize or tighten the timing. Doubles are rare; pagode (informal party samba) choruses are a unison block tucked 3–6 dB under the lead."
     },
     {
-      "text": "Live, a handheld condenser with a light chain helps soft voices. A dynamic mic works for louder pagode singers. Intelligibility in Portuguese depends on 1–4 kHz and on nasal vowels; don’t cut too deep around 1 kHz."
+      "text": "Live, a handheld condenser with only light processing helps soft voices. A dynamic mic works for louder pagode singers. Intelligibility in Portuguese depends on 1–4 kHz and on nasal vowels; don’t cut too deep around 1 kHz."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Voice-and-guitar bossa in clubs and theaters works at 82–90 dBA LAeq,15min at FOH, peaks under 100 dBA; the audience is often seated and silent. Full-band MPB in theaters runs 88–95 dBA, festival stages 95–100 dBA (big MPB festival rigs use L/C/R arrays mainly for vocal clarity, not level). Pagode (informal party samba) and samba shows run 95–100 dBA, about 110–118 dBC, with moderate sub for surdo (deep samba bass drum) and bass; a C-minus-A gap above 20 dB means too much sub. Gain-before-feedback on nylon guitar and soft vocals is the real limit; keep stage levels low. NIOSH advises no more than about 30 minutes a day at 97 dBA, so offer earplugs at pagode shows."
+      "text": "Voice-and-guitar bossa in clubs and theaters works at 82–90 dBA LAeq,15min at FOH, peaks under 100 dBA; the audience is often seated and silent. Full-band MPB in theaters runs 88–95 dBA, festival stages 95–100 dBA (big MPB festival rigs use L/C/R arrays mainly for vocal clarity, not level). Pagode (informal party samba) and samba shows run 95–100 dBA, about 110–118 dBC, with moderate sub for surdo (deep samba bass drum) and bass; a dBC reading more than 20 dB above the dBA reading means too much sub. Gain-before-feedback on nylon guitar and soft vocals is the real limit; keep stage levels low. NIOSH advises no more than about 30 minutes a day at 97 dBA, so offer earplugs at pagode shows."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Bossa and MPB masters typically land at −16 to −12 LUFS-I with a peak-to-loudness ratio of about 11–15 dB and true peak at −1 dBTP; classic reissues are often quieter. Modern pagode and samba-pop masters run −10 to −8 LUFS-I, true peak −2 dBTP. Most streaming services normalize to about −14 LUFS, some to −16, so a loud bossa master gains nothing and loses the batida’s (guitar rhythm’s) detail. A loudness range of 6–10 LU is normal for MPB."
+      "text": "Bossa and MPB masters typically land at −16 to −12 LUFS-I with a peak-to-loudness ratio of about 11–15 dB and true peak at −1 dBTP; classic reissues are often quieter. Modern pagode and samba-pop masters run −10 to −8 LUFS-I, true peak −2 dBTP. Most streaming services normalize to about −14 LUFS, some to −16, so a loud bossa master gains nothing and loses detail in the batida (the guitar rhythm). A loudness range of 6–10 LU is normal for MPB."
     }
   ],
   "liveStudio": {
@@ -309,7 +309,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Vocals",
         "live": "Handheld condenser, minimal FX, careful feedback control",
-        "studio": "Close large-diaphragm condenser; figure-8 nulls when the singer plays guitar"
+        "studio": "Close large-diaphragm condenser; figure-8 mics if the singer also plays guitar, with each null aimed at the other source"
       },
       {
         "area": "Percussion",
@@ -349,7 +349,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Keep piezo “quack” out of the PA; blend a mic or cut 1–2 kHz.",
+      "text": "Keep piezo “quack” out of the PA; blend in a mic or cut 1–2 kHz.",
       "bullet": true
     },
     {
@@ -357,7 +357,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t over-tune or tighten timing — Portuguese phrasing that floats around the beat is the style.",
+      "text": "Don’t over-tune the voice or tighten its timing — Portuguese phrasing that floats around the beat is the style.",
       "bullet": true
     },
     {

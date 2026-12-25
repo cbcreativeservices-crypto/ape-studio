@@ -33,7 +33,7 @@ import { GRID_HALFWAY } from '../goalWords';
 import { beatAligned, beatOffsetText } from './fixGuards';
 
 const TERMS = [
-  { term: 'Beatgrid', def: 'The software’s map of the beats, made when it analyzes a track ahead of time: a thin line on every beat and a bold bar line on the “one” — where a crash, a chord change or a new part lands, and straight after a drum fill. It is an interpretation, and you can edit it.' },
+  { term: 'Beatgrid', def: 'The software’s map of the beats, made when it analyzes a track ahead of time: a thin line on every beat and a bold bar line on the “one” — where a crash, a chord change or a new part lands, often right after a drum fill. It is an interpretation, and you can edit it.' },
   { term: 'First beat', def: 'Where the grid thinks bar 1 beat 1 is. If it is off, every bar line, loop and sync is off by the same amount.' },
   { term: 'Half / double BPM', def: 'An analyzer can read a tempo at half or double: drum & bass at 174 read as 87, hip-hop at 85 read as 170, dubstep at 140 read as 70. The beat lines then fall on every other beat (or twice per beat), and “4-beat” loops come out the wrong length.' },
   { term: 'SYNC', def: 'Matches one deck’s tempo and beat phase to the other, using their GRIDS. With a wrong grid, sync faithfully lines up the wrong thing.' },
@@ -71,7 +71,7 @@ function GridTray({ onScenario, onLoop, loopMsg }: { onScenario: (g: GridMode) =
       <LabChip label={scenOpen ? 'PRACTICE SCENARIOS ▾' : 'PRACTICE SCENARIOS ▸'} selected={scenOpen} onPress={() => setScenOpen((o) => !o)} compact />
       {scenOpen ? (
         <>
-          <Text style={styles.head}>DECK B’S ANALYSIS (each one restarts deck B’s grid and loop)</Text>
+          <Text style={styles.head}>DECK B’S ANALYSIS (each choice resets deck B’s grid and loop)</Text>
           <View style={styles.row}>
             {scen.map((s) => (
               <LabChip key={s.id} label={s.label} selected={d.gridMode === s.id && d.gridShiftBeats === 0 && d.bpmFix === 1} onPress={() => onScenario(s.id)} compact />
@@ -92,7 +92,7 @@ function GridTray({ onScenario, onLoop, loopMsg }: { onScenario: (g: GridMode) =
         <LabChip label={d.loop ? 'LOOP EXIT' : 'LOOP 4 BEATS'} selected={!!d.loop} onPress={onLoop} compact />
       </View>
       {loopMsg ? <Text style={styles.note}>{loopMsg}</Text> : null}
-      <Text style={styles.note}>Watch the waveform: a correct grid puts a thin line on every beat and a bold bar line on the “one” — where a crash or a new part lands, straight after a drum fill. In four-on-the-floor music every kick is equally strong, so loudness alone cannot tell you which beat is the one: listen to the track and decide what marks it.</Text>
+      <Text style={styles.note}>Watch the waveform: a correct grid puts a thin line on every beat and a bold bar line on the “one” — where a crash or a new part lands, often right after a drum fill. In four-on-the-floor music every kick is equally strong, so loudness alone cannot tell you which beat is the one: listen to the track and decide what marks it.</Text>
     </View>
   );
 }
@@ -178,12 +178,12 @@ function PageGrid({ ctx }: { ctx: PageCtx }) {
     const real = (after.loop.lengthSec * TRACKS[after.track].bpm) / 60;
     if (after.quantize) {
       story.current.qOn = true;
-      setLoopMsg(`QUANTIZE on: the loop snapped back to the grid line — its start sits on a beat line. Now turn QUANTIZE off and try again. (${(real).toFixed(0)} real beats long.)`);
+      setLoopMsg(`QUANTIZE on: the loop snapped back, so its start sits on a grid line. It is ${(real).toFixed(0)} real beats long. Now turn QUANTIZE off and try again.`);
     } else {
       const pressed = beatAt(g, deckPos(b0.decks.B, t0));
       const off = pressed - Math.floor(pressed + 1e-6);
       if (fromLine > 0.05) story.current.qOff = true;
-      setLoopMsg(fromLine > 0.05 ? `QUANTIZE off: the loop started where you pressed — ${off.toFixed(2)} of a beat after the line. On the dance floor that is a stumble every 4 beats.` : 'QUANTIZE off, but you pressed right on a line — try pressing a little late to see the difference.');
+      setLoopMsg(fromLine > 0.05 ? `QUANTIZE off: the loop started where you pressed — ${off.toFixed(2)} of a beat after the line. The loop is the same length as with QUANTIZE on, but it jumps back between two beats instead of on a grid line.` : 'QUANTIZE off, but you pressed right on a line — try pressing a little late to see the difference.');
     }
   };
   const hits = [story.current.wrongSync, story.current.fixed, story.current.lockSync, story.current.qOn && story.current.qOff, faultFixed, check];
@@ -260,7 +260,7 @@ function PageGrid({ ctx }: { ctx: PageCtx }) {
     >
       <Step n={1}>
         <Look>{LOOK}</Look>
-        <P>Before a track is played the software analyzes it — its BPM, its beats, where bar 1 starts — and that BEATGRID drives SYNC, QUANTIZE (snapping your presses to the nearest beat), loops (a stretch of the track that repeats) and beat jumps.</P>
+        <P>Before a track is played, the software finds its BPM, its beats and where bar 1 starts. This map is called the BEATGRID, and it drives SYNC, QUANTIZE (snapping your presses to the nearest beat), loops (a stretch of the track that repeats) and beat jumps.</P>
         <P>Deck B’s grid here starts half a beat LATE: look at its waveform, and the violet kick marks fall BETWEEN the lines.</P>
         <Terms items={TERMS} />
       </Step>
@@ -285,7 +285,7 @@ function PageGrid({ ctx }: { ctx: PageCtx }) {
           options={['From the music’s structure: where a new part lands', 'On the loudest kick in the track', 'On the very first sound in the file', 'Anywhere — bar lines are only decoration']}
           correct={0}
           explain="In four-on-the-floor music the kicks are all the same, so loudness cannot find the one. The arrangement does: new parts, crashes and chord changes land on the one, and a drum fill leads into it. Put the bold line there, and loops, jumps and sync count bars correctly."
-          wrong={[undefined, 'Every kick is equally strong here — there is no loudest one to find.', 'Many files start with silence or a pickup; the first sound is not always beat 1.', 'Bar lines drive loops, phrases and sync — a wrong one puts all of them off.']}
+          wrong={[undefined, 'Every kick is equally strong here — there is no loudest one to find.', 'Many files start with silence or a few lead-in notes; the first sound is not always beat 1.', 'Bar lines drive loops, phrases and sync — a wrong one throws them all off.']}
           onCorrect={() => setCheck(true)}
         />
         <FaultCard
@@ -306,7 +306,7 @@ function PageGrid({ ctx }: { ctx: PageCtx }) {
           // DJ-10 (owner 2026-11-15: "build waves 1 thru 3"): the second half, said at the moment the first is done
           halfway={halfBpmFirstHalf(B) ? GRID_HALFWAY : null}
           hints={['Count the kicks between the grid lines on deck B.', `The analysis read ${B.track ? TRACKS[B.track].bpm / 2 : 61} BPM for a ${B.track ? TRACKS[B.track].bpm : 122} BPM track, so every “beat” it counts is two real beats.`, 'GRID → BPM ×2, then set a NEW loop (LOOP EXIT, then LOOP 4 BEATS): the old one was made on the wrong grid.']}
-          why="The analysis had read half the real tempo, so the grid had a line on every other kick and a ‘4-beat’ loop was 8 real beats. Doubling the BPM put a line on every kick, and the new loop is 4 real beats; loops, jumps and sync now count real beats."
+          why="The analysis had read half the real tempo, so the grid had a line on every other kick and a “4-beat” loop was 8 real beats. Doubling the BPM put a line on every kick, and the new loop is 4 real beats; loops, jumps and sync now count real beats."
           onFixed={() => setFaultFixed(true)}
         />
         <GoalChips goals={goals.slice(4)} latched={latched.slice(4)} />

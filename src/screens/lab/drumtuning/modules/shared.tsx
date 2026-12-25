@@ -59,7 +59,7 @@ export const KIT_BADGE = 'MODEL · the ladder; the hits are SYNTHESIZED (additiv
  *  DrumRack draws the note for a known badge; the badge stays as the fallback. */
 export const DRUM_MODEL_NOTES: Readonly<Record<string, string>> = {
   [MODEL_BADGE]: 'This drum is a model drawn to explain the idea, not a measurement.',
-  [RENDER_BADGE]: 'The sound is made from a drum model; its decay is measured from that sound. Level uncalibrated.',
+  [RENDER_BADGE]: 'The sound is made from a drum model; its decay is measured from that sound. The level is not calibrated.',
   [VIB_BADGE]: 'The moving head shows the shape the sound was built from, slowed down so you can see it.',
   [KIT_BADGE]: 'The ladder is a model; the hits are made from a drum model, not recordings.',
 };

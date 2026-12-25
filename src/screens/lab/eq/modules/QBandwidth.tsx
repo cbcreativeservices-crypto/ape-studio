@@ -38,10 +38,10 @@ const CHECK: CheckSpec = {
   options: ['Raise the Q', 'Lower the Q', 'Raise the gain'],
   correctIdx: 0,
   reveal:
-    'Higher Q = narrower bandwidth. It’s the counterintuitive part: a BIGGER Q number affects a SMALLER frequency region. Q = center frequency ÷ bandwidth.',
+    'Higher Q = narrower bandwidth. This is the part that surprises people: a BIGGER Q number affects a SMALLER frequency region. Q = center frequency ÷ bandwidth.',
   // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
   why: {
-    1: 'Q works the opposite way to the width it sounds like. Watch the bell as you move Q down.',
+    1: 'A lower Q number does not mean a narrower band. Watch the bell as you move Q down.',
     2: 'Gain changes how much, not how wide.',
   },
   wrongHint: 'Q works opposite the apparent width — and gain changes amount, not width.',
@@ -81,7 +81,7 @@ export function QBandwidthModule(p: EqModuleComponentProps) {
       stage={{
         size: 'M', // response-curve teaching chart
         fullScreen: true, // legibility pass 2026-09-26 — the rack renders the dock inside
-        badge: 'ghosts: Q 0.5 · Q 8',
+        badge: 'faint curves: Q 0.5 · Q 8',
         bezel: [
           // The live dual readout, then the deliberately frozen parameters.
           { k: 'Q', caption: 'how wide', v: q.toFixed(2) },
@@ -108,8 +108,8 @@ export function QBandwidthModule(p: EqModuleComponentProps) {
 
         <Text style={styles.caption}>
           Q and bandwidth are two ways of describing the same thing: Q = center frequency ÷
-          bandwidth. The counterintuitive part — a bigger Q number means a SMALLER affected region —
-          trips up almost everyone once. Not you, now.
+          bandwidth. A bigger Q number means a SMALLER affected region. That
+          surprises almost everyone at first.
         </Text>
 
         {/* Work done (phase 3, owner's decision 1): this module counts when its check is answered right. */}

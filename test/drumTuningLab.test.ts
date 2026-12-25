@@ -21,6 +21,7 @@
  *    on completion; the pure progress logic is exercised with an in-memory
  *    AsyncStorage.
  *  • AUDIO: the gate, stop-when-silenced and stop-on-close are honoured.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -369,7 +370,7 @@ describe('rack + full screen on every live page', () => {
     const st = strip(read(`${DIR}/stagesSignal.tsx`));
     assert.match(st, /useAnimatedStyle\(/);
     assert.match(st, /ov\.hi\.map\(/, 'min/max columns of the rendered buffer');
-    assert.match(st, /real time base/);
+    assert.match(st, /time in seconds · loudness \(dB\) below/);
     assert.match(strip(read(`${DIR}/drumEngine.ts`)), /export \{ overview, type Overview \};/, 'the Mastering overview (real time base) is reused');
   });
 });
@@ -476,7 +477,7 @@ describe('guest rules, persistence and credit', () => {
     assert.match(content, /tuner app keeps jumping between two notes/, 'scenario s2 is a listening question, not a physics quiz');
     assert.doesNotMatch(content, /Bessel/, 'no Bessel in the learner-facing content');
     assert.match(content, /In this model, /, 'the relationships are the model\'s measurements');
-    assert.match(content, /describe the pitch bend of these two settings in opposite ways/);
+    assert.match(content, /describe the pitch bend of the two unequal settings in opposite ways/);
     assert.doesNotMatch(content, /deepest apparent|least apparent/);
     assert.match(content, /not a wrench or pliers/, 'the caution');
     assert.match(strip(read(`${DIR}/modules/ch2Prepare.tsx`)), /CAUTION_TITLE/);

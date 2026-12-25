@@ -212,7 +212,7 @@ export function HarmonographViewer(props: {
         else
           setMsg(
             avail.print
-              ? "Printing didn't complete."
+              ? "Printing didn’t complete."
               : 'Printing isn’t available on this device.',
           );
       })
@@ -275,7 +275,7 @@ export function HarmonographViewer(props: {
               onPress={doShare}
               disabled={!avail.share || busy}
               accessibilityRole="button"
-              accessibilityLabel={avail.share ? 'Share drawing' : 'Share drawing — isn’t available on this device'}
+              accessibilityLabel={avail.share ? 'Share drawing' : 'Sharing as an image isn’t available on this device'}
             >
               <Text style={styles.btnText}>SHARE</Text>
             </Pressable>
@@ -284,7 +284,7 @@ export function HarmonographViewer(props: {
               onPress={doSave}
               disabled={!avail.save || busy}
               accessibilityRole="button"
-              accessibilityLabel={avail.save ? 'Save drawing to Photos' : 'Save to Photos — isn’t available on this device'}
+              accessibilityLabel={avail.save ? 'Save drawing to Photos' : 'Saving to Photos isn’t available on this device'}
             >
               <Text style={styles.btnText}>SAVE</Text>
             </Pressable>
@@ -293,7 +293,7 @@ export function HarmonographViewer(props: {
               onPress={doPrint}
               disabled={!avail.print || busy}
               accessibilityRole="button"
-              accessibilityLabel={avail.print ? 'Print drawing' : 'Print — isn’t available on this device'}
+              accessibilityLabel={avail.print ? 'Print drawing' : 'Printing isn’t available on this device'}
             >
               <Text style={styles.btnText}>PRINT</Text>
             </Pressable>

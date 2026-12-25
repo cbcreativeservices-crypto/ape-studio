@@ -81,12 +81,12 @@ export const BONGO_ZONES: DocumentedZone[] = [
     drawn: drawAbove(HEAD_Y, JUST_ABOVE, { u0: BETWEEN.x - BETWEEN.r, u1: BETWEEN.x + BETWEEN.r }, { u0: BETWEEN.x - BETWEEN.r, u1: BETWEEN.x + BETWEEN.r, v0: BETWEEN.z - BETWEEN.r, v1: BETWEEN.z + BETWEEN.r, round: true }),
     start: { p: { x: 62, y: HEAD_Y - 100, z: BETWEEN.z }, az: 0, el: -80 },
     tendency: 'Both drums on one channel, with no interaction between two bongo mics. Move toward the weaker drum, or back off for a more blended picture if spill and the room allow it.',
-    checks: ['Clear of the hands, from every side the player plays', 'The macho’s attack against the hembra’s lower tone', 'The quietest finger work as well as the loudest accents'],
+    checks: ['Clear of the hands, whichever side the player plays from', 'The macho’s attack against the hembra’s lower tone', 'The quietest finger work as well as the loudest accents'],
   },
   ...([HEMBRA, MACHO] as const).map<DocumentedZone>((d) => ({
     id: `bg.spot.${d.id}`,
     label: `A spot for the ${d.name}, just beyond its rim`,
-    band: `Start just outside the hands’ reach of the ${d.name} — about 5–15 cm above its head, a little beyond the rim — aimed at the head, at a distance comparable to the other drum’s mic.`,
+    band: `Start just outside the reach of the hands on the ${d.name} — about 5–15 cm above its head, a little beyond the rim — aimed at the head, at about the same distance as the other drum’s mic.`,
     kind: 'trial',
     src: 'LESSON',
     quote: 'give each head its own directional mic at a safe, comparable distance',
@@ -105,7 +105,7 @@ export const BONGO_ZONES: DocumentedZone[] = [
   ...([HEMBRA, MACHO] as const).map<DocumentedZone>((d) => ({
     id: `bg.clip.${d.id}`,
     label: `A clip-on mic at the ${d.name}’s rim`,
-    band: `Clip it to the ${d.name}’s rim on the audience side, the capsule just above the head (about 5–15 cm), outside the hands — only with the player’s OK.`,
+    band: `Clip it to the ${d.name}’s rim on the audience side, the capsule just above the head (about 5–15 cm), clear of the hands — only with the player’s OK.`,
     kind: 'sourced',
     src: 'DPA-JB',
     quote: 'we have 4099s on high and low congas, the bongos, two toms and two timbales',
@@ -118,7 +118,7 @@ export const BONGO_ZONES: DocumentedZone[] = [
     aim: aim(60, 'aimed at the head: ±60° is the lab’s tolerance'),
     drawn: drawAbove(HEAD_Y, JUST_ABOVE, { u0: d.c.x + d.R, u1: d.c.x + d.R + 50 }, { u0: d.c.x - d.R - 50, u1: d.c.x + d.R + 50, v0: d.c.z - d.R - 50, v1: d.c.z + d.R + 50, round: true }),
     start: { p: { x: d.c.x + d.R + 18, y: HEAD_Y - 62, z: d.c.z }, az: 0, el: -50 },
-    tendency: 'Little stage space and independent control; the mic moves with the pair. Check the clamp for vibration and every finger motion.',
+    tendency: 'It takes little stage space and gives independent control, and the mic moves with the pair. Check the clamp for vibration, and check that it clears every finger motion.',
     checks: ['The clamp fits this drum, and the player agrees', 'Vibration, cable strain and every finger motion', 'Movement to neighboring percussion'],
   })),
 ];

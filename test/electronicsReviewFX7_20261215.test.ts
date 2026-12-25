@@ -3,6 +3,7 @@
  * (reviews EWREV_EX-F rows EX-F-001..014 and EWREV_CG-4 rows CG-4-001..004, 011, 013..017, 019).
  * The guide walk itself (CG-4-002) is pinned step by step in electronicsCaseE2_20261214 and E2Pass2; this file pins
  * the words and numbers each finding changed.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -74,7 +75,7 @@ describe('Lesson 20', () => {
   });
 
   it('EX-F-004: dx_short_tp3 is ruled out by the scope record too', () => {
-    assert.match(byId(CASE_20.diagnoses, 'dx_short_tp3').why, /C1 passes the test signal, so a TP2 that reads the signal rules it out too\./);
+    assert.match(byId(CASE_20.diagnoses, 'dx_short_tp3').why, /C1 passes the test signal, so a TP2 that reads the signal rules out this short too\./);
   });
 
   it('CG-4-011: no quick check gives its answer away by length; each wrong choice stays wrong', () => {
@@ -115,9 +116,9 @@ describe('Lesson 20', () => {
 describe('the case page', () => {
   it('CG-4-014: the verify line does not say "once more"', () => {
     const page = read(`${DIR}/pages/CasePage.tsx`);
-    assert.ok(page.includes("? 'The action is done. Take the readings marked CHECK AGAIN and log each one. The job is done only when the new readings show it.'"));
+    assert.ok(page.includes("? 'The action is done. Take the readings marked CHECK AGAIN and log each one. The job is done only when the new readings show that the action worked.'"));
     // Lead, round 4 (walker WK2-D-21-02): a reading never taken before the action is tagged CHECK, not CHECK AGAIN.
-    assert.ok(page.includes(": 'The action is done. Take the readings marked CHECK or CHECK AGAIN and log each one. The job is done only when the new readings show it.'"));
+    assert.ok(page.includes(": 'The action is done. Take the readings marked CHECK or CHECK AGAIN and log each one. The job is done only when the new readings show that the action worked.'"));
     assert.ok(page.includes("{e.id in p.before ? '  CHECK AGAIN' : '  CHECK'}"));
     assert.ok(page.includes('Still to check after the action: '));
     assert.doesNotMatch(page, /Still to check again/);
@@ -125,7 +126,7 @@ describe('the case page', () => {
   });
 
   it('CG-4-015: every case brief says what SHOULD is', () => {
-    for (const def of [CASE_A, CASE_B, CASE_C] as AnyRec[]) assert.ok(def.brief.some((l: string) => /^SHOULD, beside each reading, is what a working .+ reads at the same spot\.$/.test(l)), def.id);
+    for (const def of [CASE_A, CASE_B, CASE_C] as AnyRec[]) assert.ok(def.brief.some((l: string) => /^The SHOULD readout beside each reading shows what a working .+ reads at the same spot\.$/.test(l)), def.id);
   });
 
   it('CG-4-016: a powered Case C reading the record does not take says which tool it does take, and the page shows it', () => {
@@ -184,7 +185,7 @@ describe('Case C', () => {
   });
 
   it('CG-4-019: the capacitor action has no bench-building talk', () => {
-    assert.equal(byId(CASE_C.actions, 'cc_act_cap').text, 'With POWER off, replace the reservoir capacitor with one of the same capacitance and voltage rating, fitted the right way round. On a real unit this is work for a trained person.');
+    assert.equal(byId(CASE_C.actions, 'cc_act_cap').text, 'With POWER off, replace the reservoir capacitor with one of the same capacitance and voltage rating, fitted the right way around. On a real unit this is work for a trained person.');
   });
 
   it('CG-4-003: the KEY and the TOOL note say how to read a spectrum and what a peak is there', () => {
@@ -221,7 +222,7 @@ describe('round 3 (EWREV2_EX2-B, EWREV2_CG2-B)', () => {
   });
 
   it('EX2-B-16: the WIPER TO TRACK notice says which short reads 0 Ω', () => {
-    assert.equal(step('wiper_track').notice, 'The meter reads OL (over limit): no connection from the wiper to the track. A short at TP2 would read 0 Ω here. A good RV1 reads 5 kΩ, and so does a short at TP3: C1 blocks the meter’s current.');
+    assert.equal(step('wiper_track').notice, 'The meter reads OL (over limit): no connection from the wiper to the track. A short at TP2 would read 0 Ω here. A good RV1 reads 5 kΩ, even with a short at TP3, because C1 blocks the meter’s current.');
     assert.match(step('wiper_track').why, /^OL rules out both shorts/);
   });
 
@@ -245,7 +246,7 @@ describe('round 3 (EWREV2_EX2-B, EWREV2_CG2-B)', () => {
     assert.equal(step('power_on').notice, 'The scope on TP4 reads 0 V (volts): the output really is silent. SHOULD, beside it, gives what a working unit reads there: 498.8 mV (millivolts).');
     const firstShould = LESSON_20.walkthrough.findIndex((s: AnyRec) => /SHOULD/.test(s.notice + s.why + s.do));
     assert.equal(LESSON_20.walkthrough[firstShould].id, 'power_on');
-    assert.ok(CASE_20.brief.includes('SHOULD, beside each reading, is what a working unit reads at the same spot.'));
+    assert.ok(CASE_20.brief.includes('The SHOULD readout beside each reading shows what a working unit reads at the same spot.'));
   });
 
   it('CG2-B-24 / CG2-B-25: the last two WHY lines', () => {
@@ -266,7 +267,7 @@ describe('round 4 (EWWALK2_WK2-D)', () => {
 
   it('WK2-D-20-02: step 17’s WHY says why the retest ends at TP4 and does not repeat its NOTICE', () => {
     const s = step('retest_tp4');
-    assert.equal(s.why, 'A good TP2 alone could still hide a second fault further along the path. TP4 is the output, where the owner’s symptom was, so the retest ends there.');
+    assert.equal(s.why, 'A good TP2 alone could still hide a second fault further along the path. TP4 is the output, where the owner reported no sound, so the retest ends there.');
     assert.doesNotMatch(s.why, /output is back/);
   });
 
@@ -367,8 +368,8 @@ describe('FX7 round 5: Lesson 20 says where the SIGNAL is lost, never where the 
       LESSON_20.points[2],
       'Start in the middle of the signal path. A good reading there means the signal is lost after that point; a bad reading means it is lost before that point. Each reading rules causes in or out and halves the search again.',
     );
-    assert.ok(JSON.stringify(LESSON_20.checks).includes('a good reading in the middle means the signal is lost after that point, and a bad one means it is lost before.'));
-    assert.ok(JSON.stringify(GUIDE_20).includes('With POWER ON, a test point the signal no longer reaches reads 0 V where SHOULD shows the working value.'));
+    assert.ok(JSON.stringify(LESSON_20.checks).includes('a good reading in the middle means the signal is lost after that point, and a bad one means it is lost before that point.'));
+    assert.ok(JSON.stringify(GUIDE_20).includes('With POWER ON, if the signal no longer reaches a test point, that point reads 0 V while SHOULD shows the working value.'));
   });
   it('no Lesson 20 line places the fault from a reading (lesson, its states and the guide)', () => {
     const all = JSON.stringify([LESSON_20, GUIDE_20]);
@@ -395,10 +396,10 @@ describe('FX7 round 5: the retest WHY says what TP2 was (WK3-D-20-03)', () => {
 });
 
 describe('FX7 round 5: the case page NEXT line is true on every job (WK3-D-B-03)', () => {
-  it('both verify-stage lines end "The job is done only when the new readings show it."', () => {
+  it('both verify-stage lines end "The job is done only when the new readings show that the action worked."', () => {
     const page = read(`${DIR}/pages/CasePage.tsx`);
-    assert.ok(page.includes("? 'The action is done. Take the readings marked CHECK AGAIN and log each one. The job is done only when the new readings show it.'"));
-    assert.ok(page.includes(": 'The action is done. Take the readings marked CHECK or CHECK AGAIN and log each one. The job is done only when the new readings show it.'"));
+    assert.ok(page.includes("? 'The action is done. Take the readings marked CHECK AGAIN and log each one. The job is done only when the new readings show that the action worked.'"));
+    assert.ok(page.includes(": 'The action is done. Take the readings marked CHECK or CHECK AGAIN and log each one. The job is done only when the new readings show that the action worked.'"));
     assert.doesNotMatch(page, /The repair counts only/);
   });
 });

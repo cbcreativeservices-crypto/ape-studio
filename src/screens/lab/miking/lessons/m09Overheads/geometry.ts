@@ -31,10 +31,10 @@ export const M09_MODEL = kitModel({
     'kit.tom1': 'Under the crash on the left. Moving a pair toward the front of the kit brings the rack toms and the cymbals closer.',
     'kit.tom2': 'Under the larger crash. It sits at a different distance from each overhead than the snare does, so its fills arrive at a different time.',
     'kit.floor': 'On the player’s right. The side mic of the floor-tom method sits just beyond its rim, outside the player’s reach.',
-    'cym.hihat': 'On the player’s left: close and loud in an overhead on that side. Air puffs out sideways as the pair closes.',
+    'cym.hihat': 'On the player’s left: close and loud in an overhead on that side. Air puffs out sideways as the two cymbals close.',
     'cym.crash1': 'Hangs high, close to the overheads, and swings when struck. Mics and booms stay clear of the swing.',
     'cym.crash2': 'The highest cymbal here: like the other crash, it hangs close to a mic above the kit. It swings when struck.',
-    'cym.ride': 'Over the floor tom, played all the time on its bow and bell: an overhead on that side hears it strongly.',
+    'cym.ride': 'It hangs over the floor tom and is played a lot on its bow and bell. An overhead on that side hears it strongly.',
     'kit.throne': 'The player sits here. The space above and around it — head, shoulders, the sticks’ reach — is the player’s.',
   },
 });
@@ -43,12 +43,12 @@ export const M09_MODEL = kitModel({
 export const M09_WEDGES: Wedge[] = [
   {
     id: 'fill',
-    label: 'the drummer’s own fill, on the floor beside the throne',
+    label: 'the drummer’s own fill monitor, on the floor beside the throne',
     short: 'DRUM FILL',
     p: { x: KIT_FILL.x, y: KIT_FLOOR_Y, z: KIT_FILL.z },
     lift: 150,
     faces: KIT_FILL.faces,
-    note: 'Below the side mic and off to one side: a pattern’s null can face it if you tilt the mic or change its pattern — while it still looks across at the snare.',
+    note: 'Below the side mic and off to one side: the mic’s null can face it if you tilt the mic or change its pattern. Keep the mic looking across at the snare as you do.',
     prov: { kind: 'illustrative', reason: 'a typical stage layout (M01’s position); no source gives it' },
   },
   {

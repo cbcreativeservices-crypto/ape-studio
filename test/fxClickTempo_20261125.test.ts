@@ -31,6 +31,7 @@
  * between hits while the real gate closed; with that model gone, the cap is
  * gone, and the Gate's range is the house 45 to 180 BPM.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -497,20 +498,20 @@ describe('4. the Delay caption follows the live tempo', () => {
   it('the heroCaption hands the CLICK’s live tempo in', () => {
     assert.match(block('delayConfig'), /heroCaption: \(v, ctx\) =>[\s\S]*?: delayTempoPhrase\(v\[P\.timeMs\], ctx\?\.clickBpm\)\) \+/);
   });
-  it('at 120 BPM (the opening tempo) the words are exactly as before', () => {
+  it('at 120 BPM (the opening tempo) the exact words', () => {
     assert.equal(phrase(250, 120), '250 ms = an eighth note at the CLICK’s 120 BPM: the first repeat lands halfway between two clicks.');
     assert.equal(phrase(250), phrase(250, 120));
     assert.equal(phrase(375, 120), '375 ms = a dotted eighth at the CLICK’s 120 BPM, a classic delay rhythm.');
-    assert.equal(phrase(500, 120), 'That spacing = a quarter-note at 120 BPM, the CLICK’s tempo: each repeat lands on the next click.');
-    assert.equal(phrase(300, 120), 'That spacing = a quarter-note at 200 BPM — match the delay to the song\'s tempo and repeats land ON the beat.');
+    assert.equal(phrase(500, 120), 'That spacing = a quarter note at 120 BPM, the CLICK’s tempo: each repeat lands on the next click.');
+    assert.equal(phrase(300, 120), 'That spacing = a quarter note at 200 BPM — match the delay to the song\'s tempo and the repeats land ON the beat.');
   });
   it('at 90 BPM: the eighth is 333 ms, the dotted eighth 500 ms, and 250 ms is no longer an eighth', () => {
-    assert.equal(phrase(333, 90), '333 ms = an eighth note at the CLICK’s 90 BPM: the first repeat lands halfway between two clicks. That spacing = a quarter-note at 180 BPM.');
-    assert.equal(phrase(500, 90), '500 ms = a dotted eighth at the CLICK’s 90 BPM, a classic delay rhythm. That spacing = a quarter-note at 120 BPM.');
-    assert.equal(phrase(250, 90), 'That spacing = a quarter-note at 240 BPM — match the delay to the song\'s tempo and repeats land ON the beat.');
+    assert.equal(phrase(333, 90), '333 ms = an eighth note at the CLICK’s 90 BPM: the first repeat lands halfway between two clicks. That spacing = a quarter note at 180 BPM.');
+    assert.equal(phrase(500, 90), '500 ms = a dotted eighth at the CLICK’s 90 BPM, a classic delay rhythm. That spacing = a quarter note at 120 BPM.');
+    assert.equal(phrase(250, 90), 'That spacing = a quarter note at 240 BPM — match the delay to the song\'s tempo and the repeats land ON the beat.');
   });
-  it('LEARN’s "TIME 500 ms names a quarter-note at 120 BPM" holds at every tempo the lab allows', () => {
-    for (let b = 60; b <= 240; b++) assert.match(phrase(500, b), /a quarter-note at 120 BPM/, `at ${b} BPM`);
+  it('LEARN’s "TIME 500 ms names a quarter note at 120 BPM" holds at every tempo the lab allows', () => {
+    for (let b = 60; b <= 240; b++) assert.match(phrase(500, b), /a quarter note at 120 BPM/, `at ${b} BPM`);
   });
   it('"each repeat lands on the next click" only when TIME is the live beat', () => {
     for (let b = 60; b <= 240; b++) {

@@ -361,7 +361,7 @@ export const CLOSED_ROUTE: FieldSite = {
   sources: [{ id: 'vehicle', label: 'the vehicle', p: { x: VEH_X, y: -600, z: 0 }, kind: 'traffic' }],
   keepOuts: [
     boxKeepOut('env.route', 'the route and its envelope', VEH_X - VEH_ENVELOPE, VEH_X + VEH_ENVELOPE, -24000, 24000, ['vehicle']),
-    boxKeepOut('env.crew', 'beyond the crew’s setback line', CREW_LINE_X, VEH_X - VEH_ENVELOPE, -24000, 24000, ['vehicle']),
+    boxKeepOut('env.crew', 'the area beyond the crew’s setback line', CREW_LINE_X, VEH_X - VEH_ENVELOPE, -24000, 24000, ['vehicle']),
   ],
 };
 

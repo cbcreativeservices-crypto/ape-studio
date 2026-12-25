@@ -6,6 +6,7 @@
  * correct cable and the full problem taxonomy is exercised; the tester's
  * continuity truths (including its honest LIMITS) hold; the assessment
  * draw honors composition and the safety-critical pass rule.
+ * wording updated 2026-12-24, text audit.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -177,7 +178,8 @@ describe('cable tester (station 6)', () => {
     for (let i = 0; i < 3; i++) {
       assert.equal(lampFor(bent, i, i, false, true), lampFor(open, i, i, false, true));
     }
-    assert.match(bent.inspect, /INSPECTION FINDS IT/);
+    assert.match(bent.inspect, /bent flat against the plastic inside the connector/);
+    assert.match(open.inspect, /Nothing visibly wrong/);
   });
 });
 

@@ -80,7 +80,7 @@ export function ampEndModel(
     },
   ];
   if (check) {
-    units.push({ id: AMP_CHECK_UNIT, label: 'Check your understanding', kind: 'check', detail: 'Every answer correct — retry until you are.' });
+    units.push({ id: AMP_CHECK_UNIT, label: 'Check your understanding', kind: 'check', detail: 'Get every answer right — retry as often as you need.' });
     if (check.passed) cleared.add(AMP_CHECK_UNIT);
   }
   return { units, cleared };

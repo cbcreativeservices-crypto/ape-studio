@@ -51,7 +51,7 @@ export function GuiroScrape({ w, h, variant, shown, accessibilityLabel }: { w: n
   const x = shown >= 4 ? RIDGE_HALF + 30 : shown >= 2 ? RIDGE_HALF * 0.35 : -RIDGE_HALF;
   const labels: StaticLabel[] = [];
   if (shown >= 1) labels.push({ id: 's1', text: '① THE SCRAPER STARTS AT ONE END', short: '① START', u: -232, v: -185, align: 'left', tone: 'amber' });
-  if (shown >= 2) labels.push({ id: 's2', text: '② EACH RIDGE FLICKS IT: A CLICK', short: '② CLICKS', u: -232, v: -163, align: 'left', tone: 'amber' });
+  if (shown >= 2) labels.push({ id: 's2', text: '② EACH RIDGE MAKES A CLICK', short: '② CLICKS', u: -232, v: -163, align: 'left', tone: 'amber' });
   if (shown >= 3) labels.push({ id: 's3', text: '③ THE HOLLOW BODY RESONATES', short: '③ BODY', u: -232, v: 118, align: 'left', tone: 'blue' });
   if (shown >= 4) labels.push({ id: 's4', text: 'A RASP ④', short: '④ OUT', u: 232, v: 118, align: 'right', tone: 'blue' });
   const ticks = [];

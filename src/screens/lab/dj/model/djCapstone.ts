@@ -54,13 +54,13 @@ export type FaultDef = {
 };
 
 /** The unsafe "fix", offered as a wrong repair and prevention every time. */
-export const EARTH_LIFT_OPTION: Wrong = { t: 'Lift the safety ground on the noisy unit so the hum stops.', why: 'Never: the safety ground is for safety, not the hum’s cure.' };
+export const EARTH_LIFT_OPTION: Wrong = { t: 'Lift the safety ground on the unit with the fault.', why: 'Never do this. The safety ground protects people from electric shock. Lifting it is not a cure for hum or for any other fault.' };
 
 export const FAULTS: Record<FaultId, FaultDef> = {
   CH2_SELECTOR: {
     id: 'CH2_SELECTOR',
     subsystem: 'input',
-    symptom: 'Deck B plays, but nothing of it reaches the mixer.',
+    symptom: 'Deck B plays, but none of its sound comes through the mixer.',
     cause: 'CH 2’s input selector was on PHONO, where nothing is plugged in.',
     evidence: 'Deck B was playing, but the CH 2 meter stayed dark — the signal died at the channel’s input.',
     repair: 'Set CH 2’s input selector back to LINE.',
@@ -74,10 +74,10 @@ export const FAULTS: Record<FaultId, FaultDef> = {
       ],
       evidence: [
         { t: 'The MASTER meters moved, but the room stayed silent.', why: 'That puts the loss after the mixer. Here CH 2’s own meter was dark.' },
-        { t: 'Deck B’s screen showed FILE ERROR.', why: 'Deck B was playing normally; it was the channel that was not listening.' },
+        { t: 'Deck B’s screen showed FILE ERROR.', why: 'Deck B was playing normally. The fault was at CH 2’s input.' },
       ],
       repair: [
-        { t: 'Turn CH 2’s TRIM right up.', why: 'Gain cannot raise a signal that never reaches the channel.' },
+        { t: 'Turn CH 2’s TRIM all the way up.', why: 'Gain cannot raise a signal that never reaches the channel.' },
         { t: 'Move deck B’s cables into CH 1.', why: 'That moves the problem and takes deck A off its channel.' },
       ],
       prevention: [
@@ -91,12 +91,12 @@ export const FAULTS: Record<FaultId, FaultDef> = {
   XF_ASSIGN: {
     id: 'XF_ASSIGN',
     subsystem: 'assign',
-    symptom: 'CH 2 meters fine, but bringing its fader up adds nothing to the room.',
+    symptom: 'The CH 2 meter moves normally, but bringing the channel’s fader up adds nothing to the room.',
     cause: 'CH 2 was assigned to crossfader side A while the crossfader sat over at side B.',
-    evidence: 'The CH 2 meter was live and its fader up, but the MASTER meter did not move — the loss was after the channel fader.',
+    evidence: 'The CH 2 meter was live, but raising FADER 2 did not change the MASTER meters — the loss was after the channel fader.',
     repair: 'Put CH 2’s crossfader assign on THRU (or center the crossfader).',
-    prevention: 'Park the crossfader assigns and the crossfader where you expect them before the doors open.',
-    probe: 'Which meter is the LAST one that moves when you raise FADER 2?',
+    prevention: 'Before the doors open, set the crossfader and each channel’s crossfader assign where you want them.',
+    probe: 'With deck B playing and FADER 2 up, which is the LAST meter that shows deck B’s signal?',
     where: 'Look at what sits between the channel fader and the mix: the crossfader and each channel’s assign.',
     wrong: {
       cause: [
@@ -125,9 +125,9 @@ export const FAULTS: Record<FaultId, FaultDef> = {
     subsystem: 'output',
     symptom: 'The music sounds thin and one-sided from the floor.',
     cause: 'The MASTER R cable had come out of PA R.',
-    evidence: 'PA L was making sound and PA R was silent — and at PA R’s input the MASTER R cable was hanging loose. The MASTER meters read before the output stage, so they could not prove the side left the mixer; the unplugged cable did.',
-    repair: 'Turn the MASTER down, plug MASTER R back into PA R, bring the MASTER up again.',
-    prevention: 'Dress and secure the output cables so a foot or a bag cannot pull them; check both sides in the line check.',
+    evidence: 'PA L was making sound and PA R was silent — and at PA R’s input the MASTER R cable was hanging loose. The MASTER meters read before the output stage, so they could not show this fault. The loose cable did.',
+    repair: 'Turn the MASTER down, plug MASTER R back into PA R, then bring the MASTER up again.',
+    prevention: 'Run the output cables neatly and secure them so a foot or a bag cannot pull them out; check both sides in the line check.',
     probe: 'Both MASTER meters move — so which speaker is actually making sound?',
     where: 'Follow the board from the MIX to the speakers, left and right side by side.',
     wrong: {
@@ -155,12 +155,12 @@ export const FAULTS: Record<FaultId, FaultDef> = {
     id: 'TRIM_HOT',
     subsystem: 'gain',
     symptom: 'Deck A sounds harsh and crunchy, however low the MASTER is.',
-    cause: 'CH 1’s TRIM was turned right up, so the channel itself was clipping.',
+    cause: 'CH 1’s TRIM was turned all the way up, so the channel itself was clipping.',
     evidence: 'The CH 1 meter sat in the red while the MASTER was low — the distortion started at the channel.',
-    repair: 'Bring TRIM 1 down until the CH 1 meter’s average matches CH 2 and never reaches CLIP.',
-    prevention: 'Set each channel’s gain on its meter by its average level while you cue it, before it goes on air.',
+    repair: 'Bring TRIM 1 down until the CH 1 meter averages the same level as CH 2 and never reaches CLIP.',
+    prevention: 'While you cue each channel, set its gain by the average level on its meter, before the channel goes on air.',
     probe: 'Where is the FIRST meter in the chain that reaches the red?',
-    where: 'Open MIXER: the first gain stage of the channel that crunches.',
+    where: 'Open MIXER and look at the first gain control on the channel that crunches.',
     wrong: {
       cause: [
         { t: 'The MASTER was clipping.', why: 'Lowering the MASTER would have cleaned it. It stayed crunchy because the channel clipped first.' },
@@ -169,7 +169,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
       ],
       evidence: [
         { t: 'The MASTER meters were in the red while CH 1 looked normal.', why: 'That would point at the MASTER. Here CH 1 itself was in the red.' },
-        { t: 'Only the left side of the room crunched.', why: 'A channel fault is in both sides — and both sides crunched.' },
+        { t: 'Only the left side of the room crunched.', why: 'A TRIM set too high clips both sides of the channel, and both sides of the room crunched.' },
       ],
       repair: [
         { t: 'Turn the MASTER down until the crunch stops.', why: 'It was already low: the clip happens before the MASTER, so it stays in the sound.' },
@@ -188,26 +188,26 @@ export const FAULTS: Record<FaultId, FaultDef> = {
     subsystem: 'power',
     symptom: 'A steady hum comes from the left of the room, even between tracks.',
     cause: 'PA L was on another power circuit: the MASTER L cable’s shield (pin 1) closed a ground loop, and PA L’s input let the hum in (a “pin-1 problem”).',
-    evidence: 'The hum was in the crowd but not in the booth monitors or the headphones, and only on the left — so it entered after the mixer.',
+    evidence: 'The hum was in the room but not in the booth monitors or the headphones, and only on the left — so it entered after the mixer.',
     repair: 'Power PA L from the booth’s own strip (or put an isolation transformer in the MASTER L line). Never remove the safety ground.',
     prevention: 'Power the whole rig from one distribution point; carry an isolation transformer for the line that hums.',
     probe: 'Is the hum in the booth and the headphones too — or only in one speaker?',
     where: 'Look at the power row: where is each speaker plugged in?',
     wrong: {
       cause: [
-        { t: 'Deck A’s cables were picking up hum.', why: 'Then the hum would be on CH 1, in the booth and in the headphones. It was only in the room’s left.' },
-        { t: 'The mixer’s power supply was failing.', why: 'Then everything the mixer feeds would hum — booth, phones and both sides.' },
+        { t: 'Deck A’s cables were picking up hum.', why: 'Then the hum would be on CH 1, in the booth and in the headphones. It was only on the left of the room.' },
+        { t: 'The mixer’s power supply was failing.', why: 'Then everything the mixer feeds would hum — the booth, the headphones and both sides of the PA.' },
       ],
       evidence: [
         { t: 'The hum was in the headphones and the booth as well.', why: 'That would point at the mixer or a source. Here only PA L hummed.' },
         { t: 'The CH 1 meter showed the hum between tracks.', why: 'The channel meters were quiet between tracks: the hum entered after the mixer.' },
       ],
       repair: [
-        { t: 'Turn PA L down until the hum is quieter.', why: 'Quieter hum, quieter music: the loop is still there.' },
+        { t: 'Turn PA L down until the hum is quieter.', why: 'That turns the music down too, and the ground loop is still there.' },
         { t: 'Swap the MASTER L and MASTER R cables.', why: 'The hum stays with the speaker on the other circuit, whichever side feeds it.' },
       ],
       prevention: [
-        { t: 'Use shorter MASTER cables.', why: 'Length is not the cause: two grounds on different circuits are.' },
+        { t: 'Use shorter MASTER cables.', why: 'Length is not the cause. The cause is two grounds on different circuits.' },
         { t: 'Keep the PA’s level knobs low.', why: 'That lowers the hum and the music together.' },
       ],
     },
@@ -223,7 +223,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
     repair: 'Turn the blend back toward CUE (or use split cue).',
     prevention: 'Check the headphone section — blend, split, level — during the line check.',
     probe: 'CUE is on and the channel meter is live — so what decides how much of the cue reaches your ears?',
-    where: 'Open MIXER: the HEADPHONES row.',
+    where: 'Open MIXER and look at the HEADPHONES row.',
     wrong: {
       cause: [
         { t: 'CUE 2 was not pressed.', why: 'CUE was on and the channel meter live; the cue bus itself was blended out.' },
@@ -235,7 +235,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
       ],
       repair: [
         { t: 'Turn the headphone LEVEL up.', why: 'A louder MASTER is still only the MASTER.' },
-        { t: 'Press CUE 1 as well.', why: 'More cues into a bus that is blended out still give nothing.' },
+        { t: 'Press CUE 1 as well.', why: 'Another CUE does not help while the blend keeps the cue out of your headphones.' },
       ],
       prevention: [
         { t: 'Keep the booth monitors loud so you can cue from them.', why: 'The booth plays the crowd’s mix; cueing needs the private cue bus.' },
@@ -248,9 +248,9 @@ export const FAULTS: Record<FaultId, FaultDef> = {
   REC_NO_MIC: {
     id: 'REC_NO_MIC',
     subsystem: 'rec',
-    symptom: 'The room hears the announcement; the recording will not.',
+    symptom: 'The room hears the announcement, but it is missing from the recording.',
     cause: 'The mic’s send to the record output was switched off.',
-    evidence: 'During the announcement the CROWD carried the voice, but the recorder’s VOICE reading stayed at none.',
+    evidence: 'During the announcement the room heard the voice, but the RECORDER carried only the music.',
     repair: 'Switch MIC → REC on (or record from a feed that carries the mic).',
     prevention: 'Make a short test recording with music AND a voice, and play it back, before the event.',
     probe: 'During the announcement, which feeds carry the voice — and which does not?',
@@ -261,7 +261,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
         { t: 'The recorder’s input gain was too low.', why: 'The music was in the take at a good level; only the voice was missing.' },
       ],
       evidence: [
-        { t: 'Nobody in the room could hear the announcement.', why: 'The CROWD carried the voice; only the recording missed it.' },
+        { t: 'Nobody in the room could hear the announcement.', why: 'The room heard the voice. It was missing only from the recording.' },
         { t: 'The recorder’s meters stayed dark.', why: 'They moved with the music; only the voice was absent.' },
       ],
       repair: [
@@ -269,8 +269,8 @@ export const FAULTS: Record<FaultId, FaultDef> = {
         { t: 'Move the recorder to the BOOTH OUT.', why: 'The BOOTH OUT does not carry the mic either — switching MIC → REC on is the repair.' },
       ],
       prevention: [
-        { t: 'Turn the mic up for announcements.', why: 'Louder in the room says nothing about the recording.' },
-        { t: 'Record from the MASTER output.', why: 'It may carry the mic, but its level follows the MASTER knob — test what you record instead.' },
+        { t: 'Turn the mic up for announcements.', why: 'Making the mic louder in the room does not send it to the recorder.' },
+        { t: 'Record from the MASTER output.', why: 'It may carry the mic, but its level follows the MASTER knob. Make a test recording instead.' },
       ],
     },
     inject: (b) => withEv(b, (ev) => ({ ...ev, mic: { ...ev.mic, toRec: false } })),
@@ -280,7 +280,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
     id: 'REC_CLIP',
     subsystem: 'rec',
     symptom: 'The room sounds clean, but the recorder’s CLIP light keeps flashing.',
-    cause: 'The recorder’s own input gain was turned far up.',
+    cause: 'The recorder’s own input gain was turned up too far.',
     evidence: 'The MASTER meters were fine while the recorder’s meters hit CLIP — the overload was in the recorder.',
     repair: 'Turn the RECORDER’s input gain down until its peaks stay below about −6 dBFS. Leave the MASTER alone.',
     prevention: 'Set the recorder’s level on the loudest part of a test, with headroom.',
@@ -316,7 +316,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
     repair: 'Load the same track from the backup stick (or play another track) and carry on.',
     prevention: 'Carry a tested backup copy of every set, on separate media.',
     probe: 'Where does the failure start: before the mixer, or after it?',
-    where: 'Open DECKS: deck B’s next track.',
+    where: 'Open DECKS and look at deck B’s next track.',
     wrong: {
       cause: [
         { t: 'Deck B’s cables were loose.', why: 'A cable cannot make a player refuse a file.' },
@@ -332,7 +332,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
       ],
       prevention: [
         { t: 'Keep every track on one big stick.', why: 'One copy is one point of failure: carry a tested backup.' },
-        { t: 'Copy the files fresh on the night.', why: 'An untested copy can be just as bad — prepare and test before.' },
+        { t: 'Make a new copy of the files on the night of the event.', why: 'An untested copy can be just as bad. Make the copies early and test them before the event.' },
       ],
     },
     inject: (b) => withEv({ ...b, decks: { ...b.decks, B: { ...b.decks.B, track: null, playing: false } } }, (ev) => ({ ...ev, mediaFail: true })),
@@ -345,17 +345,17 @@ export const FAULTS: Record<FaultId, FaultDef> = {
     cause: 'The mic channel’s LEVEL was turned all the way down.',
     evidence: 'The MIC meter moved with your voice, but no feed carried it — the voice stopped after the gain, at the mic channel’s LEVEL.',
     repair: 'Bring the mic LEVEL up toward its unity mark (about three-quarters), then talk again.',
-    prevention: 'Check the mic in the line check: speak, and read every feed it should reach.',
+    prevention: 'Check the mic in the line check: speak, and make sure your voice reaches every feed it should.',
     probe: 'Your voice moves the MIC meter — so where, after the meter, does it stop?',
     where: 'Look at the mic channel itself (EVENT tray, THE MIC).',
     wrong: {
       cause: [
         { t: 'The mic was unplugged.', why: 'Then the MIC meter would be dark. It moved with your voice.' },
-        { t: 'The mic was not sent to REC.', why: 'That loses only the recording. Here the room missed it too.' },
+        { t: 'The mic was not sent to REC.', why: 'That keeps the voice out of the recording only. Here the room missed it too.' },
       ],
       evidence: [
         { t: 'The MIC meter stayed dark while you spoke.', why: 'It moved: the voice reached the preamp.' },
-        { t: 'The crowd carried the voice, but the recorder did not.', why: 'That is a send fault. Here no feed carried it.' },
+        { t: 'The voice reached the room, but it did not reach the recorder.', why: 'That is a send fault. Here no feed carried it.' },
       ],
       repair: [
         { t: 'Turn the mic’s GAIN all the way up.', why: 'The voice already reached the meter; more gain only risks clipping and feedback.' },
@@ -372,7 +372,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
   PA_INPUT_MIC: {
     id: 'PA_INPUT_MIC',
     subsystem: 'output',
-    symptom: 'The right of the room sounds harsh and distorted; the left is clean.',
+    symptom: 'The right side of the room sounds harsh and distorted; the left side is clean.',
     cause: 'PA R’s own input switch was on MIC, so the line-level feed overloaded its input.',
     evidence: 'Both MASTER meters were clean and PA L sounded fine, but PA R’s own LIMIT (clip) light was red — the overload was inside the speaker.',
     repair: 'Turn the MASTER down, set PA R’s input switch to LINE, then bring the MASTER back up.',
@@ -381,7 +381,7 @@ export const FAULTS: Record<FaultId, FaultDef> = {
     where: 'A powered speaker has controls of its own on its back (EVENT tray).',
     wrong: {
       cause: [
-        { t: 'The MASTER was clipping.', why: 'The MASTER meters were clean, and PA L was clean on the same feed.' },
+        { t: 'The MASTER was clipping.', why: 'The MASTER meters were clean, and PA L played the same mix cleanly.' },
         { t: 'The MASTER R cable was faulty.', why: 'A bad cable crackles or drops out; here PA R’s own LIMIT (clip) light was red.' },
       ],
       evidence: [
@@ -506,7 +506,7 @@ export function transitionStepBy(s: TransitionState, aUp: boolean, bUp: boolean,
   if (s.failed) return aUp && !bUp ? TRANSITION_FRESH : s;
   const started = s.started || (aUp && bUp);
   if (!started) return s;
-  if (reading.clipped) return { started, done: false, failed: 'The mix clipped during the change — lower a fader or a trim and try again.' };
+  if (reading.clipped) return { started, done: false, failed: 'The mix clipped during the change — lower a fader or a trim.' };
   if (reading.crowdMinDb < -45) return { started, done: false, failed: 'The room went quiet during the change — keep one source up until the other is in.' };
   const done = bUp && bFader >= 0.6 && !aUp;
   return { started, done, failed: null };

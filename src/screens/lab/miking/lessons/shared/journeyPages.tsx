@@ -57,7 +57,7 @@ export function startStep(lesson: Lesson, journey: JourneyProps, _intro: string,
         <JourneyMap met={journey.met} here="meet" titleOf={journey.titleOf} />
         <PathChooser journey={journey} />
         {journey.path === 'experienced' ? <QuickCheckCard items={lesson.diagnostic} journey={journey} /> : null}
-        {journey.path === 'new' ? <Note tone="ok">{`Good — NEXT takes you through the ${lesson.noun.one} first. You can change how you started here at any time.`}</Note> : null}
+        {journey.path === 'new' ? <Note tone="ok">{`Good — NEXT takes you through the ${lesson.noun.one} first. You can change this choice here at any time.`}</Note> : null}
       </>
     ),
   };
@@ -142,7 +142,7 @@ export function GMicrophone({ lesson, answers, onAnswered }: PageProps, spec: Mi
         kind: 'options',
         id: 'pattern',
         label: 'PATTERN',
-        valueLabel: (isModelled(pat) ? pat : 'NOT DRAWN').toUpperCase().slice(0, 10),
+        valueLabel: (isModelled(pat) ? pat : 'NOT DRAWN').toUpperCase().replace('FIGURE8', 'FIGURE-8'),
         selectedId: pat,
         onSelect: (id) => setPattern(id as MicPattern),
         sticky: true,
@@ -158,10 +158,10 @@ export function GMicrophone({ lesson, answers, onAnswered }: PageProps, spec: Mi
       kind: 'COMPARE',
       layout: 'rack',
       rack: {
-        render: (w, h) => <PolarCompare w={w} h={h} typeId={typeId} pattern={pat} angle={angle} label={`${t.label}, ${patLabel}. Test source ${angle} degrees off the front axis: ${pickup}.`} />,
+        render: (w, h) => <PolarCompare w={w} h={h} typeId={typeId} pattern={pat} angle={angle} label={`${t.label}. Pattern: ${patLabel}. Test source ${angle} degrees off the front axis: ${pickup}.`} />,
         badge: 'A simplified pattern, the same at every frequency · a real mic’s pattern changes with frequency',
         bezel: [
-          { k: 'PATTERN', v: isModelled(pat) ? pat.toUpperCase() : 'NOT DRAWN', flex: 1.3 },
+          { k: 'PATTERN', v: isModelled(pat) ? pat.toUpperCase().replace('FIGURE8', 'FIGURE-8') : 'NOT DRAWN', flex: 1.3 },
           { k: 'AT ANGLE', v: `${angle}°` },
           db == null ? { k: 'PICKUP', v: 'NOT DRAWN', flex: 1.2 } : deep ? { k: 'PICKUP', v: 'DEEP NULL', flex: 1.2 } : { k: 'PICKUP', v: fmtDb(db), flex: 1.2 },
           { k: 'NULL', v: !nulls.length ? 'NONE' : tried ? `${nulls[0].toFixed(0)}°` : '?' },
@@ -172,15 +172,15 @@ export function GMicrophone({ lesson, answers, onAnswered }: PageProps, spec: Mi
       well: (
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={`${t.label} · ${patLabel}`} prompt="Move SOURCE ANGLE around the back. Where does the pickup fall furthest?" />
-          {deep ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — use a null to aim, not to promise silence.</Note> : null}
+          <Landing looking={`${t.label} · ${patLabel}`} prompt="Move SOURCE ANGLE around the back. At what angle does the pickup drop the most?" />
+          {deep ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — use the null to help you aim the mic, but do not expect silence.</Note> : null}
           {tried ? (
             pat === 'cardioid' ? (
-              <Note tone="ok">What you just saw: a cardioid rejects most directly behind (180°), and still picks up about half (−6 dB) at its sides.</Note>
+              <Note tone="ok">What you just saw: a cardioid rejects the most sound from directly behind it (180°), and still picks up about half (−6 dB) at its sides.</Note>
             ) : pat === 'omni' ? (
               <Note tone="ok">What you just saw: an omni picks up all around — no null to aim. It hears more of the room and the stage.</Note>
             ) : isModelled(pat) ? (
-              <Note tone="ok">{`What you just saw: this ${pat} rejects most at ≈ ${Math.round(nulls[0] ?? 0)}° — toward the rear but off the axis — with a small pickup lobe directly behind.`}</Note>
+              <Note tone="ok">{pat === 'figure8' ? 'What you just saw: a figure-8 rejects most at its sides (90°) and picks up just as strongly from behind as from in front.' : `What you just saw: this ${pat} rejects most at ≈ ${Math.round(nulls[0] ?? 0)}° — toward the rear but off the axis — with a small pickup lobe directly behind.`}</Note>
             ) : null
           ) : null}
         </>
@@ -204,7 +204,7 @@ export function GMicrophone({ lesson, answers, onAnswered }: PageProps, spec: Mi
                 <Point title={m.label.toUpperCase()}>{m.blurb}</Point>
                 <Text style={styles.line}>{m.transducer === 'dynamic' ? 'Power: none needed' : 'Power: needs phantom power from the mixer or interface'}</Text>
                 <Text style={styles.line}>{spec.mountLine(m)}</Text>
-                <Text style={styles.line}>{p === 'cardioid' ? 'Pattern: cardioid — rejects most directly behind' : p === 'supercardioid' ? 'Pattern: supercardioid — rejects most off to each side of the rear' : `Pattern: ${PATTERN_LABELS[p]}`}</Text>
+                <Text style={styles.line}>{p === 'cardioid' ? 'Pattern: cardioid — rejects the most from directly behind' : p === 'supercardioid' ? 'Pattern: supercardioid — rejects most off to each side of the rear' : `Pattern: ${PATTERN_LABELS[p]}`}</Text>
                 <Pressable
                   onPress={() =>
                     setOpen((prev) => {
@@ -226,8 +226,8 @@ export function GMicrophone({ lesson, answers, onAnswered }: PageProps, spec: Mi
             );
           })}
           {spec.extra ?? null}
-          <Note tone="warn">A mic’s max SPL is the level at which the MIC distorts, measured under its maker’s own conditions — never a safe listening level. For people, NIOSH advises no more than 85 dBA averaged over 8 hours, halving the time for every 3 dB more, and the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Both are measured where they listen.</Note>
-          <Note>Before connecting, disconnecting or switching phantom power: mute the outputs, lower the monitoring and turn the channel gain down, and follow the manual for your own equipment. Do not judge compatibility by the connector’s shape: a miniature mic may need its own adapter.</Note>
+          <Note tone="warn">A mic’s max SPL is the level at which the MIC distorts, measured under its maker’s own conditions — never a safe listening level. For people, NIOSH advises no more than 85 dBA averaged over 8 hours, halving the time for every 3 dB more, and the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Both are measured where people listen.</Note>
+          <Note>Before you connect or disconnect a mic, or switch phantom power on or off: mute the outputs, lower the monitoring, turn the channel gain down, and follow the manual for your own equipment. Do not judge compatibility by the connector’s shape: a miniature mic may need its own adapter.</Note>
         </>
       ),
     },
@@ -289,7 +289,7 @@ export function GPractice({ lesson, answers, onAnswered, canSave, preview }: Pag
       body: (
         <>
           <Body>{lesson.practice.task}</Body>
-          <Body>Each brief accepts more than one setup — there is no single right answer. Choose one, then check every reason that justifies it: the check reads your reasoning, not a single “right” position.</Body>
+          <Body>Each brief accepts more than one setup, so there is no single right answer. Choose one, then check every reason that justifies it. Your reasons count as well as your choice.</Body>
           {setups.map((t) => (
             <SetupTaskCard key={t.id} t={t} answered={t.id in answers} onAnswered={(ok) => onAnswered(t.id, ok)} />
           ))}
@@ -410,12 +410,12 @@ export function posParams(o: { rig: Rig; slot: MicSlot; posAxis: PosAxis; setPos
         if (h) {
           const sw = stopWordOf(rig, h.blocked);
           const x = Math.round(aimAxis === 'az' ? h.pose.az - azC : h.pose.el);
-          return `${sw ? `${sw} · ` : ''}${aimAxis === 'az' ? (x >= 0 ? 'turned right' : 'turned left') : x >= 0 ? 'tilted up' : 'tilted down'} ${fmtAngle(Math.abs(x))}`;
+          return `${sw ? `${sw} · ` : ''}${aimAxis === 'az' ? (Math.abs(x) < 2.5 ? 'not turned' : x > 0 ? 'turned right' : 'turned left') : Math.abs(x) < 2.5 ? 'level' : x > 0 ? 'tilted up' : 'tilted down'} ${fmtAngle(Math.abs(x))}`;
         }
         const want = Math.round((v * 2 - 1) * AIM_MAX);
         const live = Math.abs(want - a) >= 1;
         const x = live ? want : a;
-        return `${stopWord && !live ? `${stopWord} · ` : ''}${aimAxis === 'az' ? (x >= 0 ? 'turned right' : 'turned left') : x >= 0 ? 'tilted up' : 'tilted down'} ${fmtAngle(Math.abs(x))}`;
+        return `${stopWord && !live ? `${stopWord} · ` : ''}${aimAxis === 'az' ? (Math.abs(x) < 2.5 ? 'not turned' : x > 0 ? 'turned right' : 'turned left') : Math.abs(x) < 2.5 ? 'level' : x > 0 ? 'tilted up' : 'tilted down'} ${fmtAngle(Math.abs(x))}`;
       },
       formatShort: () => fmtAngle(a),
       chooser: {
@@ -443,7 +443,7 @@ export function micSentence(rig: Rig, slot: MicSlot, nouns: { inside?: string; o
   const l = rig.lesson.model.lines.find((q) => q.id === ref.lineId);
   const z = r.zoneId ? rig.lesson.zones.find((q) => q.id === r.zoneId) ?? null : null;
   const where = r.inside && nouns.inside ? nouns.inside : nouns.outside;
-  return `Mic ${slot}: ${t.label.toLowerCase()}, ${where}, ${fmtLen(Math.abs(r.distance))} from ${s?.label ?? 'the reference'}, ${fmtLen(r.radial)} off ${l?.label ?? 'the reference line'}, aimed ${fmtAngle(r.offAxis)} off it.${z ? ` At a suggested starting point: ${z.label}.` : ' Not at a suggested starting point.'}${r.blocked ? ` Stopped: it would touch the ${r.blocked.label}.` : ' Clear of every part.'}`;
+  return `Mic ${slot}: ${t.label.toLowerCase()}, ${where}, ${fmtLen(Math.abs(r.distance))} from ${s?.label ?? 'the reference'}, ${fmtLen(r.radial)} off ${l?.label ?? 'the reference line'}, aimed ${fmtAngle(r.offAxis)} off it.${z ? ` At a suggested starting point: ${z.label}.` : ' Not at a suggested starting point.'}${r.blocked ? ` Stopped: it would touch the ${r.blocked.label.replace(/^the /, '')}.` : ' Clear of every part.'}`;
 }
 
 const styles = StyleSheet.create({

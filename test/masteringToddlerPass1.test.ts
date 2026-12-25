@@ -3,6 +3,7 @@
  * pass 31ec5de5). The progress store is exercised for real (a key-value stub
  * whose reads can fail); the screen fixes are pinned by source guards, the
  * reasoning beside each fix in the source.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -125,7 +126,8 @@ describe('Module 8: the QC page says what credit still needs', () => {
   it('ticking every QC line does not claim the module is complete while track decisions are open', () => {
     const s = strip(read(`${DIR}/modules/mod8Project.tsx`));
     assert.doesNotMatch(s, /every line ticked completes the module\./);
-    assert.match(s, /every line checked, with the four track decisions on step 2 answered, completes the module/);
+    assert.doesNotMatch(s, /The module is complete when every line is checked\./);
+    assert.match(s, /The module is complete when every line is checked and the four track decisions on step 2 are answered\./);
   });
 });
 

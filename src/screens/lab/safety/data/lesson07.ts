@@ -26,15 +26,15 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
   purpose:
     'Speakers, stands, racks and stacked cases can tip or fall on people. Something that is standing upright right now is not necessarily stable or approved.',
   points: [
-    'A free-standing object stays upright only while its combined center of mass (the balance point of the object and everything on it) stays over its support footprint, the area inside its feet or base. The point on the floor straight below the center of mass is called its projection. Height and extra weight up high make that balance easier to upset, and sideways pushes, bumps, wind and soft or sloping ground can move it toward the edge.',
-    'Use stands, mounts and hardware the maker rates for the load and the configuration, on approved, firm, level surfaces. A number on a box does not turn an unknown combination into an approved one.',
+    'A free-standing object stays upright only while its combined center of mass (the balance point of the object and everything on it) stays over its support footprint, the area inside its feet or base. The point on the floor straight below the center of mass is called its projection. Height and extra weight up high make the object easier to tip. Sideways pushes, bumps, wind and soft or sloping ground can move the projection toward the edge.',
+    'Use stands, mounts and hardware the maker rates for the load and the configuration, on approved, firm, level surfaces. A weight rating printed on one item does not make an unknown combination an approved one.',
     'Lock caster brakes on racks and carts that are meant to stay put, and secure stored equipment so it cannot roll or slide. Watch for pinch points where heavy items meet.',
     'Secondary retention, such as a safety cable, is used where the maker or a qualified design specifies it. It never replaces the primary attachment.',
     'Never try to catch falling heavy equipment. Clear people away, keep them out, and notify the responsible staff. Do not approach an unstable load to adjust it if that puts you in its path.',
   ],
   figure: {
     caption:
-      'A simplified side view (2D cross-section) of an idealized rigid object on a level surface. The support base is drawn as a bar of half-width b on each side of its center; a dot marks the combined center of mass and a vertical line drops from it to the ground at offset x. Axes: horizontal distance in meters; the vertical line is gravity only. If that line lands outside the base, the object tips over and can fall on anyone beside it.',
+      'A simplified side view (2D cross-section) of an idealized rigid object on a level surface. The support base is drawn as a bar that reaches a distance b (the half-width) on each side of its center; a dot marks the combined center of mass and a vertical line drops from it to the ground at offset x. Distance along the ground is in meters, and the vertical line shows the pull of gravity only. If that line lands outside the base, the object tips over and can fall on anyone beside it.',
     key: [
       'Support base edges (± b, meters)',
       'Combined center of mass (dot)',
@@ -51,14 +51,14 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
     kind: 'simulator',
     unit: 's07_task',
     intro:
-      'An idealized model: a rigid object on a level surface with gravity acting straight down. Move the center-of-mass projection and the base half-width and watch where the projection lands. It is a picture of the idea only. It never predicts a real stand’s limit, ballast or wind resistance, and inside never means approved. Then look at five inspection scenes and choose a response.',
+      'This is an idealized model: a rigid object on a level surface, with gravity pulling straight down. Move the center-of-mass projection, change the base half-width, and watch where the projection lands. It is a picture of the idea only. It never predicts a real stand’s limit, how much ballast (extra weight on the base) it needs, or its wind resistance, and INSIDE never means approved. Then look at five inspection scenes and choose a response.',
     controls: [
       { id: 'half_width', label: 'BASE HALF-WIDTH b', range: '0.1–0.8 m', note: 'Half the width of the support base in this cross-section.' },
       { id: 'offset', label: 'OFFSET x', range: '0–0.8 m', note: 'How far the center-of-mass projection sits from the base center.' },
       {
         id: 'condition',
         label: 'CONDITION',
-        note: 'Tap key: NONE / UNKNOWN RATING / POOR FOOTING / WIND / IMPACT / HEIGHT CHANGE. Any of these forces HOLD whatever the ideal result.',
+        note: 'Tap key: NONE / UNKNOWN RATING / POOR FOOTING / WIND / IMPACT / HEIGHT CHANGE. Every choice except NONE forces HOLD, whatever the ideal result is.',
       },
       {
         id: 'scene',
@@ -68,7 +68,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       {
         id: 'response',
         label: 'RESPONSE',
-        note: 'Tap key: RESTRICT AREA AND GET CORRECTION / ADJUST IT YOURSELF / KEEP GOING. The choice is yours.',
+        note: 'Tap key: RESTRICT AREA AND GET CORRECTION / ADJUST IT YOURSELF / KEEP GOING. Open a scene first, then choose.',
       },
     ],
     states: [
@@ -76,24 +76,24 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         id: 'inside',
         label: 'b = 0.4 m, x = 0.1 m',
         caption:
-          'The projection is 0.1 m from center and the edge is 0.4 m from center, so it has 0.3 m to spare: INSIDE the base in this idealized plane. That describes the model only, not an approved or stable installation.',
+          'The projection is 0.1 m from center and the edge is 0.4 m from center, so it has 0.3 m to spare: INSIDE the base in this idealized model. That describes the model only, not an approved or stable installation.',
       },
       {
         id: 'threshold',
         label: 'b = 0.4 m, x = 0.4 m',
         caption: 'The projection sits exactly on the edge: THRESHOLD. Any further shift tips it in this model.',
-        alert: 'At the edge of the base. Hold and keep people clear.',
+        alert: 'HOLD. The projection is at the edge of the base. Keep people clear.',
       },
       {
         id: 'outside',
         label: 'b = 0.4 m, x = 0.5 m',
-        caption: 'The projection is 0.1 m beyond the edge: OUTSIDE. In this model the object rotates about the edge and falls.',
+        caption: 'The projection is 0.1 m beyond the edge: OUTSIDE. In this model the object tips over that edge and falls.',
         alert: 'Outside the base: the object can no longer stay standing on its own. Clear people away; never try to catch it.',
       },
       {
         id: 'cond_unknown_rating',
         label: 'Unknown rating',
-        caption: 'Wherever the projection falls in the model, no one knows whether the stand and mount are rated for this load. The ideal result does not decide.',
+        caption: 'Wherever the projection falls in the model, no one knows whether the stand and mount are rated for this load. The ideal result cannot settle that.',
         alert: 'HOLD. An unknown rating needs the maker’s information or a qualified check before use.',
       },
       {
@@ -105,13 +105,13 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       {
         id: 'cond_wind',
         label: 'Wind or sideways push',
-        caption: 'The model has gravity only. Wind, a bumped stand or a pulled cable push sideways and can tip an object the model shows inside.',
+        caption: 'The model includes gravity only. Wind, a bumped stand or a pulled cable can push the object sideways and tip it, even when the model reads INSIDE.',
         alert: 'HOLD and follow the site plan and the maker’s limits.',
       },
       {
         id: 'cond_height',
         label: 'Raised higher or struck',
-        caption: 'Raising the load or an impact changes the real forces. A stand that held at one height is not proven at another.',
+        caption: 'Raising the load changes the real forces, and so does an impact. A stand that held at one height is not proven at another.',
         alert: 'HOLD until the change is checked against the maker’s instructions.',
       },
       {
@@ -147,13 +147,13 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       {
         id: 'response_restrict',
         label: 'Restrict and get a correction',
-        caption: 'The area is restricted and the responsible person is notified. The plate on the drawing reads HOLD · PENDING QUALIFIED CORRECTION until it is fixed and verified.',
+        caption: 'The area is restricted and the responsible person is notified. The plate on the drawing reads HOLD · PENDING QUALIFIED CORRECTION until the problem is fixed and the fix is verified.',
       },
       {
         id: 'response_unsafe',
         label: 'Adjust it yourself or keep going',
         caption: 'Approaching a leaning load to straighten it, or carrying on, puts people in its path.',
-        alert: 'Stop. Never approach an unstable load or try to catch it. Restrict the area and notify.',
+        alert: 'Stop. Never approach an unstable load or try to catch it. Restrict the area and notify the responsible staff.',
       },
     ],
   },
@@ -165,7 +165,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         {
           id: 'a_outside',
           text: 'The projection is outside the base: the object tips about the edge',
-          why: 'Right. Beyond the edge of the support, the model shows that the object can no longer stay standing on its own.',
+          why: 'Right. The model shows that once the projection is past the edge of the base, the object can no longer stay standing on its own.',
         },
         {
           id: 'b_fine',
@@ -192,24 +192,24 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         {
           id: 'b_hold_restrict',
           text: 'Move people back, keep the area restricted, and notify the responsible staff',
-          why: 'Right. Clear people and hold the area; the correction comes from the right person once people are clear.',
+          why: 'Right. Clear people away and keep the area restricted. Then the responsible staff can correct the problem.',
         },
         {
           id: 'c_watch',
           text: 'Watch it closely and act if the lean gets any worse than it is now',
-          why: 'A leaning speaker beside people is already a hold. Act now.',
+          why: 'A leaning speaker beside people already means HOLD. Act now.',
         },
       ],
       correctId: 'b_hold_restrict',
     },
     {
       id: 's07_q3',
-      prompt: 'A wall mount is offered for a heavy speaker. No one knows its rating or whether it suits the speaker. What happens?',
+      prompt: 'A wall mount is offered for a heavy speaker. No one knows its rating or whether it suits the speaker. What do you do?',
       choices: [
         {
           id: 'a_try',
           text: 'Try it with the speaker and see if it holds for a few minutes',
-          why: 'Testing an unknown mount with a heavy load overhead is how it fails onto someone.',
+          why: 'If you test an unknown mount with a heavy load overhead, it can fail and drop the load onto someone.',
         },
         {
           id: 'c_safety_cable',
@@ -233,14 +233,14 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
     {
       title: 'What the model leaves out',
       body: [
-        'Real stability depends on the full 3D footprint, moving and dynamic loads, the equipment’s listing and the maker’s instructions, the surface and the conditions. The model shows one idea in one flat slice.',
+        'Real stability depends on the full 3D footprint, moving and dynamic loads, the equipment’s listing (its approval by a safety testing lab) and the maker’s instructions, the surface and the conditions. The model shows one idea in one flat slice.',
         'It is never used to choose a stand, work out ballast or predict wind resistance. Those come from the maker’s instructions and qualified people.',
       ],
     },
     {
       title: 'The rule in the model',
       body: [
-        'With half-width b and offset x, both in meters: if |x| is less than b, the projection is inside; if |x| equals b, it is at the threshold; if |x| is greater than b, it is outside and the ideal body tips about that edge.',
+        'With half-width b and offset x, both in meters: if |x| is less than b, the projection is inside; if |x| equals b, it is at the threshold; if |x| is greater than b, it is outside and the ideal object tips over that edge.',
       ],
     },
   ],
@@ -298,7 +298,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       id: 'set_outside',
       anchor: ['sa.07.model', 'sa.07.offset', 'sa.07.readout'],
       do: 'Drag the OFFSET x slider to 0.5 m.',
-      notice: 'The PROJECTION readout says OUTSIDE, and a dashed outline shows how the object would tip about that edge.',
+      notice: 'The PROJECTION readout says OUTSIDE, and a dashed outline shows how the object would tip over that edge.',
       why: 'Once the projection line is past the edge, the ideal object cannot stay upright by itself.',
       target: { control: 'state', value: 'outside' },
     },

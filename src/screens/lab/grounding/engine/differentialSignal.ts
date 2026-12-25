@@ -31,7 +31,7 @@ const SAMPLE_MAX = 1000;
 
 export const SOURCE_EXPLANATION: Readonly<Record<SourceType, string>> = {
   differential:
-    'The signal is split between the two legs, and the noise arrives the same on both. Subtracting the legs keeps the signal and cancels the noise.',
+    'The signal is split between the two legs, and the noise arrives the same on both. Subtracting one leg from the other keeps the signal and cancels the noise.',
   impedance_balanced:
     'All the signal is on one leg, but both legs have matched impedances to the reference, so noise arrives equally on both. With MISMATCH at 0 % it cancels. This is a balanced line.',
   unbalanced:

@@ -7,6 +7,7 @@
  *
  * Every test here would have failed before its fix.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -132,16 +133,16 @@ describe('F7-5 · Flanger: "evenly spaced" says in Hz, and why the octave axis b
   const cfg = read('src/screens/lab/fxLabConfigs.tsx');
   const fl = cfg.slice(cfg.indexOf('const flangerConfig'), cfg.indexOf('export const FlangerLabScreen'));
   it('every "evenly spaced" claim on the rack says "in Hz", or sits on the display’s straight Hz scale', () => {
-    assert.match(fl, /comb notches evenly spaced in Hz/);
+    assert.match(fl, /This makes notches \(dips\) evenly spaced in Hz: /);
     // 2026-12-04: the display (fxAnim FlangerFlow) draws a STRAIGHT scale, 0 to 4000 Hz in even
     // steps, so its dips that are even in Hz look even; the caption under it says so plainly.
-    assert.match(fl, /The dips are evenly spaced, and they squeeze together and ' \+\s*'stretch apart as the copy’s delay swings: that movement is the jet\./);
+    assert.match(fl, /The dips are evenly spaced, and they squeeze together and ' \+\s*'stretch apart as the copy’s delay swings: that movement makes the jet sound, a whoosh like a passing jet plane\./);
     assert.doesNotMatch(fl, /scale runs in octaves \(100 · 1k · 10k\)/);
     const anim = read('src/screens/lab/fxAnim.tsx');
     assert.match(anim, /const fA = \(FLANGER_F_MAX \* c\) \/ cols;/);
     assert.match(read('src/screens/lab/flangerScope.ts'), /export const FLANGER_F_MAX = 4000;/);
     // LAB NOTES' DESIGNED RESPONSE curve still runs in octaves: its caption keeps the octave words.
-    assert.match(fl, /'Evenly spaced in Hz — on this octave scale the gaps look smaller toward the right\. Compare with the phaser\.'/);
+    assert.match(fl, /'The notches are evenly spaced in Hz, but on this octave scale the gaps look smaller toward the right\. Compare with the phaser\.'/);
     // Phase 2 shortened this option (balanced lengths); it still says "in Hz".
     assert.match(fl, /notches are evenly spaced in Hz'/);
     assert.doesNotMatch(fl, /'Evenly spaced — compare with the phaser\.'/);
@@ -191,14 +192,14 @@ describe('F7-7 · plain bugs', () => {
     assert.match(c, /such as 660 Hz and 1100 Hz: three and five times 220 Hz/);
     assert.match(c, /An uneven bend adds even harmonics, at two, four and six times the note \(440, 880 and 1320 Hz\), beside odd ones/);
   });
-  it('Delay at FDBK 0% names the one repeat, not "each repeat is 0% of the last"', () => {
+  it('Delay at FDBK 0% names the only repeat, not "each repeat is 0% of the last"', () => {
     const s = read('src/screens/lab/fxLabConfigs.tsx');
-    assert.match(s, /v\[P\.delayFeedback\] <= 0\s*\? `\$\{v\[P\.timeMs\]\} ms to the one repeat; at FDBK 0% nothing is fed back, so no second repeat follows\. `/);
+    assert.match(s, /v\[P\.delayFeedback\] <= 0\s*\? `\$\{v\[P\.timeMs\]\} ms to the only repeat\. At FDBK 0% nothing is fed back, so no second repeat follows\. `/);
   });
   it('EQ Lab end-screen guide follows the state instead of always saying "open the first module"', () => {
     const g = read('src/screens/lab/eq/eqScreenGuides.ts');
     // Phase 2: S2's state-neutral line (the end screen's own WHERE TO START card is state-aware).
-    assert.match(g, /start: 'Read WHERE TO START at the top: it names the next thing to do from where you are\.',/);
+    assert.match(g, /start: 'Read WHERE TO START at the top: it tells you what to do next\.',/);
     assert.doesNotMatch(g, /Open the first module on the list and work down/);
   });
   it('Smart Processors page 6 says the ratio is fixed (there is no ratio control)', () => {
@@ -231,7 +232,7 @@ describe('F7 phase 2 · silent learner (S3 API)', () => {
   const cfg = read('src/screens/lab/fxLabConfigs.tsx');
   it('every effect lab has a sound-off line in its own words', () => {
     assert.equal((cfg.match(/^  soundOffLine: '/gm) ?? []).length, 12, 'all twelve effect configs');
-    assert.match(read('src/screens/lab/BinauralLabScreen.tsx'), /soundOffLine: 'Sound off\? The frame shows the cues your ears would use/);
+    assert.match(read('src/screens/lab/BinauralLabScreen.tsx'), /soundOffLine: 'Sound off\? The display shows the cues your ears would use/);
   });
   it('the GR cell shows a MODEL value on a steady tone while sound is off', () => {
     const fx = code('src/screens/lab/FxLabScreen.tsx');
@@ -292,7 +293,7 @@ describe('F7 phase 2 · check guides and own checks (S2 API)', () => {
   });
   it('end guides start state-neutral (S2: "Read WHERE TO START at the top…")', () => {
     for (const f of ['src/screens/lab/eq/eqScreenGuides.ts', 'src/screens/lab/stereoScreenGuides.ts', 'src/screens/lab/binauralScreenGuides.ts', 'src/screens/lab/deesser/smartProcessorsScreenGuides.ts']) {
-      assert.match(read(f), /start: 'Read WHERE TO START at the top: it names the next thing to do from where you are\.',/, f);
+      assert.match(read(f), /start: 'Read WHERE TO START at the top: it tells you what to do next\.',/, f);
     }
   });
   it('EQ Lab end rows name what is still to do; the shared rule is said once', () => {

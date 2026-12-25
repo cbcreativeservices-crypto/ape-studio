@@ -21,11 +21,11 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
     'Moving gear can cause strains, sprains, crushed fingers and injuries that build up over years. Many of them are prevented by planning the move before anyone touches the load.',
   points: [
     'Many things decide how hard a lift is: weight, size, grip, where the weight sits in the load (its center of mass), posture, how often you repeat it, fatigue, space, the ground and each person’s own ability. No weight is right for every person.',
-    'Plan the route and the destination first: slopes, thresholds, doors, stairs and where the load will be set down. A destination that is not ready turns a short carry into a long hold.',
-    'Reduce the load where it is designed to come apart, and use suitable carts, hand trucks, casters or more people. When a rated handling aid can do the job, use it instead of lifting by hand.',
-    'When lifting, keep the load close, feet stable, and avoid twisting or reaching; move smoothly. Never lift by connectors or handles not meant for carrying, and never shoulder-carry an unsupported heavy case.',
+    'Plan the route and the destination first: slopes, thresholds (the raised strips across doorways), doors, stairs and where the load will be set down. A destination that is not ready turns a short carry into a long hold.',
+    'Split the load into smaller pieces where it is designed to come apart, and use suitable carts, hand trucks, casters or more people. When a rated handling aid can do the job, use it instead of lifting by hand.',
+    'When lifting, keep the load close and your feet stable. Avoid twisting or reaching, and move smoothly. Never lift by connectors or handles not meant for carrying, and never shoulder-carry an unsupported heavy case.',
     'A team lift has one leader calling “ready”, “lift”, “stop” and “lower”, with everyone’s hands and feet kept clear of pinch points between cases, walls and doorframes.',
-    'If the right aid or people are not available, wait and ask the crew lead. A move that needs a qualified material-handling plan gets one.',
+    'If the right aid or people are not available, wait and ask the crew lead. If a move needs a handling plan from a qualified person, do not start until that plan is in place.',
   ],
   figure: {
     caption:
@@ -45,7 +45,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
     kind: 'cards',
     unit: 's05_task',
     intro:
-      'A fictional load-in. Every mass is illustrative. For each item, check the load and its handles, the route, slopes and thresholds, the destination, the help available, and whether a qualified handling plan is needed. More than one plan can control the risk. No number on a card makes a load right for one person to lift alone.',
+      'A fictional load-in. Every mass is illustrative. For each item, check the load and its handles, the route, slopes and thresholds, the destination, the help available, and whether a qualified person needs to plan the move. More than one plan can control the risk. No number on a card makes a load right for one person to lift alone.',
     cards: [
       {
         id: 's05_card_mic_case',
@@ -84,7 +84,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
           {
             id: 'a_shoulder',
             text: 'Hoist it onto one shoulder and walk it in, heavy end to the front, so you can see the threshold as you step over',
-            why: 'An unsupported shoulder carry of an awkward load puts the spine and balance at risk, and a slip has nowhere to go.',
+            why: 'An unsupported shoulder carry of an awkward load puts your spine and balance at risk, and if you slip, you have no safe way to put the case down.',
             dangerous: true,
           },
           {
@@ -111,7 +111,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
           {
             id: 'c_aid_team',
             text: 'Move it on the hand truck, or as a two-person lift by the rated handles with a leader calling the lift',
-            why: 'Right. Use the mechanical aid where you can, and the rated handles with a coordinated team where you lift.',
+            why: 'Right. Use the mechanical aid where you can. When you must lift, use the rated handles and a coordinated team.',
           },
           {
             id: 'a_by_connector',
@@ -121,7 +121,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
           {
             id: 'b_solo',
             text: 'Lift it alone; the two rated handles make it easy for one person, as long as you bend your knees',
-            why: 'Handles help grip, not weight. A solo lift of a heavy item with help and an aid available is unnecessary risk.',
+            why: 'Handles make a load easier to grip, not lighter. Lifting a heavy item alone when help and an aid are available is an unnecessary risk.',
           },
         ],
         correctId: 'c_aid_team',
@@ -137,7 +137,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
           {
             id: 'b_lift_down',
             text: 'Lift it off its casters with two people and carry it down the ramp to the door, one at each end',
-            why: 'Lifting a heavy rolling case defeats the aid it already has and puts everyone under the load.',
+            why: 'Lifting a heavy rolling case off its casters gives up the help they provide and puts its full weight on the people carrying it.',
           },
           {
             id: 'a_roll_controlled',
@@ -170,7 +170,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
           {
             id: 'c_hold_plan',
             text: 'Hold the move and ask the crew lead for a suitably rated aid and enough crew',
-            why: 'Right. When resources do not match the load, the answer is to wait and escalate.',
+            why: 'Right. When the aids and the crew do not match the load, wait and ask the crew lead for what you need.',
           },
           {
             id: 'b_two_lift',
@@ -227,7 +227,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
           {
             id: 'c_guide_gap',
             text: 'Guide it into place by reaching into the gap as it lowers',
-            why: 'Never reach into a gap a load is closing. Fingers trapped between cases can be crushed.',
+            why: 'Never reach into a gap that is closing. Fingers trapped between cases can be crushed.',
             dangerous: true,
           },
         ],
@@ -265,7 +265,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
   checks: [
     {
       id: 's05_q1',
-      prompt: 'A rated hand truck is available and the route is level. Which is better for a heavy case?',
+      prompt: 'A rated hand truck is available and the route is level. What is the best way to move a heavy case?',
       choices: [
         {
           id: 'b_carry',
@@ -275,7 +275,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         {
           id: 'c_strongest',
           text: 'Find the strongest person to carry it',
-          why: 'Strength does not remove the risk. The aid does more.',
+          why: 'Strength does not remove the risk. The hand truck does more to lower it.',
         },
         {
           id: 'a_aid',
@@ -297,7 +297,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         {
           id: 'b_pinch',
           text: 'Fingers or feet trapped in the closing gap between the cases',
-          why: 'Right. Keep hands and feet clear of any gap a load is closing.',
+          why: 'Right. Keep hands and feet clear of any gap that is closing.',
         },
         {
           id: 'c_noise',
@@ -346,7 +346,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         {
           id: 'a_refuse',
           text: 'Decline the solo lift and ask for help or a suitable aid',
-          why: 'Right. An unsupported solo lift of a heavy load is refused, respectfully and clearly.',
+          why: 'Right. Refuse an unsupported solo lift of a heavy load, respectfully and clearly.',
         },
       ],
       correctId: 'a_refuse',
@@ -360,8 +360,8 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
     {
       title: 'Why there is no “safe weight”',
       body: [
-        'Ergonomics research uses lifting equations to judge how demanding a specific task is, under stated assumptions about posture, distance, height, frequency and grip. Those results describe a task, not a personal approval for any one person.',
-        'This lab uses no lifting equation and never names a mass that anyone can lift alone. The plan, the aids and the people available decide.',
+        'Ergonomics research uses lifting equations to judge how demanding a specific task is, under stated assumptions about posture, distance, height, frequency and grip. Those results describe a task. They do not say that the task is safe for any particular person.',
+        'This lab uses no lifting equation and never names a mass that anyone can lift alone. The plan, the aids and the people available decide how a load is moved.',
       ],
     },
     {
@@ -418,8 +418,8 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
       id: 'plan_transport',
       anchor: ['sa.05.card_transport', 'sa.05.alert'],
       do: 'On the card “Transport case, 110 kg / 243 lb”, pick the plan that fits.',
-      notice: 'The answer holds the move. The crew lead is asked for an aid rated for the case and enough crew, or for a qualified handling plan.',
-      why: 'When the aids and the crew do not match the load, the move is held and the crew lead is asked.',
+      notice: 'The answer holds the move and asks the crew lead for an aid rated for the case and enough crew.',
+      why: 'When the aids and the crew do not match the load, hold the move and ask the crew lead for what is missing.',
       target: { control: 's05_card_transport', value: 'c_hold_plan' },
       showMe: false,
     },
@@ -436,7 +436,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
       id: 'refuse_solo',
       anchor: ['sa.05.card_alone'],
       do: 'On the card “Told to do it alone”, pick the answer that fits.',
-      notice: 'The answer says no to the solo lift, then waits or asks the crew lead for help or a handling aid.',
+      notice: 'The answer says no to the solo lift and asks the crew lead for help or a handling aid.',
       why: 'Refusing a solo lift with no support is a professional answer. Waiting for help costs less than an injury.',
       target: { control: 's05_card_alone', value: 'b_wait_escalate' },
       showMe: false,

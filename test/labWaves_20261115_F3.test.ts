@@ -4,6 +4,7 @@
  * Each test below would have failed before its change.
  * Report: docs/labs/beginner_waves_2026_11_15/F3_REPORT.md
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -190,7 +191,7 @@ describe('GA-07 · tool names and pro details sit in a closed PRO NOTE at the en
     assert.ok(inPro(page('p08GameSyncs'), 'Wwise groups switches, states, parameters and triggers as Game Syncs.'));
     assert.ok(inPro(page('p07Instances'), 'Some tools keep such a value on the object, others on the playing instance.'));
     assert.ok(inPro(page('p13Formats'), 'Dolby Atmos, DTS:X, Windows Sonic and Tempest 3D AudioTech'));
-    assert.ok(inPro(page('p09Variation'), 'These are Wwise’s names: page 22 has the others.'));
+    assert.ok(inPro(page('p09Variation'), 'In Wwise, a random container picks takes at random, and a sequence container plays them in a set order. Page 22 has the names other tools use.'));
     assert.ok(inPro(page('p17Budgets'), '<MemoryCard />'));
     assert.ok(inPro(page('p16Mix'), 'This duck is event-driven'));
   });
@@ -227,7 +228,7 @@ describe('GA-12 · page 1 says what a voice is', () => {
 
 describe('PLOT-08 · Blank stage is the one marked start for learners', () => {
   it('its line says it is recommended, has 5 guided steps and completes the lab', () => {
-    assert.match(SP_BLANK_LEARN_LINE, /^Recommended for learning: 5 guided steps, and it completes this lab\./);
+    assert.match(SP_BLANK_LEARN_LINE, /^Recommended for learning: follow 5 guided steps to complete this lab\./);
     assert.equal(spGuidedSteps(spFromTemplate('blank', { id: 'w8', now: 1 }), false).length, 5, 'the number in the line is the number of steps');
     assert.equal(SP_TEMPLATES[0].id, 'blank', 'it is the first row');
   });
@@ -248,7 +249,7 @@ describe('GA-02 · voice, dB, take and bar get a plain meaning where they are fi
   });
   it('take on page 2, bar on the music page', () => {
     assert.match(page('p02Reacts'), /an opening take or a closing take: a take is one version of a sound\./);
-    assert.match(page('p14Music'), /four-bar phrase \(a bar is four beats\) at 96 BPM \(beats per minute\)/);
+    assert.match(page('p14Music'), /This piece is one phrase: four bars of four beats\. It has three layers at 96 BPM \(beats per minute\): CALM, PULSE and DRIVE\./);
     assert.match(read(`${GA}/sounds/gaSynth.ts`), /export const MUSIC_BEATS_PER_BAR = 4;/, 'four beats a bar, as the line says');
   });
 });

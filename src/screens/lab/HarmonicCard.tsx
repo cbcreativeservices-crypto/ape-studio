@@ -47,11 +47,11 @@ function tendencyFor(n: number): string {
     case 4:
       return 'Even-order — two octaves up. Tends to add brightness and sheen at moderate levels.';
     case 5:
-      return 'Odd-order. Tends toward a brassy, hollow bite as its level rises.';
+      return 'Odd-order. Tends to sound hollow and brassy as its level rises.';
     default:
       return n % 2 === 0
-        ? 'Even-order. High even harmonics tend to read as air and shimmer at low levels, and as hardness as they rise.'
-        : 'Odd-order. High odd harmonics tend to read as buzz, grit, and harshness — small level changes are clearly audible.';
+        ? 'Even-order. High even harmonics tend to sound airy and shimmery at low levels, and turn hard as they get louder.'
+        : 'Odd-order. High odd harmonics tend to sound buzzy, gritty, and harsh — small level changes are clearly audible.';
   }
 }
 

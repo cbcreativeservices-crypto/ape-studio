@@ -97,14 +97,14 @@ export type KitPartRoles = Partial<Record<string, string>>;
 
 const DEFAULT_ROLES: Record<string, string> = {
   'kit.kick': 'The bass drum, on the floor in the middle: the beater strikes its batter head; the front head faces the audience.',
-  'kit.snare': 'The snare, between the player’s knees: the backbeat. Overhead distances are usually measured to its center.',
+  'kit.snare': 'The snare, between the player’s knees. It usually plays the backbeat, the strong hits on beats 2 and 4. Overhead mic distances are usually measured to its center.',
   'kit.tom1': 'The smaller rack tom, on the holder over the kick, tilted toward the player.',
   'kit.tom2': 'The larger rack tom, on the holder over the kick, tilted toward the player.',
   'kit.floor': 'The floor tom, on its own legs at the player’s right.',
   'cym.hihat': 'The hi-hats: two cymbals face to face on a stand, opened and closed by the player’s left foot.',
   'cym.crash1': 'A crash cymbal over the hi-hat side, struck on its edge for accents.',
   'cym.crash2': 'A larger crash over the toms, on the player’s right.',
-  'cym.ride': 'The ride cymbal, over the floor tom: played on its bow and bell for time.',
+  'cym.ride': 'The ride cymbal, over the floor tom: played on its bow and bell to keep time.',
   'kit.throne': 'The throne — the player’s seat. The space around it is the player’s.',
 };
 

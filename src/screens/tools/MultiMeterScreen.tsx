@@ -1863,11 +1863,11 @@ export function MultiMeterScreen({ navigation }: Props) {
           <View style={styles.spectrumNotes}>
             <Text style={styles.spectrumNotesHead}>LIVE SPECTRUM NOTES</Text>
             {anyUnresolvable && (
-              <Text style={styles.grayNote}>grayed bands: insufficient resolution at this setting</Text>
+              <Text style={styles.grayNote}>Gray bands: there is not enough detail to measure these correctly</Text>
             )}
             {estimatedBelowHz != null && (
               <Text style={styles.grayNote}>
-                {`below ${estimatedBelowHz} Hz the bands are narrower than one FFT step, so neighbors share a reading — the rumble is real, the exact pitch is coarse`}
+                {`Below ${estimatedBelowHz} Hz the bands are narrower than the meter’s smallest step (one FFT step), so bands next to each other share one reading. The rumble is real, but you can’t tell its exact frequency.`}
               </Text>
             )}
           </View>

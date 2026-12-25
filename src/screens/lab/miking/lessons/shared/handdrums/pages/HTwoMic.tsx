@@ -108,7 +108,7 @@ function PairPage({ lesson, art, answers, onAnswered, onInteractive, interactive
         setFlips((f) => (next === -1 ? { ...f, toInv: true } : { ...f, toNorm: true }));
       },
       options: [
-        { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes as wired.' },
+        { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes through unchanged.' },
         { id: 'inverted', label: '− INVERTED', blurb: 'Mic B’s signal is turned upside down. Δt does not change.' },
       ],
     },
@@ -126,10 +126,10 @@ function PairPage({ lesson, art, answers, onAnswered, onInteractive, interactive
       kind: 'options',
       id: 'source',
       label: 'SOURCE',
-      valueLabel: (regions.find((r) => r.id === srcId)?.label ?? '').toUpperCase().slice(0, 10),
+      valueLabel: (regions.find((r) => r.id === srcId)?.label ?? '').replace(/^the /, '').toUpperCase().slice(0, 10),
       selectedId: srcId,
       onSelect: setSrcId,
-      options: regions.map((r) => ({ id: r.id, label: r.label, blurb: `${r.note} Drawn as one point for the path overlay.` })),
+      options: regions.map((r) => ({ id: r.id, label: r.label, blurb: `${r.note} The dashed paths are drawn from one point only.` })),
     },
   ];
   const dCell = lenCell(dMm, true);
@@ -141,10 +141,10 @@ function PairPage({ lesson, art, answers, onAnswered, onInteractive, interactive
   ];
   const [wellW, setWellW] = useState(0);
   const label = useMemo(
-    () => `Ideal two-mic sum, ${equal ? (sEff === 1 ? 'no path difference, no comb' : eqCell === 'CANCELS' ? 'no path difference, and the sum acts as inverted, so the source cancels' : `no path difference, and the sum acts as inverted, so the source partly cancels, about ${partDb} dB down`) : `path difference ${fmtLen(Math.abs(dMm))}, delay ${fmtMs(dt)}, first notch about ${first == null ? 'above 20 kHz' : fmtHz(first)}`}, mic B’s channel polarity ${B.polarity === 1 ? 'normal' : 'inverted'}${rearFlip ? ', but the source is in a rear lobe, so the sum behaves as ' + (sEff === 1 ? 'same-polarity' : 'inverted') : ''}.`,
+    () => `Simplified two-mic sum: ${equal ? (sEff === 1 ? 'no path difference, no comb' : eqCell === 'CANCELS' ? 'no path difference, but the two copies are in opposite polarity, so the source cancels' : `no path difference, but the two copies are in opposite polarity, so the source partly cancels, about ${partDb} dB down`) : `path difference ${fmtLen(Math.abs(dMm))}, delay ${fmtMs(dt)}, first notch ${first == null ? 'above 20 kHz' : `about ${fmtHz(first)}`}`}, mic B’s channel polarity ${B.polarity === 1 ? 'normal' : 'inverted'}${rearFlip ? ', but the source is in a rear lobe, so the two copies add ' + (sEff === 1 ? 'in the same polarity' : 'in opposite polarity') : ''}.`,
     [equal, dMm, dt, first, B.polarity, rearFlip, sEff, eqCell, partDb],
   );
-  const labelFor = (v: ViewId) => sceneLabel(rig, v, ['A', 'B'], `Paths from the ${regions.find((r) => r.id === srcId)?.label ?? 'source'} are drawn as an overlay.`);
+  const labelFor = (v: ViewId) => sceneLabel(rig, v, ['A', 'B'], `Paths from the ${(regions.find((r) => r.id === srcId)?.label ?? 'source').replace(/^the /, '')} are drawn on the picture.`);
   const pred = lesson.predictions.twoMic;
   const flipped = flips.toInv || flips.toNorm;
   const tick = (on: boolean) => (on ? '✓' : '○');
@@ -164,16 +164,16 @@ function PairPage({ lesson, art, answers, onAnswered, onInteractive, interactive
       well: (
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={`${pair.label} · paths from the ${regions.find((r) => r.id === srcId)?.label ?? 'source'}`} prompt="Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes. PAIR switches to another common pair." />
+          <Landing looking={`${pair.label} · paths from the ${(regions.find((r) => r.id === srcId)?.label ?? 'source').replace(/^the /, '')}`} prompt="Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes. PAIR switches to another common pair." />
           <Text style={styles.activity} accessibilityLabel={`Activity: polarity to minus ${flips.toInv ? 'done' : 'not yet'}, back to plus ${flips.toNorm ? 'done' : 'not yet'}, mic moved ${moved ? 'done' : 'not yet'}.`}>
-            {`Activity: polarity → − ${tick(flips.toInv)} · back to + ${tick(flips.toNorm)} · mic moved ${tick(moved)}`}
+            {`Activity: polarity to − ${tick(flips.toInv)} · back to + ${tick(flips.toNorm)} · mic moved ${tick(moved)}`}
           </Text>
           <Body>{pair.blurb}</Body>
           <NowLine text={nowText(rig, ['A', 'B'])} />
           <View onLayout={(e) => setWellW(Math.round(e.nativeEvent.layout.width))}>{wellW > 0 ? <CombPanel rig={rig} source={src} w={wellW} h={150} label={label} /> : null}</View>
-          <Body>{equal ? (sEff === -1 ? `No path difference, but the sum acts as inverted: the source reaches both mics at the same instant in opposite polarity, ${eqCell === 'CANCELS' ? 'so it cancels at every frequency, as far as the two levels match' : `and its levels in the two mics differ, so it only partly cancels: about ${partDb} dB down at every frequency`}.` : 'No path difference, no comb: the source reaches both mics at the same instant.') : `Mic B hears it ${fmtMs(dt)} ${dt >= 0 ? 'after' : 'before'} mic A. ${sEff === 1 ? 'Added together, the two copies cancel at a row of frequencies: the dips in the comb drawing. They are the same number of Hz apart, so they crowd together toward the right. The 1ST NOTCH readout is the lowest one.' : 'Added together with one copy inverted, the lowest frequencies thin out and the dips sit at other frequencies: see the comb drawing and the 1ST NOTCH readout.'}`}</Body>
-          {rearFlip ? <Note>{`The source is in a mic’s rear lobe: a rear lobe is polarity-inverted, so ${equal ? 'the sum acts as' : 'the notches follow the'} ${sEff === 1 ? 'same-polarity' : 'inverted'}${equal ? '' : ' set'} even with the switch at ${B.polarity === 1 ? '+' : '−'}.`}</Note> : null}
-          {predicted != null && flipped ? <Note tone="ok">{`You predicted “${predicted}”. Δt did not change when you flipped polarity — only moving a mic changes it. Polarity flips the sign: the notches and peaks swap places, but the delay stays.`}</Note> : null}
+          <Body>{equal ? (sEff === -1 ? `No path difference: the sound reaches both mics at the same instant, but the two copies are in opposite polarity, ${eqCell === 'CANCELS' ? 'so it cancels at every frequency, and the cancellation is complete only if the two levels match' : `and its levels in the two mics differ, so it only partly cancels: about ${partDb} dB down at every frequency`}.` : 'No path difference, no comb: the sound reaches both mics at the same instant.') : `Mic B hears the source ${fmtMs(dt)} ${dt >= 0 ? 'after' : 'before'} mic A. ${sEff === 1 ? 'Added together, the two copies cancel at a row of frequencies: the dips in the comb drawing. They are the same number of Hz apart, so they crowd together toward the right. The 1ST NOTCH readout is the lowest one.' : 'When they are added with one copy inverted, the lowest frequencies thin out and the dips move to other frequencies: see the comb drawing and the 1ST NOTCH readout.'}`}</Body>
+          {rearFlip ? <Note>{`The source is in a mic’s rear lobe: a rear lobe flips the polarity, so the two copies add ${sEff === 1 ? 'in the same polarity' : 'in opposite polarity'}, even with the switch at ${B.polarity === 1 ? '+' : '−'}.`}</Note> : null}
+          {predicted != null && flipped ? <Note tone="ok">{`You predicted “${predicted}”. The delay did not change when you flipped polarity — only moving a mic changes it. Flipping polarity turns the signal upside down: the notches and peaks swap places, but the delay stays.`}</Note> : null}
           <Note tone="warn">{H.pairWarn}</Note>
         </>
       ),

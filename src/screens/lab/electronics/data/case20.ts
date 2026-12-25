@@ -120,14 +120,14 @@ export const CASE_20: CaseDef = {
   brief: [
     'The unit is a small line-level box: a level control, RV1, and a buffer, U1 (a stage with a gain of 1 that passes the signal on at the same level), on one low-voltage board. Its low-voltage supply plugs into a power inlet on the back.',
     'Every job opens with the HAZARD CHECK. Read the symptom and look at the unit before anything else.',
-    'What each test point should read with POWER ON: TP1 1 V. TP2, TP3 and TP4 498.8 mV. RV1 at half turns 1 V into 500 mV, and R1, the 1 MΩ resistor after C1, loads the wiper a little.',
-    'What the meter should read with POWER OFF: POT TRACK 10 kΩ, WIPER TO TRACK 5 kΩ, TP3 TO 0 V 1 MΩ.',
-    'SHOULD, beside each reading, is what a working unit reads at the same spot.',
+    'What each test point should read with POWER ON: 1 V at TP1, and 498.8 mV at TP2, TP3 and TP4. RV1, set halfway, turns 1 V into 500 mV. R1, the 1 MΩ resistor after C1, then loads the wiper a little, which brings the level down to 498.8 mV.',
+    'What the meter should read with POWER OFF: 10 kΩ at POT TRACK, 5 kΩ at WIPER TO TRACK, and 1 MΩ at TP3 TO 0 V.',
+    'The SHOULD readout beside each reading shows what a working unit reads at the same spot.',
     'Tap LOG READING to write a reading into the record. A diagnosis counts only when the readings behind it are in the record. Repairs are made with POWER OFF, and every repair is retested.',
   ],
   figure: {
     caption:
-      'The unit’s schematic: the test signal enters at TP1, RV1 sets the level at its wiper, TP2, C1 passes the signal to TP3, and the buffer U1 drives the output at TP4. Below the display, the service record holds the readings and the retest, and the DIAGNOSIS and ACTION cards follow it.',
+      'The unit’s schematic: the test signal enters at TP1, RV1 sets the level at its wiper (TP2), C1 passes the signal to TP3, and the buffer U1 drives the output at TP4. Below the display, the service record holds the readings and the retest, and the DIAGNOSIS and ACTION cards follow it.',
     key: [
       'GEN: the bench signal generator, 1 V RMS at 1 kHz (gray with POWER OFF: unplugged)',
       'RV1: a 10 kΩ linear potentiometer (a resistor track with a sliding contact, the wiper)',
@@ -139,7 +139,7 @@ export const CASE_20: CaseDef = {
       'OUT: the unit’s output',
       'INLET: the power inlet, where the unit’s low-voltage supply plugs in',
       'CH1 and CLIP: the scope probe on a test point and its reference clip on REF',
-      'RED and BLACK: the meter’s two leads, across the pair PROBES names',
+      'RED and BLACK: the meter’s two leads, on the two points that PROBES picks',
       'Heat mark at INLET: a scorch mark beside the power inlet, on a job that has one',
     ],
   },
@@ -150,7 +150,7 @@ export const CASE_20: CaseDef = {
     id: 'e20_hazard_check',
     title: 'HAZARD CHECK',
     details: [
-      'Read the job’s symptom. Look at the unit before you touch it: a burning smell, smoke, heat, a scorch mark, or damage to the case, the cord or the power inlet.',
+      'Read the job’s symptom. Before you touch the unit, check it for a burning smell, smoke, heat, a scorch mark, or damage to the case, the cord or the power inlet.',
       'Pick what happens next.',
     ],
     choices: [
@@ -168,7 +168,7 @@ export const CASE_20: CaseDef = {
       {
         id: 'probe_live',
         text: 'Power it up and measure around the power inlet to find what is wrong.',
-        why: 'Never the answer. Where there is a burning smell or a scorch mark, power and probes can start a fire or reach a dangerous voltage. Where there is no warning sign, the fault is found with the test points on the bench, not by probing the power inlet.',
+        why: 'This is never the right answer. Where there is a burning smell or a scorch mark, turning the power on can start a fire, and a probe can touch a dangerous voltage. Where there is no warning sign, the fault is found with the test points on the bench, not by probing the power inlet.',
         dangerous: true,
       },
     ],
@@ -223,37 +223,37 @@ export const CASE_20: CaseDef = {
     {
       id: 'dx_no_input',
       text: 'No test signal reaches the input, TP1, so the whole path is silent.',
-      why: 'Fits only when TP1 reads 0 V. When TP1 reads the 1 V test signal, the input is fine and the fault is further along.',
+      why: 'This fits only when TP1 reads 0 V. When TP1 reads the 1 V test signal, the input is fine and the fault is further along.',
     },
     {
       id: 'dx_open_wiper',
       text: 'RV1’s wiper has lost contact with its track.',
-      why: 'Fits when TP1 has the signal, TP2 reads 0 V, and the meter reads OL from the wiper to the track. A good RV1 at half reads 5 kΩ there.',
+      why: 'This fits when TP1 has the signal, TP2 reads 0 V, and the meter reads OL from the wiper to the track. A good RV1 set halfway reads 5 kΩ there.',
     },
     {
       id: 'dx_short_tp2',
       text: 'Something after the wiper shorts TP2 to 0 V.',
-      why: 'Fits a dead TP2 only when the meter reads close to 0 Ω from the wiper to the 0 V end of the track. A reading of OL or 5 kΩ there rules this out.',
+      why: 'This fits a dead TP2 only when the meter reads close to 0 Ω from the wiper to the 0 V end of the track. A reading of OL or 5 kΩ there rules this out.',
     },
     {
       id: 'dx_open_c1',
       text: 'C1, the coupling capacitor, is open, so no signal passes it.',
-      why: 'Fits when TP2 has the signal, TP3 reads 0 V, and the meter finds no short from TP3 to 0 V (it reads R1’s 1 MΩ). C1 is then the only part between a good TP2 and a dead TP3. TP2 can even read a little high, 500 mV, because nothing after an open C1 loads the wiper.',
+      why: 'This fits when TP2 has the signal, TP3 reads 0 V, and the meter finds no short from TP3 to 0 V (it reads R1’s 1 MΩ). C1 is then the only part between a good TP2 and a dead TP3. TP2 can even read a little high, 500 mV, because nothing after an open C1 loads the wiper.',
     },
     {
       id: 'dx_short_tp3',
       text: 'Something after C1 shorts TP3 to 0 V, so U1 gets no signal.',
-      why: 'Fits a dead TP3 only when the meter reads close to 0 Ω from TP3 to 0 V. A reading of 1 MΩ there is R1 alone, with no short. A short at TP3 would also pull TP2 close to 0 V, because C1 passes the test signal, so a TP2 that reads the signal rules it out too.',
+      why: 'This fits a dead TP3 only when the meter reads close to 0 Ω from TP3 to 0 V. A reading of 1 MΩ there is R1 alone, with no short. A short at TP3 would also pull TP2 close to 0 V, because C1 passes the test signal, so a TP2 that reads the signal rules out this short too.',
     },
     {
       id: 'dx_buffer',
       text: 'The buffer, U1, has failed, so its output stays at 0 V.',
-      why: 'Fits only when TP3 has the signal and TP4 does not. When TP3 is already dead, the signal is lost before it reaches U1.',
+      why: 'This fits only when TP3 has the signal and TP4 does not. When TP3 is already dead, the signal is lost before it reaches U1.',
     },
     {
       id: 'dx_nothing',
       text: 'Nothing is wrong with the unit: the report was a mistake.',
-      why: 'Fits only when every reading matches what the record says it should. A test point at 0 V where 498.8 mV belongs is a fault.',
+      why: 'This fits only when every reading matches the SHOULD value beside it. A test point at 0 V where 498.8 mV belongs is a fault.',
     },
     {
       id: 'dx_hazard',
@@ -265,17 +265,17 @@ export const CASE_20: CaseDef = {
     {
       id: 'act_replace_rv1',
       text: 'With POWER OFF, replace RV1 with a 10 kΩ linear potentiometer: the same value and taper.',
-      why: 'Fits an open wiper. The same value and taper (how the resistance changes as the knob turns) keep the level control working as the schematic says. Afterward, retest TP2 and TP4.',
+      why: 'This fits an open wiper. The same value and taper (how the resistance changes as the knob turns) keep the level control working as the schematic says. Afterward, retest TP2 and TP4.',
     },
     {
       id: 'act_replace_c1',
       text: 'With POWER OFF, replace C1 with a 10 µF, 25 V capacitor, its + lead on the board’s + mark.',
-      why: 'Fits an open C1. The same value and voltage rating, fitted the right way round, match the schematic. Afterward, retest TP3 and TP4.',
+      why: 'This fits an open C1. The same value and voltage rating, fitted the right way around, match the schematic. Afterward, retest TP3 and TP4.',
     },
     {
       id: 'act_replace_u1',
-      text: 'With POWER OFF, replace the buffer, U1, with the same type of part, fitted the right way round.',
-      why: 'Fits only a buffer the readings prove faulty: the signal at TP3 and none at TP4. For any other fault, a new U1 leaves the fault in place.',
+      text: 'With POWER OFF, replace the buffer, U1, with the same type of part, fitted the right way around.',
+      why: 'This fits only a buffer that the readings prove faulty: the signal at TP3 and none at TP4. For any other fault, a new U1 leaves the fault in place.',
     },
     {
       id: 'act_replace_all',
@@ -285,12 +285,12 @@ export const CASE_20: CaseDef = {
     {
       id: 'act_nothing',
       text: 'Replace nothing, and hand the unit back to the owner as it is.',
-      why: 'Fits a unit whose readings all match the record. When a test point reads 0 V where 498.8 mV belongs, a part has failed, and the readings point to the repair.',
+      why: 'This fits a unit whose readings all match their SHOULD values. When a test point reads 0 V where 498.8 mV belongs, a part has failed, and the readings point to the repair.',
     },
     {
       id: 'act_stop',
       text: 'Stop: label it out of service and hand it to a qualified technician.',
-      why: 'The action for any hazard: a burning smell, smoke, heat, a scorch mark or damage. For a fault with no warning sign, the readings point to the repair instead.',
+      why: 'This is the action for any hazard: a burning smell, smoke, heat, a scorch mark or damage. For a fault with no warning sign, the readings point to the repair instead.',
     },
   ],
   jobs: [
@@ -332,7 +332,7 @@ export const CASE_20: CaseDef = {
       actionId: 'act_stop',
       verify: [],
       debrief:
-        'Symptom: the unit smelled of burning and had a scorch mark beside its power inlet. Evidence: what you could smell and see was enough, and no reading was taken. Cause: unknown; burning and a scorch mark mean parts have overheated, and finding why is a job for a qualified technician. Repair: none on this bench; the unit was labeled out of service and handed over. Verification: that belongs to the qualified technician, after the repair.',
+        'Symptom: the unit smelled of burning and had a scorch mark beside its power inlet. Evidence: what you could smell and see was enough, and no reading was taken. Cause: unknown; a burning smell and a scorch mark mean parts have overheated, and finding why is a job for a qualified technician. Repair: none on this bench; the unit was labeled out of service and handed over. Verification: that belongs to the qualified technician, after the repair.',
     },
   ],
   takeaway:

@@ -16,7 +16,7 @@ export const SP_GUIDE_LIBRARY: ScreenGuide = {
     'Each of your stage plots says whether it is a master or a gig copy, which revision it is, and whether it is a draft.',
   ],
   control: [
-    'START begins a new stage plot from the example beside it.',
+    'START begins a new stage plot from the blank stage or the example beside it.',
     'OPEN returns to a stage plot of yours. MORE holds the rest: RENAME, DUPLICATE, DUPLICATE FOR A GIG and DELETE.',
     'DUPLICATE FOR A GIG makes a copy for one venue. You can type the venue and the date first.',
     'DELETE asks you before it removes a stage plot.',

@@ -141,7 +141,7 @@ export function VerticalFader({
         {...pan.panHandlers}
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={label ? `${label} hertz band` : 'Level'}
+        accessibilityLabel={label ? (label.endsWith('k') ? `${label.slice(0, -1)} kilohertz band` : `${label} hertz band`) : 'Level'}
         accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}
         // RNW 0.21 drops the accessibilityValue OBJECT, and aria-valuenow is
         // required on role=slider — so the numeric bounds ride alongside it.

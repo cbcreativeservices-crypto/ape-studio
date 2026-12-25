@@ -97,7 +97,7 @@ export function WaveLabHomeScreen() {
         </Pressable>
         {/* One short line for the old three (WA-06: a line in, a line out). */}
         <Text style={styles.body}>
-          Sound in rooms, in four parts. Every module is a ready-made setup of the same Room Builder.
+          Sound in rooms and outdoors, in four parts. The Room Builder at the end brings the main ideas together.
         </Text>
         {/* UNREADABLE is not "not started" (owner 2026-10-03, "do 2"; D51):
             no ✓ on a row is a stand-in when the banked units could not be

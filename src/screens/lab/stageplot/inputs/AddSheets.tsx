@@ -143,7 +143,7 @@ export function PackagePreview({ packageId, sourceId, onBack, onAdded }: { packa
       )}
 
       {view.count ? (
-        <Note>{view.adds} New rows join the end of the input list with the next free numbers. Who brings each item starts as “To be confirmed”, and so does phantom power, except on a dynamic microphone, which does not use it. You answer the rest; the tool does not.</Note>
+        <Note>{view.adds} New rows join the end of the input list with the next free numbers. Who brings each item starts as “To be confirmed”, and so does phantom power, except on a dynamic microphone, which does not use it. You fill in those answers yourself; the tool does not guess them.</Note>
       ) : (
         <Note tone="warning">{view.adds}</Note>
       )}
@@ -203,7 +203,7 @@ export function SingleInput({ onAdded }: { onAdded: (inputId: SpId) => void }) {
 type Reason = 'acoustic' | 'self-contained' | '';
 const REASON: { value: Reason; label: string }[] = [
   { value: 'acoustic', label: 'Acoustic: heard without the sound system' },
-  { value: 'self-contained', label: 'Self-contained: it has its own sound' },
+  { value: 'self-contained', label: 'Self-contained: it has its own amplifier or speaker' },
   { value: '', label: 'To be confirmed' },
 ];
 

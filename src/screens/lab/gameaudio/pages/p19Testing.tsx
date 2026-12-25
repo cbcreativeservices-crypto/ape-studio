@@ -111,7 +111,7 @@ function TestTray() {
       <TrayGrid cols={3}>
         <TrayChip label={onOff('GENERATOR 1', !!m1?.on)} selected={!!m1?.on} onPress={() => toggle('generator-1')} />
         {m2 ? <TrayChip label={onOff('GENERATOR 2', m2.on)} selected={m2.on} onPress={() => toggle('generator-2')} /> : <TrayChip label="ADD GENERATOR 2" onPress={() => gaDispatch({ type: 'addMachine' })} />}
-        {m2 ? <TrayChip label="REMOVE GENERATOR 2" onPress={() => gaDispatch({ type: 'removeMachine', id: 'generator-2' })} /> : <TrayNote>{strayHolds2 ? '■ STOP first: a stray loop still holds generator 2.' : 'No second generator yet.'}</TrayNote>}
+        {m2 ? <TrayChip label="REMOVE GENERATOR 2" onPress={() => gaDispatch({ type: 'removeMachine', id: 'generator-2' })} /> : <TrayNote>{strayHolds2 ? 'Press ■ STOP first: generator 2’s old loop is still playing.' : 'No second generator yet.'}</TrayNote>}
       </TrayGrid>
     </Tray>
   );
@@ -187,7 +187,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
     // every setting right but a fault still open = its re-run is owed: the key
     // must not read ALL OK beside FAULTS 1
     valueLabel: wrong ? `${wrong} WRONG` : open ? 'RE-TEST' : 'ALL OK',
-    valueA11y: wrong ? `${gaCount(wrong, 'setting is', 'settings are')} wrong now` : open ? `every setting is correct now; ${gaCount(open, 'fault still needs', 'faults still need')} its action run again` : 'every setting is correct now',
+    valueA11y: wrong ? `${gaCount(wrong, 'setting is', 'settings are')} wrong now` : open ? `every setting is correct now; ${gaCount(open, 'fault still needs its action', 'faults still need their actions')} run again` : 'every setting is correct now',
     render: () => <FixTray />,
   };
 
@@ -214,13 +214,13 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={2}>
         <Do>Open TEST and try each action while nothing is wrong. Read the log after each one.</Do>
-        <P>An action that works leaves a pattern. A door press or a step prints two GAME lines, the trigger and then the event. START lines follow, and each ends with the bus the sound went to. A fault is a place where this pattern breaks.</P>
+        <P>An action that works leaves a pattern. A door press or a step prints two GAME lines, the trigger and then the event. START lines follow, and each ends with the bus the sound went to. A break in this pattern points to a fault.</P>
         <ActivityLog state={s} lines={5} />
       </Step>
       <Step n={3}>
         <Do parts={['Start fault 1 on its card in step 4.', 'Repeat the action and read the log.', 'Compare the log with the picture.', 'Only then open FIX.']} />
         <P>Each fault is one wrong setting. Finding comes before fixing, and testing comes after. A fault is fixed once you have seen its symptom, corrected the setting, and run the same action again.</P>
-        <Note tone="mistake">Declaring success because the picture changed. An animation shows that the game acted. A START line shows that the audio side started it. Your ears confirm it reached you.</Note>
+        <Note tone="mistake">Declaring success because the picture changed. An animation shows that the game acted. A START line shows that the audio side started the sound. Your ears confirm it reached you.</Note>
       </Step>
       <Step n={4}>
         <P>Choose a fault. Its card and the log are below.</P>
@@ -230,10 +230,10 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
+          eyebrow="QUESTION"
           question="In a game, a door swings open and you hear nothing. What is the most useful first step?"
           options={[
-            'Read the log: was the event posted, did a START follow?',
+            'Read the log: was the event posted? Did a START follow?',
             'Raise the master level',
             'Replace the door sound with a louder one',
             'Check that the door’s sound file is in the project folder',

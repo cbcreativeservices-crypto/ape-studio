@@ -24,14 +24,14 @@ export const G23: ScreenGuide = {
   changes: [
     'With your ears, GEN PAN follows FACING: as you turn, the generator moves from one side to the other.',
     'From the camera, left and right follow the picture, so FACING no longer changes GEN PAN. At 0° the generator sits nearer the center.',
-    'Level follows the listener too. For the camera, each sound is as loud as its distance from the middle makes it. YOUR ring turns gray and dashed: you are not listening.',
+    'Level follows the listener too. For the camera, level depends on how far a sound is from the middle of the scene. YOU get a gray, dashed ring: the listener is not there.',
   ],
   teaches: [
     'Direction and distance are measured from the listener, not from the character on screen.',
     'A team chooses where the listener goes. In an overhead game it is often with the camera.',
   ],
   tryThis: [
-    'As YOUR EARS, move FACING to 0° and read GEN PAN: far to the right. Choose OVERHEAD CAMERA and it moves toward the center.',
+    'With YOUR EARS chosen, move FACING to 0° and read GEN PAN: far to the right. Choose OVERHEAD CAMERA and it moves toward the center.',
     'With OVERHEAD CAMERA chosen, move FACING from end to end. YOU turn in the picture and GEN PAN does not move.',
   ],
 };

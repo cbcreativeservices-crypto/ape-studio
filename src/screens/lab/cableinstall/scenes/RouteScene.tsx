@@ -183,9 +183,9 @@ const ROUTE_LETTER_POS: Record<string, [number, number][]> = {
 
 const MAP_A11Y: Record<string, string> = {
   'stage-to-rack':
-    'Building section: stage at left with the input panel, a mechanical bay above the corridor in the middle, and the control room with the rack at right. A cable tray runs above the corridor ceiling. Route A cuts through the mechanical bay, route B rides the ceiling tray, route C crosses the corridor floor through both doorways. Selection happens on the route cards below, not on this drawing.',
+    'Building section: stage at left with the input panel, a mechanical bay above the corridor in the middle, and the control room with the rack at right. A cable tray runs above the corridor ceiling. Route A cuts through the mechanical bay, route B rides the ceiling tray, route C crosses the corridor floor through both doorways. Choose a route on the cards below, not on this drawing.',
   'amp-to-cluster':
-    'Building section: amp room at lower left with the rack, the hall at right with a flown loudspeaker cluster, and an attic above the tile ceiling holding a catwalk and an HVAC duct. Route A rides the catwalk on hooks, route B lies across the ceiling tiles, route C is tied along the duct. Selection happens on the route cards below, not on this drawing.',
+    'Building section: amp room at lower left with the rack, the hall at right with a flown loudspeaker cluster, and an attic above the tile ceiling holding a catwalk and an HVAC duct. Route A rides the catwalk on hooks, route B lies across the ceiling tiles, route C is tied along the duct. Choose a route on the cards below, not on this drawing.',
 };
 
 const HAZARD = '#ff9b8f';
@@ -574,7 +574,7 @@ export function RouteScene({ width, completed, onComplete, openSources }: CiModu
   return (
     <View style={{ gap: 16 }}>
       <Text style={styles.lead}>
-        {'Judge each candidate on the whole life of the cable, not the pull day. Pick the route you would install — every option is then scored on six dimensions.'}
+        {'Judge each route over the whole life of the cable, not just the day you pull it. Pick the route you would install — every option is then scored on six dimensions.'}
       </Text>
 
       {CI_ROUTE_SCENARIOS.map((s, si) => {
@@ -615,7 +615,7 @@ export function RouteScene({ width, completed, onComplete, openSources }: CiModu
               width={mapW}
               aspect={MAP_ASPECT}
               title="SECTION"
-              badge="Scale: 20 units = 1 m · person 1.75 m"
+              badge="Drawn to scale · bar = 2 m · person 1.75 m"
               render={(fw, fh) => <RouteMap scenario={s} xray={xray} picked={picked} w={fw} h={fh} />}
               controls={
                 <View style={{ gap: 7 }}>
@@ -639,8 +639,8 @@ export function RouteScene({ width, completed, onComplete, openSources }: CiModu
             />
             <Text style={styles.legendLine}>
               {xray
-                ? 'X-RAY — surfaces stripped: in-wall and above-ceiling runs solid.'
-                : 'FINISHED — the space as occupants see it: concealed runs dashed.'}
+                ? 'X-RAY — surfaces removed: in-wall and above-ceiling runs are drawn solid.'
+                : 'FINISHED — the space as occupants see it: concealed runs are drawn dashed.'}
             </Text>
             <View style={styles.legendRow}>
               {s.options.map((o, i) => (
@@ -716,9 +716,9 @@ export function RouteScene({ width, completed, onComplete, openSources }: CiModu
                   <Text style={styles.lessonBody}>
                     {shortRank === 1
                       ? `${shortest.name} is the shortest pull here and still held up — that is a coincidence to verify every time, not a rule.`
-                      : `${shortest.name} is the shortest pull here — and it finished ${
+                      : `Route ${LETTERS[s.options.findIndex((o) => o.id === shortest.id)]} is the shortest pull here — and it finished ${
                           shortRank === rk.length ? `LAST at ${shortOverall}/100` : `#${shortRank} of ${rk.length} at ${shortOverall}/100`
-                        }, ${rk[0].overall - shortOverall} points behind ${rk[0].option.name}. Length is one input; safety, protection, pathway quality and the next technician matter too.`}
+                        }, ${rk[0].overall - shortOverall} points behind Route ${LETTERS[s.options.findIndex((o) => o.id === rk[0].option.id)]}. Length is one input; safety, protection, pathway quality and the next technician matter too.`}
                   </Text>
                   <RuleFeedback ruleId="plan-shortest-not-best" verdict="info" openSources={openSources} />
                 </Appear>
@@ -733,7 +733,7 @@ export function RouteScene({ width, completed, onComplete, openSources }: CiModu
           <Text style={styles.doneHead}>✓ STAGE 3 COMPLETE — YOUR DECISIONS, SCORED</Text>
           <ScoreBars dims={chosenDims} />
           <Text style={styles.doneSub}>
-            {'The average of the two routes you chose. Replay and choose differently — the profile follows your calls.'}
+            {'These scores are the average of the two routes you chose. Replay the stage and choose differently, and the scores will change.'}
           </Text>
         </Appear>
       ) : null}

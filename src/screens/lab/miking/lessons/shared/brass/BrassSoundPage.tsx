@@ -135,7 +135,7 @@ export function makeBrassSoundPage(cfg: BrassSoundConfig): (p: PageProps) => Rea
     const [band, setBand] = useState<Band>('high');
     const [deg, setDeg] = useState(45);
     const rel = lobe(band, deg, spec.bell.mm);
-    const where = deg <= 15 ? 'ON AXIS' : deg < 75 ? 'OFF TO ONE SIDE' : deg <= 110 ? 'BESIDE THE BELL' : 'BEHIND THE BELL';
+    const where = deg <= 15 ? 'IN FRONT' : deg < 75 ? 'OFF TO ONE SIDE' : deg <= 110 ? 'BESIDE THE BELL' : 'BEHIND THE BELL';
 
     /* the mutes */
     const [mute, setMute] = useState<MuteId>('straight');
@@ -201,7 +201,7 @@ export function makeBrassSoundPage(cfg: BrassSoundConfig): (p: PageProps) => Rea
             selectedId: valve,
             onSelect: setValve,
             sticky: true,
-            options: VALVES.map((x) => ({ id: x.id, label: x.label, blurb: x.semis ? `Lowers the open note ${x.semis} semitone${x.semis > 1 ? 's' : ''}.` : 'No valve: the open tube.' })),
+            options: VALVES.map((x) => ({ id: x.id, label: x.label, blurb: x.semis ? `Lowers the open note by ${x.semis} semitone${x.semis > 1 ? 's' : ''}.` : 'No valve: the open tube.' })),
           },
         ];
     const semis = slide ? pos - 1 + aRow.semis : vRow.semis;
@@ -209,12 +209,12 @@ export function makeBrassSoundPage(cfg: BrassSoundConfig): (p: PageProps) => Rea
       ? [
           { k: 'POSITION', v: `${pos}`, flex: 0.8 },
           { k: 'SLIDE OUT', v: pos === 1 ? 'CLOSED' : fmtLen(SLIDE_POSITIONS[pos - 1]).replace('≈ ', '≈'), flex: 1.6 },
-          { k: 'LOWER BY', v: semis ? `${semis} SEMITONE${semis > 1 ? 'S' : ''}` : 'OPEN', flex: 1.4 },
+          { k: 'LOWER BY', v: semis ? `${semis} SEMITONE${semis > 1 ? 'S' : ''}` : '0 SEMITONES', flex: 1.4 },
           { k: 'TUBE', v: L ? `≈ ${(L * Math.pow(2, semis / 12) / 1000).toFixed(1)} m` : '—', flex: 1 },
         ]
       : [
           { k: 'VALVES', v: pressed.length ? pressed.join('+') : 'NONE', flex: 0.9 },
-          { k: 'LOWER BY', v: semis ? `${semis} SEMITONE${semis > 1 ? 'S' : ''}` : 'OPEN', flex: 1.4 },
+          { k: 'LOWER BY', v: semis ? `${semis} SEMITONE${semis > 1 ? 'S' : ''}` : '0 SEMITONES', flex: 1.4 },
           { k: 'TUBE ADDED', v: semis ? (L ? `≈ ${Math.round(addedTube(L, semis) / 10)} cm` : `+${Math.round((Math.pow(2, semis / 12) - 1) * 100)} %`) : '—', flex: 1.2 },
         ];
     const radParams: DockParam[] = [
@@ -280,7 +280,7 @@ export function makeBrassSoundPage(cfg: BrassSoundConfig): (p: PageProps) => Rea
         well: (
           <>
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-            <Landing looking={`The ${hornWord}’s tube, unwound: lips → tube → bell`} prompt="Go EVENT by EVENT through it, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
+            <Landing looking={`The ${hornWord}’s tube, unwound: lips → tube → bell`} prompt="Go EVENT by EVENT through the drawing, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
             <Card>
               <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stageText}</Point>
             </Card>
@@ -297,9 +297,9 @@ export function makeBrassSoundPage(cfg: BrassSoundConfig): (p: PageProps) => Rea
         rack: {
           render: (w, h) =>
             slide && slideP ? (
-              <SlideEnvelope w={w} h={h} P={slideP} position={pos} accessibilityLabel={`The ${hornWord} from the side, the slide at position ${pos}${pos > 1 ? `, about ${Math.round(SLIDE_POSITIONS[pos - 1] / 10)} centimeters out` : ', closed'}. The crook’s seven places are dashed along the slide’s path.`} />
+              <SlideEnvelope w={w} h={h} P={slideP} position={pos} accessibilityLabel={`The ${hornWord} from the side, the slide at position ${pos}${pos > 1 ? `, about ${Math.round(SLIDE_POSITIONS[pos - 1] / 10)} centimeters out` : ', closed'}. Dashed outlines along the slide’s path show the crook, the slide’s curved end, at all seven positions.`} />
             ) : (
-              <ValveTube w={w} h={h} P={P} semis={semis} pressed={pressed} accessibilityLabel={`The ${hornWord} from the side. ${pressed.length ? `Valves ${pressed.join(' and ')} pressed: their loops join the tube, ${semis} semitones lower.` : 'No valve pressed: the open tube.'} Below, the tube unwound.`} />
+              <ValveTube w={w} h={h} P={P} semis={semis} pressed={pressed} accessibilityLabel={`The ${hornWord} from the side. ${pressed.length ? `${pressed.length > 1 ? `Valves ${pressed.join(' and ')} pressed: their loops join` : `Valve ${pressed[0]} pressed: its loop joins`} the tube, ${semis} semitone${semis > 1 ? 's' : ''} lower.` : 'No valve pressed: the open tube.'} Below, the tube unwound.`} />
             ),
           badge: slide ? 'From the side · the crook’s seven places dashed · approximate positions · silent' : 'From the side · the tube unwound below · ideal lengths · silent',
           bezel: tubeBezel,
@@ -312,8 +312,8 @@ export function makeBrassSoundPage(cfg: BrassSoundConfig): (p: PageProps) => Rea
             <Card>
               <Point title={slide ? `POSITION ${pos}` : vRow.label}>
                 {slide
-                  ? `A longer tube plays lower. Each position out lowers the note about a semitone; the slide adds tube on both of its legs, so it travels half the tube it adds. ${pos === 1 ? 'At 1st the slide is closed.' : `At ${pos}${pos === 2 ? 'nd' : pos === 3 ? 'rd' : 'th'} it is about ${Math.round(SLIDE_POSITIONS[pos - 1] / 10)} cm out — and the crook, the hand and the arm go with it.`} ${spec.id === 'bass' && attach !== 'open' ? aRow.words : ''}`
-                  : `A longer tube plays lower. Each valve sends the air around an extra loop: ${semis ? `here ${semis} semitone${semis > 1 ? 's' : ''} lower, about ${Math.round((Math.pow(2, semis / 12) - 1) * 100)} % more tube.` : 'with none pressed, the air takes the open tube.'} The valves move only the player’s fingers — the horn stays where it is.`}
+                  ? `A longer tube plays lower. Each position out lowers the note about a semitone; the slide adds tube on both of its legs, so it moves out only half the length of the tube it adds. ${pos === 1 ? 'At 1st the slide is closed.' : `At ${pos}${pos === 2 ? 'nd' : pos === 3 ? 'rd' : 'th'} it is about ${Math.round(SLIDE_POSITIONS[pos - 1] / 10)} cm out — and the crook, the hand and the arm go with it.`} ${spec.id === 'bass' && attach !== 'open' ? aRow.words : ''}`
+                  : `A longer tube plays lower. Each valve sends the air around an extra loop. ${semis ? `Here the note drops ${semis} semitone${semis > 1 ? 's' : ''}, with about ${Math.round((Math.pow(2, semis / 12) - 1) * 100)} % more tube.` : 'With none pressed, the air takes the open tube.'} Only the player’s fingers and the valves move — the horn stays where it is.`}
               </Point>
             </Card>
             <Note>{cfg.tubeNote[variant] ?? cfg.tubeNote[cfg.fallback]}</Note>
@@ -326,7 +326,7 @@ export function makeBrassSoundPage(cfg: BrassSoundConfig): (p: PageProps) => Rea
         kind: 'COMPARE',
         layout: 'rack',
         rack: {
-          render: (w, h) => <BellRadiation w={w} h={h} P={P} band={band} deg={deg} accessibilityLabel={`The ${hornWord} from above, the bell pointing right. The ${BAND_LABEL[band].toLowerCase()} band’s spread drawn around the bell; compared with on the axis, a mic ${deg} degrees off the bell’s axis hears it ${lobeWords(rel).toLowerCase()}, in this simplified picture.`} />,
+          render: (w, h) => <BellRadiation w={w} h={h} P={P} band={band} deg={deg} accessibilityLabel={`The ${hornWord} from above, the bell pointing right. The ${BAND_LABEL[band].toLowerCase()} band’s spread drawn around the bell; compared with the sound on the bell’s axis, the sound at a mic ${deg} degrees off it is ${lobeWords(rel).toLowerCase()}, in this simplified picture.`} />,
           badge: 'From above · a simplified picture of the measured trend · no level scale · silent',
           bezel: radBezel,
           params: radParams,
@@ -360,7 +360,7 @@ export function makeBrassSoundPage(cfg: BrassSoundConfig): (p: PageProps) => Rea
             <Card>
               <Point title={MUTE_LABEL[mute]}>{mute === 'open' ? 'The open bell: the sound leaves as the previous step showed.' : muteWords[mute] ?? ''}</Point>
             </Card>
-            <Note>A mute is a different source: it changes the tone, the direction and how far the horn reaches. The player puts it in and takes it out; a mic or clip that cleared the open bell can be in the way of a mute or the hand — check every mute the piece uses.</Note>
+            <Note>A mute makes the horn a different source: it changes the tone and the direction of the sound, and it can stick out past the rim. The player puts it in and takes it out; a mic or clip that cleared the open bell can be in the way of a mute or the hand — check every mute the piece uses.</Note>
           </>
         ),
       },

@@ -54,7 +54,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     ],
     construction: 'ac_3c_grounded',
     constructionNote:
-      'Grounded North American flexible cord carries three conductors — line, neutral and safety ground. The conventional NA insulation colors are black (line), white (neutral) and green (ground); that is a regional color code, not a worldwide one, and it is recognition knowledge only — cord wiring and plug termination are qualified-person work.',
+      'Grounded North American flexible cord carries three conductors — line, neutral and safety ground. The conventional NA insulation colors are black (line), white (neutral) and green (ground); that is a regional color code, not a worldwide one. Learn it only to recognize the wires. Cord wiring and plug termination are jobs for a qualified person only.',
     pinouts: [
       {
         id: 'nema_5_15',
@@ -65,7 +65,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
             label: 'Narrow blade',
             role: 'Line (“hot”) — the energized conductor',
             ink: 'lineHot',
-            note: 'Polarization keeps this role consistent so switches and fuses sit in the energized conductor.',
+            note: 'The two blades have different widths (polarization), so the plug fits only one way. That keeps switches and fuses in the energized conductor.',
           },
           {
             label: 'Wide blade',
@@ -76,7 +76,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
             label: 'Round pin',
             role: 'Safety ground (equipment ground)',
             ink: 'groundEarth',
-            note: 'The fault-current path that protects people. Never removed, never bypassed.',
+            note: 'This is the path for fault current, and it protects people. Never remove it and never bypass it.',
           },
         ],
         confidence: 'standard',
@@ -87,14 +87,14 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     locking: {
       method: 'friction',
       howToConfirm:
-        'Fully seated: no blade metal visible at the receptacle face. Friction is the only retention, so route (dress) cables away from feet and traffic.',
+        'Fully seated: no blade metal visible at the receptacle face. Only friction holds the plug in, so route (dress) cables away from feet and traffic.',
     },
     directionality:
-      'Energized contacts always live on the recessed (female) side — receptacles and cord sockets. Exposed pins belong to the load side — but during insertion and removal there is a moment when a partially seated plug has energized blade metal exposed at the receptacle face, because NEMA blades carry no insulating sleeves. Insert and remove in one full motion, grip only the plug body, and keep fingers and anything metallic away from the receptacle face. This is also exactly why a male-to-male power cable is never acceptable: it puts live AC voltage on fully exposed pins.',
+      'Energized contacts are always on the recessed (female) side: receptacles and cord sockets. Exposed pins belong on the load side, the side that takes the power. Be careful during insertion and removal: for a moment, a partially seated plug has energized blade metal exposed at the receptacle face, because NEMA blades have no insulating sleeves. Insert and remove in one full motion, grip only the plug body, and keep fingers and anything metallic away from the receptacle face. A male-to-male power cable is never acceptable: it puts live AC voltage on fully exposed pins.',
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
-        'A wall plug is built to be inserted into a live receptacle, but the working default is: equipment switched off, then connect, then power up. That prevents contact arcing under load, prevents pops through an audio system, and means a fault is discovered at switch-on rather than at full load.',
+        'A wall plug is built to be inserted into a live receptacle, but always do it in this order: switch the equipment off, connect it, then power up. That prevents contact arcing under load, prevents pops through an audio system, and means that a fault in the equipment shows up when you switch it on, not while your hand is still on the plug.',
     },
     advantages: [
       'Polarized — the wide (neutral) and narrow (line) blades keep conductor roles consistent through the system',
@@ -107,9 +107,9 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Two-blade plugs on double-insulated (Class II) devices share the same receptacles; the absence of a ground pin is only correct on equipment designed without one',
     ],
     commonMistakes: [
-      'Removing, bending back, or adapting away the ground pin so a three-prong plug fits a two-slot outlet — never acceptable; the ground pin gives fault current a path back to the panel, so the breaker trips instead of leaving the equipment chassis live',
+      'Removing, bending back, or adapting away the ground pin so a three-prong plug fits a two-slot outlet — never acceptable; the ground pin gives fault current a path back to the panel, so the breaker trips and the equipment chassis does not stay live',
       'Using a ground-lift (“cheater”) adapter to cure hum — never acceptable; never defeat the safety ground. The safe hum fixes: a DI or isolator ground-lift switch (pin 1 at the DI only), an isolation transformer, balanced connections, and powering the gear from the same circuit',
-      'Keeping a damaged cord in service because “it still works” — cracked jackets, exposed conductors and heat-marked plugs leave service immediately',
+      'Keeping a damaged cord in service because “it still works” — take any cord with a cracked jacket, exposed conductors or a heat-marked plug out of service immediately',
       'Unplugging by pulling the cord instead of gripping the plug body — cord-yanking is how strain reliefs fail and conductors pull loose inside the plug; grip the plug itself, every time',
       'Building or using a male-to-male power cable for any purpose — the free end carries live, exposed pins the instant the other end is plugged in',
       'Handling plugs, receptacles or connections with wet hands, in rain, or in standing water while anything is energized',
@@ -131,24 +131,24 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       {
         otherId: 'nema_twist_lock',
         otherName: 'NEMA twist-lock connectors',
-        why: 'Stage and distribution power often uses twist-locking blade connectors — a related-looking but separate, locking system.',
+        why: 'Stage and distribution power often uses twist-locking blade connectors — a similar-looking but separate system that locks.',
         consequence:
-          'They do not mate with straight-blade devices, and twist-lock distribution is qualified-person territory — recognition only at this level.',
+          'They do not mate with straight-blade devices, and twist-lock distribution is for qualified people only — at this level, just learn to recognize it.',
       },
     ],
     inspectionPoints: [
-      'Bent, loose or heat-discolored blades; a plug with a missing ground pin leaves service — it is not a working plug',
+      'Bent, loose or heat-discolored blades; take a plug with a missing ground pin out of service — it is not a working plug',
       'Cracked plug body; jacket pulled out of the strain relief exposing inner conductors',
       'Melting, browning or a burnt smell at the plug or receptacle face — signs of overheated contacts',
       'A plug that sits loosely in its receptacle — worn contacts run hot',
       'Environment: cords dry, protected from traffic (cable ramps in walkways), and rated for outdoor use before going outdoors',
     ],
     basicTest:
-      'Only with the cord unplugged from every supply and every device: continuity end-to-end on each conductor, and no continuity between line, neutral or ground in any combination. Any conductor-to-conductor bridge — especially anything touching ground — removes the cord from service. There is no beginner live test on AC-powered equipment.',
+      'Test only with the cord unplugged from every supply and every device. You should read continuity end-to-end on each conductor, and no continuity between any two of line, neutral and ground. If any two conductors are connected to each other, especially if one of them is ground, take the cord out of service. Beginners never do a live test on AC-powered equipment.',
     safety: {
       level: 'mains',
       cautions: [
-        'Internal wiring, termination or repair of any power plug, cord or receptacle is qualified-person work — never beginner work.',
+        'Internal wiring, termination or repair of any power plug, cord or receptacle is a job for a qualified person only — never for a beginner.',
         'Outdoors and in damp locations, use GFCI (RCD) protected circuits: they disconnect quickly when current leaks to ground. Confirm protection before powering anything where water is possible.',
         'Use cords and connectors rated for the environment — indoor-rated cords do not belong outdoors, and cords crossing walkways belong under cable ramps.',
         'Never defeat polarization or grounding. The wide blade, narrow blade and ground pin each have a specific safety role.',
@@ -203,7 +203,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
             label: 'L',
             role: 'Line (energized conductor)',
             ink: 'lineHot',
-            note: 'Terminal designations are recognition knowledge; cord termination is factory or qualified-person work.',
+            note: 'Learn the terminal letters only to recognize them; cord termination is done at the factory or by a qualified person only.',
           },
           { label: 'N', role: 'Neutral (grounded return conductor)', ink: 'neutral' },
           { label: 'E', role: 'Safety ground', ink: 'groundEarth' },
@@ -216,10 +216,10 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     locking: {
       method: 'friction',
       howToConfirm:
-        'Pushed fully home with the coupler shroud flush against the inlet. Friction is the only retention on the standard coupler — route (dress) the cable so nothing pulls on it. Locking retention accessories exist on some equipment (equipment-dependent).',
+        'Pushed fully home with the coupler shroud flush against the inlet. Only friction holds the standard coupler in — route (dress) the cable so nothing pulls on it. Some equipment has locking accessories that hold the coupler in place.',
     },
     directionality:
-      'C14 (the side with pins) is the equipment inlet — the load. C13 (recessed sockets) is the cord end that brings power to it. Energized contacts always live on the recessed side; that is why the cord end is the female connector.',
+      'C14 (the side with pins) is the equipment inlet — the load. C13 (recessed sockets) is the cord end that brings power to it. Energized contacts are always on the recessed side; that is why the cord end is the female connector.',
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
@@ -228,7 +228,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     advantages: [
       'Detachable, replaceable cordset — a damaged cord is replaced whole, never repaired inline',
       'One worldwide equipment-side coupler; the regional wall plug lives at the other end of the cord',
-      'Grounded (Class I) connection rated generously for most rack and stage equipment',
+      'Grounded (Class I) connection with a rating high enough for most rack and stage equipment',
     ],
     limitations: [
       'Friction retention only — easily kicked or vibrated loose unless the cable is secured',
@@ -238,13 +238,13 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     commonMistakes: [
       'Grabbing “any IEC cord” without reading the printed cord rating — the coupler fits, but the conductor gauge may not match the load',
       'Treating a cord that fits as proof the equipment accepts the local voltage — the device’s rated input range governs, not the coupler',
-      'Keeping a cord with a cracked coupler, heat marks or loose strain relief in service — damaged power cords leave service immediately',
+      'Keeping a cord with a cracked coupler, heat marks or loose strain relief in service — take damaged power cords out of service immediately',
       'Feeding a chain of power strips through one light-duty cordset',
     ],
     notInterchangeableWith: [
       {
         otherName: 'IEC C15 / C16 (hot-condition coupler)',
-        why: 'C15/C16 is the higher-temperature variant, distinguished by a notch. A C15 cord connector also fits C14 inlets, but a C13 will not enter a C16 inlet — the keying ridge blocks it deliberately.',
+        why: 'C15/C16 is the higher-temperature version. The C15 cord connector has a notch that fits over a ridge in the C16 inlet. A C15 also fits a C14 inlet, but a C13 has no notch, so the ridge keeps it out of a C16 inlet.',
         consequence:
           'The keying prevents a standard-temperature coupler from serving hot-running equipment. Never modify a coupler to force the fit.',
       },
@@ -264,11 +264,11 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'A coupler that sits loose in its inlet — weak contact pressure overheats',
     ],
     basicTest:
-      'Only with the cord unplugged from everything: continuity end-to-end per conductor (wall-plug blade to coupler contact) and no continuity between any two conductors. Any bridge between conductors — above all anything touching ground — removes the cord from service.',
+      'Test only with the cord unplugged from everything. You should read continuity end-to-end on each conductor (wall-plug blade to coupler contact) and no continuity between any two conductors. If any two conductors are connected to each other — above all if one of them is ground — take the cord out of service.',
     safety: {
       level: 'mains',
       cautions: [
-        'Internal wiring or termination of AC power couplers and cords is qualified-person work.',
+        'Internal wiring or termination of AC power couplers and cords is a job for a qualified person only.',
         'The ground contact is part of the equipment’s fault protection — a cord with a broken ground conductor is not a working cord, even though the equipment powers up.',
         'Indoor-class connection: keep couplers dry and off the ground; wet locations require assemblies rated for the environment and GFCI/RCD-protected circuits.',
       ],
@@ -303,7 +303,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     ],
     construction: 'ac_3c_grounded',
     constructionNote:
-      'Same three-conductor construction as the C13/C14 family, in heavier gauge for higher current. The rectangular coupler shape is the family’s size/keying step — the printed cord rating still governs what the cord may carry.',
+      'Same three-conductor construction as the C13/C14 family, in heavier gauge for higher current. The larger, rectangular coupler cannot mate with C13/C14 parts — but the printed cord rating still governs what the cord may carry.',
     pinouts: [
       {
         id: 'c19_c20',
@@ -322,18 +322,18 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     locking: {
       method: 'friction',
       howToConfirm:
-        'Fully seated, shroud flush against the inlet. Friction-retained — secure the cable; retention brackets exist on some equipment (equipment-dependent).',
+        'Fully seated, shroud flush against the inlet. Only friction holds the coupler in, so secure the cable. Some equipment has a retention bracket.',
     },
     directionality:
       'C20 (pins) is the equipment inlet; C19 (recessed sockets) is the cord end delivering power. Energized contacts stay on the recessed side.',
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
-        'At this coupler’s current class, separating under load draws a substantial arc. Ordinary couplers are not certified to be connected or disconnected under load — de-energize or switch the load off before connecting or disconnecting.',
+        'This coupler carries high current, so pulling it apart under load draws a substantial arc. Ordinary couplers are not certified to be connected or disconnected under load — de-energize or switch the load off before connecting or disconnecting.',
     },
     advantages: [
       'Higher current class than C13/C14 in the same detachable-cordset system',
-      'Keyed so lighter-family cords cannot serve high-current loads',
+      'Keyed so a lighter C13 cord cannot feed a high-current load',
       'Grounded (Class I) connection standard on high-power equipment',
     ],
     limitations: [
@@ -352,7 +352,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
         otherName: 'IEC C13 / C14 coupler',
         why: 'The common lower-current member of the family — smaller and differently keyed.',
         consequence:
-          'They do not mate. An adapter that defeats this forces a lighter cord to carry a heavy load — overheating risk. The correct answer is the correct cordset.',
+          'They do not mate. An adapter that defeats this forces a lighter cord to carry a heavy load, and the cord can overheat. Always use the correct cordset instead.',
       },
     ],
     inspectionPoints: [
@@ -362,12 +362,12 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'A loose-fitting coupler under a high-current load is an overheating point — verify a firm fit',
     ],
     basicTest:
-      'Identical discipline to every power cord: unplugged from everything, continuity end-to-end per conductor, no conductor-to-conductor continuity in any combination. Any anomaly removes the cord from service.',
+      'Test it like every other power cord, and only when it is unplugged from everything. You should read continuity end-to-end on each conductor and no continuity between any two conductors. If anything reads wrong, take the cord out of service.',
     safety: {
       level: 'mains',
       cautions: [
-        'Internal wiring or termination of AC power couplers and cords is qualified-person work.',
-        'High-current circuits make contact quality matter more, not less — loose or damaged couplers overheat at these loads.',
+        'Internal wiring or termination of AC power couplers and cords is a job for a qualified person only.',
+        'Good contact matters even more on high-current circuits — loose or damaged couplers overheat at these loads.',
         'Indoor-class connection; wet or outdoor use requires rated assemblies and GFCI/RCD protection.',
       ],
     },
@@ -389,7 +389,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     tier: 'core',
     carried: ['ac_mains'],
     typicalSources: [
-      'Detachable two-stage power cords (wall plug to C5)',
+      'Detachable power cords (wall plug to C5)',
       'Compact power strips serving small equipment',
     ],
     typicalDestinations: [
@@ -423,12 +423,12 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
-        'Low current class, same discipline: ordinary appliance couplers are not certified to be connected or disconnected under load. Switch the equipment off before connecting or disconnecting.',
+        'This is a low-current coupler, but the same rule applies: ordinary appliance couplers are not certified to be connected or disconnected under load. Switch the equipment off before connecting or disconnecting.',
     },
     advantages: [
       'Compact grounded coupler for small equipment',
       'Keyed shape cannot be confused with higher-current couplers',
-      'Detachable cord — regional wall plugs swap without touching the power brick',
+      'Detachable cord — for another region’s wall outlets you change the cord, not the power brick',
     ],
     limitations: [
       'Low current class — light equipment only; the printed cord rating governs',
@@ -437,14 +437,14 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     ],
     commonMistakes: [
       'Confusing it with the two-pole figure-8 (C7) — the third lobe is a safety ground contact the equipment requires',
-      'Keeping a frayed or crushed light cord in service because the equipment is small — damaged power cords leave service regardless of size',
-      'Treating the small size as a low-stakes connection — it is still AC voltage',
+      'Keeping a frayed or crushed light cord in service because the equipment is small — take damaged power cords out of service, whatever their size',
+      'Assuming the small size makes it harmless — it still carries AC voltage',
     ],
     notInterchangeableWith: [
       {
         otherId: 'iec_c7_c8',
         otherName: 'IEC C7 / C8 (figure-8) coupler',
-        why: 'C7 is the two-pole, ungrounded cousin. C5 carries a third, ground contact and a different three-lobed shape.',
+        why: 'C7 is the two-pole, ungrounded cousin. C5 adds a third contact for ground and has a different, three-lobed shape.',
         consequence:
           'They do not mate. Equipment with a C6 inlet requires the ground path — never adapt a grounded inlet onto an ungrounded cord.',
       },
@@ -456,12 +456,12 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Loose fit in the inlet',
     ],
     basicTest:
-      'Unplugged from everything: continuity end-to-end on all three conductors, no continuity between any two. A ground conductor that reads open means the cord leaves service even though the equipment would still power up.',
+      'Test only with the cord unplugged from everything. You should read continuity end-to-end on all three conductors and no continuity between any two. If the ground conductor reads open, take the cord out of service, even though the equipment would still power up.',
     safety: {
       level: 'mains',
       cautions: [
-        'Internal wiring or termination of AC power couplers and cords is qualified-person work.',
-        'The ground contact exists because the connected equipment is designed to need it — a missing or broken ground path is a fault, not a detail.',
+        'Internal wiring or termination of AC power couplers and cords is a job for a qualified person only.',
+        'The connected equipment is designed to need this ground contact — a missing or broken ground path is a safety fault, so do not use the cord.',
       ],
     },
     glossary: ['IEC Connector'],
@@ -495,7 +495,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
         contacts: [
           {
             label: 'Pole 1',
-            role: 'Line or neutral — unpolarized versions do not fix which',
+            role: 'Line or neutral — on unpolarized versions it can be either',
             ink: 'lineHot',
             note: 'On the common unpolarized C7 either pole may be the energized conductor, depending on orientation.',
           },
@@ -520,12 +520,12 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
-        'Same rule as every ordinary appliance coupler: not certified to be connected or disconnected under load. Switch the device off before connecting or disconnecting.',
+        'The same rule applies as for every ordinary appliance coupler: it is not certified to be connected or disconnected under load. Switch the device off before connecting or disconnecting.',
     },
     advantages: [
       'Very compact two-pole coupler for double-insulated devices',
       'Cannot be mistaken for a grounded coupler — visibly two-pole',
-      'Detachable cord keeps regional wall plugs off the device',
+      'Detachable cord — for another region’s wall outlets you change the cord, not the device',
     ],
     limitations: [
       'No safety ground — correct only for equipment designed as Class II (double insulated)',
@@ -558,12 +558,12 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Loose fit in the inlet',
     ],
     basicTest:
-      'Unplugged from everything: continuity end-to-end on both conductors, no continuity between the two. Both-pole integrity matters — an intermittent pole makes the device cut in and out at AC voltage.',
+      'Test only with the cord unplugged from everything. You should read continuity end-to-end on both conductors and no continuity between the two. Both conductors must be unbroken — if one connects only some of the time, the device cuts in and out while the cord carries AC voltage.',
     safety: {
       level: 'mains',
       cautions: [
-        'Internal wiring or termination of AC power couplers and cords is qualified-person work.',
-        'No ground does not mean low stakes: both conductors carry AC voltage. Damaged figure-8 cords leave service immediately.',
+        'Internal wiring or termination of AC power couplers and cords is a job for a qualified person only.',
+        'Having no ground contact does not make this cord harmless: both conductors carry AC voltage. Take damaged figure-8 cords out of service immediately.',
         'Never adapt Class I (grounded) equipment onto a two-pole cord — the ground path is part of that equipment’s protection.',
       ],
     },
@@ -595,7 +595,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     ],
     construction: 'ac_3c_grounded',
     constructionNote:
-      'Three-conductor power cable (line, neutral, safety ground) in a locking stage shell. The locking shell changes reliability, not the stakes: this is an AC power connection, identical in seriousness to a wall plug.',
+      'Three-conductor power cable (line, neutral, safety ground) in a locking stage shell. The locking shell makes the connection more reliable, but no less dangerous: this is AC power, so treat it as seriously as a wall plug.',
     pinouts: [
       {
         id: 'powercon_20a',
@@ -620,10 +620,10 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     locking: {
       method: 'twist_lock',
       howToConfirm:
-        'With the circuit de-energized: insert and twist until the latch clicks home; a locked connector will not rotate back without pressing the release. Confirm the click, then tug gently — this check belongs BEFORE power is applied, because a tug on an unlatched connector must never happen on a live line.',
+        'With the circuit de-energized: insert and twist until the latch clicks home; a locked connector will not rotate back unless you press the release. Confirm the click, then tug gently — this check belongs BEFORE power is applied, because a tug on an unlatched connector must never happen on a live line.',
     },
     directionality:
-      'This family separates power-in and power-out into differently keyed, color-coded connectors (power-in conventionally blue, power-out gray) so an energized output cannot be mated where an input belongs. If two parts do not go together, the answer is the correct part — never force, never adapt.',
+      'This family separates power-in and power-out into differently keyed, color-coded connectors (power-in conventionally blue, power-out gray) so an energized output cannot be mated where an input belongs. If two parts do not go together, get the correct part. Never force a connector, and never use an adapter.',
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
@@ -636,13 +636,13 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     ],
     limitations: [
       'No breaking capacity — must never be connected or disconnected under load',
-      'Not intermateable with the TRUE1 family despite the related name',
+      'Does not mate with the TRUE1 family, despite the related name',
       'Ratings and environmental capability are model-specific — the exact product’s documentation governs',
     ],
     commonMistakes: [
       'Assuming a loudspeaker twist-lock connector and a powerCON are interchangeable because they look and lock similarly — a loudspeaker connector is never used for AC power, and an AC power connector is never used for loudspeakers',
-      'Treating powerCON and TRUE1 as one system — they are separate, non-intermateable families',
-      'Breaking a powered connection “just this once” — this family has no breaking capacity; de-energize first is the rule, not a preference',
+      'Treating powerCON and TRUE1 as one system — they are separate families that do not mate',
+      'Disconnecting while the power is on “just this once” — this family has no breaking capacity, so always de-energize first',
       'Handling stage power connections in rain or standing water while energized',
       'Keeping a scorched or cracked connector in service',
     ],
@@ -651,17 +651,17 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
         otherId: 'powercon_true1',
         otherName: 'powerCON TRUE1',
         why: 'A separate connector family with different geometry and keying, despite the related name.',
-        consequence: 'They do not mate. Treat them as different connectors, not versions of one — the correct mating part is the only fix.',
+        consequence: 'They do not mate. Treat them as two different connectors, not two versions of the same one. The correct mating part is the only fix.',
       },
       {
         otherId: 'speakon_nl4',
         otherName: 'speakON loudspeaker connector',
-        why: 'The loudspeaker twist-lock family shares the insert-and-twist gesture and a similar shell style. speakON carries loudspeaker signal; powerCON carries AC power.',
+        why: 'The loudspeaker twist-lock family locks with the same insert-and-twist motion and has a similar shell style. speakON carries loudspeaker signal; powerCON carries AC power.',
         consequence:
-          'They are keyed differently and must never be adapted to each other. A mismade adapter would put AC voltage on loudspeaker wiring — equipment damage and electrical danger.',
+          'They are keyed differently and must never be adapted to each other. Any adapter between them would put AC voltage on loudspeaker wiring. That means equipment damage and electrical danger.',
       },
       {
-        otherName: 'Its own power-in vs power-out versions',
+        otherName: 'The other powerCON version (power-in vs power-out)',
         why: 'Input (blue) and output (gray) connectors within the family are keyed so they cannot cross-mate.',
         consequence: 'A cable that does not fit is telling you it is the wrong part. Never force or modify it.',
       },
@@ -670,17 +670,17 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Latch engages with a positive click and holds against a gentle tug',
       'Scorching, discoloration or pitting at the contacts — signs of connection under load or poor contact',
       'Cracked shell or damaged keyway',
-      'Strain relief tight; jacket undamaged into the boot',
+      'Strain relief tight; jacket undamaged where it enters the boot',
       'Correct family and direction (in vs out) for the socket it will mate with',
     ],
     basicTest:
-      'De-energized and disconnected at both ends only: continuity end-to-end per conductor and no continuity between conductors. Assembly, repair and termination are qualified-person work — a beginner’s test role is inspection and continuity on a dead cable.',
+      'Test only when the cable is de-energized and disconnected at both ends. You should read continuity end-to-end on each conductor and no continuity between conductors. Assembly, repair and termination are jobs for a qualified person only. A beginner may only inspect the cable and check continuity while it is dead.',
     safety: {
       level: 'mains',
       cautions: [
-        'This is an AC power connector. It is never a loudspeaker connector, whatever it visually resembles.',
+        'This is an AC power connector. It is never a loudspeaker connector, no matter how much it looks like one.',
         'De-energize before making or breaking the connection — this family has no breaking capacity.',
-        'Internal termination of any AC power connector is qualified-person work.',
+        'Internal termination of any AC power connector is a job for a qualified person only.',
         'Verify environmental ratings from the exact model’s documentation before any outdoor use, and keep energized connections out of rain and standing water.',
       ],
     },
@@ -714,7 +714,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     ],
     construction: 'ac_3c_grounded',
     constructionNote:
-      'Three-conductor power cable in a locking shell, like the original powerCON — but a physically different, non-intermateable connector family. The related name does not make the parts compatible.',
+      'Three-conductor power cable in a locking shell, like the original powerCON — but from a physically different connector family that does not mate with it. The related name does not make the parts compatible.',
     pinouts: [
       {
         id: 'true1',
@@ -739,31 +739,31 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     locking: {
       method: 'twist_lock',
       howToConfirm:
-        'With the circuit de-energized (the beginner default for every AC power connection): insert and twist until the latch clicks home; the connector should not rotate back without pressing the release. Confirm the click and tug gently before power is applied.',
+        'With the circuit de-energized (the beginner rule for every AC power connection): insert and twist until the latch clicks home; the connector should not rotate back without pressing the release. Confirm the click and tug gently before power is applied.',
     },
     directionality:
-      'Input and output versions are keyed differently so a live output socket and an equipment inlet cannot be confused. As with the original family: parts that do not fit are the wrong parts.',
+      'Input and output versions are keyed differently so a live output socket and an equipment inlet cannot be confused. As with the original family, parts that do not fit are the wrong parts.',
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
-        'Some TRUE1-style couplers are certified with breaking capacity — rated to be connected and disconnected under load. That property is model-specific: the exact product’s documentation governs, and it is never assumed from the shape. The beginner default remains: de-energize before making or breaking any AC power connection.',
+        'Some TRUE1-style connectors are certified with breaking capacity, which means they are rated to be connected and disconnected under load. This depends on the exact model: check that product’s documentation, and never assume breaking capacity from the shape. As a beginner, always de-energize before making or breaking any AC power connection.',
     },
     advantages: [
-      'Locking AC power connection designed as a true appliance coupler',
-      'Breaking capacity on models certified for it (model-specific — see documentation)',
+      'Locking AC power connection designed as a true appliance coupler (a cord connector that plugs into an equipment inlet)',
+      'Breaking capacity on models certified for it (check the exact model’s documentation)',
       'Sealed variants offer environmental protection when fully mated (model-specific)',
     ],
     limitations: [
-      'Not intermateable with the original powerCON family despite the related name',
+      'Does not mate with the original powerCON family, despite the related name',
       'Often a lower current rating than the original 20 A family (16 A on many models, though some carry a 20 A rating in the US — verify the exact model)',
-      'Every capability that matters (breaking capacity, outdoor rating) is model-specific, never assumed from the shell',
+      'Breaking capacity and outdoor rating depend on the exact model — never assume either one from the shell',
     ],
     commonMistakes: [
       'Assuming every TRUE1-style connector may be disconnected under load because “TRUE1 can do that” — breaking capacity belongs to specific certified models, and the habit of de-energizing first costs nothing',
-      'Forcing or adapting between TRUE1 and original powerCON — separate families, by design',
-      'Using a loudspeaker connector and an AC power connector interchangeably in any direction — never acceptable',
+      'Forcing TRUE1 and original powerCON together, or adapting one to the other — they are separate families by design',
+      'Using a loudspeaker connector for AC power, or an AC power connector for a loudspeaker — never acceptable',
       'Assuming outdoor capability without checking the exact model’s rating and confirming the connection is fully mated',
-      'Keeping a scorched, cracked or unsealed-when-it-should-seal connector in service',
+      'Keeping a connector in service when it is scorched or cracked, or when it no longer seals as it should',
     ],
     notInterchangeableWith: [
       {
@@ -775,27 +775,27 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       {
         otherId: 'speakon_nl4',
         otherName: 'speakON loudspeaker connector',
-        why: 'Similar twist-lock stagecraft, entirely different job: loudspeaker signal vs AC power.',
+        why: 'A similar twist-lock action, but an entirely different job: speakON carries loudspeaker signal, and TRUE1 carries AC power.',
         consequence:
-          'Never adapted to each other in either direction. AC power on loudspeaker wiring means equipment damage and electrical danger.',
+          'Never adapt one to the other, in either direction. AC power on loudspeaker wiring means equipment damage and electrical danger.',
       },
     ],
     inspectionPoints: [
       'Latch clicks home and resists a gentle tug',
       'Sealing surfaces (on sealed models) clean and undamaged',
-      'Contact scorching or pitting — evidence of load-breaking beyond the model’s rating or poor contact',
+      'Scorched or pitted contacts — signs of poor contact, or of disconnecting under load beyond the model’s rating',
       'Strain relief and jacket condition at the boot',
       'Correct family and direction for the mating socket',
     ],
     basicTest:
-      'De-energized and disconnected at both ends only: continuity end-to-end per conductor, no continuity between conductors. Termination and repair are qualified-person work.',
+      'Test only when the cable is de-energized and disconnected at both ends. Each conductor should have continuity from end to end, with no continuity between conductors. Termination and repair are jobs for a qualified person only.',
     safety: {
       level: 'mains',
       cautions: [
         'This is an AC power connector — never a loudspeaker connector.',
         'Breaking capacity is a certified, model-specific property. The beginner rule that is always safe: de-energize before making or breaking AC power connections.',
-        'Internal termination of any AC power connector is qualified-person work.',
-        'Outdoor use requires the exact model’s environmental rating and a fully mated connection; energized connectors never live in rain or standing water.',
+        'Internal termination of any AC power connector is a job for a qualified person only.',
+        'Outdoor use requires the exact model’s environmental rating and a fully mated connection. Always keep energized connectors out of rain and standing water.',
       ],
     },
     glossary: ['Neutrik powerCON TRUE1 Connector', 'Speakon'],
@@ -827,18 +827,18 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Routers, small synths and LED devices',
     ],
     constructionNote:
-      'Typically a light two-conductor cord — center conductor and surrounding return, often coaxial in construction. Nothing in the cord or the plug indicates voltage, polarity or current. Only the printed labels do — on the supply and beside the device jack.',
+      'Typically a light two-conductor cord, often coaxial in construction: a center conductor with the return conductor around it. Nothing in the cord or the plug indicates voltage, polarity or current. Only the printed labels do — on the supply and beside the device jack.',
     pinouts: [
       {
         id: 'dc_barrel_generic',
-        application: 'Low-voltage DC power — polarity is a per-device fact, never assumed',
+        application: 'Low-voltage DC power — polarity varies by device, so never assume it',
         carried: ['dc_power'],
         contacts: [
           {
             label: 'Center pin',
-            role: 'One DC pole — commonly positive, but never assumed; the device label governs',
+            role: 'One DC pole — commonly positive, but never assume it; go by the device label',
             ink: 'dcPos',
-            note: 'Diagram shows the common center-positive arrangement only. Center-negative devices are widespread — notably 9 V guitar pedals.',
+            note: 'The diagram shows only the common center-positive arrangement. Center-negative devices are widespread — notably 9 V guitar pedals.',
           },
           {
             label: 'Sleeve (barrel)',
@@ -848,7 +848,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
         ],
         confidence: 'equipment-dependent',
         verifyAgainst:
-          'The polarity symbol and voltage/current marking printed beside the device jack, and the supply’s output label — every item must match.',
+          'The polarity symbol and voltage/current marking printed beside the device jack, and the supply’s output label — voltage, DC or AC, and polarity must match, and the supply’s current rating must be at or above the device’s requirement.',
       },
     ],
     balanced: 'n/a',
@@ -856,14 +856,14 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     locking: {
       method: 'friction',
       howToConfirm:
-        'Seated to full depth. Friction only on the common form; threaded-collar locking variants exist on some equipment (equipment-dependent).',
+        'Push the plug in to its full depth. The common form holds by friction only; some equipment uses a locking version with a threaded collar.',
     },
     directionality:
       'The supply provides the plug; the device carries the jack. Polarity is marked with the center-dot symbol: a dot (the center pin) joined by a line to + or −, with a C-shaped arc (the sleeve) joined to the opposite sign. Center-positive and center-negative both exist; the device symbol and the supply symbol must match exactly.',
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
-        'A barrel connector has no negotiation and no breaking design — whatever the supply delivers hits the device the instant the tip touches. Verify voltage, DC type, polarity and current against the device label first, and prefer connecting the barrel before energizing the supply.',
+        'A barrel connector does not check with the device before power flows, and it is not designed to be connected or disconnected while live. Whatever the supply delivers hits the device the instant the tip touches. First verify the voltage, DC or AC, polarity and current against the device label, then connect the barrel before energizing the supply.',
     },
     advantages: [
       'Simple, compact and inexpensive',
@@ -871,21 +871,21 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Locking (threaded-collar) variants exist where retention matters',
     ],
     limitations: [
-      'Physical fit proves nothing — voltage, AC-vs-DC output, polarity, current capacity and BOTH barrel dimensions (outer and inner diameter, plus depth) must all match',
-      'Many near-identical sizes exist that partially or fully mate',
-      'Friction fit dislodges easily; a device that dims, resets or cuts out may just have a half-seated barrel',
+      'Physical fit proves nothing — voltage, AC-vs-DC output, polarity and ALL the barrel dimensions (outer diameter, inner diameter and depth) must match, and the supply’s current rating must be at or above what the device needs',
+      'There are many nearly identical sizes, and some partially or fully mate with the wrong jack',
+      'A plug held only by friction comes loose easily; a device that dims, resets or cuts out may just have a half-seated barrel',
     ],
     commonMistakes: [
       'Assuming center-positive — common but never guaranteed; 9 V guitar-pedal supplies are commonly center-NEGATIVE, the reverse of much other equipment',
       'Powering a device with “a barrel that fits” — matching plug size proves nothing about what the supply delivers',
       'Ignoring the polarity symbol printed beside the jack',
-      'Missing that some adapters output AC, not DC, from the same barrel — the label states which',
-      'Using a supply with a lower current rating than the device requires — brownouts, resets and unreliable behavior',
+      'Not noticing that some adapters put out AC, not DC, through the same kind of barrel plug — the label states which',
+      'Using a supply with a lower current rating than the device requires — this causes brownouts (dips in voltage), resets and unreliable behavior',
     ],
     notInterchangeableWith: [
       {
         otherName: 'Another barrel of nearly the same size',
-        why: 'Barrel plugs vary in outer diameter, inner (pin) diameter and depth; several near-sizes partially mate.',
+        why: 'Barrel plugs vary in outer diameter, inner (pin) diameter and depth; some plugs of nearly the same size partially mate.',
         consequence:
           'A near-fit makes intermittent contact — the device browns out or resets. A full fit with the wrong electrical spec is worse: wrong voltage, AC on a DC input, or reversed polarity can damage the device immediately.',
       },
@@ -893,7 +893,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
         otherName: 'A same-size barrel from a different adapter',
         why: 'The plug carries no electrical information; the label does. Identical plugs ship on 5 V, 9 V, 12 V, 19 V and higher supplies, in both polarities, and in AC-output versions.',
         consequence:
-          'Overvoltage or reversed polarity can permanently damage equipment; undervoltage or insufficient current makes it unreliable. Match every label item, every time.',
+          'Overvoltage or reversed polarity can permanently damage equipment; undervoltage or insufficient current makes it unreliable. Check every item on both labels, every time.',
       },
     ],
     inspectionPoints: [
@@ -903,12 +903,12 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Both labels legible: device requirement and supply output — voltage, DC (or AC), polarity symbol, current rating',
     ],
     basicTest:
-      'With the supply unplugged and disconnected: a continuity tester identifies which lead reaches the tip and which the sleeve on a bare-ended barrel cable. Voltage and polarity of a supply are label facts at this level — no live measurement in beginner work.',
+      'With the supply unplugged and disconnected, use a continuity tester on a bare-ended barrel cable to find which lead reaches the tip and which reaches the sleeve. Read a supply’s voltage and polarity from its label. Beginners never take live measurements.',
     safety: {
       level: 'low_voltage_power',
       cautions: [
-        'Low voltage does not mean no consequence — the wrong supply destroys equipment even where it cannot shock anyone.',
-        'Never open a power adapter: the AC side inside is qualified-person territory, and internal capacitors can hold charge after unplugging.',
+        'Low voltage can still do serious damage — the wrong supply destroys equipment even where it cannot shock anyone.',
+        'Never open a power adapter: the AC circuitry inside is a job for a qualified person only, and internal capacitors can hold charge after unplugging.',
         'Check both labels every time: device requirement and supply output — voltage, DC (or AC) type, polarity symbol, and a supply current rating at or above the device’s requirement.',
       ],
     },
@@ -930,7 +930,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     tier: 'core',
     carried: ['dc_power', 'hybrid_power_data'],
     typicalSources: [
-      'USB PD chargers and power banks',
+      'USB Power Delivery (PD) chargers and power banks',
       'Laptop and phone chargers with USB-C output',
       'Powered docks and hubs',
     ],
@@ -940,7 +940,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Small interfaces and mixers that accept USB-C power',
     ],
     constructionNote:
-      'One identical plug covers wildly different cables: 3 A vs 5 A power capability, USB 2.0-only vs full-featured data, and different supported wattage tiers — with capability declared by an electronic marker chip inside capable cables. The shape guarantees none of it; capability lives in the cable’s electronics and its verified rating.',
+      'Cables with the same plug can be very different: 3 A or 5 A power capability, USB 2.0-only or full-featured data, and different wattage limits. An electronic marker chip (e-marker) inside higher-rated cables reports what the cable can do. The shape does not tell you any of this, so go by the cable’s verified rating.',
     pinouts: [
       {
         id: 'usb_pd_power_path',
@@ -971,14 +971,14 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     channels: 'n/a',
     locking: {
       method: 'friction',
-      howToConfirm: 'Fully seated; the plug should sit without wobble. Friction retention only.',
+      howToConfirm: 'Push the plug in fully; it should sit without wobble. Only friction holds it in place.',
     },
     directionality:
-      'Reversible plug, and power direction is not fixed by the connector: source and sink roles are negotiated over the CC line, and capable devices can swap roles. Which end charges which is a negotiation outcome, not a connector property.',
+      'The plug is reversible, and the connector does not fix the power direction. The two ends use the CC line to agree which is the source and which is the sink, and some devices can swap roles. The plug itself does not tell you which end charges the other.',
     hotPlug: {
       policy: 'normally_fine',
       rationale:
-        'Designed for hot connection: VBUS sits at the 5 V default (or off) until the configuration channel negotiates roles and any higher power level. No de-energizing ritual is required for normal connect/disconnect.',
+        'Designed for hot connection: VBUS sits at the 5 V default (or off) until the configuration channel negotiates roles and any higher power level. You do not need to turn the power off first for normal connecting and disconnecting.',
     },
     advantages: [
       'One small reversible connector for power and data',
@@ -988,12 +988,12 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     limitations: [
       'Cable capability is invisible from the outside — power rating, e-marker and data class all vary behind one identical plug',
       'Charge-only and USB 2.0-only cables exist and look identical to full-featured ones',
-      'The advertised wattage requires all three parties to support it: source, cable and device',
+      'You get the advertised wattage only when all three support it: source, cable and device',
     ],
     commonMistakes: [
       'Assuming any USB-C cable delivers a charger’s full wattage — the cable is often the limiting component',
       'Assuming a cable that charges also carries data — charge-only cables exist',
-      'Blaming the device or charger when a substituted, known-rated cable would have fixed it',
+      'Blaming the device or charger before trying another cable with a known rating',
       'Buying by plug shape instead of certified rating',
     ],
     notInterchangeableWith: [
@@ -1005,7 +1005,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
           'A cable chosen for charging may not do a data job, and vice versa. Select cables by rated capability, never by shape.',
       },
       {
-        otherName: 'Legacy USB-A chargers behind an A-to-C cable',
+        otherName: 'Older USB-A chargers used with an A-to-C cable',
         why: 'USB-A sources cannot perform USB PD voltage negotiation.',
         consequence: 'The device charges slowly or not at all — a capability limit, not a fault.',
       },
@@ -1017,13 +1017,13 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Kinks at the plug boot',
     ],
     basicTest:
-      'No live measurement at this level. The practical check is substitution and labeling: certified cables carry verifiable ratings, and swapping in a known-rated cable isolates cable faults before equipment gets blamed.',
+      'Do not take live measurements at this level. Instead, check the rating on a certified cable, or swap in a cable with a known rating. If the problem goes away with the other cable, the first cable was at fault, not the equipment.',
     safety: {
       level: 'low_voltage_power',
       cautions: [
         'USB PD can negotiate tens of volts and substantial current — enough that a damaged cable or connector can heat up. Discard cables with bent shells, scorched contacts or melted strain relief.',
         'Use certified cables for high-wattage charging; an uncertified cable may misreport what it can carry.',
-        'Never open a charger — the AC side inside is qualified-person territory.',
+        'Never open a charger — the AC circuitry inside is a job for a qualified person only.',
       ],
     },
     glossary: [],
@@ -1056,34 +1056,34 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
     ],
     construction: 'ethernet_4pair',
     constructionNote:
-      'The same 8P8C plug and four-pair cable may carry data only, or data plus DC power — nothing visible on the connector or cable shows which. Port labeling and equipment documentation govern.',
+      'The same 8P8C plug and four-pair cable may carry data only, or data plus DC power — nothing visible on the connector or cable shows which. To find out, check the port label and the equipment’s documentation.',
     pinouts: [
       {
         id: 'poe_pairs',
-        application: 'DC power carried on the data pairs (recognition view)',
+        application: 'DC power carried on the data pairs (recognition only)',
         carried: ['hybrid_power_data'],
         contacts: [
           {
             label: 'Pair 1-2',
-            role: 'Data pair; carries one side of the PoE supply in Mode A and in four-pair (802.3bt) operation',
+            role: 'Data pair; carries one side of the PoE supply in Mode A (power on pairs 1-2 and 3-6) and in four-pair (802.3bt) operation',
             ink: 'dataA',
             note: 'Power rides both wires of each pair together (common-mode), through the port’s transformers — so data and power share the same conductors.',
           },
           {
             label: 'Pair 3-6',
-            role: 'Data pair; the other side of the Mode A supply',
+            role: 'Data pair; carries the other side of the supply in Mode A and four-pair operation',
             ink: 'dataB',
           },
           {
             label: 'Pair 4-5',
-            role: 'Data pair (gigabit); carries one side of the supply in Mode B and four-pair operation',
+            role: 'Data pair (gigabit); carries one side of the supply in Mode B (power on pairs 4-5 and 7-8) and in four-pair operation',
             ink: 'dcPos',
           },
           {
             label: 'Pair 7-8',
-            role: 'Data pair (gigabit); the other side of the Mode B supply',
+            role: 'Data pair (gigabit); carries the other side of the supply in Mode B and four-pair operation',
             ink: 'dcNeg',
-            note: 'The PSE chooses Mode A or Mode B; compliant powered devices accept either mode and either polarity.',
+            note: 'The PSE (power sourcing equipment) chooses Mode A or Mode B; compliant powered devices accept either mode and either polarity.',
           },
         ],
         confidence: 'standard',
@@ -1096,11 +1096,11 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       howToConfirm: 'The tab clicks home; a gentle pull without pressing the tab should not release the plug.',
     },
     directionality:
-      'Power flows from the PSE (switch or injector) to the PD (powered device) — and only after detection: a compliant PSE probes for a valid PD signature before applying operating voltage. An unpowered data device on a compliant PoE port is left unpowered.',
+      'Power flows from the PSE (switch or injector) to the PD (powered device) — and only after detection: a compliant PSE checks for a valid PD signature (a set resistance that says the device accepts power) before applying operating voltage. A data-only device on a compliant PoE port gets data but no power from the port.',
     hotPlug: {
       policy: 'normally_fine',
       rationale:
-        'PoE is designed for hot connection — compliant equipment detects and negotiates before applying power. One refinement at the high end: unplugging under a heavy 802.3bt-class load draws a small arc at the contacts that wears them over time — where practical, power down the powered device or disable the port before disconnecting high-power runs. The rule that stands regardless: never handle exposed conductors of an energized run; unplug the source end before any work on the cable itself.',
+        'PoE is designed for hot connection: compliant equipment detects and negotiates before applying power. High-power runs need extra care. Unplugging under a heavy 802.3bt-class load draws a small arc that wears the contacts over time, so where practical, power down the powered device or disable the port before disconnecting. Two rules always apply: never handle exposed conductors of an energized run; unplug the source end before any work on the cable itself.',
     },
     advantages: [
       'One cable delivers both network data and DC power',
@@ -1108,13 +1108,13 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Standardized classes span from a few watts to roughly 90 W at the source',
     ],
     limitations: [
-      'Delivered wattage depends on the class of both ends, and cable quality/length erodes headroom at the high end',
+      'Delivered wattage depends on the class of both ends, and a long or low-quality cable loses more of it at high power',
       'Passive (non-negotiating) injectors exist outside the standards and bypass the protection that detection provides',
-      'High-class PoE in large cable bundles accumulates heat — installation guidance applies',
+      'High-power PoE heats up large cable bundles — follow the installation guidance',
     ],
     commonMistakes: [
       'Assuming every Ethernet port supplies power — most do not, and nothing about the connector shows it',
-      'Using a passive injector on equipment that never asked for power — compliant PSEs protect via detection; passive injectors apply voltage blindly and can damage non-PoE devices',
+      'Using a passive injector on equipment that is not made for it — a compliant PSE checks the device first, but a passive injector applies voltage without checking and can damage non-PoE devices',
       'Counting the source’s wattage as the wattage available at the device — cable losses reduce it',
       'Splicing, terminating or probing the conductors of a run that may be energized',
     ],
@@ -1122,32 +1122,32 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       {
         otherId: 'ethernet_8p8c',
         otherName: 'Ordinary (data-only) Ethernet',
-        why: 'Identical connector and cable; nothing visible marks a powered port.',
+        why: 'Identical connector and cable; nothing on the connector or cable shows that a port is powered.',
         consequence:
-          'Data-only gear on a compliant PoE port is safe — detection withholds power unless the device shows a valid PoE signature (a set resistance that says it accepts power). The real risk concentrates in non-compliant passive injectors, which skip detection entirely.',
+          'Data-only gear on a compliant PoE port is safe — detection withholds power unless the device shows a valid PoE signature (a set resistance that says it accepts power). The real risk comes from non-compliant passive injectors, which skip detection entirely.',
       },
       {
         otherId: 'ethercon_style',
         otherName: 'Ruggedized (etherCON-style) shells',
         why: 'The same 8P8C connection inside a locking stage shell.',
         consequence:
-          'Electrically the same connection — the shell changes durability and retention, not whether power is present on the pairs.',
+          'Electrically the same connection — the shell makes the connector tougher and harder to pull out. It does not change whether power is present on the pairs.',
       },
     ],
     inspectionPoints: [
-      'Latch tab intact — a broken tab means intermittent connection, which matters more when power rides the pairs',
+      'Latch tab intact — a broken tab can cause an intermittent connection, which matters more when the pairs carry power',
       'Bent or corroded contacts in jacks and plugs',
-      'Jacket damage anywhere along a powered run — a compromised conductor carrying PoE current can heat at the fault',
+      'Jacket damage anywhere along a powered run — a damaged conductor carrying PoE current can heat up at the damaged spot',
       'Boot and strain relief condition at both ends',
     ],
     basicTest:
-      'De-energized only: a standard network cable tester verifies pin-to-pin continuity and pairing on an unpowered run. Never open, splice or probe conductors of a run that may be powered — unplug the source end first.',
+      'Test only when the run is de-energized. A standard network cable tester then checks pin-to-pin continuity and pairing on the unpowered run. Never open, splice or probe conductors of a run that may be powered — unplug the source end first.',
     safety: {
       level: 'low_voltage_power',
       cautions: [
         'PoE operates at roughly 44–57 V DC. Shock risk in dry conditions is low, but the working rule stands: never handle exposed conductors of an energized run — unplug the source end first.',
-        'Bundles carrying many high-class PoE runs accumulate heat; follow installation guidance on bundle sizes.',
-        'A damaged jacket on a powered run concentrates heating at the fault — repair means replacing the cable, done unpowered.',
+        'Bundles of many high-power PoE runs build up heat; follow installation guidance on bundle sizes.',
+        'A damaged jacket on a powered run can make the cable heat up at the damaged spot. Always replace the whole cable, and do it with the power off.',
       ],
     },
     glossary: [],

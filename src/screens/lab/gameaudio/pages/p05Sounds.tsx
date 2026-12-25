@@ -121,7 +121,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
     id: 'play',
     label: 'PLAY',
     valueLabel: `${tried} TRIED`,
-    valueA11y: `${tried} kinds of sound played on this visit`,
+    valueA11y: `kinds of sound played on this visit: ${tried}`,
     render: () => <PlayTray />,
   };
   const soloKey: DockParam = {
@@ -147,7 +147,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         initialParam: 'master',
         hud: 'cats',
         readouts: [
-          { k: 'SOLO', v: soloWord, vA11y: solo === null ? 'no category is soloed' : `only ${soloWord.toLowerCase()} is playing`, flex: 1.4 },
+          { k: 'SOLO', v: soloWord, vA11y: solo === null ? 'no category is soloed' : `only the ${soloWord.toLowerCase()} category is playing`, flex: 1.4 },
           // the alarm ALONE: its own computed level, or SILENT / MUTED while the
           // mix shuts it out (bug test 2026-11-13, B-S2-04 / B-S2-05: on the strip
           // it shares the LOCAL cell with the far louder fountain). A wider cell,
@@ -172,15 +172,15 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
-        <Do parts={['Open PLAY and switch SCENE on.', 'Press STEP, OPEN DOOR, CRATE, GUIDE LINE and INTERFACE. The tray’s top shows the guide’s words and the newest log lines.']} />
-        <P>After OPEN DOOR and after CRATE, one press starts two parts: the door and, one second later, its loose latch; the impact, then its debris. One designed sound can be several files and several voices.</P>
+        <Do parts={['Open PLAY and switch SCENE on.', 'Press STEP, OPEN DOOR, CRATE, GUIDE LINE and INTERFACE. The top of the tray shows the guide’s words and the newest log lines.']} />
+        <P>One press of OPEN DOOR starts two parts: the door and, one second later, its loose latch. One press of CRATE also starts two: the impact, then its debris. One designed sound can be several files and several voices.</P>
         <Caption state={s} />
         <ActivityLog state={s} lines={6} />
       </Step>
       <Step n={3}>
         <Do parts={['In PLAY, switch ALARM on.', 'Open SOLO and pick AMBIENCE.', 'In SOLO, pick EFFECTS.']} />
-        <P>SOLO plays one category alone: AMBIENCE, EFFECTS, DIALOGUE or INTERFACE. A category is also called a bus. On the strip, a kind the solo shuts out entirely reads SILENT. The ALARM readout shows the alarm’s own level, and SILENT when the solo shuts it out.</P>
-        <P>With AMBIENCE alone, the wind and the fountain stay and the alarm is gone. The alarm comes from one object, the generator, so it is in EFFECTS.</P>
+        <P>SOLO plays one category alone: AMBIENCE, EFFECTS, DIALOGUE or INTERFACE. A category is also called a bus. On the strip, any kind of sound that SOLO shuts out completely reads SILENT. The ALARM readout shows the alarm’s own level, and SILENT when the solo shuts it out.</P>
+        <P>With AMBIENCE alone, the wind and the fountain stay and the alarm is gone. The generator makes the alarm, so the alarm is in EFFECTS. AMBIENCE holds the sounds of the place itself, and here that includes the fountain.</P>
         <P>Where you stand, the alarm is quieter than the fountain. With the door closed it is also dull. Yet its message matters most: the generator is overheating. Importance comes from what a sound tells the player, not from its loudness or its family.</P>
         <Note tone="mistake">Calling every environmental sound unimportant background. A quiet sound from the world can be the one the player most needs to hear.</Note>
       </Step>
@@ -191,7 +191,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       <Step n={5}>
         <UnderstandingCheck
           eyebrow=""
-          question="A quiet beeping comes from a machine at the far side of a level. It means the machine is about to fail. How does the audio team treat it?"
+          question="A quiet beeping comes from a machine at the far side of a game level. It means the machine is about to fail. How does the audio team treat it?"
           options={[
             'As an important sound, because of what it tells the player',
             'As background, because it comes from the environment',

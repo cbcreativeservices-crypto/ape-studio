@@ -296,7 +296,7 @@ function aliasEvidence(): Evidence17[] {
 const evidenceFor = (symptom: number): Evidence17[] => (symptom === 1 ? aliasEvidence() : []);
 
 /** The card's one line in the SAMPLING view: what it is and where it works, true at every setting. */
-export const SAMPLING_CARD_LINE = 'Tap VIEW and pick BLOCKS to work a card.';
+export const SAMPLING_CARD_LINE = 'Tap VIEW and pick BLOCKS to trace a symptom.';
 
 /** The BLOCK key's option labels, as the dock prints them. */
 const BLOCK_LABEL: Readonly<Record<string, string>> = Object.fromEntries(
@@ -364,17 +364,17 @@ function samplingView(v: BenchValues): Model17 {
         ? ['e17_filter_out_low', base]
         : [base];
   const bezel: BezelItem[] = [
-    { k: 'RATE', v: rate, vA11y: `the converter samples ${rate}, ${sv.sampleRateHz} times a second` },
+    { k: 'RATE', v: rate, vA11y: `the converter samples at ${rate}, ${sv.sampleRateHz} times a second` },
     { k: 'IN', v: inL, vA11y: `${inL} going in` },
     { k: 'OUT', v: outL, vA11y: sv.outHz === null ? 'nothing comes out: the rebuilt wave is a flat line' : `${outL} coming out${sv.aliased ? ', a false frequency' : ''}` },
-    { k: 'ADC', v: sv.clipped ? 'OVER' : 'BELOW FS', flex: sv.clipped ? ADC_FLEX_HOT : ADC_FLEX, vA11y: sv.clipped ? `over: the samples pass the converter's ${fsL} full scale` : `the samples stay below the converter's ${fsL} full scale` },
+    { k: 'ADC', v: sv.clipped ? 'OVER' : 'BELOW FS', flex: sv.clipped ? ADC_FLEX_HOT : ADC_FLEX, vA11y: sv.clipped ? `over: the signal passes the converter's ${fsL} full scale` : `the samples stay below the converter's ${fsL} full scale` },
   ];
-  if (sv.clipped) bezel.push({ k: 'VOLUME', v: downL, flex: VOLUME_FLEX, vA11y: `the lower graph is turned down by ${downL}` });
+  if (sv.clipped) bezel.push({ k: 'VOLUME', v: downL, flex: VOLUME_FLEX, vA11y: `the lower graph is turned down: ${downL}` });
   const filterWords = filter === 'in' ? 'with the anti-alias filter IN' : 'with the anti-alias filter OUT';
   const summary = sv.removed
     ? `SAMPLING view: a ${inL} test signal goes in ${filterWords}, sampled at ${rate}. The filter removes everything above ${fmtHertz(sv.cutoffHz)}, so every sample is zero and the rebuilt wave is a flat line.`
     : `SAMPLING view: a ${inL} test signal goes in ${filterWords}, sampled at ${rate}, and the rebuilt wave reads ${outL}${sv.aliased ? ', a false frequency' : ''}.${
-        sv.clipped ? ` The signal passes the converter's ${fsL} full scale, so those samples are written as full scale, and a lower graph shows the same samples turned down afterward to half their level, ${downL}.` : ''
+        sv.clipped ? ` The signal passes the converter's ${fsL} full scale, so every sample past it is written as full scale, and a lower graph shows the same samples turned down afterward to half their level, ${downL}.` : ''
       }`;
   return {
     states,
@@ -435,8 +435,8 @@ function blocksView(v: BenchValues): Model17 {
     { k: 'ADC IN', v: adcIn, vA11y: `${adcIn} peak at the converter's input` },
     { k: 'ADC', v: over ? 'OVER' : 'BELOW FS', flex: ADC_FLEX, vA11y: over ? `over: the converter's input is past its ${fsL} full scale` : `below the converter's ${fsL} full scale` },
   ];
-  const resultWords = c.resultStateId ? ` ${stateLabel(c.resultStateId)}.` : '';
-  const summary = `BLOCKS view: the input stage, the anti-alias filter${filterOut ? ' (bypassed)' : ''}, the analog-to-digital converter, digital processing, the digital-to-analog converter, the reconstruction filter and the output buffer, with the clock feeding both converters. The analog-to-digital converter's input peak is ${adcIn}${over ? `, past its ${fsL} full scale, so it shows OVER` : `, below its ${fsL} full scale`}.${resultWords} The symptom card reads: ${stateLabel(c.stateId)}.`;
+  const resultWords = c.resultStateId ? ` The result of your last pick: “${stateLabel(c.resultStateId)}.”` : '';
+  const summary = `BLOCKS view: the input stage, the anti-alias filter${filterOut ? ' (bypassed)' : ''}, the analog-to-digital converter, digital processing, the digital-to-analog converter, the reconstruction filter and the output buffer, with the clock feeding both converters. The analog-to-digital converter's input peak is ${adcIn}${over ? `, past its ${fsL} full scale, so it shows OVER` : `, below its ${fsL} full scale`}.${resultWords} The symptom card now says “${stateLabel(c.stateId)}.”`;
   return {
     states,
     bezel,

@@ -43,7 +43,7 @@ export const BINAURAL_SCREEN_GUIDES: Record<BinauralScreenId, ScreenGuide> = {
     },
     seeing: [
       'You’re looking down on your head, facing FRONT 0° (up). BEHIND ±180° is at the bottom, +90° right, −90° left. Rings mark each meter out to 4 m.',
-      'Up to three speaker objects: 1 amber, 2 green, 3 blue. A dim one is OFF; the selected one has the thicker ring. At first only 1 is ON: pink noise at −60°, 1.5 m.',
+      'Up to three sound objects: 1 amber, 2 green, 3 blue. A dim one is OFF; the selected one has the thicker ring. At first only 1 is ON: pink noise at −60°, 1.5 m.',
       'OBJ, AZ, DIST and ITD describe the selected object. ITD is how much later the far ear hears it, in µs.',
     ],
     control: [
@@ -51,24 +51,24 @@ export const BINAURAL_SCREEN_GUIDES: Record<BinauralScreenId, ScreenGuide> = {
       'The AZ fader (−180° to +180°, 0° = front) and the DIST fader (0.5–4.0 m) move the selected object.',
       'OBJ opens SOUND OBJECTS: pick 1, 2 or 3; the ON/OFF chip switches the selected one. SRC opens SOURCE TYPE: TONE, PINK or WHITE; TONE adds TONE FREQUENCY (Hz): 250, 440, 880 or 2000.',
       '▶ (top right) plays every object that is ON. Long-press a key or readout for its lesson entry; ⤢ FULL SCREEN enlarges the stage.',
-      'In LAB NOTES, read 🎧 HEADPHONES REQUIRED, THE TWO CUES and THE MIX, HONESTLY, then answer two CHECK YOURSELF questions.',
+      'In LAB NOTES, read 🎧 HEADPHONES REQUIRED, THE TWO CUES and THE MIX LEVEL, then answer two CHECK YOURSELF questions.',
     ],
     changes: [
       'The far ear hears the sound later (ITD): up to 656 µs at ±90°, for a head 17.5 cm across.',
-      'It also hears it quieter (the same at all frequencies, to −8 dB at the side) and darker: the head blocks highs. THE TWO CUES shows both.',
-      'A round head is the same front and back: 30° and 150° read alike; behind only darkens a little.',
+      'That ear also hears it quieter (down to −8 dB at the side, at all frequencies) and darker: the head blocks highs.',
+      'A round head is the same front and back, so ITD matches at 30° and 150°. Sounds behind are only a little darker.',
       'DIST sets level: half the distance, 6 dB louder, unless the mix’s limit turns it down.',
     ],
     teaches: [
       'How two ears place a sound: a time difference (ITD) and a level-and-tone difference (ILD, the head shadow).',
       'Why binaural needs headphones: on speakers each ear hears both channels and the cues mix in the air.',
-      'Why front/back and up/down stay vague: those cues come from the outer ear (pinna), which time and level alone can’t give.',
+      'Why front/back and up/down stay vague: those cues come from the outer ear (pinna), and time and level alone can’t give them.',
       'A stereo PAN changes level only; binaural adds time and shadow.',
     ],
     tryThis: [
       'Slide AZ to +90°: AZ reads +90° right and ITD 656 µs, the most a head this size gives. Back to 0°: ITD 0 µs, both ears at once.',
       'Set AZ to +30° (ITD 261 µs), then to +150°: ITD reads 261 µs again. The time cue is the same in front and behind.',
-      'With only object 1 on and ▶ playing, slide DIST to 0.5 m: THE MIX, HONESTLY shows Bus norm 0.79. Closer is louder, so the whole mix is turned down to stay under its limit.',
+      'With only object 1 on and ▶ playing, slide DIST to 0.5 m: THE MIX LEVEL shows Bus norm 0.79. Closer is louder, so the whole mix is turned down to stay under its limit.',
     ],
   },
 
@@ -112,19 +112,19 @@ export const BINAURAL_SCREEN_GUIDES: Record<BinauralScreenId, ScreenGuide> = {
     },
     seeing: [
       'CHECK YOUR UNDERSTANDING and the lab’s title, then four questions: what ITD is, the head shadow, why headphones, and why no up or down.',
-      'Each card has a question and its choices. A right answer turns green and its number becomes ✓; CORRECT heads the explanation, NOT QUITE — TRY ANOTHER a pointer.',
-      'When all are right: Every question answered correctly — the check is passed.',
+      'On each card, a right answer turns green, the number becomes ✓, and CORRECT appears above the explanation. A wrong one shows NOT QUITE — TRY ANOTHER above a hint.',
+      'When all are right, the screen says “Every question answered correctly — the check is passed.”',
     ],
     control: [
-      'Tap a choice. A wrong one shows a pointer in amber (a second wrong pick adds the explanation); pick another right away.',
-      'A right one locks green and shows why. The choices are shuffled, so position never gives the answer away.',
+      'Tap a choice. A wrong one shows a hint in amber (a second wrong pick adds the explanation); you can pick another right away.',
+      'A right one turns green, locks and shows why it is right. The choices are shuffled, so position never gives the answer away.',
       'Answers already right stay right if you switch to LEARN or EXPLORE and come back. If you leave the lab before every answer is right, the check starts over.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what’s left in this lab, and the way back to labs.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what’s left in this lab and the way back to labs.',
     ],
     changes: [
-      'A right answer shows its explanation; a wrong one points you back to what to look at, so each question teaches you something.',
+      'A right answer shows its explanation; a wrong one tells you what to look at again, so each question teaches you something.',
       'Get all four right and the check is passed.',
-      'A pass is kept: come back later and the check shows as already cleared.',
+      'A pass is kept: come back later and the check shows as already passed.',
     ],
     teaches: [
       'What ITD is, and how large the time gap between your ears can get.',
@@ -147,11 +147,11 @@ export const BINAURAL_SCREEN_GUIDES: Record<BinauralScreenId, ScreenGuide> = {
 export const BINAURAL_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'Where you stand in the Binaural Panner lab: whether the check is passed, what is left, and how to get back to the stage to keep listening.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
-    'Under Where you are: the lab’s name, then WHAT’S LEFT, or LAB COMPLETE once you pass the check. If your saved progress can’t be read, it says YOUR PROGRESS.',
-    'While the check is still to do, one row shows: CHECK · Understanding check. Once passed, it folds into a ✓ CREDITED line (✓ DONE when you’re not signed in); REVIEW ▾ shows it.',
+    'Under “Where you are” is the lab’s name, then WHAT’S LEFT, or LAB COMPLETE once you pass the check. If your saved progress can’t be read, you see YOUR PROGRESS.',
+    'While the check is still to do, one row shows: CHECK · Understanding check. Once passed, it folds into a ✓ CREDITED line (✓ DONE when you’re not signed in); REVIEW ▾ opens it.',
     'The line under the title says what’s left and whether your work is saved.',
   ],
   control: [
@@ -161,7 +161,7 @@ export const BINAURAL_END_GUIDE: ScreenGuide = {
   ],
   changes: [
     'The check counts once every answer is right.',
-    'If you’re signed out, the line under the title says whether signing in can still keep it.',
+    'If you’re signed out, the line under the title says whether you can still save your progress by signing in.',
   ],
   teaches: [
     'Two ear cues place a sound left or right: a time difference (ITD) and a level-and-tone difference (the head shadow).',

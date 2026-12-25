@@ -34,16 +34,16 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     control: [
       'TRY IT: eight cards, each a fictional device and what it would be plugged into. Tap an answer on a card to see its reason.',
       'A card marked STOP-WORK DECISION is one where a wrong answer puts people at risk; the reason for a wrong pick shows in a red STOP WORK box.',
-      'QUICK CHECKS: three at the end of the page. A wrong answer explains itself and never locks the card.',
+      'QUICK CHECKS: three at the end of the page. A wrong answer shows you the reason and never locks the card.',
     ],
     changes: [
       'Each answer you pick shows why it is right or wrong. Once you find the right one, every choice’s reason appears.',
       'Answer every quick check correctly and the lesson counts as done.',
     ],
     teaches: [
-      'Match the whole label: voltage, frequency, AC or DC, polarity, current and connector. One mismatch rejects a supply.',
-      'A travel adapter changes plug shape only. The current rating of a matching supply is what it can deliver, not what it forces.',
-      'Class II gear is built without a ground pin; a Class I device missing one leaves service.',
+      'Match the whole label: voltage, frequency, AC or DC, polarity, current and connector. One mismatch is enough to rule out a supply.',
+      'A travel adapter changes plug shape only. The current rating of a matching supply is the most it can deliver, not what it forces into the device.',
+      'Class II gear is built without a ground pin; a Class I device with a missing ground pin must be taken out of service.',
     ],
     tryThis: [
       'On “12 V DC device: pick the supply”, try Supply A first and read why 1 A is not enough, then find the supply where every item matches.',
@@ -55,23 +55,23 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
   l05_faults_protection: {
     intro: {
       learning: 'What a breaker or fuse, a GFCI / RCD and a surge protective device each watch for, and how to judge a cord or plug before anyone uses it.',
-      start: 'Look at THE DRAWING: three devices, each with what it watches. Then go to INSPECTION CARDS under TRY IT and choose KEEP, REMOVE or ESCALATE on the first card.',
+      start: 'Look at THE DRAWING: three devices, each with what it watches for. Then go to INSPECTION CARDS under TRY IT and choose KEEP, REMOVE or ESCALATE on the first card.',
     },
     seeing: [
-      'THE DRAWING: a breaker or fuse, a GFCI / RCD and a surge protective device, each with what it watches. Below, a simple path: L out, N back, PE from the chassis to the source, and a dashed LEAKAGE PATH.',
+      'THE DRAWING: a breaker or fuse, a GFCI / RCD and a surge protective device, each with what it watches for. Below, a simple path: L out, N back, PE from the chassis to the source, and a dashed LEAKAGE PATH.',
       'Then the inspection points on a cord and the three verdicts. The KEY in the frame names each part.',
     ],
     control: [
       'INSPECTION CARDS: seven cards from a load-in (bringing the gear into the venue and setting it up). Choose KEEP, REMOVE or ESCALATE on each one.',
-      'MATCH THE PROTECTION: four cards that match a fault to the device that answers it.',
+      'MATCH THE PROTECTION: four cards where you match a fault to the device that protects against it.',
       'A card marked STOP-WORK DECISION explains an unsafe answer in a red STOP WORK box. QUICK CHECKS: three at the end of the page.',
     ],
     changes: [
-      'Each pick shows its reason. REMOVE is for damage with nothing live; ESCALATE is for damage that is still powered, hot or wet: everyone keeps clear first.',
-      'A GFCI / RCD watches for current out not equal to current back. A short from line to neutral keeps those two currents equal, so a GFCI / RCD may not trip.',
+      'Each pick shows its reason. REMOVE is for damaged gear with nothing live; ESCALATE is for damaged gear that is still powered, hot or wet: everyone keeps clear first.',
+      'A GFCI / RCD watches for a difference between the current going out and the current coming back. A short from line to neutral keeps those two currents equal, so a GFCI / RCD may not trip.',
     ],
     teaches: [
-      'No one device watches for everything: too much current, an imbalance and voltage spikes are different problems.',
+      'No single device watches for everything: too much current, an imbalance and voltage spikes are different problems.',
       'A breaker protects wiring and may not trip at a current that can hurt a person.',
       'Damaged gear stays out of service even when it powers on; repair and testing are for a qualified person.',
     ],
@@ -88,12 +88,12 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       start: 'Tap the letter A on the stage plan to open Route A’s card, or pick it from ROUTES under the plan. Answer it correctly, then read the RISK LABEL.',
     },
     seeing: [
-      'A top-down stage plan: the mic line has four routes, A to D, each in its own lane. Power is drawn apart: the LIGHTING FEEDER, the dimmer rack, the POWER TRAY and the POWER REEL.',
+      'A top-down stage plan: the mic line has four routes, A to D, each in its own lane. Power is drawn separately: the LIGHTING FEEDER, the dimmer rack, the POWER TRAY and the POWER REEL.',
       'The guitar’s unbalanced cable goes to a DI; the DI’s balanced line has its own lane. The RISK LABEL box gives risk in words, never a number.',
     ],
     control: [
-      'Tap a route letter on the plan, the DI, the POWER TRAY or the POWER REEL to open that card. ROUTES under the plan opens the same cards without the drawing.',
-      'Answer the open card to see the reason for your choice. WHAT THE ROUTING MODEL SAYS appears once the card is answered correctly.',
+      'Tap a route letter on the plan, the DI, the POWER TRAY or the POWER REEL to open its card. ROUTES under the plan opens the same cards without the drawing.',
+      'Answer the open card to see why your choice is right or wrong. WHAT THE ROUTING MODEL SAYS appears once the card is answered correctly.',
       'QUICK CHECKS: three at the end of the page.',
     ],
     changes: [
@@ -101,9 +101,9 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       'Once its card is answered correctly, the RISK LABEL shows the model’s words: LOWER RISK or HIGHER RISK, ESCALATE: NO ALLOWED ROUTE, or (the power reel) A HEAT ISSUE, NOT NOISE. On “A long line from the stage”, the RISK LABEL and WHAT THE ROUTING MODEL SAYS show the result of the option you picked.',
     ],
     teaches: [
-      'Long, close parallel runs beside power pick up the most; distance and a short right-angle crossing pick up much less.',
+      'Long runs close beside a power cable pick up the most noise. Runs farther away, and short crossings at a right angle, pick up much less.',
       'A shield helps against electric fields but does little against low-frequency magnetic fields.',
-      'Balanced lines reject a lot, not everything. When no allowed route exists, escalate.',
+      'Balanced lines reject a lot of noise, but not all of it. When no allowed route exists, escalate.',
     ],
     tryThis: [
       'Open Route A, then Route B, answering each correctly: the RISK LABEL goes from HIGHER RISK to LOWER RISK as the route moves away from the feeder.',
@@ -118,7 +118,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       start: 'Read the first box of THE DRAWING, HAZARD CHECK. Then open the first case under CASES and read its EVIDENCE before you pick a first step.',
     },
     seeing: [
-      'THE DRAWING is a fault tree. HAZARD CHECK is always first: hazard found leads to STOP WORK; no hazard leads to EVIDENCE, the ONE-VARIABLE TEST and VERIFY AND DOCUMENT.',
+      'THE DRAWING is a fault tree. HAZARD CHECK is always first. “Hazard found” leads to STOP WORK; “no hazard” leads to EVIDENCE, the ONE-VARIABLE TEST and VERIFY AND DOCUMENT.',
       'The KEY in the frame names every box, the stop-work path and its symbol.',
     ],
     control: [
@@ -131,13 +131,13 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       'There is no timer. What matters is the order of your reasoning.',
     ],
     teaches: [
-      'A shock, tingle, smoke, heat, wet gear, a damaged cord or repeated trips stop all audio work.',
+      'Stop all audio work for a shock, a tingle, smoke, heat, wet gear, a damaged cord, or a breaker or GFCI / RCD that keeps tripping.',
       'With no hazard: mute, disconnect what the test does not need, observe, and change one variable at a time.',
       'Verify the fix and write it down. Faults inside equipment go to a qualified technician.',
     ],
     tryThis: [
       'Open “Buzz with the laptop on its charger” and try changing everything at once: read why one variable at a time gives evidence you can use.',
-      'Open the shock case: only the stop choice can be picked until you choose it.',
+      'Open the shock case and pick the choice that stops the work. The other choices stay closed until you do.',
     ],
   },
 
@@ -187,8 +187,8 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       'TAKE IT AGAIN clears your answers for a new attempt, as often as you like. There is no timer.',
     ],
     changes: [
-      'After you submit, YOUR RESULT shows how many are correct and whether every stop-work decision is.',
-      'Under TO REVIEW, each decision you missed shows your answer’s reason, the reason for the right answer and a link to the lesson that teaches it.',
+      'After you submit, YOUR RESULT shows how many decisions are correct and whether you got every stop-work decision right.',
+      'Under TO REVIEW, each decision you missed shows why your answer was wrong, the reason for the right answer and a link to the lesson that teaches it.',
     ],
     teaches: [
       'A pass needs at least 12 correct and every stop-work decision correct, on the same attempt.',

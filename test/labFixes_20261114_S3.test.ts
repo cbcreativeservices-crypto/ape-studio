@@ -10,6 +10,8 @@
  * LAB_BEGINNER_AUDIT_REPORT.md, section 3 rows 3, 6, 7, 8, 9.
  *
  * Every test below fails on the code before the fix.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -182,7 +184,7 @@ describe('row 8 · trays', () => {
   it('a stray tap never resets work: the in-tray reset needs a second tap within 3 s', () => {
     const t = code('screens/lab/rack/DockTray.tsx');
     assert.match(t, /export const RESET_ARM_MS = 3000;/);
-    assert.match(t, /export const RESET_ARMED_TEXT = 'TAP AGAIN TO RESET';/);
+    assert.match(t, /export const RESET_ARMED_TEXT = 'TAP AGAIN TO CONFIRM';/);
     assert.match(t, /if \(!resetArmed\) \{\s*setResetArmed\(true\);[\s\S]{0,120}return;\s*\}\s*setResetArmed\(false\);\s*param\.onReset\?\.onPress\(\);/);
     assert.doesNotMatch(t, /onPress=\{param\.onReset\.onPress\}/, 'no one-tap reset left');
   });

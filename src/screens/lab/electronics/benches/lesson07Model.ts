@@ -328,7 +328,7 @@ export function model07(v: BenchValues): Model07 {
     const s = scopeAt(job, wave, tp);
     const rms = fmtVolts(s.view.displayedRms);
     const peak = fmtVolts(s.view.displayedPeak);
-    bezel.push({ k: 'RMS', v: rms, vA11y: `RMS ${spoken(rms)}`, flex: BEZEL_FLEX_07.level }, { k: 'PEAK', v: peak, vA11y: `Peak ${spoken(peak)}`, flex: BEZEL_FLEX_07.level });
+    bezel.push({ k: 'RMS', v: rms, vA11y: `${spoken(rms)}`, flex: BEZEL_FLEX_07.level }, { k: 'PEAK', v: peak, vA11y: `${spoken(peak)}`, flex: BEZEL_FLEX_07.level });
     if (tp !== 'tp1') {
       // The level change from the test point before this one to this one, the same way (RMS) at both: a
       // two-point measurement of the stage between them. Only once that test point has been read on the scope with
@@ -337,8 +337,8 @@ export function model07(v: BenchValues): Model07 {
       const readBefore = seenTokens(v, job).includes(`${before}.scope.${wave}`);
       const g = levelChange(actual.points[before].rms, actual.points[tp].rms);
       const gain = readBefore && g.ok && g.db !== null ? fmtDb(g.db) : NO_READING;
-      const why = !readBefore ? `no reading, read test point ${before.slice(2)} on the scope with this wave first` : 'no reading, no signal arrives';
-      bezel.push({ k: `GAIN FROM ${TP_LABEL[before]}`, kNarrow: 'GAIN', flex: BEZEL_FLEX_07.gain, v: gain, vA11y: `Gain from test point ${before.slice(2)} to test point ${tp.slice(2)}: ${gain === NO_READING ? why : spoken(gain)}` });
+      const why = !readBefore ? `no reading yet. First, read test point ${before.slice(2)} on the scope with this wave` : 'no reading, because no signal arrives';
+      bezel.push({ k: `GAIN FROM ${TP_LABEL[before]}`, kNarrow: 'GAIN', flex: BEZEL_FLEX_07.gain, v: gain, vA11y: `to test point ${tp.slice(2)}, ${gain === NO_READING ? why : spoken(gain)}` });
     }
     scope = {
       timePerDiv: `${sig(TIME_DIV_07 * 1e3)} ms`,
@@ -355,7 +355,7 @@ export function model07(v: BenchValues): Model07 {
     readingWords = `the scope reads ${spoken(rms)} RMS, from ${spoken(scope.low)} to ${spoken(scope.high)}`;
   } else {
     const dc = fmtVolts(actual.points[tp].dc);
-    bezel.push({ k: 'DC', v: dc, vA11y: `DC level ${spoken(dc)}` });
+    bezel.push({ k: 'DC', v: dc, vA11y: `${spoken(dc)}` });
     meter = { display: dc };
     meterPanel = { mode: 'vdc', display: dc, sub: 'DC VOLTS', redJack: 'v_ohm', refused: false, beep: false };
     readingWords = `the meter on DC reads ${spoken(dc)}`;
@@ -384,11 +384,11 @@ export function model07(v: BenchValues): Model07 {
   const foundWords =
     scene.found === undefined
       ? ''
-      : ` FOUND IT names ${ANSWER_WORDS[found] ?? found}: ${verdict === 'right' ? 'counted' : verdict === 'wrong' ? 'not that stage' : 'not counted yet, more readings needed'}.`;
+      : ` FOUND IT names ${ANSWER_WORDS[found] ?? found}: ${verdict === 'right' ? 'right, and counted' : verdict === 'wrong' ? 'not what the readings prove' : 'not counted yet, because more readings are needed'}.`;
   const summary =
     `JOB ${job}: the generator’s ${wave} wave, 1 kHz, swinging from minus 1 volt to plus 1 volt, runs through the attenuator, the gain stage on a 9 volt supply and the output stage to the load. ` +
     `The probe is on test point ${tp.slice(2)}, where the healthy chain shows ${spoken(scene.testPoints[TEST_POINTS.indexOf(tp)]!.predictRms)} RMS and ${spoken(scene.testPoints[TEST_POINTS.indexOf(tp)]!.predictDc)} DC; ${readingWords}. ` +
-    `${record.length === 0 ? 'No readings recorded in the present job yet.' : `${record.length} ${record.length === 1 ? 'reading' : 'readings'} recorded in the present job.`}${foundWords}`;
+    `${record.length === 0 ? 'No readings recorded in this job yet.' : `${record.length} ${record.length === 1 ? 'reading' : 'readings'} recorded in this job.`}${foundWords}`;
 
   // The KEY lines whose symbol is in the drawing now (LESSON_07.figure.key order): the chain's always, the lit box
   // only while FOUND IT names a stage, the scope's with SCOPE, the meter with METER DC.

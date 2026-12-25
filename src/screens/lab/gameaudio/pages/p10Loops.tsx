@@ -146,7 +146,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={2}>
         <Do parts={['In SOUNDS, switch SCENE on and choose OPEN DOOR. Close the tray.', 'Drag WALK through the doorway into the workshop.', 'Drag WALK back into the courtyard.']} />
-        <P>Each crossing prints one STATE line that begins ZONE: one crossfade of 1.5 s. No bed starts or stops. Only levels change. This scene counts a silent bed as a voice. A real engine usually makes it virtual.</P>
+        <P>Each crossing prints one STATE line that begins ZONE: one crossfade of 1.5 s. No bed starts or stops. Only levels change. This scene counts a silent bed as a voice. A real engine usually makes it virtual: tracked, but not played.</P>
         <ActivityLog state={s} lines={6} only={CHB_P10_LOG} />
       </Step>
       <Step n={3}>
@@ -178,7 +178,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         {faultArmed ? <ActivityLog state={s} lines={4} only={CHB_P10_LOG} /> : null}
         {/* below the card, so it is not the card's answer before the card (R2-GA1-01) */}
         {/* shown before START and once the fault has been met, never while it hides (checker C-2) */}
-        {!unnamed ? <Note tone="mistake">Starting a background loop again on every position update in one area. The copies stack, get louder and use voices.</Note> : null}
+        {!unnamed ? <Note tone="mistake">Starting a background loop again on every position update while the player stays in one zone. The copies stack, get louder and use voices.</Note> : null}
       </Step>
       <Step n={5}>
         <UnderstandingCheck

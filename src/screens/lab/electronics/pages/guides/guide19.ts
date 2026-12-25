@@ -32,7 +32,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_19, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
@@ -97,8 +97,8 @@ export const GUIDE_19: EwGuide = {
     },
     seeing: [
       'The board from above: every part with its name, the copper tracks, the vias and TP1 to TP4. The column on the right names the board and the layer shown.',
-      'LAYER BOTTOM draws the bottom copper as seen through the board from above, so every part keeps its place: the 0 V plane and one track.',
-      'Under the board, the strip: the selected part’s parts-list lines on the left, the tool and its reading on the right.',
+      'LAYER BOTTOM draws the bottom copper (the 0 V plane and one track) as seen through the board from above, so every part keeps its place.',
+      'Under the board, the strip: the selected part’s name, value and connections on the left, the tool and its reading on the right.',
       'The readouts: BOARD, the tool’s reading, and BOARD C, what the good board reads at the same spot.',
     ],
     control: [
@@ -110,12 +110,12 @@ export const GUIDE_19: EwGuide = {
     changes: [
       'A part on a cracked track lights only up to the crack: the copper past it is not joined.',
       'RETURN PATH draws the loop the current takes back to its source, solid on the layer shown and dashed on the other.',
-      'Ω reads across the spot SELECT picks; OL means no connection, 0 Ω a short.',
+      'Ω reads across the spot SELECT picks; OL means no connection, and 0 Ω means a short.',
       'With POWER ON and C2 missing, the supply line on TP1 carries small fast spikes.',
     ],
     teaches: [
-      'A reference name on the board matches the same name on the schematic and in the parts list.',
-      'A bypass capacitor beside a chip keeps the chip’s quick current in a short loop.',
+      'A part has the same reference name on the board, on the schematic and in the parts list.',
+      'A bypass capacitor beside a chip keeps the chip’s quick bursts of current in a short loop.',
       'A visible clue on the board is confirmed by one reading before any part is changed.',
     ],
     tryThis: [

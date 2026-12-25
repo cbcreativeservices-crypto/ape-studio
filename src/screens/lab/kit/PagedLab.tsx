@@ -679,12 +679,12 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
   // `pageDetail` line (phase 2 fills it in, SHARED_API.md section S2).
   const endUnits: LabEndUnit[] = pagesWithCheck.map((p, i) =>
     check && i === pages.length
-      ? { id: String(i), label: 'Check your understanding', kind: 'check', detail: 'Every answer correct — retry until you are.' }
+      ? { id: String(i), label: 'Check your understanding', kind: 'check', detail: 'Get every answer right — retry as often as you need.' }
       : { id: String(i), label: p.title },
   );
   const endRows: LabEndUnit[] = endUnits.map((u, i) => (check && i === pages.length ? u : { ...u, ...pageDetailOf(i), ...(optionalPage?.(i) ? { optional: true } : null) }));
   if (creditCheckId) {
-    endRows.push({ id: CREDIT_CHECK_ROW, label: 'Check your understanding', kind: 'check', detail: 'On this screen, above — every answer correct, retry until you are.' });
+    endRows.push({ id: CREDIT_CHECK_ROW, label: 'Check your understanding', kind: 'check', detail: 'The questions are above on this screen. Answer every one correctly. You can retry until you do.' });
   }
   // The rules the still-listed pages share, said once (quick win 17): the
   // reading-page rule (NEXT marks a page; a CONTENTS jump does not — G7

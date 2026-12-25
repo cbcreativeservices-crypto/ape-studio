@@ -37,7 +37,7 @@ export const GAIN_HOME_GUIDE: ScreenGuide = {
   },
   seeing: [
     'The strip on top, SOURCE › PREAMP › PROCESSING › FADER › OUTPUT, is the signal’s path. Each module shows part of the path, or a fuller version.',
-    'LEARN shows how each stage feeds the next. EXPLORE adds a full channel strip with Signal X-Ray, plus Free Practice. CHALLENGE: find the stage that’s wrong.',
+    'LEARN shows how each stage feeds the next. EXPLORE adds a full channel strip with Signal X-Ray, plus Free Practice. In CHALLENGE, you find the faulty stage.',
     'A ✓ marks a module you’ve done. RELATED opens the LEVELS & DECIBELS CALC, SIGNAL CHAIN BUILDER and SPL METER.',
   ],
   control: [
@@ -47,7 +47,7 @@ export const GAIN_HOME_GUIDE: ScreenGuide = {
     'Tap the ⓘ at the right of a module’s title whenever you want that screen explained.',
   ],
   changes: [
-    'In the LEARN modules most stages are FIXED and you get one or two faders, so each cause shows on its own.',
+    'In the LEARN modules most stages are FIXED. With just one or two faders, you can see what each one does.',
     'Multiple Gain Stages opens a seven-column channel strip; Free Practice hands you the SOURCE as well.',
     'The Troubleshooting Challenge hides every meter except the MASTER, the way real gear often does.',
     'Every module follows one rule: a stage that hits its ceiling clips, and the distortion travels downstream.',
@@ -69,7 +69,7 @@ export const GAIN_HOME_GUIDE: ScreenGuide = {
 export const GAIN_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A review of the lab’s core ideas: a healthy level at every stage, noise and clipping that travel downstream, and fixing a problem where it starts.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'WHAT’S LEFT lists the Gain Staging modules you haven’t finished yet, each with a › to jump straight in. Once nothing is left, the title reads LAB COMPLETE.',
@@ -108,7 +108,7 @@ export const GAIN_SCREEN_GUIDES: Record<GainModuleId, ScreenGuide> = {
       'PREAMP (+18 dB) and OUTPUT (+0 dB) are FIXED. Readouts are dB under the 0 dB ceiling; STATUS reads TOO LOW, HEALTHY, HOT or CLIP.',
     ],
     control: [
-      'SOURCE fader (−40 to −6 dB, starts at −30 dB): how loud the signal reaching the preamp is, from a quiet mic at the bottom to a loud source at the top.',
+      'SOURCE fader (−40 to −6 dB, starts at −30 dB): the level of the signal that reaches the preamp, from a quiet mic at the bottom to a loud source at the top.',
       'It’s the only fader here, so every change you see starts at the source.',
       'Tap a meter to clear its peak line, the thin light mark at the highest level it reached.',
       'FULL SCREEN enlarges the chain; HIDE DISPLAY gives the notes and the check question the whole screen.',
@@ -120,7 +120,7 @@ export const GAIN_SCREEN_GUIDES: Record<GainModuleId, ScreenGuide> = {
       'Lower SOURCE and the stages sink toward the blue zone, closer to the hiss.',
     ],
     teaches: [
-      'A signal is a path through stages, and each stage has a healthy operating range.',
+      'A signal passes through stages, and each stage has a healthy operating range.',
       'Healthy means two margins at once: enough level above the noise, and enough headroom (the dB left below 0) under overload.',
       'Gain staging is not a race to be loud: too hot clips, too quiet sinks toward the hiss.',
     ],
@@ -143,18 +143,18 @@ export const GAIN_SCREEN_GUIDES: Record<GainModuleId, ScreenGuide> = {
       'Readouts: PREAMP LEVEL, HEADROOM (dB left below the 0 dB ceiling), OUTPUT, and STATUS, the preamp’s state: TOO LOW, HEALTHY, HOT or CLIP.',
     ],
     control: [
-      'PREAMP fader (+0 to +40 dB, starts at +0 dB): the knob, the gain the preamp adds to the quiet source. PREAMP LEVEL is what comes out.',
+      'PREAMP fader (+0 to +40 dB, starts at +0 dB): this is the gain knob. It sets how much gain the preamp adds to the quiet source. PREAMP LEVEL is what comes out.',
       'It’s the only control here. The box in the notes tells you how the preamp is doing: too low, healthy, hot or clipping.',
       'FULL SCREEN enlarges the chain; HIDE DISPLAY gives the notes the whole screen.',
     ],
     changes: [
       'PREAMP = source + input gain: at +18 dB, −30 + 18 = −12 dB. HEADROOM shrinks as gain rises.',
       'Too little gain leaves the signal in the blue zone, a small gap above the hiss. Too much hits 0 dB: the waveform is clipped flat and HEADROOM reads 0 dB.',
-      'Hiss rises with gain: slowly at first, while the preamp’s own hiss is louder than the source’s, then 1 dB per dB of gain. No gain removes the source’s own hiss.',
+      'Hiss rises with gain: slowly at first, while the preamp’s own hiss is louder than the source’s, then 1 dB per dB of gain. Gain never removes the source’s own hiss.',
     ],
     teaches: [
       'Input gain is the first, and most important, gain decision in the chain.',
-      'The target is a level, not a magic number: strong, clean, with headroom to spare.',
+      'There is no magic number to hit. Aim for a strong, clean level with headroom to spare.',
       'Headroom is the space between the level and the overload ceiling; a loud note needs some of it.',
     ],
     tryThis: [
@@ -206,7 +206,7 @@ export const GAIN_SCREEN_GUIDES: Record<GainModuleId, ScreenGuide> = {
     seeing: [
       'Three columns: SOURCE (FIXED, −30 dB), PREAMP and OUTPUT, with each gain setting under its column.',
       'Watch the gray hiss, the noise floor, rise from a meter’s foot once there’s enough gain. Every boost lifts it; a cut lowers it.',
-      'Readouts: PREAMP and OUTPUT levels, NOISE (the output’s noise floor; amber when it intrudes) and STATUS, which adds DIST (clipped earlier) and NOISY (hiss close under the signal).',
+      'Readouts: PREAMP and OUTPUT levels, NOISE (the output’s noise floor; amber from about −30 dB up) and STATUS, which adds DIST (clipped earlier) and NOISY (hiss close under the signal).',
     ],
     control: [
       'PREAMP fader (+0 to +40 dB, starts at +18 dB): gain early in the chain.',
@@ -244,7 +244,7 @@ export const GAIN_SCREEN_GUIDES: Record<GainModuleId, ScreenGuide> = {
     ],
     control: [
       'PREAMP fader (+0 to +40 dB, starts at +18 dB): the input gain.',
-      'FADER fader (−30 to +10 dB, starts at +0 dB): the channel fader, after the preamp.',
+      'FADER (−30 to +10 dB, starts at +0 dB): the channel fader, after the preamp.',
       'OVERDRIVE key: sets PREAMP to +36 dB and FADER to +0 dB in one press. RESET: back to +18 dB and +0 dB.',
     ],
     changes: [
@@ -347,7 +347,7 @@ export const GAIN_SCREEN_GUIDES: Record<GainModuleId, ScreenGuide> = {
       'Readouts: MASTER, STATUS (the MASTER’s state), INSPECT (the stage you opened) and FOUND (✓ once you open the faulty stage).',
     ],
     control: [
-      'Tap a hidden column (marked INSPECT) to open its meter, or use the INSPECT key: Source, Preamp, EQ, Compressor, Channel Fader or Bus. One stage opens at a time; one you checked keeps its word (HEALTHY, CLIP).',
+      'Tap a hidden column (marked INSPECT) to open its meter, or use the INSPECT key: Source, Preamp, EQ, Compressor, Channel Fader or Bus. One stage opens at a time; one you checked keeps showing its result (HEALTHY, CLIP).',
       'Once FOUND reads ✓, the open stage’s fader appears in the dock (PREAMP, EQ, COMP, FADER, BUS or MASTER), and Master Output joins the INSPECT list.',
       'Fix the chain and a TRY AGAIN key appears with a new fault.',
     ],

@@ -24,12 +24,12 @@ export const G16: ScreenGuide = {
   changes: [
     'A line on the dialogue bus starts the duck: music drops 10 dB, ambience 8 dB and effects 5 dB. They return when the last line ends.',
     'With DUCK OFF chosen, a line turns nothing down.',
-    'A bus fader, MUTE or SOLO changes only that one group. A quiet bus still plays.',
+    'A bus fader or MUTE changes only that one group. SOLO silences all the other groups. A quiet bus still plays.',
     'With ALARM and VISUAL CUE on, a warning sign with the word OVERHEAT stands by the generator.',
   ],
   teaches: [
     'A bus groups sounds of one kind: one control changes them all.',
-    'Audio flows from a sound to its bus, the master and the output. Control tells that path what to do: a duck carries no audio.',
+    'Audio flows from a sound to its bus, the master and the output. Control messages, such as a duck, carry no audio: they steer it.',
     'Raising the master keeps the balance and uses up headroom.',
     'This duck is event-driven: it follows a line’s start and end, not the audio’s loudness.',
     'An important sound can also be shown, so it does not depend on hearing.',

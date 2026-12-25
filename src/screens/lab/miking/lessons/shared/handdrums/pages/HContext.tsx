@@ -124,7 +124,7 @@ export function HContext({ lesson, art, answers, onAnswered, onInteractive, inte
         const h = aimHeld.at(v);
         const sw = h ? stopWordOf(rig, h.blocked) : '';
         const x = (h ? Math.round(aimAxis === 'az' ? h.pose.az : h.pose.el) : Math.round(lo + v * (hi - lo))) - (aimAxis === 'az' ? az0 : 0);
-        return (sw ? `${sw} · ` : '') + (aimAxis === 'el' ? `tilted ${x <= 0 ? 'down' : 'up'} ${fmtAngle(Math.abs(x))}` : x === 0 ? 'straight back across the head' : `${fmtAngle(Math.abs(x))} ${x > 0 ? 'right' : 'left'}`);
+        return (sw ? `${sw} · ` : '') + (aimAxis === 'el' ? (Math.abs(x) < 2.5 ? 'level' : `tilted ${x <= 0 ? 'down' : 'up'} ${fmtAngle(Math.abs(x))}`) : x === 0 ? 'straight back across the head' : `${fmtAngle(Math.abs(x))} ${x > 0 ? 'right' : 'left'}`);
       },
       formatShort: () => fmtAngle(aimAxis === 'az' ? a - az0 : a),
       chooser: {
@@ -132,7 +132,7 @@ export function HContext({ lesson, art, answers, onAnswered, onInteractive, inte
         selectedId: aimAxis,
         onSelect: (id) => setAimAxis(id as 'az' | 'el'),
         options: [
-          { id: 'el', label: 'UP–DOWN', blurb: `Tilt the front from ${-EL_MIN}° down to ${EL_MAX}° up — it still faces the drum.` },
+          { id: 'el', label: 'UP–DOWN', blurb: `Tilt the front as far as ${-EL_MIN}° down or ${EL_MAX}° up — it still faces the drum.` },
           { id: 'az', label: 'LEFT–RIGHT', blurb: `Turn the mic’s front up to ${AZ_MAX}° either way.` },
         ],
       },
@@ -202,23 +202,23 @@ export function HContext({ lesson, art, answers, onAnswered, onInteractive, inte
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
           <Landing looking={H.context.looking} prompt={H.context.prompt} />
-          <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? 'done — the wedge sat in a null by your aim or pattern' : 'not yet'}.`}</Body>
+          <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? 'done — your aim or pattern put the wedge in a null' : 'not yet'}.`}</Body>
           {wedge.id !== first ? <Note tone="warn">{wedge.note}</Note> : null}
-          {isDeepNull(db) ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.</Note> : null}
+          {isDeepNull(db) ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to help you aim the mic, but do not expect silence.</Note> : null}
           {tried ? (
             pattern === 'cardioid' ? (
-              <Note tone="ok">What you just saw: a cardioid rejects most directly behind (180°). Aimed at the drum, its back points up into the air — not at a wedge on the floor in front.</Note>
+              <Note tone="ok">What you just saw: a cardioid rejects the most sound from directly behind it (180°). When the mic is aimed at the drum, its back points up into the air — not at a wedge on the floor in front.</Note>
             ) : (
-              <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but OFF the axis — with a pickup lobe directly behind (${fmtDb(gainDb(pattern, 180))} there). With a modest tilt that off-axis null can face the wedge while the front still faces the drum.`}</Note>
+              <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but OFF the axis — with a pickup lobe directly behind (${fmtDb(gainDb(pattern, 180))} there). With a modest tilt, that off-axis null can face the wedge while the front still faces the drum.`}</Note>
             )
           ) : null}
-          <Note>Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction. Check it at a controlled level with the system operator, and avoid uncontrolled feedback.</Note>
+          <Note>Real patterns change with frequency and the stage reflects sound, so treat this picture as a rough idea, not a prediction. Check the real setup at a controlled level with the system operator, and avoid uncontrolled feedback.</Note>
         </>
       ) : (
         <>
-          <Landing looking="Studio · no monitor" prompt="A studio session has no wedge to reject. The decision changes: what is the room worth?" />
+          <Landing looking="Studio · no monitor" prompt="A studio session has no wedge to reject. Now the question is different: how much of the room do you want to hear?" />
           <ScenarioList items={studioCard} answers={answers} onAnswered={onAnswered} />
-          <Note>In the studio, repeated trials are practical when the player stops. Switch back to LIVE for the monitor exercise.</Note>
+          <Note>In the studio, you have time to try many placements. Stop the player before each move. Switch back to LIVE for the monitor exercise.</Note>
         </>
       ),
     },
@@ -229,7 +229,7 @@ export function HContext({ lesson, art, answers, onAnswered, onInteractive, inte
       layout: 'read',
       body: (
         <>
-          <Body>These are scenario-based comparisons, not restrictions.</Body>
+          <Body>These are examples to compare, not rules.</Body>
           <Card>
             {H.context.learn.map((p) => (
               <Point key={p.title} title={p.title}>

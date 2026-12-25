@@ -175,10 +175,10 @@ export function PPlacement({ lesson, art, answers, onAnswered, onInteractive, in
   const exRefLine = exZone.radial ? lesson.model.lines.find((l) => l.id === exZone.radial!.line) ?? null : null;
   const exReadLine = exRefLine ?? lesson.model.lines.find((l) => l.id === ex.lineId) ?? null;
   const worked: { title: string; text: string; cell: number }[] = [
-    { title: 'WHERE TO BEGIN', text: `${exZone.label}. After our research, this is one place we suggest you begin with this kind of mic — a starting point, not a rule, and not a promise of a sound.`, cell: 3 },
-    { title: C.terms?.refTitle ?? (C.words.workedHead ? 'THE SURFACE' : `THE ${C.words.reference.toUpperCase()}`), text: C.words.workedHead ? fill(C.words.workedHead, { head: exHead }) : `The distance is measured from ${exHead}. ${C.terms?.otherRef ?? `The same number from another ${C.words.reference} would put the mic somewhere else entirely.`}`, cell: 0 },
-    { title: 'THE DISTANCE', text: `${exZone.band} The readout measures to the mic’s FRONT, rounded to ≈ 5 mm steps; here it falls inside that range.`, cell: 0 },
-    { title: 'OFF THE LINE', text: exLine ? fill(C.placement.workedLine, { line: exLine }) : exReadLine ? `This starting point sets no distance from ${exReadLine.label}. The lit cell only shows how far off it the mic sits here; the distance from ${exHead} is what places the mic.` : `This starting point names no line to measure from, so only the distance from ${exHead} places the mic.`, cell: 1 },
+    { title: 'WHERE TO BEGIN', text: `${exZone.label}. After our research, this is one place we suggest you begin with this kind of mic — a starting point, not a rule, and not a promise of a certain sound.`, cell: 3 },
+    { title: C.terms?.refTitle ?? (C.words.workedHead ? 'THE SURFACE' : `THE ${C.words.reference.toUpperCase()}`), text: C.words.workedHead ? fill(C.words.workedHead, { head: exHead }) : `The distance is measured from ${exHead}. ${C.terms?.otherRef ?? `The same number measured from anywhere else would put the mic in a different place.`}`, cell: 0 },
+    { title: 'THE DISTANCE', text: `${exZone.band} The readout measures to the mic’s FRONT. Distances under 1 m are rounded to about 5 mm, and longer ones to bigger steps. Here the distance falls inside the suggested range.${micType(exType).body.fore ? ' This mic is a shotgun, so its distance is read to the capsule behind the tip, not to the tip.' : ''}`, cell: 0 },
+    { title: 'OFF THE LINE', text: exLine ? fill(C.placement.workedLine, { line: exLine }) : exReadLine ? `This starting point sets no distance from ${exReadLine.label}. The lit readout only shows how far the mic is from that line in this example; the distance from ${exHead} is what places the mic.` : `This starting point names no line to measure from, so only the distance from ${exHead} places the mic.`, cell: 1 },
     { title: 'THE AIM', text: exZone.aim || exZone.aimAt ? fill(C.placement.workedAim, { head: exHead, tol: `${exZone.aim?.maxOffAxis ?? ''}` }) : C.terms?.noAim ?? C.words.workedNoAim ?? `This starting point gives no aim, so the mic simply faces the ${C.words.instrument}. Distance, height and angle are still separate things to try.`, cell: 2 },
     { title: 'CLEARANCE', text: C.placement.workedClear, cell: 3 },
   ];
@@ -302,7 +302,7 @@ export function PPlacement({ lesson, art, answers, onAnswered, onInteractive, in
               setFromId(id);
               chooseStart?.(id);
             },
-            options: setups.map((s) => ({ id: s.id, label: `${roleWords(s)} · ${s.title}`, blurb: s.mics.length > 1 ? `Starts from its first mic: ${s.line}` : s.line })),
+            options: setups.map((s) => ({ id: s.id, label: `${roleWords(s)} · ${s.title}`, blurb: s.mics.length > 1 ? `Starts with only the first of its two mics. ${s.line}` : s.line })),
           },
         ]
       : []),
@@ -360,7 +360,7 @@ export function PPlacement({ lesson, art, answers, onAnswered, onInteractive, in
       // One zone in the whole lesson: say so, so the key is never read as dead.
       options: [...pickable.filter(ready), ...pickable.filter((z) => !ready(z))].map((z) => {
         const sw = ready(z) ? '' : zoneSwitch(z);
-        return { id: z.id, label: sw ? `${z.label} · ${sw}` : z.label, blurb: pickable.length === 1 ? `${z.band} The only suggested starting point here.` : sw ? `${z.band} Picking it switches SETUP to: ${sw}.` : z.band };
+        return { id: z.id, label: sw ? `${z.label} · ${sw}` : z.label, blurb: pickable.length === 1 ? `${z.band} This is the only suggested starting point here.` : sw ? `${z.band} Picking it switches SETUP to: ${sw}.` : z.band };
       }),
     },
   ];
@@ -385,11 +385,11 @@ export function PPlacement({ lesson, art, answers, onAnswered, onInteractive, in
       },
       well: (
         <>
-          <Landing looking={`Worked example · ${micType(exType).short} · ${variantShort}`} prompt="Step through how this starting point is read, piece by piece. The lit readout and the mark on the drawing show the piece being read." />
+          <Landing looking={`Worked example · ${micType(exType).short} · ${variantShort}`} prompt="Use PIECE to read this starting point one piece at a time. The lit readout and the mark on the drawing show the piece being read." />
           <Card>
             <Point title={`${exStep + 1} · ${wk.title}`}>{wk.text}</Point>
           </Card>
-          {exStep === worked.length - 1 ? <Note tone="ok">{`That is the whole reading: where to begin, ${C.words.reference}, distance, line, aim, clearance. On the next step you place the mic yourself — in two different zones.`}</Note> : null}
+          {exStep === worked.length - 1 ? <Note tone="ok">{`That is how to read a starting point: where to begin, the ${C.words.reference}, the distance, the line, the aim and the clearance. On the next step you place the mic yourself — in two different zones.`}</Note> : null}
         </>
       ),
     },
@@ -411,8 +411,8 @@ export function PPlacement({ lesson, art, answers, onAnswered, onInteractive, in
           {fromNow ? <Body>{`START FROM · ${roleWords(fromNow).toLowerCase()}: ${fromNow.title}${fromNow.mics.length > 1 ? ' (its first mic)' : ''}. Choose another in START.`}</Body> : null}
           <Landing looking={`${t.short} · ${variantShort}`} prompt="Move the mic from its starting setup: drag it (or use POSITION and AIM; drag the amber ring to turn it). Rest it in two different blue zones — then move it around and read what changes." />
           <NowLine text={nowText(rig, ['A'])} />
-          {shown.blocked ? <Note tone="warn">{`It would touch the ${shown.blocked.label.replace(/^the /, '')} — the mic stops there.${t.mount === 'stand' ? C.placement.blocked[variant] ?? '' : ''}`}</Note> : null}
-          {zone ? <ZoneCard z={zone} /> : <Body>{`Not at a suggested starting point. ${C.placement.availableLead}: ${available.map((z) => z.label).join('; ') || `none — try another mic type or ${C.variantKey.toLowerCase()}`}.`}</Body>}
+          {shown.blocked?.partId === 'clamp' ? <Note tone="warn">The mic is already as far as its clip or mount lets it reach, so it stops there.</Note> : shown.blocked ? <Note tone="warn">{`The mic would touch the ${shown.blocked.label.replace(/^the /, '')}, so it stops there.${t.mount === 'stand' && C.placement.blocked[variant] ? ` ${C.placement.blocked[variant]?.trim()}` : ''}`}</Note> : null}
+          {zone ? <ZoneCard z={zone} /> : <Body>{`Not at a suggested starting point. ${C.placement.availableLead}: ${available.map((z) => z.label).join('; ') || `none — try another mic type, or a different choice under ${C.variantKey}`}.`}</Body>}
           <Body>{zoneActivityLine([...visited].map((id) => lesson.zones.find((z) => z.id === id)?.label ?? id))}</Body>
           {tried && C.placement.reveal ? <Note tone="ok">{`You predicted “${predicted}”. ${C.placement.reveal}`}</Note> : null}
           {C.placement.typeNotes[mic.typeId] ? <Note>{C.placement.typeNotes[mic.typeId]}</Note> : null}

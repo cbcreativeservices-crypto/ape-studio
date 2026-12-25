@@ -196,13 +196,14 @@ export function spoken(display: string): string {
     .replace(/ mV$/, ' millivolts')
     .replace(/ V$/, ' volts')
     .replace(/ kΩ$/, ' kilohms')
+    .replace(/^1 MΩ$/, '1 megohm')
     .replace(/ MΩ$/, ' megohms')
     .replace(/ Ω$/, ' ohms')
     .replace('−', 'minus ');
 }
 
 const POINT_WORDS: Readonly<Record<MeterPoint, string>> = {
-  pot_track: 'across RV1’s whole track, from TP1 to the 0 V end',
+  pot_track: 'across RV1’s whole track (from TP1 to the 0 V end)',
   wiper_track: 'from the wiper, TP2, to the 0 V end of RV1’s track',
   tp3_0v: 'from TP3 to the 0 V point',
 };
@@ -328,11 +329,11 @@ export function model20(v: BenchValues, jobId: string, repaired: boolean): Model
   const should = shouldRead(tool, point);
   const bezel: BezelItem[] = [
     { k: 'PROBES', flex: PROBES_FLEX, v: label, vA11y: label === NO_READING ? 'no probe position' : `probes on ${label}` },
-    { k: TOOL_LABEL[tool], v: display, vA11y: `the ${tool === 'scope' ? 'scope' : 'meter'} reads ${spoken(display)}${r.ok && r.tool === 'scope' ? ' RMS' : ''}` },
+    { k: TOOL_LABEL[tool], v: display, vA11y: `the ${tool === 'scope' ? 'scope' : 'meter'} ${display === NO_READING ? 'shows' : 'reads'} ${spoken(display)}${r.ok && r.tool === 'scope' ? ' RMS' : ''}` },
     {
       k: 'SHOULD',
       v: should,
-      vA11y: should === NO_READING ? 'no working value for this position' : `a working unit reads ${spoken(should)} here${tool === 'scope' ? ' with POWER ON' : ' with POWER OFF'}`,
+      vA11y: should === NO_READING ? 'no working value for this position' : `a working unit reads ${spoken(should)}${tool === 'scope' ? ' RMS' : ''} here${tool === 'scope' ? ' with POWER ON' : ' with POWER OFF'}`,
     },
   ];
 
@@ -376,7 +377,7 @@ export function model20(v: BenchValues, jobId: string, repaired: boolean): Model
       : `${pw}, the meter on Ω has its leads ${POINT_WORDS[point]} and shows no reading.`;
   } else where = `${pw}, PROBES is on ${label}, which is not a ${tool === 'scope' ? 'scope' : 'meter'} position, so the leads are parked.`;
   const extra = [
-    should !== NO_READING ? `A working unit reads ${spoken(should)} at this position${tool === 'scope' ? ' with POWER ON' : ' with POWER OFF'}.` : '',
+    should !== NO_READING ? `A working unit reads ${spoken(should)}${tool === 'scope' ? ' RMS' : ''} at this position${tool === 'scope' ? ' with POWER ON' : ' with POWER OFF'}.` : '',
     stop ? 'A dark scorch mark shows beside the unit’s power inlet.' : '',
     replaced ? `A new ${replaced === 'rv1' ? 'RV1' : 'C1'} is fitted.` : '',
   ].filter(Boolean);

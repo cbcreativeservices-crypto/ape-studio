@@ -57,7 +57,7 @@ export const MEAS_CHAIN: ChainSpec = {
       short: 'RECORD',
       parts: [
         { id: 'own', label: 'This chain’s own record (the serial numbers match)', short: 'OWN', blurb: 'The capsule and preamp you are holding, with their calibration record.' },
-        { id: 'copied', label: 'A number copied from a similar-looking mic', short: 'COPIED', blurb: 'Someone else’s capsule, someone else’s number.' },
+        { id: 'copied', label: 'A number copied from a similar-looking mic', short: 'COPIED', blurb: 'This number belongs to a different capsule, not to yours.' },
         { id: 'none', label: 'No sensitivity record', short: 'NONE', blurb: 'Nothing ties the reading to a pressure.' },
       ],
     },
@@ -73,11 +73,11 @@ export const MEAS_CHAIN: ChainSpec = {
     {
       id: 'absolute',
       title: 'An absolute level',
-      question: 'A sound level, in dB SPL, at one stated position — a claim someone else will rely on.',
+      question: 'What is the sound level, in dB SPL, at one stated position? Someone else will rely on the answer.',
       ok: { input: ['analyzer', 'interface'], record: ['own'], power: ['polsupply', 'ccp', 'approved'] },
       why: {
         recorder: 'A recorder’s dBFS is relative to its own digital maximum — not a sound pressure level.',
-        copied: 'A sensitivity belongs to one capsule and chain and its record: never copy it from a look-alike.',
+        copied: 'A sensitivity figure belongs to one capsule, its chain and its record: never copy it from a mic that only looks the same.',
         none: 'Without this chain’s sensitivity the reading cannot be a calibrated level.',
         phantom: 'Plain phantom power is not the supply for either capsule in this chain. (Many system-tuning measurement mics do run on 48 V phantom; these lab-grade capsules do not.)',
       },
@@ -89,10 +89,10 @@ export const MEAS_CHAIN: ChainSpec = {
       question: 'Did one change — a panel moved, a setting changed — make a difference at one spot? Same mic, same settings, before and after.',
       ok: { record: ['own', 'none'], power: ['polsupply', 'ccp', 'approved'] },
       why: {
-        copied: 'A copied number would dress a comparison up as a level. Leave it out and call it relative.',
+        copied: 'A copied number would make a comparison look like a true level. Leave the number out and call the result relative.',
         phantom: 'Plain phantom power is not the supply for either capsule in this chain. (Many system-tuning measurement mics do run on 48 V phantom; these lab-grade capsules do not.)',
       },
-      label: 'A RELATIVE COMPARISON · LABEL IT SO',
+      label: 'A RELATIVE COMPARISON · LABEL IT RELATIVE',
     },
   ],
 };
@@ -106,7 +106,7 @@ export const FIELD_MATCH: ChainSpec = {
       short: 'RESPONSE',
       parts: [
         { id: 'freeField', label: 'Free-field response', short: 'FREE FIELD', blurb: 'Made for sound arriving from one direction.' },
-        { id: 'pressure', label: 'Pressure response', short: 'PRESSURE', blurb: 'Made for the pressure at the diaphragm itself: a coupler, a flush boundary.' },
+        { id: 'pressure', label: 'Pressure response', short: 'PRESSURE', blurb: 'Made for the pressure at the diaphragm itself, as in a coupler or a flush mount.' },
         { id: 'random', label: 'Random-incidence response', short: 'RANDOM', blurb: 'Made for sound from many directions at once.' },
       ],
     },
@@ -117,7 +117,7 @@ export const FIELD_MATCH: ChainSpec = {
       parts: [
         { id: 'at', label: 'Pointed straight at the source', short: 'AT IT', blurb: 'The grid facing the source: 0° incidence.' },
         { id: 'side', label: 'Turned 90° to the source', short: '90°', blurb: 'The source off to the side of the capsule.' },
-        { id: 'data', label: 'Set up as its data and the method say', short: 'AS ITS DATA', blurb: 'The orientation the mic’s data and the method name — a coupler, a flush mount, or no single direction.' },
+        { id: 'data', label: 'Set up as its data and the method say', short: 'AS ITS DATA', blurb: 'Placed the way the mic’s data and the method say: in a coupler, flush in a surface, or with no single direction to aim at.' },
       ],
     },
   ],
@@ -138,11 +138,11 @@ export const FIELD_MATCH: ChainSpec = {
     {
       id: 'coupler',
       title: 'Inside a coupler',
-      question: 'The capsule sealed in a calibrator’s coupler: the pressure at the diaphragm is the whole story.',
+      question: 'The capsule sealed in a calibrator’s coupler: only the pressure at the diaphragm matters.',
       ok: { response: ['pressure', 'freeField', 'random'], aim: ['data'] },
       why: {
-        at: 'Sealed in a coupler there is no direction to point at: seat it as the manuals direct.',
-        side: 'Sealed in a coupler there is no direction to turn: seat it as the manuals direct.',
+        at: 'Sealed in a coupler, the mic has nothing to point at: seat it as the manuals direct.',
+        side: 'Sealed in a coupler, the mic has nothing to turn away from: seat it as the manuals direct.',
       },
       label: 'SEATED AS THE MANUALS DIRECT',
     },
@@ -152,10 +152,10 @@ export const FIELD_MATCH: ChainSpec = {
       question: 'Sound reaching the mic from many directions at once, as the method assumes.',
       ok: { response: ['random'], aim: ['data'] },
       why: {
-        freeField: 'A free-field mic in a diffuse field needs the correction for this field — check its data.',
-        pressure: 'A pressure mic in a diffuse field needs the correction for this field — check its data.',
-        at: 'With sound from every side, “at the source” is not the question — set it up as its data and the method say.',
-        side: 'With sound from every side, a 90° turn is not the question — set it up as its data and the method say.',
+        freeField: 'A free-field mic in a diffuse field (sound from all around) needs the correction for this field — check its data.',
+        pressure: 'A pressure mic in a diffuse field (sound from all around) needs the correction for this field — check its data.',
+        at: 'With sound coming from every side, there is no single direction for the mic to face. Set the mic up as its data and the method say.',
+        side: 'With sound coming from every side, there is no single source to turn the mic away from. Set the mic up as its data and the method say.',
       },
       label: 'RANDOM INCIDENCE, SET UP AS ITS DATA SAYS',
     },
@@ -170,9 +170,9 @@ export const METER_CHAIN: ChainSpec = {
       label: 'Instrument',
       short: 'INSTRUMENT',
       parts: [
-        { id: 'slm', label: 'A complete sound level meter, calibration current, windscreen on', short: 'METER', blurb: 'Capsule, weighting, averaging and display as one checked instrument.' },
-        { id: 'phone', label: 'A phone with a sound-level app', short: 'PHONE', blurb: 'A phone’s own mic and an app’s idea of a level.' },
-        { id: 'recorder', label: 'A field recorder, reading its meters in dBFS', short: 'RECORDER', blurb: 'Levels relative to the recorder’s digital maximum.' },
+        { id: 'slm', label: 'A complete sound level meter, calibration up to date, windscreen on', short: 'METER', blurb: 'Capsule, weighting, averaging and display as one checked instrument.' },
+        { id: 'phone', label: 'A phone with a sound-level app', short: 'PHONE', blurb: 'A phone’s own mic and an app’s estimate of the level.' },
+        { id: 'recorder', label: 'A field recorder with meters that show dBFS', short: 'RECORDER', blurb: 'Levels relative to the recorder’s digital maximum.' },
       ],
     },
     {
@@ -211,16 +211,16 @@ export const METER_CHAIN: ChainSpec = {
   rules: [
     { id: 'recorder', all: [['instrument', 'recorder']], reason: 'A recorder’s dBFS is not a sound pressure level: it cannot stand in for a meter.' },
     { id: 'fast-peak', all: [['time', 'F'], ['report', 'lcpeak']], reason: 'Never relabel a fast maximum as the meter’s peak level.' },
-    { id: 'slow-peak', all: [['time', 'S'], ['report', 'lcpeak']], reason: 'A slow maximum is not a peak either: a peak needs the meter’s peak detector.' },
+    { id: 'slow-peak', all: [['time', 'S'], ['report', 'lcpeak']], reason: 'A slow maximum is not a peak: a peak needs the meter’s peak detector.' },
   ],
   briefs: [
     {
       id: 'hour',
       title: 'The hour’s average',
-      question: 'The average traffic level over the study hour at receiver A, A-weighted.',
+      question: 'What was the average traffic level over the study hour at receiver A, A-weighted?',
       ok: { instrument: ['slm'], weighting: ['A'], time: ['eq'], report: ['laeq'] },
       why: {
-        phone: 'Unless the method allows it, a phone is not a checked meter — the claim needs a calibrated instrument.',
+        phone: 'A phone is not a checked meter. Unless the method allows a phone, the claim needs a calibrated instrument.',
         recorder: 'A recorder’s dBFS is not a sound pressure level.',
         C: 'The question names A-weighting; a C-weighted average answers a different question.',
         Z: 'The question names A-weighting; an unweighted average answers a different question.',
@@ -236,10 +236,10 @@ export const METER_CHAIN: ChainSpec = {
     {
       id: 'loudest',
       title: 'The loudest pass-by',
-      question: 'The loudest truck pass-by in the window, A-weighted, fast.',
+      question: 'How loud was the loudest truck pass-by in the window, with A-weighting and the fast setting?',
       ok: { instrument: ['slm'], weighting: ['A'], time: ['F'], report: ['lafmax'] },
       why: {
-        phone: 'Unless the method allows it, a phone is not a checked meter.',
+        phone: 'A phone is not a checked meter. Use a phone only if the method allows it.',
         recorder: 'A recorder’s dBFS is not a sound pressure level.',
         C: 'The question names A-weighting.',
         Z: 'The question names A-weighting.',
@@ -255,10 +255,10 @@ export const METER_CHAIN: ChainSpec = {
     {
       id: 'impulse',
       title: 'Impulses next door',
-      question: 'Hammer blows from the building site next door — the method names a C-weighted peak.',
+      question: 'What is the peak level of the hammer blows from the construction site next door? The method names a C-weighted peak.',
       ok: { instrument: ['slm'], weighting: ['C'], time: ['peak'], report: ['lcpeak'] },
       why: {
-        phone: 'Unless the method allows it, a phone is not a checked meter.',
+        phone: 'A phone is not a checked meter. Use a phone only if the method allows it.',
         recorder: 'A recorder’s dBFS is not a sound pressure level.',
         A: 'The method names C-weighting for this peak.',
         Z: 'The method names C-weighting for this peak.',
@@ -282,7 +282,7 @@ export const ROOM_CHAIN: ChainSpec = {
       label: 'Test signal',
       short: 'SIGNAL',
       parts: [
-        { id: 'sweep', label: 'A controlled sweep, deconvolved by the software', short: 'SWEEP', blurb: 'Repeatable; gives the full impulse response when it is unclipped and the tail is captured.' },
+        { id: 'sweep', label: 'A controlled sweep, deconvolved by the software', short: 'SWEEP', blurb: 'Repeatable. The software turns the recording into the full impulse response, if nothing clips and the whole tail is captured.' },
         { id: 'noise', label: 'Broadband noise, then stopped (interrupted noise)', short: 'NOISE', blurb: 'Builds a steady sound, stops it, and records the decay — repeated at each position.' },
         { id: 'clap', label: 'A hand clap', short: 'CLAP', blurb: 'Quick, but no two are alike, and it barely excites the lows.' },
         { id: 'blank', label: 'A starter pistol or a firework', short: 'PISTOL', blurb: 'An explosive, firearm-like source.' },
@@ -293,7 +293,7 @@ export const ROOM_CHAIN: ChainSpec = {
       label: 'Source',
       short: 'SOURCE',
       parts: [
-        { id: 'omni', label: 'An omni test source at a performer position', short: 'OMNI', blurb: 'A well-known source that sends sound out evenly in all directions; placed where a performer stands, it excites the room the same way on every run.' },
+        { id: 'omni', label: 'An omni test source at a performer position', short: 'OMNI', blurb: 'A test source with known behavior that sends sound out evenly in all directions; placed where a performer stands, it excites the room the same way on every run.' },
         { id: 'pa', label: 'The installed PA, through its processing', short: 'PA', blurb: 'The house system as the audience hears it: its loudspeakers, its processing and its coverage.' },
       ],
     },
@@ -324,13 +324,13 @@ export const ROOM_CHAIN: ChainSpec = {
     {
       id: 'room',
       title: 'The room itself',
-      question: 'How long does THIS ROOM ring — its reverberation, for acoustic use?',
+      question: 'How long does THIS ROOM ring? You want its own reverberation, for acoustic performances.',
       ok: { signal: ['sweep', 'noise'], source: ['omni'], mic: ['meas'] },
       why: {
-        clap: 'A clap is inconsistent and barely excites the lows: not for a result you will compare.',
+        clap: 'A clap is inconsistent and barely excites the lows: do not use it for a result you will compare.',
         blank: 'No explosive or firearm-like sources in this lab.',
         pa: 'Through the PA you measure the system plus the room; it cannot stand for the room alone.',
-        vocal: 'A directional mic hears a chosen perspective; it cannot silently stand in for the usual receiver.',
+        vocal: 'A directional mic favors one direction. Do not use it in place of the usual omni mic without saying so.',
       },
       label: 'ROOM ONLY · NAME THE SOURCE AND THE POSITIONS',
     },
@@ -343,7 +343,7 @@ export const ROOM_CHAIN: ChainSpec = {
         clap: 'A clap does not go through the system the question is about.',
         blank: 'No explosive or firearm-like sources in this lab.',
         omni: 'An omni test source tests the room, not the installed system the question asks about.',
-        vocal: 'A directional mic hears a chosen perspective; it cannot silently stand in for the usual receiver.',
+        vocal: 'A directional mic favors one direction. Do not use it in place of the usual omni mic without saying so.',
       },
       label: 'SYSTEM + ROOM · NAME THE PA, ITS PRESET AND PROCESSING',
     },

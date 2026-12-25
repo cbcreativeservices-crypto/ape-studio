@@ -77,14 +77,14 @@ const voiceB = talkerVoice(HOST_B, IDS_B, ['twoHosts']);
 
 const parts: Part[] = [
   ...talkerParts(HOST_A, IDS_A, { who: 'the host', mouthRole: 'Where the host’s voice leaves — almost all of it. Every distance here is measured from the lips to the front of the mic.' }),
-  ...talkerParts(HOST_B, IDS_B, { who: 'the second host', headRole: 'Across the desk, on their own mic. Their voice reaches the host’s mic too — later and lower: bleed.' }, ['twoHosts']),
-  { id: 'b1.desk', label: 'the desk', short: 'desk', role: 'A hard, flat top under the mouths: it reflects the voice back up into the mic, a little later. Keep the capsule away from it where you can.', solid: { kind: 'box', ...DESK }, prov: DD },
+  ...talkerParts(HOST_B, IDS_B, { who: 'the second host', headRole: 'Across the desk, on their own mic. Their voice reaches the host’s mic too, later and quieter. That is bleed.' }, ['twoHosts']),
+  { id: 'b1.desk', label: 'the desk', short: 'desk', role: 'A hard, flat top under the mouth: it reflects the voice back up into the mic, a little later. Keep the capsule away from it where you can.', solid: { kind: 'box', ...DESK }, prov: DD },
   armA.part,
   armB.part,
-  { id: 'b1.laptop', label: 'the laptop', short: 'laptop', role: 'The host reads the rundown here. The mic and its arm stay out of the line from the eyes to the screen; its fan is a noise to check.', solid: { kind: 'box', min: v3(LAPTOP_A.x - 115, DESK_TOP_Y - 16, LAPTOP_A.z - 165), max: v3(LAPTOP_A.x + 135, DESK_TOP_Y, LAPTOP_A.z + 165) }, prov: DD },
+  { id: 'b1.laptop', label: 'the laptop', short: 'laptop', role: 'The host reads the rundown (the plan of the show) here. The mic and its arm stay out of the line from the eyes to the screen; its fan is a noise to check.', solid: { kind: 'box', min: v3(LAPTOP_A.x - 115, DESK_TOP_Y - 16, LAPTOP_A.z - 165), max: v3(LAPTOP_A.x + 135, DESK_TOP_Y, LAPTOP_A.z + 165) }, prov: DD },
   { id: 'b1.script', label: 'the script', short: 'script', role: 'Paper on the desk: page turns are a noise to check, and its surface reflects a little too.', prov: DD },
-  { id: 'b1.chair', label: 'the chair', short: 'chair', role: 'A quiet chair that lets the host sit naturally: a creaking or swiveling chair is a noise the mic hears.', listIn: [], prov: DD },
-  { id: 'b1.pa', label: 'the PA loudspeaker', short: 'PA', role: 'It faces the audience, but its back and side spill toward the desk: every open mic hears it. Fewest open mics, and the pattern’s rejection toward it.', variants: ['live'], prov: DD },
+  { id: 'b1.chair', label: 'the chair', short: 'chair', role: 'Use a quiet chair that lets the host sit naturally: the mic hears a chair that creaks or swivels.', listIn: [], prov: DD },
+  { id: 'b1.pa', label: 'the PA loudspeaker', short: 'PA', role: 'It faces the audience, but sound from its back and side spills toward the desk: every open mic hears it. Keep as few mics open as you can, and aim the pattern’s rejection at the PA.', variants: ['live'], prov: DD },
   REACH_PART,
 ];
 

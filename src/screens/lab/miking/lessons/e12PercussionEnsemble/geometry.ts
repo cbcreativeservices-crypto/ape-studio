@@ -106,7 +106,7 @@ const main = (id: string, variant: string, c: Vec3, mid: Vec3): DocumentedZone =
     start: toward(c, mid),
     variants: [variant],
     micTypeIds: PAIR_TYPES,
-    tendency: 'The whole group with the room. Closer favors the front instruments; higher changes which surfaces and instruments dominate — not always a better blend.',
+    tendency: 'The whole group with the room. Moving closer favors the front instruments. Moving higher changes which surfaces and instruments stand out, and that is not always a better blend.',
     checks: ['The quietest part and the loudest accent', 'The edges and the middle', 'The mono sum'],
   });
 
@@ -127,8 +127,8 @@ export const E12_ZONES: DocumentedZone[] = [
     start: TR_CG.spot.pose,
     variants: ['trio'],
     micTypeIds: ['hdDynCard', 'hdDynHyper'],
-    tendency: 'Both drums on one channel with their attack — open tones, slaps and bass strokes; the marimba next to it as spill.',
-    checks: ['Every stroke on both drums', 'The hands’ clearance', 'The marimba in it'],
+    tendency: 'Both drums on one channel with their attack: open tones, slaps and bass strokes, with some spill from the marimba beside them.',
+    checks: ['Every stroke on both drums', 'The hands’ clearance', 'How much marimba gets in'],
     prov: ill('above the heads, within 20° of straight down: the lab’s cone'),
   }),
   targetZone({
@@ -146,7 +146,7 @@ export const E12_ZONES: DocumentedZone[] = [
     start: TR_MAR1.spot.pose,
     variants: ['trio'],
     micTypeIds: ['mlSdc', 'mlDynCard'],
-    tendency: 'Clear attack from the bars nearest the mic; the ends of the keyboard fall away — a pair or more distance evens the range.',
+    tendency: 'Clear attack from the bars nearest the mic; the notes at the ends of the keyboard are quieter. A pair of mics, or one mic farther away, picks up the range more evenly.',
     checks: ['Low, middle and high notes', 'The mallets’ path above the bars', 'Resonator openings left clear'],
     prov: ill('above the bars, within 20° of straight down: the lab’s cone'),
   }),
@@ -168,7 +168,7 @@ export const E12_MODEL = ensembleModel({
 
 /** A floor wedge in front of the congas, facing the player (a drawing default). */
 export const E12_WEDGES: Wedge[] = [
-  { id: 'mon', label: 'a floor wedge in front of the congas', short: 'MONITOR', p: v3(-1300, 0, 300), lift: 300, faces: unit(v3(-0.35, 0, -1)), note: 'A floor wedge facing the conga player: turn the conga mic so the wedge sits in its rejection.', prov: ill('a typical position: a drawing default') },
+  { id: 'mon', label: 'a floor wedge in front of the congas', short: 'MONITOR', p: v3(-1300, 0, 300), lift: 300, faces: unit(v3(-0.35, 0, -1)), note: 'A floor wedge facing the conga player: turn the conga mic so its rejection faces the wedge.', prov: ill('a typical position: a drawing default') },
 ];
 
 /* ── STARTING SETUPS ── */
@@ -180,30 +180,30 @@ const sgl = (key: string, s: Spot, label: string, o: { pattern?: 'cardioid' | 's
 const trRig = (id: 'xy' | 'ortf' | 'ab', params = {}) => ({ id, params, place: { c: TR_C, face: 0, tilt: 25 }, mount: { kind: 'stand' as const } });
 const lgRig = (id: 'xy' | 'ab' | 'ms', params = {}) => ({ id, params, place: { c: LG_C, face: 0, tilt: 25 }, mount: { kind: 'stand' as const } });
 const CG_TR = sgl('cg', TR_CG.spot, 'CONGAS', { art: 'smallDynamic', foot: TR_CG.foot });
-const TBL_TR = sgl('tbl', TR_TBL.spot, 'STATION', { foot: TR_TBL.foot });
+const TBL_TR = sgl('tbl', TR_TBL.spot, 'TABLE', { foot: TR_TBL.foot });
 const MAR_TR = TR_MAR2.spots.map((s, i) => sgl(`m${i}`, s, i ? 'MARIMBA HIGH' : 'MARIMBA LOW', { foot: TR_MAR2.feet[i] }));
 const MAR_LG = LG_MAR2.spots.map((s, i) => sgl(`m${i}`, s, i ? 'MARIMBA HIGH' : 'MARIMBA LOW', { foot: LG_MAR2.feet[i] }));
 const area = (key: string, a: typeof LG_AREA_F, label: string, foot: Vec3) => ({ key, p: a.pose.p, aim: unit(sub(a.target, a.pose.p)), pattern: 'cardioid' as const, label, art: 'sdc' as const, len: 104, cross: 21, foot });
 
 export const E12_SETUPS: EnsembleSetup[] = [
-  { id: 'pcOne', role: 'ONE MAIN MIC', title: 'One mic in front of the group', variants: ['trio'], singles: [{ key: 'one', p: TR_C, aim: unit(sub(TR_MID, TR_C)), pattern: 'cardioid', label: 'MAIN MIC', art: 'sdc' }], mics: 'One cardioid condenser on a tall stand, aimed at the middle of the group.', start: 'About 2–3 m (6.5–10 ft) in front and 2–2.5 m (6.5–8 ft) up.', line: 'Mono documentation, or a compact group that already balances: every essential instrument must stay audible.', core: true, view: 'section' },
-  { id: 'pcXY', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of the group', variants: ['trio'], rig: trRig('xy', { angle: 90 }), mics: 'Two matched cardioid small condensers, capsules together, 90° apart.', start: 'About 2–3 m in front and 2–2.5 m up; 90° to start, then adjust the coverage on purpose.', line: 'Stereo from level differences and a dependable mono sum; check the quiet instruments at the edges.', core: true, view: 'section' },
-  { id: 'pcOrtf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the group', variants: ['trio'], rig: trRig('ortf'), mics: 'Two cardioid small condensers 17 cm (6.7 in) apart, 110° between them.', start: 'The same place; move the whole pair to change its coverage, and keep its spacing — a new spacing makes a different pair.', line: 'A wider picture from time and level; the quiet edges and mono need checking.', core: true, view: 'plan' },
-  { id: 'pcSpots', role: 'MAIN PAIR + TWO SUPPORTS', title: 'The pair, the congas and the station', variants: ['trio'], rig: trRig('xy', { angle: 90 }), singles: [CG_TR, TBL_TR], mics: 'The X/Y pair, a compact dynamic above and between the congas, and a condenser over the small-percussion table.', start: 'The conga mic just above the heads, between the drums, aimed down; the station mic about 60 cm out, in front and above the table. Each brought up from silence under the pair.', line: 'At most two supports at first, each for a named problem: the drums’ strokes clearer, the shakers’ whole movement covered.', core: true, view: 'plan' },
-  { id: 'pcMallet', role: 'MAIN PAIR + MARIMBA PAIR', title: 'The pair and a pair over the marimba', variants: ['trio'], rig: trRig('xy', { angle: 90 }), singles: MAR_TR, mics: 'The X/Y pair, plus two small condensers over the marimba, aimed down.', start: 'About 46 cm (18 in) above the bars, 61 cm (2 ft) apart — then play every register.', line: 'The marimba’s whole range even and clear; an instrument-level start, not a position for the whole group.', core: false, view: 'section' },
-  { id: 'pcAB', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair in front of the group', variants: ['trio'], rig: trRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart on one bar.', start: 'The same place; spacing, distance and height judged together.', line: 'More room and width; listen for a weak middle and tone changes in mono.', core: false, view: 'front' },
+  { id: 'pcOne', role: 'ONE MAIN MIC', title: 'One mic in front of the group', variants: ['trio'], singles: [{ key: 'one', p: TR_C, aim: unit(sub(TR_MID, TR_C)), pattern: 'cardioid', label: 'MAIN MIC', art: 'sdc' }], mics: 'One cardioid condenser on a tall stand, aimed at the middle of the group.', start: 'About 2–3 m (6.5–10 ft) in front and 2–2.5 m (6.5–8 ft) up.', line: 'Good for a simple mono recording, or for a compact group that already sounds balanced: every essential instrument must stay audible.', core: true, view: 'section' },
+  { id: 'pcXY', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of the group', variants: ['trio'], rig: trRig('xy', { angle: 90 }), mics: 'Two matched cardioid small condensers, capsules together, 90° apart.', start: 'About 2–3 m in front and 2–2.5 m up; 90° to start, then change the angle if the coverage needs it.', line: 'Stereo from level differences, with a dependable mono sum; check the quiet instruments at the edges.', core: true, view: 'section' },
+  { id: 'pcOrtf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the group', variants: ['trio'], rig: trRig('ortf'), mics: 'Two cardioid small condensers 17 cm (6.7 in) apart, 110° between them.', start: 'About 2–3 m in front and 2–2.5 m up. Move the whole pair to change its coverage, and keep its spacing — a new spacing makes a different pair.', line: 'A wider picture from time and level differences; check the quiet players at the edges, and check in mono.', core: true, view: 'plan' },
+  { id: 'pcSpots', role: 'MAIN PAIR + TWO SUPPORTS', title: 'The pair, the congas and the percussion table', variants: ['trio'], rig: trRig('xy', { angle: 90 }), singles: [CG_TR, TBL_TR], mics: 'The X/Y pair, a compact dynamic above and between the congas, and a condenser over the small-percussion table.', start: 'The conga mic just above the heads, between the drums, aimed down; the table mic about 60 cm out, in front of the table and above it. Bring each one up from silence under the pair.', line: 'At most two supports at first, each for a problem you can name: drum strokes that are not clear, or shakers whose movement is only partly covered.', core: true, view: 'plan' },
+  { id: 'pcMallet', role: 'MAIN PAIR + MARIMBA PAIR', title: 'The pair and a pair over the marimba', variants: ['trio'], rig: trRig('xy', { angle: 90 }), singles: MAR_TR, mics: 'The X/Y pair, plus two small condensers over the marimba, aimed down.', start: 'About 46 cm (18 in) above the bars, 61 cm (2 ft) apart — then play every register.', line: 'An even, clear sound across the marimba’s whole range. This is a starting point for the marimba only, not for the whole group.', core: false, view: 'section' },
+  { id: 'pcAB', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair in front of the group', variants: ['trio'], rig: trRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart on one bar.', start: 'About 2–3 m in front and 2–2.5 m up. Judge the spacing, distance and height together.', line: 'More room and width; listen for a weak middle and tone changes in mono.', core: false, view: 'front' },
   { id: 'plAB', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair in front of both rows', variants: ['large'], rig: lgRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart on one bar.', start: 'About 2–3 m in front and 2–2.5 m up — a deeper group may need a different approach; compare.', line: 'The group with its room; the back row arrives later and quieter — move the whole array to balance front and back.', core: true, view: 'section' },
-  { id: 'plXY', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of both rows', variants: ['large'], rig: lgRig('xy', { angle: 100 }), mics: 'Two matched cardioid small condensers, capsules together.', start: 'About 2–3 m in front and 2–2.5 m up; widened a little for a wider group.', line: 'A stable picture and a dependable mono sum; check the instruments at the edges.', core: true, view: 'plan' },
+  { id: 'plXY', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of both rows', variants: ['large'], rig: lgRig('xy', { angle: 100 }), mics: 'Two matched cardioid small condensers, capsules together.', start: 'About 2–3 m in front and 2–2.5 m up, with the angle between the mics opened a little for a wider group.', line: 'A stable picture and a dependable mono sum; check the instruments at the edges.', core: true, view: 'plan' },
   { id: 'plAreas', role: 'MAIN PAIR + AREA MICS', title: 'The pair and two area mics', variants: ['large'], rig: lgRig('xy', { angle: 100 }), singles: [area('af', LG_AREA_F, 'MALLETS AREA', v3(LG_AREA_F.pose.p.x - 300, 0, 400)), area('ab', LG_AREA_B, 'BACK ROW AREA', v3(LG_AREA_B.pose.p.x + 900, 0, -2650))], mics: 'The X/Y pair, plus a cardioid over the mallets and one over the back row.', start: 'Each area mic about 1–1.5 m from the instruments it covers, above and in front, aimed across them.', line: 'Fewer channels than a mic on everything; check the overlap between areas and avoid covering one loud cymbal equally with both.', core: true, view: 'section' },
-  { id: 'plSpots', role: 'MAIN PAIR + SUPPORTS', title: 'The pair, the marimba pair and the congas', variants: ['large'], rig: lgRig('xy', { angle: 100 }), singles: [...MAR_LG, sgl('cg', LG_CG.spot, 'CONGAS', { art: 'smallDynamic', foot: LG_CG.foot })], mics: 'The X/Y pair, a pair of small condensers over the marimba, and a compact dynamic over the congas.', start: 'The marimba pair about 46 cm above the bars, 61 cm apart; the conga mic just above the heads, between the drums.', line: 'Supports for parts the pair loses; for the bass drum and timpani, check first whether the pair already carries their weight.', core: true, view: 'plan' },
-  { id: 'plMS', role: 'MAIN PAIR · MID-SIDE', title: 'A Mid-Side pair in front of both rows', variants: ['large'], rig: lgRig('ms'), mics: 'A forward cardioid (Mid) and a sideways figure-8 (Side) just above it.', start: 'The same place; Left = Mid + Side, Right = Mid − Side.', line: 'Width set later in the matrix; the mono sum is the Mid alone.', core: false, view: 'plan' },
+  { id: 'plSpots', role: 'MAIN PAIR + SUPPORTS', title: 'The pair, the marimba pair and the congas', variants: ['large'], rig: lgRig('xy', { angle: 100 }), singles: [...MAR_LG, sgl('cg', LG_CG.spot, 'CONGAS', { art: 'smallDynamic', foot: LG_CG.foot })], mics: 'The X/Y pair, a pair of small condensers over the marimba, and a compact dynamic over the congas.', start: 'The marimba pair about 46 cm above the bars, 61 cm apart; the conga mic just above the heads, between the drums.', line: 'More of the parts that the pair loses. For the bass drum and timpani, first check whether the pair already picks up enough of their low end.', core: true, view: 'plan' },
+  { id: 'plMS', role: 'MAIN PAIR · MID-SIDE', title: 'A Mid-Side pair in front of both rows', variants: ['large'], rig: lgRig('ms'), mics: 'A forward cardioid (Mid) and a sideways figure-8 (Side) just above it.', start: 'The same place as the X/Y pair; Left = Mid + Side, Right = Mid − Side.', line: 'You set the width later, when Mid and Side are turned into left and right; the mono sum is the Mid alone.', core: false, view: 'plan' },
 ];
 
 export const E12_PLACE: PlaceZone[] = [
   { id: 'pz.tr.near', label: 'Nearer: 2–2.5 m in front', band: 'About 2–2.5 m (6.5–8 ft) in front of the group, 2–2.5 m (6.5–8 ft) up.', box: { min: v3(-900, -2500, 2000), max: v3(900, -2000, 2500) }, variants: ['trio'], tendency: 'More direct sound and attack; the nearest instrument can dominate.' },
   { id: 'pz.tr.far', label: 'Farther: 2.5–3 m in front', band: 'About 2.5–3 m (8–10 ft) in front, 2–2.5 m (6.5–8 ft) up.', box: { min: v3(-900, -2500, 2500), max: v3(900, -2000, 3000) }, variants: ['trio'], tendency: 'More blend and more of the room.' },
-  { id: 'pz.lg.near', label: 'Nearer: 2–2.5 m in front', band: 'About 2–2.5 m (6.5–8 ft) in front of the front row, 2–2.5 m (6.5–8 ft) up.', box: { min: v3(-900, -2500, 2000), max: v3(900, -2000, 2500) }, variants: ['large'], tendency: 'The front row forward; the back row distant.' },
-  { id: 'pz.lg.far', label: 'Farther: 2.5–3 m in front', band: 'About 2.5–3 m (8–10 ft) in front, 2–2.5 m (6.5–8 ft) up.', box: { min: v3(-900, -2500, 2500), max: v3(900, -2000, 3000) }, variants: ['large'], tendency: 'The two rows more even, with more of the room.' },
+  { id: 'pz.lg.near', label: 'Nearer: 2–2.5 m in front', band: 'About 2–2.5 m (6.5–8 ft) in front of the front row, 2–2.5 m (6.5–8 ft) up.', box: { min: v3(-900, -2500, 2000), max: v3(900, -2000, 2500) }, variants: ['large'], tendency: 'The front row sounds close, and the back row sounds distant.' },
+  { id: 'pz.lg.far', label: 'Farther: 2.5–3 m in front', band: 'About 2.5–3 m (8–10 ft) in front, 2–2.5 m (6.5–8 ft) up.', box: { min: v3(-900, -2500, 2500), max: v3(900, -2000, 3000) }, variants: ['large'], tendency: 'The two rows sound more even, with more of the room.' },
 ];
 
 export const MAIN_AT = { trio: TR_C, large: LG_C } as const;

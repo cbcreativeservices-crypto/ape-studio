@@ -21,7 +21,7 @@ import { HarpPluckSequence, HarpRadiation } from './soundArt';
 const isLever = (v: VariantId) => v === 'lever';
 
 const OPTS: readonly RadiateOption[] = [
-  { id: 'board', label: 'THE BOARD', blurb: 'From the soundboard’s face.', card: { title: 'FROM THE SOUNDBOARD', text: 'The soundboard sends sound out from its face — through the strings, toward the room in front and the pillar side. A mic in front, looking back at the board, hears this most; close in, only the part of the board it faces.' } },
+  { id: 'board', label: 'THE BOARD', blurb: 'From the soundboard’s face.', card: { title: 'FROM THE SOUNDBOARD', text: 'The soundboard sends sound out from its face — through the strings, toward the room in front and the pillar side. A mic in front, looking back at the board, hears this most; close in, it hears only the part of the board it faces.' } },
   { id: 'holes', label: 'THE HOLES', blurb: 'Out of the soundbox’s back.', card: { title: 'OUT OF THE SOUND HOLES', text: 'The air inside the soundbox leaves through the holes in its back — toward the harpist. A mic behind the harp, or a miniature at a hole (with the owner’s agreement), hears this air, with its own coloring.' } },
   { id: 'room', label: 'THE ROOM', blurb: 'Both, blended at a distance.', card: { title: 'THE WHOLE HARP, AT A DISTANCE', text: 'A full harp is a large source: close in, a mic hears one region; around 2–3 m away the board, the holes and the room blend into the whole instrument — the reason a spaced pair stands about 2 m or more away in a good room.' } },
 ];
@@ -50,23 +50,23 @@ const SOUND = makeStringSoundPage({
     ends: { left: 'NECK', right: 'BOARD', tone: 'harp' },
     subject: 'One of the harp’s strings',
     notes: [
-      'Each shape starts moving only as much as that shape moves at the point you pluck. Plucked in the middle, every even shape (2, 4, 6 …) has a still point there and is left out — a round, hollow tone. Near the soundboard almost every shape joins in, and the tone is brighter.',
+      'How strongly each shape starts depends on how much that shape moves at the point you pluck. When you pluck the middle, every even shape (2, 4, 6 …) has a still point there and is left out, which gives a round, hollow tone. Near the soundboard almost every shape joins in, and the tone is brighter.',
       'This is an ideal, flexible string; a real harp string is close to it. Where the harpist plucks is part of the music, not something to fix with a mic.',
     ],
   },
   radiate: {
-    title: 'Where it leaves',
+    title: 'Where the sound leaves',
     key: 'FROM',
     options: () => OPTS,
     defaultOption: () => 'board',
     Component: HarpRadiation,
-    badge: 'Direction only, never an amount · the soundboard radiates every way; the arrows show where most of it goes',
+    badge: 'Direction only, not how loud · the soundboard sends sound every way; the arrows show where most of the sound goes',
     looking: (v) => (isLever(v) ? 'The lever harp from the side' : 'The concert harp from the side'),
     prompt: 'Switch FROM and watch where the sound leaves. Where would you put a mic to hear the whole harp?',
     bezel: (_v, o) => [
       { k: 'FROM', v: o === 'board' ? 'THE BOARD' : o === 'holes' ? 'THE HOLES' : 'BOTH', flex: 1 },
       { k: 'TOWARD', v: o === 'board' ? 'THE FRONT' : o === 'holes' ? 'THE HARPIST' : 'THE ROOM', flex: 1.1 },
-      { k: 'BLENDS', v: o === 'room' ? '≈ 2–3 M' : 'CLOSE: PART', flex: 1 },
+      { k: 'BLENDS', v: o === 'room' ? '≈ 2–3 M' : 'NOT UP CLOSE', flex: 1 },
     ],
   },
   silentNote: 'This lab never plays a sound and draws no frequency curve for the harp: how a real harp sounds depends on the instrument, the harpist, the room and the music. The pictures show where the sound comes from and where it leaves.',

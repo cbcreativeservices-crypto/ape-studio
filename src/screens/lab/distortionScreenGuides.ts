@@ -74,33 +74,33 @@ export const DISTORTION_SCREEN_GUIDES: Record<DistortionScreenId, ScreenGuide> =
       start: 'Drag DRIVE from +12 dB to +36 dB on HARD (FLAT TOPS) and watch the wave flatten at the red lines. Then set TYPE to TUBE (LOPSIDED). Tap ▶ with SINE 220 Hz to hear both.',
     },
     seeing: [
-      'A sine enters at IN ▸ (IN = −20 dBFS sine), passes the green DRIVE stage and leaves at ▸ OUT as the bright wave.',
+      'A sine goes in at IN ▸ (IN = −20 dBFS sine), through the green DRIVE stage and out at ▸ OUT as the bright wave.',
       'Color shows level: blue near the middle, red at the 0 dBFS lines. PINK NOISE is drawn as a sine (NOISE · SINE DRAWN).',
       'Dashed red lines: 0 dBFS; HARD and SOFT stop at them. Dashed wave: DRIVEN (before clip).',
       'FREQUENCY GRAPH: a line per frequency at OUT. White NOTE, amber HARMONICS, purple ALIASES.',
     ],
     control: [
-      'Tap ▶ in the header, or the display, to play; ■ stops. It plays at −20 dBFS, a digital level; DRIVE raises it.',
+      'Tap ▶ in the header, or the display, to play; ■ stops. The source is at −20 dBFS, a digital level; DRIVE raises it.',
       'Drag the DRIVE fader (+6 to +36 dB) to set how hard the sine is pushed into the DRIVE stage.',
       'TYPE picks HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). OVERSAMPLING: ON (CLEAN) or OFF (ALIASING), seen and heard on SINE 5 kHz. MIX: 100% or 50% PARALLEL.',
-      'SOURCE picks SINE 220 Hz, 5 kHz or PINK NOISE. Long-press a key or readout for its lesson entry; the ⓘ after the readouts explains this display. DESIGNED RESPONSE in LAB NOTES draws one still, captioned cycle.',
+      'SOURCE picks SINE 220 Hz, 5 kHz or PINK NOISE. Long-press a key or readout for its lesson entry; the ⓘ after the readouts explains this display. DESIGNED RESPONSE in LAB NOTES is a still image of one cycle.',
       'LAB NOTES also holds two CHECK YOURSELF questions; ▴ HIDE DISPLAY gives them room. ⤢ FULL SCREEN enlarges the display.',
     ],
     changes: [
-      'On HARD, DRIVE +12 dB lifts the sine to −8 dBFS, still round; past +20 dB it is cut flat at 0 dBFS. SOFT and TUBE bend gently long before.',
+      'On HARD, DRIVE +12 dB lifts the sine to −8 dBFS, still round; past +20 dB it is cut flat at 0 dBFS. SOFT and TUBE bend it gently before that.',
       'HARD and SOFT bend both halves alike: odd harmonics (660, 1100 Hz… from 220 Hz). TUBE bends them unevenly, adding even ones (440, 880 Hz…).',
-      'At MIX 50%, +24 dB, the clean wave is 20 dB under the driven one, so grit stays; in practice you turn the driven copy down.',
+      'At MIX 50%, DRIVE +24 dB, the clean wave is 20 dB under the driven one, so grit stays; in practice, turn the driven copy down.',
     ],
     teaches: [
-      'Distortion creates new frequencies; turning up or EQ can’t. The wave’s shape decides which ones.',
+      'Distortion creates new frequencies; turning the sound up or using EQ can’t. The wave’s shape decides which ones.',
       'Symmetric clipping gives odd harmonics (hollow, harsh); asymmetric clipping adds even ones too, often heard as warm.',
       'Harmonics past half the sample rate fold back off-key: aliasing. Oversampling keeps most of them out.',
       'More drive is also more level, so compare settings at matched loudness.',
     ],
     tryThis: [
-      'TYPE on HARD (FLAT TOPS), DRIVE at +12 dB: the caption in LAB NOTES reads −8 dBFS, a round wave, just gain. Now +36 dB: the wave sits flat on the ceiling for most of each cycle.',
-      'Set TYPE to TUBE (LOPSIDED) at DRIVE +24 dB: the top flattens lower than the bottom, which edges just past 0 dBFS. Uneven bending brings even harmonics. Play SINE 220 Hz and compare with HARD.',
-      'HARD (FLAT TOPS) at +24 dB, then MIX to 50% PARALLEL: the OUT wave drops to about half the height of the 0 dBFS lines and its red tops cool toward green. About 5 dB quieter, yet nearly as gritty.',
+      'Set TYPE to HARD (FLAT TOPS) and DRIVE to +12 dB: the caption in LAB NOTES reads −8 dBFS, and the wave is still round, only louder. At +36 dB, the wave sits flat on the ceiling for most of each cycle.',
+      'Set TYPE to TUBE (LOPSIDED) at DRIVE +24 dB: the top flattens under its 0 dBFS line; the bottom goes just past its own. Uneven bending brings even harmonics. Play SINE 220 Hz and compare with HARD.',
+      'On HARD at DRIVE +24 dB, set MIX to 50% PARALLEL: the OUT wave drops to about half the height of the 0 dBFS lines, and its tops go from red toward green. It is about 5 dB quieter but nearly as gritty.',
     ],
   },
 
@@ -123,11 +123,11 @@ export const DISTORTION_SCREEN_GUIDES: Record<DistortionScreenId, ScreenGuide> =
     changes: [
       'The page is your reference for EXPLORE.',
       'The CONTROLS entries match the dock keys: TYPE, DRIVE, OVERSAMPLING, MIX. The display entry explains the moving display on EXPLORE.',
-      'Each COMMON MISTAKES line names a mistake and its cause: drive raises level too, so match levels before judging.',
+      'Each COMMON MISTAKES line names a mistake and its cause. One example: drive raises level too, so match levels before judging.',
       'Bitcrush (fewer bits) and sample-rate reduction are explained here; EXPLORE doesn’t draw them.',
     ],
     teaches: [
-      'What harmonics, odd and even, clipping, saturation, aliasing, oversampling, parallel distortion and DC offset mean.',
+      'What harmonics (odd and even), clipping, saturation, aliasing, oversampling, parallel distortion and DC offset mean.',
       'Why an uneven bend leaves a DC offset (the wave shifted off center), and why a high-pass after the DRIVE stage (the shaper) removes it.',
       'Why a bent sine becomes a harmonic series: whole-number multiples of the note you put in.',
     ],
@@ -150,18 +150,18 @@ export const DISTORTION_SCREEN_GUIDES: Record<DistortionScreenId, ScreenGuide> =
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
       'There is no limit on tries.',
       'Use the tabs under the title to look something up on LEARN or EXPLORE, such as a clip shape; answers already right stay right. If you leave the lab before every answer is right, the check starts over.',
     ],
     changes: [
-      'Each right answer stays right while you are in this lab.',
+      'Each question you get right stays marked right while you are in this lab.',
       'Get all four right and the check is passed.',
       'Each explanation ties back to something on EXPLORE you can see or hear: a clip shape, the OVERSAMPLING setting or the 50% PARALLEL wave.',
     ],
     teaches: [
       'What distortion adds to a sine, which harmonics a symmetric clip makes, what oversampling guards against, and what parallel distortion (50% MIX) is for.',
-      'Together they explain what happens to a sound when you push it into distortion.',
+      'Together, these ideas explain what happens to a sound when you push it into distortion.',
     ],
     tryThis: [
       'Stuck on the harmonics questions? On LEARN, open COMMON MISTAKES and reread the line on how the top and bottom of the wave bend, then come back.',

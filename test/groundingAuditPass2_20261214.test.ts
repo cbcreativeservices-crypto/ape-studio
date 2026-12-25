@@ -16,6 +16,8 @@
  *      capstone's review list reads it (G2-010);
  *   3. the words: what each finding asked for, and the old wording gone;
  *   4. the pages and drawings: code fixes read from the source.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -388,7 +390,7 @@ describe('3. the words each finding asked for', () => {
   });
 
   it('G2-023 + G2-033: Lesson 5 names the device it teaches, in one spelling, and check 1 no longer gives itself away', () => {
-    has(JSON.stringify(cardOf(5, 'l05_match_overload')) + JSON.stringify(cardOf(5, 'l05_match_ln')), 'so a GFCI / RCD has nothing to see.', 'L5 match cards');
+    has(JSON.stringify(cardOf(5, 'l05_match_overload')) + JSON.stringify(cardOf(5, 'l05_match_ln')), 'so a GFCI / RCD has no difference to react to.', 'L5 match cards');
     has(all(5), 'so a GFCI / RCD may not trip on a direct line-to-neutral short.', 'L5');
     gone(all(5), 'differential device', 'L5');
     assert.doesNotMatch(all(5), /GFCI\/RCD/);
@@ -447,7 +449,7 @@ describe('3. the words each finding asked for', () => {
     has(stepOf(1, 'view_ac_dc').why, 'on US power, and 50 in many other regions.', 'the AC / DC step');
     // G2-029
     assert.equal(stateOf(1, 'ex_12v_100').caption, '12 V ÷ 100 Ω = 0.12 A, and 12 V × 0.12 A = 1.44 W. Compared with 6 V across the same 100 Ω (0.06 A and 0.36 W), twice the voltage gives twice the current and four times the power.');
-    assert.equal(stateOf(1, 'more_r').caption, '12 V ÷ 1000 Ω = 0.012 A (12 mA) and 0.144 W. Compared with 12 V across 100 Ω (0.12 A), the voltage is the same and the resistance is ten times as large. More resistance, less current.');
+    assert.equal(stateOf(1, 'more_r').caption, '12 V ÷ 1000 Ω = 0.012 A (12 mA), and 12 V × 0.012 A = 0.144 W. Compared with 12 V across 100 Ω (0.12 A), the voltage is the same and the resistance is ten times as large. More resistance, less current.');
     has(all(1), 'It shows a warning, never a number.', 'L1');
     gone(all(1), 'never divides by zero', 'L1');
   });
@@ -471,11 +473,11 @@ describe('3. the words each finding asked for', () => {
   });
 
   it('G2-036: Lesson 8’s loop count, the radio step, the key word and the pin 1 line', () => {
-    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.');
+    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS goes from NONE to 1, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.');
     assert.equal(stepOf(8, 'tap_radio').notice, 'The meter reads RADIO BUZZ, although the isolator is still in the signal cable.');
     has(stateOf(8, 's2_susceptible').caption, 'an older input design sends pin 1 through its audio circuit instead of straight to the chassis (the “pin 1 problem”), so shield current gets into the audio.', 'Susceptible system');
     gone(all(8), 'the pin 1 problem from Lesson 7', 'L8');
-    has(all(8), 'Tap key: turns the arrows along the loop path on or off.', 'the SHOW PATHS note');
+    has(all(8), 'Tap to turn the arrows along the loop path on or off.', 'the SHOW PATHS note');
     assert.match(page(8), /s2_susceptible: 'OLD INPUT'/);
     assert.doesNotMatch(page(8), /LEGACY/);
     has(guideText('l08_ground_loops'), 'pin 1 now runs into the speaker’s AUDIO CIRCUIT instead of straight to the chassis, so shield current gets in', 'the Lesson 8 screen guide');

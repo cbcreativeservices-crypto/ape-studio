@@ -239,7 +239,7 @@ export const boothKey = (booth: Booth, tr: Transport, decks: readonly DeckId[] =
   id,
   label: 'DECKS',
   valueLabel: decksValue(booth, decks),
-  valueA11y: `${decks.filter((d) => booth.decks[d].playing).map((d) => `deck ${d}`).join(' and ') || 'nothing'} playing; listening as ${booth.perspective.toLowerCase()}`,
+  valueA11y: `${decks.filter((d) => booth.decks[d].playing).map((d) => `deck ${d}`).join(' and ') || 'nothing'} playing; LISTEN is set to ${booth.perspective.toLowerCase()}`,
   render: () => <BoothTray booth={getBooth()} tr={tr} decks={decks} extra={extra?.()} />,
 });
 

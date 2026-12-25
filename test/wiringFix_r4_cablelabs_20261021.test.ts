@@ -17,6 +17,7 @@
  *            clear of the jack below.
  *  R4-CB-01  the 2-pole note: damage needs a full-range amp channel.
  * Source-reading for the .tsx art (react-native-svg); data is imported.
+ * (wording updated 2026-12-24, text audit)
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -184,7 +185,7 @@ describe('R4-CB-01 2-pole lead: damage needs a full-range feed', () => {
   it('says the HF section is at risk only if the lead comes from a full-range amp channel', () => {
     // superseded wording (R5-CB-01, round 6): the damage is conditional on
     // circuit 1 being the HF section — pinned in wiringFix_r6_cablelabs_20261021
-    assert.match(L05, /A 2-pole lead engages circuit 1 only: one driver section plays, the other stays silent\. There is no crossover inside the cabinet, so if circuit 1 is the HF section, a full-range feed down that lead can damage it/);
+    assert.match(L05, /A 2-pole lead engages circuit 1 only: one driver section plays, the other stays silent\. In bi-amp mode, no crossover inside the cabinet protects the drivers, so if circuit 1 is the high-frequency \(HF\) section, a full-range feed down that lead can damage it/);
     assert.doesNotMatch(L05, /a full-range feed onto a high-frequency section can damage it/);
   });
   it('keeps the round-3 crossover wording', () => {

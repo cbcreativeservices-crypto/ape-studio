@@ -213,7 +213,7 @@ function quartetOf(): Seating {
   return {
     id: 'vocal.quartet',
     label: 'An a cappella quartet',
-    blurb: 'Four singers about 75 cm apart on a shallow arc, facing the room: one pair in front of them, or a mic each.',
+    blurb: 'Four singers about 75 cm apart on a shallow arc, facing the room: one pair of mics in front of them, or a mic each.',
     seats,
     sections: sectionsFrom(seats, QUARTET),
     risers: [],
@@ -260,9 +260,9 @@ function risersOf(): Seating {
   return {
     id: 'choir.risers',
     label: 'A choir on risers',
-    blurb: 'A choir of 38 in four rows: one on the floor, three on 8 in steps behind — sopranos and altos in front, tenors and basses behind, a conductor in front.',
+    blurb: 'A choir of 38 in four rows: one on the floor, three on 8-inch steps behind it. Sopranos and altos are in front, tenors and basses behind them, and the conductor faces them all.',
     seats,
-    sections: sectionsFrom(seats, SATB('the rows behind sing over the heads in front, the steps lifting them.')),
+    sections: sectionsFrom(seats, SATB('the rows behind stand on steps, so they sing over the heads in front.')),
     risers,
     podium,
     conductor,
@@ -288,9 +288,9 @@ function choirArc(): Seating {
   return {
     id: 'choir.arc',
     label: 'A chamber choir on an arc',
-    blurb: 'Twelve singers in two rows on a shallow arc, on the floor: sopranos and altos in front, tenors and basses behind, a conductor in front.',
+    blurb: 'Twelve singers in two rows on a shallow arc, on the floor: sopranos and altos in front, tenors and basses behind them, and a conductor facing them all.',
     seats,
-    sections: sectionsFrom(seats, SATB('two rows close together, the back row between the heads in front.')),
+    sections: sectionsFrom(seats, SATB('the two rows stand close together, and the back row sings between the heads in front.')),
     risers: [],
     podium,
     conductor,
@@ -323,18 +323,18 @@ function childrenOf(solo = false): Seating {
   if (solo) seats.push(atLips('solo.1', 'child', 'solo', { x: -500, z: CHILDREN.soloZ }, 180));
   const half = (CHILDREN.front * P) / 2 + 200;
   const { podium, conductor } = director(solo ? 3100 : 2800);
-  const kid = (what: string) => `From each child’s mouth, lower than an adult’s: ${what}`;
+  const kid = (what: string) => `From each child’s mouth, closer to the floor than an adult’s: ${what}`;
   return {
     id: solo ? 'choir.childrenSolo' : 'choir.children',
     label: solo ? 'A featured child at a stand mic' : 'A children’s choir in two rows',
     blurb: solo
-      ? 'The same choir, with one more child in front singing a solo at a stand mic an adult has set — the conductor in front. Shown from above only.'
-      : 'Fifteen children in two rows — the front row on the floor, the back row on one 8 in step — a conductor in front. Shown from above only.',
+      ? 'Fifteen children in two rows, and one more child in front, singing a solo at a stand mic an adult has set up. The conductor stands in front of them all. Shown from above only.'
+      : 'Fifteen children in two rows — the front row on the floor, the back row on one 8-inch step — and a conductor in front. Shown from above only.',
     seats,
     sections: sectionsFrom(seats, [
       voiceSec('sop', 'sopranos', 'SOPRANOS', kid('forward, toward the conductor — often quieter than adult voices.')),
       voiceSec('alt', 'altos', 'ALTOS', kid('forward, toward the conductor; the back row a step higher.')),
-      voiceSec('solo', 'featured singer', 'SOLOIST', kid('forward, toward the hall — one young voice, close to its own mic.')),
+      voiceSec('solo', 'featured singer', 'SOLOIST', 'From the child’s mouth, lower than an adult’s: forward, toward the hall — one young voice, close to its own mic.'),
     ]),
     risers: [{ x0: -half, x1: half, z0: CHILDREN.riserFront - R.tread, z1: CHILDREN.riserFront, h: R.rise }],
     podium,

@@ -135,7 +135,7 @@ export function Lesson07Body() {
 
       <Eyebrow text="THREE CONDUCTORS, THREE ROLES" />
       <Text style={s.body}>
-        Every grounded power cord carries the same three roles. Tap each contact of the wall plug to identify its job — identification is the skill here; wiring is not.
+        Every grounded power cord has the same three conductors, each with its own job. Tap each contact of the wall plug to identify its job. Here you learn to identify them, not to wire them.
       </Text>
       {/* ART SLOT: owner-supplied NEMA 5-15 plug-face illustration (narrow
           blade / wide blade / round pin, labeled) mounts here — the tappable
@@ -161,7 +161,7 @@ export function Lesson07Body() {
                 <Text style={[s.cardTitle, { flex: 1 }]}>{role.role}</Text>
               </View>
               {role.note ? <Text style={s.body}>{role.note}</Text> : null}
-              <Text style={s.hint}>Identification only — cord wiring and plug termination are qualified-person work.</Text>
+              <Text style={s.hint}>Identification only — cord wiring and plug termination are jobs for a qualified person only.</Text>
             </DetailCard>
           ) : null}
         </>

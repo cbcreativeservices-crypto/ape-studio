@@ -577,7 +577,7 @@ export function spBoxMoreWords(p: SpProject, u: SpBoxUse): string[] {
 /** "sockets 1–12 used, 4 free" (and what does not fit). */
 export function spBoxUseWords(u: SpBoxUse): string {
   const used = u.used.length ? `socket${u.used.length === 1 ? '' : 's'} ${spSocketRuns(u.used)} used, ${u.free} free` : `nothing plugged in yet, ${u.free} free`;
-  const over = u.over.length ? `; ${u.over.length} input${u.over.length === 1 ? '' : 's'} on a socket it does not have` : '';
+  const over = u.over.length ? `; ${u.over.length} ${u.over.length === 1 ? 'input on a socket' : 'inputs on sockets'} the box does not have` : '';
   return `${used}${over}`;
 }
 
@@ -678,7 +678,7 @@ export function spTextSummary(p: SpProject): string {
   const personal = m.byProvider['personal-mixer'].mixes;
   if (rig) lines.push(`Created in the band monitor rig, and not requested from the house console: ${rig} mix${rig === 1 ? '' : 'es'}.`);
   if (personal) lines.push(`Made on a personal mixer system, and not mixed on the house console: ${personal} mix${personal === 1 ? '' : 'es'}.`);
-  if (m.byProvider.tbc.mixes) lines.push(`Who creates ${count(m.byProvider.tbc.mixes, 'mix', 'mixes')} is to be confirmed.`);
+  if (m.byProvider.tbc.mixes) lines.push(`Still to be confirmed: who creates ${count(m.byProvider.tbc.mixes, 'mix', 'mixes')}.`);
   if (m.wirelessDevices) lines.push(`Wireless monitor devices: ${m.wirelessDevices} (radio frequency coordination needed).`);
   const dev = (Object.keys(m.devices) as SpDeviceType[]).filter((t) => m.devices[t] > 0).map((t) => spDeviceCountWord(t, m.devices[t]));
   if (dev.length) lines.push(`Monitor equipment: ${dev.join(', ')}.`);

@@ -9,6 +9,8 @@
  *   • an honesty badge (CALCULATED / ESTIMATED / MEASURED) on every display
  *     and readout group, and never a single "room score";
  *   • nothing under 9 pt; no raw Alert; the store in the account wipe.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -222,7 +224,7 @@ describe('colour, honesty and words', () => {
     assert.match(treat, /k: 'TREATED', v: `\$\{treated\}\/\$\{total\}`/);
     assert.match(treat, /ABSORB NEXT: /);
     assert.match(treat, /k: 'RT60 125 ≈'/, 'the 125 Hz decay is marked indicative');
-    assert.match(treat, /the 125 Hz figure is indicative only/);
+    assert.match(treat, /treat the 125 Hz figure as a rough guide only/);
     const mon = strip(read(`${LAB}modules/modMonitoring.tsx`));
     assert.match(mon, /captionFirst/, 'the drag caption comes before the status');
     assert.match(mon, /surroundPosition\(d\.room, base, 'LS'\)/, 'surrounds spawn on the BS.775 circle');
@@ -230,7 +232,7 @@ describe('colour, honesty and words', () => {
     assert.match(mon, /sub crawl/);
     assert.match(mon, /crossover, polarity and phase\/delay/);
     assert.match(mon, /monitor controller/);
-    assert.match(mon, /rated for the monitor's mass/);
+    assert.match(mon, /rated for the monitor's weight/);
     assert.match(mon, /1–1\.5 m, midfields from about 2–4 m/);
     assert.equal((mon.match(/clampInside\(/g) ?? []).length >= 6, true, 'every lane write and spawn clamps inside the polygon');
     const create = strip(read(`${LAB}modules/modCreate.tsx`));
@@ -242,7 +244,7 @@ describe('colour, honesty and words', () => {
     assert.match(create, /ANGLD/);
     const bits = read(`${LAB}bits.tsx`);
     assert.match(bits, /79–85 dB SPL \(C-weighted, slow\)/);
-    assert.match(bits, /75–80 dB C-weighted for long sessions in a small room/);
+    assert.match(bits, /For long sessions in a small room, work at about 75–80 dB C-weighted/);
     assert.match(bits, /every \+3 dB halves the safe time/);
     assert.match(bits, /minHeight: 44/);
     assert.equal((bits.match(/hitSlop=\{8\}/g) ?? []).length, 2, 'chips and tray buttons carry hitSlop 8');

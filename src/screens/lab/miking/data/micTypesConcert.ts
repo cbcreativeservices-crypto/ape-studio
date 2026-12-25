@@ -38,6 +38,6 @@ export const CONCERT_MIC_TYPES: Record<string, MicType> = {
     mount: 'stand',
     examples: [{ model: 'Audix SCX1 (length only)', fact: '"104 mm / 4.1 in"; the diameter is a drawing default (Ø 21 mm).', src: 'AX-DPE8' }],
     art: 'sdc',
-    blurb: 'A small, light condenser with a cardioid pattern — a common choice for an orchestral spot. Needs phantom power. Keep it, its stand and its cable out of the player’s reach.',
+    blurb: 'A small, light condenser with a cardioid pattern — a common choice for a spot mic in an orchestra. Needs phantom power. Keep it, its stand and its cable out of the player’s reach.',
   },
 };

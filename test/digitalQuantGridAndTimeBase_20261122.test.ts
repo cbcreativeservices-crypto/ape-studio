@@ -22,6 +22,7 @@
  * The maths is imported from the very files the UI thread runs
  * (src/screens/lab/digital/quantMath.ts and timeBase.ts).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -209,7 +210,7 @@ describe('1. Quantization & Bit Depth: the grid is the quantizer', () => {
     assert.doesNotMatch(viz, /y \+= 3\.5/, 'the old fixed 3.5 px ruling (not the quantizer) is gone');
     // the host says so
     const mod = code(D + 'modules/modQuant.tsx');
-    assert.match(mod, /gridMode === 'band'\s*\? `At \$\{bits\}-bit the \$\{fmtGroup\(levels\)\} levels are too close to draw apart: a shaded band\.`/);
+    assert.match(mod, /gridMode === 'band'\s*\? `At \$\{bits\}-bit the \$\{fmtGroup\(levels\)\} levels are too close to draw apart, so they show as a shaded band\.`/);
     assert.match(mod, /onGridMode=\{setGridMode\}/);
   });
 

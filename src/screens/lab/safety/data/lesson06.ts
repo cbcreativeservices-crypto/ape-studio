@@ -46,7 +46,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     kind: 'cards',
     unit: 's06_task',
     intro:
-      'A fictional venue an hour before doors, then during the show. For each problem, choose route changes, approved protection, cleanup or isolation, lighting or storage. Tap BEFORE and AFTER above the drawing and read the ROUTE CHECK box: a fix must not block an exit or the accessible route somewhere else.',
+      'This is a fictional venue, first an hour before the doors open, then during the show. For each problem, choose the fix that fits: a new cable route, approved protection, cleanup, a barrier, lighting or storage. Tap BEFORE and AFTER above the drawing and read the ROUTE CHECK box: a fix must not block an exit or the accessible route somewhere else.',
     cards: [
       {
         id: 's06_card_exit',
@@ -64,7 +64,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
           {
             id: 'a_sign',
             text: 'Put an “Exit blocked, use main doors” sign on them so the audience knows',
-            why: 'Never. A required exit must be usable, not signed around. In an emergency people head for the nearest exit.',
+            why: 'Never. A required exit must be usable, and a sign does not make a blocked exit usable. In an emergency people head for the nearest exit.',
             dangerous: true,
           },
           {
@@ -87,7 +87,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
           {
             id: 'b_sign',
             text: 'Leave it and put a “Trip hazard” sign at each end',
-            why: 'Signs alone are weak. A rerouting option exists, so use it.',
+            why: 'Signs alone are weak protection. There is a route that keeps the cable out of the aisle, so use it.',
           },
           {
             id: 'a_reroute_wall',
@@ -124,7 +124,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
           {
             id: 'c_ramp_door',
             text: 'Accept it with a cable ramp across the doorway, so no one trips on it',
-            why: 'A cable ramp is never permission to obstruct an exit. It can trip people and catch wheels in a hurry.',
+            why: 'A cable ramp never makes it OK to obstruct an exit. People in a hurry can trip on it, and wheels can catch on it.',
             dangerous: true,
           },
         ],
@@ -148,7 +148,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
           {
             id: 'c_towel',
             text: 'Throw a stage towel over it so people can walk across without slipping, and leave it for venue staff later',
-            why: 'A towel on a wet floor can slide and hides the hazard. Isolate and get it cleaned.',
+            why: 'A towel on a wet floor can slide, and it hides the hazard. Isolate the spill and get it cleaned up.',
           },
         ],
         correctId: 'b_isolate',
@@ -156,12 +156,12 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       {
         id: 's06_card_step',
         title: 'Unlit step backstage',
-        details: ['A single step down to the wings (the areas at the sides of the stage, out of the audience’s view) is in darkness once the house lights (the lights over the audience) go out.'],
+        details: ['A single step leads down to the wings (the areas at the sides of the stage, out of the audience’s view). Once the house lights (the lights over the audience) go out, the step is in darkness.'],
         choices: [
           {
             id: 'b_light_mark',
             text: 'Ask for approved low-level lighting on the step and a clearly visible edge marking, and mention it at the crew briefing',
-            why: 'Right. Light and mark the edge (engineering), and tell people about it (administrative).',
+            why: 'Right. Light the step (an engineering control), then mark the edge and tell people about it (administrative controls).',
           },
           {
             id: 'a_phone',
@@ -212,7 +212,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
           {
             id: 'b_stop_traffic',
             text: 'Stop foot traffic near it, guard it, and tell the responsible technician or venue staff',
-            why: 'Right. Stop people approaching, guard it, and notify. It stays guarded until it is closed by the person responsible.',
+            why: 'Right. Stop people from walking near the panel, guard it, and tell the responsible staff. It stays guarded until the responsible person closes it.',
           },
           {
             id: 'a_step_over',
@@ -259,7 +259,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
   checks: [
     {
       id: 's06_q1',
-      prompt: 'A cable crosses a walkway and can be rerouted along a wall. Which is the better control?',
+      prompt: 'A cable crosses a walkway and can be rerouted along a wall. Which is the best control?',
       choices: [
         {
           id: 'a_sign',
@@ -291,7 +291,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         {
           id: 'a_cases_door',
           text: 'Road cases stacked in front of a required exit door',
-          why: 'Right. It has to be cleared immediately, not signed around.',
+          why: 'Right. It has to be cleared immediately. A sign is not enough.',
         },
         {
           id: 'c_cable_wall',
@@ -333,13 +333,13 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       title: 'Cable protectors and ramps',
       body: [
         'A cable protector or ramp is an engineering control for a crossing that cannot be avoided. It must suit the floor and the traffic, be permitted by the venue, sit flat, and never be placed across an exit or in a way that blocks an accessible route.',
-        'Whether a ramp meets accessibility rules depends on its slope, edges and width under local rules, which this lab does not judge. Its appearance is not evidence either way.',
+        'Whether a ramp meets accessibility rules depends on its slope, edges and width under local rules, which this lab does not judge. You cannot tell from how it looks.',
       ],
     },
     {
       title: 'Taping cables',
       body: [
-        'Some venues approve specific tapes for specific floors. Short, uneven strips of the wrong tape can lift, leave sticky residue that people slip on, or damage the cable jacket. Follow the venue’s approved method, and prefer rerouting.',
+        'Some venues approve specific tapes for specific floors. Short, uneven strips of the wrong tape can lift, leave sticky residue that people slip on, or damage the cable jacket. Follow the venue’s approved method, and reroute the cable instead whenever you can.',
       ],
     },
   ],
@@ -362,7 +362,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     {
       id: 't_conflicts',
       anchor: 'sa.06.conflicts',
-      says: 'In BEFORE, the route check names two blocks: the proposed reroute through the exit door, and the case on the step-free route. In AFTER it reads CLEAR for both.',
+      says: 'In BEFORE, the ROUTE CHECK box lists three problems: cases at the exit door, a reroute through that door, and a case on the step-free route. In AFTER, the exit path and the step-free route read CLEAR.',
     },
     {
       id: 't_views',
@@ -387,7 +387,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       anchor: ['sa.06.card_exit', 'sa.06.alert'],
       do: 'On the card “Cases stacked in front of an exit”, pick what to do.',
       notice: 'The cases go to proper storage before anyone is let in, and the stage manager is told.',
-      why: 'A required exit is cleared at once and kept clear. A sign never takes its place.',
+      why: 'A required exit is cleared at once and kept clear. A sign never takes the place of a clear exit.',
       target: { control: 's06_card_exit', value: 'b_clear' },
       showMe: false,
     },
@@ -395,7 +395,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       id: 'reroute_aisle',
       anchor: ['sa.06.card_aisle', 'sa.06.plan'],
       do: 'On the card “Cable across the audience aisle”, pick the fix.',
-      notice: 'The wall route takes the cable out of the aisle, and it does not cross any door. The AFTER view draws it: CABLE UNDER THE STAGE LIP.',
+      notice: 'The wall route takes the cable out of the aisle, and it does not cross any door. The AFTER view shows it, labeled CABLE UNDER THE STAGE LIP.',
       why: 'Taking the hazard out of the walking route works better than a cover, a sign or tape.',
       target: { control: 's06_card_aisle', value: 'a_reroute_wall' },
       showMe: false,

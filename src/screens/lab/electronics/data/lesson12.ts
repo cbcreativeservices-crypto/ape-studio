@@ -66,7 +66,7 @@ export const LESSON_12: ElectronicsLessonDef = {
   points: [
     'A diode lets current through in one direction, called forward, and blocks it in the other, called reverse. Its forward voltage, the drop across it while it conducts, depends on the part, the current and the temperature: no single value fits every diode.',
     'An LED is a diode that gives off light. Once it conducts, a little more voltage makes its current rise steeply, so a series resistor sets the current: (5 V − 2 V) ÷ 330 Ω = 9.091 mA, with 27.27 mW of heat in the resistor.',
-    'A rectifier turns AC into current that flows one way. Half-wave passes one half of each cycle, so its pulses repeat at the line frequency (the frequency wall power runs at, 50 or 60 Hz; this bench’s AC source runs at either). A full-wave bridge turns both halves the same way, so its pulses repeat at twice the line frequency: 100 Hz from 50 Hz, 120 Hz from 60 Hz.',
+    'A rectifier turns AC into current that flows one way. A half-wave rectifier passes one half of each cycle, so its pulses repeat at the line frequency (the frequency wall power runs at, 50 or 60 Hz; this bench’s AC source runs at either). A full-wave bridge turns both halves the same way, so its pulses repeat at twice the line frequency: 100 Hz from 50 Hz, 120 Hz from 60 Hz.',
     'In a bridge the current passes through two diodes at a time, so the output peak is lower than the source’s peak by two diode drops. A smoothing capacitor turns the pulses into direct current (DC) with a small ripple (a leftover rise and fall in the voltage). On this bench a 100 µF capacitor feeds a 1 kΩ load; a bigger capacitor, or a load that draws less current, leaves a smaller ripple.',
     'Diodes also protect circuits. A diode in series with a supply blocks current if the supply is connected backwards, and diodes across an input can clip (flatten) a signal that swings too far.',
   ],
@@ -108,7 +108,7 @@ export const LESSON_12: ElectronicsLessonDef = {
         id: 'led',
         label: 'LED',
         range: 'RIGHT WAY / REVERSED',
-        note: 'Which way round the LED is fitted. Refused while POWER is ON.',
+        note: 'Which way around the LED is fitted. You can change it only with POWER OFF.',
       },
       {
         id: 'resistor',
@@ -120,14 +120,14 @@ export const LESSON_12: ElectronicsLessonDef = {
         id: 'rectifier',
         label: 'RECTIFIER',
         range: 'HALF-WAVE / FULL-WAVE',
-        note: 'One diode, or a bridge of four. Refused while POWER is ON.',
+        note: 'One diode, or a bridge of four. You can change it only with POWER OFF.',
       },
       { id: 'line', label: 'LINE', range: '50 Hz / 60 Hz', note: 'The frequency of the isolated AC source.' },
       {
         id: 'capacitor',
         label: 'CAPACITOR',
         range: 'OUT / IN',
-        note: 'A smoothing capacitor across the rectifier’s output. Refused while POWER is ON.',
+        note: 'A smoothing capacitor across the rectifier’s output. You can change it only with POWER OFF.',
       },
     ],
     states: [
@@ -216,7 +216,7 @@ export const LESSON_12: ElectronicsLessonDef = {
         {
           id: 'b_60',
           text: '60 times a second, 60 Hz.',
-          why: 'That is a half-wave rectifier, which passes one half of each cycle. A bridge uses both halves: 120 Hz.',
+          why: 'That is the rate of a half-wave rectifier, which passes one half of each cycle. A bridge uses both halves: 120 Hz.',
         },
         {
           id: 'c_30',
@@ -228,7 +228,7 @@ export const LESSON_12: ElectronicsLessonDef = {
     },
     {
       id: 'e12_q3',
-      prompt: 'Someone says every diode drops 0.7 V when it conducts. What is accurate?',
+      prompt: 'Someone says every diode drops 0.7 V when it conducts. Is that right?',
       choices: [
         {
           id: 'a_fixed',
@@ -293,7 +293,7 @@ export const LESSON_12: ElectronicsLessonDef = {
     {
       id: 't_led',
       anchor: 'ew.12.led',
-      says: 'LED picks which way round the LED is fitted. Like every diode, it lets current through one way only.',
+      says: 'LED picks which way around the LED is fitted. Like every diode, it lets current through one way only.',
     },
   ],
   introduces: ['drawing', 'key', 'readouts', 'power', 'view', 'led', 'resistor', 'rectifier', 'line', 'capacitor'],
@@ -302,7 +302,7 @@ export const LESSON_12: ElectronicsLessonDef = {
       id: 'resistor_none',
       anchor: ['ew.12.resistor', 'ew.12.drawing'],
       do: 'Tap RESISTOR and pick NONE.',
-      notice: 'The RESISTOR key reads NONE, but the bench refuses it: with no resistor, nothing would limit the LED’s current. The drawing keeps the 330 Ω resistor, and the readouts show no reading.',
+      notice: 'RESISTOR now reads NONE, but the bench refuses it: with no resistor, nothing would limit the LED’s current. The drawing keeps the 330 Ω resistor, and the readouts show no reading.',
       why: 'Once an LED conducts, a little more voltage makes its current rise steeply. The series resistor sets the current; without it the LED and the supply can be damaged.',
       target: { control: 'state', value: 'e12_refused_no_resistor' },
     },
@@ -327,7 +327,7 @@ export const LESSON_12: ElectronicsLessonDef = {
       anchor: ['ew.12.line', 'ew.12.readouts'],
       do: 'Tap LINE and pick 50 Hz.',
       notice: 'RATE reads 50 Hz: one pulse for each cycle of the source, as at LINE 60 Hz. PEAK reads 5.3 V: in this model, one diode drop below the source’s 6 V peak.',
-      why: 'Wall power runs at 60 Hz in the US and at 50 Hz in many other regions. This bench’s source is an isolated model of 6 V peak at either frequency, never wall power.',
+      why: 'Wall power runs at 60 Hz in the US and at 50 Hz in many other regions. This bench models an isolated source, 6 V peak at either frequency. It is never wall power.',
       target: { control: 'line', value: 'hz50' },
     },
     {

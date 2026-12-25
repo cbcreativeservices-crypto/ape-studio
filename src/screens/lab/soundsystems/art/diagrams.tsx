@@ -137,7 +137,7 @@ export function ChannelStrip({ selected, onTap }: { selected: StripStation; onTa
   const ctlMuteY = 80;
   const ctlDropX = 174;
   return (
-    <Frame h={STRIP_H} a11y="A channel strip in signal order from the top: input and preamp gain, high-pass filter, channel EQ, insert (this console puts the insert after the EQ; most compact analog desks put it before), then the mute (on this console the mute also silences the pre-fader sends; that depends on the console), then the pre-fader tap point where the monitor, announce and in-ear sends leave, the fader with pan, the post-fader tap point where the reverb and sub sends leave, and the assignment to the main bus or a group. The direct output is pre- or post-fader by setting. Off to the side, controls with no audio in them: a DCA's level acts on the fader; a DCA's mute and a mute group act on the mute. Tap a block to read about it; the mute is read with the fader.">
+    <Frame h={STRIP_H} a11y="A channel strip in signal order from the top: input and preamp gain, high-pass filter, channel EQ, insert (this console puts the insert after the EQ; most compact analog mixers put it before), then the mute (on this console the mute also silences the pre-fader sends; that depends on the console), then the pre-fader tap point where the monitor, announce and in-ear sends leave, the fader with pan, the post-fader tap point where the reverb and sub sends leave, and the assignment to the main bus or a group. The direct output is pre- or post-fader by setting. Off to the side, controls with no audio in them: a DCA's level acts on the fader; a DCA's mute and a mute group act on the mute. Tap a block to read about it; the mute is explained together with the fader.">
       {line(26, 32)}
       {line(52, 58)}
       {line(78, 84)}
@@ -148,7 +148,7 @@ export function ChannelStrip({ selected, onTap }: { selected: StripStation; onTa
       {rows.map((r) => (
         <Box key={r.id} x={X} y={r.y} w={BW} h={BH} label={r.label} on={sel(r.id)} onPress={() => onTap(r.id)} a11y={`${r.label}${sel(r.id) ? ', selected' : ''}`} />
       ))}
-      <Box x={cx - MW / 2} y={muteY} w={MW} h={muteH} label="MUTE" on={sel('fader')} onPress={() => onTap('fader')} a11y={`Mute, before the pre-fader tap: on this console it silences the monitor sends too. Read with the fader${sel('fader') ? ', selected' : ''}`} />
+      <Box x={cx - MW / 2} y={muteY} w={MW} h={muteH} label="MUTE" on={sel('fader')} onPress={() => onTap('fader')} a11y={`Mute, before the pre-fader tap: on this console it silences the monitor sends too. It is explained together with the fader${sel('fader') ? ', selected' : ''}`} />
       {/* the two tap points */}
       <Circle cx={cx} cy={preY} r={4} fill="#0e1015" stroke={sel('sends') ? colors.cyanBright : CABLE_COLORS.line} strokeWidth={1.4} />
       <SvgText x={cx - 9} y={preY + 3.4} fontSize={FS} fill={colors.amberLabel} fontFamily={fonts.oswaldMedium} textAnchor="end" letterSpacing={1}>PRE</SvgText>
@@ -224,7 +224,7 @@ export function FeedbackLoop({ wedge, ringing, sendDb, compact, notched }: { wed
   /** Centred on the console → amplifier line, in the gap between the two. */
   const notchY = (con.y + amp.y) / 2;
   return (
-    <Frame h={H} a11y={`Plan view: the performer at the microphone, the microphone’s cardioid pattern drawn around it, the wedge ${wedge === 'null' ? 'directly behind the microphone in its null' : 'off to the side, inside the microphone’s live angle'}. The loop runs microphone to console to amplifier to wedge and through the air back to the microphone.${notched ? ' A narrow notch sits in the send, between the console and the amplifier.' : ''} ${ringing ? 'The loop is ringing.' : `Send at ${sendDb} dB; the loop is stable.`}`}>
+    <Frame h={H} a11y={`Plan view: the performer at the microphone, the microphone’s cardioid pattern drawn around it, the wedge ${wedge === 'null' ? 'directly behind the microphone in its null' : 'off to the side, inside the microphone’s live angle'}. The loop runs from the microphone to the console, the amplifier and the wedge, then through the air back to the microphone.${notched ? ' A narrow notch sits in the send, between the console and the amplifier.' : ''} ${ringing ? 'The loop is ringing.' : `Send at ${sendDb} dB; the loop is stable.`}`}>
       {/* polar pattern: live lobe amber, the null dark */}
       <Polygon points={pts.join(' ')} fill={colors.amber} opacity={0.12} stroke={colors.amber} strokeWidth={0.8} strokeOpacity={0.5} />
       <SvgText x={mic.x - R * 0.55} y={mic.y - R * 0.62} fontSize={FS} fill={colors.amberLabel} fontFamily={fonts.oswaldMedium} textAnchor="middle" letterSpacing={0.6}>LIVE ANGLE</SvgText>
@@ -370,7 +370,7 @@ export function SplitDiagram({ mode, gainMove, gainDb = 6 }: { mode: 'analog' | 
   const mon = { x: 292, y: 120 };
   const mid = { x: 168, y: 82 };
   return (
-    <Frame h={H} a11y={mode === 'analog' ? `Analog split: three microphones into a transformer splitter, two outputs each to the front-of-house console and the monitor console, each with its own preamp. ${gainMove ? `The monitor engineer raises a preamp ${gainDb} dB: front of house is unaffected — it has its own preamp.` : ''}` : `Digital gain sharing: three microphones into one stagebox with one preamp each, one network to both consoles. The monitor console owns the gain. ${gainMove ? `The monitor engineer raises the preamp ${gainDb} dB: gain compensation applies a −${gainDb} dB trim at front of house so its mix does not move.` : ''}`}>
+    <Frame h={H} a11y={mode === 'analog' ? `Analog split: three microphones go into a transformer splitter with two outputs for each microphone: one to the front-of-house console and one to the monitor console. Each console has its own preamps. ${gainMove ? `The monitor engineer raises a preamp ${gainDb} dB: front of house is unaffected — it has its own preamp.` : ''}` : `Digital gain sharing: three microphones into one stagebox with one preamp each, one network to both consoles. The monitor console owns the gain. ${gainMove ? `The monitor engineer raises the preamp ${gainDb} dB: gain compensation applies a −${gainDb} dB trim at front of house so its mix does not move.` : ''}`}>
       {[30, 82, 134].map((y, i) => (
         <G key={y}>
           <GearInSvg kind={i === 1 ? 'di' : 'vocalMic'} id={`sp-src-${i}`} x={34} y={y} size={30} />

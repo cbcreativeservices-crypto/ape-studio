@@ -92,7 +92,7 @@ export function TrayLast({ lines = 1, caption = false, only }: { lines?: number;
   const s = useGa();
   const pool = only ? s.log.filter((l) => only.includes(l.kind)) : s.log;
   const rows = lines > 0 ? pool.slice(-lines).reverse() : [];
-  const said = caption && s.caption ? `GUIDE says: ${s.caption.text}` : null;
+  const said = caption && s.caption ? `The guide says: ${s.caption.text}` : null;
   if (!said && lines <= 0) return null;
   const none = lines > 0 && rows.length === 0 ? gaLogEmpty(only, s.log.length) : null;
   const spoken = [said, ...rows.map((r) => gaLogSpoken(r.kind, r.text)), none].filter(Boolean).join('. ');

@@ -23,9 +23,9 @@ export type RoleId = 'commentary' | 'action' | 'main' | 'spots';
 export type LayoutId = 'minimal' | 'extensive';
 
 export const ROLES: Readonly<Record<RoleId, { label: string; short: string; job: string }>> = {
-  commentary: { label: 'Commentary', short: 'COMM', job: 'Speech in the program: close, independent inputs with their own cough key and mute.' },
-  action: { label: 'Action', short: 'ACTION', job: 'Selected detail of the play from approved sectors, one dominant feed or a handoff at a time.' },
-  main: { label: 'Main ambience', short: 'MAIN', job: 'The stable venue bed from a useful permitted viewpoint — it carries the event when detail is lost.' },
+  commentary: { label: 'Commentary', short: 'COMM', job: 'Speech in the program: close, independent inputs, each with its own mute and its own cough key (a button the talker holds to cut the mic).' },
+  action: { label: 'Action', short: 'ACTION', job: 'Selected detail of the play from approved sectors: one dominant feed at a time, with planned handoffs between feeds.' },
+  main: { label: 'Main ambience', short: 'MAIN', job: 'The bed: the steady sound of the venue, from a useful, permitted place. It carries the event when detail is lost.' },
   spots: { label: 'Audience spots', short: 'SPOTS', job: 'Local audience sectors where the main ambience leaves a real gap — never one shouting spectator.' },
 };
 export const ROLE_IDS: readonly RoleId[] = ['commentary', 'action', 'main', 'spots'];
@@ -86,11 +86,11 @@ export function carrierFor(l: LayoutId, lost: string): Carry {
   const gone = ins.find((q) => q.id === lost);
   if (!gone) return { kind: 'same', by: null, words: 'Nothing is lost: every input is up.' };
   const same = ins.find((q) => q.role === gone.role && q.id !== gone.id);
-  if (same) return { kind: 'same', by: same, words: `${cap(same.label)} carries ${ROLES[gone.role].label.toLowerCase()} on its own: bring it up smoothly, no jump in level.` };
+  if (same) return { kind: 'same', by: same, words: `${cap(same.label)} now covers for ${gone.label}: bring it up smoothly, with no jump in level.` };
   for (const r of FALLBACK[gone.role]) {
     const by = ins.find((q) => q.role === r);
-    if (by) return { kind: 'fallback', by, words: `No other ${ROLES[gone.role].label.toLowerCase()} input: ${by.label} carries the event — the venue stays, the detail is gone. Plan the level so the change is not a jump.` };
+    if (by) return { kind: 'fallback', by, words: `There is no other ${ROLES[gone.role].label.toLowerCase()} input, so ${by.label} now carries the event. It cannot replace everything you lost. Plan the level so the change is not a jump.` };
   }
-  return { kind: 'gap', by: null, words: `Nothing in this layout replaces ${gone.label}: a known gap. Keep the bed steady, fix or swap the mic in a safe moment — and decide in advance whether a spare is worth an input.` };
+  return { kind: 'gap', by: null, words: `Nothing in this layout replaces ${gone.label}: this is a known gap. Keep the other inputs steady, and fix or swap the mic at a safe moment. Decide before the event whether a spare is worth an input.` };
 }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

@@ -51,10 +51,10 @@ const TERMS = [
   { term: 'Record tap', def: 'Where the recorder takes its feed from. A REC OUT is usually a fixed-level copy of the mix, so your MASTER moves never change the take’s level; a booth or master output follows its knob. Mixers differ.' },
   { term: 'Capture level', def: 'The recorder’s own input gain. Set it on the loudest part with headroom: peaks around −12 to −3 dBFS on the RECORDER’s meter is a good starting point. A clip there is in the file forever.' },
   { term: 'Loopback', def: 'Software that records what the computer itself is playing. It never hears the mixer, the players or the mic — only the computer’s own output.' },
-  { term: 'Monitoring loop', def: 'When an app sends what it records back out to something that feeds it again: an echo that can build into a howl. Monitor the recording in headphones, not back into the mix.' },
+  { term: 'Monitoring loop', def: 'This happens when an app plays out what it is recording, and that sound gets back into the recording. You hear an echo that can build into a howl. Monitor the recording in headphones, not back into the mix.' },
 ] as const;
 
-export const GOALS_REC = ['Tap REC OUT, then move MASTER: the take stays', 'Capture level: peaks −12 … −3 dBFS, no clip', 'The mic in the take', 'Play back a take with music and voice', 'Stop the recorder clipping', 'Pass the check'] as const;
+export const GOALS_REC = ['Tap REC OUT, then move MASTER: the take stays the same', 'Capture level: peaks −12 … −3 dBFS, no clip', 'The mic in the take', 'Play back a take with music and voice', 'Stop the recorder clipping', 'Pass the check'] as const;
 
 /**
  * R4-DJ-01: what LOOK says follows the TAP, exactly as the drawing shows it
@@ -65,11 +65,11 @@ export const GOALS_REC = ['Tap REC OUT, then move MASTER: the take stays', 'Capt
 export function lookFor(tap: RecTap): string {
   switch (tap) {
     case 'REC_OUT':
-      return 'You are looking at the back of the mixer and a handheld recorder, joined by a split cable: two RCA plugs (white and red) in the mixer’s REC OUT, into one small stereo plug (3.5 mm) in the recorder’s LINE IN. The take is below.';
+      return 'You are looking at the back of the mixer and a handheld recorder, joined by a split cable: two RCA plugs (white and red) in the mixer’s REC OUT and one small stereo plug (3.5 mm) in the recorder’s LINE IN. The take is below.';
     case 'BOOTH':
-      return 'You are looking at the back of the mixer and a handheld recorder, joined by a split cable: two ¼-inch (6.35 mm) plugs in the mixer’s BOOTH OUT, into one small stereo plug (3.5 mm) in the recorder’s LINE IN. The take is below.';
+      return 'You are looking at the back of the mixer and a handheld recorder, joined by a split cable: two ¼-inch (6.35 mm) plugs in the mixer’s BOOTH OUT and one small stereo plug (3.5 mm) in the recorder’s LINE IN. The take is below.';
     case 'LOOPBACK':
-      return 'You are looking at the back of the mixer and a laptop. No lead joins them: loopback records only what the computer plays. The take is below.';
+      return 'You are looking at the back of the mixer and a laptop. No cable joins them: loopback records only what the computer plays. The take is below.';
     default:
       return 'You are looking at the back of the mixer and a handheld recorder with nothing in its LINE IN. The take is below.';
   }
@@ -302,7 +302,7 @@ function PageRec({ ctx }: { ctx: PageCtx }) {
             fit={{ x: 0, y: 0, w, h: h * GEAR_SHARE }}
             aspect={false}
             focus={rec.tap === 'LOOPBACK' ? undefined : { x: REC_AT.x - 40, y: REC_AT.y + 40, w: 120, h: 80 }}
-            a11y={`${lookFor(rec.tap)} Tap: ${rec.tap === 'NONE' ? 'nothing plugged in' : REC_TAPS[rec.tap as Exclude<RecTap, 'NONE'>].label}.${rec.tap === 'BOOTH' ? ' The booth monitors’ two cables hang unplugged beside the mixer: BOOTH OUT holds the recorder’s lead, so the monitors are silent.' : ''} ${take ? `The take is ${take.seconds.toFixed(1)} seconds${take.hasVoice ? ', with the voice in it' : ', with no voice in it'}.` : 'No take yet.'}`}
+            a11y={`${lookFor(rec.tap)} Tap: ${rec.tap === 'NONE' ? 'nothing plugged in' : REC_TAPS[rec.tap as Exclude<RecTap, 'NONE'>].label}.${rec.tap === 'BOOTH' ? ' The booth monitors’ two cables hang unplugged beside the mixer: the recorder’s cable is in BOOTH OUT, so the monitors are silent.' : ''} ${take ? `The take is ${take.seconds.toFixed(1)} seconds${take.hasVoice ? ', with the voice in it' : ', with no voice in it'}.` : 'No take yet.'}`}
             obstacles={[{ x: 0, y: 0, w: MIXER_REAR.w, h: MIXER_REAR.h }, ...(rec.tap === 'BOOTH' ? [LOOSE_STRIP] : []), ...(rec.tap === 'LOOPBACK' ? [] : [{ x: REC_AT.x - 12, y: REC_AT.y, w: REC_W + 18, h: REC_H }, { x: E['rec.L'].x - 8, y: E['rec.L'].y, w: REC_AT.x - E['rec.L'].x, h: 136 + 14 - E['rec.L'].y }])]}
             callouts={callouts}
             screenOverlay={(sw, sh, _x, kz) => <TakeLane b={{ x: 12, y: sh * GEAR_SHARE + 2, w: sw - 24, h: sh * (1 - GEAR_SHARE) - 10 * Math.sqrt(Math.max(1, kz)) }} take={take} pos={player.pos} k={Math.sqrt(Math.max(1, kz))} recording={armed} />}
@@ -362,7 +362,7 @@ function PageRec({ ctx }: { ctx: PageCtx }) {
     >
       <Step n={1}>
         <Look>{lookFor(rec.tap)}</Look>
-        <P>A recording is only as good as the feed it takes and the level it takes it at — and only playback proves it. Pick the tap, set the RECORDER’s own level, and listen back.</P>
+        <P>A good recording needs the right feed and the right level, and the only way to be sure is to play it back. Pick the tap, set the RECORDER’s own level, and listen back.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
@@ -371,18 +371,18 @@ function PageRec({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={3}>
         <P>Set REC GAIN so the RECORDER’s peaks sit between −12 and −3 dBFS. Switch MIC → REC on and TALK while you record, then STOP and PLAY THE TAKE: the green marks under the waveform are where the mic is in the file. Listen as RECORDER to hear its input live.</P>
-        <Note>On the recorder itself: its LINE input (not MIC), and AUTO LEVEL OFF — or it pumps the mix up and down. A peak limiter can stay on as a backstop, but set the level so it never has to act. If you stream from an app, monitor it in headphones, not back into the mix (Terms: Monitoring loop).</Note>
-        <Note>Streaming and recording rules depend on the service and on the music: some services will not let you record or stream certain tracks, or need permission. Check the rules of the one you use before the event.</Note>
+        <Note>On a real recorder, use its LINE input (not MIC) and turn AUTO LEVEL OFF, or it will pump the mix up and down. A peak limiter can stay on as a backstop, but set the level so it never has to act. If you stream from an app, monitor it in headphones, not back into the mix (Terms: Monitoring loop).</Note>
+        <Note>Streaming and recording rules depend on the service and on the music: some services will not let you record or stream certain tracks, or will let you only with permission. Check the rules of the one you use before the event.</Note>
       </Step>
       <Step n={4}>
-        <Do>Record from REC OUT and prove MASTER moves do not change the take, set a clean capture level, get the mic into the take, and play back a take with music and voice.</Do>
+        <Do>Record from REC OUT and prove that MASTER moves do not change the take, set a clean capture level, get the mic into the take, and play back a take with music and voice.</Do>
         <GoalChips goals={goals.slice(0, 4)} latched={latched.slice(0, 4)} />
       </Step>
       <Step n={5}>
         <EvidenceCheck
           task="record about 10 s from BOOTH OUT, move the BOOTH level by 3 dB or more while it records, then STOP and play the take back — and find the jump in it."
           met={boothTake.current === 'done' && heardThisTake}
-          progress={boothTake.current === 'recording' ? 'Recording from BOOTH OUT — now move the BOOTH (MASTER is not it).' : boothTake.current === 'moved' ? 'The booth move is in the take — STOP, then PLAY THE TAKE.' : null}
+          progress={boothTake.current === 'recording' ? 'Recording from BOOTH OUT — now move the BOOTH level, not the MASTER.' : boothTake.current === 'moved' ? 'The booth move is in the take — STOP, then PLAY THE TAKE.' : null}
           explain="BOOTH OUT follows the BOOTH knob, so every booth move is in the file — the jump is there in the waveform. Here, as on most mixers, REC OUT is taken before the MASTER and BOOTH knobs: that is why it is the tap for a recording."
           onMet={() => setCheck(true)}
         />

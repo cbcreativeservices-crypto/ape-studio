@@ -125,7 +125,7 @@ export function Ch4Harmonics({ ctx }: ChapterProps) {
       label: 'LISTEN',
       valueLabel: mode === 'full' ? 'Tones' : 'Partials',
       options: [
-        { id: 'full', label: 'Full tones', blurb: 'Harmonic-rich notes, so the compared upper partials are actually present in what you hear.' },
+        { id: 'full', label: 'Full tones', blurb: 'Notes rich in harmonics, so both partials you are comparing are in the sound.' },
         { id: 'partials', label: 'Isolated partials', blurb: 'The two compared partials by themselves — not complete notes.' },
       ],
       selectedId: mode,
@@ -157,9 +157,9 @@ export function Ch4Harmonics({ ctx }: ChapterProps) {
         ),
         params,
       }}
-      caption="Tap THIRD to pick Just, Equal or Pythagorean, then ride the lane to move the major third yourself. Watch the third's 4th harmonic against the root's 5th. LISTEN picks full tones or the two partials alone (the other rungs fade); ▶ PLAY sounds it."
+      caption="Tap THIRD to pick Just, Equal or Pythagorean, then ride the lane to move the major third yourself. Watch the third's 4th harmonic against the root's 5th harmonic. LISTEN picks full tones or the two partials alone (the other rungs on the ladders fade). ▶ PLAY plays your pick."
     >
-      <Lead>A tuning ratio decides whether the upper harmonics of two notes coincide or collide. Compare three major thirds against the same root.</Lead>
+      <Lead>A tuning ratio decides whether the upper harmonics of two notes line up or just miss each other. Compare three major thirds against the same root.</Lead>
 
       {/* Basic View keeps the one line that IS the lesson (which harmonics
           meet) plus the plain-language readout; See the Math adds the
@@ -170,7 +170,7 @@ export function Ch4Harmonics({ ctx }: ChapterProps) {
           <>
             {ctx.mathView ? <MathLine>root ladder: f, 2f, 3f, 4f, 5f</MathLine> : null}
             {ctx.mathView ? <MathLine>major third: (5/4)·f</MathLine> : null}
-            <MathLine emphasis>4 × (5/4)·f = 5f — the third’s 4th harmonic lands exactly on the root’s 5th</MathLine>
+            <MathLine emphasis>4 × (5/4)·f = 5f — the third’s 4th harmonic lands exactly on the root’s 5th harmonic</MathLine>
             <Body>Two ways to say the same thing: higher ÷ lower = 5/4, or lower : higher = 4 : 5.</Body>
           </>
         ) : !useSlider && third === 'equal' ? (
@@ -199,7 +199,7 @@ export function Ch4Harmonics({ ctx }: ChapterProps) {
       <Eyebrow>LISTEN</Eyebrow>
       <Body>
         {mode === 'full'
-          ? 'Full tones: harmonic-rich notes, so the compared upper partials are actually present in what you hear.'
+          ? 'Full tones: notes rich in harmonics, so both partials you are comparing are in the sound.'
           : 'You are hearing the two compared partials by themselves — not complete notes.'}
       </Body>
 
@@ -212,9 +212,9 @@ export function Ch4Harmonics({ ctx }: ChapterProps) {
         render={() => <BeatingModel diffHz={diff} fit note={false} />}
       />
       <Body>
-        Explanatory model, not a measurement: two partials {Math.abs(diff) < 0.01 ? 'at the same frequency stay in step — a steady envelope.' : `${Math.abs(diff).toFixed(2)} Hz apart drift in and out of step, so their sum swells and fades about ${Math.abs(diff).toFixed(2)} times per second.`}
+        Explanatory model, not a measurement: two partials {Math.abs(diff) < 0.01 ? 'at the same frequency stay in step, so the loudness stays steady.' : `${Math.abs(diff).toFixed(2)} Hz apart drift in and out of step, so their sum swells and fades about ${Math.abs(diff).toFixed(2)} times per second.`}
       </Body>
-      <Body>This frequency difference can produce audible beating when both partials are present and sufficiently strong. Real instruments differ in harmonic content, and audibility also depends on register, duration, phase, the room, playback and hearing.</Body>
+      <Body>You can hear this frequency difference as beating when both partials are present and strong enough. Real instruments differ in their harmonics, and what you hear also depends on the register, how long the notes last, their phase, the room, your speakers or headphones, and your hearing.</Body>
 
       <Prompt>Ride THIRD until the two compared harmonics align.</Prompt>
 
@@ -222,18 +222,18 @@ export function Ch4Harmonics({ ctx }: ChapterProps) {
           of the others) + per-distractor feedback. */}
       <UnderstandingCheck
         question="Why do the compared harmonics align for a 5/4 major third?"
-        options={['Because 5/4 is a small, simple number', 'The third’s 4th harmonic equals the root’s 5th harmonic', 'Because both notes share one fundamental', 'Because 400 cents is a round, even number']}
+        options={['5/4 is a small, simple number', 'The third’s 4th harmonic equals the root’s 5th harmonic', 'Both notes share one fundamental', '400 cents is a round, even number']}
         correct={1}
         explain="4 × (5/4)·f = 5·f: the third’s fourth harmonic is the root’s fifth harmonic — the same frequency, so no beating between them."
         wrong={[
-          'Small numbers help, but the alignment is specific: 4 × 5/4 = 5. Say WHICH harmonics meet.',
+          'Small numbers help, but they are not the whole reason. Work it out: 4 × 5/4 = 5. Which harmonic of each note does that use?',
           undefined,
           'Their fundamentals differ (f and 5/4·f). It is an UPPER harmonic of each that coincides.',
           '400 ¢ is the equal-tempered third — and it does NOT align: 4 × 2^(1/3) ≈ 5.04, not 5.',
         ]}
         onCorrect={ctx.markDone}
       />
-      <Body>A small change in the fundamental interval can create a larger frequency difference among its upper harmonics. Tuning affects both pitch relationships and harmonic interaction.</Body>
+      <Body>A small change in the interval between two notes can make a larger frequency difference between their upper harmonics. So tuning changes how far apart the notes are, and also how their harmonics line up.</Body>
     </TuningRackLayout>
   );
 }

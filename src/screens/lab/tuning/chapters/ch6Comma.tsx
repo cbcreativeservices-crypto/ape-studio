@@ -72,7 +72,7 @@ export function Ch6Comma({ ctx }: ChapterProps) {
             setLast,
             clips: [
               { id: 'a', label: 'A · EXPECTED C', make: a, name: 'expected C', blurb: `C at 0 ¢ — ${expectedHz.toFixed(2)} Hz, where twelve fifths were expected to return.` },
-              { id: 'b', label: 'B · ACTUAL B♯', make: b, name: 'actual B♯', blurb: `B♯ at +${PYTHAGOREAN_COMMA.cents.toFixed(2)} ¢ — ${actualHz.toFixed(2)} Hz, where they actually land.` },
+              { id: 'b', label: 'B · ACTUAL B♯', make: b, name: 'actual B♯', blurb: `B♯ at +${PYTHAGOREAN_COMMA.cents.toFixed(2)} ¢ — ${actualHz.toFixed(2)} Hz, where the twelve fifths actually land.` },
               { id: 'ab', label: 'A → B', make: ab, name: 'expected C then actual B♯', blurb: 'The two in turn, same register.' },
               { id: 'tog', label: 'TOGETHER', make: together, name: 'expected C + actual B♯', blurb: `Both at once — ${(actualHz - expectedHz).toFixed(2)} Hz apart, so they beat.` },
             ],
@@ -81,7 +81,7 @@ export function Ch6Comma({ ctx }: ChapterProps) {
           stopKey(ctx.player),
         ],
       }}
-      caption={`Twelve fifths on the spiral return to C's direction but land outside it. HEAR the expected C against the actual B♯ — both in C4's register, ${expectedHz.toFixed(2)} vs ${actualHz.toFixed(2)} Hz.`}
+      caption={`On the spiral, twelve fifths come all the way around to C but land a little outside it. HEAR the expected C against the actual B♯ — both in C4's register, ${expectedHz.toFixed(2)} vs ${actualHz.toFixed(2)} Hz.`}
     >
       <Lead>Twelve pure fifths almost return to the starting pitch class after seven octaves — but they miss by about {PYTHAGOREAN_COMMA.cents.toFixed(2)} cents.</Lead>
       {/* The plain idea first; the fraction chain and the two formulas fold
@@ -115,7 +115,7 @@ export function Ch6Comma({ ctx }: ChapterProps) {
             </View>
           </View>
         )}
-        <Body>After twelve fifths, B♯ should represent the same pitch class as C seven octaves higher. The seven ÷2 reductions you made in Build With Pure Fifths are those seven octaves.</Body>
+        <Body>After twelve fifths, you would expect B♯ to land on the C seven octaves higher. The seven ÷2 reductions you made in Build With Pure Fifths are those seven octaves.</Body>
       </Card>
 
       {/* THE DERIVATION folds under MATH (owner 2026-11-15, D62 TU-01); BASIC
@@ -145,12 +145,12 @@ export function Ch6Comma({ ctx }: ChapterProps) {
           <MathLine>fifths: 12 · octave reductions: 7</MathLine>
           <MathLine>exact: {fracLabel(CHAIN[12].normalized)} · decimal: {PYTHAGOREAN_COMMA.decimalLabel}</MathLine>
           <MathLine>cents: 1200 · log₂({PYTHAGOREAN_COMMA.decimalLabel}) = {PYTHAGOREAN_COMMA.cents.toFixed(5)}</MathLine>
-          <Body>Some other charts stop after SIX reductions and compare 2.000000 with ≈2.027286 — the same gap, one octave higher. Here all seven reductions are made, so the result is compared with 1/1.</Body>
+          <Body>Some tuning charts stop after SIX reductions and compare 2.000000 with ≈2.027286 — the same gap, one octave higher. Here all seven reductions are made, so the result is compared with 1/1.</Body>
         </Card>
       ) : null}
 
       <Eyebrow>HEAR THE GAP</Eyebrow>
-      <Body>The HEAR key plays the expected C and the actual B♯ — both in C4's register, so octave equivalence is being used · {expectedHz.toFixed(2)} vs {actualHz.toFixed(2)} Hz.</Body>
+      <Body>The HEAR key plays the expected C and the actual B♯. Both are brought down by octaves to C4's register, so you can compare them: {expectedHz.toFixed(2)} vs {actualHz.toFixed(2)} Hz.</Body>
 
       {/* NEW COPY — per-distractor feedback; options trimmed to similar length. */}
       <UnderstandingCheck
@@ -161,12 +161,12 @@ export function Ch6Comma({ ctx }: ChapterProps) {
         wrong={[
           'Every step uses whole numbers only (MATH shows them: 531441 and 524288), and nothing is rounded. Where would the error come from?',
           undefined,
-          'The chain is the same ratios from any start: 3¹² ÷ 2¹⁹ does not depend on which note you call C.',
+          'The chain uses the same ratios from any starting note: 3¹² ÷ 2¹⁹ does not depend on where you begin.',
           'Cents are only a way of READING the gap. The ratio 531441/524288 is exact before any cents are computed.',
         ]}
         onCorrect={ctx.markDone}
       />
-      <Body>The discrepancy cannot be removed while every fifth remains exactly 3:2. A tuning system must decide what to preserve and where to place the mismatch.</Body>
+      <Body>The gap cannot be removed while every fifth stays exactly 3:2. Anyone who designs a tuning system must choose what to keep pure and where to put the mismatch.</Body>
     </TuningRackLayout>
   );
 }

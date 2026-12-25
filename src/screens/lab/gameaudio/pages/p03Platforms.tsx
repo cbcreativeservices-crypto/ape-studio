@@ -127,7 +127,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
     label: 'PLATFORM',
     // a count, not a second name for the card (walk audit W1 F18)
     valueLabel: gaSeenWord(seen.length),
-    valueA11y: card ? `${card.name} card; ${seen.length} cards seen on this visit` : 'no card chosen yet',
+    valueA11y: card ? `${card.name} card; cards seen on this visit: ${seen.length}` : 'no card chosen yet',
     // the chosen card's name and its ONE test stay in view in the tray
     options: GA_PLATFORMS.map((p) => ({ id: p.id, label: p.label, blurb: gaPlatformBlurb(p) })),
     selectedId: platform,
@@ -165,17 +165,17 @@ function Page({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Step n={1}>
-        <Look>The same courtyard and workshop. Here it stands for one small game that could run on many kinds of device.</Look>
+        <Look>This is the same courtyard and workshop. Here the scene stands for one small game that could run on many kinds of devices.</Look>
         <P>Three questions are easy to confuse. The platform is where the game runs. Delivery is how the game reaches the player. Output is how the player hears it.</P>
         {/* owner 2026-11-21: "build the second-pass collapse fixes too": the reading beyond the one core
             idea starts CLOSED, one tap away, every word kept; the steps below stay open. */}
         <CollapsibleSection title="MORE DETAIL" startOpen={false}>
-        <P>These can be three different devices. A game can run on a remote computer, arrive as a stream, and be heard on earbuds connected to a phone. Many game engines build one game for several platforms. The sounds stay the same. The listening conditions change.</P>
+        <P>Each of the three can involve a different device. A game can run on a remote computer, arrive as a stream, and be heard on earbuds connected to a phone. Many game engines build one game for several platforms. The sounds stay the same. The listening conditions change.</P>
         </CollapsibleSection>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
-        <Do parts={['Open PLATFORM and pick a card. The tray shows its one test.', 'Close the tray to read the whole card, just below.', 'Compare at least MOBILE, DESKTOP, CONSOLE and BROWSER.']} />
+        <Do parts={['Open PLATFORM and pick a card. The tray shows one test for that platform.', 'Close the tray to read the whole card, just below.', 'Compare at least MOBILE, DESKTOP, CONSOLE and BROWSER.']} />
         {card ? (
           <ChACard eyebrow="PLATFORM CARD" title={card.label} sub={card.name}>
             <ChARow label="AN EXAMPLE">{card.example}</ChARow>
@@ -192,7 +192,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
           <ChAEmpty>No card is open yet. The PLATFORM key is in the dock at the bottom.</ChAEmpty>
         )}
         <Do>Then open LISTENING and choose how the player hears the game. Any setup can go with any card.</Do>
-        <P>The strip under the picture draws the setup you chose.</P>
+        <P>The strip under the picture shows the setup you chose.</P>
         {setup ? (
           <ChACard eyebrow="LISTENING SETUP" title={setup.label}>
             <ChARow label="WHAT IT MEANS FOR THE SOUND">{setup.blurb}</ChARow>

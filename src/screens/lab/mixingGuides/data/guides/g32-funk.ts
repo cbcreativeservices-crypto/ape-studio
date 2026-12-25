@@ -16,29 +16,29 @@ export const GUIDE: MixingGuide = {
     "origin": "United States, mid-1960s: James Brown’s band, Sly & the Family Stone (Bay Area), the Meters (New Orleans); P-Funk (Detroit/New Jersey) and big-band funk (Earth, Wind & Fire, Tower of Power, Kool & the Gang) in the 1970s; electro-funk, go-go and modern revival funk followed",
     "tempo": "90–120 BPM (slow grinds 80–90; go-go about 90–110; up-tempo 105–125), almost always on a straight or lightly swung 16th-note grid",
     "ensemble": "6–12 piece band: drums, bass, 1–2 guitars, keys (clav, electric piano, organ, synth), 2–5 horns, percussion, lead vocal plus 2–4 backing vocals",
-    "priority": "The interlocking groove: kick, snare/ghost notes, hi-hat and bass landing hard on “the one,” with every rhythm part audible as its own voice",
+    "priority": "The interlocking groove: kick, snare/ghost notes, hi-hat and bass landing hard on “the one” (the first beat of the bar), with every rhythm part audible as its own voice",
     "liveSpl": "95–102 dBA LAeq,15min; roughly 110–118 dBC",
     "studioLoudness": "Modern masters commonly −10 to −8 LUFS-I (classic catalog and revival records −14 to −11); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Funk is dance music first. It grew out of soul and R&B when James Brown and his arrangers stripped songs down to interlocking riffs and moved the weight to the first beat of the bar, “the one.” It carries Black pride, party and communal release; P-Funk added humor, sci-fi theater and audience chants. Crowds expect to move, sing the hooks and answer the band’s call-and-response. “Wrong” means a groove that does not lock: a blurry kick, a bass that booms instead of popping, ghost notes and hi-hat lost under guitars, horn stabs arriving as a mushy wall, or so much reverb that the space between the notes disappears. In funk the rests are part of the rhythm."
+      "text": "Funk is dance music first. It grew out of soul and R&B when James Brown and his arrangers stripped songs down to interlocking riffs and moved the weight to the first beat of the bar, “the one.” It carries Black pride, a party spirit and a shared feeling of release; P-Funk added humor, sci-fi theater and audience chants. Crowds expect to move, sing the hooks and answer the band’s call-and-response. A funk mix sounds wrong when the groove does not lock: a blurry kick, a bass that booms instead of popping, ghost notes and hi-hat lost under guitars, horn stabs arriving as a mushy wall, or so much reverb that the space between the notes disappears. In funk the rests are part of the rhythm."
     }
   ],
   "instruments": [
     {
       "label": "Drums:",
-      "text": "kit tuned and damped short and tight; constant snare ghost notes, busy 16th hi-hat (Clyde Stubblefield and Zigaboo Modeliste are the blueprints).",
+      "text": "kit tuned and damped short and tight; constant snare ghost notes, busy 16th-note hi-hat (Clyde Stubblefield and Zigaboo Modeliste are the drummers to study).",
       "bullet": true
     },
     {
       "label": "Electric bass:",
-      "text": "fingerstyle and slap-and-pop, the latter developed by Larry Graham in the mid-1960s to imitate a drummer — thumb on the low strings as kick, popped high strings as snare. Bootsy Collins added envelope filter and fuzz (“space bass”); analog synth bass took over in electro-funk.",
+      "text": "fingerstyle and slap-and-pop, the latter developed by Larry Graham in the mid-1960s to imitate a drummer — thumb on the low strings as kick, popped high strings as snare. Bootsy Collins added an envelope filter and fuzz (“space bass”); analog synth bass took over in electro-funk.",
       "bullet": true
     },
     {
       "label": "Guitars:",
-      "text": "clean single-coil “chicken scratch” 16ths, single-note riffs, wah; Nile Rodgers’ bright, compressed comping.",
+      "text": "clean single-coil “chicken scratch” 16ths (muted, scratchy strums), single-note riffs and wah; Nile Rodgers’ bright, compressed comping.",
       "bullet": true
     },
     {
@@ -64,7 +64,7 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Drums sit center upstage with bass near the hi-hat side, guitars and keys flanking, percussion on a riser, and a horn line in a row (often on a riser) facing out. Every part is a rhythm part: drums and bass set the pocket, guitar fills 16th subdivisions, clav plays a counter-riff, horns punctuate. On “Superstition” a signature clav sits on one side and a counterpoint clav on the other, and the counterpart does as much work as the hook. Arrangements are vamps that add layers every 4–8 bars, drop to a breakdown (bass and drums, or drums alone) and return with horns. Bandleaders cue hits and stops live, so expect sudden full-band stops."
+      "text": "Drums sit center upstage with bass near the hi-hat side, guitars and keys flanking, percussion on a riser, and a horn line in a row (often on a riser) facing out. Every part is a rhythm part: drums and bass set the pocket, guitar fills 16th subdivisions, clav plays a counter-riff, horns punctuate. On “Superstition” the signature clav riff sits on one side and a second, answering clav part on the other, and that second part does as much work as the main riff. Arrangements are vamps (short repeated grooves) that add layers every 4–8 bars, drop to a breakdown (bass and drums, or drums alone) and return with horns. Bandleaders cue hits and stops live, so expect sudden full-band stops."
     }
   ],
   "dynamics": [
@@ -74,7 +74,7 @@ export const GUIDE: MixingGuide = {
   ],
   "balance": [
     {
-      "text": "Loudest to quietest: kick, snare and bass (roughly equal), lead vocal, hi-hat and rhythm guitar, horns (up for stabs and solos), clav/keys, percussion, backing vocals, overheads/room, effects. The bass carries more melody and attack than in rock: let it own 70–200 Hz plus its pluck at 700 Hz–2 kHz; give the kick a tight 50–80 Hz thump and 3–5 kHz click, and dip the bass at the kick fundamental (or use kick-keyed dynamic EQ). Kick, snare, bass and vocal sit center, mono. Modern pop-funk widens progressively: horns slightly off-center, synths and guitars wider, ad-libs widest. Classic and revival records pan boldly (drums one side, bass the other), which suits the studio but not live coverage."
+      "text": "Loudest to quietest: kick, snare and bass (roughly equal), lead vocal, hi-hat and rhythm guitar, horns (up for stabs and solos), clav/keys, percussion, backing vocals, overheads/room, effects. The bass carries more melody and attack than in rock: let it own 70–200 Hz plus its pluck at 700 Hz–2 kHz; give the kick a tight 50–80 Hz thump and 3–5 kHz click, and dip the bass at the kick fundamental (or use a dynamic EQ triggered by the kick). Kick, snare, bass and vocal sit center, mono. Modern pop-funk widens progressively: horns slightly off-center, synths and guitars wider, ad-libs widest. Classic and revival records pan boldly (drums one side, bass the other), which suits the studio but not live coverage."
     }
   ],
   "eq": {
@@ -87,7 +87,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Snare",
-        "cut": "HPF 100 Hz; −2–3 dB narrow at ring (600 Hz–1 kHz)",
+        "cut": "HPF 100 Hz; −2–3 dB at the ring (600 Hz–1 kHz, narrow)",
         "boost": "+2 dB at 180–220 Hz; +2–4 dB at 4–6 kHz",
         "notes": "Ghost notes need upper-mid detail; tight tuning, little sustain"
       },
@@ -170,8 +170,8 @@ export const GUIDE: MixingGuide = {
         "use": "Yes",
         "ratio": "4:1–6:1",
         "attackRelease": "5–10 ms / 80–150 ms",
-        "gainReduction": "4–6 dB; peak limiter after for pops",
-        "notes": "Evens slaps vs pops while keeping motion"
+        "gainReduction": "4–6 dB; then a peak limiter to catch the pops",
+        "notes": "Evens out slaps and pops while keeping the groove moving"
       },
       {
         "source": "Bass (fingerstyle)",
@@ -203,7 +203,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "5–10 ms / auto",
         "gainReduction": "3–6 dB",
-        "notes": "Two stages in studio (FET then opto)"
+        "notes": "Two stages in the studio (FET, then opto)"
       },
       {
         "source": "Drum bus / mix bus",
@@ -216,7 +216,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Parallel drum compression (8:1+, 8–12 dB reduction, blended 15–30%) adds weight; keep it subtle. Audible pumping is a deliberate revival flavor for drums or a room mic, not the whole mix. Gate toms only — a gated snare loses its ghost notes. De-ess vocals 2–4 dB at 5–8 kHz; keep master limiting to 2–3 dB."
+        "text": "Parallel drum compression (8:1+, 8–12 dB reduction, blended 15–30%) adds weight; keep it subtle. Revival records sometimes let the drums or a room mic pump audibly on purpose, but not the whole mix. Gate toms only — a gated snare loses its ghost notes. De-ess vocals 2–4 dB at 5–8 kHz; keep master limiting to 2–3 dB."
       }
     ]
   },
@@ -249,8 +249,8 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Envelope filter / auto-wah",
         "appliedTo": "Bass, clav, guitar",
-        "setting": "Sensitivity to playing; often player’s pedal",
-        "amount": "As part of the tone"
+        "setting": "Set the sensitivity to match the playing; often the player’s own pedal",
+        "amount": "Enough to be part of the tone"
       },
       {
         "effect": "Chorus / flanger / phaser",
@@ -273,17 +273,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "Funk vocals range from James Brown’s shouts and screams to falsetto (Prince, Philip Bailey) and P-Funk’s many-voiced chants. The lead sits only 1–3 dB above the band but must be intelligible over horns and clav; add 3–5 kHz presence and carve competing keys rather than adding level. Shouts need a fast limiter catching 6–10 dB on peaks. Keep pitch correction minimal (grit and blue notes are the style), though pop-funk is tuned tighter. Backing chants and harmony stacks are compressed harder and panned wider; call-and-response hooks must be loud enough for the crowd to sing back. Treat talk box and vocoder as instruments. Live, use a rugged cardioid or supercardioid dynamic mic, and keep horn bells away from vocal mics."
+      "text": "Funk vocals range from James Brown’s shouts and screams to falsetto (Prince, Philip Bailey) and P-Funk’s many-voiced chants. The lead sits only 1–3 dB above the guitars, horns and keys (kick, snare and bass are louder), but every word must still be clear; boost 3–5 kHz for presence and cut that band in competing keyboard parts rather than turning the vocal up. Shouts need a fast limiter catching 6–10 dB on peaks. Keep pitch correction minimal (grit and blue notes are the style), though pop-funk is tuned tighter. Backing chants and harmony stacks are compressed harder and panned wider; call-and-response hooks must be loud enough for the crowd to sing back. Treat talk box and vocoder as instruments. Live, use a rugged cardioid or supercardioid dynamic mic, and keep horn bells away from vocal mics."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Clubs and theaters run 95–100 dBA LAeq,15min at FOH, festivals 98–102 dBA, about 110–118 dBC. Funk needs solid kick and bass, not EDM sub; a C-minus-A gap above 18–20 dB means too much sub. Horn stabs and hits peak at 108–112 dBA. In-ears help tame stage volume from big horn lines. NIOSH advises no more than about 15 minutes a day at 100 dBA — offer earplugs."
+      "text": "Clubs and theaters run 95–100 dBA LAeq,15min at FOH, festivals 98–102 dBA, about 110–118 dBC. Funk needs solid kick and bass, not EDM sub; a dBC reading more than 18–20 dB above the dBA reading means too much sub. Horn stabs and hits peak at 108–112 dBA. With a big horn line, in-ears keep the stage volume down because they replace loud wedges. NIOSH advises no more than about 15 minutes a day at 100 dBA — offer earplugs."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Modern funk and pop-funk masters land around −10 to −8 LUFS-I, revival records −13 to −11, with true peak at or below −1 dBTP (−2 dBTP if louder than −14 LUFS). Most streaming services normalize to about −14 LUFS, some to −16, so extra loudness only costs snap. For more snap, keep a peak-to-loudness ratio of about 9–12 dB (at −2 dBTP that means a master at about −11 LUFS-I or quieter, below the loud modern range)."
+      "text": "Modern funk and pop-funk masters land around −10 to −8 LUFS-I, classic and revival records −14 to −11, with true peak at or below −1 dBTP (−2 dBTP if louder than −14 LUFS). Most streaming services normalize to about −14 LUFS, some to −16, so extra loudness only costs snap. For more snap, keep a peak-to-loudness ratio of about 9–12 dB (at −2 dBTP that means a master at about −11 LUFS-I or quieter, below the loud modern range)."
     }
   ],
   "liveStudio": {
@@ -295,8 +295,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Horns",
-        "live": "Close dynamics or clip-ons, compressed bus, elevated riser to keep bells away from vocal mics",
-        "studio": "Ribbon spots at 30–60 cm plus a section mic, or one mic ~1.2 m back so they “mix themselves”"
+        "live": "Close dynamic mics or clip-ons, compressed bus, elevated riser to keep bells away from vocal mics",
+        "studio": "Ribbon spots at 30–60 cm plus a section mic, or one mic ~1.2 m back so the players “mix themselves”"
       },
       {
         "area": "Panning",
@@ -316,7 +316,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Dynamics",
         "live": "Ride horns, percussion and solos by hand; follow bandleader cues",
-        "studio": "Automate sections; edit timing lightly — groove feel beats grid perfection"
+        "studio": "Automate sections; edit timing lightly, because the feel matters more than a perfect grid"
       },
       {
         "area": "Loudness",
@@ -332,11 +332,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Do not bury ghost notes or hi-hat — they are the groove, not decoration. Avoid gating the snare.",
+      "text": "Do not bury ghost notes or hi-hat — they make the groove. Avoid gating the snare.",
       "bullet": true
     },
     {
-      "text": "Do not scoop the slap bass for a solo-sounding tone; it will disappear in the band. Keep 800 Hz–1.5 kHz.",
+      "text": "Do not scoop the slap bass to make it sound good on its own; it will disappear in the band. Keep 800 Hz–1.5 kHz.",
       "bullet": true
     },
     {
@@ -344,7 +344,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Mix the horn section as one instrument on a bus, but keep stab attack — 5–10 ms attack, not 1 ms.",
+      "text": "Mix the horn section as one instrument on a bus, but keep the punch of each stab: set the compressor’s attack to 5–10 ms, not 1 ms.",
       "bullet": true
     },
     {

@@ -8,6 +8,7 @@
  * run through the REAL calcPanel compute block, and the workflow report is
  * built by the runner's REAL computeChain + buildRunSummary (sliced out of
  * CalcWorkflowRunScreen.tsx, as test/fixFirst15_calc_20261125 does).
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -288,7 +289,7 @@ describe('K10 — the report states the gauge step 3 checked (9 AWG → 8 AWG)',
     assert.equal(report.primaryResult?.formattedValue, '40 A');
     const t = R.reportToText(report);
     assert.match(t, /CONDUCTOR SIZE \(AWG\) \.+ 8\n/);
-    assert.ok(t.includes('Step 3 (Ampacity of a conductor (14 AWG – 4/0)): 9 AWG is not a size Table 310.16 lists; using 8 AWG, the next thicker.'));
+    assert.ok(t.includes('Step 3 (Ampacity of a conductor (14 AWG – 4/0)): 9 AWG is not a size Table 310.16 lists; using 8 AWG, the next thicker size.'));
   });
   it('a carry that did not change its value stays out of INPUTS', () => {
     // 10 m, 24 A, 120 V, 3 %, 75 °C → 2.796 mm² → 12 AWG, a size the table lists (Comp B, K01).
@@ -325,7 +326,7 @@ describe('K12 — notes are named up to 20 kHz (owner decision 2026-11-27)', () 
     near(row(r, 'CENTS OFF').value, (m - 131) * 100, 1e-9);
     near(row(r, 'EXACT B9').value, 440 * Math.pow(2, 62 / 12), 1e-9);
     assert.equal(Math.round(row(r, 'EXACT B9').value), 15804);
-    assert.match(fnOf('pitch', 'freqToNote').steps({ f: 16000, ref: 440 }).join(' '), /Nearest whole note: B9 \(beyond MIDI 127, the top of the MIDI range; it would be number 131\)/);
+    assert.match(fnOf('pitch', 'freqToNote').steps({ f: 16000, ref: 440 }).join(' '), /Nearest note: B9 \(beyond MIDI 127, the top of the MIDI range; it would be number 131\)/);
   });
   it('20 kHz is named; above 20 kHz is refused; MIDI 127 keeps its number', () => {
     assert.equal(row(run('pitch', 'freqToNote', { f: 20000, ref: 440 }), 'NEAREST NOTE').text, 'D#10 (beyond MIDI 127)');
@@ -343,14 +344,14 @@ describe('K12 follow-up 1 — note frequencies to 5 significant figures', () => 
   it('EXACT and ADJACENT NOTES print 5 figures; the worked step uses the same figure', () => {
     const r = run('pitch', 'freqToNote', { f: 16000, ref: 440 });
     assert.equal(shown(r, 'EXACT B9'), '15804 Hz');
-    assert.equal(row(r, 'ADJACENT NOTES').text, 'A#9 = 14917 Hz below · C10 = 16744 Hz above.');
+    assert.equal(row(r, 'ADJACENT NOTES').text, 'Below: A#9 = 14917 Hz · Above: C10 = 16744 Hz.');
     assert.equal(
       fnOf('pitch', 'freqToNote').steps({ f: 16000, ref: 440 })[1],
-      'Nearest whole note: B9 (beyond MIDI 127, the top of the MIDI range; it would be number 131), whose exact frequency is 15804 Hz.',
+      'Nearest note: B9 (beyond MIDI 127, the top of the MIDI range; it would be number 131), whose exact frequency is 15804 Hz.',
     );
     const c4 = run('pitch', 'freqToNote', { f: 261.6, ref: 440 });
     assert.equal(shown(c4, 'EXACT C4'), '261.63 Hz');
-    assert.equal(row(c4, 'ADJACENT NOTES').text, 'B3 = 246.94 Hz below · C#4 = 277.18 Hz above.');
+    assert.equal(row(c4, 'ADJACENT NOTES').text, 'Below: B3 = 246.94 Hz · Above: C#4 = 277.18 Hz.');
     assert.equal(shown(run('pitch', 'freqToNote', { f: 12544, ref: 440 }), 'EXACT G9'), '12544 Hz');
     assert.equal(shown(run('pitch', 'freqToNote', { f: 20000, ref: 440 }), 'EXACT D#10'), '19912 Hz');
   });

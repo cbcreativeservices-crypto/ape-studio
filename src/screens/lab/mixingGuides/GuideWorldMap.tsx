@@ -131,7 +131,7 @@ export function GuideWorldMap({
   const caption = activeId && activeTitle
     ? `${flashing ? 'Opening ' : ''}${activeTitle} — ${countryList(activeId)}`
     : touch
-      ? 'Swipe through the styles to see where each one comes from. Tap one to open it.'
+      ? 'Press and hold a style to see where it comes from. Tap one to open it.'
       : 'Point at a style to see where it comes from. Click one to open it.';
 
   return (

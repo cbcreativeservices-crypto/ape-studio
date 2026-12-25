@@ -77,8 +77,8 @@ const LAYERS: Readonly<Record<Layer, { label: string; short: string; words: Reco
     label: 'Seats, aisles and exits',
     short: 'SEATS',
     words: {
-      studio: 'One raked section, an aisle down each side, an exit at each back corner. A stand or a mic stays out of every aisle and exit. A cable crosses an aisle only where the venue approves, under a ramp or taped flat, and never blocks an exit.',
-      event: 'Three sections around the stage, aisles between them, a cross-aisle and exits at the back. One mic cannot stand for every section.',
+      studio: 'One raked section (the rows rise toward the back), an aisle down each side, an exit at each back corner. A stand or a mic stays out of every aisle and exit. A cable crosses an aisle only where the venue approves, under a ramp or taped flat, and never blocks an exit.',
+      event: 'Three sections around the stage, aisles between them, a cross-aisle and exits at the back. One mic cannot represent every section.',
     },
   },
   pa: {
@@ -86,7 +86,7 @@ const LAYERS: Readonly<Record<Layer, { label: string; short: string; words: Reco
     short: 'PA',
     words: {
       studio: 'A loudspeaker at each front corner of the stage, aimed out over the seats. A crowd mic in the area it covers hears the PA as loudly as the people.',
-      event: 'Clusters high at the stage’s corners and a fill at its edge, each aimed at the seats: the PA covers the very places the audience sits.',
+      event: 'Loudspeaker clusters high at the stage’s corners and a front-fill loudspeaker (for the nearest seats) at its edge, each aimed at the seats: the PA covers the area where the audience sits.',
     },
   },
   cameras: {
@@ -94,14 +94,14 @@ const LAYERS: Readonly<Record<Layer, { label: string; short: string; words: Reco
     short: 'CAMERAS',
     words: {
       studio: 'A camera on a riser at the back looks over the seats to the stage: a hung mic stays above its picture, out of the sight lines.',
-      event: 'The camera riser at the back: a mic or a truss in its view is in every wide shot.',
+      event: 'The camera riser at the back: a mic or a truss in front of it shows up in every wide shot.',
     },
   },
   places: {
     label: 'The approved places',
     short: 'PLACES',
     words: {
-      studio: 'The rigging bar above the front rows (rigged by a qualified rigger) and the stage’s front corners: where a crowd mic may hang or stand.',
+      studio: 'The rigging bar high up, just in front of the front row (rigged by a qualified rigger), and the stage’s front corners: where a crowd mic may hang or stand.',
       event: 'A rail at the front of each section, and a truss over the hall — anything over people is flown only by a qualified rigger with approved hardware.',
     },
   },
@@ -189,7 +189,7 @@ export function useNearSeatStep(spec: { prediction?: Prediction; words: { lookin
   const B = nearSeatBias(mic, h, STUDIO.N, STUDIO.S);
   const m: SportMic = { id: 'crowd', kind: 'compact', label: 'crowd mic', at: mic, h, aimAt: STUDIO.S, aimH: FACE_H, pattern: 'cardioid' };
   const side = nearSeatSide({ y, h, nearY: STUDIO.N.y, midY: STUDIO.S.y, faceH: FACE_H, pattern: 'cardioid', at: NEAR_SIDE_AT });
-  const words = `The crowd mic ${fmtM1(h)} up: the nearest seat ${fmtM1(B.rNear)} away, the middle of the section ${fmtM1(B.rCentre)} — the nearest person about ${Math.abs(B.db).toFixed(1)} dB louder at the mic than one in the middle.`;
+  const words = `The crowd mic is ${fmtM1(h)} up. The nearest seat is ${fmtM1(B.rNear)} away and the middle of the section is ${fmtM1(B.rCentre)} away, so the nearest person is about ${Math.abs(B.db).toFixed(1)} dB louder at the mic than one in the middle.`;
   const labels: StaticLabel[] = [
     ...venueLabels(STUDIO_SCENE, { targets: true, marks: false }),
   ];
@@ -250,7 +250,7 @@ export function useNearSeatStep(spec: { prediction?: Prediction; words: { lookin
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
           <Point title={B.dominates ? '✕ ONE PERSON DOMINATES' : 'THE SECTION, NOT ONE SEAT'}>{words}</Point>
-          <Point title="WHY HEIGHT HELPS">{`Raised above and a little in front, the front row is less than twice as near as the middle: the section arrives at a similar level. Low, the nearest clapper or talker is much closer than everyone else — more than about ${DOMINATE_DB} dB (one doubling of distance) and one person can dominate.`}</Point>
+          <Point title="WHY HEIGHT HELPS">{`With the mic raised above and a little in front, the middle of the section is less than twice as far away as the front row, so the whole section reaches the mic at a similar level. With the mic low, the nearest person clapping or talking is much closer than everyone else. If that person is more than about ${DOMINATE_DB} dB louder at the mic (one doubling of distance), they can dominate.`}</Point>
         </Card>
         {seen.low && seen.high ? <Note tone="ok">{spec.words.done}</Note> : <Body>Bring the mic down low, then raise it high, and watch ONE PERSON.</Body>}
         <Body>Distances are calculated from the drawing; levels by distance alone. A real section adds reflections, the PA and the room.</Body>
@@ -272,7 +272,7 @@ export function useImmersiveStep(spec: { words: { looking: string; prompt: strin
     layout: 'rack',
     rack: {
       render: (w, h) => <ImmersiveScene w={w} h={h} kind={kind} accessibilityLabel={S ? 'A five-capsule surround mic from above: three capsules across the front labeled L, C and R, two toward the rear labeled Ls and Rs, and an arrow marking its front.' : 'A four-capsule Ambisonic mic from above: four capsules on a small tetrahedron labeled FLU, FRD, BLD and BRU (front-left-up, front-right-down, back-left-down, back-right-up), and its front mark with an arrow.'} />,
-      badge: 'From above · each mic drawn with its front · channel labels only: no decode is drawn · silent',
+      badge: 'From above · each mic drawn with its front · channel labels only: the conversion is not drawn · silent',
       bezel: [
         { k: 'MIC', v: S ? '5 CAPSULES' : '4 CAPSULES', flex: 1.2 },
         { k: 'SIGNALS', v: S ? '5 CHANNELS' : '4 TRACKS', flex: 1.1 },
@@ -309,13 +309,13 @@ export function useImmersiveStep(spec: { words: { looking: string; prompt: strin
             </>
           ) : (
             <>
-              <Point title="WHAT IT GIVES">Four capsule signals — a different format from five channels. Its maker’s conversion turns them into a sound field that can be turned and rendered for headphones or loudspeakers.</Point>
-              <Point title="KEEP">Its front mark, the capsule order from its manual, four separate tracks with matched, linked gain — and the maker’s conversion. Rotating a finished stereo file is not the same thing.</Point>
+              <Point title="WHAT IT GIVES">Four capsule signals — a different format from five channels. Its maker’s conversion changes them into a sound field that can be rotated and rendered for headphones or loudspeakers.</Point>
+              <Point title="KEEP">Its front mark, the capsule order from its manual, four separate tracks with matched, linked gain — and the maker’s conversion. Rotating a finished stereo file is not the same as rotating the sound field.</Point>
             </>
           )}
-          <Point title="EITHER WAY">An optional advanced deliverable, never a replacement for a clean mono and stereo plan. A stereo fold-down is checked by ear, not guessed from channel names.</Point>
+          <Point title="EITHER WAY">This is an optional, advanced extra, never a replacement for a clean mono and stereo plan. Check a stereo fold-down (all the channels mixed down to two) by ear; do not guess it from the channel names.</Point>
         </Card>
-        {seen.size >= 2 ? <Note tone="ok">{spec.words.done}</Note> : <Body>Look at both mics with MIC.</Body>}
+        {seen.size >= 2 ? <Note tone="ok">{spec.words.done}</Note> : <Body>Use MIC to look at both mics.</Body>}
       </>
     ),
   };
@@ -442,11 +442,11 @@ export function usePaAngleStep(spec: { onDone: () => void; prediction?: Predicti
         {spec.prediction ? <PredictCard p={spec.prediction} value={predicted} onPick={setPredicted} /> : null}
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
-          <Point title="THE PA">{`The left PA cluster sits ${Math.round(pa.deg)}° off the mic’s axis: the ideal ${pattern} takes it ${Math.abs(pa.db).toFixed(1)} dB below the faces in front. ${pa.deg >= 110 ? 'Well toward its rejection.' : 'Not far enough round — the pattern takes less off the PA here.'}`}</Point>
+          <Point title="THE PA">{`The left PA cluster sits ${Math.round(pa.deg)}° off the mic’s axis: an ideal ${pattern} picks it up ${Math.abs(pa.db).toFixed(1)} dB lower than a sound straight in front. ${pa.deg >= 110 ? 'The PA is well toward the angles where the mic hears least.' : 'The PA is not far enough off the axis yet — the pattern turns it down less here.'}`}</Point>
           <Point title="THE FACES">{faces.deg <= 35 ? 'The section’s faces are in front of the mic: it hears the people first.' : `The section is ${Math.round(faces.deg)}° off the mic’s axis: it hears less of the people it is there for.`}</Point>
         </Card>
-        {good ? <Note tone="ok">{spec.words.done}</Note> : <Body>Aim at the faces with the PA toward the mic’s rejection — try TILT and PLACE as well as TURN.</Body>}
-        <Note tone="warn">A pattern’s rejection depends on frequency, and the room reflects the PA from every side: no pattern name removes a loudspeaker. Listen with the PA at its agreed show level, never provoking feedback.</Note>
+        {good ? <Note tone="ok">{spec.words.done}</Note> : <Body>Aim at the faces and keep the PA where the mic hears least — try TILT and PLACE as well as TURN.</Body>}
+        <Note tone="warn">A pattern’s rejection depends on frequency, and the room reflects the PA from every side: no pattern removes a loudspeaker completely. Listen with the PA at its agreed show level, and never provoke feedback.</Note>
       </>
     ),
   };
@@ -456,10 +456,10 @@ export function usePaAngleStep(spec: { onDone: () => void; prediction?: Predicti
 
 type PairId = 'xy' | 'ortf' | 'ab' | 'zones';
 const PAIRS: Readonly<Record<PairId, { label: string; short: string; a: P2; b: P2; h: number; words: string }>> = {
-  xy: { label: 'A coincident XY pair', short: 'XY', a: STUDIO.M, b: STUDIO.M, h: STUDIO.hBar, words: 'Two capsules at one point, angled apart: every source reaches both at the same moment. Width from level differences only — a predictable mono sum.' },
+  xy: { label: 'A coincident XY pair', short: 'XY', a: STUDIO.M, b: STUDIO.M, h: STUDIO.hBar, words: 'Two capsules at one point, angled apart: every source reaches both at the same moment. The width comes from level differences only, so the mono sum is predictable.' },
   ortf: { label: 'A near-coincident pair', short: 'NEAR PAIR', a: { x: STUDIO.M.x - 0.085, y: STUDIO.M.y }, b: { x: STUDIO.M.x + 0.085, y: STUDIO.M.y }, h: STUDIO.hBar, words: 'Two capsules about 17 cm apart, angled out: small time differences add width, with some mono compatibility — audition the mono sum.' },
   ab: { label: 'A spaced omni pair', short: 'SPACED', a: { x: -0.3, y: 4 }, b: { x: 0.3, y: 4 }, h: 3.8, words: 'Two omnis spaced apart over the hall: a sense of the room and its low end — and time differences that comb in mono.' },
-  zones: { label: 'Two zone mics', short: 'TWO ZONES', a: STUDIO.ZL, b: STUDIO.ZR, h: STUDIO.hCorner, words: 'One mic at each front corner, each its own zone: meters apart, each nearest its own people. Not a stereo pair — the image can wander and the mono sum colors.' },
+  zones: { label: 'Two zone mics', short: 'TWO ZONES', a: STUDIO.ZL, b: STUDIO.ZR, h: STUDIO.hCorner, words: 'One mic at each front corner, meters apart: each covers its own zone and the people nearest to it. This is not a stereo pair — the image can wander, and the mono sum colors the sound.' },
 };
 
 export function usePairZonesStep(spec: { onDone: () => void; prediction?: Prediction; words: { looking: string; prompt: string; done: string } }): MikingStep {
@@ -483,7 +483,7 @@ export function usePairZonesStep(spec: { onDone: () => void; prediction?: Predic
           { id: 'a', kind: 'compact', label: 'mic A', at: P.a, h: P.h, aimAt: pid === 'zones' ? { x: -2.2, y: 5 } : pid === 'ortf' ? { x: -3, y: 7 } : { x: P.a.x, y: 7 }, aimH: FACE_H, pattern: pid === 'ab' ? null : 'cardioid' },
           { id: 'b', kind: 'compact', label: 'mic B', at: P.b, h: P.h, aimAt: pid === 'zones' ? { x: 2.2, y: 5 } : pid === 'ortf' ? { x: 3, y: 7 } : { x: P.b.x, y: 7 }, aimH: FACE_H, pattern: pid === 'ab' ? null : 'cardioid' },
         ];
-  const words = `${P.label}; a source ${src === 'middle' ? 'in the middle of the section' : 'at one side, near the front'}: ${Math.abs(R.dtMs) < 0.005 ? 'it reaches both capsules at the same moment — no comb in mono' : `one capsule hears it ${Math.abs(R.dtMs).toFixed(2)} ms later; summed to mono, the first notch near ${R.notch != null ? `${Math.round(R.notch)} Hz` : '—'}`}.`;
+  const words = `${P.label}; a source ${src === 'middle' ? 'in the middle of the section' : 'at one side, near the front'}: ${Math.abs(R.dtMs) < 0.005 ? 'it reaches both capsules at the same moment — no comb in mono' : `one capsule hears it ${Math.abs(R.dtMs).toFixed(2)} ms later; when the two are summed to mono, the first notch (a frequency that cancels) is near ${R.notch != null ? `${Math.round(R.notch)} Hz` : '—'}`}.`;
   return {
     key: 'pairZones',
     title: 'A pair or two zones',
@@ -552,7 +552,7 @@ export function usePairZonesStep(spec: { onDone: () => void; prediction?: Predic
           <Point title="THIS SOURCE">{words}</Point>
         </Card>
         {done ? <Note tone="ok">{spec.words.done}</Note> : <Body>Try TWO ZONES and XY with the SOURCE at one SIDE.</Body>}
-        <Body>Calculated from the drawing with the speed of sound; the notch is the first one of an equal-level mono sum. A real crowd is many sources at once — listen to the mono output.</Body>
+        <Body>Calculated from the drawing with the speed of sound; the notch shown is the lowest one you get when both mics are summed to mono at equal level. A real crowd is many sources at once — listen to the mono output.</Body>
       </>
     ),
   };

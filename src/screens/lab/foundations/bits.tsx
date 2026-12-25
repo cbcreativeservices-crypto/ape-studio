@@ -479,7 +479,7 @@ export function ConceptBadge({ extra }: { extra?: string }) {
   // sentence-case note. The disclosure stays; only the wording changed.
   return (
     <Text style={styles.modelNote}>
-      A picture of the idea, slowed down so you can see it: real air moves thousands of times
+      A picture of the idea, slowed down so you can see it: real air moves hundreds to thousands of times
       faster.{extra ? ` ${extra}` : ''}
     </Text>
   );

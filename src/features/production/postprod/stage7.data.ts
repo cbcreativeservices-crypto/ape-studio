@@ -17,8 +17,8 @@ export const STAGE7_FINISH: StageDef = {
   stageId: "finish",
   num: 7,
   title: "Finish to Specification",
-  intro: "Take an approved mix and make it the thing that gets delivered: at the right level, processed only where it needs to be, checked by a machine, then checked by a person, and usable by the audience it is actually for.",
-  whyItMatters: "Finishing is the stage where it is easiest to do damage while appearing to add value. Every process here has a version that looks like an improvement on a meter and is a loss in the room — louder, flatter, wider, cleaner. The discipline is the same throughout: know the number you are required to hit, match levels before comparing anything, and remember that a file that passes every automated check can still be unlistenable.",
+  intro: "Turn an approved mix into the finished file you deliver: at the right level, processed only where it needs to be, checked by a machine, then checked by a person, and usable by the audience it is actually for.",
+  whyItMatters: "Finishing is the stage where it is easiest to damage a mix while you think you are improving it. Every process here can be pushed until it looks better on a meter and sounds worse in the room: too loud, too flat, too wide or too clean. The discipline is the same throughout: know the number you are required to hit, match levels before comparing anything, and remember that a file that passes every automated check can still be unlistenable.",
   notices: [
     {
       kind: "legal",
@@ -26,7 +26,7 @@ export const STAGE7_FINISH: StageDef = {
     },
     {
       kind: "safety",
-      text: "This stage involves repeated close listening to the same material at decision-making levels. Keep the level moderate and take breaks. Fatigue makes everything sound duller, which is exactly the condition under which people add brightness and loudness they will regret."
+      text: "In this stage you listen closely to the same material again and again, at the level you use to make decisions. Keep the level moderate and take breaks. Tired ears make everything sound duller, and that is exactly when people add brightness and loudness they will regret."
     }
   ],
   sections: [
@@ -50,7 +50,7 @@ export const STAGE7_FINISH: StageDef = {
         },
         {
           fieldId: "collection_context",
-          label: "Is this part of a set",
+          label: "Is this part of a set?",
           kind: "choice",
           help: "An album, a series or a season has to be consistent with itself, which is a different job from making one item as good as possible.",
           required: true,
@@ -82,7 +82,7 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "premaster_checked",
           label: "Pre-master review done",
           kind: "multiChoice",
-          help: "What the mix arrives with. Finding these now is cheaper than finding them after processing has been built on top of them.",
+          help: "Check these in the mix before you process it. Finding a problem now is cheaper than finding it after processing has been added on top.",
           options: [
             { value: "clipping", label: "Clipping" },
             { value: "headroom", label: "Headroom" },
@@ -115,7 +115,7 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "measured_true_peak",
           label: "Measured maximum true peak",
           kind: "number",
-          help: "True peak, not sample peak. Peaks between samples can already be in the master, and encoding can push them higher — which is where a compliant file stops being compliant.",
+          help: "True peak, not sample peak. Peaks between samples can already be in the master, and encoding can push them higher. That is how a compliant file can stop being compliant.",
           unit: "dBTP",
           required: true
         },
@@ -130,7 +130,7 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "measurement_source",
           label: "What was measured",
           kind: "choice",
-          help: "Measuring the session output and delivering an encoded file are two different measurements.",
+          help: "The session output and the encoded file you deliver can give two different measurements.",
           required: true,
           options: [
             { value: "exported_file", label: "The exported deliverable" },
@@ -167,7 +167,7 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "processes_applied",
           label: "Processes applied",
           kind: "table",
-          help: "One row per process, with what it is for. A row you cannot fill in is a row to remove.",
+          help: "One row per process, with what it is for. If you cannot say what a process is for, remove it.",
           columns: [
             {
               columnId: "ma_process",
@@ -201,9 +201,9 @@ export const STAGE7_FINISH: StageDef = {
         },
         {
           fieldId: "no_processing_considered",
-          label: "Was leaving it alone considered",
+          label: "Did you consider leaving it alone?",
           kind: "choice",
-          help: "A mix that already meets the objective does not need to be improved to prove the stage happened.",
+          help: "A mix that already meets the objective does not need more processing just to show that you did this stage.",
           options: [
             { value: "yes_processed", label: "Yes — and processing was still the right call" },
             { value: "yes_left", label: "Yes — and it was left alone" },
@@ -214,7 +214,7 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "dither_applied",
           label: "Dither",
           kind: "choice",
-          help: "Considered when reducing bit depth, applied once, at the last point where the depth changes.",
+          help: "Dither is very quiet noise added when you reduce bit depth. Consider it when the depth goes down, and apply it only once, at the last point where the depth changes.",
           options: [
             { value: "once_final", label: "Once, at the final depth reduction" },
             { value: "multiple", label: "More than once in the chain" },
@@ -226,7 +226,7 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "comparison_set",
           label: "Compared against",
           kind: "multiChoice",
-          help: "All of these at matched levels, or the comparison only reports which is louder.",
+          help: "Match the levels of everything you compare, or you will only find out which one is louder.",
           options: [
             { value: "original_mix", label: "The original mix" },
             { value: "processed", label: "The processed version" },
@@ -278,7 +278,7 @@ export const STAGE7_FINISH: StageDef = {
         },
         {
           fieldId: "encoded_check",
-          label: "Was the encoded version checked",
+          label: "Was the encoded version checked?",
           kind: "choice",
           help: "Encoding changes transients, stereo image, top end and true peak. A file that was compliant can stop being compliant on the way out.",
           options: [
@@ -291,7 +291,7 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "qc_log",
           label: "QC issue log",
           kind: "table",
-          help: "Every issue with a position, an owner and a state. An issue without a position cannot be found again.",
+          help: "Give every issue a position, an owner and a status. An issue without a position cannot be found again.",
           columns: [
             { columnId: "qc_where", label: "Position", kind: "text" },
             { columnId: "qc_what", label: "Issue", kind: "text" },
@@ -339,9 +339,9 @@ export const STAGE7_FINISH: StageDef = {
         },
         {
           fieldId: "review_perspectives",
-          label: "Reviewed from whose position",
+          label: "Reviewed from whose point of view?",
           kind: "multiChoice",
-          help: "Switching seats catches different things. The audience member is the one most often skipped and most often right.",
+          help: "Listening as a different person helps you catch different problems. The audience member is the one most often skipped and most often right.",
           options: [
             { value: "mixer", label: "Mixer" },
             { value: "client", label: "Client" },
@@ -357,12 +357,12 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "creative_findings",
           label: "What the creative review found",
           kind: "longText",
-          help: "Including \"nothing\". Intelligibility, focus, emotional impact, transitions, whether it holds together against the rest of the set.",
+          help: "Write it down even if the answer is \"nothing\". Think about intelligibility, focus, emotional impact, transitions, and whether it fits with the rest of the set.",
           placeholder: "e.g. The second half loses focus — the bed is doing too much under the interview from 18:00."
         },
         {
           fieldId: "meets_brief",
-          label: "Does it do what the brief asked for",
+          label: "Does it do what the brief asked for?",
           kind: "choice",
           help: "Measured against the creative brief recorded in stage 1, not against how good it sounds.",
           required: true,
@@ -381,7 +381,7 @@ export const STAGE7_FINISH: StageDef = {
       notices: [
         {
           kind: "legal",
-          text: "Accessibility requirements for broadcast, streaming and public-sector content are set by law and by platform policy, and they differ by territory. Record what your delivery specification requires. Whether a particular obligation applies to this production is a question for your client and their legal advice."
+          text: "Accessibility requirements for broadcast, streaming and public-sector content are set by law and by platform policy, and they differ by territory. Record what your delivery specification requires. Whether a particular obligation applies to this production is a question for your client and their legal advisor."
         }
       ],
       fields: [
@@ -428,10 +428,10 @@ export const STAGE7_FINISH: StageDef = {
         },
         {
           fieldId: "access_timing_checked",
-          label: "Has caption or description timing been verified",
+          label: "Has caption or description timing been verified?",
           kind: "choice",
           showWhen: { field: "access_deliverables", notEquals: ["none"] },
-          help: "Captions that drift are worse than none, because a viewer trusts them until they notice.",
+          help: "Captions that drift out of time are worse than none, because viewers trust them until they notice the drift.",
           options: [
             { value: "yes", label: "Yes, against the final master" },
             { value: "earlier_version", label: "Against an earlier version" },
@@ -450,7 +450,7 @@ export const STAGE7_FINISH: StageDef = {
       kind: "mismatch",
       title: "The program misses its loudness target",
       detail: "The measured integrated loudness is outside the target and tolerance recorded in the brief. Delivered as it stands, it may be rejected, or the platform may change its level and you will not have heard the result.",
-      fixHint: "Overall gain first. Reach for compression or limiting only if the loudness range is genuinely the problem, and re-measure the exported file rather than the session.",
+      fixHint: "Adjust the overall gain first. Reach for compression or limiting only if the loudness range is genuinely the problem, and re-measure the exported file rather than the session.",
       needsLogic: true,
       logicIntent: "Fire when brief.loudness_target is a number and measured_integrated is a number and the difference exceeds brief.loudness_tolerance, or exceeds a default tolerance that ccode chooses when none is set. Do not fire when either measurement is empty.",
       learnMore: { route: "MeterLab" }
@@ -461,8 +461,8 @@ export const STAGE7_FINISH: StageDef = {
       severity: "blocker",
       kind: "mismatch",
       title: "True peak above the permitted ceiling",
-      detail: "The measured true peak exceeds the maximum in the specification. This is a common cause of a delivery rejection, and encoding usually makes it worse rather than better.",
-      fixHint: "Lower the ceiling on the limiter, or take overall gain off and re-measure. Check the encoded version too — encoding usually raises true peak.",
+      detail: "The measured true peak exceeds the maximum in the specification. This is a common reason for a delivery to be rejected, and encoding usually makes it worse.",
+      fixHint: "Lower the ceiling on the limiter, or turn the overall gain down and re-measure. Check the encoded version too — encoding usually raises true peak.",
       needsLogic: true,
       logicIntent: "Fire when both brief.true_peak_max and measured_true_peak are numbers and the measurement is greater than the ceiling."
     },
@@ -475,7 +475,7 @@ export const STAGE7_FINISH: StageDef = {
       kind: "missing",
       title: "True peak above 0 dBTP, with no ceiling to check it against",
       detail: "The measured true peak is above 0 dBTP: the waveform between the samples goes past full scale, so it can clip when it is converted to analog or decoded from a compressed file. The brief carries no true-peak ceiling, so nothing in this plan says how far below zero it has to sit.",
-      fixHint: "Record the delivery's true-peak ceiling in stage 1 (most specifications sit between −1 and −2 dBTP). Then lower the limiter's ceiling or take overall gain off, and re-measure the exported file.",
+      fixHint: "Record the delivery's true-peak ceiling in stage 1 (most specifications sit between −1 and −2 dBTP). Then lower the limiter's ceiling or turn the overall gain down, and re-measure the exported file.",
       needsLogic: true,
       logicIntent: "Fire when measured_true_peak is a number above 0 and brief.true_peak_max is empty."
     },
@@ -507,7 +507,7 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "The dynamics have been flattened to reach the target",
-      detail: "The loudness range is very small and the correction was compression or limiting. Pushed this way, a program gets louder and stops being able to emphasize anything — and on a platform that normalizes, the loudness is turned back down while the flatness stays.",
+      detail: "The loudness range is very small and the correction was compression or limiting. Pushed this way, a program gets louder, but nothing in it stands out anymore. A platform that normalizes loudness then turns it back down, and the flat sound stays.",
       fixHint: "Back off the compression or limiting, then meet the target with overall gain. Where the range is genuinely too wide, ride the loud moments rather than compressing everything.",
       needsLogic: true,
       logicIntent: "Fire when measured_lra is a number below a threshold that ccode chooses and loudness_action is compression or limiting."
@@ -518,7 +518,7 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A finishing process with no stated purpose. Is that intended?",
-      detail: "Rows in the processing table have nothing in the purpose column. Processing applied because the stage exists is the specific way a good mix is made slightly worse and called mastered.",
+      detail: "At least one row in the processing table has nothing under \"What it is for\". Adding processing just because you have reached this stage is how a good mix gets slightly worse and still gets called mastered.",
       fixHint: "Write what each one is for. Any row that cannot be justified should come out, and an empty chain is a valid result.",
       needsLogic: true,
       logicIntent: "Fire for each processes_applied row where ma_purpose is empty. Do not fire when the table is empty."
@@ -529,8 +529,8 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "Finishing decisions made without matching levels. Is that intended?",
-      detail: "Processes are recorded as not level-matched when compared. At this stage nearly everything raises the level, so an unmatched comparison reliably chooses more processing — which is how a chain grows without anyone deciding it should.",
-      fixHint: "Match the output level and switch. If the processed version still wins, it has earned its place.",
+      detail: "Some processes were compared without matching the levels. At this stage nearly every process makes the sound louder, and louder usually seems better, so you tend to pick more processing each time. That is how a chain grows without anyone deciding it should.",
+      fixHint: "Match the output levels, then switch between the processed and unprocessed versions. If the processed version still sounds better, keep the process.",
       needsLogic: true,
       logicIntent: "Fire when any processes_applied row has ma_compared no, or when the table has rows and comparison_set is empty."
     },
@@ -539,9 +539,9 @@ export const STAGE7_FINISH: StageDef = {
       watches: ["finish.no_processing_considered", "finish.processes_applied"],
       severity: "info",
       kind: "mismatch",
-      title: "Doing nothing was never on the table",
+      title: "Leaving the mix alone was never considered",
       detail: "Processing was applied without considering whether the mix already met the objective. Sometimes it does, and the right finishing is a gain change and a format conversion.",
-      fixHint: "Listen to the unprocessed mix against the specification once, level-matched. It is a short test with a useful answer.",
+      fixHint: "Check the unprocessed mix against the specification once. Then match the levels and compare it by ear with the processed version. It is a short test with a useful answer.",
       needsLogic: true,
       logicIntent: "Fire when no_processing_considered is no and processes_applied has rows."
     },
@@ -551,7 +551,7 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Dither applied more than once",
-      detail: "Dither is noise added deliberately to hide the error from reducing bit depth. Applied repeatedly through a chain it stops solving that and simply accumulates.",
+      detail: "Dither is noise added deliberately to hide the error from reducing bit depth. Applied again and again through a chain, it stops helping and the added noise builds up.",
       fixHint: "Reduce the bit depth only once, at the end of the chain, and apply dither at that one point.",
       needsLogic: true,
       logicIntent: "Fire when dither_applied is multiple."
@@ -573,7 +573,7 @@ export const STAGE7_FINISH: StageDef = {
       severity: "blocker",
       kind: "missing",
       title: "Nobody has listened to the deliverable all the way through",
-      detail: "Automated checks assist quality control; they do not replace it. Many of the faults that matter most here — a wrong version, a missing element, an edit that reads badly, an ending that truncates — can pass every automated test.",
+      detail: "Automated checks assist quality control; they do not replace it. Many of the faults that matter most here — a wrong version, a missing element, an edit that sounds wrong, an ending that is cut off — can pass every automated test.",
       fixHint: "Play the exported file from start to finish without stopping, and do it before delivery rather than after somebody else does.",
       needsLogic: true,
       logicIntent: "Fire when full_playback_review is no, partial or session."
@@ -584,8 +584,8 @@ export const STAGE7_FINISH: StageDef = {
       severity: "info",
       kind: "mismatch",
       title: "Automated checks done, and nothing logged from listening",
-      detail: "The automated checks are recorded, the file was played in full, and the QC log is empty. A listen that finds nothing at all in a whole program has usually not been looking.",
-      fixHint: "Listen for the human faults: missing words, abrupt ambience, automation that misses a transition, a level jump between sections.",
+      detail: "The automated checks are recorded, the file was played in full, and the QC log is empty. If you find nothing at all in a whole program, you were probably not listening closely enough.",
+      fixHint: "Listen for the faults only a person catches: missing words, background sound that starts or stops abruptly, automation that misses a transition, a level jump between sections.",
       needsLogic: true,
       logicIntent: "Fire when automated_checks has four or more entries and qc_log is empty while full_playback_review is yes."
     },
@@ -595,8 +595,8 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A QC issue with no position, owner or action. Is that intended?",
-      detail: "An issue nobody owns, or that cannot be located again, is an issue that gets delivered. \"Something odd around the middle\" is not a finding.",
-      fixHint: "Every row needs a position, a person and a required action. Accepted-as-is is a legitimate status and still needs a name against it.",
+      detail: "If nobody owns an issue, or nobody can find it again, it usually gets delivered with the program. \"Something odd around the middle\" is not a finding.",
+      fixHint: "Every row needs a position, a person and a required action. \"Accepted as is\" is a legitimate status, but it still needs a name beside it.",
       needsLogic: true,
       logicIntent: "Fire for each qc_log row where qc_where, qc_owner or qc_action is empty. Do not fire when the log is empty."
     },
@@ -639,8 +639,8 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Part of a set, checked only on its own",
-      detail: "This item belongs to an album or a series and nothing has been compared across the set. Items finished individually to sound their best end up not sounding like each other, which is most obvious exactly where it matters — between two of them.",
-      fixHint: "Compare loudness, tone and speech level across the set, level-matched. The goal is that they belong together, not that they are identical.",
+      detail: "This item belongs to an album or a series and nothing has been compared across the set. When each item is finished on its own to sound its best, the items often do not sound like each other. You notice it most when one plays right after another.",
+      fixHint: "Compare loudness and speech level across the set, then match the levels and compare tone. The goal is that they belong together, not that they are identical.",
       needsLogic: true,
       logicIntent: "Fire when collection_context is album or series and collection_checks is empty."
     },
@@ -650,8 +650,8 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Speech accessibility has not been checked. Is that intended?",
-      detail: "Nothing is recorded about intelligibility, masking or whether critical information survives. Most accessibility failures in audio are not exotic — they are ordinary masking that a listener with hearing loss, a small speaker or a noisy room cannot work around.",
-      fixHint: "Listen on a phone speaker at low level and note anything you cannot follow. That single test catches most of it.",
+      detail: "Nothing is recorded about intelligibility, masking or whether critical information can still be heard. Most accessibility failures in audio come from ordinary masking: another sound covers the speech, and a listener who has hearing loss, a small speaker or a noisy room cannot make it out.",
+      fixHint: "Listen on a phone speaker at low level and note anything you cannot follow. That single test catches most of these problems.",
       needsLogic: true,
       logicIntent: "Fire when speech_accessibility is empty."
     },
@@ -661,7 +661,7 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Captions timed against a version that no longer exists",
-      detail: "Caption or description timing was verified against an earlier cut, or not verified at all. Any change to the program's duration or edit points since then has moved them, and captions that drift are worse than none because a viewer trusts them until they notice.",
+      detail: "Caption or description timing was verified against an earlier cut, or not verified at all. Any later change to the program's duration or edit points puts the captions or descriptions out of sync. Captions that drift are worse than none, because viewers trust them until they notice the drift.",
       fixHint: "Re-verify the timing against the final master, and re-verify it again after any further revision.",
       needsLogic: true,
       logicIntent: "Fire when access_timing_checked is earlier_version or no, while access_deliverables includes captions, audio_desc or transcript."
@@ -681,7 +681,7 @@ export const STAGE7_FINISH: StageDef = {
   activity: {
     activityId: "meet-the-specification",
     title: "Meet the specification",
-    prompt: "An episode is finished and ready to go. The delivery specification asks for −16 LUFS integrated with a tolerance of 1 LU, and a true-peak ceiling of −1 dBTP. Somebody has already done a finishing pass and the file measures −13.2 LUFS, +0.4 dBTP, with a loudness range of 2 LU. Bring it into specification — and work out which of the things that were done to get it here need undoing rather than adding to.",
+    prompt: "An episode is finished and ready to go. The delivery specification asks for −16 LUFS integrated with a tolerance of 1 LU, and a true-peak ceiling of −1 dBTP. Somebody has already done a finishing pass and the measurements on record are −13.2 LUFS and +0.4 dBTP, with a loudness range of 2 LU. Bring the episode into specification. Before you add anything more, work out which of the earlier changes should be undone.",
     onlyFor: ["podcast", "live"],
     seed: {
       "brief.loudness_target": -16,
@@ -717,6 +717,6 @@ export const STAGE7_FINISH: StageDef = {
       ]
     },
     passWhen: "The measured integrated loudness is within tolerance of the target and the true peak is at or below the ceiling; the measurement is taken from the exported deliverable rather than the session; the correction is no longer compression or limiting while the loudness range stays flattened; every processing row has a stated purpose and a level-matched comparison; dither is decided rather than left unconsidered; the deliverable has been played through in full; the encoded version has been compared with the master; a creative review has happened; speech accessibility has been checked; the caption timing is verified against the final master; and the series has been compared across the set.",
-    debrief: "The file was three decibels too loud and over the ceiling, and the instinct — more limiting — is what got it there. Six decibels of limiting and a broadband compressor had already squeezed the loudness range down to 2 LU, which on speech means nothing can be emphasized anymore, and the platform was going to turn the whole thing down by three decibels anyway. The fix was to back off the limiting and compression — that is what gives the dynamics back — and then set the level to the target with plain gain and check the true peak again. Two of the other faults would have survived every meter in the room: captions timed against a cut that no longer exists, and an episode in a series that had never been compared with the episodes around it. And notice the measurement itself was of the session, not the file — so even the numbers everyone was reacting to were not the numbers the client would get."
+    debrief: "The file was almost three decibels too loud and over the ceiling, and the instinct — more limiting — is what got it there. Six decibels of limiting and a broadband compressor had already squeezed the loudness range down to 2 LU, which on speech means nothing can be emphasized anymore, and the platform was going to turn the whole thing down by almost three decibels anyway. The fix was to back off the limiting and compression — that is what gives the dynamics back — and then set the level to the target with plain gain and check the true peak again. No meter in the room would have caught two of the other faults: captions timed against a cut that no longer exists, and an episode in a series that had never been compared with the episodes around it. And notice the measurement itself was of the session, not the file — so even the numbers everyone was reacting to were not the numbers the client would get."
   }
 };

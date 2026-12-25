@@ -19,7 +19,7 @@ function instrumentParts(p: Pose, suffix: string, vars: string[]): Part[] {
   const into = neg(p.n);
   return [
     { id: `tb.head${suffix}`, label: 'head', short: 'head', role: 'The skin stretched over one face of the frame. Struck by the hand, the fist, the knee or a stick, it adds a low and mid body to the jingles.', moving: true, clearance: TAMB_DIMS.headClear, prov: TAMB_DIMS.d.prov, variants: vars, solid: { kind: 'slab', c: p.c, axis: into, r: R, x0: -0.5, x1: 0.5 } },
-    { id: `tb.frame${suffix}`, label: 'frame (shell)', short: 'frame', role: 'The ring the head is fixed to, wood or plastic, open at the back. The player holds it — and, shaken, it moves.', moving: true, prov: TAMB_DIMS.d.prov, variants: vars, solid: { kind: 'tube', c: p.c, axis: into, rIn: R - FT, rOut: R, x0: 0, x1: DEPTH } },
+    { id: `tb.frame${suffix}`, label: 'frame (shell)', short: 'frame', role: 'The ring the head is fixed to, wood or plastic, open at the back. Unless the tambourine is on a mount, the player holds it by the frame. When it is shaken, the frame moves.', moving: true, prov: TAMB_DIMS.d.prov, variants: vars, solid: { kind: 'tube', c: p.c, axis: into, rIn: R - FT, rOut: R, x0: 0, x1: DEPTH } },
     { id: `tb.jingles${suffix}`, label: 'jingle pairs (a staggered double row)', short: 'jingles', role: 'Pairs of thin metal discs loose on pins in slots around the frame, in one or two rows (two staggered rows here). Every stroke and shake throws them against each other: the bright, metallic part of the sound.', moving: true, prov: { kind: 'sourced', src: 'YMH-CPCAT', quote: 'staggered double row, silver jingles' }, variants: vars, solid: { kind: 'tube', c: p.c, axis: into, rIn: R, rOut: R + JINGLE_OUT, x0: 5, x1: DEPTH - 5 } },
   ];
 }
@@ -78,7 +78,7 @@ export const TAMB_MODEL: InstrumentModel = {
   envelopes,
   variants: [
     { id: 'held', label: 'HELD, STRUCK', blurb: 'Held at about 45°, the head up and toward the mic, struck by the other hand.', phrase: 'held and struck' },
-    { id: 'shaken', label: 'SHAKEN', blurb: 'The same hold, shaken side to side or rolled by thumb or finger: the jingles lead, and the frame moves.', phrase: 'shaken' },
+    { id: 'shaken', label: 'SHAKEN', blurb: 'Held at about 45° and shaken side to side, or played as a roll with the thumb or a finger: the jingles lead, and the frame moves.', phrase: 'shaken' },
     { id: 'mounted', label: 'MOUNTED', blurb: 'Held flat on a compatible mount and struck with sticks — the instrument stays put, but the mount adds its own noises.', phrase: 'on a mount' },
   ],
   defaultVariant: 'held',

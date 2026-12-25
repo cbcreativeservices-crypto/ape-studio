@@ -23,6 +23,7 @@
  *   S2-D-013   page 17: "Ticks are never saved and never count toward the lab."
  *
  * Not pinned (ruled HOLD): S2-B-012, S2-B-013, X2-013.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -79,7 +80,7 @@ describe('Lesson 8: the words agree with the route map', () => {
     ]);
     assert.equal(c.choices.find((x: AnyRec) => x.id === 'a_short').text, 'Take the lift-truck lane; it is wider, and the operator will see you clearly from the seat'); // B1 2026-12-23. T4 2026-12-15: no final full stop on a choice
     const step = lesson(8).walkthrough.find((s: AnyRec) => s.id === 'choose_lane');
-    assert.equal(step.notice, 'The answer takes the pedestrian lane and waits for the lift-truck operator’s clear signal before stepping into any part of the truck’s area.');
+    assert.equal(step.notice, 'The right answer is to take the pedestrian lane and wait for the lift-truck operator’s clear signal before stepping into any part of the truck’s area.');
     assert.ok(step.notice.length <= WALK_BUDGET.notice);
     const src = L(8);
     for (const old of ['is the shorter route to the ramp', 'it is shorter and the operator', 'the longer route']) assert.ok(!src.includes(old), old);
@@ -112,9 +113,9 @@ describe('Lesson 8: the words agree with the route map', () => {
     assert.equal(c.title, 'Dock edge and truck');
     assert.equal(
       c.details[0],
-      'The truck has just backed up to the dock. No one has said whether the dock plate (the metal plate that bridges the gap between the dock and the truck) is in place or the truck is secured against moving.',
+      'The truck has just backed up to the dock. No one has said whether the loading ramp is set in place or the truck is secured against moving.',
     );
-    assert.equal(c.choices.find((x: AnyRec) => x.id === 'a_roll_in').why, 'A gap, a loose plate or a truck that creeps forward can drop a case and a person off the dock edge.');
+    assert.equal(c.choices.find((x: AnyRec) => x.id === 'a_roll_in').why, 'A gap, a loose ramp or a truck that creeps forward can drop a case and a person off the dock edge.');
     assert.equal(c.choices.find((x: AnyRec) => x.id === 'b_confirm').text, 'Wait until the responsible person confirms the dock is ready and the truck secured'); // T4 2026-12-15
     assert.ok(!/trailer/i.test(stringsOf(c).join('\n')), 'the card');
     assert.ok(!L(8).includes('Dock edge and trailer'));
@@ -166,7 +167,7 @@ describe('Lesson 6: the guide', () => {
   });
   it('S2-B-004: step 2 says where the wall route is drawn, in the drawing’s own words', () => {
     const s = lesson(6).walkthrough.find((x: AnyRec) => x.id === 'reroute_aisle');
-    assert.equal(s.notice, 'The wall route takes the cable out of the aisle, and it does not cross any door. The AFTER view draws it: CABLE UNDER THE STAGE LIP.');
+    assert.equal(s.notice, 'The wall route takes the cable out of the aisle, and it does not cross any door. The AFTER view shows it, labeled CABLE UNDER THE STAGE LIP.');
     assert.ok(s.notice.length <= WALK_BUDGET.notice);
     assert.ok(!L(6).includes("notice: 'The wall route takes the cable out of the aisle, and it does not cross any door.',"));
     // that label belongs to the AFTER view of the plan
@@ -219,7 +220,7 @@ describe('Screen guide B', () => {
   const SAME = 'A dangerous pick on any other card shows the same box.';
   it('S2-B-008: Lessons 9 and 10 say a dangerous pick on any other card shows the same box', () => {
     assert.ok(G.s09_heights_rigging.control.includes(`Pick an answer to see why it is right or wrong. A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box. ${SAME}`));
-    assert.ok(G.s10_electrical_fire.changes.includes(`A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box: never just a red mark. ${SAME}`));
+    assert.ok(G.s10_electrical_fire.changes.includes(`A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box. ${SAME}`));
     // the rule it describes: a dangerous pick fails as stop-work on any card
     assert.ok(lesson(9).interaction.cards.some((c: AnyRec) => !c.critical && c.choices.some((x: AnyRec) => x.dangerous)));
     assert.ok(lesson(10).interaction.cards.some((c: AnyRec) => !c.critical && c.choices.some((x: AnyRec) => x.dangerous)));

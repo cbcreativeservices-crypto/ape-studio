@@ -31,10 +31,10 @@ export const FIELD_LOG_CORE: SheetField[] = [
 
 /** Two positions compared, Lab 5's way: the same rows for A and B. */
 export const FIELD_COMPARE_ROWS: readonly { id: string; label: string }[] = [
-  { id: 'where', label: 'Where it stood, and the one thing you changed' },
-  { id: 'heard', label: 'What it heard: the bed, the events, the balance' },
+  { id: 'where', label: 'Where the mic stood (for B, also the one thing you changed)' },
+  { id: 'heard', label: 'What the mic picked up: the bed, the events, the balance' },
   { id: 'mono', label: 'Mono and left/right checked (start, middle, end)' },
-  { id: 'wind', label: 'Wind or handling on the take' },
+  { id: 'wind', label: 'Wind or handling noise on the take' },
 ];
 
 export function fieldCompare(): SheetField[] {

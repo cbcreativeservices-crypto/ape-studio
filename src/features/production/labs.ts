@@ -64,7 +64,7 @@ export const LABS: Record<LabKind, LabDef> = {
     // replaces the old paragraph (a line in, a line out).
     blurb:
       'You have been handed a folder of recordings. Three chapters (Prepare and Edit, Build and Mix, Finish and Deliver) ' +
-      'take it to a delivery somebody has accepted. In a project, follow NEXT OUTSTANDING.',
+      'take it to a finished delivery that has been accepted. Inside a project, NEXT OUTSTANDING shows you what to do next.',
     packetName: 'Delivery Package',
     newProjectNoun: 'project',
     stages: POSTPROD_STAGES,

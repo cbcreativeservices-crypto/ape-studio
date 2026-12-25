@@ -21,10 +21,10 @@ export const C04_SPEC: AmpPagesSpec = {
     { id: 'lap', label: 'LAP STEEL, FROM ABOVE', blurb: 'A lap steel across the player’s knees, played with a bar; usually no pedals or knee levers. Through an amp, the same miking applies.' },
   ],
   instParts: [
-    { id: 'ps.neck', title: 'NECK AND STRINGS', text: 'Most necks have ten strings over a flat fretboard with painted fret markers — no frets to press; some have twelve. Some pedal steels have two necks with different tunings.', shows: [...TOP, ...SIDE] },
-    { id: 'ps.bar', title: 'THE BAR', text: 'A heavy steel bar, held by the left hand and resting on the strings: a movable fret. Only the string between the bar and the changer sounds; sliding the bar glides the pitch.', shows: TOP },
+    { id: 'ps.neck', title: 'NECK AND STRINGS', text: 'Most necks have ten strings, and some have twelve. They run over a flat fretboard with painted fret markers and no frets to press. Some pedal steels have two necks with different tunings.', shows: [...TOP, ...SIDE] },
+    { id: 'ps.bar', title: 'THE BAR', text: 'A heavy steel bar, held by the left hand and resting on the strings: a movable fret. Only the part of each string between the bar and the changer sounds; sliding the bar makes the pitch glide.', shows: TOP },
     { id: 'ps.pickup', title: 'PICKUP', text: 'A magnetic pickup near the changer, under the strings: it turns their motion into a small signal for the volume pedal and the amp.', shows: TOP },
-    { id: 'ps.changer', title: 'CHANGER', text: 'At the bridge end: fingers that tighten or slacken chosen strings when a pedal or knee lever moves — raising or lowering their pitch.', shows: [...TOP, ...SIDE] },
+    { id: 'ps.changer', title: 'CHANGER', text: 'At the bridge end, small metal parts called fingers tighten or slacken chosen strings when a pedal or knee lever moves. That raises or lowers their pitch.', shows: [...TOP, ...SIDE] },
     { id: 'ps.keyhead', title: 'KEYHEAD', text: 'The tuning keys at the far end, one per string.', shows: [...TOP, ...SIDE] },
     { id: 'ps.pedals', title: 'PEDALS AND PEDAL RODS', text: 'Floor pedals pressed with the left foot; rods carry each pedal’s movement up to the changer. The player’s feet work here continuously — keep clear.', shows: [...TOP, ...SIDE] },
     { id: 'ps.knee', title: 'KNEE LEVERS', text: 'Levers under the body, pushed sideways with the knees, each changing chosen strings’ pitch. Nothing may block the player’s knees.', shows: SIDE },
@@ -43,7 +43,7 @@ export const C04_SPEC: AmpPagesSpec = {
   micDefault: 'instDynCard',
   pairs: ['rear', 'di'],
   mic: {
-    intro: 'No brand is required. Choose by what the job needs: the pattern, the power it needs, its size and how it mounts, its level rating and pad. A dynamic close up is robust on a stage; a condenser can be tried where its rating, mounting and spill suit. Compare by ear on the amp in front of you.',
+    intro: 'No brand is required. Choose the mic that suits the job: look at its pattern, the power it needs, its size and how it mounts, and its level rating and pad. A dynamic close up is robust on a stage; a condenser is worth trying where its rating and mounting suit the job and spill is not a problem. Compare by ear on the amp in front of you.',
     mountLine: () => 'Mount: a low, stable stand in front of the speaker, clear of the player’s pedals',
   },
   practice: {
@@ -52,19 +52,19 @@ export const C04_SPEC: AmpPagesSpec = {
     secondId: 'ps.prac.3',
     mixIds: ['ps.mix.1', 'ps.mix.2', 'ps.mix.3'],
     mixIntro: 'Three cards from earlier modules, mixed: measuring from the grille, stopping for an electrical fault, and timing versus polarity.',
-    sheetNote: 'For a real rig, with the player’s agreement and the amp off or muted while anything moves — and the pedal zone clear throughout. Write tendencies in words.',
+    sheetNote: 'Use this sheet with a real rig. Get the player’s agreement first, keep the amp off or muted while anything is being moved, and keep the pedal zone clear throughout. Write down what you heard in your own words. Treat it as a tendency, not a promised result.',
   },
   notes: {
-    beam: 'A steel’s long, high sustains sit where a 12 in cone beams: off the axis, the highs fall away first. Keep the mic on the speaker’s axis for clarity, or move off it to soften.',
-    spots: 'On a steel amp, the dust cap’s edge is a common first aim. Toward the center tends to brighten bar attacks and high notes — sometimes too sharp; toward the edge, smoother. Check by ear.',
+    beam: 'A steel’s long, high notes are in the range that a 12 in cone sends forward in a narrow beam, so off the axis the highs fall away first. Keep the mic on the speaker’s axis for clarity, or move it off the axis for a softer sound.',
+    spots: 'On a steel amp, the dust cap’s edge is a common first aim. A mic toward the center tends to brighten bar attacks and high notes, sometimes too much; a mic toward the edge tends to sound smoother. Check by ear.',
     place: 'These are general amp starting points to test on a steel’s amp, not steel-specific coordinates. The open back’s zone starts outside the clear air space the amp needs behind it.',
     context: 'Keep the stand low and stable at the amp, out of the pedal, knee-lever and volume-pedal zone, and make sure a tilted amp cannot tip.',
   },
   liveCards: [
-    { title: 'CLEAR, ARTICULATE CLEAN STEEL', text: 'Start at the cap’s edge and listen for harmonics and pitch movement in the band. If the sound is too sharp, slide the mic outward before you try broad EQ.' },
-    { title: 'ROUNDER, LESS POINTED STEEL', text: 'Compare the outer cone and a modestly farther view — and check the steel stays distinct beside keys and guitar.' },
-    { title: 'DRIVEN LAP STEEL', text: 'Through pedals or an overdriven amp: judge picked attacks and long slides. The center can stress upper harmonics and noise; off-center may balance better.' },
-    { title: 'STUDIO', text: 'One good close mic first. A second mic, a room mic or a direct path only for a stated goal, each heard alone and together in mono.' },
+    { title: 'CLEAR, ARTICULATE CLEAN STEEL', text: 'Start at the cap’s edge. With the band playing, listen for the steel’s harmonics and pitch movement. If the sound is too sharp, slide the mic outward before you try broad EQ.' },
+    { title: 'ROUNDER, LESS POINTED STEEL', text: 'Compare a mic at the outer cone with one a little farther back, and check that the steel stays distinct beside keys and guitar.' },
+    { title: 'DRIVEN LAP STEEL', text: 'With effects pedals or an overdriven amp, listen to picked attacks and long slides. Aiming at the center can bring out upper harmonics and noise; aiming off-center may balance better.' },
+    { title: 'STUDIO', text: 'Start with one good close mic. Add a second mic, a room mic or a direct path only for a clear goal, and hear each one alone, then all together in mono.' },
   ],
 };
 

@@ -9,6 +9,7 @@
  * Owner, 2026-11-14: "Begin fixing all bugs found and do obvious (my decision
  * is not required) fixes as you suggestted in the report."
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -423,7 +424,7 @@ describe('F3 · Stage Plot: the guided task is open on a blank stage, and no lon
     assert.doesNotMatch(task, /\(OPTIONAL\)/);
     assert.match(task, /<Section title=\{SP_GUIDED_TITLE\}/);
     assert.match(task, /Working on a real gig\? Skip this and build what you need\./);
-    assert.match(SP_GUIDE_SETUP.control.join(' '), /GUIDED TASK opens on a blank stage\. All five steps/);
+    assert.match(SP_GUIDE_SETUP.control.join(' '), /On a new blank stage, GUIDED TASK is already open\. Finish its five steps to complete this lab\./);
     assert.doesNotMatch(SP_GUIDE_SETUP.control.join(' '), /The guided task is optional\./);
     assert.match(SP_GUIDE_SETUP.intro!.start, /GUIDED TASK, at the top, lists five steps\./);
   });
@@ -533,12 +534,12 @@ describe('F3 phase 2 · Game Audio: each unfinished row says what that page need
     assert.match(screen, /const pageDetail = \(i: number\): string \| undefined => PAGE_DETAIL\[i\] \?\? GA_PAGE_LEFT\[i\];/);
     assert.match(screen, /handsOnDetail=\{HANDS_ON\} pageDetail=\{pageDetail\}/);
     assert.match(screen, /const HANDS_ON = GA_HANDS_ON;/);
-    assert.equal(GA_HANDS_ON, 'A page counts once its practice goals and its check are done in one visit; NEXT moves on without counting it.');
+    assert.equal(GA_HANDS_ON, 'A page counts when you finish its practice goals and its check in one visit. NEXT moves on without counting the page.');
     for (const i of [21, 22, 23]) assert.match(screen, new RegExp(`${i}: '`), `page ${i + 1} keeps its own line`);
     assert.doesNotMatch(screen, /\b(19|20): '/, 'no line is left on an index of the 22-page list');
   });
   it('the end guide’s WHERE TO START is true whatever is left', () => {
-    assert.equal(GA_END_GUIDE.intro!.start, 'Read WHERE TO START at the top: it names the next thing to do from where you are. Tap any page in the list to open it.');
+    assert.equal(GA_END_GUIDE.intro!.start, 'Read WHERE TO START at the top: it tells you what to do next. Tap any page in the list to open it.');
     assert.doesNotMatch(GA_END_GUIDE.intro!.start, /first page still listed/);
   });
 });
@@ -779,14 +780,14 @@ describe('F3 phase 3 · Game Audio: the split pages keep every lesson, goal and 
     // every sentence of the old lesson is still said, on one page or the other
     for (const s of [
       'Genre, perspective and play mode are three separate choices. A puzzle can be played in first person, and a racing game can be seen from above.',
-      'Each kind of game puts different sounds first, built from the same parts.',
-      'Each pick starts the scene again and shows one thing that kind of game cares about.',
-      'A card shows a typical emphasis, not a rule. Many games combine several kinds.',
-      'One thing changes with the perspective: where the game puts its listener.',
+      'Every game builds its sound from the same parts, but each kind of game puts different sounds first.',
+      'Each pick starts the scene again and shows one thing that matters in that kind of game.',
+      'A card shows what is typical, not a rule. Many games combine several kinds.',
+      'The perspective is where the camera is. When it changes, one thing changes for the sound: where the game puts its listener.',
       'At 0°, for your ears the generator is far to the right. For the camera it sits nearer the center, because the camera is high above the scene.',
       'GEN PAN stays still. The character is not the listener.',
       'Level follows the listener too: for the camera, each sound’s level depends on its distance from the middle of the scene, not from YOU.',
-      'Placing every sound on the visible player character in every camera mode. The team chooses where the listener goes.',
+      'Putting the listener on the visible player character in every camera mode. The team chooses where the listener goes.',
     ]) assert.ok((kinds + ears).includes(s), s);
     // one lesson each: the listener's tray is not on the kinds page, the games tray not on the listener page
     assert.doesNotMatch(kinds, /ListenerTray|GEN PAN/);
@@ -800,13 +801,13 @@ describe('F3 phase 3 · Game Audio: the split pages keep every lesson, goal and 
     assert.match(zones, /question="You stay inside the workshop and walk around\. How many copies of the room tone are playing\?"/);
     assert.match(loops, /question="A wind loop jumps in level every 10 seconds\. Someone makes the crossfade at the doorway twice as long\. What happens to the jump\?"/);
     for (const s of [
-      'A loop repeats, so the join where its end meets its start must be prepared, or it jumps on every pass.',
+      'A loop repeats, so the join where its end meets its start must be prepared, or the level jumps each time the loop passes it.',
       'A bed is a loop with no position: courtyard wind, workshop room tone. The birds are spot sounds: one-shots at random times and places, so the background does not repeat.',
       'Both beds start once, with the scene. Entering the other zone fades one bed down and the other up: a crossfade.',
       'A fade does not repair a badly cut loop.',
       'Each crossing prints one STATE line that begins ZONE: one crossfade of 1.5 s.',
       'The raw cut was not prepared as a loop. It ends in a gust and begins in a lull, so it jumps every 10 s.',
-      'Starting a background loop again on every position update in one area. The copies stack, get louder and use voices.',
+      'Starting a background loop again on every position update while the player stays in one zone. The copies stack, get louder and use voices.',
     ]) assert.ok((zones + loops).includes(s), s);
     // the fault and its card stay with the zones; the WIND key goes with the loop
     assert.match(zones, /<FaultCard\s+title="THE BACKGROUND THAT KEEPS GROWING"/);
@@ -837,12 +838,12 @@ describe('F3 phase 3 · Game Audio: the split pages keep every lesson, goal and 
     assert.ok(seen >= 6, `${seen} page numbers checked`);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item GA-12): the page-8 pointer is now part of the voice line
     assert.match(pageCode('p01Welcome'), /page 8 explains how the two differ\./);
-    assert.match(GA_END_GUIDE.changes.join(' '), /Page 22 is done when its six checks are passed, page 23 when its two are\./);
+    assert.match(GA_END_GUIDE.changes.join(' '), /Page 22 is done when you pass its six checks\. Page 23 is done when you pass its two checks\./);
   });
 
   it('the strip, CONTENTS and the end screen use the lab’s own word, page (owner’s decision 3)', () => {
     assert.match(code(`${GA}/GameAudioLabScreen.tsx`), /pageDetail=\{pageDetail\} unitNoun="page" /);
-    assert.match(GA_HANDS_ON, /^A page counts once/);
+    assert.match(GA_HANDS_ON, /^A page counts when/);
     assert.match(GA_GOALS_PENDING, /^This page counts once/);
   });
 

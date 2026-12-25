@@ -63,7 +63,7 @@ const UNIT_WORDS: Readonly<Record<string, [string, string]>> = {
 /** A readout as a screen reader says it ("5 mA" → "5 milliamps"). */
 export function spoken(display: string): string {
   if (display === NO_READING) return 'no reading';
-  if (display === 'OL') return 'O L, beyond what the meter can show on the present setting';
+  if (display === 'OL') return 'O L, beyond what the meter can show on this setting';
   if (display === 'BEEP') return 'beep';
   const m = /^([−+]?)(\d+(?:\.\d+)?) (\S+)$/.exec(display);
   const words = m ? UNIT_WORDS[m[3]!] : undefined;
@@ -412,16 +412,16 @@ export function model05(v: BenchValues): Model05 {
   const where = onLoop ? (PROBE_WORDS[probes] ?? probes) : `on cable ${scene.cable.letter}, pin ${pins!.near} at the near end to pin ${pins!.far} at the far end`;
   const bezel: BezelItem[] = [
     { k: 'METER', v: reading.display, vA11y: `The meter reads ${spoken(reading.display)}` },
-    { k: 'DIAL', v: DIAL_LABEL[meter] ?? 'OFF', vA11y: `Dial on ${DIAL_WORDS[meter] ?? 'off'}` },
-    { k: 'PROBES', v: onLoop ? (probes === 'in_series' ? 'SERIES' : probes === 'across_source' ? 'SOURCE' : 'R1') : `${pins!.near} TO ${pins!.far}`, vA11y: `Probes ${where}` },
+    { k: 'DIAL', v: DIAL_LABEL[meter] ?? 'OFF', vA11y: `set to ${DIAL_WORDS[meter] ?? 'off'}` },
+    { k: 'PROBES', v: onLoop ? (probes === 'in_series' ? 'SERIES' : probes === 'across_source' ? 'SOURCE' : 'R1') : `${pins!.near} TO ${pins!.far}`, vA11y: `${where}` },
   ];
 
-  const loopWords = `The 5 V source is ${powered ? 'on and the switch closed' : 'off and the switch open'}, with R1 ${r2In ? 'and R2 clipped across R1' : 'alone'}${probes === 'in_series' ? ', the loop opened for the meter' : ''}.`;
+  const loopWords = `The 5 V source is ${powered ? 'on and the switch closed' : 'off and the switch open'}, with R1 ${r2In ? 'in the loop and R2 clipped across it' : 'alone in the loop'}${probes === 'in_series' ? ', and the loop is opened for the meter' : ''}.`;
   const meterWords =
     meter === 'off' && !refused
       ? `The meter is off, its probes ${where}.`
-      : `The meter is on ${DIAL_WORDS[meter]} with the red lead in the ${red === 'a_jack' ? 'A' : 'VΩ'} jack, probes ${where}: ${refused ? 'no reading, the bench refuses the setup' : `the meter reads ${spoken(reading.display)}`}.`;
-  const cableWords = onLoop ? '' : ` Cable ${scene.cable.letter} lies apart from the loop, connected to nothing, ${scene.cable.flexed ? 'bent' : 'lying still'}.`;
+      : `The meter dial is set to ${DIAL_WORDS[meter]}, with the red lead in the ${red === 'a_jack' ? 'A' : 'VΩ'} jack and the probes ${where}: ${refused ? 'there is no reading, because the bench refuses the setup' : `the meter reads ${spoken(reading.display)}`}.`;
+  const cableWords = onLoop ? '' : ` Cable ${scene.cable.letter} sits apart from the loop, connected to nothing, ${scene.cable.flexed ? 'bent' : 'lying still'}.`;
 
   return {
     states: reading.states,

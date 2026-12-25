@@ -120,7 +120,7 @@ export function Ch6Kit({ onInteractive, notes, unsavedIds, onSaveNote, onDeleteN
     // gone, and nothing could save that setup again without typing a name.
     const prior = lastSaved.current;
     if (!name.trim() && !note.trim() && prior?.sig === sig && notes.some((x) => x.id === prior.id)) {
-      setSavedFlash({ text: `This setup is already saved as "${prior.name}". Move a tom or type a name to save another.`, ok: true });
+      setSavedFlash({ text: `This setup is already saved as "${prior.name}". Change a tom's pitch or type a name to save another.`, ok: true });
       return;
     }
     const n: TuningNote = {
@@ -185,11 +185,11 @@ export function Ch6Kit({ onInteractive, notes, unsavedIds, onSaveNote, onDeleteN
             <>
               <SectionTitle>TUNING AS A SET</SectionTitle>
               <Card>
-                <Point title="A practical range for each drum">Start each drum in the band where it responds well (Chapter 2's starting bands), then nudge toward the sound you want. A drum fighting its range costs tone on every hit.</Point>
-                <Point title="Separation between the toms">Toms tuned too close crowd together — a fill reads as one drum repeated. A clear step between neighbors (many players aim for about a third to a fifth; the drums decide) keeps every drum its own voice. Too wide, and the kit falls apart into unrelated drums.</Point>
+                <Point title="A practical range for each drum">Start each drum in the band where it responds well (Chapter 2's starting bands), then nudge toward the sound you want. A drum tuned outside its range loses tone on every hit.</Point>
+                <Point title="Separation between the toms">Toms tuned too close crowd together — a fill sounds like one drum repeated. A clear step between neighbors (many players aim for about a third to a fifth; the drums decide) gives every drum its own voice. Too wide, and the kit falls apart into unrelated drums.</Point>
                 <Point title="Listen in the musical context">A tom that sounds perfect alone may sit under the bass guitar or on top of the vocal. Tune with the band's recordings playing, at the volume the drums will be played.</Point>
-                <Point title="Recheck after moving or re-heading">Temperature, humidity, a van ride and a new head all move tuning. Walk the lugs again before the gig.</Point>
-                <Point title="Write it down">The next steps build the tom range and save notes you can reproduce.</Point>
+                <Point title="Recheck after moving or re-heading">Temperature, humidity, a van ride and a new head can all change the tuning. Tap around the lugs again before the gig.</Point>
+                <Point title="Write it down">In the next steps you build the tom range and save notes, so you can set up the same tuning again.</Point>
               </Card>
             </>
           ),
@@ -230,9 +230,9 @@ export function Ch6Kit({ onInteractive, notes, unsavedIds, onSaveNote, onDeleteN
               <DrumStatus playing={rack.playing || floor.playing || both.playing} pending={rack.pending || floor.pending || both.pending} failed={rack.failed || floor.failed || both.failed} rendering={rack.status === 'rendering' || floor.status === 'rendering' || both.status === 'rendering'} idle="stopped · ride RACK and FLOOR, then ▶ BOTH" label={both.playing || both.pending ? 'rack then floor' : rack.playing || rack.pending ? 'the rack tom' : 'the floor tom'} />
               <Feedback tone={verdict.kind === 'distinct' ? 'ok' : 'warn'}>{verdict.message}</Feedback>
               <Card>
-                <Point title="The verdicts">DISTINCT: about 2.5 to 9 semitones between neighboring toms with both drums in their bands. CLOSE: under that, so the two toms sit too close together. UNBALANCED: a drum forced out of its band, the floor above the rack, or a gap so wide the pair stops reading as one kit. Teaching bands; your ears and your music set the real ones.</Point>
+                <Point title="The verdicts">DISTINCT: about 2.5 to 9 semitones between neighboring toms with both drums in their bands. CLOSE: under that, so the two toms sit too close together. UNBALANCED: a drum forced out of its band, the floor above the rack, or a gap so wide that the pair stops sounding like one kit. These are teaching limits; your ears and your music set the real ones.</Point>
                 {/* Credit needs ▶ BOTH heard (fix round 2026-11-14, S3 §2); INTERVAL and VERDICT work silently. */}
-                <Point title="Credit"><NeedsSoundTag /> Reach DISTINCT and hear ▶ BOTH. With two toms placed, a third sits between or above; the snare and kick are tuned for their own jobs (Chapter 5).</Point>
+                <Point title="Credit"><NeedsSoundTag /> Reach DISTINCT and hear ▶ BOTH. Once these two toms are placed, a third tom can go between or above them; the snare and kick are tuned for their own jobs (Chapter 5).</Point>
               </Card>
             </>
           ),
@@ -248,7 +248,7 @@ export function Ch6Kit({ onInteractive, notes, unsavedIds, onSaveNote, onDeleteN
                 <TextInput value={name} onChangeText={setName} placeholder="e.g. Club set, coated heads" placeholderTextColor={colors.textMuted} style={styles.input} maxLength={NAME_MAX} accessibilityLabel="Name for this tuning note" />
                 <Text style={styles.label}>NOTE</Text>
                 <TextInput value={note} onChangeText={setNote} placeholder="heads, room, what worked" placeholderTextColor={colors.textMuted} style={[styles.input, { minHeight: 60 }]} multiline maxLength={NOTE_MAX} accessibilityLabel="Your own note: heads, room, what worked" />
-                <Text style={styles.values}>{`rack tom ${rackHz} Hz (${noteName(rackHz)}) · floor tom ${floorHz} Hz (${noteName(floorHz)}) — batter pitches; the relationship is Chapter 4's choice`}</Text>
+                <Text style={styles.values}>{`rack tom ${rackHz} Hz (${noteName(rackHz)}) · floor tom ${floorHz} Hz (${noteName(floorHz)}) — batter pitches only; Chapter 4 covers how to set the resonant head`}</Text>
                 <KeyButton label="SAVE THIS SETUP" onPress={save} tint={colors.green} />
                 {savedFlash ? <Feedback tone={savedFlash.ok ? 'ok' : 'warn'}>{savedFlash.text}</Feedback> : null}
                 {guest && !savedFlash ? <Body>{preview ? 'A members-only preview saves nothing; notes stay for this session.' : account ? accountNotesLine(account) : 'You are not signed in: notes are kept for this session — sign in before you close the app to save them on this device.'}</Body> : null}
@@ -293,15 +293,15 @@ export function Ch6Kit({ onInteractive, notes, unsavedIds, onSaveNote, onDeleteN
               ]} />
               <SectionTitle>SAY IT BEFORE YOU READ IT</SectionTitle>
               <RecallCard q="Two toms sound like one drum in a fill. What is wrong, and what do you change?" a="They are too close in pitch. Open the step between them — a third to a fifth is a common aim — keeping each drum inside the band where it responds." />
-              <RecallCard q="Why recheck tuning after a van ride?" a="Temperature, humidity and a knock all move tuning; walk the lugs again before the gig." />
+              <RecallCard q="Why recheck tuning after a van ride?" a="Temperature, humidity and a knock can all change the tuning; tap around the lugs again before the gig." />
               <RecallCard q="What goes in a tuning note?" a="Each drum's pitch (and relationship), the heads, the room, and what worked — enough to get back to it." />
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
                 <Body>• Each drum in the band where it responds; clear steps between the toms.</Body>
-                <Body>• Listen in the music, at playing volume, not only one drum at a time.</Body>
+                <Body>• Listen to the drums with the music, at playing volume, not only one drum at a time.</Body>
               </Card>
               <KeyTerms terms={DRUM_KEY_TERMS.kit} />
-              <Body>TRY NEXT: find the widest interval that still reads as one kit, then the narrowest that still reads as two drums — your own bands, not the lab's.</Body>
+              <Body>TRY NEXT: find the widest interval that still sounds like one kit, then the narrowest that still sounds like two drums. Those are your own limits, not the lab's.</Body>
             </>
           ),
         },

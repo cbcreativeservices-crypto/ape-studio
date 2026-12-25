@@ -25,18 +25,18 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Jazz began as dance music; swing-era big bands kept dancers moving. From bebop on, the small-group tradition became listening music built on improvisation and conversation between players. Audiences clap after solos, notice when bass and drums lock in, and go quiet for ballads. They expect the real sound of the instruments: woody upright bass, an airy ride cymbal, a natural piano, horns with breath and edge. They will say “that sounded wrong” if the music sounds amplified rather than reinforced, the bass booms without note definition, cymbals are harsh, a solo gets lost, or the studio mix is squashed flat. Over-processing (heavy compression, obvious tuning, grid editing) is the cardinal sin."
+      "text": "Jazz began as dance music; swing-era big bands kept dancers moving. From bebop on, the small-group tradition became listening music built on improvisation and conversation between players. Audiences clap after solos, notice when bass and drums lock in, and go quiet for ballads. They expect the real sound of the instruments: woody upright bass, an airy ride cymbal, a natural piano, horns with breath and edge. They will say “that sounded wrong” if the music seems to come from the speakers instead of the players, the bass booms without note definition, cymbals are harsh, a solo gets lost, or the studio mix is squashed flat. Over-processing (heavy compression, obvious tuning, grid editing) is the cardinal sin."
     }
   ],
   "instruments": [
     {
       "label": "Upright bass:",
-      "text": "a pickup (usually a bridge piezo) blended with a mic; walks quarter notes and anchors harmony. Electric bass appears mainly in fusion and smooth jazz.",
+      "text": "a pickup (usually a bridge piezo) blended with a mic. The bass walks (plays steady quarter notes) and anchors the harmony. Electric bass appears mainly in fusion and smooth jazz.",
       "bullet": true
     },
     {
       "label": "Drums:",
-      "text": "small kit (18–20” kick, shallow toms) with a large 20–22” ride that keeps time; brushes are common. The kick feathers softly and drops “bombs” (sudden loud accents); the snare comps.",
+      "text": "small kit (18–20” kick, shallow toms) with a large 20–22” ride that keeps time; brushes are common. The kick is feathered (played very softly on the beat) and drops “bombs” (sudden loud accents); the snare comps (adds light accents behind the soloist).",
       "bullet": true
     },
     {
@@ -46,18 +46,18 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Horns:",
-      "text": "tenor and alto sax, trumpet (often Harmon or cup muted), trombone, sometimes flute, clarinet or flugelhorn; big bands add baritone sax at the bottom of the reeds.",
+      "text": "tenor and alto sax, trumpet (often with a Harmon or cup mute), trombone, sometimes flute, clarinet or flugelhorn; big bands add baritone sax at the bottom of the reeds.",
       "bullet": true
     },
     {
       "label": "Vocals and playback:",
-      "text": "standards singers, often with scat. Playback is rare; fusion and smooth jazz add synths, programmed drums and sometimes backing tracks.",
+      "text": "singers of standards (well-known older songs), often with scat (singing nonsense syllables). Playback is rare; fusion and smooth jazz add synths, programmed drums and sometimes backing tracks.",
       "bullet": true
     }
   ],
   "arrangement": [
     {
-      "text": "A small group sets up tight around the drums: bass beside the ride cymbal, piano curving around them, horns in front. The form is head (melody) → solos in turn → trading fours (swapping four-bar solos) with the drums → head out, and the accompanists drop down behind bass and piano solos."
+      "text": "A small group sets up tight around the drums: bass beside the ride cymbal, piano close beside them, horns in front. The form is the head (melody), then solos in turn, then trading fours (swapping four-bar solos) with the drums, then the head again to finish. The accompanists play more softly behind bass and piano solos."
     },
     {
       "text": "A big band sits in three rows: saxes in front (lead alto center, bari on the end), trombones on risers behind, trumpets on the highest risers at the back, rhythm section off to one side. Arrangements move between section writing, soli passages (a section playing a line in harmony), full-band shout choruses and soloists who stand or come forward to a solo mic. Lead trumpet and lead alto define the top of the ensemble."
@@ -65,7 +65,7 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Jazz has wide dynamics: a brushed ballad can sit 20–30 dB below a big band shout chorus, and players shape every phrase. Let the musicians make the dynamics; keep soft passages audible and loud ones clean without evening them out. Live, ride soloist faders and spots instead of compressing hard. In the studio, about half of a big band mix session can go to fader and send automation. Compress only occasional spikes, such as a trombone blat or a bass string slap."
+      "text": "Jazz has wide dynamics: a brushed ballad can sit 20–30 dB below a big band shout chorus, and players shape every phrase. Let the musicians make the dynamics; keep soft passages audible and loud ones clean without evening them out. Live, ride the soloists’ faders and spot mics (close mics on single players) instead of compressing hard. In the studio, about half of a big band mix session can go to fader and send automation. Compress only occasional spikes, such as a trombone blat or a bass string slap."
     }
   ],
   "balance": [
@@ -73,7 +73,7 @@ export const GUIDE: MixingGuide = {
       "text": "Loudest to quietest: the current soloist; ride cymbal and bass together (the time feel); piano or guitar comping; snare and kick accents; other horns and backing sections; room. The bass owns the low end. The jazz kick is tuned high and played softly, adding a light pulse and accents rather than competing. If the walking line can’t be followed note by note, the mix doesn’t work."
     },
     {
-      "text": "Panning: build the image from the overhead or room pair and match spots to where players stand. Big bands are often panned by section: saxes across the center, trombones wider, trumpets wide. In small groups, piano sits off-center, bass center or slightly off, horns a little left and right. Hard panning on classic Blue Note-era records is a vintage reference, not a requirement."
+      "text": "Panning: build the image from the overhead or room pair and match spots to where players stand. Big bands are often panned by section: saxes across the center, trombones wider, trumpets widest. In small groups, piano sits off-center, bass center or slightly off, horns a little left and right. Hard panning on classic Blue Note-era records is a vintage reference, not a requirement."
     }
   ],
   "eq": {
@@ -116,7 +116,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Tenor / alto sax",
-        "cut": "HPF 80–100 Hz (tenor), 120 Hz (alto); −2–3 dB at 300–450 Hz; dip 4–6 kHz if reedy-harsh",
+        "cut": "HPF 80–100 Hz (tenor), 120 Hz (alto); −2–3 dB at 300–450 Hz; dip 4–6 kHz if reedy and harsh",
         "boost": "+1–2 dB at 2–3 kHz",
         "notes": "Keep body; saxes go thin quickly"
       },
@@ -124,7 +124,7 @@ export const GUIDE: MixingGuide = {
         "source": "Trumpet / trombone",
         "cut": "HPF 100–150 Hz (trumpet), 60–80 Hz (trombone); shelf −2–3 dB above 3 kHz on close mics",
         "boost": "+1–2 dB at 300–400 Hz (trombone warmth)",
-        "notes": "Close-miked brass often reads too bright"
+        "notes": "Close-miked brass often sounds too bright"
       },
       {
         "source": "Archtop guitar",
@@ -259,17 +259,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "Jazz vocals sit inside the band, about 2–4 dB above the accompaniment, and singers often shape dynamics with mic technique. Tone is warm and intimate, with every word of the standard intelligible. Pitch correction is very rare: bends, blue notes and scoops are intentional. Doubles are almost never used; backing vocals appear mainly in vocal groups and smooth jazz. Live, a good handheld condenser or high-end dynamic with HPF, light compression and a de-esser covers most shows. Ride scat passages like a horn solo."
+      "text": "Jazz vocals blend with the band, only about 2–4 dB above the accompaniment, and singers often shape dynamics with mic technique. Tone is warm and intimate, with every word of the standard intelligible. Pitch correction is very rare: bends, blue notes and scoops are intentional. Doubles are almost never used; backing vocals appear mainly in vocal groups and smooth jazz. Live, a good handheld condenser or high-end dynamic with HPF, light compression and a de-esser covers most shows. Ride scat passages like a horn solo."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "An acoustic drummer playing out reaches about 90 dBA a few meters away, so in small clubs the PA mostly brings bass, piano and vocals up to the drums. FOH averages of 80–90 dBA LAeq,15min are typical, with peaks of 100–105 dBA on fills and shout choruses. Big bands at festivals run 88–96 dBA, at about 95–105 dBC. A C-minus-A gap under 12–15 dB is normal because jazz needs little sub; clubs often use one or two full-range boxes and a small sub set low. Players in front of the trumpet section are exposed to high levels, so encourage risers, baffles and musicians’ earplugs."
+      "text": "A drummer playing loudly on an acoustic kit reaches about 90 dBA a few meters away, so in small clubs the PA mostly brings bass, piano and vocals up to the drums. FOH averages of 80–90 dBA LAeq,15min are typical, with peaks of 100–105 dBA on fills and shout choruses. Big bands at festivals run 88–96 dBA, at about 95–105 dBC. A dBC reading less than 12–15 dB above the dBA reading is normal, because jazz needs little sub; clubs often use one or two full-range boxes and a small sub set low. Players in front of the trumpet section are exposed to high levels, so encourage risers, baffles and musicians’ earplugs."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Acoustic jazz is usually mastered to −16 to −14 LUFS-I at −1 dBTP. Trio and ballad records often go quieter, around −18, to keep more dynamic range. Aim for a PLR (peak-to-loudness ratio) of 12–16 dB and a loudness range of 8–15 LU. Brass and cymbals distort easily under heavy limiting and lossy codecs; modern releases mastered at −11 to −9 LUFS often sound flatter."
+      "text": "Acoustic jazz is usually mastered at −16 to −14 LUFS-I with true peak at −1 dBTP. Trio and ballad records often go quieter, around −18, to keep more dynamic range. Aim for a PLR (peak-to-loudness ratio) of 12–16 dB and a loudness range of 8–15 LU. Brass and cymbals distort easily under heavy limiting and lossy codecs; modern releases mastered at −11 to −9 LUFS often sound flatter."
     }
   ],
   "liveStudio": {
@@ -282,16 +282,16 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Bass",
         "live": "Pickup-heavy for gain before feedback; mic blended in if stage allows",
-        "studio": "Mic(s) lead (ribbon at bridge ~15 cm), pickup underneath"
+        "studio": "Mic(s) lead (ribbon ~15 cm from the bridge), pickup blended in lower"
       },
       {
         "area": "Drums",
-        "live": "Kick, snare, overhead or two at most; cymbals rarely need help",
+        "live": "Kick, snare and one or two overheads at most; cymbals rarely need help",
         "studio": "Full close-mic set, ribbon overheads, careful phase alignment"
       },
       {
         "area": "Piano",
-        "live": "Lid down or half-stick, boundary mics/pickups for isolation",
+        "live": "Lid down or propped half open, boundary mics/pickups for isolation",
         "studio": "Lid up, spaced or ORTF pair inside plus ambient pair"
       },
       {
@@ -326,11 +326,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Avoid gating brushes or the ride, and don’t crush the drum bus until cymbals turn to grit.",
+      "text": "Avoid gating brushes or the ride, and don’t compress the drum bus so hard that the cymbals turn gritty.",
       "bullet": true
     },
     {
-      "text": "Know who solos next: watch the leader and the chart, have the soloist’s fader up before the first note, and pull the spot down after.",
+      "text": "Know who solos next: watch the leader and the chart, have the soloist’s fader up before the first note, and pull it back down after the solo.",
       "bullet": true
     },
     {

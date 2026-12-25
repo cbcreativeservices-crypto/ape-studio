@@ -1007,7 +1007,7 @@ export function RackUnit({
           accessibilityHint={
             stageCollapsed
               ? 'Brings the display back'
-              : 'Gives the lesson the whole screen; the readings stay on screen'
+              : 'Gives the lesson more room; the readings stay on screen'
           }
         >
           <Text style={styles.stageToggleText}>

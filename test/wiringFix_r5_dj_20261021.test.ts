@@ -18,6 +18,7 @@
  *   R3-DJ-03  Screen 4: "balanced cables … which cancel hum" → what a
  *             balanced line really does.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -210,7 +211,7 @@ describe('R3-DJ-02 — Screen 20 SYSTEM, PASSIVE + AMP', () => {
 describe('R3-DJ-03 — Screen 4 says what a balanced line does', () => {
   const p04 = read(DJ + 'pages/p04Build.tsx');
   it('the input rejects hum picked up equally on both wires', () => {
-    assert.match(p04, /balanced lines, whose inputs reject hum picked up equally on both wires, which matters on long runs\./);
+    assert.match(p04, /one signal on two wires plus a shield, so the input can reject hum picked up equally on both wires\. That matters on long runs\. [^']*both balanced lines\./);
     assert.doesNotMatch(p04, /balanced cables, XLR and TRS, which cancel hum on long runs/);
   });
 });

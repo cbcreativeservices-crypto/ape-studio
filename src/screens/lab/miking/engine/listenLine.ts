@@ -53,14 +53,14 @@ const PREFIX = 'Can’t listen now? Nothing in this lab makes a sound.';
 /** One line per step kind: where to look instead of listening. */
 export const LISTEN_LINES: Readonly<Record<StepKind, string>> = {
   PLACE: `${PREFIX} The SUGGESTED STARTING POINT card says what a mic there tends to hear; the readouts and the drawing show what changed.`,
-  LIVE: `${PREFIX} The readouts show how loud each source would arrive at the mic, and the drawing shows where its quiet side points.`,
+  LIVE: `${PREFIX} The readouts show how loud each source would be at the mic, and the drawing shows where the mic’s quiet side points.`,
   PAIR: `${PREFIX} The readouts and the comb drawing show what the two mics would do together.`,
   POLARITY: `${PREFIX} The readouts and the comb drawing show what the two mics would do together.`,
-  COMPARE: `${PREFIX} The pattern drawing and its readouts show how loud each direction would arrive.`,
+  COMPARE: `${PREFIX} The pattern drawing and its readouts show how loud the sound from each direction would be.`,
   TRY: `${PREFIX} The drawing shows what moves; the words say how it would tend to sound.`,
   WATCH: `${PREFIX} The drawing shows what moves; the words say how it would tend to sound.`,
-  LEARN: `${PREFIX} Read each “listen for” as what to check later with a real mic in a real room.`,
-  READ: `${PREFIX} Read each “listen for” as what to check later with a real mic in a real room.`,
+  LEARN: `${PREFIX} When the words say to listen, do that later with a real mic in a real room.`,
+  READ: `${PREFIX} When the words say to listen, do that later with a real mic in a real room.`,
   CHECK: `${PREFIX} Each question is answered from the drawings and the words, never by ear.`,
-  PRACTICE: `${PREFIX} Read each “listen for” as what to check later with a real mic in a real room.`,
+  PRACTICE: `${PREFIX} When the words say to listen, do that later with a real mic in a real room.`,
 };

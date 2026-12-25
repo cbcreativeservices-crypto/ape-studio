@@ -204,7 +204,7 @@ export function SoundSystemsLabScreen() {
           <Text style={styles.leftTitle}>{allDone ? 'SOUND SYSTEMS LAB — COMPLETE' : 'WHAT IS LEFT'}</Text>
           {allDone ? (
             <Text style={styles.leftLead}>
-              Every chapter, capstone, exercise and fault — and the understanding check. You have designed, wired, routed, operated and troubleshot a live sound reinforcement system in this lab.
+              You finished every chapter, capstone and exercise, solved every fault, and passed the understanding check. You have designed, wired, routed, operated and troubleshot a live sound reinforcement system in this lab.
             </Text>
           ) : (
             <>
@@ -217,13 +217,13 @@ export function SoundSystemsLabScreen() {
                     ruling 2026-10-01); a members-only preview earns nothing. */}
                 {guest
                   ? inPreview
-                    ? 'This is a members-only preview, so nothing here is saved or credited. Move through the lab in any order — this list is what still counts toward credit.'
+                    ? 'This is a members-only preview, so nothing here is saved or credited. Move through the lab in any order — this list shows what is left to do for the lab’s credit.'
                     : !wording.guest
-                      ? `${accountWhy(wording.account ?? 'checking')} Move through the lab in any order — this list is what still counts toward credit.`
-                      : sessionCarryOpen() ? 'You are not signed in, so nothing here is saved yet — sign in before you close the app to keep your progress. Move through the lab in any order — this list is what still counts toward credit.' : 'You are not signed in, so nothing here is saved. Move through the lab in any order — this list is what still counts toward credit.'
+                      ? `${accountWhy(wording.account ?? 'checking')} Move through the lab in any order — this list shows what is left to do for the lab’s credit.`
+                      : sessionCarryOpen() ? 'You are not signed in, so nothing here is saved yet — sign in before you close the app to keep your progress. Move through the lab in any order — this list shows what is left to do for the lab’s credit.' : 'You are not signed in, so nothing here is saved. Move through the lab in any order — this list shows what is left to do for the lab’s credit.'
                   : wording.account // tier not read yet (final round C): never "saved" before it is known
-                    ? `${accountWhy(wording.account)} Move through the lab in any order — this list is what still counts toward credit.`
-                    : 'Everything you have done is saved. Move through the lab in any order — this list is what still counts toward credit, and each row opens where you left off.'}
+                    ? `${accountWhy(wording.account)} Move through the lab in any order — this list shows what is left to do for the lab’s credit.`
+                    : 'Everything you have done is saved. Move through the lab in any order — this list shows what is left to do for the lab’s credit, and each row opens where you left off.'}
               </Text>
               {outstanding.map((r) => (
                 <Pressable key={r.id} onPress={() => go(SS_MODES.find((m) => m.id === r.id)!.route)} style={styles.leftRow} accessibilityRole="button" accessibilityLabel={`${r.label}: ${r.done} done. ${r.hint}`}>
@@ -240,7 +240,7 @@ export function SoundSystemsLabScreen() {
               <Pressable onPress={() => go('SoundSystemsLearn')} style={[styles.leftRow, checkPassed && styles.leftRowDone]} accessibilityRole="button" accessibilityLabel={`Understanding check: ${checkPassed ? 'passed' : 'not yet passed'}`}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.leftLabel}>UNDERSTANDING CHECK · the last page of LEARN</Text>
-                  <Text style={styles.leftHint}>{checkPassed ? 'Passed — the lab’s credit is earned.' : 'Every question must be answered correctly; retry until it is. This is what completes the lab.'}</Text>
+                  <Text style={styles.leftHint}>{checkPassed ? 'Passed. Finish the rest of this list to earn the lab’s credit.' : 'Answer every question correctly; you can retry as often as you need. The lab is complete when this check and the rest of this list are done.'}</Text>
                 </View>
                 <Text style={[styles.leftCount, checkPassed && { color: colors.green }]}>{checkPassed ? '✓' : '—'}</Text>
                 <Text style={styles.cardGo}>›</Text>

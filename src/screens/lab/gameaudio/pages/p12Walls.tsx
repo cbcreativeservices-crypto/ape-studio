@@ -141,15 +141,15 @@ function Page({ ctx }: { ctx: PageCtx }) {
       <Step n={1}>
         <Look>A wall with one door stands between the courtyard and the workshop. The strip under the picture shows what the door and the room do to the generator’s sound.</Look>
         <P>Several things can happen between a source and you. A wall can block the direct path. Sound can pass through the wall, reflect from surfaces, or bend through a doorway. Many reflections together make reverberation.</P>
-        <P>Tools often call a blocked direct path in one space obstruction: the echoes still arrive. A source behind a wall is occlusion: the whole sound is lower and duller, as with this door.</P>
+        <P>A blocked direct path within the same space is often called obstruction: the echoes still arrive. A source behind a wall is occlusion: the whole sound is quieter and duller, as with this door.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do>Open ROOM and switch GENERATOR 1 on. Press the door key several times.</Do>
         <P>
-          Closed, the door turns the generator down by {Math.abs(WALL_DB)} dB. A low-pass filter at about {WALL_HZ} {termWithShort('hz')} also turns down its high part ({WALL_FILTER_SLOPE}). The strip’s curve shows both. Open, both are gone.
+          Closed, the door turns the generator down by {Math.abs(WALL_DB)} dB. A low-pass filter at about {WALL_HZ} {termWithShort('hz')} also turns down the high frequencies ({WALL_FILTER_SLOPE}). The strip’s curve shows both. Opening the door removes both.
         </P>
-        <P>This scene tests no line of sight, only a different room and a closed door. A real game also tests the straight line to the source.</P>
+        <P>This scene checks only for a different room and a closed door. It has no line of sight test, but a real game often checks the straight line to the source.</P>
         <ReadCard
           title="GENERATOR 1 · FROM WHERE YOU ARE"
           rows={[
@@ -167,7 +167,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       <Step n={3}>
         <Do parts={['Open the door, drag WALK into the workshop and press a STEP key.', 'In ROOM, compare REVERB with DRY.']} />
         {reverbOk ? <P>REVERB sends sounds made in the workshop to a reverb too. After a footstep, listen for a short, quiet tail of room sound. With SOUND off, watch the strip’s REVERB window: DRY flattens the tail.</P> : <P>{NO_REVERB}</P>}
-        <Note tone="mistake">Believing a muffled sound behind a wall is calculated acoustics. A designer chose this level change and filter.</Note>
+        <Note tone="mistake">Thinking the game calculates how a wall muffles sound. A designer chose this level change and filter.</Note>
       </Step>
       <Step n={4}>
         <P>Do each of these once. Each one is marked done when it really happens in the scene.</P>
@@ -175,16 +175,16 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
+          eyebrow="QUESTION"
           question="You stand in the courtyard. The generator runs in the workshop, and the door closes. What does this scene do to the generator’s sound?"
           options={[
-            'Lowers its level and filters it: a designer’s treatment',
+            'Lowers its level and filters it, as a designer chose',
             'Calculates how the sound passes through the wall material',
             'Stops the generator until the door is opened once more',
             'Adds more reverb to it, because the room is now closed',
           ]}
           correct={0}
-          explain={`The scene applies two authored changes: ${Math.abs(WALL_DB)} dB less level, and a low-pass filter at about ${WALL_HZ} Hz. That suggests a wall well enough for the player to understand the scene. Nothing is calculated from the wall itself.`}
+          explain={`The scene makes two changes that a designer chose: ${Math.abs(WALL_DB)} dB less level, and a low-pass filter at about ${WALL_HZ} Hz. That suggests a wall well enough for the player to understand the scene. Nothing is calculated from the wall itself.`}
           wrong={[
             undefined,
             'Nothing here knows what the wall is made of. Simulating that is a much larger job, and many games do not need it.',

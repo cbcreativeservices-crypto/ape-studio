@@ -99,7 +99,7 @@ export function buildEwWalk(lesson: ElectronicsLessonDef, m: EwWalkMap): Walk {
     title: lesson.title.toUpperCase(),
     tour,
     steps,
-    freePlay: 'You’ve done every guided step. Try anything on this page freely.',
+    freePlay: 'You’ve done every guided step. Now try anything you like on this page.',
     labels,
     introduces: lesson.introduces.map((id) => one(`ew.${nn(num)}.${id}`)),
   };

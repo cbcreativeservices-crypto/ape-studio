@@ -210,21 +210,21 @@ export function CreateModule({ ctx }: { ctx: RoomLabCtx }) {
       wellTop={
         <View style={styles.summary}>
           <Text style={styles.summaryLine}>
-            {`${room.shape.toUpperCase()} plan · ${fmtU(b.width)} wide × ${fmtU(b.length)} long · ${room.ceiling} ceiling ${fmtU(room.height)}${room.ceiling === 'flat' ? '' : ` to ${fmtU(room.heightLow)}`}`}
+            {`${room.shape === 'rect' ? 'RECTANGLE' : room.shape.toUpperCase()} plan · ${fmtU(b.width)} wide × ${fmtU(b.length)} long · ${room.ceiling} ceiling ${fmtU(room.height)}${room.ceiling === 'flat' ? '' : ` to ${fmtU(room.heightLow)}`}`}
           </Text>
           <Text style={styles.summaryLine}>
             {`Floor ${SURFACES[room.floor].label} · walls ${SURFACES[room.walls].label} · ceiling ${SURFACES[room.ceilingMat].label} · ${room.openings.length} opening${room.openings.length === 1 ? '' : 's'} · ${room.features.length} object${room.features.length === 1 ? '' : 's'}`}
           </Text>
           {ratio ? <Text style={styles.summaryLine}>{`${ratio}.`}</Text> : null}
-          {notRect ?<Text style={styles.warn}>{room.ceiling !== 'flat' && room.shape === 'rect' ? `A ${room.ceiling} ceiling: the mode estimates later use the mean ceiling height and are LESS reliable.` : 'Not a rectangle: the mode estimates later use the smallest rectangle around it and are LESS reliable.'}</Text> : null}
+          {notRect ?<Text style={styles.warn}>{room.ceiling !== 'flat' && room.shape === 'rect' ? `A ${room.ceiling} ceiling: the room-mode estimates on later pages use the mean ceiling height, so they are LESS reliable.` : 'Not a rectangle: the room-mode estimates on later pages use the smallest rectangle around it, so they are LESS reliable.'}</Text> : null}
         </View>
       }
     >
       <Body>
-        Build the room you actually have. Start from the quick rectangle and set its length, width and ceiling, or choose an angled, irregular or curved plan and drag the corners to match. Doors, windows and large objects matter: a window is a hard, slightly bass-leaky surface; an open doorway absorbs everything that reaches it; a desk is a reflecting shelf under the speakers — the model draws that bounce.
+        Build the room you actually have. Start from the quick rectangle and set its length, width and ceiling, or choose an angled, irregular or curved plan and drag the corners to match. Doors, windows and large objects matter: a window is a hard surface that lets a little bass leak out; an open doorway sends nothing back into the room; a desk bounces sound up to your ears, and the model draws that bounce.
       </Body>
       <Body>
-        The numbers in the readouts — area, volume and the room ratio — are plain arithmetic from your entries. The ratio follows the usual convention: the three dimensions sorted smallest : middle : largest (S:M:L), each divided by the smallest — usually height : width : length. Ratios near 1 : 1 : 1 or 1 : 2 stack room modes on the same frequencies; the famous "good ratios" (for example 1 : 1.4 : 1.9) spread them out. You cannot usually move walls, but knowing the ratio tells you what to expect in the bass.
+        The numbers in the readouts — area, volume and the room ratio — are plain arithmetic from your entries. The ratio follows the usual convention: the three dimensions sorted smallest : middle : largest (S:M:L), each divided by the smallest — usually height : width : length. Room modes are the bass resonances of the room. Ratios near 1 : 1 : 1, or with one dimension twice another, stack them on the same frequencies; the famous "good ratios" (for example 1 : 1.4 : 1.9) spread them out. You cannot usually move walls, but knowing the ratio tells you what to expect in the bass.
       </Body>
       <Caption>Units convert exactly (1 ft = 0.3048 m, 1 in = 25.4 mm). Dimension entry accepts decimals in the chosen unit.</Caption>
     </RoomRackLayout>
@@ -287,7 +287,7 @@ function ShapeTray({
     onAddedOpening(`op_${id}`);
   };
   const newRoom = () =>
-    confirmDialog('New room?', `Replace this design with the default ${fmtLen(4, units)} × ${fmtLen(5, units)} room. Saved designs are not touched; nothing you have earned changes.`, 'NEW ROOM', () => update((d) => ({ ...defaultDesign(d.room.units), name: d.name })));
+    confirmDialog('New room?', `Replace this design with the default ${fmtLen(4, units)} × ${fmtLen(5, units)} room. Saved designs are not touched, and you keep everything you have earned.`, 'NEW ROOM', () => update((d) => ({ ...defaultDesign(d.room.units), name: d.name })));
   const addFeature = (kind: 'desk' | 'sofa' | 'bookshelf' | 'rack') =>
     setRoom((r) => {
       const bb = bounds(r);
@@ -319,7 +319,7 @@ function ShapeTray({
       <Chips items={UNITS} value={room.units} onPick={(id) => setRoom((r) => ({ ...r, units: id }))} />
       <TrayHeading>WALL SHAPE</TrayHeading>
       <Chips items={SHAPES} value={room.shape} onPick={pickShape} />
-      <Caption>Angled splays the front wall; irregular adds an alcove; curved bows the rear wall. Drag any corner afterwards to match your room — a corner cannot cross another wall or shrink the plan under 1 m².</Caption>
+      <Caption>Angled narrows the front, so the side walls open out toward the rear; irregular adds an alcove; curved bows the rear wall. Drag any corner afterwards to match your room — a corner cannot cross another wall or shrink the plan under 1 m².</Caption>
       <TrayButton label={`NEW ROOM (DEFAULT ${fmtLen(4, units)} × ${fmtLen(5, units)})`} tint="dim" onPress={newRoom} />
       <TrayHeading>CEILING</TrayHeading>
       <Chips items={CEILINGS} value={room.ceiling} onPick={onCeiling} />
@@ -395,8 +395,8 @@ function SurfaceTray({ room, units, setRoom, onCeilingMat }: { room: Room; units
       {/* The learner's units (text review 16-10): FEET · INCHES reads ft² and ft³
           like the AREA and VOLUME readouts above. The metric line is unchanged. */}
       <Caption>{units === 'metric'
-        ? `ESTIMATED: textbook absorption coefficients for teaching, not ISO 354 product data. ${room.ceiling === 'flat' ? `Floor and ceiling ${area.toFixed(1)} m² each` : `Floor ${area.toFixed(1)} m², ceiling ${ceilingArea(room).toFixed(1)} m² (measured along its shape, so larger than the floor)`}; volume ${roomVolume(room).toFixed(1)} m³.`
-        : `ESTIMATED: textbook absorption coefficients for teaching, not ISO 354 product data. ${room.ceiling === 'flat' ? `Floor and ceiling ${ft2(area)} ft² each` : `Floor ${ft2(area)} ft², ceiling ${ft2(ceilingArea(room))} ft² (measured along its shape, so larger than the floor)`}; volume ${ft3(roomVolume(room))} ft³.`}</Caption>
+        ? `α is how much of the sound a surface absorbs (0 = none, 1 = all). ESTIMATED: textbook values for teaching, not lab-tested product data (ISO 354). ${room.ceiling === 'flat' ? `Floor and ceiling ${area.toFixed(1)} m² each` : `Floor ${area.toFixed(1)} m², ceiling ${ceilingArea(room).toFixed(1)} m² (measured along its shape, so larger than the floor)`}; volume ${roomVolume(room).toFixed(1)} m³.`
+        : `α is how much of the sound a surface absorbs (0 = none, 1 = all). ESTIMATED: textbook values for teaching, not lab-tested product data (ISO 354). ${room.ceiling === 'flat' ? `Floor and ceiling ${ft2(area)} ft² each` : `Floor ${ft2(area)} ft², ceiling ${ft2(ceilingArea(room))} ft² (measured along its shape, so larger than the floor)`}; volume ${ft3(roomVolume(room))} ft³.`}</Caption>
     </View>
   );
 }

@@ -39,10 +39,10 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
   explore: {
     intro: {
       learning: 'How one EQ band changes a sound: TYPE picks the shape, FREQ its center frequency, GAIN how much it turns up or down, and Q how wide it reaches.',
-      start: 'Drag the FREQ slider and watch the band and its dot move on the FREQUENCY GRAPH. The wave on OUT changes with it. Tap Q and drag its slider. Then tap ▶ with PINK NOISE.',
+      start: 'Drag the FREQ slider and watch the band and its dot move on the FREQUENCY GRAPH. The wave on OUT changes with it. Tap Q and drag its slider. Then tap ▶ to hear PINK NOISE through the EQ.',
     },
     seeing: [
-      'The moving picture is a model, not a meter: the SOURCE sound goes IN, through the green EQ, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
+      'The moving picture is a model, not a meter: the SOURCE sound goes IN, through the green EQ, and OUT. A boost (the band turned up) makes the sound louder and its wave bigger. A cut (turned down) does the opposite.',
       'Under it, the FREQUENCY GRAPH runs from 20 Hz to 20 kHz. Above NO CHANGE is louder, below is quieter. Its dot is the band’s center frequency.',
       'The frame shows the band’s TYPE, FREQ, GAIN and Q.',
     ],
@@ -81,7 +81,7 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
     seeing: [
       'You’re on the LEARN tab: the Equalizer guided lesson as one page to read. Nothing here plays.',
       'First what an equalizer is, then CONTROLS: the display, TYPE, FREQ, GAIN and Q.',
-      'Then COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT.',
+      'It ends with COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT.',
     ],
     control: [
       'Scroll to read. The tabs under the title switch to EXPLORE (the live rack) and CHECK (the questions that complete the lab).',
@@ -98,7 +98,7 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
       'Q = center frequency ÷ bandwidth. Slopes of 6, 12, 18 or 24 dB per octave come from 1 to 4 poles (the filter’s order).',
     ],
     tryThis: [
-      'Open CONTROLS and read the Q entry, then on EXPLORE play PINK NOISE and drag Q between 0.7 WIDE and 8.0 NARROW: wide changes the overall sound, narrow rings.',
+      'Open CONTROLS and read the Q entry, then on EXPLORE play PINK NOISE and drag Q between 0.7 WIDE and 8.0 NARROW: a wide Q changes the overall sound, and a narrow Q rings.',
       'Open COMMON MISTAKES and read the line on boosting, then on EXPLORE compare GAIN at +6 dB and −6 dB at the same FREQ.',
     ],
   },
@@ -111,11 +111,11 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
     },
     seeing: [
       'You’re on the CHECK tab: CHECK YOUR UNDERSTANDING for the Equalizer — five questions, four answers each.',
-      'A line under the heading says how many are still to get right. A ✓ replaces a question’s number once you answer it right.',
+      'A line under the heading says how many questions are still to get right. A ✓ replaces a question’s number once you answer it right.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
-      'A right answer stays right.',
+      'Once you answer a question right, it stays marked right.',
       'The tabs under the title go to LEARN or EXPLORE at any time.',
     ],
     changes: [

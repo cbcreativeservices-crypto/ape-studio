@@ -35,6 +35,6 @@ export const BRASS_MIC_TYPES = {
     clip: { reach: { mm: 140, prov: src('MKT-4099', 'Gooseneck Length: "5.5" (140mm)" (retailer listing)') } },
     examples: [{ model: 'DPA 4099 with its brass clip', fact: 'DPA-MOUNT: "do not point the microphone directly into the center of the bell, but position it between the center position and the bell’s edge. All types of mutes can be used together with the 4099."; low-cut 80 Hz in the wireless adapter.', src: 'DPA-MOUNT' }],
     art: 'gooseneck',
-    blurb: 'A tiny condenser on a short gooseneck, clipped to the bell rim: it moves with the horn, so the distance holds as the player turns. Needs phantom power through its adapter. Only a clip made for this bell, with the player’s agreement.',
+    blurb: 'A tiny condenser on a short gooseneck, clipped to the bell rim: it moves with the horn, so the distance holds as the player turns. Needs phantom power through its adapter. Use only a clip made for this bell, and only with the player’s agreement.',
   },
 } satisfies Record<string, MicType>;

@@ -24,7 +24,7 @@ const floor = BASS_BOW.floorY;
 const SPOT_Z: Omit<DocumentedZone, 'start'> = {
   id: 'ub.spot',
   label: 'A section spot, on a stand in front',
-  band: 'For a bass section in an orchestra: a spot on a stand in front of the section, about 70–110 cm (28–43 in) out and 1–1.5 m (3–5 ft) above the floor, aimed at the basses — a support for the main pickup, not one close mic per player.',
+  band: 'For a bass section in an orchestra: a spot on a stand in front of the section, about 70–110 cm (28–43 in) out and 1–1.5 m (3–5 ft) above the floor, aimed at the basses — a support for the main pair, not one close mic per player.',
   kind: 'trial',
   src: 'SCH-MK4V',
   quote: 'Preferred applications: as spot microphone in orchestra',
@@ -37,8 +37,8 @@ const SPOT_Z: Omit<DocumentedZone, 'start'> = {
   box: { min: { x: -2000, y: floor - 1500, z: -2000 }, max: { x: 3000, y: floor - 1000, z: 2000 }, prov: ill('1–1.5 m above the floor (the proposal’s drawing default)') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: { side: zoneSection('side', ABOVE, ax.z, 40, 700, 1100), top: zoneSection('top', ABOVE, ax.z, 40, 700, 1100) },
-  tendency: 'Pitch and articulation for the whole section, without one player’s bow noise standing out. Bring it into the main pickup gradually; check mono and the section’s image.',
-  checks: ['It helps the section, not one player', 'Mono, and the image against the main pair', 'Stable stand, away from the endpins and the bows'],
+  tendency: 'Pitch and articulation for the whole section, without one player’s bow noise standing out. Bring it in gradually under the main pair; check mono and the section’s place in the stereo image.',
+  checks: ['It helps the section, not one player', 'Mono, and the stereo image against the main pair', 'Stable stand, away from the endpins and the bows'],
 };
 
 export const BASS_BOW_ZONES: DocumentedZone[] = [

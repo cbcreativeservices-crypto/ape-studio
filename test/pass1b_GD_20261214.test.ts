@@ -10,6 +10,8 @@
  *   3. G-TXT-004: no spaced long dash as sentence punctuation in the capstone;
  *   4. G-TXT-005: curly quotes in the learner text of Lessons 7 and 9 to 12;
  *   5. G-TXT-007 … 018: the reworded lines, and the old wording gone.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -140,7 +142,7 @@ describe('4. G-TXT-005: curly quotes in the learner text of Lessons 7 and 9 to 1
 
 describe('5. G-TXT-007 … 018: the reworded lines', () => {
   it('007: the EQUIPMENT line of the Lesson 3 guide, and it is what a tap does', () => {
-    has(guideText(), 'Tap a card to put it on the circuit shown on the CIRCUIT key (A or B); the card is also selected. UNPLUG with the selected card’s name (for example UNPLUG SUBWOOFER) unplugs that card, and UNPLUG ALL unplugs every card.');
+    has(guideText(), 'Tap a card to put it on the circuit shown on the CIRCUIT control (A or B); the card is also selected. UNPLUG with the selected card’s name (for example UNPLUG SUBWOOFER) unplugs that card, and UNPLUG ALL unplugs every card.');
     gone(guideText(), 'on the circuit CIRCUIT names');
     const p = L3.tapCard(L3.pickCircuit(L3.START.placing, 'B'), L03_EQUIPMENT[0].id);
     assert.equal(p.placements[L03_EQUIPMENT[0].id], 'B');
@@ -174,7 +176,7 @@ describe('5. G-TXT-007 … 018: the reworded lines', () => {
   it('013, 014: the capstone, the phantom order and "this lab"', () => {
     has(capText(), 'then turn phantom back on in the order the mixer’s and the mic’s manuals give');
     gone(capText(), 'in the mixer’s and mic’s order');
-    has(capText(), 'it is not a rescue method this lab teaches.');
+    has(capText(), 'using one is not a rescue method this lab teaches.');
     gone(capText(), 'this course');
   });
   it('015: Lesson 7 names the readout that reads POWERED', () => {
@@ -183,8 +185,8 @@ describe('5. G-TXT-007 … 018: the reworded lines', () => {
   });
   it('016: Lesson 8, no remembered reference without its setting', () => {
     assert.equal(stepOf(8, 'tap_healthy').notice, 'Arrows run around the loop, but the noise meter reads NEGLIGIBLE: no hum would be heard.');
-    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.');
-    assert.ok(lesson(8).interaction.states.some((s: AnyRec) => s.label === 'Susceptible system'), 'the scenario the line names is a real key label');
+    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS goes from NONE to 1, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.');
+    assert.ok(lesson(8).interaction.states.some((s: AnyRec) => s.label === 'Susceptible system'), 'the scenario the screen guide names is a real key label');
     for (const id of ['tap_healthy', 'tap_second_path']) assert.ok(stepOf(8, id).notice.length <= 200, id);
   });
   it('017: Lesson 9, the ROUTES list has one button per card, named as the cards are', () => {

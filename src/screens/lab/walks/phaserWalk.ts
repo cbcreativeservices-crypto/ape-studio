@@ -119,7 +119,7 @@ export const PHASER_WALK: Walk | undefined = {
   intro: PHASER_SCREEN_GUIDES.explore.intro,
   // The opening card (rule 2): calm, no controls or screen parts named.
   walkIntro: {
-    learn: 'How a phaser makes a few frequencies of a sound quieter, and what moving them does.',
+    learn: 'How a phaser makes a few quiet dips in a sound, and what you hear when they move.',
     next: 'You’ll change the settings yourself, and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -129,7 +129,7 @@ export const PHASER_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, noise (a steady hiss) goes IN, through the PHASER and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.',
+        line: 'On the display, noise (a steady hiss) goes IN, through the PHASER, and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.',
         introduces: ['display'],
         // True on either source and at every setting: assumes nothing.
         requires: [],
@@ -166,7 +166,7 @@ export const PHASER_WALK: Walk | undefined = {
       anchor: ['phaser.out', 'phaser.in'],
       hide: ['phaser.graph'],
       title: 'IN LEVEL',
-      line: 'The dotted line on OUT is IN LEVEL: how loud the noise was going in, level with 0 dB on IN. Where the bold line is under IN LEVEL, the phaser made that frequency quieter. Above IN LEVEL, louder.',
+      line: 'The dotted line on OUT is IN LEVEL: how loud the noise was going in, level with 0 dB on IN. Where the bold line is under IN LEVEL, that frequency is now quieter. Above IN LEVEL, it is louder.',
       requires: [PHASER_NEEDS.pink],
     },
     // True at every setting: every STAGES value makes at least one dip, and

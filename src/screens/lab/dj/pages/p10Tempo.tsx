@@ -38,7 +38,7 @@ const TERMS = [
   { term: 'BPM', def: 'Beats per minute: the tempo. 122 BPM is about two beats a second.' },
   { term: 'Phrase', def: 'A run of bars that belongs together — here 8 bars of 4 beats (32 beats). The first beat of a bar is the “one”; new parts tend to arrive at the start of a phrase, so blends usually start there too.' },
   { term: 'Drift', def: 'When two tempos differ even slightly, the beats slide apart steadily. Fix drift with the TEMPO fader (here up to ±8 %; without key lock, faster also means higher in pitch).' },
-  { term: 'Offset', def: 'When the tempos match but the beats land at different moments — a steady flam (a doubled kick). Fix it with a jog nudge (or a quick push of the tempo fader and straight back — leave it moved and you create drift).' },
+  { term: 'Offset', def: 'When the tempos match but the beats land at different moments — a steady flam (a doubled kick). Fix it with a jog nudge (or a quick push of the tempo fader and straight back — if you leave it there, you create drift).' },
 ] as const;
 
 export const GOALS_TEMPO = ['Match the tempo (±0.1 BPM)', 'Line the beats up (≤ 1/16 beat)', 'Start B on a phrase', 'Fix the clash', 'Pass the check'] as const;
@@ -98,7 +98,7 @@ function PhaseStrip({ b, booth }: { b: Box; booth: Booth }) {
   );
 }
 
-const LOOK = 'You are looking at two zoomed waveforms, deck A over deck B, with their beat grids and a phase strip; below them deck B whole, with deck A’s tempo fader and the mixer’s faders beside it.';
+const LOOK = 'You are looking at two zoomed waveforms, deck A over deck B, with their beat grids and a phase strip; below them is the whole of deck B, with deck A’s tempo fader and the mixer’s faders beside it.';
 
 function JogTray({ onStartB, onCueB, startMsg }: { onStartB: () => void; onCueB: () => void; startMsg: string | null }) {
   const b = getBooth();
@@ -278,23 +278,23 @@ function PageTempo({ ctx }: { ctx: PageCtx }) {
       <Step n={1}>
         <Look>{LOOK}</Look>
         <P>Deck A (122 BPM) will play to the crowd; deck B (126 BPM) is cued in your headphones with split cue on — B in your left ear, the room’s mix in your right.</P>
-        <P>Two problems sound alike: DRIFT (the tempos differ, so the beats slide apart steadily — the TEMPO fader) and OFFSET (the tempos match but the beats land apart — a jog nudge).</P>
+        <P>Two problems sound alike. With DRIFT, the tempos differ, so the beats slide apart steadily; the TEMPO fader fixes it. With OFFSET, the tempos match but the beats land apart; a jog nudge fixes it.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
-        <Do>Open DECKS and play deck A. Deck A is on air — leave its tempo alone; you match B to A. Deck B waits at bar 1: start it on the ONE of one of A’s phrases (PLAY B when A PHRASE turns 1 / 8 — it flashes on bar 8 as a count-in).</Do>
-        <P>Missed it? Pause B, open JOG B → CUE B BACK TO BAR 1, and try on the next phrase. Then slow deck B: move TEMPO B toward − (away from you on the player) until its BPM reads like A’s.</P>
-        <P>The waveforms show each track’s real kicks under its grid; the PHASE strip shows where B’s beat sits against A’s. Center and green is together.</P>
+        <Do>Open DECKS and play deck A. Deck A is on air — leave its tempo alone; you match B to A. Deck B waits at bar 1. Start it on the ONE of any phrase on deck A: press PLAY B when A PHRASE turns to 1 / 8 (it flashes on bar 8 as a count-in).</Do>
+        <P>Missed it? Pause B, open JOG B → CUE B BACK TO BAR 1, and try on the next phrase. Then slow deck B: move TEMPO B toward − (away from you on the player) until its BPM reads the same as A’s.</P>
+        <P>The waveforms show each track’s real kicks under its grid; the PHASE strip shows where B’s beat sits against A’s. When the blue line sits in the green band at the center, the beats are together.</P>
       </Step>
       <Step n={3}>
-        <P>Listen to the kicks in your two ears. A steady “flam” (a doubled kick) is offset — nudge. A flam that grows, then turns into chaos, is drift — tempo. Use the fine TEMPO steps (±0.05 %) under the fader to stop the last of the drift.</P>
+        <P>Listen to the kicks in your two ears. A steady “flam” (a doubled kick) means offset: fix it with a nudge. A flam that grows, then turns into chaos, means drift: fix it with the TEMPO fader. Use the fine TEMPO steps (±0.05 %) under the fader to remove the last of the drift.</P>
         <Note>On this lab’s players the tempo fader changes speed AND pitch (no key lock): deck B pulled down to 122 BPM also sounds about half a semitone lower — enough to sound sour against deck A’s bass and chords. Blend over drum-only intros, or use key lock (later in the course).</Note>
         <Note>In a big room the PA reaches you late — about 3 ms for every meter. Match against your headphones and the booth monitors, never against the sound coming back off the floor.</Note>
       </Step>
       <Step n={4}>
-        <Do>Match the tempo to within 0.1 BPM, line the beats up to within a sixteenth of a beat (B vs A at 0.062 or less, green: the lab’s passing target — on a real system, until you hear no flam), and start deck B on a phrase.</Do>
+        <Do>Match the tempo to within 0.1 BPM, and start deck B on a phrase. Line the beats up to within a sixteenth of a beat: B vs A turns green at 0.062 or less. That is the lab’s passing target. On a real system, keep going until you hear no flam.</Do>
         {startMsg ? <Note tone={phraseStart ? 'try' : 'safety'}>{startMsg}</Note> : null}
-        <P>Then try the blend: bring B’s fader up (JOG B → CH2 FADER) as the next phrase begins. Where you start is a musical choice — the start of a phrase is a strong suggested starting point.</P>
+        <P>Then try the blend: bring B’s fader up (JOG B → CH2 FADER) as the next phrase begins. When to bring B in is a musical choice; the first beat of a phrase is our suggested starting point.</P>
         <GoalChips goals={goals.slice(0, 3)} latched={latched.slice(0, 3)} />
       </Step>
       <Step n={5}>
@@ -303,7 +303,7 @@ function PageTempo({ ctx }: { ctx: PageCtx }) {
           question="You line the kicks up, but over the next 8 bars the flam slowly grows again. Which control fixes it?"
           options={['The TEMPO fader: the tempos still differ', 'The jog — nudge B again every bar', 'The channel fader for deck B', 'The EQ — cut the LOW to hide the flam']}
           correct={0}
-          explain="A flam that GROWS is drift: one deck is still a little faster. Nudging only resets it for a while; a fine move of the TEMPO fader stops it. A steady flam that never grows would be an offset — a nudge."
+          explain="A flam that GROWS is drift: one deck is still a little faster. Nudging only resets it for a while; a fine move of the TEMPO fader stops it. A steady flam that never grows would be an offset, and a nudge would fix it."
           wrong={[undefined, 'Nudging resets the beats, but they keep sliding apart — the tempos still differ.', 'The fader changes how loud B is, not when its beats land.', 'Hiding the kick hides the symptom; the tempos still differ.']}
           onCorrect={() => setCheck(true)}
         />
@@ -328,8 +328,8 @@ function PageTempo({ ctx }: { ctx: PageCtx }) {
           fixed={both && fault.current.pulled && Math.abs(bpmA - bpmB) < 0.05 && Math.abs(off) < 1 / 16 && booth.ch[2].fader >= 0.5}
           // DJ-10 (owner 2026-11-15: "build waves 1 thru 3"): the second half, said at the moment the first is done
           halfway={tempoHalfway({ faultOn: fault.current.on && both, pulled: fault.current.pulled, bpmMatch: Math.abs(bpmA - bpmB) < 0.05, inPhase: Math.abs(off) < 1 / 16, ch2Fader: booth.ch[2].fader })}
-          hints={['First pull B out of the mix (JOG B → CH2 FADER DOWN) and fix it in your headphones — the crowd should not hear the clash. The BPMs match, so this is not drift.', 'Look at the PHASE strip: B sits about half a beat away from A. Two BIG PUSHes (¼ beat each) cover most of it, or re-drop B on the one.', 'Finish with small nudges until the line sits in the green, then bring CH2 back UP.']}
-          why="The tempos matched exactly, but deck B was half a beat late — an offset, not drift. You took B out of the mix, fixed it in your headphones and brought it back. A big offset is quickest fixed by restarting B on the one (or a firm push); small nudges are for the last few milliseconds. The tempo fader would only have made them slide."
+          hints={['First pull B out of the mix (JOG B → CH2 FADER DOWN) and fix it in your headphones — the crowd should not hear the clash. The BPMs match, so this is not drift.', 'Look at the PHASE strip: B sits about half a beat away from A. Two BIG PUSHes (¼ beat each) should close the gap, or re-drop B on the one.', 'Finish with small nudges until the line sits in the green, then bring CH2 back UP.']}
+          why="The tempos matched exactly, but deck B was half a beat out of step — an offset, not drift. You took B out of the mix, fixed it in your headphones and brought it back. A big offset is quickest fixed by restarting B on the one (or a firm push); small nudges are for the last few milliseconds. The tempo fader would only have made the beats slide apart."
           onFixed={() => setFaultFixed(true)}
         />
         <GoalChips goals={goals.slice(3)} latched={latched.slice(3)} />

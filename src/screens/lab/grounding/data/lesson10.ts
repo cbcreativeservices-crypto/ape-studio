@@ -22,11 +22,11 @@ export const LESSON_10: LessonDef = {
     'Buzz is hum plus many harmonics (copies of the hum at 2, 3, 4 and more times its frequency), so it sounds edgier. Whine from switching power supplies or digital circuits is a higher, thinner sound at one narrow frequency. Crackle comes and goes. Radio interference often arrives as bursts or chatter. Hiss is spread across all frequencies.',
     'A 60 Hz peak is evidence, not proof of a ground loop. A 120 Hz peak is not proof of a bad part. Hiss can come from gain settings or the gear’s own noise, and crackle can come from a connector.',
     'Steady noise stays when the music (the program) stops. A sound that starts and stops exactly with the music usually comes from the music itself or from how it is being processed, not from the power.',
-    'A transformer can hum in the room by vibrating. That sound is acoustic and does not come from the speakers, so muting the system tells the two apart.',
+    'A transformer can hum in the room by vibrating. That sound is acoustic: it comes from the device itself, not from the speakers. To tell it apart from hum in the signal, mute the system: the sound from the device stays.',
   ],
   figure: {
     caption:
-      'A waveform view above a spectrum view. The spectrum’s frequency axis is marked at 50, 60, 100 and 120 Hz, and the region key sets which pair is lit. Peaks are labeled in text. The sounds are made in the app: representative signatures, not recordings of real faults.',
+      'A waveform view above a spectrum view. The spectrum’s frequency axis is marked at 50, 60, 100 and 120 Hz, and the region key sets which pair is lit. Peaks are labeled in text. The sounds are made in the app. They are typical examples, not recordings of real faults.',
     key: [
       'Waveform (time)',
       'Spectrum (frequency)',
@@ -61,7 +61,7 @@ export const LESSON_10: LessonDef = {
         id: 'ripple',
         label: 'Ripple',
         caption:
-          'Symptom: a steady low tone, an octave above power-line hum. Spectrum: main peak at 120 Hz (100 Hz), twice the power-line frequency. It often points toward a power supply, as a clue, not proof of a bad part.',
+          'Symptom: a steady low tone, an octave above power-line hum. Spectrum: main peak at 120 Hz (100 Hz), twice the power-line frequency. It often points toward a power supply, but it is a clue, not proof of a bad part.',
       },
       {
         id: 'buzz',
@@ -97,13 +97,13 @@ export const LESSON_10: LessonDef = {
         id: 'transformer_acoustic',
         label: 'Transformer hum in the room',
         caption:
-          'Symptom: a hum heard from the device itself, not from the speakers, that stays when the system is muted. Spectrum (room mic): mostly 120 Hz (100 Hz) with harmonics, because the core vibrates twice per AC power cycle. Electrical hum, by contrast, comes out of the speakers and stops when you mute. Where you hear it is the real clue.',
+          'Symptom: a hum heard from the device itself, not from the speakers, that stays when the system is muted. Spectrum (room mic): mostly 120 Hz (100 Hz) with harmonics, because the transformer’s metal core vibrates twice per AC power cycle. Electrical hum, by contrast, comes out of the speakers. Where you hear it is the real clue.',
       },
     ],
     controls: [
-      { id: 'sound', label: 'SOUND', note: 'Tap keys, one per sound. On B, each shows its written symptom and peak list.' },
-      { id: 'region', label: 'REGION', range: '60 Hz · 50 Hz', note: 'Tap key: 60 Hz (US) or 50 Hz. Lights the matching peak pair.' },
-      { id: 'ab', label: 'A / B', note: 'Tap key: A is the clean program, B adds the chosen noise.' },
+      { id: 'sound', label: 'SOUND', note: 'Tap to pick one of the nine sounds. On B, each sound shows its written symptom and peak list.' },
+      { id: 'region', label: 'REGION', range: '60 Hz · 50 Hz', note: 'Tap to pick 60 Hz (US) or 50 Hz. The matching pair of marks lights up.' },
+      { id: 'ab', label: 'A / B', note: 'Tap to switch. A is the clean program, and B adds the chosen noise.' },
       { id: 'listen', label: 'LISTEN', note: 'Tap to play, tap again to stop. Nothing plays until you tap LISTEN.' },
     ],
   },
@@ -159,7 +159,7 @@ export const LESSON_10: LessonDef = {
         {
           id: 'a_loop',
           text: 'A ground loop in the signal cables that feed the amplifier’s inputs',
-          why: 'Electrical hum travels through the speakers and stops when the system is muted. This one does not.',
+          why: 'Hum from a ground loop comes out of the speakers. This one comes from the amplifier’s own case.',
         },
         {
           id: 'b_speaker',
@@ -192,7 +192,7 @@ export const LESSON_10: LessonDef = {
       title: 'About these sounds',
       body: [
         'Every sound here is made in the app from a fixed recipe and played at a gentle level with fades. They are representative examples, not recordings of real faults.',
-        'A phone speaker is not a calibrated sound level meter, and low tones like 50 or 60 Hz can be hard to hear on small speakers. The spectrum and the written symptom carry the same information.',
+        'A phone speaker is not a calibrated sound level meter, and low tones like 50 or 60 Hz can be hard to hear on small speakers. The spectrum and the written symptom give the same information as the sound.',
       ],
     },
   ],
@@ -274,7 +274,7 @@ export const LESSON_10: LessonDef = {
       anchor: ['ge.10.sound', 'ge.10.symptom'],
       do: 'Tap SOUND and pick “Transformer hum in the room”.',
       notice: 'The written symptom says this hum comes from the device itself, not from the speakers, and stays when the system is muted.',
-      why: 'Where a hum is heard is a stronger clue than its peaks. A hum that stays when the system is muted is not in the signal.',
+      why: 'Where a hum is heard is a stronger clue than its peaks. A hum that comes from the device itself is not in the signal.',
       target: { control: 'sound', value: 'transformer_acoustic' },
     },
   ],

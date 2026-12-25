@@ -93,8 +93,8 @@ function zonesFor(v: 'solid' | 'hollow'): DocumentedZone[] {
       variants: [v],
       micTypeIds: BOTH,
       clear: { line: `clear.${v}`, min: 100 },
-      tendency: 'The click and the short woody ring together; closer favors the click and the direct sound, farther lets them blend with the room.',
-      checks: ['Both hands’ full motion', 'Click against body', 'Stand or hand noise'],
+      tendency: 'You hear the click and the short woody ring together. Moving closer favors the click and the direct sound; moving farther away lets them blend with the room.',
+      checks: ['Both hands’ full motion', 'Balance of click and body', 'Stand or hand noise'],
     }),
     targetZone({
       id: `clv.above.${v}`,
@@ -115,8 +115,8 @@ function zonesFor(v: 'solid' | 'hollow'): DocumentedZone[] {
       variants: [v],
       micTypeIds: BOTH,
       clear: { line: `clear.${v}`, min: 100 },
-      tendency: 'A different balance of click, body and spill than the in-front spot at striking height — compare at matched level, with both hands moving.',
-      checks: ['The striker’s highest point', 'Click against body', 'Neighbors the mic now faces'],
+      tendency: 'A different balance of click, body and spill from the spot in front at striking height — compare at matched level while the player plays.',
+      checks: ['The striker’s highest point', 'Balance of click and body', 'Nearby instruments the mic now faces'],
     }),
   ];
 }

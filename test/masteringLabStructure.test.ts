@@ -15,6 +15,7 @@
  *    `resolved`, practice reset keeps `done`.
  *  • AUDIO: the gate, stop-when-silenced and stop-on-close are honoured.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -209,7 +210,7 @@ describe('safety rules (safety review 2026-10-01)', () => {
       assert.match(s, /matchBezel\(matched,/, `${f}: the steady MATCH dB cell`);
     }
     const kit = strip(read(`${DIR}/kit.tsx`));
-    assert.match(kit, /Turn your volume down first — unmatched, \$\{loudName\} steps up by about/);
+    assert.match(kit, /Turn your volume down first\. With MATCH off, \$\{loudName\} plays about \$\{step != null \? step\.toFixed\(0\) : fallback\} dB louder\./);
   });
   it('the monitoring page states the weighting, the daily limit, the calibration method and the power order', () => {
     const m3 = strip(read(`${DIR}/modules/mod3Room.tsx`));
@@ -223,7 +224,7 @@ describe('safety rules (safety review 2026-10-01)', () => {
     assert.match(m3, /Measure, don't guess/);
     assert.match(m3, /EXAMPLE figures/);
     assert.match(m3, /Headphones hide the level/);
-    assert.match(m3, /Smaller room → lower reference/);
+    assert.match(m3, /Smaller room, lower reference/);
     assert.match(m3, /Power order/);
     assert.match(m3, /on LAST and off FIRST/);
     assert.match(m3, /k: 'TO ADD'/, 'the bezel key no longer clashes with the nav NEXT');
@@ -240,11 +241,11 @@ describe('safety rules (safety review 2026-10-01)', () => {
     // the render (no more "TP MODEL = peak + 0.6"), true peak against the
     // −1 dBTP line in peak red.
     assert.match(st, /<LoudnessMeterFace /);
-    assert.match(st, /TP = true peak: over the −1 dBTP line it reads red/);
+    assert.match(st, /TP = true peak: over the −1 dBTP line it turns red/);
     assert.doesNotMatch(st, /'TP MODEL'/);
     assert.match(st, /a static curve \(no attack or release\) · hard knee at threshold/);
-    assert.match(st, /side level half the mid/);
-    assert.match(st, /50 Hz · ISO 226-style model, simplified/);
+    assert.match(st, /sides at half the mid level/);
+    assert.match(st, /bass at 50 Hz · simplified ISO 226 model/);
   });
   it('the Module 5 lesson has bite: tilt plus a +2 dB trim, matched, with the measured card', () => {
     const m5 = strip(read(`${DIR}/modules/mod5Workflow.tsx`));

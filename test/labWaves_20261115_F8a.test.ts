@@ -5,6 +5,7 @@
  *
  * Every test here fails on the code as it was before the change
  * (docs/labs/beginner_waves_2026_11_15/F8a_REPORT.md lists each item).
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -35,9 +36,9 @@ describe('OSC-04 · Oscillators: the check questions first, the engineer notes f
     assert.ok(open > 0 && close > open, 'one GO DEEPER fold');
     const inside = s.slice(open, close);
     assert.match(inside, />THE SOUND</);
-    assert.match(inside, /Band-limited by construction/);
+    assert.match(inside, /The sound is band-limited: any harmonic at or above Nyquist \(half the sample rate\) would be left out/);
     assert.match(inside, /'FM · AM — NOT IN THIS LAB'/);
-    assert.match(inside, /sidebands at fc ± n·fm \(FM, Bessel amplitudes\)/);
+    assert.match(inside, /FM makes many pairs of sidebands, at fc ± n·fm, while AM makes only\s+one pair, at fc ± fm \(fc is the carrier, fm the modulator\)/);
     assert.match(s, /import \{ GoDeeper \} from '\.\/foundations\/GoDeeper';/);
   });
   it('the speaker advisory and a sound error stay outside the fold', () => {
@@ -50,7 +51,7 @@ describe('OSC-04 · Oscillators: the check questions first, the engineer notes f
 describe('OSC-05 · Oscillators: the intro card opens with the plain recipe, bar 1 is the note', () => {
   const l = OSCILLATOR_SCREEN_GUIDES.explore.intro!.learning;
   it('plain words, no harmonics / fundamental / timbre jargon', () => {
-    assert.match(l, /built from simple tones stacked up, like a recipe/);
+    assert.match(l, /built from simple tones added together, like a recipe/);
     assert.match(l, /Bar 1 is the note/);
     assert.doesNotMatch(l, /harmonic|fundamental|timbre/i);
     assert.ok(words(l) <= 30);
@@ -135,7 +136,7 @@ describe('FM-01 · FM: the display speaks plain words', () => {
     assert.match(s, /subtitle="One tone shakes another · new tones appear"/);
   });
   it('the rare cases are still explained in the ⓘ guide', () => {
-    assert.match(FM_SCREEN_GUIDES.explore.seeing.join(' '), /Dim dashed: reflected below 0 Hz/);
+    assert.match(FM_SCREEN_GUIDES.explore.seeing.join(' '), /Dim dashed: folded up from below 0 Hz/);
     assert.match(FM_SCREEN_GUIDES.explore.seeing.join(' '), /Red dashed: ALIASED past Nyquist/);
   });
 });
@@ -231,7 +232,7 @@ describe('MOD-01 · Modular: plain names for the sound path and the subtitle', (
 describe('MOD-02 · Modular: the line under the case says the boxes open their help', () => {
   it('the caption under the case (it replaces the old one)', () => {
     const s = code(`${LAB}/ModularLabScreen.tsx`);
-    assert.match(s, /exploreCaption="Tap any box to learn what it does\. The case is patched exactly like the sound you hear\."/);
+    assert.match(s, /exploreCaption="Tap any box to learn what it does\. The cables in the case match the sound you hear\."/);
     assert.doesNotMatch(s, /Tap any module for what it does\./);
   });
   it('the jack legend folds under GO DEEPER, words kept', () => {
@@ -421,7 +422,7 @@ describe('SH-64 · Autotune: SPEED is grayed, with a reason, while AMOUNT is OFF
 
 describe('HAR-01 · Harmonics: the caption under the display points at the stems', () => {
   it('same slot, shorter words', () => {
-    assert.match(code(`${LAB}/HarmonicLabScreen.tsx`), /exploreCaption="Drag a stem up to add a harmonic; the bands and the wave follow live\."/);
+    assert.match(code(`${LAB}/HarmonicLabScreen.tsx`), /exploreCaption="Drag a stem up to add a harmonic; the bands and the wave change as you drag\."/);
   });
 });
 

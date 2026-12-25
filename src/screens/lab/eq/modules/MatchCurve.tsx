@@ -204,12 +204,12 @@ export function MatchCurveModule(p: EqModuleComponentProps) {
     >
       <View style={styles.well}>
         <Text style={styles.body}>
-          Recreate the thin gray TARGET curve with your band{bands.length > 1 ? 's' : ''}. No hearing
-          required — this is pure understanding of frequency, gain and Q.
+          Recreate the thin gray TARGET curve with your band{bands.length > 1 ? 's' : ''}. There is
+          nothing to listen to here: you only need to understand frequency, gain and Q.
           {bands.length > 1 ? ' Tap the BAND key to switch bands.' : ''}
         </Text>
         <Text style={styles.honest}>
-          Target uses {target.length} hidden band{target.length > 1 ? 's' : ''} — you have the same
+          The target uses {target.length} hidden band{target.length > 1 ? 's' : ''} — you have the same
           number. Judge the match by eye first; SCORE when you’re ready.
         </Text>
 

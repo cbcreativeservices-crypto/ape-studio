@@ -20,6 +20,7 @@
  *   • the orchestra plan names each lesson's own instrument at its centre and
  *     keeps every lesson's wedges on the stage.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -346,7 +347,7 @@ describe('the orchestra plan (where it sits)', () => {
 describe('the shared pages keep M01 as it was', () => {
   it('HOW IT SOUNDS step 3 defaults to the two-headed drum’s words; the kit plan stays the default setting', () => {
     const snd = read('src/screens/lab/miking/pages/PSound.tsx');
-    assert.match(snd, /title: 'Two heads, one air'/);
+    assert.match(snd, /title: 'The air between the two heads'/);
     assert.match(snd, /C\.sound\.pair \?\? TWO_HEADS/);
     const set = read('src/screens/lab/miking/pages/PSetting.tsx');
     assert.match(set, /Own \? \([\s\S]*\) : plan \? \(/);

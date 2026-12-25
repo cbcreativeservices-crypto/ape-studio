@@ -1110,7 +1110,7 @@ export function spBoxVia(p: Pick<SpProject, 'boxes'>, boxId: SpId, socket: numbe
  *  remaining held items: no brackets inside brackets, learner review.) */
 export function spBoxViaWords(p: Pick<SpProject, 'boxes'>, boxId: SpId, socket: number): string {
   const v = spBoxVia(p, boxId, socket);
-  if (v.past) return ` (past its feed to ${spBoxName(v.past)})`;
+  if (v.past) return ` (not carried to ${spBoxName(v.past)})`;
   return v.steps.length ? `, via ${v.steps.map((x) => `${spBoxName(x.box)} · ${x.socket}`).join(', then ')}` : '';
 }
 

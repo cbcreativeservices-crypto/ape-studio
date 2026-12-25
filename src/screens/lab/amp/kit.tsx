@@ -162,7 +162,7 @@ export function MisconceptionCard({ m }: { m: Misconception }) {
       accessibilityRole="button"
       accessibilityState={{ expanded: open }}
       aria-expanded={open}
-      accessibilityLabel={`Misconception: ${m.statement}`}
+      accessibilityLabel={`Misconception: ${m.statement} ${m.correction}${open ? ` ${m.detail}` : ''}`}
     >
       <Text style={styles.misconVerdict}>{m.verdict === 'false' ? 'MYTH' : 'IT DEPENDS'}</Text>
       <Text style={styles.misconStatement}>“{m.statement}”</Text>
@@ -199,7 +199,7 @@ export function FaultBanner({ primary, secondary }: { primary: FaultId | null; s
     <View style={styles.fault} accessibilityRole="alert">
       <Text style={styles.faultTitle}>⚠ {c.title}</Text>
       <Text style={styles.faultLine}>{c.detected} {c.action}</Text>
-      <Text style={styles.faultCheck}>Check: {c.check}</Text>
+      <Text style={styles.faultCheck}>What to do: {c.check}</Text>
       {secondary && secondary.length ? (
         <Text style={styles.faultSecondary}>
           Also present: {secondary.map((f) => FAULT_COPY[f].title.toLowerCase()).join(' · ')}
@@ -572,7 +572,7 @@ export function CheckCard({
       {answered ? (
         <Text style={[styles.checkExplain, { color: correct ? colors.green : colors.gold }]}>
           {correct
-            ? `✓ ${check.explain}${attempts > 1 ? ' (Got there on the retry — the first pick is what the summary records.)' : ''}`
+            ? `✓ ${check.explain}${attempts > 1 ? ' (You got it on a later try. The summary records your first pick.)' : ''}`
             : `✗ Not quite — try another. ${ampWrongLine(check.id, picked)}${missed.size >= 2 ? ` ${check.explain}` : ''}`}
         </Text>
       ) : null}

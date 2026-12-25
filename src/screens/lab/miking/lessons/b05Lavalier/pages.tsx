@@ -69,9 +69,9 @@ function useTools() {
     pitch: true,
     words: {
       subject: 'a presenter with two lavs and a headset',
-      looking: 'From above · the presenter, a lav on the sternum and one on the lapel, a headset · the side view in the corner',
+      looking: 'From above · the presenter, a lav on the sternum (the breastbone), one on the lapel, and a headset · the side view in the corner',
       prompt: 'TURN the head both ways, then LOOK down. Switch MIC and read each one: which keeps its distance, and which drifts?',
-      done: 'The lavs stay on the chest while the mouth moves. A turn usually takes the mouth a little farther from them and more off its axis; the lapel lav changes more on one side than the other. Looking down brings the mouth nearer to both. The headset turns with the head and keeps its distance. A centered lav is the steadier start; a headset, the steadiest.',
+      done: 'The lavs stay on the chest while the mouth moves. A turn usually moves the mouth a little farther from them and points it away; the lapel lav changes more on one side than the other. Looking down brings the mouth nearer to both. The headset turns with the head and keeps its distance. A centered lav is a steadier start than a lapel lav, and a headset is the steadiest of the three.',
     },
   });
   const cable = useCableStep({
@@ -82,7 +82,7 @@ function useTools() {
     box: { u0: -560, u1: 420, v0: -260, v1: 760 },
     words: {
       subject: 'presenter',
-      done: 'With no loop, every move tugs the capsule. A small broadcast loop at the clip gives a little; a second loop taped lower down stops the pull before it reaches the clip at all. Rehearse the real moves in the real clothes.',
+      done: 'With no loop, every move tugs the capsule. A small loop of spare cable at the clip (a broadcast loop) takes up a small pull; a second loop taped lower down stops the pull before it reaches the clip at all. Rehearse the real moves in the real clothes.',
     },
   });
   const breath = useBreathStep({
@@ -91,7 +91,7 @@ function useTools() {
     top: () => <Presenter view="top" headless />,
     box: { u0: -240, u1: 360, v0: -220, v1: 220 },
     home: HEADSET.at,
-    words: { done: 'In front of the lips the capsule sits in the puffs of P and B; beside the corner of the mouth, where its maker puts it, the puffs go past. A headset is not a license to raise the PA — the room still reaches it.' },
+    words: { done: 'In front of the lips the capsule sits in the puffs of P and B; beside the corner of the mouth, where its maker puts it, the puffs go past. A headset is not a license to raise the PA — sound from the PA and the room still reaches the capsule.' },
   });
   return [turn, cable, breath];
 }
@@ -101,7 +101,7 @@ const B05Sound = makeBroadcastSound({
   jacket: true,
   who: 'presenter',
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a chest mic below the chin hears a little less of them, and a capsule beside the mouth a little less than one in front. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: a chest mic below the chin hears a little less of them, and a capsule beside the mouth a little less than one in front. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real presenter sounds depends on the voice, the mic, the clothes and the room. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -153,12 +153,12 @@ const B05Setting = makeBroadcastSetting({
       words: {
         looking: 'A signal-flow drawing · the sources, the mixer, where each one goes',
         prompt: 'TRACE each source. Then open the LECTERN while the headset is live, and sum the BACKUP LAV into the stream — read what goes wrong.',
-        done: 'The headset to the PA, the stream and the recorder; the lectern muted while the headset is live; the backup lav on its own track; the producer on talkback and in the earpiece only: one voice, one open mic in each feed.',
+        done: 'The headset goes to the PA, the stream and the recorder. The lectern mic is muted while the headset is live. The backup lav goes to its own track, and the producer is heard only on talkback and in the earpiece. That way, one voice has one open mic in each feed.',
       },
       points: [
         { title: 'ONE VOICE, ONE OPEN MIC', text: 'A headset and a lectern mic open on the same voice hear it at two different times: the sum sounds hollow, and the PA has one more open mic to feed back through. Agree on who mutes which, and when.' },
         { title: 'THE PRIMARY AND THE FALLBACK', text: 'Know which mic is on air, which is the tested fallback, and what goes to the PA, the stream, the recorder and the earpiece. Two unchecked mics are not a backup.' },
-        { title: 'THE RADIO PATH', text: 'With the responsible operator: frequencies coordinated, fresh batteries, the transmitter’s input gain, and coverage checked along the whole path the presenter walks — not at one spot.' },
+        { title: 'THE RADIO PATH', text: 'With the responsible operator, coordinate the frequencies, put in fresh batteries, set the transmitter’s input gain, and check coverage along the whole path the presenter walks — not at one spot.' },
       ],
     }),
 });

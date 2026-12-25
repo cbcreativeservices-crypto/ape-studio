@@ -15,6 +15,8 @@
  *      (Effects.hpp StereoEffect: R flipped, R delayed in WHOLE samples,
  *      MONO = (L+R)/2) at 48 kHz and 44.1 kHz;
  *   5. the chip decision is pinned: a CONCEPT lab, `accuracy` false.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -196,7 +198,7 @@ describe('3. each guide quotes its screen’s real names', () => {
       // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item PH-01): the stage label and the keys in words.
       ['IN ▸', ANIM], ['▸ OUT', ANIM], ["'FLIP · DELAY'", ANIM, 'FLIP · DELAY'], ['SAME TONE IN L AND R', FLOW, 'as SAME TONE IN L AND R'], ['SAME NOISE IN L AND R', FLOW, 'SAME NOISE'],
       // the graph under the waves (2026-12-05): its printed title, and what the guide calls it
-      ['IN MONO (L+R): HOW MUCH OF EACH FREQUENCY IS KEPT', FLOW, 'what is kept of each frequency IN MONO (L+R)'],
+      ['IN MONO (L+R): HOW MUCH OF EACH FREQUENCY IS KEPT', FLOW, 'how much of each frequency is kept IN MONO (L+R)'],
       ["{ label: 'L', color: AMBER }, { label: 'R', color: BLUE }", FLOW, 'L is amber and R is blue'],
       // the readouts, the dock keys and their choices
       ["k: 'FLIP R'", PH, 'FLIP R'], ["k: 'DELAY R'", PH, 'DELAY R'], ["k: 'LISTEN'", PH, 'LISTEN'],
@@ -272,10 +274,10 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.match(ANIM, /if \(model\.flavor === 'phase'\) \{\s*return <PhaseFlow /);
     assert.equal((ANIM.match(/<PhaseFlow /g) ?? []).length, 1);
     assert.match(PHASE_SCREEN_GUIDES.explore.seeing.join(' '), /as SAME TONE IN L AND R \(or SAME NOISE\)\./);
-    assert.match(PHASE_SCREEN_GUIDES.explore.seeing.join(' '), /The graph under it shows what is kept of each frequency IN MONO \(L\+R\)\./);
+    assert.match(PHASE_SCREEN_GUIDES.explore.seeing.join(' '), /The graph below shows how much of each frequency is kept IN MONO \(L\+R\)\./);
     // the scope takes no FOLD: it shows the channels before the sum
     assert.match(PH, /Hero: \(v\) => <LissajousGraph widthPct=\{100\} invertR=\{v\[PHASE_INV\] > 0\.5\} delayRms=\{v\[PHASE_DLY\]\} toneHz=\{440\} \/>,/);
-    assert.match(PHASE_SCREEN_GUIDES.explore.changes.join(' '), /The scope shows L and R before LISTEN\./);
+    assert.match(PHASE_SCREEN_GUIDES.explore.changes.join(' '), /The scope shows L and R, never their sum\./);
   });
 });
 
@@ -346,7 +348,7 @@ describe('4. the numbers: what the scope prints, and what the engine plays', () 
     assert.ok(traceH(1.1, true) > 0.99, `drawn MONO flipped at 1.1 ms: ${traceH(1.1, true).toFixed(3)}`);
     assert.ok(traceH(1000 / 440, false) > 0.999, 'one whole 440 Hz cycle (2.27 ms) lines up again, as the scope reads +1.00');
     assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[1], /DELAY R to 1\.1 ms\. CORRELATION reads −0\.99; the tone and the OUT trace nearly vanish/);
-    assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[1], /\+0\.99, the tone is back, for this one frequency/);
+    assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[1], /CORRELATION reads \+0\.99, and this one tone is back\./);
   });
   it('EXPLORE TRY THIS 3: PINK NOISE in MONO with a delay combs; a flip moves the notches but cannot remove them', () => {
     // H(f) = (1 ± e^(−j2πfτ))/2: notches at odd multiples of 1/2τ (NORMAL) or
@@ -362,7 +364,7 @@ describe('4. the numbers: what the scope prints, and what the engine plays', () 
     // the pink generator plays the same noise in both channels (no spread)
     assert.match(CONFIGS, /const SRC_PINK = \{ label: 'PINK NOISE', short: 'PINK', gen: \{ mode: GEN_MODES\.pink \},/);
     assert.match(FXSCREEN, /return \{ levelDb: GEN_LEVEL_DB, stereoSpreadRad: 0, \.\.\.src\.gen \};/);
-    assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[2], /the graph’s gaps move but stay/);
+    assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[2], /the graph’s gaps move but never close, as no flip fixes a delay at every frequency/);
     // …and the graph draws them (phaseScope.ts, the ideal delay): 455 Hz apart from 455 on NORMAL,
     // 909 Hz apart from 0 on FLIPPED Ø; never the same set, never none.
     assert.deepEqual(PS.phaseGapsHz(1.1, false).map(Math.round), [455, 1364, 2273, 3182]);
@@ -394,7 +396,7 @@ describe('4. the numbers: what the scope prints, and what the engine plays', () 
     assert.equal(hint(corr(1.1, true)), 'mono / in phase');
     assert.doesNotMatch(PH, /no longer a clean −1|no polarity flip can fix it/);
     assert.match(PH, /`Flipped AND delayed \$\{v\[PHASE_DLY\]\} ms: on this 440 Hz tone the CORRELATION now depends on the delay\. On full-range sound like PINK NOISE, some frequencies cancel in mono and others add\.`/);
-    assert.match(PH, /On full-range sound like PINK NOISE that combs in mono, and no polarity flip fixes every frequency at once\. On this one 440 Hz tone, a flip helps only at some delays\.`/);
+    assert.match(PH, /On full-range sound like PINK NOISE, that causes comb filtering in mono \(some frequencies cancel, others add\), and no polarity flip fixes every frequency at once\. On this one 440 Hz tone, a flip helps only at some delays\.`/);
   });
   it('CHECK (decision 6, 2026-11-08): TRY THIS and the intro never give a check answer away', () => {
     // the facts the old lines walked to still hold (2 ms combs either way; 0 ms NORMAL reads +1.00)…

@@ -112,7 +112,7 @@ export const TOM_ZONES: DocumentedZone[] = [
     aimAt: { surface: 'tom2', r: R2, prov: TOP_SRC },
     drawn: rimDrawn(TOM2, R2 - 40, R2 + 40, 25, 75),
     start: poseToward(above(TOM2, R2 + 8, 15, 50), pointOn(F2, R2 - 75, 15, 0)),
-    tendency: 'A full, balanced tom with the stick’s attack. Toward the rim tends to bring more attack and ring; toward the center more low end — a tendency to check on this drum.',
+    tendency: 'A full, balanced tom with the stick’s attack. Aiming toward the rim tends to bring more attack and ring; aiming toward the center tends to bring more low end. Check this on your drum.',
     checks: ['The sticks’ path over the toms, and the crash above', 'Mount security on the hardest strokes', 'Spill from the other toms and the snare'],
   },
   {
@@ -170,13 +170,13 @@ export const TOM_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 60, minOffAxis: 30, prov: { kind: 'sourced', src: 'SN-904-2019', quote: 'an angle of 30 to 60° (from the head normal, read from the figure)' } },
     drawn: rimDrawn(TOM2, R2 - 60, R2 + 20, 30, 50),
     start: tiltedToward(TOM2, R2 - 15, 15, 40, 45),
-    tendency: 'A low, discreet close view. The angle trades fundamental against overtones — try both ends of the range.',
+    tendency: 'A close tom sound from a mic that sits low and out of the way. The angle changes the balance between the fundamental (the drum’s lowest pitch) and the overtones above it. Try both ends of the angle range.',
     checks: ['The clamp fits the hoop and holds', 'The sticks’ path', 'The angle, one change at a time'],
   },
   {
     id: 'tom2.cond',
     label: 'Condenser on the rim, angled at the head',
-    band: 'Start the condenser’s head about 4–7.5 cm (1.5–3 in) above the drumhead, usually angled toward it rather than flat to it.',
+    band: 'Start the condenser’s head about 4–7.5 cm (1.5–3 in) above the drumhead, usually angled toward it rather than parallel to it.',
     kind: 'sourced',
     src: 'EW-DM20',
     quote: 'It is suggested that the microphone head be positioned between 1.5 inches and 3 inches above the drumhead. (Keep in mind that the microphone head should never be placed parallel to the drumhead, but should always be at an angle to the drumhead.)',
@@ -189,7 +189,7 @@ export const TOM_ZONES: DocumentedZone[] = [
     aimAt: { surface: 'tom2', r: R2, prov: ill('"angled toward the drumhead"') },
     drawn: rimDrawn(TOM2, R2 - 80, R2 + 20, 38.1, 76.2),
     start: tiltedToward(TOM2, R2 - 30, 15, 55, 45),
-    tendency: 'Detail and a discreet mount, with more cymbal in it if it hears them — condensers vary: check its rating and its pattern.',
+    tendency: 'A detailed sound from a mic that stays out of the way, though it may also pick up more of the cymbals. Condensers vary, so check your mic’s rating and pattern.',
     checks: ['Phantom power for this channel', 'The gooseneck within its bend limit', 'Cymbal spill'],
   },
   {
@@ -207,7 +207,7 @@ export const TOM_ZONES: DocumentedZone[] = [
     aimAt: { surface: 'floor', r: RF, prov: TOP_SRC },
     drawn: rimDrawn(FLOOR, RF - 40, RF + 40, 25, 75),
     start: poseToward(above(FLOOR, RF + 8, 25, 50), pointOn(FF, RF - 95, 25, 0)),
-    tendency: 'The floor tom’s weight with its attack. Toward the center tends to bring more low end; toward the rim more attack — check on this drum.',
+    tendency: 'The floor tom’s weight with its attack. Aiming toward the center tends to bring more low end; aiming toward the rim tends to bring more attack. Check this on your drum.',
     checks: ['The sticks’ path, and the player’s right leg beside the drum', 'The ride above', 'Mount security'],
   },
   {
@@ -225,7 +225,7 @@ export const TOM_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 60, minOffAxis: 30, prov: { kind: 'sourced', src: 'SN-904-2019', quote: 'an angle of 30 to 60° (from the head normal)' } },
     drawn: rimDrawn(FLOOR, RF - 60, RF + 20, 30, 50),
     start: tiltedToward(FLOOR, RF - 15, 25, 40, 45),
-    tendency: 'A low-profile close view, clear of stands. The angle trades fundamental against overtones.',
+    tendency: 'A close tom sound from a low mic that needs no stand. The angle changes the balance between the fundamental (the drum’s lowest pitch) and the overtones above it.',
     checks: ['The clamp fits the hoop', 'The sticks’ path and the player’s leg'],
   },
   {
@@ -250,7 +250,7 @@ export const TOM_ZONES: DocumentedZone[] = [
   {
     id: 'floor.inside',
     label: 'Inside the floor tom, its bottom head off',
-    band: 'With the bottom head removed (only with the player’s agreement), a mic inside the shell pointing up at the batter head. No distance is suggested: start where it fits, and move it.',
+    band: 'With the bottom head removed (only with the player’s agreement), start with a mic inside the shell, pointing up at the batter head. No distance is suggested: start where it fits, and move it.',
     kind: 'sourced',
     src: 'S-B56A-UG',
     quote: 'On double head toms, you can also remove bottom head and place a mic inside pointing up toward top drum head.',
@@ -262,7 +262,7 @@ export const TOM_ZONES: DocumentedZone[] = [
     aimAt: { surface: 'floor', r: RF - 20, prov: { kind: 'sourced', src: 'S-B56A-UG', quote: 'pointing up toward top drum head' } },
     drawn: { side: { u0: FLOOR.c.x - (RF - 10), u1: FLOOR.c.x + (RF - 10), v0: FLOOR.c.y + 40, v1: FLOOR.c.y + FF.depth - 40 }, top: { cu: FLOOR.c.x, cv: FLOOR.c.z, r0: 0, r1: RF - 10, a0: 0, a1: 359.9 } },
     start: { p: pointOn(FF, 40, 30, 170), az: 0, el: 89 },
-    tendency: 'The most isolation from the rest of the kit (inside, the shell shields the mic) — and a different drum: with its bottom head off, it rings and sounds differently.',
+    tendency: 'The most isolation from the rest of the kit (inside, the shell shields the mic) — but the drum itself changes: with its bottom head off, it has a different ring and sound.',
     checks: ['The player agreed to run the drum without its bottom head', 'The boom clear of the legs and the floor', 'Inside the shell, clear of the batter head'],
   },
 ];

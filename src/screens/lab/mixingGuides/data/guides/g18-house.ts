@@ -20,7 +20,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "House is music for dancing through the night, and its roots are social as much as musical. At the Warehouse, where Frankie Knuckles was resident from 1977, the crowd was mainly Black gay and Latino men who found shelter, release and a near-spiritual sense of togetherness there. That gospel uplift and the floor-as-congregation idea survive in deep and soulful house; tech house keeps the hypnotic groove but trades chords for rolling bass and percussion. Dancers expect a groove that never stops, a kick they feel in the chest, warm and round bass, crisp hats that push the swing, and vocal hooks that hit in the breakdowns. They will say “that sounded wrong” if the system distorts, if the low end booms in one spot and vanishes in another, if the highs are harsh enough to drive people off the floor, or if a mix between two records clashes or drops level."
+      "text": "House is music for dancing through the night, and its roots are social as much as musical. At the Warehouse, where Frankie Knuckles was the resident DJ from 1977, the crowd was mainly Black gay and Latino men who found shelter, release and a near-spiritual sense of togetherness there. The uplift of gospel music and the idea of the dance floor as a congregation live on in deep and soulful house; tech house keeps the hypnotic groove but trades chords for rolling bass and percussion. Dancers expect a groove that never stops, a kick they feel in the chest, warm and round bass, crisp hats that push the swing, and vocal hooks that hit in the breakdowns. They will say “that sounded wrong” if the system distorts, if the low end booms in one spot and vanishes in another, if the highs are harsh enough to drive people off the floor, or if a mix between two records clashes or drops level."
     }
   ],
   "instruments": [
@@ -57,7 +57,7 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Inside a track, house has little dynamic range: the kick is constant, so energy shifts come from adding and removing elements, filter sweeps and the breakdown, where the kick drops and the floor lifts when it returns. The engineer’s job is headroom: the DJ supplies the dynamics, so the system must stay clean. Raise the room slowly over the night (for example start near 95 dBA and reach 100–103 dBA at peak time) rather than slamming it from the first track. In the studio, leave the breakdowns 1–3 dB lower than the drops so the return of the kick feels like a release."
+      "text": "Inside a track, house has little dynamic range: the kick is constant, so energy shifts come from adding and removing elements, filter sweeps and the breakdown, where the kick drops out and then lifts the crowd when it returns. The engineer’s job is to keep enough headroom: the DJ supplies the dynamics, so the system must stay clean. Raise the level slowly over the night (for example, start near 95 dBA and reach 100–103 dBA at peak time) rather than playing at full level from the first track. In the studio, leave the breakdowns 1–3 dB lower than the drops so the return of the kick feels like a release."
     }
   ],
   "balance": [
@@ -69,7 +69,7 @@ export const GUIDE: MixingGuide = {
     "rows": [
       {
         "source": "Kick (909 / sample)",
-        "cut": "HPF 25–30 Hz; −2–4 dB at 200–300 Hz (boxiness); dip 400–500 Hz if cardboard",
+        "cut": "HPF 25–30 Hz; −2–4 dB at 200–300 Hz (boxiness); dip 400–500 Hz if it sounds like cardboard",
         "boost": "+2–3 dB at 50–60 Hz (fundamental); +1–3 dB at 3–5 kHz (click)",
         "notes": "Tune to key; keep the tail short enough for the bass"
       },
@@ -95,12 +95,12 @@ export const GUIDE: MixingGuide = {
         "source": "Shakers / congas",
         "cut": "HPF 150–300 Hz",
         "boost": "+1–2 dB at 2–5 kHz",
-        "notes": "Keep them low but present; level makes the groove"
+        "notes": "Keep them quiet but audible; their level shapes the groove"
       },
       {
         "source": "Electric piano / piano stabs",
         "cut": "HPF 120–200 Hz; −2–3 dB at 250–400 Hz",
-        "boost": "+1–2 dB at 1–3 kHz",
+        "boost": "+1–2 dB at 1–2 kHz",
         "notes": "Keep stabs out of the vocal’s 2–4 kHz zone"
       },
       {
@@ -113,7 +113,7 @@ export const GUIDE: MixingGuide = {
         "source": "Lead vocal",
         "cut": "HPF 100–120 Hz; −2–3 dB at 250–400 Hz",
         "boost": "+2–3 dB at 3–5 kHz; shelf at 10–12 kHz",
-        "notes": "Gospel belts may need a dynamic cut at 2.5–4 kHz"
+        "notes": "Loud gospel belting may need a dynamic cut at 2.5–4 kHz"
       },
       {
         "source": "Vocal chops (tech house)",
@@ -124,8 +124,8 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Club system (FOH)",
         "cut": "Notch room modes, often 40–80 Hz and 100–160 Hz",
-        "boost": "Avoid “smile curve” boosts",
-        "notes": "Aim for neutral; tune with pink noise then known tracks"
+        "boost": "Avoid “smile curve” boosts (lows and highs up)",
+        "notes": "Aim for neutral; tune with pink noise, then with known tracks"
       }
     ],
     "notes": []
@@ -154,7 +154,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1 parallel",
         "attackRelease": "10–30 ms / auto",
         "gainReduction": "6–10 dB on parallel, blend 20–30%",
-        "notes": "Dirty parallel adds grit to 909 kits"
+        "notes": "A distorted parallel bus adds grit to 909 kits"
       },
       {
         "source": "Lead vocal",
@@ -186,7 +186,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "Brickwall",
         "attackRelease": "Fast / program-dependent",
         "gainReduction": "0 dB normally",
-        "notes": "Safety only; if it works constantly, the DJ is too hot"
+        "notes": "Safety only; if it works constantly, the DJ’s level is too high"
       }
     ],
     "notes": [
@@ -248,13 +248,13 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "In deep and soulful house the vocal is the emotional peak, rooted in gospel and soul, so let it sit forward, about level with the clap and just under the kick, with a warm, smooth top. Tuning should be light and natural for diva and gospel performances; heavy pitch effects are accepted only as a deliberate sound. Backing harmonies and ad-libs sit wide and 6–10 dB under the lead, often with more reverb. In tech house, short chopped hooks act as rhythm instruments: drier, brighter and often pitched or filtered. Live, a guest vocalist on a handheld dynamic or condenser mic is fighting a loud, bass-heavy room: HPF high (120–150 Hz), compress firmly, keep delays tempo-locked, and give clear in-ear or wedge mixes with kick and keys."
+      "text": "In deep and soulful house the vocal is the emotional peak, rooted in gospel and soul, so let it sit forward, about level with the clap and just under the kick, with a warm, smooth top. Tuning should be light and natural for diva and gospel performances; heavy pitch effects are accepted only as a deliberate sound. Backing harmonies and ad-libs sit wide and 6–10 dB under the lead, often with more reverb. In tech house, short chopped hooks act as rhythm instruments: drier, brighter and often pitched or filtered. Live, a guest vocalist on a handheld dynamic or condenser mic is fighting a loud, bass-heavy room: set the HPF high (120–150 Hz), compress firmly, keep delays tempo-locked, and give clear in-ear or wedge mixes with kick and keys."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Club measurements typically average around 96 dBA, with busy peak hours at 100–105 dBA and C-weighted levels near 112–122 dBC; a C-minus-A gap above about 20 dB is a sign of too much sub. UK guidance tops out near 107 dBA for audiences with a 140 dBC peak, but well-run clubs aim lower: many start near 95 dBA and peak at 102–103 dBA with live meters in view of the DJ, and some booths post a 100 dBA ceiling. Stay clean: keep the DJ mixer in the green, because red lights only add distortion, and a distorting rig clears a floor. Watch booth monitor levels too: loud booths push DJs to overdrive the mains. NIOSH advises no more than about 15 minutes a day at 100 dBA, so offer earplugs and wear your own."
+      "text": "Club measurements typically average around 96 dBA, with busy peak hours at 100–105 dBA and C-weighted levels near 112–122 dBC; a dBC reading more than about 20 dB above the dBA reading is a sign of too much sub. UK guidance for audiences tops out near 107 dBA, with a peak limit of 140 dBC, but well-run clubs aim lower: many start near 95 dBA and peak at 100–103 dBA with live meters in view of the DJ, and some booths post a 100 dBA ceiling. Stay clean: keep the DJ mixer in the green, because going into the red only adds distortion, and a distorting system drives people off the floor. Watch booth monitor levels too: loud booths push DJs to overdrive the mains. NIOSH advises no more than about 15 minutes a day at 100 dBA, so offer earplugs and wear your own."
     },
     {
       "label": "Studio / streaming:",
@@ -296,7 +296,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Loudness",
         "live": "96–103 dBA Leq, venue caps",
-        "studio": "Often −9 to −6 LUFS-I, −2 dBTP (the loud end trades punch for level)"
+        "studio": "Often −10 to −6 LUFS-I, −2 dBTP (the loud end trades punch for level)"
       }
     ],
     "notes": []
@@ -307,15 +307,15 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Talk to the DJ before the set about levels, booth monitor level and where the red is.",
+      "text": "Talk to the DJ before the set about the overall level, the booth monitor level and where the mixer’s meters go into the red.",
       "bullet": true
     },
     {
-      "text": "Don’t let the kick and bass fight: sidechain, tune to key and choose who owns the sub.",
+      "text": "Don’t let the kick and bass fight: sidechain, tune to key and choose which one owns the sub.",
       "bullet": true
     },
     {
-      "text": "Avoid harsh hats and over-bright mixes; the ear is most sensitive around 2–5 kHz, so harshness there tires a loud crowd fast.",
+      "text": "Avoid harsh hats and over-bright mixes; the ear is most sensitive around 2–5 kHz, so at high volume, harshness there tires the crowd fast.",
       "bullet": true
     },
     {
@@ -323,7 +323,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "A common rotary-mixer habit is cutting the bass isolator fully on one deck while blending; make sure the system has headroom for when both basses meet.",
+      "text": "A common rotary-mixer habit is cutting the bass isolator fully on one deck while blending; make sure the system has headroom for the moments when both basslines play at once.",
       "bullet": true
     }
   ],

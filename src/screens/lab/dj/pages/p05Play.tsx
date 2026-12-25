@@ -29,13 +29,13 @@ import { SceneText } from '../art/sceneText';
 import { useBoothKit } from './shared';
 
 const TERMS = [
-  { term: 'Load', def: 'Put a track onto a deck. Depending on the player, loading onto a playing deck stops it or jumps straight into the new track — on air, either is a disaster (some players have a load-lock that refuses it). Load only onto the deck the crowd is not hearing.' },
+  { term: 'Load', def: 'Put a track onto a deck. Depending on the player, loading onto a playing deck stops it or jumps straight into the new track — on air, either is a disaster (some players have a load lock that refuses it). Load only onto the deck the crowd is not hearing.' },
   { term: 'Transport CUE', def: 'The player’s CUE button: a place in the track you come back to. Paused, it sets the point; playing, it jumps back there and stops. On most players you can also HOLD CUE to hear from the cue point — let go and it snaps back; press PLAY while holding to let it run. Not the same as the mixer’s headphone CUE.' },
   { term: 'On air', def: 'A deck the audience is hearing right now: playing, with its channel fader up and the crossfader letting it through.' },
   { term: 'Jog wheel', def: 'Turn it while paused to move through the track finely; push or drag its outer ring while playing to nudge the track a little. In VINYL mode, pressing the top plate grabs the track like a record — never rest your hand on it.' },
 ] as const;
 
-export const GOALS_PLAY = ['Put deck A on air', 'Load a track deck A can tempo-match', 'Play and pause it', 'Set a cue point', 'Jump back with CUE', 'Search the track', 'Recover the stopped music', 'Pass the check'] as const;
+export const GOALS_PLAY = ['Put deck A on air', 'Load a track that can match deck A’s tempo', 'Play and pause it', 'Set a cue point', 'Jump back with CUE', 'Search the track', 'Recover the stopped music', 'Pass the check'] as const;
 
 /** Can this track be tempo-matched to deck A (inside the ±8 % fader)? */
 function matchable(b: Booth, t: TrackId): { ok: boolean; why: string } {
@@ -43,7 +43,7 @@ function matchable(b: Booth, t: TrackId): { ok: boolean; why: string } {
   if (!A.track) return { ok: true, why: '' };
   if (t === A.track) return { ok: false, why: `${TRACKS[t].title} is the track already playing on deck A — choose a different one.` };
   const p = pitchFor(TRACKS[t].bpm, playedBpm(TRACKS[A.track].bpm, A.pitch));
-  if (Math.abs(p) <= PITCH_RANGE_PCT) return { ok: true, why: `${TRACKS[t].title} (${TRACKS[t].bpm} BPM) sits ${Math.abs(p).toFixed(1)} % from deck A’s ${TRACKS[A.track].bpm} — inside the ±8 % tempo fader.` };
+  if (Math.abs(p) <= PITCH_RANGE_PCT) return { ok: true, why: `${TRACKS[t].title} (${TRACKS[t].bpm} BPM) sits ${Math.abs(p).toFixed(1)} % from deck A’s ${TRACKS[A.track].bpm} — within the tempo fader’s ±8 % range.` };
   return { ok: false, why: `${TRACKS[t].title} is ${TRACKS[t].bpm} BPM, ${Math.abs(p).toFixed(0)} % away from deck A’s ${TRACKS[A.track].bpm}: this lab’s tempo fader only reaches ±8 %, so it cannot be matched. Read the BPM in the crate before you load.` };
 }
 
@@ -221,7 +221,7 @@ function PagePlay({ ctx }: { ctx: PageCtx }) {
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
-        <Do>First put deck A on air: press PLAY A — ON AIR on the readout strip reads DECK A. Then open BROWSE, switch to operating DECK B, and LOAD a track deck A can tempo-match (read the BPM in the crate).</Do>
+        <Do>First put deck A on air: press PLAY A — ON AIR on the readout strip reads DECK A. Then open BROWSE, switch to DECK B, and LOAD a track that can match deck A’s tempo (read the BPM in the crate).</Do>
         <P>The camera follows the deck you operate; the marker at the display’s top-right corner and ON AIR on the readout strip always say which deck the crowd hears. Glance at them before you press anything.</P>
       </Step>
       <Step n={3}>
@@ -229,7 +229,7 @@ function PagePlay({ ctx }: { ctx: PageCtx }) {
         <Note>Deck B’s channel fader is down, so the crowd never hears it while you prepare. Screen 7 shows how you hear it privately in your headphones first.</Note>
       </Step>
       <Step n={4}>
-        <Do>Put deck A on air, load the spare deck with a track that can match it, play and pause it, set a cue point, jump back to it with CUE, and search the track.</Do>
+        <Do>Put deck A on air, load the spare deck with a track that can match deck A’s tempo, play and pause it, set a cue point, jump back to it with CUE, and search the track.</Do>
         {loadMsg ? <Note tone={loadMsg.ok ? 'try' : 'safety'}>{loadMsg.text}</Note> : null}
         <GoalChips goals={goals.slice(0, 6)} latched={latched.slice(0, 6)} />
         <Note tone="try">Before a gig: organize your files at home and let the software analyze them (it reads each track’s tempo, beats and waveform ahead of time), set cue points, build playlists (the tracks for a set, in an order that makes sense to you), export them to a USB stick — and carry a second, tested stick. A streaming service may need an internet connection and may limit what you can do, so keep a tested set of local files as your backup.</Note>

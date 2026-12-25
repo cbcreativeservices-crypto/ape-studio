@@ -155,7 +155,7 @@ function buildRunSummary(
       if (est) warnings.add(estimateReportLine(i + 1, f, b?.unitIdx ?? defaultUnitIdx(f), est));
     }
     const marks = markedAt(i);
-    if (c.result.computeError) warnings.add(`Step ${i + 1} (${c.resolved.fn.name}) could not compute — check its inputs.`);
+    if (c.result.computeError) warnings.add(`Step ${i + 1} (${c.resolved.fn.name}) could not be worked out — check its inputs.`);
     // A refused step reports its refusal, never a figure beside it as a result.
     if (c.result.refused) {
       for (const o of refusalRows(c.result.outputs)) warnings.add(`Step ${i + 1} (${c.resolved.fn.name}): ${o.text}`);
@@ -736,7 +736,7 @@ export function CalcWorkflowRunScreen() {
     const ok = await shareImage.captureAndShare(shareRef.current, 'Workflow results');
     if (!ok) {
       // notify, not Alert.alert: RN-web's Alert is a no-op (B-018/B-062).
-      notify('Image sharing unavailable', 'Sharing as an image isn’t available on this device. SHARE AS TEXT works now.');
+      notify('Image sharing unavailable', 'Sharing as an image isn’t available on this device. You can use SHARE AS TEXT instead.');
     }
   });
 
@@ -1010,7 +1010,7 @@ export function CalcWorkflowRunScreen() {
                         <Text style={[styles.srcLabel, styles.srcLabelOverride]}>{cur.snapNotes[f.key]}</Text>
                       ) : null}
                       {estId && !onEst && !isImport && (cur.effRaw[f.key] ?? '') === '' ? (
-                        <Pressable style={styles.srcBtn} onPress={() => applyEstimate(f, estId)} accessibilityRole="button" accessibilityLabel={`${f.name}: I don’t know it. Use a typical untreated room, as a stated estimate`}>
+                        <Pressable style={styles.srcBtn} onPress={() => applyEstimate(f, estId)} accessibilityRole="button" accessibilityLabel={`${f.name}: I don’t know it. Use an estimate for a typical untreated room`}>
                           <Text style={styles.srcBtnText}>{estimateButton(estId)}</Text>
                         </Pressable>
                       ) : null}

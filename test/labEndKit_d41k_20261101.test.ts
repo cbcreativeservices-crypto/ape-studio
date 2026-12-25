@@ -17,6 +17,7 @@
  *   K8  De-Esser lists (and draws) the Smart Processors check, so LAB
  *       COMPLETE never shows above an unpassed certificate check.
  */
+// wording updated 2026-12-24, text audit
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -117,7 +118,7 @@ describe('K2 practice wording is true', () => {
   it('the complete progress lead no longer claims "Practicing never clears"', () => {
     const s = endLead(whatsLeft(PAGES, new Set(['a', 'b', 'c'])), { mode: 'progress', noun: 'page' });
     assert.doesNotMatch(s, /Practicing never clears/);
-    assert.match(s, /PRACTICE AGAIN clears nothing/);
+    assert.match(s, /PRACTICE AGAIN does not clear anything you have done/);
   });
   it('PagedLab (START OVER clears its ticks) tells its end screen', () => {
     const s = code('src/screens/lab/kit/PagedLab.tsx');

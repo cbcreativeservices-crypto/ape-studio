@@ -198,6 +198,7 @@ export function Ch7Trouble({ onAnswered, onInteractive, answers }: ChapterProps)
       case 'snare':
         return `A soft stroke (${Math.round(c.strike * 100)} %) gives no wire sound; the strainer sits at ${Math.round(sim.strainer * 100)} % and the heads are even.`;
       default:
+        if (sim.strikes === 0) return `SPREAD reads ${spread.toFixed(0)} ¢ before the first strike. Every time this drum is played, lug 2 drops a little and SPREAD climbs.`;
         return `SPREAD was 0 ¢ and now reads ${spread.toFixed(0)} ¢ after ${sim.strikes} strike${sim.strikes === 1 ? '' : 's'} — lug 2 drops a little every time the drum is played.`;
     }
   };
@@ -213,11 +214,11 @@ export function Ch7Trouble({ onAnswered, onInteractive, answers }: ChapterProps)
   };
   const hintFor = (id: SymptomId): string => {
     switch (id) {
-      case 'warble': return 'A beat between lug taps is lug-to-lug, not the resonant head.';
+      case 'warble': return 'A beat between lug taps points at lugs that do not match, not at the resonant head.';
       case 'choked': return 'Even lugs and a dead note point at what is INSIDE the drum.';
       case 'ring': return 'Even lugs and a long ring point at how the two heads sit against each other.';
       case 'snare': return 'Even heads and silent wires on a soft stroke point at the wire adjustment.';
-      default: return 'A head that was even and drifts on one lug is a rod that will not stay put.';
+      default: return 'A head that was even and then drifts at one lug points at a rod that will not stay put.';
     }
   };
 
@@ -278,7 +279,7 @@ export function Ch7Trouble({ onAnswered, onInteractive, answers }: ChapterProps)
     }
     const what = changed.length ? ` ${changed.join(', ')}.` : ' Nothing in the readouts moved.';
     if (!present) return `${fixInfo.label}: ${fixInfo.why}${what} Strike it — the symptom has cleared.`;
-    const side = lastFix === 'tighten' ? ' The drum is now a quarter turn higher than you left it — ↺ RESET CASE puts it back.' : lastFix === 'damp' ? ' The gel is still on the drum — ↺ RESET CASE takes it off.' : lastFix === 'reso' ? ' The resonant head is now 4 st above the batter — ↺ RESET CASE puts it back.' : '';
+    const side = lastFix === 'tighten' ? ' The drum is now a quarter turn tighter than before — ↺ RESET CASE puts it back.' : lastFix === 'damp' ? ' The damping is still on the drum — ↺ RESET CASE takes it off.' : lastFix === 'reso' ? ' The resonant head is now 4 st above the batter — ↺ RESET CASE puts it back.' : '';
     return `${fixInfo.label}: ${fixInfo.why}${what} FAULT reads STILL — not fixed yet.${side}`;
   };
   const firstRight = SYMPTOMS.filter((s) => sims[s.id].hypothesisRight === true).length;
@@ -306,11 +307,11 @@ export function Ch7Trouble({ onAnswered, onInteractive, answers }: ChapterProps)
             <>
               <SectionTitle>SYMPTOM → WHERE TO LOOK</SectionTitle>
               <CompareTable left="Symptom" right="Possible areas to investigate" rows={SYMPTOMS.map((s) => [s.title, s.areas.join(' · ')] as [string, string])} />
-              <Body>Every row has more than one possible cause. The strategy is always the same: LISTEN (strike, tap around the lugs, look at the hardware) → say WHERE you think it is → then FIX, and strike again. The next step puts five of these on the simulated drum in exactly that order.</Body>
+              <Body>Every row has more than one possible cause. The strategy is always the same: LISTEN (strike, tap around the lugs, look at the hardware), say WHERE you think the fault is, then FIX it and strike again. In the next step you work through all five symptoms on the simulated drum, each one in exactly that order.</Body>
               <SectionTitle>BY EAR, BY REFERENCE, BY DEVICE</SectionTitle>
               <Card>
-                <Point title="Tuning by ear">The method of Chapter 3: lug taps for evenness, the stroke from the seat for the sound. It is the skill everything else supports.</Point>
-                <Point title="Using a pitch reference">A keyboard, a tuner app, another drum: useful for repeating a setup or placing the toms in a key for a song. Optional — a drum's overtones are not in simple ratios, so the "note" is always a judgment.</Point>
+                <Point title="Tuning by ear">Use the method of Chapter 3: lug taps for evenness, and the stroke from the seat for the sound. Everything else supports this skill.</Point>
+                <Point title="Using a pitch reference">A keyboard, a tuner app or another drum is useful for repeating a setup or placing the toms in a key for a song. It is optional: a drum's overtones are not in simple ratios, so the "note" is always a judgment.</Point>
                 <Point title="Using a drum-tuning device">Tension-reading and pitch-reading devices help CONSISTENCY: the same numbers at every lug, the same setup next week. They do not hear the head relationship, the room or the music. The final judgment still comes from listening.</Point>
               </Card>
             </>
@@ -372,12 +373,12 @@ export function Ch7Trouble({ onAnswered, onInteractive, answers }: ChapterProps)
                     ? `Strike and listen; read SPREAD, BEAT and SUSTAIN.${c.tapsNeeded ? ` Tap at least ${c.tapsNeeded} lugs (pick a LUG, then ▶ TAP) and listen for the odd ones out.` : ''}${caseId === 'snare' ? ' The strike here is SOFT on purpose — the symptom is about soft strokes.' : ''} Possible areas: ${c.areas.join(', ')}.`
                     : !hypothesised
                       ? `Name the area you suspect. Your first answer is remembered for the review; the reply quotes the evidence either way.`
-                      : `A fix that only treats the symptom leaves FAULT at STILL; the right one clears it. ${caseId === 'ring' ? 'This case has two legitimate fixes.' : ''}${caseId === 'drift' ? ' Every strike moves one rod: evening the head is not the fix if it drifts again.' : ''}`}
+                      : `A fix that only treats the symptom leaves FAULT at STILL; the right one clears it. ${caseId === 'ring' ? 'This case has two legitimate fixes.' : ''}${caseId === 'drift' ? ' Every strike moves one rod: matching the lugs is not the fix if the head drifts again.' : ''}`}
                 </Point>
               </Card>
               <WhyCard title="CREDIT · and a fresh case">
                 {/* A case counts only when it was listened to (fix round 2026-11-14, S3 §2). */}
-                <Body><NeedsSoundTag />{` Clear all five cases — ${SYMPTOMS.length - cleared.size} still to clear. The review counts how many you named right on the first hypothesis. ↺ RESET CASE deals the case again for practice; credit stays.`}</Body>
+                <Body><NeedsSoundTag />{` Clear all five cases — ${SYMPTOMS.length - cleared.size} still to clear. The review counts how many you named correctly on your first guess. ↺ RESET CASE deals the case again for practice; credit stays.`}</Body>
                 <KeyButton label="↺ RESET CASE" onPress={resetCase} />
               </WhyCard>
             </>
@@ -394,15 +395,15 @@ export function Ch7Trouble({ onAnswered, onInteractive, answers }: ChapterProps)
               <YourRun lines={[
                 // "right on 0 of 0 named" read as a riddle to a learner who had not named one (novice audit 2026-11-14).
                 hypothesised_n ? `Cases cleared: ${cleared.size}; first guesses right: ${firstRight}.` : `Cases cleared: ${cleared.size}; you have not named a cause yet.`,
-                reached ? `Decisions: ${reached} reached, ${rightFirst} right first time.` : 'Decisions: none answered yet.',
+                reached ? `Decisions: ${reached} answered, ${rightFirst} right on the first try.` : 'Decisions: none answered yet.',
               ]} />
               <SectionTitle>SAY IT BEFORE YOU READ IT</SectionTitle>
               <RecallCard q="A drum will not hold tuning — name two hardware causes before you retune." a="A rod backing out under vibration (fit a nylon washer or lug lock); a worn washer, stripped insert or damaged lug." />
-              <RecallCard q="A tom warbles. What do you do BEFORE touching a rod?" a="Strike and listen, tap around every lug, read the spread and the beat — then even the odd lugs. A gel hides the warble; it does not cure it." />
+              <RecallCard q="A tom warbles. What do you do BEFORE touching a rod?" a="Strike and listen, tap around every lug, read the spread and the beat — then bring the odd lugs into line with the rest. A gel hides the warble; it does not cure it." />
               <RecallCard q="What is a tuning device for, and what is it not for?" a="Consistency — the same numbers at every lug, the same setup next week. It does not hear the head relationship, the room or the music; the ear decides." />
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
-                <Body>• Listen → name the area → fix. Every symptom has several possible causes.</Body>
+                <Body>• Listen, name the area, then fix it. Every symptom has several possible causes.</Body>
                 <Body>• Devices give consistency; a pitch reference is optional; the ear decides.</Body>
               </Card>
               <KeyTerms terms={DRUM_KEY_TERMS.trouble} />

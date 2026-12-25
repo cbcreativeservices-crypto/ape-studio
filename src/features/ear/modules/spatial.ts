@@ -69,17 +69,17 @@ const VARIANTS: M6Variant[] = [
   },
   {
     key: 'right', label: 'Right',
-    truth: 'Panned far right — the mirror image.',
+    truth: 'Panned far right — the left ear still gets the sound, about 18 dB quieter.',
     make: (m) => pan(m, 0.85),
   },
   {
     key: 'center', label: 'Centered (mono)',
-    truth: 'Identical channels — a single centered source IS mono: correlation 1.0. Same thing, two names.',
+    truth: 'Both channels are identical. A single centered source is the same thing as mono (correlation 1.0).',
     make: (m) => toStereo(m),
   },
   {
     key: 'wide', label: 'Wide',
-    truth: 'Decorrelated side content raised to about 3 dB under the mid — the image spills outward, yet the sides still agree more than they differ (correlation about +0.3), so it stays mono-safe.',
+    truth: 'The side signal (what differs between left and right) sits about 3 dB under the mid (what they share). The image spreads outward, yet left and right still agree more than they differ (correlation about +0.3), so it stays mono-safe.',
     make: (m) => sideAt(decorrelate(m), WIDE_SIDE_DB),
   },
   {
@@ -92,7 +92,7 @@ const VARIANTS: M6Variant[] = [
   },
   {
     key: 'oop', label: 'Out of phase',
-    truth: 'One channel polarity-flipped: correlation −1. On headphones it feels in-head and diffuse; the dramatic cancellation is a SPEAKER phenomenon.',
+    truth: 'One channel has its polarity flipped, so the correlation is −1. On headphones it sounds spread out and inside your head. On speakers, the two sides strongly cancel each other.',
     make: (m) => invertChannel(toStereo(m), 'r'),
   },
 ];
@@ -101,13 +101,13 @@ export const M6_STEREO: EarModule = {
   id: 'stereo',
   num: '6',
   title: 'Stereo Recognition',
-  blurb: 'Left, right, centered, wide, narrow, out of phase — read the image with your eyes closed.',
+  blurb: 'Left, right, centered, wide, narrow, out of phase — close your eyes and hear where the sound sits.',
   phones: 'required',
   playbackNote: 'Phone speakers collapse the image — scoring needs headphones.',
   // NEW COPY
   listenFor: 'Close your eyes. Where is the sound: one side, dead center, spread wide, huddled in the middle, or floating inside your head?',
   levels: 4,
-  levelNames: ['Left / right / centered', '+ wide / narrow', '+ out of phase', 'Which is wider?'],
+  levelNames: ['Left / right / centered', 'Adds wide / narrow', 'Adds out of phase', 'Which is wider?'],
   makeTrial: (level, seed) => {
     const rng = rngFor(seed);
     const m = scene(rng);
@@ -125,11 +125,11 @@ export const M6_STEREO: EarModule = {
         question: 'Which clip is wider?',
         answers: [{ label: 'A' }, { label: 'B' }],
         correct: wideFirst ? 0 : 1,
-        reveal: 'Same scene, different mid/side ratio — here, width is set by the side level against the mid.',
+        reveal: 'Both clips use the same sound. The wider one has more side signal (what differs between left and right) compared with its mid (what they share).',
         seeIt: {
           kind: 'gonio',
           clips: [0, 1],
-          caption: 'Thin upright line = mono-ish, broader cloud = wider. Correlation is the number engineers watch: wide but positive is healthy.',
+          caption: 'A thin upright line is close to mono; a broader cloud is wider. Engineers watch the correlation number: it should stay positive, even in a wide image.',
         },
       };
     }

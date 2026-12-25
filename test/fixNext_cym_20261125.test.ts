@@ -17,6 +17,7 @@
  *  18  Plate SECOND TONE: every readout describes the same tone
  *  23  Plate slow motion slows the sand
  *  24  Harmonics: RATIO / FREQ describe the shown ladder
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -367,7 +368,7 @@ describe('18 · SECOND TONE: RESPONSE, MODE and RES describe the same tone', () 
     const target = ex.find((m: { hz: number }) => at(m.hz / 2, DAMPS.Low).state === 'between')!;
     const state = { studio: 'plate', spec: plate, hz: target.hz / 2, amplitude: 0.3, view: 'heat', multi: 'oct', sandCount: 1, sandSize: 1, friction: 0.4 };
     const row = (PF.patternReadout(state as never).rows as { k: string; v: string }[]).find((r) => r.k === 'Resonance')!.v;
-    assert.ok(row.startsWith('tone B ('), row);
+    assert.ok(row.startsWith('second tone ('), row);
     assert.match(row, / · AT · mode /);
     assert.match(row, new RegExp(`strength ${Math.round(at(target.hz, DAMPS.Low).strength * 100)} %$`));
     const one = (PF.patternReadout({ ...state, multi: 'off' } as never).rows as { k: string; v: string }[]).find((r) => r.k === 'Resonance')!.v;

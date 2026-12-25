@@ -48,8 +48,8 @@ import { PEAK_RED } from './shared';
 const TERMS = [
   { term: 'Audio connection', def: 'Carries the sound itself: the drum machine’s OUT L / R into a mixer channel. Without it the crowd hears nothing, whatever the clock does.' },
   { term: 'MIDI control', def: 'Messages, not sound: notes, knob moves, start and stop. A MIDI cable can carry them; it never carries audio.' },
-  { term: 'Clock / sync', def: 'MIDI clock is 24 ticks a beat from a leader, so a follower plays the leader’s tempo. It sets the tempo, not where bar 1 is — the START does that. Some software and devices sync over a network instead, the same idea.' },
-  { term: 'TRS-MIDI', def: 'MIDI on a 3.5 mm jack. Most gear uses one of two wirings (type A or type B): a lead of the wrong type fits but delivers nothing. Check which your device uses.' },
+  { term: 'Clock / sync', def: 'MIDI clock is 24 ticks a beat from a leader, so a follower plays the leader’s tempo. It sets the tempo, not where bar 1 is — the START does that. Some software and devices sync over a network instead, but the idea is the same.' },
+  { term: 'TRS-MIDI', def: 'MIDI on a 3.5 mm jack. Most gear uses one of two wirings (type A or type B): a cable of the wrong type fits but delivers nothing. Check which your device uses.' },
 ] as const;
 
 export const GOALS_HYBRID = ['Clock in: the drum machine follows deck A', 'Its bar 1 on deck A’s one', 'Its audio in the room', 'Move deck A’s tempo: it follows', 'On your own: armed start, still on the one', 'Fix the ignored clock', 'Pass the check'] as const;
@@ -144,7 +144,7 @@ function ClockTray() {
           <LabChip key={String(c)} label={c === 'OFF' ? 'OFF' : `CH ${c}`} selected={dm.clockSrc === c} onPress={() => set({ clockSrc: c })} compact />
         ))}
       </Row>
-      <Row head="THE LEAD FROM MIDI OUT TO THE DRUM MACHINE">
+      <Row head="THE CABLE FROM MIDI OUT TO THE DRUM MACHINE">
         {(['DIN', 'TRS_A', 'TRS_B', 'USB', 'NONE'] as const).map((c) => (
           <LabChip key={c} label={c === 'NONE' ? 'UNPLUG' : CLOCK_CABLES[c].label} selected={dm.cable === c} onPress={() => set({ cable: c })} compact />
         ))}
@@ -224,10 +224,10 @@ function AudioTray() {
   return (
     <View style={styles.tray}>
       <Row head="CH 2’S LINE INPUTS GET">
-        <LabChip label="DECK B (its RCA leads)" selected={!dm.audio} onPress={() => patch(false)} compact />
+        <LabChip label="DECK B (its RCA cables)" selected={!dm.audio} onPress={() => patch(false)} compact />
         <LabChip label="THE DRUM MACHINE’S OUT L / R" selected={dm.audio} onPress={() => patch(true)} compact />
       </Row>
-      <TrayNote tone="fine">Move a lead with CH 2’s fader DOWN — a live input buzzes as the plug goes in.</TrayNote>
+      <TrayNote tone="fine">Move a cable with CH 2’s fader DOWN — a live input buzzes as the plug goes in.</TrayNote>
       <Row head={`CH 2 FADER ${Math.round(b.ch[2].fader * 100)}% · CUE 2 ${b.ch[2].cue ? 'ON' : 'OFF'}`}>
         <LabChip label="DOWN" selected={b.ch[2].fader <= 0.02} onPress={() => f2(0)} compact />
         <LabChip label="UP 70%" selected={Math.abs(b.ch[2].fader - 0.7) < 0.02} onPress={() => f2(0.7)} compact />
@@ -356,13 +356,13 @@ function PageHybrid({ ctx }: { ctx: PageCtx }) {
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
-        <Do>Open CLOCK: set the mixer’s CLOCK switch to CH 1, the lead to 5-PIN MIDI, and the drum machine to EXTERNAL. Play deck A (START): MACHINE reads deck A’s tempo, and the step lights run.</Do>
-        <P>It follows — but the crowd hears nothing: the clock cable carries no sound. Open AUDIO, give CH 2’s LINE inputs to the drum machine, and bring CH 2 up.</P>
+        <Do>Open CLOCK: set the mixer’s CLOCK switch to CH 1, the cable to 5-PIN MIDI, and the drum machine to EXTERNAL. Play deck A (START): MACHINE reads deck A’s tempo, and the step lights run.</Do>
+        <P>Now the drum machine follows, but the crowd hears nothing: the clock cable carries no sound. Open AUDIO, give CH 2’s LINE inputs to the drum machine, and bring CH 2 up.</P>
         {startNote ? <Note tone="try">{startNote}</Note> : null}
       </Step>
       <Step n={3}>
-        <P>Clock sets the tempo, not the bar. Press PLAY NOW off the beat and read ITS BAR 1: in tempo, out of phase. STOP, and use START ON THE NEXT BAR. Then slide TEMPO A: the drum machine follows, tick for tick.</P>
-        <Note>Real setups differ: which device leads, whether start and stop are sent, how many ticks a beat an analog sync uses, and whether sync runs over MIDI, USB through a computer, or a network. Check both manuals. A clock from a mixer’s beat counter is only as good as its BPM reading: if the counter reads half or double time (Screen 11), the follower does too.</Note>
+        <P>The clock sets the tempo, not where the bar starts. Press PLAY NOW off the beat and read ITS BAR 1: in tempo, out of phase. STOP, and use START ON THE NEXT BAR. Then slide TEMPO A: the drum machine follows, tick for tick.</P>
+        <Note>Real setups differ: which device leads, whether start and stop are sent, how many ticks per beat analog sync uses, and whether sync runs over MIDI, USB through a computer, or a network. Check both manuals. A clock from a mixer’s beat counter is only as good as its BPM reading: if the counter reads half or double time (Screen 11), the drum machine runs at that wrong tempo too.</Note>
       </Step>
       <Step n={4}>
         <Do>Get the drum machine following deck A, with its bar 1 on the one, its audio in the room, and still following when deck A’s tempo moves.</Do>
@@ -370,10 +370,10 @@ function PageHybrid({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <EvidenceCheck
-          eyebrow="ON YOUR OWN"
+          eyebrow="YOUR TURN"
           task="with the clock in and the drum machine on EXT, start it with START ON THE NEXT BAR, then move deck A’s tempo by 1 % or more — ITS BAR 1 must stay ON THE ONE."
           met={ownDone}
-          explain="The armed start puts its bar 1 on deck A’s one, and the clock keeps it there tick for tick, however the leader’s tempo moves."
+          explain="The armed start puts the drum machine’s bar 1 on deck A’s one, and the clock keeps it there tick for tick, however the leader’s tempo moves."
         />
         <EvidenceCheck
           task="set the drum machine to INTERNAL with its own tempo at least 0.5 BPM away from deck A’s, start it with START ON THE NEXT BAR, and watch ITS BAR 1 until it has drifted a quarter of a beat."
@@ -387,12 +387,12 @@ function PageHybrid({ ctx }: { ctx: PageCtx }) {
           }}
           met={driftSeen.current}
           progress={drift ? `ITS BAR 1: ${phaseText}` : null}
-          explain="On its own clock nothing makes it follow: 0.6 BPM apart, for example, is 0.6 beats a minute — a flam within seconds, half a beat off within a minute. EXTERNAL clock from the leader is the cure."
+          explain="On its own clock, the drum machine has nothing to follow. If the two tempos are 0.6 BPM apart, for example, it drifts 0.6 beats every minute: you hear a flam (a doubled kick) within seconds, and it is half a beat off within a minute. The cure is to set the drum machine to EXTERNAL, so it follows the leader’s clock."
           onMet={() => setCheck(true)}
         />
         <FaultCard
           title="THE DRUM MACHINE IGNORES THE CLOCK"
-          symptom="Deck A plays, the mixer’s CLOCK is on CH 1 and a lead is in — but the drum machine reads EXT · NO CLOCK and will not run."
+          symptom="Deck A plays, the mixer’s CLOCK is on CH 1 and a MIDI cable is plugged in — but the drum machine reads EXT · NO CLOCK and will not run."
           start={() => {
             void audio.requestSound();
             updateBooth((b, t) => {
@@ -401,7 +401,7 @@ function PageHybrid({ ctx }: { ctx: PageCtx }) {
             });
           }}
           fixed={dm.sync === 'EXT' && bpm != null /* a clock that ARRIVES and carries a tempo (toddler P1 2026-12-01: CLOCK on an empty CH 2 read Fixed over NO CLOCK) */}
-          hints={['Read the callout at the drum machine’s MIDI IN: does any clock arrive?', 'The lead is a TRS-MIDI of type B; this drum machine uses type A. The plug fits — the wiring does not.', 'Open CLOCK and use a type A cable, or a 5-pin MIDI cable into the DIN input.']}
+          hints={['Read the callout at the drum machine’s MIDI IN: does any clock arrive?', 'This is a type B TRS-MIDI cable; the drum machine uses type A. The plug fits — the wiring does not.', 'Open CLOCK and use a type A cable, or a 5-pin MIDI cable into the DIN input.']}
           why="MIDI on a 3.5 mm jack comes in more than one wiring, most often type A or B. The wrong one fits perfectly and delivers nothing — like a USB cable between two USB devices with no computer (host) to run the link. When a follower will not follow, check what actually ARRIVES before touching the tempo."
           onFixed={() => setFaultFixed(true)}
         />

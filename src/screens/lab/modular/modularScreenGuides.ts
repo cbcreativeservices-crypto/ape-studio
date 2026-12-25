@@ -49,14 +49,14 @@ export const MODULAR_SCREEN_GUIDES: Record<ModularScreenId, ScreenGuide> = {
     },
     seeing: [
       'THE PATCH: seven modules. CONTROL SOURCES (CV): SEQ, LFO, ENV. Sound: TONE, FILTER, VOLUME, OUT.',
-      'Amber cables carry sound; a cable in its source’s color (SEQ red, LFO blue, ENV green) carries control. When it runs, the ENV light shows the envelope; the lit SEQ step is sounding.',
+      'Amber cables carry sound; a cable in its source’s color (SEQ red, LFO blue, ENV green) carries control. As sound plays, the ENV light shows the envelope; the lit SEQ step is playing.',
       'Under the case, THE VOICE, AS SOUND: the 110 Hz note’s harmonics as bars under the filter’s dashed curve. Gray bars: filtered out.',
     ],
     control: [
       '▶ in the header plays the drone (SEQ off; with PLUCK, one pluck, then silence) or runs the sequence (SEQ on); ■ stops it. The CUTOFF fader sets the filter’s cutoff, 250 Hz to 8.0 kHz.',
-      'PATCH picks RAW DRONE, ACID BASS, WOBBLE, VIBRATO LEAD or TREMOLO, each with its reason. VCO picks SAW, SQUARE, TRI or SINE.',
+      'PATCH picks RAW DRONE, ACID BASS, WOBBLE, VIBRATO LEAD or TREMOLO, and explains each one. VCO picks SAW, SQUARE, TRI or SINE.',
       'The readouts echo the keys: PATCH (or CUSTOM), VCO, RES, LFO (route or OFF), SEQ (rate or OFF).',
-      'MOD: RES 0 / ½ / MAX. Envelope PLUCK, PAD or ORGAN, with ENV→VCF OFF, +50% or +100%. LFO 0.5, 2 or 6 Hz, DEPTH 0 / ½ / MAX, sent OFF, →PITCH, →CUTOFF or →AMP.',
+      'MOD: RES 0 / ½ / MAX. Envelope PLUCK, PAD or ORGAN, with ENV→VCF OFF, +50% or +100%. LFO 0.5, 2 or 6 Hz, DEPTH 0 / ½ / MAX, route OFF, →PITCH, →CUTOFF or →AMP.',
       'SEQ: SEQ ON/OFF, 2/s, 4/s or 8/s, and eight steps (tap to cycle, ✕ = rest). Tap a module, or long-press a key, for its lesson entry.',
     ],
     changes: [
@@ -82,10 +82,10 @@ export const MODULAR_SCREEN_GUIDES: Record<ModularScreenId, ScreenGuide> = {
   learn: {
     intro: {
       learning: 'The vocabulary of a synth voice (VCO, VCF, VCA, ADSR, LFO, CV, cutoff, resonance) and why one LFO can give vibrato, a wobble or tremolo.',
-      start: 'Open COMMON MISTAKES and read the line on filtering a sine. Then switch to EXPLORE, pick VCO SINE, tap ▶ and ride CUTOFF to hear it.',
+      start: 'Open COMMON MISTAKES and read the line on filtering a sine. Then switch to EXPLORE, pick VCO SINE, tap ▶ and move CUTOFF up and down to hear it.',
     },
     seeing: [
-      'This is the guided lesson for this lab, as one page to read. Nothing here plays.',
+      'This is the guided lesson for this lab, as one page to read. Only ▶ in the header plays or stops the sound.',
       'First, what the voice is. Then CONTROLS: the display, VCO, VCF, ENV, LFO, SEQ, VCA, OUT, and the five patches from RAW DRONE to TREMOLO.',
       'Then COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT: the signal path and the modulation routes, one line each.',
     ],
@@ -95,17 +95,17 @@ export const MODULAR_SCREEN_GUIDES: Record<ModularScreenId, ScreenGuide> = {
       'On EXPLORE, tap a module in the case, long-press a dock key or a readout, or tap the ⓘ on the readout strip, to open just that entry.',
     ],
     changes: [
-      'Open CONTROLS and read it beside EXPLORE: each module entry is a module in THE PATCH.',
+      'Open CONTROLS and compare it with EXPLORE: each module entry matches a module in THE PATCH.',
       'Each patch entry says which routing makes that sound, and why.',
-      'Several COMMON MISTAKES lines mix up what a signal does: a filter on a sine, the loudness envelope taken for the filter envelope, an LFO on the wrong destination.',
+      'Several COMMON MISTAKES lines are about mixing up what a signal does: a filter on a sine, the loudness envelope taken for the filter envelope, an LFO on the wrong destination.',
     ],
     teaches: [
       'The words of a synth voice: VCO, VCF, VCA, ADSR, LFO, sequencer, CV, cutoff, resonance.',
       'Why the same LFO gives vibrato, a wobble or tremolo.',
-      'Why the envelope shapes loudness through the VCA, and brightness too only when it is routed to the VCF.',
+      'Why the envelope always shapes loudness through the VCA, but shapes brightness only when it is also routed to the VCF.',
     ],
     tryThis: [
-      'Open COMMON MISTAKES and read the line on filtering a sine, then on EXPLORE pick VCO SINE, tap ▶ and ride CUTOFF: the tone hardly changes.',
+      'Open COMMON MISTAKES and read the line on filtering a sine, then on EXPLORE pick VCO SINE, tap ▶ and move CUTOFF up and down: the tone hardly changes.',
       'Open PRO TIPS and read the line on building a bass, then on EXPLORE tap PATCH → ACID BASS and ▶: RES reads MAX, SEQ 8/s, and a green cable runs from ENV to the VCF.',
     ],
   },
@@ -113,17 +113,17 @@ export const MODULAR_SCREEN_GUIDES: Record<ModularScreenId, ScreenGuide> = {
   // ── CHECK — LabShell's understanding check + the FINISH link ──────────────
   check: {
     intro: {
-      learning: 'A review of the synth voice: what a filter needs to work on, where an LFO can go, how brightness can follow a note, and the audio path’s order.',
+      learning: 'A review of the synth voice: what a filter needs from a wave, where an LFO can go, how brightness can follow a note, and the audio path’s order.',
       start: 'Read each question and tap an answer. If one stumps you, switch to LEARN and reread that idea, then come back.',
     },
     seeing: [
-      'CHECK YOUR UNDERSTANDING for this lab: four questions on a filtered sine, an LFO moved, a note that starts bright and darkens, and the order of the audio path.',
+      'CHECK YOUR UNDERSTANDING for this lab: four questions on a filtered sine, an LFO sent somewhere new, a note that starts bright and darkens, and the order of the audio path.',
       'Above them, you see how many are still to get right; a ✓ replaces a question’s number once it is right.',
-      'Below them, FINISH · SEE WHAT’S LEFT › opens Where you are: the check’s status and the way back to labs.',
+      'Below them, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows the check’s status and the way back to labs.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
-      'A right answer locks in, and its explanation stays to read.',
+      'A right answer locks in, and its explanation stays on screen for you to read.',
       'Use the tabs under the title to go back to LEARN or EXPLORE to look something up; answers already right stay right. If you leave the lab before every answer is right, the check starts over.',
     ],
     changes: [

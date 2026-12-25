@@ -30,7 +30,7 @@ import { F11_START } from './model.ts';
 import { V2 } from './art';
 
 /** The calibrator line, exact (F11 L40). */
-const CAL_SAFETY = 'A 94 or 114 dB calibrator makes a high level inside its coupler: it goes on a capsule, never to a person’s ear, and it is not a sound effect.';
+const CAL_SAFETY = 'A 94 or 114 dB calibrator makes a high level inside its coupler: it goes on a capsule, never to a person’s ear, and its tone must never be used as a sound effect.';
 
 function F11Sound({ lesson, answers, onAnswered }: PageProps) {
   const field = useFieldStep({
@@ -41,7 +41,7 @@ function F11Sound({ lesson, answers, onAnswered }: PageProps) {
     notes: {
       freeField: 'One loudspeaker, one direction: the wavefronts come straight at the grid at 0°. Turn the angle — at 10 kHz the capsule is not much smaller than a wavelength, so where the sound comes from changes what it reads. That is why a free-field mic is pointed as its data says.',
       pressure: 'Sealed in the calibrator’s coupler there is no direction at all: the same pressure all over the diaphragm. The cavity, the seal and the adapter are what matter here.',
-      random: 'In a reverberant room sound arrives from many directions at once. A random-incidence mic is made for that — as far as a real room is diffuse, which is never at every frequency.',
+      random: 'In a reverberant room sound arrives from many directions at once. A random-incidence mic is made for sound that arrives equally from every direction. A real room only comes close to that, and never at every frequency.',
     },
     after: 'Three fields, three responses. Each mic is made for one; with the correction its data gives, it can serve another.',
   });
@@ -66,8 +66,8 @@ function F11Sound({ lesson, answers, onAnswered }: PageProps) {
 
 const F11Before = makeBeforePage({
   points: [
-    { title: 'THE QUESTION FIRST', text: 'Write it down before choosing hardware: a level at a stated position, a room’s decay, a loudspeaker’s response, or a before-and-after comparison. Note the levels and frequencies involved, the source’s state, the weighting and averaging, the field, the position and the aim. For a claim someone will rely on, get the method and its instrument requirements before you start.' },
-    { title: 'THE POWER PATH', text: 'A prepolarized capsule carries its own charge; one that does not needs its own polarizing supply. A prepolarized one most often runs from a constant-current input. Neither one simply works on plain 48 V phantom — though many all-in-one test mics are built for phantom, where the maker says so. Use the exact adapter or unit the maker approves. Do not try out pinouts or power a sensor you have not checked. Switch off, or follow the gear’s own steps, before you swap preamps and sensors.' },
+    { title: 'THE QUESTION FIRST', text: 'Write it down before choosing hardware: a level at a stated position, a room’s decay, a loudspeaker’s response, or a before-and-after comparison. Note the levels and frequencies involved, how the source is running, the weighting and averaging, the field, the position and the aim. For a claim someone will rely on, get the method and its instrument requirements before you start.' },
+    { title: 'THE POWER PATH', text: 'A prepolarized capsule carries its own charge; a capsule without that charge needs a separate polarizing supply. A prepolarized one most often runs from a constant-current input. Neither one simply works on plain 48 V phantom. Many all-in-one test mics are built for phantom, but use it only where the maker says so. Use the exact adapter or unit the maker approves. Do not try out pinouts or power a sensor you have not checked. Switch off, or follow the gear’s own steps, before you swap preamps and sensors.' },
     { title: 'THE CALIBRATOR', text: 'Check its identity, battery and calibration status, and that it fits this capsule and grid — a 1/4 in capsule needs its adapter. Use the level and tone it states — most give 94 or 114 dB at 1 kHz; a pistonphone (a piston-driven calibrator) uses 250 Hz.' },
     { title: 'MODEST LEVELS', text: 'Use modest demonstration levels. Do not expose anyone to a loudspeaker, siren or impulse merely to prove a meter works — and never raise a level just to make a meter respond.' },
   ],
@@ -87,7 +87,7 @@ function F11Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       title: 'Build the chain',
       badge: 'The chain, top to bottom · a red dashed cable = a refused join · choose each link in the dock',
       looking: 'A measurement chain',
-      prompt: 'Pick a QUESTION, then each link in the dock — capsule, power, input, its record. A wrong join is refused, with why.',
+      prompt: 'Pick a QUESTION, then each link in the dock — capsule, power, input, its record. A wrong join is refused, and the lab tells you why.',
       done: 'This chain answers the question.',
     },
   });
@@ -100,7 +100,7 @@ function F11Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       badge: 'Which response and which aim for each field · amber = check the correction for this field',
       looking: 'Field and response',
       prompt: 'Pick a QUESTION — a loudspeaker test, a coupler, a reverberant room — then the mic’s RESPONSE and how it is set up (AIM).',
-      done: 'A sound match.',
+      done: 'A good match.',
     },
   });
   const steps: MikingStep[] = [
@@ -112,7 +112,7 @@ function F11Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       answers,
       onAnswered,
       <Card>
-        <Point title="BY PROPERTY, NOT BY BRAND">Choose the capsule size for the level and frequency range, the field response for the field, the power path the maker approves, and an input you can check with the calibrator. A sensitivity belongs to its own chain and record; a dBFS number on a recorder is not a sound level.</Point>
+        <Point title="BY PROPERTY, NOT BY BRAND">Choose the capsule size for the level and frequency range, the field response for the field, the power path the maker approves, and an input you can check with the calibrator. A sensitivity figure belongs to one chain and its record; a dBFS number on a recorder is not a sound level.</Point>
       </Card>,
     ),
   ];
@@ -126,12 +126,12 @@ function F11Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
   const keep = useKeepAwayStep({
     words: {
       title: 'Keep back',
-      badge: 'From above · amber = the direct sound · blue dashes = the copy off your body · your method sets the ring’s real size',
+      badge: 'From above · amber = the direct sound · blue dashes = the reflection off your body · your method sets the ring’s real size',
       looking: 'You, the mic and the loudspeaker',
       prompt: 'Drag DISTANCE: start close behind the capsule, then step back outside the ring.',
-      inside: 'Close behind the capsule your body is a reflector in the field you are measuring: its copy arrives soon after the direct sound and not far below it.',
-      outside: 'Outside the ring your copy arrives later and weaker. Monitor from here, and keep the stand and the cable where you will not touch them during a reading.',
-      note: 'A simplified picture: one reflection off your chest, sound spreading in straight lines; a body also absorbs and scatters, so the real copy is weaker still. The ring’s radius is drawn at 1 m — the method gives the real one.',
+      inside: 'Close behind the capsule your body is a reflector in the field you are measuring: its reflection arrives soon after the direct sound and is not much quieter.',
+      outside: 'Outside the ring your body’s reflection arrives later and weaker. Monitor from here, and keep the stand and the cable where you will not touch them during a reading.',
+      note: 'A simplified picture: one reflection off your chest, sound spreading in straight lines; a body also absorbs and scatters, so the real reflection is weaker still. The ring’s radius is drawn at 1 m — the method gives the real one.',
     },
     speaker: F11_SPK,
     v2: V2,
@@ -147,8 +147,8 @@ function F11Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
       answers,
       onAnswered,
       <Card>
-        <Point title="ON A BENCH OR IN A LAB">Control the source’s level and state, the air handling and the reflections as the method requires. Change one position or condition at a time; repeat the baseline; log when the room, the operator or the aim changed.</Point>
-        <Point title="IN A VENUE">Measure where the question is. Coordinate test levels and timing with the operator and the venue; keep stands and cables out of public routes. The measurement mic goes to the analyzer only — never back to the PA.</Point>
+        <Point title="ON A BENCH OR IN A LAB">Control the source’s level and operating mode, the air handling and the reflections as the method requires. Change one position or condition at a time; repeat the baseline; log when the room, the operator or the aim changed.</Point>
+        <Point title="IN A VENUE">Measure in the place your question is about. Coordinate test levels and timing with the operator and the venue; keep stands and cables out of public routes. The measurement mic goes to the analyzer only — never back to the PA.</Point>
       </Card>,
     ),
   ];

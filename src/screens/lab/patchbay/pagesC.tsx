@@ -132,7 +132,7 @@ function PageStudioBay({ ctx }: { ctx: PageCtx }) {
       {chips}
       <Body>
         Notice the layout logic: recording paths, mic pres, and monitoring live on half-normal pairs. The two processor pairs
-        are wired THRU — a later page shows exactly why that choice is a safety rule, not a style.
+        are wired THRU — a later page shows exactly why that choice is a safety rule, not a matter of taste.
       </Body>
     </PatchbayRack>
   );
@@ -170,7 +170,7 @@ function PageZeroCables({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Lead>
-        Look at this bay: not one patch cord anywhere. And yet — recording runs, the pres feed the console, the monitors play.
+        Look at this bay: not one patch cord anywhere. But the recording still runs, the mic pres still feed the console, and the monitors still play.
         Where are the connections?
       </Lead>
       <BayLegend />
@@ -178,7 +178,7 @@ function PageZeroCables({ ctx }: { ctx: PageCtx }) {
         <Text style={local.big}>A properly designed normalled patchbay runs its standard signal path with ZERO front-panel cables.</Text>
         <Body>
           Patch cords are not there to make every routine connection — they exist to CHANGE the default routing when a session
-          needs something unusual. The normals do the everyday work silently.
+          needs something unusual. The normals handle the everyday connections on their own.
         </Body>
       </Card>
       <UnderstandingCheck
@@ -190,11 +190,11 @@ function PageZeroCables({ ctx }: { ctx: PageCtx }) {
           'The console routes around the patchbay automatically',
         ]}
         correct={0}
-        explain="Six of the eight pairs carry their route on internal normal contacts — the connections you just revealed. The bay IS the wiring."
+        explain="Six of the eight pairs carry their route on normal contacts inside the bay. SHOW THE INVISIBLE NORMALS draws those connections for you."
         wrong={[
           undefined,
           'Every one of those device connections runs THROUGH the bay’s rear — that is the whole point. What connects top rear to bottom rear inside?',
-          'That was the THRU pair’s truth, not the normalled studio’s. Turn on SHOW THE INVISIBLE NORMALS and look again.',
+          'That is true of a THRU pair, but not of the normalled pairs in this bay. Turn on SHOW THE INVISIBLE NORMALS and look again.',
           'Nothing routes around it — the default routes live INSIDE it. Reveal them.',
         ]}
         onCorrect={() => setSolved(true)}
@@ -227,9 +227,9 @@ function PageOverpatch({ ctx }: { ctx: PageCtx }) {
       <Lead>Two professional words for what you have been doing all along:</Lead>
       <Card tone="math">
         <Eyebrow>NORMAL PATH</Eyebrow>
-        <Body>The connection the studio makes automatically — A → B with an empty bay.</Body>
+        <Body>The connection the studio makes automatically: with an empty bay, A (CONSOLE OUT 1) feeds B (INTERFACE IN 1).</Body>
         <Eyebrow>OVERPATCH</Eyebrow>
-        <Body>A patch cord that CHANGES that normal path — C now feeds B instead of A.</Body>
+        <Body>A patch cord that CHANGES that normal path: C (the synth) now feeds B, and A no longer does.</Body>
       </Card>
       <PairStatus
         state={state}
@@ -243,8 +243,8 @@ function PageOverpatch({ ctx }: { ctx: PageCtx }) {
       />
       {chips}
       <Body>
-        In a larger studio you will hear it exactly like this: “the tape returns are NORMALLED to the monitor path — OVERPATCH
-        line 3 if you need the drum machine.” You now speak the language.
+        In a larger studio you may hear someone say: “The tape returns are NORMALLED to the monitor path — OVERPATCH
+        line 3 if you need the drum machine.” Now you know what both words mean.
       </Body>
     </PatchbayRack>
   );
@@ -315,7 +315,7 @@ function PageProcessorChain({ ctx }: { ctx: PageCtx }) {
     >
       <Lead>
         The classic patch every engineer learns first: put an outboard compressor INTO an existing path — then take it out
-        again without re-wiring anything. TWO cables make the chain: ① SEND and ② RETURN — follow their numbers through both
+        again without re-wiring anything. TWO cables make the chain: ① SEND and ② RETURN. Tap VIEW to switch pairs, and follow the numbers through both
         diagrams.
       </Lead>
       <PairStatus
@@ -338,14 +338,13 @@ function PageProcessorChain({ ctx }: { ctx: PageCtx }) {
         caption={
           inserted
             ? 'The THRU processor pair, cabled in: ① feeds COMP IN below; COMP OUT rides ② back to the console.'
-            : 'The processor pair at rest: THRU, nothing connected, its output idle — the compressor waits until it is invited.'
+            : 'The processor pair at rest: THRU, nothing connected, its output idle. The compressor does nothing until you patch it in.'
         }
       />
       {chips}
       <Body>
-        Read the chain when inserted: Vocal Out → ① → Compressor In → PROCESSING → Compressor Out → ② → Console In (normal
-        broken by ②). Bypass = pull both cords: the vocal’s own normal instantly restores the direct path. You are now
-        thinking in signal chains, not holes in a panel.
+        With the compressor inserted, the vocal leaves VOCAL OUT on cord ①, goes into COMPRESSOR IN, gets processed, leaves COMPRESSOR OUT on cord ②, and arrives at CONSOLE IN 2, where ② breaks the normal. To bypass, pull both cords: the vocal’s own normal instantly restores the direct path. The full path a signal
+        takes, from source to destination, is called a signal chain.
       </Body>
       <UnderstandingCheck
         eyebrow="SERVICE CALL"
@@ -356,7 +355,7 @@ function PageProcessorChain({ ctx }: { ctx: PageCtx }) {
           'The compressed vocal, quieter',
         ]}
         correct={0}
-        explain="With the bottom jack empty the half-normal contact closes again: the console silently falls back to the DRY vocal. Sessions have shipped uncompressed takes exactly this way — listen when a cord moves."
+        explain="With the bottom jack empty the half-normal contact closes again: the console goes back to the DRY vocal with no warning. This is how an uncompressed take can slip through, so listen whenever a cord moves."
         wrong={[
           undefined,
           'Trace the vocal pair: with the bottom empty, what does its own normal do? The ① SEND tap never broke it.',

@@ -36,7 +36,7 @@ const SCENARIOS: Scenario[] = [
     name: 'BOOMY KICK',
     story: 'The kick drum sounds thick and boomy — it swallows the bass line.',
     hidden: { f: 250, g: 8, q: 1.4 },
-    moral: 'Low-mid buildup around 200–300 Hz reads as “boomy/muddy” — a cut there cleans it without losing punch.',
+    moral: 'Low-mid buildup around 200–300 Hz reads as “boomy/muddy” — a cut there cleans it up without losing punch.',
   },
   {
     name: 'HARSH VOCAL',
@@ -48,7 +48,7 @@ const SCENARIOS: Scenario[] = [
     name: 'STAGE RUMBLE',
     story: 'Something is rumbling under everything — you feel it more than hear it.',
     hidden: { f: 60, g: 9, q: 1 },
-    moral: 'Sub-100 Hz rumble is the classic low-cut situation — this is exactly why HPFs are everywhere.',
+    moral: 'Rumble below 100 Hz is the classic job for a low-cut filter, also called a high-pass filter (HPF). That is why so much gear has one.',
   },
   {
     name: 'HONKY GUITAR',

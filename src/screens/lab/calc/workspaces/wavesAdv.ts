@@ -15,13 +15,13 @@ const ALIGN: Workspace = {
   section: 'waves',
   reportPrefix: 'ALIGN',
   intro:
-    'When two sources — a sub and a top, a woofer and a tweeter, a mic and a DI — reach the listener ' +
+    'When the same sound arrives from two sources (a sub and a top, a woofer and a tweeter, a mic and a DI) ' +
     'at different times, they comb-filter (cancel at some frequencies, add at others). This workspace turns a physical path offset into the delay that ' +
     'realigns them, and shows the phase relationship any offset creates at a given frequency.',
   whyItMatters:
-    'Time alignment is the difference between a punchy, coherent system and a hollow, phasey one. A ' +
+    'Good time alignment helps a system sound punchy and clear instead of hollow and phasey. A ' +
     'few centimeters of driver offset can be tens of degrees of phase error at the crossover; a meter ' +
-    'of sub-to-top offset is a few milliseconds you can dial back in with delay.',
+    'of sub-to-top offset is a few milliseconds, which you can correct with delay.',
   example:
     'A sub 1.2 m closer than the tops (20 °C): delay = 1.2 ÷ 343 ≈ 3.5 ms to add to the SUB. At an ' +
     '80 Hz crossover that same 1.2 m offset is 360·1.2·80/343 ≈ 101° of phase — well out of step ' +
@@ -34,7 +34,7 @@ const ALIGN: Workspace = {
   warnings:
     'Direct-path geometry: delay = offset/c; phase = 360·offset·f/c; distance = delay·c. Real ' +
     'alignment also involves driver phase response and crossover topology — this handles the ' +
-    'time-of-flight part.',
+    'travel-time part only.',
   glossary: ['Phase', 'Delay', 'Comb Filtering', 'Crossover', 'Wavelength'],
   fields: [
     { key: 'offset', name: 'PATH OFFSET', quantity: 'length', meaning: 'length:pathdiff', placeholder: '1.2', help: 'How much farther one source is from the listener than the other.', warn: { test: (x) => x < 0, msg: 'Offset cannot be negative.' } },
@@ -51,7 +51,7 @@ const ALIGN: Workspace = {
       formula: 'delay = offset / c',
       plainFormula: 'The delay equals the path offset divided by the speed of sound.',
       explain:
-        'When two sources reach the listener at different times, they comb-filter (cancel at some frequencies, add at others). This turns the extra distance one source travels into the delay you add to the CLOSER (earlier) source so both arrive together, and also gives that delay in samples. The speed of sound comes from the air temperature.',
+        'When the same sound arrives from two sources at different times, they comb-filter (cancel at some frequencies, add at others). This turns the extra distance the sound travels from one source into the delay you add to the CLOSER (earlier) source so both arrive together, and also gives that delay in samples. The speed of sound comes from the air temperature.',
       keySymbols: ['/', 'c'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -105,7 +105,7 @@ const ALIGN: Workspace = {
           // The wrap step said, not skipped (audit R2): "360 × 1200000 ÷ 4.29
           // = 130.4°" was false as written.
           Math.abs(total) >= 360
-            ? `Phase = 360 × ${fmt(n(v.offset))} ÷ ${fmt(wl)} = ${fmt(total)}°, which is ${fmt(phase)}° after removing whole turns (${fmt(n(v.offset) / wl)} ${fmt(n(v.offset) / wl) === '1' ? 'wavelength' : 'wavelengths'}).`
+            ? `Phase = 360 × ${fmt(n(v.offset))} ÷ ${fmt(wl)} = ${fmt(total)}°, which is ${fmt(phase)}° after removing whole turns. The offset is ${fmt(n(v.offset) / wl)} ${fmt(n(v.offset) / wl) === '1' ? 'wavelength' : 'wavelengths'} long.`
             : `Phase = 360 × ${fmt(n(v.offset))} ÷ ${fmt(wl)} = ${fmt(phase)}° (${fmt(n(v.offset) / wl)} ${fmt(n(v.offset) / wl) === '1' ? 'wavelength' : 'wavelengths'}).`,
           near <= 90
             ? `Mostly in phase — two equal sources still add well here (about +${fmt(sum, 2)} dB over one alone).`
@@ -124,7 +124,7 @@ const ALIGN: Workspace = {
       formula: 'distance = delay · c',
       plainFormula: 'The path distance equals the delay times the speed of sound.',
       explain:
-        'The reverse of the alignment calculation: converts a delay time back into the extra path length it represents. Useful for turning a measured or dialed-in delay into the physical offset between two sources.',
+        'This is the alignment calculation in reverse: it converts a delay time back into the extra path length it represents. It is useful for turning a measured or dialed-in delay into the physical offset between two sources.',
       keySymbols: ['·', 'c'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -148,7 +148,7 @@ const IMD: Workspace = {
   section: 'waves',
   reportPrefix: 'IMD',
   intro:
-    'Any nonlinearity — an overdriven stage, a stressed driver, a bad connection — mixes two tones ' +
+    'Any nonlinearity — an overdriven stage, a speaker driver pushed too hard, a bad connection — mixes two tones ' +
     'into NEW tones at their sums and differences. Enter two frequencies and see the ' +
     'intermodulation products, including the third-order tones that land close to the originals.',
   whyItMatters:
@@ -157,11 +157,11 @@ const IMD: Workspace = {
     'fall right next to the originals, where you can’t filter them out.',
   example:
     'Tones at 19 kHz and 20 kHz through a nonlinearity: the difference tone is 1 kHz — audible in the ' +
-    'midrange from two nearly inaudible highs. The third-order products 2·19−20 = 18 kHz and 2·20−19 = 21 kHz sit ' +
+    'midrange, even though you can barely hear the two highs that made it. The third-order products 2·19−20 = 18 kHz and 2·20−19 = 21 kHz sit ' +
     'right beside the originals.',
   mistakes: [
     'Confusing IMD with harmonic distortion — harmonics are integer multiples (musical); IMD sums/differences usually are not (harsh).',
-    'Assuming high-frequency intermod is harmless — the DIFFERENCE tone can land in the most audible midrange.',
+    'Assuming high-frequency intermod is harmless — the DIFFERENCE tone can land in the midrange, where we hear best.',
     'Trying to filter third-order products — with close tones, 2f₁−f₂ and 2f₂−f₁ sit so close to the two tones you fed in that no practical filter can split them off.',
   ],
   warnings:
@@ -221,7 +221,7 @@ const IMD: Workspace = {
         return [
           `Difference f₂−f₁ = ${fmt(Math.abs(f2 - f1))} Hz; sum f₁+f₂ = ${fmt(f1 + f2)} Hz (2nd order).`,
           `Third order: 2f₁−f₂ = ${fmt(Math.abs(2 * f1 - f2))} Hz and 2f₂−f₁ = ${fmt(Math.abs(2 * f2 - f1))} Hz.`,
-          `With close tones, the third-order pair sits closest to the originals — the hardest IMD to filter and the clearest sign of a stressed stage.`,
+          `With close tones, the 2f₁−f₂ and 2f₂−f₁ pair sits closest to the originals, so it is the hardest IMD to filter out. It is also a clear sign of an overdriven stage.`,
         ];
       },
     },

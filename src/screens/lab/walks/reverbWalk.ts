@@ -146,7 +146,7 @@ export const REVERB_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'A click (a short sound) enters at IN, passes the green REVERB stage and leaves at OUT. After each gray click comes its wash, the reverb: many reflections (sound bounced off walls) heard as one fade.',
+        line: 'A click (a short sound) enters at IN, goes through the green REVERB stage and exits at OUT. After a gray click comes its wash, the reverb: many reflections (sound bounced off walls) heard as one fade.',
         introduces: ['display'],
         requires: [REVERB_NEEDS.click, REVERB_NEEDS.dry],
       },
@@ -202,14 +202,14 @@ export const REVERB_WALK: Walk | undefined = {
       id: 'enlarged',
       anchor: 'reverb.gap',
       title: 'THE GAP, ENLARGED',
-      line: 'THE GAP, ENLARGED draws the first 200 ms after a click, stretched wide. Its ruler ticks every 10 ms, marked at 50, 100 and 150 ms. The wash jumps up where the white bracket ends: the reverb starts.',
+      line: 'THE GAP, ENLARGED draws the first 200 ms after a click, stretched wide. Its ticks are 10 ms apart, with marks at 50, 100 and 150 ms. The wash jumps up where the white bracket ends: the reverb starts.',
       requires: [REVERB_NEEDS.click],
     },
     {
       id: 'counts',
       anchor: ['reverb.counts', 'reverb.gap'],
       title: 'THE THREE NUMBERS',
-      line: 'PRE-DLY (PRE-DELAY), the amber bar, is a wait you set. REFLECTION, the gray bar, is the 31 ms the first reflection takes to come back. GAP is the two added: at PRE-DLY 20 ms, 20 + 31 = 51 ms.',
+      line: 'PRE-DLY (PRE-DELAY), the amber bar, is a wait you set. REFLECTION, the gray bar, is the 31 ms the first reflection takes to come back. GAP is the two added together: at PRE-DLY 20 ms, 20 + 31 = 51 ms.',
       requires: [REVERB_NEEDS.click, REVERB_NEEDS.pre20],
     },
     // A new fact gets its own card (rule 64): the four first arrivals, drawn
@@ -254,7 +254,7 @@ export const REVERB_WALK: Walk | undefined = {
       'damp',
       'key:damp',
       'DAMP',
-      'Tap DAMP (DAMPING). A row of settings opens. Pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK makes high sounds fade fastest, this click among them, so the reverb dies away soonest.',
+      'Tap DAMP (DAMPING). A row of settings opens. Pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK makes high sounds, like this click, fade fastest, so the reverb dies away soonest.',
       ['reverb.out'],
       ['key:damp'],
       [REVERB_NEEDS.click],

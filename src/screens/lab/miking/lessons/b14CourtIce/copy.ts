@@ -11,9 +11,9 @@ export const B14_COPY: Partial<LessonCopy> = {
   sceneSubject: { line: 'a mock boundary with the mic mark 3 m outside it' },
   viewTag: { side: 'SIDE · ALONG THE LINE', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { plus: 'along the line to the right', minus: 'along the line to the left', label: 'ALONG', blurb: 'Along the boundary (x).' },
-    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Heights are read from the floor.' },
-    z: { plus: 'back from the line', minus: 'toward the line', label: 'OUT · IN', blurb: 'Back from the boundary or toward it (z).' },
+    x: { plus: 'along the line to the right', minus: 'along the line to the left', label: 'ALONG', blurb: 'Along the boundary.' },
+    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down. Heights are read from the floor.' },
+    z: { plus: 'back from the line', minus: 'toward the line', label: 'OUT · IN', blurb: 'Back from the boundary or toward it.' },
   },
   instrument: {
     figureBadge: 'The practice line from above',
@@ -26,7 +26,7 @@ export const B14_COPY: Partial<LessonCopy> = {
   placement: {
     workedZone: { line: 'cl.sg.B' },
     workedLine: 'This starting point also reads how far the mic is from the boundary.',
-    workedAim: 'Put the axis on the source point — the lab counts it within about {tol}°.',
+    workedAim: 'Put the axis on the source point — the lab accepts an aim within about {tol}°.',
     workedClear: 'In the outside zone with the observers; nothing inside the line.',
     blocked: {},
     reveal: '',
@@ -40,7 +40,7 @@ export const B14_COPY: Partial<LessonCopy> = {
       intro: 'After our research, each starting point is where we suggest you begin — from the outside zone, aimed at the contact height. Starting points, not rules. Experimentation is encouraged.',
       separate: 'Distance, height, aim and the mic are separate variables; change one at a time.',
       clearance: 'Outside the line, out of the walking route and the camera line.',
-      tendencies: 'Nearer tends to bring more detail and less room; off the axis, the tone changes. Tendencies, to check by ear.',
+      tendencies: 'Moving nearer tends to bring more detail and less room; off the axis, the tone changes. These are tendencies to check by ear.',
     },
   },
   twoMic: {
@@ -51,12 +51,12 @@ export const B14_COPY: Partial<LessonCopy> = {
     learn: ['Two open mics hear one point at different times; as the source moves the difference changes.', 'Choose a dominant feed per sector, or hand off; polarity reversal is a diagnostic, not time alignment.'],
     warn: 'A simplified picture: one point source, straight paths, no room.',
   },
-  practice: { gain: 'cl.prac.gain', second: 'cl.prac.3', mixed: ['cl.mix.1', 'cl.mix.2', 'cl.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the floor, two mics in time, and the glass.' },
+  practice: { gain: 'cl.prac.gain', second: 'cl.prac.3', mixed: ['cl.mix.1', 'cl.mix.2', 'cl.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the floor, the delay between two mics, and the glass.' },
   terms: {
     instrument: 'the court',
     aimRef: 'the source point',
-    startIntro: 'This lesson is about action sound at court, racket and ice sports: perimeter and compact mics, floor boundary pickup, approved plants (mics fixed to a structure near the action) — and the airborne sound kept apart from the structure’s vibration.',
-    startNew: 'Good — NEXT takes you through the courts first. You can change how you started here at any time.',
+    startIntro: 'This lesson is about action sound at court, racket and ice sports. It covers perimeter and compact mics, floor boundary pickup and approved plants (mics fixed to a structure near the action). It also covers keeping airborne sound apart from the structure’s vibration.',
+    startNew: 'Good — NEXT takes you through the courts first. You can change this choice here at any time.',
     refTitle: 'MEASURED TO',
     otherRef: 'Distances are read from the capsule to the source point.',
     noAim: 'This starting point gives no aim: aim at the contact height.',

@@ -217,7 +217,7 @@ export function makeStringSoundPage(spec: StringSoundSpec) {
         value: (swing + 1) / 2,
         home: 1,
         onChange: (v) => setSwing(Math.round((v * 2 - 1) * 20) / 20),
-        format: () => (Math.abs(swing) < 0.05 ? 'passing through straight' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
+        format: () => (Math.abs(swing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
         formatShort: () => `${Math.round(swing * 100)} %`,
       },
       {
@@ -286,7 +286,7 @@ export function makeStringSoundPage(spec: StringSoundSpec) {
         well: (
           <>
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-            <Landing looking={spec.looking[variant] ?? 'Side view'} prompt="Go EVENT by EVENT through it, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
+            <Landing looking={spec.looking[variant] ?? 'Side view'} prompt="Go EVENT by EVENT through the drawing, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
             <Card>
               <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stageText(shown - 1)}</Point>
             </Card>
@@ -310,7 +310,7 @@ export function makeStringSoundPage(spec: StringSoundSpec) {
               point={pt.frac}
               pointWord={SH.word}
               ends={SH.ends}
-              accessibilityLabel={`${SH.subject} in shape ${shape.n}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through straight.' : 'Blue parts move one way, amber the other.'} At ${SH.phrase} (${pt.label.toLowerCase()}) the string moves ${pct} percent of this shape's peak.`}
+              accessibilityLabel={`${SH.subject} in shape ${shape.n}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through rest.' : 'Blue parts move one way, amber the other.'} At ${SH.phrase} (${pt.label.toLowerCase()}) the string moves ${pct} percent of this shape's peak.`}
             />
           ),
           badge: 'A simplified picture: an ideal, flexible string · motion drawn much larger · blue and amber move opposite ways',
@@ -320,10 +320,10 @@ export function makeStringSoundPage(spec: StringSoundSpec) {
         },
         well: (
           <>
-            <Landing looking={`${SH.subject} · shape ${shape.n}`} prompt={`Step through SHAPE, then try each ${SH.word} point. Which shapes does each point leave still?`} />
+            <Landing looking={`${SH.subject} · shape ${shape.n}`} prompt={`Step through SHAPE, then try each ${SH.word} point. Which shapes have a still point there?`} />
             <Card>
               <Point title={`SHAPE ${shape.n} · ${shape.still.toUpperCase()}`}>
-                {`A plucked or struck string vibrates in several shapes at once; this is one of them. ${shape.n === 1 ? 'It is the lowest — the note you name.' : `Its pitch is exactly ${shape.n} times the lowest on an ideal string: a whole number, which is why a string sounds clearly pitched (a drumhead’s shapes are not whole numbers).`} At ${SH.phrase} (${pt.label.toLowerCase()}) the string moves ${pct} % of this shape’s peak, so ${SH.role === 'sense' ? (share < 0.05 ? `${SH.phrase} is on a still point: it hears nothing of this shape` : `${SH.phrase} hears this shape — the nearer to the shape’s peak, the more; a still point hears nothing of it`) : share < 0.05 ? `${SH.phrase} is on a still point: it cannot set this shape going at all` : `it can set this shape going — the nearer to the shape’s peak, the harder; only a still point leaves a shape out`}.`}
+                {`A plucked or struck string vibrates in several shapes at once; this is one of them. ${shape.n === 1 ? 'It is the lowest, the one that gives the note its name.' : `Its pitch is exactly ${shape.n} times the lowest on an ideal string: a whole number, which is why a string sounds clearly pitched (on a drumhead the multiples are not whole numbers).`} At ${SH.phrase} (${pt.label.toLowerCase()}) the string moves ${pct} % of this shape’s peak, so ${SH.role === 'sense' ? (share < 0.05 ? `${SH.phrase} is on a still point: it hears nothing of this shape` : `${SH.phrase} hears this shape: more of it close to the shape’s peak, and none of it at a still point`) : share < 0.05 ? `${SH.phrase} is on a still point: it cannot set this shape going at all` : `${SH.phrase} can set this shape going: more strongly close to the shape’s peak, and not at all at a still point`}.`}
               </Point>
             </Card>
             {SH.notes.map((t) => (

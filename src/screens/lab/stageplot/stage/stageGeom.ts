@@ -1376,12 +1376,13 @@ export function stagePosValue(p: SpProject, axis: 'x' | 'y', frac: number): numb
 export function stageTypedWords(p: SpProject, axis: 'x' | 'y', what: 'position' | 'size', typed: number | null, taken: number | null): string {
   const unit = stagePosUnit(p);
   const unitWord = unit === '%' ? `% of the stage ${axis === 'x' ? 'width' : 'depth'}` : ` ${unit}`;
-  if (typed == null || !Number.isFinite(typed)) return what === 'size' ? 'Not read as a size, so nothing changed. Type a number above 0, like 20.' : 'Not read as a number, so nothing changed. Type a number, like 40.';
-  if (taken == null) return what === 'size' ? 'A size must be above 0, so nothing changed.' : 'Not read as a number, so nothing changed.';
+  if (typed == null || !Number.isFinite(typed)) return what === 'size' ? 'That could not be read as a size, so nothing changed. Type a number above 0, like 20.' : 'That could not be read as a number, so nothing changed. Type a number, like 40.';
+  if (taken == null) return what === 'size' ? 'A size must be above 0, so nothing changed.' : 'That could not be read as a number, so nothing changed.';
   const back = stagePosValue(p, axis, taken);
   if (Math.abs(back - typed) < 0.051) return '';
-  if (what === 'size') return `A platform cannot be larger than the stage, so it was set to ${back}${unitWord}, the stage’s full ${axis === 'x' ? 'width' : 'depth'}.`;
-  return `An object can stand at most a quarter of the stage off it, so it was set to ${back}${unitWord}.`;
+  if (what === 'size' && back > typed) return `The smallest size you can set here is ${back}${unitWord}, so it was set to that.`;
+  if (what === 'size') return `An object cannot be larger than the stage, so it was set to ${back}${unitWord}${unit === '%' ? '' : `, the stage’s full ${axis === 'x' ? 'width' : 'depth'}`}.`;
+  return `An object can go past the edge of the stage by at most a quarter of the stage’s size, so its position was set to ${back}${unitWord}.`;
 }
 
 /** A typed number back to a stage fraction, held inside the model's reach.

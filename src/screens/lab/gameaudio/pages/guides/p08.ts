@@ -11,7 +11,7 @@ export const G08: ScreenGuide = {
   },
   seeing: [
     'YOUR FLOOR and GUIDE FLOOR show each character’s surface switch: the stone path, the gravel, or the wood floor.',
-    'The strip under the picture shows the four kinds as they are sent. MOOD is printed on the picture, which gets a border while it is ALERT.',
+    'The strip under the picture shows the four kinds as they are sent. MOOD is printed on the picture, and the picture gets a border while MOOD is ALERT.',
     'The table in the lesson has one row for each object: its own local value, and the one global state, MOOD, repeated on every row.',
   ],
   control: [

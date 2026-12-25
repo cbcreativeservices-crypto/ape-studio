@@ -50,7 +50,7 @@ export function powerOf(m: MicType): { word: 'PHANTOM' | 'NONE' | 'BATTERY' | 'O
  * no pattern either.
  */
 export function patternReadout(m: Pick<MicType, 'id' | 'art'>, p: MicPattern): string {
-  if (isModelled(p)) return p.toUpperCase();
+  if (isModelled(p)) return p.toUpperCase().replace('FIGURE8', 'FIGURE-8');
   return isDishType(m) ? 'BY PITCH' : 'NOT DRAWN';
 }
 
@@ -78,7 +78,7 @@ export function plainLines(m: MicType, words: Pick<FamilyWords, 'mountStand' | '
               : words.mountStand),
     pattern:
       (p === 'cardioid'
-        ? 'Pattern: cardioid — rejects most directly behind'
+        ? 'Pattern: cardioid — rejects the most from directly behind'
         : p === 'supercardioid'
           ? 'Pattern: supercardioid — rejects most off to each side of the rear'
           : p === 'hypercardioid'
@@ -86,7 +86,7 @@ export function plainLines(m: MicType, words: Pick<FamilyWords, 'mountStand' | '
             : p === 'figure8'
               ? 'Pattern: figure-8 — hears front and back equally, rejects at the sides'
               : p === 'halfCardioid'
-                ? 'Pattern: half-cardioid — picks up the half-space above its surface'
+                ? 'Pattern: half-cardioid — picks up only what is above the surface it sits on'
                 : p === 'omni'
                   ? 'Pattern: omni — hears every side about equally'
                   : isDishType(m)
@@ -160,7 +160,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
         kind: 'options',
         id: 'pattern',
         label: 'PATTERN',
-        valueLabel: (isModelled(pat) ? pat : patternReadout(t, pat)).toUpperCase().slice(0, 10),
+        valueLabel: (isModelled(pat) ? pat : patternReadout(t, pat)).toUpperCase().replace('FIGURE8', 'FIGURE-8'),
         selectedId: pat,
         onSelect: (id) => setPattern(id as MicPattern),
         sticky: true,
@@ -178,7 +178,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
       kind: 'COMPARE',
       layout: 'rack',
       rack: {
-        render: (w, h) => <PolarCompare w={w} h={h} typeId={typeId} pattern={pat} angle={angle} label={`${t.label}, ${patLabel}. Test source ${angle} degrees off the front axis: ${pickup}.`} />,
+        render: (w, h) => <PolarCompare w={w} h={h} typeId={typeId} pattern={pat} angle={angle} label={`${t.label}. Pattern: ${patLabel}. Test source ${angle} degrees off the front axis: ${pickup}.`} />,
         badge: 'A simplified pattern, the same at every frequency · a real mic’s pattern changes with frequency',
         bezel: [
           { k: 'PATTERN', v: patternReadout(t, pat), flex: 1.3 },
@@ -192,19 +192,19 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
       well: (
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={`${t.label} · ${patLabel}`} prompt="Move SOURCE ANGLE around the back. Where does the pickup fall furthest?" />
-          {deep || nearNullNow ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — use a null to aim, not to promise silence.</Note> : null}
+          <Landing looking={`${t.label} · ${patLabel}`} prompt="Move SOURCE ANGLE around the back. At what angle does the pickup drop the most?" />
+          {deep || nearNullNow ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — use the null to help you aim the mic, but do not expect silence.</Note> : null}
           {tried ? (
             pat === 'supercardioid' ? (
-              <Note>{`What you just saw: a supercardioid rejects most at ≈ 125° — toward the rear but OFF the axis — with a small rear lobe, opposite in polarity, directly behind (${fmtDb(gainDb('supercardioid', 180))}). Real supercardioid ${lesson.noun.one} mics put their deepest rejection somewhere around 120°–126°, and a real pattern changes with frequency.`}</Note>
+              <Note>{`What you just saw: a supercardioid rejects most at ≈ 125° — toward the rear but OFF the axis — with a small rear lobe, opposite in polarity, directly behind (${fmtDb(gainDb('supercardioid', 180))}). Real supercardioid mics put their deepest rejection somewhere around 120°–126°, and a real pattern changes with frequency.`}</Note>
             ) : pat === 'cardioid' ? (
-              <Note>What you just saw: a cardioid rejects most directly behind (180°).</Note>
+              <Note>What you just saw: a cardioid rejects the most sound from directly behind it (180°).</Note>
             ) : !isModelled(pat) ? null : (
-              <Note>{`What you just saw: this ${pat} rejects most at ≈ ${Math.round(nulls[0] ?? 0)}°.`}</Note>
+              <Note>{nulls.length ? `What you just saw: this ${pat === 'figure8' ? 'figure-8' : pat} rejects most at ≈ ${Math.round(nulls[0])}°.` : 'What you just saw: an omni hears every direction about equally, so there is no angle where it rejects most.'}</Note>
             )
           ) : null}
           {!isModelled(pat) ? (
-            <Note>{t.mount === 'surface' ? 'A boundary plate hears only the space above its surface; this one is a half-cardioid, so turn its front toward the sound source and keep the source within about 60° up from the surface. That is not a free-field lobe, so none is drawn.' : isDishType(t) ? 'A dish narrows as the frequency rises, so it has no one shape and no lobe is drawn.' : 'An “open cardioid” has no simple shape to draw, so no lobe is drawn. The textbook patterns are offered for comparison.'}</Note>
+            <Note>{t.mount === 'surface' ? 'A boundary plate hears only the space above its surface; this one is a half-cardioid, so turn its front toward the sound source and keep the source within about 60° up from the surface. The plate’s pickup is not the pattern of a mic in open air, so no lobe is drawn.' : isDishType(t) ? 'A dish narrows as the frequency rises, so it has no one shape and no lobe is drawn.' : 'An “open cardioid” has no simple shape to draw, so no lobe is drawn. The textbook patterns are offered for comparison.'}</Note>
           ) : null}
         </>
       ),
@@ -216,7 +216,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
       layout: 'read',
       body: (
         <>
-          <Body>No brand is required. Choose by what the job needs: the pattern, the power it needs, its size and how it mounts, and the loudest level it is rated for (its max SPL). Try not to assume every dynamic is less detailed, every condenser flat, or that a larger diaphragm means better bass — test ideas like these with your ears.</Body>
+          <Body>No brand is required. Choose a mic by what the job needs: its pattern, the power it takes, its size and how it mounts, and the loudest level it is rated for (its max SPL). Try not to assume that every dynamic mic is less detailed, that every condenser has a flat response, or that a larger diaphragm means better bass. Test ideas like these with your ears.</Body>
           {lesson.micTypeIds.map((id) => {
             const m = MIC_TYPES[id];
             const pl = plainLines(m, copyOf(lesson).words);
@@ -248,7 +248,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
             );
           })}
           <Note tone="warn">Max SPL figures are distortion limits for the MIC, each measured under its maker’s own test conditions, so they do not compare one-to-one. None of them is a safe listening level: for people, NIOSH advises no more than 85 dBA averaged over 8 hours, halving the time for every 3 dB more, and the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Both are measured where people listen.</Note>
-          <Note>Before connecting, disconnecting or switching phantom power: mute the outputs, lower the monitoring and turn the channel gain down, and follow the manual for your own equipment. Check that the mute really covers every output in your setup, and avoid plugging or unplugging a mic cable while phantom power is on.</Note>
+          <Note>Before you connect or disconnect a mic, or switch phantom power on or off: mute the outputs, lower the monitoring, turn the channel gain down, and follow the manual for your own equipment. Check that the mute really covers every output in your setup, and avoid plugging or unplugging a mic cable while phantom power is on.</Note>
         </>
       ),
     },

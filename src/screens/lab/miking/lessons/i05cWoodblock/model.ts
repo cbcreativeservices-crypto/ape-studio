@@ -132,8 +132,8 @@ function zonesFor(s: WbState): DocumentedZone[] {
       variants: [v],
       micTypeIds: BOTH,
       clear: { line: `clear.${v}`, min: 60 },
-      tendency: 'More of the strike and the playing surface; check the mallet’s rebound and a missed stroke stay clear.',
-      checks: ['The mallet’s rebound and a missed stroke', 'Attack against the hollow body', 'Adjacent clicks and spill'],
+      tendency: 'More of the strike and the playing surface. Check that the mallet’s rebound and even a missed stroke stay clear of the mic.',
+      checks: ['The mallet’s rebound and a missed stroke', 'Attack against the hollow body', 'Clicks and spill from nearby instruments'],
     }),
     targetZone({
       id: `wb.opening.${v}`,
@@ -154,8 +154,8 @@ function zonesFor(s: WbState): DocumentedZone[] {
       variants: [v],
       micTypeIds: BOTH,
       clear: { line: `clear.${v}`, min: 60 },
-      tendency: 'A different balance of attack, hollow body, room and neighbors than from above — not a rule that the opening sounds fuller; compare by ear.',
-      checks: ['Attack against the hollow resonance', 'Neighbors the mic now faces', 'The mount’s own noises'],
+      tendency: 'A different balance of attack, hollow body, room and neighbors than from above. There is no rule that the opening sounds fuller, so compare by ear.',
+      checks: ['Attack against the hollow resonance', 'Nearby instruments the mic now faces', 'The mount’s own noises'],
     }),
   ];
 }

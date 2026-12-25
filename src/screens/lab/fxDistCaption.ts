@@ -34,5 +34,5 @@ export function distFaintCaption(type: 'soft' | 'tube', driveDb: number, sourceP
   const pct = bend < 1 ? 'under 1' : `about ${Math.round(bend)}`;
   return type === 'soft'
     ? `DRIVE +${Math.round(driveDb)} dB lifts the −20 dBFS sine to ${Math.round(peakDb)} dBFS, where the soft curve bends its tops by ${pct} %: the wave still looks clean and the odd harmonics it adds are faint. Push DRIVE up to see the tops round over.`
-    : `DRIVE +${Math.round(driveDb)} dB lifts the −20 dBFS sine to ${Math.round(peakDb)} dBFS, where the tube curve bends it by ${pct} %, top and bottom unequally: the wave still looks clean and the even and odd harmonics it adds are faint. Push DRIVE up to see them grow.`;
+    : `DRIVE +${Math.round(driveDb)} dB lifts the −20 dBFS sine to ${Math.round(peakDb)} dBFS, where the tube curve bends it by ${pct} %, the top and the bottom unequally: the wave still looks clean and the even and odd harmonics it adds are faint. Push DRIVE up to see them grow.`;
 }

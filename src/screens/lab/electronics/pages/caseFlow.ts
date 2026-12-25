@@ -91,7 +91,7 @@ export function pickDiagnosis(def: CaseDef, job: CaseJob, p: JobProgress, stopCh
 export type ActionResult = { progress: JobProgress; refusal: string | null };
 
 /** The words the page shows when an action that changes a part is picked with POWER ON. */
-export const PART_CHANGE_POWER_REFUSAL = 'POWER is ON. Set POWER to OFF before a part is changed.';
+export const PART_CHANGE_POWER_REFUSAL = 'POWER is ON. Set POWER to OFF before you change a part.';
 
 /**
  * Picks an action. An action that changes a part (`partActions`) is refused

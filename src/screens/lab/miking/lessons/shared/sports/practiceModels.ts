@@ -15,7 +15,7 @@ const v3 = (x: number, y: number, z: number): Vec3 => ({ x, y, z });
 /** A target surface: the source point, its plane facing back toward the line (+z). */
 function targetSurface(scene: VenueScene, id: string, prefix: string): ReferenceSurface {
   const t = scene.targets.find((q) => q.id === id)!;
-  return { id: `t${id}`, partId: `${prefix}.${id}`, label: `target ${id}`, point: toEngine(t.p, t.h), normal: v3(0, 0, 1), target: true, plus: { words: 'from', key: 'FROM' } };
+  return { id: `t${id}`, partId: `${prefix}.${id}`, label: scene.id === 'studioAudience' ? t.label : `target ${id}`, point: toEngine(t.p, t.h), normal: v3(0, 0, 1), target: true, plus: { words: 'from', key: 'FROM' } };
 }
 
 /** Engine model of a practice scene. `src`: the lesson whose layout it is. */
@@ -34,7 +34,7 @@ export function sceneModel(o: { scene: VenueScene; id: string; name: string; pre
     id: o.id,
     name: o.name,
     parts,
-    regions: o.scene.targets.map((t) => ({ id: `r.${t.id}`, partId: `${o.prefix}.${t.id}`, label: `target ${t.id}`, anchor: toEngine(t.p, t.h), prov: LESSON, note: `Ordinary speech and gentle claps at ${t.id}.` })),
+    regions: o.scene.targets.map((t) => ({ id: `r.${t.id}`, partId: `${o.prefix}.${t.id}`, label: o.scene.id === 'studioAudience' ? t.label : `target ${t.id}`, anchor: toEngine(t.p, t.h), prov: LESSON, note: `Ordinary speech and gentle claps at ${t.id}.` })),
     surfaces: [{ id: 'ground', partId: `${o.prefix}.area`, label: 'the ground', point: v3(0, 0, 0), normal: v3(0, -1, 0), plus: { words: 'above', key: 'ABOVE' } }, ...o.scene.targets.map((t) => targetSurface(o.scene, t.id, o.prefix))],
     lines: [{ id: 'line', label: 'the line', point: v3(0, 0, 0), dir: v3(1, 0, 0), words: { plus: 'from the line', minus: 'from the line', keyPlus: 'FROM LINE', keyMinus: 'FROM LINE' } }],
     envelopes,
@@ -61,7 +61,7 @@ const FIELD_PARTS = [
   { id: 'C', label: 'target C (15, 18) — 24 m straight ahead', short: 'C', role: 'The far target: 24.0 m from M, straight ahead.', lesson: true },
   { id: 'M', label: 'comparison mark M (15, −6)', short: 'M', role: 'Where the action mics are compared — one at a time: two capsules standing side by side are not at the same point.', lesson: true },
   { id: 'E', label: 'the fixed ambience mark E', short: 'E', role: 'A separately approved ambience position in the crew strip: the stable bed under the action mics.', lesson: false },
-  { id: 'offset', mark: { top: { u0: -2000, u1: 32000, v0: 0, v1: 4000 }, ground: true }, label: 'the 6 m practice offset (keep clear)', short: 'offset', role: 'Between the rectangle and the crew strip. The 6 m is this practice’s own layout, not a sport’s rule — it may be made larger.', lesson: true },
+  { id: 'offset', mark: { top: { u0: -2000, u1: 32000, v0: 0, v1: 4000 }, ground: true }, label: 'the practice offset (keep clear)', short: 'offset', role: 'Between the rectangle and the crew strip. Mark M stands 6 m from the rectangle. That is this practice’s own layout, not a sport’s rule, and it may be made larger.', lesson: true },
 ];
 
 /** The practice field as an engine model (B13, B12). */
@@ -114,9 +114,9 @@ export function smallModel(id: string, src: string): InstrumentModel {
       { id: 'area', label: 'the source area (the walking line)', short: 'source area', role: 'Where the source participant walks, claps and speaks — only there. No stand, cable or windshield reaches into it.', lesson: true },
       { id: 'A', label: 'source point A (0, 0)', short: 'A', role: 'One end of the line: about 2.83 m from M1.', lesson: true },
       { id: 'B', label: 'source point B (0, 2)', short: 'B', role: 'The middle: 2 m from M1, straight ahead of it.', lesson: true },
-      { id: 'C', label: 'source point C (4, 0)', short: 'C', role: 'The other end: about 2.83 m from M1.', lesson: true },
+      { id: 'C', label: 'source point C (0, 4)', short: 'C', role: 'The other end: about 2.83 m from M1.', lesson: true },
       { id: 'M1', label: 'mic mark M1 (2, 2)', short: 'M1', role: 'The first equipment area: the fixed detail mic, aimed at B.', lesson: true },
-      { id: 'M2', label: 'mic mark M2 (2, −2)', short: 'M2', role: 'The second equipment area, across the line: the overlap and fallback trials.', lesson: true },
+      { id: 'M2', label: 'mic mark M2 (−2, 2)', short: 'M2', role: 'The second equipment area, across the line: the overlap and fallback trials.', lesson: true },
     ],
     views: { side: { u0: -1900, u1: 10200, v0: -2000, v1: 300 }, top: { u0: -1900, u1: 10200, v0: -3400, v1: 5200 } },
   });

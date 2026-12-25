@@ -44,7 +44,7 @@ const endCards = (num: number) => `Next: answer every card, then the QUICK CHECK
 const END_INSPECTOR = 'Next: answer the practice cards and the QUICK CHECKS, then pass the two required inspections: Recording Studio, and Touring Load-In and Load-Out.';
 
 /** True on every page (the guide does not answer every card or use every key). */
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 /** The QUICK CHECKS card leaves the Tour: the end card sends the student there. */
 const DROP = ['t_checks'] as const;
 
@@ -211,7 +211,7 @@ const K07: Record<'base' | 'model' | 'none', Keep> = {
 const S07: GuideFinish = {
   walkIntro: {
     learn: 'Why objects tip over, and why a real stand or stack needs more than a simple model.',
-    next: 'You’ll move a center of mass across its base and watch where it lands.',
+    next: 'You’ll move an object’s center of mass sideways and watch whether it stays over the base.',
   },
   abbreviations: { m: 'meters' },
   endNext: endSim(7),
@@ -256,7 +256,7 @@ const S08: GuideFinish = {
 const S09: GuideFinish = {
   walkIntro: {
     learn: 'When work at height can go ahead, and when it must stop.',
-    next: 'You’ll open three scenes and the task card, and read what makes each one go or stop.',
+    next: 'You’ll open three scenes and the task card, and read what lets the work go ahead or makes it stop.',
   },
   endNext: endCards(9),
   freePlay: FREE_PLAY,
@@ -278,10 +278,10 @@ const S10: GuideFinish = {
   freePlay: FREE_PLAY,
   dropTour: DROP,
   steps: {
-    open_class2: { doneLine: 'You opened the two-pin supply.' },
-    open_missing_pe: { doneLine: 'You opened the amp with no ground pin.' },
-    open_smoke: { doneLine: 'You opened the smoking amp rack.' },
-    open_lockout: { doneLine: 'You opened the locked switch.' },
+    open_class2: { doneLine: 'You opened the two-pin supply card.' },
+    open_missing_pe: { doneLine: 'You opened the missing ground pin card.' },
+    open_smoke: { doneLine: 'You opened the amp rack smoke card.' },
+    open_lockout: { doneLine: 'You opened the locked switch card.' },
   },
 };
 
@@ -296,8 +296,8 @@ const S11: GuideFinish = {
   steps: {
     open_display: { doneLine: 'You opened the low display card.' },
     open_reach: { doneLine: 'You opened the long reach card.' },
-    open_shift: { doneLine: 'You opened the sixteen-hour day.' },
-    open_driver: { doneLine: 'You opened the drive home.' },
+    open_shift: { doneLine: 'You opened the sixteen-hour day card.' },
+    open_driver: { doneLine: 'You opened the drive home card.' },
   },
 };
 
@@ -330,14 +330,14 @@ const S13: GuideFinish = {
     open_console: { doneLine: 'You opened the manager’s request.' },
     open_insist: { doneLine: 'You opened “The manager insists”.' },
     open_loop: { doneLine: 'You opened the coworker’s question.' },
-    open_near_miss: { doneLine: 'You opened the near miss.' },
+    open_near_miss: { doneLine: 'You opened the near miss card.' },
   },
 };
 
 const S14: GuideFinish = {
   walkIntro: {
     learn: 'What to find before work starts, and what to do first in an emergency.',
-    next: 'You’ll find the exits and the first-aid equipment on a map, then open two emergencies.',
+    next: 'You’ll find the exits and the first-aid equipment on a map, then open two emergency cards.',
   },
   abbreviations: { AED: 'automated external defibrillator' },
   endNext: endCards(14),

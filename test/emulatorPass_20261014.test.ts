@@ -7,6 +7,8 @@
  *   4. Speech "Popping breath" caption says what is drawn.
  *   5. Chooser tray: a swipe from a chip scrolls; the card holds its height.
  *   6. Lab lists clear the three-button bar.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -43,7 +45,7 @@ describe('1 · Ear Training what’s-left', () => {
     assert.deepEqual(units.map((u) => u.id), ['frequency', 'eq', 'comb']);
     // Phase 3, owner 2026-11-14: "remove progress N-of-total" — the level is named alone.
     assert.match(units[0].detail!, /^Level 2 cleared/);
-    assert.match(units[1].detail!, /^Tried · level 1 · 7 answers · clear level 2 at 80 % over 20 answers to count$/);
+    assert.match(units[1].detail!, /^Tried · level 1 · 7 answers · clear level 2 at 80 % over 20 answers to make it count$/);
     assert.match(units[2].detail!, /^Not tried yet/);
     assert.deepEqual([...earCreditedIds(MODS, p)], ['frequency']);
   });

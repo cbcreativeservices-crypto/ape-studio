@@ -126,7 +126,7 @@ function PageWhat({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       {/* NEW COPY: S vs SH placement made explicit so the 2–10 kHz band is explained, not asserted. */}
-      <Lead>Sibilance is the hiss of S, Z, SH and CH — air turbulence at the teeth. An S sits mostly between 4 and 10 kHz; SH and CH sit lower, nearer 2–5 kHz. That whole 2–10 kHz region is where the ear is sensitive and where bright microphones add the most.</Lead>
+      <Lead>Sibilance is the hiss of S, Z, SH and CH — air turbulence at the teeth. An S sits mostly between 4 and 10 kHz; SH and CH sit lower, nearer 2–5 kHz. The ear is very sensitive across that whole 2–10 kHz region, and bright microphones boost the sound most there.</Lead>
       <Prompt>Tap a frame in the strip. Notice where its energy sits — vowels low, sibilants high.</Prompt>
       <Title>A SPOKEN PHRASE · FRAME BY FRAME</Title>
       <ExpandableFigure
@@ -143,16 +143,18 @@ function PageWhat({ ctx }: { ctx: PageCtx }) {
         title="SPECTRUM"
         badge={CONCEPTUAL}
         controls={navDock}
-        render={(w, h) => <BandSpectrum width={w} height={h} hz={sp.hz} mag={sp.mag} band={[2000, 10000]} a11y={f.sibilant ? `Spectrum of ${f.label}: energy concentrated around ${f.hissHz} hertz.` : gap ? 'Spectrum of a gap between words: almost nothing.' : `Spectrum of ${f.label}: energy mostly below 1 kilohertz.`} />}
+        render={(w, h) => <BandSpectrum width={w} height={h} hz={sp.hz} mag={sp.mag} band={[2000, 10000]} a11y={f.sibilant ? `Spectrum of ${f.label}: energy concentrated around ${f.hissHz} hertz.` : gap ? 'Spectrum of a gap between words: almost nothing.' : f.voiced ? `Spectrum of ${f.label}: energy mostly below 1 kilohertz.` : `Spectrum of ${f.label}: a small burst of hiss around ${f.hissHz} hertz, with a little less energy below it.`} />}
       />
       <Card>
         <Body>{f.sibilant
-          ? `A sibilant frame: almost all of its energy is hiss near ${kHz(f.hissHz)}, and very little body.`
+          ? `A sibilant frame: most of its energy is hiss near ${kHz(f.hissHz)}, with less voice body under it.`
           : gap
             ? 'A gap between words: almost nothing in either band — the de-esser has nothing to decide here.'
-            : 'A voiced frame: energy in the low and mid range — the body of the voice — with only a trace of hiss.'} The de-esser's whole job is to tell these apart and act on one kind only.</Body>
+            : f.voiced
+              ? 'A voiced frame: energy in the low and mid range — the body of the voice — with only a trace of hiss.'
+              : `A short puff of air, made without the voice: a little hiss near ${kHz(f.hissHz)} and not much body. It is not a sibilant.`} The de-esser's whole job is to tell the sibilant frames from all the others and act only on the sibilant ones.</Body>
         {/* NEW COPY: compression clause corrected — it lifts the S's relative to the vowels; it does not "raise quiet sounds". */}
-        <Body>Why it becomes a problem: close placement, bright condensers, presence EQ, and heavy compression (which brings the S’s up relative to the vowels) all push the S’s out of proportion.</Body>
+        <Body>Why sibilance becomes a problem: close mic placement, bright condenser mics, a presence boost in the EQ, and heavy compression (which brings the S’s up relative to the vowels) all push the S’s out of proportion.</Body>
       </Card>
     </View>
   );
@@ -198,7 +200,7 @@ function PageEqVs({ ctx }: { ctx: PageCtx }) {
         {/* NEW COPY: "vowels" → "everything that is not an S" (the measure includes TH and P). */}
         {lossRead}
         <Body>{which === 'eq'
-          ? 'The S’s are tamed — and so is every vowel, every breath and the air of the whole recording. Dull the voice enough to fix the S and you have a dull voice.'
+          ? 'The S’s are tamed — and so is every vowel, every breath and the air of the whole recording. A cut deep enough to fix the S’s leaves the whole voice dull.'
           : 'The S’s are tamed and the vowels keep every bit of their brightness, because the gain only moves while the detector hears hiss.'}</Body>
       </Card>
       {/* NEW COPY: check rewritten with length-balanced options. */}
@@ -262,14 +264,14 @@ function PagePath({ ctx }: { ctx: PageCtx }) {
       />
       {reader}
       <Body>{split
-        ? 'The side chain’s band-pass filter is the smart part: it is NOT in the signal path. It only shapes what the detector hears, so the decision is made on the hiss alone. The band split in the main path is a different job: it decides which part of the voice the gain element may turn down. With no reduction, the two bands add back up to the voice as it came in. This lab’s de-esser listens through a band-pass; many de-essers offer a high-pass instead, or a switch between the two.'
-        : 'The band-pass filter is the smart part: it is NOT in the signal path. It only shapes what the detector hears, so the decision is made on the hiss alone while the whole voice passes through untouched until the gain moves. This lab’s de-esser listens through a band-pass; many de-essers offer a high-pass instead, or a switch between the two.'}</Body>
+        ? 'The side chain’s band-pass filter is the smart part: it is NOT in the main path. It only shapes what the detector hears, so the decision is made on the hiss alone. The band split in the main path is a different job: it decides which part of the voice the gain element may turn down. With no reduction, the two bands add back up to the voice as it came in. This lab’s de-esser listens through a band-pass; many de-essers offer a high-pass instead, or a switch between the two.'
+        : 'The band-pass filter is the smart part: it is NOT in the main path. It only shapes what the detector hears, so the decision is made on the hiss alone while the whole voice passes through untouched until the gain moves. This lab’s de-esser listens through a band-pass; many de-essers offer a high-pass instead, or a switch between the two.'}</Body>
       {/* NEW COPY: check rewritten with length-balanced options. */}
       <Check
         question="In this lab's de-esser, where does the band-pass filter sit?"
-        options={['In the signal path, cutting the highs from the whole voice', 'In the side chain, shaping only what the detector listens to', 'After the gain element, cleaning up whatever is left over', 'Nowhere — the detector hears the whole voice, unfiltered']}
+        options={['In the main path, cutting the highs from the whole voice', 'In the side chain, shaping only what the detector listens to', 'After the gain element, cleaning up whatever is left over', 'Nowhere — the detector hears the whole voice, unfiltered']}
         correct={1}
-        explain="The filter is in the side chain: it decides, it does not shape the voice. Without it, the detector would react to loud vowels as well as to hiss."
+        explain="The filter is in the side chain: it shapes what the detector hears, not the voice itself. Without it, the detector would react to loud vowels as well as to hiss."
         onCorrect={() => ctx.markDone()}
       />
     </View>
@@ -285,11 +287,11 @@ function PageThreshold({ ctx }: { ctx: PageCtx }) {
   const overOther = out.filter((p) => p.grDb > 0 && !p.frame.sibilant).length;
   const over = overSib + overOther;
   const thr = <ControlSlider level label="Threshold" value={s.thresholdDb} min={-40} max={0} step={1} format={(v) => `${v.toFixed(0)} dB`} onChange={(v) => { set({ thresholdDb: v }); touch(ctx); }} />;
-  const count = <Text style={styles.read}>{overSib} of {SIB.length} sibilants above threshold · {overOther} other sounds crossing</Text>;
+  const count = <Text style={styles.read}>{overSib} of {SIB.length} sibilants above threshold · other sounds crossing: {overOther}</Text>;
   return (
     <View style={{ gap: 12 }}>
       {/* DES-03 (owner 2026-11-15, D62): "(in this hard-knee model)" left the plain sentence. */}
-      <Lead>The threshold is the level the hiss must reach before anything happens. Above it, the de-esser turns down; below it, it does nothing at all.</Lead>
+      <Lead>The threshold is the level the hiss must reach before anything happens. Above it, the de-esser turns the sound down; below it, the de-esser does nothing at all.</Lead>
       <Prompt>Drag the threshold up until nothing crosses, then down until the gaps cross. Find the settings in between where only orange labels sit above the line.</Prompt>
       {thr}
       <ExpandableFigure
@@ -297,7 +299,7 @@ function PageThreshold({ ctx }: { ctx: PageCtx }) {
         title="DETECTOR"
         badge={CONCEPTUAL}
         controls={<Dock>{count}{thr}</Dock>}
-        render={(w, h) => <DetectorTrace width={w} height={h} processed={out} thresholdDb={s.thresholdDb} rangeDb={s.rangeDb} a11y={`Detector trace across the phrase with the threshold at ${s.thresholdDb} dB; ${overSib} of ${SIB.length} sibilants and ${overOther} other sounds are above it and being reduced.`} />}
+        render={(w, h) => <DetectorTrace width={w} height={h} processed={out} thresholdDb={s.thresholdDb} rangeDb={s.rangeDb} a11y={`Detector trace across the phrase with the threshold at ${s.thresholdDb} dB; ${overSib} of ${SIB.length} sibilants and ${overOther} of the other sounds are above it and being reduced.`} />}
       />
       <Card tone={overOther > 0 ? 'warn' : over === 0 ? 'plain' : 'ok'}>
         {count}
@@ -305,9 +307,9 @@ function PageThreshold({ ctx }: { ctx: PageCtx }) {
         <Body>{over === 0
           ? 'Too high: no S reaches the threshold, so the de-esser does nothing at all.'
           : overOther > 0
-            ? 'Too low: sounds that were never the problem — TH, P, vowels, even the gaps between words — are crossing too, so the voice ducks where there is no hiss to remove. Raise it until only the S’s are above the line.'
+            ? 'Too low: sounds that were never the problem are crossing too, such as TH, P, vowels or even the gaps between words. The voice ducks (dips in level) where there is no hiss to remove. Raise the threshold until only the S’s are above the line.'
             : overSib < SIB.length
-              ? `Catching the loudest S’s only: ${overSib} of ${SIB.length}. Fine if only the worst ones bother you — lower it a little to catch the softer SH and Z as well.`
+              ? `Catching the loudest S’s only: ${overSib} of ${SIB.length}. Fine if only the worst ones bother you — lower the threshold a little to catch the softer ones as well.`
               : 'About right: every sibilant crosses the line and nothing else does. The gain moves on S’s and nowhere else.'}</Body>
       </Card>
       {/* NEW COPY: misconception check — "more reduction is better". */}
@@ -346,10 +348,10 @@ function PageFrequency({ ctx }: { ctx: PageCtx }) {
       </Row>
     </View>
   );
-  const hears = <Text style={styles.read}>the detector hears {pct}% of this “{f.label}”’s hiss</Text>;
+  const hears = <Text style={styles.read}>the detector hears {pct}% of the hiss in this “{f.label}”</Text>;
   return (
     <View style={{ gap: 12 }}>
-      <Lead>Every voice hisses in its own place. Aim the detector at that place — too low and it hears the voice, too high and it misses the S.</Lead>
+      <Lead>Every voice hisses at its own frequency. Aim the detector there: too low and it hears the voice, too high and it misses the S.</Lead>
       <Prompt>Pick a sibilant, then move the detector until the gold band sits on its hiss. Try the SH — it lives lower than the S’s.</Prompt>
       {aim}
       <Title>{`“${f.label.toUpperCase()}” SPECTRUM · DETECTOR AT ${kHz(s.freqHz)}`}</Title>
@@ -373,14 +375,14 @@ function PageFrequency({ ctx }: { ctx: PageCtx }) {
       {hint ? (
         <Card tone="math">
           <Eyebrow>{hint.name.toUpperCase()} · {kHz(hint.hz)}</Eyebrow>
-          <Body>{hint.note} A starting point is where you begin, not where you finish — now move the detector until it sits on this voice's hiss.</Body>
+          <Body>{hint.note} This is only a starting point. Now move the detector until it sits on this voice's hiss.</Body>
         </Card>
       ) : (
         <Text style={styles.foot}>Starting points, not answers — every voice is different. The spectrum above tells you where this one hisses.</Text>
       )}
       {/* NEW COPY: check rewritten with length-balanced options; the broadband distractor replaced (not taught yet). */}
       <Check
-        question="The gain-reduction meter moves on nearly every word, not just the S’s. Most likely fix?"
+        question="The gain-reduction meter moves on nearly every word, not just the S’s. What is the most likely fix?"
         options={['Increase the range so it can work harder on each word', 'Raise the threshold or re-aim the detector frequency', 'Turn the output gain down so the meter moves less', 'Add an EQ boost above the band so the S’s stand out more']}
         correct={1}
         explain="Reduction on non-sibilant words means the detector is hearing the voice, not the hiss: the threshold is too low or the band is in the wrong place. Range only limits how hard it acts once triggered."
@@ -407,7 +409,7 @@ function PageGr({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       {/* NEW COPY: "the only honest meter" → "the one essential display". */}
-      <Lead>The gain-reduction meter is the de-esser's one essential display: how much, and when. Read it as a question — am I working on S’s only, and by a sensible amount?</Lead>
+      <Lead>The gain-reduction meter is the de-esser's one essential display: it shows how much the sound is turned down, and when. Use it to answer two questions: is the de-esser working only on the S’s, and is it turning them down by a sensible amount?</Lead>
       <Prompt>Watch two things: WHERE the bars appear (only under orange labels) and HOW TALL they get (never past the range).</Prompt>
       {knobs}
       <ExpandableFigure
@@ -420,7 +422,7 @@ function PageGr({ ctx }: { ctx: PageCtx }) {
       <Card>
         {peak}
         {/* NEW COPY: range is a cap, not a dose — the old line said 10 dB of range was "lisp territory whatever the threshold says". */}
-        <Body>Range is the safety rail: however far above threshold an S goes, the gain never drops more than this. Most voices stay natural with the range at 4–6 dB. Open it wide and only the threshold and the ratio (fixed at 4:1 in this lab) decide how hard it works — which is how a de-esser ends up lisping.</Body>
+        <Body>Range is the safety rail: however far above threshold an S goes, the gain never drops more than this. Most voices stay natural with the range at 4–6 dB. Open it wide and only the threshold and the ratio (fixed at 4:1 in this lab) decide how hard it works — which is how a de-esser ends up making a voice lisp.</Body>
         <Body>These meters are conceptual — relative gain, not calibrated level.</Body>
       </Card>
     </View>
@@ -481,11 +483,11 @@ function PageMode({ ctx }: { ctx: PageCtx }) {
   const modeDock = <Dock>{stepRead}{modeRow}<Row>{stepBtns}</Row></Dock>;
   return (
     <View style={{ gap: 12 }}>
-      <Lead>When the detector fires, what gets turned down? Everything (broadband) or only the hiss band (split-band). Same decision, different action.</Lead>
+      <Lead>When the hiss crosses the threshold, what gets turned down? In broadband it is everything; in split-band it is only the hiss band. Both modes make the same decision but act differently.</Lead>
       {/* Checker fix (D62 DES-05): the page now opens on an S. */}
-      <Prompt>Switch the mode on this S and compare the cyan body bar — that is the whole difference.</Prompt>
+      <Prompt>Switch the mode on this S and watch the cyan body bar. Whether it drops with the hiss is the whole difference.</Prompt>
       {modeRow}
-      <Title>{`OUTPUT · ${s.mode.toUpperCase()} (input as ghost)`}</Title>
+      <Title>{`OUTPUT · ${s.mode === 'split' ? 'SPLIT-BAND' : 'BROADBAND'} (input as ghost)`}</Title>
       <ExpandableFigure
         aspect={ASPECT.frame}
         title={s.mode === 'broadband' ? 'BROADBAND' : 'SPLIT-BAND'}
@@ -507,10 +509,10 @@ function PageMode({ ctx }: { ctx: PageCtx }) {
         <Eyebrow>{s.mode === 'broadband' ? 'BROADBAND' : 'SPLIT-BAND'} · THIS FRAME</Eyebrow>
         {/* NEW COPY: side-by-side worked example for the current frame, so both modes are compared without toggling from memory. */}
         <Text style={styles.read}>{p.grDb > 0
-          ? `broadband → body −${gr} dB, hiss −${gr} dB · split-band → body 0 dB, hiss −${splitHissDb} dB`
+          ? `broadband: body −${gr} dB, hiss −${gr} dB · split-band: body 0 dB, hiss −${splitHissDb} dB`
           : 'no reduction on this frame — both modes pass it untouched'}</Text>
         <Body>{s.mode === 'broadband'
-          ? 'Simple and natural-sounding in small doses: the whole S gets quieter, like the talker backed off for a moment. Push it and the whole voice ducks on every S — you hear it breathe.'
+          ? 'Simple and natural-sounding in small doses: the whole S gets quieter, as if the talker backed off the mic for a moment. Push it too far and the whole voice ducks on every S, and you hear the level pump up and down.'
           : 'Surgical: only the hiss band is attenuated, so the body of the S and the voice around it stay put. Push it and the S’s turn into TH’s while everything else stays bright.'}</Body>
       </Card>
       {/* NEW COPY: check rewritten with four parallel, same-shape options. */}
@@ -518,7 +520,7 @@ function PageMode({ ctx }: { ctx: PageCtx }) {
         question="Split-band versus broadband — which statement is true?"
         options={['Broadband turns down only the hiss band; split-band takes the whole voice down', 'Split-band turns down only the hiss band; broadband takes the whole voice down', 'Both turn down only the hiss band; they differ in how fast they react', 'Both take the whole voice down; they differ in where the detector listens']}
         correct={1}
-        explain="Same decision, different action: broadband ducks the whole voice for the moment, split-band attenuates only the band it was listening to."
+        explain="Both modes make the same decision. Broadband then ducks the whole voice for a moment, while split-band turns down only the band it was listening to."
         onCorrect={() => ctx.markDone()}
       />
     </View>
@@ -542,7 +544,7 @@ function PageOver({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       {/* NEW COPY: lead names what the stages are. */}
-      <Lead>More is not better. Push the amount up and watch the S’s go from tamed to missing — the stages are the symptoms you would hear.</Lead>
+      <Lead>More is not better. Move the How hard slider up and watch the S’s go from tamed to missing. Each stage tells you what you would hear.</Lead>
       <Prompt>Find the last stage before the S’s start disappearing — then back off a little.</Prompt>
       {hard}
       <Title>{`OUTPUT · ${stage.name.toUpperCase()} (input as ghost)`}</Title>
@@ -585,7 +587,7 @@ function PageConnections({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       {/* NEW COPY */}
-      <Lead>The de-esser borrows every one of its parts from labs you already have. Each link says what to do there.</Lead>
+      <Lead>The ideas behind a de-esser come up in other labs too. Each link says what to look for there.</Lead>
       <Card>
         {CONNECTIONS.map((c) => (
           <View key={c.name} style={styles.linkRow}>
@@ -631,7 +633,7 @@ export const DEESSER_STILL_TO_DO: Readonly<Record<number, string>> = {
   2: 'Still to do: answer its check on where the band-pass filter sits.',
   3: 'Still to do: answer its check on a threshold set too low.',
   4: 'Still to do: answer its check on a meter that moves on every word.',
-  6: 'Still to do: answer its check on split-band against broadband.',
+  6: 'Still to do: answer its check on split-band versus broadband.',
   7: 'Still to do: answer its check on a singer who now lisps.',
   8: 'Still to do: answer its closing question on what a de-esser is.',
 };

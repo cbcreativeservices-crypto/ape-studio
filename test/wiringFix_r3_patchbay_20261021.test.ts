@@ -14,6 +14,7 @@
  *            pair's jacks are both taps.
  * Source-reading for the .tsx art (react-native-svg); engine data is imported.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -113,6 +114,6 @@ describe('R3-PB-04 + text extras', () => {
     assert.match(all, /Two outputs wired into one input are not a mix/);
   });
   it('a parallel pair: both jacks are taps', () => {
-    assert.match(flat(lab('pagesB.tsx')), /PARALLEL pair, where top and bottom are wired straight across with no switch to break, so both jacks are taps/);
+    assert.match(flat(lab('pagesB.tsx')), /A PARALLEL pair, found on some bays, has top and bottom wired straight across with no switch to break\. Both of its jacks are taps/);
   });
 });

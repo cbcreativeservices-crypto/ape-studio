@@ -46,7 +46,7 @@ const PAGE_DETAIL: Readonly<Record<number, string>> = {
   3: 'Still to do: answer the UNDERSTANDING CHECK about where a normalled pair sends its signal.',
   4: 'Still to do: slide PLUG INSERTION in to BREAK THE NORMAL, then pull it back out to RESTORE IT.',
   5: 'Still to do: light all four states, A · NOTHING PATCHED to D · BOTH, with TOP JACK and BOTTOM JACK.',
-  6: 'Still to do: answer PREDICT BEFORE PATCHING, then patch the TOP jack to see the split.',
+  6: 'Still to do: answer PREDICT BEFORE PATCHING, then patch the TOP jack to test your answer.',
   7: 'Still to do: answer the check on which insertion breaks a common half-normal pair.',
   8: 'Still to do: TAP THE MIX with the top jack, then REPLACE THE SOURCE with the bottom one.',
   9: 'Still to do: answer the tuner question under the table.',

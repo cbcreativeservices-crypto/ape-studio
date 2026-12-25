@@ -107,7 +107,7 @@ export function AcceptConditionSheet({
               <>
                 <View style={styles.warn}>
                   <Text style={styles.warnText}>
-                    This one cannot be accepted. Missing safety sign-offs, consent for a minor and missing rights
+                    This one cannot be accepted. Missing safety sign-offs, missing consent for a minor and missing rights
                     must be fixed before the production can proceed.
                   </Text>
                 </View>
@@ -123,14 +123,14 @@ export function AcceptConditionSheet({
             <View style={styles.warn}>
               <Text style={styles.warnText}>
                 This does not fix the problem. It records that a named person decided the production can
-                proceed anyway, and it prints in the packet beside the plan. Missing safety sign-offs, consent
+                proceed anyway, and it prints in the packet beside the plan. Missing safety sign-offs, missing consent
                 for a minor and missing rights must be fixed, not accepted here.
               </Text>
             </View>
 
             <Text style={styles.label}>Who is accepting this?</Text>
             <Text style={styles.help}>
-              A person, not a role. The one who carries the decision if it turns out to be wrong.
+              Enter a person’s name, not a job title. This person answers for the decision if it turns out to be wrong.
             </Text>
             <TextInput
               style={styles.input}
@@ -143,7 +143,7 @@ export function AcceptConditionSheet({
 
             <Text style={styles.label}>Why can the production proceed?</Text>
             <Text style={styles.help}>
-              What makes this acceptable, and what has been done instead. Whoever reads the packet has to
+              Say what makes this acceptable and what has been done instead. Whoever reads the packet has to
               understand the decision without asking you.
             </Text>
             <TextInput

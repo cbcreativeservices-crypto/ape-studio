@@ -18,8 +18,8 @@ export const METER_MODULES: { id: MeterModuleId; num: string; title: string; blu
   { id: 'spectrum', num: '5', title: 'Spectrum Analyzer', blurb: 'Where is the energy: low, middle or high? Read the shape of the curve.' },
   { id: 'spectrogram', num: '6', title: 'Spectrogram', blurb: 'How do the pitches change over time? Time runs across, pitch up, and color shows level.' },
   { id: 'waterfall', num: '7', title: 'Waterfall (CSD)', blurb: 'What keeps ringing after the sound stops? Every pitch fading away, drawn in 3-D.' },
-  { id: 'phase', num: '8', title: 'Phase Meter', blurb: 'Will it survive mono? Whether left and right move together or cancel out, as normal vs. inverted polarity shows.' },
-  { id: 'stereo', num: '9', title: 'Stereo Image', blurb: 'How wide is it? From one center point to wide, hard left and right, and mid-side.' },
+  { id: 'phase', num: '8', title: 'Phase Meter', blurb: 'Will it survive mono? This meter shows whether left and right move together or cancel out: normal vs. inverted polarity.' },
+  { id: 'stereo', num: '9', title: 'Stereo Image', blurb: 'How wide is it? Compare one center point, a wide image, hard left and right, and mid-side.' },
   { id: 'scope', num: '10', title: 'Oscilloscope', blurb: 'What is the voltage doing right now? The raw wave, plus left drawn against right.' },
   { id: 'detective', num: '11', title: 'Signal Detective', blurb: 'Which meter is it, and what is wrong? Name the display, read it, then pick the fix.' },
 ];
@@ -48,5 +48,5 @@ export function meterLeftDetail(id: MeterModuleId): string {
   if (id === 'detective') return 'Still to do: answer all four questions of one case right.';
   const n = METER_MODULE_CHECKS[id];
   // K3 (phase 3): 'both', never 'all 2'.
-  return n === 1 ? 'Still to do: answer its CHECK YOURSELF right.' : n === 2 ? 'Still to do: answer both of its CHECK YOURSELF questions right.' : `Still to do: answer all ${n} of its CHECK YOURSELF questions right.`;
+  return n === 1 ? 'Still to do: answer its CHECK YOURSELF question right.' : n === 2 ? 'Still to do: answer both of its CHECK YOURSELF questions right.' : `Still to do: answer all ${n} of its CHECK YOURSELF questions right.`;
 }

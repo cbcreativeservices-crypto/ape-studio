@@ -39,7 +39,7 @@ import { lesson10Walk } from './lesson10Walk';
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
 /** True on every page (some keys, such as SHORT (DEMO) and LISTEN, are not
  *  part of a step, so the end card never claims "every control"). */
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 /** The card lessons (2, 5, 9, 11, 12): each guide opens only some of the page's cards, so its end card never
  *  claims the student has seen every part of the page (audit pass 2 again, G2-A-005). */
 const FREE_PLAY_CARDS = 'You’ve done every guided step. The other cards on this page work the same way.';
@@ -175,7 +175,7 @@ const G04: GuideFinish = {
 const G05: GuideFinish = {
   walkIntro: {
     learn: 'How to inspect power equipment, and what each protection device watches for.',
-    next: 'You’ll judge real examples and see the reason behind each answer.',
+    next: 'You’ll judge practice examples and see the reason behind each answer.',
   },
   abbreviations: {
     L: 'line',
@@ -189,8 +189,8 @@ const G05: GuideFinish = {
   dropTour: DROP,
   steps: {
     verdict_crushed: { doneLine: 'You took the crushed cord out of service.' },
-    escalate_exposed: { doneLine: 'You escalated the strip with exposed conductors.' },
-    verdict_class2: { doneLine: 'You kept the double-insulated appliance.' },
+    escalate_exposed: { doneLine: 'You picked ESCALATE for the strip with exposed conductors.' },
+    verdict_class2: { doneLine: 'You picked KEEP for the double-insulated appliance.' },
     match_line_neutral: { doneLine: 'You picked the breaker or fuse.' },
   },
 };
@@ -285,7 +285,7 @@ const G09: GuideFinish = {
     tap_route_a: { doneLine: 'You opened Route A.' },
     tap_route_c: { doneLine: 'You opened Route C.' },
     tap_route_d: { doneLine: 'You opened Route D.' },
-    open_balance: { doneLine: 'You opened the balanced or unbalanced card.' },
+    open_balance: { doneLine: 'You opened “A long line from the stage”.' },
     open_no_route: { doneLine: 'You opened “No allowed route”.' },
   },
 };
@@ -333,7 +333,7 @@ const G10: GuideFinish = {
 const G11: GuideFinish = {
   walkIntro: {
     learn: 'How to find the cause of a noise one step at a time, with a hazard check first.',
-    next: 'You’ll open real cases and choose the first step for each one.',
+    next: 'You’ll open practice cases and choose the first step for each one.',
   },
   endNext: END_NEXT,
   freePlay: FREE_PLAY_CASES,

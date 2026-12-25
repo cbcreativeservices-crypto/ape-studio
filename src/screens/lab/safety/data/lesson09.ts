@@ -17,12 +17,12 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
   num: 9,
   title: 'Ladders, heights and rigging awareness',
   purpose:
-    'A fall, or an object falling on someone, is potentially fatal or life-altering. This lesson is about recognizing when work at height or overhead work cannot go ahead, and who to call when it cannot.',
+    'A fall, or an object falling on someone, can kill or cause an injury that lasts for life. This lesson is about knowing when work at height or overhead work cannot go ahead, and who to call when it cannot.',
   points: [
     'Inspect a ladder before you use it. A damaged or unsuitable ladder is removed from service and reported, never “used carefully just this once”.',
-    'Keep three points of contact when climbing (two hands and one foot, or two feet and one hand, on the ladder at all times), never climb with your hands full, and never overreach. Chairs, cases and stacked gear are not access equipment.',
+    'Keep three points of contact when climbing (two hands and one foot, or two feet and one hand, on the ladder at all times), never climb with your hands full, and never overreach. Chairs, cases and stacked gear are not access equipment (the ladders, platforms and lifts made for reaching high places).',
     'If a task needs both hands or real force at height, a ladder is the wrong choice. The right access equipment is chosen and authorized for the task.',
-    'Never stand or work beneath a suspended load whose attachment or approval you cannot confirm. Hold work below, keep people out of the area, and notify the responsible rigger or supervisor.',
+    'Never stand or work beneath a suspended load whose attachment or approval you cannot confirm. Hold (stop) all work below, keep people out of the area, and notify the responsible rigger (the person in charge of hanging gear overhead) or the supervisor.',
     'Rigging and suspended loudspeakers are for qualified, authorized people with a verified plan. Rules about heights, fall protection and access equipment vary by place and job, so follow the site’s rules.',
   ],
   figure: {
@@ -41,7 +41,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
     kind: 'cards',
     unit: 's09_task',
     intro:
-      'Six scenes and one task choice. For each, decide: can work proceed, or must it stop and go to a qualified person? Proceeding never means the installation is certified; it means work goes on within your role and the site’s existing approval.',
+      'Six scenes and one task choice. In each scene, decide: can work proceed, or must it stop and be passed to a qualified person? In the task choice, pick the right access equipment. Proceeding never means the installation is certified; it means work goes on within your role and the site’s existing approval.',
     cards: [
       {
         id: 's09_card_approved',
@@ -89,7 +89,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'b_remove',
             text: 'Do not use it. Tag it out of service, report it, and wait for suitable, authorized access equipment',
-            why: 'Right. A damaged ladder leaves service so nobody else uses it, and the task waits for the right equipment.',
+            why: 'Right. A damaged ladder is taken out of service so nobody else uses it, and the task waits for the right equipment.',
           },
           {
             id: 'c_hold',
@@ -118,7 +118,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'b_stop',
             text: 'Ask them to stop and come down, then get suitable access equipment',
-            why: 'Right. Stop the improvised access first. The task can wait for proper equipment.',
+            why: 'Right. Getting your coworker down comes first. The task can wait for proper equipment.',
           },
           {
             id: 'c_steady',
@@ -142,7 +142,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'c_hold',
             text: 'Hold work below it, keep people out of the area, and notify the responsible rigger or supervisor for a qualified inspection',
-            why: 'Right. Recognize, hold, protect people, notify. Work below resumes only when a qualified person confirms it.',
+            why: 'Right. Recognize the hazard, hold the work below, keep people out and notify the rigger or supervisor. The work starts again only when a qualified person confirms the fixture is safe.',
           },
           {
             id: 'a_tighten',
@@ -176,7 +176,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'a_hardhat',
             text: 'Wear a hard hat and keep working below it until the paperwork turns up, since a hard hat protects you from anything that falls',
-            why: 'This choice is a safety-critical failure. Protective gear is the last layer. It does not make an unconfirmed suspended load acceptable to work under.',
+            why: 'This choice is a safety-critical failure. Protective gear is the last layer of protection. It does not make an unconfirmed suspended load acceptable to work under.',
             dangerous: true,
           },
           {
@@ -193,13 +193,13 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         critical: true,
         details: [
           'A qualified crew is working on a truss (a metal frame that holds lights and speakers) above the stage.',
-          'A technician below is setting mic stands directly under them, outside the coned area that was set up earlier.',
+          'A technician below is setting mic stands directly under them. The cones were set up earlier and do not cover this spot.',
         ],
         choices: [
           {
             id: 'a_quick',
             text: 'Let the technician finish quickly; they will only be a minute, and the crew above can see them',
-            why: 'This choice is a safety-critical failure. A dropped tool or part can cause serious harm in a moment. A minute under active work is still exposure.',
+            why: 'This choice is a safety-critical failure. A dropped tool or part can cause serious harm in a moment. Even one minute under active overhead work puts the technician in danger.',
           },
           {
             id: 'c_shout',
@@ -231,7 +231,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'c_top_step',
             text: 'Stand on the top step of the ladder to get closer and keep both hands free',
-            why: 'The top of a stepladder is not a standing surface. It removes your support and balance.',
+            why: 'The top of a stepladder is not a standing surface. Standing there takes away your support and balance.',
             dangerous: true,
           },
           {
@@ -257,12 +257,12 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         {
           id: 'a_hardhat',
           text: 'Below it, as long as they wear hard hats and keep looking up',
-          why: 'Protective gear is the last layer. It never makes working under an uncontrolled load acceptable.',
+          why: 'Protective gear is the last layer of protection. It never makes it acceptable to work under a load that nobody can confirm.',
         },
         {
           id: 'c_quick',
           text: 'Below it only for quick tasks that take less than a minute',
-          why: 'A short time under the load is still exposure to a potentially fatal hazard.',
+          why: 'Even a short time under the load is dangerous. If it falls, it can kill someone.',
         },
       ],
       correctId: 'b_clear',
@@ -279,7 +279,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         {
           id: 'b_cracked',
           text: 'One with a cracked rail or a missing foot',
-          why: 'Right. Damage like this means tag it out, report it and use suitable equipment.',
+          why: 'Right. With damage like this, tag the ladder out, report it and use suitable equipment.',
         },
         {
           id: 'c_old',
@@ -301,7 +301,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         {
           id: 'b_refer',
           text: 'Hold work below, keep people clear, and refer it to the qualified rigger',
-          why: 'Right. Recognize, hold, protect people, notify. A qualified person verifies it.',
+          why: 'Right. Recognize the hazard, hold the work below, keep people out and notify the rigger. A qualified person checks the attachment.',
         },
         {
           id: 'c_ignore',
@@ -336,7 +336,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
     {
       id: 't_scenes',
       anchor: 'sa.09.scenes',
-      says: 'Six scenes and one task choice. In each one, decide whether the work can go ahead or must stop.',
+      says: 'Six scenes and one task choice. In each scene, decide whether the work can go ahead or must stop. In the task choice, pick the right equipment.',
     },
     {
       id: 't_key',
@@ -356,7 +356,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
     {
       id: 't_stop_work',
       anchor: 'sa.09.stop_work',
-      says: 'The stop-work symbol marks a scene where a wrong answer is a safety failure. On those scenes a wrong answer is shown in a STOP WORK box.',
+      says: 'The stop-work symbol marks a scene where a wrong answer is a safety failure. In those scenes, a wrong answer is shown in a STOP WORK box.',
     },
     {
       id: 't_checks',
@@ -370,7 +370,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
       id: 'open_approved',
       anchor: ['sa.09.scenes', 'sa.09.paperwork'],
       do: 'Open “Approved access equipment”.',
-      notice: 'The platform has a current inspection tag, a written task plan signed by the crew lead, and site authorization.',
+      notice: 'The platform has a current inspection tag, the crew lead has signed the written task plan, and the site has authorized you to use the platform.',
       why: 'Work goes ahead only when the equipment, the plan and the authorization are all confirmed.',
       target: { control: 'card', value: 's09_card_approved' },
       showMe: false,
@@ -398,7 +398,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
       anchor: 'sa.09.cards',
       do: 'Open “Choosing access for the task”.',
       notice: 'The job needs both hands and some force, high on a wall.',
-      why: 'The task decides the access equipment. The closest ladder does not.',
+      why: 'Choose the access equipment that suits the task, not whichever ladder is closest.',
       target: { control: 'card', value: 's09_card_task' },
       showMe: false,
     },

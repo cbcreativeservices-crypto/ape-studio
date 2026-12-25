@@ -105,7 +105,7 @@ export function Ch3Method({ onInteractive }: ChapterProps) {
   };
   const revealMap = () => {
     if (tapped.size < SPEC.lugs) {
-      setRevealNote(`Tap every lug first — ${SPEC.lugs - tapped.size} still to tap. The map comes after the ear.`);
+      setRevealNote(`Tap every lug first — ${SPEC.lugs - tapped.size} still to tap. The map opens after you have listened.`);
       setNoSound(true);
       return;
     }
@@ -146,8 +146,8 @@ export function Ch3Method({ onInteractive }: ChapterProps) {
     setPass((p) => ({ ...p, moved: p.moved.map((m, i) => (i === k ? m + t : m)), moves: p.moves + 1 }));
     setGuided((g) => g + 1);
     const fmtC = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(0)} ¢`;
-    const spreadNote = after < before - 1 ? `SPREAD goes ${before.toFixed(0)} → ${after.toFixed(0)} ¢` : `SPREAD stays near ${after.toFixed(0)} ¢ because another rod is now the furthest out — tap around and find it`;
-    setShown(`Watch: rod ${k + 1} was the furthest out (${fmtC(c[k])}), so the lab ${t < 0 ? 'loosened' : 'tightened'} it ${turnWords(t)} — its wedge goes ${fmtC(c[k])} → ${fmtC(cAfter)} and ${spreadNote}. Now ▶ TAP it to hear the change.`);
+    const spreadNote = after < before - 1 ? `SPREAD goes from ${before.toFixed(0)} to ${after.toFixed(0)} ¢` : `SPREAD stays near ${after.toFixed(0)} ¢ because another rod is now the furthest out — tap around and find it`;
+    setShown(`Watch: rod ${k + 1} was the furthest out (${fmtC(c[k])}), so the lab ${t < 0 ? 'loosened' : 'tightened'} it ${turnWords(t)} — its wedge goes from ${fmtC(c[k])} to ${fmtC(cAfter)} and ${spreadNote}. Now ▶ TAP rod ${k + 1} to hear the change.`);
   };
   const newHeads = () => {
     const s = Math.floor(Math.random() * 0x7fffffff);
@@ -206,7 +206,7 @@ export function Ch3Method({ onInteractive }: ChapterProps) {
                 <Point title={`${methodStep + 1}. ${m.title}`}>{m.detail}</Point>
               </Card>
               <Card>
-                <Point title="Why tap near the lugs">The pitch an inch in from the rim at each rod is set mostly by the tension at that rod. Matching those pitches is how you even the head — the common ground of nearly every published method.</Point>
+                <Point title="Why tap near the lugs">The pitch an inch in from the rim at each rod is set mostly by the tension at that rod. Matching those pitches is how you make the head even, and nearly every published method does it.</Point>
               </Card>
               <Card tone="warn">
                 <Point title={CAUTION_TITLE}>{CAUTION_TEXT}</Point>
@@ -217,7 +217,7 @@ export function Ch3Method({ onInteractive }: ChapterProps) {
         {
           key: 'hear', title: 'Tap near each lug', kind: 'HEAR', layout: 'rack',
           rack: {
-            render: (w, h) => <DrumTopStage width={w} height={h} drum={DRUM} head={hearHead} tap={hearLug} selected={null} showMap={mapShown ? true : 'hidden'} title="tap around the head" tapSync={syncOf(hearTap)} legend={mapShown ? undefined : `map hidden · ${SPEC.lugs - tapped.size} lugs still to tap`} />,
+            render: (w, h) => <DrumTopStage width={w} height={h} drum={DRUM} head={hearHead} tap={hearLug} selected={null} showMap={mapShown ? true : 'hidden'} title="tap around the head" tapSync={syncOf(hearTap)} legend={mapShown ? undefined : `map hidden · lugs still to tap: ${SPEC.lugs - tapped.size}`} />,
             aspect: TOP_ASPECT,
             size: 'L',
             badge: MODEL_BADGE,
@@ -259,7 +259,7 @@ export function Ch3Method({ onInteractive }: ChapterProps) {
                 </Card>
               ) : null}
               <Card>
-                <Point title="Same spot, same stroke">An inch in from the rim at every lug, the same light tap each time. On a real drum, rest a finger lightly at the center of the head while tapping so the lug tone stands out from the whole-head ring.</Point>
+                <Point title="Same spot, same stroke">Tap an inch in from the rim at every lug, with the same light stroke each time. On a real drum, rest a finger lightly at the center of the head while tapping so the lug tone stands out from the whole-head ring.</Point>
               </Card>
             </>
           ),
@@ -291,20 +291,20 @@ export function Ch3Method({ onInteractive }: ChapterProps) {
           },
           well: (
             <>
-              <Landing looking="the head you are evening; the drum key sits on the rod you chose, and TURN is how far YOU have moved it this run." prompt="▶ TAP, turn, ▶ TAP again until the map is one color and SPREAD reads 10 ¢ or less." />
+              <Landing looking="the head you are making even; the drum key sits on the rod you chose, and TURN is how far YOU have moved it this run." prompt="▶ TAP, turn, ▶ TAP again until the map is one color and SPREAD reads 10 ¢ or less." />
               <DrumStatus playing={tap.playing || strike.playing} pending={tap.pending || strike.pending} failed={tap.failed || strike.failed} rendering={tap.status === 'rendering' || strike.status === 'rendering'} idle="stopped · ▶ TAP a lug, ride TURN, ▶ TAP again; ▶ STRIKE to hear the whole drum" label={tap.playing || tap.pending ? `the tap at lug ${lug + 1}` : 'the strike'} />
               {shown ? <Feedback tone="info">{shown}</Feedback> : <Feedback tone={even.verdict === 'even' ? 'ok' : even.verdict === 'close' ? 'info' : 'warn'}>{even.message}</Feedback>}
               {guidedLeft ? <KeyButton label={`▶ SHOW ME A MOVE (${GUIDED_MOVES - guided} left)`} onPress={showMe} tint={colors.amber} /> : null}
-              {bothEven ? <Feedback tone="ok">Both heads even. Play it from the seat (▶ STRIKE) — now Chapter 4 can tune the two heads against each other.</Feedback> : null}
+              {bothEven ? <Feedback tone="ok">Both heads are even. Play the drum from the seat (▶ STRIKE). In Chapter 4 you tune the two heads against each other.</Feedback> : null}
               <Card>
                 <Point title={which === 'batter' ? 'The batter: guided, then on your own' : 'The resonant head: on your own'}>
                   {which === 'batter'
-                    ? 'The lab shows you the first two moves, then names the rod, the direction and the amount. Bring a high lug down and its opposite up by the same small amount: the mean — and the pitch — stays put. Then flip to RESO.'
-                    : 'No rods are named on this head: tap around it, find the highest and lowest, and move them toward each other a sixteenth at a time. ▶ STRIKE follows this head too — an uneven bottom head warbles the whole drum.'}
+                    ? 'The lab shows you the first two moves, then names the rod, the direction and the amount. Bring the highest lug down and the lowest lug up by the same small amount: the average (mean) tension stays put, and so does the pitch. Then flip to RESO.'
+                    : 'No rods are named on this head: tap around it, find the highest and lowest, and move them toward each other a sixteenth at a time. ▶ STRIKE plays this head too — an uneven bottom head makes the whole drum warble.'}
                 </Point>
               </Card>
               <WhyCard title="CREDIT · and a fresh pair">
-                <Body>The chapter is credited the moment the BATTER reads even (every lug within {EVEN_CENTS} ¢). ↺ NEW HEADS deals a fresh uneven pair for practice — credit already earned stays. Only drum-key moves: a sixteenth or an eighth of a turn.</Body>
+                <Body>The chapter is credited the moment the BATTER reads even (every lug within {EVEN_CENTS} ¢). ↺ NEW HEADS deals a fresh uneven pair for practice — credit already earned stays. Keep each turn of the drum key small: a sixteenth or an eighth of a turn.</Body>
                 <KeyButton label="↺ NEW HEADS (A FRESH PRACTICE PAIR)" onPress={newHeads} />
               </WhyCard>
             </>
@@ -325,8 +325,8 @@ export function Ch3Method({ onInteractive }: ChapterProps) {
               <RecallCard q="A lug taps 30 cents high. Which way, and roughly how far?" a="Loosen that rod — about an eighth of a turn on a tom; then tap again." />
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
-                <Body>• Seat, finger-tighten, star pattern, tap, adjust, play, repeat on the other head.</Body>
-                <Body>• The stroke from the seat is the judge; the lug taps are the diagnosis.</Body>
+                <Body>• Seat, finger-tighten, tighten in a star pattern, tap, adjust, play, then repeat on the other head.</Body>
+                <Body>• The lug taps show you where the head is uneven; a normal stroke from the seat tells you if the drum sounds right.</Body>
               </Card>
               <KeyTerms terms={DRUM_KEY_TERMS.method} />
               <Body>TRY NEXT: deal NEW HEADS and do the resonant head FIRST — see whether the batter still needs the same moves.</Body>

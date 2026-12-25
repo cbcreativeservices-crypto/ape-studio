@@ -344,7 +344,7 @@ export function LabEndScreen({
           onPress={openNext}
           style={styles.next}
           accessibilityRole="button"
-          accessibilityLabel={`${nextHeading(w)}: ${next.title}${next.why ? `, ${next.why}` : ''}. Leaves this lab and opens it.`}
+          accessibilityLabel={`${nextHeading(w)}: ${next.title}${next.why ? `, ${next.why}` : ''}. Leaves this lab and opens the next one.`}
         >
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={styles.sectionHead}>{nextHeading(w)}</Text>
@@ -362,7 +362,7 @@ export function LabEndScreen({
       <DiscussLabLink labTitle={labTitle} />
       <Text style={styles.note}>
         {isGuest
-          ? 'Practicing again, reviewing and leaving are always open.'
+          ? 'You can practice again, review or leave at any time.'
           : endNote(mode, !!startOver, noun)}
       </Text>
     </ScrollView>

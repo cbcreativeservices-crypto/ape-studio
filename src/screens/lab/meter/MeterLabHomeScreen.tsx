@@ -64,7 +64,7 @@ export function MeterLabHomeScreen() {
           rule 2026-10-31); the key takes its spot. */}
       <LabHeader
         title="VISUAL AUDIO ANALYSIS LAB"
-        subtitle="Learn to READ the meters — not just open them"
+        subtitle="Learn what each meter tells you about a sound"
         guide={ending ? METER_END_GUIDE : METER_HOME_GUIDE}
       />
       {ending ? (
@@ -74,7 +74,7 @@ export function MeterLabHomeScreen() {
           labTitle="Visual Audio Analysis Lab"
           units={METER_MODULES.map((m) => ({ id: m.id, label: m.title, detail: meterLeftDetail(m.id) }))}
           // Phase 2 end screen (2026-11-14): the rule every row shares, said once.
-          howItCounts="A module counts once every CHECK YOURSELF on it is answered right (Signal Detective: one whole case). Opening it again, or practicing, never removes it."
+          howItCounts="A module counts once every CHECK YOURSELF on it is answered right (Signal Detective: one whole case). Once a module counts, opening it again or practicing never undoes that."
           cleared={clearedUnits}
           unreadable={unreadable}
           mode="credit"
@@ -88,8 +88,7 @@ export function MeterLabHomeScreen() {
         {/* MT-04 (owner 2026-11-15: "build waves 1 thru 3", D62): one plain idea instead of nine
             display names a beginner has never heard. */}
         <Text style={styles.body}>
-          Every meter answers one question about a sound. In 11 short modules you will learn which
-          question each one answers, then prove it in Signal Detective.
+          Every meter answers one question about a sound. Ten short modules show you which question each meter answers. Then you test yourself in Module 11, Signal Detective.
         </Text>
         {/* UNREADABLE is not "not started" (owner 2026-10-03, "do 2"; D51):
             no ✓ on a row is a stand-in when the banked units could not be

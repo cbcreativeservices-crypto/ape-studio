@@ -133,7 +133,7 @@ export function timingArrivals(c: TimingCase, tap: Tap): Arrival[] {
     { id: 'fill', label: 'THE FILL · DIRECT', ms: arrivalMs(fillMm) + lat, db: c === 'both' ? -6 : 0, direct: true },
     { id: 'fillFloor', label: 'FLOOR', ms: arrivalMs(fillFloor) + lat, db: c === 'both' ? -12 : -6, direct: false },
   ];
-  if (c === 'both') out.push({ id: 'main', label: 'THE MAIN, LEFT ON', ms: arrivalMs(mainMm) + lat, db: 0, direct: false });
+  if (c === 'both') out.push({ id: 'main', label: 'THE LEFT MAIN', ms: arrivalMs(mainMm) + lat, db: 0, direct: false });
   return out;
 }
 
@@ -155,9 +155,9 @@ export function useTimingStep({ words, prediction, onDone }: { words: TimingWord
   }, [caught, onDone]);
   const MAX = 30;
   const params: DockParam[] = [
-    { kind: 'options', id: 'case', label: 'SOURCES', valueLabel: c === 'alone' ? 'FILL ALONE' : 'MAIN LEFT ON', selectedId: c, onSelect: (id) => setC(id as TimingCase), sticky: true, options: [
+    { kind: 'options', id: 'case', label: 'SOURCES', valueLabel: c === 'alone' ? 'FILL ALONE' : 'MAIN STILL ON', selectedId: c, onSelect: (id) => setC(id as TimingCase), sticky: true, options: [
       { id: 'alone', label: 'The front fill alone, the mains muted', blurb: 'Only the source you are measuring plays.' },
-      { id: 'both', label: 'The front fill, with the left main left on', blurb: 'A second, louder source arrives a few milliseconds later.' },
+      { id: 'both', label: 'The front fill, with the left main still on', blurb: 'A second, louder source arrives a few milliseconds later.' },
     ] },
     { kind: 'options', id: 'tap', label: 'TAP', valueLabel: tap === 'pre' ? 'PRE-DSP' : 'POST-DSP', selectedId: tap, onSelect: (id) => setTap(id as Tap), options: [
       { id: 'pre', label: 'Before the processor', blurb: `The processor’s latency is in the measured path: every arrival is ${EXAMPLE_DSP_MS.toFixed(1)} ms later (a made-up latency).` },
@@ -173,19 +173,19 @@ export function useTimingStep({ words, prediction, onDone }: { words: TimingWord
     { k: 'STRONGEST', v: pick.finder.ms.toFixed(2), sub: pick.finder.id === 'main' ? 'ms · the main' : 'ms · the fill', tint: pick.trap ? RED : undefined, flex: 1.1 },
   ];
   const colorOf = (a: Arrival) => (a.id === 'main' ? AMBER : BLUE);
-  const a11y = `Arrivals at a seat in row 2, by the aisle, ${tap === 'pre' ? 'the reference tapped before the processor' : 'the reference tapped after the processor'}. ${arr.map((a) => `${a.label.toLowerCase()} at ${a.ms.toFixed(2)} milliseconds`).join('; ')}. The delay is set to ${delay.toFixed(2)} milliseconds${on ? `, on ${on.label.toLowerCase()}` : ''}.`;
+  const a11y = `Arrivals at a seat in row 2, by the aisle, ${tap === 'pre' ? 'the reference tapped before the processor' : 'the reference tapped after the processor'}. ${arr.map((a) => `${a.label.toLowerCase()} at ${a.ms.toFixed(2)} milliseconds`).join('; ')}. The delay is set to ${delay.toFixed(2)} milliseconds${on ? `, on the arrival labeled ${on.label.toLowerCase()}` : ''}.`;
   const verdict = !on
     ? 'Set the DELAY on an arrival — or press FINDER and judge what it chose.'
     : right
-      ? `On the first arrival of the source you are measuring: the front fill${tap === 'pre' ? ', with the processor’s latency inside' : ''}.`
-      : `On ${on.label.toLowerCase()} — ${on.id === 'main' ? 'the strongest arrival, but another source: the finder chose it because it is louder' : 'a reflection, not the direct sound'}. Look for the fill’s own first arrival.`;
+      ? `On the first arrival of the source you are measuring: the front fill${tap === 'pre' ? ', with the processor’s latency included' : ''}.`
+      : `On the arrival labeled ${on.label} — ${on.id === 'main' ? 'the strongest arrival, but another source: the finder picks it because it is louder' : 'a reflection, not the direct sound'}. Look for the fill’s own first arrival.`;
   return {
     key: 'timing',
     title: words.title,
     kind: 'TRY',
     layout: 'rack',
     rack: {
-      render: (w, h) => <ArrivalChart w={w} h={h} arrivals={arr} maxMs={MAX} colorOf={colorOf} marks={[{ ms: delay, color: tint, label: 'delay' }]} label={a11y} note={`${tap === 'pre' ? 'TAP BEFORE THE PROCESSOR' : 'TAP AFTER THE PROCESSOR'} · MADE-UP HEIGHTS`} />,
+      render: (w, h) => <ArrivalChart w={w} h={h} arrivals={arr} maxMs={MAX} colorOf={colorOf} marks={[{ ms: delay, color: tint, label: 'delay' }]} label={a11y} note={`${tap === 'pre' ? 'TAP BEFORE THE PROCESSOR' : 'TAP AFTER THE PROCESSOR'} · MADE-UP LEVELS`} />,
       badge: words.badge,
       bezel,
       params,
@@ -194,10 +194,10 @@ export function useTimingStep({ words, prediction, onDone }: { words: TimingWord
     well: (
       <>
         {prediction ? <PredictCard p={prediction} value={predicted} onPick={setPredicted} /> : null}
-        <Landing looking={`${words.looking} · ${c === 'alone' ? 'the fill alone' : 'the left main left on'}`} prompt={words.prompt} />
+        <Landing looking={`${words.looking} · ${c === 'alone' ? 'the fill alone' : 'the left main still on'}`} prompt={words.prompt} />
         <Card>
           <Point title={on ? (right ? 'ON THE RIGHT ARRIVAL' : 'ON THE WRONG ARRIVAL') : 'THE DELAY'}>{verdict}</Point>
-          <Point title="WHERE THE REFERENCE IS TAKEN">{`Before the processor, its latency is part of the path and of the delay (here ${(arrivalMs(dist(FILL, seatPoint(VENUE.rows[1], -900))) + EXAMPLE_DSP_MS).toFixed(2)} ms to the fill’s arrival); after it, only the acoustic path (${arrivalMs(dist(FILL, seatPoint(VENUE.rows[1], -900))).toFixed(2)} ms). Neither is wrong: they answer different questions — name the tap.`}</Point>
+          <Point title="WHERE THE REFERENCE IS TAKEN">{`With the tap before the processor, the processor’s latency is part of the path and of the delay (here ${(arrivalMs(dist(FILL, seatPoint(VENUE.rows[1], -900))) + EXAMPLE_DSP_MS).toFixed(2)} ms to the fill’s arrival). With the tap after it, the delay covers only the acoustic path (${arrivalMs(dist(FILL, seatPoint(VENUE.rows[1], -900))).toFixed(2)} ms). Neither is wrong: they answer different questions — name the tap.`}</Point>
         </Card>
         {pick.trap ? <Note tone="warn">Most delay finders take the strongest arrival. With the left main still on, that is the main, not the fill you are measuring: mute what you are not measuring, and check the arrivals by eye.</Note> : <Note>Re-check the delay every time the mic moves or a path changes.</Note>}
       </>
@@ -241,7 +241,7 @@ export function useWindowStep({ words, onDone }: { words: WindowWords; onDone: (
     if (seen.short && seen.long) onDone();
   }, [seen.short, seen.long, onDone]);
   const params: DockParam[] = [
-    { kind: 'fader', id: 'window', label: 'WINDOW', value: i / (WIN_STEPS.length - 1), onChange: (v) => setI(Math.round(v * (WIN_STEPS.length - 1))), format: () => `a ${T} ms window from the direct sound`, formatShort: () => `${T} ms` },
+    { kind: 'fader', id: 'window', label: 'WINDOW', value: i / (WIN_STEPS.length - 1), onChange: (v) => setI(Math.round(v * (WIN_STEPS.length - 1))), format: () => `a window ${T} ms long, from the direct sound`, formatShort: () => `${T} ms` },
   ];
   const bezel: BezelItem[] = [
     { k: 'WINDOW', v: `${T}`, sub: 'ms', flex: 0.8 },
@@ -249,7 +249,7 @@ export function useWindowStep({ words, onDone }: { words: WindowWords; onDone: (
     { k: 'INSIDE', v: `${inside.length} of ${arr.length}`, sub: inside.length === 1 ? 'direct only' : 'with reflections', flex: 1 },
   ];
   const maxMs = T + direct.ms > 30 ? 60 : 30;
-  const a11y = `The arrivals at a mic 2 meters out on the loudspeaker’s axis: the direct sound at ${direct.ms.toFixed(2)} milliseconds, then the floor, the ceiling and a side wall. A ${T} millisecond window from the direct sound lets in ${inside.length} of ${arr.length} arrivals and resolves frequency steps of about ${fmtHz(res)}.`;
+  const a11y = `The arrivals at a mic 2 meters out on the loudspeaker’s axis: the direct sound at ${direct.ms.toFixed(2)} milliseconds, then the floor, the ceiling and a side wall. The window starts at the direct sound and is ${T} ms long. It lets in ${inside.length} of ${arr.length} arrivals and resolves frequency steps of about ${fmtHz(res)}.`;
   const colorOf = (a: Arrival) => (a.direct ? AMBER : inside.includes(a) ? BLUE : '#7b7f8a');
   return {
     key: 'window',
@@ -257,7 +257,7 @@ export function useWindowStep({ words, onDone }: { words: WindowWords; onDone: (
     kind: 'TRY',
     layout: 'rack',
     rack: {
-      render: (w, h) => <ArrivalChart w={w} h={h} arrivals={arr} maxMs={maxMs} colorOf={colorOf} marks={[]} window={{ from: direct.ms, ms: T }} label={a11y} note="MIC 2 M OUT ON THE AXIS · MADE-UP HEIGHTS" />,
+      render: (w, h) => <ArrivalChart w={w} h={h} arrivals={arr} maxMs={maxMs} colorOf={colorOf} marks={[]} window={{ from: direct.ms, ms: T }} label={a11y} note="MIC 2 M OUT ON THE AXIS · MADE-UP LEVELS" />,
       badge: words.badge,
       bezel,
       params,
@@ -269,10 +269,10 @@ export function useWindowStep({ words, onDone }: { words: WindowWords; onDone: (
         <Card>
           <Point title={inside.length === 1 ? 'THE DIRECT SOUND ONLY' : 'THE ROOM COMES IN'}>
             {inside.length === 1
-              ? `A ${T} ms window keeps the floor’s bounce out (it arrives ${(arr[1].ms - direct.ms).toFixed(2)} ms after the direct sound) — but it resolves frequency only in steps of about ${fmtHz(res)}: nothing below that is described.`
-              : `A ${T} ms window resolves steps of about ${fmtHz(res)} — and lets in ${inside.length - 1} reflection${inside.length > 2 ? 's' : ''}. More of the lows, more of the room.`}
+              ? `A ${T} ms window keeps the floor’s bounce out (it arrives ${(arr[1].ms - direct.ms).toFixed(2)} ms after the direct sound) — but it resolves frequency only in steps of about ${fmtHz(res)}, so it tells you nothing about frequencies below that.`
+              : `A window of ${T} ms resolves steps of about ${fmtHz(res)} and lets in ${inside.length - 1} reflection${inside.length > 2 ? 's' : ''}. You see more of the low frequencies, but also more of the room.`}
           </Point>
-          <Point title="STATE IT">Write down the window and the frequency range it supports. A short window is a direct-sound estimate above about 1 ÷ T (T = the window length); a long one is the loudspeaker in this room.</Point>
+          <Point title="STATE IT">Write down the window and the frequency range it supports. A short window estimates the direct sound above about 1 ÷ T (T = the window length). A long window shows the loudspeaker in this room.</Point>
         </Card>
         <Note>{`Looked at: a window with the direct sound alone ${seen.short ? '✓' : '○'} · a window with every reflection ${seen.long ? '✓' : '○'}.`}</Note>
       </>
@@ -316,7 +316,7 @@ export function useOverlapStep({ words, prediction, onDone }: { words: OverlapWo
     { kind: 'options', id: 'play', label: 'PLAYING', valueLabel: play === 'both' ? 'BOTH' : play === 'main' ? 'MAIN' : 'FILL', selectedId: play, onSelect: (id) => setPlay(id as Play), options: [
       { id: 'main', label: 'The left main alone', blurb: 'Measure each subsystem alone first.' },
       { id: 'fill', label: 'The front fill alone', blurb: 'Then the other, alone, at the same seat.' },
-      { id: 'both', label: 'Both together', blurb: 'Then together — and nothing changed silently.' },
+      { id: 'both', label: 'Both together', blurb: 'Then both together, with any change written down.' },
     ] },
     { kind: 'fader', id: 'delay', label: 'FILL DELAY', value: delay / MAX, home: 0, onChange: (v) => setDelay(Math.round(v * MAX * 20) / 20), format: () => `the fill delayed ${fmtMs(delay)}`, formatShort: () => `${delay.toFixed(1)} ms` },
     { kind: 'action', id: 'align', label: 'ALIGN HERE', onPress: () => setDelay(Math.max(0, Math.round(alignAt(seat.p) * 100) / 100)) },
@@ -347,14 +347,14 @@ export function useOverlapStep({ words, prediction, onDone }: { words: OverlapWo
         <Card>
           <Point title={play !== 'both' ? 'ONE SOURCE AT A TIME' : aligned ? 'LINED UP AT THIS SEAT' : 'TWO ARRIVALS'}>
             {play !== 'both'
-              ? 'Each subsystem alone first, at this seat, its trace stored on its own. Then both together.'
+              ? 'Measure each subsystem alone first, at this seat, and store its trace on its own. Then measure both together.'
               : aligned
-                ? `The fill’s delay lines its arrival up with the main’s here. Now move to another SEAT: the paths change, and so does the gap.${alignedAt && alignedAt !== seatId ? ` Here the two are ${fmtMs(Math.abs(o.dtMs))} apart again.` : ''}`
-                : `${fmtMs(Math.abs(o.dtMs))} apart: summed, the two dip first near ${o.firstNotchHz ? fmtHz(o.firstNotchHz) : '—'} and at the odd multiples above it, wherever their levels are close.`}
+                ? `The delay makes the fill’s sound arrive together with the main’s here. Now move to another SEAT: the paths change, and so does the gap.${alignedAt && alignedAt !== seatId ? ` With this delay, the two are only ${fmtMs(Math.abs(o.dtMs))} apart here.` : ''}`
+                : `The two arrive ${fmtMs(Math.abs(o.dtMs))} apart. Their sum has its first dip near ${o.firstNotchHz ? fmtHz(o.firstNotchHz) : '—'}, and more dips at the odd multiples above it, wherever their levels are close.`}
           </Point>
-          <Point title="ONE SEAT IS NOT THE ROOM">An alignment chosen at one mic can change at another seat. Record the arrivals and the phase before and after, compare another seat before you settle, and never change a gain or a delay silently.</Point>
+          <Point title="ONE SEAT IS NOT THE ROOM">An alignment that works with the mic at one seat can be off at another seat. Record the arrivals and the phase before and after, compare another seat before you settle, and never change a gain or a delay without writing it down.</Point>
         </Card>
-        <Note>The dips assume equal levels from one point each in a free field: a simplified picture of where the sum cancels, never what the seat sounds like.</Note>
+        <Note>This simplified picture treats each loudspeaker as a single point, and both as equally loud, in a space with no reflections (a free field). It shows where the sum cancels, not what the seat sounds like.</Note>
       </>
     ),
   };

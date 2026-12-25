@@ -13,10 +13,10 @@ export const GUIDE: MixingGuide = {
   "id": "k-pop",
   "num": 10,
   "title": "K-pop",
-  "expects": "On record they expect a dense, glossy, hyper-polished mix where every member gets a recognizable moment; live, they want the record’s impact plus real voices, with their own fandom chanting back.",
+  "expects": "On record, fans expect a dense, glossy, hyper-polished mix where every member gets a recognizable moment; live, they want the record’s impact plus real voices, with their own fandom chanting back.",
   "glance": {
-    "origin": "South Korea (Seoul); modern form from Seo Taiji and Boys (1992) and the agency “idol” system of SM, YG and JYP from the mid-1990s; “Hallyu” (Korean pop-culture) wave across Asia from the late 1990s, going global in the 2010s",
-    "tempo": "95–130 BPM for most title tracks (ballads 60–80; hip-hop cuts 80–100 half-time; EDM and dance-break sections 120–140)",
+    "origin": "South Korea (Seoul); modern form from Seo Taiji and Boys (1992) and the agency “idol” system of SM, YG and JYP from the mid-1990s; then the “Hallyu” (Korean pop culture) wave across Asia from the late 1990s, going global in the 2010s",
+    "tempo": "95–130 BPM for most title tracks (lead singles); ballads 60–80; hip-hop cuts 80–100 half-time; EDM and dance-break sections 120–140",
     "ensemble": "Idol group of usually 4–13 vocalists/rappers on headset or handheld wireless, plus playback tracks; larger tours add a 4–6-piece live band and 10–20 dancers",
     "priority": "Every member’s voice identifiable and on top of a hard, bright, fully produced track, with the low end punching underneath",
     "liveSpl": "Arena/stadium 100–106 dBA LAeq,15min; peaks to 108–109 dBA and roughly 125–130 dBC on large tours; crowd screams alone can exceed 100 dBA",
@@ -24,7 +24,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "K-pop is pop built as a total package: song, choreography, visual concept and fandom are designed together by an entertainment agency. It is music for dancing, watching and belonging. Fans (“ARMY,” “BLINK,” “ONCE,” “CARAT”) follow every comeback, buy official light sticks, learn fanchants and treat concerts as a shared ritual. On record they expect a dense, glossy, hyper-polished mix where every member gets a recognizable moment; live, they want the record’s impact plus real voices, with their own fandom chanting back. Fans notice at once when a member’s line disappears, playback obviously overpowers live singing, the dance break lacks punch, or the mix is harsh enough to fatigue a young crowd over a three-hour show."
+      "text": "K-pop is pop built as a total package: song, choreography, visual concept and fandom are designed together by an entertainment agency. It is music for dancing, watching and belonging. Fans (“ARMY,” “BLINK,” “ONCE,” “CARAT”) follow every comeback (a new release and its promotion), buy official light sticks, learn fanchants (chants timed to each song) and treat concerts as a shared ritual. On record, fans expect a dense, glossy, hyper-polished mix where every member gets a recognizable moment; live, they want the record’s impact plus real voices, with their own fandom chanting back. Fans notice at once when a member’s line disappears, playback obviously overpowers live singing, the dance break lacks punch, or the mix is harsh enough to fatigue a young crowd over a three-hour show."
     }
   ],
   "instruments": [
@@ -45,12 +45,12 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Live band (on tour):",
-      "text": "drums, bass, guitar, 1–2 keyboards reinforcing the tracks (as on BTS and SEVENTEEN tours, or bands such as DAY6).",
+      "text": "drums, bass, guitar, 1–2 keyboards reinforcing the tracks (as on BTS and SEVENTEEN tours, or in bands such as DAY6).",
       "bullet": true
     },
     {
       "label": "Occasional Korean color:",
-      "text": "gayageum (Korean zither), daegeum (bamboo flute), buk (barrel) drums or janggu (hourglass drum) samples appear in “Korean-concept” songs (traditional-fusion stages); treat them as featured textures.",
+      "text": "gayageum (Korean zither), daegeum (bamboo flute), buk (barrel drum) or janggu (hourglass drum) samples appear in “Korean-concept” songs (pop mixed with traditional Korean music); treat them as featured textures.",
       "bullet": true
     },
     {
@@ -66,12 +66,12 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics come from arrangement: a near-empty rap verse can sit 8–12 dB below the chorus before it slams back. Micro-dynamics are tightly controlled — K-pop masters are among pop’s loudest. In the studio, keep section contrast with automation (filter sweeps, a beat drop before the hook). Live, playback is already dense, so the dynamic work is on vocals: headset levels swing 15–20 dB between whispered intros and belting while dancing. Ride every vocal fader; don’t rely on compression alone."
+      "text": "Macro-dynamics come from arrangement: a near-empty rap verse can sit 8–12 dB below the chorus before the full beat slams back in. Micro-dynamics are tightly controlled — K-pop masters are among pop’s loudest. In the studio, keep section contrast with automation (filter sweeps, a beat drop before the hook). Live, playback is already dense, so the dynamic work is on vocals: headset levels swing 15–20 dB between whispered intros and belting while dancing. Ride every vocal fader; don’t rely on compression alone."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: the active lead vocal line, kick/808, the chorus group vocal stack, snare/clap, lead synth or hook element, bass, pads and backing-vocal playback, effects returns. The kick provides the click and short punch (50–80 Hz thump, 2–5 kHz attack); the 808 or sub owns 35–60 Hz sustain — sidechain the sub to the kick 2–4 dB. Keep everything below about 120 Hz mono. Lead vocals and raps sit dead center no matter where the member is standing on stage; don’t pan by position. Backing-vocal stacks and harmonies go wide (doubles 60–100% L/R), synth layers and guitars spread wide, and ad-libs float slightly off-center. The track should feel wide and expensive; the vocal should feel close."
+      "text": "Hierarchy, loudest to quietest: the active lead vocal line, kick/808, the chorus group vocal stack, snare/clap, lead synth or hook element, bass, pads and backing-vocal playback, effects returns. The kick provides the click and short punch (50–80 Hz thump, 2–5 kHz attack); the 808 or sub owns 35–60 Hz sustain — sidechain the sub to the kick 2–4 dB. Keep everything below about 120 Hz mono. Lead vocals and raps sit dead center no matter where the member is standing on stage; don’t pan by position. Backing-vocal stacks and harmonies go wide (doubles 60–100% L/R), synth layers and guitars spread wide, and ad-libs float slightly off-center. The track should feel wide and polished; the vocal should feel close."
     }
   ],
   "eq": {
@@ -110,7 +110,7 @@ export const GUIDE: MixingGuide = {
         "source": "Live keys / guitar",
         "cut": "HPF 100–150 Hz; −2 dB at 250–400 Hz",
         "boost": "+1–2 dB at 2–3 kHz only in solos",
-        "notes": "Doubles the tracks — often low-cut more live"
+        "notes": "These parts double the playback tracks, so they often get a stronger low cut live"
       },
       {
         "source": "Lead vocal (each member)",
@@ -128,13 +128,13 @@ export const GUIDE: MixingGuide = {
         "source": "Backing vocal stack",
         "cut": "HPF 150–250 Hz; −3 dB at 300–500 Hz",
         "boost": "+2 dB at 8–12 kHz",
-        "notes": "Thin the lows so the stack doesn’t muddy"
+        "notes": "Thin the lows so the stack doesn’t get muddy"
       },
       {
         "source": "Playback stems (live)",
-        "cut": "High shelf −2–3 dB above 6 kHz on BGV stems",
+        "cut": "High shelf −2–3 dB above 6 kHz on backing vocal (BGV) stems",
         "boost": " — ",
-        "notes": "Leaves room for live voices to cut"
+        "notes": "Leaves room for live voices to cut through"
       }
     ],
     "notes": [
@@ -147,12 +147,12 @@ export const GUIDE: MixingGuide = {
   "compression": {
     "rows": [
       {
-        "source": "Lead vocal (stage 1, FET)",
+        "source": "Lead vocal (stage 1, FET-style)",
         "use": "Yes",
         "ratio": "4:1–8:1",
         "attackRelease": "10–30 ms / 50–80 ms",
         "gainReduction": "4–7 dB",
-        "notes": "Slower attack lets consonants through before the FET grabs"
+        "notes": "Slow attack lets consonants through; a classic FET unit can’t go this slow, so use a plug-in that can"
       },
       {
         "source": "Lead vocal (stage 2, opto)",
@@ -160,15 +160,15 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1",
         "attackRelease": "Program-dependent",
         "gainReduction": "2–4 dB",
-        "notes": "Optical compression at tracking is common in Korean studios"
+        "notes": "Optical compression during recording is common in Korean studios"
       },
       {
         "source": "Headset vocals (live)",
         "use": "Yes",
         "ratio": "4:1–6:1",
         "attackRelease": "3–10 ms / 80–150 ms",
-        "gainReduction": "6–10 dB on belts",
-        "notes": "Catches huge swings while dancing"
+        "gainReduction": "6–10 dB on belted notes",
+        "notes": "Catches the huge level swings as the singer dances"
       },
       {
         "source": "Rap vocal",
@@ -213,7 +213,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "De-ess every member separately at 5–8 kHz for 3–6 dB; bright vocals plus heavy top shelf make sibilance the most common flaw. Live, gate or expand headset mics (−10 to −15 dB range) when members aren’t singing to cut stage noise and breath. Mastering limiters typically work 4–8 dB on title tracks."
+        "text": "De-ess every member separately at 5–8 kHz for 3–6 dB; bright vocals plus a heavy high-shelf boost make sibilance the most common flaw. In live shows, gate or expand headset mics (−10 to −15 dB range) to cut stage noise and breath when members aren’t singing. Mastering limiters typically apply 4–8 dB of gain reduction on title tracks."
       }
     ]
   },
@@ -258,32 +258,32 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Vocal throws (live)",
         "appliedTo": "Hook ends, member intros",
-        "setting": "Tapped 1/4 or 1/8 delay, 2–3 repeats",
+        "setting": "Tap-tempo 1/4 or 1/8 delay, 2–3 repeats",
         "amount": "Spot effect"
       }
     ],
     "notes": [
       {
-        "text": "Live, many tours run reverbs and delays from the playback rig or match the studio settings closely; keep one console reverb and one tapped delay for live vocals so they blend with the recorded ones."
+        "text": "Live, many tours run reverbs and delays from the playback rig or match the studio settings closely; keep one console reverb and one tap-tempo delay for live vocals so they blend with the recorded ones."
       }
     ]
   },
   "vocals": [
     {
-      "text": "Vocals are the product: clearly above the track (roughly 2–4 dB more than in rock by perceived level), bright, airy and close, with each member’s timbre distinct. Korean studios record each member line by line on a tube condenser, often into a transformer-coupled preamp and an optical compressor; an in-house vocal director then comps and tunes every phrase. Tight tuning and grid-edited timing are expected, not hidden. Start with the main hook vocal and match every member to it, riding so a quiet sub-vocal line reads as clearly as the main vocal’s high note. Process backing vocals differently (more compression and saturation, crunchier) so leads stay in front. The soft consonants and final stops of Korean need presence at 3–5 kHz and careful de-essing, especially around English hooks."
+      "text": "Vocals matter most. They should sit clearly above the track (roughly 2–4 dB louder to the ear than vocals in rock) and sound bright, airy and close, with each member’s voice easy to tell apart. Korean studios record each member line by line on a tube condenser, often into a transformer-coupled preamp and an optical compressor; an in-house vocal director then comps and tunes every phrase. Tight tuning and grid-edited timing are expected, not hidden. Start with the main hook vocal and match every member to it, riding the fader so a quiet sub-vocal line comes across as clearly as the main vocal’s high note. Process backing vocals differently (more compression and saturation, crunchier) so leads stay in front. The soft consonants in Korean, and the short, cut-off consonants that end many words, need presence at 3–5 kHz and careful de-essing, especially around English hooks."
     },
     {
-      "text": "Live, members use headsets or handheld wireless. Expect a blend of fully live vocals, “MR” (live singing over an instrumental track, sometimes with backing vocals) and recorded vocal support during heavy choreography. Agree which lines are live, keep the vocal-support stem on its own fader, and ride it down as live voices carry — fans notice heavy “AR.”"
+      "text": "Live, members use headsets or handheld wireless. Expect a blend of fully live vocals, live singing over “MR” (a recorded instrumental track, sometimes with backing vocals) and recorded vocal support during heavy choreography. Agree which lines are live, keep the vocal-support stem on its own fader, and ride it down as the live voices take over. Fans notice when there is too much “AR” (pre-recorded lead vocal)."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Theater shows run 96–102 dBA LAeq,15min; arenas and stadiums 100–106 dBA. That is above the WHO’s 100 dBA LAeq,15min guideline, so keep to the bottom of that range where you can. Stadium K-pop shows have peaked at 108–109 dBA and about 130 dBC from 50-plus subs — levels few venue limits allow. Screams and fanchants hit 100–110 dBA at FOH, so measure during songs and remember the crowd adds to exposure. Many fans are teenagers: offer earplugs, keep C-minus-A under about 20 dB, and avoid fatiguing 2–5 kHz. Some tours skip ultra-deep EDM sub in favor of punch and vocal clarity in the back rows."
+      "text": "Theater shows run 96–102 dBA LAeq,15min; arenas and stadiums 100–106 dBA. The upper end of both ranges is above the WHO’s 100 dBA LAeq,15min guideline, so keep to the bottom of the range where you can. Stadium K-pop shows have peaked at 108–109 dBA and about 130 dBC from 50-plus subs — levels few venue limits allow. Screams and fanchants hit 100–110 dBA at FOH, so measure during songs and remember the crowd adds to exposure. Many fans are teenagers: offer earplugs, keep the dBC reading less than about 20 dB above the dBA reading, and avoid too much energy at 2–5 kHz, which tires the ears. Some tours skip ultra-deep EDM sub in favor of punch and vocal clarity in the back rows."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Title tracks often land at −8 to −5 LUFS-I; chart pop generally measures −9 to −7. For masters louder than −14 LUFS, a common streaming guideline is a true peak of −2 dBTP. Most streaming services normalize to about −14 LUFS, some to −16, so very loud masters get turned down. A PLR of about 7–9 dB protects kick and vocal transients; at −2 dBTP that means about −9 LUFS-I or quieter, below the loudest title tracks. Loudness range is only 3–6 LU; contrast lives in the arrangement."
+      "text": "Title tracks often land at −8 to −5 LUFS-I; chart pop generally measures −9 to −7. For masters louder than −14 LUFS, a common streaming guideline is a true peak of −2 dBTP. Most streaming services normalize to about −14 LUFS, some to −16, so very loud masters get turned down. A PLR (peak-to-loudness ratio) of about 7–9 dB protects kick and vocal transients; at −2 dBTP that means about −9 LUFS-I or quieter, below the loudest title tracks. Loudness range is only 3–6 LU, so the contrast has to come from the arrangement."
     }
   ],
   "liveStudio": {
@@ -296,12 +296,12 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Playback",
         "live": "Stems (drums, bass, music, BGVs, vocal support) mixed at FOH; ride BGV/vocal stems against live voices",
-        "studio": "The production is the arrangement; 150+ tracks are common"
+        "studio": "The arrangement is built during production; 150+ tracks are common"
       },
       {
         "area": "Low end",
-        "live": "Big sub arrays, coverage and coupling matter; end-fire or cardioid subs to control stage",
-        "studio": "Kick/808 sidechain and saturation for phone translation"
+        "live": "Big sub arrays, where coverage and coupling matter; end-fire or cardioid subs keep low end off the stage",
+        "studio": "Kick/808 sidechain, plus saturation so the bass comes across on phones"
       },
       {
         "area": "Crowd",
@@ -310,7 +310,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "One reverb and tapped delay for live voices; match the record",
+        "live": "One reverb and one tap-tempo delay for live voices; match the record",
         "studio": "Doublers, multiple reverbs, delays automated by section"
       },
       {
@@ -320,7 +320,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Loudness",
-        "live": "100–106 dBA arena average, local limits",
+        "live": "100–106 dBA arena average; local limits apply",
         "studio": "−8 to −5 LUFS-I title-track masters"
       }
     ],
@@ -352,7 +352,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Let fanchants breathe in intros, then bring vocals up decisively when the line starts.",
+      "text": "Leave room for the fanchants in intros, then bring the vocals up decisively when the first line starts.",
       "bullet": true
     },
     {

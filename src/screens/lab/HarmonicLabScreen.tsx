@@ -40,8 +40,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'HarmonicLab'>;
 
 const INTRO =
   'Hear, see, and shape the harmonic content of a sound. Build waveforms from ' +
-  'their partials, watch the spectrum respond in real time, and learn how ' +
-  'timbre, distortion, and Fourier synthesis actually work.';
+  'their harmonics, watch the spectrum respond in real time, and learn how ' +
+  'timbre (tone color), distortion, and Fourier synthesis (building a wave from sine waves) work.';
 
 export function HarmonicLabScreen(_props: Props) {
   // Engine gate — computed ONCE (native availability cannot change mid-session);
@@ -68,7 +68,7 @@ export function HarmonicLabScreen(_props: Props) {
           intro={INTRO}
           // HAR-01 (owner 2026-11-15, "build waves 1 thru 3"): the caption, now under the pinned stems,
           // says what to do with them (same slot, shorter words).
-          exploreCaption="Drag a stem up to add a harmonic; the bands and the wave follow live."
+          exploreCaption="Drag a stem up to add a harmonic; the bands and the wave change as you drag."
           // Screen Guide (2026-10-31): one guide per tab, EXPLORE chosen by
           // the MODE key (ANALYTIC MODEL / REAL SIGNAL). The AccuracyNote chip
           // STAYS (default `accuracy`): REAL SIGNAL opens the live microphone

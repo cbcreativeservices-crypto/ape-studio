@@ -55,7 +55,7 @@ export function BenchCard({ id, open, onToggle }: { id: ConnectorId; open: boole
           {factLine('MAY CARRY', rec.carried.map((c) => CARRIED_LABELS[c]).join(' · '))}
           {factLine('TYPICALLY FROM', rec.typicalSources.slice(0, 3).join(' · '))}
           {factLine('TYPICALLY INTO', rec.typicalDestinations.slice(0, 3).join(' · '))}
-          {factLine('RETENTION', rec.locking.method === 'none' || rec.locking.method === 'friction' ? 'Friction only — no lock' : `Locks: ${rec.locking.method.replace('_', '-')}${rec.locking.someModels ? ' (on some models)' : ''}`)}
+          {factLine('RETENTION', rec.locking.method === 'none' ? 'Held only by the terminal’s clamp — no lock' : rec.locking.method === 'friction' ? 'Friction only — no lock' : `Locks: ${rec.locking.method.replace('_', '-')}${rec.locking.someModels ? ' (on some models)' : ''}`)}
           {rec.constructionNote ? factLine('CABLE BEHIND IT', rec.constructionNote) : null}
           <View style={styles.mistakeBox}>
             <Text style={styles.mistakeEyebrow}>MOST COMMON MISTAKE</Text>
@@ -83,7 +83,7 @@ function useBench(ctx: PageCtx, ids: readonly ConnectorId[], requiredOpens: numb
     return next;
   });
   const openedCount = ids.filter((id) => open.has(id)).length;
-  const goals = [{ label: `Open ${requiredOpens} connector cards`, hit: openedCount >= requiredOpens }, ...extraGoals];
+  const goals = [{ label: `Open ${requiredOpens} connector cards together`, hit: openedCount >= requiredOpens }, ...extraGoals];
   const latched = useVisitGoals(ctx, goals);
   return { open, toggleId, goals, latched };
 }
@@ -133,7 +133,7 @@ function BenchSearch({ open, onToggle }: { open: ReadonlySet<ConnectorId>; onTog
 
 /** Page 1's opening line: the three things, then the four questions as the habit (CS-05). */
 export const CS_OPENING =
-  'Three things live in your hand when you hold a cable: the CONNECTOR you see, the CABLE inside it, and the SIGNAL the equipment puts on it. Every time, ask four questions: does it fit, what signal, which cable, is it safe?';
+  'There are three things to know about every connection: the CONNECTOR you see, the CABLE behind it, and the SIGNAL the equipment puts on it. Every time, ask four questions: does it fit, what signal, which cable, is it safe?';
 /** How this lab sits beside its sister lab (CS-06). */
 export const CS_SISTER_LINE =
   'This is the choosing lab. Cable & Connector Fundamentals is the naming lab. Either one can come first.';
@@ -172,7 +172,7 @@ function PageThreeThings({ ctx }: { ctx: PageCtx }) {
       <Lead>{CS_OPENING}</Lead>
       <LabPhoto source={ANATOMY_PHOTO} aspect={PHOTO_ASPECT} label="a microphone cable stripped back — jacket, copper braid shield, cotton filler, the twisted blue and white pair, and bare stranded conductors" />
       <Card tone="note">
-        <Eyebrow>ASK THESE FOUR QUESTIONS — EVERY TIME, FOREVER</Eyebrow>
+        <Eyebrow>ASK THESE FOUR QUESTIONS EVERY TIME</Eyebrow>
         <ConceptList
           items={FOUR_QUESTIONS.map((f) => ({ id: f.q, name: f.q, blurb: f.why }))}
           opened={seenQs}
@@ -217,7 +217,7 @@ function PageSamePlug({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 10 }}>
       <StationTag>STATION 1 · THE SAME PLUG, TWO JOBS</StationTag>
-      <Lead>The whole lab in one plug: two identical 1/4-inch TRS cables, one carrying a balanced MONO line, the other unbalanced STEREO headphones.</Lead>
+      <Lead>Here is the main idea of this lab: two identical 1/4-inch TRS cables can do different jobs. One carries a balanced MONO line signal, and the other carries unbalanced STEREO to headphones.</Lead>
       <Card>
         <ConnectorPhoto id="trs_quarter" />
         <View style={styles.toggleRow}>
@@ -235,9 +235,9 @@ function PageSamePlug({ ctx }: { ctx: PageCtx }) {
           </View>
         ))}
       </Card>
-      <Body>Same tip, same ring, same sleeve — different ASSIGNMENT. TRS does not mean stereo, and it does not mean balanced. It means three contacts; the equipment decides the rest.</Body>
+      <Body>The tip, ring and sleeve are the same. Only the ASSIGNMENT changes: which signal each contact carries. TRS does not mean stereo, and it does not mean balanced. It means three contacts; the equipment decides the rest.</Body>
       <UnderstandingCheck
-        question="A 1/4-inch TRS jack sits on a rear panel. What tells you whether it is balanced mono, stereo, or an insert point?"
+        question="A 1/4-inch TRS jack sits on a rear panel. What tells you whether it is balanced mono, stereo, or an insert point (one jack that sends a signal out and brings it back)?"
         options={[
           'The panel label and the equipment’s documentation',
           'The number of contacts on the plug',
@@ -249,8 +249,8 @@ function PageSamePlug({ ctx }: { ctx: PageCtx }) {
         wrong={[
           undefined,
           'The contact count is identical for all three jobs — that is exactly why the plug can’t tell you.',
-          'Construction matters for the CABLE question, but it doesn’t reveal the jack’s job.',
-          'Most TRS jacks are friction-fit either way — seating feel carries no signal information.',
+          'Thickness can be a clue about the cable, but it doesn’t reveal the jack’s job.',
+          'Most TRS jacks hold the plug by friction, whatever their job is, so the feel of the plug tells you nothing about the signal.',
         ]}
         onCorrect={() => setCheckOk(true)}
       />
@@ -288,7 +288,7 @@ function PageBenchSpeaker({ ctx }: { ctx: PageCtx }) {
       <Lead>{group.blurb}</Lead>
       <Card tone="warn">
         <Eyebrow>THE FAMILY RULE</Eyebrow>
-        <Body>Everything on this bench carries a speaker-level signal — tens of volts (over 100 V from a big amplifier) and real current, not line level. Heavy unshielded conductors, connections made with the amplifier OFF — and never into a mic or line input.</Body>
+        <Body>Everything on this bench carries a speaker-level signal — tens of volts (over 100 V from a big amplifier) and real current, not line level. Use heavy unshielded conductors, and make every connection with the amplifier OFF. Never connect an amplifier’s speaker output to a mic or line input.</Body>
       </Card>
       {group.ids.map((id) => (
         <BenchCard key={id} id={id} open={bench.open.has(id)} onToggle={() => bench.toggleId(id)} />

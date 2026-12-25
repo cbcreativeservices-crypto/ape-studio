@@ -65,7 +65,7 @@ export const CASE_A: CaseDef = {
     'Each job brings a customer’s XLR microphone cable with three conductors (three wires inside, one for each of pins 1, 2 and 3). The cable is unplugged at both ends and connected to nothing.',
     'This bench is a model: the meter and the cable are simulated, and every reading comes from the model.',
     'A diagnosis counts only when the service record holds the readings behind it: continuity (an unbroken path from one end to the other) for all three conductors, and isolation (no path) between each pair of pins.',
-    'SHOULD, beside each reading, is what a working cable reads at the same spot.',
+    'The SHOULD readout beside each reading shows what a working cable reads at the same spot.',
     'There is no timer, and you can retake the case as often as you like.',
   ],
   figure: {
@@ -82,8 +82,8 @@ export const CASE_A: CaseDef = {
       'OL: what the meter shows when it finds no path it can measure, an open circuit.',
       'Clamp: the strain relief, which grips the cable’s outer jacket so a pull or a bend does not reach the solder joints.',
       'Arch in the cable beside a connector: the cable is being bent there (FLEX).',
-      'Close-up box: one clamp seen closer, when the meter is OFF and the cable is bent at that end, with what the look finds.',
-      'REWORKED and amber rings: where the repair was done, on the pins and, when it was tightened, on the clamp.',
+      'Close-up box: a closer view of one clamp, drawn when the meter is OFF and the cable is bent at that end. It shows whether the clamp grips the jacket.',
+      'REWORKED and amber rings: where the repair was done: on the pins and, if the clamp was tightened, on the clamp too.',
     ],
   },
   model:
@@ -94,7 +94,7 @@ export const CASE_A: CaseDef = {
       id: 'meter',
       label: 'METER',
       range: 'OFF / Ω / BEEP',
-      note: 'Ω shows the resistance between the probes. BEEP shows a continuity mark when the resistance is low; where a meter beeps differs between meters, so the record takes the Ω number.',
+      note: 'Ω shows the resistance between the probes. BEEP shows a continuity mark when the resistance is low; the resistance at which a meter beeps differs from meter to meter, so the record takes the Ω number.',
     },
     {
       id: 'probes',
@@ -253,7 +253,7 @@ export const CASE_A: CaseDef = {
     },
     {
       id: 'ca_act_fix1',
-      text: 'Open both connectors, solder pin 1, the shield, again at both ends, check that the solder has flowed onto each wire and its cup, then retest.',
+      text: 'Open both connectors, solder pin 1, the shield, again at both ends, check that the solder has flowed onto each wire and its cup (the hollow end of the pin), then retest.',
       why: 'This fits a record where pin 1 reads OL from end to end, but only if the break is at a joint: a break inside the cable needs a new cable. Work on pin 1 does nothing for a fault on pin 2 or pin 3.',
     },
     {
@@ -302,7 +302,7 @@ export const CASE_A: CaseDef = {
         'ca_c1', 'ca_c2', 'ca_c3', 'ca_i12', 'ca_i13', 'ca_i23', 'ca_c3_bend_a', 'ca_c3_bend_b', 'ca_sr_a', 'ca_sr_b',
       ],
       debrief:
-        'The customer heard crackles and dropouts when the cable moved. With the cable still, every reading was normal; bent at end A, pin 3 read OL, and bent at end B, pin 3 stayed at 0.3 Ω. With the cable bent, the jacket slid in end A’s clamp, while end B’s clamp gripped it. The pin 3 wire was cracked next to its joint at end A, where the loose clamp let the cable bend. You cut the cable back at end A past the bent length, soldered all three wires to their pins again and tightened the clamp onto the jacket. Pin 3 now reads 0.3 Ω bent at either end, the isolation readings read OL, and both clamps grip the jacket.',
+        'The customer heard crackles and dropouts when the cable moved. With the cable still, every reading was normal. Pin 3 read OL with the cable bent at end A and stayed at 0.3 Ω with the cable bent at end B. With the cable bent, the jacket slid in end A’s clamp, while end B’s clamp gripped it. The pin 3 wire was cracked next to its joint at end A, where the loose clamp let the cable bend. You cut the cable back at end A past the bent length, soldered all three wires to their pins again and tightened the clamp onto the jacket. Pin 3 now reads 0.3 Ω with the cable bent at either end, the isolation readings read OL, and both clamps grip the jacket.',
     },
   ],
   takeaway:

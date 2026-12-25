@@ -15,12 +15,12 @@ const shape = { kind: 'sourced', src: 'SAB-101', quote: 'China or Chinese are cy
 const profile = { kind: 'unknown', needed: 'the China profile (cup, shoulder, valley, lip) — drawing defaults' } as const;
 
 const OWN: Part[] = [
-  { id: 'china.plate', label: '18 in China', short: 'China', role: 'A cymbal with a squarer cup and an upturned edge: trashy, cutting and quick to speak. Upright it can even serve as a ride; turned over, it is crashed for accents.', solid: fxSolid(UP).shape, clearance: CYMBAL_SWING, moving: true, prov: CHINA_18.d.prov, variants: ['upright'] },
+  { id: 'china.plate', label: '18 in China', short: 'China', role: 'A cymbal with a squarer cup and an upturned edge: trashy and cutting, with a quick attack. Upright, it can even serve as a ride; turned over, it is crashed for accents.', solid: fxSolid(UP).shape, clearance: CYMBAL_SWING, moving: true, prov: CHINA_18.d.prov, variants: ['upright'] },
   { id: 'china.plateI', label: '18 in China, turned over', short: 'China', role: 'The same China turned over, cup down: the valley becomes a raised ring and the lip turns down. Players crash it this way.', solid: fxSolid(INV).shape, clearance: CYMBAL_SWING, moving: true, prov: CHINA_18.d.prov, variants: ['inverted'] },
   { id: 'china.cup', label: 'cup', short: 'cup', role: 'The China’s bell: squarer and flatter-topped than a crash’s. Struck, it gives a hard, focused accent.', prov: profile },
   { id: 'china.shoulder', label: 'shoulder and valley', short: 'shoulder', role: 'The plate falls from the cup to the valley — the lowest ring of an upright China. A jazz player rides on the side of the shoulder, about an inch above the valley.', prov: { kind: 'sourced', src: 'SAB-JH', quote: 'Where the shoulder kind of comes down into the valley, you want to go up about an inch above that to play the side of the shoulder.' } },
-  { id: 'china.lip', label: 'upturned lip', short: 'lip', role: 'Past the valley the edge turns back up to the rim: the China’s mark, and much of its trashy sound.', prov: shape },
-  { id: 'china.mount', mark: { as: ['china.cup'] }, label: 'felts, sleeve and wing nut', short: 'mount', role: 'The China sits loose between its felts on the stand that held the 18 in crash, upright or turned over.', prov: profile },
+  { id: 'china.lip', label: 'upturned lip', short: 'lip', role: 'Past the valley the plate turns back up to the rim. This upturned lip is the sign of a China, and much of its trashy sound comes from it.', prov: shape },
+  { id: 'china.mount', mark: { as: ['china.cup'] }, label: 'felts, sleeve and wing nut', short: 'mount', role: 'The China sits loose between its felts, upright or turned over. In this kit it takes the place of the 18 in crash, on the same stand.', prov: profile },
 ];
 
 export const CHINA_MODEL: InstrumentModel = cymbalModel({
@@ -56,7 +56,7 @@ export const CHINA_MODEL: InstrumentModel = cymbalModel({
   ],
   regions: [
     { id: 'r.shoulder', partId: 'china.shoulder', label: 'the stick on the shoulder', anchor: STRIKE_UP, prov: ill('about an inch above the valley, toward the player'), variants: ['upright'], note: 'The side of the shoulder, about an inch above the valley: where a jazz player rides an upright China.' },
-    { id: 'r.edgeI', partId: 'china.plateI', label: 'the stick near the edge', anchor: STRIKE_INV, prov: ill('near the edge, toward the player'), variants: ['inverted'], note: 'Turned over and crashed near its edge: the China’s trashy accent starts here.' },
+    { id: 'r.edgeI', partId: 'china.plateI', label: 'the stick near the edge', anchor: STRIKE_INV, prov: ill('near the edge, toward the player'), variants: ['inverted'], note: 'When the China is turned over and crashed near its edge, its trashy accent starts here.' },
     { id: 'r.cup', partId: 'china.cup', label: 'the cup', anchor: at(UP, 0, TH, 30), prov: ill('the cup'), variants: ['upright'], note: 'The squarer cup at the center.' },
     { id: 'r.tom', partId: 'kit.tom2', label: 'the 12 in tom below', anchor: KIT_DRUMS.tom2.c, prov: ill('the shared 5-piece kit'), note: 'The tom under the China: the drum a China mic aimed down hears most.' },
   ],

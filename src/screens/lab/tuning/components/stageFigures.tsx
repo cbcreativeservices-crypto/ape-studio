@@ -43,7 +43,7 @@ export function Spiral({ fit = true, highlight = null }: { fit?: boolean; highli
   const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
   const first = pts[0], last = pts[12];
   return (
-    <View style={{ width: '100%' }} accessible accessibilityRole="image" accessibilityLabel={`Fifth spiral: twelve fifths return to C's direction but land outside it — B sharp sits ${PYTHAGOREAN_COMMA.cents.toFixed(2)} cents above C.`}>
+    <View style={{ width: '100%' }} accessible accessibilityRole="image" accessibilityLabel={`Fifth spiral: twelve fifths wind back around toward C but end just outside it. B sharp sits ${PYTHAGOREAN_COMMA.cents.toFixed(2)} cents above C.`}>
       <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width="100%" height={fit ? undefined : SPIRAL_H} style={fit ? { aspectRatio: SPIRAL_W / SPIRAL_H } : undefined} viewBox={`0 0 ${SPIRAL_W} ${SPIRAL_H}`}>
         <Path d={d} fill="none" stroke={colors.textSub} strokeWidth={1.4} />
         {pts.map((p) => (

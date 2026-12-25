@@ -47,7 +47,7 @@ export const CHORUS_SCREEN_GUIDES: Record<ChorusScreenId, ScreenGuide> = {
     },
     seeing: [
       'Left of the green CHORUS bar (IN ▸) is the original sound, in gray. On ▸ OUT: the original again (faint), the COPY (blue) and the MIX, what you hear (bold glowing line).',
-      'Under it, the COPY DELAY graph draws how late the copy is over the last 4 seconds, up to NOW, with PITCH BEND PEAK in cents.',
+      'Under the waves, the COPY DELAY graph draws how late the copy is over the last 4 seconds, up to NOW, with PITCH BEND PEAK in cents.',
       'The small label reads SCOPE · 440 Hz TONE, or 440 Hz PART OF THE NOISE. It is a model, not a measurement.',
     ],
     control: [
@@ -58,14 +58,14 @@ export const CHORUS_SCREEN_GUIDES: Record<ChorusScreenId, ScreenGuide> = {
       'Long-press a key or readout for its lesson entry. Below: HIDE DISPLAY, FULL SCREEN, and LAB NOTES with the response curve and two quick questions.',
     ],
     changes: [
-      'The copy plays your sound a little late. As the delay drifts, the copy slides against your sound: where they line up the mix swells, where they oppose it thins. That beating is the shimmer.',
+      'The copy plays your sound a little late. As the delay drifts, the copy slides against your sound: when they line up, the mix swells; when they oppose, it thins. That beating is the shimmer.',
       'A delay that keeps changing also bends the copy’s pitch slightly up and down. That small detune is why it sounds like two players.',
       'At MIX 100% your dry sound is gone. Only the wobbling copy is left: vibrato, not chorus.',
     ],
     teaches: [
-      'Chorus is a short, slowly moving delay mixed with the dry sound. The beating between the two reads as thick and wide.',
-      'Its delay (15–35 ms here) is long, so the cancellation notches it makes sit close together: every 50 Hz at 20 ms. That is too close to hear as a sweep.',
-      'Chorus needs the dry sound: the effect is the difference between a steady voice and a wavering copy.',
+      'Chorus is a short, slowly moving delay mixed with the dry sound. The beating between the two makes the sound thick and wide.',
+      'Its delay (15–35 ms here) is still long enough that the cancellation notches it makes sit close together: every 50 Hz at 20 ms. That is too close to hear as a sweep.',
+      'Chorus needs the dry sound: the effect comes from hearing a steady voice and a wavering copy together.',
     ],
     tryThis: [
       'Play SINE 440 Hz at the start settings: the bold line swells and thins as the blue copy slides. Set MIX to 100% = VIBRATO: the bold line follows the copy alone and stops swelling.',
@@ -77,7 +77,7 @@ export const CHORUS_SCREEN_GUIDES: Record<ChorusScreenId, ScreenGuide> = {
   // ── LEARN — the reading page ──────────────────────────────────────────────
   learn: {
     intro: {
-      learning: 'The vocabulary of chorus (LFO, rate, depth, voice delay, wet/dry mix, vibrato) and why too much movement, or no dry sound, stops it sounding like chorus.',
+      learning: 'The vocabulary of chorus (LFO, rate, depth, voice delay, wet/dry mix, vibrato) and why too much movement, or no dry sound, keeps it from sounding like chorus.',
       start: 'Open CONTROLS and read the MIX entry. Then switch to EXPLORE, play SINE 440 Hz and set MIX to 100% = VIBRATO to hear what it describes.',
     },
     seeing: [
@@ -90,7 +90,7 @@ export const CHORUS_SCREEN_GUIDES: Record<ChorusScreenId, ScreenGuide> = {
       'On EXPLORE, ⓘ GUIDED LESSON at the end of LAB NOTES opens this same lesson as a sheet. Long-press a key or readout there to open just its entry.',
     ],
     changes: [
-      'Read this page beside EXPLORE: each idea here is something you can hear or see on the rack.',
+      'Go back and forth between this page and EXPLORE: each idea here is something you can hear or see on the rack.',
       'Each CONTROLS entry is named for its key on EXPLORE: RATE, DEPTH, DELAY and MIX.',
       'The ranges match the rack: RATE about 0.1–3 Hz, DELAY 15–35 ms.',
     ],
@@ -108,17 +108,17 @@ export const CHORUS_SCREEN_GUIDES: Record<ChorusScreenId, ScreenGuide> = {
   // ── CHECK — the questions that complete the lab ───────────────────────────
   check: {
     intro: {
-      learning: 'A review of the core of chorus: what creates the effect, what MIX does, and how delay length and RATE change what you hear.',
-      start: 'Read each question and tap an answer. If one stumps you, reread its part of the lesson on LEARN, then come back. Right answers stay right.',
+      learning: 'A review of the core ideas of chorus: what creates the effect, what MIX does, and how delay length and RATE change what you hear.',
+      start: 'Read each question and tap an answer. If one stumps you, reread its part of the lesson on LEARN, then come back. Questions you get right stay marked right.',
     },
     seeing: [
       'This is CHECK YOUR UNDERSTANDING for the Chorus lab: four questions, four answers each.',
-      'A line under the heading says how many are still to get right. A ✓ replaces a question’s number once you answer it right.',
+      'A line under the heading says how many questions are still to get right. A ✓ replaces a question’s number once you answer it right.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
-      'A right answer stays right.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
+      'Once you answer a question right, it stays marked right.',
       'Use the tabs under the title to go to LEARN or EXPLORE at any time; answers already right stay right. If you leave the lab before the last one is right, the check starts over.',
     ],
     changes: [

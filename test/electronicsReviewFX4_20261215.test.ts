@@ -185,7 +185,7 @@ describe('FX4 · round 5 (third on-screen walk)', () => {
 
   it('WK3-B-12-01: step 1 says what the RESISTOR key reads AND what the bench did; the key keeps NONE so the refusal stays on screen', () => {
     const n = step(LESSON_12, 'resistor_none').notice;
-    assert.equal(n, 'The RESISTOR key reads NONE, but the bench refuses it: with no resistor, nothing would limit the LED’s current. The drawing keeps the 330 Ω resistor, and the readouts show no reading.');
+    assert.equal(n, 'RESISTOR now reads NONE, but the bench refuses it: with no resistor, nothing would limit the LED’s current. The drawing keeps the 330 Ω resistor, and the readouts show no reading.');
     assert.ok(n.length <= 200);
     const m = M12.model12({ ...M12.START_12, resistor: 'none' });
     assert.equal(m.states[0], 'e12_refused_no_resistor');

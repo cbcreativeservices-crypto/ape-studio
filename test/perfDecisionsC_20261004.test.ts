@@ -16,6 +16,7 @@
  *     1000-row cap.
  *
  * Every block fails on HEAD 401df890.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -125,9 +126,9 @@ describe('1 · Mastering LISTEN pre-render', () => {
   });
   it('the ▶ surfaces say "preparing the audio…" honestly', () => {
     assert.match(hook, /preparing: status === 'rendering' && pending == null,/);
-    assert.match(strip(read(`${DIR}/kit.tsx`)), /if \(rendering && !pending\) text = 'preparing the audio… — ▶ plays as soon as it is ready';/);
+    assert.match(strip(read(`${DIR}/kit.tsx`)), /if \(rendering && !pending\) text = 'preparing the audio… ▶ plays as soon as it is ready';/);
     const st = read(`${DIR}/stages.tsx`);
-    assert.match(st, /\{preparing \? 'preparing the audio… ▶ plays as soon as it is ready' : 'press ▶ on a version — the render draws here'\}/);
+    assert.match(st, /\{preparing \? 'preparing the audio… ▶ plays as soon as it is ready' : 'press ▶ on a version to draw it here'\}/);
     assert.match(st, /preparing \? `Preparing the audio\. Play \$\{label\} when ready`/);
   });
   it('each LISTEN module passes the index of its LISTEN step — and it IS the LISTEN step', () => {
@@ -275,7 +276,7 @@ describe('5 · Saved Results and Saved Projects are FlatLists', () => {
     const empty = s.slice(s.indexOf('ListEmptyComponent='), s.indexOf('renderItem='));
     const i1 = empty.indexOf('Loading saved results…');
     const i2 = empty.indexOf('Your saved results could not be read from this device just now — they are not lost');
-    const i3 = empty.indexOf('Nothing saved yet — finish a workflow run and tap SAVE RESULT on its summary.');
+    const i3 = empty.indexOf('Nothing saved yet — finish a workflow run and tap SAVE RESULT on its report.');
     assert.ok(i1 > 0 && i1 < i2 && i2 < i3, 'loading → unreadable → empty, word for word');
     assert.match(s, /if \(ticket === loadTicket\.current\) setResults\(list\);/, 'newest load wins');
   });

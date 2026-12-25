@@ -14,6 +14,7 @@
  *
  * Source is read as text (line endings normalised) or imported from pure data.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -44,7 +45,7 @@ describe('C9 · Lesson 1: the pilot sentence uses brackets (owner 2026-12-15)', 
   it('the sentence, whole, with nothing else changed', () => {
     assert.ok(
       src.includes(
-        "'Every cable in an audio system carries electricity, from a tiny microphone signal to wall power. Four plain ideas (voltage, current, resistance and power) explain why some connections only carry sound and others can injure people.',",
+        "'Every cable in an audio system carries electricity, from a tiny microphone signal to wall power. Four plain ideas (voltage, current, resistance and power) explain why some connections carry only a small sound signal and others can injure people.',",
       ),
     );
     assert.ok(!src.includes('Four plain ideas —'));
@@ -83,7 +84,7 @@ describe('T9 · Lesson 8: the guide lines quote SOME HUM REMAINS (owner 2026-12-
     const step = LESSON_08.walkthrough.find((s: AnyRec) => s.id === 'tap_second_path');
     assert.equal(
       step.notice,
-      'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.',
+      'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS goes from NONE to 1, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.',
     );
   });
   it('the screen guide (two lines)', () => {
@@ -102,7 +103,7 @@ describe('T10 · Lesson 2: unplugging while current flows, the softer wording (o
   it('the two lines of the detail', () => {
     assert.deepEqual(d.body, [
       'Many locking stage power connectors are not rated to be connected or disconnected while current flows. Some locking models are rated for it. Pulling any power connector while current flows can make a spark that wears the contacts and can send a loud pop through the system.',
-      'Only that exact product’s documentation decides, never the shape. The beginner default is to switch the equipment off first.',
+      'Only the documentation for that exact product can tell you whether it is rated to be unplugged while current flows. The connector’s shape cannot. As a beginner, always switch the equipment off first.',
     ]);
   });
   it('ordinary C13 / C14 cords are no longer called “not rated”', () => {

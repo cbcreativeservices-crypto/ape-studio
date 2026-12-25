@@ -54,12 +54,12 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         seeing: [
           'At the top of the notes, IN THIS MODULE gives you this module’s objective.',
           'The display shows a project’s chain — RECORDING, EDITING, MIXING, MASTERING, RELEASE — with the stage you’ve chosen lit.',
-          'In the readouts, STAGE gives its place in the chain, NAME its name, and WORKS ON what that stage acts on.',
+          'The STAGE readout shows where that stage sits in the chain, NAME gives its name, and WORKS ON shows what it acts on.',
           'In the header, the first ⓘ opens this lab’s accuracy note; the far-right ⓘ explains the screen.',
         ],
         control: [
           'Ride the STAGE fader in the dock through REC, EDIT, MIX, MASTER and RELEASE. It starts on MASTER.',
-          'Use ‹ PREV and NEXT › to step through and on into the next module; ⏮ goes back to the start. Tap the readout to jump to any module.',
+          'Use ‹ PREV and NEXT › to step through and on into the next module; ⏮ goes back to the start. Tap the readout on the strip to open the module list and jump to any module.',
           'HIDE DISPLAY and FULL SCREEN on the readout strip hide or enlarge the display. The ‹ at the top leaves the lab. “When to bring in a pro ›” under the strip opens a short note.',
         ],
         changes: [
@@ -69,11 +69,11 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         teaches: [
           'Mastering is the last listening, decision-making and delivery stage before release.',
-          'It acts on the whole program at once. Once the mix is stereo, the vocal is no longer its own control, so mastering can’t rebalance the tracks inside it.',
+          'It acts on the whole program at once. Once the mix is one stereo file, the vocal no longer has its own fader, so mastering can’t rebalance the tracks inside it.',
           'That’s why a problem with one part goes back to the mix stage.',
         ],
         tryThis: [
-          'Ride STAGE to MIX: WORKS ON reads TRACKS. Step to MASTER: it reads STEREO — the vocal is no longer its own handle.',
+          'Ride STAGE to MIX: WORKS ON reads TRACKS. Step to MASTER: it reads STEREO — the vocal can no longer be moved on its own.',
           'Ride on to RELEASE: WORKS ON reads FILES. At each stage, ask what could still be changed there.',
         ],
       },
@@ -83,17 +83,17 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       guide: {
         intro: {
           learning: 'What mastering can change in a finished stereo mix — tone, dynamics, level, consistency, order — and what it can’t: one element’s balance inside it.',
-          start: 'Read WHAT MASTERING CAN ADDRESS, then WHAT IT CANNOT DO. Finish with THE PURPOSE OF OBJECTIVITY: the next step tests it by ear.',
+          start: 'Read WHAT MASTERING CAN ADDRESS, then WHAT IT CANNOT DO. Finish with WHY FRESH EARS HELP: the next step tests it by ear.',
         },
         seeing: [
-          'This is a reading page in three parts: WHAT MASTERING CAN ADDRESS, WHAT IT CANNOT DO, and THE PURPOSE OF OBJECTIVITY.',
+          'This is a reading page in three parts: WHAT MASTERING CAN ADDRESS, WHAT IT CANNOT DO, and WHY FRESH EARS HELP.',
           'The first part lists four things mastering can address: overall tonal balance, dynamics and level, consistency across a collection, and sequencing and release preparation.',
         ],
         control: [
           'Scroll to read. When you’re done, NEXT › at the foot of the page takes you to the LISTEN step.',
         ],
         changes: [
-          'Nothing moves on this page. It sets up the rule you’ll test by ear on the next step.',
+          'Nothing moves on this page. It sets up the rule you’ll test by ear on the next step: compare versions at matched level.',
           'An EQ move at the vocal’s frequencies also moves everything else that lives there. That’s why fixing one element needs a revised mix, or stems (separate submixes) by agreement.',
         ],
         teaches: [
@@ -111,33 +111,33 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'listen', title: 'Louder is not better', rack: true,
       guide: {
         intro: {
-          learning: 'Why a louder version tends to sound “better” at first, and what a limiter really trades away once both versions play at the same loudness.',
+          learning: 'Why a louder version tends to sound “better” at first, and what a limiter takes away to make it louder. You hear that best when both play at the same loudness.',
           start: 'Read the PLR cell (peak above loudness) and the GAIN REDUCTION graph: they show the LOUDER version, even with sound off. With sound on, leave MATCH LEVEL on, tap ▶ MIX, then ▶ LOUDER, and listen to the hits.',
         },
         seeing: [
           'The display shows the waveform of the version playing (THE MIX or LOUDER), a gain-reduction strip and the limiter faceplate: INPUT, CEILING, RELEASE, GR (gain reduction), or BYP (bypass) when nothing is processed.',
           'The readouts: PEAK, TRUE PK, LUFS (loudness), PLR (peak above loudness) and MATCH dB.',
-          'The badge: the meters are estimates and your phone’s output isn’t calibrated, so judge by comparison.',
+          'The badge says the meters are estimates and your phone’s output isn’t calibrated, so judge by comparison.',
         ],
         control: [
           '▶ MIX plays the mix as delivered. ▶ LOUDER plays the same mix driven 8 dB into a peak limiter, a processor that holds peaks under a set ceiling. ■ STOP stops. Tapping the display plays or stops too.',
           'MATCH LEVEL starts on: it plays both versions at the quieter one’s loudness.',
-          'Once both versions have rendered, the notes show what’s playing and the measured numbers.',
+          'Once both versions are ready, the notes show what’s playing and the measured numbers.',
         ],
         changes: [
-          'LOUDER’s limiter has its ceiling at −0.3 dBFS. It raises LUFS and shrinks PLR: less distance from peak to average.',
+          'LOUDER drives the mix into a limiter with its ceiling at −0.3 dBFS. That raises LUFS and shrinks PLR: less distance from peak to average.',
           'With MATCH on, LOUDER is turned down by the loudness difference (in LU; 1 LU = 1 dB), so only the dynamics differ. MATCH dB shows by how much.',
           'TRUE PK can read over 0 dBTP here: this limiter checks only the samples, so peaks that form between samples get through.',
         ],
         teaches: [
           'Louder isn’t better, only louder: extra level makes a version seem fuller and brighter.',
-          'Limiting trades transients (the sharp starts of hits) and movement for density. Sometimes that’s the right trade, never automatically.',
+          'Limiting trades transients (the sharp starts of hits) and movement for density. Sometimes that’s the right trade, but it’s never automatically right.',
           'Fair comparisons happen at matched loudness.',
         ],
         tryThis: [
           'With MATCH LEVEL on, tap ▶ MIX, then ▶ LOUDER, and listen to the kick and snare hits and the space between them.',
           'Compare the PLR cell for each version: LOUDER’s is smaller, because the limiter has pulled its peaks toward the average.',
-          'Before switching MATCH off, turn your volume down: the warning card says how far LOUDER steps up.',
+          'Before switching MATCH off, turn your volume down. The warning card in the notes says how big the jump in level will be.',
         ],
       },
     },
@@ -145,7 +145,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'practice', title: 'Mix issue or mastering issue?', rack: false,
       guide: {
         intro: {
-          learning: 'How to sort a problem by its reach: does it touch the whole stereo program, one element inside it, or is something still unknown?',
+          learning: 'How to sort a problem by its reach: does it touch the whole stereo program or one element inside it, or is something still unknown?',
           start: 'Read the first card’s situation and ask what it touches. Then tap Mastering adjustment, Mix revision, or Ask the client first, and read the explanation.',
         },
         seeing: [
@@ -154,7 +154,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         control: DECK_CONTROL,
         changes: [
-          'A fitting pick shows ✓ and the full explanation. Another pick says why that option doesn’t fit, so you can choose again; a second miss adds the full explanation.',
+          'If your pick fits, you see ✓ and the full explanation. If it doesn’t, you see why, and you can choose again; a second miss adds the full explanation.',
           'Once the last card has an answer, this module is done, even if some first picks were wrong.',
         ],
         teaches: [
@@ -162,8 +162,8 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'Asking the client for more information is a legitimate, professional answer, not a way to dodge the decision.',
         ],
         tryThis: [
-          'For each card, ask: does this touch the whole program, one element inside it, or is something unknown?',
-          'Read every line, right or wrong: each one shows the reasoning behind the next step.',
+          'For each card, ask: does this touch the whole program or one element inside it, or is something still unknown?',
+          'Read every explanation, right or wrong: each one shows the reasoning behind the next step.',
         ],
       },
     },
@@ -180,11 +180,11 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'At the foot: the TAKEAWAY, and the credit line, which shows whether this module is done and what it still needs.',
         ],
         control: [
-          'Scroll to read. NEXT › moves on to Module 2, Two roles: who controls what, the mixing or the mastering engineer. Tap the readout on the strip for its list, which jumps to any module.',
+          'Scroll to read. NEXT › moves on to Module 2, Two roles: who controls what, the mixing or the mastering engineer. Tap the readout on the strip to open the module list and jump to any module.',
         ],
         changes: [
           'The line at the foot updates as you answer the PRACTICE cards. Once all have an answer, it reads credited.',
-          'That never goes away. START OVER (PRACTICE), at the foot of the readout’s list, clears your answers, but the module stays done.',
+          'Your credit never goes away. START OVER (PRACTICE), at the foot of the readout’s list, clears your answers, but the module stays done.',
         ],
         teaches: [
           'Mastering sits between mixing and release and works on the whole program.',
@@ -213,15 +213,15 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'Two notes follow: The roles can overlap, and Mastering is not simply “making it louder”.',
         ],
         control: [
-          'Scroll to read. NEXT › takes you to the EXPLORE step, where you place client requests in the signal flow.',
+          'Scroll to read. NEXT › takes you to the EXPLORE step, which shows where each client request belongs in the signal flow.',
         ],
         changes: [
-          'Read across each row: you see the same topic from each job.',
-          'Even when one person does both, the listening perspective and the control available change.',
+          'Read across each row: you see how each engineer handles the same topic.',
+          'Even when one person does both, what they listen for changes, and so does what they can control.',
         ],
         teaches: [
-          'The mixer shapes relationships among tracks; the mastering engineer evaluates and prepares the finished program.',
-          'Independent control of one element belongs to the mix, or to stems (separate submixes) by agreement.',
+          'The mixing engineer shapes relationships among tracks; the mastering engineer evaluates and prepares the finished program.',
+          'Changing one element on its own is a job for the mix, or for stems (separate submixes) if everyone agrees to use them.',
         ],
         tryThis: [
           'For each row, picture a real task — raising a snare, sequencing eight songs — and decide which column it belongs in.',
@@ -273,7 +273,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         control: DECK_CONTROL,
         changes: [
-          'A fitting pick shows ✓ and the full explanation. Another pick says why that option doesn’t fit, so you can choose again; a second miss adds the full explanation.',
+          'If your pick fits, you see ✓ and the full explanation. If it doesn’t, you see why, and you can choose again; a second miss adds the full explanation.',
           'Once the last card has an answer, this module is done, even if some first picks were wrong.',
         ],
         teaches: [
@@ -290,7 +290,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'review', title: 'Review', rack: false,
       guide: {
         intro: {
-          learning: 'The core of Module 2: the mixer works inside the session, while the mastering engineer works on the finished program, its translation and its delivery.',
+          learning: 'The core of Module 2: the mixing engineer works inside the session, while the mastering engineer works on the finished program, its translation and its delivery.',
           start: 'Before reading each KEY TERM’s definition, say it in your own words. Then read the TAKEAWAY and the line at the foot.',
         },
         seeing: [
@@ -304,7 +304,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'The credit line reads credited once every PRACTICE card has an answer. After that it stays credited, even if you try a card again.',
         ],
         teaches: [
-          'The mixer works inside the session; the mastering engineer works on the finished program.',
+          'The mixing engineer works inside the session; the mastering engineer works on the finished program.',
           'Translation (how the master holds up on other systems), consistency, technical quality and delivery are the mastering focus.',
           'Switching to the mastering role means hearing the program as one whole, not as parts to rebalance.',
         ],
@@ -322,7 +322,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'room', title: 'Room and listening environment', rack: false,
       guide: {
         intro: {
-          learning: 'Why the listening room shapes every mastering decision: reflections and bass behavior color what you hear, so the main monitors decide and other systems only check.',
+          learning: 'Why the listening room shapes every mastering decision: reflections and bass behavior color what you hear. Make decisions on the main monitors, and use other systems only to check them.',
           start: 'Tap the A TREATED ROOM drawing to see it larger. Find the amber pads and the corner traps, then read the five points under ROOM DESIGN AND ACOUSTIC CONTROL.',
         },
         seeing: [
@@ -336,12 +336,12 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         changes: [
           'The amber pads sit at the first-reflection points, where sound from a monitor first bounces off a wall on its way to you. The corner traps deal with the bass.',
           'You sit on the center line, at the third corner of an equilateral triangle with the monitors, away from the walls.',
-          'A suggested starting point is about 38% of the way back from the front wall, then refined by measuring.',
+          'A suggested starting point for your seat is about 38% of the way from the front wall to the rear wall. Then refine it by measuring.',
         ],
         teaches: [
           'The room is the last stage of the monitoring chain, and the first thing to get right.',
           'Low frequencies are the hardest part of a room to control, and the most likely to mislead a tonal decision.',
-          'The main monitors make the decisions; a second system and headphones check them.',
+          'You make the decisions on the main monitors, then check them on a second system and headphones.',
         ],
         tryThis: [
           'Find the amber pads in the drawing. Trace a path from one monitor to the wall where a pad sits, then on to the listener.',
@@ -358,27 +358,27 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         },
         seeing: [
           'The curve shows how your ear’s balance shifts with level, compared with 1 kHz. Ghost curves mark 65, 83 and 95 dB.',
-          'In the readouts: SPL (C), BASS and TREBLE (how far each seems to shift), PER DAY (the NIOSH daily limit) and READING.',
-          'The orange band on the scale starts where you near the daily exposure limit.',
+          'In the readouts: SPL (C), BASS and TREBLE (how far each seems to shift), PER DAY (the daily limit from NIOSH, the US job-safety research institute) and READING.',
+          'The orange band on the scale starts where you get close to the daily exposure limit.',
         ],
         control: [
-          'Ride the MONITOR fader in the dock from 55 to 100 dB SPL. It starts at 83 dB. The level is C-weighted (bass counted more fully than in dBA) and read on a slow meter.',
+          'Ride the MONITOR fader in the dock from 55 to 100 dB SPL. It starts at 83 dB. The level is C-weighted (bass counted more fully than in dBA) and read on a meter set to its slow response.',
           'Read the notes under the display: they explain each reading and the habit behind it — one moderate level, measured with a meter.',
         ],
         changes: [
           'As level drops, your ear loses bass (and a little treble) faster than 1 kHz, so the same file sounds thin. Louder, it sounds full.',
           'PER DAY follows NIOSH: 8 h+ below 85 dB, and every 3 dB louder halves the safe time.',
-          'The NIOSH limit is 85 dBA for 8 hours. A C reading of music runs a few dB higher, so PER DAY errs on the safe side.',
+          'The NIOSH limit is 85 dBA for 8 hours. C-weighted readings of music run a few dB higher, so PER DAY errs on the safe side.',
           'READING: QUIET below 70, GOOD to 83, HOT from 84 to 88, UNSAFE from 89.',
         ],
         teaches: [
-          'A tonal decision made at a different level is partly a decision about the level.',
+          'If you change the listening level between two decisions about tone, the second is partly a decision about the level.',
           'One repeatable, moderate monitoring level keeps comparisons fair, keeps you focused and protects your hearing.',
           'Measure the level with a calibrated meter. A room meter can’t read headphone level, and headphones often run louder than they feel.',
         ],
         tryThis: [
           'Ride MONITOR down to 65 dB: BASS reads −5.3 dB and TREBLE −1.1 dB. The same file would now sound thin.',
-          'Ride up to 88 dB: PER DAY reads 4 h and READING HOT. At 91 dB it’s 2 h and UNSAFE. Then bring it back to 83.',
+          'Ride up to 88 dB: PER DAY shows 4 h and READING shows HOT. At 91 dB they show 2 h and UNSAFE. Then bring it back to 83.',
         ],
       },
     },
@@ -386,27 +386,27 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'path', title: 'Build a monitoring path', rack: true,
       guide: {
         intro: {
-          learning: 'A monitoring path is an order of jobs — playback, conversion, level control, amplification, loudspeakers — and the order holds however the boxes share them.',
-          start: 'Press + CONNECT and watch DAW appear on the glass. Then pick the next DEVICE yourself and connect it, until PATH reads COMPLETE. Then tap CLEAR and build a chain that ends in ACTIVE.',
+          learning: 'A monitoring path is a series of jobs — playback, conversion, level control, amplification, loudspeakers — and their order stays the same even when one device does two of them.',
+          start: 'Press + CONNECT and watch DAW appear on the display. Then pick the next DEVICE yourself and connect it, until PATH reads COMPLETE. Then tap CLEAR and build a chain that ends in ACTIVE.',
         },
         seeing: [
-          'The display draws the chain you build, device by device. The next device shows faintly, marked NEXT ›, and each cable is drawn by what it carries.',
-          'A verdict appears on the glass: COMPLETE, WORKS · MINIMAL, or CHECK THE CHAIN.',
+          'The display draws the chain you build, device by device. The next device shows faintly, marked NEXT ›, and each cable is drawn to show what it carries.',
+          'A verdict appears on the display: COMPLETE, WORKS · MINIMAL, or CHECK THE CHAIN.',
           'In the readouts: STAGES (slots used), TO ADD, and PATH (EMPTY, CHECK, MINIMAL, COMPLETE).',
         ],
         control: [
           'Pick a DEVICE in the dock: DAW, DAC (digital-to-analog converter), MON CTL (monitor controller), AMP, PASSIVE or ACTIVE. Each has a one-line note on its job.',
-          '+ CONNECT adds it to the chain. If it’s already in, you see ✓ PLACED; at five devices, SLOTS FULL. The choice stays on the device you just placed: picking the next one is your decision.',
+          '+ CONNECT adds it to the chain. If it’s already in, you see ✓ PLACED; at five devices, SLOTS FULL. DEVICE stays on the one you just placed, so pick the next one yourself.',
           '‹ UNDO removes the last device; CLEAR empties the chain.',
         ],
         changes: [
           'The notes tell you, in plain words, what is wrong or missing.',
-          'COMPLETE needs a monitor controller and all five jobs: playback, conversion, level, amplification and sound. One device can do two jobs.',
+          'COMPLETE needs a monitor controller and all five jobs: playback, conversion, level control, amplification and loudspeakers. One device can do two jobs.',
           'An AMP in front of ACTIVE monitors reads CHECK: active monitors already have their own amplifiers built in.',
         ],
         teaches: [
-          'A monitoring path is an order of jobs: playback, conversion (digital to analog), level control, amplification, loudspeakers.',
-          'Real systems split those jobs across boxes in different ways; the order stays the same.',
+          'A monitoring path is a series of jobs in a set order: playback, conversion (digital to analog), level control, amplification, loudspeakers.',
+          'Real systems split those jobs across devices in different ways; the order stays the same.',
           'Power order: amplifiers on last and off first, so switching thumps from other gear never reach the speakers.',
         ],
         tryThis: [
@@ -419,7 +419,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'practice', title: 'Room and monitoring decisions', rack: false,
       guide: {
         intro: {
-          learning: 'How the room, the listening level and the monitoring path each change what reaches your ears, and why headphones and small speakers check rather than decide.',
+          learning: 'How the room, the listening level and the monitoring path each change what reaches your ears, and why headphones and small speakers are for checking, not for deciding.',
           start: 'Read the first card and ask whether it’s about the room, the level or the path. Tap the option that fits, then read the explanation.',
         },
         seeing: [
@@ -427,15 +427,15 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         control: DECK_CONTROL,
         changes: [
-          'A fitting pick shows ✓ and the full explanation. Another pick says why that option doesn’t fit, so you can choose again; a second miss adds the full explanation.',
+          'If your pick fits, you see ✓ and the full explanation. If it doesn’t, you see why, and you can choose again; a second miss adds the full explanation.',
           'Once the last card has an answer, this module is done, even if some first picks were wrong.',
         ],
         teaches: [
-          'When a mix sounds wrong in your listening position, the cause can be the room, the monitoring level or the monitoring path, and each needs a different fix.',
+          'When a mix sounds wrong at your listening position, the cause can be the room, the monitoring level or the monitoring path, and each needs a different fix.',
           'Headphones and small speakers are checks, not the reference: the decisions are made on the main monitors in the treated room.',
         ],
         tryThis: [
-          'For each card, ask what reached your ears: the room, the level, or the path. Then choose.',
+          'For each card, ask what changed the sound that reached your ears: the room, the level, or the path. Then choose.',
           'Read every explanation, right or wrong, and match it to the room drawing, the MONITOR curve or the path you built.',
         ],
       },
@@ -458,7 +458,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'The credit line reads credited once every PRACTICE card has an answer. After that it stays credited, even if you try a card again.',
         ],
         teaches: [
-          'A judgment is only as good as the room and the level it was made at.',
+          'A judgment is only as good as the room it was made in and the level it was made at.',
           'One moderate, repeatable monitoring level, measured with a meter, keeps every comparison fair.',
           'The monitoring path runs playback, conversion, level control, amplification, loudspeakers, in that order.',
         ],
@@ -491,10 +491,10 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         teaches: [
           'There is no required chain: the order and the gear vary by engineer, room and project.',
-          'What stays the same is the set of decisions a session makes, so the tools are grouped by those decisions.',
+          'What stays the same is the set of decisions you make in a session, so the tools are grouped by those decisions.',
         ],
         tryThis: [
-          'For each group, name a problem you would reach for it to solve.',
+          'For each group, name a problem you would use it to solve.',
           'Find the one group that exists only to verify: Meters. It changes nothing in the sound; it tells you what is there.',
         ],
       },
@@ -517,7 +517,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           '▶ DRAW MIX appears for EDITING and METERS. It reads the client’s mix once, silently, and draws it.',
         ],
         changes: [
-          'EQ tilts: one end goes up as the other goes down, up to ±3.0 dB. ANALOG moves its low band (120 Hz) and its highs up or down together, up to 3.0 and 2.5 dB. DYNAMICS ratio runs 1.0 : 1 to 20.0 : 1 against a −12 dB threshold.',
+          'EQ tilts: one end goes up as the other goes down, up to ±3.0 dB. ANALOG moves its low band (120 Hz, up to 3.0 dB) and highs (up to 2.5 dB) up or down together. DYNAMICS ratio runs 1.0 : 1 to 20.0 : 1 against a −12 dB threshold.',
           'STEREO width runs ×0.00 to ×2.00. Wider means lower correlation: the two channels share less.',
           'METERS: LEVEL is a plain gain change of ±8 dB, and every loudness number moves with it.',
         ],
@@ -536,7 +536,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       guide: {
         intro: {
           learning: 'Analog gear is optional in mastering. Analog and digital differ in recall, precision, workflow and color, not in rank, and both are judged the same fair way.',
-          start: 'Read What it is and What it is not, then How to compare honestly. List the four things you would match before comparing any two tools.',
+          start: 'Read What it is and What it is not, then How to compare honestly. List the four things a fair comparison of any two tools needs.',
         },
         seeing: [
           'ANALOG EQUIPMENT (OPTIONAL) is one reading page in three parts: What it is, What it is not, and How to compare honestly.',
@@ -553,7 +553,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'Compare them the same way as everything else: the same goal, matched level, bypass and a second system.',
         ],
         tryThis: [
-          'List what you would match before comparing any two tools: the goal, the level, a bypass, a second system.',
+          'List what a fair comparison of any two tools needs: the same goal, matched level, a bypass, a second system.',
           'Think of one reason to choose each: exact recall for digital, a particular color for analog.',
         ],
       },
@@ -562,25 +562,25 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'practice', title: 'Choose a tool for the job', rack: false,
       guide: {
         intro: {
-          learning: 'How a listening goal points to a tool group rather than a preset, and why the honest next move is sometimes a check, not more processing.',
+          learning: 'How a listening goal points to a tool group rather than a preset, and why the right next move is sometimes a check, not more processing.',
           start: 'Read the first card’s listening goal. Name the decision it needs — tone, density, width or verification — then tap the option that fits and read the explanation.',
         },
         seeing: [
           'A deck of listening goals, one card at a time. Each card asks which tool, or which next check, might help.',
-          'On this deck the options sit two across.',
+          'On these cards, the options are laid out in two columns.',
         ],
         control: DECK_CONTROL,
         changes: [
-          'A fitting pick shows ✓ and the full explanation. Another pick says why that option doesn’t fit, so you can choose again; a second miss adds the full explanation.',
+          'If your pick fits, you see ✓ and the full explanation. If it doesn’t, you see why, and you can choose again; a second miss adds the full explanation.',
           'Once the last card has an answer, this module is done, even if some first picks were wrong.',
         ],
         teaches: [
-          'A tool is chosen by the goal you can hear, not by a preset.',
+          'Choose a tool by what you want to hear, not by a preset.',
           'Sometimes the next move is a check, such as a meter or a second system, not more processing.',
         ],
         tryThis: [
           'Before answering, name the decision first (tone, density, width, verification), then the tool group.',
-          'Watch for cards where the honest answer is a check rather than a tool.',
+          'Watch for cards where the right answer is a check rather than a tool.',
         ],
       },
     },
@@ -588,7 +588,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'review', title: 'Review', rack: false,
       guide: {
         intro: {
-          learning: 'A recap: mastering tools are grouped by the decision they serve, chosen by the goal, confirmed by listening at matched level and verified with a meter.',
+          learning: 'A recap: mastering tools are grouped by the decision they serve. You choose one by the goal, confirm the choice by listening at matched level, and verify it with a meter.',
           start: 'Before you scroll, name the seven tool groups from memory. Then read KEY IDEAS, KEY TERMS and the TAKEAWAY.',
         },
         seeing: [
@@ -620,7 +620,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'flow', title: 'A common workflow', rack: true,
       guide: {
         intro: {
-          learning: 'A mastering session runs in a common order, from inspecting the file to checking the exports, and why inspection comes first and the quality check comes last.',
+          learning: 'A common order for a mastering session, from inspecting the file to checking the exports, and why inspection comes first and the quality check comes last.',
           start: 'Ride the FLOW fader from INSPECT to QC and watch each stage light on the display. Then go back to INSPECT and read its card in the notes.',
         },
         seeing: [
@@ -634,7 +634,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         changes: [
           'As you move FLOW, the lit stage moves along the display and the card switches to that stage’s job.',
-          'Receive and inspect comes first: a peak meter and a DC-offset check (a steady shift of the waveform away from zero) before monitoring at level.',
+          'Receive and inspect comes first: a peak meter and a DC-offset check (a steady shift of the waveform away from zero) before you turn the monitors up.',
           'Quality-check the exports comes last, and it’s done on the exported files themselves, not on the session.',
         ],
         teaches: [
@@ -642,7 +642,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'Order and scope vary by project; the habits don’t: inspect before you process, compare every change at matched level, and check the files you send.',
         ],
         tryThis: [
-          'Ride FLOW to INSPECT and read its card. What happens before anything is played at level, and why does it come first?',
+          'Ride FLOW to INSPECT and read its card. What happens before you turn the monitors up, and why does it come first?',
           'Ride to CHANGE and read its card: every change is compared with the unprocessed mix at matched level, the same fair test you heard in Module 1.',
         ],
       },
@@ -655,7 +655,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           start: 'Scroll through the inspection sheet and stop at each flagged row to read what it found. Then read the Decide card at the end: three questions that go back to the client.',
         },
         seeing: [
-          'This sheet is your first look at a mix that has arrived for the EP: file, approved version, format, sample peak, DC offset, the mixer’s notes, references and delivery requirements.',
+          'This sheet is your first look at a mix that has arrived for a client’s EP: file, approved version, format, sample peak, DC offset, the mixing engineer’s notes, references and delivery requirements.',
           'Flagged rows show what a careful first look turns up.',
           'The Decide card at the end lists three questions to send back to the client.',
         ],
@@ -663,7 +663,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'Scroll to read. NEXT › goes on to the LISTEN step.',
         ],
         changes: [
-          'Each flag names a problem and the question it raises — before a note is heard at level.',
+          'Each flag names a problem and the question it raises, before you turn the monitors up.',
           'Nothing is processed on this sheet: every flag is something to confirm with the client first.',
         ],
         teaches: [
@@ -672,7 +672,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         tryThis: [
           'Find the version mismatch: the file says v7, but the email approved v8.',
-          'Find the row that should be checked before monitoring at level, and read why.',
+          'Find the row that should be checked before you turn the monitors up, and read why.',
         ],
       },
     },
@@ -694,17 +694,17 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'With MATCH on, moving the fader updates the version you’re hearing and plays it again, so you can compare right away.',
         ],
         changes: [
-          'WITH EQ adds the tilt plus a +2 dB output trim — the way a “better” setting usually sneaks in louder. The −0.3 dBFS SAFETY ceiling would catch any peak that went over it.',
+          'WITH EQ adds the tilt plus a +2 dB output trim, because a setting that seems “better” is often just louder. The −0.3 dBFS SAFETY ceiling would catch any peak that went over it.',
           'A tilt moves the LUFS reading up or down, depending on where the mix’s energy sits.',
           'With MATCH on, whichever version reads louder is turned down by the difference, so only the tone is judged.',
         ],
         teaches: [
           'Make a change for a reason you can name, then bypass, match and listen again.',
           'A small level rise, like this +2 dB trim, can make a version seem fuller and brighter, so a change only proves itself at matched level.',
-          'A change you keep is one that still wins at matched level.',
+          'Keep a change only if you still prefer it at matched level.',
         ],
         tryThis: [
-          'Set TILT to +4.0: the dock reads +4.0 dB end to end (±2.0): each shelf moves 2.0 dB. Compare WITH EQ and BYPASS with MATCH LEVEL on. Do you still prefer it?',
+          'Set TILT to +4.0. The dock reads +4.0 dB end to end (±2.0), so each shelf moves 2.0 dB. Compare WITH EQ and BYPASS with MATCH LEVEL on. Do you still prefer it?',
           'Move TILT to −4.0 and watch which way the LUFS cell moves this time.',
         ],
       },
@@ -713,7 +713,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'practice', title: 'Workflow decisions', rack: false,
       guide: {
         intro: {
-          learning: 'Where each workflow decision belongs in a mastering session: at inspection, on the first listen, in a matched bypass, or at the final check.',
+          learning: 'Where each workflow decision belongs in a mastering session: at inspection, on the first listen, in the bypass comparison at matched level, or at the final check.',
           start: 'Read the first card and place it on the FLOW you met in this module’s first step. Tap the option that fits, then read the explanation before NEXT CARD ›.',
         },
         seeing: [
@@ -722,11 +722,11 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         control: DECK_CONTROL,
         changes: [
-          'A fitting pick shows ✓ and the full explanation. Another pick says why that option doesn’t fit, so you can choose again; a second miss adds the full explanation.',
+          'If your pick fits, you see ✓ and the full explanation. If it doesn’t, you see why, and you can choose again; a second miss adds the full explanation.',
           'Once the last card has an answer, this module is done, even if some first picks were wrong.',
         ],
         teaches: [
-          'Where each decision belongs in the session: inspection, the first listen, a matched bypass, the final check.',
+          'Each decision has its place in the session: the inspection, the first listen, the bypass comparison at matched level, or the final check.',
           'A decision made at the wrong point in the session costs time and work, so each one belongs at its own stage.',
         ],
         tryThis: [
@@ -743,7 +743,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           start: 'Read KEY IDEAS and KEY TERMS, then the TAKEAWAY at the foot. If the line under it says cards are still open, OPEN THE PRACTICE CARDS › takes you there.',
         },
         seeing: [
-          'KEY IDEAS sums up the workflow; KEY TERMS gives its words and what they mean.',
+          'KEY IDEAS sums up the workflow; KEY TERMS explains its main words.',
           'At the foot: the TAKEAWAY, and the credit line, which shows whether this module is done.',
         ],
         control: [
@@ -753,8 +753,8 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'The credit line reads credited once every PRACTICE card has an answer. After that it stays credited, even if you try a card again.',
         ],
         teaches: [
-          'Inspect, listen, decide, change, sequence, deliver, check.',
-          'Every processing decision is a bypass comparison at matched level; QC is on the files you send.',
+          'A session runs in this order: inspect, listen, decide, change, sequence, deliver, check.',
+          'Check every processing decision against the bypass at matched level, and run QC on the files you send.',
           'Inspection protects the job from the wrong file before any work starts; QC catches problems in what actually leaves the room.',
         ],
         tryThis: [
@@ -771,12 +771,12 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'numbers', title: 'The four numbers', rack: true,
       guide: {
         intro: {
-          learning: 'Peak, true peak, integrated loudness and dynamic range answer four different questions. Gain moves the first three together, so dynamic range, the gap, stays the same.',
+          learning: 'Peak, true peak, integrated loudness and dynamic range answer four different questions. Gain moves the first three together, so dynamic range, the gap between peaks and average, stays the same.',
           start: 'Pick a SIGNAL, then ride the GAIN fader and watch PEAK, TRUE PK and LUFS move together. Switch FACE between Sample peak meter and Loudness meter to compare.',
         },
         seeing: [
           'Start with IN THIS MODULE at the top of the notes.',
-          'The display is a sample peak meter or a loudness meter, the same meters as the Visual Audio Analysis lab. It plays a synthesized teaching signal, and there’s no target line: no single number is the goal here.',
+          'The display is a sample peak meter or a loudness meter, the same meters as the Visual Audio Analysis lab. It reads a synthesized teaching signal, and there’s no target line: no single number is the goal here.',
           'The readouts show PEAK, TRUE PK, LUFS (loudness units relative to full scale), GAIN and FACE.',
         ],
         control: [
@@ -786,12 +786,12 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         changes: [
           'GAIN moves PEAK, TRUE PK and LUFS by the same amount: the gaps between them stay put.',
-          'SIGNAL changes the gap between peak and loudness — the room a limiter has to spend.',
+          'SIGNAL changes the gap between peak and loudness — the room a limiter has to work with.',
           'True peak, read between samples, can sit above the sample peak.',
         ],
         teaches: [
           'Four different questions: peak (one instant), true peak (between samples), integrated loudness (the whole piece), dynamic range (peaks above average, and movement over time).',
-          'Limiting mostly spends the peak-to-average gap; compression shrinks loudness movement.',
+          'Limiting mostly shrinks the gap between peaks and average; compression shrinks how much the loudness moves over time.',
         ],
         tryThis: [
           'Ride GAIN to +3.0 dB: PEAK, TRUE PK and LUFS all rise by 3.0 — the gaps between them do not change.',
@@ -816,7 +816,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'MATCH LEVEL starts on; leave it on. Tap ▶ QUIETER or ▶ LOUDER to hear each version, and ■ STOP to stop. Tapping the display plays or stops too.',
         ],
         changes: [
-          'QUIETER is the same limiter with no drive; LOUDER is driven by DRIVE.',
+          'QUIETER is the same limiter with no drive; LOUDER pushes the mix into that limiter by the amount set on DRIVE.',
           'More drive: more gain reduction, a higher LUFS and a smaller PLR. With MATCH on, LOUDER is turned down to QUIETER’s loudness, so you hear only what the limiting did.',
           'This limiter watches samples only, and peaks can form between samples, so TRUE PK can read over its −1.0 ceiling.',
         ],
@@ -826,8 +826,8 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         tryThis: [
           'Ride DRIVE to 0: LOUDER becomes the same as QUIETER. Then push it to +14 and compare them at matched level.',
-          'At high DRIVE, read TRUE PK: a sample-peak ceiling of −1.0 can still let true peak through above it.',
-          'Want to hear LOUDER without the match? Turn your volume down first: the warning card says how far it steps up.',
+          'At high DRIVE, watch TRUE PK: it can still read higher than the −1.0 sample-peak ceiling.',
+          'Want to hear LOUDER without the match? Turn your volume down first: the warning card says how many dB louder that version plays.',
         ],
       },
     },
@@ -835,12 +835,12 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'normal', title: 'Normalization and translation', rack: false,
       guide: {
         intro: {
-          learning: 'Why loudness normalization doesn’t make careful mastering pointless, and why headphones, small speakers, a car and a phone are checks while the accurate room decides.',
+          learning: 'Why loudness normalization doesn’t make careful mastering pointless, and why headphones, small speakers, a car and a phone are checks, while the final decision is made in the accurate room.',
           start: 'Read PLAYBACK LOUDNESS NORMALIZATION first, then TRANSLATION CHECKS. When you’re done, tap NEXT › to see the translation display.',
         },
         seeing: [
           'A reading page in two parts: PLAYBACK LOUDNESS NORMALIZATION, then TRANSLATION CHECKS.',
-          'The first part is about how services play masters back; the second is about how other systems show you what the master really holds.',
+          'The first part is about how services play masters back; the second is about how the master holds up on other systems.',
         ],
         control: [
           'Scroll to read. NEXT › goes on to the translation display.',
@@ -852,10 +852,10 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         teaches: [
           'Careful mastering still matters with normalization, because processing changes the dynamics and the sound.',
-          'Headphones, small speakers, a car and a phone are checks; the accurate room decides.',
+          'Headphones, small speakers, a car and a phone are checks. The final decision is made in the accurate room.',
         ],
         tryThis: [
-          'Think of a master you know that sounds crushed: on normalized playback, what did its loudness buy it?',
+          'Think of a master you know that sounds crushed. When a service normalizes it, does the extra loudness still help?',
           'Name what each check system reveals: bass, width, a vanishing vocal.',
         ],
       },
@@ -864,7 +864,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'translate', title: 'As heard elsewhere', rack: true,
       guide: {
         intro: {
-          learning: 'How the same master changes on headphones, a small speaker, a phone and in a car, and why those checks inform a decision without replacing the accurate room.',
+          learning: 'How the same master changes on headphones, on a small speaker, on a phone and in a car, and why those checks inform a decision without replacing the accurate room.',
           start: 'If ▶ DRAW MIX shows, tap it once. Then ride SYSTEM from Main monitors (treated room) to Phone speaker (mono) and compare the solid line with the dashed one.',
         },
         seeing: [
@@ -877,13 +877,13 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'If ▶ DRAW MIX shows, tap it first: it draws the mix once, with no sound.',
         ],
         changes: [
-          'Small speaker: little below 150 Hz. Phone speaker: the level falls away below about 400 Hz, folded to MONO.',
+          'Small speaker: little below 150 Hz. Phone speaker: the level falls away below about 400 Hz, and left and right are folded to MONO.',
           'Car: the bass lifted, the top shelved down. Headphones: a small lift in presence and bass.',
           'These are illustrative shapes, not measurements of any product: real systems vary.',
         ],
         teaches: [
-          'Each system presents the same master differently: bandwidth, a mid bump, a mono fold.',
-          'A bass line that carries on the main monitors can almost vanish on a phone, so a phone check shows whether the song still holds up without it.',
+          'Each system presents the same master differently: some lose low end, some push the mids forward, and a phone folds the master to mono.',
+          'A bass line that comes through clearly on the main monitors can almost vanish on a phone, so a phone check shows whether the song still holds up without it.',
           'Translation checks inform the decision; they do not replace the accurate room.',
         ],
         tryThis: [
@@ -905,15 +905,15 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         control: DECK_CONTROL,
         changes: [
-          'A fitting pick shows ✓ and the full explanation. Another pick says why that option doesn’t fit, so you can choose again; a second miss adds the full explanation.',
+          'If your pick fits, you see ✓ and the full explanation. If it doesn’t, you see why, and you can choose again; a second miss adds the full explanation.',
           'Once the last card has an answer, this module is done, even if some first picks were wrong.',
         ],
         teaches: [
           'Reading loudness numbers in context: content, destination, normalization and translation.',
         ],
         tryThis: [
-          'For each card, ask which of the four numbers it is really about.',
-          'Read every explanation, right or wrong, and note whether it turns on the content, the destination, normalization or translation.',
+          'For each card, ask which number or idea from this module it is really about.',
+          'Read every explanation, right or wrong, and note what decided the answer: a meter reading, the content, the destination, normalization or translation.',
         ],
       },
     },
@@ -935,7 +935,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'The credit line reads credited once every PRACTICE card has an answer. After that it stays credited, even if you try a card again.',
         ],
         teaches: [
-          'Peak, true peak, integrated loudness and dynamic range answer four questions: one instant, between samples, the whole piece, and peaks above average plus movement over time.',
+          'Peak looks at one instant, true peak between samples, and integrated loudness at the whole piece. Dynamic range is how far peaks rise above average and how loudness moves over time.',
           'Normalization is a playback gain that turns the whole file up or down; limiting is a permanent decision about dynamics, in the file.',
           'A louder version costs transients and movement, a cost you hear fairly only at matched level.',
         ],
@@ -954,7 +954,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       guide: {
         intro: {
           learning: 'Why every delivery destination has its own current requirements, and why the Red Book audio CD is the one format whose numbers stay fixed.',
-          start: 'Read the five client briefs and tap a drawing to see what gets delivered. Then find the constant card and read the EP’s length and its size as Red Book WAV.',
+          start: 'Read the five client briefs and tap a drawing to see what gets delivered. Then find the card titled The one constant and read the EP’s length and its size as Red Book WAV.',
         },
         seeing: [
           'Module 7 opens with IN THIS MODULE and its objective, then five client briefs. Each one has a drawing of what gets delivered.',
@@ -996,7 +996,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         changes: [
           'Each destination has its own list and keeps its own check marks when you switch away and back.',
-          'Read the two kinds of line differently. A FACT rarely changes. An EXAMPLE is labeled as an example: verify it against the destination’s current spec, because it isn’t the rule.',
+          'Read the two kinds of line differently. A FACT rarely changes. An EXAMPLE is not the rule, so verify it against the destination’s current spec.',
         ],
         teaches: [
           'A clean delivery means confirming the destination’s current spec and the client’s request, delivering exactly that, and writing down what you sent.',
@@ -1021,7 +1021,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         control: DECK_CONTROL,
         changes: [
-          'A fitting pick shows ✓ and the full explanation. Another pick says why that option doesn’t fit, so you can choose again; a second miss adds the full explanation.',
+          'If your pick fits, you see ✓ and the full explanation. If it doesn’t, you see why, and you can choose again; a second miss adds the full explanation.',
           'Once the last card has an answer, this module is done, even if some first picks were wrong.',
         ],
         teaches: [
@@ -1029,7 +1029,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'One release can need several files, each made to its own destination’s spec.',
         ],
         tryThis: [
-          'For each card, ask: what would I read before deciding — the spec, or the client?',
+          'For each card, ask: what would I check before deciding: the spec, or the client’s request?',
           'Read every explanation, right or wrong. Notice which part of the spec, or which client request, decided each answer.',
         ],
       },
@@ -1039,7 +1039,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       guide: {
         intro: {
           learning: 'Why each destination has current requirements to confirm, why sample-rate conversion comes before dither, and why metadata and documentation are part of the delivery.',
-          start: 'Read the KEY IDEAS and KEY TERMS for release. Then say the order out loud: sample-rate conversion, then dither, once, last. Check the credit line before you tap NEXT ›.',
+          start: 'Read the KEY IDEAS and KEY TERMS for release. Then say the order out loud: sample-rate conversion first, then dither once, as the last step. Check the credit line before you tap NEXT ›.',
         },
         seeing: [
           'This page sums up Module 7, Mastering for release: KEY IDEAS, then KEY TERMS.',
@@ -1052,12 +1052,12 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'The credit line reads credited once every PRACTICE card has an answer. After that it stays credited, even if you try a card again.',
         ],
         teaches: [
-          'Each destination has current requirements. FACTS, like the Red Book CD format, change rarely; EXAMPLES are checked against the spec of the day.',
+          'Each destination has current requirements. FACTS, like the Red Book CD format, change rarely; check EXAMPLES against the current spec.',
           'Sample-rate conversion comes first; dither comes once, as the last step.',
           'Metadata and documentation are part of the delivery: the files plus the information that says what they are.',
         ],
         tryThis: [
-          'Say the order without looking: sample-rate conversion, then dither, once, last. Then say why dither can’t come earlier.',
+          'Without looking, say which comes first, sample-rate conversion or dither, and how many times you dither. Then say why dither can’t come earlier.',
           'Cards still open? Tap ‹ PREV to go back to the PRACTICE step and answer them.',
         ],
       },
@@ -1076,7 +1076,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         seeing: [
           'Module 8 opens with IN THIS MODULE and its objective, then the brief: Night Signal — EP — Low Orbit (fictional), from a client email.',
           'Below it, THE MIX FILES, AS INSPECTED: four tracks with lengths and notes.',
-          'Each track shows its integrated loudness estimate and true peak, tinted against 0 dBTP, the top of the digital scale.',
+          'Each track shows its integrated loudness estimate and true peak. The color of the true peak shows how close it is to 0 dBTP, the top of the digital scale.',
         ],
         control: [
           'Scroll to read. NEXT › goes on to the track decisions, one card per track.',
@@ -1086,7 +1086,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         teaches: [
           'A mastering job starts by reading the brief and inspecting the files, before any processing. That’s where you learn what the client wants and what’s already in the files.',
-          'The client’s words set the limits: one record, a quiet song kept quiet, and instrumentals for sync (music placed under film, TV or ads).',
+          'The client’s words set the limits: four songs that feel like one record, a quiet song kept quiet, and instrumentals for sync (music placed under film, TV or ads).',
         ],
         tryThis: [
           'Compare Tide Table at −19.8 LUFS with Night Signal at −12.6: a 7.2 LU gap. The client wants it kept, so the quiet song stays quiet.',
@@ -1098,7 +1098,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'problems', title: 'What can mastering address?', rack: false,
       guide: {
         intro: {
-          learning: 'How to sort each track’s problem by its reach — the whole program, one element inside it, or something still unknown — with a real brief in hand.',
+          learning: 'How to sort each track’s problem by its reach — the whole program, one element inside it, or something still unknown — with a client’s brief in hand.',
           start: 'Read the first track’s card and recall its note from the previous step. Pick a mastering adjustment, a mix revision, or asking the client first, then read the explanation.',
         },
         seeing: [
@@ -1107,16 +1107,16 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         control: DECK_CONTROL,
         changes: [
-          'A fitting pick shows ✓ and the full explanation. Another pick says why that option doesn’t fit, so you can choose again; a second miss adds the full explanation.',
+          'If your pick fits, you see ✓ and the full explanation. If it doesn’t, you see why, and you can choose again; a second miss adds the full explanation.',
           'Module 8 is done once these four track decisions are answered and every line of the final QC checklist is checked.',
         ],
         teaches: [
-          'The question from Module 1, now on a real project: does a problem touch the whole stereo program, one element inside it, or is something still unknown?',
+          'This is the question from Module 1, now asked about a whole project: does a problem touch the whole stereo program, one element inside it, or is something still unknown?',
           'Only the mix can move one part against another; mastering acts on everything in the file at once.',
         ],
         tryThis: [
           'Reread each track’s note on the previous step before answering its card.',
-          'Ask for each: one element in one section, or the whole program?',
+          'For each track, ask: is this one element in one section, or the whole program?',
         ],
       },
     },
@@ -1144,7 +1144,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'Leaving a check or tool out on purpose is a decision too. The reasoning behind each line matters more than the score.',
         ],
         tryThis: [
-          'Check your list with the brief open in your mind, then reveal and read only the lines that differ.',
+          'Go over your list with the brief in mind. Then reveal the key and read only the lines that differ.',
           'Look for any line that would undo something the client asked to keep.',
         ],
       },
@@ -1153,7 +1153,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'sequence', title: 'Sequence and delivery plan', rack: true,
       guide: {
         intro: {
-          learning: 'How order, gaps, fades and crossfades shape the way a release plays, and why a loudness step the client asked for is framed, not fixed.',
+          learning: 'How order, gaps, fades and crossfades shape the way a release plays, and why you keep a loudness step the client asked for and set the gap around it.',
           start: 'At OPENER→QUIET with GAP at 2.0 s, read MAX STEP and TOTAL. Then switch ORDER to QUIET MID and watch MAX STEP turn amber.',
         },
         seeing: [
@@ -1168,8 +1168,8 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         changes: [
           'MAX STEP turns amber above 6 LU. TOTAL grows with each gap and shrinks with a crossfade.',
-          'In the zoomed strip, the gap, the fade wedge and a crossfade overlap all move with the fader.',
-          'The quiet song’s loudness step is one the client asked for, so the gap around it is your decision.',
+          'In the zoomed strip, each gap opens or closes as you move GAP. With CROSSFADE on, the strip shows the 2 s overlap instead.',
+          'The client asked for the quiet song’s loudness step, so the step stays. What you decide is the gap around it.',
         ],
         teaches: [
           'Sequencing shapes a release: order, gaps, fades and the loudness steps between tracks.',
@@ -1199,14 +1199,14 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         changes: [
           'With every line checked, the status card reads QC complete — or Delivered, once the four track decisions are answered too.',
-          'At that moment Module 8 is done, and its credit line reads credited.',
+          'When the card reads Delivered, Module 8 is done, and its credit line reads credited.',
         ],
         teaches: [
           'Quality control happens on the files you send, not on the session that made them, because an export can differ from what you heard while working.',
           'A mastering job ends with a delivery somebody can use, and a note of what was sent.',
         ],
         tryThis: [
-          'Check each line only when you can say how you would check it on a real file.',
+          'Check off each line only when you can say how you would test it on a real file.',
           'If the card says decisions are still open, press ‹ PREV three times to reach step 2, What can mastering address?, and answer them.',
         ],
       },
@@ -1224,23 +1224,23 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
 export const MASTERING_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A look back over the whole mastering path — what a master can and can’t change, the two roles, room, tools, workflow, loudness and delivery — and what’s still open.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. Tap any row to open that step.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. Tap any row to open that step.',
   },
   seeing: [
     'The title tells you where you stand: WHAT’S LEFT while modules remain, LAB COMPLETE once every module is done. If your saved progress can’t be loaded, it reads YOUR PROGRESS.',
-    'Each module still to do has a row naming what finishes it: the decisions on its PRACTICE step, or for Module 8, the four track decisions and the QC checklist.',
+    'Each module still to do has a row naming what finishes it: the decisions on its PRACTICE step, or, for Module 8, the four track decisions and the QC checklist.',
     'Modules you’ve finished fold into one ✓ DONE line; REVIEW ▾ lists them.',
   ],
   control: [
     'Tap a module’s row to open the step that finishes it: its PRACTICE deck, or Module 8’s track decisions (its QC checklist once those four are saved). A finished module opens at its first step.',
     'PRACTICE AGAIN FROM THE START opens Module 1 at its first step. Your saved answers stay, and no finished module is undone.',
     'DONE · BACK TO LABS leaves the lab.',
-    'On the strip, ‹ PREV takes you back to the step you came from: your answers and check marks are kept, its other settings start fresh. ⏮ opens Module 1. Tap the WHAT’S LEFT ▾ readout for the list of modules.',
+    'On the strip, ‹ PREV takes you back to the step you came from. Your answers and check marks are kept, but the step’s other settings start fresh. ⏮ opens Module 1. Tap the WHAT’S LEFT ▾ readout for the list of modules.',
   ],
   changes: [
     'A module is done (inside it, the word is “credited”) once each of its decisions has an answer, right or wrong. Module 8 also needs every QC line checked.',
     'START OVER (PRACTICE), below the module list, asks first. Then it clears your answers and Module 8 check marks and opens Module 1. Finished modules stay done.',
-    'Progress is kept on this device. Signed out, the line under the title says what is kept.',
+    'Progress is kept on this device. If you’re signed out, the line under the title says what’s kept.',
   ],
   teaches: [
     'Mastering is the last listening, decision and delivery stage. It works on the finished stereo program, never on the separate tracks inside it.',

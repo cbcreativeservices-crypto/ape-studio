@@ -570,7 +570,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
       <View style={styles.card}>
         <Text style={styles.title}>Audio output is off</Text>
         <Text style={styles.body}>
-          This setting must be turned on to allow any sound from the app to be heard.
+          To hear any sound from the app, you must turn this setting on.
         </Text>
         <Pressable
           style={styles.btn}

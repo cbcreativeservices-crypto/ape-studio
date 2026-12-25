@@ -74,8 +74,8 @@ const cello = (id: string, variant: string, s: ReturnType<typeof spotFor>, sid: 
     start: s.pose,
     variants: [variant],
     micTypeIds: ['arrCard'],
-    tendency: 'The cello’s line and low notes clearer; close placement adds proximity and local resonances — check bow noise before any EQ.',
-    checks: ['Muted, quietly supporting, then too much', 'Bow noise and the low notes', 'Mono with the pair'],
+    tendency: 'The cello’s line and low notes, more clearly. Close placement adds bass (the proximity effect) and local resonances. Check bow noise before any EQ.',
+    checks: ['The spot muted, then low, then too loud', 'Bow noise and the low notes', 'Mono with the pair'],
     prov: ill('in front and above: the lab’s cone'),
   });
 
@@ -83,7 +83,7 @@ export const E11_ZONES: DocumentedZone[] = [
   mainZone({
     id: 'q.main',
     label: 'In front of the quartet, above it',
-    band: 'Try the pair about 1–2 m (3–6.5 ft) in front of the quartet and 1.8–2.5 m (6–8 ft) above the floor, with a view across all four — a place to start, then change height and distance separately.',
+    band: 'Try the pair about 1–2 m (3–6.5 ft) in front of the quartet and 1.8–2.5 m (6–8 ft) above the floor, with a view across all four. Start there, then change height and distance separately.',
     kind: 'trial',
     src: 'LESSON-QUARTET',
     quote: 'approximately 1–2 m in front and 1.8–2.5 m above the floor (the lesson’s trial, L9); AKG-C414 solo violin "from a height of 6 to 8 feet (1.8 to 2.5 m)"',
@@ -93,7 +93,7 @@ export const E11_ZONES: DocumentedZone[] = [
     start: toward(Q_C, Q_MID),
     variants: ['quartet', 'quartetVa'],
     micTypeIds: PAIR_TYPES,
-    tendency: 'The quartet blended with the room. Closer favors the front players and adds direct sound; farther back, more room and less clarity.',
+    tendency: 'The quartet blended with the room. Moving closer favors the front players and adds direct sound; moving back adds room and loses clarity.',
     checks: ['Cello definition and the inner voices', 'First-violin dominance', 'Room decay and mono'],
   }),
   cello('q.vc', 'quartet', VC_Q, 't.vcQ'),
@@ -111,7 +111,7 @@ export const E11_ZONES: DocumentedZone[] = [
     start: toward(S_C, v3(0, -1050, -1800)),
     variants: ['sections'],
     micTypeIds: PAIR_TYPES,
-    tendency: 'The whole string section and the room as one picture; the support mics add sections, not single desks (music stands).',
+    tendency: 'The whole string section and the room as one picture; each support mic covers a section, not just the players at one music stand.',
     checks: ['Every section, quiet and loud', 'Front-to-back balance', 'The mono sum'],
   }),
   targetZone({
@@ -129,8 +129,8 @@ export const E11_ZONES: DocumentedZone[] = [
     start: S_VA.pose,
     variants: ['sections'],
     micTypeIds: ['arrCard'],
-    tendency: 'An inner voice the pair loses, brought forward — too much and the violas jump out of the section.',
-    checks: ['Under the pair, from silence', 'Front-to-back balance in the section', 'Mono'],
+    tendency: 'An inner part the pair loses, now brought forward. With too much of it, the violas jump out of the section.',
+    checks: ['The support raised from silence, kept quieter than the pair', 'Front-to-back balance in the section', 'Mono'],
     prov: ill('approached from the front right and above: the lab’s cone'),
   }),
 ];
@@ -170,23 +170,23 @@ function closeMics(s: Seating) {
 const OUT = { outriggers: true, outSpan: OUTRIGGERS.span, outU: S_OUT_U, outTilt: 40 };
 
 export const E11_SETUPS: EnsembleSetup[] = [
-  { id: 'xy', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of the quartet', variants: QS, rig: qRig('xy', { angle: 90 }), mics: 'Two matched cardioid small condensers, capsules together, 90° apart, on one tall stand.', start: 'About 1–2 m (3–6.5 ft) in front and 1.8–2.5 m (6–8 ft) up, with a view across all four; 90° to start.', line: 'A clear image with little time difference between the sides; check the width, the players at the edges and the room.', core: true, view: 'section' },
-  { id: 'ortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the quartet', variants: QS, rig: qRig('ortf'), mics: 'Two cardioid small condensers: 17 cm (6.7 in) apart, 110° between them — a fixed geometry.', start: 'The same place; move the whole pair to cover the group, never its spacing.', line: 'Level and time cues for width. Check the mono sum and that all four sit inside its recording angle.', core: true, view: 'plan' },
-  { id: 'ab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair in front of the quartet', variants: QS, rig: qRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart on one bar.', start: 'The same place, for comparison: 40–60 cm is one starting range, not a rule for a quartet.', line: 'Room depth and spaciousness; check the center, the time differences and the cello’s low notes in mono.', core: true, view: 'front' },
-  { id: 'spot', role: 'MAIN PAIR + ONE SUPPORT', title: 'The pair and a spot on the cello', variants: ['quartet'], rig: qRig('xy', { angle: 90 }), singles: [one('vc', VC_Q.pose, VC_Q.target, 'CELLO SPOT')], mics: 'The X/Y pair, plus a cardioid on its own stand for the cello.', start: 'The spot about 0.6–1.2 m (2–4 ft) in front of the cello, a little above; muted first, then raised until the line is clearer.', line: 'A line supported without pulling it out of the quartet; pan it where the pair places the cello.', core: true, view: 'plan' },
-  { id: 'spot2', role: 'MAIN PAIR + ONE SUPPORT', title: 'The pair and a spot on the cello', variants: ['quartetVa'], rig: qRig('xy', { angle: 90 }), singles: [one('vc', VC_QV.pose, VC_QV.target, 'CELLO SPOT')], mics: 'The X/Y pair, plus a cardioid on its own stand for the cello.', start: 'The spot about 0.6–1.2 m (2–4 ft) in front of the cello, a little above; muted first, then raised until the line is clearer.', line: 'A line supported without pulling it out of the quartet; pan it where the pair places the cello.', core: true, view: 'plan' },
-  { id: 'ms', role: 'MAIN PAIR · MID-SIDE', title: 'A Mid-Side pair in front of the quartet', variants: QS, rig: qRig('ms'), mics: 'A forward cardioid (Mid) with a sideways figure-8 (Side) just above it.', start: 'The same place; Left = Mid + Side, Right = Mid − Side, the width set after decoding.', line: 'Adjustable width; check the matrix, the polarity and the room it hears behind.', core: false, view: 'plan' },
+  { id: 'xy', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of the quartet', variants: QS, rig: qRig('xy', { angle: 90 }), mics: 'Two matched cardioid small condensers, capsules together, angled 90° apart, on one tall stand.', start: 'About 1–2 m (3–6.5 ft) in front and 1.8–2.5 m (6–8 ft) up, with a view across all four; 90° to start.', line: 'A clear image with little time difference between the sides; check the width, the players at the edges and the room.', core: true, view: 'section' },
+  { id: 'ortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the quartet', variants: QS, rig: qRig('ortf'), mics: 'Two cardioid small condensers: 17 cm (6.7 in) apart, 110° between them — a fixed geometry.', start: 'About 1–2 m (3–6.5 ft) in front and 1.8–2.5 m (6–8 ft) up. Move the whole pair to cover the group, but never change its spacing.', line: 'Level and time cues for width. Check the mono sum and that all four sit inside its recording angle.', core: true, view: 'plan' },
+  { id: 'ab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair in front of the quartet', variants: QS, rig: qRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart on one bar.', start: 'About 1–2 m (3–6.5 ft) in front and 1.8–2.5 m (6–8 ft) up, to compare with the other pairs. A spacing of 40–60 cm is one starting range, not a rule for a quartet.', line: 'Room depth and spaciousness; check the center, the time differences and the cello’s low notes in mono.', core: true, view: 'front' },
+  { id: 'spot', role: 'MAIN PAIR + ONE SUPPORT', title: 'The pair and a spot on the cello', variants: ['quartet'], rig: qRig('xy', { angle: 90 }), singles: [one('vc', VC_Q.pose, VC_Q.target, 'CELLO SPOT')], mics: 'The X/Y pair, plus a cardioid on its own stand for the cello.', start: 'The spot about 0.6–1.2 m (2–4 ft) in front of the cello, a little above; muted first, then raised until the line is clearer.', line: 'Support for the cello’s line that does not pull it out of the quartet; pan the spot mic where the pair places the cello.', core: true, view: 'plan' },
+  { id: 'spot2', role: 'MAIN PAIR + ONE SUPPORT', title: 'The pair and a spot on the cello', variants: ['quartetVa'], rig: qRig('xy', { angle: 90 }), singles: [one('vc', VC_QV.pose, VC_QV.target, 'CELLO SPOT')], mics: 'The X/Y pair, plus a cardioid on its own stand for the cello.', start: 'The spot about 0.6–1.2 m (2–4 ft) in front of the cello, a little above; muted first, then raised until the line is clearer.', line: 'Support for the cello’s line that does not pull it out of the quartet; pan the spot mic where the pair places the cello.', core: true, view: 'plan' },
+  { id: 'ms', role: 'MAIN PAIR · MID-SIDE', title: 'A Mid-Side pair in front of the quartet', variants: QS, rig: qRig('ms'), mics: 'A forward cardioid (Mid) with a sideways figure-8 (Side) just above it.', start: 'About 1–2 m (3–6.5 ft) in front and 1.8–2.5 m (6–8 ft) up. Left = Mid + Side, Right = Mid − Side; set the width after decoding.', line: 'Adjustable width; check the matrix, the polarity and how much room sound the pair picks up.', core: false, view: 'plan' },
   { id: 'close', role: 'FOUR CLOSE MICS', title: 'A close mic on each player', variants: ['quartet'], singles: closeMics(Q), mics: 'Four cardioid small condensers, one on its own stand for each player.', start: 'About 25–35 cm (10–14 in) in front of each instrument — the violins and viola above and in front, outside the bow’s path; the cello in front of the bridge.', line: 'Control for overdubs or a loud band stage; more bow and local detail, more overlap between the tracks. Keep the pair as an option.', core: false, view: 'plan' },
-  { id: 'sab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair over the podium', variants: ['sections'], rig: sRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart, on a tall boom stand behind the podium.', start: 'Above or just behind the podium, about 3–4 m (10–13 ft) up.', line: 'The whole section with the room; supports cover sections, not every desk.', core: true, view: 'section' },
-  { id: 'sortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair over the podium', variants: ['sections'], rig: sRig('ortf'), mics: 'Two cardioid small condensers: 17 cm (6.7 in) apart, 110° between them.', start: 'The same place. As drawn, its 95° recording angle leaves out some outer players: 1st violins, cellos and basses.', line: 'A tighter image of the sections with less of the room than omnis.', core: true, view: 'plan' },
+  { id: 'sab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair over the podium', variants: ['sections'], rig: sRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart, on a tall boom stand behind the podium.', start: 'Above or just behind the podium, about 3–4 m (10–13 ft) up.', line: 'The whole section with the room; supports cover sections, not every music stand.', core: true, view: 'section' },
+  { id: 'sortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair over the podium', variants: ['sections'], rig: sRig('ortf'), mics: 'Two cardioid small condensers: 17 cm (6.7 in) apart, 110° between them.', start: 'Above or just behind the podium, about 3–4 m (10–13 ft) up. As drawn, the pair’s 95° recording angle leaves out some outer players: 1st violins, cellos and basses.', line: 'A tighter image of the sections with less of the room than omnis.', core: true, view: 'plan' },
   { id: 'sva', role: 'MAIN PAIR + SECTION SUPPORT', title: 'The pair and a support over the violas', variants: ['sections'], rig: sRig('ab', { spacing: 500 }), singles: [one('va', S_VA.pose, S_VA.target, 'VIOLA SUPPORT')], mics: 'The spaced pair, plus a cardioid on a boom stand at the front right.', start: 'About 1–1.5 m (3–5 ft) from the front violas, aimed across three or four players; raised from silence.', line: 'An inner voice brought forward; reassess after any seating or stand change.', core: true, view: 'plan' },
-  { id: 'scb', role: 'MAIN PAIR + SECTION SUPPORT', title: 'The pair and a support for the basses', variants: ['sections'], rig: sRig('ab', { spacing: 500 }), singles: [one('cb', S_CB.pose, S_CB.target, 'BASS SUPPORT')], mics: 'The spaced pair, plus a cardioid on a boom stand outside the basses.', start: 'About 1–1.5 m (3–5 ft) from the basses, aimed across them — first check whether the pair already carries their weight.', line: 'Articulation for the basses where the pair lacks it; their low weight may already be there.', core: true, view: 'plan' },
-  { id: 'stree', role: 'MAIN ARRAY · TREE + OUTRIGGERS', title: 'A tree and outriggers over the sections', variants: ['sections'], rig: { id: 'tree', params: { turn: 0, ...OUT }, place: { c: S_TREE, face: 0, tilt: 25 }, mount: { kind: 'boom', reach: 1600 } }, mics: 'Three omnis on a T-bar over the podium, plus an omni on its own stand at each side.', start: 'An advanced extension for a large film-scoring stage: more channels and carefully tested coverage — not a quartet pair enlarged.', line: 'A broad picture with the outer desks; check the center, the low end and mono as each mic comes up.', core: false, view: 'plan' },
+  { id: 'scb', role: 'MAIN PAIR + SECTION SUPPORT', title: 'The pair and a support for the basses', variants: ['sections'], rig: sRig('ab', { spacing: 500 }), singles: [one('cb', S_CB.pose, S_CB.target, 'BASS SUPPORT')], mics: 'The spaced pair, plus a cardioid on a boom stand outside the basses.', start: 'About 1–1.5 m (3–5 ft) from the basses, aimed across them — first check whether the pair already picks up enough of their low end.', line: 'Articulation for the basses where the pair lacks it; the pair may already pick up enough of their low end.', core: true, view: 'plan' },
+  { id: 'stree', role: 'MAIN ARRAY · TREE + OUTRIGGERS', title: 'A tree and outriggers over the sections', variants: ['sections'], rig: { id: 'tree', params: { turn: 0, ...OUT }, place: { c: S_TREE, face: 0, tilt: 25 }, mount: { kind: 'boom', reach: 1600 } }, mics: 'Three omnis on a T-bar over the podium, plus an omni on its own stand at each side.', start: 'An advanced extension for a large film-scoring stage: more channels and carefully tested coverage — not just a bigger quartet pair.', line: 'A broad picture that includes the outer players; check the center, the low end and mono as each mic comes up.', core: false, view: 'plan' },
 ];
 
 export const E11_PLACE: PlaceZone[] = [
   { id: 'pz.qnear', label: 'Nearer: 1–1.5 m in front', band: 'About 1–1.5 m (3–5 ft) in front of the quartet, 1.8–2.5 m (6–8 ft) up.', box: { min: v3(-700, -2500, 1000), max: v3(700, -1800, 1500) }, variants: QS, tendency: 'More direct sound and definition; the front players are favored.' },
   { id: 'pz.qfar', label: 'Farther: 1.5–2 m in front', band: 'About 1.5–2 m (5–6.5 ft) in front, 1.8–2.5 m (6–8 ft) up.', box: { min: v3(-700, -2500, 1500), max: v3(700, -1800, 2000) }, variants: QS, tendency: 'More of the room and the blend; less clarity if the room is live (reverberant).' },
-  { id: 'pz.over', label: 'Over the podium, 3–4 m up', band: 'Above the conductor’s podium, about 3–4 m (10–13 ft) up.', box: { min: v3(-900, -4000, P.c.z - P.d / 2), max: v3(900, -3000, P.c.z + P.d / 2) }, variants: ['sections'], tendency: 'Closer to the front desks (the front music stands): more direct sound.' },
-  { id: 'pz.behind', label: 'Just behind the podium, 3–4 m up', band: 'Right behind the conductor, about 3–4 m (10–13 ft) up.', box: { min: v3(-900, -4000, P.c.z + P.d / 2), max: v3(900, -3000, P.c.z + P.d / 2 + 1200) }, variants: ['sections'], tendency: 'More blend between the desks (music stands) and more of the room.' },
+  { id: 'pz.over', label: 'Over the podium, 3–4 m up', band: 'Above the conductor’s podium, about 3–4 m (10–13 ft) up.', box: { min: v3(-900, -4000, P.c.z - P.d / 2), max: v3(900, -3000, P.c.z + P.d / 2) }, variants: ['sections'], tendency: 'Closer to the players at the front music stands: more direct sound.' },
+  { id: 'pz.behind', label: 'Just behind the podium, 3–4 m up', band: 'Right behind the conductor, about 3–4 m (10–13 ft) up.', box: { min: v3(-900, -4000, P.c.z + P.d / 2), max: v3(900, -3000, P.c.z + P.d / 2 + 1200) }, variants: ['sections'], tendency: 'More blend between the players and more of the room.' },
 ];

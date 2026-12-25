@@ -101,12 +101,12 @@ export const BROADCAST_MIC_TYPES = {
     address: 'end',
     patterns: [{ id: 'cardioid', label: 'cardioid', prov: src('S-SM7B-UG', 'Cardioid (polar pattern) — speak directly into the mic') }],
     body: BC_DYN_BODY,
-    power: 'none needed (dynamic) — some need a lot of clean gain: check its manual',
+    power: 'none needed (dynamic) — some need a lot of clean gain: check the mic’s manual',
     mount: 'clip',
     clip: ARM_CLIP,
     examples: BC_DYN_EX,
     art: 'broadcastDynamic',
-    blurb: 'A long end-address dynamic behind a big foam windscreen, on a spring arm clamped to the desk: speak into its END, not its side. Cardioid, so it rejects most directly behind; closer brings more bass (proximity effect). Needs no power.',
+    blurb: 'A long end-address dynamic behind a big foam windscreen, on a spring arm clamped to the desk: speak into its END, not its side. It is a cardioid, so it rejects sound best from directly behind. Moving closer brings more bass (proximity effect). Needs no power.',
   },
   bcDynSuper: {
     id: 'bcDynSuper',
@@ -121,7 +121,7 @@ export const BROADCAST_MIC_TYPES = {
     clip: ARM_CLIP,
     examples: [{ model: 'supercardioid broadcast dynamics (generic)', fact: 'S-LIVE: supercardioid least sensitive "at 126 degrees off-axis", a small rear lobe; drawn as the same body as bcDynArm (drawing default).', src: 'S-LIVE' }],
     art: 'broadcastDynamic',
-    blurb: 'The same broadcast shape with a tighter, supercardioid pattern: it rejects most toward the rear, about 125° off its front, with a small lobe straight behind — so a monitor goes a little to one side of its rear. Needs no power.',
+    blurb: 'The same broadcast shape with a tighter, supercardioid pattern: it rejects most toward the rear, about 125° off its front, with a small lobe of pickup straight behind — so a monitor goes well to one side of its rear, not straight behind. Needs no power.',
   },
   bcDynStand: {
     id: 'bcDynStand',
@@ -131,11 +131,11 @@ export const BROADCAST_MIC_TYPES = {
     address: 'end',
     patterns: [{ id: 'cardioid', label: 'cardioid', prov: src('S-SM7B-UG', 'Cardioid (polar pattern)') }],
     body: BC_DYN_BODY,
-    power: 'none needed (dynamic) — some need a lot of clean gain: check its manual',
+    power: 'none needed (dynamic) — some need a lot of clean gain: check the mic’s manual',
     mount: 'stand',
     examples: BC_DYN_EX,
     art: 'broadcastDynamic',
-    blurb: 'The end-address broadcast dynamic on a floor boom stand, for a reader who stands: speak into its end. Its foam windscreen breaks up some of the air of P and B. Needs no power.',
+    blurb: 'The end-address broadcast dynamic on a floor boom stand, for a reader who stands: speak into its end. Its foam windscreen breaks up some of the puffs of air from P and B. Needs no power.',
   },
   bcLdcArm: {
     id: 'bcLdcArm',
@@ -151,7 +151,7 @@ export const BROADCAST_MIC_TYPES = {
     clip: ARM_CLIP,
     examples: [{ model: 'side-address studio condenser on a broadcast arm (generic)', fact: 'R-POD: "about 6 – 8 inches for condenser microphones"; R-RCP2 (Low): side-address "perpendicular". Body: the Lab 5 studio condenser (S-SM4-WEB). Pop screen gap N-POP.', src: 'R-POD' }],
     art: 'vocalLdc',
-    blurb: 'A side-address studio condenser in a shock mount on the desk arm: speak to its FACE, marked on the front. Detailed, with the room it is in. A pop screen at least 10 cm in front of it breaks up the puffs of P and B. Needs phantom power.',
+    blurb: 'A side-address studio condenser in a shock mount on the desk arm: speak to its FACE, marked on the front. It picks up fine detail, and the sound of the room too. A pop screen at least 10 cm in front of it breaks up the puffs of P and B. Needs phantom power.',
   },
   bcGoose: {
     id: 'bcGoose',
@@ -166,7 +166,7 @@ export const BROADCAST_MIC_TYPES = {
     clip: GOOSE_CLIP,
     examples: GOOSE_EX,
     art: 'gooseneck',
-    blurb: 'A small condenser capsule on a long flexible neck, rising from a table base or a lectern: bend it so the capsule comes toward the talker’s mouth, out of their sight line and the paper’s path. Needs phantom power.',
+    blurb: 'A small condenser capsule on a long flexible neck, rising from a table base or a lectern: bend it so the capsule comes toward the talker’s mouth, out of their sight line and clear of their papers. Needs phantom power.',
   },
   bcGooseSuper: {
     id: 'bcGooseSuper',
@@ -181,7 +181,7 @@ export const BROADCAST_MIC_TYPES = {
     clip: GOOSE_CLIP,
     examples: GOOSE_EX,
     art: 'gooseneck',
-    blurb: 'The same gooseneck with a supercardioid capsule: tighter at the sides, least sensitive toward the rear about 125° off the front, with a small lobe behind. Needs phantom power.',
+    blurb: 'The same gooseneck with a supercardioid capsule: tighter at the sides, least sensitive toward the rear, about 125° off the front, with a small lobe behind. Needs phantom power.',
   },
   bcBoundary: {
     id: 'bcBoundary',
@@ -253,7 +253,7 @@ export const BROADCAST_MIC_TYPES = {
     clip: { reach: dd(40, 'a clothing clip’s reach to the capsule (drawing default)') },
     examples: [{ model: 'directional miniature lavalier (generic)', fact: 'The lesson B05 L5 / L13: orient the actual sensitive axis toward the mouth; more rejection in a useful geometry, but turns, wind, plosives and proximity effect need more care.', src: 'S-LAVHS' }],
     art: 'lavalier',
-    blurb: 'A tiny directional capsule on a clip: its sensitive end needs to point at the mouth, so a turn of the head takes the voice off its axis — more rejection of the room when it is aimed well, more care with breath and fabric.',
+    blurb: 'A tiny directional capsule on a clip: its sensitive end needs to point at the mouth, so a turn of the head takes the voice off its axis. Aimed well, it rejects more of the room, but it needs more care with breath and fabric.',
   },
   hsCard: {
     id: 'hsCard',
@@ -308,6 +308,6 @@ export const BROADCAST_MIC_TYPES = {
       { model: 'Electro-Voice RE50B class (interview omni)', fact: 'EV-RE50B: the maker calls its built-in pop filtering impervious to wind — marketing; the app teaches a monitored wind test (the lesson L21, L68). Never shown.', src: 'EV-RE50B' },
     ],
     art: 'flagHandheld',
-    blurb: 'A rugged dynamic on a long handle with a flag under the grille, held by the reporter. Omni: it forgives aim as people turn, and it hears the street, the crowd and a loudspeaker from every side just as well — being a dynamic does not make it pick out one voice. Needs no power.',
+    blurb: 'A rugged dynamic on a long handle with a flag under the grille, held by the reporter. It is an omni, so aim matters less as people turn, but it hears the street, the crowd and a loudspeaker from every side just as well — being a dynamic does not make it pick out one voice. Needs no power.',
   },
 } satisfies Record<string, MicType>;

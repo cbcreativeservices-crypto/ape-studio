@@ -474,7 +474,7 @@ function WhereCanvas({ sc, w, h, regionId, swing, label }: { sc: GuitarScene; w:
   const labels: StaticLabel[] = [];
   const secLabels: StaticLabel[] = [
     // The section is drawn with +z UP (the canvas flips y): a label at z sits at v = −z.
-    { id: 'st', text: sp.body.pot ? 'HEAD' : 'TOP', u: topC, v: -70, align: 'center', tone: 'blue' },
+    { id: 'st', text: sp.body.pot ? 'HEAD' : sp.cone ? 'CONE' : 'TOP', u: topC, v: -70, align: 'center', tone: 'blue' },
     { id: 'sb', text: sp.body.pot ? (sp.resonatorBack ? 'RESONATOR' : 'OPEN BACK') : 'BACK', u: g.tail + 60, v: D + 24, align: 'left', tone: 'muted' },
     ...(holeOpen ? [{ id: 'sh', text: 'AIR ⇅', u: g.hole.x, v: -70, align: 'center' as const, tone: 'amber' as const }] : []),
   ];
@@ -506,7 +506,7 @@ function WhereCanvas({ sc, w, h, regionId, swing, label }: { sc: GuitarScene; w:
       </Canvas>
       <StaticLabels labels={labels} xf={xf} scale={textScale} w={w} />
       <View style={{ position: 'absolute', left: 0, top: faceH, width: w, height: secH }}>
-        <Canvas style={{ width: w, height: secH }} accessible accessibilityRole="image" accessibilityLabel={`A simplified section of the body: the ${sp.body.pot ? "head" : "top"} bowing in its lowest motion${holeOpen ? ", the air moving in and out through the hole" : ""}.`}>
+        <Canvas style={{ width: w, height: secH }} accessible accessibilityRole="image" accessibilityLabel={`A simplified cross-section of the body: the ${sp.body.pot ? "head" : "top"} bowing in its lowest motion${holeOpen ? ", the air moving in and out through the hole" : ""}.`}>
           <Group transform={[{ translateX: xs.ox }, { translateY: xs.oy }, { scale: xs.s }, { scaleY: -1 }]}>
             {sp.body.pot ? (
               <BanjoSection sc={sc} headZ={(x) => 26 * swing * Math.exp(-(((x - topC) / spread) ** 2)) * Math.sin((Math.PI * (x - g.tail)) / (g.edge - g.tail))} />
@@ -687,7 +687,7 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
         value: (swing + 1) / 2,
         home: 1,
         onChange: (v) => setSwing(Math.round((v * 2 - 1) * 20) / 20),
-        format: () => (Math.abs(swing) < 0.05 ? 'passing through straight' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
+        format: () => (Math.abs(swing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
         formatShort: () => `${Math.round(swing * 100)} %`,
       },
       {
@@ -724,7 +724,7 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
         value: (headSwing + 1) / 2,
         home: 1,
         onChange: (v) => setHeadSwing(Math.round((v * 2 - 1) * 20) / 20),
-        format: () => (Math.abs(headSwing) < 0.05 ? 'passing through flat' : `${Math.round(Math.abs(headSwing) * 100)} % of its swing`),
+        format: () => (Math.abs(headSwing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(headSwing) * 100)} % of its swing`),
         formatShort: () => `${Math.round(headSwing * 100)} %`,
       },
     ];
@@ -754,7 +754,7 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
         value: (topSwing + 1) / 2,
         home: 1,
         onChange: (v) => setTopSwing(Math.round((v * 2 - 1) * 20) / 20),
-        format: () => (Math.abs(topSwing) < 0.05 ? 'the top passing through rest' : `${Math.round(Math.abs(topSwing) * 100)} % of its swing`),
+        format: () => (Math.abs(topSwing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(topSwing) * 100)} % of its swing`),
         formatShort: () => `${Math.round(topSwing * 100)} %`,
       },
     ];
@@ -770,7 +770,7 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
         layout: 'rack',
         rack: {
           render: (w, h) => <PluckSequenceCanvas sc={sc} w={w} h={h} reveal={reveal} pickMm={PICKS.find((p) => p.id === C.sound.strikeDefault)?.mm ?? sc.g.hole.x} label={`${C.sound.subject}. Event ${shown} of ${n}: ${stage.title}. ${stageText(shown - 1)}`} />,
-          badge: 'The order of events, not their speed · string and top motion drawn much larger than they really move · silent',
+          badge: 'The order of events, not their speed · motion drawn much larger than it really is · silent',
           bezel: strikeBezel,
           params: strikeParams,
           initialParam: 'step',
@@ -814,7 +814,7 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
             <Landing looking={`One string · shape ${shapeN}`} prompt={`Step through SHAPE, then try each ${C.sound.striker} point. Which shapes does a pluck in the exact middle leave still?`} />
             <Card>
               <Point title={`SHAPE ${shapeN} · ${shapeN === 1 ? 'STILL ONLY AT THE ENDS' : `${shapeN - 1} STILL POINT${shapeN - 1 === 1 ? '' : 'S'}`}`}>
-                {`A plucked string vibrates in several shapes at once; this is one of them. ${shapeN === 1 ? 'It is the lowest — the note you name.' : `Its pitch is exactly ${shapeN} times the lowest — a whole number, which is why a string sounds clearly “pitched” where a drumhead does not.`} Under the ${C.sound.strikerPhrase} (${pick.label.toLowerCase()}) the string moves ${sharePct} % of this shape’s peak, so the pluck ${share < 0.05 ? `does not set this shape moving at all: the ${C.sound.strikerPhrase} is on a still point` : share < 0.4 ? 'sets it moving only a little' : 'sets it moving strongly'}.${shapeN > 1 && share >= 0.05 ? ` On this ideal string it starts at about ${Math.round(Math.abs(rel) * 100)} % of the lowest shape’s size.` : ''}`}
+                {`A plucked string vibrates in several shapes at once; this is one of them. ${shapeN === 1 ? 'It is the lowest, the one that gives the note its name.' : `Its pitch is exactly ${shapeN} times the lowest — a whole number, which is why a string sounds clearly “pitched” where a drumhead does not.`} With ${C.sound.striker} set to “${pick.label.toLowerCase()}”, the string at that point moves ${sharePct} % of this shape’s peak, so the pluck ${share < 0.05 ? `does not set this shape moving at all: the ${C.sound.strikerPhrase} is on a still point` : share < 0.4 ? 'sets it moving only a little' : 'sets it moving strongly'}.${shapeN > 1 && share >= 0.05 ? ` On this ideal string it starts at about ${Math.round(Math.abs(rel) * 100)} % of the lowest shape’s size.` : ''}`}
               </Point>
             </Card>
             {C.sound.shapesNotes.map((t) => (
@@ -847,9 +847,9 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
                 <>
                   <Landing looking={`${M.label} · shape ${hShape.label}`} prompt="Step through SHAPE. The bridge stands off the center: which shapes does it drive?" />
                   <Card>
-                    <Point title={`SHAPE ${hShape.label}`}>{`The head is a drumhead: its shapes are not whole-number multiples of the lowest${headIdx === 0 ? ' (this is the lowest)' : ` (this one is × ${hShape.ratio.toFixed(2)})`}. The bridge’s feet stand off the center, so most shapes move under them and get driven — part of the banjo’s bright, quick sound. Under the bridge the head moves ${Math.round(hShare * 100)} % of this shape’s peak.`}</Point>
+                    <Point title={`SHAPE ${hShape.label}`}>{`The head works like a drumhead: the pitches of its shapes are not whole-number multiples of the lowest${headIdx === 0 ? ' (this is the lowest)' : ` (this one is × ${hShape.ratio.toFixed(2)})`}. The bridge’s feet stand off the center. In most shapes the head moves there, so the bridge drives them. That is part of the banjo’s bright, quick sound. Under the bridge the head moves ${Math.round(hShare * 100)} % of this shape’s peak.`}</Point>
                   </Card>
-                  <Note>Head tension changes every one of these pitches. Tension is the player’s to set — never a miking step.</Note>
+                  <Note>Head tension changes every one of these pitches. Only the player sets the tension. It is never part of placing a mic.</Note>
                 </>
               ),
             },
@@ -857,11 +857,11 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
         : []),
       {
         key: 'where',
-        title: 'Where it leaves',
+        title: 'Where the sound leaves',
         kind: 'COMPARE',
         layout: 'rack',
         rack: {
-          render: (w, h) => <WhereCanvas sc={sc} w={w} h={h} regionId={reg?.id ?? ''} swing={topSwing} label={`${C.sound.subject}. Highlighted: ${reg?.label ?? ''}. ${reg?.note ?? ''} Below, a simplified section: the ${sc.g.spec.body.pot ? 'head' : 'top'} bowing in its lowest motion.`} />,
+          render: (w, h) => <WhereCanvas sc={sc} w={w} h={h} regionId={reg?.id ?? ''} swing={topSwing} label={`${C.sound.subject}. Highlighted: ${reg?.label ?? ''}. ${reg?.note ?? ''} Below, a simplified cross-section: the ${sc.g.spec.body.pot ? 'head' : 'top'} bowing in its lowest motion.`} />,
           badge: 'A simplified picture: the lowest motion only, drawn larger · no levels or pitches implied',
           bezel: [
             { k: 'REGION', v: (reg?.label ?? '—').toUpperCase(), flex: 1.6 },
@@ -872,7 +872,7 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
         },
         well: (
           <>
-            <Landing looking="The front, and a simplified section below" prompt="Step through REGION, then drag SWING and watch the section." />
+            <Landing looking="The front, and a simplified cross-section below" prompt="Step through REGION, then drag SWING and watch the cross-section." />
             {reg ? (
               <Card>
                 <Point title={reg.label.toUpperCase()}>{reg.note}</Point>

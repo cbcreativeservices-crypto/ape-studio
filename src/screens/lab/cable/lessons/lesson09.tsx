@@ -89,8 +89,7 @@ export function Lesson09Body() {
 
       <Eyebrow text="THE INSPECTION EYE" />
       <Text style={s.body}>
-        Faults have names. Learn the vocabulary and your eye starts finding them on its own — this is the reference list
-        the Inspection Scene below draws from.
+        Learn the names of these faults and they become easier to spot. The Inspection Scene below uses this same list.
       </Text>
       <DetailCard>
         {FAULT_VOCABULARY.map((f) => (
@@ -108,12 +107,11 @@ export function Lesson09Body() {
       {!allDone ? (
         <>
           <Text style={s.body}>
-            Twelve cables and connectors, described the way you would meet them. Judge each one: FAULT or OK. Faults get
-            a disposition — repair by a qualified person, relabel, or remove from service.
+            Twelve cables and connectors, described the way you would meet them. Judge each one: FAULT or OK. For each fault you then see its disposition, which means what happens to the cable: repair by a qualified person, relabeling, or removal from service.
           </Text>
           <DetailCard>
             <Text style={s.cardTitle}>{item.vignette}</Text>
-            <Text style={s.hint}>Wrong judgments stay open — look again and retry.</Text>
+            <Text style={s.hint}>If your answer is wrong, look again and retry.</Text>
             <View style={s.chipWrap}>
               <OptionChip
                 label="FAULT"
@@ -140,7 +138,7 @@ export function Lesson09Body() {
           ) : null}
         </>
       ) : (
-        <CheckDoneBanner text="Inspection complete — all 12 judged correctly: every fault named and dispositioned, every acceptable item passed for the right reason." />
+        <CheckDoneBanner text="Inspection complete. You judged all 12 correctly: you found every fault and passed every item that was fine." />
       )}
 
       <LessonBanner text={L09_LESSON} />

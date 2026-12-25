@@ -213,7 +213,7 @@ export function gaToolRowSpoken(row: GaToolRow): string {
   const cells = GA_TOOLS.map((t) => {
     if (row[t.id] !== GA_TOOL_NONE) return `${t.spoken}: ${row[t.id]}.`;
     const instead = gaToolInstead(row.id, t.id);
-    return `${t.spoken}: no close idea of its own.${instead ? ` ${instead}` : ''}`;
+    return `${t.spoken}: no close match.${instead ? ` ${instead}` : ''}`;
   });
   return `${row.idea}. ${row.meaning} ${cells.join(' ')}`;
 }
@@ -294,7 +294,7 @@ export const GA_TOOL_WINDOWS: readonly GaToolWindow[] = [
     name: 'The audition controls',
     does: 'You play an event with no game running and move its values by hand. A sound can be tested before it is in a build.',
     met: [],
-    metNote: 'every page with the scene: you pressed the keys in place of a game',
+    metNote: 'every page with the scene, where you pressed the keys in place of a game',
   },
   {
     id: 'profiler',

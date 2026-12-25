@@ -188,7 +188,7 @@ export function CalcWorkflowsScreen() {
     if (!ok) {
       notify(
         'Copy not created',
-        'This device could not save the copy. Free up some space and try again — the original template is untouched.',
+        'This device could not save the copy. Free up some space and try again. The original workflow was not changed.',
       );
       return;
     }
@@ -203,7 +203,7 @@ export function CalcWorkflowsScreen() {
       'Delete',
       () => {
         void workflowStore.deleteWorkflow(w.id).then((ok) => {
-          if (!ok) return notify('Not deleted', 'That could not be removed from this device. Nothing was changed — try again.');
+          if (!ok) return notify('Not deleted', 'The item could not be removed from this device. Nothing was changed — try again.');
           reload();
         });
       },

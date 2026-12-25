@@ -61,7 +61,7 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       start: 'Tap RESET and read the rise time in the tag at top left. Drag the Attack slider and watch the gold dots move apart. Then drag Sustain level to 0 %.',
     },
     seeing: [
-      'One chart: the envelope line (the ADSR you met in Modular Synth) over the 220 Hz wave it shapes. Regions A, D, S, R run along the bottom; the total length sits top right.',
+      'One chart: the envelope line (ADSR: attack, decay, sustain, release) over the 220 Hz wave it shapes. A, D, S and R run along the bottom; the total length sits top right.',
       'Gold dots on the dashed 10% and 90% lines mark the rise time: how long the climb takes between them. The tag at top left prints it.',
       'Below: ▶ SWEEP THE SHAPE, the sliders, two curve buttons and RESET, then the READOUT card and THE WORDS.',
     ],
@@ -93,23 +93,23 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 2 · Common Sound Shapes ───────────────────────────────────────────────
   p2: {
     intro: {
-      learning: 'Sounds fall into families: struck sounds can only decay, while bowed and blown sounds can sustain. Also why a piano has no true sustain and speech needs its onsets.',
+      learning: 'Sounds fall into families: struck sounds can only decay, while bowed and blown sounds can sustain. Learn why a piano has no true sustain, and why speech needs its onsets.',
       start: 'Tap Snare drum, then Trumpet, and run ▶ SWEEP THE SHAPE on each. Then tap Piano and look for a flat S region.',
     },
     seeing: [
-      'Typical shapes for six sounds, plus Speech. The chart draws the chosen shape over its own source: a snare’s shell tone plus its wires’ noise, for example.',
+      'Typical shapes for six sounds, plus Speech. The chart draws the chosen shape over the sound it belongs to: for a snare, the shell’s tone plus the noise of the wires.',
       'The card below: what to notice, the sound’s traits, and its four stage values: attack, decay, sustain, release.',
       'Speech swaps in a chart of seven syllable envelopes: PRO-FES-SION-AL AU-DI-O.',
     ],
     control: [
       'Tap Snare drum, Kick drum, Piano, Violin, Trumpet, Cymbal or Speech.',
-      '▶ SWEEP THE SHAPE runs a slowed playhead along the shape. ⤢ FULL SCREEN enlarges it with the six sound buttons under it.',
+      '▶ SWEEP THE SHAPE runs a playhead along the shape, slowed for all but the cymbal. ⤢ FULL SCREEN enlarges it with the six sound buttons under it.',
       'LOAD INTO THE EXPLORER › opens The Envelope Explorer with this shape on its sliders, so you can change it yourself.',
     ],
     changes: [
       'Percussive shapes fall from the moment they peak. Sustained ones (Violin, Trumpet) sit on a flat S region while the bow or breath keeps supplying energy.',
       'The drums show no S or R region at all: nothing is held, so nothing is left to release.',
-      'Speech alternates short bursts (many consonants) and held vowels, with near-silences between.',
+      'Speech alternates between short bursts (many consonants) and held vowels, with near-silences between.',
     ],
     teaches: [
       'Sounds fall into families: struck sounds can only decay; bowed and blown sounds can sustain while energy keeps coming.',
@@ -118,7 +118,7 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'These are typical shapes; real instruments vary with technique, register and room.',
     ],
     tryThis: [
-      'Tap Snare drum, then Trumpet, and run ▶ SWEEP THE SHAPE on each. The snare is all falling, over in 122 ms; the trumpet holds near its peak.',
+      'Tap Snare drum, then Trumpet, and run ▶ SWEEP THE SHAPE on each. The snare starts falling right away and is over in 122 ms; the trumpet holds near its peak.',
       'Tap Piano: no flat S region. Decay 1400 ms runs straight into release 500 ms, because a struck string can only lose energy.',
       'Pick Snare drum and tap LOAD INTO THE EXPLORER ›: attack 2 ms → rise time 1.0 ms, with ATTACK: SNAP. Stretch Attack past 15 ms and the READOUT card stops calling it a transient.',
     ],
@@ -131,9 +131,9 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       start: 'Tap Sharp transient, then Soft transient, then No transient, and read the rise time on the card each time. Then run ▶ SWEEP THE SHAPE on No transient.',
     },
     seeing: [
-      'Three onsets drawn to the same peak: Sharp transient, Soft transient, No transient. Gold dots on the 10% and 90% lines mark the rise time.',
+      'The onset (start) you pick: Sharp transient, Soft transient or No transient. All three reach the same peak. Gold dots on the 10% and 90% lines mark the rise time.',
       'The card under the chart describes the onset and prints its rise time and attack.',
-      'Below: THE WORDS · ONSETS (transient, rise time) and WHY TRANSIENTS MATTER, with six places they count.',
+      'Below: THE WORDS · ONSETS (transient, rise time) and WHY TRANSIENTS MATTER, with six examples.',
     ],
     control: [
       'Tap Sharp transient, Soft transient or No transient.',
@@ -149,7 +149,7 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Rise time puts a number on a transient: about 1 ms is sharp; hundreds of milliseconds is a swell.',
     ],
     tryThis: [
-      'Step Sharp → Soft → No transient: the card reads rise time 1.0 ms, then 48.0 ms, then 320.0 ms. Same peak; the onset is the big change.',
+      'Tap Sharp, then Soft, then No transient: the card reads rise time 1.0 ms, then 48.0 ms, then 320.0 ms. The peak stays the same; the onset is the big change.',
       'On No transient, run ▶ SWEEP THE SHAPE: the playhead rides a 400 ms swell with no click to mark where the sound begins.',
     ],
   },
@@ -157,7 +157,7 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 4 · How Long Does a Sound Last? ───────────────────────────────────────
   p4: {
     intro: {
-      learning: 'Sounds last from about a millisecond to many seconds, so durations are drawn on a log scale. Also why short sounds give compressors and limiters little time to react.',
+      learning: 'Sounds last from about a millisecond to many seconds, so durations are drawn on a log scale. Learn why short sounds give compressors and limiters little time to react.',
       start: 'Tap 1 · Finger snap, then 7 · Pink noise, and compare their times. Then tap 5 · Piano note and read which band it falls in.',
     },
     seeing: [
@@ -170,16 +170,16 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       '⤢ FULL SCREEN enlarges the line with the seven buttons under it.',
     ],
     changes: [
-      'Each equal step along the axis is ten times longer, so 12 ms and 12 s both fit on one line.',
-      'Short sounds are nearly all onset; long ones are mostly body. A processor has less time to react to a short sound; a meter reads a long one by its body.',
+      'Each equal step to the right along the axis multiplies the time by ten, so 12 ms and 12 s both fit on one line.',
+      'Short sounds are nearly all onset; long ones are mostly body, the part after the onset. A processor has less time to react to a short sound. On a long sound, the body sets most of the level a meter shows.',
     ],
     teaches: [
       'Sound durations span about four orders of magnitude (factors of ten), so they’re drawn on a log scale.',
-      'Durations fall into bands, from an impulse to a continuous tone.',
+      'Durations fall into bands, from an impulse to a continuous sound.',
       'Short sounds challenge compressors and limiters: the sound can be nearly over before the processor reacts.',
     ],
     tryThis: [
-      'Tap 1 · Finger snap, then 7 · Pink noise: About 12 ms against About 12 s. That’s a thousand times longer, three steps apart on the axis.',
+      'Tap 1 · Finger snap, then 7 · Pink noise. The card says “About 12 ms”, then “About 12 s”. That’s a thousand times longer, three steps apart on the axis.',
       'Tap 5 · Piano note: About 2.5 s, in the LONG band — long enough to have a clear onset, body and tail.',
     ],
   },
@@ -207,7 +207,7 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     teaches: [
       'Peak meters follow the transient; average meters follow the body. Both are right — they measure different things.',
       'Crest factor = peak − average, in dB.',
-      'Gain staging needs both: peaks decide the headroom you need, and the average is closer to how loud it sounds.',
+      'Gain staging (setting levels through the chain) needs both: peaks decide the headroom you need, and the average is closer to how loud the sound seems.',
     ],
     tryThis: [
       'Tap Percussive (snare): peak −0.4 dB, average −15.7 dB, crest factor 15.3 dB. Now Sustained (trumpet): peak 0.0, average −4.3, crest factor 4.3 dB.',
@@ -230,11 +230,11 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'MODULE ▾ in the strip opens the list of modules, so you can jump back to any of them.',
     ],
     changes: [
-      'Nothing moves here. The module separates two subjects that are easy to blur.',
+      'Nothing moves here. The module separates two subjects that are easy to mix up.',
       'Envelope: how the source changes over time. Propagation: how sound travels and meets the room.',
     ],
     teaches: [
-      'ADSR describes the source, not the room. A snare’s envelope at the source is the same whether you stand 1 meter away or 20; farther away, the room adds more of its own tail.',
+      'ADSR describes the source, not the room. A snare’s envelope at the source is the same whether you stand 1 meter away or 20; farther away, you hear more of the room’s tail compared with the direct sound.',
       'A long reverb tail is not a long release. Release is the source stopping; the tail is the room still returning energy.',
       'Moving away changes the mix of direct and room sound, not the source’s envelope.',
     ],
@@ -248,27 +248,27 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p7: {
     intro: {
       learning: 'A review of six ideas that are easy to confuse: the transient, piano sustain, rise time, peak versus average, crest factor versus dynamic range, and envelope versus propagation.',
-      start: 'Read the first UNDERSTANDING CHECK card and tap the answer you think is right. If it’s wrong, read why that one is not it and try again.',
+      start: 'Read the first UNDERSTANDING CHECK card and tap the answer you think is right. If it’s wrong, read why, then try again.',
     },
     seeing: [
       'Six questions, one for each idea in this lab, each in an UNDERSTANDING CHECK card.',
       'The card at the top shows how many you’ve got right so far and whether the module is complete.',
     ],
     control: [
-      'Tap an answer. A wrong pick says why that one is not it; from the second miss on, the explanation shows too.',
-      'All six right completes this module. NEXT › then moves on to the lab’s final check.',
+      'Tap an answer. A wrong pick tells you why it’s wrong; from the second miss on, the explanation shows too.',
+      'Getting all six right completes this module. NEXT › then moves on to the lab’s final check.',
     ],
     changes: [
-      'A right pick turns green with a ✓ and its explanation, and the card locks.',
-      'Each question targets a common mix-up, and its explanation names it.',
+      'A right pick turns green with a ✓, its explanation appears, and the card locks.',
+      'Each question is about a common mix-up, and its explanation clears it up.',
     ],
     teaches: [
       'Six ideas in this lab are easy to confuse: the transient, piano sustain, rise time, peak vs average, crest factor vs dynamic range, envelope vs propagation.',
-      'Each mix-up has a reason: two ideas that look alike, such as crest factor and dynamic range, measure different things.',
+      'These mix-ups happen because some ideas look alike but are not the same. Crest factor and dynamic range, for example, measure different things.',
     ],
     tryThis: [
       'Unsure about rise time? Go back to The Envelope Explorer, tap RESET and read where the two gold dots sit on the climb.',
-      'Unsure about peak vs average? Peak vs Average Level shows the gap as two lines on one waveform.',
+      'Unsure about peak vs average? Go back to Peak vs Average Level and look at the gap between the two lines on the waveform.',
     ],
   },
 
@@ -284,7 +284,7 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'A right answer shows CORRECT with its explanation; a wrong one shows NOT QUITE — TRY ANOTHER with what to look at again.',
     ],
     control: [
-      'Tap an answer. A wrong one stays open: pick again right away.',
+      'Tap an answer. If it’s wrong, the question stays open, so you can pick again right away.',
       'FINISH · SEE WHAT’S LEFT › at the foot of the screen (FINISH › in the strip) shows what is left in the lab, at any time.',
       'If you leave this screen before all four are right, the questions start fresh.',
     ],
@@ -293,12 +293,12 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Get all four right and the check is passed. A pass is kept: you never need to take the check twice.',
     ],
     teaches: [
-      'A sound is described by stages, measured by its onset and its levels, and heard through a room.',
-      'A sound’s shape at the source, its onset, its level readings and the room around it are separate things, each described in its own way.',
+      'You can describe a sound by the stages of its envelope. You can also measure its onset and its levels.',
+      'The envelope, the onset and the levels all describe the sound at its source. The room around it is a separate subject.',
     ],
     tryThis: [
       'Unsure where rise time is measured? Go back to The Envelope Explorer: the gold dots mark it.',
-      'Unsure about the snare in a hall? Envelope vs Propagation draws that line.',
+      'Unsure about the snare in a hall? Go back to Envelope vs Propagation: it explains what comes from the source and what comes from the room.',
     ],
   },
 };
@@ -320,10 +320,10 @@ export const ENVELOPE_SCREEN_GUIDES: Record<string, ScreenGuide> = {
 export const ENVELOPE_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'The lab’s path at a glance: a sound’s envelope, its transient, how long it lasts, peak versus average level, and how the envelope differs from what the room adds.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
-    'The title reads WHAT\'S LEFT, or LAB COMPLETE once every module and the check are done. The line under it says what’s left and if it’s saved.',
+    'The title reads WHAT\'S LEFT, or LAB COMPLETE once every module and the check are done. A line below says what’s left and if progress is saved.',
     'Modules not done yet are listed with what is left; Check your understanding sits last, marked CHECK. Done ones fold into one ✓ DONE line.',
     'If saved progress can’t be read, the title reads YOUR PROGRESS, a note replaces the line under it, and every module still opens.',
   ],
@@ -334,8 +334,8 @@ export const ENVELOPE_END_GUIDE: ScreenGuide = {
     'In the strip: ⏮ opens the first module, ‹ PREV returns to the module you came from, and WHAT\'S LEFT ▾ opens the list of modules. START OVER (PRACTICE), at the foot of that list, asks first, then clears the module check marks.',
   ],
   changes: [
-    'Modules 1–5 count as done once you move a slider, tap a choice button or numbered marker; NEXT › alone does not count them. Envelope vs Propagation counts with GOT IT › or NEXT ›.',
-    'Check Yourself counts once all six are right, Check your understanding once all four are. Jumping to a module never marks it.',
+    'Modules 1–5 count as done once you move a slider or tap a choice button or numbered marker; NEXT › alone does not count them. Envelope vs Propagation counts with GOT IT › or NEXT ›.',
+    'Check Yourself counts once all six are right; Check your understanding, once all four are. Jumping to a module never marks it.',
     'START OVER (PRACTICE) clears the module check marks; reviewing clears nothing. A passed check stays.',
   ],
   teaches: [
@@ -345,7 +345,7 @@ export const ENVELOPE_END_GUIDE: ScreenGuide = {
   tryThis: [
     'The Envelope Explorer still listed? Tap it and move any slider. Then tap MODULE ▾ and WHAT\'S LEFT › just under the module list: The Envelope Explorer has joined the ✓ DONE line.',
     'Only Check your understanding left? Open it, get all four questions right, then tap FINISH ›: the title reads LAB COMPLETE.',
-    'Done Peak vs Average Level? Tap REVIEW ▾, reopen it and switch between snare and trumpet again. Then tap MODULE ▾: its ✓ is still there.',
+    'Already finished Peak vs Average Level? Tap REVIEW ▾, reopen it and switch between snare and trumpet again. Then tap MODULE ▾: its ✓ is still there.',
   ],
 };
 

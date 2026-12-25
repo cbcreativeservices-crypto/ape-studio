@@ -17,6 +17,7 @@
  *   B-13  JSX `style={{ k: x.value }}`: the worklets Babel plugin wraps each
  *         such read in a console.warn on every render (7,700 warnings)
  *   B-17  page 12: small truths (GEN 1's words, the reverb row, grammar)
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -57,7 +58,7 @@ describe('B-01 · page 21 opens on TOPIC; SPEED only where the generator runs', 
     assert.match(src, /if \(!topic \|\| !P21_SPEED_TOPICS\.includes\(topic\)\) return null;/);
     // with the generator stopped (RULES can stop it) the key is LOCKED and says why
     assert.match(src, /running \|\| key\.kind !== 'fader' \? key : \{ \.\.\.key, locked: p21SpeedOff\(topic\) \}/);
-    assert.match(src, /topic === 'rules' \? 'GEN 1 is off: switch it on, and SPEED moves its rings and its level' : 'Generator 1 was stopped: choose this TOPIC again to run it, and SPEED moves it'/);
+    assert.match(src, /topic === 'rules' \? 'GEN 1 is off: switch it on, and SPEED moves its rings and its level' : 'Generator 1 was stopped: choose this TOPIC again to run it, then use SPEED'/);
     // and the topic's sentence does not claim the generator runs while it is stopped
     assert.match(src, /speed\?\.kind === 'fader' && speed\.locked \? `\$\{speed\.locked\}\.` : t\.says/);
   });
@@ -176,7 +177,7 @@ describe('B-05 · page 17: why ‹ FEWER stops at the protected floor is on scre
     assert.equal(protectedSounding(held), 2);
     const after = run(held, { type: 'voiceLimit', limit: 2 }, { type: 'voiceLimit', limit: 1 });
     assert.equal(after.voiceLimit, 2);
-    const why = after.log.filter((l) => /^BUDGET: 1 asked, but 2 protected voices are sounding\. The budget stays at 2/.test(l.text));
+    const why = after.log.filter((l) => /^BUDGET: you asked for 1, but 2 protected voices are sounding\. The budget stays at 2/.test(l.text));
     assert.equal(why.length, 1);
     assert.ok(P17_LOG_KINDS.includes(why[0].kind), `the page's log shows ${why[0].kind} lines`);
     assert.match(code('pages/p17Budgets.tsx'), /<ActivityLog state=\{s\} lines=\{6\} only=\{P17_LOG_KINDS\} \/>/);
@@ -355,9 +356,9 @@ describe('B-04 · page 13 says what MONO really does: equal ears, and up to 3 dB
   });
   it('the tray, step 3 and the guide say so, and never "both bars stay equal" as if the level held', () => {
     const src = read('pages/p13Formats.tsx');
-    assert.match(src, /Direction is gone: a sound to one side folds up to 3 dB quieter than one ahead \(the pan law\)\./);
-    assert.match(src, /In MONO both bars stay equal; to one side, both fold up to 3 dB quieter \(the pan law\)\./);
-    assert.ok(G13.changes.some((x) => /folds up to 3 dB quieter \(the pan law\)/.test(x)));
+    assert.match(src, /Direction is gone\. A sound to one side also plays up to 3 dB quieter than one straight ahead \(the pan law\)\./);
+    assert.match(src, /In MONO both bars match\. A fountain to one side lowers both by up to 3 dB \(the pan law\)\./);
+    assert.ok(G13.changes.some((x) => /a sound to one side plays up to 3 dB quieter \(the pan law\)/.test(x)));
     assert.ok(!G13.tryThis.some((x) => /no longer tell where the fountain is/.test(x)));
   });
 });

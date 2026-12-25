@@ -18,16 +18,16 @@ export const GUIDE: MixingGuide = {
   "title": "Musical Theater",
   "expects": "Theater audiences are seated, attentive and paying high ticket prices; they expect the sound to be clear, warm and “invisible,” with the voice appearing to come from the performer’s mouth rather than from a speaker cluster.",
   "glance": {
-    "origin": "Broadway (New York) and London’s West End, from operetta and vaudeville roots in the early 1900s; radio-mic’d “megamusical” sound from the 1980s; now worldwide touring and resident productions",
-    "tempo": "Wide: 60–90 BPM ballads, 100–140 BPM up-tempo and dance numbers, frequent rubato (flexible, push-pull tempo), tempo changes and spoken-over underscore within a single song",
-    "ensemble": "15–40 cast members on body mics (principals often double-mic’d) plus a 6–25-piece pit orchestra or band; 100–140+ inputs on a large show",
+    "origin": "Broadway (New York) and London’s West End, from operetta and vaudeville roots in the early 1900s; wireless-mic “megamusical” sound from the 1980s; now worldwide touring and resident productions",
+    "tempo": "Wide: 60–90 BPM ballads, 100–140 BPM up-tempo and dance numbers, frequent rubato (flexible, push-pull tempo), tempo changes and underscore (music played under spoken lines) within a single song",
+    "ensemble": "15–40 cast members on body mics (principals, the actors in the main roles, often wear two mics) plus a 6–25-piece pit orchestra or band; 100–140+ inputs on a large show",
     "priority": "Every word intelligible — lyrics and dialogue carry the story — with voices that seem to come from the actor, not the speakers",
     "liveSpl": "Book/legit (story-led, classically sung) shows roughly 80–88 dBA LAeq over an act, big numbers peaking 95–100 dBA; rock/pop-score musicals 90–96 dBA LAeq with peaks near 105 dBA (approximate industry ranges, not published limits)",
     "studioLoudness": "Cast albums commonly −16 to −9 LUFS-I (traditional orchestral scores −16 to −13; pop/hip-hop scores −11 to −9); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "A musical is storytelling first: songs exist to move plot and reveal character, so the audience must catch every lyric, every joke and every whispered line. Theater audiences are seated, attentive and paying high ticket prices; they expect the sound to be clear, warm and “invisible,” with the voice appearing to come from the performer’s mouth rather than from a speaker cluster. The target is to hear every word as easily as on TV while the show still feels exciting and unamplified. What makes this audience say “that sounded wrong”: a missed first word from a late fader, a phasey voice from two open mics, an orchestra burying a lyric, a boomy body mic, costume rustle, or a show so loud it becomes tiring."
+      "text": "A musical is storytelling first: songs exist to move plot and reveal character, so the audience must catch every lyric, every joke and every whispered line. Theater audiences are seated, attentive and paying high ticket prices; they expect the sound to be clear, warm and “invisible,” with the voice appearing to come from the performer’s mouth rather than from a speaker cluster. The target is to hear every word as easily as on TV while the show still feels exciting and unamplified. This audience will say “that sounded wrong” about a missed first word from a late fader, a phasey voice from two open mics, an orchestra burying a lyric, a boomy body mic, costume rustle, or a show so loud it becomes tiring."
     }
   ],
   "instruments": [
@@ -53,23 +53,23 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Float mics:",
-      "text": "occasional front-of-stage pickups for dance taps.",
+      "text": "mics along the front edge of the stage, sometimes used to pick up tap dancing.",
       "bullet": true
     }
   ],
   "arrangement": [
     {
-      "text": "The cast moves freely across a proscenium stage; the orchestra sits in a pit, a backstage band room or on set, often watching the conductor on video monitors. Principals carry melody and dialogue; the ensemble adds harmony and weight; the orchestra plays underscore under dialogue, then swells for songs. A number typically moves from scene with underscore into verse, build and “button” (the final chord that cues applause). The mixer works from a marked script showing every mic pickup, and console snapshots reassign DCA/VCA faders scene by scene, so the same physical fader might control a different actor every few minutes."
+      "text": "The cast moves freely across a proscenium stage; the orchestra sits in a pit, a backstage band room or on set, often watching the conductor on video monitors. Principals carry melody and dialogue; the ensemble adds harmony and weight; the orchestra plays underscore under dialogue, then swells for songs. A number typically moves from a scene with underscore into a verse, a build and a “button” (the final chord that cues applause). The mix engineer works from a marked script showing when to bring up each mic, and console snapshots reassign DCA/VCA faders scene by scene, so the same physical fader might control a different actor every few minutes."
     }
   ],
   "dynamics": [
     {
-      "text": "Musical theater has the widest dynamic range of almost any amplified genre. A show can carry 30–40 dB of program dynamic range compared with 5–10 dB at a concert: underscore can sit 30 dB or more below the finale. Preserve that range — the hush before a big ballad note is what makes the note land. Control comes from hands on faders, not heavy compression. Leave headroom so the Act 2 finale can be the biggest moment."
+      "text": "Musical theater has one of the widest dynamic ranges of any amplified genre. A show can carry 30–40 dB of program dynamic range compared with 5–10 dB at a concert: underscore can sit 30 dB or more below the finale. Preserve that range — the hush before a big ballad note is what makes the note land. Control comes from hands on faders, not heavy compression. Leave headroom so the Act 2 finale can be the biggest moment."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: the speaking or singing principal, other principals in a duet, ensemble vocals, melodic orchestra lines that answer the voice, rhythm section, sustained strings and pads, effects and atmospheres. Low end is gentle by rock standards: the bass and kick support the groove without dominating, and the subs are used for weight in big moments, not constantly. Voices sit center and, ideally, image to the actor through delay; on high-end delay-matrix or object-based systems, each mic is time-aligned so the natural voice reaches listeners about 10–20 ms before the reinforcement, letting the precedence effect pull the image to the performer. The orchestra keeps a natural pit spread across left-center-right arrays. Cast albums usually keep the band more present than a pop mix, where the vocal sits further on top."
+      "text": "Hierarchy, loudest to quietest: the speaking or singing principal, other principals in a duet, ensemble vocals, melodic orchestra lines that answer the voice, rhythm section, sustained strings and pads, effects and atmospheres. Low end is gentle by rock standards: the bass and kick support the groove without dominating, and the subs are used for weight in big moments, not constantly. Voices sit in the center and, ideally, delay makes each one seem to come from the actor; on high-end delay-matrix or object-based systems, each mic is time-aligned so the natural voice reaches listeners about 10–20 ms before the reinforcement, letting the precedence effect (our ears locate a sound by whichever copy arrives first) pull the image to the performer. The orchestra keeps a natural pit spread across left-center-right arrays. Cast albums usually keep the band more present than a pop mix, where the vocal sits further on top."
     }
   ],
   "eq": {
@@ -121,7 +121,7 @@ export const GUIDE: MixingGuide = {
         "source": "Bass",
         "cut": "HPF 35–40 Hz; −2 dB at 200–250 Hz",
         "boost": "+2 dB at 700–800 Hz for line definition",
-        "notes": "Should articulate the harmony under dialogue"
+        "notes": "Should keep the chord changes clear under dialogue"
       },
       {
         "source": "Drums (pit, shielded)",
@@ -139,8 +139,8 @@ export const GUIDE: MixingGuide = {
         "use": "Yes, light",
         "ratio": "2:1–3:1",
         "attackRelease": "10–20 ms / 100–150 ms",
-        "gainReduction": "2–4 dB on belts",
-        "notes": "Threshold set so most lines never touch it; fingers do the real work"
+        "gainReduction": "2–4 dB on belted (loud, powerful) notes",
+        "notes": "Set the threshold so most lines never reach it; riding the fader does the real work"
       },
       {
         "source": "Belters / rock-score leads",
@@ -193,7 +193,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Gates are rarely used on vocal mics — fader pickups replace them. Dynamic EQ at 200–400 Hz and 2–4 kHz helps actors whose tone changes from speech to belt. Set transmitter gain so the loudest peaks sit near −12 dBFS on the digital receiver or console input meter."
+        "text": "Gates are rarely used on vocal mics; the mix engineer brings each fader up and down line by line instead. Dynamic EQ at 200–400 Hz and 2–4 kHz helps actors whose tone changes from speech to belt. Set transmitter gain so the loudest peaks sit near −12 dBFS on the digital receiver or console input meter."
       }
     ]
   },
@@ -256,24 +256,24 @@ export const GUIDE: MixingGuide = {
   "loudness": [
     {
       "label": "Live:",
-      "text": "Traditional book musicals generally aim for natural-sounding reinforcement around 80–88 dBA LAeq through an act, with loud numbers reaching 95–100 dBA; rock and pop-score shows run hotter, and the loudest West End rock shows peak around 110 dBA at FOH. These are practitioner ranges, not regulated limits. Keep dBC within about 12–15 dB of dBA; subs belong to finales and effects. Audiences include children and older patrons, and loudness complaints are common. Check pit exposure — musicians play eight shows a week — and offer molded earplugs."
+      "text": "Traditional book musicals generally aim for natural-sounding reinforcement around 80–88 dBA LAeq through an act, with loud numbers reaching 95–100 dBA; rock and pop-score shows run hotter, and the loudest West End rock shows peak around 110 dBA at FOH. These are ranges engineers commonly report, not regulated limits. Keep dBC within about 12–15 dB of dBA; subs belong to finales and effects. Audiences include children and older patrons, and loudness complaints are common. Check the noise exposure in the pit, because the musicians play eight shows a week, and offer them molded earplugs."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Cast albums are mastered more gently than pop: traditional orchestral scores often land around −16 to −13 LUFS-I, contemporary pop and hip-hop scores −11 to −9, with true peak at −1 dBTP (−2 dBTP for masters louder than −14 LUFS). Most streaming services normalize to about −14 LUFS, some to −16, so over-limiting gains nothing. Keep a loudness range (LRA) of roughly 8–14 LU on orchestral albums — the dynamics are part of the drama."
+      "text": "Cast albums are mastered more gently than pop: traditional orchestral scores often land around −16 to −13 LUFS-I, contemporary pop and hip-hop scores −11 to −9, with true peak at −2 dBTP for masters louder than −14 LUFS (−1 dBTP is enough for quieter masters). Most streaming services normalize to about −14 LUFS, some to −16, so over-limiting gains nothing. Keep a loudness range (LRA) of roughly 8–14 LU on orchestral albums — the dynamics are part of the drama."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Vocal capture",
-        "live": "Body lavs and headsets, line-by-line pickups, one mic open at a time",
+        "live": "Body lavs and headsets, faders brought up line by line, one or two mics open at a time",
         "studio": "Large-diaphragm studio mics close on every singer, ensembles in small groups or one by one, with gobos"
       },
       {
         "area": "Session",
         "live": "Eight shows a week, snapshots and DCAs per scene",
-        "studio": "Often recorded in one to a few long days with cast and orchestra together; bigger shows track for weeks"
+        "studio": "Often recorded in one long day, or a few, with cast and orchestra together; bigger shows track for weeks"
       },
       {
         "area": "Dynamics",
@@ -283,17 +283,17 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Imaging",
         "live": "Delay-based localization to the actor’s stage position",
-        "studio": "Stereo picture; panning to suggest staging, dialogue mostly cut"
+        "studio": "Stereo picture; panning to suggest staging, most dialogue left off the album"
       },
       {
         "area": "Effects",
-        "live": "Scene-changed reverb, character FX, drier dialogue",
+        "live": "Reverb that changes by scene, character FX, drier dialogue",
         "studio": "Several shared reverbs (room, plate, hall) and tempo delays"
       },
       {
         "area": "Orchestra",
         "live": "Reinforce lightly; acoustic pit spill is part of the sound",
-        "studio": "Full spot-mic and room capture, string sweetening"
+        "studio": "Full spot-mic and room capture, extra string parts added later (“sweetening”)"
       },
       {
         "area": "Loudness",
@@ -305,23 +305,23 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Bring faders up a fraction before the first word; a late pickup loses the consonant that makes the line understandable.",
+      "text": "Bring each fader up a split second before the first word; a late fader loses the first consonant, and the line gets hard to understand.",
       "bullet": true
     },
     {
-      "text": "Avoid leaving two close mics open in dialogue; cross-fade between actors unless both speak at once.",
+      "text": "Avoid leaving the mics of two nearby actors open in dialogue; cross-fade between actors unless both speak at once.",
       "bullet": true
     },
     {
-      "text": "Mix to the story: follow the scene’s emotion, tuck the band under lyrics, and let applause buttons breathe.",
+      "text": "Mix to the story: follow the scene’s emotion, tuck the band under lyrics, and leave room for the applause after each “button” (final chord).",
       "bullet": true
     },
     {
-      "text": "Multitrack performances so new operators can rehearse the mix against the console scenes.",
+      "text": "Make multitrack recordings of performances so new operators can rehearse the mix against the console scenes.",
       "bullet": true
     },
     {
-      "text": "Work with wigs and wardrobe on placement; consistent placement show to show beats any EQ preset.",
+      "text": "Work with the wig and wardrobe teams on mic placement; the same placement at every show beats any EQ preset.",
       "bullet": true
     },
     {

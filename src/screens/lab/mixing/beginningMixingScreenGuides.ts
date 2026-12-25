@@ -51,30 +51,30 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p1: {
     intro: {
       learning: 'Mixing is a series of listening decisions, and each one changes one of five things: balance, frequency, pan and width, depth, or movement over time.',
-      start: 'Tap each of THE FIVE DIMENSIONS and watch its line turn amber in the key under the mix picture. Then choose a focal point under YOUR FIRST DECISION.',
+      start: 'Tap each of THE FIVE DIMENSIONS. Four of them turn a line amber in the key under the mix picture, and MOVEMENT switches the picture to the chorus. Then choose a focal point under YOUR FIRST DECISION.',
     },
     seeing: [
       'THE MIXER’S MANTRA sits at the top. Every page in this lab comes back to it.',
       'THE FIVE DIMENSIONS: Balance, Frequency, Pan & width, Depth and Movement. Each asks one question about your mix.',
-      'In the mix picture, a track sits higher or lower by its frequency range, left or right by pan. It’s wider when louder and glows with reverb.',
+      'In the mix picture, height shows a track’s range, and left or right shows its pan. Louder tracks are wider, and reverb makes them glow.',
       'Further down: YOUR FIRST DECISION (the focal point), a check, and goal chips.',
     ],
     control: [
       'Tap a dimension to read its question. Its line in the key under the picture (HEIGHT = RANGE, WIDTH = LEVEL, SIDE = PAN, GLOW = REVERB) turns amber. MOVEMENT switches the picture to the chorus.',
       'Pick a focal point: Lead vocal, The groove, A featured instrument or The atmosphere. The lab keeps your pick for later pages.',
       'Answer the check. A wrong pick tells you why, and you can choose again.',
-      'On the strip under the title, ⏮ goes to the first page; ‹ PREV and NEXT › step through. Tap the readout for every page, with ✓ on the ones you’ve done. The ‹ at the top leaves the lab. “When to bring in a pro ›” opens a short note.',
+      'On the strip under the title, ⏮ goes to the first page; ‹ PREV and NEXT › step through the pages. Tap the readout in the middle for a list of every page, with ✓ on the ones you’ve done. The ‹ at the top leaves the lab. “When to bring in a pro ›” opens a short note.',
     ],
     changes: [
       'MOVEMENT shows A MIX · THE CHORUS (BARS 3–4), marked LEAD +3 · BGV IN: the lead rides up and BGV enters. BGV is backing vocals, played by a synth pad.',
       'Every other dimension shows A MIX · THE VERSE (BARS 1–2), marked ALL FIVE AT ONCE: a mix uses all five together.',
-      'Your focal point is a commitment, not a right answer. Page 5 uses it to suggest an anchor track.',
+      'There is no single right focal point. Page 5 uses yours to suggest an anchor track.',
       'Each goal chip at the foot turns ✓ as you do it.',
     ],
     teaches: [
       'Mixing is a sequence of listening decisions, not a stack of plugins.',
       'Every mix move changes one of five things: level, frequency range, left-right place, distance, or change over time.',
-      'A mix needs a focal point: the part the listener follows. Many choices can work; with none, every part competes for attention.',
+      'A mix needs a focal point: the part the listener follows. Many choices can work, but without a focal point every part competes for attention.',
     ],
     tryThis: [
       'Open Balance, then MOVEMENT. In the chorus picture the LEAD shape widens, and BGV turns from a dashed outline (OFF) into a filled shape: the pad enters.',
@@ -85,8 +85,8 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 2 · Prepare the Session ───────────────────────────────────────────────
   p2: {
     intro: {
-      learning: 'Why a mix starts before any plugin: named tracks, even clip levels, headroom and saved references make every later decision easier to hear.',
-      start: 'Open Name, order, color in THE PREP CHECKLIST and watch the session window tidy itself. Then open Clip gain first and Leave headroom, and watch the lead clip and the master meter.',
+      learning: 'Why a mix starts before any plugin: named tracks, even clip levels, headroom and saved references make every later decision easier.',
+      start: 'Open “Name, order, color” in THE PREP CHECKLIST and watch the session window tidy itself. Then open “Clip gain first” and “Leave headroom”, and watch the lead clip and the master meter.',
     },
     seeing: [
       'THE PREP CHECKLIST: seven jobs to do before you mix, from Name, order, color to Save the untouched version.',
@@ -107,12 +107,12 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     teaches: [
       'Organizing a session solves problems before mixing starts, so you don’t fight them later with plugins.',
       'Clip gain changes the level of the recording itself, so every stage after it receives a steadier signal.',
-      'Headroom is the space left before clipping, under 0 dBFS, the digital ceiling. You keep it from the start.',
+      'Headroom is the space between your peaks and 0 dBFS, the digital ceiling. Leave some from the start.',
       'A reference is a finished track you trust, used to check your mix’s balance and tone.',
     ],
     tryThis: [
       'Open Leave headroom and watch the master meter in the drawing drop from −0.2 to −6 dBFS.',
-      'Open Clip gain first and find the LEAD row (still called Audio_11 until you open Name, order, color). Its quiet verse clip grows to match the chorus clip.',
+      'Open “Clip gain first” and find the LEAD row (still called Audio_11 until you open “Name, order, color”). Its quiet verse clip grows to match the chorus clip.',
     ],
   },
 
@@ -138,8 +138,8 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Audio moves through a channel in a set order, and every later step of a mix builds on it.',
-      'A station’s job tells you where it belongs: it can only work on a signal that already exists before it.',
-      'This is the usual DAW channel order. Some desks and DAWs let you move parts of it, so check the one you use.',
+      'A station’s job tells you where it belongs: it can only work on a signal that has already reached it.',
+      'This is the usual DAW channel order. Some mixers and DAWs let you move parts of it, so check the one you use.',
     ],
     tryThis: [
       'Before tapping, read each station’s line and ask: what must already exist for this one to do its job?',
@@ -155,19 +155,19 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       'WHY HEADROOM: peak meters in dBFS. 2 AT ONCE shows two identical −6 dB peaks landing together, AT 0 dBFS; 4 AT ONCE shows four, CLIPPED.',
-      'MIX A and MIX B read PLAY IT until you play them. Then MIX A reads MEASURED and MIX B shows how many dB louder it is.',
+      'MIX A and MIX B read PLAY IT until you play them. Then MIX A reads MEASURED and MIX B shows the level difference in dB.',
       'A OR B — BLIND: you vote on two mixes, then B, MATCHED is revealed.',
       'Then a check about a mix bus peaking near zero, and goal chips.',
     ],
     control: [
       '▶ MIX A and ▶ MIX B play each mix; tap again (■) to stop. RENDERING THE MIX shows while the audio gets ready.',
       'Once both have played, vote: A SOUNDS BETTER, B SOUNDS BETTER or THEY’RE THE SAME.',
-      'After your vote, ▶ B, MATCHED plays B turned down to A’s measured loudness. Then answer the check.',
+      'After your vote, ▶ B, MATCHED plays B at the same measured loudness as A. Then answer the check.',
     ],
     changes: [
       'Peaks that line up add: two −6 dB peaks reach 0.0 dB, and four reach +6.0 dB, past the ceiling.',
       'Your vote reveals what makes A and B differ, and why the louder one usually feels better.',
-      'B, MATCHED is turned down by the measured RMS (average level) difference, so you can finally judge A and B fairly.',
+      'B, MATCHED takes away the measured RMS (average level) difference, so you can finally judge A and B fairly.',
     ],
     teaches: [
       'Headroom, the space between your peaks and the 0 dBFS ceiling, matters more than any one number on a meter.',
@@ -176,7 +176,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     tryThis: [
       'Vote on sound alone before you look at the meters. Then play ▶ B, MATCHED against ▶ MIX A. Does your vote still stand?',
-      'Read the left ladders: one −6 dB track is fine, 2 AT ONCE reaches 0 dBFS, and 4 AT ONCE is CLIPPED.',
+      'Read the three meters on the left: one −6 dB track is fine, 2 AT ONCE reaches 0 dBFS, and 4 AT ONCE is CLIPPED.',
     ],
   },
 
@@ -184,7 +184,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p5: {
     intro: {
       learning: 'Why a mix starts with balance: you choose an anchor, then set faders, pan, mute and polarity before any plugin, and judge it at matched level.',
-      start: 'Pick an anchor under STEP 2, then pull the other faders down around it on the console and watch the picture spread out. With sound on, play ▶ THE WALL first to hear every track at one level.',
+      start: 'Pick an anchor under STEP 2, then pull the other faders down around it on the console and watch those tracks get narrower in the picture. With sound on, play ▶ THE WALL first to hear every track at one level.',
     },
     seeing: [
       'STEP 1 — HEAR THE PROBLEM: THE WALL plays every track at the same level; MY MIX plays your console.',
@@ -201,7 +201,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'The picture follows the console: wider is louder, sideways is panned, dashed is muted, Ø means polarity flipped. Its title goes from THE WALL · EVERY FADER AT 0 to YOUR BALANCE.',
       'Your anchor is ringed and named: ANCHOR: LEAD, for example.',
-      'Soloed tapes glow and the rest go quiet. Drop solo and your exact mix comes back.',
+      'A soloed tape glows; other channels go quiet. Turn solo off and your exact mix is back.',
       'MY MIX is matched to the wall, so you hear your decisions, not a change in loudness.',
     ],
     teaches: [
@@ -218,24 +218,24 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 6 · Subtractive Mixing ────────────────────────────────────────────────
   p6: {
     intro: {
-      learning: 'How taking something away, a part, some level, a frequency range or some reverb, can clear room for the lead, and why one problem can have several right answers.',
+      learning: 'How taking something away (a part, some level, a frequency range or some reverb) can clear room for the lead, and why one problem can have several right answers.',
       start: 'Read SIX WAYS TO SUBTRACT. Then, under the picture of THE CROWDED CHORUS, tap each move, watch the picture change, and read its verdict.',
     },
     seeing: [
       'SIX WAYS TO SUBTRACT: Arrangement, Level, Frequency, Processing, Space and Automation subtraction.',
       'DECIDE — THE CROWDED CHORUS: keys, guitar and the backing pad (BGV) sustain around the lead.',
       'In the chorus picture the lead is ringed; keys, guitar and pad are bright, the rhythm section faint. Six move buttons sit below, each with a verdict once tried.',
-      'Then THE HONEST CORRECTION card, a check, and goal chips.',
+      'Then CUTTING IS NOT ALWAYS BETTER, a check, and goals.',
     ],
     control: [
       'Tap each of the six ways in the list to read its one-line idea.',
-      'Under the chorus picture, tap a move to try it on THE CROWDED CHORUS. Its verdict appears beside it.',
+      'Under the chorus picture, tap a move to try it on THE CROWDED CHORUS. Its verdict appears under it.',
       'Answer the check below.',
     ],
     changes: [
-      'The picture retitles to AFTER: plus the move’s name. Arrangement mutes the backing pad, Level lowers the three sustains by 5 dB, Frequency cuts keys and guitar at 1.2 kHz, Space dries their reverb.',
+      'The picture’s title becomes AFTER: plus the move’s name. Arrangement mutes the backing pad, Level lowers keys, guitar and pad by 5 dB, Frequency cuts keys and guitar at 1.2 kHz, and Space takes the reverb off all three.',
       'Processing and Automation leave the chorus as it was: the picture says NOTHING CHANGES HERE.',
-      'A move that fits this problem turns ✓; one that doesn’t is marked, with the reason.',
+      'A move that fits gets a ✓, one that doesn’t gets a dash, and a note under each says why.',
     ],
     teaches: [
       'Often the strongest move is to take something away, not add something.',
@@ -269,11 +269,11 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'Each shape slides sideways as you pan it.',
       'Pan KICK or BASS past L25 or R25 and a warning explains that off-center low end unbalances the sides and shifts level in mono.',
-      'Pan LEAD that far and the warning says your focal anchor now pulls the image off balance.',
+      'Pan LEAD that far and the warning says the main part is too far off center, which makes the whole mix feel lopsided.',
       'MONO FOLD pulls every part to the center; dashed outlines mark where each sat in stereo.',
     ],
     teaches: [
-      'Pan is space to share: supporting parts go to the sides, and the spine stays near the center.',
+      'Panning shares out the space from left to right: supporting parts go to the sides, and the spine stays near the center.',
       'A suggested starting point, not a rule: kick, bass and the focal part at or near center, with similar parts mirrored left and right.',
       'Many phones, smart speakers and venue systems play in mono, so a wide placement has to survive the fold.',
     ],
@@ -301,7 +301,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'OPEN THE EQ LAB takes you to the EQ Lab. Answer the check below.',
     ],
     changes: [
-      'THE CLASH · GTR +4 dB ON THE LEAD: the guitar sits hot and centered, on top of the lead.',
+      'THE CLASH · GTR +4 dB OVER THE LEAD: the guitar is loud and centered, on top of the lead.',
       'LEVEL lowers the guitar; PAN splits guitar left and keys right; ARRANGEMENT mutes the guitar.',
       'EQ draws a 6 dB cut at 2.6 kHz on GTR EQ, inside the lead’s range. FILTER draws a 350 Hz high-pass on GTR HPF, just inside the low edge of the lead’s range.',
       'The line under the picture names that fix and what it costs.',
@@ -341,7 +341,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'A compressor is an automatic fader. Attack sets how fast it grabs the front of a note; release sets how fast it lets go after.',
-      'Ratio sets how firmly it turns down; attack sets what gets caught.',
+      'Ratio sets how firmly the compressor turns the sound down; attack sets how much of the front of the hit it catches.',
       'Compare with and without compression at matched loudness. Makeup gain alone makes the compressed version louder, and louder can fool you.',
     ],
     tryThis: [
@@ -369,7 +369,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'BONE DRY: the drawing reads NO SENDS: EVERY PART BONE DRY.',
       'ONE SHARED ROOM: four sends (lead −10, snare −12, guitar −14, backing pad −12 dB) feed one plate; KEYS stays dry.',
-      'DROWNED: five sends near full level (0 to +2 dB) feed the same plate. Depth everywhere is depth nowhere.',
+      'DROWNED: five sends near full level (0 to +2 dB) feed the same plate. With this much reverb on so many parts, it’s hard to tell what is close and what is far.',
     ],
     teaches: [
       'Reverb and delay answer the depth question: what sounds close, and what sounds far.',
@@ -378,7 +378,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     tryThis: [
       'Play ▶ ONE SHARED ROOM, then ▶ DROWNED: it’s the same plate, and only the send levels changed.',
-      'Play ▶ BONE DRY, then ▶ ONE SHARED ROOM, and listen for the parts starting to sound like one place.',
+      'Play ▶ BONE DRY, then ▶ ONE SHARED ROOM, and listen for the parts starting to sound like they’re in one place.',
     ],
   },
 
@@ -409,7 +409,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'A stem is a rendered file, not another name for a bus.',
     ],
     tryThis: [
-      'Open Subgroup, then VCA / DCA, and compare the lit paths: one carries the drums’ audio, the other only a dashed control line.',
+      'Open Subgroup, then VCA / DCA, and compare the lit paths: one carries the drums’ audio, and the other is only a dashed control line.',
       'Open Stem last: its line says it’s a delivered file, not a live path.',
     ],
   },
@@ -421,7 +421,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       start: 'Tap FADER: 0 dB to pull the lead fader all the way down. Read which destination goes SILENT and which keeps receiving.',
     },
     seeing: [
-      'PRE VS POST, WHERE IT MATTERS: the lead channel feeds a REVERB (post-fader) and the SINGER’S HEADPHONES (pre-fader).',
+      'PRE VS POST, WHERE IT MATTERS: the lead channel feeds a REVERB (post-fader) and the SINGER’S HEADPHONES, marked SINGER’S CUE (pre-fader).',
       'A line under the drawing shows REVERB (post) and HEADPHONES (pre), each receiving or SILENT.',
       'THE DOUBLE-ROUTING CASE: a lead that is louder than its fader says it should be.',
       'Then a check about headphones fed before the fader, and goal chips.',
@@ -438,7 +438,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'A send is a copy, and where it’s tapped decides whether it follows the fader.',
-      'Cue mixes (what performers hear) are usually pre-fader, and effects post-fader. Conventions vary by desk, so check yours.',
+      'Cue mixes (what performers hear) are usually pre-fader, and effects post-fader. Conventions vary from mixer to mixer, so check yours.',
       'A level that ignores its fader often means a second live path to the mix.',
     ],
     tryThis: [
@@ -467,12 +467,12 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'The LEAD lane steps up from 0 dB to your lift at the chorus: ▲ +1, ▲ +3 or ▲ +6 dB.',
       'BGV goes from −∞ to +8 dB (▲ ENTERS); PERC goes from −4 to 0 dB (▲ +4 dB).',
-      'The two versions are matched overall, so what you hear is contrast, not loudness: +1 is barely a lift, +6 is an event.',
+      'The two versions are matched overall, so what you hear is contrast, not loudness: +1 is barely a lift, and +6 is a big change.',
     ],
     teaches: [
       'Movement, how the mix changes from section to section, is made with automation.',
-      'Rides, mutes and sends that follow the song tell its story; they aren’t corrections.',
-      'Bigness is relative: a smaller verse makes the same chorus feel larger.',
+      'Rides, mutes and sends follow the song and change how each section feels; they aren’t only for fixing mistakes.',
+      'How big a chorus feels depends on the verse before it: a smaller verse makes the same chorus feel larger.',
     ],
     tryThis: [
       'Pick LIFT +6 and read the LEAD lane: it steps up by ▲ +6 dB at the chorus. Then play ▶ AUTOMATED.',
@@ -497,11 +497,11 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Answer the check below.',
     ],
     changes: [
-      'IN MONO retitles the picture THE MIX · FOLDED TO MONO: every part moves to the center, with dashed outlines where it sat in stereo.',
+      'IN MONO changes the picture’s title to THE MIX · FOLDED TO MONO: every part moves to the center, with dashed outlines where it sat in stereo.',
       'Hard-panned parts and wide effects change the most when the mix folds to mono.',
     ],
     teaches: [
-      'A mix is finished only after checks: matched bypass, matched references, quiet listening, mono, several playback systems and breaks.',
+      'A mix is finished only after checks: compare it with the processing off and with your references, both at matched loudness. Then listen quietly, in mono and on several playback systems. Take breaks, too.',
       'Ears tire over a long session, so knowing when not to decide is part of finishing.',
       'In mono, parts that sat apart on the sides now share the center, so a balance that worked in stereo can change.',
     ],
@@ -560,7 +560,7 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     control: [
       'Steps 1 and 8 are on your honor: tap them once you’ve done them in your own session.',
       'Tap step 3 once you’ve cleared a masking fight, where one part hides another. This console has faders, pan, MUTE and Ø, but no EQ.',
-      'Each channel has Ø, PAN, MUTE, a fader and the solo tape. RESET MIX goes back to flat.',
+      'Each channel has Ø, PAN, MUTE, a fader and the name tape (tap it to solo). RESET MIX goes back to flat.',
       '▶ WHERE YOU STARTED, ▶ YOUR MIX and ▶ YOURS, MONO play each version, all matched. The picture follows the one you press.',
     ],
     changes: [
@@ -594,11 +594,11 @@ export const BEGINNING_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
 export const BEGINNING_MIXING_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'The mixing process as one ordered path, from preparing a session to exporting it, and which of its steps you’ve already heard and tried for yourself.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. Tap any row to jump to it.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. Tap any row to jump to it.',
   },
   seeing: [
     'The title reads WHAT\'S LEFT, or LAB COMPLETE once every page is done.',
-    'HOW A PAGE COUNTS says once how a page is credited. Each page still to do is listed with its own goals.',
+    'HOW A PAGE COUNTS explains how a page is credited. Each page still to do is listed with its own goals.',
     'Finished pages fold into one ✓ CREDITED line (✓ DONE if you aren’t signed in, or in a members-only preview). If your progress can’t load, the title reads YOUR PROGRESS and every page stays open.',
   ],
   control: [

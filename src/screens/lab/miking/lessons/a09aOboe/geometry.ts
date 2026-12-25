@@ -59,12 +59,12 @@ const rims: Rim[] = [{ id: 'clip.bell', label: 'a strap around the oboe just abo
 export const WORDS: WindPartWords = {
   roles: {
     reed: 'Two thin blades of cane tied on a small tube: the double reed. The player’s lips press it; the breath sets the two blades closing and opening against each other.',
-    upper: 'The upper joint, under the left hand: small tone holes, ring keys and the octave keys that lift the oboe an octave. It narrows toward the reed — the bore is a cone.',
+    upper: 'The upper joint, under the left hand: small tone holes, ring keys and the octave keys that raise the notes by an octave. It narrows toward the reed — the bore is a cone.',
     lower: 'The lower joint, under the right hand. The point one third of the way up from the bell is here, among the lower holes.',
     bell: 'The flared end, with a small vent hole. Only the lowest notes — every hole closed — leave mainly from here.',
   },
-  keys: 'A dense keywork over small tone holes (the smallest about 2 mm across): rings, plates and padded keys on long rods. As the player fingers each note, the first open hole moves — and the sound leaves there.',
-  exciter: { label: 'double reed', short: 'reed', role: 'Two cane blades vibrating against each other. Close up, a mic hears their edge, the breath and the tonguing.' },
+  keys: 'Dense keywork over small tone holes (the smallest about 2 mm across): rings, plates and padded keys on long rods. As the player fingers each note, the first open hole moves — and the sound leaves there.',
+  exciter: { label: 'double reed', short: 'reed', role: 'Two cane blades vibrating against each other. Close up, a mic hears their buzzy edge, the breath and the tonguing.' },
   hands: 'Both hands on the keys — the left above, the right below, the thumbs under. Nothing may sit in the fingers’ way.',
   player: 'The oboist, seated or standing. The oboe pivots as the player breathes or reads — leave room.',
   head: 'The player’s head: the reed is held in the lips. Keep a mic and its boom clear of the face and the reed.',
@@ -79,13 +79,13 @@ function model(Lt: Layout): InstrumentModel {
     surfaces,
     rims,
     regions: windRegions(Lt, {
-      holes: 'Most notes leave from the first open tone holes, which move up the body as the pitch rises.',
+      holes: 'Most notes leave from the first open tone holes, which move up the body as the pitch rises within each register.',
       end: 'The lowest notes — every hole closed — leave mainly from the bell; above about 1.5 kHz, some of every note does too.',
-      exciter: 'The double reed and the breath: a mic very close to the reed hears its edge and the tonguing.',
+      exciter: 'The double reed and the breath: a mic very close to the reed hears its buzzy edge and the tonguing.',
     }),
     variants: [
       { id: 'seated', label: 'SEATED', blurb: 'The oboist sits, as in an orchestra: the oboe 40° out from the body, the bell a little above the knees.' },
-      { id: 'standing', label: 'STANDING', blurb: 'The oboist stands, as for a solo: the same hold, the floor and the legs farther away.' },
+      { id: 'standing', label: 'STANDING', blurb: 'The oboist stands, as for a solo: the same hold, with the floor and the legs farther away.' },
     ],
   });
 }

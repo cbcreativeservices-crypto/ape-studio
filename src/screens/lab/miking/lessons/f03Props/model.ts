@@ -31,7 +31,7 @@ export const F03_ZONES: DocumentedZone[] = [
   foleyZone({
     id: 'f03.whole',
     label: 'The whole action, from outside its travel',
-    band: 'A suggested start: about 1–1.4 m (3.3–4.6 ft) from the prop’s sounding part, outside the whole hand, door, drawer or chair travel, aimed at the action.',
+    band: 'A suggested start: about 1–1.4 m (3.3–4.6 ft) from the prop’s sounding part, outside the full path of the hand, door, drawer or chair, aimed at the action.',
     kind: 'trial',
     src: 'LESSON-F03',
     quote: 'First cover the complete action from outside the swing or travel path.',
@@ -43,7 +43,7 @@ export const F03_ZONES: DocumentedZone[] = [
     variants: ALL,
     micTypeIds: ['shotgunShort', 'scSupercard', 'smallDynCard'],
     bandProv: DD,
-    tendency: 'The whole action — grasp, movement, contact and the room a little — as one event. Listen for which moments carry the scene and which distract.',
+    tendency: 'The whole action — grasp, movement, contact and a little of the room — as one event. Listen for which moments carry the scene and which distract.',
     checks: ['The whole action, not only the loudest click', 'Hand, breath and clothes noise', 'The stand outside the whole travel'],
   }),
   foleyZone({
@@ -61,7 +61,7 @@ export const F03_ZONES: DocumentedZone[] = [
     variants: ALL,
     micTypeIds: ['scSupercard', 'smallDynCard'],
     bandProv: DD,
-    tendency: 'Distinct handling clicks and small details — and the risk of a tiny click with no object behind it. A close view may suit a close-up shot.',
+    tendency: 'Distinct handling clicks and small details — and the risk of a tiny click without the body of the object. A close view may suit a close-up shot.',
     checks: ['A click with no body behind it', 'The swing, the hand’s arc and the pinch points clear', 'Peaks from a sudden slam or set-down'],
   }),
   foleyZone({
@@ -79,8 +79,8 @@ export const F03_ZONES: DocumentedZone[] = [
     variants: STUDIO,
     micTypeIds: ['ldcRoom', 'scSupercard'],
     bandProv: DD,
-    tendency: 'The object and its room together, the way a wide shot hears it — with more room noise under the quiet moments.',
-    checks: ['Room noise under the soft handling', 'Whether the scene’s space suits this room', 'The pair together in mono'],
+    tendency: 'The object and its room together, the way you would expect to hear them in a wide shot — with more room noise under the quiet moments.',
+    checks: ['Room noise under the soft handling', 'Whether this room suits the scene’s space', 'The pair together in mono'],
   }),
   foleyZone({
     id: 'f03.panel',

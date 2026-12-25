@@ -83,14 +83,14 @@ const COLORS: { key: NoiseColor; label: string; mode: number; slope: number }[] 
 const COLOR_CHARACTER: Record<NoiseColor, string> = {
   // NOI-03 (owner 2026-11-15, "build waves 1 thru 3"): why flat still sounds bright, with LEARN's
   // own example, readable with sound off (this line shows in the tray and in WHAT YOU'RE SEEING).
-  white: 'Flat per Hz, yet it sounds bright: the octave from 5,000 to 10,000 Hz holds 5,000 Hz of noise, the octave from 50 to 100 Hz only 50. The untilted reference.',
+  white: 'Flat per Hz, yet it sounds bright: the octave from 5,000 to 10,000 Hz holds 5,000 Hz of noise, the octave from 50 to 100 Hz only 50. White is the one color with no tilt.',
   pink: 'Equal energy per OCTAVE — roughly matches how we hear. The mixing and measurement reference.',
   brown: 'Energy piles up toward the bottom — 6 dB more per Hz for every octave down: rumble, surf, distant thunder.',
   // Plain RPDF/TPDF dither is FLAT (white). Only NOISE-SHAPED dither is
     // high-frequency weighted — and the Digital lab teaches exactly that
     // (digital/vizQuant.tsx:386), so this line contradicted it.
-    blue: 'Energy rising toward the top — a thin, airy hiss. NOISE-SHAPED dither also pushes its hiss toward the top; plain TPDF dither is flat, like white.',
-  violet: 'Steeply rising — nearly all the energy at the very top. Hiss, distilled.',
+    blue: 'Energy rising toward the top — a thin, airy hiss. NOISE-SHAPED dither (faint noise added to digital audio) also pushes its hiss toward the top; plain TPDF dither is flat, like white.',
+  violet: 'Steeply rising — nearly all the energy at the very top. You hear a sharp, thin hiss.',
 };
 
 /** Shimmer-trace tint per color — the color's own hue, not a claim of
@@ -135,7 +135,7 @@ function noiseGuardSentence(): string {
 const INTRO =
   'Hear the colors of noise and see the spectral slopes that define them. White is equal ' +
   'energy per Hz (bright); pink is equal energy per octave (balanced) — switching between ' +
-  'them live is the core lesson.';
+  'them live is how you hear the difference.';
 
 export function NoiseLabScreen() {
   const { requestAudioOutput } = useAudioOutputGate();
@@ -375,7 +375,7 @@ export function NoiseLabScreen() {
           under OUTPUT LEVEL stays open. */}
       <CollapsibleSection title="SPKR — PHONE SPEAKER OUTPUT (REALITY)" startOpen={false}>
         <Text style={styles.caption}>
-          {`The SPKR key overlays reality on the mathematics: the phone's built-in speakers cannot produce sounds below ${SPEAKER_HPF_HZ} Hz, so a high-pass filter has been applied. Flip it on to see exactly what the filter removes from the selected color.`}
+          {`The SPKR key shows what a phone speaker really gets. The phone's built-in speakers cannot produce sounds below ${SPEAKER_HPF_HZ} Hz, so a high-pass filter has been applied. Turn SPKR on to see exactly what the filter removes from the selected color.`}
         </Text>
       </CollapsibleSection>
 
@@ -386,9 +386,9 @@ export function NoiseLabScreen() {
             {`PLAY (header ▶) outputs ${GEN_LEVEL_DB} dBFS · uncalibrated — digital output level, not dB SPL.`}
           </Text>
           <Text style={styles.advisory}>
-            {`Brown and pink are broadband and push energy into the sub-bass. To protect the built-in ` +
+            {`Brown and pink noise push a lot of energy into the sub-bass. To protect the built-in ` +
               `speaker, ${noiseGuardSentence()}. Flip the SPKR key to see the ${SPEAKER_HPF_HZ} Hz ` +
-              `roll-off the speaker imposes.`}
+              `roll-off on the chart.`}
           </Text>
           {genError ? <Text style={styles.error}>{genError}</Text> : null}
         </View>
@@ -402,11 +402,11 @@ export function NoiseLabScreen() {
           correctIdx: 0,
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
-            1: 'Pink tilts down toward the bass, −3 dB per octave. Watch which end of the line lifts as you tap the colors.',
-            2: 'Brown tilts down even more steeply, toward rumble. Tap the colors and watch which end of the line lifts.',
+            1: 'Pink falls toward the treble, −3 dB per octave. Watch which end of the line lifts as you tap the colors.',
+            2: 'Brown falls toward the treble even more steeply, so it rumbles. Tap the colors and watch which end of the line lifts.',
           },
           reveal:
-            'Rising toward the treble = BLUE (+3 dB/oct; violet is steeper at +6). Pink and brown tilt the other way — down toward the bass.',
+            'Rising toward the treble = BLUE (+3 dB/oct; violet is steeper at +6). Pink and brown tilt the other way: they fall toward the treble.',
           wrongHint: 'Watch which end of the slope chart lifts as you tap the colors.',
         }}
       />
@@ -417,12 +417,12 @@ export function NoiseLabScreen() {
           correctIdx: 0,
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
-            1: 'White holds equal energy per hertz, so the upper octaves get more. Read the line under the WHITE chip.',
-            2: 'Violet rises steeply toward the treble, so its octaves are far from equal. Read the line under each chip.',
+            1: 'White holds equal energy per hertz, so the upper octaves get more. Tap WHITE and read the line under the chips.',
+            2: 'Violet rises steeply toward the treble, so its octaves are far from equal. Tap each color and read the line under the chips.',
           },
           reveal:
-            'PINK holds equal energy per OCTAVE — matching how hearing divides the spectrum — which is why it is the mixing and system-tuning reference. White is equal per Hz and reads bright.',
-          wrongHint: 'The per-color line under the chips names each one\u2019s job.',
+            'PINK holds equal energy per OCTAVE — matching how hearing divides the spectrum — which is why it is the mixing and system-tuning reference. White has equal energy per Hz and sounds bright.',
+          wrongHint: 'Tap each color: the line under the chips describes it.',
         }}
       />
 

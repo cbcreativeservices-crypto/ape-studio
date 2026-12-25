@@ -61,12 +61,12 @@ const COPY: Record<string, { title: string; body: string; tone: 'good' | 'bad' |
   },
   held: {
     title: 'PAPER RECEIVED',
-    body: 'Your exam has been graded and sealed. A certificate requires one complete month of membership, so your result is held until your first month completes — then it is released and, if you have passed, your certificate is issued. You do not need to do anything, and you do not need to sit it again.',
+    body: 'Your exam has been graded and sealed. A certificate requires one complete month of membership, so your result is held until your first month completes — then it is released and, if you have passed, your certificate is issued. You do not need to do anything, and you do not need to take it again.',
     tone: 'warn',
   },
   discarded: {
     title: 'NOT APPLIED',
-    body: 'Your membership ended before your first month completed, so this exam was not graded and has not been applied to your record. Rejoin and you may sit it again.',
+    body: 'Your membership ended before your first month completed, so this exam was not graded and has not been applied to your record. Rejoin and you may take it again.',
     tone: 'warn',
   },
 };

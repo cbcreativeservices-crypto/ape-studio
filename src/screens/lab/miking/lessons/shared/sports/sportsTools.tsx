@@ -48,7 +48,7 @@ export function useDishStep({ onInteractive, done, prediction }: { onInteractive
   // The reflections meet at the FOCUS: at the element only when it is there.
   const meetWords = !meets ? 'miss the element' : focus === 0 ? 'meet at the element' : `meet at the focus, ${Math.abs(focus)} mm from the element`;
   const aimWords = (a: (typeof AIM_TRIALS)[number]) => (a === 0 && focus !== 0 ? `On the axis: the reflected sound still meets at the focus, but the element is ${Math.abs(focus)} mm away from that point.` : AIM_WORDS[a]);
-  const words = `${dish.label}, cut along its axis. Sound arriving ${aim === 0 ? 'on the axis' : `${aim}° off the axis`}: the reflections ${meetWords}. The element ${focus === 0 ? 'at the focus' : `${Math.abs(focus)} mm ${focus > 0 ? 'out of' : 'into'} the bowl from the focus`}. Below about ${fmtHz(onset)} the bowl adds little; low sound reaches the element directly.`;
+  const words = `${dish.label}, cut along its axis. Sound arriving ${aim === 0 ? 'on the axis' : `${aim}° off the axis`}: the reflections ${meetWords}. The element is ${focus === 0 ? 'at the focus' : `${Math.abs(focus)} mm ${focus > 0 ? 'farther out than' : 'deeper in the bowl than'} the focus`}. Below about ${fmtHz(onset)} the bowl adds little; low sound reaches the element directly.`;
   return {
     key: 'dish',
     title: 'The dish',
@@ -110,7 +110,7 @@ export function useDishStep({ onInteractive, done, prediction }: { onInteractive
             setFocus(f);
             if (f !== 0) setSeen((s) => (s.focus ? s : { ...s, focus: true }));
           },
-          format: () => (focus === 0 ? 'the element at the focus' : `${Math.abs(focus)} mm ${focus > 0 ? 'out of' : 'into'} the bowl`),
+          format: () => (focus === 0 ? 'the element at the focus' : `${Math.abs(focus)} mm ${focus > 0 ? 'farther out than' : 'deeper in the bowl than'} the focus`),
           formatShort: () => `${focus > 0 ? '+' : ''}${focus}`,
           home: 0.5,
         },
@@ -136,12 +136,12 @@ export function useDishStep({ onInteractive, done, prediction }: { onInteractive
         <Landing looking={`${dish.label} · cut along its axis`} prompt="Try each AIM ERROR, slide the element off the FOCUS and back, and switch SIZE. Watch where the reflections meet — and what the bowl cannot do for low sound." />
         <NowLine text={words} />
         <Card>
-          <Point title="WHAT THE BOWL DOES">{`It gathers sound arriving along its axis onto the element — but only where the wavelength is shorter than the dish is wide. Below about ${fmtHz(onset)} (the speed of sound ÷ this dish’s width) it adds little: low sound still reaches the element directly, which is not dish gain.`}</Point>
+          <Point title="WHAT THE BOWL DOES">{`It gathers sound arriving along its axis onto the element — but only where the wavelength is shorter than the dish is wide. Below about ${fmtHz(onset)} (the speed of sound ÷ this dish’s width) it adds little: low sound still reaches the element directly, but the dish does not make it louder.`}</Point>
           <Point title={aim === 0 ? 'ON THE AXIS' : `${aim}° OFF THE AXIS`}>{aimWords(aim)}</Point>
           <Point title="THE FOCUS">{focusWords(focus)}</Point>
           {wind ? <Point title="THE WIND COVER">A cover made for the dish and its element: it may change the high frequencies a little, and must never shift the focus or touch the element.</Point> : null}
         </Card>
-        {complete ? <Note tone="ok">{`A bigger dish helps lower down; every dish favors the high frequencies of whatever is on its axis — the crowd beyond the player included. Aim at the sound you want, not automatically at a head. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>Try both sizes, all three aim errors and the focus slide.</Body>}
+        {complete ? <Note tone="ok">{`A bigger dish starts to help at a lower frequency; every dish favors the high frequencies of whatever is on its axis, including the crowd beyond the player. Aim at the sound you want, not always at the player’s head. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>Try both sizes and all three aim errors, and slide the element off the FOCUS.</Body>}
       </>
     ),
   };
@@ -162,7 +162,7 @@ export function useBoundaryStep({ onInteractive, done, prediction, source = { x:
     if (seen.size === HEIGHTS.length && !done) onInteractive('boundaryHeights');
   }, [seen, done, onInteractive]);
   const hWords = h === 0 ? 'at the surface (a boundary mic)' : h >= 100 ? `${h / 10} cm above the floor` : `${h / 10} cm above the floor`;
-  const words = `A capsule ${hWords}; the source ${(x / 1000).toFixed(1)} m away, ${(source.hs / 1000).toFixed(1)} m up. The reflected path is ${Math.round(pth.extra)} mm longer than the direct one; ${n1 ? `the first notch of their sum is near ${fmtHz(n1)}` : 'the first notch is above the audio band'}.`;
+  const words = `The capsule is ${hWords}; the source is ${(x / 1000).toFixed(1)} m away and ${(source.hs / 1000).toFixed(1)} m up. The reflected path is ${Math.round(pth.extra)} mm longer than the direct one; ${n1 ? `the first notch of their sum is near ${fmtHz(n1)}` : 'the first notch is above the audio band'}.`;
   // Tall enough for the person clapping at the source (1.8 m) — fix pass 2026-10-16.
   const box = { u0: -700, u1: x + 700, v0: -Math.max(source.hs + 600, h + 600, 2000), v1: Math.max(source.hs, 300) + 250 };
   return {
@@ -188,7 +188,7 @@ export function useBoundaryStep({ onInteractive, done, prediction, source = { x:
           {(px) => <BoundarySection g={g} px={px} u0={-700} u1={x + 700} clapper />}
         </FieldStage>
       ),
-      badge: 'A simplified picture: blue = direct, amber = off the floor · a large hard floor, equal arrivals, no edges',
+      badge: 'A simplified picture: blue = direct, amber = off the floor · a large hard floor, both arrivals equally loud, no edges',
       bezel: [
         { k: 'HEIGHT', v: h === 0 ? 'AT FLOOR' : `${h / 10} cm`, flex: 0.9 },
         { k: 'EXTRA PATH', v: `${Math.round(pth.extra)} mm`, flex: 1 },
@@ -207,7 +207,7 @@ export function useBoundaryStep({ onInteractive, done, prediction, source = { x:
             setH(n);
             setSeen((s) => (s.has(n) ? s : new Set([...s, n])));
           },
-          options: HEIGHTS.map((q) => ({ id: String(q), label: q === 0 ? 'At the surface — a boundary mic' : `${q / 10} cm above the floor`, blurb: q === 0 ? 'The capsule in its intended geometry at the surface: the two paths are the same length.' : `Sound arriving straight down would have its first notch near ${fmtHz(perpendicularNotch(q))}.` })),
+          options: HEIGHTS.map((q) => ({ id: String(q), label: q === 0 ? 'At the surface — a boundary mic' : `${q / 10} cm above the floor`, blurb: q === 0 ? 'The capsule sits right at the surface, as a boundary mic is designed to: the two paths are the same length.' : `Sound arriving straight down would have its first notch near ${fmtHz(perpendicularNotch(q))}.` })),
         },
         { kind: 'fader', id: 'dist', label: 'SOURCE', value: (x - 1000) / 7000, onChange: (v) => setX(Math.round((1000 + v * 7000) / 100) * 100), format: () => `the source ${(x / 1000).toFixed(1)} m away`, formatShort: () => `${(x / 1000).toFixed(1)} m` },
       ],
@@ -219,11 +219,11 @@ export function useBoundaryStep({ onInteractive, done, prediction, source = { x:
         <Landing looking={`Section · a capsule ${hWords}`} prompt="Choose each HEIGHT, and move the SOURCE nearer and farther. Watch the reflected path and where the first notch lands." />
         <NowLine text={words} />
         <Card>
-          <Point title="TWO ARRIVALS">{`A raised capsule hears the sound straight AND off the floor a moment later — here ${Math.round(pth.extra)} mm more path. Summed, the two make a comb${n1 ? `, its first notch near ${fmtHz(n1)}` : ''}.${nPerp ? ` For sound arriving straight down, ${fmtHz(nPerp)}.` : ''}`}</Point>
-          <Point title="AT THE SURFACE">The capsule in its intended boundary geometry: the paths are the same length, so the first notch leaves the audio band. Its usable range still depends on the surface’s size and nearby edges.</Point>
+          <Point title="TWO ARRIVALS">{`A raised capsule hears the sound twice: directly, then off the floor a moment later. Here the path off the floor is ${Math.round(pth.extra)} mm longer. When the two paths differ, the two sounds add up to a comb (a row of notches)${n1 ? `, with its first notch near ${fmtHz(n1)}` : ''}.${nPerp ? ` For sound arriving straight down, the first notch would be near ${fmtHz(nPerp)}.` : ''}`}</Point>
+          <Point title="AT THE SURFACE">A boundary mic holds its capsule right at the surface. The paths are then the same length, so the first notch leaves the audio band. The mic’s usable frequency range still depends on the surface’s size and nearby edges.</Point>
           <Point title="NOT A BOUNDARY MIC">A shotgun laid on foam on the floor is not a boundary mic. A soft mat is not a large hard surface. Footfalls and impacts can shake the surface itself.</Point>
         </Card>
-        {seen.size === HEIGHTS.length ? <Note tone="ok">{`The lower the capsule, the higher the first notch — and at the surface it is gone from the audio band. Low profile does not mean safe for athlete contact: a floor position is a safety decision too. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>{`Heights still to try: ${HEIGHTS.length - seen.size}.`}</Body>}
+        {seen.size === HEIGHTS.length ? <Note tone="ok">{`The lower the capsule, the higher the first notch — and at the surface it is gone from the audio band. A low profile does not make a mic safe for athlete contact: a floor position is a safety decision too. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>{`Heights still to try: ${HEIGHTS.length - seen.size}.`}</Body>}
       </>
     ),
   };
@@ -288,7 +288,7 @@ export function usePlantStep({ onInteractive, done }: { onInteractive: (id: stri
           <Point title="WHAT IT HEARS">{W.hears}</Point>
           <Point title="CHECK">{W.check}</Point>
         </Card>
-        <Note tone="warn">A plant needs express approval and a reviewed fixture, installed by qualified venue people. Do not drill, loosen or pad over protective gear to fit one: that needs the approval of the athlete and the team. Do not tap venue glass, boards, goals or baskets to test it; that is for the venue’s own people.</Note>
+        <Note tone="warn">A plant (a mic fixed to a structure) needs express approval and a reviewed fixture, installed by qualified venue people. Do not drill, loosen or pad over protective gear to fit one. A mount on protective gear goes on only with the approval of the athlete and the team. Do not tap venue glass, boards, goals or baskets to test it; that is for the venue’s own people.</Note>
       </>
     ),
   };

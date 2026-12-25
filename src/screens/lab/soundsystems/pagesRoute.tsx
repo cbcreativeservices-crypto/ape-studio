@@ -49,13 +49,13 @@ function heardDb(list: ReturnType<typeof mainHears>, channelId: string): string 
 
 const STATIONS: readonly { id: StripStation; name: string; what: string; kind: string }[] = [
   { id: 'input', name: 'Input and preamp gain', kind: 'THROUGH', what: 'The physical input (or the digital patch that chooses one) and the preamp that raises mic level to line level — often 30 to 60 dB of gain for a vocal microphone. Gain is set here, once, for the source; everything after it works at line level.' },
-  { id: 'hpf', name: 'High-pass filter', kind: 'THROUGH', what: 'Removes what the source has no business carrying below its cut-off: stage rumble, handling noise, plosives. Around 80–120 Hz for a vocal, higher for overheads and acoustic guitar, lower or off for kick, bass and keys — the sources that live down there.' },
+  { id: 'hpf', name: 'High-pass filter', kind: 'THROUGH', what: 'Removes low sound the source does not need, below the filter’s cut-off: stage rumble, handling noise, plosives. Set it around 80–120 Hz for a vocal, higher for overheads and acoustic guitar, and lower or off for kick, bass and keys, which need their lows.' },
   { id: 'eq', name: 'Channel EQ', kind: 'THROUGH', what: 'Shapes ONE source for the mix. Not the place to fix the room — that is the system EQ in the processor, applied once to the whole output.' },
-  { id: 'insert', name: 'Insert', kind: 'THROUGH', what: 'A processor placed IN the path — a compressor, a gate — so the whole channel passes through it. Nothing is copied; everything goes through. On a digital console it is a block in the strip; on an analog one, a send-and-return jack. Where it sits depends on the console: this lab’s strip puts it after the EQ, most compact analog desks put it before the EQ (right after the preamp and high-pass), and many digital desks let you choose pre- or post-EQ.' },
-  { id: 'fader', name: 'Fader, pan and mute', kind: 'THROUGH', what: 'The channel’s level in the main mix and its position between left and right. Post-fader sends follow the fader; pre-fader sends do not. On this console the MUTE also silences the pre-fader sends. That depends on the console: on some analog desks the mute kills the pre-fader sends too, on others it leaves them running, and many digital desks let you choose. A DCA’s LEVEL acts on the fader — a remote hand, with no audio of its own. A DCA’s MUTE and a mute group act on the MUTE, so on this console they silence the pre-fader sends too.' },
-  { id: 'sends', name: 'Aux sends', kind: 'A COPY', what: 'Adjustable COPIES of the channel to other buses. PRE-fader for monitors, so the house fader cannot move a wedge; POST-fader for effects — the reverb here — and aux-fed subs, so the wet and the low end stay in proportion to the fader.' },
-  { id: 'assign', name: 'Assignment', kind: 'THE PATH', what: 'Where the channel’s main path goes: direct to the L/R main bus, or into a subgroup that then goes to main — usually one or the other. Both by accident is the double-routing fault: about 6 dB hot, half of it skipping the group’s insert. Both on purpose is parallel processing — the dry channel plus a heavily compressed group, blended with the group fader. A DCA and mute groups are controls over the channel, not paths for it.' },
-  { id: 'direct', name: 'Direct output', kind: 'A COPY', what: 'The channel by itself on its own output, usually for a multitrack recorder — pre- or post-fader by setting, and on a digital console a patch like any other.' },
+  { id: 'insert', name: 'Insert', kind: 'THROUGH', what: 'A processor placed IN the path — a compressor, a gate — so the whole channel passes through it. Nothing is copied; everything goes through. On a digital console it is a block in the strip; on an analog one, a send-and-return jack. Where it sits depends on the console: this lab’s strip puts it after the EQ, most compact analog mixers put it before the EQ (right after the preamp and high-pass), and many digital mixers let you choose pre- or post-EQ.' },
+  { id: 'fader', name: 'Fader, pan and mute', kind: 'THROUGH', what: 'The channel’s level in the main mix and its position between left and right. Post-fader sends follow the fader; pre-fader sends do not. On this console the MUTE also silences the pre-fader sends. That depends on the console: on some analog mixers the mute kills the pre-fader sends too, on others it leaves them running, and many digital mixers let you choose. A DCA’s LEVEL works the fader like a remote control and carries no audio of its own. A DCA’s MUTE and a mute group act on the MUTE, so on this console they silence the pre-fader sends too.' },
+  { id: 'sends', name: 'Aux sends', kind: 'A COPY', what: 'Adjustable COPIES of the channel to other buses. PRE-fader for monitors, so the house fader cannot move a wedge; POST-fader for effects — the reverb here — and aux-fed subs, so the reverb and the low end stay in proportion to the fader.' },
+  { id: 'assign', name: 'Assignment', kind: 'THE PATH', what: 'Where the channel’s main path goes: direct to the L/R main bus, or into a subgroup that then goes to main — usually one or the other. Using both by accident is the double-routing fault: the channel is about 6 dB too loud, and half of it skips the group’s insert. Using both on purpose is parallel processing — the dry channel plus a heavily compressed group, blended with the group fader. A DCA and mute groups are controls over the channel, not paths for it.' },
+  { id: 'direct', name: 'Direct output', kind: 'A COPY', what: 'The channel by itself on its own output, usually for a multitrack recorder. A setting makes it pre- or post-fader. On a digital console you patch it like any other output.' },
 ];
 
 function PageChannel({ ctx }: { ctx: PageCtx }) {
@@ -116,9 +116,9 @@ function PageChannel({ ctx }: { ctx: PageCtx }) {
       <Body>One channel strip, top to bottom in signal order, the way it is printed on the console. The sends leave as copies at the PRE and POST tap points; the main path ends at the assignment.</Body>
       <Prompt>Tap each block of the strip.</Prompt>
       <GoalChips goals={goals} latched={latched} />
-      <Body>The same channel on the lab’s console, view only: the vocal with a pre-fader wedge send and a post-fader reverb send — the two sends that behave differently for a reason.</Body>
+      <Body>The same channel on the lab’s console, view only: the vocal with a pre-fader wedge send and a post-fader reverb send. The next page shows why the two are tapped at different points.</Body>
       <ConsolePanel cs={cs} onChange={() => {}} channels={['vox']} columns={['fader', 'mute', 'main', 'send:aux1', 'send:aux5']} readonly sendNames={WEDGE_NAMES} />
-      <KeyFact>Insert = through. Send = copy. Assignment = where the main path goes. DCA and mute group = controls over the channel, with no audio in them. Four words that end most routing confusion.</KeyFact>
+      <KeyFact>Insert = through. Send = copy. Assignment = where the main path goes. DCA and mute group = controls over the channel, with no audio in them. Most routing confusion comes from mixing these up.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -166,7 +166,7 @@ function PagePrePost({ ctx }: { ctx: PageCtx }) {
       valueLabel: vox.mute ? 'MUTED' : 'Open',
       render: () => (
         <View style={{ gap: 10 }}>
-          <Body>The vocal channel: its fader, MUTE, and the two sends with their PRE switches. The buses above keep reading while you work here.</Body>
+          <Body>The vocal channel: its fader, MUTE, and the two sends with their PRE switches. The bus meters above keep updating while you work here.</Body>
           <ConsolePanel cs={cs} onChange={setCs} channels={['vox']} columns={['fader', 'mute', 'send:aux1', 'send:aux5']} sendNames={WEDGE_NAMES} />
         </View>
       ),
@@ -203,17 +203,17 @@ function PagePrePost({ ctx }: { ctx: PageCtx }) {
       caption="Set WEDGE TAP to PRE and FX TAP to POST, then slide the VOX FADER down to −10 or below and watch which bus moves."
     >
       <ChapterTag n={4}>PRE-FADER AND POST-FADER SENDS</ChapterTag>
-      <Body>The vocal channel with its two sends, both currently tapped the WRONG way around: the wedge follows the house fader, the reverb ignores it.</Body>
-      <Prompt>Tap PRE under each send to set it right, then step the fader down to −10 or below and watch which bus moves.</Prompt>
+      <Body>This is the vocal channel with its two sends. Both start out tapped the WRONG way around: the wedge follows the house fader, and the reverb ignores it.</Body>
+      <Prompt>Set WEDGE TAP to PRE and FX TAP to POST, then slide the VOX FADER down to −10 or below and watch which bus moves.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <Card tone="math">
         <Eyebrow>THE TWO SENDS</Eyebrow>
         <Body>AUX 1 · the singer’s wedge — a monitor send must not follow the house fader: pre-fader.</Body>
-        <Body>AUX 5 · the reverb — an effect send should follow the fader so the wet stays in proportion: post-fader.</Body>
+        <Body>AUX 5 · the reverb — an effect send should follow the fader so the reverb stays in proportion to the vocal: post-fader.</Body>
       </Card>
       <Card>
         <Eyebrow>ON THIS CONSOLE</Eyebrow>
-        <Body>A pre-fader send ignores the FADER. Whether it also ignores the MUTE depends on the console: on some analog desks the mute kills the pre-fader sends too, on others the send keeps feeding the wedge, and many digital desks let you choose. On this console the channel MUTE silences its pre-fader sends as well, so a muted vocal leaves the wedge too. Know which yours does, because a monitor engineer will ask before the first song.</Body>
+        <Body>A pre-fader send ignores the FADER. Whether it also ignores the MUTE depends on the console: on some analog mixers the mute kills the pre-fader sends too, on others the send keeps feeding the wedge, and many digital mixers let you choose. On this console the channel MUTE silences its pre-fader sends as well, so a muted vocal leaves the wedge too. Find out what your console does, because a monitor engineer will ask before the first song.</Body>
       </Card>
     </SoundSystemsRackLayout>
   );
@@ -232,7 +232,7 @@ function PageWhichTool({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       <ChapterTag n={4}>SUBGROUP, AUX, MATRIX OR DCA?</ChapterTag>
-      <Lead>Eight situations from real shows. Each has one right tool; the wrong ones come with the reason they fail.</Lead>
+      <Lead>Eight situations from real shows. Each has one right tool, and the explanation tells you why it fits.</Lead>
       <GoalChips goals={goals} latched={latched} />
       {WHICH_TOOL.map((c, i) => {
         const wrongIds = Object.keys(c.wrong) as RoutingToolId[];
@@ -251,7 +251,7 @@ function PageWhichTool({ ctx }: { ctx: PageCtx }) {
           />
         );
       })}
-      <Body>{count === WHICH_TOOL.length ? 'Every situation answered.' : `${WHICH_TOOL.length - count} situations still to answer.`}</Body>
+      <Body>{count === WHICH_TOOL.length ? 'Every situation answered.' : `Situations still to answer: ${WHICH_TOOL.length - count}.`}</Body>
     </View>
   );
 }
@@ -311,7 +311,7 @@ function PageMonitorMixes({ ctx }: { ctx: PageCtx }) {
       of: `${ch.name} → ${wedgeName(auxId).toLowerCase()}`,
       chooser: {
         title: 'TO WHICH WEDGE',
-        options: auxes.map((a, i) => ({ id: a, label: `Aux ${i + 1} · ${wedgeName(a)}`, blurb: `${ch.name} → ${wedgeName(a).toLowerCase()}: ${fmtDb(ch.sends[a]?.db ?? -90)}${ch.sends[a] ? ` dB, ${ch.sends[a].tap}-fader` : ''}` })),
+        options: auxes.map((a, i) => ({ id: a, label: `Aux ${i + 1} · ${wedgeName(a)}`, blurb: `${ch.name} → ${wedgeName(a).toLowerCase()}: ${fmtDb(ch.sends[a]?.db ?? -90)}${ch.sends[a] ? `${ch.sends[a].db > -60 ? ' dB' : ''}, ${ch.sends[a].tap}-fader` : ''}` })),
         selectedId: auxId,
         onSelect: setAuxId,
       },
@@ -327,7 +327,7 @@ function PageMonitorMixes({ ctx }: { ctx: PageCtx }) {
       valueLabel: allPre && each.some((n) => n > 0) ? 'ALL PRE' : 'Open',
       render: () => (
         <View style={{ gap: 10 }}>
-          <Body>Every channel, four wedge sends each. ▲/▼ step a send; PRE lights the pre-fader tap; ALL PRE at the top of a column sets the whole column. The wedges above fill as you go.</Body>
+          <Body>Every channel, four wedge sends each. ▲ and ▼ raise or lower a send. Tap PRE to take that send from before the fader, or ALL PRE at the top of a column to do it for the whole column. The wedges above fill as you go.</Body>
           <ConsolePanel cs={cs} onChange={setCs} columns={['send:aux1', 'send:aux2', 'send:aux3', 'send:aux4']} sendNames={WEDGE_NAMES} />
         </View>
       ),
@@ -346,7 +346,7 @@ function PageMonitorMixes({ ctx }: { ctx: PageCtx }) {
           { k: 'CHANNEL', v: ch.name.toUpperCase(), tint: colors.cyanBright, flex: 1.4 },
           { k: 'SEND', v: `${fmtDb(sendDb)}${sendDb > -60 ? ' dB' : ''}`, tint: colors.amber },
           { k: 'TAP', caption: 'copy point', v: send ? tap.toUpperCase() : '—', tint: tap === 'pre' && send ? colors.greenBright : undefined, flex: 0.8 },
-          { k: 'WEDGES ≥2', caption: 'two-plus each', v: leftWord(each.filter((n) => n >= 2).length, 4, 'ALL FOUR'), tint: each.every((n) => n >= 2) ? colors.green : undefined },
+          { k: 'WEDGES ≥2', caption: '2+ channels', v: leftWord(each.filter((n) => n >= 2).length, 4, 'ALL FOUR'), tint: each.every((n) => n >= 2) ? colors.green : undefined },
         ],
         stage: (w, h) => (
           <BusBank
@@ -357,13 +357,13 @@ function PageMonitorMixes({ ctx }: { ctx: PageCtx }) {
         ),
         params,
       }}
-      caption="Pick a CHANNEL, tap SEND to pick its wedge, slide it up and set PRE — or open CONSOLE for the whole desk. Watch the wedges fill above."
+      caption="Pick a CHANNEL, tap SEND to pick its wedge, slide it up and set PRE — or open CONSOLE to see every channel. Watch the wedges fill above."
     >
       <ChapterTag n={4}>FOUR INDEPENDENT MONITOR MIXES</ChapterTag>
-      <Body>Four aux sends, one per wedge, on every channel. Wedge 1 is the singer’s: vocal and a little keys. Wedge 2 the guitarist’s: guitar, vocal, kick. Wedge 3 the bassist’s: bass, kick, vocal. Wedge 4 the drummer’s: kick, bass, vocal.</Body>
+      <Body>Every channel has four aux sends, one per wedge. Wedge 1 is for the singer: vocal and a little keys. Wedge 2 is for the guitarist: guitar, vocal, kick. Wedge 3 is for the bassist: bass, kick, vocal. Wedge 4 is for the drummer: kick, bass, vocal.</Body>
       <Prompt>Step each send up and set it PRE — or use ALL PRE at the top of a column. Watch the wedges fill.</Prompt>
       <GoalChips goals={goals} latched={latched} />
-      <KeyFact>The house engineer’s faders must not reach into a performer’s mix — which is what PRE means. Each aux is then usually one performer’s mix — one or more wedges, or one in-ear transmitter. A stereo in-ear mix often takes a linked pair of auxes.</KeyFact>
+      <KeyFact>The house engineer’s faders must not change a performer’s mix, and setting the sends to PRE makes sure of that. Each aux usually carries one performer’s mix, to one or more wedges or to one in-ear transmitter. A stereo in-ear mix often takes a linked pair of auxes.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -389,7 +389,7 @@ function PageGroups({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   const group = cs.subgroups.find((s) => s.id === 'sub-drums')!;
   // A DCA moves only its members, so with none the fader would move nothing.
-  const dcaLocked = cs.channels.some((c) => c.dca === 'dca-band') ? undefined : 'no channel is on BAND yet. Open CONSOLE and tap a channel’s DCA cell.';
+  const dcaLocked = cs.channels.some((c) => c.dca === 'dca-band') ? undefined : 'no channel is on BAND yet. Tap a channel’s DCA cell in CONSOLE.';
   // The tray's ▲/▼ and MUTE too: only a DCA with a member gets its strip.
   const liveDcas = cs.dcas.filter((d) => cs.channels.some((c) => c.dca === d.id));
   const params: DockParam[] = [
@@ -402,7 +402,7 @@ function PageGroups({ ctx }: { ctx: PageCtx }) {
       valueLabel: subgrouped ? 'GROUPED' : 'Open',
       render: () => (
         <View style={{ gap: 10 }}>
-          <Body>Three drum channels and the bass: their L/R assignment, their GROUP cell, their DCA cell, and the drummer’s pre-fader wedge send. Tap GROUP to cycle a channel into DRUMS and take it OFF L/R; tap DCA to hang it on BAND.</Body>
+          <Body>Here are three drum channels and the bass. Each one has an L/R cell, a GROUP cell, a DCA cell, and its pre-fader send to the drummer’s wedge. Tap GROUP until a channel is in DRUMS, then tap L/R to take it OFF the main mix. Tap DCA to put it on BAND.</Body>
           <ConsolePanel cs={cs} onChange={setCs} channels={['kick', 'snare', 'oh', 'bass']} columns={['main', 'sub', 'dca', 'send:aux4']} sendNames={WEDGE_NAMES} />
           <SubgroupStrip cs={cs} onChange={setCs} ids={['sub-drums']} />
           {dcaLocked ? <Body>{`BAND DCA — locked: ${dcaLocked}`}</Body> : null}
@@ -439,18 +439,18 @@ function PageGroups({ ctx }: { ctx: PageCtx }) {
         ),
         params,
       }}
-      caption="Open CONSOLE: route the three drum channels into the DRUMS subgroup and take them OFF direct L/R, and hang the kick on the BAND DCA. Then slide BAND DCA down to −10: the main mix drops, the drummer’s wedge does not."
+      caption="Open CONSOLE: route the three drum channels into the DRUMS subgroup and take them OFF direct L/R, and hang the kick on the BAND DCA. Then slide BAND DCA down to −10: the kick drops in the main mix, but not in the drummer’s wedge."
     >
-      <ChapterTag n={4}>SUBGROUPS AND DCAs — THE DIFFERENCE, PROVEN</ChapterTag>
-      <Body>Three drum channels and the bass, with their L/R assignment, their GROUP cell, their DCA cell, and the drummer’s pre-fader wedge send.</Body>
-      <Prompt>Route the three drum channels into the DRUMS subgroup and take them OFF direct L/R. Then hang the kick on the BAND DCA and pull the DCA down to −10: the main mix drops, the drummer’s wedge does not.</Prompt>
+      <ChapterTag n={4}>SUBGROUPS AND DCAs — HOW THEY DIFFER</ChapterTag>
+      <Body>This page uses three drum channels and the bass. Open CONSOLE to see each one’s L/R assignment, GROUP cell, DCA cell and pre-fader send to the drummer’s wedge.</Body>
+      <Prompt>Route the three drum channels into the DRUMS subgroup and take them OFF direct L/R. Then hang the kick on the BAND DCA and pull the DCA down to −10: the kick drops in the main mix, but not in the drummer’s wedge.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <Card tone="math">
-        <Eyebrow>THE THREE BUSES ABOVE</Eyebrow>
+        <Eyebrow>TWO OF THE BUSES ABOVE</Eyebrow>
         <Body>DRUMS SUBGROUP · audio sums here — one fader, one insert point for a drum compressor.</Body>
-        <Body>AUX 4 · the drummer’s wedge, pre-fader: neither the subgroup fader nor the DCA touches this.</Body>
+        <Body>AUX 4 · the drummer’s wedge, pre-fader: neither the subgroup fader nor the DCA fader changes it.</Body>
       </Card>
-      <KeyFact>A subgroup carries audio: the channels sum in it, and the group fader scales the sum. A DCA carries none: its LEVEL is a remote hand on each member’s fader — so anything tapped before the fader never meets it. Its MUTE works each member’s mute instead, and on this console that silences the pre-fader sends too. A channel in a subgroup that is ALSO assigned to L/R arrives twice, flagged with △ on the strip: by accident it is the double-routing fault; on purpose it is parallel processing, and then the flag is your reminder that it is deliberate.</KeyFact>
+      <KeyFact>A subgroup carries audio: the channels sum in it, and the group fader scales the sum. A DCA carries none: its LEVEL works like a remote control for each member’s fader, so it does not change anything tapped before the fader. Its MUTE works each member’s mute instead, and on this console that silences the pre-fader sends too. A channel in a subgroup that is ALSO assigned to L/R reaches the main mix twice, and the strip flags it with △. If you did this by accident, it is the double-routing fault. If you did it on purpose, it is parallel processing, and the flag is only a reminder.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -505,12 +505,12 @@ function PageMutes({ ctx }: { ctx: PageCtx }) {
       caption="Press BAND MUTE and read what the main mix still hears."
     >
       <ChapterTag n={4}>MUTE GROUPS, SOLO, INSERTS AND DIRECT OUTPUTS</ChapterTag>
-      <Body>Between songs the band must vanish and come back exactly as set, while the announcement microphone and walk-in music stay live. Every band channel is already assigned to the BAND MUTE group.</Body>
+      <Body>Between songs the band’s channels must go silent and then come back exactly as set, while the announcement microphone and walk-in music stay live. Every band channel is already assigned to the BAND MUTE group.</Body>
       <Prompt>Press BAND MUTE and read what the main mix still hears.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <Card>
         <Eyebrow>SOLO · PFL · AFL</Eyebrow>
-        <Body>Solo sends a channel to the engineer’s headphones or the control-room output WITHOUT changing the house — unless it is a destructive solo-in-place, which mutes everything else; never press that on a show. PFL listens BEFORE the fader, in mono: for checking a source before it is in the mix, or one that is muted. AFL listens AFTER the fader and pan, in stereo: the channel as the mix hears it. Both land on the control-room and monitor outputs, never on the main bus.</Body>
+        <Body>Solo sends a channel to the engineer’s headphones or the control-room output WITHOUT changing the house — unless it is a destructive solo-in-place, which mutes everything else; never press that on a show. PFL listens BEFORE the fader, in mono: for checking a source before it is in the mix, or one that is muted. AFL listens AFTER the fader and pan, in stereo: the channel as the mix hears it. Both go to the headphones and the control-room output, never to the main bus.</Body>
       </Card>
       <Card>
         <Eyebrow>INSERTS · DIRECT OUTPUTS · DIGITAL PATCHING</Eyebrow>
@@ -525,7 +525,7 @@ function PageMutes({ ctx }: { ctx: PageCtx }) {
         wrong={[
           undefined,
           'PFL listens BEFORE the fader, in mono: you would not hear the fader or the pan.',
-          'Solo-in-place mutes every other channel in the house: never on a show.',
+          'Solo-in-place mutes every other channel in the house, so never press it during a show.',
           'A direct output feeds a recorder, not your headphones, and it does not follow the mix.',
         ]}
         onCorrect={() => setSolved(true)}
@@ -565,7 +565,7 @@ function PageMatrices({ ctx }: { ctx: PageCtx }) {
       valueLabel: leftWord([fillsOk, lobbyOk, recOk].filter(Boolean).length, 3, 'ALL SET'),
       render: () => (
         <View style={{ gap: 10 }}>
-          <Body>Three matrices and the buses they can take. Tap a crosspoint to cycle it: off → 0 dB → −6 dB. The matrices above fill as you go.</Body>
+          <Body>Here are three matrices and the buses they can take. Tap a crosspoint, the cell where a bus meets a matrix, to cycle it: off → 0 dB → −6 dB. The matrices above fill as you go.</Body>
           <MatrixStrip cs={cs} onChange={setCs} matrixId="mx-fills" sources={src} />
           <MatrixStrip cs={cs} onChange={setCs} matrixId="mx-lobby" sources={src} />
           <MatrixStrip cs={cs} onChange={setCs} matrixId="mx-rec" sources={src} />
@@ -580,7 +580,7 @@ function PageMatrices({ ctx }: { ctx: PageCtx }) {
       valueLabel: 'Open',
       render: () => (
         <View style={{ gap: 10 }}>
-          <Body>The announce mic, the vocal and the kick: their L/R assignment and their Aux 7 send.</Body>
+          <Body>Here you set the L/R assignment and the Aux 7 send for the announce mic, the vocal and the kick.</Body>
           <ConsolePanel cs={cs} onChange={setCs} channels={['mc', 'vox', 'kick']} columns={['main', 'send:aux7']} sendNames={WEDGE_NAMES} />
         </View>
       ),
@@ -615,17 +615,17 @@ function PageMatrices({ ctx }: { ctx: PageCtx }) {
         ),
         params,
       }}
-      caption="Open MATRICES and give the fills and the recorder MAIN. The lobby wants MAIN plus more announce mic: slide MC → AUX 7 up (an aux kept for exactly that, so no wedge hears it) and let Matrix 3 take AUX 7."
+      caption="Open MATRICES and give the fills and the recorder MAIN. The lobby needs MAIN plus more announce mic: slide MC → AUX 7 up and let Matrix 3 take AUX 7. That aux is kept for announcements, so no wedge hears it."
     >
       <ChapterTag n={4}>MATRIX OUTPUTS</ChapterTag>
-      <Body>Three matrices and the buses they can take. A matrix mixes finished BUSES — the main mix, an aux, a subgroup — into a further output with its own level, EQ and delay.</Body>
-      <Prompt>The front fills want the main mix. The lobby wants the main mix PLUS more announce mic — send the mic to Aux 7 (an aux kept for exactly that, so no wedge hears it) and let the matrix take Aux 7. The recorder wants the main mix.</Prompt>
+      <Body>Here are three matrices and the buses they can take. A matrix mixes finished BUSES — the main mix, an aux, a subgroup — into a further output with its own level, EQ and delay.</Body>
+      <Prompt>The front fills need the main mix. The lobby needs the main mix PLUS more announce mic: send the mic to Aux 7 and let Matrix 3 take Aux 7. That aux is kept for announcements, so no wedge hears it. The recorder needs the main mix.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <Card tone="math">
         <Eyebrow>THE LOBBY</Eyebrow>
-        <Body>The announce mic should arrive louder than everything else — it comes in twice: inside MAIN and by its own route on AUX 7. Its Aux 7 send is PRE-fader, like the monitor sends: a house fader move on the announce channel changes only the part inside MAIN, not the extra on AUX 7. The channel MUTE (above the PRE tap on this console) still closes both.</Body>
+        <Body>The announce mic should arrive louder than everything else, because it comes in twice: inside MAIN, and by its own route on AUX 7. Its Aux 7 send is PRE-fader, like the monitor sends: a house fader move on the announce channel changes only the part inside MAIN, not the extra on AUX 7. On this console the channel MUTE comes before the PRE tap, so it still silences both.</Body>
       </Card>
-      <KeyFact>A matrix is the post-main tool. Whatever the house engineer does to the mix, the fills, the lobby and the recorder follow it — and each can still be shaped on its own. On a smaller console without matrices the same feeds come from spare aux outputs, at the cost of building each one channel by channel.</KeyFact>
+      <KeyFact>A matrix comes after the main mix. Whatever the house engineer does to the mix, the fills, the lobby and the recorder follow it, and you can still shape each one on its own. On a smaller console without matrices the same feeds come from spare aux outputs, at the cost of building each one channel by channel.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -639,10 +639,10 @@ const DESTINATIONS: readonly { id: string; name: string; short: string; needs: B
   { id: 'procL', name: 'Processor input 1 → mains left', short: 'PROC 1 · L', needs: 'Main L', why: 'The mains take the main mix, left side.' },
   { id: 'procR', name: 'Processor input 2 → mains right', short: 'PROC 2 · R', needs: 'Main R', why: 'The mains take the main mix, right side.' },
   { id: 'wedge1', name: 'Wedge 1 amplifier', short: 'WEDGE 1', needs: 'Aux 1', why: 'A wedge takes its own aux — never a main output (one of the TROUBLESHOOT faults).' },
-  { id: 'wedge2', name: 'Wedge 2 amplifier', short: 'WEDGE 2', needs: 'Aux 2', why: 'Its own aux, its own mix.' },
+  { id: 'wedge2', name: 'Wedge 2 amplifier', short: 'WEDGE 2', needs: 'Aux 2', why: 'Wedge 2 takes its own aux, so it gets its own mix.' },
   { id: 'subs', name: 'Processor input 4 → subwoofers (aux-fed)', short: 'PROC 4 · SUB', needs: 'Aux 6', why: 'Aux-fed subs take the sub aux, not the main mix.' },
   { id: 'fills', name: 'Processor input 3 → front fills', short: 'PROC 3 · FILL', needs: 'Matrix 2', why: 'Fills are matrix-fed so they can be delayed and equalized on their own.' },
-  { id: 'lobby', name: 'Lobby amplifier', short: 'LOBBY', needs: 'Matrix 3', why: 'The lobby is a matrix: main plus announce, at its own level.' },
+  { id: 'lobby', name: 'Lobby amplifier', short: 'LOBBY', needs: 'Matrix 3', why: 'The lobby takes its own matrix: the main mix plus the announce mic, at its own level.' },
 ];
 
 function PagePatch({ ctx }: { ctx: PageCtx }) {
@@ -683,7 +683,7 @@ function PagePatch({ ctx }: { ctx: PageCtx }) {
     <SoundSystemsRackLayout
       rack={{
         size: 'M',
-        modelNote: 'A drawing of the stagebox outputs; a wrong patch is silent at best.',
+        modelNote: 'A drawing of the stagebox outputs. A wrong patch gives no sound, or the wrong mix.',
         initialParam: 'socket',
         hideDragTag: true,
         bezel: [
@@ -698,18 +698,18 @@ function PagePatch({ ctx }: { ctx: PageCtx }) {
         ),
         params,
       }}
-      caption="Slide SOCKET along the stagebox’s outputs (or tap one on the panel), then tap BUS and pick what it needs. A wrong patch is silent at best — a main output into a wedge amplifier puts the house mix in the singer’s wedge."
+      caption="Slide SOCKET along the stagebox’s outputs (or tap one on the panel), then tap BUS and pick what it needs. At best, a wrong patch makes no sound. At worst, it sends the wrong mix: a main output into a wedge amplifier puts the house mix in the singer’s wedge."
       wellTop={
         <>
           {wrong.map((d) => (
             <VerdictLine key={d.id} ok={false}>{d.name}: patched from {patch[d.id]}. {d.why}</VerdictLine>
           ))}
-          <VerdictLine ok={done} warn={!done && correct > 0}>{done ? 'Every output leaves the right socket. Document it — the patch list is what the next person rebuilds from.' : `${correct} patched correctly.`}</VerdictLine>
+          <VerdictLine ok={done} warn={!done && correct > 0}>{done ? 'Every output leaves the right socket. Write the patch down: the next person will rebuild the system from your list.' : `${correct} patched correctly.`}</VerdictLine>
         </>
       }
     >
       <ChapterTag n={4}>OUTPUT PATCHING</ChapterTag>
-      <Body>The stagebox’s seven line outputs, the bus tape above each socket, and the destination its cable runs to. Nothing is patched yet.</Body>
+      <Body>These are the stagebox’s seven line outputs. The tape above each socket shows which bus feeds it, and the box below shows where its cable runs. You start with nothing patched.</Body>
       <Prompt>Tap a socket, then the bus it needs.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <DeeperRow>

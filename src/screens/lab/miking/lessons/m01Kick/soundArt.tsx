@@ -240,7 +240,7 @@ export function CoupledHeads({ w, h, variant, mode, swing, accessibilityLabel }:
   const labels: StaticLabel[] = [
     { id: 'b', text: swing === 0 ? 'BATTER · AT REST' : swing > 0 ? 'BATTER → IN' : 'BATTER ← OUT', short: 'BATTER', u: 20, v: -G.hoopOut - 30, align: 'left', tone: 'blue' },
     { id: 'r', text: r === 0 ? 'FRONT · AT REST' : r > 0 ? 'FRONT → OUT' : 'FRONT ← IN', short: 'FRONT', u: G.L + 60, v: -G.hoopOut - 30, align: 'left', tone: 'blue' },
-    { id: 'air', text: mode === 'together' ? 'AIR CARRIED ALONG' : squeeze > 0.05 ? 'AIR SQUEEZED' : squeeze < -0.05 ? 'AIR EASED' : 'AIR AT REST', short: 'AIR', u: G.L / 2, v: -150, align: 'center', tone: 'blue' },
+    { id: 'air', text: mode === 'together' ? 'AIR CARRIED ALONG' : squeeze > 0.05 ? 'AIR SQUEEZED' : squeeze < -0.05 ? 'AIR THINNED OUT' : 'AIR AT REST', short: 'AIR', u: G.L / 2, v: -150, align: 'center', tone: 'blue' },
     { id: 'ex', text: 'MOTION DRAWN LARGER', short: 'DRAWN LARGER', u: SOUND_BOX.u1 - 20, v: G.yFloor - 18, align: 'right', tone: 'illustrative' },
   ];
   return (

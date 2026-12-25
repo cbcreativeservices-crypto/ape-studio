@@ -16,19 +16,19 @@ export const GUIDE: MixingGuide = {
     "origin": "Rio de Janeiro favelas (hillside working-class neighborhoods) and subúrbios (outer working-class suburbs), mid/late 1980s, when Miami bass and electro filled sound-system bailes (dance parties); Portuguese-language from 1989; tamborzão (the funk drum-machine beat) from 1998; funk paulista (São Paulo funk), ostentação (flashy “bling” funk) and mandelão (stripped, distorted São Paulo funk) from the late 2000s–2010s",
     "tempo": "125–135 BPM (classic Volt Mix/tamborzão, 130 the historic standard); 148–152 BPM (Rio “150” since 2018); rasteirinha (slower, laid-back funk) 90–105; mandelão/automotivo (car-sound-system funk) 130–150",
     "ensemble": "DJ + 1–3 MCs over playback; pop-funk headliners add dancers, a percussionist or small band, and backing tracks",
-    "priority": "The beat’s low end — kick, surdo-like tamborzão hits and 808 — hitting hard and clean in mono, with the MC’s hook clear on top",
+    "priority": "The beat’s low end — kick, the deep drums of the tamborzão (the funk drum-machine beat) and 808 — hitting hard and clean in mono, with the MC’s hook clear on top",
     "liveSpl": "Bailes and paredões (walls of speakers) often 105–115+ dBA with 125–135 dBC near the stacks; managed venues and festivals 100–103 dBA LAeq,15min (common safe-listening limit 100)",
     "studioLoudness": "Masters commonly −7 to −4 LUFS-I (mandelão even hotter, deliberately clipped); pop-funk around −8 to −6; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Baile funk (funk from Rio’s dance parties) is party music for the body: rebolar (hip-rolling), passinho footwork and all-night dancing at favela (hillside neighborhood) bailes (dance parties), the biggest of which have drawn 20,000–40,000 people. For residents it is release, pride and a counter to stigma. The crowd expects to feel the grave (bass) in the chest and to shout the MC’s hook back. They will call it wrong if the low end is soft, timid or wobbly, if the beat loses its syncopated swing, if the MC’s words get buried, or if the mix is washed in reverb like EDM. Grit, saturation and “too loud” are features; weak bass is the worst mistake."
+      "text": "Baile funk (funk from Rio’s dance parties) is party music for the body: rebolar (hip-rolling), passinho footwork and all-night dancing. The biggest bailes (dance parties) in the favelas (hillside neighborhoods) have drawn 20,000–40,000 people. For residents, baile funk is a way to let go, to feel proud and to push back against stigma. The crowd expects to feel the grave (bass) in the chest and to shout the MC’s hook back. They will call it wrong if the low end is soft, timid or wobbly, if the beat loses its syncopated swing, if the MC’s words get buried, or if the mix is washed in reverb like EDM. Grit, saturation and “too loud” are features; weak bass is the worst mistake."
     }
   ],
   "instruments": [
     {
       "label": "Beat (base):",
-      "text": "programmed drums. The Volt Mix (from the 1988 “8 Volt Mix” loop: 808 kick, claps, cowbell, vocal “volts”) ruled the 1990s; DJ Luciano Oliveira’s tamborzão, built on a drum machine in 1998 and inspired by atabaque (tall Afro-Brazilian hand drum) and samba-school drumming, defined the 2000s.",
+      "text": "programmed drums. The Volt Mix (from the 1988 “8 Volt Mix” loop: 808 kick, claps and cowbell) ruled the 1990s; DJ Luciano Oliveira’s tamborzão, built on a drum machine in 1998 and inspired by atabaque (tall Afro-Brazilian hand drum) and samba-school drumming, defined the 2000s.",
       "bullet": true
     },
     {
@@ -38,28 +38,28 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Percussion layers:",
-      "text": "sampled or live surdo (deep samba bass drum), tamborim (small high drum), atabaque, agogô (two-tone bell), claps and shakers; beatbox (“tuin”, “tum-tchá”) loops.",
+      "text": "sampled or live surdo (deep samba bass drum), tamborim (small high drum), atabaque, agogô (two-tone bell), claps and shakers; beatbox (“tum-tchá”) loops.",
       "bullet": true
     },
     {
       "label": "Samples and stabs:",
-      "text": "horn stabs, freestyle synths, film/horror samples (bruxaria), sirens, airhorns, chopped vocal shouts, DJ tags (“DJ … é o bruxo”, “DJ … is the wizard”).",
+      "text": "horn stabs, freestyle synths, film/horror samples (used in bruxaria, an eerie, noisy style of funk), sirens, airhorns, chopped vocal shouts, DJ tags (“DJ … é o bruxo”, meaning “DJ … is the wizard”).",
       "bullet": true
     },
     {
       "label": "Vocals:",
-      "text": "MCs rapping, chanting and singing; funk melody adds sung pop hooks.",
+      "text": "MCs rapping, chanting and singing; funk melody (a sung, melodic style of funk) adds pop hooks.",
       "bullet": true
     },
     {
       "label": "Live playback:",
-      "text": "the DJ plays from a laptop or DJ media players; MCs rap over instrumentals or vocal-up stems. Bands are rare outside pop-funk tours.",
+      "text": "the DJ plays from a laptop or DJ media players; MCs rap over instrumentals or over versions with the recorded vocal still in. Bands are rare outside pop-funk tours.",
       "bullet": true
     }
   ],
   "arrangement": [
     {
-      "text": "At a baile (dance party) the DJ booth sits center or on a riser in front of the paredão (wall of speakers), with MCs out front on handhelds and the crowd pressed to the stage. Tracks are short (2–3 min) and loop-based: intro with DJ tag, the beat drops, MC verse and hook alternate, often with a full-bar mute or filter sweep before each drop. The tamborzão (the funk drum-machine beat) carries the rhythm; harmony is minimal and the 808 often plays the “melody.” DJs mix fast, layer a cappellas over beats and push tempos up through the night. Mandelão (stripped, distorted São Paulo funk) cuts arrangements down to beat, distorted bass and a repeated vocal phrase; bruxaria (“witchcraft”: eerie, noisy funk) adds piercing high synths and noise bursts."
+      "text": "At a baile (dance party) the DJ booth sits center or on a riser in front of the paredão (wall of speakers), with MCs out front on handhelds and the crowd pressed to the stage. Tracks are short (2–3 min) and loop-based: an intro with a DJ tag, then the beat drops, and the MC’s verse and hook alternate, often with a full-bar mute or filter sweep before each drop. The tamborzão (the funk drum-machine beat) carries the rhythm; harmony is minimal and the 808 often plays the “melody.” DJs mix fast, layer a cappellas over beats and push tempos up through the night. Mandelão (stripped, distorted São Paulo funk) cuts arrangements down to beat, distorted bass and a repeated vocal phrase; bruxaria (“witchcraft”: eerie, noisy funk) adds piercing high synths and noise bursts."
     }
   ],
   "dynamics": [
@@ -69,13 +69,13 @@ export const GUIDE: MixingGuide = {
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: kick/tamborzão low hits and 808 (together), MC lead hook, claps/snare, percussion layers, stabs and synths, backing MCs and crowd shouts, FX. The low-end relationship is key: the kick owns the attack (2–5 kHz click plus 50–70 Hz punch); the 808 owns 35–60 Hz sustain and gets its audibility from saturation harmonics at 100–300 Hz. Duck the 808 2–4 dB under each kick if they are not already the same sample. Everything below about 100–120 Hz stays mono. The MC sits dead center and loud — about level with the clap. Percussion, shakers and stabs spread moderately; the mix is not wide. Many crowds hear it on mono paredões (walls of speakers) and phone speakers, so check mono and small speakers constantly."
+      "text": "Hierarchy, loudest to quietest: kick/tamborzão low hits and 808 (together), MC lead hook, claps/snare, percussion layers, stabs and synths, backing MCs and crowd shouts, FX. The low-end relationship is key: the kick owns the attack (2–5 kHz click plus 50–70 Hz punch); the 808 owns 35–60 Hz sustain and is easier to hear thanks to the harmonics that saturation adds at 100–300 Hz. Duck the 808 2–4 dB under each kick if they are not already the same sample. Everything below about 100–120 Hz stays mono. The MC sits dead center and loud — about level with the clap. Percussion, shakers and stabs spread moderately; the mix is not wide. Many people hear this music on mono paredões (walls of speakers) or phone speakers, so check mono and small speakers constantly."
     }
   ],
   "eq": {
     "rows": [
       {
-        "source": "Kick / tamborzão (the funk drum-machine beat) low hit",
+        "source": "Kick / low hit of the tamborzão (the funk drum-machine beat)",
         "cut": "HPF 25–30 Hz; −3 to −5 dB at 250–400 Hz",
         "boost": "+2–4 dB at 50–70 Hz; +2–4 dB at 3–5 kHz (click)",
         "notes": "Keep the attack sharp so it reads on a distorted system"
@@ -111,7 +111,7 @@ export const GUIDE: MixingGuide = {
         "notes": "Lo-fi sample grit is part of the sound"
       },
       {
-        "source": "Bruxaria (“witchcraft”: eerie, noisy funk) high synths / “tuin”",
+        "source": "High synths / “tuin” in bruxaria (“witchcraft”: eerie, noisy funk)",
         "cut": "LPF 14–16 kHz; tame 3–5 kHz resonances",
         "boost": " — ",
         "notes": "Can be piercing on big systems; check at volume"
@@ -139,7 +139,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1–6:1",
         "attackRelease": "2–5 ms / 50–100 ms",
         "gainReduction": "4–8 dB",
-        "notes": "Shouty delivery; a limiter after it at −6 dBFS catches screams"
+        "notes": "Shouty delivery; a limiter at −6 dBFS after the compressor catches screams"
       },
       {
         "source": "MC lead (studio, serial)",
@@ -187,12 +187,12 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1 + clipper + limiter",
         "attackRelease": "10–30 ms / auto",
         "gainReduction": "1–2 dB comp; 3–6 dB clip/limit",
-        "notes": "Loudness by clipping is genre-normal"
+        "notes": "Clipping for loudness is normal in this style"
       }
     ],
     "notes": [
       {
-        "text": "Gates are rarely needed (no acoustic kit). De-ess MCs at 5–8 kHz for 2–4 dB. Live, put a gentle limiter or multiband on the DJ input: some baile (dance party) files peak at 0 dBFS with a very low crest factor (only a few dB) and can slam the drive rack. Keep that DJ-input limiter to 2–3 dB of gain reduction at most, and leave the system limiters for protection."
+        "text": "Gates are rarely needed (no acoustic kit). De-ess MCs at 5–8 kHz for 2–4 dB. Live, put a gentle limiter or multiband compressor on the DJ input: some files played at bailes (dance parties) peak at 0 dBFS with a very low crest factor (only a few dB) and can hit the drive rack (the PA’s signal processors) too hard. Keep that DJ-input limiter to 2–3 dB of gain reduction at most, and leave the system limiters for protection."
       }
     ]
   },
@@ -224,7 +224,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "effect": "Pitch / formant shift",
-        "appliedTo": "Vocal chops, “bruxaria” (“witchcraft”: eerie, noisy funk) voices",
+        "appliedTo": "Vocal chops, voices in bruxaria (“witchcraft”: eerie, noisy funk)",
         "setting": "±3–12 semitones, chipmunk or demon",
         "amount": "As a sound design element"
       },
@@ -232,7 +232,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Filter sweeps / mutes",
         "appliedTo": "Whole beat before drops",
         "setting": "HPF/LPF sweeps over 1–2 bars",
-        "amount": "Signature move"
+        "amount": "Used often; a signature of the style"
       },
       {
         "effect": "Siren / airhorn",
@@ -245,13 +245,13 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The MC is a percussion instrument as much as a singer: short, repeatable phrases with the heaviest syllables on the kick. Keep the lead loud, center and dry — about level with the clap and clearly above the 808’s harmonics. Tone is bright and forward with midrange bite; Portuguese consonants and slang must be intelligible because the crowd sings back every word. Real-time pitch correction is common and accepted in funk melody, funk paulista (São Paulo funk) and pop-funk (hard tune for effect in many trap-influenced tracks); classic carioca (from Rio) MCs are often left raw. Doubles and ad-libs (“vai”, “joga”, call-and-response chants) sit 6–10 dB under, sometimes panned slightly. Live, MCs cup handhelds: use a rugged dynamic, high-pass hard, notch the 1–3 kHz howl that cupping creates, and expect them to wander in front of the paredão (wall of speakers)."
+      "text": "The MC is a percussion instrument as much as a singer: short, repeatable phrases with the heaviest syllables on the kick. Keep the lead loud, center and dry — about level with the clap and clearly above the 808’s harmonics. Tone is bright and forward with midrange bite; Portuguese consonants and slang must be intelligible because the crowd sings back every word. Real-time pitch correction is common and accepted in funk melody, funk paulista (São Paulo funk) and pop-funk (hard tune for effect in many trap-influenced tracks); the vocals of classic carioca (from Rio) MCs are often left raw. Doubles and ad-libs (“vai”, meaning “go”; “joga”, meaning “throw it”; call-and-response chants) sit 6–10 dB under, sometimes panned slightly. Live, MCs cup handhelds: use a rugged dynamic, high-pass hard, notch the 1–3 kHz howl that cupping creates, and expect them to wander in front of the paredão (wall of speakers)."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Favela (hillside neighborhood) bailes (dance parties) and street paredões (walls of speakers) routinely exceed any regulation: 105–115 dBA and 125–135+ dBC near ground-stacked walls are common, and sub exposure in the front rows is a serious hearing risk. Managed venues and festivals typically run 100–103 dBA LAeq,15min with C-weighted levels around 120–128 dBC; the WHO safe-listening limit is 100 dBA LAeq,15min, so keep to the low end of that range. A C-minus-A gap of 20–25 dB is typical for this genre; more signals excessive sub. Brazilian cities increasingly restrict paredões (Fortaleza, for example, applies 70 dB day and 60 dB night limits outside venues, with seizures and fines), so respect curfew and boundary limits. Fly or cardioid-array subs where possible, offer earplugs, and limit your own exposure."
+      "text": "Bailes (dance parties) in the favelas (hillside neighborhoods) and street paredões (walls of speakers) routinely go over any legal limit: 105–115 dBA and 125–135+ dBC near ground-stacked walls are common, and sub exposure in the front rows is a serious hearing risk. Managed venues and festivals typically run 100–103 dBA LAeq,15min with C-weighted levels around 120–128 dBC; the WHO safe-listening limit is 100 dBA LAeq,15min, so keep to the low end of that range. A dBC reading 20–25 dB above the dBA reading is typical for this genre; a wider gap signals excessive sub. Brazilian cities increasingly restrict paredões (Fortaleza, for example, applies 70 dB day and 60 dB night limits outside venues, with fines and seizure of the equipment), so respect curfew and boundary limits. Fly the subs or set them up as a cardioid array where possible, offer earplugs, and limit your own exposure."
     },
     {
       "label": "Studio / streaming:",
@@ -303,11 +303,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Keep the swing: avoid quantizing percussion layers onto a straight grid that kills the tamborzão’s (funk beat’s) push.",
+      "text": "Keep the swing: avoid quantizing percussion layers onto a straight grid, which kills the push of the tamborzão (the funk drum-machine beat).",
       "bullet": true
     },
     {
-      "text": "Don’t over-reverb the MC; dry and loud is the sound, effects only on throws.",
+      "text": "Don’t over-reverb the MC; dry and loud is the sound, with effects only on throws.",
       "bullet": true
     },
     {

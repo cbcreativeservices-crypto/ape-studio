@@ -59,13 +59,13 @@ export const CSN_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: BOTH },
     drawn: { side: { u0: R - 30, u1: R + 80, v0: RIM_Y - 75, v1: RIM_Y - 25 }, top: { u0: R - 30, u1: R + 80, v0: -110, v1: 110 } },
     start: { p: { x: R + 40, y: RIM_Y - 50, z: 0 }, az: 0, el: -15 },
-    tendency: 'More direct detail and less room: crisp strokes and more of the snares’ edge. Rolls can sound less smooth this close — check a soft roll, not only an accent.',
+    tendency: 'More direct detail and less room: the stick strokes sound close and crisp. Rolls can sound less smooth this close — check a soft roll, not only an accent.',
     checks: ['The whole stick path, with the player playing the passage', 'A soft roll and the loudest accent', 'Other percussion and monitors nearby'],
   },
   {
     id: 'csn.whole',
     label: 'A little farther, toward the center',
-    band: 'Start about 10 cm (4 in) or a little more from the drum, angled toward the center of the head.',
+    band: 'Start about 10 cm (4 in) or a little more from the rim, angled toward the center of the head.',
     kind: 'trial',
     src: 'S-SM57-ART',
     quote: 'placing the mic a good 4 inches away from the snare and angled toward the center will ensure you capture the whole drum sound',
@@ -79,7 +79,7 @@ export const CSN_ZONES: DocumentedZone[] = [
     drawn: { side: { u0: R - 20, u1: R + 160, v0: RIM_Y - 160, v1: RIM_Y - 100 }, top: { u0: R - 20, u1: R + 160, v0: -150, v1: 150 } },
     start: { p: { x: R + 60, y: RIM_Y - 120, z: 0 }, az: 0, el: -30 },
     tendency: 'More of the whole drum — head, shell and snares together — with a little more room and nearby percussion than the close spot.',
-    checks: ['Clearance from the sticks at every stroke', 'Roll continuity against attack', 'Spill from cymbals and timpani'],
+    checks: ['Clearance from the sticks at every stroke', 'Whether rolls stay smooth and strokes stay clear', 'Spill from cymbals and timpani'],
   },
   {
     id: 'csn.broad',
@@ -97,7 +97,7 @@ export const CSN_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: BOTH },
     drawn: { side: { u0: R, u1: R + 450, v0: -650, v1: -250 }, top: { u0: R, u1: R + 450, v0: -320, v1: 320 } },
     start: { p: { x: 300, y: -380, z: 200 }, az: -34, el: -46 },
-    tendency: 'A more balanced drum-and-room picture, closer to what the ensemble mics hear — with more bleed and less gain before feedback on a loud stage.',
+    tendency: 'A more balanced drum-and-room picture, closer to what the ensemble mics hear — with more spill and less gain before feedback on a loud stage.',
     checks: ['Quiet rolls and accents, not one loud hit', 'How much of the neighbors it hears', 'Whether the main pickup already does this job'],
   },
   {
@@ -116,7 +116,7 @@ export const CSN_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: BOTH },
     drawn: { side: { u0: R - 60, u1: R + 70, v0: D + 30, v1: D + 80 }, top: { u0: R - 60, u1: R + 70, v0: -110, v1: 110 } },
     start: { p: { x: R + 20, y: D + 55, z: 0 }, az: 0, el: 19 },
-    tendency: 'More of the snares’ buzz — and of the stand, the throw-off and the floor. Try it only if it earns its channel next to the top mic.',
-    checks: ['The stand, the throw-off lever and the cables', 'Both mics together in mono, both polarity states', 'Hiss and spill against what it adds'],
+    tendency: 'More of the snares’ buzz — and of the stand, the throw-off and the floor. Keep it only if it is worth its own channel next to the top mic.',
+    checks: ['The stand, the throw-off lever and the cables', 'Both mics together in mono, both polarity states', 'Whether it adds more than hiss and spill'],
   },
 ];

@@ -103,7 +103,7 @@ export function Ch13Apply({ ctx }: ChapterProps) {
     ]
     : figure === 'third' ? [
       { k: 'THIRD', v: `${thirdCents.toFixed(2)} ¢`, tint: done[3] ? colors.green : colors.cyanBright, caption: 'size of third' },
-      { k: '4 × RATIO', v: (4 * thirdRatio).toFixed(4), tint: Math.abs(thirdErr) < 0.05 ? colors.green : undefined, caption: 'four of them' },
+      { k: '4 × RATIO', v: (4 * thirdRatio).toFixed(4), tint: Math.abs(thirdErr) < 0.05 ? colors.green : undefined, caption: 'aim for 5' },
       { k: 'FROM 5/4', v: Math.abs(thirdErr) < 0.05 ? '0 ¢' : `${thirdErr > 0 ? '+' : ''}${thirdErr.toFixed(2)} ¢`, tint: Math.abs(thirdErr) < 0.05 ? colors.green : Math.abs(thirdErr) < 8 ? colors.gold : colors.orange, caption: 'off pure third' },
       doneCell,
     ]
@@ -172,18 +172,18 @@ export function Ch13Apply({ ctx }: ChapterProps) {
   ];
 
   const caption: Record<Figure, string> = {
-    fold: 'Challenge 1 on the display: press ×2 or ÷2 until 9/4 sits in the comparison octave. Ride FIGURE for challenges 4 and 6; the rest read below.',
-    third: 'Challenge 4 on the display: ride THIRD until the third’s 4th harmonic meets the root’s 5th — 4 × ratio = 5. Double-tap the lane for 400 ¢.',
-    emoves: 'Challenge 6 on the display: PLAY each E over the same fixed C, then answer what moved.',
+    fold: 'Challenge 1 on the display: press ×2 or ÷2 until 9/4 sits in the comparison octave. Ride FIGURE for challenges 4 and 6; the others are in the text below.',
+    third: 'Challenge 4 on the display: ride THIRD until the third’s 4th harmonic meets the root’s 5th harmonic — 4 × ratio = 5. Double-tap the lane for 400 ¢.',
+    emoves: 'Challenge 6 on the display: PLAY each E over the same fixed C, then answer the question about what changed.',
   };
 
   return (
     <TuningRackLayout ctx={ctx} rack={{ size: 'M', initialParam: 'figure', hideDragTag: true, bezel, stage, params }} caption={caption[figure]}>
-      <Lead>Six short challenges. Each one is something you did earlier — now do it on purpose.</Lead>
+      <Lead>Here are six short challenges. Each one uses something you did earlier in this lab. Now do it on your own.</Lead>
       <Text style={styles.progress}>{done.filter(Boolean).length} {done.filter(Boolean).length === 1 ? 'challenge' : 'challenges'} complete</Text>
 
       <Eyebrow>1 · NORMALIZE</Eyebrow>
-      <Prompt>Fold 9/4 into one octave — FIGURE 1 · FOLD, then ×2 / ÷2.</Prompt>
+      <Prompt>Fold 9/4 into one octave. Set FIGURE to FOLD, then press ×2 or ÷2.</Prompt>
       {/* The ✓ reads the CURRENT value (audit B5): after RESET, 9/4 is not inside. */}
       <Card tone={c1In ? 'ok' : 'plain'}>
         <MathLine>current: {fracLabel(c1)}{c1In ? ' ✓ inside 1 ≤ r < 2' : ''}</MathLine>
@@ -205,23 +205,23 @@ export function Ch13Apply({ ctx }: ChapterProps) {
         );
       })}
 
-      <Eyebrow>3 · IDENTIFY NON-CLOSURE</Eyebrow>
+      <Eyebrow>3 · NAME THE GAP</Eyebrow>
       <UnderstandingCheck
         question="Twelve pure fifths and seven octaves do not meet. What is the gap called, and how big is it?"
-        options={['The syntonic comma, about 21.51 cents', 'The Pythagorean comma, about 23.46 cents', 'The wolf fifth, about 36 cents wide', 'Rounding error, about 1 cent']}
+        options={['The syntonic comma, about 21.51 cents', 'The Pythagorean comma, about 23.46 cents', 'The wolf fifth, about 36 cents too wide', 'Rounding error, about 1 cent']}
         correct={1}
         explain={`The Pythagorean comma: (3/2)¹² ÷ 2⁷ = ${PYTHAGOREAN_COMMA.exactLabel} ≈ ${PYTHAGOREAN_COMMA.cents.toFixed(2)} cents.`}
         wrong={[
-          'The syntonic comma (81/80) is the gap between a Pythagorean third and a Just third — a different mismatch, from Spot the Difference.',
+          'The syntonic comma (81/80) is the gap between a Pythagorean third and a Just third — a different mismatch, from the chapter Spot the Difference.',
           undefined,
-          'The wolf is where MEANTONE parks its leftover: about 36 ¢ wider than a pure fifth. Twelve PURE fifths miss by a comma, not by 36 ¢.',
-          'The Circle Does Not Close: 3¹² and 2¹⁹ are different whole numbers. Nothing was rounded, and the gap is far more than a cent.',
+          'The wolf is the one fifth in MEANTONE that takes the leftover, so it is about 36 ¢ wider than a pure fifth. Twelve PURE fifths miss by a comma, not by 36 ¢.',
+          'Look back at the chapter The Circle Does Not Close: 3¹² and 2¹⁹ are different whole numbers. Nothing was rounded, and the gap is far more than a cent.',
         ]}
         onCorrect={() => mark(2)}
       />
 
       <Eyebrow>4 · ALIGN THE THIRD</Eyebrow>
-      <Prompt>Adjust the major third until 4 × third ratio = 5 — FIGURE 4 · THIRD, then ride THIRD.</Prompt>
+      <Prompt>Set FIGURE to THIRD, then ride THIRD to adjust the major third until 4 × its ratio = 5.</Prompt>
       <Card tone={done[3] ? 'ok' : 'plain'}>
         <MathLine>third = {thirdCents.toFixed(2)} ¢ → ratio {thirdRatio.toFixed(6)} → 4 × ratio = {(4 * thirdRatio).toFixed(4)}</MathLine>
         {done[3] ? <Text style={styles.ok}>✓ 5/4 — the fourth harmonic of the third meets the fifth harmonic of the root.</Text> : null}
@@ -242,8 +242,8 @@ export function Ch13Apply({ ctx }: ChapterProps) {
         onCorrect={() => mark(4)}
       />
 
-      <Eyebrow>6 · INTERPRET NOTE MOVEMENT</Eyebrow>
-      <Prompt>Keep C fixed and hear E at three sizes — FIGURE 6 · E MOVES, then PLAY — then explain what moved.</Prompt>
+      <Eyebrow>6 · HEAR E MOVE</Eyebrow>
+      <Prompt>C stays fixed while E changes. Set FIGURE to E MOVES, PLAY each of the three E’s, then answer the question.</Prompt>
       {/* NEW COPY — options rebalanced (the correct one was ~4× the length of
           the others) + per-distractor feedback. */}
       <UnderstandingCheck
@@ -255,7 +255,7 @@ export function Ch13Apply({ ctx }: ChapterProps) {
           'All three were called E. A name is a label; the systems disagree about the FREQUENCY the label gets.',
           undefined,
           'All three E’s sat in the same octave — 386, 400 and 408 ¢ above the same C. The differences are about 8 to 22 cents, not 1200.',
-          'Every clip plays at the same loudness. What differs is pitch, by ratio — not level.',
+          'Every clip plays at the same loudness. Only the pitch changes, not the level.',
         ]}
         onCorrect={() => mark(5)}
       />
@@ -266,10 +266,10 @@ export function Ch13Apply({ ctx }: ChapterProps) {
           {[
             'Intervals are frequency ratios.',
             'Octaves multiply frequency by 2.',
-            'Twelve pure fifths do not equal seven exact octaves.',
-            'Simple harmonic ratios can create exact alignment for selected intervals.',
-            'Temperaments redistribute tuning discrepancies according to musical goals.',
-            'Twelve-tone equal temperament uses twelve equal multiplicative steps.',
+            'Twelve pure fifths do not exactly equal seven octaves.',
+            'In selected intervals, simple whole-number ratios make some harmonics line up exactly.',
+            'Temperaments move the tuning mismatch around to suit a musical goal.',
+            'Twelve-tone equal temperament multiplies by the same ratio twelve times to reach the octave.',
           ].map((t, i) => <Text key={i} style={styles.keep}>{i + 1}. {t}</Text>)}
           <Body>Challenges complete. Use the chapter list at the top to review any chapter, or RETRY THE CHALLENGES to run them again.</Body>
           <Btn label="RETRY THE CHALLENGES" onPress={() => { setDone([false, false, false, false, false, false]); setC1(frac(9, 4)); setC1Hist([]); setPicks({}); setThirdCents(400); setFigure('fold'); }} />

@@ -21,6 +21,7 @@
  * at its blank value, and every example prints as before.
  *
  * Run: node --test --test-timeout=120000 test/stagePlotBoxesMore_20261113.test.ts
+ * (wording updated 2026-12-24, text audit)
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -379,7 +380,7 @@ describe('a sub-snake that feeds another box', () => {
     p = M.spAssignBox(p, input(p, 'Kick').id, { boxId: c.id, socket: 2 });
     assert.equal(M.spBoxPatchWords(p, input(p, 'Kick')), 'SB3 · 2, via SB2 · 6, then SB1 · 14');
     p = M.spSetBoxFeed(p, c.id, { boxId: sb2, first: 5, last: 5 });
-    assert.equal(M.spBoxPatchWords(p, input(p, 'Kick')), 'SB3 · 2 (past its feed to SB2)');
+    assert.equal(M.spBoxPatchWords(p, input(p, 'Kick')), 'SB3 · 2 (not carried to SB2)');
   });
 
   it('a loop is impossible: it is never offered, and refused if asked for', () => {

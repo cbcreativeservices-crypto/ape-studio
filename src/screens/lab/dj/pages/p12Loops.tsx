@@ -322,7 +322,7 @@ function PageLoops({ ctx }: { ctx: PageCtx }) {
       <Step n={1}>
         <Look>{LOOK}</Look>
         <P>HOT CUES are saved places on pads, LOOPS repeat a few beats of the grid, and BEAT JUMP moves in time by a set number of beats.</P>
-        <P>In this booth the SAMPLER lives in deck B’s software, so its sounds come out of channel 2 and obey its fader, CUE and crossfader side; and the player’s transport CUE (a place in the track) is not the mixer’s CUE (your headphones).</P>
+        <P>In this booth the SAMPLER lives in deck B’s software, so its sounds come out of channel 2 and obey its fader, CUE and crossfader side. Two buttons are called CUE: the player’s transport CUE returns to a place in the track, and the mixer’s CUE sends a channel to your headphones.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
@@ -337,7 +337,7 @@ function PageLoops({ ctx }: { ctx: PageCtx }) {
         <Do>Store a hot cue and jump to it, run a loop and exit it, beat jump, and preview a sample privately.</Do>
         <P>A loop of 8 or 16 beats is a common way to stretch an intro while you finish a blend — one idea among many. Experimentation is encouraged.</P>
         <GoalChips goals={goals.slice(0, 5)} latched={latched.slice(0, 5)} />
-        <Note tone="try">Try it: stretch an intro. Run an 8-beat loop on deck B and exit it so B’s next bar 1 lands on the start of one of deck A’s phrases (Screen 10’s A PHRASE count helps).</Note>
+        <Note tone="try">Try it: stretch an intro. Run an 8-beat loop on deck B and exit it so B’s next phrase starts together with one of deck A’s phrases (Screen 10’s A PHRASE count helps).</Note>
       </Step>
       <Step n={5}>
         <UnderstandingCheck
@@ -345,7 +345,7 @@ function PageLoops({ ctx }: { ctx: PageCtx }) {
           question="You press the CUE button on the player while the track is playing. What happens?"
           options={['The deck jumps back to its cue point and stops', 'The track goes into your headphones', 'A new hot cue is stored on the deck', 'The running loop exits and the track goes on']}
           correct={0}
-          explain="That is the TRANSPORT cue: playing, it returns to the cue point and pauses. Sending a channel to your headphones is the MIXER’s CUE button."
+          explain="That is the TRANSPORT cue: if the deck is playing, it returns to the cue point and pauses. Sending a channel to your headphones is the MIXER’s CUE button."
           wrong={[undefined, 'That is the mixer’s headphone CUE, on the channel strip.', 'Hot cues live on the numbered pads.', 'Loops exit with the loop EXIT key.']}
           onCorrect={() => setCheck(true)}
         />

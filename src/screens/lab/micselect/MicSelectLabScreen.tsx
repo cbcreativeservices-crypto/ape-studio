@@ -328,7 +328,7 @@ function TypesStep() {
               <Detail k={pair[1]} />
             </View>
           ) : (
-            <Text style={styles.hint}>{pair.length === 1 ? `Pick one more microphone to place beside ${MIC_TYPES.find((m) => m.key === pair[0])?.name ?? 'it'}.` : 'Pick two microphones to place them side by side.'}</Text>
+            <Text style={styles.hint}>{pair.length === 1 ? `Pick one more microphone to place beside the ${MIC_TYPES.find((m) => m.key === pair[0])?.name ?? 'first'} mic.` : 'Pick two microphones to place them side by side.'}</Text>
           )
         ) : sel ? (
           <View style={styles.detailCard}>
@@ -425,11 +425,11 @@ function PatternsStep() {
         {w > 0 ? <PolarStage w={w} h={H} pattern={pattern} verdictFor={verdictFor} /> : null}
       </View>
       <Text style={styles.stageCaption}>
-        Each dashed line runs from the mic toward one neighbor. Where it crosses the outline shows how much of that neighbor the
+        Each dashed line runs from the mic toward one sound source. Where it crosses the pattern’s outline shows how much of that source the
         mic hears; the dotted ring is full pickup.
       </Text>
       <View style={styles.detailCard}>
-        <Text style={styles.detailHead}>{`WHY DID YOU CHOOSE ${PATTERNS.find((p) => p.key === pattern)!.name.toUpperCase()}?`}</Text>
+        <Text style={styles.detailHead}>{`WHY WOULD YOU CHOOSE ${PATTERNS.find((p) => p.key === pattern)!.name.toUpperCase()}?`}</Text>
         {reasonRows.map((r) => (
           <Pressable
             key={r.key}
@@ -533,10 +533,10 @@ function CurvesStep() {
           options: ['A low-frequency rolloff', 'A presence peak around 5 kHz', 'A perfectly flat curve, since flat is best'],
           correctIdx: 0,
           reveal:
-            'The rumble sits below the useful voice band, so a curve that rolls off the lows removes the problem without touching the speech. Flat is not "best" — it is a CHOICE, and here it faithfully reproduces the rumble too.',
+            'The rumble sits below the useful voice band, so a curve that rolls off the lows removes the problem without touching the speech. A flat curve is not always best: here it would reproduce the rumble too.',
           why: {
             1: 'A presence peak lifts the band where speech is understood. Look at where the rumble sits on the axis: far below it.',
-            2: 'A flat curve passes everything as it is, the rumble included. Flat is a choice, not a fix.',
+            2: 'A flat curve passes everything as it is, so the rumble stays in the sound.',
           },
           hint: 'Look at where rumble lives on the frequency axis versus where speech does.',
         }}
@@ -647,7 +647,7 @@ function FormStep() {
   return (
     <View style={styles.stepGap}>
       <Text style={styles.body}>
-        The same hypothetical capsule in different physical designs becomes a different tool for a different job.
+        Imagine the same capsule in each of these bodies. Each one would be a different tool for a different job.
       </Text>
       {FORM_FACTORS.map((f) => (
         <View key={f.key} style={styles.formRow}>
@@ -672,7 +672,7 @@ function EnvStep() {
   const sc = ENV_SCENARIOS.find((s) => s.key === sel)!;
   return (
     <View style={styles.stepGap}>
-      <Text style={styles.body}>The SAME human voice, three different worlds. Watch the priorities move.</Text>
+      <Text style={styles.body}>The SAME human voice in three different places. Watch how the priorities change.</Text>
       <View style={styles.chipWrap}>
         {ENV_SCENARIOS.map((s) => (
           <Chip key={s.key} label={s.chip} active={sel === s.key} onPress={() => setSel(s.key)} />
@@ -740,10 +740,10 @@ function JobsStep() {
         onSolved={() => meetGoal('jobs')}
         spec={{
           question: 'Two mics: one labeled "vocal", one labeled "instrument". Which is right for a loud guitar cab?',
-          options: ['Whichever one’s specs handle the level and the tone', 'The "instrument" one, because its label says instruments', 'Not the "vocal" one: vocal mics never work on instruments'],
+          options: ['Whichever one’s specs suit the level and the tone', 'The "instrument" one, because its label says instruments', 'Not the "vocal" one: vocal mics never work on instruments'],
           correctIdx: 0,
           reveal:
-            'Marketing labels describe common use, not capability. The spec sheet decides: max SPL, pattern, response. Plenty of "vocal" mics are studio staples on cabs — read the numbers, not the box.',
+            'Marketing labels describe common use, not capability. The spec sheet decides: max SPL, pattern, response. Plenty of "vocal" mics are studio staples on cabs, so check the specs before you decide.',
           why: {
             1: 'A label describes common use, not what a mic can take. Which characteristics does a loud cab need?',
             2: 'Plenty of mics sold for vocals sit on loud cabs every day. What on the card above decides it?',
@@ -1029,14 +1029,14 @@ const STEPS: StepDef[] = [
     key: 'types',
     tag: 'MODULE 1',
     title: 'MEET THE MICROPHONE TYPES',
-    intro: 'What choices exist? Recognize the major categories and their broad practical differences.',
+    intro: 'What kinds of mics are there? Get to know the main types and how they differ in use.',
     Body: TypesStep,
   },
   {
     key: 'chars',
     tag: 'MODULE 2',
     title: 'CHARACTERISTICS THAT MATTER',
-    intro: 'What makes microphones different — the foundation every later decision stands on.',
+    intro: 'Learn what makes one microphone different from another. Every later choice builds on this.',
     Body: CharsStep,
   },
   {
@@ -1050,28 +1050,28 @@ const STEPS: StepDef[] = [
     key: 'curves',
     tag: 'MODULE 4',
     title: 'FREQUENCY RESPONSE & TONAL CHARACTER',
-    intro: 'Learn to read a response curve the way you would read a spec sheet.',
+    intro: 'Learn to read a response curve and see how a mic will shape the sound.',
     Body: CurvesStep,
   },
   {
     key: 'spl',
     tag: 'MODULE 5',
     title: 'SENSITIVITY, NOISE & SPL',
-    intro: 'Can this microphone appropriately capture this source?',
+    intro: 'Can this microphone capture this source cleanly?',
     Body: SplStep,
   },
   {
     key: 'power',
     tag: 'MODULE 6',
     title: 'ACTIVE VS. PASSIVE / POWER',
-    intro: 'What does the microphone require from the rig?',
+    intro: 'What power does the microphone need from the rig (the mixer, recorder or interface it plugs into)?',
     Body: PowerStep,
   },
   {
     key: 'form',
     tag: 'MODULE 7',
     title: 'FORM FACTOR MATTERS',
-    intro: 'What physical design fits the job? Selection is not just electrical.',
+    intro: 'What physical design fits the job? A mic’s body can matter as much as its specs.',
     Body: FormStep,
   },
   {
@@ -1085,21 +1085,21 @@ const STEPS: StepDef[] = [
     key: 'jobs',
     tag: 'MODULE 9',
     title: 'APPLICATION EXPLORER',
-    intro: 'Organized by JOB, not by microphone: priorities first, characteristics second.',
+    intro: 'Pick a job first. Its priorities point to the characteristics the mic needs.',
     Body: JobsStep,
   },
   {
     key: 'challenge',
     tag: 'CHALLENGE',
     title: 'CHOOSE THE MICROPHONE',
-    intro: 'A realistic brief. Choose, justify — then one variable changes.',
+    intro: 'Read a realistic brief, choose a mic and say why. Then one condition changes.',
     Body: ChallengeStep,
   },
   {
     key: 'locker',
     tag: 'OPTIONAL',
     title: 'BUILD YOUR MIC LOCKER',
-    intro: 'Six slots, ten jobs — versatility is a characteristic too.',
+    intro: 'Fill six slots with mics that cover ten jobs. Versatility is a characteristic too.',
     Body: LockerStep,
   },
 ];
@@ -1297,7 +1297,7 @@ export function MicSelectLabScreen() {
  *  check as a CHECK row when questions are authored for this lab. */
 export function micSelEndUnits(hasCheck: boolean): LabEndUnit[] {
   const units: LabEndUnit[] = STEPS.map((st) => ({ id: st.key, label: st.title, detail: MICSEL_MISSING[st.key] }));
-  if (hasCheck) units.push({ id: UNDERSTANDING_UNIT, label: 'Check your understanding', kind: 'check', detail: 'Every answer correct — retry until you are.' });
+  if (hasCheck) units.push({ id: UNDERSTANDING_UNIT, label: 'Check your understanding', kind: 'check', detail: 'Get every answer right — retry as often as you need.' });
   return units;
 }
 
@@ -1305,9 +1305,9 @@ export function micSelEndUnits(hasCheck: boolean): LabEndUnit[] {
  *  2026-11-14, F9 phase 2, the S2 end-screen rule). The rule every row
  *  shares is said once, in MICSEL_HOW_IT_COUNTS. */
 export const MICSEL_MISSING: Readonly<Record<string, string>> = Object.fromEntries(
-  Object.entries(MICSEL_GOALS).map(([k, g]) => [k, `${k === 'locker' ? 'Optional, still counts. ' : ''}Still to do: ${g}.`]),
+  Object.entries(MICSEL_GOALS).map(([k, g]) => [k, `${k === 'locker' ? 'Optional, but it still counts toward LAB COMPLETE. ' : ''}Still to do: ${g}.`]),
 );
-export const MICSEL_HOW_IT_COUNTS = 'A module counts once its own goal is met (a reading module, once you press NEXT at its foot). Opening it does not count it. The check counts once every answer is right.';
+export const MICSEL_HOW_IT_COUNTS = 'A module counts once you meet its goal. A reading module counts once you press NEXT at the bottom. Just opening a module is not enough. The check counts once every answer is right.';
 
 /** Lessons opened (device progress) plus the check once it is banked. */
 export function micSelEndCleared(visited: ReadonlySet<string>, banked: ReadonlySet<string>): ReadonlySet<string> {

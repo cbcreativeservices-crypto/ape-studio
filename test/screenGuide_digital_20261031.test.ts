@@ -14,6 +14,7 @@
  *   6. chip decision pinned: Digital Audio is a CONCEPT lab (exact sampling /
  *      quantization math and disclosed illustrative models — no live mic, no
  *      real-world measurement), so neither header renders AccuracyNote.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -335,8 +336,8 @@ describe('6. chip decision: Digital Audio is a CONCEPT lab — no accuracy chip'
     const t = (DIGITAL_HOME_GUIDE as unknown as Guide).teaches.join(' ');
     assert.match(t, /exact math/i);
     // The honesty note moved to WHAT YOU'RE SEEING (copy audit 2026-11-10: TEACHES is audio knowledge only).
-    assert.doesNotMatch(t, /scenes are illustrations/);
-    assert.match((DIGITAL_HOME_GUIDE as unknown as { seeing: string[] }).seeing.join(' '), /The level, float and jitter scenes are illustrations for comparing settings\./);
+    assert.doesNotMatch(t, /(?:scenes|pictures)[^.]* are illustrations/);
+    assert.match((DIGITAL_HOME_GUIDE as unknown as { seeing: string[] }).seeing.join(' '), /The pictures in Modules 5, 6 and 8 are illustrations for comparing settings\./);
     assert.match(MODS.adc.seeing.join(' '), /far louder than a real converter’s, so use SNR to compare settings, not as a real figure/);
   });
   it('the what’s-left guide card is titled WHAT’S LEFT on both hosts, not the module/lab title', () => {

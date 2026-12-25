@@ -13,6 +13,7 @@ const RAW = buildGuitarModel({
   variants: C03_VARIANTS,
   defaultVariant: 'lap',
   partWords: {
+    top: { label: 'top', short: 'top', role: 'The front of the body, around the coverplate. The bridge does not stand on it: the bridge stands on the metal cone, and the cone makes most of the sound.' },
     sides: { label: 'body', short: 'body', role: 'The body around the cone. Its sound ports and the coverplate let the cone’s sound out.' },
   },
 });

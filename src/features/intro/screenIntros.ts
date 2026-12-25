@@ -340,7 +340,7 @@ export const SCREEN_INTROS: Record<
       'Use FILTER to choose which parts of each definition appear when you reveal a card. Use the BEG, INT, ADV (beginner, intermediate, advanced), ' +
       'KNOWN, Bookmarks and Custom list buttons to choose which cards are in your deck. Build a flashcard deck ' +
       'that’s tailored to your learning goals.',
-    button: 'Got It',
+    button: 'Got it',
   },
   // T3 — first category long-press, or ~45s in (final copy, user-provided
   // 2026-07-18; "Flagged" → "Bookmarks" to match the app).
@@ -348,11 +348,11 @@ export const SCREEN_INTROS: Record<
     placeholder: false,
     title: 'Power Features',
     body:
-      'Unlock additional ways to organize and study.\n\n' +
+      'Here are more ways to organize your cards and study.\n\n' +
       'Press and hold any category button—BEG, INT, ADV, KNOWN, Bookmarks or Custom list—to view everything ' +
       'inside that category. From there, you can review terms and add them to Known, Bookmarks or your Custom ' +
       'list.\n\n' +
-      'Mark terms as Known as you master them, and use Bookmarks or Custom categories to create personalized ' +
+      'Mark terms as Known as you master them, and use Bookmarks or your Custom list to create your own ' +
       'study collections.',
     button: 'Got it',
   },
@@ -369,7 +369,7 @@ export const SCREEN_INTROS: Record<
       '•  Compression, limiting, gating → Dynamics — Compression, Limiting & Gating (Core)\n' +
       '•  Reverb → Reverb\n' +
       '•  Delay & echo → Delay & Time-Based Effects\n\n' +
-      'Every term is grouped into the topic that covers it specifically and completely. You can look up any term in the Glossary.',
+      'Each term is in the topic that covers it most fully. You can look up any term in the Glossary.',
     button: 'Got it',
   },
   glossary: {
@@ -393,7 +393,7 @@ export const SCREEN_INTROS: Record<
       // Popup review 2 D2 (2026-10-27): the list has no unlock order. Since
       // D12 (2026-10-27) it has scenarios and its own practice quiz too
       // (studyGate customListMethods() / customListHasQuiz()).
-      'Your deck sits on the Study Dashboard like a topic of its own. You can study it with flashcards, fill-in-the-blank, matching and scenarios, and every method is open from the start. Once it holds 30 terms you can also take a practice quiz on it, not counted toward anything.\n\n' +
+      'Your deck sits on the Study Dashboard like a topic of its own. You can study it with flashcards, fill-in-the-blank, matching and scenarios, and every method is open from the start. Once it holds 30 terms, you can also take a practice quiz on it. The practice quiz does not count toward anything.\n\n' +
       // 2026-10-19: the list is ALWAYS on the Study dashboard now (no LOAD step).
       'It is always on your Study Dashboard: open Study and turn the topic dial to My Custom List.\n\n' +
       'Use it for terms you find difficult, words from a class or a job, or anything you want to practice.',

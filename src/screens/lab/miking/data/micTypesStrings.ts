@@ -28,6 +28,6 @@ export const STRINGS_MIC_TYPES = {
     clip: { reach: placeholder(200, 'the clip’s gooseneck reach from the body’s edge to the capsule') },
     examples: [{ model: 'DPA 4099 on the GC4099 / VC4099 clips', fact: 'supercardioid; GC4099 fits a body "between 35 mm (1.4 in) and 122 mm (4.8 in)" deep; VC4099 35–55 mm.', src: 'DPA-MOUNT' }],
     art: 'gooseneck',
-    blurb: 'A tiny condenser on a short gooseneck, held by a clip on the body’s edge: it moves with the instrument. Needs phantom power. Only a clip made for this body depth, and only with the owner’s OK.',
+    blurb: 'A tiny condenser on a short gooseneck, held by a clip on the body’s edge: it moves with the instrument. Needs phantom power. Use only a clip made for this body depth, and only with the owner’s OK.',
   },
 } satisfies Record<string, MicType>;

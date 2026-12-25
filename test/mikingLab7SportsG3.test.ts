@@ -11,6 +11,8 @@
  * the channel counts come from the role table (4 = 1 + 1 + 2, 14 = 2 + 4 +
  * 4 + 4), the M/S mono sum is the Mid at every width, and no pitch number is
  * ever drawn.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
@@ -231,7 +233,7 @@ describe('Lab 7 part 2, group 3: registry and validity', () => {
   it('the safety words reach the lessons: lightning everywhere, the horse rule on B16', () => {
     for (const id of G3) assert.match(lessonById(id)!.accuracyDetail, /30 minutes after the last thunder/);
     assert.match(SPORTS_SAFETY.animals.text, /No mic on a horse, its tack or its rider/);
-    assert.ok(lessonById('B16')!.scenarios.some((s) => /horse|bridle/.test(s.prompt) && /Never a mic on a horse/.test(s.explain)));
+    assert.ok(lessonById('B16')!.scenarios.some((s) => /horse|bridle/.test(s.prompt) && /Never put a mic on a horse/.test(s.explain)));
   });
 });
 

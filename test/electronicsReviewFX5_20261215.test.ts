@@ -12,6 +12,7 @@
  *   • Lesson 15 uses Lesson 6's meaning of RMS, gives real mic and line levels, says the interference is
  *     simplified and that a pickup needs no power, and a guide step reaches SOURCES DIFFERENT;
  *   • the wording fixes, line by line.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -185,7 +186,7 @@ describe('FX5: Lesson 14', () => {
     const power = LESSON_14.interaction.controls.find((c: AnyRec) => c.id === 'power');
     assert.match(power.note, /and the signal generator’s output\.$/);
     assert.match(LESSON_14.interaction.states.find((s: AnyRec) => s.id === 'e14_off').caption, /^The supply and the signal generator are off\./);
-    assert.match(LESSON_14.points[3], /The room it has before them is its headroom\./);
+    assert.match(LESSON_14.points[3], /The output can never go past its limits\. The room between the signal’s peaks and those limits is called headroom\./);
     assert.match(LESSON_14.tour.find((t: AnyRec) => t.id === 't_readouts').says, /IN PK, ASKS PK and OUT PK show each peak \(PK\)\./);
     assert.doesNotMatch(LESSON_14.checks[0].prompt, /±4 V/);
     assert.match(LESSON_14.checks[0].prompt, /on this bench’s ±5 V rails/);
@@ -196,7 +197,7 @@ describe('FX5: Lesson 15', () => {
   it('EX-D-009 / CG-3-032 / EX-D-013 / CG-3-034: RMS as Lesson 6 means it; real mic and line levels', () => {
     assert.match(LESSON_06.points[0], /RMS \(root mean square\) is the steady direct current \(DC\) voltage that would heat a resistor just as much/);
     assert.match(LESSON_15.points[0], /RMS \(root mean square: the steady DC voltage that would heat a resistor just as much\)/);
-    assert.match(LESSON_15.points[0], /a few millivolts, and a line output \(the level gear sends from one unit to the next\) a much larger one, about 0\.3 V to 1\.2 V RMS/);
+    assert.match(LESSON_15.points[0], /a few millivolts\. A line output, which sends the signal from one piece of gear to the next, gives a much larger one, about 0\.3 V to 1\.2 V RMS/);
     assert.match(LESSON_15.points[0], /blocks steady direct current, DC/);
     assert.doesNotMatch(JSON.stringify(LESSON_15), /average level a meter reads/);
   });
@@ -219,7 +220,7 @@ describe('FX5: Lesson 15', () => {
     assert.deepEqual(m.states, ['e15_sum_different']);
     const bez = Object.fromEntries(m.bezel.map((b: AnyRec) => [b.k, b.v]));
     assert.deepEqual([bez['OUT RMS'], bez['IN STEP']], ['100 mV', '141.4 mV']);
-    assert.match(walk(LESSON_15, 'sources_different').notice, /OUT RMS reads 100 mV, against IN STEP 141\.4 mV/);
+    assert.match(walk(LESSON_15, 'sources_different').notice, /OUT RMS reads 100 mV\. IN STEP reads 141\.4 mV/);
   });
 
   it('EX-D-012 / CG-3-021 / CG-3-030: glow, volts tags, scope traces and flags, PICKUP frame and OUT have KEY lines, lit exactly when drawn', () => {
@@ -249,7 +250,7 @@ describe('FX5: Lesson 15', () => {
   it('CG-3-033, CG-3-035, CG-3-036, CG-3-037, CG-3-038: the wording', () => {
     assert.match(LESSON_15.points[1], /for a sine, the same as shifting it half a cycle, 180°/);
     assert.match(LESSON_15.points[4], /phantom power \(the DC that powers some microphones over the same two signal wires\)/);
-    assert.match(LESSON_15.points[5], /sort their output stages into classes \(A, B, AB and D\) by how they use their transistors/);
+    assert.match(LESSON_15.points[5], /are grouped into classes \(A, B, AB and D\) by how their output stages use their transistors/);
     assert.match(LESSON_15.points[5], /an op-amp with its output wired straight back to its − input/);
     assert.match(LESSON_15.figure.key[keyAt(LESSON_15, /^HOT, COLD:/)], /\(pins 2 and 3 of an XLR cable\)/);
     assert.match(walk(LESSON_15, 'view_loading').notice, /LEVEL reads −6\.02 dB/);
@@ -299,7 +300,7 @@ describe('FX5 round 3 (EWREV2_EX2-B, EWREV2_CG2-B, EWWALK_WK-C)', () => {
   it('EX2-B-12 / CG2-B-10: C is a capacitor, RB a resistor, and only RB holds the + input at MID', () => {
     assert.match(LESSON_14.figure.key[keyAt(LESSON_14, /^C, RB/)], /the capacitor C passes the signal.*the resistor RB holds the \+ input at MID/);
     const n = walk(LESSON_14, 'circuit_single').notice;
-    assert.match(n, /RB holds the \+ input at MID 2\.5 V, halfway up the rail, C passes the signal in, and R1 runs from the − input to MID\./);
+    assert.match(n, /RB holds the \+ input at MID 2\.5 V, halfway up the rail\. C passes the signal in, and R1 runs from the − input to MID\./);
     assert.doesNotMatch(n, /C and RB hold/);
   });
 
@@ -313,7 +314,7 @@ describe('FX5 round 3 (EWREV2_EX2-B, EWREV2_CG2-B, EWWALK_WK-C)', () => {
 
   it('CG2-B-12: input_500 says "control", and why 500 mV comes before SINGLE SUPPLY', () => {
     const s = walk(LESSON_14, 'input_500');
-    assert.match(s.notice, /The INPUT control in the dock shows/);
+    assert.match(s.notice, /The INPUT control shows the level the generator will give/);
     assert.match(s.why, /^The next step picks SINGLE SUPPLY, which the bench refuses at INPUT 3 V/);
     const refused = M14.model14({ ...M14.START_14, circuit: 'single_supply', input: '3_v' });
     assert.ok(refused.states.includes('e14_single_refused'));
@@ -342,7 +343,7 @@ describe('FX5 round 3 (EWREV2_EX2-B, EWREV2_CG2-B, EWWALK_WK-C)', () => {
     const b15 = M15.model15({ ...M15.START_15, phase: '180_deg', sources: 'different' }).bezel;
     for (const k of ['OUT RMS', 'IN STEP']) assert.ok(keyPx(k) <= room(b15, k), `${k} ${keyPx(k).toFixed(1)} > ${room(b15, k).toFixed(1)}`);
     assert.match(walk(LESSON_13, 'signal_small').notice, /^IB SWING reads/);
-    assert.match(walk(LESSON_15, 'sources_different').notice, /OUT RMS reads 100 mV, against IN STEP 141\.4 mV/);
+    assert.match(walk(LESSON_15, 'sources_different').notice, /OUT RMS reads 100 mV\. IN STEP reads 141\.4 mV/);
   });
 });
 describe('FX5 round 4 (EWWALK2_WK2-B)', () => {
@@ -410,7 +411,7 @@ describe('FX5 round 5 (EWWALK3_WK3-B, EWWALK3_WK3-D)', () => {
     const texts = [JSON.stringify(LESSON_15), JSON.stringify(GUIDE_15), read('benches/lesson15Model.ts')];
     for (const t of texts) assert.doesNotMatch(t, /\bDIFFERENTIAL\b/);
     assert.equal(walk(LESSON_15, 'view_differential').do, 'Tap VIEW and pick BALANCED.');
-    assert.match(LESSON_15.tour.map((t: AnyRec) => t.says).join(' '), /VIEW also shows BALANCED, a balanced line into a differential receiver, with NOISE/);
+    assert.match(LESSON_15.tour.map((t: AnyRec) => t.says).join(' '), /VIEW also has BALANCED \(a balanced line into a differential receiver, with the NOISE control\)/);
     const noise = M15.CONTROLS_15.find((c: AnyRec) => c.id === 'noise');
     assert.equal(noise.lockedWhen(M15.START_15), 'NOISE belongs to the BALANCED view. Pick VIEW BALANCED first.');
   });

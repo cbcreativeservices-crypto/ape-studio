@@ -20,8 +20,8 @@ export const LESSON_04: LessonDef = {
   purpose:
     '“Ground” means several different things in audio and power. Knowing which path does which job is what keeps a noise fix from removing someone’s protection.',
   points: [
-    'Line (L) and neutral (N) carry the normal load current. Neutral carries current too and can be hazardous. It is never touched, and it is never used in place of a ground.',
-    'Protective earth (PE) is a protective path, not a load return. In normal use it carries at most a small leakage current: a tiny current that seeps through equipment filters and insulation. In a fault it carries the fault current back to the source (the supply that feeds the building) so a breaker or fuse can disconnect.',
+    'Line (L) and neutral (N) carry the normal load current. Because neutral carries current, it can be hazardous too. It is never touched, and it is never used in place of a ground.',
+    'Protective earth (PE) is a protective path, not a load return. In normal use it carries at most a small leakage current: a tiny current that seeps through equipment filters and insulation. In a fault it carries the fault current back to the source (the supply that feeds the building) so a breaker or fuse can switch the power off.',
     'Chassis, signal reference (the 0 V point the audio signal is measured from) and cable shield may be connected inside equipment by the maker’s design, but they are not automatically the same thing as PE, or as each other.',
     'A grounding electrode (a ground rod in the soil) is not, on its own, a path that lets a large fault current flow. Fault current returns to its source through the protective conductors; it does not simply vanish into the ground.',
     'Where neutral and PE are joined depends on the supply system and local rules. That is set by qualified people at the source, never done at equipment or outlets.',
@@ -53,7 +53,7 @@ export const LESSON_04: LessonDef = {
       {
         id: 'case',
         label: 'CASE',
-        note: 'Tap key: NORMAL, FAULT (PE INTACT), PE MISSING or CLASS II. A read-only comparison.',
+        note: 'Tap key: NORMAL, FAULT (PE INTACT), PE MISSING or CLASS II. It only changes the picture.',
       },
     ],
     states: [
@@ -61,13 +61,15 @@ export const LESSON_04: LessonDef = {
         id: 'normal',
         label: 'Normal operation',
         caption:
-          'Current flows out on L, through the load, and back on N to the source. PE carries no load current, at most a small leakage.',
+          'Current flows out on L, through the load, and back on N to the source. PE carries no load current, only a small leakage current at most.',
       },
       {
         id: 'fault_pe',
         label: 'Insulation fault, PE intact',
         caption:
           'Damaged insulation lets L touch the metal chassis. Fault current flows through the chassis and PE back to the source, and the breaker or fuse may disconnect the supply if the fault path and the protective device are adequate. Until the supply disconnects, the grounded metal can still carry a dangerous voltage.',
+        alert:
+          'STOP WORK. Do not touch the equipment. Keep others away and tell the person responsible for power. The device stays out of service until a qualified person repairs or replaces it.',
       },
       {
         id: 'pe_missing',
@@ -103,7 +105,7 @@ export const LESSON_04: LessonDef = {
         {
           id: 'c_pe',
           text: 'PE, the protective earth',
-          why: 'Right. PE carries fault current back to the source so the protective device can disconnect.',
+          why: 'Right. PE carries fault current back to the source so the breaker or fuse can switch the power off.',
         },
       ],
       correctId: 'c_pe',
@@ -120,7 +122,7 @@ export const LESSON_04: LessonDef = {
         {
           id: 'b_keep',
           text: 'Keep using it for now; the buzz is a signal problem, so the power cord can wait until after the show is over and all of the gear is packed away',
-          why: 'A damaged ground pin is a power-safety defect whatever the buzz is doing. The cord leaves service.',
+          why: 'A damaged ground pin is a power-safety defect whatever the buzz is doing. Take the cord out of service.',
         },
         {
           id: 'c_helps',
@@ -164,7 +166,7 @@ export const LESSON_04: LessonDef = {
       title: 'Why the soil is not the return path',
       body: [
         'A grounding electrode connects the electrical system to the soil, which helps with things such as lightning and keeping voltages stable.',
-        'But soil has far too much resistance to carry a fault current large enough to operate a breaker quickly. The path that lets a large fault current flow quickly is the protective conductor network back to the source.',
+        'But soil has far too much resistance to carry a fault current large enough to trip a breaker quickly. The path that lets a large fault current flow quickly is the protective conductor network back to the source.',
       ],
     },
     {

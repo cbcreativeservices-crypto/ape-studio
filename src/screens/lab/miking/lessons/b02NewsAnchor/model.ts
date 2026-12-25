@@ -79,7 +79,7 @@ const boomSpec = (id: string, variants: string[], d: number, band: string): Voic
   micTypeIds: ['shotgunShort', 'compactHyper'],
   variants,
   start: { d: [d, d + 40, d + 80, d + 150, d + 250, d + 350], deg: 45, spread: 12, at: 'mouth' },
-  tendency: 'The anchor’s voice from above, with no clothing noise and some of the room — the program’s natural perspective. A lean back or a swivel leaves it; the guest is off its axis.',
+  tendency: 'The anchor’s voice from above, with some of the room and no clothing noise — a natural sound for the program. The voice moves off the boom’s axis when the anchor leans back or swivels, and the guest is off its axis too.',
   checks: ['The widest frame and every camera: no mic, arm or shadow in the picture', 'A lean back and a turn to the guest', 'The stand and its arm set up and secured before anyone sits'],
 });
 
@@ -97,15 +97,15 @@ const GOOSE: VoiceZoneSpec = {
   micTypeIds: ['bcGoose', 'bcGooseSuper'],
   mount: 'clip',
   start: { d: [250, 240, 260, 230, 270], deg: 20, at: 'mouth' },
-  tendency: 'Closer to the mouth than a mic on the desk, and away from the desk’s activity — but visible, and the anchor may turn or lean out of its axis. Its raised capsule hears the desk’s bounce.',
+  tendency: 'Closer to the mouth than a mic lying on the desk, and farther from the papers and hands — but visible, and the anchor may turn or lean off its axis. Its raised capsule hears the desk’s bounce.',
   checks: ['The shot: is the hardware acceptable?', 'Taps, paper and typing through the base', 'A turn to the guest and a lean back'],
 };
 
 export const B02_ZONES: DocumentedZone[] = [
-  atPlace(lavSpec('b2.lav', 'On the anchor’s sternum, in the center', 'After our research, here is where we suggest you begin: with the anchor’s agreement, a small omni lav on a firm clothing edge over the middle of the chest — about 12–25 cm (5–10 in) from the lips — clear of hair, jewelry and the jacket’s movement.', 'One steady distance however the camera frames them, a natural voice from below the chin — quieter when the head turns, and it hears the clothes.', ['Facing the camera, turning to the guest, reading down', 'Rubbing, the tie, the jacket, the earpiece cable', 'The broadcast loop and the cable secured lower down']), LAV_A.at),
+  atPlace(lavSpec('b2.lav', 'On the anchor’s sternum, in the center', 'After our research, here is where we suggest you begin: with the anchor’s agreement, a small omni lav on a firm clothing edge over the middle of the chest — about 12–25 cm (5–10 in) from the lips — clear of hair, jewelry and the jacket’s movement.', 'A natural voice, heard from below the chin at the same distance in every shot — but quieter when the head turns, and with some noise from the clothes.', ['Facing the camera, turning to the guest, reading down', 'Rubbing from the tie, the jacket or the earpiece cable', 'The broadcast loop and the cable secured lower down']), LAV_A.at),
   atPlace(lavSpec('b2.concealed', 'Hidden under the shirt, on the sternum', 'Only after the visible place works: the same lav under one layer of the shirt, in a concealer made for it, with the anchor’s agreement and wardrobe’s — an opening kept for the sound.', 'Invisible in any shot — but the cloth over it can dull the top end and rub. Compare it with the visible place at matched loudness; keep the visible lav or the boom ready.', ['The visible place first, then the hidden one, at matched loudness', 'Scratching through the whole movement', 'Nothing over the capsule’s opening'], ['close', 'twoShot']), LAV_A.at),
-  atPlace(boomSpec('b2.boom', ['close'], BOOM_CLOSE.d, `For a stationary interview, the program mic can be a fixed boom: just above the widest frame and a little in front, aimed at the mouth — the tube’s tip about 15 cm clear of the edge, its capsule here about ${cm(BOOM_CLOSE.d)} cm from the lips. Set up and secured by trained crew.`), BOOM_CLOSE.p),
-  atPlace(boomSpec('b2.boom.two', ['twoShot', 'public'], BOOM_TWO.d, `In the two-shot the frame’s top is higher: the fixed boom just above it, aimed at the anchor’s mouth — its capsule about ${cm(BOOM_TWO.d)} cm away, farther than in the close shot.`), BOOM_TWO.p),
+  atPlace(boomSpec('b2.boom', ['close'], BOOM_CLOSE.d, `For a stationary interview, the program mic can be a fixed boom: just above the widest frame and a little in front of the anchor, aimed at the mouth — the tube’s tip about 15 cm clear of the edge, its capsule here about ${cm(BOOM_CLOSE.d)} cm from the lips. The stand is set up and secured by trained crew before anyone sits beneath it.`), BOOM_CLOSE.p),
+  atPlace(boomSpec('b2.boom.two', ['twoShot', 'public'], BOOM_TWO.d, `In the two-shot the frame’s top is higher, so the fixed boom sits just above it, aimed at the anchor’s mouth. Its capsule is about ${cm(BOOM_TWO.d)} cm away, farther than in the close shot.`), BOOM_TWO.p),
   voiceZone(B02_MODEL, VA, GOOSE, MIC_TYPES),
   {
     id: 'b2.boundary',
@@ -124,5 +124,5 @@ export const B02_ZONES: DocumentedZone[] = [
     tendency: 'Low and out of the way, with the desk’s own bounce arriving with the direct sound — but farther from the mouth: more room, more papers and hands, more of the guest.',
     checks: ['Papers, a keyboard and hands kept off it', 'The anchor turning to the guest', 'Not for a loud room with a PA'],
   },
-  atPlace(lavSpec('b2.guestLav', 'The guest’s own lav, on their own channel', 'Each speaker on their own close mic: the guest’s lav over the middle of their chest, about 12–25 cm from their lips, with their agreement — labeled, on its own channel.', 'Each voice strongest on its own lav, the other voice later and lower on it. On separate channels each can be balanced, muted when silent, and checked in the program.', ['Each channel alone, then a natural overlap', 'The guest’s papers and their hands', 'Muting the unused channel as the format permits'], ['twoShot', 'public']), LAV_G_AT, { V: VG, surface: IDS_G.surface }),
+  atPlace(lavSpec('b2.guestLav', 'The guest’s own lav, on their own channel', 'Each speaker on their own close mic: the guest’s lav over the middle of their chest, about 12–25 cm from their lips, with their agreement — labeled, on its own channel.', 'Each voice is strongest on its own lav, and the other voice reaches that lav later and quieter. On separate channels each can be balanced, muted when silent, and checked in the program.', ['Each channel alone, then a natural overlap', 'The guest’s papers and their hands', 'Muting the unused channel when the show’s format allows it'], ['twoShot', 'public']), LAV_G_AT, { V: VG, surface: IDS_G.surface }),
 ];

@@ -25,7 +25,7 @@ const TRANSFER = 'the flute’s figure, transferred — not a piccolo-specific o
 const CLOSE_Z: Omit<DocumentedZone, 'start'> = {
   id: 'pc.close',
   label: 'Close, between the lip plate and the left hand',
-  band: 'Try about 5–10 cm (2–4 in) from the piccolo, aimed between the lip plate and the first keys — the flute’s starting point, a comparison to begin with — angled out of the air jet.',
+  band: 'Try about 5–10 cm (2–4 in) from the piccolo, aimed between the lip plate and the first keys and angled out of the air jet. This is the flute’s starting point: a place to begin and compare.',
   kind: 'sourced',
   src: 'DPA-FLUTE',
   quote: 'Approx. 5-10 cm away from the instrument, aim the mic halfway between the mouthpiece and the left hand … The above techniques apply to both flutes, recorders, and other variants of the flute family.',
@@ -37,8 +37,8 @@ const CLOSE_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 30, prov: ill('aimed between the lip plate and the first keys: within 30°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.between, N_KEYS, 65, 50, 100),
-  tendency: 'Isolation and detail — and more breath and key action than you hear a few feet away. Vary the distance and angle while the player runs low to high.',
-  checks: ['The capsule out of the air jet', 'Harshness: compare a neutral angle at matched level', 'The head’s turn and the piccolo clear of the mic'],
+  tendency: 'Isolation and detail — and more breath and key action than you hear a few feet away. Change the distance or the angle only while the player is stopped, then have them play from low to high.',
+  checks: ['The capsule out of the air jet', 'Harshness: compare a different angle at matched level', 'The mic clear of the turning head and the piccolo'],
 };
 
 const BEHIND_Z: Omit<DocumentedZone, 'start'> = {
@@ -56,14 +56,14 @@ const BEHIND_Z: Omit<DocumentedZone, 'start'> = {
   aimAt: { surface: 'holes', r: 160, prov: ill('aimed at the finger holes: the mic’s axis meets their plane within 16 cm of them') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.head, BEHIND_DIR, 35, 190, 330),
-  tendency: 'Less of the direct air jet and another balance. Check the mic’s real pattern, the head’s movement and the neighbors.',
-  checks: ['The boom clear of a turning head', 'Balance as the player moves', 'Spill from the flutes beside'],
+  tendency: 'Less of the direct air jet, and a different balance. Check the mic’s real pattern, the head’s movement and the neighbors.',
+  checks: ['The boom clear of a turning head', 'Balance as the player moves', 'Spill from the flutes next to the piccolo'],
 };
 
 const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   id: 'pc.front',
   label: 'In front, at about head height',
-  band: 'In a good room: try about 0.6–1.2 m (2–4 ft) in front, at about head height — the flute’s farther view. Not the default for a loud stage.',
+  band: 'In a good room: try about 0.6–1.2 m (2–4 ft) in front, at about head height — the flute’s farther position. The stage level: this is not the default for a loud stage.',
   kind: 'sourced',
   src: 'DPA-FLUTE',
   quote: 'miking the flute from the front with a vertical elevation at head level and about a meter away. This noticeably reduces mechanical sounds.',
@@ -76,7 +76,7 @@ const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 30, prov: ill('aimed at the piccolo: within 30°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.mid, FORWARD, 35, 600, 1200),
-  tendency: 'Key clicks and breath gusts fall back; more room and ensemble. Less isolation, and position changes become audible.',
+  tendency: 'Key clicks and breath gusts fall back, and more of the room and the ensemble comes in. There is less isolation.',
   checks: ['The room and the spill', 'Level changes as the player moves', 'Not for a loud stage or a very live room'],
 };
 
@@ -95,8 +95,8 @@ const HEADSET_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 40, prov: ill('aimed at the embouchure hole: within 40°') },
   requires: { micTypeIds: ['wwHeadset'] },
   draw: draws(A.emb, HEADSET_DIR, 45, 40, 95),
-  tendency: 'Consistency as the player moves — but it favors the head joint: more air and attack. Test the whole register and the feedback margin.',
-  checks: ['The capsule out of the air jet', 'A headset the player agrees to wear', 'Feedback and piercing pickup at show level'],
+  tendency: 'A steady sound as the player moves, but the mic favors the head joint: more air and attack. Test the whole range, and check how close the system is to feedback.',
+  checks: ['The capsule out of the air jet', 'A headset the player agrees to wear', 'Feedback and a piercing sound at show level'],
 };
 
 export const PICCOLO_ZONES: DocumentedZone[] = [

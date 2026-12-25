@@ -160,7 +160,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 function Disclaimer() {
   return (
     <View style={styles.disclaimer}>
-      <Text style={styles.disclaimerHead}>BEFORE YOU START · AND AFTER</Text>
+      <Text style={styles.disclaimerHead}>READ THIS BEFORE AND AFTER</Text>
       <Text style={styles.disclaimerText}>{CAPSTONE_DISCLAIMER}</Text>
     </View>
   );
@@ -245,9 +245,9 @@ function ResultBlock({
         <Text style={[styles.verdictHead, { color: passed ? colors.green : colors.orange }]}>{passed ? 'CAPSTONE PASSED' : ctx.isDone ? 'THIS ATTEMPT: NOT PASSED' : 'NOT PASSED YET'}</Text>
         <Text style={styles.verdictLine}>{`Correct decisions: ${result.correct}. A pass needs at least ${CAPSTONE_PASS_MIN_CORRECT}.`}</Text>
         <Text style={[styles.verdictLine, !result.criticalAllCorrect && { color: '#ffb3a8' }]}>
-          {result.criticalAllCorrect ? 'Stop-work decisions: every one correct.' : `Stop-work decisions missed: ${result.wrongCritical.join(', ')}. A pass needs every one.`}
+          {result.criticalAllCorrect ? 'Stop-work decisions: every one correct.' : `Stop-work decisions missed: ${result.wrongCritical.join(', ')}. A pass needs every one correct.`}
         </Text>
-        {passed ? <Text style={styles.verdictLine}>This records that you made these decisions in the practice productions. It says nothing about any real system.</Text> : null}
+        {passed ? <Text style={styles.verdictLine}>This pass is for your decisions in the practice productions. It says nothing about any real system.</Text> : null}
       </View>
 
       {wrongItems.length ? (

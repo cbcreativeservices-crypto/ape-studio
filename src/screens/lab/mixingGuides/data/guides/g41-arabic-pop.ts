@@ -14,26 +14,26 @@ export const GUIDE: MixingGuide = {
   "expects": "Audiences expect a commanding, larger-than-life voice, warm strings answering it, and percussion that makes people dance.",
   "glance": {
     "origin": "Cairo and Beirut from the 1970s (out of Egyptian film music and the firqa orchestra tradition); Gulf “Khaleeji” pop rising strongly since about 2000",
-    "tempo": "90–130 BPM for songs in maqsum/baladi (Egyptian dance rhythms); ballads 60–80; Khaleeji (Gulf Arab) 6/8 and 12/8 feels; malfuf (fast two-beat rhythm) intros and wedding medleys up to 140+",
+    "tempo": "90–130 BPM for songs in maqsum/baladi (Egyptian dance rhythms); ballads 60–80; Khaleeji (Gulf Arab) 6/8 and 12/8 feels; malfuf (fast two-beat rhythm) intros and wedding medleys reaching 140 or more",
     "ensemble": "Star singer plus 8–20 musicians: drums, bass, keys/oriental keyboard, guitar, oud (fretless lute), qanun (plucked zither), nay (end-blown reed flute), darbuka/tabla (goblet drum), riq (Arabic tambourine), 4–12 strings, 2–4 backing singers; weddings often a 3–5 piece with keyboard and tracks",
-    "priority": "The lead vocal, with every ornament, microtone and word clear, riding on a locked darbuka (goblet drum)/kick groove",
+    "priority": "The lead vocal, with every ornament, microtone and word clear, riding on a locked groove of darbuka (goblet drum) and kick",
     "liveSpl": "97–102 dBA LAeq,15min for arenas and festivals; wedding halls often hit 100–105 dBA unless managed (aim for 90–96)",
     "studioLoudness": "Masters commonly −9 to −6 LUFS-I (ballads −11 to −9); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Arabic pop is music for romance, celebration and shared emotion: weddings, with zaffa (wedding) processions, dabke (Levantine line dance) lines and belly-dance sets; summer seaside festivals; and stadium shows where tens of thousands sing every line. Beneath the pop production lies tarab, the state of enchantment that singer and audience build together: listeners cheer ornaments and call out as the vocalist stretches a phrase. Audiences expect a commanding, larger-than-life voice, warm strings answering it, and percussion that makes people dance. It sounds wrong when ornaments are smeared by reverb or tuned into Western scale steps, the darbuka (goblet drum) is thin, or the strings screech."
+      "text": "Arabic pop is music for romance, celebration and shared emotion: weddings, with a zaffa (wedding procession), dabke (Levantine line dance) and belly-dance sets; summer seaside festivals; and stadium shows where tens of thousands sing every line. Beneath the pop production lies tarab, the state of enchantment that singer and audience build together: listeners cheer ornaments and call out as the vocalist stretches a phrase. Audiences expect a commanding, larger-than-life voice, warm strings answering it, and percussion that makes people dance. The mix sounds wrong when ornaments are smeared by reverb or tuned into Western scale steps, the darbuka (goblet drum) is thin, or the strings screech."
     }
   ],
   "instruments": [
     {
       "label": "Vocals:",
-      "text": "the star; melody built on maqam (melodic mode) with melisma, mawwal (free-time vocal improvisation) intros, and quarter-tone inflections.",
+      "text": "the star; melody built on maqam (melodic mode) with melisma (many notes sung on one syllable), mawwal (free-time vocal improvisation) intros, and quarter-tone inflections.",
       "bullet": true
     },
     {
       "label": "Darbuka / tabla (two names, one drum):",
-      "text": "goblet drum with a deep dum (center) and sharp tak/tek (rim); plays maqsum (Egyptian four-beat rhythm), baladi (Egyptian folk rhythm), saidi (Upper-Egyptian rhythm), malfuf (fast two-beat rhythm). Riq (frame tambourine with jingles) and duff/tar (frame drums) add shimmer and low pulse.",
+      "text": "goblet drum with a deep dum (center) and sharp tak/tek (rim); plays maqsum (Egyptian four-beat rhythm), baladi (Egyptian folk rhythm), saidi (Upper-Egyptian rhythm), malfuf (fast two-beat rhythm). Riq (frame tambourine with jingles) and duff/tar (frame drums) add shimmer and a low pulse.",
       "bullet": true
     },
     {
@@ -79,17 +79,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "On stage the singer is front center. Backing singers stand to one side, and strings sit in a block on risers. Oud (fretless lute), qanun (plucked zither) and nay (end-blown reed flute) sit near the front, with two to four percussionists beside the drummer. The oriental percussion often carries the groove more than the kit does. Strings and qanun play near-unison lines that answer each vocal phrase. Typical form: a free-time intro (a taqsim, an instrumental solo on nay or oud, or a mawwal, a sung improvisation over a drone), then the groove, a verse, a “lazma” (instrumental hook) on strings, a big sing-along chorus, and solo breaks. Live, songs stretch as the singer extends phrases, and the percussion pushes into malfuf (fast two-beat rhythm) for the finale."
+      "text": "On stage the singer is front center. Backing singers stand to one side, and strings sit in a block on risers. Oud (fretless lute), qanun (plucked zither) and nay (end-blown reed flute) sit near the front, with two to four percussionists beside the drummer. The oriental percussion often carries the groove more than the kit does. Strings and qanun play near-unison lines that answer each vocal phrase. Typical form: a free-time intro (either a taqsim, which is an instrumental solo on nay or oud, or a mawwal, which is a sung improvisation over a drone), then the groove, a verse, a “lazma” (instrumental hook) on strings, a big sing-along chorus, and solo breaks. Live, songs stretch as the singer extends phrases, and the percussion pushes into malfuf (fast two-beat rhythm) for the finale."
     }
   ],
   "dynamics": [
     {
-      "text": "Songs run from a near-silent mawwal (free-time sung improvisation) to full orchestra and dance groove, a 12–18 dB swing. Keep that contrast; the quiet intro makes the downbeat hit. Singers move from soft close phrases to belted held notes, so ride the fader rather than letting one compressor clamp everything. A darbuka (goblet drum) tak (sharp rim stroke) can peak 15–20 dB above the groove, so transient control is essential. Let strings swell naturally without bus pumping."
+      "text": "Songs run from a near-silent mawwal (free-time sung improvisation) to full orchestra and dance groove, a 12–18 dB swing. Keep that contrast; the quiet intro makes the groove’s first downbeat hit harder. Singers move from soft close phrases to belted held notes, so ride the fader rather than letting one compressor clamp everything. A darbuka (goblet drum) tak (sharp rim stroke) can peak 15–20 dB above the groove, so transient control is essential. Let strings swell naturally without bus pumping."
     }
   ],
   "balance": [
     {
-      "text": "Typical hierarchy, loudest to quietest: lead vocal; darbuka (goblet drum) and kick (roughly equal); bass; strings when playing the hook (tucked 4–6 dB under the vocal in verses); qanun (plucked zither) and oud (fretless lute) in their answer or solo spots; keys; riq (Arabic tambourine) and clapping; backing vocals; effects returns. Low end: the darbuka dum (low center stroke) sits around 80–150 Hz and competes with kick and bass. Let the kick own 50–70 Hz, the bass the 70–200 Hz sustain, and give the dum a narrow lift near 100–130 Hz. Pan vocal, kick, bass and darbuka center; strings wide (violins left, violas/cellos right); qanun and oud off-center opposite each other; backing vocals wide."
+      "text": "Typical hierarchy, loudest to quietest: lead vocal; darbuka (goblet drum) and kick (roughly equal); bass; strings when playing the hook (tucked 4–6 dB under the vocal in verses); qanun (plucked zither) and oud (fretless lute) in their answer or solo spots; keys; riq (Arabic tambourine) and clapping; backing vocals; effects returns. Low end: the darbuka dum (low center stroke) sits around 80–150 Hz and competes with kick and bass. Let the kick own 50–70 Hz, let the bass carry the sustain at 70–200 Hz, and give the dum a narrow boost near 100–130 Hz. Pan vocal, kick, bass and darbuka center; strings wide (violins left, violas/cellos right); qanun and oud off-center opposite each other; backing vocals wide."
     }
   ],
   "eq": {
@@ -181,7 +181,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1–6:1",
         "attackRelease": "5–10 ms / 60–100 ms",
         "gainReduction": "4–8 dB on taks (sharp rim strokes)",
-        "notes": "Or a transient shaper; parallel blend keeps dum (low center stroke) weight"
+        "notes": "Or a transient shaper; a parallel blend keeps the weight of the dum (low center stroke)"
       },
       {
         "source": "Riq (Arabic tambourine)",
@@ -205,7 +205,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–20 ms / 100 ms",
         "gainReduction": "3–6 dB",
-        "notes": "Even notes under the darbuka"
+        "notes": "Keeps note levels steady under the darbuka"
       },
       {
         "source": "String bus",
@@ -226,7 +226,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Gate darbuka only gently live (10–15 dB range) or rolls and ghost notes vanish. De-ess vocals at 5–8 kHz for 2–4 dB. Sidechain bass lightly (1–2 dB) to kick if the low end blurs. Oud (fretless lute) and qanun (plucked zither) need little compression; 2:1 at 1–2 dB is plenty."
+        "text": "Live, gate the darbuka only gently (10–15 dB range), or rolls and ghost notes vanish. De-ess vocals at 5–8 kHz for 2–4 dB. Sidechain bass lightly (1–2 dB) to kick if the low end blurs. Oud (fretless lute) and qanun (plucked zither) need little compression; 2:1 at 1–2 dB is plenty."
       }
     ]
   },
@@ -277,17 +277,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The vocal sits clearly on top, roughly 3–6 dB above the band by feel, more forward than in Western rock. Tone is warm and full, with presence for diction. Egyptian, Levantine and Gulf dialects lean on guttural and emphatic consonants that must stay clear. Pitch correction is the biggest trap. Maqamat (melodic modes) such as rast, bayati and saba use some notes about 50 cents (a quarter tone) away from Western pitches, and intonation varies by region. Pitch correction set to a Western chromatic scale drags those notes to the wrong pitch. Tune note by note in a graphical editor or with a custom microtonal scale and slow retune, leaving ornaments and slides alone. The hard-tuned robotic effect appears in some modern Khaleeji (Gulf Arab) and Maghrebi pop; use it only when the artist chooses it. Backing vocals are usually unison or octave answers, compressed harder and spread wide. Live, a handheld with smooth off-axis response suits singers who drift off the mic; give them plenty of themselves in monitors, since they pitch microtones by ear."
+      "text": "The vocal sits clearly on top, roughly 3–6 dB above the band by ear, more forward than in Western rock. Tone is warm and full, with presence for diction. Egyptian, Levantine and Gulf dialects lean on guttural and emphatic consonants that must stay clear. Pitch correction is the biggest trap. Maqamat (melodic modes) such as rast, bayati and saba use some notes about 50 cents (a quarter tone) away from Western pitches, and intonation varies by region. Pitch correction set to a Western chromatic scale drags those notes to the wrong pitch. Tune note by note in a graphical editor or with a custom microtonal scale and slow retune, leaving ornaments and slides alone. The hard-tuned robotic effect appears in some modern Khaleeji (Gulf Arab) and Maghrebi (North African) pop; use it only when the artist chooses it. Backing vocals are usually unison or octave answers, compressed harder and spread wide. Live, a handheld with smooth off-axis response suits singers who drift off the mic; give them plenty of themselves in monitors, since they pitch microtones by ear."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Stadium and seaside-festival shows (large line arrays with delay towers for 25,000–50,000 people) typically run 97–102 dBA LAeq,15min at FOH and about 112–120 dBC LCeq, peaks 110–115 dBA. The style needs solid low-mid and moderate sub; a C-minus-A gap above 18–20 dB suggests too much sub. Wedding halls are the risk zone: reflective rooms, guests of all ages near the PA for 4–6 hours. Aim for 90–96 dBA LAeq there and leave the already-loud zaffa (wedding procession) drums barely reinforced. NIOSH advises no more than about 15 minutes a day at 100 dBA."
+      "text": "Stadium and seaside-festival shows (large line arrays with delay towers for 25,000–50,000 people) typically run 97–102 dBA LAeq,15min at FOH and about 112–120 dBC LCeq, peaks 110–115 dBA. The style needs solid low-mid and moderate sub; a dBC reading more than 18–20 dB above the dBA reading suggests too much sub. Wedding halls are the risk zone: reflective rooms, guests of all ages near the PA for 4–6 hours. Aim for 90–96 dBA LAeq there and leave the already-loud zaffa (wedding procession) drums barely reinforced. NIOSH advises no more than about 15 minutes a day at 100 dBA."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Up-tempo masters commonly reach −9 to −6 LUFS-I, ballads −11 to −9, with true peak at −1 dBTP (−2 dBTP when louder than −14 LUFS). Most streaming services normalize to about −14 LUFS, some to −16, so over-limiting gains nothing and costs string swells and darbuka (goblet drum) punch. A PLR of 8–11 dB and a loudness range of 5–9 LU keep the intro-to-chorus contrast; at −2 dBTP that PLR means about −10 LUFS-I or quieter, a little below the common up-tempo range."
+      "text": "Up-tempo masters commonly reach −9 to −6 LUFS-I, ballads −11 to −9, with true peak at −2 dBTP (−1 dBTP suits only masters at −14 LUFS or quieter). Most streaming services normalize to about −14 LUFS, some to −16, so over-limiting gains nothing and costs string swells and darbuka (goblet drum) punch. A PLR (peak-to-loudness ratio) of 8–11 dB and a loudness range of 5–9 LU keep the intro-to-chorus contrast; at −2 dBTP that PLR means about −10 LUFS-I or quieter, a little below the common up-tempo range."
     }
   ],
   "liveStudio": {
@@ -314,7 +314,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Audience",
-        "live": "Crowd sings along; leave room in the vocal level for them",
+        "live": "Crowd sings along; set the vocal level so the crowd can still be heard",
         "studio": "No crowd; vocal carries every line"
       },
       {
@@ -327,11 +327,11 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Follow the singer, not the click: held notes and raised hands mean the band vamps.",
+      "text": "Follow the singer, not the click: held notes and raised hands mean the band will vamp (repeat the same bars).",
       "bullet": true
     },
     {
-      "text": "Ask the musical director who plays the lazma (hook) and push it in those bars.",
+      "text": "Ask the musical director who plays the lazma (hook), and turn that instrument up each time the hook comes around.",
       "bullet": true
     },
     {
@@ -339,7 +339,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t let violins turn shrill; harsh 2.5–4 kHz from clip-on mics is the top complaint.",
+      "text": "Don’t let violins turn shrill; harshness at 2.5–4 kHz from clip-on mics is the top complaint.",
       "bullet": true
     },
     {
@@ -347,7 +347,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "At weddings, agree levels with the DJ and keyboardist before the zaffa (wedding procession), and watch elders and children near speakers.",
+      "text": "At weddings, agree on levels with the DJ and keyboardist before the zaffa (wedding procession), and watch for elders and children near the speakers.",
       "bullet": true
     }
   ],

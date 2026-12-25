@@ -50,7 +50,7 @@ export function reportGoals(page: string, labels: readonly string[], latched: re
 export const LEFT_SHOWN = 3;
 export function leftLine(page: string, allLabels: readonly string[]): string {
   const left = reported.get(page) ?? allLabels;
-  if (!left.length) return 'Every goal is met — open it once more to count it.';
+  if (!left.length) return 'Every goal is met. Open this screen once more to count it.';
   const more = left.length - LEFT_SHOWN;
   return `Left: ${left.slice(0, LEFT_SHOWN).join(' · ')}${more > 0 ? ` · + ${more} more` : ''}`;
 }

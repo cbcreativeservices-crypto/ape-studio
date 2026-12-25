@@ -243,7 +243,7 @@ export function NumberField(p: { label: string; value: number | null; onCommit: 
     const typed = n;
     if (min != null) n = Math.max(min, n);
     if (max != null) n = Math.min(max, n);
-    setMoved(n === typed ? '' : max != null ? `${typed} is not taken here: a number from ${min ?? 0} to ${max} is, so it is ${n}.` : `${typed} is not taken here: the least is ${min}, so it is ${n}.`);
+    setMoved(n === typed ? '' : max != null ? `${typed} is outside the range here (${min ?? 0} to ${max}), so it was changed to ${n}.` : `${typed} is too small here. The smallest number allowed is ${min}, so it was changed to ${n}.`);
     if (n !== value) onCommit(n);
   });
   return (

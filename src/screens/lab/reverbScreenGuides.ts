@@ -63,32 +63,32 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
   // ── EXPLORE — the rack ────────────────────────────────────────────────────
   explore: {
     intro: {
-      learning: 'What reverb’s main controls do: RT60 sets how long the tail takes to fall 60 dB, PRE-DELAY when it starts, damping how dark it gets, MIX how loud.',
+      learning: 'What reverb’s main controls do: RT60 sets how long the tail takes to fall 60 dB, PRE-DELAY sets when it starts, HF DAMPING darkens it, and MIX sets its level.',
       // Rooms a beginner knows (owner 2026-11-15: "build waves 1 thru 3", D62
       // item RV-04); the words for RT60 are the shared ones (plainTerms.ts).
       // RT60 opens at 1.5 s, the HALL (checker 2026-11-15): down first, then up.
-      start: `Drag ${termWithShort('rt60')} down to a small room, then up toward a big hall, and watch the wash on OUT last longer. Then tap ▶ with SOURCE on CLICK 60 to hear the room grow.`,
+      start: `Drag ${termWithShort('rt60')} down to a small room, then up toward a big hall, and watch the wash on OUT last longer. Then tap ▶ with SOURCE on CLICK 60 and drag RT60 again to hear the room grow.`,
     },
     seeing: [
-      'The glass is a dB VIEW (level in dB). Gray clicks enter at IN ▸ and pass the green REVERB stage. ▸ OUT redraws at each click; its ruler counts seconds since the click.',
-      'On OUT: the gray click, then the wash (reverb), colored by level, falling as a straight slope. Lines: 0, −30, −60 dB. THE GAP, ENLARGED: the first 200 ms.',
-      'DECAY TIME (RT60), PRE-DLY, MIX: your settings. The line below: the picture is a model.',
+      'The display is a dB VIEW (level in dB). Gray clicks go in at IN ▸ and through the green REVERB stage. ▸ OUT redraws at each click; its ruler counts seconds since the click.',
+      'OUT shows the click, then the wash (reverb), colored by level, falling in a straight line. Lines mark 0, −30 and −60 dB. THE GAP, ENLARGED is the first 200 ms.',
+      'DECAY TIME (RT60), PRE-DLY and MIX are your settings. The picture is a model.',
     ],
     control: [
-      'Tap ▶ in the header, or tap the glass, to play the source through the reverb; ■ stops it. Every control works while it plays.',
+      'Tap ▶ in the header, or tap the display, to play the source through the reverb; ■ stops it. Every control works while it plays.',
       'Drag the RT60 fader, 0.40 s to 6.0 s. Tap a key for its choices: PRE-DLY (PRE-DELAY: 0, 20, 60 ms), DAMP (HF DAMPING, high-frequency damping: DARK 2k, NATURAL 5.5k, BRIGHT 12k), MIX (35%, 70%, 100% WET).',
       'SOURCE picks CLICK (60 BPM: one click a second), SOUND EVENT 1 kHz or PINK NOISE. Long-press a key or readout for its lesson; the ⓘ after the readouts explains the display.',
-      '▴ HIDE DISPLAY and ⤢ FULL SCREEN sit under the glass. See LAB NOTES for DESIGNED RESPONSE (the decay line and its RT60 marker), THE AUDIO PATH, two CHECK YOURSELF questions and ⓘ GUIDED LESSON.',
+      '▴ HIDE DISPLAY and ⤢ FULL SCREEN sit under the display. See LAB NOTES for DESIGNED RESPONSE (the decay line and its RT60 marker), THE AUDIO PATH, two CHECK YOURSELF questions and ⓘ GUIDED LESSON.',
     ],
     changes: [
       'RT60 is how long the wash takes to fall 60 dB. A longer RT60 means a gentler slope, so tails overlap.',
-      'PRE-DELAY holds the wash back after the dry click, on top of the 31 ms the reverb needs for its first reflection (REFLECTION).',
-      'HF DAMPING dulls the wash on every trip around the reverb, so highs fade sooner than RT60 says: DARK is a soft room, BRIGHT a hard one.',
+      'PRE-DELAY holds the wash back after the dry click, on top of the 31 ms the first reflection takes (shown as REFLECTION).',
+      'HF DAMPING takes highs out of the wash, so they fade sooner than RT60 says: DARK sounds like a soft, curtained room, BRIGHT like a hard, bare one.',
       'At MIX 100% WET, only the wash is left.',
     ],
     teaches: [
-      'RT60 is a time, not an amount. How loud the reverb is belongs to MIX; when it starts belongs to PRE-DELAY.',
-      'Pre-delay keeps a voice clear; damping tells a soft room from a hard one; mix sets how far back a source sits.',
+      'RT60 is a time, not an amount. MIX sets how loud the reverb is, and PRE-DELAY sets when it starts.',
+      'Pre-delay keeps a voice clear; damping makes the space sound like a soft, curtained room or a hard, bare one; mix sets how far back a source sits.',
       'In a real room, size and absorption set RT60, as in the Wave Physics labs; a reverb lets you set it directly.',
     ],
     tryThis: [
@@ -102,7 +102,7 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
   learn: {
     intro: {
       learning: 'The ideas behind EXPLORE, in words: early reflections and the tail, what RT60 measures, why room size and decay time differ, and how Sabine’s formula ties RT60 to a room.',
-      start: 'Read what reverb is first. Then find the Sabine formula under FORMULA / CONCEPT, and on EXPLORE slide RT60 to 3.0 s to see that time drawn.',
+      start: 'Read what reverb is first. Then find the Sabine formula under FORMULA / CONCEPT, and on EXPLORE slide RT60 to 3.0 s to see a 3-second decay drawn.',
     },
     seeing: [
       'The LEARN tab: this lab’s lesson as one page. Nothing on it moves; the header ▶ still plays or stops the sound.',
@@ -117,7 +117,7 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
     changes: [
       'This page is your reference for what EXPLORE shows.',
       'Each CONTROLS entry names a part of the EXPLORE screen and says what it does to the wash.',
-      'Most COMMON MISTAKES pair a choice with its cost: too much reverb blurs clarity, no pre-delay glues the voice to the tail, bass sent to the reverb makes it rumble.',
+      'Most COMMON MISTAKES pair a choice with its cost: too much reverb makes a sound hard to follow, no pre-delay glues the voice to the tail, and bass sent to the reverb makes it rumble.',
     ],
     teaches: [
       'What RT60, pre-delay, damping, mix, early reflections and the tail are.',
@@ -126,8 +126,8 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
       'Why reverb has two parts: early reflections first, then the denser tail.',
     ],
     tryThis: [
-      'Open FORMULA / CONCEPT. Then on EXPLORE, slide RT60 to 3.0 s: in DESIGNED RESPONSE the dot sits where the slope meets the dashed −60 line, labeled RT60 3.0 s on the time axis below.',
-      'Open COMMON MISTAKES and read the line on pre-delay. Then on EXPLORE, pick PRE-DLY 0 ms: the caption under DESIGNED RESPONSE now opens “No pre-delay: the wash starts with the dry hit…”',
+      'Open FORMULA / CONCEPT. Then on EXPLORE, slide RT60 to 3.0 s: in DESIGNED RESPONSE the dot sits where the slope meets the dashed −60 line, and its label on the time axis below reads RT60 3.0 s.',
+      'Open COMMON MISTAKES and read the line on pre-delay. Then on EXPLORE, pick PRE-DLY 0 ms: the caption under DESIGNED RESPONSE now opens “No pre-delay: the wash starts right after the dry hit…”',
     ],
   },
 
@@ -138,24 +138,24 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
       start: 'Read each card and tap the option you think is right. Not sure? Go to EXPLORE, try the controls the card offers with SOURCE on CLICK 60, then come back.',
     },
     seeing: [
-      'CHECK YOUR UNDERSTANDING, over the lab’s name. Get every question right to complete the lab; a line under the intro tells you how many are still to get right.',
+      'This is CHECK YOUR UNDERSTANDING for the Reverb lab. Get every question right to complete the lab; a line under the intro tells you how many are still to get right.',
       'Four question cards: what RT60 means, a vocal lost in its reverb, HF DAMPING, and a source that sounds far away.',
       'The options come in a mixed order, so the first one isn’t always the answer.',
     ],
     control: [
-      'Tap an option to answer. Scroll down for every card.',
+      'Tap an option to answer. Scroll down to see every card.',
       'A wrong answer costs nothing: pick again right away.',
-      'The tabs under the title go to EXPLORE or LEARN; cards already right stay right. If you leave the lab before the last right answer, they clear.',
+      'The tabs under the title go to EXPLORE or LEARN; cards already right stay right. If you leave the lab before every card is right, the check starts over.',
     ],
     changes: [
       'A right answer turns its card green with ✓, shows CORRECT and the reason, and stays right.',
-      'A wrong one shows NOT QUITE — TRY ANOTHER and a pointer; a second wrong pick adds the explanation.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
+      'A wrong one shows NOT QUITE — TRY ANOTHER and a hint; a second wrong pick adds the explanation.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
       'Get all four right and the check is passed: a green card says so.',
     ],
     teaches: [
       'Each question asks about an idea EXPLORE showed: what RT60, PRE-DELAY, HF DAMPING and MIX each change in the sound.',
-      'Telling them apart is how you fix a reverb problem with the right control, not the nearest one.',
+      'Once you can tell them apart, you know which control fixes a reverb problem.',
       'The same ideas carry into mixing: placing a sound near or far.',
     ],
     tryThis: [

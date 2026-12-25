@@ -33,7 +33,7 @@ export const LOW_BRASS_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'a figure-8 spot over the horn (session account); ribbons on solo brass (maker’s brass page)', fact: 'figure-8: equal front and back, deep nulls at the sides; the body size is a drawing default', src: 'IHS-ROSTRUP' }],
     art: 'ribbon',
-    blurb: 'A ribbon hears equally from its front and back and rejects its SIDES — aim a side at what you do not want. Ribbons are delicate: keep them out of a bell’s blast of air and follow the maker’s rules on phantom power.',
+    blurb: 'A ribbon hears equally from its front and back and rejects sound from its SIDES — aim a side at what you do not want. Ribbons are delicate: keep them out of a bell’s blast of air and follow the maker’s rules on phantom power.',
   },
   lbLdc: {
     id: 'lbLdc',
@@ -50,6 +50,6 @@ export const LOW_BRASS_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'a large-diaphragm cardioid spot beneath the horn (session account)', fact: 'cardioid, side-address; the size is the kit lessons’ side-address drawing default', src: 'IHS-ROSTRUP' }],
     art: 'sideLdc',
-    blurb: 'A larger condenser that hears out of the FACE of its body: aim the face at the instrument. Needs phantom power (some need their own supply). A larger diaphragm is not a promise of a rounder sound.',
+    blurb: 'A larger condenser that picks up sound through the FACE of its body: aim the face at the instrument. It needs phantom power (some models use their own supply instead). A larger diaphragm does not guarantee a rounder sound.',
   },
 } satisfies Record<string, MicType>;

@@ -36,8 +36,8 @@ const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - 
 const LIP: Vec3 = { x: 0, y: 0, z: 0 };
 
 const BOOM_BAND = 'Start as close as the frame allows: the mic’s tip just above the top of the shot — here its capsule about 80 cm from the lips (about 90 cm outdoors, in the fur cover) — aimed down at the mouth. A wider shot pushes it farther away.';
-const BOOM_TEND = 'A natural voice with some of the room around it. Closer brings more voice and less room; a wider shot forces it farther away. Its operator turns it with the head as the talker turns.';
-const BOOM_CHECKS = ['The top of the frame: no mic, pole or shadow in the shot', 'Head turns: the mic re-aimed with the talker', 'Wind, handling and the pole’s cable — quiet rehearsal'];
+const BOOM_TEND = 'A natural voice with some of the room around it. Closer brings more voice and less room; a wider shot forces the boom farther away. The operator turns the mic with the head as the talker turns.';
+const BOOM_CHECKS = ['The top of the frame: no mic, pole or shadow in the shot', 'Head turns: the mic re-aimed with the talker', 'Wind, handling and the pole’s cable: all quiet in rehearsal'];
 
 /** The boom: a voice zone above the mouth (approached 30–80° above its axis),
  *  aimed at the mouth, its start the location kit's boomStart. */
@@ -80,7 +80,7 @@ function lavZone(id: string, variant: string, alternative: boolean): DocumentedZ
     variant,
     start: { d: [Math.hypot(LAV_P.x, LAV_P.y)], deg: (Math.atan2(LAV_P.y, LAV_P.x) * 180) / Math.PI, spread: 2, at: 'mouth' },
     noDraw: true,
-    tendency: 'One steady distance from the mouth however wide the shot — but a chest-heavy tone, the clothes and the breath can show, and it does not turn with the head.',
+    tendency: 'One steady distance from the mouth however wide the shot — but you may hear a chest-heavy tone, clothing noise and breath, and the mic does not turn with the head.',
     checks: ['Speech, a turn, sitting and fabric movement at performance pace', 'Rubbing, muffling, jewelry and breath', 'The bodypack, the cable loop and the radio link secure'],
   }, MIC_TYPES);
   // The start is the drawing's own place on the chest (aimed at the mouth).
@@ -96,8 +96,8 @@ export const F09_ZONES: DocumentedZone[] = [
   lavZone('loc.lav', 'set', false),
   {
     id: 'loc.plant',
-    label: 'In a prop on the counter, aimed across the keys',
-    band: 'An alternative for the action: a small mic hidden behind a prop on the counter, about 20–40 cm from the keys, aimed across them toward the talker — approved, out of sight of the camera, out of reach of hands.',
+    label: 'Behind a prop on the counter, aimed across the keys',
+    band: 'An alternative for the action: a small mic hidden behind a prop on the counter, about 20–40 cm from the keys, aimed across them toward the talker — approved by the production, out of sight of the camera and out of reach of hands.',
     kind: 'sourced',
     src: 'DPA-PLANT',
     quote: 'A small microphone for hiding in a fixed place on set',
@@ -108,8 +108,8 @@ export const F09_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 25, prov: ill('aimed at the keys within 25° (the lab’s tolerance)') },
     requires: { variant: 'set', micTypeIds: ['locPlant'], mount: 'surface' },
     start: flat({ x: 700, y: COUNTER_BOX.min.y - 12, z: KEYS.z }),
-    tendency: 'The action itself, close and clear, on its own channel — with some of the counter’s vibration. It covers one place: when the action moves, it does not.',
-    checks: ['The whole blocking: does the action stay in its place?', 'Vibration through the counter', 'Out of sight of the camera and out of reach of hands'],
+    tendency: 'The action itself, close and clear, on its own channel — with some of the counter’s vibration. The mic covers one place: when the action moves, the mic does not.',
+    checks: ['All the planned moves: does the action stay in its place?', 'Vibration through the counter', 'Out of sight of the camera and out of reach of hands'],
   },
   {
     id: 'loc.cam',
@@ -126,15 +126,15 @@ export const F09_ZONES: DocumentedZone[] = [
     requires: { variant: 'set', micTypeIds: ['locCamCap'], mount: 'surface' },
     start: flat({ x: CAMERA_BOX.min.x + 20 + CAM_CAPSULE_MM, y: CAMERA_BOX.min.y - 20, z: 0 }),
     tendency: 'The voice from where the camera stands: much more of the room and the noise, and the voice weaker against them. Directional pickup does not make up for the distance.',
-    checks: ['Intelligibility against the boom or the lav', 'Camera motors, handling and the operator’s own voice', 'The level: move a mic closer before raising gain'],
+    checks: ['How clear the words are compared with the boom or the body mic', 'Camera motors, handling and the operator’s own voice', 'The level: move a mic closer before raising gain'],
   },
   /* ── OUTDOORS ── */
-  voiceZone(F09_MODEL, FRAME_V, { ...boomSpec('loc.boom.out', 'outdoor', ['locBoomFurCap'], BOOM_FUR), checks: ['The power line: the pole and the mic at least 3.1 m (10 ft) away', 'Wind on the fur; rain is not kept out', 'The top of the frame and the head turns'] }, MIC_TYPES),
+  voiceZone(F09_MODEL, FRAME_V, { ...boomSpec('loc.boom.out', 'outdoor', ['locBoomFurCap'], BOOM_FUR), checks: ['The power line: the pole and the mic at least 3.1 m (10 ft) away', 'Wind noise with the fur on; the fur does not keep rain out', 'The top of the frame and the head turns'] }, MIC_TYPES),
   lavZone('loc.lav.out', 'outdoor', false),
   {
     id: 'loc.cam.out',
     label: 'On the camera — a wider view of the place',
-    band: 'For a reference track: a short shotgun on the camera, aimed at the talker — its capsule about 2.6 m away, with all of the wind and the street between.',
+    band: 'For a reference track: a short shotgun on the camera, aimed at the talker — its capsule about 2.6 m away, with all of the wind and street noise in between.',
     kind: 'trial',
     src: 'LESSON-F09',
     quote: 'Use a secured on-camera mic for guide sound … directionality alone does not compensate for a distant camera (L24–L25)',
@@ -145,11 +145,11 @@ export const F09_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 20, prov: ill('aimed at the talker within 20° (the lab’s tolerance)') },
     requires: { variant: 'outdoor', micTypeIds: ['locCamCap'], mount: 'surface' },
     start: flat({ x: CAMERA_BOX.min.x + 20 + CAM_CAPSULE_MM, y: CAMERA_BOX.min.y - 20, z: 0 }),
-    tendency: 'The voice from the camera’s place: the wind, the traffic and the space far louder against it. A reference, not the main voice.',
-    checks: ['Wind noise with no fur on it', 'Intelligibility against the boom or the lav', 'Camera handling and motors'],
+    tendency: 'The voice as heard from the camera’s place, with the wind, the traffic and other outdoor noise far louder compared with it. A reference, not the main voice.',
+    checks: ['Wind noise: this mic has no fur cover', 'How clear the words are compared with the boom or the body mic', 'Camera handling and motors'],
   },
   /* ── LIVE ── */
-  voiceZone(F09_MODEL, FRAME_V, stageRow({ id: 'loc.stage', variant: 'live', micTypeIds: ['vocDynCard', 'vocDynSuper'], label: 'A handheld close, within about 10 cm', band: 'For a presenter on a stage, try the handheld within about 10 cm (4 in) of the lips, at a steady angle and distance — close enough to stay ahead of the PA and the room.', tendency: 'A strong, steady voice over the PA and the room — and the most gain before feedback. The level changes if the hand drifts: coach one steady place.', checks: ['A steady distance and angle as the presenter moves', 'Plosives and handling noise', 'Where the wedge sits against the pattern'] }), MIC_TYPES),
-  voiceZone(F09_MODEL, FRAME_V, headsetRow({ id: 'loc.headset', variant: 'live', micTypeIds: ['vocHeadset'], tendency: 'One steady distance however the presenter moves and turns, with both hands left for the talk. Off to the side of the mouth it hears a little less of the voice’s highs.', checks: ['The capsule where its maker says, out of the breath', 'The windscreen on; sweat and makeup', 'The bodypack and cable secured'] }), MIC_TYPES),
+  voiceZone(F09_MODEL, FRAME_V, stageRow({ id: 'loc.stage', variant: 'live', micTypeIds: ['vocDynCard', 'vocDynSuper'], label: 'A handheld close, within about 10 cm', band: 'For a presenter on a stage, try the handheld within about 10 cm (4 in) of the lips, at a steady angle and distance — close enough that the mic hears the voice louder than the PA and the room.', tendency: 'A strong, steady voice over the PA and the room — and the most gain before feedback. The level changes if the hand drifts, so ask the presenter to hold the mic in one steady place.', checks: ['A steady distance and angle as the presenter moves', 'Plosives (pops on P and B) and handling noise', 'Whether the wedge sits where the pattern rejects most'] }), MIC_TYPES),
+  voiceZone(F09_MODEL, FRAME_V, headsetRow({ id: 'loc.headset', variant: 'live', micTypeIds: ['vocHeadset'], tendency: 'One steady distance however the presenter moves and turns, with no mic to hold. Off to the side of the mouth, it hears a little less of the voice’s highs.', checks: ['The capsule where its maker says, out of the breath', 'The windscreen on; no sweat or makeup on the capsule', 'The bodypack and cable secured'] }), MIC_TYPES),
   lavZone('loc.lav.live', 'live', true),
 ];

@@ -16,6 +16,8 @@
  * art, the term popup HOLD, and the requirement rows (exactly these, nothing
  * else). The server rows are Comp A's, after the update is on phones (D60 f):
  * the generated seed carries the do-not-run warning.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -121,8 +123,8 @@ describe('the credit', () => {
     assert.doesNotMatch(src, /removeTraining|unmarkTraining|clearTraining/);
     // the steps it reads are the ones the GUIDED TASK list shows
     assert.match(code('src/screens/lab/stageplot/GuidedTask.tsx'), /spGuidedSteps\(ed\.project, ed\.exported\)/);
-    assert.match(read('src/screens/lab/stageplot/GuidedTask.tsx'), /All five steps on a plot started from a blank stage complete this lab\./);
-    assert.match(read('src/screens/lab/stageplot/GuidedTask.tsx'), /This plot started from an example band, so it is for practice\. A plot started from a blank stage completes this lab\./);
+    assert.match(read('src/screens/lab/stageplot/GuidedTask.tsx'), /To complete this lab, finish all five steps on a plot started from a blank stage\./);
+    assert.match(read('src/screens/lab/stageplot/GuidedTask.tsx'), /This plot started from an example band, so it is for practice\. To complete this lab, finish the five steps on a plot started from a blank stage\./);
   });
 });
 

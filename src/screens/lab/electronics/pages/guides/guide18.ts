@@ -52,7 +52,7 @@ const FINISH: GuideFinish = {
   },
   abbreviations: { TS: 'tip and sleeve' },
   endNext: 'Next: the QUICK CHECKS have three questions on what you learned.',
-  freePlay: 'You’ve done every guided step. Try anything on this page freely.',
+  freePlay: 'You’ve done every guided step. Now try anything you like on this page.',
   steps: {
     judge_good: { doneLine: 'You picked the signs of a good joint.' },
     find_bridge: { doneLine: 'You found the solder bridge.' },
@@ -72,7 +72,7 @@ const SCREEN: ScreenGuide = {
   },
   seeing: [
     'THE DRAWING: a joint cut through the middle (PAD, LEAD, SOLDER, TRACK, PART), the IRON IN STAND with the EXTRACTOR, the REAR of an XLR connector and an opened TS plug.',
-    'The KEY explains the words the drawings share; a card’s own text names the rest of what its drawing shows.',
+    'The KEY explains the words the drawings share; a card’s own text explains anything else in its drawing.',
     'In TRY IT, each of the eight cards has its own drawing directly above it: a joint, a chip’s row of pads, the bench before work, the connectors, or a meter test.',
     'The card “Before the first joint” is marked STOP-WORK DECISION.',
   ],
@@ -87,14 +87,14 @@ const SCREEN: ScreenGuide = {
     'When every card is right, “Every card is answered correctly.” shows under the cards.',
   ],
   teaches: [
-    'A good joint has solder flowed onto both the pad and the lead. Lead-free solder can look dull and still be sound.',
+    'In a good joint, the solder has flowed onto both the pad and the lead. Lead-free solder can look dull and still be sound.',
     'How a joint looks is a clue; a meter check, with the work unplugged from everything, confirms it.',
-    'XLR pin numbers are read where they are molded: seen from the REAR, the pins are the mirror of a FRONT chart.',
-    'Fume extraction, eye protection and the iron stand come before the first joint. This is knowledge: using a real iron takes practice, with training and supervision.',
+    'Read XLR pin numbers where they are molded on the connector: seen from the REAR, the pin layout is a mirror image of a FRONT chart.',
+    'Fume extraction, eye protection and the iron stand come before the first joint. This page gives you knowledge. Using a real iron also takes practice, with training and supervision.',
   ],
   tryThis: [
     'Compare the four joint drawings: where has the solder reached the PAD, and where is the PAD bare?',
-    'On “Wiring an XLR and a TS plug”, find pin 1 on the REAR and on the CHART: FRONT. It sits on the opposite side.',
+    'On “Wiring an XLR and a TS plug”, find pin 1 in the REAR drawing and in the one marked CHART: FRONT. The pin is on opposite sides in the two drawings.',
     'On “Testing the finished cable”, follow the stray STRAND from cup 2 to cup 3, then follow each probe’s lead to its jack on the METER.',
   ],
 };

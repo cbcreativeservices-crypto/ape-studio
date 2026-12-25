@@ -103,7 +103,7 @@ export const DJ_ZONES: DocumentedZone[] = [
       top: { u0: 0, u1: R + 60, v0: -R, v1: R },
     },
     start: { p: { x: 110, y: HEAD_Y - 75, z: 0 }, az: 0, el: -40 },
-    tendency: 'The attack and the higher tones — very close to the head. Closer exaggerates contact and narrows the balance of strokes; it may or may not carry enough bass on its own.',
+    tendency: 'The attack and the higher frequencies, from very close to the head. Moving even closer exaggerates the sound of the hand hitting the skin and can favor some strokes over others. This position may or may not carry enough bass on its own.',
     checks: ['Clear of every slap and of a tilting shell', 'Bass, tone and slap all represented', 'Whether a second mic is needed at all'],
   },
   {
@@ -125,7 +125,7 @@ export const DJ_ZONES: DocumentedZone[] = [
       top: { u0: DIAG_N.x * COP_DIST - 80, u1: DIAG_N.x * COP_DIST + 80, v0: -80, v1: 80, round: true },
     },
     start: { p: { x: DIAG_N.x * COP_DIST, y: HEAD_Y + DIAG_N.y * COP_DIST, z: 0 }, az: 0, el: -67 },
-    tendency: 'The snap of the hand on the head with a full bass, as a starting point to compare — more of the whole drum and of the room than a very close mic. Test it before adding a second.',
+    tendency: 'The snap of the hand on the head with a full bass, and more of the whole drum and the room than a very close mic hears. Compare it with the close position, and test it before adding a second mic.',
     checks: ['The bass the top mic already carries', 'Room and other players in the pickup', 'Clear of the hands and the player’s head'],
   },
   {
@@ -147,7 +147,7 @@ export const DJ_ZONES: DocumentedZone[] = [
       top: { u0: -400, u1: 400, v0: -400, v1: 400, round: true },
     },
     start: { p: { x: 260, y: SUPPORT - 65, z: 0 }, az: 0, el: 20 },
-    tendency: 'An optional bass view you can blend in — often narrower, with less hand detail. First judge the top mic alone; then blend this one in mono.',
+    tendency: 'An optional low mic you can blend in for more bass. It often sounds narrower, with less detail from the hands. First judge the top mic alone; then blend this one in and check in mono.',
     checks: ['The opening stays clear in the player’s posture', 'Stand and cable away from feet', 'The blend with the top mic, in mono'],
   },
   {
@@ -168,7 +168,7 @@ export const DJ_ZONES: DocumentedZone[] = [
       top: { u0: -160, u1: 160, v0: -160, v1: 160, round: true },
     },
     start: { p: { x: 40, y: SUPPORT - 25, z: 0 }, az: 0, el: 0 },
-    tendency: 'A lot of the bass that resonates out of the bottom of the drum — less hand detail. An extra perspective to blend with the top, in mono.',
+    tendency: 'A lot of the bass that resonates out of the bottom of the drum, with less detail from the hands. Blend it with the top mic as an extra, and check in mono.',
     checks: ['Nothing blocks the opening', 'The support stays stable and the mic clear of it', 'The blend with the top mic, in mono'],
   },
 ];

@@ -54,8 +54,8 @@ export const GUITAR_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', min: CONE_SPOTS.boundary - TOL, max: CONE_SPOTS.boundary + TOL, prov: ill('"on the line between the dust cover and the speaker cone": the dust-cap radius (a drawing default, 50 mm) ± 15 mm') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 30, y: -CONE_SPOTS.boundary, z: 0 }, az: 0, el: 0 },
-    tendency: 'A focused sound that suits clean and driven tones alike — a good first place to listen. From here, slide toward the center for brighter or toward the edge for smoother, keeping the distance.',
-    checks: ['The grille is not touched', 'The speaker that is really sounding', 'Pick attack and fizz on the loudest passage'],
+    tendency: 'A focused sound that suits clean and driven tones alike — a good first place to listen. From here, slide toward the center for a brighter sound or toward the edge for a smoother one, keeping the distance.',
+    checks: ['The grille is not touched', 'This speaker is really making sound', 'Pick attack and fizz on the loudest passage'],
   },
   {
     id: 'eg.midway',
@@ -71,7 +71,7 @@ export const GUITAR_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', min: MIDWAY - TOL, max: MIDWAY + TOL, prov: ill('"the middle between dome and edge": half-way between the dust-cap radius (50) and the surround (128), both drawing defaults → 89 ± 15 mm') },
     aim: { maxOffAxis: 40, prov: ill('facing the cone, or turned up to about 30° toward the edge (the maker’s option): ±40° is the lab’s tolerance') },
     start: { p: { x: G + 30, y: -MIDWAY, z: 0 }, az: 0, el: 0 },
-    tendency: 'A balanced place between the brighter middle and the smoother edge — another good first listen. Turned about 30° toward the edge it tends to soften a little more.',
+    tendency: 'A balanced place between the brighter middle and the smoother edge — another good place to listen first. With the mic turned about 30° toward the edge, the sound tends to soften a little more.',
     checks: ['The grille is not touched', 'Definition in the full mix', 'One change at a time: position OR angle'],
   },
   {
@@ -87,8 +87,8 @@ export const GUITAR_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', max: TOL, prov: ill('"on-axis with center": within 15 mm of the cone axis is the lab’s tolerance') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 30, y: 0, z: 0 }, az: 0, el: 0 },
-    tendency: 'Most often the brightest, most forward spot: pick attack and upper mids. With heavy distortion it can turn harsh or fizzy — a tendency to check on this speaker.',
-    checks: ['The grille is not touched', 'Fizz or harshness on driven passages', 'Low end lifted by the closeness'],
+    tendency: 'Most often the brightest, most forward spot: pick attack and upper mids. With heavy distortion it can turn harsh or fizzy. Check it on this speaker.',
+    checks: ['The grille is not touched', 'Fizz or harshness on driven passages', 'Extra low end because the mic is so close'],
   },
   {
     id: 'eg.edge',
@@ -103,13 +103,13 @@ export const GUITAR_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', min: CONE_SPOTS.edge - TOL, max: CONE_SPOTS.edge + TOL, prov: ill('"toward the edge": 10 mm inside the surround (a drawing default) ± 15 mm') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 30, y: -CONE_SPOTS.edge, z: 0 }, az: 0, el: 0 },
-    tendency: 'Most often smoother and darker, with more low-mid weight — a tendency to check. Listen to check that the guitar keeps its definition in the band.',
-    checks: ['The grille is not touched', 'Definition still clear in the mix', 'That it is still the active speaker'],
+    tendency: 'Most often smoother and darker, with more low-mid weight. Check it on this speaker, and make sure the guitar keeps its definition in the band.',
+    checks: ['The grille is not touched', 'Definition still clear in the mix', 'The mic still faces the active speaker'],
   },
   {
     id: 'eg.close',
     label: 'Close in front of the speaker',
-    band: 'Start about 2–15 cm (1–6 in) from the grille, in front of the speaker, aimed at its center or toward its edge.',
+    band: 'Start about 2–15 cm (0.8–6 in) from the grille, in front of the speaker, aimed at its center or toward its edge.',
     kind: 'sourced',
     src: 'S-PGA27',
     quote: 'Amplifiers 1-6 inches (2-15 cm) Aim towards the center of the speaker for a clear, aggressive sound, or towards the edge of the speaker for a mellow sound.',
@@ -151,7 +151,7 @@ export const GUITAR_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', max: 80, prov: ill('"on-axis": within 80 mm of the axis is the lab’s tolerance at this distance') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 750, y: 0, z: 0 }, az: 0, el: 0 },
-    tendency: 'A softer attack and less low end; more of the whole amp and the room. A studio choice when the room is worth hearing — usually blended under a close mic.',
+    tendency: 'A softer attack and less low end; more of the whole amp and the room. A studio choice when the room is worth hearing — usually blended in at a lower level than a close mic.',
     checks: ['The room is worth hearing', 'Other instruments and PA spill', 'The pair checked in mono with the close mic'],
   },
 ];
@@ -175,7 +175,7 @@ export function guitarRearZone(): DocumentedZone {
     requires: { variant: 'open' },
     aim: { maxOffAxis: 30, prov: ill('facing the back of the speaker: ±30° is the lab’s tolerance') },
     start: { p: { x: backX('combo') - 220, y: 0, z: 0 }, az: 180, el: 0 },
-    tendency: 'The back of the cone: thicker and duller, with less bite. It is opposite in polarity to the front, so flip this mic’s polarity before you blend it — then check the pair in mono. It is also farther from the cone than the front mic, so a delay remains after the flip: listen in mono and move it if the low mids thin out.',
+    tendency: 'The back of the cone: thicker and duller, with less bite. It is opposite in polarity to the front, so flip this mic’s polarity before you blend it — then check the pair in mono. This mic is also farther from the cone than the front mic, so a delay remains after the flip: listen in mono, and move this mic if the low mids thin out.',
     checks: ['This mic’s polarity switched', 'The pair checked in mono, at matched levels', 'The stand clear of the vents, tubes and walkway'],
   };
 }
@@ -202,7 +202,7 @@ export const BASS_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', min: B.rDust - TOL, max: B.rDust + TOL, prov: ill('the 10 in woofer’s dust-cap radius (the 12 in drawing default × 10/12) ± 15 mm') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 60, y: -B.rDust, z: 0 }, az: 0, el: 0 },
-    tendency: 'A focused first listen: the fundamental, low-mid punch and note definition. From here, move toward the center for more bite or toward the edge for warmth, keeping the distance.',
+    tendency: 'A good first place to listen, with a focused sound: the fundamental, low-mid punch and note definition. From here, move toward the center for more bite or toward the edge for warmth, keeping the distance.',
     checks: ['The grille is not touched', 'One woofer, not the gap between two', 'Input headroom on the hardest notes'],
   },
   {
@@ -218,7 +218,7 @@ export const BASS_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', max: TOL, prov: ill('"directly at the center": within 15 mm of the axis is the lab’s tolerance') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 60, y: 0, z: 0 }, az: 0, el: 0 },
-    tendency: 'More upper-mid attack — pick, slap and fretless articulation read more clearly. It can exaggerate clank or fizz on driven tones: a tendency to check.',
+    tendency: 'More upper-mid attack — pick, slap and fretless articulation come through more clearly. It can exaggerate clank or fizz on driven tones, so check for that by ear.',
     checks: ['Clank or fizz on slap and drive', 'Lowest notes still even', 'Matched level when you compare'],
   },
   {
@@ -235,7 +235,7 @@ export const BASS_ZONES: readonly DocumentedZone[] = [
     aim: AIM_TIGHT,
     start: { p: { x: G + 60, y: -B.edge, z: 0 }, az: 0, el: 0 },
     tendency: 'Most often warmer and smoother. Check that the bass keeps its pitch and definition beside the kick and the keys.',
-    checks: ['Notes still defined in the band', 'That it is still the active woofer', 'The grille is not touched'],
+    checks: ['Notes still defined in the band', 'The mic still faces the active woofer', 'The grille is not touched'],
   },
   {
     id: 'bass.breathing',
@@ -250,13 +250,13 @@ export const BASS_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', max: B.rCone, prov: ill('"in front of the speaker": within the woofer’s own radius of its axis') },
     aim: AIM_LOOSE,
     start: { p: { x: G + 300, y: 0, z: 0 }, az: 0, el: 0 },
-    tendency: 'The woofer with more of the cabinet and a little of the room: the low notes have space to develop. On a loud stage it also hears more of the drums.',
+    tendency: 'The woofer with more of the cabinet and a little of the room, and less of the extra low end that a directional mic adds up close. On a loud stage it also hears more of the drums.',
     checks: ['Drum and wedge spill', 'Low-note evenness from note to note', 'The pair checked in mono with the DI'],
   },
   {
     id: 'bass.far',
     label: 'Farther back, for the cabinet and the room',
-    band: 'In a good, quiet room, try about 60–100 cm (2–3.3 ft) back — usually as a second mic under the close one.',
+    band: 'In a good, quiet room, try about 60–100 cm (2–3.3 ft) back — usually as a second mic, mixed lower than the close one.',
     kind: 'trial',
     src: 'S-BASSREC',
     quote: 'a specialized kick/bass dynamic mic up close alongside a condenser mic placed further away … check the phase relationships (no distance given)',
@@ -267,7 +267,7 @@ export const BASS_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', max: 150, prov: ill('"on-axis": within 150 mm of the axis is the lab’s tolerance at this distance') },
     aim: AIM_LOOSE,
     start: { p: { x: G + 800, y: 0, z: 0 }, az: 0, el: 0 },
-    tendency: 'The cabinet and the room together — useful only when the room helps. Blended under the close mic and the DI, check it in mono: it arrives later.',
+    tendency: 'The cabinet and the room together — useful only when the room helps. When you blend this mic in below the level of the close mic and the DI, check the mix in mono, because its sound arrives later.',
     checks: ['The room is worth hearing', 'The lowest notes in mono with the close mic', 'Drum spill'],
   },
 ];

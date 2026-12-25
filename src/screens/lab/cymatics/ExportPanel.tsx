@@ -89,7 +89,7 @@ export function ExportPanel({ subject, onHelp }: { subject: ExportSubject; onHel
   const provenance = useMemo(() => {
     if (subject.kind !== 'pattern') return 'SIMULATION · Cymatics Lab — computed figures, not photographs of a real plate';
     const b = subject.pattern.badge;
-    return /^SIMULATION/i.test(b) ? b : `SIMULATION · ${b}`;
+    return /^(?:A )?SIMULATION/i.test(b) ? b : `SIMULATION · ${b}`;
   }, [subject]);
   // The LAB sheet already prints it inside the settings block, where it belongs
   // next to the numbers it qualifies; only add the standalone line when that
@@ -158,9 +158,9 @@ export function ExportPanel({ subject, onHelp }: { subject: ExportSubject; onHel
     });
   const doSvg = () =>
     run(async () => {
-      if (subject.kind !== 'pattern') return 'SVG export is per pattern — open one to export it.';
+      if (subject.kind !== 'pattern') return 'SVG exports one pattern at a time. Open a pattern to export it.';
       const r = await shareSvg(svgDoc(), name, `${name}.svg`);
-      return r === 'file' ? 'Shared as an SVG file ✓' : r === 'text' ? 'Shared the SVG source as text — paste it into a file named .svg and open it in a vector editor.' : "The SVG share didn't complete — try again.";
+      return r === 'file' ? 'Shared as an SVG file ✓' : r === 'text' ? 'Shared the SVG source as text — paste it into a file whose name ends in .svg and open it in a vector editor.' : "The SVG share didn't complete — try again.";
     });
 
   return (
@@ -228,7 +228,7 @@ export function ExportPanel({ subject, onHelp }: { subject: ExportSubject; onHel
                 <Text style={styles.td}>{subject.pattern.notes}</Text>
               </View>
             ) : null}
-            <Text style={styles.badge}>{/^SIMULATION/i.test(subject.pattern.badge) ? subject.pattern.badge : `SIMULATION · ${subject.pattern.badge}`}</Text>
+            <Text style={styles.badge}>{/^(?:A )?SIMULATION/i.test(subject.pattern.badge) ? subject.pattern.badge : `SIMULATION · ${subject.pattern.badge}`}</Text>
           </View>
         ) : null}
         {!transparent ? (
@@ -247,24 +247,24 @@ export function ExportPanel({ subject, onHelp }: { subject: ExportSubject; onHel
       <View style={styles.btnRow}>
         {format === 'png' || format === 'transparent' ? (
           <>
-            <ExportButton label="SHARE" on={avail.share && !busy} onPress={doShare} why="Share as an image — isn’t available on this device" />
-            <ExportButton label="SAVE" on={avail.save && !busy} onPress={doSave} why="Save to Photos — isn’t available on this device" />
+            <ExportButton label="SHARE" on={avail.share && !busy} onPress={doShare} why="Sharing as an image isn’t available on this device" />
+            <ExportButton label="SAVE" on={avail.save && !busy} onPress={doSave} why="Saving to Photos isn’t available on this device" />
           </>
         ) : null}
         {format === 'pdf' ? (
           <>
-            <ExportButton label="PRINT" on={avail.print && !busy} onPress={doPrint} why="Print — isn’t available on this device" />
-            <ExportButton label={`PDF · ${PAGES[page].label.toUpperCase()}`} on={avail.pdf && !busy} onPress={doPdf} why="PDF — isn’t available on this device" />
+            <ExportButton label="PRINT" on={avail.print && !busy} onPress={doPrint} why="Printing isn’t available on this device" />
+            <ExportButton label={`PDF · ${PAGES[page].label.toUpperCase()}`} on={avail.pdf && !busy} onPress={doPdf} why="PDF export isn’t available on this device" />
           </>
         ) : null}
-        {format === 'svg' ? <ExportButton label="SHARE SVG" on={!busy && isPattern} onPress={doSvg} why="SVG export is per pattern" /> : null}
-        {format === 'png' ? <ExportButton label="PRINT" on={avail.print && !busy} onPress={doPrint} why="Print — isn’t available on this device" /> : null}
+        {format === 'svg' ? <ExportButton label="SHARE SVG" on={!busy && isPattern} onPress={doSvg} why="SVG exports one pattern at a time" /> : null}
+        {format === 'png' ? <ExportButton label="PRINT" on={avail.print && !busy} onPress={doPrint} why="Printing isn’t available on this device" /> : null}
       </View>
       {missing.length > 0 ? (
         <Text style={styles.note}>
           {/* Grammar repaired (hunt 8, 2026-10-03): a copy pass left "SHARE ·
               SAVE need not available on this device" — read as "need not". */}
-          {missing.join(' · ')} {missing.length > 1 ? 'are' : 'is'} not available on this device. SVG works now.
+          {missing.join(' · ')} {missing.length > 1 ? 'are' : 'is'} not available on this device.{isPattern ? ' You can still export an SVG file.' : ''}
         </Text>
       ) : null}
       {msg ? <Text style={styles.msg}>{msg}</Text> : null}

@@ -91,21 +91,21 @@ const WS_BPM: Workspace = {
   tagline: 'Tempo → delay times · LFO rates · pre-delay',
   section: 'music',
   intro:
-    'Everything on the time axis of a mix can lock to the tempo. Enter the BPM (or a measured ' +
+    'Delays, LFOs (low-frequency oscillators), and reverb pre-delay can all follow the tempo of a song. Enter the BPM (or a measured ' +
     'beat interval to get the BPM back) and the lab converts musical note values into the ' +
-    'milliseconds your delay, LFO, and reverb pre-delay actually want.',
+    'milliseconds you can set on your delay, LFO, and reverb pre-delay.',
   whyItMatters:
-    'A delay set to a musical division sits IN the groove; one set to a round number sits on ' +
-    'top of it. The same tempo math drives synced LFOs (tremolo, auto-pan, filter sweeps) and ' +
+    'A delay set to a musical note value repeats in time with the beat; one set without checking the tempo can ' +
+    'pull against the beat. The same tempo math drives synced LFOs (tremolo, auto-pan, filter sweeps) and ' +
     'reverb pre-delay, so one number — the beat in milliseconds — sets all of them.',
   example:
     'At 120 BPM the beat is 60000 ÷ 120 = 500 ms, so a quarter-note delay is 500 ms and a ' +
-    'dotted 8th is 500 × 0.5 × 1.5 = 375 ms — THE classic U2 delay: play straight 8ths and the ' +
+    'dotted 8th is 500 × 0.5 × 1.5 = 375 ms. The dotted 8th is the classic U2 delay: play straight 8ths and the ' +
     'repeats fill in the syncopation for you.',
   mistakes: [
-    'Picking a round delay time (300 or 400 ms) by habit instead of from the song’s tempo — if it does not fit the tempo, the repeats land close but off and smear the groove.',
-    'Forgetting dotted vs triplet: a dotted 8th (×1.5) and a triplet quarter (×2/3 of a quarter — three in the space of a half) feel completely different against the same straight 8ths.',
-    'Assuming the tap tempo captured the grid exactly — a few taps can land 1–2 BPM off; check against the session tempo or a longer measured interval.',
+    'Picking a round delay time (300 or 400 ms) by habit instead of from the song’s tempo — if it does not fit the tempo, the repeats land slightly off the beat and blur the rhythm.',
+    'Mixing up dotted and triplet values: a dotted 8th (×1.5) and a triplet quarter note (×2/3 of a quarter note, three in the space of a half note) feel completely different against the same straight 8ths.',
+    'Assuming a tapped tempo is exact — a few taps can be 1–2 BPM off; check against the session tempo or a longer measured interval.',
   ],
   glossary: ['BPM (Beats Per Minute)'],
   fields: [
@@ -147,7 +147,7 @@ const WS_BPM: Workspace = {
       plainFormula:
         'The beat in milliseconds equals 60000 divided by the tempo; a dotted value is 1.5 times its straight length, and a triplet is two-thirds.',
       explain:
-        'Everything on the time axis of a mix can lock to the tempo. One minute is 60000 ms, so the beat is 60000 over the BPM. The quarter note is the beat in 4/4; every other value scales from it — dotted ×1.5, triplet ×2/3 — giving the delay, LFO, and pre-delay times that sit in the groove.',
+        'Delays, LFOs, and reverb pre-delay can all follow the tempo of a song. One minute is 60000 ms, so one beat is 60000 divided by the BPM. The quarter note is the beat in 4/4; every other value scales from it — dotted ×1.5, triplet ×2/3 — giving the delay, LFO, and pre-delay times that sit in the groove.',
       keySymbols: ['/', '×'],
       compute: (v) => {
         const beatMs = 60000 / n(v.bpm);
@@ -164,7 +164,7 @@ const WS_BPM: Workspace = {
         return [
           `One minute is 60000 ms; at ${fmt(bpm)} BPM each beat takes 60000 ÷ ${fmt(bpm)} = ${fmt(beatMs)} ms.`,
           `The quarter note IS the beat in 4/4, so every other value scales from it: dotted = ×1.5, triplet = ×2/3.`,
-          `Dotted 8th = ${fmt(beatMs)} × 0.5 × 1.5 = ${fmt(beatMs * 0.75)} ms — the full table below covers whole through 32nd.`,
+          `Dotted 8th = ${fmt(beatMs)} × 0.5 × 1.5 = ${fmt(beatMs * 0.75)} ms — the table above covers whole notes through 32nd notes.`,
         ];
       },
       table: (v) => {
@@ -186,9 +186,9 @@ const WS_BPM: Workspace = {
       formula: 'BPM = 60000 / ms',
       plainFormula: 'The tempo equals 60000 divided by the beat interval in milliseconds.',
       explain:
-        'The reverse: turns a tapped or measured beat interval back into a tempo. Most sessions run on whole (or half) BPM values, so it also gives the nearest whole tempo — useful for matching a loop or a tapped feel to the session grid.',
+        'This works the other way: it turns a tapped or measured beat interval back into a tempo. Most sessions run on whole (or half) BPM values, so it also gives the nearest whole tempo — useful for matching a loop or a tapped feel to the session grid.',
       keySymbols: ['/'],
-      note: 'Reverse solve: turn a tapped or measured beat interval back into tempo.',
+      note: 'This one works in reverse: it turns a tapped or measured beat interval back into a tempo.',
       compute: (v) => {
         const ms = n(v.interval) * 1000;
         const bpm = 60000 / ms;
@@ -218,7 +218,7 @@ const WS_BPM: Workspace = {
       plainFormula:
         'The LFO rate in hertz equals the tempo divided by the product of 60 and the number of beats per cycle.',
       explain:
-        'Syncs a modulation rate to the song. The BPM over 60 is beats per second; dividing by the beats you want one cycle to span gives the LFO frequency. A tremolo, auto-pan, or filter sweep at this rate breathes with the music instead of drifting against it.',
+        'Syncs a modulation rate to the song. The BPM over 60 is beats per second; dividing by the beats you want one cycle to span gives the LFO frequency. A tremolo, auto-pan, or filter sweep at this rate stays in time with the music instead of drifting against it.',
       keySymbols: ['/', '×'],
       compute: (v) => {
         const hz = n(v.bpm) / (60 * n(v.beatsPerCycle));
@@ -232,8 +232,8 @@ const WS_BPM: Workspace = {
         const bpc = n(v.beatsPerCycle);
         return [
           `${fmt(bpm)} BPM is ${fmt(bpm / 60)} beats per second.`,
-          `One LFO cycle spans ${fmt(bpc)} beat(s), so Hz = ${fmt(bpm)} ÷ (60 × ${fmt(bpc)}) = ${fmt(bpm / (60 * bpc))} Hz.`,
-          `That is one full sweep every ${fmt((60 * bpc) / bpm)} s — a tremolo or auto-pan at this rate breathes with the song.`,
+          `Beats per LFO cycle = ${fmt(bpc)}, so Hz = ${fmt(bpm)} ÷ (60 × ${fmt(bpc)}) = ${fmt(bpm / (60 * bpc))} Hz.`,
+          `That is one full sweep every ${fmt((60 * bpc) / bpm)} s — a tremolo or auto-pan at this rate stays in time with the song.`,
         ];
       },
     },
@@ -244,9 +244,9 @@ const WS_BPM: Workspace = {
       formula: 'pre-delay = beat (ms) × division',
       plainFormula: 'The reverb pre-delay equals the beat in milliseconds times a note division.',
       explain:
-        'Sets a reverb’s pre-delay to a musical fraction of the beat — a starting point for listening, not a rule. Short (a 1/64 note) tucks the reverb in behind the source; longer (a 1/16) separates the dry voice from the tail. Audition, then trust your ears.',
+        'Sets a reverb’s pre-delay to a musical fraction of the beat — a starting point for listening, not a rule. A short pre-delay (a 1/64 note) tucks the reverb in behind the source; a longer one (a 1/16 note) separates the dry voice from the reverb tail. Try a few, then trust your ears.',
       keySymbols: ['×'],
-      note: 'Musical pre-delay is a STARTING POINT for listening, not a rule — the room in the recording and the vocal rhythm get the final vote.',
+      note: 'A pre-delay worked out from the tempo is a STARTING POINT for listening, not a rule — adjust it to suit the room in the recording and the rhythm of the vocal.',
       compute: (v) => {
         const beatMs = 60000 / n(v.bpm);
         return [
@@ -259,7 +259,7 @@ const WS_BPM: Workspace = {
         const beatMs = 60000 / n(v.bpm);
         return [
           `Beat = 60000 ÷ ${fmt(n(v.bpm))} = ${fmt(beatMs)} ms; a 1/64 note is beat ÷ 16, 1/32 ÷ 8, 1/16 ÷ 4.`,
-          `Short (1/64 ≈ ${fmt(beatMs / 16)} ms) keeps the reverb tucked in; longer (1/16 ≈ ${fmt(beatMs / 4)} ms) separates the dry voice from the tail. Audition, then trust your ears.`,
+          `A short pre-delay (1/64 ≈ ${fmt(beatMs / 16)} ms) keeps the reverb tucked in; a longer one (1/16 ≈ ${fmt(beatMs / 4)} ms) separates the dry voice from the reverb tail. Try a few, then trust your ears.`,
         ];
       },
       table: (v) => {
@@ -286,21 +286,21 @@ const WS_PITCH: Workspace = {
   tagline: 'Frequency ↔︎ note name · intervals · transposition',
   section: 'music',
   intro:
-    'The translator between the physics side (hertz) and the musical side (note names, ' +
-    'semitones, cents). Every direction is its own function: name a frequency, tune a note, ' +
+    'This lab translates between the physics side of pitch (hertz) and the musical side (note names, ' +
+    'semitones, cents). Choose a function: name a frequency, find the frequency of a note, ' +
     'measure the interval between two tones, or work out a transposition ratio.',
   whyItMatters:
     'Tuning drift, sample-rate mismatches, and varispeed all show up as cents; feedback ' +
     'frequencies and resonances make sense the moment you name the note. Equal temperament ' +
-    '(12 equal semitones per octave, 100 cents each) is the shared grid all of it lives on.',
+    '(12 equal semitones per octave, 100 cents each) is the scale behind all of these measurements.',
   example:
-    'A tone measures 452 Hz. Against A4 = 440 Hz that is m = 69 + 12·log₂(452/440) ≈ 69.47 — ' +
-    'nearest note A4, +47 cents sharp. Noticeably sharp: trained ears catch a sustained tone ' +
+    'A tone measures 452 Hz. Against A4 = 440 Hz, its MIDI position is m = 69 + 12·log₂(452/440) ≈ 69.47 — ' +
+    'the nearest note is A4, and the tone is 47 cents sharp. That is noticeably sharp: trained ears catch a sustained tone ' +
     'only a few cents off, and 47 cents is almost a quarter tone.',
   mistakes: [
     'Confusing cents with hertz — cents are ratio-based, so 1 Hz of error is about 17 cents at 100 Hz but only 1.7 cents at 1 kHz.',
     'Forgetting the tuning reference: an orchestra at A = 442 Hz reads "sharp" on an A440 tuner even when it is perfectly in tune with itself.',
-    'Transposing by ratio and expecting duration to survive — pure varispeed (tape-style) shifts pitch AND length together; keeping length needs time-stretch DSP.',
+    'Transposing by ratio and expecting the length to stay the same — pure varispeed (tape-style) shifts pitch AND length together; keeping the length needs a separate time-stretch process.',
   ],
   glossary: ['Cents', 'MIDI'],
   fields: [
@@ -368,9 +368,9 @@ const WS_PITCH: Workspace = {
       inputs: ['f', 'ref'],
       formula: 'm = 69 + 12·log₂(f / A4); cents = (m − round m) × 100',
       plainFormula:
-        'The MIDI number equals 69 plus twelve times the base-two log of the frequency over the A4 reference; the cents offset is the MIDI number minus the nearest whole note, times 100.',
+        'The MIDI number equals 69 plus twelve times the base-two log of the frequency over the A4 reference; the cents offset is the MIDI number minus the nearest whole number, times 100.',
       explain:
-        'Translates a frequency into a note name and tuning offset. Because pitch is logarithmic, twelve times the base-two log of the ratio to A4 gives the position in semitones, and MIDI 69 anchors A4. The gap to the nearest whole note, times 100, is how many cents sharp or flat the tone sits.',
+        'Translates a frequency into a note name and tuning offset. Because pitch is logarithmic, twelve times the base-two log of the ratio to A4 gives the distance from A4 in semitones, and A4 itself is MIDI 69. The gap to the nearest whole MIDI number, times 100, is how many cents sharp or flat the tone sits.',
       keySymbols: ['·', '−', '×', '/'],
       // No note name for 452 MHz ("A24 (MIDI 309)") or 0.000452 Hz ("A#-16
       // (MIDI -170)"), audit R2, 2026-10-23. Owner decision 2026-11-27 (calc
@@ -415,7 +415,7 @@ const WS_PITCH: Workspace = {
           { label: `EXACT ${noteName(r)}`, value: exact, quantity: 'frequency', meaning: 'frequency:point', minSig: NOTE_HZ_SIG },
           {
             label: 'ADJACENT NOTES',
-            text: `${noteName(r - 1)} = ${fmt(below, NOTE_HZ_SIG)} Hz below · ${noteName(r + 1)} = ${fmt(above, NOTE_HZ_SIG)} Hz above.`,
+            text: `Below: ${noteName(r - 1)} = ${fmt(below, NOTE_HZ_SIG)} Hz · Above: ${noteName(r + 1)} = ${fmt(above, NOTE_HZ_SIG)} Hz.`,
           },
         ];
       },
@@ -428,8 +428,8 @@ const WS_PITCH: Workspace = {
         return [
           `m = 69 + 12·log₂(${fmt(f)} ÷ ${fmt(ref)}) = ${fmt(m, 8)} — the fractional MIDI position of this frequency.`,
           r > 127
-            ? `Nearest whole note: ${noteName(r)} (beyond MIDI 127, the top of the MIDI range; it would be number ${fmtInt(r)}), whose exact frequency is ${fmt(ref * Math.pow(2, (r - 69) / 12), NOTE_HZ_SIG)} Hz.`
-            : `Nearest whole note: MIDI ${fmtInt(r)} = ${noteName(r)}, whose exact frequency is ${fmt(ref * Math.pow(2, (r - 69) / 12), NOTE_HZ_SIG)} Hz.`,
+            ? `Nearest note: ${noteName(r)} (beyond MIDI 127, the top of the MIDI range; it would be number ${fmtInt(r)}), whose exact frequency is ${fmt(ref * Math.pow(2, (r - 69) / 12), NOTE_HZ_SIG)} Hz.`
+            : `Nearest note: MIDI ${fmtInt(r)} = ${noteName(r)}, whose exact frequency is ${fmt(ref * Math.pow(2, (r - 69) / 12), NOTE_HZ_SIG)} Hz.`,
           `The leftover (${fmt(m, 8)} − ${fmtInt(r)}) × 100 = ${fmt((m - r) * 100, 3)} cents is how far ${cents(m, r)}.`,
         ];
       },
@@ -442,7 +442,7 @@ const WS_PITCH: Workspace = {
       plainFormula:
         'The frequency equals the A4 reference times two raised to the power of the number of semitones from A4 (the MIDI number minus 69) divided by twelve.',
       explain:
-        'The reverse: the frequency of a MIDI note. Each of the twelve equal semitones per octave multiplies the frequency by the twelfth root of two, so raising two to the semitone distance over twelve and scaling by the A4 reference gives the note’s pitch in hertz.',
+        'This works the other way: it gives the frequency of a MIDI note. Each of the twelve equal semitones per octave multiplies the frequency by the twelfth root of two, so raising two to the semitone distance over twelve and scaling by the A4 reference gives the note’s pitch in hertz.',
       keySymbols: ['·', 'x²', '−', '/'],
       compute: (v) => {
         const m = n(v.midi);
@@ -457,7 +457,7 @@ const WS_PITCH: Workspace = {
         const m = n(v.midi);
         const ref = n(v.ref);
         return [
-          `MIDI ${fmt(m)} is ${fmt(Math.abs(m - 69))} semitone(s) ${m < 69 ? 'below' : 'above'} A4 (MIDI 69).`,
+          `MIDI ${fmt(m)} is ${fmt(Math.abs(m - 69))} ${fmt(Math.abs(m - 69)) === '1' ? 'semitone' : 'semitones'} ${m < 69 ? 'below' : 'above'} A4 (MIDI 69).`,
           `f = ${fmt(ref)} × 2^(${fmt(m - 69)}/12) = ${fmt(ref * Math.pow(2, (m - 69) / 12))} Hz.`,
         ];
       },
@@ -470,7 +470,7 @@ const WS_PITCH: Workspace = {
       plainFormula:
         'The interval in semitones equals twelve times the base-two log of the second frequency over the first; in cents it is 1200 times that log.',
       explain:
-        'Measures the musical distance between two tones. Pitch intervals live in ratios, not differences, so it takes the base-two log of the frequency ratio — times twelve for semitones, times 1200 for cents — and names the nearest equal-tempered interval.',
+        'Measures the musical distance between two tones. A musical interval depends on the ratio of the two frequencies, not on the difference between them, so this function takes the base-two log of the frequency ratio — times twelve for semitones, times 1200 for cents — and names the nearest equal-tempered interval.',
       keySymbols: ['·', '/', 'x₁'],
       compute: (v) => {
         const f1 = n(v.f);
@@ -495,7 +495,7 @@ const WS_PITCH: Workspace = {
         const f2 = n(v.f2);
         const st = 12 * Math.log2(f2 / f1);
         return [
-          `Ratio = ${fmt(f2)} ÷ ${fmt(f1)} = ${fmt(f2 / f1)} — pitch intervals live in ratios, not differences.`,
+          `Ratio = ${fmt(f2)} ÷ ${fmt(f1)} = ${fmt(f2 / f1)} — a musical interval depends on the ratio, not on the difference in hertz.`,
           `Semitones = 12·log₂(${fmt(f2 / f1)}) = ${fmt(st)}; cents = semitones × 100 = ${fmt(st * 100)}.`,
           `The nearest equal-tempered interval is ${intervalPhrase(st)}.`,
         ];
@@ -526,7 +526,7 @@ const WS_PITCH: Workspace = {
         return [
           { label: 'FREQUENCY RATIO', value: ratio, quantity: 'ratio' },
           { label: 'PLAYBACK SPEED', value: ratio * 100, quantity: 'percent' },
-          { label: 'NEW LENGTH OF A 1× CLIP', value: 100 / ratio, quantity: 'percent', chainable: false },
+          { label: 'NEW LENGTH (% OF ORIGINAL)', value: 100 / ratio, quantity: 'percent', chainable: false },
         ];
       },
       steps: (v) => {
@@ -535,9 +535,9 @@ const WS_PITCH: Workspace = {
         const total = semi + ct / 100;
         const ratio = Math.pow(2, total / 12);
         return [
-          `Total shift = ${fmt(semi)} semitone(s) + ${fmt(ct)} cents = ${fmt(total)} semitones.`,
+          `Total shift in semitones = ${fmt(semi)} + ${fmt(ct)} cents ÷ 100 = ${fmt(total)}.`,
           `ratio = 2^(${fmt(total)}/12) = ${fmt(ratio)} — every frequency is multiplied by this.`,
-          `As varispeed that is ${fmt(ratio * 100)}% playback speed, so the clip runs ${fmt(100 / ratio)}% of its original length.`,
+          `As varispeed that is ${fmt(ratio * 100)}% playback speed, so the clip becomes ${fmt(100 / ratio)}% of its original length.`,
         ];
       },
     },
@@ -562,11 +562,11 @@ const WS_FILESIZE: Workspace = {
   tagline: 'PCM data rates · storage · session planning',
   section: 'digital',
   intro:
-    'How big audio files get and how long a card or drive lasts. Uncompressed PCM is pure ' +
-    'multiplication — sample rate × bit depth × channels — so the lab can go both directions: ' +
+    'This lab works out how big audio files get and how much recording time fits on a card or drive. Uncompressed PCM is pure ' +
+    'multiplication — sample rate × bit depth × channels — so the lab can work in both directions: ' +
     'size from time, or time from storage, for one file or a whole multitrack session.',
   whyItMatters:
-    'Running out of storage mid-take is a career-limiting event. Knowing the per-minute rate of ' +
+    'Running out of storage in the middle of a take can ruin the recording. Knowing the per-minute rate of ' +
     'your format lets you sanity-check a card before a gig, budget drive space for a session, ' +
     'and spot a mis-set format (a 32-bit float 96 kHz session fills a drive about 4.4× faster ' +
     'than 16/44.1).',
@@ -575,7 +575,7 @@ const WS_FILESIZE: Workspace = {
     'minute (about 1.04 GB per hour). A 64 GB card holds 64×10⁹ bytes ÷ 288000 ≈ 222222 s ≈ 61.7 hours ' +
     'of stereo recording at that format.',
   mistakes: [
-    'Mixing bits and bytes — data rates quote bits, files store bytes; the ÷8 is where most estimates go wrong by a factor of eight.',
+    'Mixing up bits and bytes — data rates are often given in bits, while files are measured in bytes; the ÷8 is where most estimates go wrong by a factor of eight.',
     'Forgetting channel count: stereo doubles everything, and a 24-track session multiplies it by 24.',
     'Planning to fill storage to 100% — leave a reserve (filesystem overhead, safety margin, the one extra take that always happens).',
   ],
@@ -639,7 +639,7 @@ const WS_FILESIZE: Workspace = {
       nonNegative: true,
       positive: true,
       placeholder: '24',
-      help: 'Simultaneously recording tracks in the session (each at the channel count above).',
+      help: 'Tracks recording at the same time in the session (each at the channel count above).',
     },
   ],
   functions: [
@@ -668,7 +668,7 @@ const WS_FILESIZE: Workspace = {
         const ch = n(v.ch);
         const rate = pcmBytesPerSec(sr, bits, ch);
         return [
-          `Each second stores ${fmt(sr)} samples × ${fmtCount(bits)} bits ÷ 8 bits-per-byte × ${fmtCount(ch)} channel(s) = ${fmt(rate)} bytes/s.`,
+          `Each second stores ${fmt(sr)} samples × ${fmtCount(bits)} bits ÷ 8 bits per byte × ${fmtCount(ch)} ${ch === 1 ? 'channel' : 'channels'} = ${fmt(rate)} bytes/s.`,
           `Over ${fmt(n(v.dur) / 60)} min: ${fmt(rate)} × ${fmt(n(v.dur))} s = ${fmt((rate * n(v.dur)) / 1e6)} MB.`,
           `Handy rate: ${fmt((rate * 60) / 1e6)} MB per minute, ${fmt((rate * 3600) / 1e9)} GB per hour.`,
         ];
@@ -681,9 +681,9 @@ const WS_FILESIZE: Workspace = {
       formula: 'time = storage bytes ÷ (bytes/s)',
       plainFormula: 'The recording time equals the available storage in bytes divided by the data rate in bytes per second.',
       explain:
-        'The reverse: how long a card or drive lasts at a given format. It divides the free space by the per-second byte rate. Leave a reserve — filesystem overhead and one extra take mean you should never plan to hit 100%.',
+        'This works the other way: it gives the recording time that fits on a card or drive in a given format. It divides the free space by the per-second byte rate. Leave a reserve — filesystem overhead and one extra take mean you should never plan to hit 100%.',
       keySymbols: ['÷'],
-      note: 'Reverse solve: how long the free space lasts at this format. Leave a reserve — do not plan to hit 100%.',
+      note: 'This one works in reverse: it shows how much recording time the free space holds in this format. Leave a reserve — do not plan to hit 100%.',
       compute: (v) => {
         const rate = pcmBytesPerSec(n(v.sr), n(v.bits), n(v.ch));
         const secs = n(v.storage) / rate;
@@ -709,7 +709,7 @@ const WS_FILESIZE: Workspace = {
       plainFormula:
         'The session’s bytes per second equal the track count times the sample rate times the bit depth, divided by eight, times the number of channels.',
       explain:
-        'Scales the single-file rate by the number of simultaneously recording tracks. A 24-track session writes 24× the data of one track — the number that decides whether a drive has room for a long multitrack date.',
+        'Multiplies the single-file rate by the number of tracks recording at the same time. A 24-track session writes 24× the data of one track, and that total decides whether a drive has room for a long multitrack session.',
       keySymbols: ['×', '÷'],
       compute: (v) => {
         const rate = pcmBytesPerSec(n(v.sr), n(v.bits), n(v.ch)) * n(v.tracks);
@@ -723,7 +723,7 @@ const WS_FILESIZE: Workspace = {
         const rate = per * n(v.tracks);
         return [
           `One track at this format writes ${fmt(per)} bytes/s.`,
-          `${fmtCount(n(v.tracks))} tracks write ${fmt(rate)} bytes/s = ${fmt((rate * 60) / 1e6)} MB per minute of recording.`,
+          `The ${fmtCount(n(v.tracks))}-track session writes ${fmt(rate)} bytes/s = ${fmt((rate * 60) / 1e6)} MB per minute of recording.`,
         ];
       },
       table: (v) => {
@@ -751,7 +751,7 @@ const WS_ROOMMODES: Workspace = {
   intro:
     'Between every pair of parallel surfaces, frequencies whose half-wavelengths divide the ' +
     'distance evenly form standing waves — room modes. Enter the room dimensions and the lab ' +
-    'lists the axial modes: where the low end of the room will peak, null, and ring.',
+    'lists these modes, called axial modes: the frequencies where the room’s low end can peak, cancel, and ring.',
   whyItMatters:
     'Below a few hundred hertz the room is the biggest EQ in the monitoring chain. Knowing the ' +
     'modal frequencies tells you why the bass disappears at the mix position, where to try ' +
@@ -764,12 +764,12 @@ const WS_ROOMMODES: Workspace = {
   mistakes: [
     'EQing a null — a cancellation is missing energy at that point in space; boosting the band just eats headroom and makes the room ring elsewhere. Move the listener, the source, or add treatment.',
     'Treating this table as a full low-frequency prediction — mode math says where modes can sit, not how audible each one is from your seat.',
-    'Cube-ish rooms (or 2:1 ratios) stacking coincident modes — equal dimensions put multiple modes on the same frequency and multiply the damage.',
+    'Choosing a room close to a cube (or with a 2:1 ratio) — equal or doubled dimensions put several modes on the same frequency, which makes the problem there worse.',
   ],
   warnings:
-    'Axial modes only — tangential and oblique modes are weaker but real, and this tool does not ' +
+    'Axial modes only — tangential and oblique modes (sound bouncing off four or all six surfaces) are weaker but real, and this tool does not ' +
     'list them. A mode being present does not make it audible: level depends on source/listener position and ' +
-    'surface absorption. Treat modes with bass traps and placement; EQ can trim a peak at one seat but cannot fill a null — formal room ' +
+    'surface absorption. Treat modes with bass traps and placement; EQ can trim a peak at one seat but cannot fill a null. A formal room ' +
     'measurement (a measured frequency response at the listening seat) confirms what the modes actually do.',
   glossary: ['Room Mode', 'Standing wave', 'Frequency', 'Wavelength'],
   fields: [
@@ -821,7 +821,7 @@ const WS_ROOMMODES: Workspace = {
           if (a && b && a.dim !== b.dim && (b.f - a.f) / a.f < 0.05) {
             out.push({
               label: 'NEAR-COINCIDENT',
-              text: `${a.dim}${a.ord} (${fmt(a.f)} Hz) and ${b.dim}${b.ord} (${fmt(b.f)} Hz) sit within 5% — expect a stronger buildup there.`,
+              text: `${a.dim}${a.ord} (${fmt(a.f)} Hz) and ${b.dim}${b.ord} (${fmt(b.f)} Hz) sit within 5% of each other — expect a stronger buildup there.`,
             });
           }
         }
@@ -860,7 +860,7 @@ const WS_ROOMMODES: Workspace = {
       plainFormula:
         'Each modal frequency equals the mode number times the speed of sound, divided by twice the distance between the surfaces.',
       explain:
-        'A quick check for any single pair of parallel surfaces — a wall pair, floor-to-ceiling, or a large desk under a ceiling. The lowest standing wave sits at the speed of sound over twice the gap, and every whole multiple stacks another mode on the same pair.',
+        'A quick check for any single pair of parallel surfaces — a wall pair, floor-to-ceiling, or a large desk under a ceiling. The lowest standing wave sits at the speed of sound over twice the gap, and every whole multiple of it adds another mode between the same two surfaces.',
       keySymbols: ['f', '·', 'c', '/'],
       note: 'Quick check for any single pair of parallel surfaces — a wall pair, floor–ceiling, or a large desk under a ceiling.',
       compute: (v) => {
@@ -877,7 +877,7 @@ const WS_ROOMMODES: Workspace = {
         const d = n(v.dist);
         return [
           `f₁ = ${fmt(c)} ÷ (2 × ${fmt(d)}) = ${fmt(c / (2 * d))} Hz — the lowest standing wave between these two surfaces.`,
-          `Every whole multiple stacks another mode on the same pair: ${[2, 3, 4, 5, 6].map((k) => fmt((k * c) / (2 * d))).join(', ')} Hz.`,
+          `Every whole multiple adds another mode between the same two surfaces: ${[2, 3, 4, 5, 6].map((k) => fmt((k * c) / (2 * d))).join(', ')} Hz.`,
         ];
       },
       table: (v) => {
@@ -907,7 +907,7 @@ const eyringRt = (V: number, S: number, aBar: number) => (SABINE_K * V) / (-S * 
 const alreadyEnough = (needed: number, cur: number) => cur - needed > 1e-9 * Math.max(1, Math.abs(needed));
 /** The plain words for that case, shared by Sabine and the Treatment Planner. */
 const surplusText = (V: number, needed: number, cur: number, rtTarget: number) =>
-  `The room already has ${fmt(cur)} m² of absorption, ${fmt(cur - needed)} m² more than the ${fmt(needed)} m² a ${fmt(rtTarget)} s RT60 needs, so add none. ` +
+  `The room already has ${fmt(cur)} m² of absorption. An RT60 of ${fmt(rtTarget)} s needs only ${fmt(needed)} m², so add none: the room has ${fmt(cur - needed)} m² more than it needs. ` +
   `As it is, the room decays in about ${fmt((SABINE_K * V) / cur)} s — already shorter than the target. To lengthen the decay, take absorption away instead.`;
 
 const WS_SABINE: Workspace = {
@@ -921,15 +921,15 @@ const WS_SABINE: Workspace = {
     'list, or the absorption a target RT demands.',
   whyItMatters:
     'RT60 is the single most quoted room-acoustics number: it decides speech intelligibility, ' +
-    'how much "room" ends up in every mic, and whether a mix room tells the truth. The Sabine ' +
-    'form also teaches THE core trade: absorption units are area × coefficient, so treatment ' +
-    'is bought in square meters that actually absorb.',
+    'how much "room" ends up in every mic, and whether you can trust what you hear in a mix room. The Sabine ' +
+    'equation also shows how treatment works: absorption is area × coefficient, so what counts ' +
+    'is both the size of a panel and how well it absorbs.',
   example:
     'A 100 m³ control room aiming for RT60 = 0.3 s needs A = 0.161 × 100 ÷ 0.3 ≈ 54 m² of ' +
-    'equivalent absorption — a lot of treated surface, which is why serious control rooms look ' +
-    'the way they do.',
+    'equivalent absorption. That is a lot of treated surface, which is why you see so much ' +
+    'treatment in professional control rooms.',
   mistakes: [
-    'Using a single broadband α — coefficients are strongly frequency-dependent; a panel rated 0.9 at 1 kHz may do almost nothing at 100 Hz.',
+    'Using one absorption coefficient (α) for every frequency — the coefficient changes a lot with frequency; a panel rated 0.9 at 1 kHz may do almost nothing at 100 Hz.',
     'Absorbing only highs (thin foam everywhere): the top dies, the bottom keeps booming, and the room can sound worse than untreated.',
     'Chasing RT60 in small rooms — below a few hundred hertz, modal behavior dominates and a single decay number stops describing what you hear.',
   ],
@@ -948,7 +948,7 @@ const WS_SABINE: Workspace = {
       quantity: 'area',
       meaning: 'area:absorption',
       placeholder: '54',
-      help: 'Total equivalent absorption, in m² sabins.',
+      help: 'Total equivalent absorption, in m² (metric sabins).',
     },
     {
       key: 'surfaces',
@@ -1014,7 +1014,7 @@ const WS_SABINE: Workspace = {
       plainFormula:
         'The total absorption is the sum over surfaces of each area times its absorption coefficient; the reverberation time is then 0.161 times the volume over that total.',
       explain:
-        'Builds the total absorption from a list of surfaces: each area times its absorption coefficient, summed. Because absorption is area × coefficient, treatment is bought in square meters that actually absorb. The result feeds straight into Sabine for the room’s RT60.',
+        'Builds the total absorption from a list of surfaces: each area times its absorption coefficient, summed. Because absorption is area × coefficient, what counts is both the size of a surface and how well it absorbs. The total then goes into the Sabine equation to give the room’s RT60.',
       keySymbols: ['Σ', 'α', '·', '/', 'x₁'],
       note: 'Areas and coefficients pair by position: first area with first α, and so on.',
       // D53 (toddler P1 2026-12-01): surfaces that absorb nothing printed
@@ -1045,7 +1045,7 @@ const WS_SABINE: Workspace = {
                   text:
                     aBar >= 1
                       ? `The listed surfaces average α = ${fmt(aBar)} — fully absorptive. Sabine still prints a decay time, but a room this dead has essentially none; if these are all the room’s surfaces, do not trust the RT60 below.`
-                      : `The listed surfaces average α = ${fmt(aBar)}, above the ≈ 0.3 limit below which Sabine holds. If these are ALL the room’s surfaces, Sabine reads long here — Eyring gives ${fmt(eyringRt(n(v.vol), Ssum, aBar))} s.`,
+                      : `The listed surfaces average α = ${fmt(aBar)}, above the limit of about 0.3 where Sabine stops being accurate. If these are ALL the room’s surfaces, the Sabine RT60 is too long — Eyring gives ${fmt(eyringRt(n(v.vol), Ssum, aBar))} s.`,
                 },
               ]
             : [];
@@ -1099,7 +1099,7 @@ const WS_SABINE: Workspace = {
       explain:
         'Rearranges Sabine to solve for absorption: how many square meters of equivalent absorption a target RT60 demands. Enter the current total absorption too and it gives the shortfall — the extra absorption to add to reach the target.',
       keySymbols: ['·', '/'],
-      note: 'Reverse solve: enter the current total absorption to also get the shortfall to add.',
+      note: 'This runs the RT60 equation backwards. Enter the current total absorption too, and it also shows how much to add.',
       compute: (v) => {
         const needed = (SABINE_K * n(v.vol)) / n(v.targetRt);
         const cur = n(v.absA);
@@ -1146,13 +1146,13 @@ const WS_TREATMENT: Workspace = {
   tagline: 'How many panels to hit a target RT60',
   section: 'rooms',
   intro:
-    "This lab chains the Sabine math end to end into a buying plan: from the room's current decay " +
-    'and your target, the lab computes the missing absorption and converts it into a whole ' +
+    "This lab turns the Sabine math into a buying plan: from the room's current decay " +
+    'and your target, it works out the missing absorption and converts it into a whole ' +
     'number of panels of a given size and coefficient.',
   whyItMatters:
-    'Treatment is bought in panels, not in abstract sabins. Turning "the room is too live" into ' +
-    '"eleven 2.88 m² panels at α 0.9" is the difference between guessing at foam and planning a ' +
-    'room — and the same chain predicts the RT you will actually land on with a whole number of ' +
+    'You buy treatment in panels, not in square meters of absorption. This lab turns "the room is too live" into ' +
+    '"eleven 2.88 m² panels at α 0.9", so you can plan the room instead of guessing. ' +
+    'It also predicts the RT60 you will get with that whole number of ' +
     'panels.',
   example:
     'A 150 m³ office at RT60 = 1.2 s, target 0.5 s: A now = 0.161×150/1.2 ≈ 20.1 m², A needed ' +
@@ -1160,15 +1160,15 @@ const WS_TREATMENT: Workspace = {
     'that is 28.2/2.59 rounded up = 11 panels — predicted RT ≈ 0.50 s.',
   mistakes: [
     'Buying thin foam for low frequencies — a 25 mm panel absorbing 0.9 at 4 kHz can be nearly transparent at 125 Hz; bass needs thick porous material, air gaps, or tuned traps.',
-    'Treating RT60 as the only metric — first reflections, flutter echo, and modal ringing all need attention the average decay number cannot see.',
+    'Treating RT60 as the only metric — first reflections, flutter echo, and modal ringing also need attention, and an average decay time does not show them.',
     'Covering 100% of the walls — a completely dead room is fatiguing and unnatural; aim for the target RT and balanced absorption across frequency, not maximum coverage.',
   ],
   warnings:
     'Same Sabine limits as the Reverberation Time workspace: diffuse field, average absorption ' +
     'below ~0.3, single-band α values. A lab-measured α above 1.0 can occur (edge diffraction) — ' +
     'treat it as ≈1. Placement matters as much as quantity: first-reflection points and corners ' +
-    '(for bass) do the most work — pair this plan with the Room Modes workspace to see WHAT ' +
-    'needs absorbing down low.',
+    '(for bass) do the most work. Use the Room Modes workspace with this plan to see which low ' +
+    'frequencies need absorbing.',
   glossary: ['Reverberation Time', 'RT60', 'Absorption Coefficient', 'Room Mode'],
   fields: [
     { key: 'vol', name: 'ROOM VOLUME', quantity: 'volume', positive: 'ROOM VOLUME must be above 0 — enter length × width × height.', placeholder: '150', help: 'Length × width × height of the room.' },
@@ -1217,7 +1217,7 @@ const WS_TREATMENT: Workspace = {
       plainFormula:
         'The absorption to add is 0.161 times the volume over the target RT minus the same over the current RT; the panel count is that shortfall divided by each panel’s area times its coefficient, rounded up.',
       explain:
-        'This chains the Sabine math into a buying plan: from the room’s current decay and your target, it finds the missing absorption and converts it into a whole number of panels of a given size and coefficient — then predicts the RT60 you’ll actually land on, since a fraction of a panel doesn’t exist.',
+        'This turns the Sabine math into a buying plan: from the room’s current decay and your target, it finds the missing absorption and converts it into a whole number of panels of a given size and coefficient — then predicts the RT60 you will get with that whole number of panels.',
       keySymbols: ['Δ', '·', '/', '−', 'α'],
       compute: (v) => {
         const V = n(v.vol);
@@ -1259,7 +1259,7 @@ const WS_TREATMENT: Workspace = {
           return [
             `Absorption the room has now: A = 0.161 × ${fmt(V)} ÷ ${fmt(rtC)} = ${fmt(aCur)} m².`,
             `Absorption the target needs: A = 0.161 × ${fmt(V)} ÷ ${fmt(rtT)} = ${fmt(aTgt)} m².`,
-            `There is no shortfall — ${surplusText(V, aTgt, aCur, rtT)}`,
+            `There is no shortfall. ${surplusText(V, aTgt, aCur, rtT)}`,
           ];
         }
         return [
@@ -1267,7 +1267,7 @@ const WS_TREATMENT: Workspace = {
           `Absorption the target needs: A = 0.161 × ${fmt(V)} ÷ ${fmt(rtT)} = ${fmt(aTgt)} m².`,
           `Shortfall ΔA = ${fmt(aTgt)} − ${fmt(aCur)} = ${fmt(dA)} m².`,
           `Each panel supplies ${fmt(n(v.panelArea))} m² × α ${fmt(n(v.alpha))} = ${fmt(perPanel)} m² of absorption.`,
-          `Panels = ${fmt(dA)} ÷ ${fmt(perPanel)}, rounded UP = ${fmtInt(panels)}, because a fraction of a panel does not exist.`,
+          `Panels = ${fmt(dA)} ÷ ${fmt(perPanel)}, rounded UP = ${fmtInt(panels)}, because you cannot buy part of a panel.`,
           `With ${fmtInt(panels)} whole panel${panels === 1 ? '' : 's'} the room lands at RT60 = 0.161 × ${fmt(V)} ÷ ${fmt(aCur + panels * perPanel)} = ${fmt((SABINE_K * V) / (aCur + panels * perPanel))} s.`,
         ];
       },

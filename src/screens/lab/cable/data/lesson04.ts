@@ -59,7 +59,7 @@ export const PLUG_COMPARISONS: PlugComparison[] = [
     why:
       'Instrument cable is one small shielded conductor for instrument-level signal; speaker cable is two heavier unshielded conductors for amplifier current. Many amplifiers and cabinets use TS jacks for the speaker link — most guitar and bass amps still do — so both cables turn up in the field.',
     consequence:
-      'An instrument cable carrying loudspeaker current can heat, lose level, and fail — reduced reliability, and with some amplifier designs a failed loudspeaker line risks equipment damage. A speaker cable used for an instrument picks up hum and noise because it has no shield.',
+      'An instrument cable carrying loudspeaker current can heat up, lose level, and fail. With some amplifier designs, a failed loudspeaker line can also damage equipment. A speaker cable used for an instrument picks up hum and noise because it has no shield.',
   },
   {
     id: 'xlr_analog_vs_aes3',
@@ -73,7 +73,7 @@ export const PLUG_COMPARISONS: PlugComparison[] = [
       'Same connector, different cable: AES3 digital audio is specified for 110-ohm balanced digital cable, not analog microphone cable.',
     oneWay: 'One way only: the digital cable can do the analog job, not the reverse.',
     consequence:
-      'An analog mic cable on a long AES3 run can drop out intermittently or fail to lock at all — a reliability failure, not equipment damage.',
+      'With an analog mic cable on a long AES3 run, the signal can drop out now and then, or the receiver may not lock onto it at all. The link is unreliable, but no equipment is damaged.',
   },
   {
     id: 'xlr_mic_vs_dmx',
@@ -84,24 +84,24 @@ export const PLUG_COMPARISONS: PlugComparison[] = [
     question: 'Interchangeable?',
     answer: 'no',
     why:
-      'Lighting control (DMX512) specifies 120-ohm data cable, and what it carries is control data, not audio — the shared shell is a look-alike, not a kinship.',
+      'Lighting control (DMX512) specifies 120-ohm data cable, and it carries control data, not audio. The shell looks the same, but the job is different.',
     oneWay: 'One way only: the 120-ohm data cable can do the analog mic job, not the reverse.',
     consequence:
-      'Microphone cable in a DMX line invites flickering and erratic fixture behavior. Patching audio gear into a control line fails to work and can disrupt the control network — and if the audio line carries +48 V phantom power, it can damage lighting-control electronics. Verify what a line carries before connecting.',
+      'Microphone cable in a DMX line can make the lights flicker or behave erratically. Audio gear patched into a control line will not work and can disrupt the control network — and if the audio line carries +48 V phantom power, it can damage lighting-control electronics. Verify what a line carries before connecting.',
   },
   {
     id: 'rca_analog_vs_spdif',
     aLabel: 'RCA analog interconnect',
     bLabel: 'RCA coaxial S/PDIF digital cable',
     sameLooks:
-      'Identical plugs, different cable specification — the connector does not certify the cable behind it.',
+      'The plugs are identical, but the cable specifications differ. The connector does not tell you what kind of cable is behind it.',
     question: 'Interchangeable?',
     answer: 'no',
     why:
-      'S/PDIF is specified as a 75-ohm digital interface; ordinary analog interconnects are coaxial in form but not impedance-controlled.',
+      'S/PDIF is specified as a 75-ohm digital interface; ordinary analog interconnects are also coaxial, but they are not built to a set impedance.',
     oneWay: 'One way only: the digital cable can do the analog job, not the reverse.',
     consequence:
-      'Short analog cables often appear to work; longer or marginal runs drop out or fail to lock. A reliability failure, not damage — use a true 75-ohm cable for digital.',
+      'Short analog cables often appear to work; on longer or borderline runs, the signal drops out or the receiver fails to lock onto it. The link is unreliable, but nothing is damaged. Use a true 75-ohm cable for digital.',
   },
   {
     id: 'bnc_50_vs_75',
@@ -122,26 +122,26 @@ export const PLUG_COMPARISONS: PlugComparison[] = [
     bLabel: 'TRS unbalanced stereo lead',
     cLabel: 'TRS insert cable (send/return)',
     sameLooks:
-      'One connector serves balanced mono, unbalanced stereo, and insert duty — and three contacts do not tell you which of its three jobs a jack performs.',
+      'The same connector is used for balanced mono, unbalanced stereo, and inserts. The three contacts do not tell you which of those jobs a jack does.',
     question: 'Interchangeable?',
     answer: 'depends',
     why:
-      'These are all TRS cables — balanced and stereo uses share the same two-conductors-plus-shield construction. The construction cannot tell you which job the cable is doing; the equipment on each end decides, so the ASSIGNMENT at both ends must match.',
+      'These are all TRS cables — balanced and stereo uses share the same two-conductors-plus-shield construction. The construction cannot tell you which job the cable is doing; the equipment on each end decides, so both ends must be set up for the same job.',
     consequence:
-      'A balanced source patched into an insert lands on a send/return pair instead of an input: the channel goes silent or routes wrongly. A stereo source into a balanced mono input is heard as left-minus-right, so center-panned content largely cancels: thin, hollow audio with vocals and bass nearly missing. Wrong connection, no damage.',
+      'A balanced source patched into an insert lands on a send/return pair instead of an input: the channel goes silent or the signal ends up in the wrong place. A stereo source into a balanced mono input arrives as left minus right, so sounds panned to the center mostly cancel. The audio is thin and hollow, with vocals and bass nearly missing. The connection is wrong, but nothing is damaged.',
   },
   {
     id: 'usbc_charge_vs_full',
     aLabel: 'USB-C charge-only or USB 2.0-only cable',
     bLabel: 'USB-C full-featured cable',
     sameLooks:
-      'Two USB-C cables that look identical can differ in data speed, power rating, and alternate-mode (such as video) support.',
+      'Two USB-C cables that look identical can differ in data speed, power rating, and support for alternate modes (carrying other signals, such as video).',
     question: 'Interchangeable?',
     answer: 'no',
     why:
-      'Same plug, reduced cable: the high-speed pairs (or the data pair entirely) are absent. The cable is a component with its own specification — check it, don’t assume it.',
+      'The plug is the same, but a charge-only or USB 2.0-only cable has fewer wires inside: the high-speed pairs, or even all the data pairs, are missing. Every cable has its own specification, so check it before you rely on it.',
     consequence:
-      'The link falls back to whatever the cable supports — low speed or power-only. No signal or reduced capability, not damage — the negotiation protects the equipment when the cable reports itself honestly, which is one more reason to buy certified cables.',
+      'The link falls back to whatever the cable supports — low speed or power-only. You may lose the data or get a lower speed, but nothing is damaged. The negotiation protects the equipment as long as the cable reports its rating correctly, which is one more reason to buy certified cables.',
   },
   {
     id: 'eth_8p8c_protocols',
@@ -154,32 +154,32 @@ export const PLUG_COMPARISONS: PlugComparison[] = [
     why:
       'The connector proves nothing about the protocol: many systems use this connection, and the shell cannot tell you which one a port speaks. Matching ports do not mean compatible equipment.',
     consequence:
-      'Protocol incompatibility — the link may show activity yet pass no usable audio, or fail entirely. Identify ports from labels and documentation, not shape.',
+      'When the protocols do not match, the link may show activity yet pass no usable audio, or it may fail entirely. Identify ports from labels and documentation, not shape.',
   },
   {
     id: 'toslink_spdif_vs_adat',
     aLabel: 'Optical S/PDIF connection (stereo)',
     bLabel: 'ADAT optical connection (multichannel)',
     sameLooks:
-      'Two different digital audio protocols share the identical connector and fiber.',
+      'Two different digital audio protocols share the same connector and fiber.',
     question: 'Interchangeable?',
     answer: 'depends',
     why:
       'The fiber and connector serve either job — the port does not identify the protocol. Optical S/PDIF and ADAT are different, incompatible formats, so whether the connection works depends on both devices being set to the same one.',
     consequence:
-      'With the two ends set to different formats, the receiver does not decode the stream: most equipment mutes on an unrecognized format, but some instead outputs noise — keep monitor levels down until both ends are set to the same format. Configuration, not cabling, is the fix.',
+      'With the two ends set to different formats, the receiver cannot decode the signal. Most equipment mutes, but some puts out noise instead, so keep monitor levels down until both ends are set to the same format. To fix it, change the format setting, not the cable.',
   },
   {
     id: 'powercon_xx_vs_true1',
     aLabel: 'powerCON (20 A family)',
     bLabel: 'powerCON TRUE1',
     sameLooks:
-      'Related names and similar locking stage-power shells — but physically different connector families that do not mate with each other.',
+      'The names are related and both have similar locking shells for stage power, but they are physically different connector families that do not mate with each other.',
     question: 'Interchangeable?',
     answer: 'no',
     why:
-      'A separate connector family with different geometry and keying, despite the related name. They also differ in duty: the original family has no breaking capacity (it is not rated to switch a live load) and must never be connected or disconnected under load, while breaking capacity on TRUE1-style couplers is a certified, model-specific property — never assumed from the shape.',
+      'TRUE1 is a separate connector family with a different shape and keying, despite the related name. The two also differ under load. The original family has no breaking capacity (it is not rated to switch a live load) and must never be connected or disconnected under load. A TRUE1-style coupler has breaking capacity only if that exact model is certified for it, so never assume it from the shape.',
     consequence:
-      'They do not mate. Treat them as different connectors, not versions of one — the correct mating part is the only fix.',
+      'They do not mate. Treat them as two different connectors, not two versions of the same one. The correct mating part is the only fix.',
   },
 ];

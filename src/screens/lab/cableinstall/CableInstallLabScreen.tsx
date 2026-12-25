@@ -542,7 +542,7 @@ export function CableInstallLabScreen() {
               onStart={() => goTo(firstIncomplete <= CI_MODULES.length ? firstIncomplete : 1)}
               resumeLabel={firstIncomplete > 1 && firstIncomplete <= CI_MODULES.length ? `RESUME — STAGE ${firstIncomplete}` : null}
               // Progress shows what is DONE, never "n of N" (owner D117; D41 C2 2026-11-01).
-              progressLine={`${cleared} ${cleared === 1 ? 'unit' : 'units'} complete`}
+              progressLine={`${cleared} ${cleared === 1 ? 'stage' : 'stages'} complete`}
               unreadable={progressUnreadable}
               onSources={() => { setSourceLead(true); setSourceIds(['nec', 'osha', 'bldg_fire', 'ada', 'tia568', 'tia569', 'tia606', 'tia607', 'bicsi_n1', 'bicsi_itsimm', 'bicsi_tdmm', 'avixa_f502_01', 'avixa_f502_02', 'avixa_f501_01', 'avixa_verify', 'aes48', 'iso14763', 'en50174', 'nema_tray', 'mfr_cable', 'mfr_support', 'firestop_listed', 'ufgs']); }}
             />
@@ -618,7 +618,7 @@ export function CableInstallLabScreen() {
 /** What the intro used to print above START LAB; now on top of SOURCES /
  *  STANDARDS opened from the intro (CI-04). Nothing is lost. */
 export const CI_INTRO_LEAD =
-  'Professional cable installation is not “make the wires look neat.” It is planning the route, using the correct pathway, supporting and protecting the cable, respecting its physical limits, controlling its relationship to other systems, preserving serviceability, identifying everything — and verifying the finished installation.';
+  'Professional cable installation is more than making the wires look neat. You plan the route, use the correct pathway, support and protect the cable, and stay within its physical limits. You also keep it apart from other systems, leave it easy to service, label everything, and inspect the finished installation.';
 const CI_INTRO_SOURCES_LEAD: readonly string[] = [CI_INTRO_LEAD, CI_GOVERN_NOTE];
 
 /* ── intro stage (spec §7) ──────────────────────────────────────────────── */
@@ -813,7 +813,7 @@ function CompleteStage({
       </Text>
       {done ? (
         <Text style={styles.introLead}>
-          You demonstrated professional decision-making in cable routing, mechanical protection, pathways and supports,
+          You worked through the decisions a professional installer makes about cable routing, mechanical protection, pathways and supports,
           rack dressing, floor and overhead installations, identification and documentation, and final inspection.
         </Text>
       ) : (

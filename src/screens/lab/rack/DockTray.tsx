@@ -379,7 +379,7 @@ export function DockTray({
                 param.onReset?.onPress();
               }}
               accessibilityRole="button"
-              accessibilityLabel={resetArmed ? `Tap again to ${param.onReset.label.toLowerCase()}` : param.onReset.label}
+              accessibilityLabel={resetArmed ? `Tap again to confirm: ${param.onReset.label.toLowerCase()}` : param.onReset.label}
             >
               <Text style={[styles.resetText, resetArmed && styles.resetTextArmed]}>{resetArmed ? RESET_ARMED_TEXT : `⟲ ${param.onReset.label}`}</Text>
             </Pressable>
@@ -403,7 +403,7 @@ export function DockTray({
 
 /** How long an armed in-tray reset waits for its second tap. */
 export const RESET_ARM_MS = 3000;
-export const RESET_ARMED_TEXT = 'TAP AGAIN TO RESET';
+export const RESET_ARMED_TEXT = 'TAP AGAIN TO CONFIRM';
 
 /** SN-6: the ⓘ's 44 pt box (dockFit TRAY_HELP_SLOP), added on top of
  *  styles.helpKey's 4 px sides; every px of padding is given back as margin. */

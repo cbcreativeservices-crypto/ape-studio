@@ -11,18 +11,18 @@ export const GUIDE: MixingGuide = {
   "id": "dancehall",
   "num": 36,
   "title": "Dancehall",
-  "expects": "Listeners expect bass they feel in the chest, a kick that knocks, and every word of the patois (Jamaican Creole) lyric understood, because wordplay and quotable lines are the currency.",
+  "expects": "Listeners expect bass they feel in the chest, a kick that knocks, and every word of the patois (Jamaican Creole) lyric understood, because fans love the wordplay and the quotable lines.",
   "glance": {
     "origin": "Kingston, Jamaica, late 1970s (out of reggae and sound system culture); went digital with “Sleng Teng” in 1985; global pop crossover from the early 1990s, peaking in the 2000s",
     "tempo": "Mostly 85–110 BPM: classic and “bashment” (hard party dancehall) 90–100; uptempo riddims (instrumental backing tracks) 100–120; trap-dancehall often has a half-time feel of about 70–80",
     "ensemble": "Deejay (rhythmic chanting MC) or singer with a selector (sound-system DJ) or DJ on playback; touring acts add a 4–6-piece band (drums, bass, keys, guitar, 1–2 backing vocalists or a hype man)",
-    "priority": "The riddim’s (backing track’s) kick-and-bass weight with the deejay’s (chanting MC’s) voice cutting through clearly on top",
+    "priority": "The kick-and-bass weight of the riddim (backing track), with the voice of the deejay (chanting MC) cutting through clearly on top",
     "liveSpl": "98–104 dBA LAeq,15min at shows; 120–130 dBC is common because the sub is the point; street dances run louder and less controlled",
     "studioLoudness": "Masters commonly −8 to −6 LUFS-I; older digital-era riddims −11 to −9; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Dancehall is party music built for a crowd under speaker stacks: dancing, flexing, courtship, rivalry and celebration of the deejay’s personality. It grew out of Kingston’s sound systems, where a selector (sound-system DJ) plays records, a deejay (rhythmic chanting MC) chats over them, and rival crews meet in sound clashes armed with dubplates (exclusive one-off recordings). The audience is not passive. They shout, blow whistles and horns, flash lighters or phone lights, and demand a “pull up” (rewind) when a tune hits; a selector who reads them wrong gets called a soundboy (weak rival sound system). Listeners expect bass they feel in the chest, a kick that knocks, and every word of the patois (Jamaican Creole) lyric understood, because wordplay and quotable lines are the currency. The crowd notices at once when the bass is boomy instead of round, the voice is buried or harsh, the riddim (instrumental backing track) feels slow or soft, or a rewind lands late and kills the moment."
+      "text": "Dancehall is party music built for a crowd under speaker stacks: dancing, flexing, courtship, rivalry and celebration of the deejay’s personality. It grew out of Kingston’s sound systems, where a selector (sound-system DJ) plays records, a deejay (rhythmic chanting MC) chats over them, and rival crews meet in sound clashes armed with dubplates (exclusive one-off recordings). The audience is not passive. They shout, blow whistles and horns, flash lighters or phone lights, and demand a “pull up” (a rewind: the DJ stops the tune and starts it again) when a tune hits; a selector who reads them wrong gets called a soundboy (an insult for a weak rival). Listeners expect bass they feel in the chest, a kick that knocks, and every word of the patois (Jamaican Creole) lyric understood, because fans love the wordplay and the quotable lines. The crowd notices at once when the bass is boomy instead of round, the voice is buried or harsh, the riddim (instrumental backing track) feels slow or soft, or a rewind lands late and kills the moment."
     }
   ],
   "instruments": [
@@ -48,7 +48,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Vocals:",
-      "text": "deejay (chatting, toasting, rhythmic patois), singjay (sung-chatted melodies) and backing hype vocals; sirens, gunshot and air-horn samples, and producer tags.",
+      "text": "deejay (chatting, toasting, rhythmic patois), singjay (half-sung, half-chanted melodies) and backing hype vocals; sirens, gunshot and air-horn samples, and producer tags.",
       "bullet": true
     },
     {
@@ -59,17 +59,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "The riddim (instrumental backing track) is the backbone: one instrumental that many artists voice, so a hot riddim can carry dozens of songs. Selectors (sound-system DJs) “juggle” several tunes on the same riddim back to back, which means FOH may see the same track with five different vocals in a row. Arrangements are loop-based: an intro with a producer tag and a deejay (rhythmic chanting MC) intro chat, then 8- or 16-bar choruses (hooks) and verses, with drops where the riddim cuts to bass or silence for a punchline. Live, the artist works center stage with a hype man and often a dancer crew; the DJ sits upstage, and a band, when present, is laid out as drums center, bass and keys to each side. Medleys of 60–90 second snippets are normal, with stops on cue for “pull up” moments."
+      "text": "The riddim (instrumental backing track) is the backbone: one instrumental that many artists voice, so a hot riddim can carry dozens of songs. Selectors (sound-system DJs) “juggle” several tunes on the same riddim back to back, which means the FOH engineer may hear the same track with five different vocals in a row. Arrangements are loop-based: an intro with a producer tag and a deejay (rhythmic chanting MC) intro chat, then 8- or 16-bar choruses (hooks) and verses, with drops where the riddim cuts to bass or silence for a punchline. Live, the artist works center stage with a hype man and often a dance crew; the DJ sits upstage, and a band, when present, is laid out as drums center, bass and keys to each side. Medleys of 60–90-second snippets are normal, with stops on cue for “pull up” moments."
     }
   ],
   "dynamics": [
     {
-      "text": "Recorded dancehall has small macro-dynamics; the riddim (instrumental backing track) runs at near-constant density, and contrast comes from drops, mutes and the deejay’s (chanting MC’s) delivery. Preserve the drops and stops: the silence before the riddim slams back in is the payoff. Live, the dynamic swings come from the show: shouted intros, crowd call-and-response, rewinds, and the MC talking over the DJ between songs. Expect vocal peaks of 10–15 dB as artists move from murmured talk to full-throat chatting, and ride the vocal fader constantly. Do not compress the riddim further at FOH; tracks arrive already mastered loud. Use fader moves and short mutes, not more limiting."
+      "text": "Recorded dancehall has small macro-dynamics (level changes from section to section); the riddim (instrumental backing track) runs at near-constant density, and contrast comes from drops, mutes and the deejay’s (chanting MC’s) delivery. Preserve the drops and stops: the silence is what makes the riddim hit so hard when it slams back in. Live, the dynamic swings come from the show: shouted intros, crowd call-and-response, rewinds, and the MC talking over the DJ between songs. Expect the vocal level to jump by 10–15 dB as artists move from murmured talk to full-throated chatting, and ride the vocal fader constantly. Do not compress the riddim further at FOH; tracks arrive already mastered loud. Use fader moves and short mutes, not more limiting."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal and kick/bass weight (close to equal in perceived level), claps/snare, percussion and hats, keys/stabs, backing and hype vocals, sound effects, reverb and delay returns. Bass usually owns the 40–80 Hz fundamental, while the kick provides punch around 60–100 Hz plus click at 2–4 kHz; sidechain the bass a few dB off each kick, or pick tunings so they don’t fight. Keep everything below about 120 Hz mono. The lead vocal, kick, bass and snare/clap sit center. Spread percussion, shakers and keys moderately wide; the old sound system tradition is near-mono, and much playback in yards, cars and street dances still collapses to mono, so check it. Backing hype vocals sit slightly wide and well under the lead."
+      "text": "Hierarchy, loudest to quietest: lead vocal and kick/bass weight (close to equal in perceived level), claps/snare, percussion and hats, keys/stabs, backing and hype vocals, sound effects, reverb and delay returns. Bass usually owns the 40–80 Hz fundamental, while the kick provides punch around 60–100 Hz plus click at 2–4 kHz; sidechain the bass so it dips a few dB on each kick, or tune the kick and bass so they don’t fight. Keep everything below about 120 Hz mono. The lead vocal, kick, bass and snare/clap sit center. Spread percussion, shakers and keys moderately wide; the old sound system tradition is near-mono, and much playback in yards, cars and street dances still collapses to mono, so check your mix in mono. Backing hype vocals sit slightly wide and well under the lead."
     }
   ],
   "eq": {
@@ -126,7 +126,7 @@ export const GUIDE: MixingGuide = {
         "source": "Sirens / horns / FX samples",
         "cut": "HPF 200 Hz; LPF 8–10 kHz",
         "boost": " — ",
-        "notes": "Often very loud on the file; trim before the show"
+        "notes": "Often very loud in the file; trim before the show"
       }
     ],
     "notes": []
@@ -163,7 +163,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "1–5 ms / 60–120 ms (to tempo)",
         "gainReduction": "2–4 dB on kick hits",
-        "notes": "Gives kick room; keep the duck subtle so the bass stays fat"
+        "notes": "Gives the kick room; keep the duck subtle so the bass stays fat"
       },
       {
         "source": "Kick",
@@ -234,7 +234,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Long echo with filtered feedback",
         "appliedTo": "Drops, intros, sirens",
         "setting": "~0.7 s or tempo-locked, feedback to 4–5 repeats, LPF and limiter on return",
-        "amount": "Heavy, but only as a moment"
+        "amount": "Heavy, but only for a moment"
       },
       {
         "effect": "Chorus / doubler / pitch widener",
@@ -257,17 +257,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal sits clearly on top, roughly 2–4 dB above the riddim (instrumental backing track) in perceived level, dry, forward and bright, with all consonants intact so patois (Jamaican Creole) wordplay is intelligible to fans who know every line. Tone is mid-forward with strong 3–5 kHz presence; chatting is rhythmic and percussive, so think of it partly as a drum. Pitch correction varies by era and artist: classic deejays (rhythmic chanting MCs) are untuned; modern singjays (half-sung, half-chanted vocalists) and trap-influenced artists often use audible pitch correction as a style (fast retune), so ask the artist and match the record. Doubles and stacked hooks are common on choruses; hype vocals and ad-libs (“yeah,” “brrrap,” name checks) are panned slightly and delayed. Live, use a rugged dynamic or wireless cardioid because artists cup, eat and shout into the mic; leave plenty of input headroom (set gain on the loudest shout, not soundcheck chat). Have mics ready for the hype man and the MC; the selector’s (sound-system DJ’s) talkover mic needs its own channel, with HPF at 120 Hz and a compressor."
+      "text": "The lead vocal sits clearly on top, roughly 2–4 dB above the rest of the riddim (instrumental backing track) and close to equal with the kick and bass in perceived level, dry, forward and bright, with all consonants intact so patois (Jamaican Creole) wordplay is intelligible to fans who know every line. Tone is mid-forward with strong 3–5 kHz presence; chatting is rhythmic and percussive, so think of it partly as a drum. Pitch correction varies by era and artist: classic deejays (rhythmic chanting MCs) are untuned; modern singjays (vocalists who half sing, half chant) and trap-influenced artists often use audible pitch correction as a style (fast retune), so ask the artist and match the record. Doubles and stacked hooks are common on choruses; hype vocals and ad-libs (“yeah,” “brrrap,” name checks) are panned slightly and delayed. Live, use a rugged dynamic or wireless cardioid because artists cup the mic, press it to their lips and shout into it; leave plenty of input headroom (set gain on the loudest shout, not soundcheck chat). Have mics ready for the hype man and the MC; the selector’s (sound-system DJ’s) talkover mic needs its own channel, with HPF at 120 Hz and a compressor."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Concerts and festivals typically run 98–104 dBA LAeq,15min at FOH, with C-weighted levels of 120–130 dBC; a C-minus-A gap of 20–25 dB is normal here, and that means serious low-frequency exposure; more usually means too much sub. Peaks run 110–118 dBA during drops and rewinds. Cardioid or end-fired subs help control stage and neighbor spill. In Jamaica, the Noise Abatement Act sets curfews (generally midnight weekdays, 2 a.m. weekends, with periodic extensions) and police have shut systems audible beyond about 100 m, so outdoor events need off-site monitoring. NIOSH advises no more than about 15 minutes a day at 100 dBA: offer earplugs and protect your own ears."
+      "text": "Concerts and festivals typically run 98–104 dBA LAeq,15min at FOH, with C-weighted levels of 120–130 dBC; a dBC reading 20–25 dB above the dBA reading is normal here, and that means serious low-frequency exposure; a wider gap usually means too much sub. Peaks run 110–118 dBA during drops and rewinds. Cardioid or end-fired subs help control stage and neighbor spill. In Jamaica, the Noise Abatement Act sets curfews (generally midnight weekdays, 2 a.m. weekends, with periodic extensions) and police have shut down systems that could be heard beyond about 100 m, so outdoor events need off-site monitoring. NIOSH advises no more than about 15 minutes a day at 100 dBA: offer earplugs and protect your own ears."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Modern dancehall and crossover masters typically land at −8 to −6 LUFS-I, true peak −1 dBTP (or −2 dBTP when mastering hot, to avoid codec overs). Most streaming services normalize to about −14 LUFS, some to −16, so over-limiting gains nothing and softens the kick. For more punch, aim for a PLR (peak-to-loudness ratio) around 7–10 dB (about −9 to −12 LUFS-I at −2 dBTP, quieter than the range above); the style can be dense, but the kick needs its transients."
+      "text": "Modern dancehall and crossover masters typically land at −8 to −6 LUFS-I, true peak −1 dBTP (or −2 dBTP when mastering hot, to avoid clipping when a streaming service converts the file). Most streaming services normalize to about −14 LUFS, some to −16, so over-limiting gains nothing and softens the kick. For more punch, aim for a PLR (peak-to-loudness ratio) around 7–10 dB (about −9 to −12 LUFS-I at −2 dBTP, quieter than the range above); the style can be dense, but the kick needs its transients."
     }
   ],
   "liveStudio": {
@@ -284,17 +284,17 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Vocals",
-        "live": "Wild dynamics, mic cupping, shouts; heavy ride, dynamic EQ, gain headroom",
+        "live": "Wild dynamics, mic cupping, shouts; ride the fader constantly, use dynamic EQ, leave gain headroom",
         "studio": "Comp punch-ins, tuning (if the style asks), doubles, detailed rides"
       },
       {
         "area": "Effects",
-        "live": "Tapped delay throws on cue, one short reverb",
+        "live": "Tap-tempo delay throws on cue, one short reverb",
         "studio": "Automated throws, filtered echoes on drops, stacked hooks"
       },
       {
         "area": "Transitions",
-        "live": "Rewinds and stops on the selector’s (sound-system DJ’s) call; mute-ready faders",
+        "live": "Rewinds and stops on the selector’s (sound-system DJ’s) call; be ready on the mutes",
         "studio": "Built-in drops and stops edited to the grid"
       },
       {
@@ -307,7 +307,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Get the kick and bass relationship right first; if it isn’t round and punchy, nothing else will save the mix.",
+      "text": "Get the kick and bass relationship right first; if the low end isn’t round and punchy, nothing else will save the mix.",
       "bullet": true
     },
     {

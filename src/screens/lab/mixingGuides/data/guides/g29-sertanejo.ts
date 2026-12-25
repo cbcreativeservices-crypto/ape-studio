@@ -13,32 +13,32 @@ export const GUIDE: MixingGuide = {
   "title": "Sertanejo",
   "expects": "The audience sings the entire song, often louder than the PA in quiet passages, and raises phones during the big ballad.",
   "glance": {
-    "origin": "Brazilian interior (São Paulo, Minas Gerais, Goiás, Paraná, Mato Grosso do Sul), from 1920s música caipira (rural folk music); electrified in the late 1960s, romantic-pop in the 1980s–90s, “sertanejo universitário” (“college” sertanejo) from the mid-2000s",
+    "origin": "Brazilian interior (São Paulo, Minas Gerais, Goiás, Paraná, Mato Grosso do Sul), from 1920s música caipira (rural folk music); electrified in the late 1960s, romantic pop in the 1980s–90s, “sertanejo universitário” (“college” sertanejo) from the mid-2000s",
     "tempo": "Ballads and arrocha (slow, romantic Bahian style) 64–85 BPM; mid-tempo pop sertanejo 90–115; vanerão/vaneira (fast southern-Brazilian dance) and “bailão” (big dance party) feels 120–150",
-    "ensemble": "Singing duo (or solo singer) plus 6–9 piece band: drums, percussion, bass, 1–2 acoustic guitars, electric guitar, accordion, keys, viola caipira (ten-string Brazilian country guitar) or fiddle as guests, plus playback",
+    "ensemble": "Singing duo (or solo singer) plus a 6–9 piece band: drums, percussion, bass, 1–2 acoustic guitars, electric guitar, accordion, keys, viola caipira (ten-string Brazilian country guitar) or fiddle as guests, plus playback",
     "priority": "The two lead voices in tight, intelligible harmony on top of a crowd that sings every word",
     "liveSpl": "Arenas and rodeo festivals 100–105 dBA LAeq,15min; roughly 118–126 dBC; clubs (“baladas sertanejas”) 98–102 dBA",
     "studioLoudness": "Masters commonly −9 to −7 LUFS-I (ballads −10 to −8); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Sertanejo is Brazil’s mass-market music of the heart: songs about love, betrayal, drinking away heartbreak (“sofrência”), the countryside, pickup trucks and nightlife. It is the most-streamed genre in the country, and its artists headline agricultural fairs and rodeos such as the Festa do Peão de Barretos, where a rodeo arena with about 35,000 seats fills night after night. The audience sings the entire song, often louder than the PA in quiet passages, and raises phones during the big ballad. Live recordings (“ao vivo”) are a major way Brazilian fans hear the music, so the “show” sound is the genre’s reference sound. Listeners will say “that sounded wrong” if they cannot understand the lyrics, if the duo’s harmony sounds like two separate singers instead of one voice, if the accordion is missing on the hook, or if the crowd feels absent from a live record."
+      "text": "Sertanejo is hugely popular, emotional music from Brazil: songs about love, betrayal, drinking away heartbreak (“sofrência”), the countryside, pickup trucks and nightlife. It is the most-streamed genre in the country, and its artists headline agricultural fairs and rodeos such as the Festa do Peão de Barretos, where a rodeo arena with about 35,000 seats fills night after night. The audience sings the entire song, often louder than the PA in quiet passages, and raises phones during the big ballad. Live recordings (“ao vivo”) are a major way Brazilian fans hear the music, so the “show” sound is the genre’s reference sound. Listeners will say “that sounded wrong” if they cannot understand the lyrics, if the duo’s harmony sounds like two separate singers instead of one voice, if the accordion is missing on the hook, or if the crowd feels absent from a live record."
     }
   ],
   "instruments": [
     {
       "label": "Lead vocals:",
-      "text": "usually a duo singing in parallel thirds (sometimes sixths), with heavy vibrato and a bright, nasal “caipira” (country-style) placement; solo stars (Gusttavo Lima, Ana Castela, Marília Mendonça) carry the same style.",
+      "text": "usually a duo singing in parallel thirds (sometimes sixths), with heavy vibrato and a bright, nasal “caipira” (country-style) tone; solo stars (Gusttavo Lima, Ana Castela, Marília Mendonça) sing in the same style.",
       "bullet": true
     },
     {
       "label": "Acoustic guitar (violão):",
-      "text": "steel-string, mostly piezo/DI, strummed; often the main harmonic engine in ballads.",
+      "text": "steel-string, mostly piezo/DI, strummed; often the main source of the chords in ballads.",
       "bullet": true
     },
     {
       "label": "Viola caipira:",
-      "text": "ten strings in five paired courses (octave and unison pairs), often in open tunings such as cebolão; bright, chimey and jangly, finger-picked. The genre’s identity instrument for “modão” (old-school sertanejo) and roots moments.",
+      "text": "ten strings in five paired courses (octave and unison pairs), often in open tunings such as cebolão; bright, chimey and jangly, finger-picked. It is the signature instrument for “modão” (old-school sertanejo) and for songs that go back to the genre’s roots.",
       "bullet": true
     },
     {
@@ -53,7 +53,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Drums and percussion:",
-      "text": "pop kit; percussionist with shaker, cajón (box drum), pandeiro (Brazilian tambourine), timbales (two metal-shelled drums with cymbal and cowbells), plus electronic pads for arrocha (slow, romantic Bahian style) and funknejo (sertanejo-funk blend) patterns.",
+      "text": "pop kit; percussionist with shaker, cajón (box drum), pandeiro (Brazilian tambourine), timbales (two metal-shelled drums with a cymbal and cowbells), plus electronic pads for arrocha (slow, romantic Bahian style) and funknejo (sertanejo-funk blend) patterns.",
       "bullet": true
     },
     {
@@ -69,12 +69,12 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "The duo stands front center, typically the “primeira voz” (melody) and “segunda voz” (harmony, usually a third above or below). Drums and percussion sit upstage on risers; bass and guitars to the sides; accordion and keys on their own risers, often downstage so the accordionist can come forward for solos. Arrangements follow pop form: a short accordion or viola (ten-string country guitar) intro, a sparse first verse (one voice, acoustic and pads), a pre-chorus that brings the second voice in, and a chorus where both voices, full drums and accordion hook arrive together. A key change or a “breakdown” where the band drops out and the crowd sings the chorus a cappella is a near-universal live moment."
+      "text": "The duo stands front center. Typically one singer is the “primeira voz” (melody) and the other is the “segunda voz” (harmony, usually a third above or below). Drums and percussion sit upstage on risers; bass and guitars to the sides; accordion and keys on their own risers, often downstage so the accordionist can come forward for solos. Arrangements follow pop form: a short accordion or viola (ten-string country guitar) intro, a sparse first verse (one voice, acoustic and pads), a pre-chorus that brings the second voice in, and a chorus where both voices, full drums and accordion hook arrive together. A key change or a “breakdown” where the band drops out and the crowd sings the chorus a cappella is a near-universal live moment."
     }
   ],
   "dynamics": [
     {
-      "text": "Studio sertanejo is polished and fairly compressed, but the live show has wide macro-dynamics: intimate verses at 92–95 dBA, choruses at 102–105, and crowd sing-along sections where the band drops 10–15 dB. Preserve those drops — they are the emotional climax — while keeping the vocals dense and stable. Ride the duo by phrase rather than squashing them."
+      "text": "Studio sertanejo is polished and fairly compressed, but the live show has wide macro-dynamics: intimate verses at 92–95 dBA, choruses at 102–105, and crowd sing-along sections where the band drops 10–15 dB. Preserve those drops — they are the emotional climax — while keeping the vocals dense and stable. Ride the duo’s faders phrase by phrase rather than squashing the voices with compression."
     }
   ],
   "balance": [
@@ -88,7 +88,7 @@ export const GUIDE: MixingGuide = {
         "source": "Lead vocal (primeira voz)",
         "cut": "HPF 90–120 Hz; −2–3 dB at 250–350 Hz; narrow notch at 2.5–4 kHz if harsh (a nasal tone sits lower, near 1 kHz)",
         "boost": "+2 dB at 1.5–3 kHz (diction); +1–2 dB shelf at 10 kHz",
-        "notes": "Keep the bright, forward tone; do not thin the chest too much"
+        "notes": "Keep the bright, forward tone; do not thin the chest tone too much"
       },
       {
         "source": "Harmony vocal (segunda voz)",
@@ -104,7 +104,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Snare / electronic pads",
-        "cut": "HPF 90 Hz; −2–3 dB ring at 600 Hz–1 kHz",
+        "cut": "HPF 90 Hz; −2–3 dB at 600 Hz–1 kHz (ring)",
         "boost": "+2 dB at 180–220 Hz; +2 dB at 5–6 kHz",
         "notes": "Electronic claps often layered — EQ as one"
       },
@@ -136,7 +136,7 @@ export const GUIDE: MixingGuide = {
         "source": "Electric guitar",
         "cut": "HPF 100 Hz; LPF 10–12 kHz",
         "boost": "+2 dB at 1.5–2.5 kHz",
-        "notes": "Clean tones easily mask vocals — carve 2–3 kHz"
+        "notes": "Clean tones easily mask vocals; if they do, cut 2–3 kHz instead of boosting"
       },
       {
         "source": "Keys / pads",
@@ -179,7 +179,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "15–30 ms / 80 ms",
         "gainReduction": "3–5 dB",
-        "notes": "Even strumming; stronger for piezo peaks"
+        "notes": "Evens out the strumming; compress harder on piezo peaks"
       },
       {
         "source": "Kick / bass",
@@ -203,12 +203,12 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1",
         "attackRelease": "10–30 ms / auto",
         "gainReduction": "1–3 dB",
-        "notes": "Polished pop glue is expected"
+        "notes": "A polished, blended pop sound is expected"
       }
     ],
     "notes": [
       {
-        "text": "De-ess both voices at 6–8 kHz for 3–5 dB; the vibrato and bright Portuguese sibilants (“s”, “ch”) get harsh at arena levels. Gate toms and percussion lightly live; do not gate vocals — use an expander (−8 to −10 dB range) instead, because the duo often steps off-mic to let the crowd sing. Live, a limiter on the vocal bus (−1 dB ceiling, 3–4 dB max reduction) catches screams on the big notes."
+        "text": "De-ess both voices at 6–8 kHz for 3–5 dB; the bright Portuguese sibilants (“s”, “ch”) get harsh at arena levels. In a live mix, gate toms and percussion lightly; do not gate vocals — use an expander (−8 to −10 dB range) instead, because the duo often steps off-mic to let the crowd sing. Live, a limiter on the vocal bus (−1 dB ceiling, 3–4 dB max reduction) catches screams on the big notes."
       }
     ]
   },
@@ -235,8 +235,8 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Separate reverb per voice",
         "appliedTo": "Primeira vs segunda voz (lead vs harmony voice)",
-        "setting": "Two plates differing by 0.2–0.4 s or pre-delay",
-        "amount": "Subtle — separates without splitting"
+        "setting": "Two plates with decay times 0.2–0.4 s apart, or with different pre-delays",
+        "amount": "Subtle; keeps the voices distinct but still blended"
       },
       {
         "effect": "Room / short reverb",
@@ -261,17 +261,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "Vocals are the whole show: roughly 3–5 dB above the band by perceived level, louder than in rock and close to pop. Treat the duo as one instrument: the primeira voz (lead voice) slightly ahead (1–2 dB), the segunda voz (harmony voice) tucked just under so the third sounds like color, not competition. Match mic models, gain structure and compressor settings so the blend survives level changes, then use complementary EQ dips. Pitch correction is routine and fairly firm in the studio (graphical or real-time, at moderate speed), and live engineers commonly run real-time tuning gently, but avoid audible robotic effects except on deliberate funknejo (sertanejo-funk blend) tracks. The heavy vibrato is stylistic; do not tune it flat. Lyrics are in Brazilian Portuguese and are sung back by the crowd, so diction (1.5–4 kHz) matters more than air. Live mics are mostly handheld wireless dynamics or vocal condensers, with in-ear monitors and crowd-ambient mics fed back so singers hear the audience."
+      "text": "Vocals are the whole show: roughly 3–5 dB above the band by perceived level, louder than in rock and close to pop. Treat the duo as one instrument: the primeira voz (lead voice) slightly ahead (1–2 dB), the segunda voz (harmony voice) tucked just under, so the harmony adds color without competing with the lead. Match mic models, gain structure and compressor settings so the blend survives level changes, then use complementary EQ dips. Pitch correction is routine and fairly firm in the studio (graphical or real-time, at moderate speed), and live engineers commonly run real-time tuning gently, but avoid audible robotic effects except on deliberate funknejo (sertanejo-funk blend) tracks. The heavy vibrato is part of the style; do not let pitch correction smooth it out. Lyrics are in Brazilian Portuguese and are sung back by the crowd, so diction (1.5–4 kHz) matters more than air. Live mics are mostly handheld wireless dynamics or vocal condensers, and crowd mics are fed into the singers’ in-ear monitors so they can hear the audience."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Rodeo arenas and agricultural-fair stages are huge outdoor spaces with delay towers; a site of about 140 × 140 m, as at Barretos, needs main line arrays, down-fills, front-fills and long-throw delays, with sub coverage still solid 70 m from the stage. Typical FOH levels run 100–105 dBA LAeq,15min (a sustained 110 dBA at a big New Year’s show is the extreme), with C-weighted levels of 118–126 dBC; keep the C-minus-A gap under about 20 dB unless the set leans heavily on 808-based party tracks. Peaks can exceed 115 dBA when the crowd screams. NIOSH advises no more than about 15 minutes a day at 100 dBA; long nights with several acts warrant earplugs for crew."
+      "text": "Rodeo arenas and agricultural-fair stages are huge outdoor spaces with delay towers; a site of about 140 × 140 m, as at Barretos, needs main line arrays, down-fills, front-fills and long-throw delays, with sub coverage still solid 70 m from the stage. Typical FOH levels run 100–105 dBA LAeq,15min (a sustained 110 dBA at a big New Year’s show is the extreme), with C-weighted levels of 118–126 dBC; keep the dBC reading less than about 20 dB above the dBA reading unless the set leans heavily on 808-based party tracks. Peaks can exceed 115 dBA when the crowd screams. NIOSH advises no more than about 15 minutes a day at 100 dBA; long nights with several acts warrant earplugs for crew."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Pop sertanejo masters land around −9 to −7 LUFS-I with true peak at −2 dBTP (a common streaming guideline for masters louder than −14 LUFS, to avoid codec overs). Most streaming services normalize to about −14 LUFS, some to −16, so excess loudness buys nothing. Ballads often land a little lower, about −10 to −8 LUFS-I; a PLR (peak-to-loudness ratio) of 9–11 dB (about −11 to −13 LUFS-I at −2 dBTP) gives them even more room; “ao vivo” (live) releases keep more loudness range (6–9 LU) so the crowd moments land."
+      "text": "Pop sertanejo masters land around −9 to −7 LUFS-I with true peak at −2 dBTP (a common streaming guideline for masters louder than −14 LUFS, to avoid clipping when the file is encoded). Most streaming services normalize to about −14 LUFS, some to −16, so excess loudness buys nothing. Ballads often land a little lower, about −10 to −8 LUFS-I; a PLR (peak-to-loudness ratio) of 9–11 dB (about −11 to −13 LUFS-I at −2 dBTP) gives them even more room; “ao vivo” (live) releases keep more loudness range (6–9 LU) so the crowd moments land."
     }
   ],
   "liveStudio": {
@@ -293,7 +293,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Low end",
-        "live": "Large sub arrays, delay towers time-aligned; HPF the stage wash",
+        "live": "Large sub arrays, delay towers time-aligned; HPF the stage mics to cut low-end wash",
         "studio": "Tight kick/bass carving, 808 layers for party tracks"
       },
       {
@@ -303,12 +303,12 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "One plate, one hall, tapped delay",
+        "live": "One plate, one hall, one tap-tempo delay",
         "studio": "Per-section automation, distinct reverbs per voice"
       },
       {
         "area": "Loudness",
-        "live": "100–105 dBA Leq, local boundary limits",
+        "live": "100–105 dBA Leq, within local noise limits at the site boundary",
         "studio": "−9 to −7 LUFS-I, −2 dBTP"
       }
     ],
@@ -316,7 +316,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Build the mix around the duo: get the two voices blending in solo, then bring the band in around them.",
+      "text": "Build the mix around the duo: solo the two voices and get them blending, then bring the band in around them.",
       "bullet": true
     },
     {
@@ -324,19 +324,19 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Do not lose the accordion hook under keys and electric guitar; it is the identity of many choruses.",
+      "text": "Do not lose the accordion hook under keys and electric guitar; it is what listeners recognize in many choruses.",
       "bullet": true
     },
     {
-      "text": "Piezo violão (acoustic guitar) and viola (ten-string country guitar) get quacky and harsh at volume — tame 1–2 kHz and 4–6 kHz rather than adding top.",
+      "text": "Piezo violão (acoustic guitar) and viola (ten-string country guitar) get quacky and harsh at volume — tame 1–2 kHz and 4–6 kHz before you add any top end.",
       "bullet": true
     },
     {
-      "text": "Mixing an “ao vivo” (live) record: use timecode-locked multitrack, align audience mics to the PA arrival, and keep the crowd audible but never louder than the hook.",
+      "text": "Mixing an “ao vivo” (live) record: use a timecode-locked multitrack recording, line up the audience mics in time with the stage mics, and keep the crowd audible but never louder than the hook.",
       "bullet": true
     },
     {
-      "text": "On mixed bills — sertanejo, forró (northeastern Brazilian dance music), piseiro (keyboard-driven forró), funk — recheck sub level per act; agronejo (farm-life sertanejo) and funknejo (sertanejo-funk blend) tracks need far more 40–60 Hz than ballad sets.",
+      "text": "On mixed bills — sertanejo, forró (northeastern Brazilian dance music), piseiro (keyboard-driven forró), funk — recheck the sub level for each act; agronejo (farm-life sertanejo) and funknejo (sertanejo-funk blend) tracks need far more 40–60 Hz than ballad sets.",
       "bullet": true
     }
   ],

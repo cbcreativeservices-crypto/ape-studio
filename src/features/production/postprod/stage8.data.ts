@@ -21,18 +21,18 @@ export const STAGE8_DELIVER: StageDef = {
   num: 8,
   title: "Deliver and Archive",
   intro: "Run the revision round without damaging what was approved, build the files the specification asks for, prove they arrived intact, and leave behind something that can still be opened in five years.",
-  whyItMatters: "Three things end projects badly. The first is a revision round that overwrites the version a client already approved, so there is nothing to go back to when the new notes turn out to be worse. The second is treating an upload as a delivery: the files went, nobody opened them, and the wrong version, or a version missing a channel, sat on a server for two weeks with everyone believing the job was done. The archive is the third, and it is the one nobody notices until the day it is needed.",
+  whyItMatters: "Three things end projects badly. The first is a revision round that overwrites the version a client already approved, so there is nothing to go back to when the new notes turn out to be worse. The second is treating an upload as a delivery: the files went, nobody opened them, and the wrong version, or a version missing a channel, sat on a server for two weeks with everyone believing the job was done. The third is a missing or incomplete archive, and nobody notices that until the day the archive is needed.",
   notices: [
     {
       kind: "legal",
-      text: "What may be delivered, to whom, and for how long, is governed by the rights and agreements on this production. Record restrictions against the files they apply to. Whether a particular delivery or retention is permitted is a question for the rights holder and your client."
+      text: "What may be delivered, to whom, and for how long, is governed by the rights and agreements on this production. Record each restriction next to the file it applies to. Whether a particular delivery or retention is permitted is a question for the rights holder and your client."
     }
   ],
   sections: [
     {
       sectionId: "review_round",
       title: "Client Review and Revisions",
-      intro: "Taking notes in without losing the version that was already agreed.",
+      intro: "Handling review notes without losing the version that was already approved.",
       fields: [
         {
           fieldId: "review_version_sent",
@@ -54,7 +54,7 @@ export const STAGE8_DELIVER: StageDef = {
           fieldId: "notes_log",
           label: "Notes log",
           kind: "table",
-          help: "One row per note. A note without a position is a note that will be interpreted differently by everyone who reads it.",
+          help: "One row per note. If a note has no position, everyone who reads it may guess a different spot.",
           columns: [
             { columnId: "nt_num", label: "No.", kind: "text" },
             { columnId: "nt_from", label: "Reviewer", kind: "text" },
@@ -113,9 +113,9 @@ export const STAGE8_DELIVER: StageDef = {
         },
         {
           fieldId: "approved_version_preserved",
-          label: "Is the previously approved version preserved",
+          label: "Is the previously approved version preserved?",
           kind: "choice",
-          help: "Before revisions start. This is the thing you cannot recreate once it has been overwritten.",
+          help: "Save it before revisions start. Once it has been overwritten, you cannot recreate it.",
           required: true,
           options: [
             { value: "yes", label: "Yes — saved as a separate version and print" },
@@ -126,7 +126,7 @@ export const STAGE8_DELIVER: StageDef = {
         },
         {
           fieldId: "revision_reqc",
-          label: "After revisions, what was re-checked",
+          label: "After revisions, what was re-checked?",
           kind: "multiChoice",
           help: "A revision can invalidate the checks that came before it, including the ones that passed.",
           options: [
@@ -251,9 +251,9 @@ export const STAGE8_DELIVER: StageDef = {
         },
         {
           fieldId: "naming_matches_spec",
-          label: "Do the filenames match the required convention",
+          label: "Do the filenames match the required convention?",
           kind: "choice",
-          help: "Checked character by character against the client's pattern. A surprising share of delivery rejections are nothing else.",
+          help: "Checked character by character against the client's pattern. A surprising number of deliveries are rejected only because of a filename.",
           required: true,
           options: [
             { value: "yes", label: "Yes, checked against the specification" },
@@ -267,7 +267,7 @@ export const STAGE8_DELIVER: StageDef = {
     {
       sectionId: "verification",
       title: "Delivery Verification",
-      intro: "Sending is not delivering. Each of these is a separate thing that can fail on its own.",
+      intro: "Sending is not delivering. Each step below can fail on its own.",
       fields: [
         {
           fieldId: "verify_steps",
@@ -288,7 +288,7 @@ export const STAGE8_DELIVER: StageDef = {
         },
         {
           fieldId: "verified_from_destination",
-          label: "Were the files checked at the destination",
+          label: "Were the files checked at the destination?",
           kind: "choice",
           help: "Checking your own copy proves your copy is fine. It says nothing about what arrived.",
           required: true,
@@ -345,7 +345,7 @@ export const STAGE8_DELIVER: StageDef = {
           fieldId: "consolidation",
           label: "Session consolidation",
           kind: "multiChoice",
-          help: "A session that depends on software you will not have is a session you cannot open.",
+          help: "If a session depends on software you no longer have, you may not be able to open it.",
           options: [
             { value: "handles", label: "Handles retained on consolidated audio" },
             { value: "instruments_printed", label: "Virtual instruments printed to audio" },
@@ -359,21 +359,21 @@ export const STAGE8_DELIVER: StageDef = {
           fieldId: "archive_copies",
           label: "How many archive copies exist",
           kind: "number",
-          help: "One copy is not an archive. A synchronized folder is not a copy — it propagates deletions.",
+          help: "One copy is not an archive. A synchronized folder does not count as another copy: if you delete a file in one place, it is deleted in the other too.",
           unit: "copies"
         },
         {
           fieldId: "archive_locations",
           label: "Where they are",
           kind: "text",
-          help: "Including at least one somewhere else.",
+          help: "List every location, and keep at least one copy in a different building.",
           placeholder: "e.g. LTO in the studio safe; second drive at the producer's office"
         },
         {
           fieldId: "restore_tested",
-          label: "Has a restore been tested",
+          label: "Has a restore been tested?",
           kind: "choice",
-          help: "An untested archive is a hope. Relinking a session from the archive on a different machine is the test that counts.",
+          help: "Until you test an archive, you cannot be sure it works. The test that counts is opening an archived session on a different machine and relinking it, so that it finds all of its audio files.",
           required: true,
           options: [
             { value: "full", label: "Yes — restored and the session relinked" },
@@ -409,7 +409,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "blocker",
       kind: "unsafe",
       title: "Revisions are being made over the approved version",
-      detail: "A version was approved and it has not been preserved separately before revision work started. If the new notes turn out to be worse — and some rounds do — there is nothing to go back to, and what the client already signed off no longer exists.",
+      detail: "A version was approved and it has not been preserved separately before revision work started. If the new notes turn out to be worse — and some rounds do — there may be nothing to go back to, and the version the client already approved could be lost.",
       fixHint: "Save the approved session and its printed master under their own version now, before anything else. Everything after that is recoverable.",
       needsLogic: true,
       logicIntent: "Fire when approved_version_preserved is no, or session_only while deliverables contains exported or later rows. Do not fire when it is no_prior."
@@ -421,7 +421,7 @@ export const STAGE8_DELIVER: StageDef = {
       kind: "conflict",
       title: "Two opposite notes, and nobody has decided between them",
       detail: "Reviewers have asked for contradictory things, and the conflict is unsettled or both are being attempted. Trying both satisfies neither reviewer and usually produces a third version nobody asked for.",
-      fixHint: "Take it to the named approval authority, or ask the reviewers to agree first. Document the decision against both notes.",
+      fixHint: "Take it to the named approval authority, or ask the reviewers to agree first. Write the decision next to both notes.",
       needsLogic: true,
       logicIntent: "Fire when conflict_resolution is both or unresolved."
     },
@@ -432,7 +432,7 @@ export const STAGE8_DELIVER: StageDef = {
       kind: "missing",
       title: "A note with no position or no owner. Is that intended?",
       detail: "Rows in the notes log have no position, or nobody assigned. A note that cannot be located gets interpreted differently by everyone who reads it, and one with no owner gets done twice or not at all.",
-      fixHint: "Every note needs a position, an owner and a status. Where the note is vague, the correct status is needs clarification rather than a guess.",
+      fixHint: "Every note needs a position, an owner and a status. If a note is vague, set its status to \"Needs clarification\" instead of guessing.",
       needsLogic: true,
       logicIntent: "Fire for each notes_log row where nt_where or nt_owner is empty. Do not fire when the log is empty."
     },
@@ -442,7 +442,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A note marked completed but never verified in the export. Is that intended?",
-      detail: "Changes marked done have not been confirmed in the exported file. A fix that exists only in the session is a fix the client will not receive.",
+      detail: "Changes marked done have not been confirmed in the exported file. If a fix exists only in the session, the client will not receive it.",
       fixHint: "Check each completed note against the actual export, and record where you confirmed it.",
       needsLogic: true,
       logicIntent: "Fire for each notes_log row with nt_status completed or approved where nt_verified is empty."
@@ -465,7 +465,7 @@ export const STAGE8_DELIVER: StageDef = {
       kind: "missing",
       title: "No record of who approved what. Is that intended?",
       detail: "Nothing records which version was approved, by whom, or on what date. That record is what settles a disagreement about scope after delivery, and it costs one line to write.",
-      fixHint: "Write the version, the person, the date and any conditions. Conditions especially — an approval with an unrecorded exception is not an approval.",
+      fixHint: "Write the version, the person, the date and any conditions. The conditions matter most: an approval with an unrecorded exception is not an approval.",
       needsLogic: true,
       logicIntent: "Fire when approval_record is empty and the final_approval status is Approved, or when deliverables contains uploaded or later rows while approval_record is empty."
     },
@@ -475,7 +475,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "blocker",
       kind: "conflict",
       title: "Files are going out without approval",
-      detail: "Deliverables have been uploaded or delivered while the final approval is still pending, requested or missing. Delivering an unapproved version is how a client receives a cut that was never signed off.",
+      detail: "Deliverables have been uploaded or delivered while the final approval is still pending, requested or missing. If you deliver before approval, the client may use a version that nobody signed off on.",
       fixHint: "Get the approval, or mark what went out as a review copy rather than a deliverable.",
       needsLogic: true,
       logicIntent: "Fire when any deliverables row has dl_state uploaded, received, verified or accepted AND the final_approval status is not Approved and not Not required."
@@ -486,7 +486,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "blocker",
       kind: "mismatch",
       title: "A deliverable does not match the specification",
-      detail: "A file's sample rate, bit depth or channel count disagrees with what the brief recorded as required. This is one of the most common reasons a delivery is rejected, and it is entirely mechanical to prevent.",
+      detail: "A file's sample rate, bit depth or channel count disagrees with what the brief recorded as required. This is one of the most common reasons a delivery is rejected, and a simple check prevents it.",
       fixHint: "Check every row against the specification before uploading anything. Where a row is deliberately different, say so in its notes.",
       needsLogic: true,
       logicIntent: "Fire when any deliverables row's dl_rate, dl_depth or dl_channels disagrees with brief.target_sample_rate, brief.target_bit_depth or brief.channel_config, ignoring rows whose format is text and ignoring brief values that are unknown."
@@ -508,7 +508,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Filenames not checked against the required convention",
-      detail: "The naming is recorded as close enough, or unchecked. Automated ingest at the receiving end usually is not close enough, and rejects the file without looking inside it.",
+      detail: "The naming is recorded as close enough, or unchecked. An automated system at the receiving end usually needs an exact match, and it rejects any other file without looking inside it.",
       fixHint: "Compare character by character with the client's pattern, including case and separators.",
       needsLogic: true,
       logicIntent: "Fire when naming_matches_spec is approx or no, or when it is no_convention while brief.naming_requirement is filled."
@@ -519,7 +519,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Conversion required with no order decided. Is that intended?",
-      detail: "Sample-rate or bit-depth conversion is needed and nothing says which master it comes from or whether the result gets re-checked. Converting a converted file compounds whatever the first pass did.",
+      detail: "Sample-rate or bit-depth conversion is needed and nothing says which master it comes from or whether the result gets re-checked. Converting a file that was already converted adds to any damage from the first conversion.",
       fixHint: "Convert once, from the highest-resolution approved master, apply dither only at the final depth reduction, and re-check the output.",
       needsLogic: true,
       logicIntent: "Fire when conversion_needed is unplanned."
@@ -541,7 +541,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Nobody at the client has confirmed receiving anything. Is that intended?",
-      detail: "Files have gone and no person has said they arrived. A progress bar reaching the end is not a confirmation, and a silent client is not an accepting one.",
+      detail: "Files have gone and no person has said they arrived. A progress bar reaching the end is not a confirmation, and silence from the client does not mean the files were accepted.",
       fixHint: "Get a named confirmation, in writing. It is also the moment to ask whether anything is missing.",
       needsLogic: true,
       logicIntent: "Fire when any deliverables row has dl_state uploaded or later and receipt_confirmed_by is empty."
@@ -551,7 +551,7 @@ export const STAGE8_DELIVER: StageDef = {
       watches: ["deliver.deliverables", "deliver.rejections"],
       severity: "blocker",
       kind: "conflict",
-      title: "A rejected file with nothing recorded against it",
+      title: "A rejected file with no reason recorded",
       detail: "A deliverable is marked rejected and there is no record of why or what happened next. Rejections do not resolve themselves, and the deadline does not move for them.",
       fixHint: "Write down what was rejected and why, fix it, redeliver, and re-verify at the destination.",
       needsLogic: true,
@@ -574,8 +574,8 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "attention",
       kind: "unsafe",
       title: "One copy is not an archive",
-      detail: "There is a single archive copy, or no location is recorded. A synchronized folder is not a second copy either — it faithfully propagates every deletion.",
-      fixHint: "Two copies at minimum, on different media, at least one of them somewhere else, and neither of them synchronized to the other.",
+      detail: "There is a single archive copy, or no location is recorded. A synchronized folder is not a second copy either: when you delete a file in one place, it is deleted in the other too.",
+      fixHint: "Keep at least two copies on different media, with at least one in a different building, and do not synchronize them to each other.",
       needsLogic: true,
       logicIntent: "Fire when archive_copies is a number less than 2, or when archive_copies is set and archive_locations is empty."
     },
@@ -585,7 +585,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "attention",
       kind: "unsafe",
       title: "The archive has never been restored. Is that intended?",
-      detail: "An archive nobody has restored from is a hope. The failures that matter — a session that will not relink, media that never made it, a format nothing opens any more — all look fine in a file listing.",
+      detail: "Until somebody restores from an archive, you cannot be sure it works. The failures that matter — a session that cannot find its audio files, media that was never copied, a format nothing opens anymore — do not show up in a file listing.",
       fixHint: "Restore it somewhere else and open the session. Relinking is the part that fails, so that is the part to test.",
       needsLogic: true,
       logicIntent: "Fire when archive_contents is non-empty and restore_tested is no or listed."
@@ -607,7 +607,7 @@ export const STAGE8_DELIVER: StageDef = {
       severity: "info",
       kind: "legal",
       title: "Nobody has agreed how long this is kept. Is that intended?",
-      detail: "The retention period is assumed or undiscussed. Storage nobody has agreed to pay for is storage that gets reclaimed by whoever is tidying up, and rights restrictions often carry their own retention obligations.",
+      detail: "The retention period is assumed or undiscussed. If nobody has agreed to pay for the storage, whoever is tidying up may delete the files. Rights restrictions also often carry their own rules about how long files must be kept.",
       fixHint: "Agree on the period with the client in writing, record it in the archive record, and set a date to review it.",
       needsLogic: true,
       logicIntent: "Fire when retention_period is assumed or none."
@@ -616,7 +616,7 @@ export const STAGE8_DELIVER: StageDef = {
   activity: {
     activityId: "the-upload-succeeded",
     title: "The upload succeeded, but delivery failed",
-    prompt: "Everything went. The transfer completed, the client was told, and the job was marked done eleven days ago. This morning the client asked where the instrumental is, and why the main file will not load on their system. Work backwards through the delivery and find every place where something was assumed rather than checked — then put the project in a state where it can be closed properly.",
+    prompt: "The files were sent. The transfer completed, the client was told, and the job was marked done eleven days ago. This morning the client asked where the instrumental is, and why the main file will not load on their system. Work backwards through the delivery and find every place where something was assumed rather than checked — then put the project in a state where it can be closed properly.",
     onlyFor: ["music", "live"],
     seed: {
       "brief.target_sample_rate": "48000",
@@ -653,6 +653,6 @@ export const STAGE8_DELIVER: StageDef = {
       ]
     },
     passWhen: "The instrumental exists as a deliverable; the full mix matches the specification's sample rate, bit depth and channel count; the approved version is preserved as a session and a print; the final approval is no longer pending, with an approval record written; filenames are checked against the convention; the conversion has a decided order; a delivery manifest exists; the delivered files have been reopened from the destination and a named person has confirmed receipt; the completed note is verified in the export; and the archive has at least two copies in recorded locations, a tested restore, the session, originals, masters and a README, with a retention period agreed.",
-    debrief: "The client found two faults, and there were many more. The main mix went out at 44.1 kHz and 16-bit against a specification asking for 48 kHz and 24-bit, which is why it would not load — and the reason nobody caught it is that the only verification performed was a file count, on the local copies, of files nobody reopened. The instrumental was never made at all, because the deliverables list was built from what the session contained rather than from the specification. The approval was still pending when everything shipped. And the archive, such as it was, held the mixes and stems but not the session, not the originals, not a README, in one place, never restored, for a period nobody had agreed. Notice that eleven days passed with everyone believing this was finished. That is the actual lesson of this stage: exported, uploaded, received, verified and accepted are five different things, and only the last one means delivered."
+    debrief: "The client found two faults, and there were many more. The main mix went out at 44.1 kHz and 16-bit against a specification asking for 48 kHz and 24-bit, which is why it would not load. Nobody caught it because the only checks were that the transfer had finished and that the file count matched. Only the local copies were checked, and nobody reopened the delivered files. The instrumental was never made at all, because the deliverables list was built from what the session contained rather than from the specification. The approval was still pending when everything shipped. The archive held the mixes and stems, but not the session, the originals or a README. There was only one copy, it had never been restored, and nobody had agreed on how long to keep it. For eleven days everyone believed the job was finished. That is the lesson of this stage: exported, uploaded, received, verified and accepted are five different things, and only the last one means delivered."
   }
 };

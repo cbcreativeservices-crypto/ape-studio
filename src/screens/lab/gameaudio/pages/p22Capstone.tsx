@@ -108,8 +108,8 @@ const TERMS = gaTerms('Audio event (game)', 'Audio parameter', 'Dynamic mixing',
 /** The two sticky trays' titles: what the slider does, said truthfully
  *  (W2-01: the slider binds when the tray CLOSES). Kept short so the title
  *  itself is never cut (the shell adds "stays open …" after it). */
-export const P22_MOVE_TITLE = 'MOVE · CLOSE THIS: THE SLIDER TURNS YOU';
-export const P22_SOUNDS_TITLE = 'SOUNDS · CLOSE THIS: THE SLIDER IS SPEED';
+export const P22_MOVE_TITLE = 'MOVE · CLOSE TRAY TO TURN WITH SLIDER';
+export const P22_SOUNDS_TITLE = 'SOUNDS · CLOSE TRAY TO USE SPEED SLIDER';
 const sceneOn = (s: GaState): boolean => gaPlaying(s, 'bed_room') || gaPlaying(s, 'bed_yard');
 const alarmOn = (s: GaState): boolean => gaPlaying(s, 'alarm');
 const SURFACE_WORD = { wood: 'WOOD', stone: 'STONE', gravel: 'GRAVEL' } as const;
@@ -214,7 +214,7 @@ function MusicTray({ onUse }: { onUse: () => void }) {
     f();
   };
   const m = s.music;
-  const waiting = m.on || m.pending || m.stinger ? `PENDING · ${pendingLine(s)}` : 'Start the music first. A change needs a running bar to land on.';
+  const waiting = m.on || m.pending || m.stinger ? `PENDING · ${pendingLine(s)}` : 'Start the music first. A change waits for the next bar of music.';
   return (
     <Tray>
       <TrayGrid head="MUSIC · THREE LAYERS ON ONE CLOCK" cols={4}>
@@ -259,7 +259,7 @@ function SummaryTray({ platform, listening, onPlatform, onListening, onShare, sh
         <TrayChip label="SHARE SUMMARY · AS PLAIN TEXT" onPress={() => (leaveFull ? leaveFull(onShare) : onShare())} />
       </TrayGrid>
       {/* NarrowChip here too: at 320 wide the house chip cut HANDHELD to "HANDHEL" (GA2 B-06) */}
-      <TrayGrid head="PLATFORM, THEN LISTENING · CHANGE NO SOUND" cols={4}>
+      <TrayGrid head="PLATFORM, THEN LISTENING · NO SOUND CHANGE" cols={4}>
         {GA_PLATFORMS.map((p) => (
           <NarrowChip key={p.id} label={marked(p.label, platform === p.id)} selected={platform === p.id} onPress={() => onPlatform(p.id)} />
         ))}
@@ -395,13 +395,13 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={2}>
         <Do>Build one scene that shows all seven goals in step 4. Plan it first: which sound each goal needs, and what starts it. Any order works. Everything you need is in MOVE, SOUNDS and MUSIC.</Do>
-        <P>MOVE and SOUNDS stay open while you choose. The slider changes to their control only when you close the tray.</P>
+        <P>MOVE and SOUNDS stay open while you choose. The slider changes its job only when you close the tray: after MOVE it turns you, and after SOUNDS it sets the generator’s speed.</P>
         <P>After each action, read the log. SCENE and MIX AND MUSIC at its top choose which lines it shows.</P>
         <ActivityLog state={s} lines={8} views={P22_LOG_VIEWS} />
       </Step>
       <Step n={3}>
-        <P>For each step, a GAME line names the surface and a START line names the take. The door starts two layers. Crossing the doorway prints one STATE line that begins ZONE.</P>
-        <P>A guide line ducks the other buses: under MIX AND MUSIC, a MIX line begins DUCK on, then DUCK off. A music change waits for the next bar. The alarm has a sign in the picture, for a player who cannot hear it.</P>
+        <P>For each step, a GAME line names the surface and a START line names the take. The door starts two layers. Crossing the doorway prints one STATE line that begins with ZONE.</P>
+        <P>A guide line ducks the other buses: under MIX AND MUSIC, one MIX line begins with DUCK on, and a later one begins with DUCK off. A music change waits for the next bar. The alarm has a sign in the picture, for a player who cannot hear it.</P>
         <Caption state={s} />
         <Note tone="mistake">Judging a scene by the keys you pressed. A key press is only a request. The log shows what the audio side did with it.</Note>
       </Step>
@@ -410,13 +410,13 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <GoalChips goals={goals} latched={latched} />
         <HintLine done={latched} />
         {allMet ? <Note tone="try">All seven are met. The scene is now a free-play sandbox: every control stays live.</Note> : null}
-        <Do>Open REPORT. Choose a PLATFORM and a way of LISTENING. They change nothing in the sound.</Do>
+        <Do>Open REPORT. Choose a PLATFORM and a way of LISTENING. These choices do not change the sound.</Do>
         <SummaryCard platform={platform} listening={listening} done={latched} />
       </Step>
       <Step n={5}>
         <P>This check is optional: the seven goals complete this page.</P>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
+          eyebrow="QUESTION"
           question="You pressed GUIDE LINE, but the music did not turn down. Where do you look first?"
           options={[
             'In the activity log: did the line start, and on which bus?',

@@ -73,7 +73,7 @@ const STATE_SHORT = {
 
 /** Module 6's plain line before the formulas (AMPL-01). */
 export const MOD6_LOAD_PLAIN =
-  'Halve the load’s impedance and the same voltage pulls twice the current. That is why a 2 Ω load reaches a limit before 8 Ω does.';
+  'Halve the load’s impedance and the same voltage pulls twice the current. That is why a 2 Ω load reaches a limit before an 8 Ω load does.';
 
 export function Mod6Supply() {
   const [supply, setSupply] = useState<'linear' | 'smps'>('linear');
@@ -119,7 +119,7 @@ export function Mod6Supply() {
     heat: sim.heat,
     speaker: true,
     faulted: sim.primary != null,
-    a11ySummary: `Rails ±${Math.round(sim.railNominal)} volts nominal${sagged ? `, sagging to ±${Math.round(sim.railEff)} volts under load` : ''}. State: ${state}. ${sim.state === 'protect' ? `Output muted; the load demanded ${sim.iDemand.toFixed(1)} amps rms into ${loadZ} ohms.` : `Output ${sim.vrms.toFixed(1)} volts rms, ${sim.irms.toFixed(1)} amps rms into ${loadZ} ohms, ${sim.p.toFixed(0)} watts.`}`,
+    a11ySummary: `Rails ±${Math.round(sim.railNominal)} volts nominal${sagged ? (sim.state === 'protect' ? `, which would sag to ±${Math.round(sim.railEff)} volts at the current the load asked for` : `, sagging to ±${Math.round(sim.railEff)} volts under load`) : ''}. State: ${state}. ${sim.state === 'protect' ? `Output muted; the load demanded ${sim.iDemand.toFixed(1)} amps rms into ${loadZ} ohms.` : `Output ${sim.vrms.toFixed(1)} volts rms, ${sim.irms.toFixed(1)} amps rms into ${loadZ} ohms, ${sim.p.toFixed(0)} watts.`}`,
   };
 
   return (
@@ -146,9 +146,9 @@ export function Mod6Supply() {
                 label: 'LOAD',
                 value: loadZ,
                 options: [
-                  { key: 8, label: '8 Ω', blurb: 'The amplifier’s comfortable load: the voltage limit arrives first.' },
+                  { key: 8, label: '8 Ω', blurb: 'An easy load: the amplifier reaches its voltage limit first.' },
                   { key: 4, label: '4 Ω', blurb: 'Twice the current for the same voltage — the current limit moves closer.' },
-                  { key: 2, label: '2 Ω', blurb: 'Four times the current: current limiting, then protection, arrive before the rails do.' },
+                  { key: 2, label: '2 Ω', blurb: 'Four times the current: current limiting, and then protection, come before voltage clipping.' },
                 ],
                 onChange: setLoadZ,
               }),
@@ -158,7 +158,7 @@ export function Mod6Supply() {
                 value: supply,
                 options: [
                   { key: 'linear', label: 'Linear supply', short: 'LINEAR', blurb: 'Transformer, rectifier, reservoir: the reservoir droops under sustained load, so the rails sag.' },
-                  { key: 'smps', label: 'Switch-mode supply', short: 'SMPS', blurb: 'Often regulated: the rails hold up better under load — less sag, so clipping begins closer to where the nominal figure says.' },
+                  { key: 'smps', label: 'Switch-mode supply', short: 'SMPS', blurb: 'Often regulated: the rails hold up better under load — less sag, so clipping begins closer to the nominal rail voltage.' },
                 ],
                 onChange: setSupply,
               }),
@@ -171,8 +171,8 @@ export function Mod6Supply() {
           well: (
             <>
               <Body>
-                An amplifier’s output can never exceed what its supply rails hold — and the rails are not a constant. Sustained
-                current sags them, the output stage caps current, and protection steps in past that. Each limit looks different.
+                An amplifier’s output can never exceed what its supply rails hold — and the rails are not constant. Sustained
+                current makes them sag, the output stage limits the current, and protection steps in above that limit. Each limit looks different.
               </Body>
 
               <SectionTitle>TWO WAYS TO MAKE RAILS</SectionTitle>
@@ -187,17 +187,17 @@ export function Mod6Supply() {
                 />
                 <Body>
                   {supply === 'linear'
-                    ? 'AC power → transformer steps it to the rail voltage → rectifier → reservoir capacitors smooth it into DC rails. Heavy, simple, and the reservoir droops under sustained load — the sag you will see on the display.'
-                    : 'AC power is rectified first, chopped at high frequency, passed through a small high-frequency transformer that steps it down and isolates the rails from the AC power, then rectified and often regulated. Lighter, and when regulated it holds the rails up better under load. Neither type is automatically superior — each has a place.'}
+                    ? 'The transformer steps the AC power to the voltage the rails need. The rectifier makes the current flow one way, and the reservoir capacitors smooth it into DC rails. This supply is simple but heavy, and the reservoir voltage droops under sustained load. That droop is the sag you will see on the display.'
+                    : 'AC power is rectified first, chopped at high frequency, passed through a small high-frequency transformer that steps it down and isolates the rails from the AC power, then rectified again and often regulated. This supply is lighter, and when regulated it holds the rails up better under load. Neither type is automatically superior — each has a place.'}
                 </Body>
               </Card>
 
               <SectionTitle>THE RAILS SET THE LIMIT</SectionTitle>
-              <Body>Try it in this order: raise the input at 8 Ω until the peaks flatten; switch to 2 Ω and find the limit that arrives first; then push on until protection mutes the output.</Body>
+              <Body>Try it in this order: raise LEVEL at 8 Ω until the peaks flatten. Turn LEVEL back down, switch to 2 Ω, and raise LEVEL again to find which limit you reach first. Then keep raising it until protection mutes the output.</Body>
               <Card tone="accent">
                 {stateRead}
                 <View style={styles.readoutRow}>
-                  <Readout label="RAILS" value={`±${sim.railNominal.toFixed(0)} V`} sub={sagged ? `sag −${sim.sagV.toFixed(1)} V → ±${sim.railEff.toFixed(0)} V` : 'no sag'} />
+                  <Readout label="RAILS" value={`±${sim.railNominal.toFixed(0)} V`} sub={sagged && sim.state === 'protect' ? `would sag to ±${sim.railEff.toFixed(0)} V at the current the load asked for` : sagged ? `sag −${sim.sagV.toFixed(1)} V → ±${sim.railEff.toFixed(0)} V` : 'no sag'} />
                   <Readout label="OUTPUT" value={`${sim.vrms.toFixed(1)} Vrms`} sub={sim.state === 'protect' ? 'muted' : undefined} />
                   <Readout
                     label="CURRENT"
@@ -209,12 +209,12 @@ export function Mod6Supply() {
                 </View>
                 <Body>
                   {sim.state === 'clean'
-                    ? 'The requested swing fits inside the rails and the current stays within the output stage’s comfort. Lower the load or raise the drive and watch which limit arrives first.'
+                    ? 'The requested swing fits inside the rails and the current stays within what the output stage can pass. Choose a LOAD with fewer ohms or raise LEVEL, and watch which limit you reach first.'
                     : sim.state === 'voltage-clip'
-                      ? `The output wants to swing further than ±${sim.railEff.toFixed(0)} V. The peaks flatten exactly at the rail — that flat top IS the supply.${sagged ? ' The faint outer lines are the idle rails: they sagged under load, so clipping began earlier than the nominal figure suggests.' : ''}`
+                      ? `The output wants to swing further than ±${sim.railEff.toFixed(0)} V. The peaks flatten exactly at the rail — that flat top is the supply’s limit.${sagged ? ' The faint outer lines show the rails with no load. The rails sagged under load, so clipping began earlier than their nominal voltage suggests.' : ''}`
                       : sim.state === 'current-limit'
                         ? `Into ${loadZ} Ω the output stage hits its current limit BEFORE the voltage reaches the rails: it holds the current peaks at ${(RAIL_I_LIMIT * Math.SQRT2).toFixed(1)} A (${RAIL_I_LIMIT} A rms on a clean sine). The peaks flatten below the rail line — a different limit with a different cause. Voltage was available; current was not.`
-                        : `The load asked for ${sim.iDemand.toFixed(1)} A — past the ${RAIL_I_PROTECT} A protection threshold — so the amplifier muted its output: a flat line with the input still present. This is what a too-low load does at high level. Reduce the level or raise the load impedance, then let protection reset.`}
+                        : `The load asked for ${sim.iDemand.toFixed(1)} A — past the ${RAIL_I_PROTECT} A protection threshold — so the amplifier muted its output: a flat line with the input still present. This is what happens at a high level when the load impedance is too low. Reduce the level or raise the load impedance, then let protection reset.`}
                 </Body>
               </Card>
               <FaultBanner primary={sim.primary} />
@@ -226,13 +226,13 @@ export function Mod6Supply() {
                 <FormulaCard
                   title="What the rails and load decide"
                   lines={['Vrms = Vpeak / √2', 'I = V / R', 'P = Vrms² / R']}
-                  note={`Resistive example. Lower impedance → more current for the same voltage: ${loadZ} Ω at ${sim.vrms.toFixed(1)} Vrms draws ${sim.irms.toFixed(1)} A. A real loudspeaker’s impedance varies with frequency, so its current demand does too.${sim.state === 'voltage-clip' || sim.state === 'current-limit' ? ' Vpeak ÷ √2 is true for a clean sine only. A flattened wave spends longer near its peaks, so the readouts here are measured from the wave itself: more rms than the formula gives.' : ''}`}
+                  note={`Resistive example. A lower-impedance load draws more current at the same voltage: ${sim.irms > 0 ? `${loadZ} Ω at ${sim.vrms.toFixed(1)} Vrms draws ${sim.irms.toFixed(1)} A.` : '10 Vrms puts 1.25 A through 8 Ω, but 5 A through 2 Ω.'} A real loudspeaker’s impedance varies with frequency, so its current demand does too.${sim.state === 'voltage-clip' || sim.state === 'current-limit' ? ' Vpeak ÷ √2 is true for a clean sine only. A flattened wave spends longer near its peaks, so the readouts here are measured from the wave itself. They read higher than the formula.' : ''}`}
                 />
               </LearnMore>
 
               <LearnMore title="WHY THE LIMITS LOOK DIFFERENT">
                 <Body>
-                  Voltage clipping flattens peaks at the rail line and gets worse as the rails sag. Current limiting flattens peaks BELOW the rails — the supply had voltage to give, but the output stage would not pass the current. Overcurrent protection does not reshape the wave at all: it opens the output. Thermal limiting (Module 7) reduces level over time. Reading which one you are seeing tells you what to fix.
+                  Voltage clipping flattens peaks at the rail line and gets worse as the rails sag. Current limiting flattens peaks BELOW the rails — the supply had voltage to give, but the output stage would not pass the current. Overcurrent protection does not reshape the wave at all: it mutes the output. Thermal limiting (Module 7) reduces level over time. Knowing which one you are seeing tells you what to fix.
                 </Body>
               </LearnMore>
 

@@ -119,7 +119,7 @@ function zonesFor(s: BellState): DocumentedZone[] {
     targetZone({
       id: `bell.side.${v}`,
       label: `From the side, level with the bell${tag}`,
-      band: `${BAND}, from the side away from the stick, level with it and facing it — outside every stroke and rebound.`,
+      band: `${BAND}, on the side away from the stick, level with the bell and facing it — outside every stroke and rebound.`,
       kind: 'trial',
       src: 'LESSON-COWBELL',
       quote: 'try a cardioid dynamic or condenser with its capsule roughly 20–40 cm (8–16 in.) from a useful side/top view of the bell',
@@ -135,8 +135,8 @@ function zonesFor(s: BellState): DocumentedZone[] {
       variants: [v],
       micTypeIds: BOTH,
       clear: { line: `clear.${v}`, min: 60 },
-      tendency: 'A view of the body and its ring with the stick’s attack a little to one side — closer tends to bring more attack and less room; farther, more of the decay.',
-      checks: ['The stick and its rebound', 'Snare and cymbal spill', 'The hardest hit’s headroom'],
+      tendency: 'The mic hears the body and its ring, with the stick striking a little off to one side. Moving closer tends to bring more attack and less room; moving farther away brings more of the decay.',
+      checks: ['The stick and its rebound', 'Snare and cymbal spill', 'Headroom for the hardest hit'],
     }),
     targetZone({
       id: `bell.top.${v}`,

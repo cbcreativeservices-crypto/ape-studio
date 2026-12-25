@@ -588,7 +588,7 @@ function LevelsSeeIt({ spec, trial }: { spec: Extract<SeeIt, { kind: 'levels' }>
             style={styles.levelCol}
             accessible
             accessibilityRole="image"
-            accessibilityLabel={`${clipName(b.label)}: ${b.db.toFixed(1)} dB relative`}
+            accessibilityLabel={`${clipName(b.label)}: ${b.db.toFixed(1)} dB relative to the louder clip`}
           >
             <View style={styles.levelTrack}>
               <View style={[styles.levelFill, { height: `${Math.round(frac * 100)}%` }]}>

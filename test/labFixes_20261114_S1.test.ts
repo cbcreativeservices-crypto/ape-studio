@@ -15,6 +15,7 @@
  *
  * Every test below fails on the code as it was before this round.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -394,7 +395,7 @@ describe('term cards agree with their labs (quick win 9)', () => {
     assert.doesNotMatch(pe('NoiseLab'), /didn't want/);
     assert.equal(
       pe('NoiseLab'),
-      'Noise color tells you how a noise spreads its energy across pitches. White noise sounds hissy, while pink noise sounds fuller and more balanced.',
+      'Noise color tells you how a noise spreads its energy across the frequencies, from low to high. White noise sounds hissy, while pink noise sounds fuller and more balanced.',
     );
     assert.equal(L.labTermTitle(e.term ?? ''), 'Noise color');
     // The general glossary meaning of "Noise" stays verbatim in Start Here.

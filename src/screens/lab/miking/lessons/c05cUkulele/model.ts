@@ -44,13 +44,13 @@ export function c05cZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 90, prov: ill('aimed at the upper body and the joint') },
       micTypeIds: STAND,
       start: { d: 290, dx: -15 },
-      tendency: 'String definition with some body — a balanced first experiment. Too far toward the fingerboard can turn thin; the player moving changes it.',
+      tendency: 'String definition with some body — a balanced first experiment. A mic too far toward the fingerboard can sound thin, and the sound changes as the player moves.',
       checks: ['Clear of the strumming arc and the fretting hand', 'Thinness toward the fingerboard', 'A singing player’s vocal mic nearby'],
     },
     {
       id: 'hole',
       label: 'Toward the sound hole, a little closer',
-      band: 'Start about 20 cm (8 in) out from the sound hole — toward it, but not straight into it from close up.',
+      band: 'Start about 20 cm (8 in) out from the sound hole — aimed toward it, but not straight into it from close up.',
       kind: 'trial',
       src: 'S-REC',
       quote: '8 inches from sound hole',
@@ -61,7 +61,7 @@ export function c05cZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 80, prov: ill('aimed toward the hole') },
       micTypeIds: STAND,
       start: { d: 205, dx: -10 },
-      tendency: 'More body and low-mid. Straight into the hole from close up it can favor one local resonance and lose the strings — compare with the upper body.',
+      tendency: 'More body and low-mid. A mic aimed straight into the hole from close up can favor one local resonance and lose the strings — compare with the upper body.',
       checks: ['The strumming hand', 'A boomy or hollow body note', 'Compare the lowest notes with the upper-body start'],
     },
     {
@@ -78,7 +78,7 @@ export function c05cZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       micTypeIds: ['clipCond'],
       boxG: { min: { x: clipX0, y: -35, z: 30 }, max: { x: clipX1, y: 35, z: 80 }, prov: ill('between the hole and the joint, over the strings: the lab’s drawing') },
       start: { dx: (clipX0 + clipX1) / 2, d: 55, aimAt: { x: (clipX0 + clipX1) / 2 - 15, y: 0, z: 0 } },
-      tendency: 'A consistent position as the player moves — but it may not keep the same tonal balance as a broader stand mic. Listen for contact noise and local color.',
+      tendency: 'A consistent position as the player moves — but it may not keep the same tonal balance as a stand mic farther back. Listen for contact noise and for the tone of one small spot.',
       checks: ['Measure the body’s real depth against the clip’s range', 'A finish the clip may mark, and the owner’s OK', 'The strumming hand and the strings'],
     },
   ];

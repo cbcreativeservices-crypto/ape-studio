@@ -234,16 +234,16 @@ export function Ch7Just({ ctx }: ChapterProps) {
       }}
       caption={keyStage
         ? 'Tap TONIC to change the key, then RETUNE: the lower lane shows every note that would have to move — and the new pitches the C set never had.'
-        : 'Ride NOTES to reveal the mapping one note at a time — each lands on the rail, and from the second note a PLAY key sounds C with the newest one.'}
+        : 'Ride NOTES to reveal the mapping (the ratio chosen for each note) one note at a time. Each note lands on the rail. From the second note on, the PLAY key plays C with the newest one.'}
     >
-      <Lead>What if we build around simple harmonic relationships instead of generating every note from pure fifths?</Lead>
+      <Lead>What if we build the scale from simple harmonic ratios instead of making every note from pure fifths?</Lead>
       <Eyebrow>ONE COMMON JUST C-MAJOR EXAMPLE</Eyebrow>
       <Row>
         {JUST.notes.slice(0, revealed).map((n, i) => (
           <RatioTile key={i} note={n.spelling} value={n.value} hz={hz(n.value.numericRatio)} fresh={i === revealed - 1} compact showDecimal={ctx.mathView} />
         ))}
       </Row>
-      <Body>{revealed < N ? `${JUST.notes[revealed - 1].value.constructionSource}. Reveal the next note.` : 'All eight revealed. This is ONE selected mapping — Just Intonation is a family of choices, not a single fixed table.'}</Body>
+      <Body>{revealed < N ? `${JUST.notes[revealed - 1].spelling}: ${JUST.notes[revealed - 1].value.constructionSource}. Reveal the next note.` : 'All eight revealed. This is ONE selected mapping — Just Intonation is a family of choices, not a single fixed table.'}</Body>
 
       {revealed >= 5 ? (
         <>
@@ -261,7 +261,7 @@ export function Ch7Just({ ctx }: ChapterProps) {
           <Body>The C-major triad can be written as the simple whole-number relationship 4:5:6 — a ratio between the three notes. Hear C, E, G, the chord and the aligned partials from the PLAY key.</Body>
           {/* owner 2026-11-21: "build the second-pass collapse fixes too": the reading beside the task starts CLOSED, one tap away, every word kept. */}
           <CollapsibleSection title="MORE DETAIL · WHAT 4:5:6 IS NOT" startOpen={false}>
-            <Body>They are not harmonics 4, 5 and 6 of the C shown here; that reading only works for a shared note two octaves below C.</Body>
+            <Body>C, E and G are not harmonics 4, 5 and 6 of the C shown here. They are harmonics 4, 5 and 6 of a lower note: the C two octaves below it.</Body>
           </CollapsibleSection>
         </>
       ) : null}
@@ -271,7 +271,7 @@ export function Ch7Just({ ctx }: ChapterProps) {
           <Eyebrow>PURE MAJOR THIRDS IN THIS MAPPING</Eyebrow>
           {/* One arc per press — the first card used to appear before the first
               press, captioned "press SHOW NEXT ARC" while the button said FIRST. */}
-          {arcs === 0 ? <Body>Three of the major thirds in this mapping are exactly 5/4. Reveal them one at a time.</Body> : null}
+          {arcs === 0 ? <Body>All three major thirds in this mapping are exactly 5/4. Reveal them one at a time.</Body> : null}
           {THIRDS.slice(0, arcs).map(([lo, hi]) => {
             const q = fracDiv(jf(hi), jf(lo));
             return (
@@ -314,8 +314,8 @@ export function Ch7Just({ ctx }: ChapterProps) {
                 {tonic === 'C'
                   ? 'Even with C as the tonic, one fifth inside this set is impure: D → A is 40/27, 21.51 ¢ narrow. A single fixed set of seven pitches cannot make every fifth AND every third pure at once.'
                   : keyDemo.checks.every((c) => c.ok)
-                    ? `Every interval measured here is exact from ${tonic} — but ${tonic} major needs ${keyDemo.missingNotes.join(' and ')}, which this seven-note set does not contain. The key cannot even be played from it without adding a note.`
-                    : `The pitches stayed where the C-major mapping put them, so ${tonic} major does not get all of its simple ratios${keyDemo.missingNotes.length ? ' — and is missing notes it needs' : ''}.`}
+                    ? `Every interval measured here is exact from ${tonic}, but the scale is not complete. You cannot play ${tonic} major from these seven pitches without adding ${keyDemo.missingNotes.join(' and ')}.`
+                    : `The pitches stayed where the C-major mapping put them, so ${tonic} major does not get all of its simple ratios${keyDemo.missingNotes.length ? ', and it is missing at least one note it needs' : ''}.`}
               </Body>
             </Card>
           ) : (
@@ -330,23 +330,23 @@ export function Ch7Just({ ctx }: ChapterProps) {
               {!keyDemo.moved.length && !keyDemo.added.length ? <MathLine>No note needs to move — you are already in C.</MathLine> : null}
               <Body>
                 {keyDemo.moved.length || keyDemo.added.length
-                  ? `Recomputing the mapping around ${tonic} restores its simple relationships — at the cost of moving ${keyDemo.moved.length} note${keyDemo.moved.length === 1 ? '' : 's'} and adding ${keyDemo.added.length} new pitch${keyDemo.added.length === 1 ? '' : 'es'}. A fixed-pitch acoustic instrument cannot do this mid-piece; a singer or a fretless string player (the violin family) can.`
+                  ? `Recomputing the mapping around ${tonic} restores its simple relationships — at the cost of moving ${keyDemo.moved.length} note${keyDemo.moved.length === 1 ? '' : 's'} and adding ${keyDemo.added.length} new pitch${keyDemo.added.length === 1 ? '' : 'es'}. A fixed-pitch acoustic instrument cannot do this mid-piece; a singer or someone playing a fretless string instrument, such as a violin, can.`
                   : 'Pick another tonic to see which notes would have to move.'}
               </Body>
             </Card>
           )}
-          <Body>Just relationships can be extremely pure for a chosen tonal center, but one fixed set of pitches does not preserve every simple ratio in every key. Performers may adjust pitch dynamically with harmony, melody, style and ensemble context.</Body>
+          <Body>Just intervals can be very pure around one chosen tonic, but one fixed set of pitches cannot keep every simple ratio in every key. Performers may adjust their pitch as they go, to suit the harmony, the melody, the style and the other musicians.</Body>
           {/* NEW COPY — targets "Just Intonation is one universal scale". */}
           <UnderstandingCheck
             question="You keep the C-major Just pitches fixed and the music moves to D major. What happens?"
-            options={['Nothing — the same pitches give pure intervals from D', 'Some ratios from D are impure, and D major needs missing notes', 'Every interval from D becomes exactly one comma sharp', 'The octave from D is no longer exactly 2:1']}
+            options={['Nothing — the same pitches give pure intervals from D', 'Some ratios from D are impure, and two notes of D major are missing', 'Every interval from D becomes exactly one comma sharp', 'The octave from D is no longer exactly 2:1']}
             correct={1}
             explain="Some ratios from D are no longer exact (D → A = 40/27, 21.51 ¢ narrow) and D major needs F♯ and C♯, which this seven-note set does not contain."
             wrong={[
               'Measure it: D → A is 40/27, not 3/2 — 21.51 ¢ narrow. Fixed pitches do not re-tune themselves.',
               undefined,
               'The errors are not uniform: some intervals from D stay pure (D → B = 5/3) while others miss by a comma.',
-              'Octaves are untouched — every note keeps its ×2 partner. It is the fifths and thirds that shift.',
+              'Octaves are untouched: doubling the frequency of D still gives exactly 2:1. It is the fifth D → A that is not pure (40/27, not 3/2).',
             ]}
             onCorrect={ctx.markDone}
           />

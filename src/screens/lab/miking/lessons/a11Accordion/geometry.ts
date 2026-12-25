@@ -34,7 +34,7 @@ function bassPart(v: string): Part {
     id: `ac.bass.${v}`,
     label: 'bass side',
     short: 'bass side',
-    role: 'The bass box, on the player’s left: the bass buttons and the air button under the left hand’s strap, the bass sound outlets on its end. It moves in and out with the bellows.',
+    role: 'The bass box, on the player’s left: the bass buttons, the air button and the left hand’s strap, with the bass sound outlets on the end of the box. It moves in and out with the bellows.',
     solid: { kind: 'box', min: v3(TREBLE.x0, b.box.y0, b.box.z0), max: v3(TREBLE.x1, b.box.y1, b.box.z1) },
     variants: [v],
     listIn: [],
@@ -53,9 +53,9 @@ const parts: Part[] = [
     prov: TREBLE.prov,
   },
   { id: 'ac.grille', label: 'treble grille', short: 'grille', role: 'The pierced grille on the front of the treble side: the treble reeds’ sound comes out here. Never tape or cover it.', prov: ACC_SRC.bothSides },
-  { id: 'ac.keys', label: 'treble keyboard', short: 'keys', role: 'A piano keyboard — 41 keys on a full-size instrument — played by the right hand: the melody. Its keys click a little as they move.', prov: { kind: 'sourced', src: 'S-ACC', quote: 'A full-size accordion has 41 treble keys and 120–140 buttons for the bass.' } },
-  { id: 'ac.bellows', label: 'bellows', short: 'bellows', role: 'The folded bellows between the two sides: the left arm pulls and pushes it, moving air through the reeds. It is the air source — not a place to point a mic into.', prov: ACC_SRC.bellows },
-  { id: 'ac.bassSide', label: 'bass side and buttons', short: 'bass side', role: 'The bass box on the player’s left: up to 120 bass buttons and the larger air button under the left hand’s strap, and the bass sound outlets. It moves with the bellows.', prov: ACC_SRC.airButton },
+  { id: 'ac.keys', label: 'treble keyboard', short: 'keys', role: 'A piano keyboard, with 41 keys on a full-size instrument. The right hand plays the melody on it. Its keys click a little as they move.', prov: { kind: 'sourced', src: 'S-ACC', quote: 'A full-size accordion has 41 treble keys and 120–140 buttons for the bass.' } },
+  { id: 'ac.bellows', label: 'bellows', short: 'bellows', role: 'The folded bellows between the two sides: the left arm pulls and pushes them, moving air through the reeds. They are the air source — not a place to point a mic into.', prov: ACC_SRC.bellows },
+  { id: 'ac.bassSide', label: 'bass side and buttons', short: 'bass side', role: 'The bass box on the player’s left: up to 120 bass buttons, the larger air button, the left hand’s strap and the bass sound outlets. It moves with the bellows.', prov: ACC_SRC.airButton },
   { id: 'ac.strap', label: 'shoulder straps', short: 'straps', role: 'The straps that hold the instrument on the chest. Never compress or load a strap with a mic or cable without the player’s agreement.', prov: ill('drawn over the shoulders (a drawing default)') },
   ...VARIANTS.map(bassPart),
   {
@@ -109,7 +109,7 @@ export const A11_ZONES: DocumentedZone[] = [
   {
     id: 'ac.one',
     label: 'One mic in front, centered',
-    band: 'Start about 30–60 cm (1–2 ft) in front of the instrument, centered between the two sides, toward a balanced listening position.',
+    band: 'Start about 30–60 cm (1–2 ft) in front of the instrument, centered between the two sides, at a spot where you hear them in balance.',
     kind: 'sourced',
     src: 'S-ACC',
     quote: 'Experts tend to agree that an accordion sounds best when the microphone is positioned at a distance of about one to two feet from the instrument. (S-REC "One or two feet in front of instrument, centered — Full range, natural sound")',
@@ -121,7 +121,7 @@ export const A11_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 30, prov: ill('facing the instrument: within 30° is the lab’s tolerance') },
     requires: { micTypeIds: STAND },
     start: pose(v3(450, MID_Y, CENTRE_Z), CENTRE),
-    tendency: 'The two sides and a little of the room combined — an integrated, natural view. Moving toward the treble side tends to favor the melody; toward the bass, the accompaniment.',
+    tendency: 'The two sides and a little of the room, blended into one natural sound. Moving toward the treble side tends to favor the melody; toward the bass, the accompaniment.',
     checks: ['Bass and treble balance over a whole passage', 'Both bellows directions, not a held note', 'Key and bellows noise'],
   },
   {
@@ -142,7 +142,7 @@ export const A11_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['smallDynCard', 'sdcCard'] },
     start: { p: v3(457, 0, 0), az: 0, el: 0 },
     draw: conePolys(A0, FRONT_N, null, 430, 490, 0, 35),
-    tendency: 'The treble side forward, with the bass side farther away and quieter — a one-mic trial from the treble’s point of view. Check the bass part is still heard if the music needs it.',
+    tendency: 'The treble side forward, with the bass side farther away and quieter. This is a one-mic setup that favors the treble. Check that the bass part is still heard if the music needs it.',
     checks: ['The bass side’s level as the bellows move', 'Matched level when you compare', 'Keys and grille noise'],
   },
   {
@@ -179,7 +179,7 @@ export const A11_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: STAND },
     start: pose(v3(MID_X + 20, MID_Y, BASS_FULL - 127), v3(MID_X, MID_Y, BASS_FULL + 80)),
     drawn: { side: { u0: TREBLE.x0 - 100, u1: 250, v0: OPEN.box.y0 - 120, v1: TREBLE.y1 + 80 }, top: { u0: TREBLE.x0 - 100, u1: 250, v0: BASS_FULL - 152.4, v1: BASS_FULL - 101.6 } },
-    tendency: 'The bass notes and chords, and more of the bass mechanism. Its distance to the bass side changes all through the bellows cycle — closest on a full pull — so its level and timing move.',
+    tendency: 'The bass notes and chords, and more of the bass mechanism. The mic’s distance to the bass side changes all through the bellows cycle — closest on a full pull — so the level and timing change too.',
     checks: ['A full opening AND closing passage', 'Bass mechanism and air-button noise', 'The cable and stand clear of the bellows'],
   },
 ];
@@ -224,8 +224,8 @@ export const A11_MODEL: InstrumentModel = {
 };
 
 export const A11_WEDGES: Wedge[] = [
-  { id: 'wedge', label: 'a floor wedge downstage, facing back at the player', short: 'WEDGE', p: v3(1500, FLOOR_Y, CENTRE_Z), lift: 150, faces: v3(-1, 0, 0), note: 'In front of the player, behind a mic that faces the accordion — the case a pattern’s null can help with.', prov: ill('a typical stage layout; no source gives the position') },
-  { id: 'side', label: 'a side-fill monitor on the bass side', short: 'SIDE FILL', p: v3(1250, FLOOR_Y, -1350), lift: 150, faces: v3(-0.76, 0, 0.65), note: 'Off to the bass side and a little behind the mic: with the mic on the accordion, a cardioid’s null misses it, but a supercardioid’s can face it. The bass side moves toward it on every pull, so check its distance and level too.', prov: ill('a typical stage layout') },
+  { id: 'wedge', label: 'a floor wedge downstage, facing back at the player', short: 'WEDGE', p: v3(1500, FLOOR_Y, CENTRE_Z), lift: 150, faces: v3(-1, 0, 0), note: 'It sits in front of the player, behind a mic that faces the accordion, so a pattern’s null can help here.', prov: ill('a typical stage layout; no source gives the position') },
+  { id: 'side', label: 'a side-fill monitor on the bass side', short: 'SIDE FILL', p: v3(1250, FLOOR_Y, -1350), lift: 150, faces: v3(-0.76, 0, 0.65), note: 'Off to the bass side and a little behind the mic: with the mic aimed at the accordion, a cardioid’s null misses it, but a supercardioid’s can face it. The bass side moves toward it on every pull, so check its distance and level too.', prov: ill('a typical stage layout') },
 ];
 
 /** The bass side's distance from a point over the cycle (the two-mic panel's moving source). */

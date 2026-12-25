@@ -77,7 +77,7 @@ export const HAT_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['sdcCard'] },
     drawn: bandDrawn(HAT, BAND.top),
     start: toward(BAND.top, { r: 0.55, h: 0.5 }, at(HAT, 40, TH_FAR, 0)),
-    tendency: 'A clear hi-hat with the stick’s detail, and the pair itself shading the snare. Toward the edge tends to bring more of the lower frequencies; toward the cup more of the high overtones — tendencies to check by ear.',
+    tendency: 'A clear hi-hat with the stick’s detail, and the pair itself shading the snare. Aiming toward the edge tends to bring more of the lower frequencies; aiming toward the cup, more of the high overtones. Check both tendencies by ear.',
     checks: ['The pair hides the snare from the mic', 'Clear of the stick and the player’s left arm', 'The pair opened all the way, and the mic still clear'],
   },
   {
@@ -96,8 +96,8 @@ export const HAT_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['sdcCard'] },
     drawn: bandDrawn(HAT, BAND.farEdge),
     start: { p: bandMid(HAT, BAND.farEdge, { r: 0.45, h: 0.5 }), az: 0, el: -90 },
-    tendency: 'The hats on their own with the snare farther away and off to the side. Higher up takes in more of the whole pair; lower, more of the edge.',
-    checks: ['Straight down at the edge, the snare on the far side of the pair', 'The pair opened all the way, and the mic still clear', 'The boom out of the player’s left arm'],
+    tendency: 'The hats on their own with the snare farther away and off to the side. A higher mic takes in more of the whole pair; a lower mic, more of the edge.',
+    checks: ['Straight down at the edge, with the snare on the other side of the pair', 'The pair opened all the way, and the mic still clear', 'The boom out of the way of the player’s left arm'],
   },
   {
     id: 'hh.edgeLow',
@@ -116,7 +116,7 @@ export const HAT_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['sdcCard', 'smallDynCard'] },
     drawn: bandDrawn(HAT, BAND.edgeLow),
     start: { p: bandMid(HAT, BAND.edgeLow, { r: 0.55, h: 0.5 }), az: 0, el: -90 },
-    tendency: 'Close and bright, with the most hat sound against the rest of the kit. So close to the edge, the air burst as the pair closes is the thing to listen for — a low thump or wind noise means move it.',
+    tendency: 'Close, with the most hat sound against the rest of the kit. So close to the edge, the air burst as the pair closes is the thing to listen for — a low thump or wind noise means move it.',
     checks: ['Clear of the air burst at the edge (listen as the pair closes)', 'A high-pass filter only if the low end is unwanted', 'The pair opened all the way, and the mic still clear'],
   },
   {
@@ -136,8 +136,8 @@ export const HAT_ZONES: DocumentedZone[] = [
     requires: { variant: 'closed', micTypeIds: ['standClip'] },
     drawn: bandDrawn(HAT, BAND.underC),
     start: toward(BAND.underC, { r: 0.5, th: 0.5, h: 0.45 }, at(HAT, 95, 0, -(GAP.closed + 10))),
-    tendency: 'Out of the way, and out of the stick’s path. From below there tends to be less of the stick’s attack, and the warmer tones of the top cymbal are softer — a different hi-hat, not a worse one.',
-    checks: ['The clip fits the stand and holds', 'Clear of the pedal, the player’s foot and the pull rod', 'Less stick, softer warm tones: is that what the music wants?'],
+    tendency: 'Out of the way, and out of the stick’s path. From below, the mic tends to hear less of the stick’s attack and less of the top cymbal’s warmer sound. That is a different hi-hat sound, not a worse one.',
+    checks: ['The clip fits the stand and holds', 'Clear of the pedal, the player’s foot and the pull rod', 'Less stick and less warmth: is that what the music needs?'],
   },
   {
     id: 'hh.underOpen',
@@ -156,8 +156,8 @@ export const HAT_ZONES: DocumentedZone[] = [
     requires: { variant: 'open', micTypeIds: ['standClip'] },
     drawn: bandDrawn(HAT, BAND.underO),
     start: toward(BAND.underO, { r: 0.5, th: 0.5, h: 0.45 }, at(HAT, 95, 0, -(GAP.open + 10))),
-    tendency: 'Out of the way, and out of the stick’s path. From below there tends to be less of the stick’s attack, and the warmer tones of the top cymbal are softer.',
-    checks: ['The clip fits the stand and holds', 'Clear of the pedal and the player’s foot', 'Less stick, softer warm tones: is that what the music wants?'],
+    tendency: 'Out of the way, and out of the stick’s path. From below, the mic tends to hear less of the stick’s attack and less of the top cymbal’s warmer sound.',
+    checks: ['The clip fits the stand and holds', 'Clear of the pedal and the player’s foot', 'Less stick and less warmth: is that what the music needs?'],
   },
 ];
 

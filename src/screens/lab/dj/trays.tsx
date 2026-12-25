@@ -80,7 +80,7 @@ export function PatchTray({ plugs, onPatched, onSelect, onHot, initial }: {
         <LabChip label="UNPLUG" selected={at == null} onPress={() => patch(null)} compact />
       </View>
       {wrongJob(sel, at) ? <Text style={styles.wrong}>{`WRONG JOB — ${wrongJob(sel, at)}`}</Text> : null}
-      {hot ? <Text style={styles.warn}>{`HOT-PATCH — ${PLUGS[hot].short} moved while it was live. The lab keeps it quiet; on a real system that pop or buzz goes straight through the speakers. Turn the MASTER (or that channel’s fader) down, or the speakers off, before you move an audio cable.`}</Text> : null}
+      {hot ? <Text style={styles.warn}>{`HOT-PATCH — ${PLUGS[hot].short} moved while it was live. The lab keeps it quiet; on a real system, a pop or buzz goes straight through the speakers. Turn the MASTER (or that channel’s fader) down, or the speakers off, before you move an audio cable.`}</Text> : null}
     </View>
   );
 }
@@ -139,7 +139,7 @@ export function PowerTray({ onEvent, lastEvent }: { onEvent: (e: PowerEvent) => 
           </Pressable>
         );
       })}
-      {lastEvent?.thump ? <Text style={styles.warn}>THUMP — a speaker was already on while that switched. In a real room that bang goes straight to the speakers (and to ears). Speakers on LAST, off FIRST, levels down.</Text> : null}
+      {lastEvent?.thump ? <Text style={styles.warn}>THUMP — a speaker was already on when you flipped that switch. In a real room that bang goes straight to the speakers (and to ears). Speakers on LAST, off FIRST, levels down.</Text> : null}
     </View>
   );
 }

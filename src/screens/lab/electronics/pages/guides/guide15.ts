@@ -28,7 +28,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_15, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
@@ -98,9 +98,9 @@ export const GUIDE_15: EwGuide = {
     },
     seeing: [
       'SUMMING: IN 1 and IN 2, each through 10 kΩ, meet at the SUM point on the op-amp’s − input, and RF, 10 kΩ, feeds the output back. The scope shows CH1 IN 1, CH2 IN 2 and CH3 OUT.',
-      'BALANCED: HOT and COLD into a receiver of four 10 kΩ resistors. With NOISE on, a NOISE source sits in each wire. The scope shows CH1 HOT, CH2 COLD and CH3 OUT.',
+      'BALANCED: HOT and COLD feed a receiver, an op-amp with four 10 kΩ resistors. With NOISE on, a NOISE source sits in each wire. The scope shows CH1 HOT, CH2 COLD and CH3 OUT.',
       'LOADING: the PICKUP frame holds a 100 mV source and RS, its 10 kΩ source impedance, feeding RIN, the 10 kΩ input. With BUFFER IN, BUF sits between them.',
-      'The readouts show what each view measures: the peaks or the RMS level, and on the LOADING view the LEVEL against the pickup’s own.',
+      'The readouts show what each view measures: the peaks or the RMS level, and, in the LOADING view, the LEVEL compared with the pickup’s own level.',
     ],
     control: [
       'POWER: OFF or ON. The bench opens with POWER ON.',
@@ -111,7 +111,7 @@ export const GUIDE_15: EwGuide = {
     ],
     changes: [
       'Two signals in step add: 100 mV and 100 mV peak give 200 mV, turned upside down. Flip IN 2 and they cancel to 0 V.',
-      'DIFFERENT SIGNALS do not add peak to peak: OUT RMS sits below IN STEP, the level the same two signals would give in step.',
+      'With DIFFERENT SIGNALS, the peaks do not simply add: OUT RMS sits below IN STEP, the level the same two signals would give in step.',
       'NOISE lands equally on HOT and COLD, so the receiver’s output stays at 200 mV.',
       'With BUFFER OUT the input receives 50 mV of the pickup’s 100 mV. With BUFFER IN it receives 99.01 mV.',
     ],

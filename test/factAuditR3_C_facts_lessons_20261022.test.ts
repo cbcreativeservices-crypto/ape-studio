@@ -4,6 +4,8 @@
  * facts (curated JSON), guided lessons / tool help, and the src/data copy.
  * A representative sample of the fixes is pinned so the overstated claim
  * cannot come back.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -109,7 +111,7 @@ describe('guided lessons and tool help', () => {
   });
   it('F001616/F001621: carrier pitch holds only for whole-number ratios', () => {
     assert.ok(!CONTENT.includes('Rich, bell-like; pitch stays at the carrier.'));
-    assert.ok(CONTENT.includes('With the modulator a whole-number multiple of the carrier, the pitch stays at the carrier'));
+    assert.ok(CONTENT.includes('When the modulator is a whole-number multiple of the carrier, the pitch stays at the carrier’s frequency'));
   });
   it('F001832: no "180° behind the front pressure" claim', () => {
     assert.ok(!CONTENT.includes('~180° behind the front pressure'));
@@ -122,7 +124,7 @@ describe('guided lessons and tool help', () => {
     assert.ok(!CONTENT.includes('One sub alone can never do this.'));
   });
   it('F002217: control-room levels are per-speaker pink-noise calibration levels', () => {
-    assert.ok(HELP.includes('set with pink noise at −20 dBFS, one speaker, C-weighted, SLOW'));
+    assert.ok(HELP.includes('set by playing pink noise at −20 dBFS through one speaker and reading the meter on C and SLOW'));
   });
   it('F002282: a hand-clap is weak in the bass', () => {
     assert.ok(HELP.includes('A hand clap is fine for a quick look, but weak in bass.'));

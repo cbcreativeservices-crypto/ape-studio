@@ -29,17 +29,17 @@ type System = 'vinyl' | 'laptop' | 'standalone' | 'modular';
 
 const ITEMS: { id: Item; label: string; short: string; blurb: string }[] = [
   { id: 'turntable', label: 'TURNTABLE', short: 'TURNTABLE', blurb: 'Plays vinyl records. A motor turns the platter at 33⅓ or 45 rpm and the stylus reads the groove. Its signal is very small and needs a special PHONO input (Screen 3), unless it has its own built-in booster.' },
-  { id: 'player', label: 'MEDIA PLAYER', short: 'PLAYER', blurb: 'Plays digital files from a USB stick or SD card (or a linked computer). Jog wheel, tempo fader, cue, loops — its AUDIO OUT is line level.' },
+  { id: 'player', label: 'MEDIA PLAYER', short: 'PLAYER', blurb: 'Plays digital files from a USB stick or SD card (or a linked computer). It has a jog wheel, a tempo fader, a cue button and loops, and its AUDIO OUT is line level.' },
   { id: 'mixer', label: 'MIXER', short: 'MIXER', blurb: 'Takes two or more sources, sets their gain, tone and level, blends them, and feeds the PA, the booth and your headphones.' },
-  { id: 'controller', label: 'CONTROLLER + LAPTOP', short: 'CTRL+LAPTOP', blurb: 'A control surface for DJ software. The music plays in the laptop; this one also has a built-in audio interface that makes the outputs.' },
+  { id: 'controller', label: 'CONTROLLER + LAPTOP', short: 'CTRL+LAPTOP', blurb: 'A control surface for DJ software. The music plays in the laptop; this one also has a built-in audio interface that provides the audio outputs.' },
   { id: 'standalone', label: 'STANDALONE SYSTEM', short: 'STANDALONE', blurb: 'Players and a mixer in one unit with its own screen and media slots: it plays with no laptop at all (and some can also act as a controller).' },
-  { id: 'interface', label: 'AUDIO INTERFACE', short: 'INTERFACE', blurb: 'Turns a computer’s digital audio into analog outputs (and inputs). Some controllers and mixers have one built in.' },
+  { id: 'interface', label: 'AUDIO INTERFACE', short: 'INTERFACE', blurb: 'Turns a computer’s digital audio into analog output signals, and analog input signals into digital audio. Some controllers and mixers have one built in.' },
   { id: 'headphones', label: 'HEADPHONES', short: 'PHONES', blurb: 'Closed-back so you can hear the next track over a loud room. One stereo plug carries both ears — often 3.5 mm, with a 6.35 mm adapter for the mixer.' },
   { id: 'speaker', label: 'POWERED SPEAKER', short: 'SPEAKER', blurb: 'A speaker with its amplifier built in: line-level input, its own level control and its own AC power.' },
 ];
 const SYSTEMS: { id: System; label: string; blurb: string }[] = [
   { id: 'vinyl', label: 'VINYL', blurb: 'Two turntables and a mixer. The question: is the mixer giving each turntable’s tiny signal its own PHONO input?' },
-  { id: 'laptop', label: 'LAPTOP + CONTROLLER', blurb: 'Software plays the music; the controller sends control data over USB and its interface makes the audio. The question: where is the audio made, and which device has the outputs?' },
+  { id: 'laptop', label: 'LAPTOP + CONTROLLER', blurb: 'Software plays the music; the controller sends control data over USB, and its interface turns the music into analog audio. The question: where is the audio made, and which device has the outputs?' },
   { id: 'standalone', label: 'STANDALONE', blurb: 'Everything in one unit, music from USB or SD. The question: which functions still work with no laptop and no internet?' },
   { id: 'modular', label: 'MODULAR PLAYERS', blurb: 'Separate players into a separate mixer — the club layout this lab’s booth uses. The question: which cables carry the audio, and which only link the players?' },
 ];
@@ -57,7 +57,7 @@ const JOBS: { bezel: string; ask: string; fits: readonly Item[]; why: string }[]
   { bezel: 'ROOM HEARS', ask: 'lets the ROOM hear the mix', fits: ['speaker'], why: 'The powered speakers (the PA) are what the room hears.' },
   { bezel: 'YOU PREVIEW', ask: 'lets YOU hear the next track privately', fits: ['headphones'], why: 'Headphones carry the cue — the next track — to you alone.' },
   { bezel: 'MIXES', ask: 'MIXES two tracks together', fits: ['mixer', 'controller', 'standalone'], why: 'A mixer blends the sources; a controller or a standalone unit has a mixer section built in.' },
-  { bezel: 'PLAYS', ask: 'PLAYS the music', fits: ['turntable', 'player', 'controller', 'standalone'], why: 'Turntables and media players play; with a controller the laptop’s software plays; a standalone unit plays from its own slots.' },
+  { bezel: 'PLAYS', ask: 'PLAYS the music', fits: ['turntable', 'player', 'controller', 'standalone'], why: 'Turntables and media players play the music. With a controller, the laptop’s software plays it. A standalone unit plays it from its own slots.' },
 ];
 
 export const GOALS_GEAR = ['Find the gear for all four jobs', 'Pass the interface check', 'Pick a system for a gig', 'Fix the silent laptop set'] as const;
@@ -512,7 +512,7 @@ function PageGear({ ctx }: { ctx: PageCtx }) {
     const j = JOBS[job];
     const name = ITEMS.find((i) => i.id === id)!.label.toLowerCase();
     if (j.fits.includes(id)) {
-      setJobMsg({ ok: true, text: `Yes — ${j.why}` });
+      setJobMsg({ ok: true, text: `Yes. ${j.why}` });
       setJob((n) => n + 1);
     } else setJobMsg({ ok: false, text: `Not the ${name} — look for what ${j.ask}.` });
   };
@@ -581,7 +581,7 @@ function PageGear({ ctx }: { ctx: PageCtx }) {
       <Step n={1}>
         <Look>{`You are looking at ${scene.a11y.charAt(0).toLowerCase()}${scene.a11y.slice(1)}`}</Look>
         <P>Every DJ setup does the same four jobs: something PLAYS the music, something MIXES it, something lets YOU hear the next track privately, and something lets the ROOM hear the mix.</P>
-        <P>Different gear splits those jobs differently, and the boxes are not tidy — a controller may or may not contain an audio interface, and a standalone unit plays with no laptop at all.</P>
+        <P>Different gear splits those jobs differently, and one box often does more than one job. A controller may or may not contain an audio interface, and a standalone unit plays with no laptop at all.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
@@ -589,22 +589,22 @@ function PageGear({ ctx }: { ctx: PageCtx }) {
         {jobMsg ? <Note tone={jobMsg.ok ? 'try' : 'safety'}>{jobMsg.text}</Note> : null}
       </Step>
       <Step n={3}>
-        <Do>Open SYSTEM: each system answers one question — which device makes the sound the room hears?</Do>
+        <Do>Open SYSTEM and look at each system in turn. Ask the same question every time: which device makes the sound the room hears?</Do>
         <P>{mode === 'item' ? itemDef.blurb : sysDef.blurb}</P>
       </Step>
       <Step n={4}>
-        <P>Pick gear for the job, not the other way around: what has to play, what has to be heard, what happens if the laptop or the internet fails?</P>
+        <P>Pick gear to fit the job. Ask yourself what has to play, what has to be heard, and what happens if the laptop or the internet fails.</P>
         <GoalChips goals={goals.slice(0, 1)} latched={latched.slice(0, 1)} />
-        <Note tone="try">There is no single right setup. Many DJs start on a controller, play out on whatever the venue provides, and keep a USB stick that works on the club’s players as a backup.</Note>
+        <Note tone="try">There is no single right setup. Many DJs start on a controller, play gigs on whatever gear the venue provides, and keep a USB stick that works on the club’s players as a backup.</Note>
       </Step>
       <Step n={5}>
         <UnderstandingCheck
           eyebrow="CHECK YOURSELF"
           question="Which piece of gear makes the analog signal that a laptop DJ’s speakers receive?"
-          options={['The audio interface (in the controller or not)', 'The laptop’s DJ software, all on its own', 'The DJ’s pair of headphones', 'The jog wheel on the controller']}
+          options={['The audio interface, built in or separate', 'The laptop’s DJ software, all on its own', 'The DJ’s pair of headphones', 'The jog wheel on the controller']}
           correct={0}
-          explain="The software plays the music digitally; an audio interface — often built into the controller — turns it into the analog line outputs that go to a mixer or the speakers."
-          wrong={[undefined, 'The software makes digital audio; something still has to turn it into an analog output.', 'Headphones only listen.', 'The jog wheel sends control data, not audio.']}
+          explain="The software plays the music digitally; an audio interface — often built into the controller — turns it into the analog line-level signal that goes to a mixer or the speakers."
+          wrong={[undefined, 'The software makes digital audio; something still has to turn it into an analog output.', 'Headphones only play sound to your ears. They send nothing to the speakers.', 'The jog wheel sends control data, not audio.']}
           onCorrect={() => setC1(true)}
         />
         <UnderstandingCheck

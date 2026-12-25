@@ -292,7 +292,7 @@ export function InputsArea() {
     title = input ? `Make ${input.label} a mono request` : 'Make it a mono request';
     body = (
       <SheetBody key={`mono:${popup.id}`}>
-        <Note tone="warning">The other side of this stereo pair is gone. Before it becomes a mono request, choose what happens to its stereo DI device.</Note>
+        <Note tone="warning">The other side of this stereo pair is gone. Before this input becomes a mono request, choose what happens to its stereo DI device.</Note>
         <PairMonoStep inputId={popup.id} onDone={close} />
         <Button label="KEEP IT AS IT IS" tone="plain" onPress={close} />
       </SheetBody>
@@ -315,7 +315,7 @@ export function InputsArea() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={[cardColumn, styles.column]}>
           {questions.length ? (
-            <Section title="QUESTIONS ABOUT THE INPUTS" hint="Each one has its answers, or GO TO where the answer is typed. Answering them prepares your stage plot. It does not mean the venue has agreed.">
+            <Section title="QUESTIONS ABOUT THE INPUTS" hint="Answer them here, or tap GO TO to open the place where an answer is typed. Answering them prepares your stage plot. It does not mean the venue has agreed.">
               <IssueList issues={questions} onGoTo={goToIssue} onAction={answer} />
             </Section>
           ) : null}
@@ -331,7 +331,7 @@ export function InputsArea() {
             />
             <HelpTip
               title="A microphone and a DI"
-              body="A microphone picks up sound in the air. A DI (direct box) takes the signal from an instrument’s output and sends it to the mixer as a balanced connection. A DI can be passive or active, and an active one may run on a battery or on phantom power: electricity that the mixer sends through the cable. The tool never guesses which. You say what you know, and the rest stays to be confirmed."
+              body="A microphone picks up sound in the air. A DI (direct box) takes the signal from an instrument’s output and sends it to the mixer as a balanced signal. A DI can be passive or active, and an active one may run on a battery or on phantom power: electricity that the mixer sends through the cable. The tool never guesses which. You say what you know, and the rest stays to be confirmed."
             />
             <Button label="ADD A SOURCE" tone="primary" onPress={() => setPopup({ k: 'add' })} a11yLabel="Add a source: a package, one input, or a source with no connection" />
             {band ? (

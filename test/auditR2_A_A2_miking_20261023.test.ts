@@ -8,6 +8,7 @@
  * wording (notches and peaks swap), and a sample of single fixes. Source is
  * read with CRLF normalised.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -94,7 +95,7 @@ describe('rulings 3 and 4: approval for mounts, a qualified rigger, the real rul
     assert.match(read('lessons/e06ChildrensChoir/lesson.ts'), /put up only by a qualified rigger, with the venue’s approval/);
   });
   it('traffic and fire keep their hard bans', () => {
-    assert.match(read('lessons/f04Impacts/copy.ts'), /never into a road/);
+    assert.match(read('lessons/f04Impacts/copy.ts'), /Never go into a road/);
     assert.match(read('lessons/f02Clothing/copy.ts'), /Never drape cloth over a hot light/);
   });
   it('ring-out is the operator’s, not a flat "never provoke"', () => {
@@ -124,7 +125,7 @@ describe('single fixes', () => {
   });
   it('M12/M13: the supercardioid item asks where rejection is greatest (the rear sides)', () => {
     for (const id of ['M12', 'M13']) {
-      const sc = lessonById(id).scenarios.find((x) => /supercardioid\. Where does the wedge get the most rejection/.test(x.prompt));
+      const sc = lessonById(id).scenarios.find((x) => /supercardioid\. Where does it reject the wedge the most\?/.test(x.prompt));
       assert.ok(sc, id);
       assert.equal(sc!.correct, 'Toward its rear sides, near 126°');
     }
@@ -139,8 +140,13 @@ describe('single fixes', () => {
   it('shared: the double bass neck names geared tuning machines', () => {
     assert.match(read('lessons/shared/bowed/bowedModel.ts'), /spec\.id === 'bass' \? 'The neck carries the fingerboard; geared tuning machines/);
   });
-  it('stage plans: the audience is drawn to the right', () => {
-    for (const f of ['i06aTriangle', 'i12Gong', 'm12Tonbak', 'm13Tabla']) assert.doesNotMatch(read(`lessons/${f}/pages.tsx`), /the audience at the bottom/, f);
+  it('stage plans: the audience is drawn at the bottom (DOWNSTAGE = BOTTOM, owner 2026-10-16, HandPlan.tsx)', () => {
+    for (const f of ['i06aTriangle', 'i12Gong', 'm12Tonbak', 'm13Tabla']) {
+      const s = read(`lessons/${f}/pages.tsx`);
+      assert.doesNotMatch(s, /the audience (?:and PA )?(?:to|at|on) the right/, f);
+      assert.match(s, /looking: [^\n]*'Plan · a stage from above, the audience at the bottom'/, f);
+      assert.match(s, /the audience and PA at the bottom/, f);
+    }
   });
   it('free-field stays allowed as the acoustics term (owner ruling 2026-10-23 (2))', () => {
     assert.match(read('pages/PContext.tsx'), /free-field/);

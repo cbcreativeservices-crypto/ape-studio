@@ -52,7 +52,7 @@ const STATUS_BAR = 6;
 const STATUS_BAR_MIN_W = 230;
 const stackHeight = (n: number) => n * (TITLE_LINE + TITLE_GAP + PANEL_H) + (n - 1) * PANEL_GAP;
 
-export const CONCEPT_NOTE = 'Conceptual visualization — not a component-level circuit simulation.';
+export const CONCEPT_NOTE = 'A simplified picture — not an exact simulation of every circuit part.';
 
 /** y for a signal value on a panel of height h (same mapping everywhere). */
 const yFor = (v: number, h: number, yMax = Y_MAX) => h / 2 - (v / yMax) * (h / 2 - 4);

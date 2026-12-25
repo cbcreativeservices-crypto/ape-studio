@@ -29,7 +29,7 @@ const HEARD_AFTER_MS = 600;
 
 type StageView = 'wave' | 'pitch' | 'vib';
 const VIEWS: { key: StageView; label: string; short: string; blurb: string }[] = [
-  { key: 'wave', label: 'The rendered strike', short: 'WAVE', blurb: 'The hit on its real time base: loudness and the green died-away mark.' },
+  { key: 'wave', label: 'The rendered strike', short: 'WAVE', blurb: 'The hit over time: how loud it is, and the green mark where it has died away.' },
   { key: 'pitch', label: 'The pitch trace', short: 'PITCH', blurb: 'The main note over time — where the late sound sits.' },
   { key: 'vib', label: 'See the vibration', short: 'VIBRATE', blurb: 'The head shape the sound was built from, fading with the hit.' },
 ];
@@ -106,7 +106,7 @@ export function Ch4Whole({ onAnswered, onInteractive, answers }: ChapterProps) {
             <>
               <ExpandableFigure aspect={ANAT_ASPECT} badge="A model: the air inside couples the two heads." title="THE AIR" render={(w, h) => <AnatomyStage width={w} height={h} part="air" />} />
               <SectionTitle>TWO HEADS, ONE INSTRUMENT</SectionTitle>
-              <Body>Once each head is even, the drum's sound is set by how the two relate. The batter pushes the air; the air pushes the resonant head; the two trade the sound back and forth for as long as the note lasts. Where the resonant head sits against the batter decides where that energy ends up — and how long it stays.</Body>
+              <Body>Once each head is even, the drum's sound is set by how the two relate. The batter pushes the air; the air pushes the resonant head; the two trade the sound back and forth for as long as the note lasts. How the resonant head is tuned compared with the batter decides where the energy of the hit ends up — and how long it stays.</Body>
               <Card>
                 {RELATIONSHIPS.map((r) => (
                   <Point key={r.id} title={r.label}>{r.tends}</Point>
@@ -156,7 +156,7 @@ export function Ch4Whole({ onAnswered, onInteractive, answers }: ChapterProps) {
               <Feedback tone="info">{`${relInfo.label}: ${relInfo.tends}`}</Feedback>
               {allHeard ? (
                 <Card tone="accent">
-                  <Point title="WHICH ONE RANG LONGEST?">Checked against the three SUSTAIN readings you heard. Credit on the right answer; a retry is free.</Point>
+                  <Point title="WHICH ONE RANG LONGEST?">Your answer is checked against the three SUSTAIN readings. The right answer earns credit, and you can try again.</Point>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
                     {RELATIONSHIPS.map((r) => (
                       <KeyButton key={r.id} label={longest === r.id ? `▸ ${r.short}` : r.short} onPress={() => judge(r.id)} tint={longest === r.id ? (longestRight ? colors.green : colors.red) : undefined} />
@@ -173,11 +173,11 @@ export function Ch4Whole({ onAnswered, onInteractive, answers }: ChapterProps) {
               ) : (
                 <Card>
                   {/* Credit needs the strikes heard (fix round 2026-11-14, S3 §2); the readouts still show the comparison silently. */}
-                  <Point title="Credit"><NeedsSoundTag /> Strike the drum with all three relationships set (RESO ↑, EQUAL, BATTER ↑) — {3 - heard.size} still to strike — then answer one question.</Point>
+                  <Point title="Credit"><NeedsSoundTag /> Strike the drum once with each of the three relationships (RESO ↑, EQUAL, BATTER ↑) — {3 - heard.size} still to strike — then answer one question.</Point>
                 </Card>
               )}
               <WhyCard title="WHY · what you are hearing">
-                <Body>SUSTAIN is the T60 estimated from this hit — the time the note takes to fall 60 dB, worked out from its first 40 dB. LATE SOUND is where the main note sits at 0.9 s against the batter's own pitch (shown up to ±{PITCH_CLAMP} ¢): above it with the resonant head high, at it when equal, below it with the resonant head low — in this model. The drum sounds TWO main notes, not one: a lower one where the heads move together through the air (a weak radiator — it sings) and a higher one where they squeeze it (a strong radiator — it dies fast); the glass label shows both. The strike's own glide (Chapter 1) rides on top. Switch VIEW to PITCH to watch it.</Body>
+                <Body>SUSTAIN is the T60 estimated from this hit — the time the note takes to fall 60 dB, worked out from its first 40 dB. LATE SOUND is where the main note sits at 0.9 s against the batter's own pitch (shown up to ±{PITCH_CLAMP} ¢): above it with the resonant head high, at it when equal, below it with the resonant head low — in this model. The drum sounds TWO main notes, not one: a lower one where the heads move together through the air (a weak radiator: it gives off its sound slowly, so it rings long) and a higher one where they squeeze it (a strong radiator: it gives off its sound quickly, so it dies fast). The label on the display shows both. The pitch bend of the strike itself (Chapter 1) is added to this. Switch VIEW to PITCH to watch it.</Body>
               </WhyCard>
             </>
           ),
@@ -186,9 +186,9 @@ export function Ch4Whole({ onAnswered, onInteractive, answers }: ChapterProps) {
           key: 'depends', title: 'Why the same tuning sounds different', kind: 'LEARN', layout: 'read',
           body: (
             <>
-              <SectionTitle>IT DEPENDS — AND HERE IS ON WHAT</SectionTitle>
+              <SectionTitle>WHAT THE SOUND DEPENDS ON</SectionTitle>
               <Card>
-                <Point title="Size">A deeper shell holds more air and couples the heads more softly; a bigger head sits lower and bends more at the same tension. A relationship that sings on a 12" can thud on a 16".</Point>
+                <Point title="Size">A deeper shell holds more air and couples the heads more softly; a bigger head sounds lower at the same tension. A relationship that sings on a 12" can thud on a 16".</Point>
                 <Point title="Construction">Shell material and thickness, the bearing edge profile, hoop type (die-cast hoops damp the head's edge more than triple-flanged) — each shifts sustain and overtone balance before you touch a rod.</Point>
                 <Point title="Head choice">Single-ply, double-ply, coated, clear, a thin resonant head versus a thick one: a heavier head sits lower at a given tension, and a head's own damping sets how much ring there is to shape.</Point>
                 <Point title="Playing style">A hard hitter drives the bend and the overtones; a light touch barely moves the resonant head. Tune for the stroke the drum will actually receive, from the seat.</Point>
@@ -207,11 +207,11 @@ export function Ch4Whole({ onAnswered, onInteractive, answers }: ChapterProps) {
             <>
               <YourRun lines={[
                 heard.size ? `Relationships heard: ${[...heard].map(([k, v]) => `${RELATIONSHIPS.find((r) => r.id === k)!.short} ${fmtS(v)}`).join(' · ')}.` : 'No relationship heard yet.',
-                firstLongest ? `Which rang longest: you first said ${RELATIONSHIPS.find((r) => r.id === firstLongest)!.short}${longestRight ? ' — right.' : measuredLongest ? `; the measurement says ${RELATIONSHIPS.find((r) => r.id === measuredLongest)!.short}.` : '.'}` : 'Which rang longest: not answered yet.',
-                reached ? `Decisions: ${reached} reached, ${rightFirst} right first time.` : 'Decisions: none answered yet.',
+                firstLongest ? `Which rang longest: you first said ${RELATIONSHIPS.find((r) => r.id === firstLongest)!.short}${firstLongest === measuredLongest ? ' — right.' : measuredLongest ? `; the measurement says ${RELATIONSHIPS.find((r) => r.id === measuredLongest)!.short}.` : '.'}` : 'Which rang longest: not answered yet.',
+                reached ? `Decisions: ${reached} answered, ${rightFirst} right on the first try.` : 'Decisions: none answered yet.',
               ]} />
               <SectionTitle>SAY IT BEFORE YOU READ IT</SectionTitle>
-              <RecallCard q="Which relationship tends to sustain longest in this model, and why?" a="Equal heads: the two trade the sound back and forth freely, and the resonant head — with no stick on it — keeps whatever lands on it longest." />
+              <RecallCard q="Which relationship tends to sustain longest in this model, and why?" a="Equal heads: the two trade the sound back and forth freely, and the resonant head, which no stick touches, holds on to the sound the longest." />
               <RecallCard q="Is one relationship the correct one?" a="No. Each is a different sound; drummers even describe the bend in opposite ways. Choose by listening to the drum in front of you." />
               <RecallCard q={'Why does the same relationship sound different on a 16" floor tom?'} a="Size, construction, head choice and playing style all change a drum's response." />
               <SectionTitle>KEY IDEAS</SectionTitle>
@@ -220,7 +220,7 @@ export function Ch4Whole({ onAnswered, onInteractive, answers }: ChapterProps) {
                 <Body>• Resonant higher, equal, batter higher — each is a sound, not a mistake and not a rule.</Body>
               </Card>
               <KeyTerms terms={DRUM_KEY_TERMS.whole} />
-              <Body>{`TRY NEXT: set the batter to ${batterHz} Hz and move RESO slowly from 3 st below to 3 st above, striking as you go — the bend of a hard hit alone on this tom is about ${Math.round(bendCents(1, headAtHz(DRUM, batterHz, 'batter').tension))} cents; hear what the relationship adds.`}</Body>
+              <Body>{`TRY NEXT: set the batter to ${batterHz} Hz and move RESO slowly from 3 st below to 3 st above, striking as you go. On this tom, a hard hit by itself bends the pitch by about ${Math.round(bendCents(1, headAtHz(DRUM, batterHz, 'batter').tension))} cents; hear what the relationship adds.`}</Body>
             </>
           ),
         },

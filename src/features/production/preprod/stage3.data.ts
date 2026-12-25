@@ -16,7 +16,7 @@ export const STAGE3_PEOPLE: StageDef = {
   num: 3,
   title: "People and Responsibilities",
   intro: "Name who is doing what, who may say yes to what, and how everyone reaches each other. A plan with the right equipment and the wrong people, or the right people and no agreed authority, fails on the day.",
-  whyItMatters: "On most productions that go wrong, every task was somebody's job in principle and nobody's job in practice. The drives went home in whichever bag was nearest, two people gave the artist opposite instructions, and the one thing that needed a licensed person was done by whoever was standing there. Naming people is how the plan becomes something that can be executed.",
+  whyItMatters: "On most productions that go wrong, every task was somebody's job in principle and nobody's job in practice. The drives went home in whichever bag was nearest, two people gave the artist opposite instructions, and the one thing that needed a licensed person was done by whoever was standing there. Naming people turns the plan into something the team can carry out.",
   notices: [
     {
       kind: "qualified",
@@ -51,7 +51,7 @@ export const STAGE3_PEOPLE: StageDef = {
             live: "Front-of-house engineer"
           },
           helpBy: {
-            music: "Runs the session, owns the signal path and the session files. If the producer also engineers, write their name here too so it is explicit.",
+            music: "Runs the session and owns the signal path and the session files. If the producer also engineers, write their name here too so it is explicit.",
             podcast: "Owns the capture: microphones, remote feeds, levels and the recording itself. On small shows this is the host; write that down rather than leaving it blank.",
             live: "Mixes what the audience hears and is responsible for the system's output on the day. One name."
           }
@@ -67,7 +67,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "monitor_engineer",
           label: "Monitor engineer",
           kind: "text",
-          help: "Mixes what the performers hear. If the front-of-house engineer is also mixing monitors, write their name here so the load is visible.",
+          help: "Mixes what the performers hear. If the front-of-house engineer is also mixing monitors, write their name here so everyone can see that one person is doing both jobs.",
           required: false,
           onlyFor: [
             "live"
@@ -105,14 +105,14 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "rf_coordinator",
           label: "RF coordinator",
           kind: "text",
-          help: "Plans and assigns the wireless frequencies. Depending on the country and frequency band, operating wireless microphones and in-ears may need a spectrum license; the coordinator finds out which applies.",
+          help: "Plans and assigns the wireless frequencies (RF means radio frequency). Depending on the country and frequency band, operating wireless microphones and in-ears may need a spectrum license; the coordinator finds out which applies.",
           required: false
         },
         {
           fieldId: "rigging_required",
           label: "Is anything flown or rigged?",
           kind: "choice",
-          help: "Loudspeakers, lighting, truss, screens or anything else hung above people. Ground-supported structures count too: a truss tower, goalpost or ground-supported roof holding loudspeakers, lights or screens is a temporary structure that qualified people design and put up (in the US, ANSI E1.21 covers these at outdoor events) — answer Yes for those. If yes, a qualified rigger must plan and sign off the rigging. This lab does not qualify anyone to rig.",
+          help: "Loudspeakers, lighting, truss, screens or anything else hung above people. Ground-supported structures count too: a truss tower, a goalpost (a beam across two towers) or a ground-supported roof holding loudspeakers, lights or screens is a temporary structure that qualified people design and put up (in the US, ANSI E1.21 covers these at outdoor events) — answer Yes for those. If yes, a qualified rigger must plan and sign off the rigging. This lab does not qualify anyone to rig.",
           required: {
             music: false,
             podcast: false,
@@ -141,7 +141,7 @@ export const STAGE3_PEOPLE: StageDef = {
           showWhen: { field: "rigging_required", notEquals: ["no"] },
           label: "Qualified rigger",
           kind: "text",
-          help: "Rigging is skilled, safety-critical work: most venues, unions and insurers require a recognized certification and state which they accept. That includes ground-supported towers and roofs (ANSI E1.21 in the US). Name the qualified person and confirm it before the day. This training does not qualify anyone to rig.",
+          help: "Rigging is skilled, safety-critical work: most venues, unions and insurers require a recognized certification and state which they accept. That includes ground-supported towers and roofs (ANSI E1.21 in the US). Name the qualified person and confirm their certification before the day. This training does not qualify anyone to rig.",
           required: false,
           onlyFor: [
             "live"
@@ -203,7 +203,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "media_manager",
           label: "Who is responsible for the recorded media?",
           kind: "text",
-          help: "The person who verifies the files, makes the backup, and carries the drives home. Not 'the engineer' in general; a name.",
+          help: "The person who verifies the files, makes the backup, and carries the drives home. Write a person's name here, not just 'the engineer'.",
           required: true
         },
         {
@@ -319,7 +319,7 @@ export const STAGE3_PEOPLE: StageDef = {
     {
       sectionId: "responsibilities",
       title: "Responsibility Assignment",
-      intro: "One responsible person per task. Collaborators help; the responsible person answers for it. A task with two owners has none.",
+      intro: "One responsible person per task. Collaborators help; the responsible person answers for it. When a task has two owners, each one may think the other is doing it.",
       notices: [
         {
           kind: "qualified",
@@ -351,7 +351,7 @@ export const STAGE3_PEOPLE: StageDef = {
             },
             {
               columnId: "task_approver",
-              label: "Approves it done",
+              label: "Confirms it is done",
               kind: "text"
             },
             {
@@ -396,7 +396,7 @@ export const STAGE3_PEOPLE: StageDef = {
     {
       sectionId: "communication",
       title: "Communication Plan",
-      intro: "How information moves, and who may say yes to money and time. Decide the channels before the first message is sent in the wrong one.",
+      intro: "How information moves, and who may approve extra cost and schedule changes. Agree on where messages go before someone sends the first one to the wrong place.",
       fields: [
         {
           fieldId: "primary_contact",
@@ -420,7 +420,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "contact_methods",
           label: "How the team communicates before the day",
           kind: "multiChoice",
-          help: "Pick the channels and tell everyone. Decisions made in a channel half the team is not in are decisions half the team does not know about.",
+          help: "Pick the channels and tell everyone. If half the team is not in a channel, that half will miss the decisions made there.",
           required: false,
           options: [
             {
@@ -449,7 +449,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "on_day_comms",
           label: "How the crew communicates on the day",
           kind: "choice",
-          help: "Once the show or session is running, phones are not a communication system. Decide what is.",
+          help: "Once the show or session is running, phones alone are not enough. Decide what the crew will use.",
           required: false,
           onlyFor: [
             "live"
@@ -495,7 +495,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "notes_flow",
           label: "How production notes travel",
           kind: "longText",
-          help: "Who writes the session or show notes, where they go, and who reads them before the next step. Take names, edits, problems and decisions all belong here.",
+          help: "Who writes the session or show notes, where they go, and who reads them before the next step. The notes should cover the name of each take, edits, problems and decisions.",
           required: false
         },
         {
@@ -623,14 +623,14 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "release_arrangement",
           label: "Which release is used and who holds the signed copies?",
           kind: "longText",
-          help: "Name the form, who prepared it, and where the signed copies are kept. A release nobody can find is a release nobody has.",
+          help: "Name the form, who prepared it, and where the signed copies are kept. A signed release is no use if nobody can find it.",
           required: false
         },
         {
           fieldId: "minors_arrangement",
-          label: "If any participant is a minor, what consent and supervision is arranged?",
+          label: "If any participant is a minor, what consent and supervision are arranged?",
           kind: "longText",
-          help: "Who signed the consent, who is the responsible adult on the day, and any working-hours or permit requirement that applies where you are. The age that counts is the one where you are working.",
+          help: "Who signed the consent, who is the responsible adult on the day, and any working-hours or permit requirement that applies where you are. The age limit that counts is the one that applies where you are working.",
           required: false
         },
         {
@@ -656,7 +656,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A task has no responsible person. Is that intended?",
-      detail: "A task with no owner is done by nobody, and it is usually the one that seemed too obvious to assign: collecting the releases, confirming the venue's power, verifying the files before leaving. Each one is discovered missing at the moment it was needed.",
+      detail: "A task with no owner is done by nobody, and it is usually the one that seemed too obvious to assign: collecting the releases, confirming the venue's power, verifying the files before leaving. Each one is only noticed at the moment it is needed.",
       fixHint: "Put exactly one name in the responsible column of every task. If nobody is available, that is a staffing gap to solve now.",
       needsLogic: true,
       logicIntent: "Fire for each task_matrix row where task_responsible is empty. Once per row or once with a count; ccode decides."
@@ -671,7 +671,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "attention",
       kind: "conflict",
       title: "Two people hold the same authority",
-      detail: "When two people can both approve the same thing, one of them eventually says yes to something the other refused, and the crew has already acted on the first answer. Authority that is shared is authority that is contested.",
+      detail: "When two people can both approve the same thing, one of them eventually says yes to something the other refused, and the crew has already acted on the first answer. Shared authority leads to arguments.",
       fixHint: "One name per approval. The second person can be consulted, but only one decides.",
       needsLogic: true,
       logicIntent: "Fire when cost_approver or schedule_approver appears to contain more than one name, or when any task_matrix row's task_responsible or task_approver appears to contain more than one name. Detect names separated by 'and', commas, ampersands or slashes; nudge only."
@@ -692,7 +692,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "One person is carrying too much",
-      detail: "The same name in most of the responsible column, or in two roles that run at the same moment on the day, is a plan that works only while nothing goes wrong. The first fault takes that person away from everything else they were holding.",
+      detail: "If the same name fills most of the responsible column, or two roles that run at the same moment on the day, the plan works only while nothing goes wrong. The first fault takes that person away from everything else they were doing.",
       fixHint: "Spread the tasks, or add a person. On the day, no one should hold two roles that are needed at the same time.",
       needsLogic: true,
       logicIntent: "Two checks. First, fire when one name holds a disproportionate share of task_matrix rows relative to the number of distinct names; ccode picks the proportion. Second, fire when the same name appears in more than one of the on-day roles that run simultaneously during a show or session: lead engineer, monitor engineer, system technician, stage manager, stream operator and safety lead. Monitor engineer, system technician and stage manager exist only on the live pathway, so on music and podcast the second check has fewer inputs. Media manager and RF coordinator may overlap with other roles without firing, since their work is mostly before and after the performance."
@@ -705,7 +705,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Nobody has been named to carry the media home. Is that intended?",
-      detail: "At the end of the night the only copy of the recording is on a drive, and the drive is in whichever bag was nearest. If nobody was named, nobody verified the files, nobody made the backup, and nobody knows where it is in the morning.",
+      detail: "At the end of the night the only copy of the recording is on a drive, and the drive is in whichever bag was nearest. If nobody was named, nobody verified the files, nobody made the backup, and nobody knows where the drive is in the morning.",
       fixHint: "Name the one person responsible for verifying, backing up and transporting the recorded media."
     },
     {
@@ -731,7 +731,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "blocker",
       kind: "unsafe",
       title: "Something is being flown and no qualified rigger is named",
-      detail: "Anything hung above people is a structural load, and a failure can kill. Rigging is skilled work that most venues, unions and insurers require a recognized certification for, and no amount of audio experience substitutes for it. This plan should not proceed until a qualified person owns the rigging.",
+      detail: "Anything hung above people is a structural load, and a failure can kill. Rigging is skilled work that most venues, unions and insurers require a recognized certification for, and no amount of audio experience substitutes for it. This plan should not proceed until a qualified person is responsible for the rigging.",
       fixHint: "Name a qualified rigger, confirm their certification with the venue or authority, and have them design and sign off everything that is flown.",
       needsLogic: true,
       logicIntent: "Fire when rigging_required is yes and rigger is empty. The unknown case is handled by people-hazards-unknown.",
@@ -748,7 +748,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "blocker",
       kind: "unsafe",
       title: "Temporary power with no licensed electrician",
-      detail: "Tie-ins, temporary distribution and generators feeding distribution are licensed electrical work, and a mistake is a fire or an electrocution. The venue and the insurer will require a qualified person to make and sign off the connection. An audio technician is not that person unless they also hold the license.",
+      detail: "Tie-ins, temporary distribution and generators feeding distribution are licensed electrical work, and a mistake can start a fire or electrocute someone. The venue and the insurer will require a qualified person to make and sign off the connection. An audio technician is not that person unless they also hold the license.",
       fixHint: "Name the licensed electrician or certified entertainment electrician responsible for the power, or change the power source to venue-provided distribution connected by venue staff.",
       needsLogic: true,
       logicIntent: "Fire when power_source is temporary_distro or generator_distro and electrician is empty. Do not fire for existing_outlets, house_distro or generator_direct. The unknown case is handled by people-hazards-unknown."
@@ -763,7 +763,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A livestream is in the plan but nobody is running it. Is that intended?",
-      detail: "A stream needs someone watching the encoder, the connection and the output for the whole show. If that is the FOH engineer, the stream is unwatched from the first song, and stream failures are silent from the room.",
+      detail: "A stream needs someone watching the encoder, the connection and the output for the whole show. If that is the FOH engineer, the stream is unwatched from the first song, and nobody in the room will notice if it fails.",
       fixHint: "Name a stream operator whose only job during the show is the stream.",
       needsLogic: true,
       logicIntent: "Fire when livestream_feed is among the stage 1 services, or livestream is among the stage 1 platforms, and stream_operator is empty."
@@ -776,7 +776,7 @@ export const STAGE3_PEOPLE: StageDef = {
       ],
       severity: "attention",
       kind: "missing",
-      title: "Nobody may say yes to extra cost or a schedule change. Is that intended?",
+      title: "Nobody is named to approve extra cost or a schedule change. Is that intended?",
       detail: "Both will be asked for. Without a named person, the answer comes from whoever is nearest, and the invoice or the missed date is argued about afterwards.",
       fixHint: "Name one person for cost and one for schedule. They may be the same person.",
       needsLogic: true,
@@ -791,7 +791,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "attention",
       kind: "legal",
       title: "A participant's release is not in hand",
-      detail: "A recording of someone who has not agreed in writing to be recorded and published is a recording you may not be able to use. This is discovered at delivery, after their performance is mixed into everything else. Requirements vary by country and union; the release you need is the one that applies where you are.",
+      detail: "If someone has not agreed in writing to be recorded and published, you may not be able to use the recording. You find that out at delivery, after their performance is mixed into everything else. Requirements vary by country and union; the release you need is the one that applies where you are.",
       fixHint: "Get a signed release from every participant before the session or show, and record who holds the copies.",
       needsLogic: true,
       logicIntent: "Fire for each participants row whose p_release is Missing, Pending, Requested or Expired. Do not fire on Approved, Not required or Restricted; a restricted release is in hand and needs reading, which is the user's job."
@@ -805,7 +805,7 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "blocker",
       kind: "legal",
       title: "A participant is a minor and no consent or supervision is recorded",
-      detail: "Recording or presenting a minor without documented consent from a parent or guardian, and without the supervision or permits that apply where you are, is not a risk to manage on the day. It is a reason the production cannot proceed until it is resolved.",
+      detail: "Never record or present a minor without documented consent from a parent or guardian, or without the supervision or permits that apply where you are. Do not leave this until the day. The production cannot proceed until it is resolved.",
       fixHint: "Record who gave consent, who is the responsible adult on the day, and any permit or working-hours rule that applies. If you do not know what applies, find out before the date.",
       needsLogic: true,
       logicIntent: "Fire when any participants row has p_minor set to yes and minors_arrangement is empty. The unknown case is handled by people-hazards-unknown."
@@ -834,8 +834,8 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Monitoring is in scope but nobody is mixing it. Is that intended?",
-      detail: "Stage monitoring is a separate mix with a separate audience, and the performers are the audience that can stop the show. If the FOH engineer is also mixing monitors, the plan should say so, and it should be a decision rather than a default.",
-      fixHint: "Name the monitor engineer. If the FOH engineer is doing both, write their name in both fields so the load is visible.",
+      detail: "Stage monitoring is a separate mix for the performers, and the performers can stop the show. If the FOH engineer is also mixing monitors, the plan should say so, and it should be a decision rather than a default.",
+      fixHint: "Name the monitor engineer. If the FOH engineer is doing both, write their name in both fields so everyone can see that one person is doing both jobs.",
       needsLogic: true,
       logicIntent: "Fire when monitoring is among the stage 1 services and monitor_engineer is empty.",
       onlyFor: [
@@ -852,8 +852,8 @@ export const STAGE3_PEOPLE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A safety or legal question is still unanswered",
-      detail: "Whether anything is flown, how the system is powered, and whether any participant is a minor each decide whether a licensed person or a consent has to be in place. Not knowing is not the same as not needing one, and the answer takes longer to act on than to find.",
-      fixHint: "Ask the venue about rigging and power, ask the participants about age, and record the answers. If any answer is yes, name the qualified person or the consent arrangement.",
+      detail: "Whether anything is flown, how the system is powered, and whether any participant is a minor: these three answers decide whether you need a licensed person or a signed consent. Not knowing is not the same as not needing one, and the answer takes longer to act on than to find.",
+      fixHint: "Ask the venue about rigging and power, ask the participants about age, and record the answers. If something is flown, if the power needs an electrician, or if anyone is a minor, name the qualified person or the consent arrangement.",
       needsLogic: true,
       logicIntent: "Fire when rigging_required is unknown, when power_source is unknown, or when any participants row has p_minor set to unknown. Once per unanswered question or once with a list; ccode decides. The yes cases are separate blockers."
     },
@@ -966,6 +966,6 @@ export const STAGE3_PEOPLE: StageDef = {
       ]
     },
     passWhen: "Every task has exactly one responsible person; no task and no authority field names more than one person; a media manager is named, and on the live pathway a stage manager is named; the lead engineer is not also named as stream operator and changeover runner, nor as monitor engineer where that field exists; and someone is responsible for the releases, the power confirmation and the wireless plan.",
-    debrief: "The list you were handed had every task on it. That is what made it dangerous: it looked complete. Nobody owned the media, the releases or the power, and Dana owned everything that happens at once during the show, which means Dana owned none of it. Notice that fixing it did not need a single new task, only names, and in two places a conversation about who actually decides. A shared authority is an unresolved argument, and an unowned task is a task nobody will do."
+    debrief: "The list you were handed had every task on it. That is what made it dangerous: it looked complete. Nobody owned the media, the releases or the power, and Dana owned everything that happens at once during the show, which is more than one person can do. Notice that fixing it did not need a single new task, only names, and in two places a conversation about who actually decides. When two people share the authority, they can give opposite answers. When a task has no owner, nobody does it."
   }
 };

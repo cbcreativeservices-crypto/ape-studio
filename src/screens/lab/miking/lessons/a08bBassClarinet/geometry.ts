@@ -64,7 +64,7 @@ const rims = (m: BassClarinetModel): Rim[] => {
 
 export const WORDS: WindPartWords = {
   roles: {
-    mouthpiece: 'The mouthpiece and single reed — larger than a clarinet’s — held in the lips from below.',
+    mouthpiece: 'The mouthpiece and single reed — larger than a clarinet’s. They come up to the player’s lips from below.',
     neck: 'The curved metal neck from the mouthpiece to the body. Never a mount: nothing is clamped to it.',
     upper: 'The upper joint, under the left hand: tone holes under covered keys, and the long keys of the low register.',
     lower: 'The lower joint, under the right hand, and the thumb keys behind; on a low C model it is longer, with extra keys at the bottom.',

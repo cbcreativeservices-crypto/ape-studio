@@ -37,10 +37,10 @@ export function SummaryPanel({ onOpenIssue, fold }: { onOpenIssue: (issue: SpIss
   const open = useMemo(() => spOpenIssues(ed.issues), [ed.issues]);
 
   return (
-    <Section title="EQUIPMENT AND WHO BRINGS IT" hint="Counted from your rows each time. To change a number here, change the row." fold={fold}>
+    <Section title="EQUIPMENT AND WHO BRINGS IT" hint="These numbers are counted from your rows. To change a number here, change the row." fold={fold}>
       <HelpTip
         title="Who brings what"
-        body="Each item has someone who brings it: the band, the venue, another provider, or to be confirmed. The packet prints these apart, so the venue sees what your band asks it to bring and what is still open."
+        body="Each item shows who brings it: the band, the venue, another provider, or to be confirmed. The packet lists each group separately, so the venue sees what your band asks it to bring and what is still open."
       />
       {counts.length ? (
         <View style={bitStyles.counts}>

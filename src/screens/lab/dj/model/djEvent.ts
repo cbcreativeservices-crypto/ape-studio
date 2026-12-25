@@ -336,7 +336,7 @@ export const freshDrumMachine = (): DrumMachine => ({ clockSrc: 'OFF', cable: 'N
 
 export const CLOCK_CABLES: Record<Exclude<ClockCable, 'NONE'>, { label: string; works: boolean; why: string }> = {
   DIN: { label: '5-PIN MIDI', works: true, why: 'A 5-pin MIDI cable from MIDI OUT to MIDI IN carries the clock.' },
-  TRS_A: { label: 'TRS-MIDI (A)', works: true, why: 'A 3.5 mm MIDI adapter of the type this drum machine uses (type A) carries it too.' },
+  TRS_A: { label: 'TRS-MIDI (A)', works: true, why: 'A 3.5 mm MIDI adapter of the type this drum machine uses (type A) carries the clock too.' },
   TRS_B: { label: 'TRS-MIDI (B)', works: false, why: 'The other adapter type swaps two wires: the plug fits, but no MIDI arrives.' },
   USB: { label: 'USB CABLE', works: false, why: 'Two USB devices cannot talk on their own — USB needs a host (usually a computer) between them.' },
 };
@@ -408,7 +408,7 @@ export const HUM_HZ = MAINS_HZ;
 
 /** Why lifting the mains earth is refused (it is never applied). */
 export const EARTH_LIFT_REFUSAL =
-  'Refused. The ground pin is what keeps a fault on the AC power from making the metal of the gear live — it is there for safety, and lifting it is no cure for hum. Break the loop in the audio path instead (an isolator or a DI with a ground lift), power both from the same strip, or run the laptop on its battery.';
+  'Refused. The ground pin is what keeps a fault on the AC power from making the metal of the gear live — it is there for safety, and lifting it is no cure for hum. Break the loop in the audio path instead (an isolator or a DI with a ground lift), power the laptop and the mixer from the same strip, or run the laptop on its battery.';
 
 /* ── the whole rig ────────────────────────────────────────────────────── */
 

@@ -19,6 +19,7 @@
  *  E12 SPK rotary: DISTANCE / LOWER AT moved nothing for some pickups.
  *  E14 SPK front/rear: the comb in the well waited for the finger to lift.
  */
+// wording updated 2026-12-24, text audit
 import './_mikingTsxLoader.ts';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -367,7 +368,7 @@ describe('checker 1: "Who hears it" says when it draws another setup than the on
       const def = L.model.variants.find((v: { id: string }) => v.id === L.model.defaultVariant)!;
       const drawn = CS.arrivalsVariant(L.model, own.id);
       const line = CS.arrivalsLooking(L.model, A.looking, own.id, drawn);
-      assert.equal(line, `${A.looking} · drawn with ${def.phrase}: the times belong to it`);
+      assert.equal(line, `${A.looking} · drawn with ${def.phrase}; the times are for that setup`);
       assert.equal(CS.arrivalsLooking(L.model, A.looking, def.id, CS.arrivalsVariant(L.model, def.id)), A.looking);
     });
   }

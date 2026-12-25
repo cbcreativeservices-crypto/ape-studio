@@ -49,8 +49,8 @@ const DECK_CONTROL = [
 ];
 
 const REVIEW_CONTROL = [
-  'Scroll through the review. Say each SAY IT BEFORE YOU READ IT answer in your head first, then tap the card to show it.',
-  '‹ PREV on the strip returns to any step of this chapter. NEXT › opens the next chapter; on the last chapter it becomes FINISH ›, which opens WHAT’S LEFT.',
+  'Scroll through the review. Under SAY IT BEFORE YOU READ IT, answer each card in your head first, then tap the card to show the answer.',
+  '‹ PREV on the strip goes back through this chapter’s steps, one at a time. NEXT › opens the next chapter; on the last chapter it becomes FINISH ›, which opens WHAT’S LEFT.',
 ];
 
 export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> = {
@@ -81,7 +81,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       tryThis: [
         'Move PART to AIR. The air links the two heads, and that is why the resonant head matters even though you never hit it.',
-        'Move PART to EDGE, then go to The shell and bearing edge step to see the profiles up close.',
+        'Move PART to EDGE, then go to the step called The shell and bearing edge to see the profiles up close.',
       ],
     },
     // LEARN · Tension and pitch
@@ -129,23 +129,23 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'A true, clean edge lets the head seat evenly; a dented or dirty one makes a spot that will not tune.',
       ],
       teaches: [
-        'The bearing edge sets how much head touches shell — contact, sustain and ease of tuning.',
+        'The bearing edge sets how much of the head touches the shell, and that affects the sustain and how easily the drum tunes.',
         'No shell material decides a drum’s sound alone; edges, heads, hoops and tuning all take part.',
       ],
       tryThis: [
         'Step EDGE from 45° SHARP to VINTAGE: CONTACT goes from LEAST to MOST and the amber line widens.',
-        'Read the card on why it matters for tuning: the Prepare chapter looks for a dirty edge.',
+        'Read the card on why the edge matters for tuning. In Chapter 2, you check a drum for a dirty edge.',
       ],
     },
     // HEAR · Pitch, overtones, sustain, pitch bend
     {
       intro: {
-        learning: 'The four things a tuner listens for in every hit, pitch, overtones, sustain and pitch bend, and how a harder stroke or more damping changes them.',
+        learning: 'The four things a tuner listens for in every hit (pitch, overtones, sustain and pitch bend), and how a harder stroke or more damping changes them.',
         start: 'At STRIKE 80 % read BEND +35 ¢. Ride STRIKE to 20 % and watch BEND shrink: the glide almost disappears. Tap ▶ STRIKE to hear it.',
       },
       seeing: [
         'One hit, left to right in real time. The white line in the strip below is how loud it is; a green mark shows where it has died away.',
-        'PITCH is the note. SUSTAIN is the estimated T60, the time to fall 60 dB. BEND is how far the pitch glides, in cents. OVERTONES is the share of the hit’s sound above three times the pitch frequency.',
+        'PITCH is the note. SUSTAIN is the estimated T60, the time to fall 60 dB. BEND is how far the pitch glides, in cents (hundredths of a semitone). OVERTONES is the share of the hit’s sound above three times the pitch frequency.',
       ],
       control: [
         'STRIKE fader: 20–100 %, from a light tap to a hard hit. A harder hit is louder, with a deeper bend.',
@@ -187,7 +187,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'After each turn, you’re told whether the head got more or less even.',
       ],
       teaches: [
-        'One rod moves its lug’s pitch and the head’s evenness — the reason tuning is done lug by lug.',
+        'One rod changes both its lug’s pitch and the head’s evenness. That is why tuning is done lug by lug.',
         'Cents (hundredths of a semitone) measure how far apart the rods are. The wider the spread, the faster the warble you hear.',
       ],
       tryThis: [
@@ -213,8 +213,8 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'What one rod out of line does to a drum’s sound, why a pitch tuner struggles to read a drum, which parts make up the system, and what makes the pitch bend after a hit.',
       ],
       tryThis: [
-        'On the one-rod card, say what you heard on Turn one rod before you tap. Then check your answer against the explanation.',
-        'Missed the tuner-app card? Go back to Tension and pitch and read the line on uneven overtone ratios.',
+        'On the one-rod card, say what you heard on the Turn one rod step before you tap. Then check your answer against the explanation.',
+        'Missed the tuner-app card? Go back to the Tension and pitch step and read the line on uneven overtone ratios.',
       ],
     },
     // REVIEW
@@ -237,7 +237,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'What one rod does to its own lug and to the whole head, and the four qualities a tuner listens for in every hit.',
       ],
       tryThis: [
-        'Do the TRY NEXT: on Turn one rod, turn two opposite rods the same amount in opposite directions. The average lug pitch, and so the drum’s pitch, stays put.',
+        'Do the TRY NEXT: on the Turn one rod step, turn two opposite rods the same amount in opposite directions. The average lug pitch, and so the drum’s pitch, stays put.',
         'Answer each SAY IT BEFORE YOU READ IT card aloud before you tap it, and back it up with a number you saw in this chapter, like BEND +35 ¢ or SPREAD 21 ¢.',
       ],
     },
@@ -252,7 +252,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         start: 'Step DRUM through SNARE, RACK, FLOOR and KICK. Watch the drawing resize and RESPONDS move, from RACK’s 130–260 Hz down to KICK’s 45.0–90.0 Hz.',
       },
       seeing: [
-        'The drum you’re about to tune, from above, drawn to size.',
+        'The drum you’re about to tune, from above, drawn to scale.',
         'DRUM, SIZE and LUGS describe it. RESPONDS is this lab’s starting band for the batter’s own pitch: where to begin listening.',
         'Below: cards on size and type, and on playing style and the sound you want.',
       ],
@@ -264,7 +264,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Size and type set where a drum responds well; RESPONDS is a place to start listening, not a rule.',
       ],
       teaches: [
-        'Know what you are tuning, and for what, before a rod turns.',
+        'Know which drum you are tuning and what sound you want before you turn a rod.',
         'A snare is two heads plus wires, and both shape its sound. A bass drum’s sound depends on its beater and on what you do with the front head.',
       ],
       tryThis: [
@@ -275,7 +275,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
     // LEARN · Inspect the hardware (reading)
     {
       intro: {
-        learning: 'Why hardware faults often sound like tuning faults, and what can go wrong with the rods, lugs, hoops, head and bearing edge before you tune.',
+        learning: 'Why hardware faults often sound like tuning faults, and what to check on the rods, lugs, hoops, head and bearing edge before you tune.',
         start: 'Under BEFORE TUNING, LOOK — TAP A PART, tap RODS, then each of the other keys. Read what the card tells you to look for on each part.',
       },
       seeing: [
@@ -293,7 +293,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       tryThis: [
         'Tap HOOPS and read the table test: a flat hoop touches all the way around.',
-        'Tap EDGE: grit between head and edge is a buzz or a dead spot that LOOKS like a tuning problem.',
+        'Tap EDGE: grit between the head and the edge causes a buzz or a dead spot that SOUNDS like a tuning problem.',
       ],
     },
     // LEARN · Seat and tension a new head
@@ -316,19 +316,19 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Tightening neighbors in a row pulls one side down first and wrinkles the head.',
       ],
       teaches: [
-        'A new head is seated first, then brought up in an opposing (star) pattern, a half turn per rod each round.',
+        'A new head is seated first, then brought up in an opposing (star) pattern, a half turn per rod each round. Smaller turns work too; they just take more rounds.',
         'A head has a working range: stop when the pitch stops rising.',
       ],
       tryThis: [
         'On 8 LUGS press ▶ RUN: THIS ROD reads #1, NEXT #5 — then 3, 7, 2, 6, 4, 8.',
-        'Switch to 6 LUGS and ride ORDER: three opposite pairs, 1 → 4 → 2 → 5 → 3 → 6.',
+        'Switch to 6 LUGS and ride ORDER: three opposite pairs, 1 and 4, then 2 and 5, then 3 and 6.',
       ],
     },
     // HEAR · Start from a known condition
     {
       intro: {
         learning: 'Why you start with every rod finger-tight and come up evenly: even rounds keep one pitch across the head, while random turns leave it warbling.',
-        start: 'On EVEN STEPS, ride TURNS to 8 and tap ▶ STRIKE. Then flip the key to RANDOM, still at 8 turns, and strike again to hear the difference.',
+        start: 'On EVEN STEPS, ride TURNS to 8 and tap ▶ STRIKE. Then flip the key to RANDOM, with TURNS still at 8, and strike again to hear the difference.',
       },
       seeing: [
         'This is the floor tom head, brought up two ways: in even rounds or with big random turns. The wedges show each lug’s pitch.',
@@ -339,8 +339,8 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'EVEN STEPS / RANDOM key: switches the approach. ▶ STRIKE, or a tap on the display, plays the drum.',
       ],
       changes: [
-        'EVEN STEPS turns every rod a quarter turn per round: the head rises as one color and SPREAD stays 0 ¢.',
-        'RANDOM makes big turns on single rods: the map goes mottled, SPREAD climbs to hundreds of cents and the strike warbles.',
+        'EVEN STEPS turns every rod a quarter turn per round: the pitch rises, the map stays one color and SPREAD stays 0 ¢.',
+        'RANDOM makes big turns on single rods: the map goes mottled (patches of different colors), SPREAD climbs to hundreds of cents and the strike warbles.',
       ],
       teaches: [
         'Start from a known condition — every rod finger-tight — and come up evenly.',
@@ -348,13 +348,13 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       tryThis: [
         'On EVEN STEPS ride TURNS to 8: SPREAD 0 ¢, PITCH 156 Hz. ▶ STRIKE: a clean note.',
-        'Flip to RANDOM at step 8: SPREAD 880 ¢, PITCH 137 Hz. ▶ STRIKE: the warble.',
+        'Flip to RANDOM with TURNS still at 8: SPREAD 880 ¢, PITCH 137 Hz. ▶ STRIKE: the warble.',
       ],
     },
     // PRACTICE · Preparation checklist
     {
       intro: {
-        learning: 'An inspection routine before tuning, head, every rod, the edge, then the tension map, and why a loose rod and an uneven head look alike on the map.',
+        learning: 'An inspection routine before tuning (the head, every rod, the edge, then the tension map), and why a loose rod and an uneven head look alike on the map.',
         start: 'Use INSPECT to walk the snare: HEAD, then ROD 1 to ROD 10, then EDGE. Look at MAP last, then tap each checklist line you think is a fault.',
       },
       seeing: [
@@ -376,7 +376,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'A loose rod and an uneven head look alike on the map — walking the rods tells them apart.',
       ],
       tryThis: [
-        'Walk every ROD before you look at MAP, then flag and ✓ REVEAL KEY.',
+        'Walk every ROD before you look at MAP, then flag what you found and tap ✓ REVEAL KEY.',
         'Missed one? Tap ↺ NEW DRUM for another snare and walk every rod again before you look at MAP.',
       ],
     },
@@ -410,7 +410,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
     // LEARN · The seven steps
     {
       intro: {
-        learning: 'The order of the tuning method, from seating the head to playing from the seat, and why you even out the head before you choose its pitch.',
+        learning: 'The order of the tuning method, from seating the first head to tuning the other one, and why you even out the head before you choose its pitch.',
         start: 'Move STAGE from SEAT through to OTHER and read each card. Stop at TAP and notice where the stick lands near each rod.',
       },
       seeing: [
@@ -426,7 +426,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       teaches: [
         'The method runs in order: seat the head, finger-tighten, tighten in a star pattern, tap near each lug, make small adjustments, play from the seat, then do the other head.',
-        'Even first, the pitch you want second. An uneven head sounds two slightly different notes that warble, whatever pitch you aim for.',
+        'Get the head even first, then choose the pitch you want. An uneven head sounds two slightly different notes that warble, whatever pitch you aim for.',
       ],
       tryThis: [
         'Move STAGE to ADJUST. The map shows an uneven head; evening it out is the job of the next two steps, Tap near each lug and Tune the head.',
@@ -455,7 +455,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'You can find the odd lugs by ear if every tap is the same: the same spot near the rod and the same light stroke. Then any change in pitch you hear comes from the tension at that lug.',
       ],
       tryThis: [
-        'Tap all eight lugs, pick the one you heard highest, then tap ◉ REVEAL MAP. The map shows which lug was highest, and SPREAD 195 ¢: almost two semitones between highest and lowest.',
+        'Tap all eight lugs, pick the one you heard highest, then tap ◉ REVEAL MAP. The map shows which lug was highest, and SPREAD reads 195 ¢: almost two semitones between highest and lowest.',
         'Tap lug 2, then its opposite, lug 6, back to back. Listen for the gap between the two pitches.',
       ],
     },
@@ -472,18 +472,18 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       control: [
         'Pick the rod with LUG, then ride TURN to move it in sixteenths of a turn; 0 is where you found it. Switch heads with BATTER / RESO.',
         '▶ TAP plays one lug so you can hear just that spot; ▶ STRIKE plays the whole drum.',
-        'Below the display, ▶ SHOW ME A MOVE makes a move for you, for your first two moves on the batter. ↺ NEW HEADS gives you a fresh pair to practice on.',
+        'Below the display, ▶ SHOW ME A MOVE makes a move for you. You can use it twice on the batter. ↺ NEW HEADS gives you a fresh pair to practice on.',
       ],
       changes: [
         'Tighten a low rod and its pitch rises; loosen a high one and it falls. As the lugs agree, SPREAD shrinks and the wedges turn yellow.',
-        'On the batter, the feedback names the rod, the direction and how far. On the resonant head it doesn’t, so you find them by ear.',
+        'On the batter, the feedback names the rod, the direction and how far. On the resonant head it doesn’t, so you find the odd lugs by ear.',
       ],
       teaches: [
         'You even a head with small moves in both directions: raise the low lugs and lower the high ones, so they meet in the middle and the overall pitch stays about where it was.',
         'In this lab the batter counts as even when every lug is within 10 cents, a tenth of a semitone.',
       ],
       tryThis: [
-        'Tap ▶ SHOW ME A MOVE. The furthest-out rod moves, and you’re told how its wedge and SPREAD changed. ▶ TAP that lug to hear the difference.',
+        'Tap ▶ SHOW ME A MOVE. The rod furthest out of tune moves, and you’re told how its wedge and SPREAD changed. ▶ TAP that lug to hear the difference.',
         'Keep going until SPREAD reads 10 ¢ or less and the map is one color. Then switch to RESO and even that head by ear.',
       ],
     },
@@ -499,7 +499,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       control: REVIEW_CONTROL,
       changes: [
-        'YOUR RUN updates from the Tap near each lug and Tune the head steps. Nothing on this page changes the drum.',
+        'YOUR RUN updates from two steps: Tap near each lug, and Tune the head. Nothing on this page changes the drum.',
         'Compare each head’s SPREAD before and after: the drop shows how much more even your moves made it.',
       ],
       teaches: [
@@ -507,8 +507,8 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Your ear finds the odd lug; SPREAD only confirms what you heard.',
       ],
       tryThis: [
-        'Do the TRY NEXT: on Tune the head, tap ↺ NEW HEADS and even the resonant head first, by ear, with no feedback naming the rod.',
-        'Before you tap the card “A lug taps 30 cents high — which way?”, say your answer out loud. Then tap it and check.',
+        'Do the TRY NEXT: on the Tune the head step, tap ↺ NEW HEADS and even the resonant head first, by ear, with no feedback naming the rod.',
+        'Before you tap the card “A lug taps 30 cents high. Which way, and roughly how far?”, say your answer out loud. Then tap it and check.',
       ],
     },
   ],
@@ -519,7 +519,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
     {
       intro: {
         learning: 'Why a drum’s two heads act as one instrument, linked by the air inside, and how the resonant head’s pitch against the batter changes the sound.',
-        start: 'Tap THE AIR figure to see it full screen. Then scroll through the three relationships and guess which one will ring longest.',
+        start: 'Tap THE AIR figure to see it full screen. Then guess which of the three relationships will ring longest, and scroll down to read about each one.',
       },
       seeing: [
         'THE AIR shows the drum cut in half with the air inside lit up. That air is the link between the two heads.',
@@ -530,14 +530,14 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       changes: [
         'When you hit the batter, it pushes the air, the air pushes the resonant head, and the two heads pass the sound back and forth.',
-        'Where the resonant head sits against the batter decides where that energy goes and how long the drum rings.',
+        'How high the resonant head is tuned compared with the batter decides where the sound’s energy goes and how long the drum rings.',
       ],
       teaches: [
         'The resonant head is half the sound: its pitch against the batter shapes the sustain and whether the note settles higher or lower as it fades.',
-        'That’s why players describe the pitch bend in opposite ways. Each relationship is a sound to choose, not a rule.',
+        'Players describe the pitch bend in opposite ways, because on a real drum the stroke, the heads and the shell change it too. Each relationship is a sound to choose, not a rule.',
       ],
       tryThis: [
-        'Read each relationship and guess which one will ring longest. Then test your guess on the next step, Compare head relationships.',
+        'Before you read the cards, guess which relationship will ring longest. Then test your guess on the next step, Compare head relationships.',
         'Open THE AIR full screen and follow the air between the heads: it’s the path the sound travels back and forth on.',
       ],
     },
@@ -545,11 +545,11 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
     {
       intro: {
         learning: 'How the pitch gap between batter and resonant head changes how long a tom rings, and whether its note settles higher or lower as it fades.',
-        start: 'Tap SET → RESO ↑ and ▶ STRIKE, then read SUSTAIN. Do the same with EQUAL and BATTER ↑, and compare.',
+        start: 'Tap SET, pick RESO ↑ and tap ▶ STRIKE, then read SUSTAIN. Do the same with EQUAL and BATTER ↑, and compare.',
       },
       seeing: [
         'You see one hit of the tom; the green mark shows where it has died away. The label names the two main notes the drum sounds.',
-        'BATTER and RESO are each head’s own pitch, and REL is the gap in semitones. SUSTAIN is how long it rings; LATE SOUND is where the note sits at 0.9 s, against the batter.',
+        'BATTER and RESO are each head’s own pitch, and REL is the gap in semitones. SUSTAIN is how long it rings; LATE SOUND is how far above or below the batter’s pitch the note sits at 0.9 s.',
       ],
       control: [
         'Ride BATTER and RESO to set each head’s own pitch.',
@@ -557,8 +557,8 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Switch VIEW between WAVE, PITCH and VIBRATE. Tap ▶ STRIKE, or tap the display, to play the drum.',
       ],
       changes: [
-        'Heads near the same pitch pass the sound back and forth, so it lasts; heads further apart let it leave sooner. Strike all three and judge which rings longest.',
-        'With the resonant head high, the note is quicker and more focused and settles above the batter. With it low, the late sound settles lower.',
+        'Heads near the same pitch pass the sound back and forth, so it lasts. When their pitches are further apart, it fades sooner. SET has three tunings. Strike all three and judge which rings longest.',
+        'With the resonant head high, the note is shorter and more focused, and it settles above the batter’s pitch. With it low, the late sound settles lower.',
         'Once you’ve struck all three, WHICH ONE RANG LONGEST? appears.',
       ],
       teaches: [
@@ -566,7 +566,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'SUSTAIN here is estimated from a synthesized hit of a model drum, not measured on a real one. On a real drum, your ears make the call.',
       ],
       tryThis: [
-        'Tap SET → RESO ↑: RESO reads 226 Hz and REL +3.0 st. ▶ STRIKE and note SUSTAIN.',
+        'Tap SET and pick RESO ↑: RESO reads 226 Hz and REL +3.0 st. ▶ STRIKE and note SUSTAIN.',
         'Now try EQUAL, then BATTER ↑ (RESO 160 Hz), striking each. Then answer which one rang longest.',
         'Switch VIEW to PITCH and strike on BATTER ↑. Watch where the late sound settles compared with the batter.',
       ],
@@ -575,10 +575,10 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
     {
       intro: {
         learning: 'Why one tuning can sing on one drum and thud on another: size, construction, head choice and playing style all change the result.',
-        start: 'Scroll through the four cards under IT DEPENDS — AND HERE IS ON WHAT. Start with Size, then think of two drums you know.',
+        start: 'Scroll through the four cards under WHAT THE SOUND DEPENDS ON. Start with Size, then think of two drums you know.',
       },
       seeing: [
-        'Under IT DEPENDS — AND HERE IS ON WHAT, four cards explain why the same tuning sounds different on different drums: Size, Construction, Head choice and Playing style.',
+        'Under WHAT THE SOUND DEPENDS ON, four cards explain why the same tuning sounds different on different drums: Size, Construction, Head choice and Playing style.',
       ],
       control: [
         'Scroll to read the four cards. When you’re done, NEXT › on the strip opens the decision cards that check your understanding.',
@@ -613,8 +613,8 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Whether any head relationship is the correct one, which relationship keeps a drum ringing longest, and how a drum’s size and construction change the result.',
       ],
       tryThis: [
-        'Before you tap, think back to Compare head relationships: which setting rang longest for you? Say your answer, then check it against the explanation.',
-        'Picked a wrong option? Read why it isn’t the best fit for two heads working together before you choose again.',
+        'Before you tap, think back to the Compare head relationships step: which setting rang longest for you? Say your answer, then check it against the explanation.',
+        'Picked a wrong option? Read why it isn’t the best fit before you choose again.',
       ],
     },
     // REVIEW
@@ -633,11 +633,11 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Read the SUSTAIN values side by side: on the same tom, the head relationship alone changed how long it rang.',
       ],
       teaches: [
-        'The resonant head is half the instrument. How it sits against the batter shapes the sustain and where the note settles as it fades.',
+        'The resonant head is half the instrument. Its pitch, compared with the batter’s, shapes the sustain and where the note settles as it fades.',
         'How you choose between the three relationships, and whether any one of them is correct.',
       ],
       tryThis: [
-        'Do the TRY NEXT: on Compare head relationships, ride RESO slowly from 3 st (semitones) below the batter to 3 st above, striking as you go. Listen for where it rings longest.',
+        'Do the TRY NEXT: on the Compare head relationships step, ride RESO slowly from 3 st (semitones) below the batter to 3 st above, striking as you go. Listen for where it rings longest.',
         'Answer “Is one relationship the correct one?” aloud, then tap the card to check.',
       ],
     },
@@ -652,18 +652,18 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         start: 'Tap ▶ STRIKE to hear the starting snare. Then ride BOTTOM from +400 ¢ to +700 ¢ and strike again, listening to the wires.',
       },
       seeing: [
-        'You’re looking at the snare from the side. The wires hang under the bottom head, the stick’s height shows the stroke, and B and S mark the two heads’ pitches.',
+        'You’re looking at the snare from the side. The wires hang under the bottom head, the stick’s height shows how hard the stroke is, and B and S mark the two heads’ pitches.',
         'BATTER and SNARE SIDE are the two heads’ pitches. STRAINER shows how tight the wires are pulled; SUSTAIN shows how long the drum rings.',
       ],
       control: [
-        'STRAINER sets the wire tension, from thrown off to tight.',
+        'STRAINER sets the wire tension, from thrown off (the wires don’t touch the head) to tight.',
         'BOTTOM sets the snare-side head from −200 to +900 ¢ against the batter. BATTER sets the top head’s own pitch.',
         'STROKE runs from a ghost note (a very soft stroke) to a hard hit.',
         'Tap ▶ STRIKE, or tap the display, to play the snare.',
       ],
       changes: [
-        'The wires rattle only when the bottom head moves them past the strainer’s threshold.',
-        'Too tight a strainer loses ghost notes and chokes the drum; too loose and the wires buzz at everything.',
+        'The wires rattle only when the bottom head moves enough to shake them. The tighter the strainer, the more movement it takes.',
+        'If the strainer is too tight, the wires miss ghost notes and the drum chokes; if it is too loose, the wires buzz at everything.',
         'The batter sets the feel and pitch; the bottom head and strainer set how the wires respond.',
       ],
       teaches: [
@@ -671,7 +671,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       tryThis: [
         'At the start SNARE SIDE reads 290 Hz (BOTTOM +400 ¢). Move BOTTOM to +700 ¢: 345 Hz. Strike at each setting and compare the wires.',
-        'Set STROKE low for a ghost note, then ride STRAINER tight and loose, striking each time. Listen for when the wires vanish.',
+        'Set STROKE low for a ghost note, then move STRAINER from loose to tight, striking as you go. Listen for when the wires vanish.',
         'Bring STRAINER under 10 %: it reads OFF. Strike to hear the two heads alone, with no wires.',
       ],
     },
@@ -688,7 +688,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Scroll to read the three cards. NEXT › on the strip moves on to the bass drum.',
       ],
       changes: [
-        'On a tom, the resonant head shapes much of the sustain and bend. So how it sits against the batter is the main tone decision you make.',
+        'On a tom, the resonant head shapes much of the sustain and bend. So how you tune it against the batter is the main tone decision you make.',
       ],
       teaches: [
         'Toms are tuned as a set: each one where it responds best, with a useful step from one tom to the next.',
@@ -696,14 +696,14 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       tryThis: [
         'Read the range card, then picture your own toms, or ones you’ve heard, from lowest to highest. Where does each one sound its best?',
-        'Coming up, Tune a drum for a sound lets you tune a tom toward a stated sound. Keep the range card in mind there.',
+        'Two steps from here, on Tune a drum for a sound, you can tune a tom toward a target sound. Keep the range card in mind there.',
       ],
     },
     // LEARN · Bass drum
     {
       intro: {
-        learning: 'How a bass drum’s sound comes from three choices: the front head, the damping inside and the beater stroke, and why a damped kick is a different instrument.',
-        start: 'Tap ▶ STRIKE on PORTED, then switch FRONT to CLOSED and NO FRONT, striking each. Watch SUSTAIN change.',
+        learning: 'How a bass drum’s sound comes from three choices (the front head, the damping inside and the beater stroke), and why a damped kick is a different instrument.',
+        start: 'Tap ▶ STRIKE on PORTED, then switch FRONT to CLOSED, then to NO FRONT, striking each time. Watch SUSTAIN change.',
       },
       seeing: [
         'You’re looking at the bass drum from the side, with the pedal on the right. When you strike, the beater swings in to hit the batter.',
@@ -718,10 +718,10 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       changes: [
         'FRONT sets how strongly the two heads are linked through the air inside: CLOSED gives the longest note, NO FRONT the shortest.',
         'More PILLOW shortens the decay and takes away the overtones first.',
-        'A harder BEATER makes the hit louder, with more click and a deeper pitch bend.',
+        'A harder BEATER stroke makes the hit louder, with more click and a deeper pitch bend.',
       ],
       teaches: [
-        'A bass drum is a beater, a low note and a front-head decision. A damped kick isn’t a worse drum, just a different instrument: a short, punchy note instead of a long boom.',
+        'A bass drum’s sound comes from the beater, the low note you tune and the front head you choose. A damped kick isn’t a worse drum, just a different instrument: a short, punchy note instead of a long boom.',
       ],
       tryThis: [
         'With PILLOW at 40 %, strike on PORTED, then CLOSED, then NO FRONT. Compare SUSTAIN each time.',
@@ -731,19 +731,19 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
     // PRACTICE · Tune a drum for a sound
     {
       intro: {
-        learning: 'How tuning and damping work together to set a drum’s pitch, sustain and bend, and how a stated sound decides which way you move each one.',
+        learning: 'How tuning and damping work together to set a drum’s pitch, sustain and bend, and how the sound you’re asked for tells you which way to move each one.',
         // The step opens on GOAL SHORT (ch5Types.tsx useState('short')), so the
         // first instruction is the goal on screen (novice audit 2026-11-14:
         // the intro said GOAL BEND while the page showed SHORT).
-        start: 'The step opens on GOAL SHORT: raise DAMPING, tap ✓ CHECK and read which way it tells you to move. Then tap GOAL, pick BEND with the rack tom and lower BATTER a little.',
+        start: 'The step opens on GOAL SHORT: raise DAMPING, tap ✓ CHECK and read which way it tells you to move. Then tap GOAL, pick BEND, stay on the rack tom and lower BATTER a little.',
       },
       seeing: [
-        'You’re tuning toward a stated sound. The shaded zone shows where the green died-away mark has to land to meet the goal.',
+        'You’re tuning toward a target sound. The green mark shows where the hit has died away. To meet the goal, that mark has to land in the shaded zone.',
         'After each hit, read GOAL, PITCH, SUSTAIN and BEND. MET counts the goals you’ve met so far.',
       ],
       control: [
-        'BATTER, RESO and DAMPING faders tune and damp the drum.',
-        'GOAL: SHORT, OPEN, LOW or BEND — each starts the drum missing its goal.',
+        'The BATTER, RESO and DAMPING faders tune and damp the drum.',
+        'GOAL: SHORT, OPEN, LOW or BEND. Each one starts you with a drum that misses the goal.',
         'Tap ▶ STRIKE to hear the drum, then ✓ CHECK to have your current setting judged.',
         'Below the display, SNARE / RACK / FLOOR / KICK picks the drum you practice on.',
       ],
@@ -754,7 +754,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       teaches: [
         'Tuning and damping are both choices; the sound you’re asked for decides them.',
         'Bend is the glide down in pitch right after the hit.',
-        'The bands (short ≤ 0.55 s, open ≥ 0.9 s, bend ≥ 35 cents) are this lab’s teaching thresholds, not industry rules.',
+        'The limits (short ≤ 0.55 s, open ≥ 0.9 s, bend ≥ 35 cents) are this lab’s own, for teaching. They are not industry rules.',
       ],
       tryThis: [
         'Pick GOAL BEND on the rack tom: PITCH 260 Hz, BEND +32 ¢ — just under the 35-cent line. Lower BATTER, strike, then ✓ CHECK.',
@@ -779,8 +779,8 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'What sets how a snare’s wires respond, whether a damped bass drum is a worse drum, and what happens to a tom pushed out of its range.',
       ],
       tryThis: [
-        'Before you tap the snare card, picture a soft ghost note and say where you would look first. Then tap and read the explanation.',
-        'Missed a card? Go back to its step in this chapter — Snare drum, Toms or Bass drum — and read the line it was built on.',
+        'Before you tap the snare card, picture a ghost note that gets no sound from the wires, and say where you would look first. Then tap and read the explanation.',
+        'Missed a card? Go back to its step in this chapter — Snare drum, Toms or Bass drum — and reread the part that answers it.',
       ],
     },
     // REVIEW
@@ -799,12 +799,12 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       teaches: [
         'Snare: which part sets the feel, and which parts set how sensitive the wires are.',
-        'Bass drum: the beater, a low note and the front head shape the sound.',
-        'Every drum type uses the same listening, aimed at a different goal.',
+        'Bass drum: the beater, how low you tune the drum and the front head all shape the sound.',
+        'You listen to every drum type the same way, but for a different goal.',
       ],
       tryThis: [
-        'Do the TRY NEXT: meet SHORT with damping alone, then with no damping and the resonant head 4 st (semitones) away. Do the two short notes sound alike?',
-        'Before you tap the snare card, say where you’d look when soft strokes give no wires.',
+        'Do the TRY NEXT: meet SHORT with damping alone, then with no damping and the resonant head 4 st (semitones) away from the batter. Do the two short notes sound alike?',
+        'Before you tap the snare card, say where you’d look when soft strokes give no wire sound.',
       ],
     },
   ],
@@ -814,32 +814,32 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
     // LEARN · A range for every drum (reading)
     {
       intro: {
-        learning: 'Why a kit is tuned as a set: each drum in the range where it responds, clear steps between the toms, and a recheck in the music after any move.',
-        start: 'Scroll through the five TUNING AS A SET cards. On the separation card, hum two notes a third apart, then two a fifth apart.',
+        learning: 'Why a kit is tuned as a set: each drum in the range where it responds, clear steps between the toms, and a fresh check, with the music playing, after the kit is moved.',
+        start: 'Scroll through the five TUNING AS A SET cards. On the separation card, hum two notes a third apart (3 or 4 semitones, the steps between piano keys), then two a fifth apart (7 semitones).',
       },
       seeing: [
-        'TUNING AS A SET gives you five cards: a practical range for each drum, separation between the toms, listening in the music, rechecking after a move, and writing it down.',
+        'TUNING AS A SET gives you five cards: a practical range for each drum, separation between the toms, listening while the music plays, rechecking after the kit is moved, and writing it down.',
         'Read them as one idea: here you tune the whole kit, not one drum at a time.',
       ],
       control: [
         'Scroll to read the cards. Then tap NEXT › on the strip to open Build the tom range, where you space two toms yourself.',
       ],
       changes: [
-        'Toms tuned too close together crowd each other; spread too far apart, the kit sounds like unrelated drums instead of one set.',
+        'Toms tuned too close together crowd each other; toms tuned too far apart sound like unrelated drums instead of one set.',
       ],
       teaches: [
         'A kit is tuned as a set: each drum where it responds, clear steps between the toms, checked while the music plays.',
       ],
       tryThis: [
-        'Read the separation card, then hum two notes a third apart and two a fifth apart.',
-        'Read the recheck card: temperature, humidity and a van ride all move tuning.',
+        'Read the separation card, then hum two notes a third apart (3 or 4 semitones) and two a fifth apart (7 semitones).',
+        'Read the recheck card: temperature, humidity and a van ride can all change a drum’s tuning.',
       ],
     },
     // ADJUST · Build the tom range
     {
       intro: {
-        learning: 'How far apart two toms need to be, in semitones, to keep their own voices, and why spacing them too close or too wide both weaken the kit.',
-        start: 'The kit starts with the floor tom above the rack: INTERVAL −2.3 st, UNBALANCED. Move FLOOR to 110 Hz and RACK to 165 Hz, then tap ▶ BOTH.',
+        learning: 'How far apart two toms need to be, in semitones, to keep their own voices, and why spacing them too close or too wide weakens the kit.',
+        start: 'The kit starts with the floor tom tuned higher than the rack tom: INTERVAL −2.3 st, UNBALANCED. Move FLOOR to 110 Hz and RACK to 165 Hz, then tap ▶ BOTH.',
       },
       seeing: [
         'Two toms and a ladder of their pitches. The bracket between them turns green when the step between them works.',
@@ -852,7 +852,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       changes: [
         'DISTINCT: about 2.5 to 9 semitones between them, both drums in their bands.',
-        'CLOSE: less than that, so the two toms crowd together. UNBALANCED: a drum is out of its band, the floor sits above the rack, or the gap is too wide.',
+        'CLOSE: less than that, so the two toms crowd together. UNBALANCED: a drum is out of its band, the floor tom is tuned higher than the rack tom, or the gap is too wide.',
         'Reach DISTINCT and hear ▶ BOTH to complete this step.',
       ],
       teaches: [
@@ -860,14 +860,14 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'These bands are for learning; your ears and your music set the real ones.',
       ],
       tryThis: [
-        'At the start INTERVAL reads −2.3 st, UNBALANCED. Move FLOOR to 110 Hz and RACK to 165 Hz: 7.0 st, DISTINCT. ▶ BOTH.',
-        'Push RACK to 200 Hz: 10.3 st, UNBALANCED — too wide. At 140 / 130 Hz: 1.3 st, CLOSE.',
+        'At the start INTERVAL reads −2.3 st, UNBALANCED. Move FLOOR to 110 Hz and RACK to 165 Hz: 7.0 st, DISTINCT. Tap ▶ BOTH to hear them.',
+        'Push RACK to 200 Hz: 10.3 st, UNBALANCED — too wide. With RACK at 140 Hz and FLOOR at 130 Hz: 1.3 st, CLOSE.',
       ],
     },
     // PRACTICE · Save tuning notes (reading)
     {
       intro: {
-        learning: 'Why drummers and engineers write a tuning down: the pitches, the heads and the room let you get back to a sound that worked.',
+        learning: 'Why drummers and engineers write a tuning down: notes on the pitches, the heads and the room help you get back to a sound that worked.',
         start: 'Type a NAME for this setup, such as the room you play in, add a NOTE on what worked, then tap SAVE THIS SETUP.',
       },
       seeing: [
@@ -888,14 +888,14 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Pitches alone aren’t the whole story; the same numbers can sound different on other heads or in another room.',
       ],
       tryThis: [
-        'Name a setup after the room you play in and save it; then move the faders and LOAD it back.',
+        'Name a setup after the room you play in and save it; then go ‹ PREV, move the faders, come back and LOAD it.',
         'Go ‹ PREV, set a CLOSE pair, come back with NEXT › and save it too. LOAD each note in turn, go ‹ PREV and play ▶ BOTH to hear the two spacings.',
       ],
     },
     // REVIEW
     {
       intro: {
-        learning: 'How a kit holds together: each drum in the band where it responds, clear steps between the toms, and a final check while the music plays.',
+        learning: 'How a kit holds together: each drum in the range where it responds, clear steps between the toms, and a final check while the music plays.',
         start: 'Read YOUR RUN for your final rack and floor pitches and their verdict. Then try each SAY IT BEFORE YOU READ IT card, answering in your head first.',
       },
       seeing: [
@@ -907,7 +907,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'YOUR RUN updates from what you did on Build the tom range and Save tuning notes. Nothing on this page changes the drums.',
       ],
       teaches: [
-        'Each drum in the band where it responds; clear steps between the toms; listen in the music.',
+        'Tune each drum in the range where it responds, keep clear steps between the toms, and listen while the music plays.',
         'Why tuning has to be rechecked after the kit moves.',
       ],
       tryThis: [
@@ -930,7 +930,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         'Below it, BY EAR, BY REFERENCE, BY DEVICE compares three ways to tune: by ear alone, against a pitch reference, and with a drum-tuning device.',
       ],
       control: [
-        'Scroll to read. Then tap NEXT › on the strip: Diagnose the symptom puts five of these cases on a model drum for you to fix.',
+        'Scroll to read. Then tap NEXT › on the strip: Diagnose the symptom turns all five symptoms into cases for you to fix on a model drum.',
       ],
       changes: [
         'Every symptom has more than one possible cause, so you don’t guess. Listen, say where the problem is, fix it, then strike again.',
@@ -958,19 +958,19 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       control: [
         'CASE: WARBLE, CHOKED, RING, SNARE or DRIFT.',
         'The LUG fader picks where ▶ TAP lands. ▶ STRIKE (▶ SOFTLY on the snare case) plays the drum. VIEW: DRUM, WAVE or PARTS.',
-        'The last key walks you through the method: HIT 1ST, then the taps still to do, then WHERE? to name an area, then FIX. ↺ RESET CASE deals the case again.',
+        'The last key walks you through the method: HIT 1ST, then the taps still to do, then WHERE? to name an area, then FIX. ↺ RESET CASE starts the case over.',
       ],
       changes: [
-        'Strike (and tap where needed) before you can name an area; then the fixes open.',
-        'A fix that only treats the symptom leaves FAULT at STILL; the right one turns it GONE. Clear all five cases to complete this step.',
+        'You have to strike (and tap where needed) before you can name an area; then the fixes open.',
+        'A fix that only treats the symptom leaves FAULT at STILL; the right one turns it to GONE. Clear all five cases to complete this step.',
       ],
       teaches: [
-        'Listen, name the area, fix — and read what changed.',
+        'Listen, name the area, fix it, then read what changed.',
         'An uneven head splits its note into two close pitches; BEAT is how fast they pulse against each other.',
         'This drum is a model, but the same method works on a real drum in front of you.',
       ],
       tryThis: [
-        'WARBLE: ▶ STRIKE — SPREAD 226 ¢, BEAT 8.4 Hz. Tap three lugs, name the area, then FIX. Strike again and watch FAULT.',
+        'On WARBLE, tap ▶ STRIKE and read SPREAD 226 ¢, BEAT 8.4 Hz. Tap three lugs, name the area, then FIX. Strike again and watch FAULT.',
         'On RING try the gel, then ↺ RESET CASE and retune the resonant head: two fixes, two different sounds.',
       ],
     },
@@ -990,11 +990,11 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
       ],
       teaches: [
         'What a tuning device measures, and what it leaves to your ears.',
-        'Where tuning that drifts usually starts.',
+        'Where to look first when a drum’s tuning drifts.',
       ],
       tryThis: [
         'Before you tap the device card, say what a device can tell you about a drum and what only your ears can judge.',
-        'Before the drift card, say your answer first. Then read what the card says: the reason on a wrong pick, the explanation on the right one.',
+        'On the drift card, say your answer before you tap. Then read the reply: it tells you why a wrong pick doesn’t fit, or explains the right one.',
       ],
     },
     // REVIEW
@@ -1004,7 +1004,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
         start: 'Read YOUR RUN to see the cases you cleared and how often your first guess was right. Then answer “What is a tuning device for?” in your head before you tap it.',
       },
       seeing: [
-        'YOUR RUN shows the cases you cleared, how many first hypotheses (your first guess at the cause) were right, and your decisions.',
+        'YOUR RUN shows the cases you cleared, how many of your first guesses at the cause were right, and your decisions.',
         'Below: SAY IT BEFORE YOU READ IT cards, KEY IDEAS, KEY TERMS and a TRY NEXT. At the end: the TAKEAWAY, and what completes this chapter.',
       ],
       control: REVIEW_CONTROL,
@@ -1028,7 +1028,7 @@ export const DRUM_SCREEN_GUIDES: Record<DrumChapterId, readonly ScreenGuide[]> =
 export const DRUM_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'How the seven chapters build one method: hear what a drum does, prepare it, even each head, balance both heads, tune each drum and the kit, then diagnose by ear.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. ‹ PREV takes you back to the step you came from.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. ‹ PREV takes you back to the step you came from.',
   },
   seeing: [
     'WHAT’S LEFT lists each chapter you haven’t completed, with what you still need to do in it. Once every chapter is complete, the title reads LAB COMPLETE.',

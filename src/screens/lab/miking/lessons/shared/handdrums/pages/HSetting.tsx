@@ -143,9 +143,9 @@ export function HSetting({ lesson, art, answers, onAnswered, variant }: PageProp
       },
       well: (
         <>
-          <Landing looking={where === 'stage' ? 'Plan · on a stage' : 'Plan · in a studio'} prompt="Switch STAGE / STUDIO, and tap what is new around the drums." />
+          <Landing looking={where === 'stage' ? 'Plan · on a stage' : 'Plan · in a studio'} prompt="Switch between STAGE and STUDIO, and tap what is new around the drums." />
           <Body>{where === 'stage' ? lesson.setting.stage : lesson.setting.studio}</Body>
-          {card(wideSelItem, where === 'stage' ? 'A floor monitor in front of the player, facing them, and the audience and PA beyond. Tap them.' : 'No monitors on the floor: each player listens on headphones, from a personal headphone mixer beside them, fed from the control room. The room itself is part of the picture now.')}
+          {card(wideSelItem, where === 'stage' ? 'A floor monitor sits in front of the player and faces them, with the audience and the PA beyond it. Tap each one.' : 'There are no monitors on the floor. Each player listens on headphones, through a personal headphone mixer beside them. That mixer is fed from the control room. The room itself is part of the picture now.')}
         </>
       ),
     },

@@ -42,7 +42,7 @@ const GUITAR_SPECS: ZoneSpec[] = [
   {
     id: 'sg.fret12',
     label: 'The guitar mic, near the 12th fret',
-    band: 'Start the guitar mic about 15–30 cm (6–12 in) out from near the 12th fret, aimed between the upper top and the nearby strings — its back toward the singer’s mouth.',
+    band: 'Start the guitar mic about 15–30 cm (6–12 in) out from near the 12th fret, aimed between the upper part of the top and the nearby strings — its back toward the singer’s mouth.',
     kind: 'sourced',
     src: 'S-SM4-UG',
     quote: 'Acoustic guitar 6–12 inches (15–30 cm) Place near the sound hole or the twelfth fret',
@@ -68,7 +68,7 @@ const GUITAR_SPECS: ZoneSpec[] = [
     aimAtR: { r: 110, prov: AIMED },
     micTypeIds: GT_MICS,
     start: { d: 235 },
-    tendency: 'A fuller guitar with more of the body and its low-mid — aimed straight into the hole it can turn boomy. Toward the bridge or the 12th fret tends to be more balanced.',
+    tendency: 'A fuller guitar with more of the body and its low-mids. Aimed straight into the hole, the mic can sound boomy; aimed toward the bridge or the 12th fret, it tends to sound more balanced.',
     checks: ['Boom and low-mid build-up', 'The strumming hand’s clearance', 'The voice in it: the mouth is right above'],
   },
 ];
@@ -85,7 +85,7 @@ const VOCAL_G: VoiceZoneSpec[] = [
     label: 'The vocal mic, about 10–20 cm from the lips',
     band: 'Start the vocal mic about 10–20 cm (4–8 in) from the lips, aimed at the mouth — close enough for a strong, direct voice, its least-sensitive side toward the guitar.',
     start: { d: [150, 145, 160, 140, 170], at: 'mouth' },
-    tendency: 'A strong, direct voice — with some guitar in it: the guitar is just below the mic. Its rejection, turned toward the guitar, keeps more of it out.',
+    tendency: 'A strong, direct voice — with some guitar in it: the guitar is just below the mic. Turn the mic’s rejection toward the guitar to keep more of it out.',
     checks: ['How much guitar it hears, solo', 'The headstock, the neck and the strumming arm clear of the stand', 'The singer’s posture: does the distance hold through the song?'],
   }),
   {
@@ -103,7 +103,7 @@ const VOCAL_G: VoiceZoneSpec[] = [
     micTypeIds: ['sdcCard', 'vocLdcOpen'],
     variant: 'guitar',
     start: { d: [520, 500, 550, 480, 580, 600, 450], deg: 32, spread: 12, aimPoint: mid(V_GUITAR.lip, { x: g.fret12 - 60, y: 0, z: 0 }) },
-    tendency: 'One coherent performance with the room — the balance set by where the mic is and how the singer sits. Moving closer to the mic makes both louder; turning the guitar changes the balance. Little to change afterwards.',
+    tendency: 'One coherent performance with the room — the balance set by where the mic is and how the singer sits. Moving closer to the mic makes both louder; turning the guitar changes the balance. There is little you can change afterwards.',
     checks: ['The balance of voice and guitar, from the listener’s place', 'The singer’s posture and the guitar’s angle held through the song', 'The room: is it quiet and worth hearing?'],
   },
 ];
@@ -114,10 +114,10 @@ const VOCAL_P: VoiceZoneSpec[] = [
     variant: 'piano',
     micTypeIds: ['vocDynCard', 'vocDynSuper'],
     label: 'The vocal mic on a boom over the keys',
-    band: 'Start the vocal mic about 10–20 cm (4–8 in) from the lips, on a boom from the side, aimed at the mouth — clear of the pianist’s head, hands and the music desk.',
+    band: 'Start the vocal mic about 10–20 cm (4–8 in) from the lips, on a boom from the side, aimed at the mouth — clear of the music desk and the pianist’s head and hands.',
     start: { d: [150, 145, 160, 140, 170], at: 'mouth' },
     tendency: 'A strong, direct voice with the piano below and in front of it. The boom keeps the stand out of the pianist’s way; the piano still reaches the mic — aim its rejection at the strings.',
-    checks: ['The boom clear of the pianist’s head, hands, the music desk and the lid', 'The stand’s base clear of the bench, the pedals and the way out', 'How much piano the vocal mic hears'],
+    checks: ['The boom clear of the pianist’s head and hands, the music desk and the lid', 'The stand’s base clear of the bench, the pedals and the way out', 'How much piano the vocal mic hears'],
   }),
 ];
 

@@ -52,8 +52,8 @@ const parts: Part[] = [
     ['tri.base', 'tri.side', 'tri.oside'],
     ['base (the bottom bar)', 'side by the closed corner', 'side by the open corner'],
     [
-      'The level bar at the bottom. Its middle, struck from the player’s side with a push away, is one of the common playing areas — away from the open corner.',
-      'The outside of this side, the one joined to the base at the closed corner, is the other common playing area. Rolls bounce between it and the base inside that corner.',
+      'The level bar at the bottom. Its middle, well clear of the open corner, is one of the common playing areas. The player strikes it from their own side, with a push away from the body.',
+      'This side joins the base at the closed corner. Its outside is the other common playing area. In a roll, the beater bounces between this side and the base, inside that corner.',
       'The side that ends at the open corner. Players usually avoid striking here for ordinary playing.',
     ],
     'held',
@@ -63,19 +63,19 @@ const parts: Part[] = [
     ['tri.sideM', 'tri.topM', 'tri.osideM'],
     ['side to the open corner', 'closed side (on top)', 'other side to the open corner'],
     [
-      'One of the two sides that meet at the open corner, now at the bottom. Mounted, two beaters can play the lower sides.',
+      'One of the two sides that meet at the open corner, now at the bottom. When the triangle is mounted, the player can use two beaters on the lower sides.',
       'The side between the two closed corners, held level on top by two clips.',
       'The other side down to the open corner.',
     ],
     'mounted',
   ),
-  { id: 'tri.open', label: 'open corner', short: 'open corner', role: 'Where the two ends of the bent rod nearly meet — the gap is what lets the bar ring freely around its corners. Held, it is on the player’s left (a right-handed player).', prov: { kind: 'sourced', src: 'PAS-1906', quote: 'If the player is right-handed, the triangle should be suspended so that the open vertex is on the player’s left' } },
+  { id: 'tri.open', label: 'open corner', short: 'open corner', role: 'Where the two ends of the bent rod nearly meet — the gap is what lets the bar ring freely around its corners. When the triangle is held, this corner is on a right-handed player’s left.', prov: { kind: 'sourced', src: 'PAS-1906', quote: 'If the player is right-handed, the triangle should be suspended so that the open vertex is on the player’s left' } },
   { id: 'tri.corner', label: 'closed corner by the base', short: 'closed corner', role: 'Where the base meets the side. Rolls are played just inside it: the beater bounces between the side and the base.', variants: ['held'], prov: { kind: 'sourced', src: 'PAS-1906', quote: 'They should be executed near the vertex connecting the base and the side of the triangle' } },
   {
     id: 'tri.clip',
     label: 'clip and lines',
     short: 'clip',
-    role: 'A clip with a thin, strong line through it holds the triangle by its top corner, so the metal hangs freely and rings; a second “catch line” stops it falling if the first breaks. Holding the metal itself would damp it.',
+    role: 'A clip with a thin, strong line through it holds the triangle by its top corner, so the metal hangs freely and rings; a second “catch line” keeps the triangle from falling if the first line breaks. Holding the metal itself would damp it, which means the ring stops early.',
     solid: { kind: 'box', min: v3(-CLIP.w / 2, CLIP_Y, -CLIP.w / 2), max: v3(CLIP.w / 2, CLIP_Y + CLIP.h, CLIP.w / 2) },
     variants: ['held'],
     prov: { kind: 'sourced', src: 'GROVER-TRI', quote: 'suspended using a very thin, yet strong, mono-filament line … a second "catch line" will prevent the triangle from falling to the floor' },
@@ -84,7 +84,7 @@ const parts: Part[] = [
     id: 'tri.stand',
     label: 'stand and two clips',
     short: 'stand',
-    role: 'Mounted on a stand by two clips at the closed corners — for quick changes between instruments or a two-beater passage. Listen for the stand ringing along, or a clip rattling.',
+    role: 'The triangle hangs on this stand by two clips at its closed corners. This suits quick changes between instruments, or a passage played with two beaters. Listen for the stand ringing along, or a clip rattling.',
     solid: { kind: 'capsule', a: v3(STAND.x, 0, 0), b: v3(STAND.x, STAND.barY, 0), r: STAND.r },
     variants: ['mounted'],
     prov: { kind: 'sourced', src: 'PAS-1906', quote: 'use two clips at both closed vertices' },
@@ -99,7 +99,7 @@ const parts: Part[] = [
     listIn: [],
     prov: DRAW,
   },
-  { id: 'tri.beater', label: 'beater', short: 'beater', role: 'A steel rod about 20–23 cm long; players keep several thicknesses. A heavier beater tends to give a fuller sound, a thin one suits quiet playing. Its whole path — and the damping hand — is the player’s space.', prov: TRI.beater.prov },
+  { id: 'tri.beater', label: 'beater', short: 'beater', role: 'A steel rod about 20–23 cm long; players keep several thicknesses. A heavier beater tends to give a fuller sound, and a thinner one suits quiet playing. The beater’s whole path and the space around the damping hand belong to the player.', prov: TRI.beater.prov },
 ];
 
 const B = HELD.closed[1]; // the base's height (y)
@@ -123,7 +123,7 @@ export const TRI_ZONES: DocumentedZone[] = [
   z({
     id: 'tri.A',
     label: 'In front, a little to one side',
-    band: 'Start about 30–45 cm (12–18 in) from the triangle, in front of it and a little to one side, level with it or a little above — aimed at the bars as a whole, away from the beater.',
+    band: 'Start about 30–45 cm (12–18 in) from the triangle, in front of it and a little to one side, level with it or a little above. Aim at the whole triangle, away from the beater.',
     quote: 'audition a small diaphragm condenser or another suitable mic roughly 30–60 cm (1–2 ft) from the instrument at or somewhat above its playing height. Aim toward the sounding bars as a whole, away from the beater’s contact path.',
     distance: { min: 300, max: 450 },
     cone: { min: 10, max: 45, toward: SIDE_DIR, prov: trial('"in front of and slightly to one side": 10–45° off the face’s line, toward the player’s left and a little above, is the lab’s drawing of it') },
@@ -151,7 +151,7 @@ export const TRI_ZONES: DocumentedZone[] = [
   z({
     id: 'tri.C',
     label: 'A wider view, for the room',
-    band: 'In a good-sounding, quiet room, try about 60–100 cm (2–3 ft) away, seeing the whole triangle — for the full shimmer and its decay.',
+    band: 'In a good-sounding, quiet room, try about 60–100 cm (2–3 ft) away, so that the mic takes in the whole triangle, its full shimmer and its decay.',
     quote: 'Full sustained shimmer: Confirm … suspension and natural decay; compare a slightly wider position in a suitable room.',
     distance: { min: 600, max: 1000 },
     cone: { min: 0, max: 40, toward: SIDE_DIR, prov: trial('"a slightly wider position in a suitable room": 60–100 cm is the lab’s drawing of it') },
@@ -159,7 +159,7 @@ export const TRI_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: BOTH },
     start: approachPose(P0, N, SIDE_DIR, 800, 15),
     dA: [0, 40],
-    tendency: 'The overtones and the length of the ring, with the room around them. Useful in a quiet room; on a loud stage it hears far more of everything else.',
+    tendency: 'The overtones and the length of the ring, with the room around them. Useful in a quiet room; on a loud stage, a mic this far back hears far more of everything else.',
     checks: ['The room is worth hearing', 'Quiet details and the cutoff still clear', 'Clip noises in the pauses'],
   }),
 ];
@@ -170,13 +170,13 @@ export const TRI_MODEL: InstrumentModel = {
   parts,
   regions: [
     { id: 'r.base', partId: 'tri.base', label: 'the struck bar', anchor: at([0, B]), prov: TRI.side.prov, note: 'Where the beater usually lands: the attack starts here, and the whole rod rings.' },
-    { id: 'r.top', partId: 'tri.side', label: 'the top of the triangle', anchor: at(HELD.top), prov: TRI.side.prov, note: 'The top corner, far from the stroke: the whole bent bar rings, so sound leaves all along it.' },
+    { id: 'r.top', partId: 'tri.side', label: 'the top of the triangle', anchor: at(HELD.top), prov: TRI.side.prov, note: 'The top corner is far from the stroke, but it sends out sound too: the whole bent bar rings, and sound leaves all along it.' },
   ],
   surfaces: [{ id: 'tri', partId: 'tri.base', label: 'the triangle', point: P0, normal: N, target: true }],
   lines: [{ id: 'face', label: 'the line straight out of its face', point: P0, dir: N }],
   envelopes,
   variants: [
-    { id: 'held', label: 'HELD', blurb: 'Held by its clip out in front of the chest, the open corner on the player’s left, struck on the base with a push away. Some players hold it at eye level.' },
+    { id: 'held', label: 'HELD', blurb: 'Held by its clip out in front of the chest, the open corner on the player’s left, struck on the base with a push away from the player. Some players hold it at eye level.' },
     { id: 'mounted', label: 'MOUNTED', blurb: 'Hung on a stand by two clips at the closed corners — for quick changes, or two beaters. Listen for the stand ringing along.' },
   ],
   defaultVariant: 'held',

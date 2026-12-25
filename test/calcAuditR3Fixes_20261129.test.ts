@@ -10,6 +10,7 @@
  * 172 800 ÷ (48000/1001) = 3603.6 s; treatment.panels ΔA = 0.161·150·(1/0.5 −
  * 1/1.2) = 28.175 m², ÷ (2.88 × 0.9) = 10.87 → 11 panels.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks, stripTypeScriptTypes } from 'node:module';
@@ -223,7 +224,7 @@ describe('Language fixes — spot check (247 applied; governed allowance copy an
     assert.match(levels, /so their resistances simply add\./);
     assert.doesNotMatch(levels, /oppositions/);
     assert.match(read('src/screens/lab/calc/workspaces/speakers.ts'), /before you buy the spool of wire/);
-    assert.match(read('src/screens/lab/calc/workspaces/splSafety.ts'), /Working backward from a speaker’s power rating/);
+    assert.match(read('src/screens/lab/calc/workspaces/splSafety.ts'), /Work backward from a speaker’s power rating/);
   });
   it('approved allowance copy is unchanged word for word', () => {
     const a = read('src/screens/lab/calc/calcAllowanceCopy.ts');

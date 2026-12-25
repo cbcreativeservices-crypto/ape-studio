@@ -29,8 +29,8 @@ const RESO_T = 2600;
 type ViewItem = { id: string; label: string; short: string; blurb: string; vib?: number };
 const BASE_VIEWS: ViewItem[] = [
   { id: 'drum', label: 'The drum and its tension map', short: 'DRUM', blurb: 'The head from above with the map around the lugs.' },
-  { id: 'wave', label: 'The strike waveform', short: 'WAVE', blurb: 'The hit on its real time base, with its envelope.' },
-  { id: 'pitch', label: 'The pitch trace', short: 'PITCH', blurb: 'Pitch over time of the main note: the bend.' },
+  { id: 'wave', label: 'The strike waveform', short: 'WAVE', blurb: 'The hit in real time, with a line that shows how loud it is.' },
+  { id: 'pitch', label: 'The pitch trace', short: 'PITCH', blurb: 'The main note\'s pitch over time: the bend.' },
 ];
 
 export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
@@ -75,7 +75,7 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
   // the picture is always a mode the sound contains.
   const vibChoices = rodParts.filter((p) => p.head === 'batter' || p.label === '(0,1)').slice(0, 5);
   const views = useMemo<ViewItem[]>(
-    () => [...BASE_VIEWS, ...vibChoices.map((p, i) => ({ id: `vib${i}`, label: `See the vibration · ${p.label.replace(/[ab]$/, '')} at ${p.hz.toFixed(0)} Hz`, short: `VIB ${p.label.replace(/[ab]$/, '')}`, blurb: 'The head\'s shape for this partial of the strike, strobed, fading with the hit.', vib: i }))],
+    () => [...BASE_VIEWS, ...vibChoices.map((p, i) => ({ id: `vib${i}`, label: `See the vibration · ${p.label.replace(/[ab]$/, '')} at ${p.hz.toFixed(0)} Hz`, short: `VIB ${p.label.replace(/[ab]$/, '')}`, blurb: 'The head\'s shape for one note of the strike, slowed down and fading with the hit.', vib: i }))],
     [vibChoices],
   );
   const viewItem = views.find((v) => v.id === view) ?? views[0];
@@ -118,7 +118,7 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
           },
           well: (
             <>
-              <Landing looking="a tom cut in half, side on — batter head on top, resonant head below." prompt="Ride PART to light up each part." />
+              <Landing looking="a tom cut in half, seen from the side, with the batter head on top and the resonant head below." prompt="Ride PART to light up each part." />
               <Card tone="accent">
                 <Point title={PARTS.find((p) => p.id === part)?.label ?? ''}>{PARTS.find((p) => p.id === part)?.role ?? ''}</Point>
               </Card>
@@ -153,7 +153,7 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
               <DrumStatus playing={tensionStrike.playing} pending={tensionStrike.pending} failed={tensionStrike.failed} rendering={tensionStrike.status === 'rendering'} idle="stopped · ride TENSION, then press ▶ STRIKE" label="the strike" />
               <Card>
                 <Point title="Tension sets pitch">Pitch rises with the square root of tension: four times the tension is one octave up. A bigger or heavier head sits lower at the same tension.</Point>
-                <Point title="Not a harmonic series">The overtones sit at odd ratios (about 1 : 1.6 : 2.1 : 2.3), so a bare drumhead has no single clean pitch — tuning to an exact note is OPTIONAL. The aim is a useful resonant sound; NOTE only names it for reference.</Point>
+                <Point title="Not a harmonic series">The overtones sit at odd ratios (about 1 : 1.6 : 2.1 : 2.3), so a bare drumhead has no single clean pitch — tuning to an exact note is OPTIONAL. The aim is a useful resonant sound; NOTE only names the nearest note, for reference.</Point>
               </Card>
             </>
           ),
@@ -180,7 +180,7 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
               </Card>
               <Card>
                 <Point title="The shell">Material, thickness and depth color the sound — TOGETHER with the heads, the edges, the hoops and the tuning. No shell material decides a drum's sound on its own; a clean, level edge on a plain shell beats a ragged edge on an expensive one.</Point>
-                <Point title="Why it matters for tuning">A true edge lets the head seat evenly. A dented or dirty edge is a spot that will not tune — Chapter 2 looks for it.</Point>
+                <Point title="Why it matters for tuning">A true (level) edge lets the head seat evenly. A dent or dirt on the edge leaves a spot that will not tune. Chapter 2 shows you how to look for it.</Point>
               </Card>
             </>
           ),
@@ -211,8 +211,8 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
               <Landing looking="one hit, left to right in real time; the white line in the strip below is how loud it is." prompt="▶ STRIKE, then change STRIKE and DAMPING and strike again." />
               <DrumStatus playing={qual.playing} pending={qual.pending} failed={qual.failed} rendering={qual.status === 'rendering'} idle="stopped · press ▶ STRIKE; ride STRIKE and DAMPING and press again" label="the strike" />
               <Card>
-                <Point title="The four things a tuner listens for">PITCH is the note you hear first. OVERTONES are the higher notes that ring above it; the lab scores them as the share of the hit far above the pitch (above three times it). SUSTAIN is how long the note lasts — the time it takes to fall 60 dB, which the lab calls T60 and estimates from the first 40 dB of the fall. BEND is how sharp the note starts before it glides down.</Point>
-                <Point title="What the controls do">A harder STRIKE is louder and stretches the head more, so it starts sharper and bends deeper. DAMPING shortens the note and takes the overtones first.</Point>
+                <Point title="The four things a tuner listens for">PITCH is the note you hear first. OVERTONES are the higher notes that ring above it; the lab scores them as the share of the hit that sits far above the pitch (more than three times its frequency). SUSTAIN is how long the note lasts — the time it takes to fall 60 dB, which the lab calls T60 and estimates from the first 40 dB of the fall. BEND is how sharp the note starts before it glides down.</Point>
+                <Point title="What the controls do">A harder STRIKE is louder and stretches the head more, so it starts sharper and bends deeper. DAMPING shortens the note and quiets the overtones first.</Point>
               </Card>
             </>
           ),
@@ -228,7 +228,7 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
               ) : viewKind === 'pitch' ? (
                 <PitchStage width={w} height={h} traces={rod.rendered?.result.pitchTraces ?? []} seconds={SPEC.seconds} resoCents={1200 * Math.log2(fundamentalHz(SPEC.diameterIn, RESO_T, SPEC.sigmaReso) / rodF0)} progress={rod.progress} playing={rod.playing} label="pitch trace" />
               ) : (
-                <VibrationStage width={w} height={h} n={vib?.n ?? 0} s={vib?.s ?? 1} mix={vibMix} hz={vib?.hz ?? rodF0} label={`see the vibration · ${vib?.label.replace(/[ab]$/, '') ?? ''}${vibMix ? ' (two notes at once — the twin shape mixes in)' : ''}`} progress={rod.progress} envDb={rod.rendered?.envDb ?? null} seconds={SPEC.seconds} playing={rod.playing} />
+                <VibrationStage width={w} height={h} n={vib?.n ?? 0} s={vib?.s ?? 1} mix={vibMix} hz={vib?.hz ?? rodF0} label={`see the vibration · ${vib?.label.replace(/[ab]$/, '') ?? ''}${vibMix ? ' (two notes at once: two shapes mixed)' : ''}`} progress={rod.progress} envDb={rod.rendered?.envDb ?? null} seconds={SPEC.seconds} playing={rod.playing} />
               ),
             aspect: viewKind === 'drum' ? TOP_ASPECT : viewKind === 'wave' ? WAVE_ASPECT : viewKind === 'pitch' ? PITCH_ASPECT : VIB_ASPECT,
             size: 'L',
@@ -257,10 +257,10 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
               <DrumStatus playing={rod.playing || tap.playing} pending={rod.pending || tap.pending} failed={rod.failed || tap.failed} rendering={rod.status === 'rendering' || tap.status === 'rendering'} idle="stopped · pick a ROD, ride TURN, then ▶ TAP that lug or ▶ STRIKE the drum" label={tap.playing || tap.pending ? `the tap at rod ${lug + 1}` : 'the strike'} />
               {turned === 0 ? <Feedback tone="info">Pick a ROD and ride TURN — watch the wedge and SPREAD change.</Feedback> : <Feedback tone={even.verdict === 'even' ? 'ok' : even.verdict === 'close' ? 'info' : 'warn'}>{even.message}</Feedback>}
               <Card>
-                <Point title="What one rod does">The tension near that rod changes, so its tap pitch moves. But the head's BALANCE changes too: an uneven head makes two slightly different notes at once, and you hear them beat as a slow warble. BEAT is their difference; SPREAD is the gap in cents (hundredths of a semitone) between the highest and lowest rod.</Point>
+                <Point title="What one rod does">The tension near that rod changes, so its tap pitch moves. But the head's BALANCE changes too: an uneven head makes two slightly different notes at once, and you hear them beat as a slow warble. BEAT is their difference; SPREAD is the gap in cents (hundredths of a semitone) between the highest and lowest lug.</Point>
               </Card>
               <WhyCard title="WHY · see the vibration">
-                <Body>The VIB entries of VIEW draw the head's shape for one note of this same strike: white lines stay still, the colored regions move up and down — strobed, fading with the hit's own measured loudness. Each shape is named by two numbers, like (0,1): the first counts the nodal diameters (still lines straight across the head), the second the nodal circles (the rim counts as one). On an uneven head the twin shape mixes in; that is the beat, drawn. Switch VIEW to WAVE or PITCH for the same strike as a waveform or a pitch line.</Body>
+                <Body>Each VIB entry in VIEW draws the head's shape for one note of this same strike. The white lines stay still and the colored regions move up and down. The motion is slowed down so you can see it, and it fades as the hit fades. Each shape is named by two numbers, like (0,1): the first counts the nodal diameters (still lines straight across the head), the second the nodal circles (the rim counts as one). On an uneven head, a second copy of the shape, turned and at a slightly different pitch, mixes in. Together the two shapes make the beat you hear. Switch VIEW to WAVE or PITCH for the same strike as a waveform or a pitch line.</Body>
               </WhyCard>
             </>
           ),
@@ -275,7 +275,7 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
             <>
               <YourRun lines={[
                 turned ? `You turned a rod ${turned} time${turned === 1 ? '' : 's'}; the head now reads ${spread.toFixed(0)} ¢ spread${beat >= 0.05 ? ` with a ${beat.toFixed(1)} Hz beat` : ''}.` : 'You have not turned a rod yet — the ADJUST step is worth a visit.',
-                reached ? `Decisions: ${reached} reached, ${rightFirst} right first time.` : 'Decisions: none answered yet.',
+                reached ? `Decisions: ${reached} answered, ${rightFirst} right on the first try.` : 'Decisions: none answered yet.',
               ]} />
               <SectionTitle>SAY IT BEFORE YOU READ IT</SectionTitle>
               <RecallCard q="What does turning ONE rod change besides that lug's pitch?" a="The head's balance: an uneven head makes two slightly different notes at once, and they beat as a warble." />
@@ -288,7 +288,7 @@ export function Ch1Sound({ onAnswered, answers }: ChapterProps) {
                 <Body>• One rod changes its lug's pitch AND the head's balance.</Body>
               </Card>
               <KeyTerms terms={DRUM_KEY_TERMS.sound} />
-              <Body>TRY NEXT: on the ADJUST step, turn two opposite rods by the same amount in opposite directions and watch SPREAD and the pitch — the mean stays put.</Body>
+              <Body>TRY NEXT: on the ADJUST step, turn two opposite rods by the same amount in opposite directions and watch SPREAD and the pitch. The average tension stays the same, so the drum's pitch barely moves.</Body>
             </>
           ),
         },

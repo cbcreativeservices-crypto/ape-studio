@@ -95,13 +95,13 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'Every SOURCE peaks near −20 dBFS, so a THRESH at −20 dB or higher does nothing.',
     ],
     teaches: [
-      'Threshold, ratio, attack, release and makeup are the settings every compressor shares; GR shows you it is working.',
+      'Threshold, ratio, attack, release and makeup are the settings most compressors share; GR shows you it is working.',
       'Compression narrows the gap between loud and soft; makeup brings the overall level back.',
       'A gate or expander works on the other side of the threshold, below it. A limiter is compression with the ratio turned all the way up.',
     ],
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR stays at about 7 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
-      'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
+      'Back at −30 dB, drag RATIO: 2:1 about 5 dB, 4:1 about 7, 8:1 about 8, 20:1 about 9 — never more than 10 dB, which is how far the tone’s peaks go over the threshold.',
       'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 50 ms PUNCH: the loud start comes out about 13 dB louder and GR PEAK falls from 15.0 to 9.0 dB. The held part stays turned down.',
     ],
   },
@@ -109,7 +109,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
   // ── LEARN — the reading page ──────────────────────────────────────────────
   learn: {
     intro: {
-      learning: 'The language of compression, the formula behind gain reduction, and why a bigger GR number is not the goal when you compare at matched level.',
+      learning: 'The language of compression, the formula behind gain reduction, why a bigger GR number is not the goal, and why you compare at matched level.',
       start: 'Open FORMULA / CONCEPT and work out 12 dB over the threshold at 4:1. Then switch to EXPLORE and play SINE 440 Hz at THRESH −30 dB to see GR at work.',
     },
     seeing: [
@@ -119,12 +119,12 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     control: [
       'Scroll to read. Use the tabs under the title to switch between LEARN, EXPLORE (the live compressor) and CHECK (four questions).',
-      'On EXPLORE, long-press any key or readout to open just its entry as a sheet. ⓘ GUIDED LESSON at the end of LAB NOTES opens this whole lesson.',
+      'On EXPLORE, long-press any key or readout to open just its entry. ⓘ GUIDED LESSON at the end of LAB NOTES opens this whole lesson.',
     ],
     changes: [
-      'Open CONTROLS and read it beside EXPLORE: each entry is a slider, key or readout you can try there.',
+      'Read an entry in CONTROLS, then switch to EXPLORE: each one explains a slider, key or readout you can try there.',
       'FORMULA / CONCEPT: above the threshold, gain reduction = (input − threshold) × (1 − 1/ratio); below it, nothing changes.',
-      'Most COMMON MISTAKES are a setting pushed too far — attack too fast, release too fast, too much ratio — and what you hear when it is.',
+      'Some COMMON MISTAKES lines name a setting pushed too far (attack too fast, release too fast, too much ratio) and say what you hear.',
     ],
     teaches: [
       'The words of compression: threshold, ratio, attack, release, makeup gain, gain reduction, and the knee (how gently compression starts around the threshold).',
@@ -132,7 +132,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'How gain reduction grows both with how far a sound goes over the threshold and with the ratio.',
     ],
     tryThis: [
-      'Work the formula: 12 dB over at 4:1 → 12 × (1 − 1/4) = 9 dB of gain reduction, so the output sits 3 dB over the threshold. CHECK asks the same kind of sum.',
+      'Work the formula: 12 dB over at 4:1 → 12 × (1 − 1/4) = 9 dB of gain reduction, so the output sits 3 dB over the threshold. CHECK asks the same kind of question.',
       'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play SOUND EVENT 1 kHz at THRESH −40 dB: ATTACK 0.5 ms FAST turns the whole sound event down; 50 ms PUNCH lets its start through.',
     ],
   },
@@ -141,11 +141,11 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
   check: {
     intro: {
       learning: 'A review of compression’s core ideas: ratio arithmetic, what happens below the threshold, what attack changes, and what makeup gain is for.',
-      start: 'Read the first question, the ratio sum, and tap an answer. If one stumps you, use the tabs to look it up on LEARN or try it on EXPLORE, then come back.',
+      start: 'Read the first question, on ratio, and tap an answer. If one stumps you, use the tabs to look it up on LEARN or try it on EXPLORE, then come back.',
     },
     seeing: [
-      'This is CHECK YOUR UNDERSTANDING: four questions on compression — the ratio sum, a signal below the threshold, attack, and makeup gain.',
-      'A ✓ replaces a question’s number once you get it right. The line under the title says how many are still to get right.',
+      'This is CHECK YOUR UNDERSTANDING: four questions on compression — ratio math, a signal below the threshold, attack, and makeup gain.',
+      'A ✓ replaces a question’s number once you get it right. The line under the title says how many questions you still need to get right.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
@@ -153,7 +153,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     changes: [
       'A first wrong pick gets a pointer, not the answer, so you still work it out.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
       'Get all four right and the check is passed. A pass is kept: you never need to take the check twice.',
     ],
     teaches: [
@@ -161,8 +161,8 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'What attack time changes about a drum hit, and what makeup gain is for.',
     ],
     tryThis: [
-      'Stuck on the ratio question? On EXPLORE, play SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 4 to 8 dB, so less of the overshoot comes out.',
-      'Unsure about below the threshold? Open FORMULA / CONCEPT on LEARN, or long-press THRESH on EXPLORE to open its lesson entry.',
+      'Stuck on the ratio question? On EXPLORE, play SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 5 to 9 dB, so less of the level over the threshold comes out.',
+      'Unsure what happens below the threshold? Open FORMULA / CONCEPT on LEARN, or long-press THRESH on EXPLORE to open its lesson entry.',
     ],
   },
 };

@@ -33,6 +33,7 @@
  * PENDING lists claims the screen contradicts that no review finding fixes
  * yet (owner's call). It may only SHRINK: an entry that has become true fails
  * the test until it is removed.
+ * wording updated 2026-12-24, text audit.
  */
 import './_mikingTsxLoader.ts';
 import assert from 'node:assert/strict';
@@ -213,7 +214,6 @@ function predictionClaim(pred: any): Claim | null {
 /** Claims the screen contradicts that no review finding fixes yet: may only shrink. */
 const PENDING: { lesson: string; item: string; why: string }[] = [
   { lesson: 'A03', item: 'monitor wedge', why: '"no null reaches it": a hypercardioid, turned, reaches it (≈ 101°, its null counts from ≈ 95°)' },
-  { lesson: 'I10', item: 'monitor front', why: '"no pattern null reaches it": a hypercardioid, tilted, just reaches it (≈ 95°)' },
   { lesson: 'M09', item: 'monitor downstage', why: '"no null reaches it": a hypercardioid, turned, reaches it (up to ≈ 109°)' },
   { lesson: 'M10', item: 'monitor downstage', why: '"where no null reaches" (drums2-14 reworded it, still untrue): a hypercardioid reaches it (≈ 99°)' },
   { lesson: 'M12', item: 'monitor side', why: '"no cardioid’s or supercardioid’s null reaches it": both reach it (124° at the start, up to 179°); outer-14’s fix says a cardioid cannot, also untrue, so it was not applied' },

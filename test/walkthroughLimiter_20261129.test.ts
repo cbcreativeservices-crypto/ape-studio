@@ -21,6 +21,8 @@
  *   • with CLICK picked the slider lane sets the click's tempo, so a step that
  *     needs CEILING while CLICK is picked asks to tap CEILING first;
  *   • section 10 re-runs the truth sheet: every number the words quote.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -382,7 +384,7 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
     assert.ok(at('event') < at('over') && at('over') < at('gr') && at('gr') < at('rest') && at('rest') < at('peak'));
     assert.match(tour('gr').line, /At 0 dB \(decibels\) nothing is turned down\. The deeper they dip, the more is turned down\./);
     // The limiter's graph rests at 0 dB and dips (the gate's rests down): said in so many words.
-    assert.match(tour('rest').line, /^Between sound events no sound is over the dashed CEILING line, so nothing is turned down: the GR graph and the GR meter stay at 0 dB\. The loud start is turned down: they dip\. Then they climb back\.$/);
+    assert.match(tour('rest').line, /^Between sound events no sound is over the dashed CEILING line, so nothing is turned down: the GR graph and the GR meter stay at 0 dB\. When the loud start is turned down, both dip, then climb back\.$/);
     // The readout prints the amount (5.0) while the scale says −5: one card ties the two.
     assert.equal(tour('peak').line, 'GR PEAK shows the most a sound event is turned down. It reads 5.0 dB when the GR graph dips to −5 dB: the sound is turned down by 5 dB.');
   });
@@ -561,7 +563,7 @@ describe('5. the text is always true for what is on screen', () => {
     for (const c of [-20, -32, -45]) {
       const r = RQ.viewRestore(v('over'), { ...START, ceiling: c });
       assert.ok(r, `CEILING ${c}`);
-      assert.deepEqual(r.lines, ['These words need CEILING under the loud start and over the held part. Drag the CEILING slider to −25 dB (decibels).']);
+      assert.deepEqual(r.lines, ['These words are about a CEILING under the loud start and over the held part. Drag the CEILING slider to −25 dB (decibels).']);
       assert.deepEqual(r.tap, ['lane:ceiling']);
     }
     for (const rls of [120, 500]) {
@@ -889,9 +891,9 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'The loud start is at −20 dBFS, 5 dB over the −25 dB CEILING, so the limiter turns it down by 5 dB: the GR graph dips to −5 dB. The held part is under CEILING, so it gets through untouched.',
       'At CEILING −45 dB the held part is over CEILING too, so the limiter turns it down as well. Loud and quiet parts come out at the same level: heavy limiting takes away the difference between them.',
       'The whole sound event is under CEILING now, so the limiter turns nothing down. A limiter that shows no GR is not broken: no sound is loud enough to need it.',
-      'RLS sets how fast the limiter stops turning the sound down after a peak. The held part is under CEILING, but at RLS 500 ms it is still turned down: GR is left over from the loud start. A slow RLS makes the sound after each peak quieter.',
+      'RLS sets how fast the limiter stops turning the sound down after a peak. The held part is under CEILING, but at RLS 500 ms it is still turned down, because the limiter lets go so slowly. A slow RLS makes the sound after each peak quieter.',
       'A slow RLS keeps the limiter turning the sound down long after a peak has passed. When peaks come close together, GR never gets back to 0 dB, so each click comes out a little quieter on OUT than at RLS 30 ms.',
-      'A click rises very fast. This limiter needs 0.1 ms to react and cannot look ahead, so the start of each click gets out. Limiters that must stop every peak use lookahead: they hold the sound back a moment, so they see each peak coming.',
+      'A click rises very fast. This limiter needs 0.1 ms to react and cannot look ahead, so the start of each click gets through. Limiters that must stop every peak use lookahead: they hold the sound back a moment, so they see each peak coming.',
     ]);
   });
   it('the lesson rows that changed with the display: RLS’s values, the SOUND EVENT, GR as MODEL when stopped, the click over the line', () => {

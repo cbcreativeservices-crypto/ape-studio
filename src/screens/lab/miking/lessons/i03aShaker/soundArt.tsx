@@ -38,7 +38,7 @@ export function ShakerStrike({ w, h, shown, accessibilityLabel }: { w: number; h
   if (shown >= 1) labels.push({ id: 's1', text: '① THE SHELL MOVES · THE FILL LAGS', short: '① FILL LAGS', u: -122, v: -82, align: 'left', tone: 'amber' });
   if (shown >= 2) labels.push({ id: 's2', text: '② THE STROKE TURNS', short: '② TURNS', u: -122, v: -64, align: 'left', tone: 'amber' });
   if (shown >= 3) labels.push({ id: 's3', text: '③ FILL HITS THE END', short: '③ HITS', u: HALF - 4, v: 40, align: 'right', tone: 'amber' });
-  if (shown >= 4) labels.push({ id: 's4', text: '④ FROM THE WHOLE SHELL', short: '④ ALL ROUND', u: -122, v: 76, align: 'left', tone: 'blue' });
+  if (shown >= 4) labels.push({ id: 's4', text: '④ FROM THE WHOLE SHELL', short: '④ ALL AROUND', u: -122, v: 76, align: 'left', tone: 'blue' });
   labels.push({ id: 'ex', text: 'MOTION DRAWN LARGER', short: 'DRAWN LARGER', u: SOUND_BOX.u1 - 4, v: SOUND_BOX.v1 - 10, align: 'right', tone: 'illustrative' });
   return (
     <SoundCanvas w={w} h={h} box={SOUND_BOX} label={accessibilityLabel} labels={labels}>

@@ -212,7 +212,7 @@ export function SyncTable({ rows, state }: { rows: SyncRow[]; state: string }) {
           </View>
         </View>
       ))}
-      <Text style={styles.tFoot}>A trigger has no row. It happens once and is gone. The log records it.</Text>
+      <Text style={styles.tFoot}>A trigger has no row because it happens once and is gone. The log records it.</Text>
     </View>
   );
 }

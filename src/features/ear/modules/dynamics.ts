@@ -36,7 +36,7 @@ export const M7_LOUDNESS: EarModule = {
   // Plain words (owner 2026-11-15, D62 ET-03): was "any transducer".
   playbackNote: 'Level differences come through on any speaker or headphones.',
   // NEW COPY
-  listenFor: 'Trust the first impression — A or B jumps out. Then judge the size: 6 dB is "obviously", 1 dB is "I think".',
+  listenFor: 'Trust your first impression of which clip is louder. Then judge the size: a 6 dB step is obvious, and a 1 dB step leaves you unsure.',
   levels: 4,
   levelNames: ['6 dB steps', '3 dB steps', '2 dB steps', '1 dB steps — “how much?” trials use 1–6 dB'],
   makeTrial: (level, seed) => {
@@ -56,7 +56,7 @@ export const M7_LOUDNESS: EarModule = {
       { label: 'A', db: firstLouder ? 0 : -delta },
       { label: 'B', db: firstLouder ? -delta : 0 },
     ];
-    const reveal = `${firstLouder ? 'A' : 'B'} is ${delta} dB louder — same clip, only gain differs. Relative dB, nothing calibrated.`;
+    const reveal = `${firstLouder ? 'A' : 'B'} is ${delta} dB louder. It is the same clip with more gain. The dB number compares A with B; it is not a calibrated level.`;
     if (askMagnitude) {
       const idx = M7_CHIPS.indexOf(delta);
       return {
@@ -73,7 +73,7 @@ export const M7_LOUDNESS: EarModule = {
         seeIt: {
           kind: 'levels',
           bars,
-          caption: `The ${delta} dB you just judged — the gain move clients feel but can't name.`,
+          caption: `This is the ${delta} dB difference you just judged. Listeners often feel a change like this but can’t put a number on it.`,
         },
       };
     }
@@ -101,11 +101,11 @@ type CompSetting = { key: string; label: string; truth: string; apply?: (x: Mono
 const COMP: CompSetting[] = [
   { key: 'none', label: 'None', truth: 'No compression — each hit keeps its natural shape: a click, a full body, then a quick fade.' },
   {
-    key: 'light', label: 'Light', truth: 'Light: 2:1 above −18 dBFS, 30 ms attack, 200 ms release — near transparent.',
+    key: 'light', label: 'Light', truth: 'Light: 2:1 above −18 dBFS, 30 ms attack, 200 ms release — nearly transparent, so it is hard to hear.',
     apply: (x) => compress(x, 2, -18, 30, 200),
   },
   {
-    key: 'moderate', label: 'Moderate', truth: 'Moderate: 4:1 above −24 dBFS, 10 ms attack, 150 ms release — each hit’s body sits down and its ring-out comes up, while the first click still gets through.',
+    key: 'moderate', label: 'Moderate', truth: 'Moderate: 4:1 above −24 dBFS, 10 ms attack, 150 ms release — each hit’s body is held down and its ring-out comes up, while the first click still gets through.',
     apply: (x) => compress(x, 4, -24, 10, 150),
   },
   {
@@ -149,7 +149,7 @@ export const M10_COMPRESSION: EarModule = {
   id: 'compression',
   num: '10',
   title: 'Compression Recognition',
-  blurb: 'None, light, moderate, heavy, pumping — hear the envelope change, not the level.',
+  blurb: 'None, light, moderate, heavy, pumping — hear how the shape of each hit changes, not its level.',
   phones: 'recommended',
   playbackNote: 'A drum pattern made by the app; headphones help on the light settings. Levels 1–3 play quieter so no hit ever clips.',
   // NEW COPY
@@ -173,7 +173,7 @@ export const M10_COMPRESSION: EarModule = {
         question: 'Which clip is compressed?',
         answers: [{ label: 'A' }, { label: 'B' }],
         correct: compFirst ? 0 : 1,
-        reveal: `${setting.truth} Both clips are loudness-matched — the tell is the envelope, never the volume.`,
+        reveal: `${setting.truth} Both clips are matched in loudness, so listen to the shape of each hit (its envelope), not the volume.`,
         seeIt: {
           kind: 'wave',
           clips: [0, 1],
@@ -197,7 +197,7 @@ export const M10_COMPRESSION: EarModule = {
           ? [idx - 1, idx + 1].filter((i) => i >= 0 && i < deck.length && deck[i].key !== 'pumping' && deck[i].key !== 'none')
           : undefined,
       ordered: { low: 'too light', high: 'too heavy' }, // NEW COPY
-      reveal: `${setting.truth} Loudness-matched, so only the envelope gives it away.`,
+      reveal: `${setting.truth} Every setting plays at the same loudness, so only the shape of each hit (its envelope) gives it away.`,
       seeIt: {
         kind: 'wave',
         clips: [0],
@@ -212,9 +212,9 @@ export const M10_COMPRESSION: EarModule = {
 type ClipSeverity = { key: string; label: string; drop: number; truth: string };
 const SEVERITIES: ClipSeverity[] = [
   { key: 'clean', label: 'Clean', drop: 0, truth: 'Clean — no samples flattened.' },
-  { key: 'mild', label: 'Mild', drop: 1, truth: 'Mild: hard clip 1 dB into the peaks — only the transient tips flatten.' },
+  { key: 'mild', label: 'Mild', drop: 1, truth: 'Mild: hard clipping cuts 1 dB into the peaks, so only the very tips of the hits are flattened.' },
   { key: 'moderate', label: 'Moderate', drop: 4, truth: 'Moderate: 4 dB into the peaks — an audible crunch on every hit.' },
-  { key: 'severe', label: 'Severe', drop: 10, truth: 'Severe: 10 dB into the peaks — square-ish, buzzing, unmistakable.' },
+  { key: 'severe', label: 'Severe', drop: 10, truth: 'Severe: 10 dB into the peaks — an obvious, buzzing distortion on every hit.' },
 ];
 
 function m14Render(sev: ClipSeverity, rng: Rng): Mono {
@@ -252,11 +252,11 @@ export const M14_CLIPPING: EarModule = {
         question: 'Which clip is clipped?',
         answers: [{ label: 'A' }, { label: 'B' }],
         correct: clippedFirst ? 0 : 1,
-        reveal: `${SEVERITIES[3].truth} Loudness-matched — listen for the buzz, not the volume.`,
+        reveal: `${SEVERITIES[3].truth} Both clips are matched in loudness, so listen for the buzz, not the volume.`,
         seeIt: {
           kind: 'spectrum',
           clips: [0, 1],
-          caption: 'Hard clipping sprays new distortion products across the spectrum, most visibly at the top.',
+          caption: 'Hard clipping adds new frequencies across the spectrum. They are easiest to see at the high end.',
         },
       };
     }
@@ -277,11 +277,11 @@ export const M14_CLIPPING: EarModule = {
         question: 'X is a copy of one of them. Which?',
         answers: [{ label: 'X is A' }, { label: 'X is B' }],
         correct: xIsA ? 0 : 1,
-        reveal: `${aIsClean ? 'A' : 'B'} was clean, ${aIsClean ? 'B' : 'A'} mildly clipped (1 dB into the peaks). ${SEVERITIES[1].truth}`,
+        reveal: `${aIsClean ? 'A' : 'B'} was clean, ${aIsClean ? 'B' : 'A'} was mildly clipped. ${SEVERITIES[1].truth}`,
         seeIt: {
           kind: 'wave',
           clips: [0, 1],
-          caption: 'Only the tallest transient tips differ — that sliver is what your ear caught (or will).',
+          caption: 'Only the tips of the tallest peaks differ. That small difference is what you are learning to hear.',
         },
       };
     }
@@ -297,7 +297,7 @@ export const M14_CLIPPING: EarModule = {
       // is never a near miss — calling clipped audio clean is the real error.
       near: idx > 0 ? [idx - 1, idx + 1].filter((i) => i > 0 && i < deck.length) : undefined,
       ordered: { low: 'too mild', high: 'too severe' }, // NEW COPY
-      reveal: `${sev.truth} Loudness-matched after clipping.`,
+      reveal: `${sev.truth} Every version plays at the same loudness.`,
       seeIt: {
         kind: 'wave',
         clips: [0],

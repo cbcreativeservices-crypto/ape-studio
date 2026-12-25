@@ -75,11 +75,11 @@ export function loadVerdictCopy(v: LoadVerdict, totalOhms: number, ampMinOhms: n
     case 'open':
       return 'No loudspeaker connected — the amplifier sees an open circuit. Nothing plays; a solid-state amplifier is not harmed.';
     case 'unsafe':
-      return `${fmtOhms(totalOhms)} is BELOW this amplifier’s ${ampMinOhms} Ω minimum. It will current-limit, run into protection, or overheat. Re-wire the cabinets or use more amplifier channels.`;
+      return `${fmtOhms(totalOhms)} is BELOW this amplifier’s ${ampMinOhms} Ω minimum. The amplifier will limit its current, shut down to protect itself, or overheat. Re-wire the cabinets or use more amplifier channels.`;
     case 'marginal':
-      return `${fmtOhms(totalOhms)} is exactly the ${ampMinOhms} Ω minimum — nominally. A cabinet’s nominal impedance is not its minimum: an 8 Ω box often dips to about 5–6 Ω at some frequencies, so this load spends part of the music below the amplifier’s limit. Legal on paper; run it with the limiter set and the fans clear.`;
+      return `${fmtOhms(totalOhms)} is exactly the ${ampMinOhms} Ω minimum — nominally. A cabinet’s nominal impedance is not its minimum: an 8 Ω box often dips to about 5–6 Ω at some frequencies, so this load drops below the amplifier’s limit during parts of the music. It is allowed on paper, but run it with the limiter set and the amplifier’s fans clear.`;
     default:
-      return `${fmtOhms(totalOhms)} is above the ${ampMinOhms} Ω minimum — a safe load for this amplifier. For a solid-state amplifier like this one, a higher load is safe; it just delivers less power to the speakers.`;
+      return `${fmtOhms(totalOhms)} is above the ${ampMinOhms} Ω minimum — a safe load for this amplifier. For a solid-state amplifier like this one, a higher impedance is safe; the amplifier just delivers less power to the speakers.`;
   }
 }
 
@@ -113,12 +113,12 @@ export function ampMatchCopy(v: MatchVerdict, ampW: number, contW: number, progW
     case 'under':
       return `${ampW} W is below the cabinet’s ${contW} W continuous rating. Pushed for the cabinet’s full level, it will clip — and hard clipping adds heat and harsh highs that can kill high-frequency drivers. An underpowered amplifier is not the safe choice.`;
     case 'over':
-      return `${ampW} W is well above the cabinet’s ${progW} W program rating. It can deliver more than the voice coils will dissipate; run it with the processor’s limiter set for the cabinet, or choose a smaller amplifier.`;
+      return `${ampW} W is well above the cabinet’s ${progW} W program rating. This amplifier can deliver more power than the voice coils can handle; run it with the processor’s limiter set for the cabinet, or choose a smaller amplifier.`;
     default:
       if (ampW > progW) {
         return `${ampW} W is just above the cabinet’s ${progW} W program rating — still inside the common allowance, but only with the processor’s limiter set for the cabinet so the extra power never reaches the voice coils.`;
       }
-      return `${ampW} W sits between the cabinet’s ${contW} W continuous and ${progW} W program ratings — the usual professional guideline. Clean headroom without an easy way to cook the drivers.`;
+      return `${ampW} W sits between the cabinet’s ${contW} W continuous and ${progW} W program ratings — the usual professional guideline. That gives clean headroom with little risk of overheating the drivers.`;
   }
 }
 

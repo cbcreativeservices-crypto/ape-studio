@@ -51,8 +51,8 @@ function useTools() {
     words: {
       subject: 'an anchor at a desk with a lav, a fixed boom and a gooseneck',
       looking: 'From above · the anchor, the guest on their right · a side view in the corner',
-      prompt: 'TURN toward the guest and back, then LOOK down at the script. Switch MIC: the lav, the boom, the gooseneck — which drifts most?',
-      done: 'Every one stays where it is while the mouth turns: the lav from below the chin, the boom from above, the gooseneck from in front. Turning to the guest takes the voice off each one’s axis — rehearse the real turns, and give the guest their own mic.',
+      prompt: 'TURN toward the guest and back, then LOOK down at the script. Switch MIC: the lav, the boom, the gooseneck. Watch how OFF AXIS changes for each.',
+      done: 'Every mic stays where it is while the mouth turns. The lav hears the voice from below the chin, the boom from above and the gooseneck from in front. Turning to the guest takes the voice off each one’s axis — rehearse the real turns, and give the guest their own mic.',
       right: 'toward the guest',
       left: 'away from the guest',
     },
@@ -78,7 +78,7 @@ function useTools() {
       subject: 'An anchor at a desk',
       looking: 'Side view · the anchor, the camera and its frame · a view from above in the corner',
       prompt: 'Switch SHOT: close, then the two-shot. Where can the boom go — and the lav?',
-      done: 'The wider two-shot raises the frame’s top: the boom must stay farther away, hearing more room. The lav keeps its distance in any shot. A boom for the program and the lav as its fallback, each on its own track, is a common pairing.',
+      done: 'The wider two-shot raises the frame’s top: the boom must stay farther away, hearing more room. The lav stays at the same distance in any shot. A boom for the program and the lav as its fallback, each on its own track, is a common pairing.',
     },
   });
   const desk = useReflectStep({
@@ -93,12 +93,12 @@ function useTools() {
     side: () => <B02Scene view="side" variant="close" camera={false} base={false} />,
     box: { u0: -380, u1: 800, v0: -330, v1: 1000 },
     words: {
-      title: 'The desk answers back',
+      title: 'The desk reflects the voice',
       looking: 'Side view · the anchor, the desk, a desk mic · white = direct, amber = off the desk',
       prompt: 'Move the mic: raised toward the mouth, low over the desk, level — and nearer or farther. Watch the bounce and where the first dip falls.',
       surface: 'the desk',
       subject: 'an anchor at a desk with a desk mic',
-      done: 'A raised mic hears the desk’s copy later and weaker than one low over it. A boundary mic is the other answer: lying on the desk, its element is so close to the surface that the bounce arrives with the direct sound — it hears the desk’s papers and the room instead. Move the mic, the papers or the person; EQ cannot pull a canceled frequency back.',
+      done: 'A raised mic hears the bounce off the desk later and weaker than a mic low over the desk does. A boundary mic is another choice. It lies on the desk with its element so close to the surface that the bounce arrives with the direct sound, but it hears more of the papers and the room. Move the mic, the papers or the person; EQ cannot bring back a frequency that has canceled.',
     },
   });
   const mics = useOpenMicStep({
@@ -112,8 +112,8 @@ function useTools() {
     ],
     presets: [
       { id: 'both', label: 'Both lavs open', blurb: 'Either may speak at any moment: both open.', open: ['mA', 'mG'] },
-      { id: 'A', label: 'Only the anchor’s', blurb: 'The guest is listening: their lav muted.', open: ['mA'] },
-      { id: 'G', label: 'Only the guest’s', blurb: 'The anchor is listening: their lav muted.', open: ['mG'] },
+      { id: 'A', label: 'Only the anchor’s', blurb: 'The guest is listening, so their lav is muted.', open: ['mA'] },
+      { id: 'G', label: 'Only the guest’s', blurb: 'The anchor is listening, so their lav is muted.', open: ['mG'] },
     ],
     top: () => <B02Scene view="top" variant="twoShot" camera={false} />,
     box: { u0: -480, u1: 1100, v0: -620, v1: 1300 },
@@ -121,7 +121,7 @@ function useTools() {
       subject: 'an anchor and a guest at a desk, a lav each',
       looking: 'From above · the anchor and the guest, a lav each · rays from the one speaking',
       prompt: 'Choose WHO SPEAKS, then which lavs are OPEN. Read how much of each voice reaches the other lav, and what the second copy does.',
-      done: 'Each voice reaches the other’s lav too — farther away, so lower, but later: with both open the program hears it twice and some frequencies cancel. An omni lav has no rear to turn away; closeness and muting the unused channel keep it small.',
+      done: 'Each voice reaches the other’s lav too. That lav is farther away, so the voice arrives quieter and later. With both lavs open, the program hears each voice twice and some frequencies cancel. An omni lav has no rear to turn away; to keep that canceling small, keep each lav close to its wearer’s mouth and mute the unused channel.',
     },
   });
   return [turn, frame, desk, mics];
@@ -131,7 +131,7 @@ const B02Sound = makeBroadcastSound({
   v2: V2,
   jacket: true,
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: an anchor who turns to the guest or reads down drifts off a fixed mic’s axis and sounds duller; a lav below the chin hears a little less of them. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: an anchor who turns to the guest or looks down to read drifts off a fixed mic’s axis and sounds duller; a lav below the chin hears a little less of them. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real anchor sounds depends on the voice, the mic, the desk and the room. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -183,9 +183,9 @@ const B02Setting = makeBroadcastSetting({
         done: 'Each speaker on their own labeled channel; one mic on air for the anchor, the boom on its own track as a tested fallback; the producer in the earpiece and on talkback only.',
       },
       points: [
-        { title: 'A CHANNEL FOR EACH SPEAKER', text: 'Label each mic and channel; rehearse each speaker alone, then a natural overlap, looking across the desk and into the camera. Mute unused channels as the format permits.' },
-        { title: 'TWO UNCHECKED MICS ARE NOT A BACKUP', text: 'A fallback is a second mic, checked on its own, with a clear cue for switching. Summed with the first, it combs.' },
-        { title: 'THE RADIO AND THE PA', text: 'The technician in charge coordinates wireless lavs: transmitters, receivers, power and frequencies. A news set often does not put the anchor through a PA; a public interview can, and then every open mic hears the PA.' },
+        { title: 'A CHANNEL FOR EACH SPEAKER', text: 'Label each mic and channel; rehearse each speaker alone, then a natural overlap, looking across the desk and into the camera. Mute unused channels when the show’s format allows it.' },
+        { title: 'TWO UNCHECKED MICS ARE NOT A BACKUP', text: 'A fallback is a second mic, checked on its own, with a clear cue for switching. Summed with the first, it makes some frequencies cancel.' },
+        { title: 'WIRELESS LAVS AND THE PA', text: 'The technician in charge coordinates wireless lavs: transmitters, receivers, power and frequencies. A news set often does not put the anchor through a PA; a public interview can, and then every open mic hears the PA.' },
       ],
     }),
 });

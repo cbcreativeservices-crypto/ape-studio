@@ -6,6 +6,7 @@
  * everything that earns credit stay open. Each block would have failed before
  * its change. Nothing here is remembered: every visit starts the same.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,7 +40,7 @@ describe('Visual Audio Analysis: myths, mistakes and the deep reads start closed
     assert.ok(C.includes(closed('WHY IT WORKS')));
   });
   it('the "how to read" boxes and the only explanations stay open', () => {
-    for (const t of ['READING THE PICTURE — CUE BY CUE', 'SAMPLE-BY-SAMPLE, THEN A MEMORY', 'THE LESSON — WATCH THE NEEDLE LOSE TO THE LED', 'WHY EVERYONE NORMALIZES BY INTEGRATED LUFS']) assert.ok(A.includes(`<CollapsibleSection title="${t}">`), t);
+    for (const t of ['READING THE PICTURE — CUE BY CUE', 'THE LIVE BAR AND PEAK HOLD', 'THE LESSON — WATCH THE NEEDLE LOSE TO THE LED', 'WHY EVERYONE NORMALIZES BY INTEGRATED LUFS']) assert.ok(A.includes(`<CollapsibleSection title="${t}">`), t);
     assert.ok(B.includes('<CollapsibleSection title="THE WATERFALL — READ THE AXES FIRST" onHelp='));
     assert.ok(B.includes('<CollapsibleSection title="READ THE AXES FIRST" onHelp='));
     assert.ok(C.includes('<CollapsibleSection title="THE GRADUATION EXERCISE">'));
@@ -87,7 +88,7 @@ describe('Digital Audio: REAL CONVERTERS and the myth cards start closed', () =>
     assert.equal(count(read(`${LAB}digital/modules/modChain.tsx`), closed('MYTH vs REALITY')), 1);
   });
   it('module 1 keeps its only explanation open', () => {
-    assert.ok(read(`${LAB}digital/modules/modAnalog.tsx`).includes('<CollapsibleSection title="WHAT EXISTS ON THIS WIRE">'));
+    assert.ok(read(`${LAB}digital/modules/modAnalog.tsx`).includes('<CollapsibleSection title="WHAT TRAVELS DOWN THE MIC WIRE">'));
   });
 });
 
@@ -139,14 +140,14 @@ describe('second pass · Game Audio: side reading folds inside the steps; tasks,
   const GA = `${LAB}gameaudio/pages/`;
   it('page 3: the second UNDERSTAND paragraph and the common mistake fold; the core line and the lab-setting note stay open', () => {
     const s = read(`${GA}p03Platforms.tsx`);
-    assert.ok(foldBody(s, 'MORE DETAIL').includes('These can be three different devices.'));
+    assert.ok(foldBody(s, 'MORE DETAIL').includes('Each of the three can involve a different device.'));
     assert.ok(foldBody(s, 'COMMON MISTAKE').includes('<Note tone="mistake">Treating a platform name'));
     assert.ok(s.indexOf('<P>Three questions are easy to confuse.') < s.indexOf(closed('MORE DETAIL')));
     assert.match(s, /\n {8}<Note>The two budgets are settings for this lab’s scene\./);
   });
   it('page 6: the common mistake folds; the definitions, the cards and the fault card stay open', () => {
     const s = read(`${GA}p06Pipeline.tsx`);
-    assert.ok(foldBody(s, 'COMMON MISTAKE').includes('Confusing importing a sound'));
+    assert.ok(foldBody(s, 'COMMON MISTAKE').includes('Thinking that importing a sound also sets its behavior.'));
     assert.match(s, /\n {8}<P>Three things come out of this work/);
     assert.match(s, /\n {8}<FaultCard\n/);
   });
@@ -170,12 +171,12 @@ describe('second pass · Tuning: LAB NOTES stays open; one aside per chapter fol
   it('chapter 7: the 4:5:6 line and its PLAY instruction stay open; the "not harmonics" caveat folds', () => {
     const s = read(`${LAB}tuning/chapters/ch7Just.tsx`);
     assert.match(s, /<Body>The C-major triad can be written as the simple whole-number relationship 4:5:6 — a ratio between the three notes\. Hear C, E, G, the chord and the aligned partials from the PLAY key\.<\/Body>/);
-    assert.ok(foldBody(s, 'MORE DETAIL · WHAT 4:5:6 IS NOT').includes('They are not harmonics 4, 5 and 6 of the C shown here'));
+    assert.ok(foldBody(s, 'MORE DETAIL · WHAT 4:5:6 IS NOT').includes('C, E and G are not harmonics 4, 5 and 6 of the C shown here'));
     assert.ok(s.includes('onCorrect={ctx.markDone}'));
   });
   it('chapter 9: where the wolf goes folds; the summary line and the check stay open', () => {
     const s = read(`${LAB}tuning/chapters/ch9Meantone.tsx`);
-    assert.ok(foldBody(s, 'MORE DETAIL · WHERE THE WOLF GOES').includes('its location is a choice, not a law'));
+    assert.ok(foldBody(s, 'MORE DETAIL · WHERE THE WOLF GOES').includes('so the tuner can choose where it goes'));
     assert.match(s, /\n {10}<Body>Quarter-comma meantone narrows ordinary fifths so selected major thirds become pure\./);
     assert.ok(s.indexOf(closed('MORE DETAIL · WHERE THE WOLF GOES')) < s.indexOf('<UnderstandingCheck', s.indexOf("part === 'E'")));
   });
@@ -188,15 +189,15 @@ describe('second pass · Room Design: LAB NOTES stays open; the method folds ins
   it('Suggest: HOW THE SEARCH WORKS folds; the desk note, the honesty line and the safety pointer stay open', () => {
     const s = read(`${LAB}roomdesign/modules/modSuggest.tsx`);
     const body = foldBody(s, 'HOW THE SEARCH WORKS');
-    assert.ok(body.includes('Each setup is a search over positions inside your walls.') && body.includes('Smoother bass counts the length modes'));
+    assert.ok(body.includes('Each setup is a search over positions inside your walls.') && body.includes('SETUP A (Smoother bass) counts the length modes'));
     const end = s.indexOf('</CollapsibleSection>', s.indexOf(closed('HOW THE SEARCH WORKS')));
-    for (const x of ['<Caption>Bass and image setups may move the desk', '<Caption>No setup is a guaranteed optimum.', '<Caption>{SAFETY_LEVEL_POINTER}</Caption>']) assert.ok(s.indexOf(x) > end, x);
+    for (const x of ['<Caption>Bass and image setups may move the desk', '<Caption>No setup is guaranteed to be the best one.', '<Caption>{SAFETY_LEVEL_POINTER}</Caption>']) assert.ok(s.indexOf(x) > end, x);
   });
   it('Monitoring: the triangle paragraph and both safety lines stay open; distance and the cancellation math fold after them', () => {
     const s = read(`${LAB}roomdesign/modules/modMonitoring.tsx`);
     const at = s.indexOf(closed('MORE DETAIL · DISTANCE, HEIGHT AND THE CANCELLATION GUIDE'));
     const body = foldBody(s, 'MORE DETAIL · DISTANCE, HEIGHT AND THE CANCELLATION GUIDE');
-    assert.ok(body.includes('Nearfield monitors are meant to be heard from') && body.includes('The cancellation guide above comes from'));
+    assert.ok(body.includes('Nearfield monitors are meant to be heard from') && body.includes('The cancellation guide above compares the two paths to the seat.'));
     for (const x of ['A good starting point, not a law', '<Caption>A stand must be rated', '<Caption>{SAFETY_LEVEL_NOTE}</Caption>']) assert.ok(s.indexOf(x) > 0 && s.indexOf(x) < at, x);
   });
 });

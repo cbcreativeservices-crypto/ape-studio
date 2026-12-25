@@ -32,7 +32,7 @@ export const HAND_DRUM_MIC_TYPES: Record<string, MicType> = {
     mount: 'stand',
     examples: [{ model: 'Shure SM57', fact: '"Dynamic (moving coil)"; "Cardioid"; 157 mm long, 32 mm grille, 23 mm tail; no max SPL printed.', src: 'S-SM57-UG' }],
     art: 'smallDynamic',
-    blurb: 'A rugged, compact dynamic with a cardioid pattern — a practical close choice amid a loud band. Needs no power.',
+    blurb: 'A rugged, compact dynamic with a cardioid pattern — a practical choice for close miking in a loud band. Needs no power.',
   },
   hdDynHyper: {
     id: 'hdDynHyper',
@@ -56,7 +56,7 @@ export const HAND_DRUM_MIC_TYPES: Record<string, MicType> = {
   },
   hdSdc: {
     id: 'hdSdc',
-    label: 'Small-diaphragm condenser (pencil), cardioid',
+    label: 'Small-diaphragm condenser (pencil)',
     short: 'CONDENSER',
     transducer: 'condenser',
     address: 'end',
@@ -68,11 +68,11 @@ export const HAND_DRUM_MIC_TYPES: Record<string, MicType> = {
       length: { mm: 104, prov: src('AX-SCX1', '104 mm / 4.1 in (overheads/GEOMETRY_PROPOSAL.md)') },
       radius: { mm: 10.5, prov: unk('a pencil condenser’s body diameter (drawing default Ø 21 mm, overheads/GEOMETRY_PROPOSAL.md)'), placeholder: true },
     },
-    power: 'phantom power (check the maker’s figure and your desk)',
+    power: 'phantom power (check the maker’s figure and your mixer)',
     mount: 'stand',
     examples: [{ model: 'Shure KSM137 (Duvel, djembe); Audix SCX1 (length)', fact: 'pencil condensers named in the hand-drum research; KSM137 pattern not printed in the article.', src: 'S-DUVEL' }],
     art: 'sdc',
-    blurb: 'A slim condenser that can cover the hand detail of a whole pair in a controlled room. Needs phantom power; check its maximum level against loud slaps.',
+    blurb: 'In a controlled room, this slim condenser can pick up the fine detail of the playing, even across a pair of drums. Needs phantom power; check its maximum level against the loudest strokes.',
   },
   hdClip: {
     id: 'hdClip',
@@ -91,6 +91,6 @@ export const HAND_DRUM_MIC_TYPES: Record<string, MicType> = {
     clip: { reach: { mm: 140, prov: src('MKT-4099', 'Gooseneck Length: "5.5" (140mm)" (retailer listing)') } },
     examples: [{ model: 'DPA 4099', fact: 'touring case: "4099s on high and low congas, the bongos, two toms and two timbales"; listing: supercardioid, 50 mm, gooseneck 140 mm, 145 dB SPL peak.', src: 'DPA-JB' }],
     art: 'gooseneck',
-    blurb: 'A tiny condenser on a short gooseneck that clips to the rim and moves with the drum — little stage space, independent control. Needs phantom power through its adapter.',
+    blurb: 'A tiny condenser on a short gooseneck that clips to the rim and moves with the drum. It takes up little stage space and lets you control that drum on its own. Needs phantom power through its adapter.',
   },
 };

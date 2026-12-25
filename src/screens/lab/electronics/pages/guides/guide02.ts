@@ -23,7 +23,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_02, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
@@ -96,9 +96,9 @@ export const GUIDE_02: EwGuide = {
     },
     seeing: [
       'SCHEMATIC, the circuit as designed: the 5 V source V1, the switch S1 and the 1 kΩ resistor R1 in one loop, with nodes A and B and REF.',
-      'BREADBOARD: the board as built, the source off its left edge, each jumper in its own lane.',
-      'Where the board’s loop is open: a red cross and its words, or a dashed missing wire.',
-      'The readouts: I, P, the voltage across the resistor and the switch, and the LOOP line.',
+      'BREADBOARD, the board as built: the source sits to its left, and each jumper wire has its own path.',
+      'Where the board’s loop is open: a red cross and its words, or a dashed line for a missing wire.',
+      'The readouts: I, P, the voltages V RESISTOR and V SWITCH, and the LOOP line.',
     ],
     control: [
       'VIEW: SCHEMATIC or BREADBOARD, at either POWER setting.',
@@ -112,12 +112,12 @@ export const GUIDE_02: EwGuide = {
       'With the switch closed, current flows, and arrows show it going around the loop.',
     ],
     teaches: [
-      'A node is every point joined by wire: one row of five holes, one rail half, one wire.',
+      'A node is all the points that are joined together, such as one row of five holes, one half of a split rail or one wire.',
       'A rail split in the middle is two nodes, not one.',
       'Current flows only around a complete loop, out of the source’s + terminal and back into its − terminal.',
     ],
     tryThis: [
-      'CORRECT LOOP with the switch closed and POWER ON: I reads 5 mA, P reads 25 mW, V RESISTOR reads 5 V and V SWITCH reads 0 V.',
+      'Pick CORRECT LOOP, close the switch and turn POWER ON: I reads 5 mA, P reads 25 mW, V RESISTOR reads 5 V and V SWITCH reads 0 V.',
       'Now tap SWITCH and pick OPEN: I reads 0 mA and V SWITCH reads 5 V.',
       'With POWER OFF and VIEW on BREADBOARD, pick each fault: the LOOP line reads ROWS 4 AND 5, − RAIL SPLIT or NO RETURN.',
     ],

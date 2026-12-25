@@ -15,6 +15,7 @@
  *      "NaN", "Infinity", "undefined" or negative length ever reaches a row;
  *   6. one physics: the search reads roomModel (the calculator's speed of
  *      sound) and the shared FIELD_RANGE_M, and states no constant of its own.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -380,7 +381,7 @@ describe('9. bug test (2026-11-14): no empty card, even after TRY; Explore’s e
 describe('10. bug test (2026-11-14): the what’s-left row says how Suggested setups counts', () => {
   it('roomCounts names it; the host gives it the "report" goal line', async () => {
     const { roomCounts, moduleGoalDetail } = await import('../src/screens/lab/foundations/endRows.ts');
-    assert.match(roomCounts(), /Suggested setups once you open a setup’s report or try one/);
+    assert.match(roomCounts(), /The Suggested setups module counts once you open a setup’s report or try one\./);
     assert.match(moduleGoalDetail('report', undefined), /^Still to do: open a setup’s report, or try one\./);
     assert.match(code('src/screens/lab/roomdesign/RoomDesignLabScreen.tsx'), /moduleGoalDetail\(m\.id === 'suggest' \? 'report' : m\.rack \? 'work' : 'next'/);
     // …and the work that counts it: opening a report (markWork) or TRY (update).

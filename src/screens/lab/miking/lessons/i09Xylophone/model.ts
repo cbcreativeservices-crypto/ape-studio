@@ -15,13 +15,13 @@ export const XYLO_FAM: MalletFamily = {
   name: 'xylophone, 3½ octaves (sounding F4–C8)',
   variants: [
     { row: ROWS.xyloYX, label: '3½ OCTAVES', blurb: 'F4 to C8 as it sounds (written an octave lower): 44 bars, all the same width, with tubes under the naturals and only some sharps and flats.', phrase: 'three and a half octaves' },
-    { row: ROWS.xyloConcert, label: '4 OCTAVES', blurb: 'C4 to C8: 49 bars, slightly graduated, a tube under every bar, on a deeper frame.', phrase: 'four octaves' },
+    { row: ROWS.xyloConcert, label: '4 OCTAVES', blurb: 'C4 to C8: 49 bars, slightly wider toward the low end, a tube under every bar, on a deeper frame.', phrase: 'four octaves' },
   ],
   roles: {
-    naturals: 'The bars of the naturals, nearest the player: rosewood or a synthetic, hard and bright. A mallet strikes; the bar rings, briefly.',
+    naturals: 'The bars for the natural notes (like a piano’s white keys), nearest the player: rosewood or a synthetic material, hard and bright. A mallet strikes; the bar rings, briefly.',
     accidentals: 'The sharps and flats in the far row, a little higher — laid out like the piano’s black keys.',
     resonators: 'A tube under each bar it serves, open at the top and closed at the bottom; the lower the note, the longer the tube. Some models put a tube under every natural but under only some of the sharps and flats.',
-    cords: 'Cords through each bar at its still points, on posts along the rails. Nothing clamps to a bar, a cord or a tube; nothing is set on the bars.',
+    cords: 'Cords run through each bar at its still points (the two places that hardly move as it rings) and rest on posts along the rails. Never clamp anything to a bar, a cord or a tube, and never set anything on the bars.',
     frame: 'The frame on locking casters, height adjustable. Park it and lock it before the stands go in.',
   },
 };
@@ -40,7 +40,7 @@ export const XYLO_ZONES: DocumentedZone[] = [
     words: {
       label: 'One mic above the middle of the played notes',
       band: 'Start about 45–75 cm (1½–2½ ft) above the bars, over the middle of the notes the passage plays, aimed down — only where it clears both hands and every mallet stroke.',
-      tendency: 'Closer tends to bring more mallet impact and one region of the keyboard; higher, more of the keyboard blended — and more room.',
+      tendency: 'A closer mic tends to pick up more mallet impact and only one part of the keyboard; a higher mic blends more of the keyboard, with more of the room.',
       checks: ['Full hand and mallet clearance, strongest stroke included', 'Low, middle and high notes; fast repeated notes', 'Pitch against click'],
     },
   }),
@@ -50,7 +50,7 @@ export const XYLO_ZONES: DocumentedZone[] = [
     micTypeIds: MICS,
     words: {
       label: 'One of a spaced pair — over the low half',
-      band: 'Start about 46 cm (1½ ft) above the bars, about 30 cm (1 ft) to the low side of the middle, aimed down; its partner mirrors it, about 61 cm (2 ft) apart.',
+      band: 'Start about 46 cm (1½ ft) above the bars, about 30 cm (1 ft) to the low side of the middle, aimed down; its partner mirrors it, about 61 cm (2 ft) away.',
       tendency: 'One mic toward each region, with overlap in the middle. Notes reaching both mics at different times can change their color when summed.',
       checks: ['The partner over the high half', 'Overlap in the middle', 'Each alone, both together, and in mono'],
     },
@@ -62,7 +62,7 @@ export const XYLO_ZONES: DocumentedZone[] = [
     words: {
       label: 'One of a spaced pair — over the high half',
       band: 'Start about 46 cm (1½ ft) above the bars, about 30 cm (1 ft) to the high side of the middle, aimed down; its partner mirrors it, about 61 cm (2 ft) away.',
-      tendency: 'The high region’s mic. A width that balances in headphones can be awkward for an audience spread across a mono PA.',
+      tendency: 'The high region’s mic. A stereo width that sounds balanced in headphones may not work for an audience listening through a mono PA.',
       checks: ['The partner over the low half', 'The middle in both mics', 'Mono, and the audience’s PA'],
     },
   }),
@@ -79,7 +79,7 @@ export const XYLO_ZONES: DocumentedZone[] = [
     words: {
       label: 'A safe off-axis position — audience side',
       band: 'Out of the mallets’ way: on the audience side, about 60–90 cm (2–3 ft) from the middle of the keyboard, up at about 45°, aimed back at the bars.',
-      tendency: 'A less direct view: tends to soften the click and blend more of the keyboard, with more of the room and the neighbors.',
+      tendency: 'A less direct view: tends to soften the click and blend more of the keyboard, with more of the room and the nearby instruments.',
       checks: ['The player’s sightline over the keyboard', 'Melody still clear, attack less brittle', 'Spill from loud neighbors'],
     },
   }),
@@ -90,7 +90,7 @@ export const XYLO_ZONES: DocumentedZone[] = [
     micTypeIds: MICS,
     words: {
       label: 'Under the tubes, aimed up — a deliberate color',
-      band: 'Only for a deliberate local color: under the high part of the keyboard, between the tubes, aimed up — never into a tube, never on a bar.',
+      band: 'Only when you deliberately want the color of one small area: under the high part of the keyboard, below the tubes and between their two rows, aimed up — never into a tube, never on a bar.',
       tendency: 'A narrow part of the instrument, and more mechanical noise. Not the whole xylophone — compare it with a view from above.',
       checks: ['Nothing inside a tube or touching the frame', 'Rattles and noise', 'Compare with a mic above'],
     },

@@ -390,7 +390,7 @@ export function readLiquid(spec: LiquidSpec, driveHz: number, accelG: number): L
       oscHz: driveHz,
       subharmonic: false,
       why: L.shearThickening
-        ? `Shear-thickening: shaking harder raises the effective viscosity (≈ ${(nu * 1e6).toFixed(0)} cSt now), so the surface stiffens instead of organizing. Holes and fingers appear only far above this rig’s range.`
+        ? `Shear-thickening: shaking harder raises the effective viscosity (≈ ${(nu * 1e6).toFixed(0)} cSt now), so the surface stiffens instead of forming a pattern. Holes and fingers appear only far above this rig’s range.`
         : `Viscous damping dominates: onset would need ≈ ${fr.thresholdG.toFixed(1)} g, beyond this rig. The surface just follows the platform.`,
     };
   }
@@ -400,31 +400,31 @@ export function readLiquid(spec: LiquidSpec, driveHz: number, accelG: number): L
   if (ratio < 0.6) {
     return sloshMode
       ? { stage: 'sloshing', ratio, family: sloshMode.family, family2: 'none', blend: 0, mode: sloshMode, envelope: 0.12 + 0.2 * ratio, oscHz: driveHz, subharmonic: false, why: `The drive is near the dish’s own ${sloshMode.label} sloshing mode (${sloshMode.hz.toFixed(1)} Hz), so the whole surface rocks gently AT the drive frequency — a forced response, not yet a Faraday pattern.` }
-      : { stage: 'ripples', ratio, family: 'rings', family2: 'none', blend: 0, mode: null, envelope: 0.06 + 0.1 * ratio, oscHz: driveHz, subharmonic: false, why: 'Small ripples spread from the wall where the meniscus is driven directly. They oscillate at the drive frequency and stay faint — the bulk surface has not yet gone unstable.' };
+      : { stage: 'ripples', ratio, family: 'rings', family2: 'none', blend: 0, mode: null, envelope: 0.06 + 0.1 * ratio, oscHz: driveHz, subharmonic: false, why: 'Small ripples spread from the wall, where the shaking moves the edge of the liquid (the meniscus) directly. They oscillate at the drive frequency and stay faint, because the rest of the surface has not yet become unstable.' };
   }
   if (ratio < 1.0) {
-    return { stage: 'ripples', ratio, family: 'rings', family2: 'none', blend: 0, mode: sloshMode, envelope: 0.1 + 0.15 * ratio, oscHz: driveHz, subharmonic: false, why: `Approaching onset (${(ratio * 100).toFixed(0)} % of the threshold). Edge ripples strengthen; the subharmonic pattern is still damped out.` };
+    return { stage: 'ripples', ratio, family: 'rings', family2: 'none', blend: 0, mode: sloshMode, envelope: 0.1 + 0.15 * ratio, oscHz: driveHz, subharmonic: false, why: `Approaching onset (${(ratio * 100).toFixed(0)} % of the threshold). Edge ripples grow stronger, but damping still holds back the half-frequency (subharmonic) pattern.` };
   }
   if (splash) {
-    return { stage: 'splash', ratio, family: 'chaotic', family2: 'chaotic', blend: 0.5, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: `Crests (~${crestMm.toFixed(0)} mm) reach the wall height and the peak acceleration is ${accelG.toFixed(2)} g — droplets eject. Real rigs mist and splash here; back the level off.` };
+    return { stage: 'splash', ratio, family: 'chaotic', family2: 'chaotic', blend: 0.5, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: `The crests are about ${crestMm.toFixed(0)} mm high and the peak acceleration is ${accelG.toFixed(2)} g, so droplets fly off. A real rig mists and splashes here, so turn SHAKE down.` };
   }
   if (ratio < 1.15) {
-    return { stage: 'onset', ratio, family: baseFamily, family2: 'none', blend: 0, mode, envelope: 0.25 + (ratio - 1) * 3, oscHz: fr.responseHz, subharmonic: true, why: `Just above threshold: a faint ${FAMILY_LABEL[baseFamily].toLowerCase()} pattern emerges, oscillating at HALF the drive frequency (${fr.responseHz.toFixed(1)} Hz) — the Faraday subharmonic.` };
+    return { stage: 'onset', ratio, family: baseFamily, family2: 'none', blend: 0, mode, envelope: 0.25 + (ratio - 1) * 3, oscHz: fr.responseHz, subharmonic: true, why: `Just above the threshold, a faint pattern appears: ${FAMILY_LABEL[baseFamily].toLowerCase()}. It oscillates at HALF the drive frequency (${fr.responseHz.toFixed(1)} Hz) — the Faraday subharmonic.` };
   }
   if (ratio < 1.8) {
-    return { stage: 'stable', ratio, family: baseFamily, family2: 'none', blend: 0, mode, envelope: 0.7 + (ratio - 1.15) * 0.4, oscHz: fr.responseHz, subharmonic: true, why: containerRegime && mode ? `The wavelength (${fr.lambdaMm.toFixed(0)} mm) is comparable to the dish, so the dish’s ${mode.label} mode sets the pattern.` : `A stable ${FAMILY_LABEL[baseFamily].toLowerCase()} lattice at λ ≈ ${fr.lambdaMm.toFixed(0)} mm — the classic Faraday pattern for this viscosity and frequency.` };
+    return { stage: 'stable', ratio, family: baseFamily, family2: 'none', blend: 0, mode, envelope: 0.7 + (ratio - 1.15) * 0.4, oscHz: fr.responseHz, subharmonic: true, why: containerRegime && mode ? `The wavelength (${fr.lambdaMm.toFixed(0)} mm) is comparable to the size of the dish, so the dish’s ${mode.label} mode sets the pattern.` : `A stable pattern: ${FAMILY_LABEL[baseFamily].toLowerCase()}, with a wavelength (λ) of about ${fr.lambdaMm.toFixed(0)} mm. This is the classic Faraday pattern for this viscosity and frequency.` };
   }
   if (ratio < 2.6) {
     const f2 = successor(baseFamily);
-    return { stage: 'transition', ratio, family: baseFamily, family2: f2, blend: (ratio - 1.8) / 0.8, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: `Further above onset the lattice deforms and hands over toward ${FAMILY_LABEL[f2].toLowerCase()} — a secondary instability of the first pattern.` };
+    return { stage: 'transition', ratio, family: baseFamily, family2: f2, blend: (ratio - 1.8) / 0.8, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: `Further above the threshold, the first pattern loses its shape and a new one starts to take over: ${FAMILY_LABEL[f2].toLowerCase()}. This is called a secondary instability.` };
   }
   if (ratio < 3.5) {
-    return { stage: 'mixed', ratio, family: baseFamily, family2: successor(baseFamily), blend: 0.5, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: 'Two patterns compete for the surface and neither wins — domains of each form, drift and dissolve.' };
+    return { stage: 'mixed', ratio, family: baseFamily, family2: successor(baseFamily), blend: 0.5, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: 'Two patterns compete for the surface and neither wins. Patches of each one form, drift and dissolve.' };
   }
   if (ratio < 5) {
     return { stage: 'unstable', ratio, family: 'traveling', family2: baseFamily, blend: 0.4, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: 'The standing lattice breaks into slowly traveling fronts and defects. Order comes and goes.' };
   }
-  return { stage: 'chaotic', ratio, family: 'chaotic', family2: 'chaotic', blend: 0.5, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: 'Spatiotemporal chaos: many wavevectors (wave sizes and directions) excited at once, no lasting structure. One more step and the surface starts to throw droplets.' };
+  return { stage: 'chaotic', ratio, family: 'chaotic', family2: 'chaotic', blend: 0.5, mode, envelope: 1, oscHz: fr.responseHz, subharmonic: true, why: 'Spatiotemporal chaos (disorder in both space and time): many wavevectors (wave sizes and directions) are excited at once, and no pattern lasts. Shake it a little harder and the surface starts to throw droplets.' };
 }
 
 // ── surface height basis ────────────────────────────────────────────────────

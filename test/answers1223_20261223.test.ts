@@ -132,7 +132,7 @@ describe('B1 · the right answer keeps every safety step; the wrong answers carr
   it('Grounding right answers that keep their step', () => {
     assert.match(rightOf(GL[1], 'l02_card_no_pe'), /never on an adapter$/);
     assert.match(rightOf(GL[3], 'l04_q2'), /never by removing or repurposing protective grounding$/);
-    assert.match(rightOf(CAPSTONE, 'C09'), /don’t handle the damaged section/);
+    assert.match(rightOf(CAPSTONE, 'C09'), /don’t handle any part of it while it is live/);
     assert.match(rightOf(CAPSTONE, 'C08'), /with a correct local cord\), or have them use local equipment$/);
   });
   it('the owner’s own right answers in Lessons 1 and 9 are word for word; only the wrong answers changed', () => {

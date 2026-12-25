@@ -32,11 +32,11 @@ const CHECK: CheckSpec = {
   options: ['Gain', 'Frequency and Q/bandwidth', 'Nothing — they’re identical'],
   correctIdx: 1,
   reveal:
-    'A graphic band has a FIXED frequency and a fixed/defined bandwidth — only its gain moves. A parametric band adjusts frequency, gain, AND Q. Graphic = fast fixed-band control; parametric = precision.',
+    'A graphic band has a FIXED frequency and a FIXED bandwidth — only its gain moves. A parametric band adjusts frequency, gain, AND Q. Graphic = fast fixed-band control; parametric = precision.',
   // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
   why: {
     0: 'Both adjust gain: that is the one thing a graphic slider does.',
-    2: 'They are not identical: a graphic band is fixed in place. Look at what the parametric bell can move.',
+    2: 'They are not identical: a graphic band is fixed in place. Think back to the band in Parametric Controls: what could you move there?',
   },
   wrongHint: 'Both adjust gain — that’s the one thing a graphic slider does.',
 };
@@ -129,7 +129,7 @@ export function GraphicVsParametricModule(p: EqModuleComponentProps) {
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
           A graphic EQ is a row of FIXED bands — one slider per frequency, gain only. You’ve been
-          driving a parametric band; now drive the board. The readouts show the fader under your
+          using a parametric band; now try the graphic board. The readouts show the fader under your
           finger.
         </GlossaryText>
 
@@ -147,7 +147,7 @@ export function GraphicVsParametricModule(p: EqModuleComponentProps) {
           <View style={styles.compareCol}>
             <Text style={styles.compareHead}>GRAPHIC EQ</Text>
             <Text style={styles.compareLine}>• Fixed frequencies</Text>
-            <Text style={styles.compareLine}>• Fixed / defined bandwidth</Text>
+            <Text style={styles.compareLine}>• Fixed bandwidth</Text>
             <Text style={styles.compareLine}>• Adjustable gain</Text>
             <Text style={styles.compareWhy}>Fast, repeatable, fixed-band control — rooms, monitors, quick shaping.</Text>
           </View>
@@ -156,11 +156,11 @@ export function GraphicVsParametricModule(p: EqModuleComponentProps) {
             <Text style={styles.compareLine}>• Adjustable frequency</Text>
             <Text style={styles.compareLine}>• Adjustable gain</Text>
             <Text style={styles.compareLine}>• Adjustable Q / bandwidth</Text>
-            <Text style={styles.compareWhy}>Substantially greater precision — put the filter exactly where the problem is.</Text>
+            <Text style={styles.compareWhy}>Much more precise — put the filter exactly where the problem is.</Text>
           </View>
         </View>
         <Text style={styles.caption}>
-          Both remain professional tools. The choice is workflow: speed and fixed bands versus
+          Both are professional tools. Choose by how you like to work: speed and fixed bands, or
           precision and full control.
         </Text>
 

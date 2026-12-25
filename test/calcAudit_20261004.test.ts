@@ -34,6 +34,8 @@
  *   A14 Round trip: "ONE-WAY (INPUT SIDE)" split processing 50/50 on no basis.
  *   A15 Compressor ratio for an unreachable target: refused in words.
  *   A16 Wording: limiter step spacing; "SPL cannot be negative" was false.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -83,7 +85,7 @@ const V: [string, string, Record<string, unknown>, Record<string, number> | stri
   ['wave', 'speed', { temp: -10 }, { 'SPEED OF SOUND': cm10, 'DELAY PER FOOT': 0.3048 / cm10 }],
   ['wave', 'wavelength', { f: 100, temp: 20 }, { 'WAVELENGTH λ': c20 / 100, 'QUARTER WAVE λ/4': c20 / 400 }],
   ['wave', 'wavelength', { f: 20000, temp: 30 }, { 'WAVELENGTH λ': c30 / 20000 }],
-  ['wave', 'distToFreq', { dist: 3.43, temp: 20 }, { 'FULL-WAVE FREQUENCY': c20 / 3.43, 'QUARTER-WAVE FREQUENCY (boundary cancel region)': c20 / 13.72 }],
+  ['wave', 'distToFreq', { dist: 3.43, temp: 20 }, { 'FULL-WAVE FREQUENCY': c20 / 3.43, 'QUARTER-WAVE FREQUENCY (boundary cancellation)': c20 / 13.72 }],
   ['wave', 'distToFreq', { dist: 0.01, temp: 0 }, { 'FULL-WAVE FREQUENCY': c0 / 0.01 }],
   ['wave', 'cycles', { fKnown: 1000, dist: 1, temp: 20 }, { 'CYCLES IN THE DISTANCE': 1000 / c20, 'RESIDUAL PHASE OFFSET': ((1000 / c20) % 1) * 360 }],
   ['wave', 'cycles', { fKnown: c20, dist: 3, temp: 20 }, { 'CYCLES IN THE DISTANCE': 3, 'RESIDUAL PHASE OFFSET': 0 }],
@@ -103,10 +105,10 @@ const V: [string, string, Record<string, unknown>, Record<string, number> | stri
   ['phase', 'timeFromPhase', { phi: -90, f: 1000 }, { 'SMALLEST TIME OFFSET': 0.00075 }],
   ['phase', 'phaseFromDist', { pathDiff: 0.17, f: 1000, temp: 20 }, { 'TIME OFFSET': 0.17 / c20, 'TOTAL PHASE ROTATION': 360 * 1000 * 0.17 / c20 }],
   ['phase', 'phaseFromDist', { pathDiff: 0, f: 1000, temp: 20 }, { 'TIME OFFSET': 0, 'PHASE (WRAPPED 0–360°)': 0 }],
-  ['phase', 'alignFreqs', { dt: 0.0005 }, { 'FIRST 90° FREQUENCY': 500, 'FIRST 180° FREQUENCY (first cancel)': 1000, 'FIRST 360° FREQUENCY (first re-sum)': 2000 }],
+  ['phase', 'alignFreqs', { dt: 0.0005 }, { 'FIRST 90° FREQUENCY': 500, 'FIRST 180° FREQUENCY (first cancel)': 1000, 'FIRST 360° FREQUENCY (back in step)': 2000 }],
   ['phase', 'alignFreqs', { dt: 1e-5 }, { 'FIRST 180° FREQUENCY (first cancel)': 50000 }],
   // ── comb
-  ['comb', 'combFromDelay', { dt: 0.0005 }, { 'FIRST NULL': 1000, 'NULL/NULL SPACING': 2000 }],
+  ['comb', 'combFromDelay', { dt: 0.0005 }, { 'FIRST NULL': 1000, 'NULL-TO-NULL SPACING': 2000 }],
   ['comb', 'combFromDelay', { dt: 0.05 }, { 'FIRST NULL': 10 }],
   ['comb', 'combFromPath', { pathDiff: 0.17, temp: 20 }, { 'FIRST NULL': c20 / 0.34 }],
   ['comb', 'combFromPath', { pathDiff: 0, temp: 20 }, 'R'],

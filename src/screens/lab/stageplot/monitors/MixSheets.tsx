@@ -278,7 +278,7 @@ export function MixBody({
                   max={Math.max(1, (retBox.returns ?? 1) - (stereo && !mix.retR ? 1 : 0))}
                   width="half"
                   onCommit={(n) => (n == null || n === mix.ret?.ret ? undefined : ed.apply((cur) => spAssignReturn(cur, id, { boxId: retBox.id, ret: n })))}
-                  hint={`${spBoxName(retBox)} has ${retBox.returns ? `returns 1 to ${retBox.returns}` : 'no returns given'}.`}
+                  hint={`${spBoxName(retBox)} has ${retBox.returns ? (retBox.returns === 1 ? '1 return' : `returns 1 to ${retBox.returns}`) : 'no returns listed'}.`}
                 />
                 {/* (round 3) a stereo mix's R (right) on its own return, on this box or another */}
                 {/* only where its speakers can stand apart, or to take a split back (engineer review) */}
@@ -286,7 +286,7 @@ export function MixBody({
                   <Choice
                     label="R (right) side of this mix"
                     value={mix.retR ? mix.retR.boxId : ''}
-                    options={[{ value: '', label: `Right after L (${spBoxName(retBox)} · return ${mix.ret.ret + 1})` }, ...rChoices.map((b) => ({ value: b.id, label: b.id === retBox.id ? `Another return on ${spBoxName(b)}` : `On ${spBoxName(b)}` }))]}
+                    options={[{ value: '', label: `Next return after L (${spBoxName(retBox)} · return ${mix.ret.ret + 1})` }, ...rChoices.map((b) => ({ value: b.id, label: b.id === retBox.id ? `Another return on ${spBoxName(b)}` : `On ${spBoxName(b)}` }))]}
                     onChange={(v) => {
                       if (v === (mix.retR ? mix.retR.boxId : '')) return;
                       if (!v) ed.apply((cur) => spAssignReturnR(cur, id, null));
@@ -306,16 +306,16 @@ export function MixBody({
                     max={Math.max(1, rBox.returns ?? 1)}
                     width="half"
                     onCommit={(n) => (n == null || n === mix.retR?.ret ? undefined : ed.apply((cur) => spAssignReturnR(cur, id, { boxId: rBox.id, ret: n })))}
-                    hint={`${spBoxName(rBox)} has ${rBox.returns ? `returns 1 to ${rBox.returns}` : 'no returns given'}.`}
+                    hint={`${spBoxName(rBox)} has ${rBox.returns ? (rBox.returns === 1 ? '1 return' : `returns 1 to ${rBox.returns}`) : 'no returns listed'}.`}
                   />
                 ) : null}
                 <Line tone="dim">{`${stereo ? `This stereo mix takes ${spReturnWordsOn(p, mix)}. ` : ''}${mix.ret.byHand ? 'Chosen by you: AUTO-ASSIGN RETURNS never moves it.' : 'Chosen by AUTO-ASSIGN RETURNS. Type a return to choose it yourself.'}`}</Line>
                 {sameRet.length ? <Note tone="warning">{`${sameRet.map((m) => `${m.code} is also on ${spmSharedWords(p, mix, m)}`).join('; ')}. One return carries one mix: give each its own.`}</Note> : null}
-                {pastSpots.length ? <Note tone="warning">{`${pastSpots.map((s) => { const b = spBox(p, s.boxId); return `${b ? spBoxName(b) : 'The box'} has ${b?.returns ? `${b.returns} returns` : 'no returns given'}, so its return ${s.ret} does not exist`; }).join('; ')}. Choose another return, or correct the box’s number of returns.`}</Note> : null}
+                {pastSpots.length ? <Note tone="warning">{`${pastSpots.map((s) => { const b = spBox(p, s.boxId); return `${b ? spBoxName(b) : 'The box'} has ${b?.returns ? `${b.returns} return${b.returns === 1 ? '' : 's'}` : 'no returns listed'}, so its return ${s.ret} does not exist`; }).join('; ')}. Choose another return, or correct the box’s number of returns.`}</Note> : null}
               </>
             ) : null}
             {/* (round 3) a mix the band makes itself that keeps its return: the review's question answered */}
-            {spmOffHouse(mix) && mix.ret ? <Switch label="It still uses this return" value={mix.retKeep === true} onChange={(v) => ed.apply((cur) => spSetReturnKeep(cur, id, v))} hint="Turn this on when the venue’s return lines carry this mix from your band’s own mixer to the stage. If it does not need a return, choose No return yet above." /> : null}
+            {spmOffHouse(mix) && mix.ret ? <Switch label="This mix still uses this return" value={mix.retKeep === true} onChange={(v) => ed.apply((cur) => spSetReturnKeep(cur, id, v))} hint="Turn this on when the venue’s return lines carry this mix from your band’s own mixer to the stage. If this mix does not need a return, choose No return yet above." /> : null}
             {mix.delivery === 'wireless-iem' && !mix.fromConsole && !mix.ret ? <Line tone="dim">An in-ear mix goes to its transmitter, not to the performer. If the transmitter sits with a monitor console beside the stage, choose From the console. If it is in a rack at the side of the stage, give it the return of the box nearest that rack.</Line> : null}
           </View>
         </FocusMark>
@@ -390,7 +390,7 @@ export function MixBody({
       <Button label="DONE" tone="primary" onPress={onClose} a11yLabel={`Close ${title}`} />
       <RemoveStep
         label="REMOVE THIS MIX"
-        question={`${title} is removed from the monitor plan.${left}`}
+        question={`Remove ${title} from the monitor plan?${left}`}
         yes="YES, REMOVE THIS MIX"
         onRemove={() => {
           ed.apply((cur) => spRemoveMix(cur, id));

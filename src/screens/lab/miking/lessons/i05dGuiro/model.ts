@@ -101,7 +101,7 @@ function zonesFor(v: GuId): DocumentedZone[] {
     targetZone({
       id: `gui.body.${v}`,
       label: `In front, roughly level, for more body${tag}`,
-      band: `${BAND}, in front of it and roughly level — a different height or angle that hears more body while still covering the whole stroke.`,
+      band: `${BAND}, in front of it and roughly level — from there the mic may hear more body while still covering the whole stroke.`,
       kind: 'trial',
       src: 'LESSON-GUIRO',
       quote: 'a modestly different height or angle that hears more body while still covering the entire stroke',
@@ -117,8 +117,8 @@ function zonesFor(v: GuId): DocumentedZone[] {
       variants: [v],
       micTypeIds: BOTH,
       clear: { line: `clear.${v}`, min: 100 },
-      tendency: 'More of the hollow resonance against the rasp — not a rule that one side is less harsh; compare by ear at matched level.',
-      checks: ['Rasp against hollow body', 'Hand noise from the holding hand', 'Neighbors the mic now faces'],
+      tendency: 'More of the hollow resonance against the rasp. That does not mean one side is always less harsh; compare by ear at matched level.',
+      checks: ['Rasp against hollow body', 'Hand noise from the holding hand', 'Nearby instruments the mic now faces'],
     }),
   ];
 }

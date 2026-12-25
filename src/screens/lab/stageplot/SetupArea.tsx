@@ -83,9 +83,9 @@ const DIMS_OPTIONS = [
 ] as const;
 
 const SIZE_SAID = {
-  unread: 'That size was not understood, so it was not changed. Type a number, like 24 or 7.5.',
-  zero: 'A stage size must be more than 0, so it was not changed.',
-  big: 'A stage size above 1000 is not taken, so it was not changed. Check the number and the unit.',
+  unread: 'That size was not understood, so nothing changed. Type a number, like 24 or 7.5.',
+  zero: 'A stage size must be more than 0, so nothing changed.',
+  big: 'A stage size above 1000 is not accepted, so nothing changed. Check the number and the unit.',
 } as const;
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -102,7 +102,7 @@ const ROUND_SIDES_HINT: Record<SpRoundSides, (ref: string) => string> = {
   numbered: (ref) => `Side 1 is the ${ref} side (the bottom of the drawing). The others go clockwise as seen from above: side 2 on the drawing’s left, side 3 at the top, side 4 on the drawing’s right.`,
 };
 const ROUND_SIDES_NOTE: Record<SpRoundSides, (ref: string) => string> = {
-  ref: (ref) => `In the round there is no upstage or downstage: the drawing says the far side and the ${ref} side instead.`,
+  ref: (ref) => `In the round there is no upstage or downstage, so the drawing uses the far side and the ${ref} side instead.`,
   clock: () => 'In the round there is no upstage or downstage, so the drawing and the printed packet use clock positions instead.',
   numbered: () => 'In the round there is no upstage or downstage, so the drawing and the printed packet use side numbers instead.',
 };
@@ -413,7 +413,7 @@ export function SetupArea() {
                 >
                   {open ? (
                     <>
-                      <TextField label="Name" value={pf.name} onCommit={(text) => renamePerformer(pf, text)} hint="Their mixes and monitor devices that carry this name are renamed with them." />
+                      <TextField label="Name" value={pf.name} onCommit={(text) => renamePerformer(pf, text)} hint="If you change this name, their mixes and monitor devices that use it are renamed too." />
                       <TextField label="What they do" value={pf.role} placeholder="Guitar and lead vocal" onCommit={(text) => ed.apply((q) => spUpdatePerformer(q, pf.id, { role: text }))} />
                       <View style={styles.buttons}>
                         <Button
@@ -428,7 +428,7 @@ export function SetupArea() {
                           }}
                           a11yLabel={placed ? `Locate ${name} on the stage` : `Place ${name} on the stage and show it there`}
                         />
-                        <Button label="REMOVE" tone="danger" onPress={() => setRemoving(pf.id)} a11yLabel={`Remove ${name}. You are shown what they are linked to first.`} />
+                        <Button label="REMOVE" tone="danger" onPress={() => setRemoving(pf.id)} a11yLabel={`Remove ${name}. First you see what they are linked to.`} />
                       </View>
                     </>
                   ) : null}
@@ -445,13 +445,13 @@ export function SetupArea() {
             <TextField label="Venue" value={p.venue} onCommit={(venue) => set((d) => (d.venue = venue))} />
             <TextField label="Event date" value={dateRefused ?? p.eventDate} onCommit={commitDate} placeholder="2026-12-05" hint="Year first, or the month as a word: 2026-12-05, or Dec 5, 2026. It is also used in the packet’s file name." />
             {p.eventDate && dateRefused == null ? <Text style={styles.quiet}>Read as {spDateWords(p.eventDate)}.</Text> : null}
-            {dateRefused != null ? <Note tone="warning">That date was not read, so it was not changed{p.eventDate ? ` (it is still ${spDateWords(p.eventDate)})` : ''}. {DATE_HOW}</Note> : null}
+            {dateRefused != null ? <Note tone="warning">That date was not read, so nothing changed{p.eventDate ? ` (the event date is still ${spDateWords(p.eventDate)})` : ''}. {DATE_HOW}</Note> : null}
             <Fields>
               <TextField label="Load-in" value={p.loadIn} onCommit={(loadIn) => set((d) => (d.loadIn = loadIn))} placeholder="3:00 PM" width="half" />
               <TextField label="Soundcheck" value={p.soundcheck} onCommit={(soundcheck) => set((d) => (d.soundcheck = soundcheck))} placeholder="5:00 PM" width="half" />
               <TextField label="Performance" value={p.performance} onCommit={(performance) => set((d) => (d.performance = performance))} placeholder="9:00 PM" width="half" />
             </Fields>
-            {unreadTimes.length ? <Text style={styles.quiet}>{`Not read as a time: ${unreadTimes.join(', ')}. It is printed as typed. A time reads best as 3:00 PM or 15:00.`}</Text> : null}
+            {unreadTimes.length ? <Text style={styles.quiet}>{`Not read as a time: ${unreadTimes.join(', ')}. The packet prints what you typed. A time reads best as 3:00 PM or 15:00.`}</Text> : null}
           </FoldSection>
 
           <View
@@ -507,7 +507,7 @@ export function SetupArea() {
                 label="The venue has confirmed this revision"
                 value={p.venueConfirmed}
                 onChange={(on) => ed.apply((q) => spSetVenueConfirmed(q, on))}
-                hint="Recorded only because you say so, and kept apart from the status. It returns to off when the stage plot changes."
+                hint="The app records your answer and does not check it with the venue. This is separate from the status, and it turns off when the stage plot changes."
               />
             ) : null}
           </FoldSection>
@@ -529,7 +529,7 @@ export function SetupArea() {
                   value={p.stage.roundRef ?? ''}
                   placeholder="FOH"
                   onCommit={(t) => (t.trim().slice(0, SP_ROUND_REF_MAX) === (p.stage.roundRef ?? '') ? undefined : setShape({ roundRef: t.trim().slice(0, SP_ROUND_REF_MAX) }))}
-                  hint={`Usually FOH: front of house, where the sound engineer mixes. Every position is said from this side: the opposite side is the far side, and stage right and stage left are as a performer facing this side sees them. Up to ${SP_ROUND_REF_MAX} letters.`}
+                  hint={`Usually FOH: front of house, where the sound engineer mixes. Every position is described from this side: the opposite side is the far side, and stage right and stage left are as a performer facing this side sees them. Up to ${SP_ROUND_REF_MAX} letters.`}
                 />
                 <Choice<SpRoundSides>
                   label="Name the sides by"
@@ -561,22 +561,22 @@ export function SetupArea() {
               {wings ? <TextField label="Width of each wing" value={partShown('wingWidth')} keyboard="numeric" width="half" onCommit={(t, how) => commitSize('wingWidth', t, how)} hint="How far each wing reaches out from the side of the stage." /> : null}
             </Fields>
             {sizeSaid ? <Note tone="warning">{sizeSaid}</Note> : null}
-            {shape === 'thrust' && !(p.stage.thrustWidth && p.stage.thrustDepth && spToScale(p)) ? <Note>Until the stage and the thrust both have their sizes, the thrust is drawn at a usual size.</Note> : null}
-            {wings && !(p.stage.wingWidth && spToScale(p)) ? <Note>Until the stage and the wings both have their sizes, the wings are drawn at a usual width.</Note> : null}
+            {shape === 'thrust' && !(p.stage.thrustWidth && p.stage.thrustDepth && spToScale(p)) ? <Note>Until the stage and the thrust both have their sizes, the thrust is drawn at a typical size.</Note> : null}
+            {wings && !(p.stage.wingWidth && spToScale(p)) ? <Note>Until the stage and the wings both have their sizes, the wings are drawn at a typical width.</Note> : null}
             <HelpTip
               title="Thrust, in the round, wings: what changes for sound"
-              body="On a thrust, the performers stand out in the audience. A wedge at the tip points at the performer and at the people behind them. The main loudspeakers (the mains) may be behind the performer, so the vocal microphone faces them and feeds back sooner: close technique, a tight pickup pattern and lower monitor levels help. In the round there is no back wall and no single front. A wedge fires across the stage at the audience on the other side, so in-ear monitors are much more common, and the backline (the band’s amplifiers and drums) and risers stay low so nobody’s view is blocked. Wings give you room close to the performers and out of sight: for monitor world (where the monitor engineer mixes), the main stage box and equipment racks."
+              body="On a thrust, the performers stand on a part of the stage that reaches into the audience. A wedge at the tip points at the performer and at the people behind them. The main loudspeakers (the mains) may be behind the performer, so the vocal microphone points toward the mains and feeds back sooner. It helps to sing close to the microphone, use a tight pickup pattern and keep monitor levels lower. In the round there is no back wall and no single front. A wedge fires across the stage at the audience on the other side, so in-ear monitors are much more common, and the backline (the band’s amplifiers and drums) and risers stay low so nobody’s view is blocked. Wings give you room close to the performers and out of sight: for monitor world (where the monitor engineer mixes), the main stage box and equipment racks."
             />
             <Choice label="Measured in" value={p.stage.unit} options={UNIT_OPTIONS} onChange={(unit) => set((d) => (d.stage.unit = unit))} hint="Changing the unit does not convert the numbers." />
             <Choice label="These numbers are" value={p.stage.dims} options={DIMS_OPTIONS} onChange={(dims) => set((d) => (d.stage.dims = dims))} />
             <Note>
               {spToScale(p)
                 ? 'The stage is drawn to scale. The symbols on it are not: they show what stands there, not the real size of your equipment. The drawing does not prove that everything fits.'
-                : 'Until both the width and the depth are set, the stage is drawn in a usual shape and the packet says “Not to scale”.'}
+                : 'Until both the width and the depth are set, the stage is drawn in a typical shape and the packet says “Not to scale”.'}
             </Note>
             <HelpTip
               title="Stage right, stage left, upstage, downstage"
-              body="Stage directions are the performer’s, facing the audience. Stage right is the performer’s right, so it is on the LEFT of the drawing. Stage left is on the right of the drawing. Upstage is the back of the stage, away from the audience. Downstage is the front, toward the audience. The drawing always has the audience at the bottom."
+              body="Stage directions are the performer’s, facing the audience. Stage right is the performer’s right, so it is on the LEFT of the drawing. Stage left is on the right of the drawing. Upstage is the back of the stage, away from the audience. Downstage is the front, toward the audience. The drawing has the audience at the bottom. In the round, the audience is on every side, and the side you named (usually FOH) is at the bottom."
             />
           </FoldSection>
 

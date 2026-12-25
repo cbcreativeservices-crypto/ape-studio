@@ -89,11 +89,11 @@ const harmonicaParts: Part[] = [
     listIn: [],
     prov: BODY.prov,
   },
-  { id: 'hm.cover', label: 'cover plates', short: 'covers', role: 'Metal covers over the reed plates, open at the back and the ends: the sound leaves through them. Some designs close the sides so all of it goes back toward a cupped mic.', listIn: ['acoustic'], prov: { kind: 'sourced', src: 'HOH-ROCKET', quote: 'Cover plates without side vents direct all the sound towards the microphone' } },
+  { id: 'hm.cover', label: 'cover plates', short: 'covers', role: 'Metal covers over the reed plates, open at the back and the ends: the sound leaves through those openings. Some designs close the ends, so all the sound goes out the back, toward a cupped mic.', listIn: ['acoustic'], prov: { kind: 'sourced', src: 'HOH-ROCKET', quote: 'Cover plates without side vents direct all the sound towards the microphone' } },
   { id: 'hm.comb', label: 'comb', short: 'comb', role: 'The body between the plates, cut into ten channels — one behind each hole.', listIn: ['acoustic'], prov: HARMONICA.holes.prov },
   { id: 'hm.reeds', label: 'reed plates and reeds', short: 'reeds', role: 'Two plates of reeds (usually brass), twenty reeds in all: in each channel one reed sounds when you blow and one when you draw. The reeds are the sound source.', listIn: ['acoustic'], prov: HARMONICA.reeds.prov },
-  { id: 'hm.holes', label: 'holes 1–10', short: 'holes', role: 'Ten holes along the mouth side, low notes at hole 1 (the player’s left) to high at hole 10. The player changes harmonicas to change key.', listIn: ['acoustic'], prov: HARMONICA.holes.prov },
-  { id: 'hm.hands', label: 'the hands (the hand chamber)', short: 'hands', role: 'The hands around the back of the harmonica make a chamber the sound passes through. Opening and closing it changes the tone — part of the player’s sound, so record how they hold it.', listIn: ['acoustic'], prov: { kind: 'trial', src: 'LESSON-HM', note: 'the hand chamber is part of the sound (lesson L31); its envelope is a drawing default' } },
+  { id: 'hm.holes', label: 'holes 1–10', short: 'holes', role: 'Ten holes along the mouth side, from low notes at hole 1 (the player’s left) to high notes at hole 10. The player changes harmonicas to change key.', listIn: ['acoustic'], prov: HARMONICA.holes.prov },
+  { id: 'hm.hands', label: 'the hands (the hand chamber)', short: 'hands', role: 'The hands around the back of the harmonica make a chamber the sound passes through. Opening and closing it changes the tone. That is part of the player’s sound, so write down how they hold the harmonica.', listIn: ['acoustic'], prov: { kind: 'trial', src: 'LESSON-HM', note: 'the hand chamber is part of the sound (lesson L31); its envelope is a drawing default' } },
 ];
 
 const envelopes: Envelope[] = [
@@ -120,7 +120,7 @@ const ACOUSTIC_ZONES: DocumentedZone[] = [
   {
     id: 'hm.stand',
     label: 'In front of the hands, at mouth height',
-    band: 'Start about 15–30 cm (6–12 in) from the harmonica, at mouth and hand height, just beyond where the hands move — facing the playing zone.',
+    band: 'Start about 15–30 cm (6–12 in) from the harmonica, at mouth and hand height, just beyond where the hands move, facing the harmonica and the hands.',
     kind: 'trial',
     src: 'LESSON-HM',
     quote: 'Start with a stand microphone facing the playing zone at about mouth and hand height, just beyond the normal hand movement. A distance around 15–30 cm is a practical trial, not a published harmonica standard.',
@@ -133,7 +133,7 @@ const ACOUSTIC_ZONES: DocumentedZone[] = [
     requires: { variant: 'acoustic', micTypeIds: STAND_MICS },
     start: { p: at(220, 0, 0), az: 0, el: 0 },
     draw: conePolys(H0, N, null, HARMONICA.standMin.mm, HARMONICA.standMax.mm, 0, 20),
-    tendency: 'The harmonica and the air around it, with the hands’ shaping. Closer gives more detail and isolation — and more breath; farther, in a quiet room, a more integrated sound.',
+    tendency: 'The harmonica and the air around it, with the hands’ shaping. Closer gives more detail and isolation — and more breath; a mic farther away, in a quiet room, gives a more blended sound.',
     checks: ['A whole phrase, low and high, at matched monitor level', 'Breath bursts and hand wah', 'The stand clear of the mouth, the hands and any neck holder'],
   },
   {
@@ -159,11 +159,11 @@ const ACOUSTIC_ZONES: DocumentedZone[] = [
 /** The amp: the speaker module's own starting points, unchanged in number
  *  and reference (from the grille cloth), with the harp amp's words. */
 const HARP_WORDS: Record<string, { tendency: string; checks: string[] }> = {
-  'cab.boundary': { tendency: 'A dependable first listen on a harp amp: the player’s amplified tone with the speaker’s bite. From here, move toward the center for more bite or outward for a softer top end — one change at a time.', checks: ['The grille is not touched', 'Which speaker is really sounding', 'The level on the player’s loudest phrase'] },
-  'cab.centre': { tendency: 'Most often more bite and edge — on a distorted harp tone it can turn harsh. If it does, slide toward the edge, keeping the distance.', checks: ['Harshness on the loudest notes', 'The grille is not touched', 'Low end lifted by the closeness'] },
-  'cab.edge': { tendency: 'Most often a softer top end and a rounder tone — a tendency to check on this speaker.', checks: ['The notes still clear in the band', 'That it is still the speaker that sounds', 'The grille is not touched'] },
-  'cab.mid': { tendency: 'A softer attack, more of the whole amp and a little of the room. In a quiet studio, a second view to compare with the close one.', checks: ['Spill from the band and the monitors', 'Matched level when you compare', 'The pair in mono with the close mic'] },
-  'cab.far': { tendency: 'More of the amp and the room — a studio idea after a reliable close mic, rarely a help on a loud stage.', checks: ['The room is worth hearing', 'Spill from the band', 'The pair in mono with the close mic'] },
+  'cab.boundary': { tendency: 'A dependable first spot on a harp amp: the player’s amplified tone with the speaker’s bite. From here, move toward the center for more bite or outward for a softer top end — one change at a time.', checks: ['The grille is not touched', 'The mic is in front of the real speaker behind the cloth', 'The level on the player’s loudest phrase'] },
+  'cab.centre': { tendency: 'Most often more bite, which can turn harsh on a distorted harp tone. If it does, slide toward the cone’s edge and keep the same distance from the grille.', checks: ['Harshness on the loudest notes', 'The grille is not touched', 'Extra low end because the mic is so close'] },
+  'cab.edge': { tendency: 'Most often a softer top end and a rounder tone. Check it on this speaker.', checks: ['The notes still clear when the whole band plays', 'The mic is still in front of the speaker', 'The grille is not touched'] },
+  'cab.mid': { tendency: 'A softer attack, more of the whole amp and a little of the room. In a quiet studio, a second view to compare with the close one.', checks: ['Spill from the band and the monitors', 'Matched level when you compare', 'This mic and the close mic together in mono'] },
+  'cab.far': { tendency: 'More of the amp and the room. Try it in the studio once the close mic works well; it rarely helps on a loud stage.', checks: ['The room is worth hearing', 'Spill from the band', 'This mic and the close mic together in mono'] },
 };
 
 const AMP_ZONES: DocumentedZone[] = SPK_FRONT_ZONES.filter((z) => z.id in HARP_WORDS).map((z) =>
@@ -231,7 +231,7 @@ export const A10_WEDGES: Wedge[] = [
     p: v3(STAGE.wedgeX.mm, FLOOR_Y, H0.z),
     lift: 150,
     faces: v3(-1, 0, 0),
-    note: 'In front of the player, behind a stand mic that faces the harmonica — the case a pattern’s null can help with.',
+    note: 'It sits in front of the player, behind a stand mic that faces the harmonica, so a pattern’s null can help here.',
     prov: ill('a typical stage layout; no source gives the position'),
   },
   {
@@ -242,7 +242,7 @@ export const A10_WEDGES: Wedge[] = [
     lift: FLOOR_Y,
     faces: v3(1, 0, 0),
     glyph: 'none',
-    note: 'The player’s own amp, behind the player and to the side. A mic facing the harmonica has it in front and off to one side, not behind: no cardioid’s or supercardioid’s null reaches it, and the mic hears it well. Distance, the amp’s level and its angle do the work.',
+    note: 'The player’s own amp, behind the player and to the side. A mic facing the harmonica has it in front and off to one side, not behind: neither a cardioid’s null nor a supercardioid’s reaches it, so the mic hears it clearly. To hear less of it, use distance, the amp’s level and the amp’s angle.',
     prov: ill('the amp drawn behind the player and off their axis (a drawing default)'),
   },
 ];

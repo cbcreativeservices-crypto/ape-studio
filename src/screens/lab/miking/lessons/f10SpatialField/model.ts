@@ -62,14 +62,14 @@ const CLOSE = v3(PLAZA.singerMouth.x - 80, PLAZA.singerMouth.y, 0);
 export const F10_ZONES: DocumentedZone[] = [
   atListener({
     id: 'sp.head',
-    label: 'At the listener’s point, the face to the scene front',
-    band: 'Start the ears where a standing listener’s would be — about 1.7 m (5.6 ft) up — at the listener’s point, the face toward the scene front. Label left and right.',
+    label: 'At the listener’s point, facing the scene front',
+    band: 'Start the ears where a standing listener’s would be — about 1.7 m (5.6 ft) up — at the listener’s point, facing the scene front. Label left and right.',
     type: 'spHead',
     front: 95,
     src: 'LESSON-F10',
     quote: 'Position the two ear pickup points where a listener would be, at a safe and stable head height; orient the face toward the intended front (L12); heights MEYER-MAPP',
     tendency: 'A fixed listener’s point of view over headphones: sounds at the sides and behind as well as in front. On loudspeakers it depends on the head and the processing.',
-    checks: ['Left and right labeled, the face to the scene front', 'The headphones it is made for', 'Wind on the outer ears; the stand stable'],
+    checks: ['Left and right labeled, the head facing the scene front', 'The headphones it is made for', 'Wind on the outer ears; the stand stable'],
   }),
   atListener({
     id: 'sp.seated',
@@ -102,13 +102,13 @@ export const F10_ZONES: DocumentedZone[] = [
     front: 25,
     src: 'LESSON-F10',
     quote: 'Mount a forward cardioid Mid, backward cardioid Mid and shared sideways figure-eight close together (L18)',
-    tendency: 'Front and rear, left and right decoded afterwards from three tracks — the width and the rear level adjustable. The decode must be done on purpose.',
+    tendency: 'Front and rear, left and right are decoded afterwards from three tracks, so you can still adjust the width and the rear level. The decoding must be done as a separate step.',
     checks: ['The figure-8’s positive side marked before recording', 'Three separate tracks', 'Left, right and rear following a walker'],
   }),
   {
     id: 'sp.close',
     label: 'A close mic on the singer, on its own channel',
-    band: 'A separate close mono for the front source: a handheld on a stand within about 10 cm (4 in) of the singer’s lips, aimed at them — its own channel, beside the spatial take.',
+    band: 'A separate close mono track for the front source: a handheld mic on a stand within about 10 cm (4 in) of the singer’s lips, aimed at them. Record it on its own channel, beside the spatial take.',
     kind: 'sourced',
     src: 'DPA-VOICE',
     quote: 'Vocal microphones on stage are normally used within 10 cm (Lab 5’s stage row) — the lesson L6: record a separate close source if the project needs it',
@@ -125,7 +125,7 @@ export const F10_ZONES: DocumentedZone[] = [
   {
     id: 'sp.close.e',
     label: 'A headset on the performer, on its own channel',
-    band: 'A separate close mono for the performer: a headset capsule near the corner of the mouth, placed as its maker says — its own channel, beside the spatial take.',
+    band: 'A separate close mono track for the performer: a headset capsule near the corner of the mouth, placed as its maker says. Record it on its own channel, beside the spatial take.',
     kind: 'sourced',
     src: 'DPA-VOICE',
     quote: 'the mouth-to-capsule position … must be checked (Lab 5’s headset row); the lesson L41: appropriate close microphones for intelligible live speech',
@@ -150,7 +150,7 @@ export type SpatialRig = { id: ArrayPresetId; c: Vec3; face?: number; params?: A
 export type SetupSingle = { typeId: string; zone: string };
 export type SpatialSetup = {
   id: string;
-  role: 'ONE MIC' | 'TWO MICS' | 'FARTHER BACK · STUDIO' | 'ANOTHER START';
+  role: 'ONE MIC' | 'TWO MICS' | 'FIVE MICS' | 'ANOTHER START';
   core: boolean;
   title: string;
   /** What is drawn: rigs (whole arrays) and single mics. */
@@ -174,8 +174,8 @@ export const F10_SETUPS: SpatialSetup[] = [
     rigs: [{ id: 'binaural', c: AT() }],
     singles: [],
     deliver: 'For: headphones.',
-    start: 'The ears about 1.7 m (5.6 ft) up at the listener’s point, the face to the scene front, on a stable stand.',
-    line: 'A fixed listener’s point of view with sides and behind — made for headphones.',
+    start: 'The ears about 1.7 m (5.6 ft) up at the listener’s point, facing the scene front, on a stable stand.',
+    line: 'A listener’s fixed point of view, with sound from the sides and behind — made for headphones.',
   },
   {
     id: 's.foa',
@@ -203,13 +203,13 @@ export const F10_SETUPS: SpatialSetup[] = [
   },
   {
     id: 's.50',
-    role: 'FARTHER BACK · STUDIO',
+    role: 'FIVE MICS',
     core: true,
     title: 'A five-channel array (an example layout)',
     rigs: [{ id: 'surround50', c: AT() }],
     singles: [],
     deliver: 'For: a five-speaker layout (L, C, R, Ls, Rs).',
-    start: 'Front left, center and right across the front, two surrounds behind, around the listener’s point — the spacing chosen for the place and the taste. Document each mic and its front axis.',
+    start: 'Around the listener’s point: left, center and right mics across the front, and two surround mics behind. Choose the spacing to suit the place and your taste. Document each mic and its front axis.',
     line: 'A stable front with the space around it; check the stereo and mono downmix — spaced mics can color it.',
   },
   {
@@ -221,7 +221,7 @@ export const F10_SETUPS: SpatialSetup[] = [
     singles: [],
     deliver: 'For: front and rear, decoded later — or plain stereo.',
     start: 'The cluster at the listener’s point, the front Mid toward the scene front, the figure-8’s positive side marked.',
-    line: 'Compact and adjustable after recording — the decode must be done on purpose.',
+    line: 'Compact, and adjustable after recording. Its three tracks must be decoded as a separate step.',
   },
   {
     id: 's.add',
@@ -235,7 +235,7 @@ export const F10_SETUPS: SpatialSetup[] = [
     singles: [],
     deliver: 'For: a surround layout, built from a front array and an ambience layer.',
     start: 'A front pair at the listener’s point; a wide square of figure-8s behind it, their dead sides toward the front source — an ambience layer, not a whole array.',
-    line: 'Space and reverberation behind a stable front; check the timing and the direct sound leaking into the square.',
+    line: 'Space and reverberation behind a stable front; check the timing and the direct sound leaking into the rear figure-8s.',
   },
   {
     id: 's.seated',
@@ -245,7 +245,7 @@ export const F10_SETUPS: SpatialSetup[] = [
     rigs: [{ id: 'binaural', c: AT(EAR_SEATED) }],
     singles: [],
     deliver: 'For: headphones, from a seated audience’s point of view.',
-    start: 'The ears about 1.2 m (4 ft) up, the face to the scene front.',
+    start: 'The ears about 1.2 m (4 ft) up, facing the scene front.',
     line: 'The scene from a seat: more of what is close by, less of what is beyond it.',
   },
 ];

@@ -21,7 +21,7 @@ export const HORN_MODEL: InstrumentModel = lowBrassModel(SPEC, {
     valves: 'Four rotary valves under the left hand switch extra lengths of tube in or out — and switch a double horn between its F and B♭ sides. Keep mounts and cables away from the levers.',
     leadpipe: 'Where the player’s lips buzz into the mouthpiece; the leadpipe carries the air into the valves. Nothing goes near the player’s face or this line.',
     slides: 'U-shaped tuning slides stick out of the coil; the player pulls them to tune and to empty water. No clamp or cable here.',
-    player: 'The horn player sits facing the audience. The right arm hangs at the side, the forearm forward into the bell; the left hand works the valves. Their space — and the bell’s — comes first.',
+    player: 'The horn player sits facing the audience. The right arm hangs at the side, with the forearm reaching forward into the bell; the left hand works the valves. The player’s space — and the bell’s — comes first.',
     hand: 'The right hand sits inside the bell: it supports the horn and shades the tone and the pitch; pushed farther in, it “stops” the note for a keen, metallic sound. Never move it to fit a mic.',
   },
 });

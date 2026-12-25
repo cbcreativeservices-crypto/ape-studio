@@ -21,7 +21,7 @@ export function useCymaticsEnd(visited: ReadonlySet<string>, visitsUnreadable: b
   const banked = useLabClearedUnits('cymatics');
   const completionUnreadable = useLabCompletionUnreadable();
   const units: LabEndUnit[] = CYMATICS_MODULES.map((m) => ({ id: m.id, label: m.title }));
-  if (hasCheck) units.push({ id: CYMATICS_CHECK_ROW, label: 'Check your understanding', kind: 'check', detail: 'Every answer correct — retry until you are.' });
+  if (hasCheck) units.push({ id: CYMATICS_CHECK_ROW, label: 'Check your understanding', kind: 'check', detail: 'Get every answer right — retry as often as you need.' });
   const cleared = new Set<string>(visited);
   if (hasCheck && banked.has(UNDERSTANDING_UNIT)) cleared.add(CYMATICS_CHECK_ROW);
   return {

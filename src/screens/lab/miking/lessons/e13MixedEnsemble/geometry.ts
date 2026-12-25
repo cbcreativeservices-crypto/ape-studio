@@ -67,7 +67,7 @@ export const E13_ZONES: DocumentedZone[] = [
     start: toward(CH_C, CH_MID),
     variants: ['chamber'],
     micTypeIds: PAIR_TYPES,
-    tendency: 'The whole group blended with the room. Closer tends to favor the front players; farther back, more blend and more room.',
+    tendency: 'The whole group blended with the room. Moving closer tends to favor the front players; moving back gives more blend and more room sound.',
     checks: ['Every player, quiet and loud', 'The edges and the center', 'The mono sum'],
   }),
   targetZone({
@@ -85,14 +85,14 @@ export const E13_ZONES: DocumentedZone[] = [
     start: CH_WINDS.pose,
     variants: ['chamber'],
     micTypeIds: ['arrCard'],
-    tendency: 'More of a wind line the pair loses behind the strings — and an earlier arrival than the pair, to judge in the sum.',
-    checks: ['It alone, then under the pair', 'The strings and piano next to them', 'The image and the mono sum'],
+    tendency: 'The support brings out a wind line that the pair loses behind the strings. It also hears the winds before the pair does, so check how the two sound together.',
+    checks: ['This mic alone, then blended under the pair', 'The strings and piano next to them', 'The image and the mono sum'],
     prov: ill('approached from the left, above: the lab’s cone'),
   }),
   targetZone({
     id: 'ch.spot',
     label: 'A spot on the featured cello',
-    band: 'For a featured line: about 0.6–1.2 m (2–4 ft) in front of the cello, a little above, aimed at it — brought up under the pair.',
+    band: 'For a featured line: about 0.6–1.2 m (2–4 ft) in front of the cello, a little above, aimed at it — raised from silence under the pair.',
     src: 'DPA-CELLO',
     quote: 'the cello lesson’s farther starting point: about 0.6–1.2 m in front, aimed at the cello (C09c)',
     kind: 'trial',
@@ -105,7 +105,7 @@ export const E13_ZONES: DocumentedZone[] = [
     variants: ['chamber'],
     micTypeIds: ['arrCard'],
     tendency: 'The cello’s line clearer, closer and drier; too much and it detaches from the group.',
-    checks: ['Muted, quietly supporting, then too much', 'The players beside it', 'Mono'],
+    checks: ['The spot muted, then low, then too loud', 'The players beside it', 'Mono'],
     prov: ill('in front and above: the lab’s cone'),
   }),
   mainZone({
@@ -121,13 +121,13 @@ export const E13_ZONES: DocumentedZone[] = [
     start: toward(OR_C, v3(0, -1100, -2400)),
     variants: ['orchestra'],
     micTypeIds: ['arrOmni', 'arrCard', 'arrFig8'],
-    tendency: 'A broad view of the whole orchestra with the hall. Higher tends to hear more of the back rows and the room.',
+    tendency: 'A broad view of the whole orchestra with the hall. A higher pair tends to hear more of the back rows and the room.',
     checks: ['Every section, quiet and loud', 'A stable center', 'The mono sum'],
   }),
   targetZone({
     id: 'orc.sup',
     label: 'A support over the front woodwinds',
-    band: 'A cardioid about 1–1.5 m (3–5 ft) from the flutes and oboes, above and in front, aimed across all four — on a tall stand between the string players’ music stands.',
+    band: 'A cardioid about 1–1.5 m (3–5 ft) from the flutes and oboes, above and in front, aimed across all four players — on a tall stand between the string players’ music stands.',
     src: 'DPA-MULTI',
     quote: 'directional microphones around 1 to 1.5 meters from the players, covering approximately three or four musicians (the orchestral example)',
     kind: 'sourced',
@@ -140,7 +140,7 @@ export const E13_ZONES: DocumentedZone[] = [
     variants: ['orchestra'],
     micTypeIds: ['arrCard'],
     tendency: 'More detail from four players the main pair hears as part of the blend.',
-    checks: ['It alone, then under the pair', 'The brass behind them', 'Mono'],
+    checks: ['This mic alone, then blended under the pair', 'The brass behind them', 'Mono'],
     prov: ill('approached from above and in front: the lab’s cone'),
   }),
 ];
@@ -151,7 +151,7 @@ export const E13_MODEL = ensembleModel({
   name: 'mixed classical ensemble on its stage',
   variants: [
     { id: 'chamber', label: 'A chamber group', short: 'Chamber', blurb: CH.blurb, seating: CH },
-    { id: 'orchestra', label: 'An orchestra', short: 'Orchestra', blurb: 'The chamber group’s methods at orchestra size: strings at the front, winds, brass and percussion behind, a conductor.', seating: OR },
+    { id: 'orchestra', label: 'An orchestra', short: 'Orchestra', blurb: 'The chamber group’s methods at orchestra size. The strings sit at the front, with the winds, brass and percussion behind them, and a conductor leads.', seating: OR },
   ],
   views,
   viewsByVariant: { chamber: stageViews([CH], { zMax: 3200, hMax: 3000 }), orchestra: stageViews([OR]) },
@@ -169,16 +169,16 @@ const single = (key: string, pose: MicPose, target: { x: number; y: number; z: n
 const OUT = { outriggers: true, outSpan: OUTRIGGERS.span, outU: OR_OUT_U, outTilt: 40 };
 
 export const E13_SETUPS: EnsembleSetup[] = [
-  { id: 'xy', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of the group', variants: ['chamber'], rig: chRig('xy', { angle: 90 }), mics: 'Two matched cardioid small condensers, capsules together, 90° apart, on one tall stand.', start: 'About 1.5–3 m (5–10 ft) in front and 2–2.5 m (6.5–8 ft) up; 90° to start, wider if the group sounds narrow.', line: 'A compact, stable image and a dependable mono sum; a narrower picture is not worse if it serves the music.', core: true, view: 'section' },
-  { id: 'ortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the group', variants: ['chamber'], rig: chRig('ortf'), mics: 'Two cardioid small condensers: 17 cm (6.7 in) apart, 110° between them — a fixed geometry.', start: 'About 1.5–3 m (5–10 ft) in front and 2–2.5 m (6.5–8 ft) up; move the whole pair to change its coverage, and keep its spacing — a new spacing makes a different pair.', line: 'Width from time and level. Check the players at the edges and the mono sum.', core: true, view: 'plan' },
+  { id: 'xy', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of the group', variants: ['chamber'], rig: chRig('xy', { angle: 90 }), mics: 'Two matched cardioid small condensers, capsules together, angled 90° apart, on one tall stand.', start: 'About 1.5–3 m (5–10 ft) in front and 2–2.5 m (6.5–8 ft) up; 90° to start, wider if the group sounds narrow.', line: 'A compact, stable image and a dependable mono sum; a narrower picture is not worse if it serves the music.', core: true, view: 'section' },
+  { id: 'ortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the group', variants: ['chamber'], rig: chRig('ortf'), mics: 'Two cardioid small condensers: 17 cm (6.7 in) apart, 110° between them — a fixed geometry.', start: 'About 1.5–3 m (5–10 ft) in front and 2–2.5 m (6.5–8 ft) up; move the whole pair to change its coverage, and keep its spacing — a new spacing makes a different pair.', line: 'The width comes from time and level differences between the mics. Check the players at the edges and the mono sum.', core: true, view: 'plan' },
   { id: 'ab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair in front of the group', variants: ['chamber'], rig: chRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart on one bar.', start: 'About 1.5–3 m (5–10 ft) in front and 2–2.5 m (6.5–8 ft) up; spacing, distance and height judged together.', line: 'More room and spaciousness; wide spacing can weaken the middle and change the tone in mono.', core: true, view: 'front' },
   { id: 'spot', role: 'MAIN PAIR + SOLOIST SPOT', title: 'The pair and a spot on the featured cello', variants: ['chamber'], rig: chRig('xy', { angle: 90 }), singles: [single('vc', CH_VC, VC, 'CELLO SPOT')], mics: 'The X/Y pair, plus a cardioid on its own stand for the cello.', start: 'The spot about 0.6–1.2 m (2–4 ft) in front of the cello, a little above; muted first, then raised until the line is clearer.', line: 'Supports a featured part; too much detaches it from the group. Pan it where the pair places the cello.', core: true, view: 'section' },
-  { id: 'sup', role: 'MAIN PAIR + SECTION SUPPORT', title: 'The pair and a support across the winds', variants: ['chamber'], rig: chRig('xy', { angle: 90 }), singles: [single('w', CH_WINDS.pose, CH_WINDS.target, 'WIND SUPPORT')], mics: 'The X/Y pair, plus a cardioid on a boom stand at the side, across the flute, clarinet and horn.', start: 'About 1–1.5 m (3–5 ft) from the three players, from the side and above, aimed across them.', line: 'Clearer winds behind the strings; it hears them before the pair does — judge the sum, in mono.', core: false, view: 'plan' },
+  { id: 'sup', role: 'MAIN PAIR + SECTION SUPPORT', title: 'The pair and a support across the winds', variants: ['chamber'], rig: chRig('xy', { angle: 90 }), singles: [single('w', CH_WINDS.pose, CH_WINDS.target, 'WIND SUPPORT')], mics: 'The X/Y pair, plus a cardioid on a boom stand at the side, across the flute, clarinet and horn.', start: 'About 1–1.5 m (3–5 ft) from the three players, from the side and above, aimed across them.', line: 'Clearer winds behind the strings. The support hears them before the pair does, so check the two together in mono.', core: false, view: 'plan' },
   { id: 'ms', role: 'MAIN PAIR · MID-SIDE', title: 'A Mid-Side pair in front of the group', variants: ['chamber'], rig: chRig('ms'), mics: 'A forward cardioid (Mid) with a sideways figure-8 (Side) just above it.', start: 'About 1.5–3 m (5–10 ft) in front and 2–2.5 m (6.5–8 ft) up; Left = Mid + Side, Right = Mid − Side, the width set in the matrix.', line: 'Width you can set later; the mono sum is the Mid. Keep the raw Mid and Side labeled.', core: false, view: 'plan' },
   { id: 'oab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair over the podium', variants: ['orchestra'], rig: orRig('ab', { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart, on a tall boom stand behind the podium.', start: 'Above or just behind the podium, about 3–4 m (10–13 ft) up; 40–60 cm apart to start.', line: 'A broad view of the orchestra and the hall; check the center, the spacing and mono.', core: true, view: 'section' },
-  { id: 'tree', role: 'MAIN ARRAY · THREE-OMNI TREE', title: 'A three-omni tree over the podium', variants: ['orchestra'], rig: { id: 'tree', params: { turn: 0 }, place: { c: OR_TREE, face: 0, tilt: 25 }, mount: { kind: 'boom', reach: 1600 } }, mics: 'Three omni small condensers on a T-bar: left and right 2 m (6.6 ft) apart, the center 1.5 m (4.9 ft) ahead.', start: 'Over the podium, about 3–4 m up. Left to left, right to right, the center into both, a few dB down — raised from silence until the middle fills.', line: 'A filled-in center and a broad picture; the advanced extension of the pair, where the room, the mount and the channels allow.', core: true, view: 'plan' },
-  { id: 'treeOut', role: 'MAIN ARRAY · TREE + OUTRIGGERS', title: 'The tree with two outriggers', variants: ['orchestra'], rig: { id: 'tree', params: { turn: 0, ...OUT }, place: { c: OR_TREE, face: 0, tilt: 25 }, mount: { kind: 'boom', reach: 1600 } }, mics: 'The tree, plus an omni on its own tall stand at each side, about 6.1 m (20 ft) apart.', start: 'At the tree’s height, about 1.5 m (5 ft) in front of the outer strings; added one at a time, panned for a coherent picture.', line: 'More of the width at the edges; check the center, the low notes and mono as each one comes up.', core: true, view: 'front' },
-  { id: 'osup', role: 'MAIN PAIR + SECTION SUPPORT', title: 'The pair and a support over the woodwinds', variants: ['orchestra'], rig: orRig('ab', { spacing: 500 }), singles: [single('ww', OR_WW.pose, OR_WW.target, 'WOODWIND SUPPORT')], mics: 'The spaced pair, plus one cardioid small condenser on a tall stand between the string players’ music stands.', start: 'About 1–1.5 m (3–5 ft) from the flutes and oboes, aimed across all four, raised from silence under the pair.', line: 'A named need met; the pair keeps the picture. Judge the sum, in mono.', core: true, view: 'section' },
+  { id: 'tree', role: 'MAIN ARRAY · THREE-OMNI TREE', title: 'A three-omni tree over the podium', variants: ['orchestra'], rig: { id: 'tree', params: { turn: 0 }, place: { c: OR_TREE, face: 0, tilt: 25 }, mount: { kind: 'boom', reach: 1600 } }, mics: 'Three omni small condensers on a T-bar: left and right 2 m (6.6 ft) apart, the center 1.5 m (4.9 ft) ahead.', start: 'Over the podium, about 3–4 m up. Pan the left mic left and the right mic right, and send the center mic to both sides. Raise the center from silence until the middle fills in, a few dB below the other two.', line: 'A filled-in center and a broad picture; a more advanced step up from the pair, if the room, the mount and the channel count allow it.', core: true, view: 'plan' },
+  { id: 'treeOut', role: 'MAIN ARRAY · TREE + OUTRIGGERS', title: 'The tree with two outriggers', variants: ['orchestra'], rig: { id: 'tree', params: { turn: 0, ...OUT }, place: { c: OR_TREE, face: 0, tilt: 25 }, mount: { kind: 'boom', reach: 1600 } }, mics: 'The tree, plus an omni on its own tall stand at each side, about 6.1 m (20 ft) apart.', start: 'At the tree’s height, about 1.5 m (5 ft) in front of the outer strings; added one at a time, panned for a coherent picture.', line: 'More width at the edges; check the center, the low notes and mono as each one comes up.', core: true, view: 'front' },
+  { id: 'osup', role: 'MAIN PAIR + SECTION SUPPORT', title: 'The pair and a support over the woodwinds', variants: ['orchestra'], rig: orRig('ab', { spacing: 500 }), singles: [single('ww', OR_WW.pose, OR_WW.target, 'WOODWIND SUPPORT')], mics: 'The spaced pair, plus one cardioid small condenser on a tall stand between the string players’ music stands.', start: 'About 1–1.5 m (3–5 ft) from the flutes and oboes, aimed across all four players, raised from silence under the pair.', line: 'The support adds what was missing, and the pair still gives the whole picture. Check the two together in mono.', core: true, view: 'section' },
 ];
 
 export const E13_PLACE: PlaceZone[] = [

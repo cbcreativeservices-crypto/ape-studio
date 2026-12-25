@@ -83,7 +83,7 @@ import { EQ_OTHER_BANDS_OFF } from '../fxLabConfigs';
 
 const ACTIVITY_MS = 500;
 /** PG-01: one line, on the page and in the intro card (foundationsScreenGuides.ts). */
-export const PLAYGROUND_AFTER_LINE = 'Best after Foundations of Sound; every control here was taught there';
+export const PLAYGROUND_AFTER_LINE = 'Best after Foundations of Sound, which teaches the main ideas used here';
 const SPEED_OF_SOUND = 343;
 
 type SourceKind = 'wave' | 'noise' | 'sweep';
@@ -398,13 +398,13 @@ export function FoundationsPlaygroundScreen() {
   // Predict → act → where to look; the linked views are the feedback. Filtered
   // per source so a prompt never references a control that is not on stage.
   const TRY_THIS: { when: 'wave' | 'noise' | 'sweep' | 'any'; text: string }[] = [
-    { when: 'wave', text: 'Drop a SQUARE to FIRST 3 harmonics (MORE CONTROLS in SOURCE) — predict first: do the corners get sharper or rounder? Watch WAVEFORM.' },
-    { when: 'wave', text: 'LPF 500 Hz (MORE CONTROLS › FX) on a SAW — count the spectrum lines that should survive before you look.' },
-    { when: 'wave', text: 'Flip POLARITY while playing. The drawing flips — the sound does not. Why not? Foundations of Sound, Module 10 (Phase), answers.' },
+    { when: 'wave', text: 'Pick SQUARE. Will FIRST 3 harmonics (MORE CONTROLS in SOURCE) make its corners sharper or rounder? Guess first, then tap FIRST 3 and watch WAVEFORM.' },
+    { when: 'wave', text: 'Put LPF 500 Hz (MORE CONTROLS › FX) on a SAW. Before you look at the spectrum, work out how many lines should survive.' },
+    { when: 'wave', text: 'Flip POLARITY while playing. The drawing flips — the sound does not. Why not? Module 10 (Phase) of Foundations of Sound has the answer.' },
     { when: 'wave', text: 'Double FREQ and watch the readouts: λ should halve. Does it?' },
-    { when: 'noise', text: 'Step WHITE → PINK → BROWN and watch the spectrum tilt. Which end loses energy each step?' },
-    { when: 'sweep', text: 'Listen for the moment the sweep passes the pitch of your speaking voice — then check where the level meter sits.' },
-    { when: 'any', text: 'Set LEVEL to the bottom of its range and watch all three views shrink together — same signal, three tellings.' },
+    { when: 'noise', text: 'Step from WHITE to PINK to BROWN and watch the spectrum tilt. Which end loses energy each step?' },
+    { when: 'sweep', text: 'Listen for the moment the sweep passes the pitch of your speaking voice. Does the level meter move at all as the pitch climbs?' },
+    { when: 'any', text: 'Set LEVEL to the bottom of its range and watch all three views shrink together. They show the same signal in three ways.' },
   ];
   const [tryIdx, setTryIdx] = useState(0);
   const prompts = TRY_THIS.filter((t) => t.when === 'any' || t.when === source);
@@ -702,7 +702,7 @@ export function FoundationsPlaygroundScreen() {
             (speaker-safety rules); invite. */}
         {/* Silent first step (G1): a sound-off learner can do this one. */}
         {engineReady && !everPlayed && !playing ? (
-          <Text style={styles.playNudge}>Change anything below and watch all three views answer. Press PLAY to hear it too.</Text>
+          <Text style={styles.playNudge}>Slide FREQ or LEVEL below and watch all three views change. Press PLAY to hear it too.</Text>
         ) : null}
 
         {/* TRY THIS — one prompt at a time; ↻ advances. The views themselves
@@ -738,7 +738,7 @@ export function FoundationsPlaygroundScreen() {
           <>
             <Text style={styles.caption}>
               Phase shifts and polarity flips change the DRAWING but are inaudible on a single
-              mono source; they matter when two copies collide (Foundations of Sound, Module 10: Phase).
+              mono source; they matter when two copies meet (Foundations of Sound, Module 10: Phase).
             </Text>
             {!additiveReady && engineReady ? (
               <Text style={styles.caption}>
@@ -749,14 +749,14 @@ export function FoundationsPlaygroundScreen() {
           </>
         ) : source === 'sweep' ? (
           <Text style={styles.caption}>
-            Sweeping 100 Hz → 8 kHz, repeating — listen to the pitch climb. The waveform and
-            spectrum drawings pause (a fixed frame would misrepresent a signal that never holds
-            still); watch the air motion and the level instead.
+            The sweep runs from 100 Hz to 8 kHz and repeats. Listen to the pitch climb. The waveform and
+            spectrum drawings pause (one still picture can’t show a sound that keeps
+            changing); watch the air motion instead.
           </Text>
         ) : (
           <Text style={styles.caption}>
             Noise is BROADBAND — every frequency at once, so there is no single pitch and the
-            particles jitter instead of waving. White = equal energy per Hz; pink drops 3 dB per octave;
+            particles jitter instead of moving in a steady wave. White = equal energy per Hz; pink drops 3 dB per octave;
             brown drops 6 dB per octave.
           </Text>
         )}
@@ -771,7 +771,7 @@ export function FoundationsPlaygroundScreen() {
         {/* Full honesty disclosures, verbatim (the stage badge is the condensed
             one-liner — these are the complete texts). */}
         <ConceptBadge />
-        <PlainModelNote>The waveform and spectrum are drawn from your settings, not measured: the measurement tools do the real thing.</PlainModelNote>
+        <PlainModelNote>The waveform and spectrum are drawn from your settings, not measured. To measure real sound, use the measurement tools.</PlainModelNote>
 
         {/* Retrieval BEFORE the self-report (learning pass 2026-08-31): one
             combined-context check — deliberately the null-result experiment,
@@ -784,13 +784,13 @@ export function FoundationsPlaygroundScreen() {
             question: 'A low-pass filter (LPF) cuts what lies above its cutoff. You low-pass a 290 Hz sine with the cutoff at 2 kHz. What changes?',
             options: [
               'The tone gets duller — highs are cut',
-              'Nothing — its only partial sits far below the cutoff',
-              'The pitch drops toward the cutoff',
+              'Nothing — its only frequency sits far below the cutoff',
+              'The pitch moves toward the cutoff',
             ],
             why: { 0: 'A sine has one line in the SPECTRUM. Is any of it above 2 kHz to be cut?', 2: 'A filter changes how strong each part is, not where it sits. Watch the one line stay put.' },
             correctIdx: 1,
             reveal:
-              'A pure sine has ONE partial (one frequency ingredient). A low-pass at 2 kHz cuts mostly above 2 kHz — and your sine sits far below it. Filters change a sound only when something lives near or past the cutoff. Try the same filter on a SAW and count what survives.',
+              'A pure sine has ONE partial (one frequency ingredient). A low-pass at 2 kHz cuts mostly above 2 kHz — and your sine sits far below it. A filter changes a sound only when the sound has frequencies near or past the cutoff. Try the same filter on a SAW and count what survives.',
             wrongHint: 'Look at the spectrum pane: how many lines does a sine have, and where is yours relative to 2 kHz?',
           }}
           onSolved={() => setCheckPassed(true)}

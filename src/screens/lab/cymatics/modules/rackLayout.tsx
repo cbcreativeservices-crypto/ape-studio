@@ -107,7 +107,7 @@ export function CymaticsRackLayout({
           {/* Guided-lesson entry lives at the BOTTOM (owner 2026-07-29) — the
               host's row is outside the rack, so the well carries its own. */}
           <Pressable style={styles.lessonRow} onPress={() => rack.onHelp?.(undefined)} accessibilityRole="button" accessibilityLabel="Open the guided lesson">
-            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
           </Pressable>
         </CollapsibleSection>
       </View>

@@ -868,7 +868,7 @@ function HarmonicStage({
                 </Svg>
                 {history.length === 0 ? (
                   <Text style={[styles.awaitText, { top: topH / 2 - 9 * ts, fontSize: 13 * ts }]}>
-                    {running ? 'waiting for spectrum frames…' : 'no capture — tap the display or press ▶'}
+                    {running ? 'waiting for the spectrum…' : 'the mic is off — tap the display or press ▶'}
                   </Text>
                 ) : null}
               </>
@@ -1784,8 +1784,8 @@ export function HarmonicsView({
       label: 'AXIS',
       valueLabel: axis === 'log' ? 'LOG ♪' : 'LIN',
       options: [
-        { id: 'log', label: 'LOG ♪', blurb: 'Musical spacing: every octave gets equal height, the way pitch actually works. Harmonics crowd together toward the top.' },
-        { id: 'lin', label: 'LIN', blurb: 'Equal Hz per pixel. Harmonics of one note space out EVENLY — the comb becomes obvious. Great for math, poor for music.' },
+        { id: 'log', label: 'LOG ♪', blurb: 'Musical spacing: every octave gets equal height, the way we hear pitch. Harmonics crowd together toward the top.' },
+        { id: 'lin', label: 'LIN', blurb: 'Every Hz gets equal height. Harmonics of one note are spaced EVENLY, like the teeth of a comb. That makes the math easy to see, but the musical intervals hard to see.' },
       ],
       selectedId: axis,
       onSelect: (id) => pickAxis(id as AxisMode),
@@ -1799,7 +1799,7 @@ export function HarmonicsView({
       valueLabel: view === 'model' ? 'MODEL' : 'LIVE',
       options: [
         { id: 'model', label: 'ANALYTIC MODEL', blurb: 'The textbook recipe, drawn from the math — perfectly clean, nothing measured.' },
-        { id: 'live', label: 'REAL SIGNAL', blurb: 'The microphone, analyzed live, while the phone plays just the fundamental as a pure sine (once the feedback override is on). Harmonics above it were added on the way, by the speaker or mic.' },
+        { id: 'live', label: 'REAL SIGNAL', blurb: 'The microphone, analyzed live, while the phone plays just the fundamental as a pure sine (once you check ⚠ ALLOW SPEAKER WHILE MIC IS ON in LAB NOTES). Harmonics above it were added on the way, by the speaker or mic.' },
       ],
       selectedId: view,
       onSelect: (id) => pickView(id as ViewMode),
@@ -1951,8 +1951,8 @@ export function HarmonicsView({
       </View>
       <Text style={styles.scaleNote}>
         {view === 'model'
-          ? 'Levels are the harmonics you edit, relative to model full scale (0 dB = amplitude 1). Spectrogram time is a visual sweep.'
-          : `Color intensity is relative to the selected scale. dBFS · uncalibrated. Spectrogram time → ~${trim(((HIST_COLS * SPEC_POLL_MS) / 1000).toFixed(1))} s, newest right.`}
+          ? 'Levels are those of the harmonics you edit, relative to model full scale (0 dB = amplitude 1). The line that sweeps across the spectrogram is only for show.'
+          : `Color shows level on the scale above. dBFS · uncalibrated. The spectrogram shows about ${trim(((HIST_COLS * SPEC_POLL_MS) / 1000).toFixed(1))} s, with the newest at the right.`}
       </Text>
       <Text style={styles.waveCaption}>
         {view === 'model'
@@ -1964,9 +1964,9 @@ export function HarmonicsView({
         <>
           <Text style={styles.thdnDim}>
             {showMeasures
-              ? 'THD / CREST / SLOPE read in the readouts — tap THD CALC for the calculation.'
+              ? 'THD, CREST and SLOPE are shown in the readouts — tap THD CALC for the calculation.'
               : 'Tap MEASURE to show THD, CREST and SLOPE in the readouts; THD CALC shows the calculation.'}{' '}
-            THD+N — live measurement required (the model has no noise).
+            THD+N (distortion plus noise) needs a live measurement, because the model has no noise.
           </Text>
 
           {/* HIGHLIGHT + OVERLAY toggles — they operate ON the stem editor
@@ -1988,7 +1988,7 @@ export function HarmonicsView({
           {showEnvelope ? (
             <Text style={styles.caption}>
               {slopeInfo.slope != null
-                ? `Harmonic energy ${slopeInfo.slope <= 0 ? 'decreases' : 'increases'} ≈ ${Math.abs(
+                ? `Harmonic energy ${slopeInfo.slope <= 0 ? 'decreases' : 'increases'} by about ${Math.abs(
                     slopeInfo.slope,
                   ).toFixed(1)} dB per octave (a best-fit line through the stems above the floor).`
                 : `Envelope slope — (needs at least ${MIN_SLOPE_HARMONICS} contributing harmonics above the floor).`}
@@ -2044,7 +2044,7 @@ export function HarmonicsView({
                   exact fallback. */}
               <Text style={styles.caption}>
                 {additiveReady
-                  ? `The header ▶ plays the model — output up to ${GEN_LEVEL_DB} dBFS · uncalibrated (digital output level, not dB SPL); the harmonic sum is peak-normalized inside the level cap.`
+                  ? `The header ▶ plays the model — output up to ${GEN_LEVEL_DB} dBFS · uncalibrated (digital output level, not dB SPL); if the harmonics add up to more than that, the whole sound is turned down to fit.`
                   : `The header ▶ plays a tone — output up to ${GEN_LEVEL_DB} dBFS · uncalibrated (digital output level, not dB SPL).`}
               </Text>
               <Text style={styles.lowFreqAdvisory}>{LOW_FREQ_ADVISORY}</Text>
@@ -2052,7 +2052,7 @@ export function HarmonicsView({
                 // Subtle auto-level hint — shown only while normalization is
                 // actually attenuating (norm < 1, from genStatus).
                 <Text style={styles.caption}>
-                  {`Output auto-leveled ×${additiveNorm.toFixed(2)} — normalization is holding the harmonic sum inside the level cap.`}
+                  {`Output auto-leveled ×${additiveNorm.toFixed(2)} — the app is turning the sound down so the harmonics together stay under the level limit.`}
                 </Text>
               ) : null}
               {soloN != null ? (
@@ -2061,7 +2061,7 @@ export function HarmonicsView({
                 <Text style={styles.honestyNote}>
                   {`SOLO H${soloN} · ${soloN * f0} Hz sine — one harmonic alone${
                     additiveReady
-                      ? '; the header ▶ sounds the full mixture.'
+                      ? '; the header ▶ plays the full mixture.'
                       : '; this version of the app can’t play the full mixture.'
                   }`}
                 </Text>
@@ -2079,8 +2079,8 @@ export function HarmonicsView({
             // band-limited additive synthesis of these 12 stems, live edits
             // included; above-Nyquist harmonics are omitted, never aliased.
             <Text style={styles.honestyNote}>
-              Audio = this 12-harmonic band-limited model — amplitudes and phases sound as drawn;
-              harmonics above the device Nyquist are omitted, never aliased.
+              You hear these same 12 harmonics, with the levels and phases you see drawn;
+              any harmonic above this device’s Nyquist frequency (the highest it can play) is left out, so it never comes back as a wrong frequency (aliasing).
             </Text>
           ) : modelHasOvertones && !additiveReady ? (
             // HONESTY (v2 fallback) — persistent while any overtone is
@@ -2117,9 +2117,9 @@ export function HarmonicsView({
               <Text style={styles.caption}>
                 Tap the display (or the header ▶) to start: it plays the fundamental as a sine (
                 {GEN_LEVEL_DB} dBFS) while analyzing the microphone. Real harmonic distortion from
-                the speaker and mic lines up with the markers — that is the lesson.
+                the speaker and mic lines up with the markers, so you can see which harmonics were added.
                 {!feedbackAllowed
-                  ? ' The tone stays muted for feedback safety until you switch on the override above. This lesson needs the mic to hear the speaker, so keep the volume low.'
+                  ? ' The tone stays muted for feedback safety until you check ⚠ ALLOW SPEAKER WHILE MIC IS ON above. This lesson needs the mic to hear the speaker, so keep the volume low.'
                   : ''}
               </Text>
               {liveFlags.map((f) => (
@@ -2179,8 +2179,8 @@ export function HarmonicsView({
                 </Text>
               )}
               <Text style={styles.thdnSheetNote}>
-                THD+N — live measurement required. The analytic model contains no noise, so a THD+N
-                figure here would be fabricated.
+                THD+N (distortion plus noise) needs a live measurement. The analytic model contains no noise, so a THD+N
+                figure here would be made up.
               </Text>
               <Pressable
                 style={styles.doneBtn}
@@ -2198,7 +2198,7 @@ export function HarmonicsView({
 {/* Retrieval (learning pass 2026-08-31) — NEW COPY, owner review. */}
       <CheckQuestion
         spec={{
-          question: 'You mute every EVEN harmonic. Which classic wave family is left ringing?',
+          question: 'You pick the SAW preset, then mute every EVEN harmonic. Which classic wave family is left?',
           options: [
             'The odd-only family: square and clarinet',
             'A pure sine, with one harmonic left',
@@ -2207,12 +2207,12 @@ export function HarmonicsView({
           correctIdx: 0,
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
-            1: 'A sine has only harmonic 1. Tap MUTE EVEN and count the stems that stay lit.',
-            2: 'Muting the even ones takes half of the sawtooth away. Tap MUTE EVEN and read which stems stay lit.',
+            1: 'A sine has only harmonic 1. Pick the SAW preset, tap MUTE EVEN and count the stems that stay lit.',
+            2: 'Muting the even harmonics takes half of the sawtooth’s harmonics away. Pick the SAW preset, tap MUTE EVEN and read which stems stay lit.',
           },
           reveal:
-            'Odd harmonics only (1, 3, 5…) is the hollow square/clarinet family. The saw needs BOTH families; a sine is just harmonic 1 alone.',
-          wrongHint: 'Tap MUTE EVEN and read which stems stay lit.',
+            'Odd harmonics only (1, 3, 5…) is the hollow square/clarinet family. The saw needs both odd and even harmonics; a sine is harmonic 1 alone.',
+          wrongHint: 'Pick the SAW preset, tap MUTE EVEN and read which stems stay lit.',
         }}
       />
 

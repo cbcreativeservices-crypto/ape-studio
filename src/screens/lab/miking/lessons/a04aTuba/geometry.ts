@@ -22,6 +22,6 @@ export const TUBA_MODEL: InstrumentModel = lowBrassModel(SPEC, {
     valves: 'Four piston valves under the right hand switch extra lengths of tube in or out. The fingers move on top of them all the time: keep mics and cables clear.',
     leadpipe: 'Where the player’s lips buzz into the large mouthpiece; the leadpipe carries the air into the valves. Nothing goes near the face.',
     slides: 'Tuning slides stick out of the body; the player pulls them to tune and to empty water. They bend easily: never use one to hold the tuba or a mic.',
-    player: 'The tuba player sits facing the audience, the tuba on the lap, leaning against them. Their arms, the valves and the bell’s sway come first.',
+    player: 'The tuba player sits facing the audience, the tuba on the lap, leaning against them. Keep mics, stands and cables clear of the player’s arms, the valves and the bell’s sway.',
   },
 });

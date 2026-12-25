@@ -146,16 +146,16 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={2}>
         <Do parts={['Press OPEN DOOR.', 'Read the three cards, then the log under RESULT.', 'Press CLOSE DOOR and read card 1 again.']} />
-        <P>The event asks for files by name. Its two parts are called layers: the door and the latch rattle. The strip under the picture shows the rattle start one second later. The scene connection is where the game posts the event. Closing the door posts the same event, and the door layer asks for a second file.</P>
+        <P>The event asks for files by name. Its two parts are called layers: the door and the latch rattle. On the strip under the picture, the rattle starts one second later. The scene connection is where the game posts the event. Closing the door posts the same event, and the door layer asks for a second file.</P>
         <ChainCards chain={doorChain(shownMissing, { closing })} posted={posted} doorWord={doorWord(s)} />
         <ActivityLog state={s} lines={5} />
       </Step>
       <Step n={3}>
         <Do>Now go to the TROUBLESHOOT card in step 4. Start the fault, then find the broken link.</Do>
-        <P>In the log, GAME lines show that the game asked. START lines show which layers played. A FAULT line names what stopped a layer.</P>
+        <P>In the log, GAME lines show what the game asked for. START lines show which layers played. A FAULT line names what stopped a layer.</P>
         {/* owner 2026-11-21: "build the second-pass collapse fixes too": the mistake starts CLOSED. */}
         <CollapsibleSection title="COMMON MISTAKE" startOpen={false}>
-          <Note tone="mistake">Confusing importing a sound with implementing its behavior. A file in a folder is only an asset until an event uses it.</Note>
+          <Note tone="mistake">Thinking that importing a sound also sets its behavior. A file in a folder is only an asset until an event uses it.</Note>
         </CollapsibleSection>
       </Step>
       <Step n={4}>
@@ -175,7 +175,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
           }}
           hints={[
             'Press the door key and read the newest lines of the log. Is the event posted?',
-            'A FAULT line names a file. Find that name on the EVENT card, and compare it with FILE on the asset record card.',
+            'A FAULT line names a file. Find that name on the EVENT card, and compare it with FILE on the ASSET RECORD card.',
             'Open DOOR FILE in the dock and choose the file that is in the build. Then press the door key again.',
           ]}
           why="The event was posted every time, so the scene connection was fine. The event asked for a file name that the build does not contain, so the door layer could not play. Only the rattle layer played. Importing the right file is not enough: the event has to point at it."

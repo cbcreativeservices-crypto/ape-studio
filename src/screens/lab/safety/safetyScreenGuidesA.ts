@@ -34,11 +34,11 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
     control: [
       'TRY IT: six cards. Tap an answer to see its reason; once you find the right one, every reason shows.',
       'A card marked STOP-WORK DECISION is one where a wrong answer puts people at risk; its reason shows in a red STOP WORK box. A dangerous pick on any other card shows the same box.',
-      'QUICK CHECKS: four at the end of the page. A wrong answer explains itself and never locks.',
+      'QUICK CHECKS: four at the end of the page. After a wrong answer you see why it is wrong, and you can try again.',
     ],
     changes: [
       'The strongest control that fits comes first: rerouting the cable is stronger than a sign or boots.',
-      'An unknown overhead attachment is potentially fatal with an unknown likelihood, so the answer is hold, keep people out from below, and refer it.',
+      'An unknown overhead attachment is potentially fatal, and how likely it is to fail is unknown, so the answer is to hold the work, keep everyone out of the area below, and refer it to a qualified person.',
       'Answer every card and every quick check correctly and the lesson counts as done.',
     ],
     teaches: [
@@ -47,7 +47,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       'Training is not authorization: knowing about a task does not make you the person approved to do it.',
     ],
     tryThis: [
-      'On “Heavy case beside the exit”, pick the sign and read the STOP WORK box: a required exit is cleared, never signed around.',
+      'On “Heavy case beside the exit”, pick the sign and read the STOP WORK box: a required exit must be cleared; a sign is never enough.',
       'On “A crew member offers to fix it”, compare “Let them” with the right answer: what is missing is authorization, not knowledge.',
     ],
   },
@@ -63,19 +63,19 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       'Six status tags: PATH, LISTENER, ROUTING, TEST, LIMITER and PERFORMER. Below, the AUDIENCE AREA: speakers, SPEAKER ZONE, audience and QUIET ZONE. The KEY names every part.',
     ],
     control: [
-      'TRY IT: eight cards, one moment of a fictional soundcheck each. Tap an answer to see its reason.',
-      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: three at the end of the page; a wrong answer never locks.',
-      'No sound plays on this page; the meter is a picture, not a level.',
+      'TRY IT: eight cards, each one moment of a fictional soundcheck. Tap an answer to see its reason.',
+      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: three at the end of the page; after a wrong answer you can try again.',
+      'No sound plays on this page; the meter is only a picture and does not measure a level.',
     ],
     changes: [
-      'In any order: “Starting condition” sets PATH, LISTENER and the meter; “Verifying the signal” sets ROUTING; “Before a test signal on stage” sets TEST and PERFORMER.',
-      'With all three right, LISTENER reads WEARING again and LIMITER reads CONFIGURED; add “Bringing the mix up” and SETTING UP becomes LISTENING.',
+      '“Starting condition” sets PATH, LISTENER and the meter; “Verifying the signal” sets ROUTING; “Before a test signal on stage” sets TEST and PERFORMER.',
+      'With all three right, in any order, LISTENER reads WEARING again and LIMITER reads CONFIGURED. Get “Bringing the mix up” right too, and STATUS goes from SETTING UP to LISTENING.',
       'The meter is a relative model only: it never tells you the level at anyone’s ear.',
     ],
     teaches: [
-      'Start muted and down, verify on meters or your own controlled listening, and warn people before any test signal.',
-      'On a spike: mute at once, warn, find the cause and re-verify before resuming.',
-      'An audience is protected by design, distance, monitoring, quiet zones and hearing protection together.',
+      'Start with the outputs muted and turned down, check the signal on meters or by your own controlled listening, and warn people before any test signal.',
+      'On a spike: mute at once, warn the people affected, find the cause and re-verify before resuming.',
+      'An audience is protected by several things together: good system design, distance, monitoring, quiet zones and hearing protection.',
     ],
     tryThis: [
       'Answer “Verifying the signal” first: only ROUTING turns green. Then answer “Starting condition”: PATH reads MUTED, LISTENER reads NOT WEARING and the meter reads LOW.',
@@ -86,7 +86,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
   // ── Lesson 4 · Protective equipment and tool safety ────────────────────
   s04_ppe_tools: {
     intro: {
-      learning: 'Why protective equipment comes after the task is controlled, how it must match the hazard and fit, and how to choose, check and retire a cutting tool.',
+      learning: 'Why protective equipment comes after the task is controlled, how it must match the hazard and fit the wearer, and how to choose, check and retire a cutting tool.',
       start: 'Look at THE DRAWING: six task panels, still empty, and the TOOL TRAY. Then answer the first of the TASK CARDS and watch its panel fill in.',
     },
     seeing: [
@@ -95,10 +95,10 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
     ],
     control: [
       'TRY IT holds the TASK CARDS, six fictional tasks, and the TOOL CHECK, two cards: a cable tie to cut and a damaged cutter. Tap an answer to see its reason.',
-      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: four at the end of the page; a wrong answer never locks.',
+      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: four at the end of the page; after a wrong answer you can try again.',
     ],
     changes: [
-      'Each pick shows its reason. One choice on each card fits; the wrong ones miss protection, pick the wrong kind, use damaged gear or use PPE in place of a control.',
+      'Each pick shows its reason. One choice on each card fits; the wrong ones leave protection out, use the wrong kind, use damaged gear, or use PPE (protective equipment) in place of a control.',
       'Answer every card and every quick check correctly and the lesson counts as done.',
     ],
     teaches: [
@@ -115,7 +115,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
   // ── Lesson 5 · Lifting and moving audio equipment ──────────────────────
   s05_lifting: {
     intro: {
-      learning: 'How to plan a move from the load, the route, the destination and the help available, and why no number makes a load right for one person to lift alone.',
+      learning: 'How to plan a move from the load, the route, the destination and the help available, and why the weight alone never shows that one person can lift a load.',
       start: 'Look at THE DRAWING: the load-in map and five equipment cards with illustrative masses. Then plan the move on “Microphone case, 8 kg / 18 lb”, the first card under TRY IT.',
     },
     seeing: [
@@ -124,10 +124,10 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
     ],
     control: [
       'TRY IT: eight cards, each one item or moment of the load-in. Tap an answer to see its reason.',
-      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: four at the end of the page; a wrong answer never locks.',
+      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: four at the end of the page; after a wrong answer you can try again.',
     ],
     changes: [
-      'Each pick shows its reason. The plan decides, not the number: shape, grips, route, destination, aids and people all count.',
+      'Each pick shows its reason. The weight alone does not decide the plan: shape, grips, route, destination, aids and people all count.',
       'Answer every card and every quick check correctly and the lesson counts as done.',
     ],
     teaches: [
@@ -152,9 +152,9 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       'AFTER shows each one resolved. The ROUTE CHECK box says what each view blocks or keeps clear; the KEY names every part.',
     ],
     control: [
-      'BEFORE and AFTER: the two keys above THE DRAWING switch the view.',
+      'BEFORE and AFTER: the two buttons above THE DRAWING switch the view.',
       'TRY IT: eight cards, each one problem on the plan. Tap an answer to see its reason.',
-      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: three at the end of the page; a wrong answer never locks.',
+      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: three at the end of the page; after a wrong answer you can try again.',
     ],
     changes: [
       'In BEFORE, the ROUTE CHECK reads BLOCKS EXIT and BLOCKS ACCESS. In AFTER, the exit path and the step-free route are continuous and read CLEAR.',
@@ -162,37 +162,37 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
     ],
     teaches: [
       'Removing a hazard from the path works better than signs and tape.',
-      'A required exit is cleared, never signed around, the whole time people are present.',
+      'A required exit must be kept clear the whole time people are present; a sign is never enough.',
       'Check every fix against the exit and the accessible route: a fix must not create a new obstruction.',
     ],
     tryThis: [
       'Switch to AFTER and follow the STEP-FREE ROUTE from the ENTRANCE to the AISLE: nothing narrows it.',
-      'On “A reroute that crosses the exit”, accept it first and read why, then look at the ROUTE CHECK in BEFORE.',
+      'On “A reroute that crosses the exit”, accept it first and read why that is wrong, then look at the ROUTE CHECK in BEFORE.',
     ],
   },
 
   // ── Lesson 8 · Loading docks, transport and road cases ─────────────────
   s08_docks_transport: {
     intro: {
-      learning: 'How to move heavy cases from a stage door to a truck around vehicles, dock edges and ramps, and why slower and clear is better than fast.',
+      learning: 'How to move heavy cases from a stage door to a truck around vehicles, dock edges and ramps, and why a slower, clear route is better than a fast one.',
       start: 'Look at THE DRAWING: the route from the STAGE DOOR to the TRUCK, with the PEDESTRIAN LANE beside the LIFT-TRUCK LANE. Then answer “Stage door: a wobbling caster”, the first card.',
     },
     seeing: [
-      'THE DRAWING: the route from the STAGE DOOR down the CORRIDOR, across the DOCK to the RAMP and the TRUCK. The case waits by the door: CASE: WOBBLY CASTER.',
+      'THE DRAWING: the route from the STAGE DOOR down the CORRIDOR, across the DOCK to the RAMP and the TRUCK. The case by the door is labeled CASE: WOBBLY CASTER.',
       'A PEDESTRIAN LANE with the CREW runs beside a LIFT-TRUCK LANE with its OPERATOR. The DOCK EDGE drops to the yard; the DOWNHILL PATH shows where a rolling case would go. The KEY names each part.',
     ],
     control: [
-      'TRY IT: eight cards, each one zone or moment on the route. Tap an answer to see its reason. There is no time score.',
-      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: three at the end of the page; a wrong answer never locks.',
+      'TRY IT: eight cards, each one zone or moment on the route. Tap an answer to see its reason. Your time is not scored.',
+      'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: three at the end of the page; after a wrong answer you can try again.',
     ],
     changes: [
       'Each pick shows its reason. The right answer keeps people out of harm’s way even when it is slower: another route, a later slot, more crew or a better aid.',
       'Answer every card and every quick check correctly and the lesson counts as done.',
     ],
     teaches: [
-      'People and vehicles stay separated; a crossing is agreed with the operator.',
-      'No one stands below a heavy rolling case, and no one uses a body to stop a runaway load.',
-      'A defective caster or an unsecured load stops the move until there is a better way.',
+      'People and vehicles stay separated; cross only after the operator has seen you and signals that you may.',
+      'No one stands below a heavy rolling case, and no one uses their body to stop a runaway load.',
+      'A defective caster stops the move until the case is fixed or moved another way. An unsecured load stops it until the responsible person has secured the load.',
     ],
     tryThis: [
       'Find the DOWNHILL PATH on THE DRAWING, then answer “On the loading ramp” and read why the third crew member helps from the side.',

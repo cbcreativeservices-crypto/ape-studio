@@ -34,8 +34,8 @@ const PARTS: { id: Part; name: string; short: string; blurb: string }[] = [
   { id: 'A', name: 'A · The whole tone', short: 'A TONE', blurb: 'Two identical steps from C reach the pure major third E. What is one step?' },
   { id: 'B', name: 'B · The fifth', short: 'B FIFTH', blurb: 'Four identical fifths reach that same E two octaves up. What is one fifth?' },
   { id: 'C', name: 'C · Find it yourself', short: 'C FIND', blurb: 'Narrow the fifth until four of them make a pure 5:4 major third.' },
-  { id: 'D', name: 'D · The scale', short: 'D SCALE', blurb: 'Every pitch from the same tempered fifth, folded into one octave.' },
-  { id: 'E', name: 'E · The wolf', short: 'E WOLF', blurb: 'Where the discrepancy went: the closing interval of a twelve-note chain.' },
+  { id: 'D', name: 'D · The scale', short: 'D SCALE', blurb: 'Every pitch from the same tempered (narrowed) fifth, folded into one octave.' },
+  { id: 'E', name: 'E · The wolf', short: 'E WOLF', blurb: 'Where the leftover went: the closing interval of a twelve-note chain.' },
 ];
 const RAIL_H = 110;
 
@@ -227,7 +227,7 @@ export function Ch9Meantone({ ctx }: ChapterProps) {
           playTray({
             player: ctx.player, last, setLast,
             clips: [
-              { id: 'normal', label: 'NORMAL FIFTH G♯–D♯', make: () => renderNotes([gSharp, normalFifthFrom(gSharp)], 1.6, 'rich'), name: 'normal meantone fifth', blurb: `${wolf.normalFifthCents.toFixed(2)} ¢ — the fifth every other step of the chain uses.` },
+              { id: 'normal', label: 'NORMAL FIFTH G♯–D♯', make: () => renderNotes([gSharp, normalFifthFrom(gSharp)], 1.6, 'rich'), name: 'normal meantone fifth', blurb: `${wolf.normalFifthCents.toFixed(2)} ¢ — the fifth that all the other steps in the chain use.` },
               { id: 'wolf', label: 'WOLF G♯–E♭', make: () => renderNotes([gSharp, eFlatAbove], 1.6, 'rich'), name: 'wolf fifth', blurb: `${wolf.wolfCents.toFixed(2)} ¢ — ${wolf.widerThanNormalBy.toFixed(2)} ¢ wider than a normal fifth.` },
             ],
             short: (c) => c.label.split(' ')[0],
@@ -243,14 +243,14 @@ export function Ch9Meantone({ ctx }: ChapterProps) {
   const caption: Record<Part, string> = ctx.mathView ? {
     A: 'Two identical steps ×t from C reach the pure E 5/4 on the rail. Ride PART to move on when you have the whole tone.',
     B: 'Four identical fifths ×g, each folded, land on that same E. PLAY the pure fifth against the meantone fifth.',
-    C: 'Ride FIFTH until the two compared harmonics meet — four fifths, two octaves down, on 5/4. The lane snaps gently near ⁴√5; SHOW ME lands it; double-tap the lane for 700 ¢.',
+    C: 'Ride FIFTH until the two compared harmonics meet — four fifths, two octaves down, on 5/4. The lane snaps gently near ⁴√5. SHOW ME sets it there for you. Double-tap the lane for 700 ¢.',
     D: 'Ride NOTES to reveal the scale one pitch at a time — each from the same tempered fifth, folded. ▶ SCALE plays what is revealed.',
     E: 'The chain E♭ … G♯ on the rail: eleven normal fifths and one closing interval between the two red notes. PLAY a normal fifth, then the wolf.',
   } : {
     // BASIC (D62 TU-01): the same moves, no algebra.
     A: 'Two equal steps from C reach the pure E 5/4 on the rail, so D sits exactly halfway. Ride PART to move on.',
     B: 'Four equal fifths, each folded back into the octave, land on that same E. PLAY the pure fifth against the meantone fifth.',
-    C: 'Ride FIFTH until the two compared harmonics meet: four fifths, two octaves down, on a pure third. The lane snaps gently near it; SHOW ME lands it; double-tap the lane for 700 ¢.',
+    C: 'Ride FIFTH until the two compared harmonics meet: four fifths, two octaves down, on a pure third. The lane snaps gently near the right fifth. SHOW ME sets it for you. Double-tap the lane for 700 ¢.',
     D: 'Ride NOTES to reveal the scale one pitch at a time — each from the same tempered fifth, folded. ▶ SCALE plays what is revealed.',
     E: 'The chain E♭ … G♯ on the rail: eleven normal fifths and one closing interval between the two red notes. PLAY a normal fifth, then the wolf.',
   };
@@ -259,7 +259,7 @@ export function Ch9Meantone({ ctx }: ChapterProps) {
     <TuningRackLayout ctx={ctx} rack={{ size: 'M', initialParam: 'part', hideDragTag: true, bezel, stage, params }} caption={caption[part]}>
       {ctx.mathView ? (
         <>
-          <Lead>Quarter-comma meantone: narrow every fifth slightly so that selected major thirds become pure 5:4 — and see where the discrepancy goes instead.</Lead>
+          <Lead>Quarter-comma meantone: narrow every fifth slightly so that selected major thirds become pure 5:4 — and see where the leftover mismatch goes.</Lead>
           <Body>Five short parts, in order: the whole tone, the fifth it implies, a slider to find that fifth yourself, the scale it builds, and the wolf that closes it.</Body>
         </>
       ) : (
@@ -284,9 +284,9 @@ export function Ch9Meantone({ ctx }: ChapterProps) {
             ]}
           /> : <Body>{MATH_HINT}</Body>}
           <Card>
-            <Eyebrow>HALFWAY — MULTIPLICATIVELY, NOT IN HERTZ</Eyebrow>
+            <Eyebrow>HALFWAY BY RATIO, NOT BY HERTZ</Eyebrow>
             <MathLine>C {root.toFixed(2)} Hz · D {hz(MEANTONE_TONE.numericRatio).toFixed(2)} Hz · E {hz(1.25).toFixed(2)} Hz</MathLine>
-            <Body>The arithmetic midpoint between C and E would be {((root + hz(1.25)) / 2).toFixed(2)} Hz — a different, wrong place. D is halfway multiplicatively: the same ratio on both sides.</Body>
+            <Body>The midpoint in hertz between C and E would be {((root + hz(1.25)) / 2).toFixed(2)} Hz, which is the wrong place. D is halfway by ratio: C to D and D to E are the same ratio.</Body>
           </Card>
         </>
       ) : null}
@@ -331,7 +331,7 @@ export function Ch9Meantone({ ctx }: ChapterProps) {
             <MathLine>four fifths: g⁴ = {Math.pow(slider.g, 4).toFixed(6)}</MathLine>
             <MathLine>÷ 4 (two octaves down): g⁴/4 = {slider.third.toFixed(6)} → {slider.thirdCents.toFixed(2)} ¢</MathLine>
             <MathLine emphasis>{exact ? 'g⁴/4 = 5/4 — the major third is pure' : `vs 5/4 at ${JUST_MAJOR_THIRD.cents.toFixed(2)} ¢: ${slider.err > 0 ? '+' : ''}${slider.err.toFixed(2)} ¢ ${slider.err > 0 ? 'wide' : 'narrow'}`}</MathLine>
-          </Card> : <Body>{exact ? 'The third is pure: four of your fifths land exactly on 5/4.' : `Your third is ${Math.abs(slider.err).toFixed(2)} ¢ ${slider.err > 0 ? 'wide' : 'narrow'} of pure.`}</Body>}
+          </Card> : <Body>{exact ? 'The third is pure: four of your fifths land exactly on 5/4.' : `Your third is ${Math.abs(slider.err).toFixed(2)} ¢ ${slider.err > 0 ? 'wider' : 'narrower'} than pure.`}</Body>}
         </>
       ) : null}
 
@@ -349,7 +349,7 @@ export function Ch9Meantone({ ctx }: ChapterProps) {
 
       {part === 'E' ? (
         <>
-          <Eyebrow>THE WOLF FIFTH · CHAIN E♭ … G♯ (ONE SELECTED MAPPING)</Eyebrow>
+          <Eyebrow>THE WOLF FIFTH · CHAIN E♭ … G♯ (ONE POSSIBLE LAYOUT)</Eyebrow>
           <Card>
             <Text style={styles.chain}>{MEANTONE_WOLF_CHAIN.join(' → ')} ⟶ (E♭)</Text>
             {ctx.mathView ? (
@@ -368,20 +368,20 @@ export function Ch9Meantone({ ctx }: ChapterProps) {
           </Card>
           {/* owner 2026-11-21: "build the second-pass collapse fixes too": the reading beside the task starts CLOSED, one tap away, every word kept. */}
           <CollapsibleSection title="MORE DETAIL · WHERE THE WOLF GOES" startOpen={false}>
-            <Body>The discrepancy has not disappeared. This twelve-note layout concentrates it into the closing interval. Other chains and spellings put the wolf between other named notes — its location is a choice, not a law.</Body>
+            <Body>The leftover has not disappeared. This twelve-note layout puts it into the closing interval. Other chains and spellings put the wolf between other named notes, so the tuner can choose where it goes.</Body>
           </CollapsibleSection>
-          <Body>Quarter-comma meantone narrows ordinary fifths so selected major thirds become pure. A finite twelve-note layout still contains a severe closing interval — and not every major third in every key is pure.</Body>
+          <Body>Quarter-comma meantone narrows ordinary fifths so selected major thirds become pure. With only twelve notes, one closing interval is still badly out of tune, and not every major third in every key is pure.</Body>
           {/* NEW COPY — targets "meantone makes every interval pure". */}
           <UnderstandingCheck
-            question="In quarter-comma meantone, what is given up so that selected major thirds can be a pure 5/4?"
+            question="In quarter-comma meantone, what has to change so that selected major thirds can be a pure 5/4?"
             options={['Every ordinary fifth is narrowed by about 5.4 ¢', 'The octave is stretched slightly wider than 2:1', 'Nothing — every interval in the system is pure', 'The major thirds are made wider than 5/4']}
             correct={0}
             explain={`Each ordinary fifth is narrowed by a quarter of the syntonic comma (≈ ${(PURE_FIFTH.cents - MEANTONE_FIFTH.cents).toFixed(2)} ¢) so that four of them reach a pure 5/4 — and one closing fifth, the wolf, absorbs what is left.`}
             wrong={[
               undefined,
-              'The octave stays exactly 2:1 — every ÷2 in the derivation was exact. It is the FIFTH that is tempered.',
-              `Look at the wolf: ${wolf.wolfCents.toFixed(2)} ¢. The discrepancy did not vanish — it was spread as narrow fifths and dumped into one closing interval.`,
-              'Backwards — the thirds are the thing being made PURE (5/4). It is the fifths that move, and they move narrower.',
+              'The octave stays exactly 2:1, and every fold divides by exactly 2. It is the FIFTH that is narrowed.',
+              `Look at the wolf: ${wolf.wolfCents.toFixed(2)} ¢. The mismatch did not vanish: eleven fifths are a little narrow, and one closing interval is far too wide.`,
+              'It is the other way around: the thirds are made PURE (5/4). The fifths are what change, and they get narrower.',
             ]}
           />
         </>

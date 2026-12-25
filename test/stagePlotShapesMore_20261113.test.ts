@@ -15,6 +15,8 @@
  *
  * Tests that read source normalise CRLF (ratchet).
  * Run: node --test --test-timeout=120000 test/stagePlotShapesMore_20261113.test.ts
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -185,7 +187,7 @@ describe('wings are an option of a rectangle or a thrust', () => {
     const plot = spPlotDoc(thrustWings());
     assert.equal(plot.sizeNote, '24 ft × 16 ft (confirmed); thrust 10 ft × 8 ft; wings 6 ft each');
     const shapeLine = plot.legend.find((l) => /^Thrust stage/.test(l));
-    assert.equal(shapeLine, 'Thrust stage: a tongue 10 ft wide and 8 ft deep reaches into the audience from the middle of the front edge, so the audience is on three sides of it. The wings (6 ft wide each) are drawn dashed at each side. What stands there is out of the audience’s sight, off the performance area, and still on the plot.');
+    assert.equal(shapeLine, 'Thrust stage: a tongue 10 ft wide and 8 ft deep reaches into the audience from the middle of the front edge, so the audience is on three sides of it. The wings (6 ft wide each) are drawn with dashed lines at each side. Anything there is off the performance area and usually out of the audience’s sight, but it is still on the plot.');
     const d = plot.deck;
     assert.ok(d);
     assert.equal(d.shape, 'thrust');
@@ -205,10 +207,10 @@ describe('wings are an option of a rectangle or a thrust', () => {
     // with no sizes the note says what is drawn
     const plain = spPlotDoc(M.spSetStageShape(tpl('four-piece', 'p-tw2'), { shape: 'thrust', wings: true }));
     assert.equal(plain.sizeNote, 'Not to scale; a thrust reaches into the audience at the front, with wings at each side');
-    assert.ok(plain.legend.some((l) => /Its size is not given: it is drawn at a usual size\. The wings are drawn dashed/.test(l)));
+    assert.ok(plain.legend.some((l) => /Its size is not given, so it is drawn at a typical size\. The wings are drawn with dashed lines/.test(l)));
     // a thrust with sizes and wings with none
     const half = spPlotDoc(M.spSetStageShape(sized(tpl('four-piece', 'p-tw3'), 24, 16), { shape: 'thrust', thrustWidth: 10, thrustDepth: 8, wings: true }));
-    assert.equal(half.sizeNote, '24 ft × 16 ft (confirmed); thrust 10 ft × 8 ft; wings drawn at a usual width');
+    assert.equal(half.sizeNote, '24 ft × 16 ft (confirmed); thrust 10 ft × 8 ft; wings drawn at a typical width');
   });
 
   it('a thrust with wings: the HTML sheet, the export preview and the PDF draw the tongue and both wings', () => {
@@ -505,7 +507,7 @@ describe('on the phone, a name never crosses the stage’s edge (owner 2026-11-1
     // owner 2026-11-13: build the remaining held items: performers shown by
     // initials are counted too, and the words say why, truly
     assert.match(area, /\{leftOut > 0 \|\| codesOut > 0 \|\| crowded > 0 \|\| numbersOut > 0 \|\| peopleOut > 0 \|\| shortNames\.count > 0 \? \(/);
-    assert.match(area, /no channel number or mix code: there is no clear spot beside \$\{numbersOut === 1 \? 'its' : 'their'\} own symbol, inside the stage\./);
+    assert.match(area, /no channel number or mix code: there is no clear spot inside the stage beside \$\{numbersOut === 1 \? 'its symbol' : 'their symbols'\}\./);
   });
 });
 

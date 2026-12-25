@@ -50,22 +50,22 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
   // ── LESSON 1 · MEET THE MICROPHONE TYPES ─────────────────────────────────
   types: {
     intro: {
-      learning: 'Builds on Microphone Principles: the main microphone families, and why some names say how a mic turns sound into signal while others only describe its design or body.',
+      learning: 'This follows Microphone Principles. It covers the main microphone families, and why some names say how a mic turns sound into signal while others only describe its design or body.',
       start: 'Read the Moving-Coil Dynamic card down to IMPORTANT LIMITATION. Then tap COMPARE (Moving-Coil Dynamic stays as your first pick), tap Condenser, and read the two cards side by side.',
     },
     seeing: [
       'Twelve mic photos in two groups. HOW IT WORKS INSIDE: Moving-Coil Dynamic, Condenser, Electret Condenser, Ribbon. SHAPE OR JOB: eight named for their body or use, from Large-Diaphragm to Contact.',
-      'The banner under the card: the groups are not equivalent categories (a shotgun is usually a condenser).',
-      'The card below gives WHAT IT IS, MAJOR CHARACTERISTICS, TYPICAL APPLICATIONS and IMPORTANT LIMITATION.',
+      'The banner under the card explains that one mic can be in both groups: a shotgun is usually a condenser inside.',
+      'The card gives WHAT IT IS, MAJOR CHARACTERISTICS, TYPICAL APPLICATIONS and IMPORTANT LIMITATION.',
     ],
     control: [
       'Tap a mic in either group to show its card. Moving-Coil Dynamic shows first.',
-      'Tap COMPARE: the mic on show stays as your first pick; tap a second to see the two cards side by side. Tap COMPARING to go back to one card.',
+      'Tap COMPARE: the mic you are viewing stays as your first pick. Tap a second mic to see the two cards side by side. Tap COMPARING to go back to one card.',
       'Tap the photo on a card (⤢) to see it bigger.',
       'Tap NEXT: CHARACTERISTICS THAT MATTER › at the bottom, or use the strip under the title, to move between modules. Tap the readout in the strip for the list of modules. ‹ leaves the lab.',
     ],
     changes: [
-      'The card follows the mic you tap, and scrolls into view. Its class line names its group: HOW IT WORKS INSIDE when the name is about the parts inside, or SHAPE OR JOB when it’s about the body around them.',
+      'The card follows the mic you tap, and scrolls into view. The line under the mic’s name gives its group: HOW IT WORKS INSIDE when the name is about the parts inside, or SHAPE OR JOB when it’s about the body around them.',
       'In COMPARE, a third pick replaces the older of your two; tapping a picked mic again takes it out.',
       'Every card ends on a limitation, because no type is best at everything.',
     ],
@@ -75,7 +75,7 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
       'Every type trades something away, so the job decides which trade you can accept.',
     ],
     tryThis: [
-      'Tap Shotgun / Interference-Tube: its class reads SHAPE OR JOB, and WHAT IT IS puts a condenser capsule behind the tube.',
+      'Tap Shotgun / Interference-Tube: the line under its name reads SHAPE OR JOB, and WHAT IT IS puts a condenser capsule behind the tube.',
       'COMPARE Moving-Coil Dynamic with Condenser: passive and rugged against powered and detailed. Each one’s limitation is the other’s strength.',
       'Tap Contact: it senses vibration through the surface it touches, not sound in the air. Read its limitation: the tone is different.',
     ],
@@ -88,19 +88,19 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
       start: 'Polar pattern shows first; read its card. Then tap Sensitivity and Maximum SPL in turn: one is about output, the other about how loud a source the mic can take.',
     },
     seeing: [
-      'Sixteen characteristic chips, from Polar pattern to Environmental suitability, sit beside a condenser photo in four small groups: HOW IT HEARS, LEVEL AND NOISE, POWER AND CABLE, SIZE AND BUILD.',
-      'The card below names the one you picked and why it matters when you choose a mic. Some cards add an amber warning, such as “Flat is not synonymous with better.”',
+      'Sixteen characteristic chips, from Polar pattern to Environmental suitability, in four small groups beside a condenser photo: HOW IT HEARS, LEVEL AND NOISE, POWER AND CABLE, SIZE AND BUILD.',
+      'The card below names the one you picked and why it matters when you choose a mic. Some cards add an amber warning, such as “Flat does not automatically mean better.”',
     ],
     control: [
       'Tap any chip to show its card. Polar pattern shows first.',
       'Tap NEXT: POLAR PATTERN SELECTION ›, or use the strip under the title, to move between modules.',
     ],
     changes: [
-      'Each card answers one question: what does this characteristic change about the job? It’s not about how the mic is built.',
-      'The amber warnings correct common beliefs: higher sensitivity is not automatically better, and a flat response is not automatically better either.',
+      'Each card answers one question: why does this characteristic matter when you choose a mic for a job?',
+      'The amber warnings correct two common beliefs: that higher sensitivity is always better, and that a flat response is always better.',
     ],
     teaches: [
-      'Many characteristics drive a selection, far more than “dynamic or condenser.”',
+      'A mic choice depends on many characteristics, far more than “dynamic or condenser” can tell you.',
       'Self-noise, Signal-to-noise ratio and Equivalent noise level state the same thing, the mic’s own hiss, three ways.',
       'The best number on paper isn’t always the right one: each characteristic matters only as much as the job needs it.',
     ],
@@ -118,28 +118,28 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
       start: 'Cardioid shows first. Find the Wedge monitor straight behind the mic and read its tag. Then tap Hypercardioid and Figure-8 and watch that tag change.',
     },
     seeing: [
-      'You’re looking down on a stage vocal mic aimed at the singer. On the ring: Singer · wanted, Drum kit, Audience, Wedge monitor, Reflective wall, HVAC vent.',
-      'Amber outline: your pattern. Dotted ring: full pickup. “Top view · directions only, not to scale”: teaching shapes, not a real mic’s chart.',
+      'You’re looking down on a stage vocal mic aimed at the singer. Around the mic: Singer · wanted, Drum kit, Audience, Wedge monitor, Reflective wall, HVAC vent.',
+      'Amber outline: your pattern. Dotted ring: full pickup. “Top view · directions only, not to scale”: these are teaching shapes, not a real chart.',
       'Tags: ✓ good, ⚠ a problem, △ partial. Singer: ✓ picked up or ⚠ missed. The rest: ⚠ picked up or ✓ rejected.',
     ],
     control: [
       'Tap a pattern chip: Omni, Cardioid (shown first), Supercardioid, Hypercardioid or Figure-8.',
-      'Under WHY DID YOU CHOOSE …?, tap the reason that fits your pattern. The line under it says whether that reason belongs to this pattern or points to another. A new pattern clears the reason.',
+      'Under WHY WOULD YOU CHOOSE …?, tap the reason that fits your pattern. The line under it says whether that reason belongs to this pattern or points to another. A new pattern clears the reason.',
       'Tap NEXT: FREQUENCY RESPONSE & TONAL CHARACTER ›, or use the strip, to move on.',
     ],
     changes: [
-      'Follow each neighbor’s dashed line to where it crosses the outline: that’s how much the mic hears from there. At 60% of the dotted ring or more, picked up; 25–60%, partial; below that, rejected (or missed, if wanted).',
-      'Green is the good outcome: wanted and heard, or unwanted and rejected. Unwanted and heard shows ⚠ in red-orange.',
+      'Follow each dashed line to where it crosses the amber outline: that’s how much the mic hears from there. At 60% of the dotted ring or more, the tag says picked up. From 25% to 60%, it says partial. Below 25%, it says rejected (or missed, for the singer).',
+      'Green is the good outcome: a wanted sound that is heard, or an unwanted one that is rejected. An unwanted sound that is heard shows ⚠ in red-orange.',
     ],
     teaches: [
       'A pattern is a decision about what to reject as much as what to hear.',
-      'Cardioid rejects straight behind. Super- and hypercardioid narrow the front but grow a rear lobe. Figure-8 hears front and back and rejects the sides.',
-      'On stage, you aim the direction a mic hears least toward the loudest thing you don’t want, such as the wedge.',
+      'Cardioid rejects straight behind. Super- and hypercardioid narrow the front but also hear some sound from behind (the rear lobe). Figure-8 hears front and back and rejects the sides.',
+      'On stage, point the side where the mic hears least at the loudest thing you don’t want, such as the wedge.',
     ],
     tryThis: [
       'On Cardioid, the Wedge monitor straight behind reads ✓ rejected. On Hypercardioid it reads △ partial: that’s its rear lobe. On Figure-8: ⚠ picked up.',
       'The Drum kit, off to the side, reads △ partial on Cardioid but ✓ rejected on Hypercardioid: the tighter front pays off at the side.',
-      'Pick Omni: every unwanted neighbor reads ⚠ picked up, and only the Singer stays ✓. Then tap “Need equal pickup in all directions”: that’s what Omni is for.',
+      'Pick Omni: every unwanted source reads ⚠ picked up, and only the Singer stays ✓. Then tap “Pick up sound equally from all directions”: that’s what Omni is for.',
     ],
   },
 
@@ -151,22 +151,22 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
     },
     seeing: [
       'A response graph runs from 20 Hz on the left to 20 kHz on the right. The amber line is the curve you chose; the gray line is flat.',
-      'Every curve is fictional but realistic: read the SHAPE, not a brand.',
+      'Every curve is fictional but realistic, so study its SHAPE and don’t look for a brand.',
       'Under the graph you’ll find EMPHASIZES, ATTENUATES and WHERE THAT IS USEFUL, then a CHECK YOURSELF question and the banner.',
     ],
     control: [
-      'Tap a curve chip: Relatively flat (shown first), Presence rise (3–6 kHz), Low-frequency rolloff, Extended high-frequency response or Strongly shaped (application-voiced).',
-      'In CHECK YOURSELF, tap an answer. A wrong one says why that one is not it (a second wrong pick adds the explanation); the right one gives the reason. ▾ folds the card.',
+      'Tap a curve chip: Relatively flat (shown first), Presence rise (3–6 kHz), Low-frequency rolloff, Extended high-frequency response or Strongly shaped (voiced for one job).',
+      'In CHECK YOURSELF, tap an answer. A wrong answer tells you why it doesn’t fit (a second wrong pick adds the explanation). The right answer gives the reason. ▾ folds the card.',
       'Tap NEXT: SENSITIVITY, NOISE & SPL ›, or use the strip, to move on.',
     ],
     changes: [
       'Where the amber line rises above the gray line, that range comes out louder; where it dips below, quieter.',
-      'The low rolloff falls more the lower it goes. The strongly shaped curve lifts the lows and the highs and scoops the low-mids between: EQ built into the mic.',
+      'The low-frequency rolloff cuts more as the frequency gets lower. The strongly shaped curve lifts the lows and the highs and scoops the low-mids between: EQ built into the mic.',
     ],
     teaches: [
       'A response curve shows what a mic lifts, what it cuts, and where that helps.',
-      'Flat is not synonymous with better: a shaped curve can be exactly right for the job.',
-      'A real mic’s chart is its maker’s measurement, usually on-axis, at one distance and smoothed. Read it like a guide, then trust your ears in the room.',
+      'Flat does not automatically mean better: a shaped curve can be exactly right for the job.',
+      'A real mic’s chart is its maker’s measurement, usually on-axis, at one distance and smoothed. Use it as a guide, then trust your ears in the room.',
     ],
     tryThis: [
       'Pick Low-frequency rolloff: ATTENUATES lists rumble, handling noise, stage wash and HVAC. Then answer the lectern question below.',
@@ -191,7 +191,7 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
       'Tap NEXT: ACTIVE VS. PASSIVE / POWER ›, or use the strip, to move on.',
     ],
     changes: [
-      'Sensitivity sets how much output you get. Self-noise is the floor under quiet sources, and maximum SPL the ceiling over loud ones. So the verdicts move with the mic.',
+      'Sensitivity sets how much output you get. Self-noise is the floor under quiet sources, and maximum SPL the ceiling over loud ones. So the verdicts change when you pick another mic.',
       'The condenser’s risk sits at the loud end, the dynamic’s at the quiet end.',
     ],
     teaches: [
@@ -209,7 +209,7 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
   // ── LESSON 6 · ACTIVE VS. PASSIVE / POWER ────────────────────────────────
   power: {
     intro: {
-      learning: 'What a microphone asks of the rig (nothing, 48 V phantom power, or a power supply of its own) and why that is part of choosing it.',
+      learning: 'What power a microphone needs (none, 48 V phantom power from the rig, or a power supply of its own) and why that is part of choosing it.',
       start: 'Passive moving-coil shows first, and the 48 V badge is dark. Tap Condenser and watch 48 V light on the PREAMP. Then tap Passive ribbon and read its caution.',
     },
     seeing: [
@@ -222,10 +222,10 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
     ],
     changes: [
       '48 V lights only for Condenser. Its electronics need power, and in professional rigs that is most often 48 V phantom on the mic cable.',
-      'The passive moving-coil and ribbon need none. The ribbon card adds a caution: leave phantom off while patching, and check the mic’s manual.',
+      'The passive moving-coil and the passive ribbon need no power. The ribbon card adds a caution: leave phantom off while patching (plugging in or unplugging cables), and check the mic’s manual.',
     ],
     teaches: [
-      'A mic asks the rig for nothing, for phantom power, or for a supply of its own.',
+      'A mic may need no power, phantom power from the rig, or a power supply of its own.',
       '“Condenser” does not always mean 48 V: batteries, plug-in power and tube-mic supplies exist.',
       'So one selection question is practical: can the rig on this job power this mic?',
     ],
@@ -251,11 +251,11 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
       'Tap NEXT: SELECTING FOR THE ENVIRONMENT ›, or use the strip, to move on.',
     ],
     changes: [
-      'Nothing moves on this page. Look for the pattern across the rows: the same capsule idea in a different body serves a different job.',
+      'Nothing moves on this page. Look for the pattern across the rows: the same kind of capsule in a different body suits a different job.',
     ],
     teaches: [
       'The physical design of a microphone can matter as much as its specifications.',
-      'A handheld, a lavalier and a headworn suit different jobs: where the mic sits, whether it’s seen, and whether the person can move freely.',
+      'A handheld, a lavalier and a headworn mic suit different jobs. They differ in where the mic sits, whether it’s seen, and whether the person can move freely.',
     ],
     tryThis: [
       'Find the rows that list Theater: Lavalier and Headworn. Two bodies, one job.',
@@ -267,7 +267,7 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
   env: {
     intro: {
       learning: 'How the place sets the priorities for the same voice: detail and low noise in a studio, feedback rejection on stage, wind protection outdoors.',
-      start: 'A · Studio shows first: read its PRIORITIES. Then tap B · Loud stage and C · Outdoors and see the list reorder while the voice stays the same.',
+      start: 'A · Studio shows first: read its PRIORITIES. Then tap B · Loud stage and C · Outdoors and see the list change while the voice stays the same.',
     },
     seeing: [
       'Three places for the same voice, on the chips A · Studio, B · Loud stage and C · Outdoors.',
@@ -278,22 +278,22 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
       'Tap NEXT: APPLICATION EXPLORER ›, or use the strip, to move on.',
     ],
     changes: [
-      'The voice never changes; the priorities do. Studio: tonal detail and low self-noise. Stage: feedback rejection and ruggedness. Outdoors: wind protection and handling noise.',
+      'The voice never changes; the priorities do. Studio: tonal detail and low self-noise. Stage: feedback rejection and ruggedness. Outdoors: wind protection and low handling noise.',
     ],
     teaches: [
       'The environment sets the priorities before you open any spec sheet.',
       'The same spec can count for a lot in one place and little in another: low self-noise matters in a quiet studio, far less beside a loud stage.',
     ],
     tryThis: [
-      'Tap B: Feedback rejection (pattern!) tops the list. That’s the pattern choice from Module 3, now set by the room.',
-      'Tap C: Wind protection comes first. Remember it: this is the same brief as the final challenge.',
+      'Tap B: Feedback rejection (from the polar pattern) tops the list. That’s the pattern choice from Module 3, now set by the place.',
+      'Tap C: Wind protection comes first. Remember this place: the final challenge is an outdoor interview too.',
     ],
   },
 
   // ── LESSON 9 · APPLICATION EXPLORER ──────────────────────────────────────
   jobs: {
     intro: {
-      learning: 'How a job sets priorities, priorities point to characteristics, and characteristics pick the mic, and why “vocal mic” describes a common use, not a capability.',
+      learning: 'How a job sets priorities, how those priorities point to the characteristics that pick the mic, and why “vocal mic” describes a common use, not a capability.',
       start: 'Live vocal shows first: read its four star ratings. Then tap Studio vocal and see which priorities get five stars instead.',
     },
     seeing: [
@@ -303,11 +303,11 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
     ],
     control: [
       'Tap a group to list its jobs, then tap a job to show its card. Live vocal shows first.',
-      'In CHECK YOURSELF, tap an answer: a wrong one says why it is not it, the right one gives the reason.',
+      'In CHECK YOURSELF, tap an answer. A wrong answer tells you why it doesn’t fit. The right answer gives the reason.',
       'Tap NEXT: CHOOSE THE MICROPHONE ›, or use the strip, to move on.',
     ],
     changes: [
-      'Each job reorders the priorities. Live vocal gives Feedback rejection and Ruggedness five stars; Studio vocal gives them to Tonal detail and Self-noise.',
+      'Each job has its own priorities. Live vocal gives Feedback rejection and Ruggedness five stars; Studio vocal gives them to Tonal detail and Self-noise.',
       'No microphone is named, on purpose. The stars point to characteristics, and the characteristics pick the mic.',
     ],
     teaches: [
@@ -316,9 +316,9 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
       'A low rating matters too: it tells you which characteristic you can trade away for this job.',
     ],
     tryThis: [
-      'Voice → Voiceover: Self-noise and Tonal detail get five stars, Ruggedness one. It’s a quiet voice in a quiet room.',
-      'Instruments → Kick: Max SPL gets five stars, Self-noise one. Then tap Strings: the reverse.',
-      'Production / AV → Measurement: Voicing gets one star, because accuracy is the whole job.',
+      'Tap Voice, then Voiceover: Self-noise and Tonal detail get five stars, Ruggedness one. It’s a quiet voice in a quiet room.',
+      'Tap Instruments, then Kick: Max SPL gets five stars, Self-noise one. Then tap Strings: the ratings are the other way around.',
+      'Tap Production / AV, then Measurement: Voicing (a frequency response shaped on purpose) gets one star, because accuracy is the whole job.',
     ],
   },
 
@@ -341,15 +341,15 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
     ],
     changes: [
       'The verdict reads ✓ A defensible professional choice, △ Also defensible (with its tradeoff), or ✗ Not the strongest choice — try again. The full reason appears once your pick is defensible.',
-      'On the original brief, a defensible pick also gets a line that checks your factors against the key three: directionality, working distance, wind protection.',
+      'On the original brief, a defensible pick also gets a line that checks your factors against the three key ones: directionality, working distance and wind protection.',
       'Change one condition and the right mic changes with it.',
     ],
     teaches: [
       'There is no universally best microphone, only one that suits the source, the place, the placement and the production.',
-      'A choice is justified by its factors, and one changed condition can change the answer.',
+      'You justify a choice with the factors behind it, and one changed condition can change the answer.',
     ],
     tryThis: [
-      'Pick Microphone B (the shotgun), check Directionality, Working distance / application and Wind protection, then CHECK MY REASONING: ✓, with all three key factors.',
+      'Pick Microphone B (the shotgun), check Directionality, Working distance / application and Wind protection, then tap CHECK MY REASONING. You get a ✓, with every key factor picked.',
       'Now choose “The boom operator is no longer available”: Microphone D, the rugged handheld, is the strongest pick; E, the lavalier, is also defensible.',
       'Try “The interview is now inside a quiet studio”: wind and traffic are gone, so Microphone A, the large-diaphragm condenser, fits.',
     ],
@@ -388,7 +388,7 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
 export const MICSEL_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'How the lab’s modules fit together into one way of choosing a microphone, starting from the job, the place and the source.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. If a question stumps you, open REVIEW ▾ and the module it comes from.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. If a question stumps you, open REVIEW ▾ and the module it comes from.',
   },
   seeing: [
     'You’ve reached the end of the lab. The title reads WHAT’S LEFT until every module’s goal is met (the optional mic locker too) and the check is passed; then it reads LAB COMPLETE.',
@@ -401,7 +401,7 @@ export const MICSEL_END_GUIDE: ScreenGuide = {
     'PRACTICE AGAIN FROM THE START reopens Module 1. DONE · BACK TO LABS leaves the lab.',
   ],
   changes: [
-    'A module counts once its own goal is met; each row still listed says what it asks. Opening a module does not count it. That’s your progress on this device, not a grade.',
+    'A module counts once you meet its goal; each row still listed tells you what is left to do. Just opening a module is not enough. This list shows your progress on this device, not a grade.',
     'Get every question right and the check is passed. If you leave this screen, the questions start over, but a pass is kept.',
   ],
   teaches: [
@@ -410,7 +410,7 @@ export const MICSEL_END_GUIDE: ScreenGuide = {
     'What a type name like “condenser” or a label like “vocal mic” can and can’t tell you about a mic.',
   ],
   tryThis: [
-    'Unsure on the lectern question? Open FREQUENCY RESPONSE & TONAL CHARACTER (in the list, or under REVIEW ▾ once done) and compare what each curve ATTENUATES.',
+    'Unsure about the lectern question? Open FREQUENCY RESPONSE & TONAL CHARACTER (in the list, or under REVIEW ▾ once done) and compare what each curve ATTENUATES.',
     'For the label question, open APPLICATION EXPLORER (in the list, or under REVIEW ▾ once done) and look at what the stars rate.',
   ],
 };

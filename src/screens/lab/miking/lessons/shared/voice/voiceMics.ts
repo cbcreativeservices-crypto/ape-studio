@@ -51,7 +51,7 @@ export const VOICE_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'Shure SM58-class handheld vocal dynamic', fact: 'S-VOC-REC: dynamics for "Rock, Heavy metal, Rap, Aggressive style vocals"; S-SM58-UG: cardioid "progressively boost bass frequencies by 6 to 10 dB below 100 Hz when the microphone is at a distance of about 6 mm (1/4 in.)"', src: 'S-SM58-UG' }],
     art: 'vocalDynamic',
-    blurb: 'A handheld vocal dynamic with a ball grille — the grille is its own windscreen. Made for close use, handling and loud voices; cardioid, so it rejects most directly behind. Closer brings more bass (proximity effect). Needs no power.',
+    blurb: 'A handheld vocal dynamic with a ball grille — the grille is its own windscreen. Made for close use, handling and loud voices; cardioid, so it rejects sound best straight behind it. Closer brings more bass (proximity effect). Needs no power.',
   },
   vocDynSuper: {
     id: 'vocDynSuper',
@@ -65,7 +65,7 @@ export const VOICE_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'supercardioid handheld vocal dynamics (generic)', fact: 'S-LIVE: supercardioid least sensitive "at 126 degrees off-axis", rear "-12 dB"; S-VOC-TIPS: a hypercardioid wedge "slightly to one side or the other".', src: 'S-LIVE' }],
     art: 'vocalDynamic',
-    blurb: 'The same handheld shape with a tighter, supercardioid pattern: its least-sensitive directions sit toward the rear, about 125° off the front, with a small lobe straight behind — so a floor wedge goes well to one side of its rear, not straight behind. Needs no power.',
+    blurb: 'The same handheld shape with a tighter, supercardioid pattern: its least-sensitive directions sit toward the rear, about 125° off the front, with a small lobe straight behind — so place a floor wedge well off to one side of the rear, not straight behind the mic. Needs no power.',
   },
   vocLdc: {
     id: 'vocLdc',
@@ -84,7 +84,7 @@ export const VOICE_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'Shure SM4 (side-address cardioid condenser); Neumann studio vocal set-up', fact: 'S-SM4-UG: "Vocals and speech 1–6 inches (2–15 cm) Use a pop filter to prevent plosives."; N-POP: pop screen "at least 10 cm (4 inches) away from the mic"; N-VOC: "Angle the pop shield slightly so it isn\'t parallel to the capsule".', src: 'S-SM4-UG' }],
     art: 'vocalLdc',
-    blurb: 'A side-address studio condenser: sing to its FACE. Detailed, with the room it is in. A pop screen on its stand, at least 10 cm in front of it and angled a little off parallel, breaks up the puffs of air from P and B. Needs phantom power.',
+    blurb: 'A side-address studio condenser: sing to its FACE. It picks up fine detail, and the sound of the room too. A pop screen on its stand, at least 10 cm in front of it and turned at a slight angle to the mic, breaks up the puffs of air from P and B. Needs phantom power.',
   },
   vocLdcOpen: {
     id: 'vocLdcOpen',
@@ -98,7 +98,7 @@ export const VOICE_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'a studio condenser without a screen', fact: 'N-POP: "Position the mic top down, at about eye level, and angle it down toward the singer\'s mouth" (the no-screen way).', src: 'N-POP' }],
     art: 'vocalLdc',
-    blurb: 'The same studio condenser without a screen: an idea for a mic above the mouth, at about eye level, angled down — the air from the lips passes beneath it. Needs phantom power.',
+    blurb: 'The same studio condenser without a screen. One idea is to place it above the mouth, at about eye level, and angle it down, so the air from the lips passes beneath it. Needs phantom power.',
   },
   vocHeadset: {
     id: 'vocHeadset',
@@ -113,6 +113,6 @@ export const VOICE_MIC_TYPES = {
     clip: { reach: placeholder(170, 'the headset boom’s reach from the ear to the capsule') },
     examples: [{ model: 'head-worn vocal miniatures (generic)', fact: 'The lessons: "place the capsule consistently near the mouth corner according to the manufacturer\'s instructions"; DPA-VOICE: the voice\'s highs are "very directional", so a capsule on the cheek hears less of them.', src: 'DPA-VOICE' }],
     art: 'gooseneck',
-    blurb: 'A tiny capsule on a thin boom from a headset over the ear: it stays at one place by the mouth however the singer moves. Place it as its maker says — near the mouth corner, out of the breath. Needs phantom power or a wireless pack.',
+    blurb: 'A tiny capsule on a thin boom from a headset over the ear: it stays in one place by the mouth however the singer moves. Place it as its maker says — near the corner of the mouth, out of the path of the breath. Needs phantom power or a wireless pack.',
   },
 } satisfies Record<string, MicType>;

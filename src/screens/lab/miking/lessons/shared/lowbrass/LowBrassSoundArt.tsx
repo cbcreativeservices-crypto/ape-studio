@@ -380,7 +380,7 @@ export function HornWallPlan({ w, h, s, wallBehind, register, accessibilityLabel
   const labels: StaticLabel[] = [
     { id: 'wall', text: `WALL · ${(wallBehind / 1000).toFixed(1)} m BEHIND THE CHAIR`, short: 'WALL', u: wallX + 40, v: box.v0 + 170, align: 'left', tone: 'muted' },
     { id: 'you', text: 'LISTENER IN FRONT', short: 'LISTENER', u: LISTENER.x, v: LISTENER.z + 280, align: 'center', at: { u: LISTENER.x, v: LISTENER.z + 110 } },
-    { id: 'refl', text: 'BY THE WALL', u: r.hit.x + 140, v: r.hit.z + 260, align: 'left', tone: 'amber' },
+    { id: 'refl', text: 'VIA THE WALL', u: r.hit.x + 140, v: r.hit.z + 260, align: 'left', tone: 'amber' },
   ];
   return (
     <View style={{ width: w, height: h }}>

@@ -28,7 +28,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_12, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
@@ -108,10 +108,10 @@ export const GUIDE_12: EwGuide = {
       start: 'POWER starts OFF. Tap POWER and pick ON: the LED lights and I reads 9.091 mA. Then tap VIEW and pick RECTIFIER to see the source and the output on the scope.',
     },
     seeing: [
-      'VIEW LED: the 5 V supply, the 330 Ω resistor R, the LED and REF. While current flows, arrows show its way and a tag shows the LED’s 2 V.',
+      'VIEW LED: the 5 V supply, the 330 Ω resistor R, the LED and REF. While current flows, arrows show its direction and a tag shows the LED’s 2 V.',
       'VIEW RECTIFIER: the isolated 6 V PEAK AC source, one diode or a bridge, the 100 µF capacitor when it is IN, the 1 kΩ load RL and the + and − output rings.',
       'Under the rectifier, a scope: CH1 SOURCE is the AC source, CH2 OUT the voltage across the load.',
-      'The readouts: I and P for the LED; PEAK and RATE for the rectifier.',
+      'The readouts: for the LED circuit, I and P (the resistor’s heat); for the rectifier, PEAK and RATE.',
     ],
     control: [
       'POWER: OFF or ON, for both circuits. LED, RESISTOR, RECTIFIER and CAPACITOR change the circuit, so they need POWER OFF.',

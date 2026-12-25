@@ -18,6 +18,7 @@
  *   5. the accuracy chip: KEPT — LUFS / true-peak / PLR estimates and
  *      monitoring SPL against the NIOSH daily limit are on screen.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -147,7 +148,7 @@ describe('2. each guide quotes its step’s real names', () => {
     .join('\n');
   const NAMES: Record<string, string[]> = {
     'what:fits': ['IN THIS MODULE', 'RECORDING', 'EDITING', 'MIXING', 'MASTERING', 'RELEASE', 'STAGE', 'NAME', 'WORKS ON', 'TRACKS', 'STEREO', 'FILES', 'REC', 'EDIT', 'MIX', 'MASTER', '‹ PREV', 'NEXT ›', '⏮', 'HIDE DISPLAY', 'FULL SCREEN'],
-    'what:can': ['WHAT MASTERING CAN ADDRESS', 'WHAT IT CANNOT DO', 'THE PURPOSE OF OBJECTIVITY'],
+    'what:can': ['WHAT MASTERING CAN ADDRESS', 'WHAT IT CANNOT DO', 'WHY FRESH EARS HELP'],
     'what:listen': ['INPUT', 'CEILING', 'RELEASE', 'GR', 'BYP', 'PEAK', 'TRUE PK', 'LUFS', 'PLR', 'MATCH dB', '▶ MIX', '▶ LOUDER', '■ STOP', 'MATCH LEVEL', 'THE MIX', 'LOUDER'],
     // 'Ask the client first' was 'More information from the client' until 2026-11-14
     // (owner: "Begin fixing all bugs found and do obvious (my decision is not
@@ -243,7 +244,7 @@ describe('3. every number TRY THIS quotes is what the step prints', () => {
     assert.match(m, /advice\.tone === 'sensible' \? 'GOOD' : advice\.tone === 'low' \? 'QUIET' : advice\.tone\.toUpperCase\(\)/);
     const t = textOf(guideOf('room', 'level'));
     assert.match(t, /BASS reads −5\.3 dB and TREBLE −1\.1 dB/);
-    assert.match(t, /88 dB: PER DAY reads 4 h and READING HOT\. At 91 dB it’s 2 h and UNSAFE/);
+    assert.match(t, /88 dB: PER DAY shows 4 h and READING shows HOT\. At 91 dB they show 2 h and UNSAFE/);
   });
   // Pinned behaviour changed on purpose (owner 2026-11-14: "Begin fixing all
   // bugs found and do obvious (my decision is not required) fixes as you
@@ -433,7 +434,7 @@ describe('6. the what’s-left END guide (MASTERING_END_GUIDE) is true of the en
     // suggestted in the report"; lab fix round phase 2, F4): each row now
     // counts what is LEFT in its module (endDetail).
     assert.match(END, /units=\{MASTERING_MODULES\.map\(\(x\) => \(\{ id: x\.id, label: x\.title, detail: endDetail\(x\.id, endState\) \}\)\)\}/);    assert.equal(C.scenariosForModule('project').length, 4);
-    assert.match(T, /the decisions on its PRACTICE step, or for Module 8, the four track decisions and the QC checklist/);
+    assert.match(T, /the decisions on its PRACTICE step, or, for Module 8, the four track decisions and the QC checklist/);
   });
   it('a row opens the step that finishes it (PRACTICE deck; Module 8 decisions, then QC once all four are in); a finished module opens at step 1', () => {
     assert.match(END, /if \(cleared\.has\(id\)\) return 0;/);
@@ -469,7 +470,7 @@ describe('6. the what’s-left END guide (MASTERING_END_GUIDE) is true of the en
     assert.match(S, /\{end \?\? \(\n\s*<View style=\{styles\.body\}>/);
     assert.match(S, /<RecordedAnswersContext\.Provider value=\{answers\}>/);
     assert.match(S, /savedChecks=\{project\.checks\} savedQc=\{project\.qc\}/);
-    assert.match(T, /‹ PREV takes you back to the step you came from: your answers and check marks are kept, its other settings start fresh\. ⏮ opens Module 1/);
+    assert.match(T, /‹ PREV takes you back to the step you came from\. Your answers and check marks are kept, but the step’s other settings start fresh\. ⏮ opens Module 1/);
     assert.doesNotMatch(T, /as you left it/);
   });
   it('what makes a module done: every decision answered (right or wrong); Module 8 also every QC line — and START OVER (PRACTICE) keeps done', () => {

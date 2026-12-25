@@ -11,18 +11,18 @@ export const GUIDE: MixingGuide = {
   "id": "indie-pop",
   "num": 26,
   "title": "Indie Pop",
-  "expects": "Indie pop is music for private feeling shared in public: headphone listening, late-night playlists, and small rooms where the crowd sings every word back softly.",
+  "expects": "Indie pop feels private even when it is shared. Fans play it on headphones and in late-night playlists, and in small rooms the crowd sings every word back softly.",
   "glance": {
-    "origin": "UK and US, mid-1980s: C86 jangle/twee (Sarah Records, K Records) and 4AD dream pop (Cocteau Twins); revived as bedroom pop online from about 2015 (Clairo, girl in red, Cuco, Rex Orange County)",
+    "origin": "UK and US, mid-1980s: jangly, gentle guitar pop, called C86 or twee (Sarah Records, K Records), and dream pop on the 4AD label (Cocteau Twins); revived as bedroom pop online from about 2015 (Clairo, girl in red, Cuco, Rex Orange County)",
     "tempo": "70–130 BPM for most songs (dream pop 60–100 with a slow, swaying feel; twee and jangle 120–150)",
     "ensemble": "Solo artist + laptop/tracks, duo, or 3–5 piece band: drums or drum machine, bass, 1–2 guitars, keys/synth, 1–3 vocals",
-    "priority": "An intimate, close lead vocal that feels like one person talking to you, sitting inside (not above) a soft, textured bed",
+    "priority": "An intimate, close lead vocal that feels like one person talking to you, set only a little above a soft, textured bed of instruments",
     "liveSpl": "90–97 dBA LAeq,15min; roughly 105–115 dBC; quieter rooms and seated shows at 88–92 dBA",
     "studioLoudness": "Masters commonly −12 to −9 LUFS-I (lo-fi and dream pop often −13 to −10); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Indie pop is music for private feeling shared in public: headphone listening, late-night playlists, and small rooms where the crowd sings every word back softly. Listeners value authenticity over polish. Bedroom pop grew out of young artists making records alone in their rooms and posting them online, and its audience, largely Gen Z and millennial, connects with sad, candid, diary-like lyrics. Dream pop puts texture and atmosphere on equal footing with melody, so the wash is the point. Listeners say “that sounded wrong” when the singer becomes a loud, glossy pop vocal, the band is pushed to rock volume, shimmering guitars turn harsh at 2–4 kHz, or tape-warble character is cleaned away. The opposite live mistake is so much reverb that the lyrics vanish."
+      "text": "Indie pop feels private even when it is shared. Fans play it on headphones and in late-night playlists, and in small rooms the crowd sings every word back softly. Listeners value authenticity over polish. Bedroom pop grew out of young artists making records alone in their rooms and posting them online, and its audience, largely Gen Z and millennial, connects with sad, candid, diary-like lyrics. Dream pop puts texture and atmosphere on equal footing with melody, so the wash of reverb is the point. Listeners say “that sounded wrong” when the lead vocal is mixed loud and glossy like mainstream pop, the band is pushed to rock volume, shimmering guitars turn harsh at 2–4 kHz, or tape-warble character is cleaned away. The opposite live mistake is so much reverb that the lyrics vanish."
     }
   ],
   "instruments": [
@@ -59,17 +59,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Typical stage: singer-guitarist front center, second guitar or keys to one side, bass opposite, drummer upstage, laptop rig near keys. Rhythm is often understated; the groove may be a soft machine loop with bass. Harmony lives in pads and guitar chords; melody belongs to the vocal plus counter-lines on synth or guitar. Arrangements build by layering rather than by getting louder: a verse with one guitar and voice gains pads, harmonies and a second guitar in the chorus, then the bridge often drops to a single element. Dream pop builds to a big texture swell at the end rather than a hard chorus hit. Clairo’s “Bags” is a good model: a gently strummed guitar that gains drums, piano and warped guitars as it builds."
+      "text": "Typical stage: singer-guitarist front center, second guitar or keys to one side, bass opposite, drummer upstage, laptop rig near keys. Rhythm is often understated; the groove may be a soft machine loop with bass. Harmony lives in pads and guitar chords; melody belongs to the vocal plus counter-lines on synth or guitar. Arrangements build by layering rather than by getting louder: a verse with one guitar and voice gains pads, harmonies and a second guitar in the chorus, then the bridge often drops to a single element. Dream pop builds to a big texture swell at the end rather than a hard chorus hit. Clairo’s “Bags” is a good model: it opens with a gently strummed guitar, then drums, piano and warped guitars join as it builds."
     }
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics are modest in volume (typically 4–8 dB from verse to chorus) but large in density and width. Many singers move from whisper to full voice in one song; the main challenge is keeping the quiet passages clear over the band, so the singer seems to be speaking to each listener. Preserve the soft-to-full arc of the voice with automation rather than heavy compression, and let reverb tails and pad swells carry the build. Control micro-dynamics on bass and vocal peaks so the quiet lines are never lost."
+      "text": "Macro-dynamics are modest (typically 4–8 dB from verse to chorus), but the density and width of the sound change a lot. Many singers move from whisper to full voice in one song; the main challenge is keeping the quiet passages clear over the band, so the singer seems to be speaking to each listener. Preserve the soft-to-full arc of the voice with automation rather than heavy compression, and let reverb tails and pad swells carry the build. Control micro-dynamics on bass and vocal peaks so the quiet lines are never lost."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal, then bass and kick (close together), main guitar or keys hook, snare, pads and second guitar, backing vocals, cymbals, then effects returns, which are often louder than in other styles. The vocal sits close but not loud, usually about 1–3 dB above the band by feel. Low end: bass is warm and round (fundamental at 60–150 Hz) with a soft kick under it at 50–80 Hz; sub content is light, and neither should have aggressive click. Width comes from stereo choruses, panned guitars and wide reverbs; keep lead vocal, kick, snare and bass center. Lo-fi records may use odd panning (drums one side, bass the other on parts of Mac DeMarco’s Salad Days); respect it when matching a record."
+      "text": "Hierarchy, loudest to quietest: lead vocal, then bass and kick (close together), main guitar or keys hook, snare, pads and second guitar, backing vocals, cymbals, then effects returns, which are often louder than in other styles. The vocal sits close but not loud, usually about 1–3 dB above the band by feel. Low end: bass is warm and round (fundamental at 60–150 Hz) with a soft kick under it at 50–80 Hz; sub content is light, and neither the bass nor the kick should have an aggressive click. Width comes from stereo choruses, panned guitars and wide reverbs; keep lead vocal, kick, snare and bass center. Lo-fi records may use odd panning (drums one side, bass the other on parts of Mac DeMarco’s Salad Days); respect it when matching a record."
     }
   ],
   "eq": {
@@ -190,7 +190,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1",
         "attackRelease": "10–30 ms / auto",
         "gainReduction": "2–3 dB",
-        "notes": "Live, compress groups rather than every input to keep transients"
+        "notes": "Live, keep the transients by compressing groups rather than every input"
       },
       {
         "source": "Mix bus",
@@ -203,7 +203,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Parallel drum compression, if used, blends at 15–25%. De-ess breathy vocals at 5–8 kHz for 2–4 dB. Soft kits rarely need gates. Light tape saturation (an emulation of tape at 15 ips, inches per second) often does the “compression” work; Clairo’s guitars ran through tape emulation. Keep master limiting to 2–4 dB."
+        "text": "Parallel drum compression, if used, is blended in at 15–25%. De-ess breathy vocals at 5–8 kHz by 2–4 dB. Soft kits rarely need gates. Light tape saturation (an emulation of tape at 15 ips, inches per second) often does the “compression” work; Clairo’s guitars ran through tape emulation. Keep master limiting to 2–4 dB."
       }
     ]
   },
@@ -237,7 +237,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Chorus / vibrato",
         "appliedTo": "Clean guitars, electric piano, synths",
         "setting": "0.5–2 Hz rate, light depth; vibrato for “warble”",
-        "amount": "As part of the tone"
+        "amount": "Enough to be part of the tone"
       },
       {
         "effect": "Tape emulation / wow",
@@ -254,30 +254,30 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Dream-pop guitars are often printed with their effects and layered through digital reverbs and multi-effects units. Live, store key effects in per-song snapshots; the wash is part of the arrangement."
+        "text": "Dream-pop guitars are often “printed” (recorded with their effects) and layered through digital reverbs and multi-effects units. Live, store key effects in per-song snapshots; the wash is part of the arrangement."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The vocal is close, soft and personal: breathy, sometimes nearly spoken, often double-tracked or stacked in loose unison. It sits inside the band more than in mainstream pop. In indie and bedroom pop, listeners should follow the words easily; dream pop deliberately blurs some lyrics (Elizabeth Fraser’s are famously hard to make out), so ask the artist how far to go. Pitch correction is light and transparent; audible hard tuning is wrong unless it is the artist’s own effect. Doubles sit 6–10 dB under the lead; harmonies are panned 30–70% and filtered brighter. Studio mics range from everyday dynamics (whole bedroom-pop hits were tracked on one) to large condensers. Live, use a dynamic or tight-pattern condenser; whisper singers need high gain, so watch feedback at 2–4 kHz. A plate plus tempo delay covers most songs, with a longer hall for ballads."
+      "text": "The vocal is close, soft and personal: breathy, sometimes nearly spoken, often double-tracked or stacked in loose unison. It sits inside the band more than in mainstream pop. In indie and bedroom pop, listeners should follow the words easily; dream pop deliberately blurs some lyrics (Elizabeth Fraser’s are famously hard to make out), so ask the artist how far to go. Pitch correction is light and transparent; audible hard tuning is wrong unless it is the artist’s own effect. Doubles sit 6–10 dB under the lead; harmonies are panned 30–70% and filtered brighter. Studio mics range from everyday dynamics (whole bedroom-pop hits were tracked on one) to large-diaphragm condensers. Live, use a dynamic or tight-pattern condenser; whisper singers need high gain, so watch feedback at 2–4 kHz. A plate plus tempo delay covers most songs, with a longer hall for ballads."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Most indie pop plays clubs, theaters and festival side stages. Aim for about 90–97 dBA LAeq,15min at FOH, with C-weighted levels around 105–115 dBC and a C-minus-A gap of no more than about 15–18 dB; this music needs body, not sub pressure. Peaks of 105–108 dBA are plenty; quiet sections may drop to the low 80s. Front fills help vocal clarity at the barrier. Festivals and support slots often enforce A-weighted limits, so control 1–4 kHz energy. NIOSH advises no more than about an hour a day at 94 dBA."
+      "text": "Most indie pop plays clubs, theaters and festival side stages. Aim for about 90–97 dBA LAeq,15min at FOH, with C-weighted levels around 105–115 dBC and the dBC reading no more than about 15–18 dB above the dBA reading; this music needs body, not sub pressure. Peaks of 105–108 dBA are plenty; quiet sections may drop to the low 80s. Front fills help vocal clarity at the barrier. Festivals and support slots often enforce A-weighted limits, so control 1–4 kHz energy. NIOSH advises no more than about an hour a day at 94 dBA."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Typical integrated loudness is −12 to −9 LUFS-I; lo-fi and dream pop often land at −13 to −10, keeping transients and reverb tails open. Use true peak −1 dBTP, or −2 dBTP if louder than −14 LUFS. Most streaming services normalize to about −14 LUFS, some to −16, so loud masters gain nothing. At −2 dBTP these levels give a PLR (peak-to-loudness ratio) of about 7–11 dB, and quieter masters keep more punch; a loudness range of 5–9 LU suits the style."
+      "text": "Typical integrated loudness is −12 to −9 LUFS-I; lo-fi and dream pop often land at −13 to −10, keeping transients and reverb tails open. Keep the true peak at −1 dBTP, or at −2 dBTP if the master is louder than −14 LUFS. Most streaming services normalize to about −14 LUFS, some to −16, so loud masters gain nothing. At −2 dBTP these levels give a PLR (peak-to-loudness ratio) of about 7–11 dB, and quieter masters keep more punch; a loudness range of 5–9 LU suits the style."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Vocal",
-        "live": "High gain for soft singers fights feedback; mic technique and in-ears matter",
+        "live": "Soft singers need high gain, which invites feedback; mic technique and in-ears matter",
         "studio": "Close condenser or dynamic, comped, stacked doubles, line-by-line rides"
       },
       {
@@ -297,7 +297,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Low end",
-        "live": "Moderate subs; high-pass pads and guitars harder against stage wash",
+        "live": "Moderate subs; high-pass pads and guitars more than in the studio, to keep stage wash down",
         "studio": "Fine control of warm bass vs soft kick"
       },
       {
@@ -307,7 +307,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Loudness",
-        "live": "90–97 dBA Leq",
+        "live": "90–97 dBA LAeq,15min",
         "studio": "−12 to −9 LUFS-I, −2 dBTP"
       }
     ],
@@ -323,15 +323,15 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t “fix” intentional lo-fi: hiss, warble, bleed and odd panning can be the identity. Ask before cleaning.",
+      "text": "Don’t “fix” intentional lo-fi: hiss, warble, bleed and odd panning can be part of the song’s identity. Ask before cleaning.",
       "bullet": true
     },
     {
-      "text": "Don’t push it to rock or EDM levels; intimacy collapses above about 100 dBA.",
+      "text": "Don’t push it to rock or EDM levels; the intimate feel is lost above about 100 dBA.",
       "bullet": true
     },
     {
-      "text": "Tame the 2.5–4 kHz spike of clean, chorused guitars before it fatigues the room.",
+      "text": "Tame the 2.5–4 kHz spike of clean, chorused guitars before it tires the listeners’ ears.",
       "bullet": true
     },
     {

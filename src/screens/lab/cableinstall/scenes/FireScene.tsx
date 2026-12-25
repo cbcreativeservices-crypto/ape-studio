@@ -7,7 +7,7 @@
  * installation (CI_FIRE_SPACES), then walks the FIVE questions professionals
  * answer before one rated-wall penetration. Two lessons must land, each with
  * its own card (WhyScene idiom): "Firestopping is a SYSTEM, not red sealant"
- * and "Ceiling cavity ≠ automatically plenum".
+ * and "A ceiling cavity is not automatically a plenum".
  *
  * Completion: all three spaces identified + the five-question flow answered →
  * onComplete({ safety, routing }) ONCE. Replay via `completed` (pre-revealed).
@@ -69,7 +69,7 @@ const FLOW_SPEC =
 const FLOW: FlowQ[] = [
   {
     id: 'f-assembly',
-    q: 'What space/assembly are you about to penetrate?',
+    q: 'What kind of wall is the cable about to go through?',
     options: [
       'A fire-rated assembly — the drawings mark it',
       'An ordinary partition — treat it like drywall',
@@ -80,7 +80,7 @@ const FLOW: FlowQ[] = [
       1: 'The drawings mark this wall. Read them before treating it like drywall.',
       2: 'Look at the SIMULATED PROJECT DOCUMENTS card: the documents say what this wall is.',
     },
-    reveal: 'The drawings identify it. Reading the assembly from the documents is the step that makes every later decision possible.',
+    reveal: 'The drawings mark this wall as fire rated. Read the wall type from the documents first, because every later decision depends on it.',
     ruleId: 'wall-verify-assembly',
   },
   {
@@ -101,7 +101,7 @@ const FLOW: FlowQ[] = [
   },
   {
     id: 'f-listed',
-    q: 'Is a listed penetration/firestop system required here?',
+    q: 'Is a listed firestop system required at this opening?',
     options: [
       'Yes — a tested, listed system protects it',
       'No — a tight hole seals itself',
@@ -110,14 +110,14 @@ const FLOW: FlowQ[] = [
     correctIdx: 0,
     why: {
       1: 'A tight hole still lets fire and smoke through a rated wall.',
-      2: 'The requirement travels with the wall, whoever is watching.',
+      2: 'A fire-rated wall must hold back fire whether or not an inspector is coming.',
     },
-    reveal: 'Rated assembly = listed system. The requirement travels with the wall, not with who happens to be watching.',
+    reveal: 'This wall is fire rated, so every cable opening in it needs a tested, listed firestop system. That is true on every job, whether or not anyone checks.',
     ruleId: 'fire-system-not-sealant',
   },
   {
     id: 'f-compat',
-    q: 'The truck offers the tube of generic "fire-rated" sealant. Compatible and tested for this assembly?',
+    q: 'There is a tube of generic "fire-rated" sealant on the truck. Is it compatible with this wall and tested for it?',
     options: [
       'Not as a system — use the listed one for THIS wall',
       'Yes — the label on the tube says fire rated',
@@ -133,7 +133,7 @@ const FLOW: FlowQ[] = [
   },
   {
     id: 'f-verify',
-    q: 'Submittals in hand, one detail still unclear. Is professional / AHJ verification required?',
+    q: 'You have the submittals, but one detail is still unclear. Does a professional or the AHJ need to verify it?',
     options: [
       'Yes, when unclear — ask the team or the AHJ first',
       'Never — installers self-certify firestop',
@@ -144,7 +144,7 @@ const FLOW: FlowQ[] = [
       1: 'Firestop is life-safety work: an unclear detail gets checked, not assumed.',
       2: 'Rated walls are on every kind of project, not only government ones.',
     },
-    reveal: 'Life-safety construction is never a guess. Verification is not weakness — it is the professional behavior the industry\'s documents assume.',
+    reveal: 'Never guess on life-safety construction. Checking an unclear detail is what professionals do, and the industry\'s documents expect it.',
     ruleId: 'fire-when-unsure',
   },
 ];
@@ -448,7 +448,7 @@ function BuildingArt({
       width={w}
       height={h}
       viewBox="0 0 360 224"
-      accessibilityLabel="Building section drawn to scale, training visualization. Floor above, the concrete slab, and the lower floor: a store and the equipment room with the rack, separated by a non-rated partition that stops just above the suspended ceiling. The equipment-room wall is a marked fire-rated assembly running slab to slab, with a sleeve through it at cable-tray height. Above the store and equipment room the ceiling cavity holds a cable tray and a ducted return — the air stays in the duct; the cavity is not the air path. Over the open office the return grille opens into the cavity and the air crosses the open space to the return inlet — the cavity is the air path. On the right, stacked riser rooms carry a riser-rated backbone through a firestopped slab sleeve, beside a spare sleeve. Proposed cable routes draw as dashed lines from the rack. Choose a space with the keys under the section; answer in the cards between."
+      accessibilityLabel="Building section drawn to scale, training visualization. Floor above, the concrete slab, and the lower floor: a store and the equipment room with the rack, separated by a non-rated partition that stops just above the suspended ceiling. The equipment-room wall is a marked fire-rated assembly running slab to slab, with a sleeve through it at cable-tray height. Above the store and equipment room the ceiling cavity holds a cable tray and a ducted return — the air stays in the duct; the cavity is not the air path. Over the open office the return grille opens into the cavity and the air crosses the open space to the return inlet — the cavity is the air path. On the right, stacked riser rooms carry a riser-rated backbone through a firestopped slab sleeve, beside a spare sleeve. Proposed cable routes are drawn as dashed lines from the rack. Choose a space with the numbered keys at the bottom of the screen, then answer in the cards above them."
     >
       <Rect x={0} y={0} width={360} height={224} rx={10} fill="#111216" />
 
@@ -850,7 +850,7 @@ export function FireScene({ completed, onComplete, openSources, head }: CiModule
               </View>
               <Text style={styles.spaceLabel}>{selSpace.label}</Text>
             </View>
-            <Text style={styles.spaceQ}>Cable routed toward space {selIdx + 1} (amber dashes on the section). {selSpace.question}</Text>
+            <Text style={styles.spaceQ}>The cable is routed toward space {selIdx + 1} (amber dashes on the section). {selSpace.question}</Text>
             <View style={{ gap: 7 }}>
               {stableShuffle(selSpace.options).map(({ item: opt, idx: oi }) => (
                 <OptionChip
@@ -884,7 +884,7 @@ export function FireScene({ completed, onComplete, openSources, head }: CiModule
           <Text style={styles.lead}>
             {spacesDone
               ? 'All three spaces identified — tap a key below to review one.'
-              : 'Three candidate spaces stand between the rack and where this cable must go. Tap space 1, 2 or 3 on the keys below: the cable routes toward it on the section — then identify what the space means before anything gets pulled.'}
+              : 'Three possible spaces lie between the rack and where this cable must go. Tap space 1, 2 or 3 on the keys below, and the cable is drawn toward it on the section. Then identify what kind of space it is before any cable gets pulled.'}
           </Text>
         )}
         {selSpace && !spacesDone && selAns != null ? (
@@ -892,7 +892,7 @@ export function FireScene({ completed, onComplete, openSources, head }: CiModule
         ) : null}
         {plenumPairDone ? (
           <LessonCard
-            head="CEILING CAVITY ≠ AUTOMATICALLY PLENUM"
+            head="NOT EVERY CEILING CAVITY IS A PLENUM"
             body="Whether a ceiling space handles environmental air is a fact of the building’s design — some cavities move air through the open space, others carry it in ducts, and the requirements differ. Identify the space from the project documents before selecting cable. Do not guess: a cable not listed for an air-handling space breaks code there, and rating every run for the worst case costs more than it needs to."
           />
         ) : null}
@@ -905,8 +905,8 @@ export function FireScene({ completed, onComplete, openSources, head }: CiModule
         ) : (
           <View style={{ gap: 10 }}>
             <Text style={styles.lead}>
-              At the sleeved opening in the marked wall (dashed box on the section): five questions professionals answer BEFORE
-              the cable goes through — every time. Each answer adds its step to the drawing.
+              Look at the sleeved opening in the marked wall (dashed box on the section). Professionals answer five questions BEFORE
+              the cable goes through, every time. Each answer adds its step to the drawing.
             </Text>
             <SpecCard text={FLOW_SPEC} />
             {/* older answers fold to one line each; the answer just given keeps
@@ -960,7 +960,7 @@ export function FireScene({ completed, onComplete, openSources, head }: CiModule
               <View ref={nextRef} collapsable={false}>
               <LessonCard
                 head="FIRESTOPPING IS A SYSTEM — NOT RED SEALANT"
-                body="A listed firestop system specifies the assembly, the penetrating items, the annular space and the materials together, tested as one. No tube of sealant is “fire rated” outside the system it was tested in — matching the listed system to this wall and these cables IS the installation."
+                body="A listed firestop system specifies the assembly, the penetrating items, the annular space and the materials together, tested as one. No tube of sealant is “fire rated” outside the system it was tested in. The job is to match the listed system to this wall and these cables."
               />
               </View>
             ) : null}

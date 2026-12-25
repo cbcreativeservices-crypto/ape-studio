@@ -33,7 +33,7 @@ export const CABLE_LESSONS: CableLessonDef[] = [
     tag: 'LESSON 1',
     title: 'WHAT ARE WE CONNECTING?',
     intro:
-      'Before any connector matters, know what has to travel: a whisper-level mic signal, an amplified loudspeaker drive, digital data, network audio, control messages, or electrical power. They are fundamentally different — even when the plugs look alike.',
+      'Before any connector matters, know what has to travel: a whisper-level mic signal, an amplified loudspeaker signal, digital data, network audio, control messages, or electrical power. They are fundamentally different — even when the plugs look alike.',
     unit: 'l01_what_travels',
   },
   {
@@ -57,7 +57,7 @@ export const CABLE_LESSONS: CableLessonDef[] = [
     tag: 'LESSON 4',
     title: 'SAME PLUG, DIFFERENT JOB',
     intro:
-      'Two cables can wear identical connectors and still be built for different work. Inspect look-alike pairs, decide whether they are interchangeable, and see the technically honest result of choosing wrong.',
+      'Two cables can wear identical connectors and still be built for different work. Inspect look-alike pairs, decide whether they are interchangeable, and see what really happens if you choose wrong.',
     unit: 'l04_same_plug',
   },
   {
@@ -65,7 +65,7 @@ export const CABLE_LESSONS: CableLessonDef[] = [
     tag: 'LESSON 5',
     title: 'LOUDSPEAKER CONNECTIONS',
     intro:
-      'Line level into a powered speaker is not amplifier output into a passive one. speakON, binding posts, bananas, bare wire — and why an instrument cable must never stand in for a speaker cable.',
+      'Sending line level to a powered speaker is not the same as sending amplifier output to a passive one. speakON, binding posts, bananas, bare wire — and why an instrument cable must never stand in for a speaker cable.',
     unit: 'l05_loudspeaker',
   },
   {
@@ -81,7 +81,7 @@ export const CABLE_LESSONS: CableLessonDef[] = [
     tag: 'LESSON 7',
     title: 'POWER CONNECTORS & ELECTRICAL SAFETY',
     intro:
-      'Identify power connectors, inspect them, and use them safely. Protective ground is never optional, damaged cords leave service, and AC wiring belongs to qualified people — this lesson draws those lines clearly.',
+      'Identify power connectors, inspect them, and use them safely. Protective ground is never optional, damaged cords are taken out of service, and AC wiring belongs to qualified people — this lesson draws those lines clearly.',
     unit: 'l07_power',
   },
   {
@@ -89,7 +89,7 @@ export const CABLE_LESSONS: CableLessonDef[] = [
     tag: 'LESSON 8',
     title: 'SELECTING THE CORRECT CABLE',
     intro:
-      'Source, destination, signal type, construction, length, environment, locking — walk real scenarios end to end and choose a cable you can defend. Where several answers work, learn the trade-offs.',
+      'Source, destination, signal type, construction, length, environment, locking — walk through real scenarios from end to end and choose a cable you can defend. Where several answers work, learn the trade-offs.',
     unit: 'l08_selection',
   },
   {
@@ -105,7 +105,7 @@ export const CABLE_LESSONS: CableLessonDef[] = [
     tag: 'TESTER',
     title: 'VIRTUAL CABLE TESTER',
     intro:
-      'Connect a cable to the simulated tester, read the continuity map, and name the fault. Then decide what happens to the cable: return it to service, repair by a qualified person and retest, or remove it from service.',
+      'Connect a cable to the simulated tester, read the continuity map, and name the fault. Then decide what happens to the cable: return it to service, have a qualified person repair it and then retest it, or remove it from service.',
   },
   {
     id: 'l11_challenge',

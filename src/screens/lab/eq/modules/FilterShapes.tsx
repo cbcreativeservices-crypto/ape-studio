@@ -33,7 +33,7 @@ type ShapeKey = 'bell' | 'lowShelf' | 'highShelf' | 'highPass' | 'lowPass' | 'no
 const SHAPES: { key: ShapeKey; label: string; teach: string }[] = [
   { key: 'bell', label: 'BELL / PEAK', teach: 'Raises or lowers a REGION around its center frequency — the everyday parametric shape.' },
   { key: 'lowShelf', label: 'LOW SHELF', teach: 'Raises or lowers EVERYTHING below its corner frequency by a fixed amount — a shelf, not a bump.' },
-  { key: 'highShelf', label: 'HIGH SHELF', teach: 'Raises or lowers EVERYTHING above its corner frequency — the classic “air” or “dullness” control.' },
+  { key: 'highShelf', label: 'HIGH SHELF', teach: 'Raises or lowers EVERYTHING above its corner frequency — the classic way to add “air” or to dull a sound.' },
   { key: 'highPass', label: 'HIGH-PASS / LOW-CUT', teach: 'PASSES the highs, removes energy below the cutoff. Two names, one filter — “low-cut” describes what it removes.' },
   { key: 'lowPass', label: 'LOW-PASS / HIGH-CUT', teach: 'PASSES the lows, removes energy above the cutoff — the mirror of the high-pass.' },
   { key: 'notch', label: 'NOTCH', teach: 'A deep, narrow null AT one frequency with the rest untouched — for surgically removing a single problem (hum, ring, feedback).' },
@@ -57,7 +57,7 @@ const CHECK: CheckSpec = {
     'A HIGH-PASS filter PASSES the highs and CUTS the lows — the same device a console labels “low-cut”. The two names describe the same filter from opposite ends.',
   // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
   why: {
-    1: 'A low-pass keeps the lows and removes the highs: the opposite end.',
+    1: 'A low-pass does the opposite job: it keeps the lows and removes the highs.',
     2: 'A shelf lowers the lows by a set amount; it does not remove them on a slope.',
   },
   wrongHint: 'Name the filter by what it PASSES, not what it removes.',
@@ -175,8 +175,8 @@ export function FilterShapesModule(p: EqModuleComponentProps) {
     >
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
-          EQ isn’t one shape — it’s a small family. Pick each one and move it: the differences teach
-          themselves.
+          EQ comes in a small family of shapes. Pick each one and move it to see how they
+          differ.
         </GlossaryText>
 
         {/* The selected shape's teaching line follows the SHAPE tray pick. */}

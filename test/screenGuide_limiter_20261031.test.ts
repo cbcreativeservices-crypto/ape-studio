@@ -14,6 +14,7 @@
  *      (EXPLORE rewritten 2026-12-04 with the lab's new display);
  *   5. wiring (TODO until the shared FxLabScreen pass-through lands) + chip.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -146,7 +147,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     // Phase 2, lab fix round (owner 2026-11-14: "Begin fixing all bugs found and do obvious ... fixes"): a bezel cell may carry its first-visit caption.
     assert.match(LIM, /bezel: \[\s*\{ k: 'CEIL', paramId: P\.ceilingDb(?:, caption: '[^']*')? \},\s*\{ k: 'RLS', paramId: P\.releaseMs(?:, caption: '[^']*')? \},\s*\]/);
     assert.match(LIM, /pollGr: 'limiter'/);
-    assert.match(LIM, /note: 'True-peak \(inter-sample\) detection and lookahead are covered in the lesson/);
+    assert.match(LIM, /note: '[^']*It has no true-peak \(inter-sample\) detection and no lookahead; the lesson \(ⓘ\) explains both\.'/);
     assert.match(GUIDES.explore.control.join(' '), /a note on true peak/);
     assert.equal((LIM.match(/^\s{6}question: '/gm) ?? []).length, 2);
     assert.match(GUIDES.explore.control.join(' '), /two CHECK YOURSELF questions/);
@@ -225,7 +226,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   }
   it('LEARN 1 works the GR sum with OTHER numbers than the check (−25 → 5 dB): −35 → 15 dB, on both routes', () => {
     assert.match(CHECKS, /source peaks at −20 dBFS and the ceiling is set to −25 dBFS[\s\S]*?correct: '5 dB'/);
-    assert.match(GUIDES.learn.tryThis[0], /−20 dBFS under a −35 dB ceiling is held down 15 dB\. On EXPLORE, play SINE 440 Hz at CEILING −35 dB: GR reads about 15/);
+    assert.match(GUIDES.learn.tryThis[0], /−20 dBFS is 15 dB over a −35 dB ceiling, so it is turned down 15 dB\. On EXPLORE, play SINE 440 Hz at CEILING −35 dB: GR reads about 15/);
     assert.doesNotMatch(GUIDES.learn.tryThis.join(' '), /CHECK’s second question/);
     for (const speaker of [false, true]) {
       const a = run(sine(440), -35, 120, speaker);

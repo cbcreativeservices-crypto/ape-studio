@@ -61,7 +61,7 @@ const opts: BowedModelOpts = {
   surfaces,
   variants: [
     { id: 'standing', label: 'STANDING', blurb: 'The violinist stands: the violin under the chin, about shoulder height, the scroll forward and to the left.' },
-    { id: 'seated', label: 'SEATED', blurb: 'The violinist sits, as in an orchestra or a quartet: the same hold, the instrument about 45 cm lower, the floor and the knees closer.' },
+    { id: 'seated', label: 'SEATED', blurb: 'The violinist sits, as in an orchestra or a quartet: the hold is the same, but the violin is about 45 cm lower, closer to the floor and the knees.' },
   ],
 };
 

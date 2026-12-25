@@ -68,7 +68,7 @@ export const CLASS_FACTS: Record<AmpClass, ClassFacts> = {
     audio: 'Yes — the most common linear choice',
   },
   C: {
-    principle: 'Device conducts in short pulses; a tuned resonant circuit rings between them.',
+    principle: 'The device conducts in short pulses; a tuned resonant circuit rings between them.',
     conduction: '<180°',
     idle: 'Zero',
     efficiency: 'High in tuned service (often quoted above 80%) — not applicable to broadband audio',
@@ -78,13 +78,13 @@ export const CLASS_FACTS: Record<AmpClass, ClassFacts> = {
     audio: 'No',
   },
   D: {
-    principle: 'Audio encoded into a high-frequency switching pattern, then filtered back out at the load.',
+    principle: 'The audio is turned into a high-frequency switching pattern, and a filter recovers it for the load.',
     conduction: 'Switching — not described by conduction angle',
     idle: 'Low (switching losses continue at idle)',
     efficiency: 'Ideal switch theoretically lossless; practical designs roughly 85–95% at high output, lower at low output',
     heat: 'Low to moderate — never zero',
     limitation: 'Output filter, switching artifacts, EMI (electromagnetic interference), implementation quality',
-    use: 'Portable, touring subwoofers, installation, most modern pro power amplifiers',
+    use: 'Portable speakers, touring subwoofers, installed systems, most modern pro power amplifiers',
     audio: 'Yes',
   },
 };
@@ -93,11 +93,11 @@ const FACT_ROWS: { key: keyof ClassFacts; label: string }[] = [
   { key: 'principle', label: 'Operating principle' },
   { key: 'conduction', label: 'Conduction' },
   { key: 'idle', label: 'Idle power' },
-  { key: 'efficiency', label: 'Efficiency tendency' },
-  { key: 'heat', label: 'Heat tendency' },
+  { key: 'efficiency', label: 'Efficiency' },
+  { key: 'heat', label: 'Heat' },
   { key: 'limitation', label: 'Main limitation' },
   { key: 'use', label: 'Typical use' },
-  { key: 'audio', label: 'Ordinary-audio suitability' },
+  { key: 'audio', label: 'Suitable for ordinary audio?' },
 ];
 
 /** The three rows that carry the comparison; the other five open on tap. */
@@ -194,11 +194,11 @@ export function Mod4Classes() {
   // B / AB with the whole signal INSIDE the dead zone (LEVEL at its bottom end, toddler P1 2026-12-01):
   // neither device ever conducts and the output is silent — it read CLEAN, "smooth through zero".
   const deadOut = cls !== 'A' && cls !== 'C' && effDrive > 0 && sim.conductionDeg === 0;
-  const distortionWord = deadOut ? 'NO OUT' : lin?.crossoverNotch ? 'NOTCH' : cls === 'C' && c?.conductionDeg === 0 ? 'NO OUT' : cls === 'C' && (c?.resonanceGain ?? 1) < 0.9 ? 'DETUNED' : 'CLEAN';
-  const distortionWarn = deadOut || !!lin?.crossoverNotch || (cls === 'C' && ((c?.resonanceGain ?? 1) < 0.9 || c?.conductionDeg === 0));
+  const distortionWord = deadOut ? 'NO OUT' : lin?.crossoverNotch ? 'NOTCH' : cls === 'C' && c?.conductionDeg === 0 ? 'NO OUT' : cls === 'C' && (c?.resonanceGain ?? 1) < 0.905 ? 'MISTUNED' : 'CLEAN';
+  const distortionWarn = deadOut || !!lin?.crossoverNotch || (cls === 'C' && ((c?.resonanceGain ?? 1) < 0.905 || c?.conductionDeg === 0));
   const zoomRead = (
     <Text style={styles.zoomNote}>
-      {deadOut ? 'The whole signal sits inside the dead zone: neither device conducts, so nothing reaches the output.' : lin?.crossoverNotch ? 'The flat step at the crossing is the region where neither device conducts.' : 'Smooth through zero — the devices overlap.'}
+      {deadOut ? 'The whole signal sits inside the dead zone: neither device conducts, so nothing reaches the output.' : lin?.crossoverNotch ? 'The flat step at the crossing is the region where neither device conducts.' : sim.out.some((v) => v !== 0) ? 'Smooth through zero — the devices overlap.' : 'No output here: LEVEL is at 0%, or too low to get past the dead zone.'}
     </Text>
   );
 
@@ -216,8 +216,8 @@ export function Mod4Classes() {
       cls === 'C'
         ? c!.conductionDeg === 0
           ? 'Class C: input is below the conduction threshold — the device never turns on, there are no pulses, and the tuned circuit produces nothing.'
-          : `Class C: device conducts ${Math.round(c!.conductionDeg)} degrees in pulses. Tuned circuit ${Math.abs(detune - 1) < 0.03 ? 'is tuned — a sine is recovered' : `is mistuned to ${detune.toFixed(2)} times the signal — recovered output falls to ${Math.round((c!.resonanceGain) * 100)} percent`}.`
-        : `Class ${cls}: each conducting device passes current for about ${Math.round(sim.conductionDeg)} degrees. ${lin!.crossoverNotch ? 'A crossover notch is present at zero crossing.' : 'Output is clean.'} Relative idle current ${Math.round(sim.idleCurrent * 100)} percent, relative heat ${Math.round(sim.heat * 100)} percent, illustrative efficiency ${Math.round(sim.efficiencyPct)} percent.`,
+          : `Class C: the device conducts for ${Math.round(c!.conductionDeg)} degrees of each cycle, in pulses. The resonant circuit ${Math.abs(detune - 1) < 0.03 ? 'is tuned — a sine is recovered' : `is mistuned to ${detune.toFixed(2)} times the signal frequency — the recovered output falls to ${Math.round((c!.resonanceGain) * 100)} percent`}.`
+        : `Class ${cls}: each conducting device passes current for about ${Math.round(sim.conductionDeg)} degrees. ${lin!.crossoverNotch ? 'A crossover notch is present at zero crossing.' : sim.out.some((v) => v !== 0) ? 'Output is clean.' : 'There is no output.'} Relative idle current ${Math.round(sim.idleCurrent * 100)} percent, relative heat ${Math.round(sim.heat * 100)} percent, illustrative efficiency ${Math.round(sim.efficiencyPct)} percent.`,
   };
 
   return (
@@ -259,7 +259,7 @@ export function Mod4Classes() {
             <>
               <Body>
                 Same input, same load, same layout. Switch classes and watch only the things that actually change:
-                which device conducts when, what happens at zero crossing, what it costs at idle, and where the heat goes.
+                which device conducts when, what happens at zero crossing, how much current flows at idle, and how much of the power reaches the load.
               </Body>
 
               {/* per-class live readout */}
@@ -268,26 +268,28 @@ export function Mod4Classes() {
                   <Stat label="CONDUCTION" value={`${Math.round(sim.conductionDeg)}°`} />
                   <Stat label="IDLE CURRENT" value={`${Math.round(sim.idleCurrent * 100)}%`} sub="relative" />
                   <Stat label="EFFICIENCY" value={`${Math.round(sim.efficiencyPct)}%`} sub="illustrative, at this level" />
-                  <Stat label="DISTORTION" value={deadOut ? 'NO OUTPUT' : lin?.crossoverNotch ? 'NOTCH' : cls === 'C' && c?.conductionDeg === 0 ? 'NO OUTPUT' : cls === 'C' && (c?.resonanceGain ?? 1) < 0.9 ? 'MISTUNED' : 'CLEAN'} warn={distortionWarn} />
+                  <Stat label="DISTORTION" value={deadOut ? 'NO OUTPUT' : lin?.crossoverNotch ? 'NOTCH' : cls === 'C' && c?.conductionDeg === 0 ? 'NO OUTPUT' : cls === 'C' && (c?.resonanceGain ?? 1) < 0.905 ? 'MISTUNED' : 'CLEAN'} warn={distortionWarn} />
                 </View>
                 <Body>
                   {cls === 'A' && !signalOn
-                    ? 'Signal off, amplifier on: the device still sits at its operating point, so idle current carries on exactly as before — and the heat does not fall. It even rises a little: the supply pays the same, and none of that power now leaves for the speaker. That standing dissipation is the price of full-cycle conduction.'
+                    ? 'Signal off, amplifier on: the device still sits at its operating point, so idle current carries on exactly as before — and the heat does not fall. It even rises a little: the supply still delivers the same power, but now none of it goes to the speaker. That constant heat is the price of a device that never switches off.'
                     : cls === 'A'
                       ? 'Full-cycle conduction: no handoff, so there is no crossover notch to begin with. The device is always partly on, which is why efficiency stays low and heat stays high.'
+                      : cls !== 'C' && !sim.out.some((v) => v !== 0)
+                        ? 'Nothing reaches the output: LEVEL is at 0%, or the whole signal is too small to get past the dead zone. Raise LEVEL to see the handoff.'
                       : cls === 'B'
-                        ? 'Each device conducts about half the cycle and hands off at zero. Idle current is near zero and efficiency is much better — but look at the handoff below.'
+                        ? 'Each device conducts about half the cycle and hands off at zero. Idle current is near zero and efficiency is much better than in Class A — but look at the handoff below.'
                         : cls === 'AB'
                           ? abBias < 0.05
                             ? 'At 0% bias this IS Class B: the notch is there. Raise the bias and watch both devices start conducting past zero.'
                             : lin?.crossoverNotch
-                              ? 'The overlap is growing but has not yet closed the gap — keep going.'
+                              ? 'The gap around zero is smaller than at 0% bias, but it is still open. Raise the bias more.'
                               : 'Both devices now conduct around zero crossing (more than 180° each). The notch is gone; idle current and heat rose to pay for it.'
                           : c?.conductionDeg === 0
                             ? // NEW COPY — the model no longer conjures a recovered sine from a device that never conducted.
-                              'Below the conduction threshold: the device never turns on, so there are no current pulses and the tuned circuit has nothing to ring from. Raise the input — Class C only wakes up for a signal big enough to push it past its bias.'
-                            : (c?.resonanceGain ?? 1) > 0.9
-                              ? 'Tuned: the short current pulses kick a resonant circuit that rings a clean sine at the tuned frequency. The device itself never produces that sine — the tank (that tuned circuit) does. Notice the recovered level does not follow the input in proportion: below the bias there is none, then it grows far faster than the input does. Class C is built for a constant carrier, not for music that rises and falls.'
+                              'Below the conduction threshold: the device never turns on, so there are no current pulses and nothing makes the tuned circuit ring. Raise the input — Class C only conducts when the signal is big enough to push it past its bias.'
+                            : (c?.resonanceGain ?? 1) > 0.905
+                              ? 'Tuned: the short current pulses kick a resonant circuit that rings a clean sine at the tuned frequency. The device itself never produces that sine — the resonant circuit, called the tank, does. Notice that the recovered level is not in proportion to the input. Below the bias point there is no output, and above it the output grows far faster than the input does. Class C is built for a carrier (a radio wave at one steady level), not for music that rises and falls.'
                               : 'Mistuned: the tank no longer rings with the pulses and the recovered output collapses. There is no broadband version of this trick, which is why Class C is an RF amplifier, not an audio one.'}
                 </Body>
               </Card>
@@ -311,14 +313,14 @@ export function Mod4Classes() {
               {cls === 'C' ? (
                 <Card>
                   <Text style={styles.zoomNote}>
-                    You never see Class C drive a loudspeaker with music here: its output only exists at the tuned frequency. Its home is a transmitter feeding an antenna through a resonant network.
+                    This lab never shows Class C playing music through a loudspeaker, because its output only exists at the tuned frequency. Class C is used in transmitters, which feed an antenna through a resonant network.
                   </Text>
                 </Card>
               ) : null}
 
               <SectionTitle>SIDE BY SIDE</SectionTitle>
               <HonestyBadge label="Efficiency figures are theoretical maxima or typical ranges — never guaranteed operating values" />
-              <Text style={styles.zoomNote}>Three headline rows per class; tap a card for all eight. The class you are exploring opens first.</Text>
+              <Text style={styles.zoomNote}>Each class shows three key facts. Tap a card to see all eight. The card for the class you are exploring starts open.</Text>
               {(['A', 'B', 'AB', 'C', 'D'] as AmpClass[]).map((k) => (
                 <ClassFactsCard key={k} cls={k} expanded={openCard === k} onToggle={() => setOpenFacts(openCard === k ? 'none' : k)} />
               ))}
@@ -331,7 +333,7 @@ export function Mod4Classes() {
                   Both are usually Class AB output stages with smarter power supplies. In the common naming, Class G switches between two or more rail
                   voltages so quiet passages run from low rails (less dissipation) and peaks from high rails. Class H
                   modulates the rail voltage continuously to track the signal. Neither changes the output stage’s conduction —
-                  they attack the wasted voltage across the devices.
+                  they reduce the voltage wasted across the devices.
                 </Body>
               </LearnMore>
             </>

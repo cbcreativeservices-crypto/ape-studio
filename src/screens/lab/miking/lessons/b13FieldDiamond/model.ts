@@ -68,13 +68,13 @@ export const B13_ZONES: DocumentedZone[] = [
     ['The mark approved, nothing in a route', 'The axis on the target, the PA and crowd off it', 'The suspension and wind cover working'],
     'Start the fixed shotgun at approximately 1.2 meters capsule height only if that mount is approved (L136); A (15, 4) 10.0 m 0° (L125–L127)',
   ),
-  shotgunZone('fd.sg.B', 'At mark M, the shotgun on B', 'The same mark, re-aimed 32° to the left at B, about 18.9 m away. Keep the gain fixed within the distance sequence.', 'B', [18300, 19600], PF.hHigh, [0.9, 1.6], 'Farther and turned: quieter, more of the place, the tone changing with the angle. Moving the aim is not moving closer.', ['The new aim logged', 'The same gain as at A', 'What else now sits on the axis'], 'B (5, 10) 18.9 m 32 degrees left (L128–L131); repeat at B and C (L142)'),
-  shotgunZone('fd.sg.C', 'At mark M, the shotgun on C', 'The same mark on C, about 24 m straight ahead.', 'C', [23400, 24700], PF.hHigh, [0.9, 1.6], 'The farthest target: much more background against the target. Raising the gain raises both.', ['The same gain as at A', 'Target against background at similar loudness', 'Repeat A to check'], 'C (15, 18) 24.0 m 0 degrees (L132–L135)'),
-  shotgunZone('fd.sg.low', 'Lower at M, on A', 'An idea to try: the capsule about 0.6 m up, re-aimed at A — the support kept out of the source path.', 'A', [9500, 10700], PF.hLow, [0.4, 0.8], 'Low may favor shoe or ball detail and grass noise; it is also easier to strike. Height is a trial, not a rule.', ['Re-aimed at the same source', 'The support out of the path', 'Splash and grass noise'], 'compare the shotgun near 1.2 meters and approximately 0.6 meters capsule height, with the axis re-aimed at the same source (L143)'),
+  shotgunZone('fd.sg.B', 'At mark M, the shotgun on B', 'At the same mark, the shotgun re-aimed at B, 32° to the left and about 18.9 m away. Keep the gain the same for A, B and C.', 'B', [18300, 19600], PF.hHigh, [0.9, 1.6], 'Farther away, so quieter, with more of the place. Turning the mic to B does not bring it closer.', ['The new aim logged', 'The same gain as at A', 'What else now sits on the axis'], 'B (5, 10) 18.9 m 32 degrees left (L128–L131); repeat at B and C (L142)'),
+  shotgunZone('fd.sg.C', 'At mark M, the shotgun on C', 'At the same mark, the shotgun aimed at C, about 24 m straight ahead.', 'C', [23400, 24700], PF.hHigh, [0.9, 1.6], 'The farthest target: much more background against the target. Raising the gain raises both.', ['The same gain as at A', 'Target against background at similar loudness', 'Repeat A to check'], 'C (15, 18) 24.0 m 0 degrees (L132–L135)'),
+  shotgunZone('fd.sg.low', 'Lower at M, on A', 'An idea to try: the capsule about 0.6 m up, re-aimed at A. Keep the stand out of the path from A to the mic.', 'A', [9500, 10700], PF.hLow, [0.4, 0.8], 'A low mic may favor shoe or ball detail, and grass noise too; it is also easier for a ball or a foot to hit. The height is something to try, not a rule.', ['Re-aimed at the same source', 'The support out of the path', 'Splash and grass noise'], 'compare the shotgun near 1.2 meters and approximately 0.6 meters capsule height, with the axis re-aimed at the same source (L143)'),
   {
     id: 'fd.dish.A',
     label: 'The dish at M, on A',
-    band: 'The correctly assembled dish at M, its axis on A, about 10 m away — compared one at a time with the shotgun, never assumed to sit at the shotgun’s exact spot.',
+    band: 'The correctly assembled dish at M, its axis on A, about 10 m away — compare it with the shotgun, one mic at a time, and do not assume the two capsules sit at exactly the same spot.',
     kind: 'trial',
     src: 'LESSON-B13',
     quote: 'Compare the two action microphones sequentially at M; do not assume their capsules share a coordinate (L140)',
@@ -105,7 +105,7 @@ export const B13_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['arrCard'] },
     start: pose(PF.E, AMB_H, { x: PF.E.x, y: 10 }, AMB_H),
     tendency: 'Continuity: the venue and its audience, steady through every play — less action isolation; one nearby spectator or the PA can dominate it.',
-    checks: ['It represents the intended listening side', 'No single nearby voice or loudspeaker dominating', 'Checked in mono'],
+    checks: ['It matches the side the listener is meant to hear from', 'No single nearby voice or loudspeaker dominating', 'Checked in mono'],
   },
 ];
 
@@ -137,8 +137,8 @@ export const B13_SETUPS: SportSetup[] = [
     core: true,
     title: 'One action mic and a fixed ambience bed',
     type: 'the shotgun at M, and an XY pair of small cardioids at E',
-    start: 'The shotgun at M on the prioritized zone; the ambience pair at the approved mark E, aimed into the field.',
-    line: 'The place carried steadily, one zone in detail — add a channel only when a tested gap justifies it.',
+    start: 'The shotgun at M, aimed at the zone that matters most; the ambience pair at the approved mark E, aimed into the field.',
+    line: 'A steady sound of the venue from the pair, and detail in one zone from the shotgun. Add a channel only when testing shows a gap in the coverage.',
     mics: [SG_A, AMB_E],
   },
   {
@@ -147,8 +147,8 @@ export const B13_SETUPS: SportSetup[] = [
     core: true,
     title: 'Baseball: a plate-area shotgun from behind the backstop',
     type: 'a short shotgun on a stand, entirely on the protected side of the screen',
-    start: 'From the approved position behind the backstop screen, aimed at the plate area — never through the screening into live-ball space.',
-    line: 'Bat contact and the catcher’s glove; test both batters’ sides, and whether the catcher, umpire or netting changes it.',
+    start: 'From the approved position behind the backstop screen, aimed at the plate area. No part of the mic or its stand goes through the screening into live-ball space.',
+    line: 'Bat contact and the catcher’s glove. Test with right-handed and left-handed batters, and check whether the catcher, the umpire or the netting changes the sound.',
     mics: [m('sgp', 'shotgun', 'plate-area shotgun', { x: (BACK.x0 + BACK.x1) / 2, y: (BACK.y0 + BACK.y1) / 2 }, PF.hHigh, { x: 0, y: 0 }, 1.0, 'shotgun')],
     scene: BASE,
     box: { x0: -30, y0: -26, x1: 30, y1: 34 },
@@ -156,22 +156,22 @@ export const B13_SETUPS: SportSetup[] = [
   },
   {
     id: 'su.far',
-    role: 'FARTHER BACK · STUDIO',
+    role: 'FARTHER BACK · VENUE',
     core: true,
     title: 'A fixed XY ambience pair at E',
     type: 'two small cardioids, crossed, on one stand',
-    start: 'At the approved mark E in the crew strip, aimed into the field — or a single broad mic as a simpler mono fallback.',
-    line: 'A stable mono or stereo sense of the venue and its audience — less isolated action; check it in mono.',
+    start: 'At the approved mark E in the crew strip, aimed into the field — or use a single mic with a broad pattern as a simpler mono fallback.',
+    line: 'A stable mono or stereo sense of the venue and its audience. The action stands out less; check the pair in mono.',
     mics: [AMB_E],
   },
   {
     id: 'su.dish',
     role: 'ANOTHER START',
     core: false,
-    title: 'A dish at M, tracking A → B → C',
+    title: 'A dish at M, tracking from A to B to C',
     type: 'a parabolic dish with its omni element at the focus, hand-held',
-    start: 'At M, inside the marked turn arc; turn smoothly from A toward B and C, and hand off to the fixed sources when tracking stops working.',
-    line: 'Selected distant detail where an operator can stay clear; a dish that improves one kick may miss the next pass.',
+    start: 'At M, inside the marked turn arc; turn smoothly from A toward B and C, and hand off to the fixed mics when you can no longer follow the play.',
+    line: 'Detail from distant sounds you choose, as long as the operator can stay clear; a dish that catches one kick well may miss the next pass.',
     mics: [m('dsh', 'dish', 'parabolic dish', PF.M, DISH_H, PF.B, SPEECH_H)],
   },
   {
@@ -180,8 +180,8 @@ export const B13_SETUPS: SportSetup[] = [
     core: false,
     title: 'The shotgun lower, at about 0.6 m',
     type: 'the same short shotgun, re-aimed at A',
-    start: 'At M, the capsule about 0.6 m up, re-aimed at the same source; the support out of the source path.',
-    line: 'Low may favor shoe or ball detail — and grass noise, splash and strikes. Height is a trial.',
+    start: 'At M, the capsule about 0.6 m up, re-aimed at the same source; keep the stand out of the path from the source to the mic.',
+    line: 'A low mic may favor shoe or ball detail, but also grass noise and splashes, and it is more likely to be hit. The height is something to try, not a rule.',
     mics: [m('sgl', 'shotgun', 'shotgun, lower', PF.M, PF.hLow, PF.A, SPEECH_H, 'shotgun')],
   },
   {
@@ -191,7 +191,7 @@ export const B13_SETUPS: SportSetup[] = [
     title: 'Soccer: a fixed mic into a named sector',
     type: 'a short shotgun at an approved perimeter position',
     start: 'At the approved near-side position, aimed into a named sector of the pitch — nothing clipped to a goal, a net or a flagpost.',
-    line: 'Overlapping fixed sectors carry continuity; a dish follows only where an operator stays clear of officials and players.',
+    line: 'Fixed mics with overlapping sectors keep the sound steady as the play moves; use a dish only where its operator stays clear of officials and players.',
     mics: [m('sgs', 'shotgun', 'perimeter shotgun', { x: (NEAR.x0 + NEAR.x1) / 2, y: (NEAR.y0 + NEAR.y1) / 2 }, PF.hHigh, { x: 16.5, y: 34 - 20.16 + 8 }, 0.5, 'shotgun')],
     scene: SOC,
     box: { x0: 4, y0: -15, x1: 50, y1: 27 },
@@ -203,23 +203,23 @@ export const B13_SETUPS: SportSetup[] = [
 
 const AT_M = { x0: PF.M.x - 1.2, y0: PF_CREW.y0, x1: PF.M.x + 1.2, y1: PF_CREW.y1 };
 export const B13_PLACE: PlanZone[] = [
-  { id: 'pz.A', label: 'At M, the shotgun on A', band: 'About 1.2 m up, the axis on A, about 10 m away.', tendency: 'The baseline: the most target detail of the three.', rect: AT_M, h: [1.0, 1.4], target: 'A', tol: 6, kinds: ['shotgun'] },
-  { id: 'pz.B', label: 'At M, the shotgun on B', band: 'The same mark, turned 32° left to B, about 18.9 m.', tendency: 'Quieter, more of the place; listen for the tone changing with the angle.', rect: AT_M, h: [1.0, 1.4], target: 'B', tol: 6, kinds: ['shotgun'] },
-  { id: 'pz.C', label: 'At M, the shotgun on C', band: 'About 24 m straight ahead.', tendency: 'The farthest: background rises against the target.', rect: AT_M, h: [1.0, 1.4], target: 'C', tol: 6, kinds: ['shotgun'] },
-  { id: 'pz.low', label: 'Lower at M, on A', band: 'About 0.6 m up, re-aimed at A.', tendency: 'More shoe and ball detail, perhaps — and grass, splash and strikes.', rect: AT_M, h: [0.5, 0.7], target: 'A', tol: 6, kinds: ['shotgun'] },
+  { id: 'pz.A', label: 'At M, the shotgun on A', band: 'About 1.2 m up, the axis on A, about 10 m away.', tendency: 'The baseline: A gives the most detail of the three targets.', rect: AT_M, h: [1.0, 1.4], target: 'A', tol: 6, kinds: ['shotgun'] },
+  { id: 'pz.B', label: 'At M, the shotgun on B', band: 'The same mark, turned 32° left to B, about 18.9 m.', tendency: 'Quieter than A, with more of the place around it.', rect: AT_M, h: [1.0, 1.4], target: 'B', tol: 6, kinds: ['shotgun'] },
+  { id: 'pz.C', label: 'At M, the shotgun on C', band: 'About 24 m straight ahead.', tendency: 'The farthest target: it is weaker against the background.', rect: AT_M, h: [1.0, 1.4], target: 'C', tol: 6, kinds: ['shotgun'] },
+  { id: 'pz.low', label: 'Lower at M, on A', band: 'About 0.6 m up, re-aimed at A.', tendency: 'Perhaps more shoe and ball detail, but also more grass noise and splashes, and the mic is more likely to be hit.', rect: AT_M, h: [0.5, 0.7], target: 'A', tol: 6, kinds: ['shotgun'] },
   { id: 'pz.dA', label: 'The dish at M, on A', band: 'The dish’s axis on A, inside the arc.', tendency: 'The most high-frequency detail from the target in front.', rect: AT_M, h: [1.0, 1.6], target: 'A', tol: 4, kinds: ['dish'] },
   { id: 'pz.dB', label: 'The dish at M, on B', band: 'Turned smoothly to B, 32° left — still inside the arc.', tendency: 'B’s detail, for as long as the dish stays on it.', rect: AT_M, h: [1.0, 1.6], target: 'B', tol: 4, kinds: ['dish'] },
-  { id: 'pz.dC', label: 'The dish at M, on C', band: 'On C, about 24 m away.', tendency: 'Distant detail, the high frequencies first; the crowd beyond C is on the axis too.', rect: AT_M, h: [1.0, 1.6], target: 'C', tol: 4, kinds: ['dish'] },
+  { id: 'pz.dC', label: 'The dish at M, on C', band: 'On C, about 24 m away.', tendency: 'Distant detail, the high frequencies most of all; the crowd beyond C is on the axis too.', rect: AT_M, h: [1.0, 1.6], target: 'C', tol: 4, kinds: ['dish'] },
 ];
 
 /* ═════════ the coverage map (L51) ═════════ */
 
 const zone = (id: string, label: string, short: string, c: { x: number; y: number }, r: number, ok: CoverageTask['ok'], handoff: string, why: string, tag: CoverageZone['tag'] = 'detail'): CoverageTask => ({ id, label, short, c, r, tag, ok, handoff, why });
 export const B13_COVERAGE: CoverageTask[] = [
-  zone('cA', 'Around A (near, straight ahead)', 'A', PF.A, 2.6, ['detail'], 'the dish at M, then the ambience at E', 'About 10 m, on the shotgun’s axis: the fair place to expect usable detail — confirmed by listening on the day.', 'ambience'),
+  zone('cA', 'Around A (near, straight ahead)', 'A', PF.A, 2.6, ['detail'], 'the dish at M, then the ambience at E', 'About 10 m, on the shotgun’s axis: a fair place to expect usable detail. Confirm it by listening on the day.', 'ambience'),
   zone('cB', 'Around B (18.9 m, 32° left)', 'B', PF.B, 2.6, ['detail', 'ambience'], 'the dish turned to B, otherwise the ambience at E', 'Off the fixed shotgun’s axis, but inside the dish’s arc: detail if the dish reaches it, otherwise ambience only.'),
   zone('cC', 'Around C (24 m)', 'C', PF.C, 2.6, ['ambience', 'detail'], 'the ambience at E', 'The farthest: perhaps some detail from the dish; mostly the ambience bed. Raising gain raises the background too.'),
-  zone('cX', 'The near-left corner (58° left)', 'CORNER', { x: 2, y: 2 }, 2.2, ['ambience', 'unavailable'], 'the ambience at E — and say the gap', 'Outside the dish’s safe turn arc and far off the shotgun’s axis: ambience only, or unavailable. Never step out of the arc to chase it.'),
+  zone('cX', 'The near-left corner (58° left)', 'CORNER', { x: 2, y: 2 }, 2.2, ['ambience', 'unavailable'], 'the ambience at E — and note the gap on the plan', 'Outside the dish’s safe turn arc and far off the shotgun’s axis: ambience only, or unavailable. Never step out of the arc to chase it.'),
 ];
 
 /** The overlap pair (TWO MICS page): the shotgun at M and the ambience at E,

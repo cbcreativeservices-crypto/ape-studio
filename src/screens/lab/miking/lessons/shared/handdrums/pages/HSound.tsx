@@ -181,7 +181,7 @@ export function HSound({ lesson, art, answers, onAnswered, onInteractive, intera
       value: (swing + 1) / 2,
       home: 1,
       onChange: (v) => setSwing(Math.round((v * 2 - 1) * 20) / 20),
-      format: () => (Math.abs(swing) < 0.05 ? 'passing through flat' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
+      format: () => (Math.abs(swing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
       formatShort: () => `${Math.round(swing * 100)} %`,
     },
     {
@@ -269,7 +269,7 @@ export function HSound({ lesson, art, answers, onAnswered, onInteractive, intera
             strikeMm={point.frac * R}
             swing={swing}
             look={{ under: look.under, over: look.over, head: look.head, strikeLabel: H.strikeWord }}
-            accessibilityLabel={`The ${S.head.label}, in the shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through flat.' : 'Blue regions move up, amber down.'} At the strike point, ${point.label.toLowerCase()}, the head moves ${sharePct} percent of this shape's peak.`}
+            accessibilityLabel={`The ${S.head.label}, in the shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through rest.' : 'Blue regions move up, amber down.'} At the strike point, ${point.label.toLowerCase()}, the head moves ${sharePct} percent as far as the spot that moves most in this shape.`}
           />
         ),
         badge: 'A simplified picture: one head on its own, no air, no shell · blue + one way, amber − the other',
@@ -282,11 +282,11 @@ export function HSound({ lesson, art, answers, onAnswered, onInteractive, intera
           <Landing looking={`${S.head.label} · shape ${shape.label}`} prompt="Step through SHAPE, then try each STRIKE point. Which shapes does a strike at the center leave still?" />
           <Card>
             <Point title={`SHAPE ${shape.label} · ${shape.still.toUpperCase()}`}>
-              {`A struck head vibrates in several shapes at once; this is one of them. ${shapeIdx === 0 ? 'It is the lowest shape — the others are measured against it, and none of them is a whole-number multiple, which is part of why a drum sounds less “pitched” than a string.' : `Its pitch is ${shape.ratio.toFixed(2)} times the lowest shape’s on a simplified head — not a whole number.`} At this strike point (${point.label.toLowerCase()}) the head moves ${sharePct} % of this shape’s peak, so the strike ${share < 0.05 ? 'does not drive this shape at all: it lands on a still line' : share < 0.4 ? 'drives it only a little' : 'drives it strongly'}.`}
+              {`A struck head vibrates in several shapes at once; this is one of them. ${shapeIdx === 0 ? 'It is the lowest shape, and the others are measured against it. None of their pitches is a whole-number multiple of its pitch, which is part of why a drum sounds less “pitched” than a string.' : `Its pitch is ${shape.ratio.toFixed(2)} times the lowest shape’s on a simplified head — not a whole number.`} At this strike point (${point.label.toLowerCase()}) the head moves ${sharePct} % as far as the spot that moves most in this shape, so the strike ${share < 0.05 ? 'does not drive this shape at all: it lands on a still line' : share < 0.4 ? 'drives it only a little' : 'drives it strongly'}.`}
             </Point>
           </Card>
-          <Note>A shape is set moving only as much as the head moves at the strike point in that shape. At the exact center, every shape with a still line across the head stands still — so a strike there drives only the ring-shaped ones, the lowest shape among them. Toward the edge, the shapes with still lines across the head join in.</Note>
-          <Note>This is a simplified head in empty space. On a real drum the air in the shell, the rim and the hand pull these numbers around.</Note>
+          <Note>A strike sets each shape moving only as much as that shape moves at the strike point. At the exact center, every shape with a still line across the head stands still, so a strike there drives only the shapes without such a line, including the lowest one. Toward the edge, the shapes with still lines across the head join in.</Note>
+          <Note>This is a simplified head with no air around it. On a real drum, the air in the shell, the rim and the player’s touch change these numbers.</Note>
         </>
       ),
     },
@@ -296,7 +296,7 @@ export function HSound({ lesson, art, answers, onAnswered, onInteractive, intera
       kind: 'COMPARE',
       layout: 'rack',
       rack: {
-        render: (w, h) => <StrokeMap w={w} h={h} drum={strokeDrum} scaleR={Math.max(H.drum.R, ...Object.values(H.drums ?? {}).map((x) => x.R))} head={H.headLook} stroke={stroke} accessibilityLabel={`The ${strokeDrum.name} head from above, the player at the left. ${stroke.label}: ${stroke.text} ${stroke.frac == null ? 'This lands off the head, so the head’s shapes are not shown driven.' : `At this point it drives ${HEAD_SHAPES.map((sh, i) => `${sh.label} ${Math.round(shares[i] * 100)} percent`).join(', ')}.`}`} />,
+        render: (w, h) => <StrokeMap w={w} h={h} drum={strokeDrum} scaleR={Math.max(H.drum.R, ...Object.values(H.drums ?? {}).map((x) => x.R))} head={H.headLook} stroke={stroke} accessibilityLabel={`The ${strokeDrum.name} head from above, the player at the left. ${stroke.label}: ${stroke.text} ${stroke.frac == null ? 'This lands off the head, so the drawing shows none of the head’s shapes being driven.' : `At this point it drives ${HEAD_SHAPES.map((sh, i) => `${sh.label} ${Math.round(shares[i] * 100)} percent`).join(', ')}.`}`} />,
         badge: H.strokes.badge,
         bezel: strokeBezel,
         params: strokeParams,
@@ -309,7 +309,7 @@ export function HSound({ lesson, art, answers, onAnswered, onInteractive, intera
             <Point title={stroke.label.toUpperCase()}>{stroke.text}</Point>
           </Card>
           {stroke.frac != null ? (
-            <Body>{`A struck head vibrates in several shapes at once. Each has a name like (1,1): the first number counts the still lines across the head, the second the still circles, with the rim as one. At this spot the strike drives ${HEAD_SHAPES[top.i].label} most (${Math.round(top.v * 100)} % of its peak), and the lowest shape (0,1) ${Math.round(shares[0] * 100)} %. ${stroke.frac < 0.35 ? 'Near the center the ring-shaped shapes dominate — a rounder, lower sound.' : 'Toward the edge the shapes with still lines across the head join in — more of the higher shapes.'}`}</Body>
+            <Body>{`A struck head vibrates in several shapes at once. Each has a name like (1,1): the first number counts the still lines across the head, the second counts the still rings, and the rim is one of them. At this spot the strike drives ${HEAD_SHAPES[top.i].label} most (${Math.round(top.v * 100)} % of its peak)${top.i === 0 ? '. This is the lowest shape' : `, and the lowest shape, (0,1), at ${Math.round(shares[0] * 100)} %`}. ${stroke.frac < 0.35 ? 'So a strike near the center gives a rounder, lower sound.' : 'Toward the edge the shapes with still lines across the head join in — more of the higher shapes.'}`}</Body>
           ) : null}
           <Note>{H.strokes.note}</Note>
         </>

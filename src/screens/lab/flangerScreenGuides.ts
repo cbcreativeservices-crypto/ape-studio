@@ -57,7 +57,7 @@ export const FLANGER_SCREEN_GUIDES: Record<FlangerScreenId, ScreenGuide> = {
     ],
     control: [
       'Tap ▶ at the top right, or the display, to play the noise through the flanger; ■ stops it.',
-      'Drag the CENTER fader (0.50–5.0 ms, starts at 2.0 ms) to set the delay the sweep moves around. Named for tape: a thumb on a reel’s flange (rim) slowed one of two copies.',
+      'Drag the CENTER fader (0.50–5.0 ms, starts at 2.0 ms) to set the delay the sweep centers on. The name is from tape: a thumb on a reel’s flange (rim) slowed one of two copies.',
       'In SWEEP, RATE (0.1 Hz, 0.2 Hz JET, 1 Hz or 5 Hz WARBLE) sets how fast the notches move; DEPTH (30%, 50% or 90%) how far.',
       'FDBK (FEEDBACK: 0%, 40%, 70% METALLIC or −70% HOLLOW) feeds the copy back in. MIX: 50% EVEN (dry and delayed copy equal) or 100%. SOURCE: PINK NOISE or WHITE NOISE.',
       'Long-press a key or readout for its lesson entry. Below: HIDE DISPLAY, FULL SCREEN, and LAB NOTES with the response curve and two quick questions.',
@@ -97,9 +97,9 @@ export const FLANGER_SCREEN_GUIDES: Record<FlangerScreenId, ScreenGuide> = {
       'On EXPLORE, ⓘ GUIDED LESSON at the end of LAB NOTES opens this same lesson as a sheet. Long-press a key or readout there to open just its entry.',
     ],
     changes: [
-      'Open CONTROLS: most entries are things you can hear or see on EXPLORE.',
+      'Open CONTROLS: most entries describe things you can hear or see on EXPLORE.',
       'On EXPLORE, CENTER is the CENTER fader, RATE and DEPTH share the SWEEP key, and FDBK and MIX are keys of their own.',
-      'Other controls you will meet names three that many flangers add: LFO waveform, stereo width and, a specialty, through-zero. None has a key on this rack (its left and right sweeps always sit a quarter cycle apart).',
+      '“Other controls you will meet” names three: LFO waveform and stereo width, which are common, and through-zero, which is rare. None has a key on this rack (its left and right sweeps always sit a quarter cycle apart).',
     ],
     teaches: [
       'The words for a flanger: comb filter (a row of notches evenly spaced in Hz), notch spacing, LFO (the slow wobble that moves the delay), feedback (regeneration), through-zero.',
@@ -115,18 +115,18 @@ export const FLANGER_SCREEN_GUIDES: Record<FlangerScreenId, ScreenGuide> = {
   // ── CHECK — the questions that complete the lab ───────────────────────────
   check: {
     intro: {
-      learning: 'A review of the flanger’s core ideas: notch spacing set by the delay, a flanger’s comb versus a phaser’s notches, what feedback does, and the source a comb needs.',
-      start: 'Start with the first question, on notch spacing, and tap an answer. If one stumps you, reread its part of the lesson on LEARN and come back. Right answers stay right.',
+      learning: 'A review of the flanger’s core ideas: notch spacing set by the delay, a flanger’s comb versus a phaser’s notches, what feedback does, and which sources reveal the comb.',
+      start: 'Start with the first question, on notch spacing, and tap an answer. If one stumps you, reread its part of the lesson on LEARN and come back. Questions you get right stay marked right.',
     },
     seeing: [
       'This is CHECK YOUR UNDERSTANDING for the Flanger lab: four questions, four answers each.',
-      'A line under the heading says how many are still to get right. A ✓ replaces a question’s number once you answer it right.',
+      'A line under the heading says how many questions are still to get right. A ✓ replaces a question’s number once you answer it right.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
-      'A right answer stays right.',
-      'Use the tabs under the title to go to LEARN or EXPLORE at any time; answers already right stay right. If you leave the lab before the last one, the check starts over.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
+      'Once you answer a question right, it stays marked right.',
+      'Use the tabs under the title to go to LEARN or EXPLORE at any time; answers already right stay right. If you leave the lab before the last one is right, the check starts over.',
     ],
     changes: [
       'Each question is about something you heard or saw on EXPLORE: notch spacing at a 2 ms delay, flanger notches against a phaser’s, what FDBK does, and why a sine tone is a poor test.',

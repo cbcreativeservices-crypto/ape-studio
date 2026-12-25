@@ -55,7 +55,7 @@ export const LESSON_20: ElectronicsLessonDef = {
   section: 'E',
   title: 'Systematic troubleshooting',
   purpose:
-    'You’ll see how a technician moves from a symptom to a proven cause: a hazard check first, then readings that each rule causes in or out, one repair, and a retest.',
+    'You’ll see how a technician moves from a symptom to a proven cause: a hazard check first, then readings that rule possible causes in or out, one repair, and a retest.',
   points: [
     'Check for hazards before anything else. A burning smell, smoke, heat, a scorch mark or damage means stop, secure and report: the unit goes to a qualified technician. Then confirm the symptom yourself.',
     'Check the simple things first: the settings, the cables and the power switch. Then look before you measure: loose parts, cracked solder, damage. Get the schematic, and write down what each test point SHOULD read before you take a single reading.',
@@ -65,7 +65,7 @@ export const LESSON_20: ElectronicsLessonDef = {
   ],
   figure: {
     caption:
-      'The unit’s schematic: the test signal enters at TP1, RV1 sets the level at its wiper, TP2, C1 passes the signal to TP3, and the buffer U1 drives the output at TP4. Below the display, the service record holds the readings and the retest, and the DIAGNOSIS and ACTION cards follow it.',
+      'The unit’s schematic: the test signal enters at TP1, RV1 sets the level at its wiper (TP2), C1 passes the signal to TP3, and the buffer U1 drives the output at TP4. Below the display, the service record holds the readings and the retest, and the DIAGNOSIS and ACTION cards follow it.',
     key: [
       'GEN: the bench signal generator, 1 V RMS at 1 kHz (gray with POWER OFF: unplugged)',
       'RV1: a 10 kΩ linear potentiometer (a resistor track with a sliding contact, the wiper)',
@@ -77,7 +77,7 @@ export const LESSON_20: ElectronicsLessonDef = {
       'OUT: the unit’s output',
       'INLET: the power inlet, where the unit’s low-voltage supply plugs in',
       'CH1 and CLIP: the scope probe on a test point and its reference clip on REF',
-      'RED and BLACK: the meter’s two leads, across the pair PROBES names',
+      'RED and BLACK: the meter’s two leads, on the two points that PROBES picks',
       'Heat mark at INLET: a scorch mark beside the power inlet, on a job that has one',
     ],
   },
@@ -87,7 +87,7 @@ export const LESSON_20: ElectronicsLessonDef = {
     kind: 'simulator',
     unit: 'e20_jobs',
     intro:
-      'Three jobs on one small unit: a level control and a buffer (a stage with a gain of 1 that passes the signal on at the same level). Each job opens with the HAZARD CHECK. Then take readings and tap LOG READING to write each one into the service record. The DIAGNOSIS and ACTION cards follow the record. A job is passed when its readings are in the record, the right diagnosis and action are picked, and the retest is in the record.',
+      'Three jobs on one small unit: a level control and a buffer (a stage with a gain of 1 that passes the signal on at the same level). Each job opens with the HAZARD CHECK. Then take readings and tap LOG READING to write each one into the service record. The DIAGNOSIS and ACTION cards follow the record. You pass a job with no warning signs when its readings are in the record, the right diagnosis and action are picked, and the retest is in the record.',
     controls: [
       {
         id: 'job',
@@ -168,7 +168,7 @@ export const LESSON_20: ElectronicsLessonDef = {
         label: 'Ω refused with POWER ON',
         caption: 'The meter shows no Ω reading while the unit is powered.',
         alert:
-          'Ω is refused while POWER is ON. On a powered circuit a resistance reading means nothing and can damage the meter. Tap POWER and pick OFF first.',
+          'The bench will not take an Ω reading while POWER is ON. On a powered circuit a resistance reading means nothing and can damage the meter. Tap POWER and pick OFF first.',
       },
       {
         id: 'e20_repair_refused',
@@ -192,7 +192,7 @@ export const LESSON_20: ElectronicsLessonDef = {
         {
           id: 'b_middle',
           text: 'TP2 or TP3, near the middle of the signal path.',
-          why: 'Right. Either result rules out about half of the path: a good reading in the middle means the signal is lost after that point, and a bad one means it is lost before. Each reading halves the search.',
+          why: 'Right. Either result rules out about half of the path: a good reading in the middle means the signal is lost after that point, and a bad one means it is lost before that point. Each reading halves the search.',
         },
         {
           id: 'c_replace',
@@ -219,14 +219,14 @@ export const LESSON_20: ElectronicsLessonDef = {
         {
           id: 'c_fastest',
           text: 'Replacing both is the best proof, because the symptom goes away.',
-          why: 'The symptom going away does not show which part was at fault, so the record cannot say what failed. A reading that tells the two causes apart does.',
+          why: 'The symptom going away does not show which part was at fault, so the record cannot say what failed. Only a reading that tells the two causes apart can show that.',
         },
       ],
       correctId: 'a_evidence',
     },
     {
       id: 'e20_q3',
-      prompt: 'A unit’s fuse has blown, and a fuse with a higher rating is on the bench. What is right?',
+      prompt: 'A unit’s fuse has blown, and a fuse with a higher rating is on the bench. What should you do?',
       choices: [
         {
           id: 'a_bigger',
@@ -264,7 +264,7 @@ export const LESSON_20: ElectronicsLessonDef = {
     {
       title: 'No fault found is a result too',
       body: [
-        'Sometimes every reading matches what the record says it should. Then the diagnosis is that nothing is wrong with the unit, and the action is to replace nothing.',
+        'Sometimes every reading matches what the record says it should be. Then the diagnosis is that nothing is wrong with the unit, and the action is to replace nothing.',
         'The problem is then somewhere else: the cable, the source, the settings or the equipment around the unit. Writing that down saves the next person from repeating the same readings.',
       ],
     },
@@ -367,8 +367,8 @@ export const LESSON_20: ElectronicsLessonDef = {
       id: 'wiper_track',
       anchor: ['ew.20.probes', 'ew.20.readouts'],
       do: 'Tap PROBES and pick WIPER TO TRACK.',
-      notice: 'The meter reads OL (over limit): no connection from the wiper to the track. A short at TP2 would read 0 Ω here. A good RV1 reads 5 kΩ, and so does a short at TP3: C1 blocks the meter’s current.',
-      why: 'OL rules out both shorts and points to an open wiper inside RV1. The scope read about 0 V at TP2 for each of those causes; the meter tells them apart.',
+      notice: 'The meter reads OL (over limit): no connection from the wiper to the track. A short at TP2 would read 0 Ω here. A good RV1 reads 5 kΩ, even with a short at TP3, because C1 blocks the meter’s current.',
+      why: 'OL rules out both shorts and points to an open wiper inside RV1. The scope would read about 0 V at TP2 for any of those causes; the meter tells them apart.',
       target: { control: 'probes', value: 'wiper_track' },
     },
     {
@@ -393,7 +393,7 @@ export const LESSON_20: ElectronicsLessonDef = {
       anchor: ['ew.20.symptom', 'ew.20.action'],
       do: 'A part is changed only with POWER OFF. Scroll the page down to the ACTION card and pick the action that fits an open wiper.',
       notice: 'The ACTION card’s title gets a check mark, and the new RV1 is in. In the SERVICE RECORD, above the DIAGNOSIS card, TP2 and TP4 are now marked CHECK AGAIN.',
-      why: 'One part is changed, with the supply off, and only the part the readings blame. A new RV1 of the same kind keeps the level control working as the schematic says.',
+      why: 'Only one part is changed, with the supply off: the part the readings point to. A new RV1 of the same kind keeps the level control working as the schematic says.',
       target: { control: 'state', value: 'e20_verified' },
       showMe: false,
     },
@@ -417,7 +417,7 @@ export const LESSON_20: ElectronicsLessonDef = {
       id: 'retest_tp2',
       anchor: ['ew.20.probes', 'ew.20.readouts'],
       do: 'Tap PROBES and pick TP2.',
-      notice: 'TP2 now reads 498.8 mV, as SHOULD says: the signal leaves RV1’s wiper again.',
+      notice: 'TP2 now reads 498.8 mV, the same as the SHOULD value: the signal leaves RV1’s wiper again.',
       why: 'TP2 is the first test point along the path where the signal was missing. A good reading there is the first sign that the new RV1 fixed the cause, not only the symptom.',
       target: { control: 'probes', value: 'tp2' },
     },
@@ -433,8 +433,8 @@ export const LESSON_20: ElectronicsLessonDef = {
       id: 'retest_tp4',
       anchor: ['ew.20.probes', 'ew.20.readouts'],
       do: 'Tap PROBES and pick TP4.',
-      notice: 'TP4 reads 498.8 mV, as SHOULD says: the output is back.',
-      why: 'A good TP2 alone could still hide a second fault further along the path. TP4 is the output, where the owner’s symptom was, so the retest ends there.',
+      notice: 'TP4 reads 498.8 mV, the same as the SHOULD value: the output is back.',
+      why: 'A good TP2 alone could still hide a second fault further along the path. TP4 is the output, where the owner reported no sound, so the retest ends there.',
       target: { control: 'probes', value: 'tp4' },
     },
     {

@@ -20,6 +20,8 @@
  * and the well furniture's pure half (bitsLogic.ts): the log row formatter
  * (L-02 / W1 F16), the time column (W1 F06), the empty log (W2-22), counts
  * (W2-30); and the rack wrapper's wiring, read from its source.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -393,15 +395,15 @@ describe('the scene in words (the accessibility summary)', () => {
   it('uses US spelling and names the mood only when it is alert', () => {
     const s = gaInitial();
     const t = gaSceneSummary(s, 0);
-    assert.match(t, /meters\./);
+    assert.match(t, /meters from the top\./);
     assert.doesNotMatch(t, /metres/);
-    assert.match(t, /Nothing positioned is sounding\./);
+    assert.match(t, /No positioned sound is playing\./);
     assert.doesNotMatch(t, /mood/);
     assert.match(gaSceneSummary(run(s, 1, { type: 'mood', mood: 'alert' }), 1), /The mood is alert\./);
   });
   it('does not call a late layer "sounding" before it sounds', () => {
     const s = run(gaInitial(), 10, { type: 'fault', patch: { missingDoor: true } }, { type: 'door' });
-    assert.match(gaSceneSummary(s, 10.2), /Nothing positioned is sounding\./);
+    assert.match(gaSceneSummary(s, 10.2), /No positioned sound is playing\./);
     assert.match(gaSceneSummary(s, 11.1), /Sounding now: the door\./);
   });
 });

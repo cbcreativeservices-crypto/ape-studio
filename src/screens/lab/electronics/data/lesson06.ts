@@ -197,12 +197,12 @@ export const LESSON_06: ElectronicsLessonDef = {
         id: 'e06_probe_mismatch_load',
         label: 'Probe and scope do not match, 50 Ω load',
         caption:
-          'The probe’s factor and the scope’s setting do not match, so every voltage reading is off by ten times: too small with a ×10 probe on a scope set to ×1, too large with a ×1 probe on a scope set to ×10. The 50 Ω load also halves the true signal at the probe tip.',
+          'The probe’s factor and the scope’s setting do not match, so every voltage reading is wrong by a factor of ten: too small with a ×10 probe on a scope set to ×1, too large with a ×1 probe on a scope set to ×10. The 50 Ω load also halves the true signal at the probe tip.',
       },
       {
         id: 'e06_probe_matched',
         label: 'Probe and scope match',
-        caption: 'The probe and the scope’s setting match, so the readings are true at the probe tip: 2 V peak to peak with LOAD OPEN.',
+        caption: 'The probe and the scope’s setting match, so the readings show the true voltage at the probe tip: 2 V peak to peak with LOAD OPEN.',
       },
       {
         id: 'e06_load_50',
@@ -219,7 +219,7 @@ export const LESSON_06: ElectronicsLessonDef = {
         label: 'Clip on OUTPUT: refused',
         caption: 'Refused. The reference clip stays on REFERENCE.',
         alert:
-          'Refused: the scope’s reference clip is joined through the scope to wall-power ground, and on this bench so is the generator’s REFERENCE terminal. On OUTPUT the clip would short the generator’s output to ground: no true reading, and a current path that can damage the generator or the scope. The clip goes only on the marked reference point. Measuring between two other points takes a differential probe, chosen by a qualified technician.',
+          'Refused: the scope’s reference clip is joined through the scope to wall-power ground, and on this bench so is the generator’s REFERENCE terminal. On OUTPUT the clip would short the generator’s output to ground. The scope would give no true reading, and the current flowing through the clip can damage the generator or the scope. The clip goes only on the marked reference point. Measuring between two other points takes a differential probe, chosen by a qualified technician.',
       },
     ],
   },
@@ -306,7 +306,7 @@ export const LESSON_06: ElectronicsLessonDef = {
     {
       title: 'Generator level labels',
       body: [
-        'Many generators show their level as if a 50 Ω load were connected. With nothing connected, such a generator puts out twice the voltage on its display.',
+        'Many generators show their level as if a 50 Ω load were connected. With nothing connected, such a generator puts out twice the voltage its display shows.',
         'This lesson’s generator gives 1 V peak with nothing connected, so the 50 Ω load halves it to 500 mV peak.',
       ],
     },
@@ -328,7 +328,7 @@ export const LESSON_06: ElectronicsLessonDef = {
     {
       id: 't_screen',
       anchor: ['ew.06.drawing', 'ew.06.readouts'],
-      says: 'The scope screen is a grid 10 divisions wide and 8 tall. The trace is the generator’s voltage over time. Readouts: PK-PK (peak to peak), RMS (root mean square, its effective level) and PERIOD.',
+      says: 'The scope screen is a grid 10 divisions wide and 8 tall. The trace is the generator’s voltage over time. Readouts: PK-PK (peak to peak), RMS (root mean square, the wave’s effective level) and PERIOD.',
     },
     {
       id: 't_key',
@@ -403,14 +403,14 @@ export const LESSON_06: ElectronicsLessonDef = {
       anchor: ['ew.06.probe', 'ew.06.readouts'],
       do: 'Tap PROBE / SCOPE SET and pick ×10 PROBE, SCOPE ×10.',
       notice: 'Peak to peak reads 2 V again and the wave is 2 divisions tall. The scope’s setting now matches the probe.',
-      why: 'With matching factors every reading is true at the probe tip. A ×10 probe is often chosen because it draws less from the circuit than a ×1 probe.',
+      why: 'When the scope’s setting matches the probe, every voltage reading shows the true voltage at the probe tip. A ×10 probe is often chosen because it draws less current from the circuit than a ×1 probe.',
       target: { control: 'probe', value: 'x10_set_x10' },
     },
     {
       id: 'load_50',
       anchor: ['ew.06.load', 'ew.06.readouts'],
       do: 'Tap LOAD and pick 50 Ω.',
-      notice: 'Peak to peak reads 1 V and RMS reads 353.6 mV, both half of their values with LOAD OPEN. Half of 1 V peak to peak is a peak of 500 mV.',
+      notice: 'Peak to peak reads 1 V and RMS reads 353.6 mV, both half of their values with LOAD OPEN. The peak is half of the 1 V peak to peak: 500 mV.',
       why: 'The generator’s 50 Ω output resistance and the 50 Ω load form a divider, so the load gets half the voltage. Many generators label their level as if this load were there.',
       target: { control: 'load', value: 'ohm_50' },
     },

@@ -118,7 +118,7 @@ export function EarTrainingLabScreen() {
             (owner 2026-11-15: "build waves 1 thru 3", D62 ET-04). */}
         <Text style={styles.body}>{EAR_HUB_OPENING}</Text>
         <Text style={styles.noteLine}>
-          🎧 Headphones suggested throughout — modules note when they truly matter.
+          🎧 We suggest headphones throughout. Each module says when you really need them.
         </Text>
         {/* Four labeled groups instead of one flat MODULES list, a START HERE
             mark on module 1, every module still open (D62 ET-02). */}
@@ -159,8 +159,8 @@ export function EarTrainingLabScreen() {
         </View>
         ))}
         <Text style={styles.coming}>
-          All fourteen modules are open to you. Emulated processors and program beds made by the
-          app are labeled as such throughout.
+          All fourteen modules are open to you. If a sound uses an emulated processor or background music made by the
+          app, the text tells you.
         </Text>
         {/* Only once the ladder has been read (toddler P1 2026-12-01): opened while loading, every
             credited module was listed as still to do. */}

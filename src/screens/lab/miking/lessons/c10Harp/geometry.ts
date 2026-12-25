@@ -45,12 +45,12 @@ function harpParts(g: HarpGeom, pre: 'hp' | 'lv', V: VariantId[]): Part[] {
   }
   out.push(
     { id: `${pre}.board`, label: 'soundboard', short: 'soundboard', role: 'The thin board down the soundbox’s front, where the strings are anchored. The strings pull on it and it moves the air — the harp’s main source of sound.', prov: { kind: 'trial', src: 'MET-ERARD', note: '"Soundboard: resonating L.: 132.8 cm; greatest W.: 39 cm"' }, variants: V },
-    { id: `${pre}.holes`, label: 'sound holes', short: 'sound holes', role: 'Openings along the back of the soundbox, toward the harpist. Air from inside the box comes out here; the second from the bottom is a place for a concealed miniature, with the owner’s agreement.', prov: { kind: 'sourced', src: 'DPA-HARP', quote: 'try the second sound hole from the bottom' }, variants: V },
+    { id: `${pre}.holes`, label: 'sound holes', short: 'sound holes', role: 'Openings along the back of the soundbox, toward the harpist. Air from inside the box comes out here; the second hole from the bottom is one place to hide a miniature mic, with the owner’s agreement.', prov: { kind: 'sourced', src: 'DPA-HARP', quote: 'try the second sound hole from the bottom' }, variants: V },
     { id: `${pre}.strings`, label: 'strings', short: 'strings', role: `${pre === 'hp' ? 'About 47' : 'Fewer, shorter'} strings between the soundboard and the neck — the longest by the pillar, the shortest at the top of the board. The harpist’s hands work on both sides of them.`, moving: true, prov: { kind: 'trial', src: 'MET-ERARD', note: 'longest 155.7 cm, shortest 6.5 cm' }, variants: V },
     { id: `${pre}.neck`, label: 'neck', short: 'neck', role: 'The curved arm along the top, holding the tuning pins' + (pre === 'lv' ? ' and the levers that sharpen each string.' : ' and the discs the pedals turn.'), clearance: HARP_CLEAR.neck, prov: dflt, variants: V },
-    { id: `${pre}.pillar`, label: 'pillar', short: 'pillar', role: 'The column at the front, carrying the neck’s pull down to the base' + (pre === 'hp' ? ' (and, inside it, the pedal rods).' : '.'), clearance: HARP_CLEAR.neck, prov: { kind: 'trial', src: 'MET-ERARD', note: '"L. of pillar: 165.7 cm"' }, variants: V, solid: { kind: 'capsule', a: v3(g.pillar.a), b: v3(g.pillar.b), r: g.pillar.r } },
+    { id: `${pre}.pillar`, label: 'pillar', short: 'pillar', role: 'The column at the front, carrying the neck’s pull down to the base' + (pre === 'hp' ? '. The pedal rods run inside the column.' : '.'), clearance: HARP_CLEAR.neck, prov: { kind: 'trial', src: 'MET-ERARD', note: '"L. of pillar: 165.7 cm"' }, variants: V, solid: { kind: 'capsule', a: v3(g.pillar.a), b: v3(g.pillar.b), r: g.pillar.r } },
     { id: `${pre}.crown`, label: 'crown', short: 'crown', role: 'The top of the pillar — the tallest point of the harp. A spot mic often starts near here, looking down at the soundboard.', clearance: HARP_CLEAR.neck, prov: pre === 'hp' ? { kind: 'sourced', src: 'DPA-HARP', quote: 'a full sized pedal harp with its 190 cm height' } : dflt, variants: V, solid: { kind: 'capsule', a: { x: g.crown.c[0], y: g.crown.top + g.crown.r, z: 0 }, b: { x: g.crown.c[0], y: g.crown.c[1] + 40 * k, z: 0 }, r: g.crown.r } },
-    { id: `${pre}.base`, label: 'base', short: 'base', role: 'The plinth the harp stands on' + (pre === 'hp' ? ', with the pedals around it.' : '.'), prov: dflt, variants: V, solid: box(g.base.x0, g.base.y0, -g.base.hw, g.base.x1, 0, g.base.hw) },
+    { id: `${pre}.base`, label: 'base', short: 'base', role: 'The wide block at the bottom that the harp stands on' + (pre === 'hp' ? ', with the pedals around it.' : '.'), prov: dflt, variants: V, solid: box(g.base.x0, g.base.y0, -g.base.hw, g.base.x1, 0, g.base.hw) },
   );
   // The neck as capsules through its lower edge (raised by its own depth).
   const nk = g.neck;
@@ -59,7 +59,7 @@ function harpParts(g: HarpGeom, pre: 'hp' | 'lv', V: VariantId[]): Part[] {
     const b = nk[Math.min(nk.length - 1, i + 4)];
     out.push({ id: `${pre}.neck${i}`, label: 'neck', short: 'neck', role: 'The neck.', clearance: HARP_CLEAR.neck, prov: dflt, variants: V, listIn: [], solid: { kind: 'capsule', a: { x: a[0], y: a[1] - 32 * k, z: 0 }, b: { x: b[0], y: b[1] - 32 * k, z: 0 }, r: 36 * k } });
   }
-  if (g.pedals) out.push({ id: `${pre}.pedals`, label: 'pedals', short: 'pedals', role: 'Seven pedals around the base, worked by the harpist’s feet to change the strings’ pitches — they move, and they knock: keep stands, cables and mics clear of them.', moving: true, prov: { kind: 'unknown', needed: 'the pedals’ count and layout (drawing default)' }, variants: V, solid: box(g.base.x0 - 130, -70, -g.base.hw, g.base.x0 + 10, 0, g.base.hw) });
+  if (g.pedals) out.push({ id: `${pre}.pedals`, label: 'pedals', short: 'pedals', role: 'Seven pedals around the base, worked by the harpist’s feet to change the pitch of the strings. The pedals move and can knock: keep stands, cables and mics clear of them.', moving: true, prov: { kind: 'unknown', needed: 'the pedals’ count and layout (drawing default)' }, variants: V, solid: box(g.base.x0 - 130, -70, -g.base.hw, g.base.x0 + 10, 0, g.base.hw) });
   return out;
 }
 
@@ -83,7 +83,7 @@ const hl = harpistAt(true);
 const parts: Part[] = [
   ...harpParts(HP, 'hp', PV),
   ...harpParts(LV, 'lv', LVV),
-  { id: 'chair', label: 'the harpist and the chair', short: 'harpist', role: 'The harpist sits behind the harp with the soundbox on their right shoulder, reaching around both sides of the strings. Nothing goes over their head, in their reach, or across their view of the music.', prov: ill('GEOMETRY_PROPOSAL: seated at x = −750, seat 550 (drawing defaults)'), variants: ALL, solid: box(h.seat.x0, h.seat.y - 50, -h.seat.hw, h.seat.x1, 0, h.seat.hw) },
+  { id: 'chair', label: 'the harpist and the chair', short: 'harpist', role: 'The harpist sits behind the harp with the soundbox on their right shoulder, reaching around both sides of the strings. Nothing goes over their head, within their reach, or across their view of the music.', prov: ill('GEOMETRY_PROPOSAL: seated at x = −750, seat 550 (drawing defaults)'), variants: ALL, solid: box(h.seat.x0, h.seat.y - 50, -h.seat.hw, h.seat.x1, 0, h.seat.hw) },
 ];
 
 const envelopes: Envelope[] = [
@@ -130,7 +130,7 @@ export const HARP_MODEL: InstrumentModel = {
   envelopes,
   variants: [
     { id: 'pedal', label: 'CONCERT PEDAL HARP', blurb: 'A full-size pedal harp, about 1.9 m tall: the pedals around the base change the strings’ pitches.', phrase: 'its pedals' },
-    { id: 'lever', label: 'LEVER HARP', blurb: 'A smaller lever (Celtic) harp — levers on the neck instead of pedals, a different scale and balance. Don’t copy a concert harp’s measurements without listening.', phrase: 'its levers' },
+    { id: 'lever', label: 'LEVER HARP', blurb: 'A smaller lever (Celtic) harp — levers on the neck instead of pedals, and different proportions and balance. Don’t copy a concert harp’s measurements without listening.', phrase: 'its levers' },
   ],
   defaultVariant: 'pedal',
   views: { side: { u0: -1200, u1: 1000, v0: -2250, v1: 60 }, top: { u0: -1200, u1: 1000, v0: -950, v1: 950 } },

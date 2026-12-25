@@ -34,7 +34,7 @@ export function mapReadout(r: Reading): string {
 
 /** Why FAULT is locked before the first probe (no trailing full stop: the
  *  dock adds its own). */
-export const NAME_NEEDS_A_PROBE = 'probe a station first. The bench names a fault from a reading, not from the list';
+export const NAME_NEEDS_A_PROBE = 'probe a station first. Name the fault from a reading, not by guessing from the list';
 
 /** May a pick be made now? Never once solved, never while a wrong pick waits
  *  for the next probe, and never before the first probe of the case ("a
@@ -63,7 +63,7 @@ export function modeCompleteTitle(title: string): string {
 
 /** The end screen's one sentence on how a page counts, said once above the
  *  list (phase 2, S2 §4); each row then names its own missing goals. */
-export const SS_HOW_A_PAGE_COUNTS = 'A module counts once every goal chip in it is met (a capstone, once its checklist passes); opening it does not count it. Rows you opened this session name what is still missing.';
+export const SS_HOW_A_PAGE_COUNTS = 'A module counts when every goal chip in it is met, and a capstone counts when its checklist passes. Just opening one does not count. Each row you opened this session shows what is still missing.';
 
 /* ── BUILD ──────────────────────────────────────────────────────────────── */
 
@@ -142,7 +142,7 @@ export const CONSOLE_STEPS: Readonly<Record<string, readonly ConsoleStep[]>> = {
   matrices: [
     { label: 'FILLS AND SUBS', blurb: 'Matrix 2 and Matrix 1 take the main mix', reqs: ['fills', 'subs'], columns: ['main'], matrices: ['mx-fills', 'mx-subs'], hears: ['MATRIX 2 · FRONT FILLS HEAR', 'MATRIX 1 · SUBS HEAR'] },
     { label: 'LOBBY', blurb: 'the announce mic to Aux 7, and Matrix 3 taking the main mix and Aux 7', reqs: ['lobby'], columns: ['send:aux7'], matrices: ['mx-lobby'], hears: ['MATRIX 3 · LOBBY HEARS'] },
-    { label: 'SUB AUX', blurb: 'nothing vocal sent to Aux 6', reqs: ['noVox'], columns: ['send:aux6'], hears: [] },
+    { label: 'SUB AUX', blurb: 'no vocals sent to Aux 6', reqs: ['noVox'], columns: ['send:aux6'], hears: [] },
   ],
   festival: [
     { label: 'MONITORS', blurb: 'four wedge mixes on Aux 1 to 4, all pre-fader', reqs: ['fourMixes'], columns: ['send:aux1', 'send:aux2', 'send:aux3', 'send:aux4'], hears: ['AUX 1 · WEDGE 1 HEARS'] },

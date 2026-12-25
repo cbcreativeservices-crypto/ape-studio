@@ -46,7 +46,7 @@ export function c05bZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 110, prov: ill('aimed at the junction') },
       micTypeIds: STAND,
       start: { d: 340, dx: -20 },
-      tendency: 'A balance of strings, pick and wood — a first view to compare others against. A small instrument moves: watch the level and tone as the player turns.',
+      tendency: 'A balance of strings, pick and wood — a first view to compare others against. A small instrument moves easily: watch the level and tone as the player turns.',
       checks: ['Clear of the picking and fretting hands', 'How it changes as the player moves', 'Chop and tremolo at the player’s real level'],
     },
     {
@@ -63,7 +63,7 @@ export function c05bZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 100, prov: ill('aimed toward the opening') },
       micTypeIds: STAND,
       start: { d: 205, dx: 15 },
-      tendency: 'A different body resonance and more projection. Straight into the opening and very close, it can favor one resonance and sound uneven or boomy — treat it as an audition.',
+      tendency: 'A different body resonance and more projection. A mic very close and aimed straight into the opening can favor one resonance and sound uneven or boomy, so treat that spot as something to test by ear.',
       checks: ['The picking hand and its arc', 'Boom or unevenness from note to note', 'Compare with the neck junction at matched levels'],
     },
     {
@@ -80,7 +80,7 @@ export function c05bZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       micTypeIds: ['clipCond'],
       boxG: { min: { x: clipX0, y: -40, z: 30 }, max: { x: clipX1, y: 40, z: 90 }, prov: ill('between the neck joint and the opening, over the strings: the lab’s drawing') },
       start: { dx: (clipX0 + clipX1) / 2, d: 60, aimAt: { x: (clipX0 + clipX1) / 2 - 20, y: 0, z: 0 } },
-      tendency: 'Isolation and mobility: it moves with the mandolin. Expect a local color, and listen for handling and contact noise.',
+      tendency: 'Isolation and mobility: it moves with the mandolin. Expect the tone of one small spot, and listen for handling and contact noise.',
       checks: ['A clip made for this body depth, with the owner’s OK — never on the scroll, the bridge or an f-hole’s edge', 'The picking hand', 'The cable, strain-relieved'],
     },
   ];

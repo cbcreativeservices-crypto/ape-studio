@@ -15,6 +15,7 @@
  *   the note's prediction; every quoted number re-derived; the captions picked by case; the KEY says what the words
  *   above the spectrum are and what dB re 1 V means; hints in an order that can be done; Case C's words.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -181,13 +182,13 @@ describe('Lesson 16: the SPECTRUM view, Case C’s picture and numbers (CG-4-003
     assert.match(key[9], /^CH1 and CLIP: the probe on the rail and its reference clip on the return, 0 V$/);
     assert.match(key[10], /^Spectrum: frequency runs across and level runs up\. Each line that stands above the noise floor is one frequency present at the probe/);
     // Round 3 (WK-C-16-02, CG2-B-14): the words above the graph are the run's words, and dB re 1 V is explained.
-    assert.match(key[10], /the words above the graph give how many lines stand there, and the largest line’s level and frequency\./);
+    assert.match(key[10], /the words above the graph say how many lines stand there and give the largest line’s level and frequency\./);
     assert.doesNotMatch(key[10], /its frequency written above the graph/);
     assert.match(key[10], /The level scale is in dB re 1 V: 0 dB is a line of 1 V RMS \(root mean square\), −20 dB one of 100 mV, −40 dB one of 10 mV\.$/);
     // Round 3 (WK-C-16-01): the 5 V written at REG is its setting.
     assert.equal(key[4], 'REG: the regulator, with its IN, OUT and REF legs. The 5 V written at REG is the output the regulator is set for, not a reading');
     assert.match(key[10], /a peak: one frequency, not the top of a wave/);
-    assert.equal(key[11], 'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB, the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.');
+    assert.equal(key[11], 'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB. It shows the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.');
     assert.ok(CASE_C.figure.key.some((k: string) => k === key[11]), 'the noise floor line is Case C’s');
     const block = /const KEY_CELLS_16: readonly KeyCell\[\] = \[([\s\S]*?)\n\];/.exec(read(`${DIR}/benches/lesson16.tsx`))![1];
     const marks = block.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//'));
@@ -225,7 +226,7 @@ describe('Lesson 16: the drawing and the words around it (EX-E-002, -003, -004, 
     const card = LESSON_16.details.find((d: AnyRec) => d.title === 'Which voltage the regulator needs');
     assert.ok(card);
     // Round 3 (CG2-B-15): "dropout" is not used as an amount.
-    assert.match(card.body.join(' '), /lowest point of the ripple must stay at least the regulator’s needed room \(2 V in this model\) above the output, not only the average\./);
+    assert.match(card.body.join(' '), /the lowest point of the ripple, not only the average, must stay above the output by at least the room the regulator needs \(2 V in this model\)\./);
     assert.doesNotMatch(card.body.join(' '), /the dropout above/);
   });
   it('LOAD with POWER OFF reads 0 mA with its setting under it, in every view (CG-4-020)', () => {
@@ -277,7 +278,7 @@ describe('Lesson 19 (EX-E-011 … -017, CG-4-009, CG-4-010)', () => {
     assert.match(LESSON_19.model, /10 MΩ input/);
   });
   it('the MODEL line says what a missing bypass capacitor really shows (EX-E-012)', () => {
-    assert.match(LESSON_19.model, /may show nothing at this light load, or may let the chip break into a fast oscillation/);
+    assert.match(LESSON_19.model, /may show nothing at this light load, or it may let the chip break into oscillation \(a fast, unwanted swing of its own\)/);
   });
   it('board F ends stop, secure, report; board B names the real op-amp; the bottom layer has one track (EX-E-013, -014, -015)', () => {
     assert.match(state(LESSON_19, 'e19_f_found').caption, /stop work, switch the power off and leave it off, and report it\.$/);
@@ -350,7 +351,7 @@ describe('round 3: the charge-and-drain model at every size (ruling R14, EX2-B-0
   it('no learner line says the scope and the formula agree, or that the scope reads 100 mV or 83.33 mV', () => {
     const text = JSON.stringify(LESSON_16) + JSON.stringify(GUIDE_16.screen) + JSON.stringify(CASE_C);
     assert.doesNotMatch(text, /\bagree\b|scope reads 100 mV|scope reads 83\.33 mV|reads 100 mV|ripple reads 100 mV|read 100 mV/);
-    assert.match(LESSON_16.points[2], /The formula assumes the capacitor refills in an instant, but the refill takes part of each cycle, so the real ripple is always smaller than the prediction: only a little smaller while the ripple is small\./);
+    assert.match(LESSON_16.points[2], /The formula assumes the capacitor refills in an instant, but the refill takes up part of each cycle, so the real ripple is always smaller than the prediction: only a little smaller while the ripple is small\./);
     assert.match(state(LESSON_16, 'e16_ripple_50').caption, /= 100 mV\. The scope reads a little less, 95\.31 mV peak to peak, repeating 100 times a second, because the capacitor refills during part of each cycle, not in an instant\.$/);
     assert.match(state(LESSON_16, 'e16_ripple_60').caption, /= 83\.33 mV\. The scope reads a little less, 79\.76 mV peak to peak, because the capacitor refills during part of each cycle, not in an instant\.$/);
     assert.match(LESSON_16.details[0].body[0], /the scope reads a little less than the formula predicts while the ripple is small compared with the 9 V rail: 95\.31 mV where the formula predicts 100 mV\.$/);
@@ -380,7 +381,7 @@ describe('round 3: captions true for every case they show (EX2-B-01, EX2-B-03, C
     const big = state(LESSON_16, 'e16_spectrum_big').caption;
     assert.match(big, /With FAULT at WEAK CAPACITOR or with LOAD at 100 mA, the largest line reads 219\.5 mV RMS \(root mean square\) at 100 Hz with LINE at 50 Hz, or 183\.7 mV at 120 Hz with LINE at 60 Hz\./);
     assert.match(big, /With FAULT at NONE and LOAD at 10 mA, the largest line reads 22\.45 mV at 100 Hz or 18\.72 mV at 120 Hz\./);
-    assert.match(big, /more of the multiples now reach above the noise floor\. Toward the right the lines sit too close together to tell apart at this size; PEAKS gives how many there are\.$/);
+    assert.match(big, /more of the multiples now reach above the noise floor\. Toward the right the lines sit too close together to tell apart at this size; PEAKS shows how many there are\.$/);
     assert.doesNotMatch(big, /not how many there are/);
     assert.match(state(LESSON_16, 'e16_spectrum_huge').caption, /the largest line reads 1\.709 V RMS \(root mean square\) at 100 Hz with LINE at 50 Hz, or 1\.495 V at 120 Hz with LINE at 60 Hz\./);
     // "more of the multiples": 31 against 18 at 100 Hz, 29 against 18 at 120 Hz.
@@ -544,8 +545,8 @@ describe('round 4: Lesson 16’s hints can be done top to bottom from any bench 
   }
   it('the FAULT hint turns POWER OFF itself, and VIEW comes before FAULT and POWER ON in every keep list', () => {
     const steps = GUIDE_16.finish.steps as Record<string, AnyRec>;
-    assert.equal(steps.power_on.keep.find((k: AnyRec) => k.rule.param === 'fault').hint, 'First, tap POWER and pick OFF (FAULT changes only with POWER OFF), then tap FAULT and pick NONE.');
-    assert.equal(steps.line_60.keep.find((k: AnyRec) => k.rule.param === 'fault').hint, 'First, tap POWER and pick OFF (FAULT changes only with POWER OFF), then tap FAULT and pick NONE.');
+    assert.equal(steps.power_on.keep.find((k: AnyRec) => k.rule.param === 'fault').hint, 'First, tap POWER and pick OFF (setting FAULT back to NONE needs POWER OFF), then tap FAULT and pick NONE.');
+    assert.equal(steps.line_60.keep.find((k: AnyRec) => k.rule.param === 'fault').hint, 'First, tap POWER and pick OFF (setting FAULT back to NONE needs POWER OFF), then tap FAULT and pick NONE.');
     for (const [id, st] of Object.entries(steps)) {
       const order = (st.keep ?? []).map((k: AnyRec) => k.rule.param);
       const at = (p: string) => order.indexOf(p);
@@ -557,9 +558,9 @@ describe('round 4: Lesson 16’s hints can be done top to bottom from any bench 
 });
 
 describe('round 4: the spectrum’s words say what is truly drawn (WK2-C-16-03/-05/-06, WK2-C-23-02/-03/-04, WK2-C-19-01)', () => {
-  const FLOOR = 'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB, the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.';
+  const FLOOR = 'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB. It shows the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.';
   const SHADE = 'Light shading behind a line or a run of lines on the spectrum: the span that the blue words above the graph name.';
-  const CROWD = 'Toward the right the lines sit too close together to tell apart at this size; PEAKS gives how many there are.';
+  const CROWD = 'Toward the right the lines sit too close together to tell apart at this size; PEAKS shows how many there are.';
   it('the noise floor KEY line, the same in both labs, gives the level it is truly drawn at (the floor line lies between −52 and −46 dB)', () => {
     assert.equal(LESSON_16.figure.key[11], FLOOR);
     assert.ok(CASE_C.figure.key.includes(FLOOR));
@@ -592,7 +593,7 @@ describe('round 4: the spectrum’s words say what is truly drawn (WK2-C-16-03/-
   it('where the lines crowd together the words say so (both Lesson 16 captions of a long run, Case C’s Spectrum KEY line)', () => {
     const cap = (id: string) => state(LESSON_16, id).caption as string;
     for (const id of ['e16_spectrum_big', 'e16_spectrum_huge']) assert.ok(cap(id).endsWith(` ${CROWD}`), id);
-    assert.match(CASE_C.figure.key.find((k: string) => k.startsWith('Spectrum')), /In a long run, the lines toward the right sit too close together to tell apart at this size; PEAKS gives how many there are\.$/);
+    assert.match(CASE_C.figure.key.find((k: string) => k.startsWith('Spectrum')), /In a long run, the lines toward the right sit too close together to tell apart at this size; PEAKS shows how many there are\.$/);
     // the spectrum bezel has the PEAKS cell the words name
     assert.equal(at16({ power: 'on', view: 'spectrum', fault: 'weak_cap' }).bezel[0].k, 'PEAKS');
     assert.equal(MC.modelC({ tool: 'spectrum', point: 'rail', power: 'on' }, CASE_C.jobs[0].id, false).bezel[1].k, 'PEAKS');
@@ -610,7 +611,7 @@ describe('round 4: the spectrum’s words say what is truly drawn (WK2-C-16-03/-
 
 describe('round 5: words and drawings that match the screen (WK3-C-16-01/-02/-03, -17-02, -19-01, -23-01/-02)', () => {
   it('the noise floor line points at no axis mark: the level labels printed change with the panel size (WK3-C-16-03, -23-02)', () => {
-    const FLOOR = 'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB, the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.';
+    const FLOOR = 'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB. It shows the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.';
     assert.equal(LESSON_16.figure.key[11], FLOOR);
     assert.ok(CASE_C.figure.key.includes(FLOOR));
     // no line the learner reads names a dB mark of the axis
@@ -630,7 +631,7 @@ describe('round 5: words and drawings that match the screen (WK3-C-16-01/-02/-03
     assert.match(read(`${DIR}/pages/guides/guide16.ts`), /line_60: \{ doneLine: 'You set LINE to 60 Hz\.', keep: \[K\.ripple, K\.faultNone, K\.on, K\.load10\] \}/);
   });
   it('step WEAK CAPACITOR’s done line says what is so, true when FAULT already read WEAK CAPACITOR after ‹ BACK (WK3-C-16-02)', () => {
-    assert.equal(GUIDE_16.finish.steps.weak_cap.doneLine, 'You have FAULT on WEAK CAPACITOR.');
+    assert.equal(GUIDE_16.finish.steps.weak_cap.doneLine, 'You have FAULT set to WEAK CAPACITOR.');
     // from the guide's end state, after the step's kept hints, the step holds with no tap on FAULT (whose key is locked)
     const END = { power: 'on', view: 'regulator', volts: '6_v', load: '100_ma', fault: 'weak_cap', line: '60_hz' };
     const after = { ...END, view: 'ripple', load: '10_ma' };
@@ -653,7 +654,7 @@ describe('round 5: words and drawings that match the screen (WK3-C-16-01/-02/-03
     const open = M19.model19({ ...M19.START_19, board: 'd', layer: 'bottom', show: 'return_path', select: 'tp3' });
     assert.equal(open.scene.returnPath, null, 'no loop through the cracked track');
     assert.ok(open.states.includes('e19_return_open'));
-    assert.equal(state(LESSON_19, 'e19_return_open').caption, 'On board D the crack leaves TP3’s return loop open: the copper between U1 and TP3 is broken, so no current can flow round the loop, and no return path is lit.');
+    assert.equal(state(LESSON_19, 'e19_return_open').caption, 'On board D the crack leaves TP3’s return loop open: the copper between U1 and TP3 is broken, so no current can flow around the loop, and no return path is lit.');
     const loopKey = LESSON_19.figure.key.findIndex((k: string) => k.startsWith('Bright loop'));
     assert.equal(open.keyHere[loopKey], false, 'the bright loop KEY line is dim with no loop drawn');
     assert.match(open.summary, /The crack leaves this part’s return loop open/);

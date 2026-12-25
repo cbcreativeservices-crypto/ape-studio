@@ -7,6 +7,8 @@
  * Each block would have failed before its fix (the old string, the old rule or
  * the old layout is what it rules out). Report:
  * docs/labs/novice_audit_2026_11_14/fixes/F5_REPORT.md
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -88,7 +90,7 @@ describe('Wave 11 · Delay Alignment readouts', () => {
     assert.equal(sumVerdict({ sumDb: -1.7, mismatchMs: -6.96, freq: 100, inverted: true }), 'OUT OF STEP');
     assert.equal(sumVerdict({ sumDb: -0.3, mismatchMs: -5, freq: 100, inverted: true }), 'LUCKY FLIP');
     const src = code(`${W}modules/modWaveB.tsx`);
-    assert.match(src, /Better at this seat \(SUM \$\{fmtSum\(sumUnflipped\)\} → \$\{sumText\}\), by luck/);
+    assert.match(src, /Better at this seat \(SUM went from \$\{fmtSum\(sumUnflipped\)\} to \$\{sumText\}\), but by luck: a flip shifts the main by half a cycle, which only suits this seat at \$\{freq\} Hz\./);
     assert.match(src, /\{ k: 'SUM', v: sumText, sub: sumWord/);
   });
 });
@@ -105,7 +107,7 @@ describe('Wave 9 · vs ON-AXIS at the model floor', () => {
 });
 
 describe('Wave 10 / 16 · no slider behind "more ↓"', () => {
-  it('Line Array: BOXES, SPLAY and HEIGHT are their own dock faders (the ARRAY tray of three is gone)', () => {
+  it('Line Array: BOXES, SPLAY and HANG are their own dock faders (the ARRAY tray of three is gone)', () => {
     const src = code(`${W}modules/modWaveB.tsx`);
     for (const id of ['boxes', 'splay', 'hang']) assert.match(src, new RegExp(`kind: 'fader',\\s*id: '${id}'`));
     assert.doesNotMatch(src, /label="SPLAY \(PER BOX\)"/);
@@ -223,8 +225,9 @@ describe('Sound Playground', () => {
     assert.doesNotMatch(pg, /FOUNDATIONS PLAYGROUND/);
   });
   it('the first instruction works with sound off; "Module 10" names its lab', () => {
-    assert.match(pg, /Change anything below and watch all three views answer\. Press PLAY to hear it too\./);
+    assert.match(pg, /Slide FREQ or LEVEL below and watch all three views change\. Press PLAY to hear it too\./);
     assert.doesNotMatch(pg, /Why not\? Module 10 answers/);
+    assert.match(pg, /Why not\? Module 10 \(Phase\) of Foundations of Sound has the answer\./);
   });
 });
 
@@ -511,12 +514,12 @@ describe('Phase 2 · end screens', () => {
   it('each row names what is still to do and what the module holds; the rule is said once', async () => {
     const { moduleGoalDetail, goalCounts, roomCounts } = await import('../src/screens/lab/foundations/endRows.ts');
     assert.equal(moduleGoalDetail('check', 'Why a wall bounces sound.'), 'Still to do: answer its CHECK YOURSELF right. Inside: why a wall bounces sound.');
-    assert.equal(moduleGoalDetail('next', undefined), 'Still to do: read it through and press NEXT at its foot.');
+    assert.equal(moduleGoalDetail('next', undefined), 'Still to do: read it to the end and press NEXT at the bottom.');
     assert.match(goalCounts({ next: true }), /Opening a module does not count it/);
-    assert.match(roomCounts(), /hands-on module counts once you change the room on it/);
+    assert.match(roomCounts(), /hands-on module counts once you change something about the room there\./);
   });
   it('end-guide WHERE TO START lines are state-neutral', async () => {
-    const S = 'Read WHERE TO START at the top: it names the next thing to do from where you are.';
+    const S = 'Read WHERE TO START at the top: it tells you what to do next.';
     const fg = await import('../src/screens/lab/foundations/foundationsScreenGuides.ts');
     const mg = await import('../src/screens/lab/micspeaker/micSpeakerScreenGuides.ts');
     const rg = await import('../src/screens/lab/roomdesign/roomdesignScreenGuides.ts');
@@ -679,8 +682,8 @@ describe('Phase 3 · 5 beginner core first, depth folded', () => {
     }
     // The teaching prose K3 found hidden is in the open readouts card.
     const b = code(`${W}modules/modWaveB.tsx`);
-    assert.match(b, /then DRAG THE LISTENER: an alignment that only works at one seat is not an alignment/);
-    assert.match(b, /when a late reflection’s gap crosses ~50 ms its verdict flips/);
+    assert.match(b, /Then DRAG THE LISTENER: an alignment is exact at one seat only, so check the others too\./);
+    assert.match(b, /when the first reflection’s gap crosses\s+~50 ms, 1ST REFL changes between FUSES and ECHO\./);
   });
   it('Room Review: SUGGESTED NEXT STEPS first; the two tables under GO DEEPER', () => {
     const r = code('src/screens/lab/roomdesign/modules/modReview.tsx');
@@ -716,11 +719,11 @@ describe('Checkers K1 + K3 F-1 · model notes are one plain sentence-case line (
   it('the shared plain note: ConceptBadge / PlainModelNote in sentence case at 12 pt', () => {
     const b = code(`${F}bits.tsx`);
     assert.match(b, /modelNote: \{ fontFamily: fonts\.barlowRegular, fontSize: 12, lineHeight: 16, color: colors\.textSub \}/);
-    assert.match(b, /<Text style=\{styles\.modelNote\}>\s*A picture of the idea, slowed down so you can see it: real air moves thousands of times\s*faster\./);
+    assert.match(b, /<Text style=\{styles\.modelNote\}>\s*A picture of the idea, slowed down so you can see it: real air moves hundreds to thousands of times\s*faster\./);
     assert.match(b, /export function PlainModelNote\(\{ children \}: \{ children: string \}\)/);
-    assert.match(code(`${F}FoundationsPlaygroundScreen.tsx`), /<PlainModelNote>The waveform and spectrum are drawn from your settings, not measured: the measurement tools do the real thing\.<\/PlainModelNote>/);
+    assert.match(code(`${F}FoundationsPlaygroundScreen.tsx`), /<PlainModelNote>The waveform and spectrum are drawn from your settings, not measured\. To measure real sound, use the measurement tools\.<\/PlainModelNote>/);
     // The m13 guide pin keeps its chain words.
-    assert.match(code(`${F}FoundationsCourseScreen.tsx`), /<ConceptBadge extra="SOURCE → AIR → MIC is the chain every tool below listens to\." \/>/);
+    assert.match(code(`${F}FoundationsCourseScreen.tsx`), /<ConceptBadge extra="SOURCE → AIR → MIC is the chain the tools below work with\." \/>/);
   });
   it('Mic Principles and Speaker Placement rack badges read as plain notes (modelNotes on), each ≤ 104 characters', async () => {
     assert.match(code('src/screens/lab/micspeaker/MicPrinciplesLabScreen.tsx'), /captionedRack\(MIC_CAPTIONS, \{ modelNotes: true, drawingPlaceholder: true \}\)/);

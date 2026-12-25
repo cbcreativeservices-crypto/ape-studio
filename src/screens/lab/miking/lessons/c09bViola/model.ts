@@ -37,7 +37,7 @@ const CLIP_DIR = norm(add(ax.z, scale(ax.y, -1.1)));
 const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   id: 'va.front',
   label: 'In front of the viola, a little above it',
-  band: 'Try about 0.5–1.2 m (about 1.6–3.9 ft) from the bridge, in front of the player and a little above, aimed broadly at the bridge and top — a modest place to begin.',
+  band: 'Try about 0.5–1.2 m (about 1.6–3.9 ft) from the bridge, in front of the player and a little above, aimed broadly at the bridge and top — a suggested place to begin.',
   kind: 'trial',
   src: 'LESSON',
   quote: 'place a stable stand microphone in front of and somewhat above the player, aimed broadly toward the bridge and top … about 0.5–1.2 m (1.5–4 ft) from the instrument (L9)',
@@ -49,8 +49,8 @@ const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 25, prov: ill('aimed broadly at the bridge and top: within 25°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.bridgeTop, FRONT, 35, 500, 1200),
-  tendency: 'The whole viola with some room: body, articulation and space together. Hears neighbors and reflections too. A modest place to begin; move it and listen.',
-  checks: ['The bow’s full sweep and the bow arm stay clear', 'The low C and the high A, quiet and strong bows', 'Spill from neighbors, and the player’s sway'],
+  tendency: 'The whole viola with some room: body, articulation and space together. The mic hears neighbors and reflections too. This is a suggested place to begin; move the mic and listen.',
+  checks: ['The bow’s full sweep and the bow arm stay clear', 'The low C and the high A, with quiet and strong bow strokes', 'Spill from neighbors, and the player’s sway'],
 };
 
 const AIMED_Z: Omit<DocumentedZone, 'start'> = {
@@ -68,7 +68,7 @@ const AIMED_Z: Omit<DocumentedZone, 'start'> = {
   aimAt: { surface: 'top', r: 150, prov: ill('aimed at an area of the instrument: the mic’s axis meets the top within 15 cm of the bridge') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.bridgeTop, AIMED_DIR, 50, 150, 400),
-  tendency: 'More definition and a focused presence: toward the bridge more bow and attack, toward the body more weight — and close up, proximity effect adds low-end body. A colored view by design.',
+  tendency: 'More definition and a focused presence: aiming toward the bridge tends to bring more bow sound and attack; toward the body, more weight. Close up, proximity effect also adds low end. This position colors the sound on purpose.',
   checks: ['Bow scrape on quiet starts', 'The C string: thin, or boomy?', 'One string much louder than the others'],
 };
 
@@ -88,7 +88,7 @@ const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   requires: { micTypeIds: ['strMini'] },
   draw: { side: zoneDisc('side', add(A.bridgeFoot, scale(CLIP_DIR, 55)), 30), top: zoneDisc('top', add(A.bridgeFoot, scale(CLIP_DIR, 55)), 30) },
   tendency: 'A steady close sound as the player turns; it samples only part of the viola, so choose its aim with care. It still hears the stage.',
-  checks: ['A clip made for this viola, fitted to its depth, with the player’s agreement', 'Chin rest, shoulder rest and a full bow before it counts as safe', 'Rattles, slips or a cable rubbing'],
+  checks: ['A clip made for this viola, fitted to its depth, with the player’s agreement', 'The mount is not safe until the clip and mic are clear of the chin rest, the shoulder rest and a full bow stroke', 'Rattles, slips or a cable rubbing'],
 };
 
 const HOLDER_Z: Omit<DocumentedZone, 'start'> = {
@@ -105,7 +105,7 @@ const HOLDER_Z: Omit<DocumentedZone, 'start'> = {
   requires: { micTypeIds: ['strMini'] },
   draw: { side: zoneDisc('side', BEHIND, 22), top: zoneDisc('top', BEHIND, 22) },
   tendency: 'Strings and top together, close and steady — a different design from the body clip, with its own color. Compare under and over the strings.',
-  checks: ['The holder gripping two strings, never across the bowing length', 'Contact and cable noise as the player moves', 'The color: under against over'],
+  checks: ['The holder grips two strings behind the bridge, never where the bow plays', 'Contact and cable noise as the player moves', 'The tone color: capsule under the strings, then over them'],
 };
 
 const fwdSide = norm(sub({ x: 0, y: 0, z: 1 }, scale(FRONT, FRONT.z)));

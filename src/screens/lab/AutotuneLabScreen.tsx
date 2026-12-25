@@ -73,9 +73,9 @@ const MELODY: { midi: number; offCents: number }[] = [
 ];
 
 const SPEEDS = [
-  { key: 'fast', label: 'FAST — SNAP', short: 'FAST', tau: 0.025, blurb: 'Correction in ~25 ms — pitch JUMPS to the grid. Audible as the hard, robotic effect; nothing natural moves this fast.' },
+  { key: 'fast', label: 'FAST — SNAP', short: 'FAST', tau: 0.025, blurb: 'Correction in ~25 ms — pitch JUMPS to the grid. You hear this as the hard, robotic effect; no natural voice moves this fast.' },
   { key: 'med', label: 'MEDIUM', short: 'MEDIUM', tau: 0.12, blurb: 'Correction over ~120 ms — quick enough to catch a note, slow enough to keep some human motion.' },
-  { key: 'slow', label: 'SLOW — GLIDE', short: 'SLOW', tau: 0.4, blurb: 'Slow correction: each ~400 ms closes most of the gap — a gentle drift back to pitch. Vibrato and slides survive; this is "transparent" tuning.' },
+  { key: 'slow', label: 'SLOW — GLIDE', short: 'SLOW', tau: 0.4, blurb: 'Slow correction: each ~400 ms closes most of the gap — a gentle drift back to pitch. Vibrato and slides survive, so the tuning is hard to notice. Engineers call this "transparent" tuning.' },
 ] as const;
 
 /** THE correction curve (cents relative to the note's grid target) — shared by
@@ -413,8 +413,8 @@ export function AutotuneLabScreen() {
         {/* AUT-01 (owner 2026-11-15): the gray / amber key moved onto the display (the note under
             it); AUT-03: switching SPEED replays each curve. */}
         <Text style={styles.caption}>
-          Ride the AMOUNT fader and every curve re-bends live; switch SPEED and watch each curve
-          replay from its top, a snap or a glide.
+          Slide the AMOUNT fader and every curve bends again as you move; switch SPEED and watch each curve
+          replay from the top as a snap or a glide.
         </Text>
       </View>
 
@@ -424,12 +424,12 @@ export function AutotuneLabScreen() {
           {fmtAmount(amount)} correction · {speed.label.toLowerCase()} (time constant τ = {tau} s)
         </Text>
         <Text style={styles.caption}>
-          At {Math.round(amount * 100)}% correction a {Math.abs(MELODY[3].offCents)}¢ error ends{' '}
+          At {Math.round(amount * 100)}% correction, a {Math.abs(MELODY[3].offCents)}¢ error ends{' '}
           {remaining(MELODY[3].offCents)}¢ from the line
           {remaining(MELODY[3].offCents) === 0
             ? ' — exactly on pitch'
             : amount === 1
-              ? ' — the SLOW glide has not finished by the note’s end (one of the COMMON MISTAKES in LEARN, happening live)'
+              ? ' — the SLOW glide has not finished by the note’s end (see COMMON MISTAKES in LEARN)'
               : ''}.
         </Text>
       </View>
@@ -439,8 +439,8 @@ export function AutotuneLabScreen() {
           <Text style={styles.sectionHead}>THE DEMO SINGER</Text>
           <Text style={styles.caption}>
             GENERATOR DEMO — plays the demo melody with the app’s tone generator (no microphone), so
-            the correction you hear is real retuning of a synthesized voice.{' '}
-            {additiveReady ? '' : 'This version of the app plays the voice as a pure sine. '}
+            the correction you hear is real retuning of a synthesized tone.{' '}
+            {additiveReady ? '' : 'This version of the app plays the melody as a pure sine. '}
             Try FAST at 100% for the robotic hard-tune snap, then SLOW for a natural glide. Output{' '}
             {GEN_LEVEL_DB} dBFS · uncalibrated.
           </Text>
@@ -464,7 +464,7 @@ export function AutotuneLabScreen() {
             2: 'Each note is still pulled to its nearest line; NOTE names it. Compare how the curves reach the line on FAST and SLOW.',
           },
           reveal:
-            'A ~25 ms snap is faster than any human pitch motion, so every scoop, slide and vibrato cycle gets ironed flat the instant it starts — that instant flatness IS the robotic sound.',
+            'A ~25 ms snap is faster than any human pitch motion, so every scoop, slide and vibrato cycle is flattened almost as soon as it starts. That sudden flatness is what sounds robotic.',
           wrongHint: 'Play the melody on FAST, then SLOW, and watch the curve shapes.',
         }}
       />
@@ -480,10 +480,10 @@ export function AutotuneLabScreen() {
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
             1: 'AMOUNT sets how far, and it is at 100%. Read ENDS with AMOUNT at 100%, then switch SPEED to FAST.',
-            2: 'The melody is fixed; nothing moves after correction. Watch a short note’s curve: where is it when the note stops?',
+            2: 'The melody is fixed; nothing moves after correction. Watch a note’s curve on SLOW: where is it when the note stops?',
           },
           reveal:
-            'Retune speed is a time constant (τ): on SLOW, τ is ~400 ms, and each τ closes most of the remaining gap to the grid. A 1.1 s note ends mid-glide — read the ENDS cell, it does the τ math live. Transparent tuning trades precision for motion.',
+            'Retune speed is a time constant (τ): on SLOW, τ is ~400 ms, and each τ closes most of the remaining gap to the grid. A 1.1 s note ends before the glide is done, and the ENDS readout shows how many cents are left. Slow, natural-sounding tuning keeps the voice’s motion but is less exact.',
           wrongHint: 'Set 100% + SLOW and read ENDS — then switch to FAST.',
         }}
       />

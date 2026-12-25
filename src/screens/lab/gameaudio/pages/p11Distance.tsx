@@ -131,7 +131,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={2}>
         <Do parts={['Open SOURCES. Switch GENERATOR 1 and SCENE on, press OPEN DOOR, and choose a source.', 'Move FACING, then drag WALK.']} />
-        <P>DISTANCE follows where you stand. PAN follows the angle between your facing and the source.</P>
+        <P>DISTANCE follows where you stand. PAN follows the angle between the way you face and the source.</P>
         <ReadCard
           title={`${name} · FROM WHERE YOU ARE`}
           rows={[
@@ -146,7 +146,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         />
       </Step>
       <Step n={3}>
-        <Do parts={['Stand in the courtyard with GENERATOR 1 on and chosen.', 'Turn with FACING until DIRECTION on the card says “straight behind” (“almost” counts). The picture marks BEHIND YOU from a quarter turn.', 'Drag WALK west until STATUS reads VIRTUAL.']} />
+        <Do parts={['Stand in the courtyard with GENERATOR 1 on and chosen.', 'Turn with FACING until DIRECTION on the card says “straight behind” (“almost” counts). The picture shows BEHIND YOU from a quarter turn onward, so keep turning.', 'Drag WALK west until STATUS reads VIRTUAL.']} />
         <P>Straight ahead and straight behind both pan to the center, so they sound the same here.</P>
         <P>A loop past its maximum distance becomes virtual in this scene: tracked, not played, and played again when you return. If the door or the wall stops you, a NOTE in the log says why.</P>
         <ActivityLog state={s} lines={4} only={P11_LOG} />
@@ -160,7 +160,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <UnderstandingCheck
           // the step is already headed CHECK YOURSELF (bug test B-S3-07): one word, as on pages 6–10
           eyebrow="QUESTION"
-          question="The generator is straight behind you, inside its maximum distance. What does the output on this page do with it?"
+          question="The generator is straight behind you, inside its maximum distance. What does the scene on this page do with it?"
           options={[
             'Plays it at the center, as if it were straight ahead',
             'Plays it in the left ear only, because it is behind you',
@@ -168,7 +168,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
             'Makes it sound as if it comes from behind you',
           ]}
           correct={0}
-          explain="A left and right pan has no front or back. Straight ahead and straight behind are both the center, so they sound the same. Only the level, set by distance, says anything more."
+          explain="A left and right pan has no front or back. Straight ahead and straight behind are both the center, so they sound the same. The only other clue is the level, and it tells you only how far away the sound is."
           wrong={[
             undefined,
             'A sound goes to one side only when it is on that side of where you face. Straight behind is neither left nor right.',

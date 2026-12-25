@@ -310,7 +310,7 @@ export function modelC(v: BenchValues, jobId: string, repaired: boolean): ModelC
   const shouldItem: BezelItem = {
     k: 'SHOULD',
     v: should.short,
-    vA11y: should.words ? `a working unit ${spoken(should.words)} here with POWER ON` : 'no working value for this position',
+    vA11y: should.words ? `with POWER ON, a working unit here ${spoken(should.words)}` : 'no working value for this position',
   };
   if (tool === 'spectrum') shouldItem.flex = SPECTRUM_BEZEL_FLEX[2];
   if (tool === 'spectrum' && should.sub) shouldItem.sub = should.sub;
@@ -325,7 +325,7 @@ export function modelC(v: BenchValues, jobId: string, repaired: boolean): ModelC
       k: 'PEAKS',
       v: names.v,
       flex: SPECTRUM_BEZEL_FLEX[1],
-      vA11y: !sp ? 'the spectrum shows no reading' : sp.peaks.length === 0 ? 'no peaks above the noise floor' : `the spectrum shows ${spoken(sp.display)} above the noise floor`,
+      vA11y: !sp ? 'the spectrum shows no reading' : sp.peaks.length === 0 ? 'no peaks above the noise floor' : `above the noise floor, the spectrum shows ${spoken(sp.display)}`,
     };
     if (names.sub) peaksItem.sub = names.sub;
     bezel = [pointItem, peaksItem, shouldItem];
@@ -386,15 +386,15 @@ export function modelC(v: BenchValues, jobId: string, repaired: boolean): ModelC
   let where: string;
   if (!job) where = `${pw}, no unit is on the bench.`;
   else if (!point) where = `${pw}, ${toolWords} has no test point.`;
-  else if (!r.ok) where = `${pw}, ${toolWords} is on ${label} and shows no reading.`;
-  else if (r.tool === 'scope_ac') where = r.flat ? `${pw}, ${toolWords} is on ${label} and shows a flat line, 0 volts peak to peak.` : `${pw}, ${toolWords} is on ${label} and reads ${spoken(fmtVolts(r.vpp))} peak to peak.`;
+  else if (!r.ok) where = `${pw} and the probe on ${label}, ${toolWords} shows no reading.`;
+  else if (r.tool === 'scope_ac') where = r.flat ? `${pw} and the probe on ${label}, ${toolWords} shows a flat line, 0 volts peak to peak.` : `${pw} and the probe on ${label}, ${toolWords} reads ${spoken(fmtVolts(r.vpp))} peak to peak.`;
   else {
     // A long run's words already name its largest line (engine peaksWords).
-    const most = r.largest && r.peaks.length <= 3 ? `, the largest at ${spoken(fmtHertz(r.largest.hz))} with ${spoken(fmtVolts(r.largest.rmsVolts))} RMS` : '';
-    where = `${pw}, ${toolWords} is on ${label} and shows ${spoken(r.display)}${most}.`;
+    const most = r.largest && r.peaks.length <= 3 ? `${r.peaks.length === 1 ? '' : `, the largest at ${spoken(fmtHertz(r.largest.hz))}`} with ${spoken(fmtVolts(r.largest.rmsVolts))} RMS` : '';
+    where = `${pw} and the probe on ${label}, ${toolWords} shows ${spoken(r.display)}${most}.`;
   }
   const extra = [
-    should.words && job ? `A working unit ${spoken(should.words)} here with POWER ON.` : '',
+    should.words && job ? `With POWER ON, a working unit here ${spoken(should.words)}.` : '',
     stop ? 'The cover over the wall-power section is cracked, with bare metal showing.' : '',
     replaced ? 'A new C1 is fitted.' : '',
   ].filter(Boolean);

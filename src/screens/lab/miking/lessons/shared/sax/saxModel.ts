@@ -99,8 +99,8 @@ export function saxModel(P: SaxPosture, o: SaxModelOpts): InstrumentModel {
   const A = anchorsOf(P);
   const pl = P.player;
   const parts: Part[] = [
-    ...partChain('sx.mouthpiece', 'mouthpiece, reed and ligature', 'mouthpiece', 'The player’s lips seal around the mouthpiece; the cane reed, held on by the metal ligature, vibrates against it and sets the air inside going. Breath and reed noise start here.', [cap(centre(P, 0), centre(P, S.mouthEnd), row.mpR + 2)]),
-    ...partChain('sx.neck', row.id === 'soprano' ? 'neck' : 'neck (crook)', 'neck', row.id === 'baritone' ? 'The curved neck joins the mouthpiece to the body; on the baritone it plugs into the loop at the top of the body. One of the octave key’s two small vents is on it.' : 'The curved tube that joins the mouthpiece to the body. One of the octave key’s two small vents is on it.', tubeRun(P, S.mouthEnd, S.tenon, 40, KEY_STANDOFF.neck)),
+    ...partChain('sx.mouthpiece', 'mouthpiece, reed and ligature', 'mouthpiece', 'The player’s lips seal around the mouthpiece; the cane reed, held on by the metal ligature, vibrates against the mouthpiece and sets the air inside going. Breath and reed noise start here.', [cap(centre(P, 0), centre(P, S.mouthEnd), row.mpR + 2)]),
+    ...partChain('sx.neck', row.id === 'soprano' ? 'neck' : 'neck (crook)', 'neck', row.id === 'baritone' ? 'The curved neck joins the mouthpiece to the body; on the baritone it plugs into the loop at the top of the body. One of the octave key’s two small vents is on it.' : 'The short tube that joins the mouthpiece to the body. One of the octave key’s two small vents is on it.', tubeRun(P, S.mouthEnd, S.tenon, 40, KEY_STANDOFF.neck)),
     ...partChain('sx.body', 'body and keywork', 'body', 'The conical brass body carries the tone holes and the keys that open and close them — pads, rods, pearl touches and guards. Nothing clamps here: a clip goes on the bell rim only.', tubeRun(P, S.tenon, S.bodyEnd, 50, KEY_STANDOFF.body)),
   ];
   if (S.bellStart > S.bodyEnd + 1) parts.push(...partChain('sx.bow', 'bow', 'bow', 'The U-shaped bend at the bottom that turns the tube back up into the bell. Most of the low keys’ guards sit near it.', tubeRun(P, S.bodyEnd, S.bellStart, 30, KEY_STANDOFF.bow)));
@@ -108,12 +108,12 @@ export function saxModel(P: SaxPosture, o: SaxModelOpts): InstrumentModel {
     ...partChain('sx.bell', 'bell', 'bell', row.id === 'soprano' ? 'The flared end. On the straight soprano it points down and forward, along the body — not up. The lowest notes, and the high harmonics of most notes, leave here.' : 'The flared end, curving up and forward. The lowest notes, and the high harmonics of most notes, leave here. A clip made for it grips its rim.', tubeRun(P, S.bellStart, S.U, 24, KEY_STANDOFF.bell, true)),
   );
   parts.push(
-    { id: 'sx.holes', label: 'tone holes', short: 'tone holes', role: 'The holes along the body and the bell. A note opens the holes from the bell end up to the first open hole, where the air column acts as if the tube ended — the next page shows it.', prov: ill('hole positions: the semitone rule fitted to the drawn body (proposal §3)') },
+    { id: 'sx.holes', label: 'tone holes', short: 'tone holes', role: 'The holes along the body and the bell. For most notes, the holes nearest the bell are open. The air column acts as if the tube ended at the first open hole, the one nearest the mouthpiece — a later step shows it.', prov: ill('hole positions: the semitone rule fitted to the drawn body (proposal §3)') },
     { id: 'sx.keys', label: 'keys and pads', short: 'keys', role: 'Pads on hinged cups seal the holes; rods and levers link them to the pearl touches under the fingers. Close up, a mic hears them click and thump.', prov: SIZE },
     { id: 'sx.octave', label: 'octave key', short: 'octave key', role: 'The thumb opens a small vent near the top of the air column, and the same fingering sounds an octave higher.', prov: SIZE },
     { id: 'sx.strap', label: row.id === 'baritone' ? 'the harness strap' : 'the neck strap', short: 'strap', role: row.id === 'baritone' ? 'A harness carries the baritone’s weight from the shoulders to the ring on the back of the body. Keep cables away from it.' : 'Carries the weight from the back of the player’s neck to the ring on the back of the body. Keep cables away from it.', prov: PLAYER, solid: cap(P.strap.from, P.strap.to, 8) },
     { id: 'sx.head', label: 'the player’s head', short: 'head', role: 'The player’s head — and their breath. A mic in front of the face hears mostly breath and the mouthpiece, little of the horn.', prov: PLAYER, solid: cap(pl.head, pl.head, pl.headR) },
-    { id: 'sx.player', label: 'the player', short: 'player', role: 'The player stands or sits with the horn on a strap — the alto and tenor beside the right thigh, the baritone at the hip, the soprano held in front. They move with the music.', prov: PLAYER, solid: cap(pl.pelvis, pl.neck, 150) },
+    { id: 'sx.player', label: 'the player', short: 'player', role: 'The player stands or sits to play. The alto and tenor hang on a neck strap beside the right thigh, the baritone hangs on a harness at the hip, and the soprano is held in front. They move with the music.', prov: PLAYER, solid: cap(pl.pelvis, pl.neck, 150) },
     { id: 'sx.shoulders', label: 'the player', short: 'player', role: 'Shoulders.', prov: PLAYER, listIn: [], solid: cap(pl.shoulderL, pl.shoulderR, 62) },
     { id: 'sx.handR', label: 'the hands on the keys', short: 'hands', role: 'Both hands work the keys all the time — the left on the upper stack, the right on the lower. A capsule or a gooseneck anywhere the fingers reach is in the wrong place.', moving: true, prov: PLAYER, solid: cap(pl.wristR, pl.handR, 52) },
     { id: 'sx.handL', label: 'the hands on the keys', short: 'hands', role: 'The left hand on the upper stack.', moving: true, prov: PLAYER, listIn: [], solid: cap(pl.wristL, pl.handL, 52) },
@@ -133,7 +133,7 @@ export function saxModel(P: SaxPosture, o: SaxModelOpts): InstrumentModel {
     parts.push({ id: `sx.${k}`, label: 'the player’s legs and feet', short: 'legs', role: 'The player’s legs and feet. Keep stand bases and cables clear of them.', prov: PLAYER, listIn: k === 'thighR' ? undefined : [], solid: cap(a, b, r) });
   }
   if (P.chair) {
-    parts.push({ id: 'sx.chair', label: 'the chair', short: 'chair', role: 'A firm chair without arms. The horn hangs beside it, clear of the seat.', prov: PLAYER, solid: { kind: 'box', min: P.chair.seat.min, max: P.chair.seat.max } });
+    parts.push({ id: 'sx.chair', label: 'the chair', short: 'chair', role: 'A firm chair without arms. The horn stays clear of the seat.', prov: PLAYER, solid: { kind: 'box', min: P.chair.seat.min, max: P.chair.seat.max } });
     P.chair.legs.forEach(([a, b], i) => parts.push({ id: `sx.chairLeg${i}`, label: 'the chair', short: 'chair', role: 'A chair leg.', prov: PLAYER, listIn: [], solid: cap(a, b, 14) }));
   }
 
@@ -167,8 +167,8 @@ export function saxModel(P: SaxPosture, o: SaxModelOpts): InstrumentModel {
     name: o.name,
     parts,
     regions: [
-      { id: 'r.bell', partId: 'sx.bell', label: 'the bell', anchor: A.rimC, prov: ill('the rim’s center'), note: 'The lowest notes leave here, and the high harmonics of most notes. A mic aimed into the bell hears the brightest, most direct part of the sound.' },
-      { id: 'r.holes', partId: 'sx.holes', label: 'the open tone holes', anchor: A.holesC, prov: ill('the middle of the drawn hole field'), note: 'Most notes leave mainly through the first open tone hole and the open holes just past it — so the place the sound leaves moves along the body as the notes change.' },
+      { id: 'r.bell', partId: 'sx.bell', label: 'the bell', anchor: A.rimC, prov: ill('the rim’s center'), note: 'The lowest notes leave here, and so do the high harmonics of most notes. A mic aimed into the bell hears the brightest, most direct part of the sound.' },
+      { id: 'r.holes', partId: 'sx.holes', label: 'the open tone holes', anchor: A.holesC, prov: ill('the middle of the drawn hole field'), note: 'Most notes leave mainly through the first open tone hole and the open holes just past it — so the sound leaves from a different place along the body as the notes change.' },
       { id: 'r.reed', partId: 'sx.mouthpiece', label: 'the reed and the player’s breath', anchor: A.reed, prov: ill('the reed tip'), note: 'The reed starts each note; breath and reed noise come from here and the player’s mouth.' },
       { id: 'r.keys', partId: 'sx.keys', label: 'the keys and pads', anchor: A.lowerKeys, prov: ill('the lower stack'), note: 'Key clicks and pad thumps come from the keywork — loudest to a mic close to the stacks.' },
     ],

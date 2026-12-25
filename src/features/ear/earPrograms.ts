@@ -74,5 +74,5 @@ export function resolveEarSource(
     };
   }
   // NEW COPY
-  return { program: undefined, note: `Loading the ${source.name} recording — synthesized source until it’s ready.` };
+  return { program: undefined, note: `Loading the ${source.name} recording. Trials use the synthesized source until it’s ready.` };
 }

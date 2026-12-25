@@ -55,8 +55,8 @@ const STERNUM_Z = chestZone({
   micTypeIds: ['locLav'],
   mount: 'clip',
   at: STERNUM,
-  tendency: 'A steady, natural voice at one distance from the mouth, however wide the shot — a little chest-heavy, and quieter when the head turns. It hears clothing and cable taps.',
-  checks: ['Turns both ways, reading down, sitting and standing', 'Rubbing, a tie, a necklace or hair on the capsule', 'The broadcast loop and the cable secured lower down'],
+  tendency: 'A steady, natural voice, however wide the shot — a little chest-heavy, and quieter when the head turns. It also hears clothing and cable taps.',
+  checks: ['Turns both ways, looking down to read, sitting and standing', 'Rubbing, a tie, a necklace or hair on the capsule', 'The broadcast loop and the cable secured lower down'],
 });
 
 const LAPEL_Z = chestZone({
@@ -70,14 +70,14 @@ const LAPEL_Z = chestZone({
   variant: 'studio',
   noDraw: true,
   at: LAPEL,
-  tendency: 'Tidy for the picture, but off the middle: turning toward the lapel and away from it sound different — the far turn is quieter and duller.',
+  tendency: 'Tidy for the picture, but off the middle: turning toward the lapel and away from it sound different — the turn away is quieter and duller.',
   checks: ['A turn toward the lapel and a turn away', 'The lapel flapping or rubbing on the capsule', 'The cable under the jacket, not across the shirt'],
 });
 
 const CONCEALED_Z = chestZone({
   id: 'b5.concealed',
   label: 'Hidden under the shirt, on the sternum',
-  band: 'Only after a visible place works: the same lav at the same place under one layer of the shirt, in a concealer made for it, with the wearer’s agreement and wardrobe’s approval — an opening kept for the sound.',
+  band: 'Only after a visible place works: the same lav at the same place under one layer of the shirt, in a concealer (a small holder made for hiding that lav), with the wearer’s agreement and wardrobe’s approval. Keep an opening for the sound.',
   aimTol: 60,
   aimProv: ill('an omni under one fabric layer: its aim matters little (the lab’s tolerance)'),
   micTypeIds: ['locLav'],
@@ -100,7 +100,7 @@ const LAVCARD_Z = chestZone({
   variant: 'studio',
   noDraw: true,
   at: STERNUM,
-  tendency: 'A little less of the room when it is aimed well — and more change when the head turns off its axis, with more care needed for breath, wind and fabric.',
+  tendency: 'A little less of the room when it is aimed well — and the voice changes more when the mouth turns away from the mic’s axis. It also needs more care with breath, wind and fabric.',
   checks: ['Its sensitive end really aimed at the mouth', 'Head turns: how fast the voice dulls', 'Breath and rubbing on the capsule'],
 });
 
@@ -115,7 +115,7 @@ const HEADSET_Z: VoiceZoneSpec = {
   quote: HEADSET_BAND.quote,
   bandProv: HS_PROV,
   distance: { min: 25, max: 60 },
-  tendency: 'One steady distance from the mouth however the presenter turns and moves — the most voice against the room and the PA. Beside the mouth it hears a little less of the highs than a mic in front; it still hears the room.',
+  tendency: 'One steady distance from the mouth however the presenter turns and moves — the most voice compared with the room and the PA. Beside the mouth it hears a little less of the highs than a mic in front; it still hears the room.',
   checks: ['The capsule where its maker says, out of the breath', 'Smiling, glasses, earrings, a beard or hair against it', 'The headband secure and comfortable'],
 };
 
@@ -123,18 +123,18 @@ const HSCARD_Z: VoiceZoneSpec = {
   ...HEADSET_Z,
   id: 'b5.hsCard',
   label: 'A directional headset, aimed at the mouth',
-  band: 'A directional headset in the same place, aimed at the mouth as its maker says — then check where its rear points against the PA and the monitors.',
+  band: 'A directional headset in the same place, aimed at the mouth as its maker says — then check whether its rear points toward the PA and the monitors.',
   aimTol: 30,
   aimProv: ill('a directional headset: aimed at the mouth within 30° (the lab’s tolerance)'),
   micTypeIds: ['hsCard'],
   variant: 'live',
-  tendency: 'More of the voice against the room and the PA when its rear faces them — but a small shift of the boom, breath and the proximity effect change the tone more than with an omni.',
+  tendency: 'More of the voice compared with the room and the PA when its rear faces the PA — but breath, the proximity effect and small shifts of the boom change the tone more than with an omni.',
   checks: ['Its rear toward the PA and the monitors', 'Small shifts of the boom as the presenter moves', 'Breath on the loudest words'],
 };
 
 const LECTERN_Z: VoiceZoneSpec = {
   id: 'b5.lectern',
-  label: 'The lectern gooseneck, about 25–36 cm, a little off the mouth',
+  label: 'The lectern gooseneck, about 25–36 cm away, a little off the mouth',
   band: 'At the lectern, its own gooseneck’s capsule about 25–36 cm (10–14 in) from the lips, a little off the mouth’s line and below it — muted whenever the headset or the lav is live.',
   kind: 'sourced',
   src: 'S-CHURCH',
@@ -148,7 +148,7 @@ const LECTERN_Z: VoiceZoneSpec = {
   variant: 'live',
   start: { d: [300, 290, 310, 280, 320], deg: 25, at: 'mouth' },
   tendency: 'A clear voice while the presenter stands at the lectern — and a second copy of the same voice, a little later, if it stays open while the headset is live.',
-  checks: ['Who mutes it when the headset is live', 'The paper and the sight line clear', 'The presenter stepping back from it'],
+  checks: ['Who mutes it when the headset is live', 'The mic clear of the paper and the sight line', 'The presenter stepping back from it'],
 };
 
 export const B05_ZONES: DocumentedZone[] = [

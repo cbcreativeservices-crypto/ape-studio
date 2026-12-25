@@ -24,6 +24,7 @@
  *   6. the accuracy chip: KEPT on the lesson screen (real-world distances and
  *      the owner's one starting-points note), none on the hub menu.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -257,7 +258,7 @@ describe('2. every hand-written name is on the screen it describes', () => {
     'READ|Start here': [[P('PInstrument'), `${MIKING}/engine/journeyKit.tsx`, `${MIKING}/engine/journey.ts`], ['THE JOURNEY', 'How would you like to start?', 'New to miking', 'I already mic', 'six-question quick check', 'QUICK CHECK', 'the one that counts']],
     'LEARN|What it is': [[P('PInstrument')], ['orient.map']],
     'TRY|The parts': [[P('PInstrument')], ['PART', 'WHERE SOUND COMES FROM', 'There is nothing to answer']],
-    'WATCH|Starting setups': [[P('PSetups')], ['SETUP', 'SETUPS', 'START · ', 'TENDS TO', 'The Placement Studio starts from the last one you look at', 'faderUnlessFew']],
+    'WATCH|Starting setups': [[P('PSetups')], ['SETUP', 'SETUPS', 'START · ', 'TENDS TO', 'The Placement Studio starts from the last setup you look at', 'faderUnlessFew']],
     'LEARN|What else the mic hears': [[P('PSetups')], ['ON A STAGE (LIVE)', 'IN A STUDIO']],
     'LEARN|On the instrument': [[P('PMicOnIt'), P('PMicrophone')], ['TYPE', 'PATTERN', 'POWER', 'powerOf(t).word', 'PHANTOM', 'NONE', 'BATTERY', 'OWN SUPPLY', 'VARIES', 'MOUNT']],
     'COMPARE|Patterns': [[P('PMicrophone')], ['SOURCE ANGLE', 'TYPE', 'PATTERN', 'PICKUP', 'DEEP NULL', 'NULL']],
@@ -267,7 +268,7 @@ describe('2. every hand-written name is on the screen it describes', () => {
     'PLACE|Place the mic': [[P('PPlacement')], ['START', 'ZONE', 'SETUP', 'MIC TYPE', 'MEASURE FROM', 'POSITION', 'AIM', 'twoZones', 'C.variantKey', '<ZoneCard']],
     'LIVE|Aim the rejection': [[P('PContext')], ['AIM', 'PATTERN', 'MONITOR', 'LIVE', 'STUDIO', 'PICKUP', 'REJECTION', 'IN NULL', 'NULL', 'X.badgeWhere', 'Studio: no monitor.']],
     'PAIR|Pair and polarity': [[P('PTwoMic')], ['EDIT MIC ${slot}', 'MIC B POLARITY', 'SOURCE', 'PATH Δd B−A', 'DELAY Δt B−A', '1ST NOTCH', 'NO COMB', 'POLARITY', 'OVER 20 kHz', 'rear lobe: −', 'sides: −', "'switch'"]],
-    'READ|Symptoms': [[P('PReadPages'), `${MIKING}/engine/kit.tsx`], ['OBSERVATION', 'a retry is explained, never penalized', 'What do you check first?', '<SymptomCard']],
+    'READ|Symptoms': [[P('PReadPages'), `${MIKING}/engine/kit.tsx`], ['OBSERVATION', 'A wrong choice is explained, and you can try again without a penalty', 'What do you check first?', '<SymptomCard']],
     'PRACTICE|Set up in order': [[P('PReadPages')], ['If you tap a step too early, you are told why it has to wait', 'OrderTaskCard']],
     'PRACTICE|Your setup': [[P('PReadPages')], ['Each brief accepts more than one setup', 'check every reason']],
     'PRACTICE|Mixed review': [[P('PReadPages')], ['OBSERVATION SHEET · OPTIONAL', '<ScenarioList']],

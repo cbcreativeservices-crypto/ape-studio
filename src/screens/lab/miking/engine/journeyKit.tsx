@@ -40,7 +40,7 @@ export type JourneyProps = {
   goPage: (id: PageId, step?: number) => void;
   titleOf: (id: PageId) => string;
   /** "kick" / "kicks" — the lesson's own noun for the path wording. */
-  noun: { one: string; many: string };
+  noun: { one: string; many: string; about?: string };
   /** The page on screen. */
   here: PageId;
 };
@@ -51,7 +51,7 @@ export function JourneyMap({ met, here, titleOf }: { met: ReadonlySet<PageId>; h
   return (
     // MK-02 (2026-11-15): the map counts MODULES, as the strip does, and
     // numbers each row by its modules ("5–7"), never "6 STAGES" beside 8.
-    <View style={styles.map} accessibilityRole="summary" accessibilityLabel={`The lesson's ${PAGE_IDS.length} modules: ${STAGES.map((s) => `module ${stageModules(s).replace('–', ' to ')}, ${stageTitle(s)}`).join('; ')}.`}>
+    <View style={styles.map} accessibilityRole="summary" accessibilityLabel={`The lesson's ${PAGE_IDS.length} modules: ${STAGES.map((s) => `${stageModules(s).includes('–') ? 'modules' : 'module'} ${stageModules(s).replace('–', ' to ')}, ${stageTitle(s)}`).join('; ')}.`}>
       <Text style={styles.mapHead}>{`THE JOURNEY · ${PAGE_IDS.length} MODULES`}</Text>
       {STAGES.map((s) => {
         const done = s.pages.every((p) => met.has(p));
@@ -85,8 +85,8 @@ export function PathChooser({ journey }: { journey: JourneyProps }) {
   return (
     <View style={{ gap: 8 }}>
       <Text style={styles.q}>How would you like to start?</Text>
-      {opt('new', `New to miking ${articleFor(noun.one)} ${noun.one}`,'Start at the beginning: where the sound leaves, the starting setups, then the microphones.')}
-      {opt('experienced', `I already mic ${noun.many}`, 'Take a six-question quick check. It shows where you stand; every module is open either way. Each module earns its credit when you answer all of its questions.')}
+      {opt('new', noun.about ? 'New to this kind of miking' : `New to miking ${articleFor(noun.one)} ${noun.one}`,'Start at the beginning: where the sound leaves, the starting setups, then the microphones.')}
+      {opt('experienced', noun.about ? 'I already do this kind of miking' : `I already mic ${noun.many}`, 'Take a six-question quick check. It shows where you stand; every module is open either way. Each module earns its credit when you answer all of its questions and finish its activity, if it has one.')}
     </View>
   );
 }
@@ -183,7 +183,7 @@ export function QuickCheckCard({ items, journey }: { items: readonly DiagnosticI
   const graded = answered === items.length ? res ?? gradeQuickCheck(items, picks) : null;
   return (
     <View style={{ gap: 10 }}>
-      <Text style={styles.note}>{`QUICK CHECK · ${items.length} questions on the first two modules · your FIRST TRY is the one that counts · to pass: at most ${items.length - QUICK_CHECK_PASS} missed, with the safety question right. Every module is open either way; the check does not credit any module.`}</Text>
+      <Text style={styles.note}>{`QUICK CHECK · ${items.length} questions on the first two modules · your FIRST TRY is the one that counts · to pass, miss no more than ${items.length - QUICK_CHECK_PASS} and get the question about safety right. Every module is open either way; the check does not count toward any module.`}</Text>
       {items.map((it, i) => (
         <QuickItem
           key={it.id}
@@ -216,7 +216,7 @@ function QuickResult({ res, journey, before }: { res: QuickCheckResult; journey:
       </Text>
       {res.pass ? (
         <>
-          <Text style={styles.resultText}>Go to any module. The check alone does not count toward any module: each module earns its credit when you answer all of its questions.</Text>
+          <Text style={styles.resultText}>Go to any module. The check alone does not count toward any module: each module earns its credit when you answer all of its questions and finish its activity, if it has one.</Text>
           <View style={styles.row}>
             <Go label={`GO TO ${journey.titleOf('microphone').toUpperCase()}`} onPress={() => journey.goPage('microphone')} />
             <Go label={`GO TO ${journey.titleOf('placement').toUpperCase()}`} onPress={() => journey.goPage('placement')} />
@@ -263,7 +263,7 @@ export function FoundationsCard({ journey, pageTitle }: { journey: JourneyProps;
         );
       })}
       <View style={styles.row}>
-        <Go label={`I ALREADY MIC ${journey.noun.many.toUpperCase()} · QUICK CHECK`} onPress={() => {
+        <Go label={journey.noun.about ? 'I ALREADY DO THIS · QUICK CHECK' : `I ALREADY MIC ${journey.noun.many.toUpperCase()} · QUICK CHECK`} onPress={() => {
           journey.choosePath('experienced');
           journey.goPage('meet', 0);
         }} />

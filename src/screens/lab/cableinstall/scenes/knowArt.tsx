@@ -233,7 +233,7 @@ export const SECTION: Record<CiCableClass, Spec> = {
       { text: '4 TWISTED PAIRS', at: [1.6, -0.9] },
       { text: 'PAIR SEPARATOR', at: [0.2, 1.3] },
     ],
-    note: 'CAT 6 U/UTP — PAIR GEOMETRY IS THE PERFORMANCE',
+    note: 'CAT 6 U/UTP — PAIR GEOMETRY SETS THE PERFORMANCE',
   },
   poe: {
     ...cat6(7.2),

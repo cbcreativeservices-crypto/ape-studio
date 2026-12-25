@@ -8,6 +8,7 @@
  * are CRLF. The code-shaped items are pinned in
  * textReviewCodeItems_D98_20261216.test.ts; the mixing sound and miking
  * drawing fixes in their own D98 tests.
+ * wording updated 2026-12-24, text audit.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -51,7 +52,7 @@ describe('D98 owner answers (2026-12-16)', () => {
     for (const k of [...helmet, ...pads]) assert.equal(k.approval, true, k.short);
     for (const k of shins) assert.notEqual(k.approval, true, k.short);
     const words: string = keepOutWords(all);
-    assert.match(words, /only with the athlete’s and the team’s approval on: helmet, pads\./);
+    assert.match(words, /Mount a mic on these only with the athlete’s and the team’s approval: helmet, pads\./);
     assert.match(words, /Never mount on: shin pads\./);
     const sp = text(`${MK}/shared/broadcast/sportPages.tsx`);
     assert.match(sp, /k\.approval \? 'NO MOUNT WITHOUT APPROVAL' : 'NEVER MOUNT HERE'/);
@@ -85,7 +86,7 @@ describe('D98 owner answers (2026-12-16)', () => {
       'about 20 in (0.5 m) above the bars',
       '6 ft 7 in × 3 ft, or 2.0 × 0.9 m',
       '16 to 20 in (0.4 to 0.5 m) above them',
-      'About 6 in (15 cm) from the lip plate',
+      'about 6 in (15 cm) from the lip plate',
       '8 to 12 in (20 to 30 cm) from the reed openings',
       '3 to 5 ft (1 to 1.5 m) above the drums',
       '12 to 20 in (0.3 to 0.5 m) above each head',

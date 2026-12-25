@@ -52,7 +52,7 @@ const CLOSE: VoiceZoneSpec = {
   micTypeIds: ['bcDynStand'],
   variant: 'booth',
   start: { d: [101.6, 105, 110, 95, 120], at: 'mouth' },
-  tendency: 'A direct, intimate, dry voice with little of the room — and more breath, lip noise and low end from the proximity effect.',
+  tendency: 'A direct, intimate, dry voice with little of the room — and more breath and lip noise, with more low end from the proximity effect.',
   checks: ['Pops on P and B, and harsh S sounds', 'The same distance through a page turn and a laugh', 'Clean gain on the softest line'],
 };
 
@@ -70,7 +70,7 @@ const MODERATE: VoiceZoneSpec = {
   variant: 'booth',
   start: { d: [250, 240, 260, 230, 280], at: 'mouth' },
   tendency: 'A more open, natural narration: less breath and bass, more of the room and the booth — noise and reflections become easier to hear.',
-  checks: ['Is the room worth hearing?', 'Fan and vent noise against the voice', 'Consistency after a head turn'],
+  checks: ['Is the room worth hearing?', 'Fan and vent noise compared with the voice', 'Consistency after a head turn'],
 };
 
 const OFF_BREATH: VoiceZoneSpec = {
@@ -87,8 +87,8 @@ const OFF_BREATH: VoiceZoneSpec = {
   micTypeIds: ['bcDynStand'],
   variant: 'booth',
   start: { d: [120, 115, 125, 130], deg: 15, at: 'mouth' },
-  tendency: 'Fewer pops with much the same body. Too far off the line and some mics change the consonants — test it on this mic, not every mic.',
-  checks: ['Pops against the on-axis start', 'The consonants still clear', 'Clear of the nose and the reader’s view of the script'],
+  tendency: 'Fewer pops with much the same body. Too far off the line, some mics change how the consonants sound, so test the angle on the mic you are using.',
+  checks: ['Pops compared with the on-axis start', 'The consonants still clear', 'Clear of the nose and the reader’s view of the script'],
 };
 
 const OVER_SCRIPT: VoiceZoneSpec = {
@@ -105,7 +105,7 @@ const OVER_SCRIPT: VoiceZoneSpec = {
   micTypeIds: ['vocLdcOpen'],
   variant: 'booth',
   start: { d: [250, 240, 260, 230, 270], deg: 18, at: 'mouth' },
-  tendency: 'The reader looks under the mic to the script; fewer pops and less of the paper’s reflection. Check how the voice sounds a little off the mic’s axis.',
+  tendency: 'The reader looks under the mic to the script; fewer pops and less of the paper’s reflection. Check how the voice sounds with the mic a little above the mouth’s axis.',
   checks: ['The sight line to the script', 'The mount firm, rated for the mic', 'Head movement as the reader looks down'],
 };
 
@@ -123,28 +123,28 @@ const HOST_MIC: VoiceZoneSpec = {
   mount: 'clip',
   variants: ['desk', 'guest'],
   start: { d: [110, 105, 115, 100, 120], at: 'mouth' },
-  tendency: 'A close, steady voice that a guest’s mic can be matched to. Closer adds bass and pops; farther, the guest and the room.',
-  checks: ['The host and the guest at the same level in the program', 'The guest in the host’s mic', 'Pops and breath'],
+  tendency: 'A close, steady voice that a guest’s mic can be matched to. Closer adds bass and pops; farther away, the mic hears more of the guest and the room.',
+  checks: ['The host and the guest at the same level in the program', 'How much of the guest the host’s mic hears', 'Pops and breath'],
 };
 
 const LIVE: VoiceZoneSpec = {
   ...HOST_MIC,
   id: 'b7.live',
   label: 'Close, for a live read — about 2.5–8 cm',
-  band: 'For a live read, try the close end of the same range — about 2.5–8 cm (1–3 in) from the lips — a steady, repeatable place that keeps the voice ahead of the room.',
+  band: 'For a live read, try the close end of the same range — about 2.5–8 cm (1–3 in) from the lips — a steady, repeatable place where the mic hears the voice louder than the room.',
   bandProv: ill('the close end of S-SM7B-UG’s 1–6 in: 2.5–8 cm is the lab’s band'),
   distance: { min: 25.4, max: 80 },
   variants: undefined,
   variant: 'desk',
   start: { d: [60, 55, 65, 70], at: 'mouth' },
-  tendency: 'The most voice against the room, and a cue the host can return to — with more low end and pops this close.',
-  checks: ['A physical cue to return to', 'Pops on the loudest lines', 'The level as the host turns to the guest'],
+  tendency: 'The most voice compared with the room, and a spot the host can return to — but also more low end and more pops this close.',
+  checks: ['A physical cue that marks the spot', 'Pops on the loudest lines', 'The level as the host turns their head'],
 };
 
 const GUEST_MIC: VoiceZoneSpec = {
   id: 'b7.guest',
   label: 'The guest’s own mic, about 11 cm',
-  band: 'Give the guest their own mic: the same kind at a similar distance — about 11 cm from their lips — placed so they can look at the host and stay on its axis.',
+  band: 'Give the guest their own mic: the same kind at a similar distance — about 11 cm from their lips — placed so they can look at the host and stay on the mic’s axis.',
   kind: 'sourced',
   src: 'S-SM7B-UG',
   quote: 'speak directly into the mic 1 to 6 inches (2.54 to 15 cm) away (the lesson L34: a separate mic each, looking at the host)',
@@ -155,8 +155,8 @@ const GUEST_MIC: VoiceZoneSpec = {
   mount: 'clip',
   variant: 'guest',
   start: { d: [110, 105, 115, 100, 120], at: 'mouth' },
-  tendency: 'The guest close and clear on their own channel, the host later and lower in it. Placement and level matter more than matching the mic’s name.',
-  checks: ['Each voice at the program destination', 'The host in the guest’s mic', 'Unused mics muted or lowered'],
+  tendency: 'The guest is close and clear on their own channel, and the host arrives there later and quieter. Placement and level matter more than using the same model of mic.',
+  checks: ['Each voice as heard in the program', 'How much of the host the guest’s mic hears', 'Unused mics muted or lowered'],
 };
 
 export const B07_ZONES: DocumentedZone[] = [
@@ -167,5 +167,5 @@ export const B07_ZONES: DocumentedZone[] = [
   voiceZone(B07_MODEL, FRAME_V, HOST_MIC, MIC_TYPES),
   voiceZone(B07_MODEL, FRAME_V, LIVE, MIC_TYPES),
   voiceZone(B07_MODEL, V_GUEST, GUEST_MIC, MIC_TYPES, { surface: IDS_G.surface }),
-  voiceZone(B07_MODEL, V_GUEST, headsetRow({ id: 'b7.guestHs', variant: 'guest', micTypeIds: ['vocHeadset'], label: 'A headset for a guest who turns', band: 'An alternative for a guest who turns or moves: a headset holds one distance — the capsule where its maker says, near the corner of the mouth, out of the breath.', tendency: 'One steady distance as the guest turns to the host and back, both hands available for the script. Check comfort, how it looks on camera, and that it is the program mic, not a second one left open.', checks: ['Comfort and how it looks', 'The capsule out of the breath', 'Only one of the guest’s mics in the program'] }), MIC_TYPES, { surface: IDS_G.surface }),
+  voiceZone(B07_MODEL, V_GUEST, headsetRow({ id: 'b7.guestHs', variant: 'guest', micTypeIds: ['vocHeadset'], label: 'A headset for a guest who turns', band: 'An alternative for a guest who turns or moves: a headset holds one distance. Put the capsule where the headset’s maker says, near the corner of the mouth and out of the breath.', tendency: 'One steady distance as the guest turns to the host and back, both hands available for the script. Check comfort, how it looks on camera, and that it is the program mic, not a second one left open.', checks: ['Comfort and how it looks', 'The capsule out of the breath', 'Only one of the guest’s mics in the program'] }), MIC_TYPES, { surface: IDS_G.surface }),
 ];

@@ -12,9 +12,9 @@ import { Body, Btn, Card, Eyebrow, Lead } from '../components/primitives';
 // (Body is now also used for the up-front misconception instruction.)
 
 const POINTS: Record<TuningSystemId, string[]> = {
-  pythagorean: ['Built from powers of 2 and 3', 'Prioritizes pure 3:2 fifths', 'Produces wide major thirds (81/64)', 'Twelve fifths do not close against seven octaves'],
-  just: ['Uses selected small whole-number ratios', 'Produces exact selected intervals', 'A fixed mapping cannot preserve every desired ratio in every key', 'Pitch assignments may change with tonal context'],
-  meantone: ['Narrows ordinary fifths by a quarter of the syntonic comma', 'Creates selected pure 5:4 major thirds', 'Produces unequal key behavior', 'Contains a wolf interval in the selected twelve-note chain'],
+  pythagorean: ['Built from powers of 2 and 3', 'Prioritizes pure 3:2 fifths', 'Produces wide major thirds (81/64)', 'Twelve fifths do not land exactly on seven octaves'],
+  just: ['Uses selected small whole-number ratios', 'Makes selected intervals exactly pure', 'A fixed mapping cannot preserve every desired ratio in every key', 'A note’s pitch may change to suit the key or the chord'],
+  meantone: ['Narrows ordinary fifths by a quarter of the syntonic comma', 'Makes selected major thirds pure (5:4)', 'Does not sound the same in every key', 'Contains a wolf interval in the selected twelve-note chain'],
   equal: ['Uses twelve identical ratios per octave', 'Keeps interval patterns consistent in every key', 'Keeps the octave exact', 'Slightly tempers fifths (−1.96 ¢) and major thirds (+13.69 ¢)'],
 };
 
@@ -27,9 +27,9 @@ const BASIC_RULE: Record<TuningSystemId, string> = {
   equal: 'Split the octave into twelve identical steps.',
 };
 const BASIC_POINTS: Record<TuningSystemId, string[]> = {
-  pythagorean: ['Built from pure fifths and octaves', 'Prioritizes pure 3:2 fifths', 'Produces wide major thirds', 'Twelve fifths do not close against seven octaves'],
+  pythagorean: ['Built from pure fifths and octaves', 'Prioritizes pure 3:2 fifths', 'Produces wide major thirds', 'Twelve fifths do not land exactly on seven octaves'],
   just: POINTS.just,
-  meantone: ['Narrows every ordinary fifth a little', 'Creates selected pure 5:4 major thirds', 'Produces unequal key behavior', 'Contains a wolf interval in the selected twelve-note chain'],
+  meantone: ['Narrows every ordinary fifth a little', 'Makes selected major thirds pure (5:4)', 'Does not sound the same in every key', 'Contains a wolf interval in the selected twelve-note chain'],
   equal: ['Uses twelve identical ratios per octave', 'Keeps interval patterns consistent in every key', 'Keeps the octave exact', 'Slightly tempers fifths and major thirds'],
 };
 
@@ -37,22 +37,22 @@ const MYTHS: { statement: string; correction: string }[] = [
   { statement: 'A note name always has one frequency.', correction: 'Frequency depends on octave, reference pitch, tuning system, and sometimes musical context.' },
   { statement: 'Equal semitones mean equal Hz differences.', correction: 'They use equal frequency ratios and equal 100-cent steps.' },
   { statement: 'The Pythagorean comma is rounding error.', correction: 'It is the exact mismatch between twelve 3:2 fifths and seven 2:1 octaves.' },
-  { statement: 'Just Intonation is one universal scale.', correction: 'Many just mappings exist, and desired ratios can depend on tonal context.' },
-  { statement: 'Quarter-comma meantone makes every interval pure.', correction: 'It prioritizes selected pure major thirds by narrowing fifths and creating a wolf interval elsewhere.' },
+  { statement: 'Just Intonation is one universal scale.', correction: 'There are many Just Intonation scales, and the best ratios can depend on the key or the chord.' },
+  { statement: 'Quarter-comma meantone makes every interval pure.', correction: 'It narrows the fifths to make selected major thirds pure, and that leaves a wolf interval elsewhere.' },
   { statement: 'Well temperament and equal temperament are identical.', correction: 'Well temperaments use unequal interval patterns while making all keys usable. Equal temperament makes every semitone ratio identical.' },
   { statement: 'A4 = 440 Hz is a law of nature.', correction: 'It is a widely used reference convention.' },
   { statement: 'Predicted beating is equally audible on every instrument.', correction: 'The relevant partials must be present and strong enough to hear.' },
-  { statement: 'Western twelve-note tuning represents all musical tuning.', correction: 'Many cultures and contemporary practices use other pitch organizations.' },
+  { statement: 'Western twelve-note tuning represents all musical tuning.', correction: 'Many cultures, and many musicians today, organize pitch in other ways.' },
 ];
 
 const PRO: [string, string][] = [
-  ['Pitch correction', 'a correction target is a tuning choice — equal-tempered by default, but not the only option'],
-  ['Synthesizer tuning tables', 'many synths and software instruments load alternative scales per note'],
-  ['Software instruments and sample libraries', 'samples carry the tuning they were recorded in; retuning changes ratios, not just pitch'],
-  ['Choir and ensemble recording', 'singers and strings may lean toward pure thirds and fifths against a fixed-pitch accompaniment — a real mixing consideration'],
-  ['Historical instruments', 'period keyboards are often tuned in meantone or well temperaments; keys sound different on purpose'],
+  ['Pitch correction', 'the notes it corrects to are a tuning choice; equal temperament is the usual default, but not the only option'],
+  ['Synthesizer tuning tables', 'many synths and software instruments can load other tunings, which set the pitch of each note'],
+  ['Software instruments and sample libraries', 'samples carry the tuning they were recorded in; changing to another tuning system changes the ratios between notes, not just the overall pitch'],
+  ['Choir and ensemble recording', 'singers and strings may lean toward pure thirds and fifths against a fixed-pitch accompaniment, so listen for this when you mix'],
+  ['Historical instruments', 'period keyboards are often tuned in meantone or well temperaments; each musical key sounds different on purpose'],
   ['MIDI and per-note pitch control', 'MIDI Tuning Standard and per-note pitch bend make non-equal tunings playable'],
-  ['Piano tuning', 'acoustic pianos may use octave stretch because string inharmonicity affects perceived octave alignment'],
+  ['Piano tuning', 'acoustic pianos may be tuned with slightly wide octaves (octave stretch), because the stiffness of the strings makes their overtones a little sharp (inharmonicity)'],
 ];
 
 /** Cards the learner must open before UNDERSTOOD lights up — passive reading
@@ -82,7 +82,7 @@ export function Ch12Tradeoffs({ ctx }: ChapterProps) {
   const enough = opened.size >= MIN_OPENED;
   return (
     <View style={{ gap: 12 }}>
-      <Lead>Each system is a design choice about what to preserve and where to put the mismatch — not a winner.</Lead>
+      <Lead>Each system is a design choice about what to preserve and where to put the mismatch. None of them is the winner.</Lead>
       {(Object.keys(TUNING_SYSTEMS) as TuningSystemId[]).map((id) => (
         <Card key={id}>
           <Eyebrow>{TUNING_SYSTEMS[id].name.toUpperCase()}</Eyebrow>
@@ -94,9 +94,9 @@ export function Ch12Tradeoffs({ ctx }: ChapterProps) {
       {/* NEW COPY — instruction stated up front, not hidden inside the cards. */}
       {/* "Open 3 to finish" is said once, by the To finish line above (checker fix,
           owner 2026-11-15, D62 TU-03); the count below only counts. */}
-      <Body>Nine claims people make about tuning. Decide whether each is true before you open it — then tap to read the correction.</Body>
+      <Body>Here are nine mistaken claims people make about tuning. Decide what is wrong with each one before you open it, then tap to read the correction.</Body>
       {MYTHS.map((m, i) => (
-        <Pressable key={i} onPress={() => toggle(i)} style={[styles.myth, opened.has(i) && styles.mythSeen]} accessibilityRole="button" accessibilityState={{ expanded: open === i }} aria-expanded={open === i} accessibilityLabel={`Misconception: ${m.statement}`} accessibilityHint={open === i ? 'Collapses the correction' : 'Reveals the correction'}>
+        <Pressable key={i} onPress={() => toggle(i)} style={[styles.myth, opened.has(i) && styles.mythSeen]} accessibilityRole="button" accessibilityState={{ expanded: open === i }} aria-expanded={open === i} accessibilityLabel={`Misconception: ${m.statement}${open === i ? ` ${m.correction}` : ''}`} accessibilityHint={open === i ? 'Collapses the correction' : 'Reveals the correction'}>
           <Text style={styles.mythStatement}>“{m.statement}”</Text>
           {open === i ? <Text style={styles.mythFix}>{m.correction}</Text> : <Text style={styles.tap}>{opened.has(i) ? 'seen · tap to reread ▸' : 'tap for the correction ▸'}</Text>}
         </Pressable>
@@ -109,7 +109,7 @@ export function Ch12Tradeoffs({ ctx }: ChapterProps) {
         ))}
       </Card>
       <Body>This lab examined several influential Western tuning approaches. It is not a complete history of tuning and does not represent every musical culture or pitch system.</Body>
-      {!ctx.isDone ? <Btn label="UNDERSTOOD ›" tone="primary" onPress={ctx.markDone} disabled={!enough} a11y={enough ? 'Understood: complete this chapter' : `Open ${MIN_OPENED - opened.size} more ${MIN_OPENED - opened.size === 1 ? 'correction' : 'corrections'} to enable`} /> : null}
+      {!ctx.isDone ? <Btn label="UNDERSTOOD ›" tone="primary" onPress={ctx.markDone} disabled={!enough} a11y={enough ? 'Understood: complete this chapter' : `Open ${MIN_OPENED - opened.size} more ${MIN_OPENED - opened.size === 1 ? 'correction' : 'corrections'} to turn on this button`} /> : null}
     </View>
   );
 }

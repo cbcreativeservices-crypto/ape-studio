@@ -90,7 +90,7 @@ export function useBodyTurnStep(spec: BodyTurnSpec): MikingStep {
   const axisEnd = v3(t.mouth.x + t.dir.x * 560, t.mouth.y + t.dir.y * 560, t.mouth.z + t.dir.z * 560);
   const side = yaw > 2 ? spec.words.right ?? 'to their right' : yaw < -2 ? spec.words.left ?? 'to their left' : 'straight ahead';
   const look = pitch < -2 ? `looking down ${Math.abs(pitch)} degrees` : pitch > 2 ? `looking up ${pitch} degrees` : 'level';
-  const a11y = `From above, ${spec.words.subject}: the head turned ${Math.abs(Math.round(yaw))} degrees ${side}, ${look}. ${spec.mics.map((q) => { const k = read(q); return `${q.label}: ${cm(k.d)} from the lips, ${deg5(k.offAxis)} off the mouth’s axis`; }).join('. ')}.`;
+  const a11y = `From above, ${spec.words.subject}: ${Math.abs(yaw) > 2 ? `the head turned ${Math.abs(Math.round(yaw))} degrees ${side}` : 'the head facing straight ahead'}, ${look}. ${spec.mics.map((q) => { const k = read(q); return `${q.label}: ${cm(k.d)} from the lips, ${deg5(k.offAxis)} off the mouth’s axis`; }).join('. ')}.`;
   const span = TURN_LIMITS.pitch.max - TURN_LIMITS.pitch.min;
   const yawOf = (v: number) => Math.round((v * 120 - 60) / 5) * 5;
   const pitchOf = (v: number) => Math.round((TURN_LIMITS.pitch.min + v * span) / 5) * 5;
@@ -232,17 +232,17 @@ export function useBodyTurnStep(spec: BodyTurnSpec): MikingStep {
         <Card>
           {spec.mics.map((q) => {
             const k = read(q);
-            const how = q.rides === 'head' ? ' — it turned with the head' : q.rides === 'chest' ? ' — on the chest, it stayed put' : ' — fixed, it stayed put';
+            const how = q.rides === 'head' ? ' — it turns with the head' : q.rides === 'chest' ? ' — on the chest, it stays put' : ' — fixed, it stays put';
             return (
               <Point key={q.id} title={q.label.toUpperCase()}>
-                {`${cm(k.d)} from the lips (${cm(k.d0)} facing ahead), ${deg5(k.offAxis)} off the mouth’s axis${how}: the voice ${dbWords(k.distDb)} by distance alone.`}
+                {`${cm(k.d)} from the lips (${cm(k.d0)} facing ahead), ${deg5(k.offAxis)} off the mouth’s axis${how}. Compared with facing ahead, the voice is ${dbWords(k.distDb)} by distance alone.`}
               </Point>
             );
           })}
-          <Point title="ONE WAY AND THE OTHER">{`${m.label}: turning 45° to one side or the other changes its level by ${imb < 0.5 ? 'about the same amount both ways' : `about ${imb.toFixed(0)} dB more one way than the other`} — ${imb < 0.5 ? 'on the middle line, a turn either way reads alike.' : 'off the middle, the two directions sound different.'}`}</Point>
+          <Point title="ONE WAY AND THE OTHER">{`${m.label}: turning 45° to one side or the other changes its level by ${imb < 0.5 ? 'about the same amount both ways' : `about ${imb.toFixed(0)} dB more one way than the other`} — ${imb < 0.5 ? 'a mic on the middle line, or one worn on the head, hears both turns the same way.' : 'off the middle, the two directions sound different.'}`}</Point>
         </Card>
         {seen.left && seen.right && (!spec.pitch || seen.down) ? <Note tone="ok">{spec.words.done}</Note> : null}
-        <Body>The voice’s highest frequencies go out ahead of the mouth: a mic well off the mouth’s axis hears a duller voice, and a chest mic is always below it. The angles and distances are calculated from the drawing; the level is by distance alone — a simplified picture.</Body>
+        <Body>The voice’s highest frequencies mostly go straight out from the mouth: a mic well off the mouth’s axis hears a duller voice, and a chest mic is always below it. The angles and distances are calculated from the drawing; the level is by distance alone — a simplified picture.</Body>
       </>
     ),
   };
@@ -363,11 +363,11 @@ export function useCableStep(spec: CableSpec): MikingStep {
         <Card>
           <Point title={`${mv.label} · ${LOOP_OPTS.find((o) => o.id === loopsId)!.label.toUpperCase()}`}>
             {mv.mm === 0
-              ? 'Standing still, the cable rests: nothing pulls. Now try a move.'
+              ? 'While the wearer stands still, the cable rests: nothing pulls. Now try a move.'
               : pull.atCapsule > 0
-                ? `The path from the clip to the pack grows about ${mv.mm} mm and nothing stops it before the capsule: about ${pull.atCapsule} mm of tug at the clip — a rub or a thump in the sound, and the capsule can twist off the mouth.`
+                ? `The path from the clip to the pack grows about ${mv.mm} mm and nothing stops the pull before it reaches the capsule: about ${pull.atCapsule} mm of tug at the clip. That makes a rub or a thump in the sound, and the capsule can twist away from the mouth.`
                 : loops.secondary
-                  ? `The taped loop lower down takes the pull${pull.atTape > 0 ? ` (and past its spare cable, the tape itself — about ${pull.atTape} mm)` : ''}: nothing reaches the clip.`
+                  ? `The taped loop lower down takes the pull${pull.atTape > 0 ? ` (once its spare cable is used up, the tape itself holds the last ${pull.atTape} mm or so)` : ''}: nothing reaches the clip.`
                   : `The broadcast loop’s spare cable gives first: nothing reaches the capsule.`}
           </Point>
         </Card>
@@ -455,10 +455,10 @@ export function useBreathStep(spec: BreathSpec): MikingStep {
       <>
         <Landing looking="Top view · the face, a headset’s capsule beside the mouth" prompt="Slide the CAPSULE from beside the corner of the mouth toward the front of the lips. When does it meet the breath?" />
         <Card>
-          <Point title={hit ? 'IN THE BREATH' : 'OUT OF THE BREATH'}>{hit ? 'P and B push a puff of air straight out of the lips: here the capsule sits in it and hears pops and breath blasts. Move it back toward the corner of the mouth.' : `${Math.round(fromCorner(p))} mm from the corner of the mouth, ${deg5(off)} off the mouth’s axis: the puffs go past it. Beside the corner — where its maker says — it stays at one distance as the head turns.`}</Point>
+          <Point title={hit ? 'IN THE BREATH' : 'OUT OF THE BREATH'}>{hit ? 'P and B push a puff of air straight out of the lips: here the capsule sits in it and hears pops and breath blasts. Move it back toward the corner of the mouth.' : `${Math.round(fromCorner(p))} mm from the corner of the mouth, ${deg5(off)} off the mouth’s axis: the puffs go past it. Beside the corner — where its maker says — it stays the same distance from the mouth as the head turns.`}</Point>
         </Card>
         {seen.in && s < 0.25 ? <Note tone="ok">{spec.words.done}</Note> : null}
-        <Body>Follow the headset maker’s position: bend its boom only as its instructions say, keep the capsule off the cheek, and check smiling, glasses, earrings, a beard and hair against it. A small foam windscreen made for that capsule can help with breath.</Body>
+        <Body>Follow the headset maker’s position: bend its boom only as its instructions say, keep the capsule off the cheek, and check that nothing pushes or rubs against it: a smile, glasses, earrings, a beard or hair. A small foam windscreen made for that capsule can help with breath.</Body>
       </>
     ),
   };

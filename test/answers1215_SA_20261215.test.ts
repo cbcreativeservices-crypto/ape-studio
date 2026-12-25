@@ -145,7 +145,7 @@ describe('owner answers 2026-12-15 · SA · T5: reference pages 16 and 17', () =
   it('the note names no mark the page does not have (it has one practice check mark)', () => {
     assert.equal(
       REF.CHECKLIST_NOTE,
-      'This checklist is an educational reminder, not a real-site sign-off. A check mark here is for practice only. On a real job, an item that seems not to apply, or that no one can confirm, does not mean there is no hazard. If a high-consequence item is unknown, hold and confirm before work goes ahead.',
+      'This checklist is an educational reminder, not a real-site sign-off. A check mark here is for practice only. On a real job, an item that seems not to apply, or that no one can confirm, does not mean there is no hazard. If an item that could cause serious harm is still unconfirmed, hold the work and confirm that item before work goes ahead.',
     );
     assert.doesNotMatch(REF.CHECKLIST_NOTE, /marked|"/);
   });
@@ -176,7 +176,7 @@ describe('owner answers 2026-12-15 · SA · T5: reference pages 16 and 17', () =
 describe('owner answers 2026-12-15 · SA · T6: each caption says what the picture means for people', () => {
   it('Lessons 11, 12, 14 and 15 end with their new sentence', () => {
     assert.ok(lesson(11).figure.caption.endsWith(' A setup that fits the person, and a shift with planned breaks, mean less strain and fewer tired mistakes.'));
-    assert.ok(lesson(12).figure.caption.endsWith(' When the wind reaches the plan’s action threshold, work stops or changes as the plan says, and while the thunder clock is running people stay in substantial shelter.'));
+    assert.ok(lesson(12).figure.caption.endsWith(' When the wind reaches the plan’s action threshold, work stops or changes as the plan says, and while the thunder clock is running, people stay in substantial shelter.'));
     assert.ok(lesson(14).figure.caption.endsWith(' Finding these places before work starts means no time is lost looking for them in an emergency.'));
     assert.ok(lesson(15).figure.caption.endsWith(' An object that is only inspected still has its hazard; it is addressed when a fitting control and decision are chosen and, where needed, a qualified person confirms the control.'));
   });

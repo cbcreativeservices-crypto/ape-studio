@@ -94,7 +94,7 @@ export function useKeepOutStep({ words, onDone }: { words: KeepOutWords; onDone:
   const R = zoneRadius(EXCL);
   const params: DockParam[] = [
     { kind: 'options', id: 'device', label: 'DEVICE', valueLabel: device === 'fan' ? 'DESK FAN' : 'MACHINE', selectedId: device, onSelect: (id) => setDevice(id as Device), sticky: true, options: [
-      { id: 'fan', label: 'The guarded desk fan', blurb: 'The low-risk device of this lesson, under its own instructions.' },
+      { id: 'fan', label: 'The guarded desk fan', blurb: 'The low-risk device of this lesson, used as its instructions say.' },
       { id: 'machine', label: 'An industrial machine', blurb: 'A no-go example only: no mic placement, no sensor, nothing near it.' },
     ] },
     ...(device === 'fan'
@@ -124,7 +124,7 @@ export function useKeepOutStep({ words, onDone }: { words: KeepOutWords; onDone:
       ? [
           { k: 'MIC', v: fmtMetres(d), sub: `at ${a}°`, flex: 1 },
           { k: 'ZONE', v: fmtMetres(R), sub: 'guard + 0.3 m', flex: 1 },
-          { k: 'VERDICT', v: hit === 'zone' ? 'IN THE ZONE' : hit === 'airflow' ? 'IN THE AIR' : 'CLEAR', tint, flex: 1.2 },
+          { k: 'VERDICT', v: hit === 'zone' ? 'IN THE ZONE' : hit === 'airflow' ? 'IN AIRFLOW' : 'CLEAR', tint, flex: 1.2 },
         ]
       : [
           { k: 'DEVICE', v: 'MACHINE', flex: 1 },
@@ -141,7 +141,7 @@ export function useKeepOutStep({ words, onDone }: { words: KeepOutWords; onDone:
       : hit === 'zone'
         ? 'Inside the exclusion zone: no mic, no stand, no cable, no hand while the fan runs — and never reach through the guard for a “cleaner” take. If a position cannot be reached from outside, leave it out.'
         : hit === 'airflow'
-          ? 'In the airflow: the capsule reads wind noise on top of the fan — a windscreen cuts it but cannot remove it. Move beside the stream.'
+          ? 'In the airflow: the capsule picks up wind noise along with the fan’s sound. A windscreen cuts the wind noise but cannot remove it. Move beside the stream.'
           : 'Clear of the zone and beside the airflow: a position you can reach, log and repeat.';
   return {
     key: 'keepout',

@@ -63,8 +63,8 @@ export function useCycleStep({ words, onDone }: { words: CycleWords; onDone: () 
     { k: 'RATTLES', v: `${s.rattles} of ${CYCLE.rattles.length}`, tint: s.rattles === CYCLE.rattles.length ? GREEN : s.rattles ? AMBER : undefined, flex: 1 },
     { k: 'ENERGY AVG', v: leq === null ? '—' : `${leq.toFixed(1)}`, sub: 'dB, relative', flex: 1 },
   ];
-  const phaseWords = s.phases.map((p) => (p === 'off' ? 'the fan off' : p === 'start' ? 'the start-up' : p === 'steady' ? 'the steady run' : 'the stop')).join(', ');
-  const a11y = `A made-up level strip of one cycle of the fan, sixty seconds: off, a start-up at ${CYCLE.on} seconds, a steady run with a rattle at ${CYCLE.rattles.join(', ')} seconds, the stop at ${CYCLE.stop} seconds. ${whole ? 'The whole cycle is sampled' : `A ${L}-second sample from ${start.toFixed(1)} seconds`}: it holds ${phaseWords} and ${s.rattles} of ${CYCLE.rattles.length} rattles.`;
+  const phaseWords = s.phases.map((p) => (p === 'off' ? 'the background with the fan off' : p === 'start' ? 'the start-up' : p === 'steady' ? 'the steady run' : 'the stop')).join(', ');
+  const a11y = `A made-up level strip of one cycle of the fan, sixty seconds: off, a start-up at ${CYCLE.on} seconds, a steady run with rattles at ${CYCLE.rattles.join(', ')} seconds, the stop at ${CYCLE.stop} seconds. ${whole ? 'The whole cycle is sampled' : `A ${L}-second sample from ${start.toFixed(1)} seconds`}: it holds ${phaseWords} and ${s.rattles} of ${CYCLE.rattles.length} rattles.`;
   return {
     key: 'cycle',
     title: words.title,
@@ -85,12 +85,12 @@ export function useCycleStep({ words, onDone }: { words: CycleWords; onDone: () 
             {whole
               ? 'Off to off: the background, the start-up with its overshoot, every rattle in the steady run, the stop. Mark the start, the steady state and the stop in the log — and repeat the run.'
               : s.rattles === 0
-                ? `It holds ${phaseWords} — and not one rattle. A take this short, at this phase, would say the fan runs clean.`
+                ? `It holds ${phaseWords} — and not one rattle. A take this short, from this part of the cycle, would say the fan runs clean.`
                 : `It holds ${phaseWords} and ${s.rattles} rattle${s.rattles > 1 ? 's' : ''}: a different sample would give a different picture.`}
           </Point>
-          <Point title="WHOLE CYCLES, REPEATED">A short take at one phase can hide an intermittent rattle or exaggerate the start-up. Capture whole cycles with a marker or an operator’s log, repeat each position, and annotate any change in speed or load.</Point>
+          <Point title="WHOLE CYCLES, REPEATED">A short take from one part of the cycle can miss a rattle that comes and goes, or exaggerate the start-up. Capture whole cycles with a marker or an operator’s log, repeat the run at each position, and write down any change in speed or load.</Point>
         </Card>
-        <Note>Relative levels on a made-up strip: the shape of a cycle, never a pressure.</Note>
+        <Note>These are relative levels on a made-up strip. They show the shape of a cycle, not real sound pressure levels.</Note>
       </>
     ),
   };

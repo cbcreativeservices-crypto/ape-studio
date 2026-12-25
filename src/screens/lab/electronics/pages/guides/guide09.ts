@@ -27,7 +27,7 @@ import type { EwGuide } from '../ewWalk';
 /** pages/electronicsGuides.ts EW_END_NEXT and EW_FREE_PLAY, word for word (the test pins the match); copied, not
  *  imported, to keep the import graph free of a cycle once the lead registers GUIDE_09. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
@@ -44,7 +44,7 @@ const K = {
 const FINISH_09: GuideFinish = {
   walkIntro: {
     learn: 'How a capacitor charges and discharges through a resistor, and how fast it does.',
-    next: 'You’ll try a part the wrong way round, then follow the voltage and current over time.',
+    next: 'You’ll try a part the wrong way around, then follow the voltage and current over time.',
   },
   abbreviations: {
     V: 'volt',
@@ -102,11 +102,11 @@ export const GUIDE_09: EwGuide = {
   screen: {
     intro: {
       learning: 'How a capacitor charges and discharges through a resistor: fast at first, then slower, with one time constant, τ = R × C, setting the pace.',
-      start: 'Tap POWER and pick ON: at TIME 0 ms VC reads 0 V and I 500 µA. Then drag TIME to 100 ms: VC reads 3.161 V.',
+      start: 'Tap POWER and pick ON: at TIME 0 ms VC reads 0 V and I reads 500 µA. Then drag TIME to 100 ms: VC reads 3.161 V.',
     },
     seeing: [
       'The circuit: the 5 V supply, the CHARGE and DISCHARGE switch contacts, the 10 kΩ resistor and the 10 µF polarized capacitor.',
-      'Below it, the graph over 0 to 500 ms: VC solid as % of 5 V, I dashed as % of 500 µA, the band τ and a dot at TIME. After COUPLING CAP, a small scope shows CH1 and CH2 there.',
+      'Below it, the graph from 0 to 500 ms: VC solid, as % of 5 V; I dashed, as % of 500 µA; the band τ; and a dot at TIME. Once you use COUPLING CAP, a small scope with CH1 and CH2 takes the graph’s place.',
       'The readouts: VC, I, and DC and SIGNAL at the next stage’s input.',
     ],
     control: [
@@ -115,20 +115,20 @@ export const GUIDE_09: EwGuide = {
       'COUPLING CAP: GOOD, OPEN or SHORT. A fault goes in at any time; going back to GOOD needs POWER OFF.',
     ],
     changes: [
-      'Charging, VC rises fast then slows while I falls: the capacitor’s own voltage pushes back.',
+      'On CHARGE, VC rises fast at first, then more slowly, while I falls: the capacitor’s own voltage pushes back.',
       'Each time constant, 100 ms here, closes about 63 % of the gap that is left.',
-      'Discharging, the current flows the other way, so I reads below 0.',
+      'On DISCHARGE, the current flows the other way, so I reads below 0.',
       'A shorted coupling capacitor lets the earlier stage’s 2.5 V DC through.',
     ],
     teaches: [
       'τ = R × C: 10 kΩ × 10 µF = 100 ms.',
       'After five time constants a capacitor is treated as settled.',
-      'A polarized capacitor goes in one way round, rated above the circuit’s voltage.',
+      'A polarized capacitor must go in the right way around, and its voltage rating must be above the circuit’s voltage.',
       'A coupling capacitor passes the signal and blocks DC.',
     ],
     tryThis: [
-      'POWER ON, MODE CHARGE: at TIME 100 ms VC reads 3.161 V and I 183.9 µA; at 500 ms, 4.966 V and 3.369 µA.',
-      'MODE DISCHARGE, TIME 100 ms: VC reads 1.839 V and I −183.9 µA, the minus sign for the opposite direction.',
+      'POWER ON, MODE CHARGE: at TIME 100 ms VC reads 3.161 V and I reads 183.9 µA; at 500 ms they read 4.966 V and 3.369 µA.',
+      'MODE DISCHARGE, TIME 100 ms: VC reads 1.839 V and I reads −183.9 µA. The minus sign means the current flows in the opposite direction.',
       'POWER ON, COUPLING CAP SHORT: DC reads 2.5 V and SIGNAL 1 V. With OPEN, both read 0 V.',
     ],
   },

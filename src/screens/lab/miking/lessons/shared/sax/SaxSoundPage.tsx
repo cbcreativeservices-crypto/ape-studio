@@ -229,8 +229,8 @@ export function makeSaxSoundPage(cfg: SaxSoundConfig): (p: PageProps) => ReactNo
         onSelect: (id) => setShape(id === '2' ? 2 : 1),
         sticky: true,
         options: [
-          { id: '1', label: 'SHAPE 1 · THE NOTE', blurb: 'The air column’s lowest shape: the note the fingering plays in the first register.' },
-          { id: '2', label: 'SHAPE 2 · AN OCTAVE UP', blurb: 'The next shape: twice the pitch. The octave key’s vent opens at its still point.' },
+          { id: '1', label: 'SHAPE 1 · THE NOTE', blurb: 'The simplest way the air column vibrates: the note the fingering plays in the first register.' },
+          { id: '2', label: 'SHAPE 2 · AN OCTAVE UP', blurb: 'The next way the air column vibrates, at twice the pitch. The octave key’s vent opens at its still point.' },
         ],
       },
       {
@@ -270,7 +270,7 @@ export function makeSaxSoundPage(cfg: SaxSoundConfig): (p: PageProps) => ReactNo
         well: (
           <>
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-            <Landing looking={`The ${lesson.noun.one} face-on, playing one note`} prompt="Go EVENT by EVENT through it, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
+            <Landing looking={`The ${lesson.noun.one} face-on, playing one note`} prompt="Go EVENT by EVENT through the drawing, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
             <Card>
               <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stage.text}</Point>
             </Card>
@@ -291,10 +291,10 @@ export function makeSaxSoundPage(cfg: SaxSoundConfig): (p: PageProps) => ReactNo
               h={h}
               row={row}
               s={note}
-              accessibilityLabel={`The ${lesson.noun.one} face-on, fingering written ${f.written} (it sounds ${f.sounding}), ${register} register. ${f.k === 0 ? 'Every key is closed: the air column runs to the bell, and the note leaves the bell.' : `${f.open.length} holes are open from the bell end; the first open hole is number ${f.k}, and the note leaves mostly there and at the next open holes, with the high harmonics at the bell.`}${f.octaveKey ? ' The octave key is open.' : ''}`}
+              accessibilityLabel={`The ${lesson.noun.one} face-on, fingering written ${f.written} (it sounds ${f.sounding}), ${register} register. ${f.k === 0 ? 'Every key is closed: the air column runs to the bell, and the note leaves the bell.' : `Open holes, counted from the bell end: ${f.open.length}. The first open hole is number ${f.k}, and the note leaves mostly there and at any open holes just past it, with the high harmonics at the bell.`}${f.octaveKey ? ' The octave key is open.' : ''}`}
             />
           ),
-          badge: 'A simplified fingering: every hole open from the bell end up to the first open hole · rings show where the sound leaves, not how loud · silent',
+          badge: 'A simplified fingering: every hole from the first open hole to the bell end is open · rings show where the sound leaves, not how loud · silent',
           bezel: noteBezel,
           params: noteParams,
           initialParam: 'note',
@@ -306,8 +306,8 @@ export function makeSaxSoundPage(cfg: SaxSoundConfig): (p: PageProps) => ReactNo
             <Card>
               <Point title={f.k === 0 ? 'EVERY KEY CLOSED' : `FIRST OPEN HOLE · ${f.k}`}>
                 {f.k === 0
-                  ? `With every key closed the air column runs the whole length of the horn, about ${Math.round(f.air / 10)} cm as the air sees it, and the lowest note leaves through the bell.`
-                  : `The holes from the bell end up to hole ${f.k} are open. The air column acts as if the tube ended at the first open hole — about ${Math.round(f.air / 10)} cm as the air sees it — so most of this note leaves there and at the open holes just past it. The bell still carries its high harmonics.`}
+                  ? `With every key closed, the air column runs the whole length of the horn and acts like a tube about ${Math.round(f.air / 10)} cm long. The lowest note leaves through the bell.`
+                  : `The holes are numbered from the bell end, and every hole up to hole ${f.k} is open. The air column acts like a tube about ${Math.round(f.air / 10)} cm long that ends at the first open hole, the one nearest the mouthpiece. Most of this note leaves there and at any open holes just past it. The bell still carries its high harmonics.`}
               </Point>
               <Point title={f.register === 1 ? 'FIRST REGISTER' : 'SECOND REGISTER · OCTAVE KEY'}>
                 {f.register === 1
@@ -316,7 +316,7 @@ export function makeSaxSoundPage(cfg: SaxSoundConfig): (p: PageProps) => ReactNo
               </Point>
             </Card>
             <Note>{cfg.bellNote}</Note>
-            {seenNotes.size >= 6 ? null : <Note>Try the lowest note, a note in the middle, and one above the octave key.</Note>}
+            {seenNotes.size >= 6 ? null : <Note>Try the lowest note, a note in the middle, and one that uses the octave key.</Note>}
           </>
         ),
       },
@@ -340,7 +340,7 @@ export function makeSaxSoundPage(cfg: SaxSoundConfig): (p: PageProps) => ReactNo
             <Card>
               <Point title={shape === 1 ? 'SHAPE 1 · THE NOTE' : 'SHAPE 2 · AN OCTAVE UP'}>
                 {shape === 1
-                  ? 'The air in the cone swings above and below the room’s pressure: most at the reed end, still at the open end, where the air meets the room. This is the note the fingering plays.'
+                  ? 'The pressure in the cone swings above and below the room’s pressure. It swings most at the reed end and stays still at the open end, where the air meets the room. This is the note the fingering plays.'
                   : 'The next shape has a still point in the middle as well as at the open end, and sounds twice the pitch — an octave up. A small vent opened right at that still point barely disturbs shape 2 but spoils shape 1, so the reed settles on shape 2.'}
               </Point>
             </Card>

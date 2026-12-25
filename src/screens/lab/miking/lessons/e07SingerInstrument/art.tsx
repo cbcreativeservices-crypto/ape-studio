@@ -79,7 +79,7 @@ function useInstrumentStep(p: { variant: VariantId }): MikingStep {
             </>
           ) : (
             <>
-              <Point title="THE GUITAR">The strings drive the bridge; the top moves the air — much of the sound leaves the lower top around the bridge, the low end breathes through the sound hole, and the strings’ detail is heard near the neck.</Point>
+              <Point title="THE GUITAR">The strings drive the bridge, and the top moves the air. Much of the sound leaves the lower part of the top, around the bridge. The low end comes out through the sound hole, and the strings’ detail is heard near the neck.</Point>
               <Point title="THE VOICE ABOVE IT">The singer’s mouth is about 40 cm above the strings, a little behind the guitar’s top. The guitar reaches the vocal mic; the voice reaches the guitar mic — a little later and quieter.</Point>
             </>
           )}
@@ -104,12 +104,12 @@ export const E07_ART: LessonArt = {
       where: ['THE LUNGS', 'THE THROAT', 'THROAT · MOUTH', 'THE MOUTH'],
       air: {
         vowel: { title: 'A vowel: sound only', text: 'An open vowel sends sound out of the mouth and around the front of the singer — toward the vocal mic, and down toward the instrument too.' },
-        plosive: { title: 'P, B or T: a puff of air', text: 'The lips or the tongue hold the air and let it go at once: a puff shoots straight out along the mouth’s axis — at the vocal mic, not down at the instrument.' },
+        plosive: { title: 'P, B or T: a puff of air', text: 'The lips or the tongue hold the air back, then let it go all at once: a puff shoots straight out along the mouth’s axis — at the vocal mic, not down at the instrument.' },
         sibilant: { title: 'S: a narrow hiss', text: 'Air forced past the tongue and the teeth makes a narrow hiss straight ahead. A vocal mic dead on the axis hears the most of it.' },
       },
-      highs: 'The voice’s highest frequencies go out ahead of the mouth, the lows spread around the head — so an instrument mic below and in front of the singer hears a duller voice than the vocal mic does. The shape of that spread is not drawn here, only its direction.',
+      highs: 'The voice’s highest frequencies mostly go straight out from the mouth, while the lows spread around the head — so an instrument mic below and in front of the singer hears a duller voice than the vocal mic does. The shape of that spread is not drawn here, only its direction.',
       silentNote: 'This lab never plays a sound and draws no frequency curve: how a real performance sounds depends on the performer, the instrument, the mics and the room. The pictures show where the sounds come from.',
-      reveal: 'The folds make the raw buzz, the throat and the mouth shape it, and it leaves through the mouth — a few tens of centimeters from the instrument, so every mic hears both.',
+      reveal: 'The vocal folds make the raw buzz, the throat and the mouth shape it, and it leaves through the mouth. The mouth is so close to the instrument that every mic hears both.',
       useExtra: useInstrumentStep,
     }),
     setting: makeVoiceSetting({
@@ -117,11 +117,11 @@ export const E07_ART: LessonArt = {
       path: {
         title: 'Mic, pickup or line',
         points: [
-          { title: 'A GUITAR PICKUP OR A DI', text: 'Live, a guitar’s pickup or a DI is usually more stable against feedback than a distant guitar mic. A mic adds air, body and detail; blend only after each path works alone, and compare polarity and timing in mono. A pickup is not automatically natural, nor a mic automatically safe.' },
-          { title: 'A KEYBOARD’S LINE OUT', text: 'An electronic keyboard’s line output or a DI is the most separated and repeatable path. If it plays through its own speaker, treat the speaker as a source: behind the vocal mic’s rejection where the pattern allows, at the lowest useful level.' },
+          { title: 'A GUITAR PICKUP OR A DI', text: 'Live, a guitar’s pickup or a DI is usually more stable against feedback than a distant guitar mic. A mic adds air, body and detail. Blend the two only after each one works alone, and compare polarity and timing in mono. A pickup does not always sound natural, and a mic is not always safe from feedback.' },
+          { title: 'A KEYBOARD’S LINE OUT', text: 'An electronic keyboard’s line output or a DI is the most separated and repeatable path. If it plays through its own speaker, treat the speaker as a source: place it where the vocal mic rejects it most, if the pattern allows, and keep it at the lowest useful level.' },
           { title: 'A PIANO’S MICS', text: 'For reinforcement, a piano’s mics go close — over the strings or inside the lid — with mounts that touch nothing that moves; distant piano mics need too much gain. Open panels or a lid only with the owner’s or the venue’s agreement.' },
         ],
-        note: 'Choosing a path is a mic decision: it decides how much of the other source each channel carries.',
+        note: 'The path you choose sets how much of the other source each channel carries.',
       },
     }),
   },

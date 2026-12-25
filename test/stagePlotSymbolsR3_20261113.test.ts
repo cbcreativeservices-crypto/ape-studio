@@ -15,6 +15,7 @@
  *   5. Wenger's published capacity quoted word for word in the code;
  *   6. the timpani footprint: the drums and the stool, 2.6 × 1.52 m.
  */
+// wording updated 2026-12-24, text audit
 import './_mikingTsxLoader.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -278,9 +279,9 @@ describe('round 3: timpani in the American or the German setup', () => {
     assert.deepEqual(stagePackagesFor('timpani'), am);
     assert.deepEqual(SP_PACKAGES.filter((x) => x.id.startsWith('timpani-')), spTimpaniPackages('american'));
     assert.match(am[0]!.assumes, /drawn in the American setup \(the largest at the timpanist’s left\)/);
-    assert.match(am[0]!.assumes, /Timpani R is over the 32 and 29 in drums\./);
+    assert.match(am[0]!.assumes, /The Timpani R microphone is over the 32 in and 29 in drums\./);
     assert.match(de[0]!.assumes, /drawn in the German setup \(the largest at the timpanist’s right\)/);
-    assert.match(de[0]!.assumes, /Timpani L is over the 32 and 29 in drums\./);
+    assert.match(de[0]!.assumes, /The Timpani L microphone is over the 32 in and 29 in drums\./);
     for (const pk of de) assert.doesNotMatch(pk.assumes, /drawn in the American/);
     assert.equal(de[1]!.rows.map((r: { label: string }) => r.label).join(), 'Timpani 32 in,Timpani 29 in,Timpani 26 in,Timpani 23 in');
     assert.match(de[1]!.assumes, /largest first/);
@@ -421,7 +422,7 @@ describe('round 3: the packet prints the choir’s size', () => {
     assert.equal(spChoirCountWords({ singers: 5, rows: 'auto' }), '5 singers, 1 row');
     assert.equal(spChoirCountWords({ singers: 40, rows: 'auto' }), '40 singers, 4 rows');
     assert.equal(spChoirRiserNote({ singers: 5, rows: 1 }), '', 'one row stands on the floor');
-    assert.match(spChoirRiserNote({ singers: 24, rows: 'auto' }), /^Choral risers: 3 × 6 ft \(1\.83 m\) three-step riser units, 3 rows\. Drawn at about 4 singers a row on each unit \(about 0\.45 m, 18 in, a singer, staggered\)\. An adult choir that wants shoulder room needs 3 a row: about one riser unit for every 8 singers\.$/);
+    assert.match(spChoirRiserNote({ singers: 24, rows: 'auto' }), /^Choral risers: 3 × 6 ft \(1\.83 m\) three-step riser units, 3 rows\. The drawing puts about 4 singers in each row of a unit, with about 18 in \(0\.45 m\) for each singer and the rows staggered\. For shoulder room, an adult choir puts 3 singers in each row of a unit: about one riser unit for every 8 singers\.$/);
     assert.match(spChoirRiserNote({ singers: 11, rows: 3 }), /^Choral risers: 1 × 6 ft \(1\.83 m\) three-step riser unit, 3 rows\./);
   });
 

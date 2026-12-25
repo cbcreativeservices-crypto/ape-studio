@@ -36,7 +36,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_20, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   job1: { rule: { param: 'job', eq: 'job_1' }, hint: 'First, with POWER OFF, tap JOB and pick JOB 1.' },
@@ -141,31 +141,31 @@ export const GUIDE_20: EwGuide = {
     },
     seeing: [
       'The unit’s schematic: GEN feeds TP1, RV1 sets the level at TP2, C1 passes the signal to TP3, and U1 drives TP4 and OUT. The KEY names every mark.',
-      'Under it, the scope screen or the meter, by TOOL. The readouts show PROBES, the reading, and SHOULD: what a working unit reads there.',
+      'Under it, the scope screen or the meter, whichever TOOL is set to. The readouts show PROBES, the reading, and SHOULD: what a working unit reads there.',
       'Below the display: the HAZARD CHECK card, the SERVICE RECORD, then DIAGNOSIS and ACTION.',
     ],
     control: [
       'JOB: JOB 1, JOB 2 or JOB 3, locked while POWER is ON. A new job puts the bench back to its starting settings; each job keeps its own record.',
       'TOOL: SCOPE or METER Ω. PROBES: TP1 to TP4 for the scope; POT TRACK, WIPER TO TRACK and TP3 TO 0 V for the meter.',
       'POWER: OFF or ON. ON plays the test signal into TP1. Ω readings and repairs need POWER OFF.',
-      'LOG READING writes the reading on screen into the SERVICE RECORD, when the record lists it.',
+      'LOG READING writes the reading on screen into the SERVICE RECORD, if the record has a line for that reading.',
       'The DIAGNOSIS card opens once every reading marked NEEDED is in the record; the ACTION card opens once the diagnosis is right.',
     ],
     changes: [
-      'With POWER ON, a test point the signal no longer reaches reads 0 V where SHOULD shows the working value.',
+      'With POWER ON, if the signal no longer reaches a test point, that point reads 0 V while SHOULD shows the working value.',
       'POWER OFF unplugs the test signal: the scope line goes flat, and the meter can read Ω.',
-      'The meter tells apart what the scope cannot: OL means no connection, close to 0 Ω a short.',
+      'The meter tells apart what the scope cannot: OL means no connection, and a reading close to 0 Ω means a short.',
       'After the repair, the readings marked CHECK AGAIN go into the record as the retest.',
     ],
     teaches: [
       'Hazards first: a burning smell, smoke, heat or a scorch mark means stop, secure and report.',
       'Start in the middle of the signal path: each reading rules causes in or out.',
-      'A diagnosis rests on logged readings; one part is changed with the supply off, then retested.',
+      'A diagnosis rests on logged readings; one part is changed with the supply off, then the unit is retested.',
     ],
     tryThis: [
       'JOB 1 with POWER ON: TP2 reads 0 V where SHOULD says 498.8 mV, and TP1 reads 1 V. The signal is lost between TP1 and TP2.',
       'JOB 1 with POWER OFF and TOOL on METER Ω: WIPER TO TRACK reads OL, where SHOULD says 5 kΩ. JOB 2 reads 5 kΩ there.',
-      'JOB 2 with POWER ON: TP2 reads 500 mV and TP3 reads 0 V. With POWER OFF, TP3 TO 0 V reads 1 MΩ: R1 alone, no short.',
+      'JOB 2 with POWER ON: TP2 reads 500 mV and TP3 reads 0 V. With POWER OFF, TP3 TO 0 V reads 1 MΩ. That is R1 by itself, so there is no short.',
     ],
   },
 };

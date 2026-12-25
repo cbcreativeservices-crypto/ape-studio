@@ -98,7 +98,7 @@ export const P21_TOPICS: readonly { id: P21Topic; label: string; hud: GaHudId; s
     label: 'RULES',
     hud: 'mix',
     setUp: () => gaDispatch({ type: 'machine', id: 'generator-1', on: true }),
-    says: 'The generator runs. Move SPEED: its pitch and level follow, and the EFFECTS bar shows the level. It is a fixed loop.',
+    says: 'The generator runs. Move SPEED: its pitch and level follow, and the EFFECTS bar shows the level. The generator’s sound is a fixed loop.',
   },
   {
     id: 'space',
@@ -138,7 +138,7 @@ export const P21_TOPICS: readonly { id: P21Topic; label: string; hud: GaHudId; s
       gaDispatch({ type: 'voiceLimit', limit: 8 });
       gaDispatch({ type: 'burst', count: 12 });
     },
-    says: 'A budget of eight voices. Press BURST: twelve crates arrive, and the strip marks each voice STOLEN. The log is your profiler.',
+    says: 'The budget is eight voices. Press BURST: twelve crate impacts arrive, and the strip marks each taken voice STOLEN. The log is your profiler.',
   },
   {
     id: 'ai',
@@ -158,7 +158,7 @@ export const P21_SPEED_TOPICS: readonly P21Topic[] = ['rules', 'space', 'test'];
 /** The line at the top of the well before a topic is chosen. It names the
  *  key where the key is: it said "under the picture", where the strip is
  *  and no TOPIC control (beginner audit 2026-11-14, G5 page 21). */
-export const P21_NO_TOPIC = 'Press the TOPIC key at the bottom of the screen and choose a topic. The scene then shows what this lab really has of it.';
+export const P21_NO_TOPIC = 'Press the TOPIC key at the bottom of the screen and choose a topic. The scene then shows what this lab has for that topic.';
 
 /** The SPEED key on this topic: absent where the generator does not run;
  *  locked, with the reason, while it is stopped (RULES can stop it). */
@@ -172,7 +172,7 @@ export function p21SpeedKey(topic: P21Topic | null, s: ReturnType<typeof gaGet>)
 /** Why SPEED is locked: only RULES has a GEN 1 key; on SPACE and TEST the
  *  generator stops only with ■ STOP, and choosing the topic again runs it. */
 export const p21SpeedOff = (topic: P21Topic): string =>
-  topic === 'rules' ? 'GEN 1 is off: switch it on, and SPEED moves its rings and its level' : 'Generator 1 was stopped: choose this TOPIC again to run it, and SPEED moves it';
+  topic === 'rules' ? 'GEN 1 is off: switch it on, and SPEED moves its rings and its level' : 'Generator 1 was stopped: choose this TOPIC again to run it, then use SPEED';
 
 /** The topic's one action key, or none (AI: nothing to run). */
 function topicAction(topic: P21Topic | null, s: ReturnType<typeof gaGet>): DockParam | null {
@@ -240,7 +240,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </DocSection>
 
       <DocSection title="Space and acoustics · TOPIC SPACE">
-        <P>Spatial tools place a sound around you on headphones and make it duller behind a wall. Some find its path around a corner and add a room’s reflections. Steam Audio is one.</P>
+        <P>Spatial tools place a sound around you on headphones and make it duller behind a wall. Some find its path around a corner and add a room’s reflections. Steam Audio is one of these tools.</P>
       </DocSection>
 
       <DocSection title="Music, testing and access · TOPICS MUSIC, TEST, ACCESS">

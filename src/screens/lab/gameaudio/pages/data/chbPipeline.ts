@@ -141,6 +141,6 @@ export function doorChain(missing: boolean, view: ChbChainView = {}): ChbChain {
  *  gets no verdict: neither "broken" nor "in place". */
 export function doorChainSummary(c: ChbChain): string {
   const cards = c.cards.map((card, i) => `${i + 1}, ${card.head}: ${card.rows.map((r) => (r.k ? `${r.k} ${r.v}` : r.v)).join('; ')}`);
-  const verdict = c.broken ? ` The chain is broken: ${c.links[0]}.` : c.missing ? '' : ' Every link is in place.';
+  const verdict = c.broken ? ` The chain is broken: the event asks for ${CHB_MISSING_FILE}, not for this file.` : c.missing ? '' : ' Every link is in place.';
   return `The door’s chain, top to bottom. ${cards.join('. ')}.${verdict} The result is the activity log below.`;
 }

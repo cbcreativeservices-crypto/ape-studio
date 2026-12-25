@@ -59,10 +59,10 @@ export const pageCountOf = (ref: TubeRef): 1 | 2 => ref.pages ?? TUBE_PAGES;
 export const TUBE_PAGES = 2 as const;
 
 export const TUBE_FAMILY_META: { key: TubeFamily; title: string; note: string }[] = [
-  { key: 'preamp', title: 'PREAMP & SMALL-SIGNAL TRIODES', note: 'Voltage gain at the front of the chain. mu (µ) = how much the tube amplifies.' },
+  { key: 'preamp', title: 'PREAMP & SMALL-SIGNAL TRIODES', note: 'Voltage gain at the front of the chain. Mu (µ) is how much the tube can amplify.' },
   { key: 'power', title: 'POWER PENTODES & BEAM TETRODES', note: 'Current into the output transformer.' },
-  { key: 'dht', title: 'DIRECTLY-HEATED TRIODES', note: 'The filament IS the cathode — classic single-ended sound.' },
-  { key: 'rectifier', title: 'RECTIFIERS', note: 'AC → DC for the B+ supply; voltage sag under load and warm-up character.' },
+  { key: 'dht', title: 'DIRECTLY-HEATED TRIODES', note: 'The filament is also the cathode. These tubes are known for single-ended amps, where one tube handles the whole wave.' },
+  { key: 'rectifier', title: 'RECTIFIERS', note: 'These tubes turn AC into DC for the high-voltage (B+) supply. The type affects how far the voltage sags under load and how the amp warms up.' },
 ];
 
 const t = (
@@ -84,7 +84,7 @@ const TUBE_REFS_BY_NUM: TubeRef[] = [
   t(3, '12AT7', '12AT7 / ECC81', ['ECC81'], 'preamp', 'Noval (9-pin)', 'Dual triode — preamp & phase inverter', '03-12AT7'),
   t(4, '5751', '5751', ['12AX7 family'], 'preamp', 'Noval (9-pin)', 'Dual triode — lower-gain 12AX7 substitute (µ 70)', '04-5751'),
   t(5, '12BH7', '12BH7', ['12BH7A'], 'preamp', 'Noval (9-pin)', 'Dual medium-mu triode — driver stage', '05-12BH7'),
-  t(6, '6CG7', '6CG7 / 6FQ7', ['6FQ7'], 'preamp', 'Noval (9-pin)', 'Dual triode — driver (a 6SN7 in Noval)', '06-6CG7'),
+  t(6, '6CG7', '6CG7 / 6FQ7', ['6FQ7'], 'preamp', 'Noval (9-pin)', 'Dual triode — driver (like a 6SN7, on a Noval base)', '06-6CG7'),
   t(7, '5687', '5687', ['7044'], 'preamp', 'Noval (9-pin)', 'Dual triode — high-current driver', '07-5687'),
   t(8, '6SN7', '6SN7', ['6SN7GTB', 'CV181'], 'preamp', 'Octal (8-pin)', 'Dual medium-mu triode — driver', '08-6SN7'),
   t(9, '6SL7', '6SL7', ['6SL7GT'], 'preamp', 'Octal (8-pin)', 'Dual high-mu triode — preamp', '09-6SL7'),
@@ -102,8 +102,8 @@ const TUBE_REFS_BY_NUM: TubeRef[] = [
   // ── Directly-heated triodes (20–23) ───────────────────────────────────────
   t(20, '300B', '300B', ['WE300B'], 'dht', 'UX4 (4-pin)', 'Directly-heated triode — single-ended power', '20-300B'),
   t(21, '2A3', '2A3', [], 'dht', 'UX4 (4-pin)', 'Directly-heated triode — single-ended power', '21-2A3'),
-  t(22, '845', '845', [], 'dht', '4-pin jumbo · top-cap anode', 'Directly-heated transmitting triode — single-ended power', '22-845'),
-  t(23, '211', '211', ['VT-4C'], 'dht', '4-pin jumbo · top-cap anode', 'Directly-heated transmitting triode — SE power', '23-211'),
+  t(22, '845', '845', [], 'dht', 'Jumbo bayonet (4-pin)', 'Directly-heated transmitting triode — single-ended power', '22-845'),
+  t(23, '211', '211', ['VT-4C'], 'dht', 'Jumbo bayonet (4-pin)', 'Directly-heated transmitting triode — single-ended power', '23-211'),
   // ── Rectifiers (24–30) ────────────────────────────────────────────────────
   t(24, '5AR4', '5AR4 / GZ34', ['GZ34', 'CV1377'], 'rectifier', 'Octal (8-pin)', 'Full-wave rectifier — B+ power supply', '24-5AR4'),
   t(25, 'GZ37', 'GZ37', ['CV378'], 'rectifier', 'Octal (8-pin)', 'Full-wave rectifier — B+ power supply', '25-GZ37'),
@@ -123,7 +123,7 @@ const TUBE_REFS_BY_NUM: TubeRef[] = [
   t(35, '7408', '7408', ['6V6GT', '6V6'], 'power', 'Octal (8-pin)', 'Beam power tetrode — industrial 6V6 (audio output)', '35-7408'),
   // Directly-heated triodes
   t(36, '2A3-40', '2A3-40', ['2A3'], 'dht', 'UX4 (4-pin)', 'Directly-heated triode — high-power 2A3 variant (single-ended power)', '36-2A3-40'),
-  t(37, '845W', '845W', ['845'], 'dht', '4-pin jumbo · top-cap anode', 'Directly-heated transmitting triode — rugged 845 (single-ended power)', '37-845W'),
+  t(37, '845W', '845W', ['845'], 'dht', 'Jumbo bayonet (4-pin)', 'Directly-heated transmitting triode — rugged 845 (single-ended power)', '37-845W'),
   // Preamp / small-signal triodes
   t(38, '6FQ7', '6FQ7 / 6CG7', ['6CG7'], 'preamp', 'Noval (9-pin)', 'Dual triode — driver (6CG7 equivalent)', '38-6FQ7'),
   t(39, '7044', '7044', ['5687 family'], 'preamp', 'Noval (9-pin)', 'Dual triode — high-current / long-life driver', '39-7044'),

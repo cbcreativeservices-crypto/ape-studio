@@ -5,6 +5,7 @@
  * (never via scripts/mixing-guides/convert.py). Pins every fix: new wording
  * present, old wording gone.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -42,7 +43,7 @@ const PINS: Array<[string, string, string]> = [
   ['g13-bollywood-indian-film-music', 'shows up as bright overtones above about 5 kHz', 'shimmer lives above 5 kHz'],
   ['g13-bollywood-indian-film-music', 'Keep the shelf gentle; if strings or percussion crowd', 'Cut the upper band on strings and percussion'],
   ['g20-gospel', 'altos just off center', 'altos center'],
-  ['g23-hard-rock', '+2 dB at 1–2 kHz on organ grit', '+2 dB at 1–3 kHz on organ grit'],
+  ['g23-hard-rock', '+2 dB at 1–2 kHz for organ grit', '+2 dB at 1–3 kHz'],
   ['g30-punjabi-pop-bhangra', 'a supercardioid pattern helps reject dhol spill', 'supercardioid capsule handles high SPL'],
   ['g35-brazilian-funk', 'Keep that DJ-input limiter to 2–3 dB of gain reduction at most', 'on the bus there'],
   ['g36-dancehall', 'a half-time feel of about 70–80', '70–80 felt in half time'],

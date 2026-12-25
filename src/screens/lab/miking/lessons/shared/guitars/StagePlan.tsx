@@ -414,7 +414,7 @@ export function makeStagePlanPage(built: BuiltGuitarModel, spec: StagePlanSpec) 
     };
     const bezel = (sel: SettingItem | undefined, extra?: BezelItem): BezelItem[] => [
       { k: 'ITEM', v: sel ? sel.short : 'TAP ONE', flex: 1.4 },
-      { k: `FOR A ${lesson.noun.one.toUpperCase()} MIC`, v: sel ? sel.tag : '—', flex: 1.5 },
+      { k: `FOR THE ${lesson.noun.one.toUpperCase()} MIC`, v: sel ? sel.tag : '—', flex: 1.5 },
       ...(extra ? [extra] : []),
     ];
     const card = (it: SettingItem | undefined, idle: string) =>
@@ -442,7 +442,7 @@ export function makeStagePlanPage(built: BuiltGuitarModel, spec: StagePlanSpec) 
         },
         well: (
           <>
-            <Landing looking="Plan · the player from above · the audience is down the screen" prompt={C.setting.kitLanding} />
+            <Landing looking="Plan · the player from above · the audience is toward the bottom of the screen" prompt={C.setting.kitLanding} />
             {card(nearItem, C.setting.kitIdle)}
             <Note>{C.setting.leftHanded}</Note>
           </>
@@ -480,7 +480,7 @@ export function makeStagePlanPage(built: BuiltGuitarModel, spec: StagePlanSpec) 
         },
         well: (
           <>
-            <Landing looking={where === 'stage' ? 'Plan · a small stage' : 'Plan · a studio room'} prompt="Switch STAGE / STUDIO, and tap what is new around the player." />
+            <Landing looking={where === 'stage' ? 'Plan · a small stage' : 'Plan · a studio room'} prompt="Switch between STAGE and STUDIO, and tap what is new around the player." />
             <Body>{where === 'stage' ? lesson.setting.stage : lesson.setting.studio}</Body>
             {card(wideItem, where === 'stage' ? C.setting.stageIdle : C.setting.studioIdle)}
           </>
@@ -516,4 +516,4 @@ export function makeStagePlanPage(built: BuiltGuitarModel, spec: StagePlanSpec) 
 /** The plain hearing line every string lesson carries (the research's
  *  "missing hearing note" fix, in starting-points words). */
 export const STRINGS_HEARING =
-  'Protect your hearing during soundcheck and long sessions. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens — not a microphone’s rating. Stage monitors and a loud band reach far higher than the instrument alone: keep levels and time down, and use hearing protection.';
+  'Protect your hearing during soundcheck and long sessions. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens — not a microphone’s rating. Stage monitors and a loud band reach far higher levels than the instrument alone: keep levels and time down, and use hearing protection.';

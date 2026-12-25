@@ -15,7 +15,7 @@ export const STAGE1_BRIEF: StageDef = {
   num: 1,
   title: "Receive the Project",
   intro: "Post-production starts with somebody handing you a folder and a deadline. Before you open a session, you write down what you were actually given, what the finished thing has to be, and what nobody has told you yet.",
-  whyItMatters: "Almost every post-production disaster is a question that was answerable in week one and got asked in week six: what frame rate is the picture, who signs off, is there an instrumental in the deliverables, does the client expect the swearing removed. The work of this stage is not filling boxes. It is finding the empty ones while there is still time to ask.",
+  whyItMatters: "Almost every post-production disaster starts with a question that could have been answered in week one but was not asked until week six: what frame rate is the picture, who signs off, is there an instrumental in the deliverables, does the client expect the swearing removed? Your job in this stage is to find the empty boxes while there is still time to ask.",
   notices: [
     {
       kind: "legal",
@@ -37,9 +37,9 @@ export const STAGE1_BRIEF: StageDef = {
         },
         {
           fieldId: "project_type",
-          label: "What kind of production is this",
+          label: "What kind of production is this?",
           kind: "choice",
-          help: "This sets the vocabulary the rest of the lab uses.",
+          help: "Pick the closest match.",
           required: true,
           options: [
             { value: "song", label: "A song or a set of songs" },
@@ -51,8 +51,8 @@ export const STAGE1_BRIEF: StageDef = {
             { value: "other", label: "Something else" }
           ],
           labelBy: {
-            music: "What kind of release is this",
-            podcast: "What kind of program is this"
+            music: "What kind of release is this?",
+            podcast: "What kind of program is this?"
           }
         },
         {
@@ -77,7 +77,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "approval_authority",
           label: "Who approves the final",
           kind: "text",
-          help: "One name. Not a committee, not a company — the person whose word ends the revision round.",
+          help: "Write one person's name, not a committee or a company. This is the person whose approval ends the revision round.",
           required: true
         },
         {
@@ -98,14 +98,14 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "review_rounds",
           label: "Review rounds included",
           kind: "number",
-          help: "How many rounds of client notes the agreement covers. If nobody has said, the answer is not infinity — ask.",
+          help: "How many rounds of client notes the agreement covers. If nobody has said, do not assume the rounds are unlimited. Ask.",
           unit: "rounds"
         },
         {
           fieldId: "production_status",
           label: "Where the production currently stands",
           kind: "choice",
-          help: "Material that is still being shot or tracked will change under you. Say so now.",
+          help: "If material is still being filmed or recorded, it can change while you work on it. Say so here.",
           required: true,
           options: [
             { value: "complete", label: "Everything is recorded and final" },
@@ -119,7 +119,7 @@ export const STAGE1_BRIEF: StageDef = {
     {
       sectionId: "materials",
       title: "What You Were Given, and What You Were Not",
-      intro: "An honest inventory of the handoff. The second table is the one that saves the schedule.",
+      intro: "An honest inventory of the handoff. The \"Materials missing or promised\" table is the one that saves the schedule.",
       fields: [
         {
           fieldId: "materials_received",
@@ -165,7 +165,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "materials_missing",
           label: "Materials missing or promised",
           kind: "table",
-          help: "Anything the production assumes exists and you do not have. Each row needs somebody's name against it or it will not arrive.",
+          help: "Anything the production assumes exists that you do not have. Put somebody's name on each row, or the item may never arrive.",
           columns: [
             { columnId: "mm_item", label: "What is missing", kind: "text" },
             { columnId: "mm_needed_for", label: "Needed for", kind: "text" },
@@ -189,7 +189,7 @@ export const STAGE1_BRIEF: StageDef = {
           label: "Questions nobody has answered",
           kind: "longText",
           help: "Write them as questions, with the name of the person who can answer each one. This field is the most valuable one on the screen.",
-          placeholder: "e.g. Is the cold open staying? — Priya. Do we need an instrumental? — label."
+          placeholder: "e.g. Is the opening clip staying? — Priya. Do we need an instrumental? — The record label."
         }
       ]
     },
@@ -218,7 +218,7 @@ export const STAGE1_BRIEF: StageDef = {
           kind: "longText",
           help: "Close and dry, big and roomy, radio-clean, deliberately rough. Say it plainly.",
           helpBy: {
-            podcast: "How the voices should sit: intimate and close, or roomy and present. Say whether the room should be audible at all."
+            podcast: "How the voices should sit: intimate and close, or farther back with some of the room around them. Say whether the room should be audible at all."
           }
         },
         {
@@ -266,7 +266,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "program_duration",
           label: "Required program duration",
           kind: "duration",
-          help: "If a duration is fixed — a broadcast slot, an ad break, an episode length — it constrains every edit decision downstream.",
+          help: "If a duration is fixed — a broadcast slot, an ad break, an episode length — it limits every edit you make after this.",
           unit: "min",
           allowNa: true
         },
@@ -383,7 +383,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "naming_requirement",
           label: "Required naming convention",
           kind: "text",
-          help: "Copy the client's pattern exactly, including case and separators. Many delivery rejections are nothing but a filename.",
+          help: "Copy the client's pattern exactly, including case and separators. Many deliveries are rejected only because a filename is wrong.",
           placeholder: "e.g. SHOW_S01E04_MIX_STEREO_48k24b_v03"
         },
         {
@@ -403,7 +403,7 @@ export const STAGE1_BRIEF: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "You are working from an assumed specification",
-      detail: "Nobody has given you a written delivery specification, so the format, loudness and naming decisions below are guesses that will be checked against somebody else's document at delivery.",
+      detail: "Nobody has given you a written delivery specification, so the format, loudness and naming decisions in this stage are guesses that will be checked against somebody else's document at delivery.",
       fixHint: "Ask the client for their delivery specification in writing. If they do not have one, write down what you intend to deliver and get them to agree to it by reply.",
       needsLogic: true,
       logicIntent: "Fire when spec_source is verbal, assumed or none."
@@ -435,7 +435,7 @@ export const STAGE1_BRIEF: StageDef = {
       watches: ["brief.production_status", "brief.deadline"],
       severity: "attention",
       kind: "unrealistic",
-      title: "The material is still moving while the clock runs",
+      title: "The material may still change while you work on it",
       detail: "Recording has not finished, or nobody has told you whether it has, so any edit, mix or approval you make now may be invalidated by something that arrives later.",
       fixHint: "Get a date for the last piece of material, and agree what happens to the schedule if it slips.",
       needsLogic: true,
@@ -447,8 +447,8 @@ export const STAGE1_BRIEF: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Missing material with nobody chasing it. Is that intended?",
-      detail: "A row on the missing list with no name against it, or no date, is a thing everyone assumes somebody else is getting.",
-      fixHint: "Put a person and a date on every row. If nobody will own it, mark it confirmed unavailable and plan around its absence instead.",
+      detail: "When a missing item has no name or no date, or nobody has asked for it yet, everyone assumes somebody else is getting it.",
+      fixHint: "Put a person and a date on every row. If nobody can get it, mark it Confirmed unavailable, but still name one person to plan around its absence and give a date.",
       needsLogic: true,
       logicIntent: "Fire for each materials_missing row where mm_owner or mm_by is empty, or mm_status is unknown. Do not fire when the table is empty."
     },
@@ -459,7 +459,7 @@ export const STAGE1_BRIEF: StageDef = {
       kind: "conflict",
       title: "Something confirmed unavailable, and no note about working without it. Is that intended?",
       detail: "A piece of material has been confirmed as never arriving, which is useful news — but only if the plan has changed to account for it.",
-      fixHint: "Write in the questions or the creative brief what happens in its place: a replacement, a rewrite, an edit around it, or a conversation with the client.",
+      fixHint: "Under \"Questions nobody has answered\", write what happens in its place: a replacement, a rewrite, an edit around it, or a conversation with the client.",
       needsLogic: true,
       logicIntent: "Fire when a materials_missing row has mm_status will_not_arrive and open_questions is empty."
     },
@@ -491,8 +491,8 @@ export const STAGE1_BRIEF: StageDef = {
       severity: "blocker",
       kind: "missing",
       title: "Picture work with no frame rate agreed",
-      detail: "This job involves picture and the frame rate has not been established. Every synchronization decision, every timecode reference and every export depends on it, and getting it wrong is not a small correction later.",
-      fixHint: "Get the frame rate from the picture department in writing, along with whether the timecode is drop-frame, and the program start.",
+      detail: "This job involves picture and the frame rate has not been established. Every synchronization decision, every timecode reference and every export depends on it, and a wrong frame rate is hard to correct later.",
+      fixHint: "Ask the picture department to confirm three things in writing: the frame rate, whether the timecode is drop-frame, and the start timecode.",
       needsLogic: true,
       logicIntent: "Fire only on the pathways where frame_rate exists, when frame_rate is unknown or empty. Do not fire when it is set to none, which is the answer for an audio-only job.",
       onlyFor: ["podcast", "live"]
@@ -503,7 +503,7 @@ export const STAGE1_BRIEF: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "No loudness target and no true-peak ceiling. Is that intended?",
-      detail: "Neither number has been entered, so there is nothing for the finishing stage to be measured against and nothing for a delivery rejection to be argued with.",
+      detail: "Neither number has been entered, so the finishing stage has nothing to measure against, and you have nothing to point to if the delivery is rejected.",
       fixHint: "Take both from the client's specification. If they have none, agree on a target with them in writing before you mix, not after.",
       needsLogic: true,
       logicIntent: "Fire when both loudness_target and true_peak_max are empty."
@@ -513,8 +513,8 @@ export const STAGE1_BRIEF: StageDef = {
       watches: ["brief.loudness_tolerance", "brief.loudness_target"],
       severity: "info",
       kind: "conflict",
-      title: "A tolerance with nothing to be tolerant of",
-      detail: "A permitted tolerance has been entered but no integrated loudness target, so the pair says nothing.",
+      title: "A tolerance with no loudness target",
+      detail: "A permitted tolerance has been entered but no integrated loudness target, so there is nothing for the tolerance to apply to.",
       fixHint: "Enter the target the tolerance applies to, or clear the tolerance.",
       needsLogic: true,
       logicIntent: "Fire when loudness_tolerance is set and loudness_target is empty."
@@ -525,8 +525,8 @@ export const STAGE1_BRIEF: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "That true-peak ceiling looks wrong",
-      detail: "A maximum true peak is normally at or below zero dBTP, and most specifications sit between −1 and −2. A positive number, or one far below the usual range, is usually a typed sign or the wrong unit.",
-      fixHint: "Check the specification. If it really does say this, mark the field not applicable with the reason so the check stops asking.",
+      detail: "A maximum true peak is normally at or below zero dBTP, and most specifications sit between −1 and −2. A positive number, or one far below the usual range, usually means a missing minus sign or the wrong unit.",
+      fixHint: "Check the specification. If it really does say this, clear the number, then mark the field not applicable and write the number in the reason, so the check stops asking.",
       needsLogic: true,
       logicIntent: "Fire when true_peak_max is greater than 0 or less than −20."
     },
@@ -546,8 +546,8 @@ export const STAGE1_BRIEF: StageDef = {
       watches: ["brief.creative_brief", "brief.references", "brief.sonic_character"],
       severity: "attention",
       kind: "missing",
-      title: "Technical specification without creative direction. Is that intended?",
-      detail: "The numbers are here and the intent is not. A mix that hits every delivery requirement and misses what the production is for still comes back.",
+      title: "No creative direction is recorded. Is that intended?",
+      detail: "Nothing here says what the production should do for a listener. A mix that hits every delivery requirement and misses what the production is for still comes back.",
       fixHint: "Write two sentences about what the finished thing should do to a listener, or get them from the editorial contact.",
       needsLogic: true,
       logicIntent: "Fire when creative_brief is empty and both references and sonic_character are also empty."
@@ -567,7 +567,7 @@ export const STAGE1_BRIEF: StageDef = {
   activity: {
     activityId: "clarify-the-handoff",
     title: "Clarify the handoff",
-    prompt: "A producer has sent you an episode to finish, with a deadline three weeks out and a cheerful note saying \"the usual\". The folder has audio in it. Before you agree to anything, work out what you have actually been given and what you have not been told — then write the questions down against the people who can answer them.",
+    prompt: "A producer has sent you an episode to finish, with a deadline three weeks out and a cheerful note saying \"the usual\". The folder has audio in it. Before you agree to anything, work out what you have actually been given and what you have not been told — then write each question down with the name of the person who can answer it.",
     seed: {
       "brief.project_name": "Northgate — episode 4",
       "brief.project_type": "episode",
@@ -592,6 +592,6 @@ export const STAGE1_BRIEF: StageDef = {
       ]
     },
     passWhen: "One named person is recorded as the approval authority; a completion deadline is entered; the production status is no longer unknown; the missing remote recording has a named owner and a needed-by date, or is confirmed unavailable; the delivery specification is no longer purely verbal, with a sample rate, bit depth and channel configuration settled; a destination is named; a creative brief is written; and the open questions field lists the questions with the people who can answer them.",
-    debrief: "None of this was work. It was ten minutes of asking, done at the only point in the project where the answers are still cheap. Notice which single missing item was the dangerous one: the remote guest's local recording, because without it the call recording is the best you are likely to have of that guest, and if the local file exists, the whole second half should be re-cut from it. That decision costs an email in week one and a re-edit in week three. The questions field is the deliverable of this stage — everything else on the screen is just what you were told."
+    debrief: "This took about ten minutes of asking, at the one point in the project where the answers are still cheap. Notice which single missing item was the dangerous one: the remote guest's local recording. Without it, the recording of the call is the best you are likely to have of that guest. If the local file exists, the whole second half should be re-cut from it. Asking for that file in week one costs an email. Asking in week three costs a re-edit. The list of questions is the most important result of this stage. Everything else on the screen is just what you were told."
   }
 };

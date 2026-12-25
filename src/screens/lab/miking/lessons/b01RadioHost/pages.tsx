@@ -47,7 +47,7 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
       subject: 'a host at a desk with two mics fixed in front of the mouth',
       looking: 'From above · the host, one mic at a time on its arm · side view in the corner',
       prompt: 'TURN the host’s head both ways, then LOOK down at the script. Which mic’s level changes more?',
-      done: 'The mics stay where their arms hold them; the mouth moves. The closer the mic, the bigger the change for the same turn — so a close mic asks for a steady host, and reading down takes the voice off the axis. Move the mic or the script, not the host’s neck.',
+      done: 'The mics stay where their arms hold them; the mouth moves. The closer the mic, the bigger the change for the same turn — so a close mic works best with a steady host, and reading down takes the voice off the axis. Move the mic or the script, not the host’s neck.',
     },
   });
   const desk = useReflectStep({
@@ -62,12 +62,12 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
     side: () => <B01Scene view="side" variant="studio" />,
     box: { u0: -380, u1: 760, v0: -330, v1: 980 },
     words: {
-      title: 'The desk answers back',
+      title: 'The desk reflects the voice',
       looking: 'Side view · the host, the desk, the mic · white = direct, amber = off the desk',
       prompt: 'Move the mic: level, low toward the desk, a little above — and nearer or farther. Watch the bounce and where the first dip falls.',
       surface: 'the desk',
       subject: 'a host at a desk with a mic in front of the mouth',
-      done: 'The nearer the mic is to the mouth, the weaker the desk’s copy against the voice: it matters less. Low over a hard desk, the bounce’s path is shorter and arrives stronger, although a mic aimed up at the mouth turns its rear toward the desk. Lift the capsule away from the desk where you can; a soft cloth on the desk is another idea to try.',
+      done: 'The nearer the mic is to the mouth, the weaker the desk’s copy is compared with the voice, so the copy matters less. When the mic is low over a hard desk, the bounce takes a shorter path and arrives stronger, even though a mic aimed up at the mouth turns its rear toward the desk. Lift the capsule away from the desk where you can; a soft cloth on the desk is another idea to try.',
     },
   });
   const mics = useOpenMicStep({
@@ -80,9 +80,9 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
       { id: 'mB', label: 'The second host’s mic', short: 'HOST 2 MIC', owner: 'B', pose: MIC_B, pattern: 'cardioid', open: true, look: { art: 'broadcastDynamic', r: 30, len: 190 } },
     ],
     presets: [
-      { id: 'both', label: 'Both mics open', blurb: 'Both hosts can speak at any moment: both mics open.', open: ['mA', 'mB'] },
-      { id: 'A', label: 'Only the host’s mic', blurb: 'The second host is not speaking: their mic muted.', open: ['mA'] },
-      { id: 'B', label: 'Only the second host’s', blurb: 'The host is not speaking: their mic muted.', open: ['mB'] },
+      { id: 'both', label: 'Both mics open', blurb: 'Both hosts can speak at any moment, so both mics are open.', open: ['mA', 'mB'] },
+      { id: 'A', label: 'Only the host’s mic', blurb: 'The second host is not speaking, so their mic is muted.', open: ['mA'] },
+      { id: 'B', label: 'Only the second host’s', blurb: 'The host is not speaking, so their mic is muted.', open: ['mB'] },
     ],
     top: () => <B01Scene view="top" variant="twoHosts" />,
     box: { u0: -420, u1: 1920, v0: -720, v1: 720 },
@@ -90,7 +90,7 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
       subject: 'two hosts across a desk, each with a mic',
       looking: 'From above · two hosts, a mic each · rays from the one speaking',
       prompt: 'Choose WHO SPEAKS, then which mics are OPEN. Read how much of each voice reaches the other mic, and what the second copy does.',
-      done: 'Each voice also reaches the other host’s mic — farther away and off the back of its pattern, so lower, but later. With both mics open the mix hears that voice twice and some frequencies cancel. Close mics, rears toward each other, and muting a mic nobody is using keep it small; no rule makes it zero.',
+      done: 'Each voice also reaches the other host’s mic. That mic is farther away and picks up the voice at the back of its pattern, so the voice arrives quieter and later. With both mics open, that voice is in the mix twice and some frequencies cancel. Close mics with their rears toward each other, and muting a mic nobody is using, keep the second copy small, but no rule makes it zero.',
     },
   });
   return [turn, desk, mics];
@@ -99,7 +99,7 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
 const B01Sound = makeBroadcastSound({
   v2: V2,
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a host who turns away or reads down drifts off the mic’s axis and sounds duller. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: a host who turns away or looks down to read drifts off the mic’s axis and sounds duller. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real host sounds depends on the voice, the mic, the desk and the room. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -150,11 +150,11 @@ const B01Setting = makeBroadcastSetting({
       words: {
         looking: 'A signal-flow drawing · the sources, the mixer, where each one goes',
         prompt: 'TRACE each source. Then try GUEST HEARD and GUEST RETURN the other way, and read what goes wrong.',
-        done: 'Each host on their own channel to the stream and the recorder, the guest heard on headphones, the guest’s return without their own voice, the producer on talkback only: a clean plan.',
+        done: 'This is a clean plan: each host has their own channel to the stream and the recorder, the guest is heard on headphones, the guest’s return leaves out their own voice, and the producer is on talkback only.',
       },
       points: [
         { title: 'DIFFERENT DESTINATIONS', text: 'A remote guest’s return (what they hear), the producer’s talkback (a private line to the hosts), the headphones, the stream and the recorder are different destinations. Label and check each route.' },
-        { title: 'HEADPHONES, NOT A LOUDSPEAKER', text: 'Hear the program on headphones: a loudspeaker near an open mic sends it back into the mic. On a live show the PA goes where the system design puts it, and unused mics stay closed.' },
+        { title: 'HEADPHONES, NOT A LOUDSPEAKER', text: 'Listen to the program on headphones: a loudspeaker near an open mic sends it back into the mic. On a live show the PA goes where the system design puts it, and unused mics stay closed.' },
       ],
     }),
 });

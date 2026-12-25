@@ -83,7 +83,7 @@ export function useFieldStep(words: FieldStepWords, opts: { fields?: readonly Fi
       badge: words.badge,
       bezel: [
         { k: 'FIELD', v: F.short, flex: 1.2 },
-        { k: 'FROM', v: field === 'freeField' ? `${angle}°` : field === 'random' ? 'ALL ROUND' : 'SEALED', flex: 1 },
+        { k: 'FROM', v: field === 'freeField' ? `${angle}°` : field === 'random' ? 'ALL AROUND' : 'COUPLER', flex: 1 },
         { k: 'WAVELENGTH', v: `${Math.round(lam)} mm`, sub: `${(lam / 25.4).toFixed(1)} in`, flex: 1 },
       ],
       params,
@@ -97,7 +97,7 @@ export function useFieldStep(words: FieldStepWords, opts: { fields?: readonly Fi
           <Point title={F.label.toUpperCase()}>{`${F.field} ${F.aim}`}</Point>
           <Body>{words.notes[field]}</Body>
         </Card>
-        {tried.size === fields.length ? <Note>{words.after}</Note> : <Note>Try each field in FIELD.</Note>}
+        {tried.size === fields.length ? <Note>{words.after}</Note> : <Note>Open FIELD and try each choice.</Note>}
       </>
     ),
   };

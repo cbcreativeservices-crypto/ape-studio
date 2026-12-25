@@ -6,8 +6,8 @@ import type { ScreenGuide } from '../../../../../features/lab/screenGuide/types.
 
 export const G03: ScreenGuide = {
   intro: {
-    learning: 'Platform, delivery and output are three separate questions, and a platform’s name does not fix a game’s sound quality or its voice budget.',
-    start: 'Open PLATFORM and read the MOBILE, DESKTOP, CONSOLE and BROWSER cards. Then choose a LISTENING setup, and move BUDGET to see that it changes while the card stays open.',
+    learning: 'Platform, delivery and output are three separate questions, and a platform’s name does not decide a game’s sound quality or its voice budget.',
+    start: 'Open PLATFORM and read the MOBILE, DESKTOP, CONSOLE and BROWSER cards. Then choose a LISTENING setup. Move BUDGET, and see that the open card does not change.',
   },
   seeing: [
     'The scene is the same courtyard and workshop. Here it stands for one small game that could run on many kinds of device.',
@@ -16,7 +16,7 @@ export const G03: ScreenGuide = {
   ],
   control: [
     'BUDGET has two positions: COMPACT allows 8 voices at the same time and EXPANDED allows 16. The slider controls it when the page opens.',
-    'PLATFORM opens one of seven platform cards, MOBILE and BROWSER among them. Its tray shows the chosen card’s one test, and the key counts the cards you have seen.',
+    'PLATFORM opens one of seven platform cards, MOBILE and BROWSER among them. Its tray shows one audio test for the platform you chose, and the key counts the cards you have seen.',
     'LISTENING chooses how the player hears the game: a phone speaker, headphones, TV speakers, a soundbar or a headset. Its tray stays open, so you can compare them.',
   ],
   changes: [
@@ -25,8 +25,8 @@ export const G03: ScreenGuide = {
     'With nothing playing, only the number after the slash in VOICES changes. Page 19 plays enough sounds to reach the limit.',
   ],
   teaches: [
-    'Platform is where the game runs, delivery is how it reaches the player, and output is how the player hears it. These can be three different devices.',
-    'The same sounds can serve every platform. What changes is the listening condition, the interruptions and what needs testing.',
+    'Platform is where the game runs, delivery is how it reaches the player, and output is how the player hears it. Each of the three can involve a different device.',
+    'The same sounds can serve every platform. The things that change are the listening conditions, the interruptions and what needs testing.',
     'A platform name is not a quality level. Devices of one kind differ widely.',
   ],
   tryThis: [

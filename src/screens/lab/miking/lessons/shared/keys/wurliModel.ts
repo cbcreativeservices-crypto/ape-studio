@@ -105,7 +105,7 @@ function parts(): Part[] {
   const out: Part[] = [
     { id: 'wur.lid', label: 'lid', short: 'lid', role: 'The plastic lid over the action. On the later model the two speakers are screwed to it, so the lid becomes the speakers’ baffle — and a loose speaker can rattle. Do not clamp or lean anything on it.', solid: lid[0], clearance: { mm: 5, prov: ill('keep the mic off the lid: 5 mm is the lab’s margin (no source gives one)') }, prov: WURLI.mountProv },
     ...lid.slice(1).map((s, i): Part => ({ id: `wur.lid.${i + 1}`, label: 'lid', short: 'lid', role: 'The lid’s front slope.', solid: s, clearance: { mm: 5, prov: ill('the lab’s margin') }, listIn: [], prov: caseProv })),
-    { id: 'wur.grille', label: 'speaker grille', short: 'grille', role: 'The slotted front of the lid in front of each speaker. Two grilles, two small oval speakers — find the one that sounds best from outside, without lifting the lid.', prov: WURLI.countProv },
+    { id: 'wur.grille', label: 'speaker grille', short: 'grille', role: 'The slotted part of the lid in front of each speaker. Two grilles, two small oval speakers — listen from outside, without lifting the lid, and choose the one that sounds best.', prov: WURLI.countProv },
     { id: 'wur.cone', label: 'oval speaker (4 × 8 in)', short: 'speaker', role: 'A small oval speaker behind each grille, facing the player. Its cone pushes the air toward the player: this is what the mic hears.', prov: OV.major.prov },
     { id: 'wur.dust', label: 'dust cap', short: 'dust cap', role: 'The dome in the middle of the oval cone, over the voice coil.', prov: OV.depthProv },
     { id: 'wur.keys', label: 'keys', short: 'keys', role: 'The player’s hands work here. A mic and its stand stay clear of the keys’ travel and of the hands.', solid: box(W.faceFootX, W.keyTopY, -W.halfW + 40, W.keyFrontX, W.keyBottomY, W.halfW - 40), prov: WURLI.keyLen.prov },
@@ -238,7 +238,7 @@ export function wurliZones(): DocumentedZone[] {
       radial: { line: 'axis', min: OVAL_SPOTS.off - TOL, max: OVAL_SPOTS.off + TOL, prov: ill('"off-center": about half the oval’s long semi-axis (50.8 mm) ± 15 mm — a drawing default') },
       aim: { maxOffAxis: 30, minOffAxis: 5, prov: ill('"at a slight angle": 5–30° off the grille’s normal is the lab’s tolerance') },
       start: facingPose(C_BASS, 30, 0, -OVAL_SPOTS.off, 15),
-      tendency: 'A focused first listen: the reeds’ bark and the small speaker’s own character, with little of the room. From here, move a little and listen — the sweet spot is found by ear.',
+      tendency: 'The reeds’ bark and the small speaker’s own character, with little of the room: a focused place to start. From here, move the mic a little and listen. You find the sweet spot by ear.',
       checks: ['Clear of the lid, the keys and the player’s hands', 'Click and key noise on soft notes', 'The tremolo pulse on a held chord'],
     },
     {
@@ -255,8 +255,8 @@ export function wurliZones(): DocumentedZone[] {
       radial: { line: 'axis', max: TOL, prov: ill('"the speaker’s center": within 15 mm of the axis is the lab’s tolerance') },
       aim: AIM_SQUARE,
       start: facingPose(C_BASS, 30, 0, 0, 12),
-      tendency: 'Most often the brightest, most direct spot — more attack and more click. A tendency to check on this small speaker.',
-      checks: ['Brittle highs or click', 'The lid and keys clear', 'Matched level when you compare'],
+      tendency: 'Most often the brightest, most direct spot, with more attack and more click. Check it by ear on this small speaker.',
+      checks: ['Brittle highs or click', 'Clear of the lid and the keys', 'Matched level when you compare'],
     },
     {
       id: 'wur.out',
@@ -272,13 +272,13 @@ export function wurliZones(): DocumentedZone[] {
       radial: { line: 'axis', min: OVAL_SPOTS.out - TOL, max: OVAL_SPOTS.out + TOL, prov: ill('"toward the edge": 10 mm (scaled) inside the oval’s surround along its long axis ± 15 mm — a drawing default') },
       aim: AIM_SQUARE,
       start: facingPose(C_BASS, 30, 0, -OVAL_SPOTS.out),
-      tendency: 'Most often rounder and warmer, with more body — and less click. Check the notes still speak in the band.',
-      checks: ['Note definition in the full mix', 'Still in front of the speaker', 'The case end clear'],
+      tendency: 'Most often rounder and warmer, with more body — and less click. Check that each note still comes through when the band plays.',
+      checks: ['Note definition in the full mix', 'Still in front of the speaker', 'Clear of the case end'],
     },
     {
       id: 'wur.other',
       label: 'Close to the other grille',
-      band: 'The same close start on the second speaker, at the other end of the lid — to compare the two.',
+      band: 'Start just as close to the second speaker, at the other end of the lid, and compare the two.',
       kind: 'trial',
       src: 'TF-REC',
       quote: 'Reposition the mic until you find the sweet spot (the lesson: "Compare left and right speaker locations")',
@@ -295,7 +295,7 @@ export function wurliZones(): DocumentedZone[] {
     {
       id: 'wur.farther',
       label: 'A little farther from the grille',
-      band: 'Try about 5–15 cm (2–6 in) from the grille, in front of the speaker — where grille hardware gets in the way, or for a rounder sound.',
+      band: 'Try about 5–15 cm (2–6 in) from the grille, in front of the speaker. This helps when grille hardware gets in the way, or when you want a rounder sound.',
       kind: 'trial',
       src: 'S-GTR',
       quote: 'move back deliberately for more amp and room (general amp guidance; the lesson: "Test a slightly greater distance if grille hardware blocks the view or a lid vibrates the stand")',
@@ -307,7 +307,7 @@ export function wurliZones(): DocumentedZone[] {
       aim: { maxOffAxis: 30, prov: ill('facing the speaker: ±30° is the lab’s tolerance') },
       start: facingPose(C_BASS, 100, 0, 0, 15),
       tendency: 'A rounder, less clicky sound with a little more of the case and the room. On a loud stage it also hears more of the band.',
-      checks: ['The player’s forearms clear', 'Spill from the drums and wedges', 'Gain before feedback live'],
+      checks: ['Clear of the player’s forearms', 'Spill from the drums and wedges', 'Gain before feedback on a live stage'],
     },
     {
       id: 'wur.room',
@@ -323,8 +323,8 @@ export function wurliZones(): DocumentedZone[] {
       box: { min: { x: -2000, y: W.caseTopY - 220, z: -400 }, max: { x: 0, y: W.caseBottomY, z: 400 }, prov: ill('about the lid’s height and within the case’s width: the lab’s band') },
       aim: { maxOffAxis: 30, prov: ill('facing the instrument: ±30° is the lab’s tolerance') },
       start: { p: { x: W.caseBackX - 750, y: W.caseTopY - 40, z: 0 }, az: 180, el: 0 },
-      tendency: 'The whole instrument and the room together — the speakers face the player, so this hears more case and room than speaker. Studio only, when the room helps; mix it in quieter than the close mic and check in mono.',
-      checks: ['The room is worth hearing', 'Key and pedal noise', 'The pair in mono with the close mic'],
+      tendency: 'The whole instrument and the room together. The speakers face the player, so this mic hears more case and room than speaker. Try it in a studio, when the room sounds good. Mix it in quieter than the close mic, and check both in mono.',
+      checks: ['The room is worth hearing', 'Key and pedal noise', 'This mic and the close mic together in mono'],
     },
   ];
   return zones.map((z) => {

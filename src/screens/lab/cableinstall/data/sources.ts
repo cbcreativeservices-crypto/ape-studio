@@ -36,7 +36,7 @@ export const CI_SOURCES: CableLabSource[] = [
     organization: 'NFPA',
     document: 'NFPA 70 — National Electrical Code (as adopted by the local jurisdiction)',
     sourceType: 'code',
-    jurisdiction: 'US (adopted state/locally; amendments vary)',
+    jurisdiction: 'US (adopted by state or locality; amendments vary)',
     notes: 'Governs electrical installations incl. cable types by space, support of wiring, and penetrations where adopted.',
   },
   {
@@ -68,7 +68,7 @@ export const CI_SOURCES: CableLabSource[] = [
     organization: 'TIA',
     document: 'ANSI/TIA-568 series — balanced twisted-pair & optical cabling',
     sourceType: 'consensus_standard',
-    notes: 'Component/channel requirements; installation-affecting parameters for structured cabling.',
+    notes: 'Requirements for components and channels, and limits that affect how structured cabling is installed.',
   },
   {
     id: 'tia569',
@@ -162,7 +162,7 @@ export const CI_SOURCES: CableLabSource[] = [
     organization: 'CENELEC',
     document: 'EN 50174 series — IT cabling installation planning & practices',
     sourceType: 'consensus_standard',
-    jurisdiction: 'EU/UK practice base',
+    jurisdiction: 'EU/UK',
   },
   {
     id: 'nema_tray',

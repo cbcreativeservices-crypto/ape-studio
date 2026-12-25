@@ -33,7 +33,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_14, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
@@ -111,8 +111,8 @@ export const GUIDE_14: EwGuide = {
     },
     seeing: [
       'The schematic: the op-amp triangle with its + and − inputs and its rails, RF from the output back to the − input, and R1, 10 kΩ, at the − input. IN feeds the circuit; OUT is its output.',
-      'Under it, the scope: CH1 IN, CH2 ASKS (dashed: the output the gain asks for) and CH3 OUT (the output this model gives). Where OUT covers ASKS, the gain gets all it asks for.',
-      'When the bench refuses SINGLE SUPPLY with INPUT 3 V, a graph takes the scope’s place: where the input would swing on 2.5 V, against the 0 V and 5 V rails.',
+      'Under it, the scope: CH1 IN, CH2 ASKS (dashed: the output the gain asks for) and CH3 OUT (the output this model gives). Where OUT covers ASKS, the output gives everything the gain asks for.',
+      'When the bench refuses SINGLE SUPPLY with INPUT 3 V, a graph takes the scope’s place. It shows how far the input would swing around 2.5 V, compared with the 0 V and 5 V rails.',
       'The readouts show IN PK, GAIN, ASKS PK and OUT PK: the peaks, and the gain the resistors set.',
       'In SINGLE SUPPLY the rails are +5 V and 0 V. C and RB hold the + input at MID 2.5 V, and the scope’s center line is MID 2.5 V. Every voltage is still measured from the 0 V rail.',
     ],
@@ -120,7 +120,7 @@ export const GUIDE_14: EwGuide = {
       'POWER: OFF or ON.',
       'CIRCUIT: NON-INVERTING, INVERTING or SINGLE SUPPLY. RF: 10 kΩ, 20 kΩ or 30 kΩ. Both change the circuit, so they work only with POWER OFF.',
       'INPUT: 500 mV or 3 V peak from the signal generator. It works with POWER on.',
-      'FEEDBACK: CONNECTED or OPEN. OPEN is a fault you can add at any time. CONNECTED again is a repair, made with POWER OFF.',
+      'FEEDBACK: CONNECTED or OPEN. OPEN is a fault you can add at any time. Setting it back to CONNECTED is a repair, so it needs POWER OFF.',
     ],
     changes: [
       'NON-INVERTING: the gain is 1 + RF ÷ 10 kΩ, so RF 10 kΩ gives 2, 20 kΩ gives 3 and 30 kΩ gives 4.',

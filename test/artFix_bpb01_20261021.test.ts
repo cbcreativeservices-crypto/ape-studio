@@ -5,6 +5,8 @@
  * plug at true proportions, never TT/bantam; the T·R·S page says so, and the
  * tip spring still rests in the tip's neck groove at full insertion.
  * Source-reading: the art modules import react-native-svg.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -53,10 +55,10 @@ describe('B-PB-01 ¼-inch TRS patch plugs on a ¼-inch bay', () => {
     assert.match(s, /\$\{s \+ 16\.6\} \$\{y\}/);
     assert.ok(16.6 / 3.3 > 4.8 && 16.6 / 3.3 < 5.2);
   });
-  it('the T·R·S page names the driven plug as ¼-inch TRS and TT as a separate family', () => {
+  it('the T·R·S page names the plug the student moves as ¼-inch TRS and TT as a separate type of plug', () => {
     const d = flat(lab('pagesD.tsx'));
     assert.doesNotMatch(d, /A TT \(bantam\) plug packs the same three into a smaller frame\. The switching/);
-    assert.match(d, /The plug you have been driving is a ¼-inch TRS patch plug, the kind this bay's jacks take\./);
-    assert.match(d, /TT \(bantam\) is a separate, smaller family .* a TT plug does not fit a ¼-inch jack\./);
+    assert.match(d, /The plug you have been moving is a ¼-inch TRS patch plug, the kind this bay's jacks take\./);
+    assert.match(d, /TT \(bantam\) is a separate, smaller type of plug .* a TT plug does not fit a ¼-inch jack\./);
   });
 });

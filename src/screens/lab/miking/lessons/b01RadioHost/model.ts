@@ -51,7 +51,7 @@ const DYN: VoiceZoneSpec = {
 const CLOSE: VoiceZoneSpec = {
   id: 'b1.close',
   label: 'Close, for a live show — about 2.5–15 cm',
-  band: 'For a live show, an idea to try: the broadcast dynamic’s end closer, anywhere from about 2.5 to 15 cm (1–6 in) from the lips, on the mouth’s axis — more voice against the room and the PA.',
+  band: 'For a live show, an idea to try: bring the broadcast dynamic’s end closer, anywhere from about 2.5 to 15 cm (1–6 in) from the lips, on the mouth’s axis. The mic then hears more voice compared with the room and the PA.',
   kind: 'sourced',
   src: 'S-SM7B-UG',
   quote: 'speak directly into the mic 1 to 6 inches (2.54 to 15 cm) away',
@@ -62,8 +62,8 @@ const CLOSE: VoiceZoneSpec = {
   mount: 'clip',
   variants: ['studio', 'live'],
   start: { d: [60, 55, 65, 70, 50], at: 'mouth' },
-  tendency: 'The most voice against the room and the PA, and the most gain before feedback — with a fuller low end and more pops and breath. Small head moves change the level more this close.',
-  checks: ['Pops and breath on the loudest lines', 'Level changes as the host leans in and out', 'Where the PA sits against the pattern'],
+  tendency: 'The most voice compared with the room and the PA, and the most gain before feedback — with a fuller low end and more pops and breath. This close, small head moves change the level more.',
+  checks: ['Pops and breath on the loudest lines', 'Level changes as the host leans in and out', 'Where the PA sits in the mic’s pattern'],
 };
 
 const COND: VoiceZoneSpec = {
@@ -87,7 +87,7 @@ const COND: VoiceZoneSpec = {
 const OFF_BREATH: VoiceZoneSpec = {
   id: 'b1.offBreath',
   label: 'A little above the breath stream',
-  band: 'An alternative: the screened condenser a little above the mouth’s line, about 15–20 cm away, still aimed at the mouth — so the air of P and B passes beneath it.',
+  band: 'An alternative: the condenser, with its pop screen, a little above the mouth’s line, about 15–20 cm away, still aimed at the mouth — so the air of P and B passes beneath it.',
   kind: 'sourced',
   src: 'R-POD',
   quote: 'talk on a very slight angle to prevent plosives',
@@ -106,7 +106,7 @@ const OFF_BREATH: VoiceZoneSpec = {
 const HOST_B_MIC: VoiceZoneSpec = {
   id: 'b1.hostB',
   label: 'The second host’s own mic, under 15 cm',
-  band: 'Each host on their own mic: the second host’s end-address dynamic under about 15 cm (6 in) from their lips, aimed at their mouth — its rear toward the other host.',
+  band: 'Each host on their own mic: the second host’s end-address dynamic within about 15 cm (6 in) of their lips, aimed at their mouth — its rear toward the other host.',
   kind: 'sourced',
   src: 'R-BLEED',
   quote: 'position each microphone less than six inches from you and your guests … facing away from one another',
@@ -117,7 +117,7 @@ const HOST_B_MIC: VoiceZoneSpec = {
   mount: 'clip',
   variant: 'twoHosts',
   start: { d: [125, 120, 130, 115], at: 'mouth' },
-  tendency: 'Each voice strongest in its own mic, the other voice later and lower in it. On separate channels each can be checked alone and in the mix.',
+  tendency: 'Each voice is strongest in its own mic, and the other voice reaches that mic later and quieter. On separate channels each can be checked alone and in the mix.',
   checks: ['Each channel alone, then the mix', 'A brief overlap: does the sum sound hollow?', 'Comfortable eye contact across the desk'],
 };
 

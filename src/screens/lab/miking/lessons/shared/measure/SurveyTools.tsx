@@ -64,7 +64,7 @@ export function useDescriptorsStep({ words, onDone }: { words: DescriptorWords; 
     { k: 'L90', v: f1(d.l90), flex: 0.9 },
     { k: 'MEAN OF dB', v: f1(d.meanOfDb), sub: 'not the LAeq', flex: 1.1 },
   ];
-  const a11y = `A made-up level history at receiver ${rx}: ten minutes of A-weighted fast readings. Over the first ${mins} minutes, LAeq ${f1(d.laeq)} dB, LAFmax ${f1(d.lafmax)} dB, L10 ${f1(d.l10)}, L50 ${f1(d.l50)}, L90 ${f1(d.l90)} dB; the plain mean of the decibel readings is ${f1(d.meanOfDb)} dB.`;
+  const a11y = `A made-up level history at receiver ${rx}: ten minutes of A-weighted fast readings. Over the first ${mins === 1 ? 'minute' : `${mins} minutes`}, LAeq ${f1(d.laeq)} dB, LAFmax ${f1(d.lafmax)} dB, L10 ${f1(d.l10)}, L50 ${f1(d.l50)}, L90 ${f1(d.l90)} dB; the plain mean of the decibel readings is ${f1(d.meanOfDb)} dB.`;
   return {
     key: 'history',
     title: words.title,
@@ -82,7 +82,7 @@ export function useDescriptorsStep({ words, onDone }: { words: DescriptorWords; 
         <Landing looking={`${words.looking} · receiver ${rx}`} prompt={words.prompt} />
         <Card>
           <Point title={`LAeq OVER ${mins} MIN · ${f1(d.laeq)} dB`}>The energy average over the window — the steady level with the same energy. The loud pass-bys pull it up.</Point>
-          <Point title={`MEAN OF THE dB · ${f1(d.meanOfDb)} dB`}>{`Adding the dB readings and dividing gives ${d.laeq !== null ? (d.laeq - d.meanOfDb).toFixed(1) : '—'} dB less here: decibels are logarithms, so their plain average is not the energy average. Never report it as LAeq.`}</Point>
+          <Point title={`MEAN OF THE dB · ${f1(d.meanOfDb)} dB`}>{`A plain average of the dB readings gives ${d.laeq !== null ? (d.laeq - d.meanOfDb).toFixed(1) : '—'} dB less here: decibels are logarithms, so their plain average is not the energy average. Never report it as LAeq.`}</Point>
           <Point title={`L10 ${f1(d.l10)} · L50 ${f1(d.l50)} · L90 ${f1(d.l90)}`}>The levels exceeded for 10, 50 and 90 % of the window. L90 may describe a quieter underlying level — but it does not remove a source that never stops.</Point>
           <Point title={`LAFmax · ${f1(d.lafmax)} dB`}>The largest fast reading in the window: one event, not the window’s energy, and not a true peak.</Point>
         </Card>
@@ -203,7 +203,7 @@ export function useBackgroundStep({ words, onDone }: { words: BackgroundWords; o
     { k: 'DIFFERENCE', v: `${r.difference >= 0 ? '' : '−'}${Math.abs(r.difference)} dB`, flex: 1 },
     { k: 'SOURCE ALONE', v: r.ok ? r.source.toFixed(1) : 'REFUSED', tint: r.ok ? splColorForDba(r.source) : '#ff6b5e', flex: 1.1 },
   ];
-  const why = r.ok ? '' : r.reason === 'notAbove' ? 'The background reads as loud as the total or louder: the source cannot be separated — report that, and find a quieter time or a method that does not need it.' : `Only ${r.difference} dB apart, inside your method’s limit of ${limit} dB: a small error in either reading would swing the answer. Refused — report that the source could not be separated.`;
+  const why = r.ok ? '' : r.reason === 'notAbove' ? 'The background reads as loud as the total or louder, so the source cannot be separated. Report that, and find a quieter time or a method that does not need this subtraction.' : `Only ${r.difference} dB apart, inside your method’s limit of ${limit} dB: a small error in either reading would swing the answer. Refused — report that the source could not be separated.`;
   const a11y = `Three meters on one scale: total with the source running ${total} decibels, background with it stopped ${bgL}, ${r.ok ? `the source alone by energy subtraction ${r.source.toFixed(1)}` : 'the source alone refused'}. The method’s limit is ${limit} dB.`;
   return {
     key: 'background',
@@ -226,7 +226,7 @@ export function useBackgroundStep({ words, onDone }: { words: BackgroundWords; o
           ) : (
             <Point title="REFUSED">{why}</Point>
           )}
-          <Point title={`THE LIMIT · ${limit} dB`}>The method you use sets how far apart the total and the background must be. This lab’s default is 3 dB — a default, never a rule.</Point>
+          <Point title={`THE LIMIT · ${limit} dB`}>The method you use sets how far apart the total and the background must be. This lab’s default is 3 dB, but that is not a rule.</Point>
         </Card>
         <Note>{`Seen: a separated source ${seen.ok ? '✓' : '○'} · a refusal ${seen.refused ? '✓' : '○'}.`}</Note>
       </>

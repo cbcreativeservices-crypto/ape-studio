@@ -321,7 +321,7 @@ export function makeSaxSettingPage(cfg: SaxSettingConfig): (p: PageProps) => Rea
         },
         well: (
           <>
-            <Landing looking={where === 'stage' ? 'Plan · on a stage' : 'Plan · in a studio'} prompt="Switch STAGE / STUDIO, and tap what is new around the player." />
+            <Landing looking={where === 'stage' ? 'Plan · on a stage' : 'Plan · in a studio'} prompt="Switch between STAGE and STUDIO, and tap what is new around the player." />
             <Body>{where === 'stage' ? lesson.setting.stage : lesson.setting.studio}</Body>
             {card(wideSelItem, where === 'stage' ? cfg.stageIdle : cfg.studioIdle)}
           </>

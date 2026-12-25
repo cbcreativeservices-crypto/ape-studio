@@ -98,7 +98,7 @@ const countBezel = (ids: readonly ChannelId[]): BezelItem[] => {
     { k: 'OPEN MICS', v: `${c.open}`, flex: 1 },
   ];
 };
-const describePlan = (ids: readonly ChannelId[]) => `${ids.length} channel${ids.length === 1 ? '' : 's'}: ${ids.map((id) => CHANNELS[id].label.toLowerCase()).join(', ')}.`;
+const describePlan = (ids: readonly ChannelId[]) => `${ids.length} channel${ids.length === 1 ? '' : 's'}: ${ids.map((id) => CHANNELS[id].label.toLowerCase()).join('; ') || 'none chosen'}.`;
 
 export function PChannelPlan({ lesson, answers, onAnswered, onInteractive, interactiveDone }: PageProps) {
   /* WATCH: the stages one to four */
@@ -201,7 +201,7 @@ export function PChannelPlan({ lesson, answers, onAnswered, onInteractive, inter
       layout: 'rack',
       rack: {
         render: (w, h) => <PlanScene w={w} h={h} view={view} box={M11_VIEWS[view]} ids={ids} accessibilityLabel={`Your plan: ${describePlan(ids)}`} />,
-        badge: 'Your plan · mics at illustrative starting places · the counts describe a plan, they never grade it',
+        badge: 'Your plan · mics at illustrative starting places · the counts do not say how good a plan is',
         bezel: countBezel(ids),
         params: buildParams,
         initialParam: 'plan',
@@ -209,7 +209,7 @@ export function PChannelPlan({ lesson, answers, onAnswered, onInteractive, inter
       well: (
         <>
           <Landing looking={PLAN_WORDS.buildLooking} prompt={PLAN_WORDS.buildPrompt} />
-          <Body>{`Activity: a plan of four or fewer ${small ? '✓' : '○'} · a plan of eight or more ${large ? '✓' : '○'}${interactiveDone.has('twoPlans') ? ` — ${PLAN_WORDS.done}` : ''}.`}</Body>
+          <Body>{`Activity: a plan of four mics or fewer ${small ? '✓' : '○'} · a plan of eight or more ${large ? '✓' : '○'}${interactiveDone.has('twoPlans') ? ` · ${PLAN_WORDS.done}` : ''}.`}</Body>
           <Card>
             <Point title={plan.label.toUpperCase()}>{plan.why}</Point>
             <Body>{describePlan(ids)}</Body>
@@ -316,8 +316,8 @@ export function PRouting({ lesson, answers, onAnswered, onInteractive, interacti
       well: live ? (
         <>
           <Landing looking={ROUTE_WORDS.looking} prompt={ROUTE_WORDS.livePrompt} />
-          <Body>{`Activity: ${interactiveDone.has('routing') ? ROUTE_WORDS.done : 'not yet'}.`}</Body>
-          <Note>Every channel in the PA is another open mic hearing the monitors and the PA itself. Fewer open mics in the PA leave more gain before feedback; the operator checks the real routing and margin at show level.</Note>
+          <Body>{`Activity: ${interactiveDone.has('routing') ? ROUTE_WORDS.done : 'not done yet'}.`}</Body>
+          <Note>Every channel in the PA is another open mic hearing the monitors and the PA itself. Fewer open mics in the PA leave more gain before feedback; the operator checks the real routing and the gain before feedback at show level.</Note>
         </>
       ) : (
         <>

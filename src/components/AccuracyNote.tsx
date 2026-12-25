@@ -47,14 +47,14 @@ import { labProbe } from '../features/lab/labProbe';
  *  everywhere it is shown or referenced. */
 export const ACCURACY_TITLE = 'LEARN HERE — MEASURE WITH THE RIGHT TOOL';
 export const ACCURACY_BODY = [
-  'The academy\'s labs and live meters are built to help you SEE and understand how audio, acoustics, and signal flow actually work — learn the concepts with us.',
+  'The academy\'s labs and live meters are built to help you SEE and understand how audio, acoustics, and signal flow work.',
   'Live tools read through your phone’s UNCALIBRATED microphone, sensors, and audio path, so treat their readings as relative, for learning. For accurate, real-world measurement, reach for a dedicated, CALIBRATED instrument.',
 ];
 export const ACCURACY_TOOLS: { job: string; use: string }[] = [
   { job: 'Sound level (SPL)', use: 'a calibrated SPL meter or measurement microphone' },
   { job: 'Room & acoustics', use: 'a proper acoustic analyzer (RTA / RT60)' },
   { job: 'Light', use: 'a dedicated light meter' },
-  { job: 'Loudness, alignment & DSP', use: 'lab-grade metering or your DAW’s certified meters' },
+  { job: 'Loudness, alignment & DSP', use: 'lab-grade meters or the meters in your DAW' },
 ];
 export const ACCURACY_CLOSER = 'Learn the concept here; measure with the right tool.';
 
@@ -84,7 +84,7 @@ export const PRACTICE_CLOSER = 'Plan here; confirm the requirements that apply w
 export const CALC_TITLE = 'VERIFIED CALCULATION';
 export const CALC_BODY = [
   'Built to be a source you can trust in the field. Each result is computed EXACTLY from the formula shown, using established, published engineering methods. For work in the field, confirm with a calibrated instrument.',
-  'Every calculator names its method — and any standard it follows (Ohm’s law, IEC, ISO, AES, ITU-R) — right by the FORMULA and the notes beside the result, so you can see exactly how the answer was reached.',
+  'Every calculator names its method — and any law or standard it follows (Ohm’s law, IEC, ISO, AES, ITU-R) — right by the FORMULA and the notes beside the result, so you can see exactly how the answer was reached.',
 ];
 export const CALC_CLOSER = 'Computed exactly from the method shown — the FORMULA and notes in each calculator show the source.';
 
@@ -151,7 +151,7 @@ export function AccuracyNote({
         accessibilityRole="button"
         accessibilityLabel={
           isAbout
-            ? `About this lesson: ${label ?? ABOUT_TITLE}`
+            ? label ?? ABOUT_TITLE
             : isCalc
               ? 'How this calculation is verified'
               : isPractice

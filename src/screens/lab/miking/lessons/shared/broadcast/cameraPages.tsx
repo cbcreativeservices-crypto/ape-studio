@@ -90,7 +90,7 @@ export function useShotStep(spec: ShotSpec): MikingStep {
   // ended in mid-air — a pole with no one holding it), toward the operator
   // beyond the drawing's edge (the canvas clips it).
   const poleEnd = v3(tail.x - boom.aim.x * 5000, tail.y - boom.aim.y * 5000, tail.z - boom.aim.z * 5000);
-  const a11y = `${spec.words.subject}, the camera in front: a ${shot.label.toLowerCase()} (${shot.words}). The boom ${FROM_WORDS[from].label.toLowerCase()}, as close as the frame allows: ${cm(dBoom)} from the lips, aimed at the mouth.${spec.camMic ? ` The camera’s own mic is ${cm(dCam)} away.` : ''}${dBody != null ? ` A body mic on the chest is ${cm(dBody)} away.` : ''}`;
+  const a11y = `${spec.words.subject}, the camera in front. The shot: ${shot.label.toLowerCase()} (${shot.words}). The boom is ${FROM_WORDS[from].label.toLowerCase()}, as close as the frame allows: ${cm(dBoom)} from the lips, aimed at the mouth.${spec.camMic ? ` The camera’s own mic is ${cm(dCam)} away.` : ''}${dBody != null ? ` A body mic on the chest is ${cm(dBody)} away.` : ''}`;
   const params: DockParam[] = [
     {
       kind: 'options',
@@ -177,7 +177,7 @@ export function useShotStep(spec: ShotSpec): MikingStep {
           {(px) => draw(mainView, px)}
         </FieldStage>
       ),
-      badge: 'Calculated from the drawing · dashed = the camera’s frame · red band = in the picture above the head · the camera and the shots are examples chosen for the drawing · silent',
+      badge: 'Calculated from the drawing · dashed = the camera’s frame · red band = the space above the head in the picture · the camera and the shots are examples chosen for the drawing · silent',
       bezel,
       params,
       initialParam: 'shot',
@@ -189,11 +189,11 @@ export function useShotStep(spec: ShotSpec): MikingStep {
           <Point title={`${shot.label.toUpperCase()} · BOOM ${FROM_WORDS[from].short}`}>
             {boom.ok
               ? `As close as this picture allows, the boom ${tube ? `mic’s tube ends 15 cm clear of the frame’s edge, its capsule ${cm(dBoom)} from the lips` : `sits ${cm(dBoom)} from the lips — 15 cm clear of the frame’s edge`}, aimed at the mouth.${spec.camMic ? ` The camera’s mic is ${cm(dCam)} away: by distance alone it hears the voice about ${db(dBoom, dCam).toFixed(0)} dB weaker than the boom does, with the room and the noise as loud as ever.` : ''}${dBody != null ? ` The body mic stays ${cm(dBody)} away whatever the shot.` : ''}`
-              : 'From here no place on this line clears the frame: choose another side.'}
+              : 'From this side, no boom position stays out of the picture: choose another side.'}
           </Point>
         </Card>
         {shotsSeen >= spec.shots.length && fromSeen >= Math.min(2, spec.from.length) ? <Note tone="ok">{spec.words.done}</Note> : null}
-        <Body>A shotgun does not zoom: pointing it does not bring a distant voice closer. For a given mic, distance decides how much voice there is against the room — a wider picture keeps the boom farther away, and a camera moved back takes its own mic back with it. The light and its shadows are another limit: check them in the real scene.</Body>
+        <Body>A shotgun does not zoom: pointing it does not bring a distant voice closer. For a given mic, distance decides how much voice it hears compared with the room — a wider picture keeps the boom farther away, and a camera moved back takes its own mic back with it. The light and its shadows are another limit: check them in the real scene.</Body>
       </>
     ),
   };

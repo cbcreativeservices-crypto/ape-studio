@@ -40,7 +40,7 @@ export const EMERGENCY_LINES = [
   'Don’t touch them or the gear.',
   'Keep others back.',
   'Call emergency services.',
-  'Power cut by an authorized person.',
+  'An authorized person cuts power.',
   'First aid only once the power is confirmed off.',
 ] as const;
 export const REPORT_LINES = ['1 Symptom', '2 Equipment involved', '3 Location', '4 Action taken', '5 Who was notified', '6 Restrictions still in place'] as const;

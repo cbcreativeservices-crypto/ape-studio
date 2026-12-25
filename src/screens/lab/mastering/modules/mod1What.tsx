@@ -71,9 +71,9 @@ export function Mod1What({ onAnswered }: ModuleProps) {
           },
           well: (
             <>
-              <Body>Ride STAGE across the chain: mastering is the last listening, decision-making and delivery stage before the music leaves the building.</Body>
+              <Body>Ride STAGE across the chain: mastering is the last listening, decision-making and delivery stage before the music is released.</Body>
               <Card>
-                <Point title="One file in, one file out">The mastering engineer usually receives a finished stereo (or multichannel) mix. Everything that follows acts on the whole program at once.</Point>
+                <Point title="One file in, one file out">The mastering engineer usually receives a finished stereo (or multichannel) mix. Everything that follows acts on that whole mix at once. Engineers call the finished mix the program.</Point>
                 <Point title="The foundation of this lab">Mastering can improve and unify a project. It cannot independently rebalance the individual tracks inside a stereo mix — the WORKS ON readout says why.</Point>
               </Card>
             </>
@@ -92,10 +92,10 @@ export function Mod1What({ onAnswered }: ModuleProps) {
               </Card>
               <SectionTitle>WHAT IT CANNOT DO</SectionTitle>
               <Card tone="warn">
-                <Body>A stereo master generally gives no independent control over the vocal, the drums, the bass or any other element. An EQ move at the vocal's frequencies moves everything that lives there. If one element needs a substantial change, the honest move is to request a revised mix — or stems, by agreement.</Body>
+                <Body>A stereo master generally gives no independent control over the vocal, the drums, the bass or any other element. An EQ change at the vocal's frequencies also changes everything else in that range. If one element needs a big change, ask for a revised mix or, if the mixing engineer agrees, stems (separate files for groups such as drums and vocals).</Body>
               </Card>
-              <SectionTitle>THE PURPOSE OF OBJECTIVITY</SectionTitle>
-              <Body>A fresh listener, a reliable monitoring room and careful comparisons reveal issues that were harder to hear during mixing, after days inside the same session. Objectivity is a method, not a talent: listen first, compare at matched level, verify with a meter, decide.</Body>
+              <SectionTitle>WHY FRESH EARS HELP</SectionTitle>
+              <Body>A fresh listener, a reliable monitoring room and careful comparisons reveal issues that were harder to hear during mixing, after days inside the same session. There is a method for staying objective: listen first, compare at matched level, verify with a meter, then decide.</Body>
             </>
           ),
         },
@@ -121,7 +121,7 @@ export function Mod1What({ onAnswered }: ModuleProps) {
             initialParam: 'match',
             // The silent learner (S3, phase 2): the numbers are offline renders, so
             // they read with sound off; only the listening needs sound.
-            soundOffLine: 'Sound off? The PLR cell and the GAIN REDUCTION graph still show what LOUDER spends; the comparison by ear needs sound.',
+            soundOffLine: 'Sound off? PLR (peak-to-loudness ratio) and the GAIN REDUCTION graph still show how hard LOUDER is limited. You need sound to compare the two versions by ear.',
             hideDragTag: true,
           },
           well: (
@@ -136,24 +136,24 @@ export function Mod1What({ onAnswered }: ModuleProps) {
               </Card>
               <Body>Play THE MIX, then LOUDER. Leave MATCH LEVEL on: both play equally loud, so what you judge is the sound, not the volume.</Body>
               <Card tone="warn">
-                <Point title="Before you switch MATCH off">{unmatchedWarning(mix?.lufs, loud?.lufs, 'LOUDER')} Unmatched, nothing replays by itself after a change — you press ▶ each time. Then hear what the extra level does to your judgment.</Point>
+                <Point title="Before you switch MATCH off">{unmatchedWarning(mix?.lufs, loud?.lufs, 'LOUDER')} With MATCH off, nothing replays by itself after a change. Press ▶ each time. Then notice how the extra level changes your judgment.</Point>
               </Card>
               <GoDeeper title="HOW THIS COMPARISON WORKS">
               <Body>
-                LOUDER is the same mix driven 8 dB into a peak limiter with its ceiling at {CEILING} dBFS. With MATCH LEVEL on, both play at the loudness of the quieter one — the louder version is turned DOWN by the difference between the two loudness estimates, in LU (1 LU = 1 dB), attenuation only, so nothing clips.
+                LOUDER is the same mix driven 8 dB into a peak limiter with its ceiling at {CEILING} dBFS. With MATCH LEVEL on, both play at the loudness of the quieter one. The louder version is turned DOWN by the difference between the two loudness estimates, in LU (1 LU = 1 dB). Nothing is turned up, so nothing clips.
               </Body>
               {mix && loud ? (
                 <Card tone="accent">
                   <Text style={{ color: colors.textPrimary, fontFamily: fonts.barlowMedium, fontSize: 13.5, lineHeight: 18 }}>
                     Measured: THE MIX <Text style={{ color: lufsTint(mix.lufs) }}>{mix.lufs.toFixed(1)} LUFS</Text>, PLR (peak-to-loudness ratio) {mix.plr.toFixed(1)} dB · LOUDER <Text style={{ color: lufsTint(loud.lufs) }}>{loud.lufs.toFixed(1)} LUFS</Text>, PLR {loud.plr.toFixed(1)} dB, max gain reduction {loud.maxGrDb.toFixed(1)} dB.
-                    {matched ? ` LOUDER is played at ${Math.min(0, Math.min(mix.lufs, loud.lufs) - loud.lufs).toFixed(1)} dB so both sit at ${Math.min(mix.lufs, loud.lufs).toFixed(1)} LUFS.` : ' Unmatched: the louder version will read fuller and brighter simply because it is louder.'}
+                    {matched ? ` LOUDER is played at ${Math.min(0, Math.min(mix.lufs, loud.lufs) - loud.lufs).toFixed(1)} dB so both sit at ${Math.min(mix.lufs, loud.lufs).toFixed(1)} LUFS.` : ' Unmatched: the louder version will sound fuller and brighter simply because it is louder.'}
                   </Text>
-                  <Body>TRUE PK reads over 0 dBTP here on purpose: this is a sample-peak limiter with no look-ahead. A limiter for a release master is usually set to read true peak (oversampled) and leaves margin for the encoder — Modules 6 and 7.</Body>
+                  <Body>TRUE PK reads over 0 dBTP here on purpose: this is a sample-peak limiter with no look-ahead. A limiter for a release master is usually set to read true peak (oversampled) and leaves a little room below 0 dBTP for the streaming encoder. Modules 6 and 7 explain both.</Body>
                 </Card>
               ) : null}
               <Card>
                 <Point title="The faceplate on the display">The limiter LOUDER went through, at its real settings: INPUT (the drive), CEILING and RELEASE, with the deepest gain reduction lit on GR. When THE MIX plays it reads BYP — bypassed, nothing processed.</Point>
-                <Point title="What is measured here">An offline render of a synthesized session through this device's uncalibrated output: the comparison is real, the absolute numbers are estimates.</Point>
+                <Point title="What is measured here">The lab builds this music itself, processes it and measures the result. The comparison between the two versions is real, but the exact numbers are estimates, and your device's output is not calibrated.</Point>
               </Card>
               </GoDeeper>
             </>
@@ -175,7 +175,7 @@ export function Mod1What({ onAnswered }: ModuleProps) {
                 <Body>• It addresses the whole program — tone, dynamics, level, consistency, sequencing, delivery.</Body>
                 <Body>• It cannot rebalance the elements inside a stereo mix; that is a mix revision.</Body>
                 <Body>• Fresh ears, a reliable room and matched-level comparisons are what make its judgments trustworthy.</Body>
-                <Body>• Louder is not better. It is only louder.</Body>
+                <Body>• A louder master is not automatically a better one.</Body>
               </Card>
               <KeyTerms terms={KEY_TERMS.what} />
             </>

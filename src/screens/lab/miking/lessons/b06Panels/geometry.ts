@@ -65,7 +65,7 @@ export const IDS_ASK = talkerIds('ask');
 export const PA_C = v3(1500, STAND_FLOOR - 1700, -1500);
 
 export const B06_VARIANTS: Variant[] = [
-  { id: 'panel', label: 'PANEL', blurb: 'A panel: four seated panelists in a row behind a table, each with a gooseneck on a table base, a shared boundary mic between two of them.', phrase: 'on a panel at a table' },
+  { id: 'panel', label: 'PANEL', blurb: 'A panel: four seated panelists in a row behind a table, each with a gooseneck on a table base, and a shared boundary mic between two of them.', phrase: 'on a panel at a table' },
   { id: 'lectern', label: 'LECTERN', blurb: 'A press conference: the presenter standing at a lectern with a gooseneck, a question mic in the aisle, the PA at the stage’s corner.', phrase: 'at a lectern, with a question mic' },
 ];
 
@@ -83,20 +83,20 @@ const goose = (t: Talker, id: string, variants: string[]): Rim => ({ id, label: 
 const focusSeated = talkerParts(FOCUS, VOICE_IDS, { who: 'the panelist' }, ['panel']).map((p) => (p.id === 'v.mouth' || p.id === 'v.nose' || p.id === 'v.head' ? { ...p, variants: undefined } : p));
 const parts: Part[] = [
   ...focusSeated.filter((p) => p.id !== 'v.chest' && p.id !== 'player.neck'),
-  { id: 'v.chest', label: 'chest and shoulders', short: 'chest', role: 'The voice is read from the mouth, not the chest; a body mic would clip on here — with the talker’s agreement.', solid: S.torso, prov: FIGURE },
+  { id: 'v.chest', label: 'chest and shoulders', short: 'chest', role: 'Distances are read from the mouth, not the chest. A body-worn mic would clip on here, with the talker’s agreement.', solid: S.torso, prov: FIGURE },
   { id: 'player.neck', label: 'neck', short: 'neck', role: 'The neck, chin to collar.', solid: S.neck, listIn: [], prov: FIGURE },
-  { id: 'player.standLegs', label: 'the presenter’s legs and feet', short: 'legs', role: 'Standing behind the lectern: cables and stands clear of the feet.', solid: S.legs, listIn: [], variants: ['lectern'], prov: FIGURE },
-  ...talkerParts(P1, IDS_P1, { who: 'the panelist on the left' }, ['panel']),
-  ...talkerParts(P3, IDS_P3, { who: 'the panelist on the right', headRole: 'The next panelist, 70 cm away: their voice reaches every open mic near them — later and lower.' }, ['panel']),
-  ...talkerParts(P4, IDS_P4, { who: 'the far panelist' }, ['panel']),
-  { id: 'b6.table', label: 'the panel table', short: 'table', role: 'A hard top with a cloth skirt on the audience side: it carries the gooseneck bases and a shared boundary mic — and papers, hands and knocks travel through it.', solid: { kind: 'box', ...TABLE }, variants: ['panel'], prov: DD },
-  { id: 'b6.base', label: 'a gooseneck’s table base', short: 'base', role: 'A weighted base with a mute key and a light: away from the papers and the hands, so knocks stay out of the neck.', variants: ['panel'], prov: DD },
+  { id: 'player.standLegs', label: 'the presenter’s legs and feet', short: 'legs', role: 'The presenter stands behind the lectern: keep cables and stands clear of their feet.', solid: S.legs, listIn: [], variants: ['lectern'], prov: FIGURE },
+  ...talkerParts(P1, IDS_P1, { who: 'the first panelist' }, ['panel']),
+  ...talkerParts(P3, IDS_P3, { who: 'the third panelist', headRole: 'The next panelist, 70 cm away: their voice reaches the other open mics near them — later and quieter.' }, ['panel']),
+  ...talkerParts(P4, IDS_P4, { who: 'the fourth panelist' }, ['panel']),
+  { id: 'b6.table', label: 'the panel table', short: 'table', role: 'A hard top with a cloth skirt on the audience side: it carries the gooseneck bases and a shared boundary mic — and noise from papers, hands and knocks travels through it.', solid: { kind: 'box', ...TABLE }, variants: ['panel'], prov: DD },
+  { id: 'b6.base', label: 'a gooseneck’s table base', short: 'base', role: 'A weighted base with a mute key and a light. Keep it away from the papers and the hands, so knocks do not travel up the gooseneck.', variants: ['panel'], prov: DD },
   { id: 'b6.lectern', label: 'the lectern', short: 'lectern', role: 'Its reading top slopes toward the presenter; the gooseneck rises from its corner, out of the presenter’s sight line and the paper’s path.', solid: { kind: 'box', min: v3(LECTERN.x0, LECTERN.top + 10, -LECTERN.halfW), max: v3(LECTERN.x1, STAND_FLOOR, LECTERN.halfW) }, variants: ['lectern'], prov: DD },
   { id: 'ask.head', label: 'the member of the press', short: 'press', role: 'At the fixed aisle mic, facing the stage: their question reaches the stream and the press feed only through that mic.', solid: solidOnTalker(ASKER, S.head), variants: ['lectern'], prov: FIGURE },
-  { id: 'ask.mouth', label: 'the questioner’s mouth', short: 'mouth', role: 'Where the question leaves: the aisle mic is measured from here.', listIn: [], variants: ['lectern'], prov: FIGURE },
+  { id: 'ask.mouth', label: 'the questioner’s mouth', short: 'mouth', role: 'Where the question leaves: the distance to the aisle mic is measured from here.', listIn: [], variants: ['lectern'], prov: FIGURE },
   { id: 'ask.chest', label: 'the questioner’s chest', short: 'chest', role: 'Standing at the aisle mic.', solid: solidOnTalker(ASKER, S.torso), listIn: [], variants: ['lectern'], prov: FIGURE },
   { id: 'ask.legs', label: 'the questioner’s legs', short: 'legs', role: 'Standing in the aisle.', solid: solidOnTalker(ASKER, S.legs), listIn: [], variants: ['lectern'], prov: FIGURE },
-  { id: 'b6.pa', label: 'the PA loudspeaker', short: 'PA', role: 'It faces the audience; every open mic on the stage hears its back and side. Fewest open mics, and the pattern’s rejection toward it.', variants: ['lectern'], prov: DD },
+  { id: 'b6.pa', label: 'the PA loudspeaker', short: 'PA', role: 'It faces the audience, but sound from its back and side still reaches every open mic on the stage. Keep as few mics open as you can, and aim the pattern’s rejection at the PA.', variants: ['lectern'], prov: DD },
   REACH_PART,
 ];
 

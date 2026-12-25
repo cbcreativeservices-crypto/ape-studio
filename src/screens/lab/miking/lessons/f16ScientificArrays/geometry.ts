@@ -44,10 +44,10 @@ const W = 200;
 const wall = (id: string, min: Vec3, max: Vec3): Part => ({ id, label: 'a wall', short: 'wall', role: '', listIn: [], solid: { kind: 'box', min, max }, prov: ROOM });
 
 const PARTS: Part[] = [
-  { id: 'src', label: 'the test source', short: 'source', role: 'A small loudspeaker on a stand at the center point, at a modest, agreed level: the stationary source whose arrival the two elements compare.', solid: { kind: 'box', min: { x: SRC16.front - 14, y: SRC16.top, z: -SRC16.half }, max: { x: SRC16.front + SRC16.depth, y: SRC16.bottom, z: SRC16.half } }, prov: ROOM },
+  { id: 'src', label: 'the test source', short: 'source', role: 'A small loudspeaker on a stand at the center point, playing at a modest, agreed level. It stays still while it plays, so you can compare when its sound arrives at the two elements.', solid: { kind: 'box', min: { x: SRC16.front - 14, y: SRC16.top, z: -SRC16.half }, max: { x: SRC16.front + SRC16.depth, y: SRC16.bottom, z: SRC16.half } }, prov: ROOM },
   { id: 'src.stand', label: 'the source’s stand', short: 'stand', role: 'A rigid stand: the source must not move between runs.', listIn: [], solid: { kind: 'box', min: { x: SRC16.front + SRC16.depth / 2 - 190, y: SRC16.bottom, z: -170 }, max: { x: SRC16.front + SRC16.depth / 2 + 190, y: FLOOR16, z: 170 } }, prov: ROOM },
-  { id: 'origin', label: 'the marked origin', short: 'origin', role: 'The coordinate origin, marked on the floor under the baseline’s center: every element’s position, and every source point, is written from here.', prov: ROOM },
-  { id: 'axes', label: 'the array axes', short: 'axes', role: 'The baseline axis (left to right) and the axis toward the source, taped on the floor: the directions every time difference is read along.', prov: ROOM },
+  { id: 'origin', label: 'the marked origin', short: 'origin', role: 'The coordinate origin is the center of the baseline, marked on the floor straight below it. Every element’s position and every source point is written from here.', prov: ROOM },
+  { id: 'axes', label: 'the array axes', short: 'axes', role: 'These are the baseline axis (left to right) and the axis toward the source, taped on the floor. Every position and every time difference is read from them.', prov: ROOM },
   { id: 'side', label: 'the side point', short: 'side point', role: 'The second source point, 1 m to the right of the center point: the same source moved there, at the same level.', prov: ROOM },
   operatorPart(OP16.x, OP16.z, FLOOR16, 'You, back and to one side, out of the paths between the source and the elements.'),
   wall('w.back', { x: ROOM16.back - W, y: -1000, z: -ROOM16.half - W }, { x: ROOM16.back, y: FLOOR16, z: ROOM16.half + W }),

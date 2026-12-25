@@ -32,13 +32,13 @@ export const STAGES: readonly HeadroomStage[] = [
   { id: 'rx', label: 'The receiver output', short: 'RX OUT', blurb: 'The receiver passes on whatever arrived — clipped or not. Turning its output down only hides an earlier clip.' },
   { id: 'preamp', label: 'The mic preamp', short: 'PREAMP', blurb: 'The input gain. Set it for the loudest event you expect, not the quietest.' },
   { id: 'adc', label: 'The converter (dBFS)', short: 'CONVERTER', blurb: 'The digital input: 0 dBFS is its ceiling. Nothing passes above it.' },
-  { id: 'bus', label: 'The mix bus and output fader', short: 'BUS · FADER', blurb: 'Summing can make new peaks; the output fader only scales what already happened upstream.' },
+  { id: 'bus', label: 'The mix bus and output fader', short: 'BUS · FADER', blurb: 'Adding channels together can make new peaks. The output fader only turns the result up or down; it cannot undo a clip upstream.' },
 ];
 
 export const EVENTS: Readonly<Record<EventId, { label: string; short: string; blurb: string }>> = {
   clap: { label: 'A gentle handclap', short: 'GENTLE', blurb: 'One quiet, repeatable clap at the target — an easy test, not the loudest moment.' },
-  loud: { label: 'The loudest safe rehearsal peak', short: 'LOUDEST', blurb: 'The nearest and loudest credible event you can make safely: an excited nearby voice, or a firm clap at a safe distance. Never a hazardous peak made for testing.' },
-  event: { label: 'A real-event surprise', short: 'EVENT', blurb: 'What the real match can do that a rehearsal cannot: a celebration, a whistle close by, a crowd peak.' },
+  loud: { label: 'The loudest safe rehearsal peak', short: 'LOUDEST', blurb: 'The nearest and loudest realistic sound you can make safely: an excited nearby voice, or a firm clap at a safe distance. Never a hazardous peak made for testing.' },
+  event: { label: 'A real-event surprise', short: 'EVENT', blurb: 'What the real event can do that a rehearsal cannot: a celebration, a whistle close by, a crowd peak.' },
 };
 export const EVENT_IDS: readonly EventId[] = ['clap', 'loud', 'event'];
 
@@ -114,9 +114,9 @@ export function chainWords(s: ChainSettings, ev: EventId): string {
   const r = readChain(s, ev);
   const first = r.firstOver ? STAGES.find((q) => q.id === r.firstOver)! : null;
   const meter = `the converter reads ${fmtDbfs(r.adcDbfs)}`;
-  if (!first) return `${EVENTS[ev].label}: no stage is over; ${meter}.`;
+  if (!first) return `${EVENTS[ev].label}: no stage is over its limit; ${meter}.`;
   if (first.id === 'adc') return `${EVENTS[ev].label}: the converter is over its ceiling — clipped.`;
-  return `${EVENTS[ev].label}: the first overloaded stage is ${first.label.toLowerCase()} — clipped there, although ${meter}.`;
+  return `${EVENTS[ev].label}: the first overloaded stage is ${first.label.toLowerCase()}. The sound is already clipped there, whatever the later meters show: ${meter}.`;
 }
 export const fmtDbfs = (v: number): string => (Number.isFinite(v) ? `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v))} dBFS` : '—');
 export const fmtDb = (v: number): string => (Number.isFinite(v) ? `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v))} dB` : '—');

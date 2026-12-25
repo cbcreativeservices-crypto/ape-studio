@@ -3,6 +3,7 @@
  * Each test pins one confirmed finding of EWREV_EX-B, EWREV_CG-1 (Lesson 5 rows) and EWREV_CG-2 (Lesson 6 and 7
  * rows): it fails on the code and text before the fix and passes after it. LEAD-LEN pins the lead's choice-length
  * target for the three lessons' quick checks.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -186,7 +187,7 @@ describe('FX2 Lesson 6', () => {
       assert.equal(bez(m, 'PERIOD'), bez(ok, 'PERIOD'));
       assert.equal(bez(m, 'FREQ'), bez(ok, 'FREQ'));
     }
-    assert.match(caption(LESSON_06, 'e06_probe_mismatch_load'), /every voltage reading is off by ten times/);
+    assert.match(caption(LESSON_06, 'e06_probe_mismatch_load'), /every voltage reading is wrong by a factor of ten: too small with a ×10 probe on a scope set to ×1, too large with a ×1 probe on a scope set to ×10/);
     assert.match(check(LESSON_06, 'e06_q2').choices[1].why, /every voltage reading is ten times too small/);
   });
 
@@ -365,7 +366,7 @@ describe('FX2 ROUND 3 (second review, 2026-12-15)', () => {
   it('CG2-A-06: the decibel point keeps meaning and examples; the formula has its own card; the readout rule sits on TEST POINT', () => {
     assert.equal(LESSON_07.points[4], 'A gain is also written in decibels (dB). 0 dB means the same size, a plus sign means larger and a minus sign smaller: twice the voltage is +6.02 dB, half is −6.02 dB and one fifth is −13.98 dB.');
     const d = LESSON_07.details.find((x: AnyRec) => x.title === 'How the decibel number is worked out');
-    assert.match(d.body[0], /20 times the base-10 logarithm of that ratio\. The logarithm of a number is the power of 10 that gives it: the logarithm of 100 is 2/);
+    assert.match(d.body[0], /20 times the base-10 logarithm of that ratio\. The base-10 logarithm of a number is the exponent that turns 10 into that number: the logarithm of 100 is 2, because 10 × 10 is 100\./);
     assert.match(d.body[1], /about \+6\.02 dB/);
     assert.ok(Math.abs(20 * Math.log10(2) - 6.02) < 0.005);
     const tp = LESSON_07.interaction.controls.find((c: AnyRec) => c.id === 'test_point');
@@ -375,7 +376,7 @@ describe('FX2 ROUND 3 (second review, 2026-12-15)', () => {
     assert.match(caption(LESSON_07, 'e07_tp2'), /sine wave\. That matches the prediction, so the attenuator works\. GAIN FROM TP1 gives the change in decibels: a minus sign means smaller\.$/);
   });
   it('CG2-A-26: read_tp2 says what the unchanged trace height means', () => {
-    assert.match(step(LESSON_07, 'read_tp2').notice, /The trace looks as tall as at TP1: a smaller signal, drawn at 200 mV per division\.$/);
+    assert.match(step(LESSON_07, 'read_tp2').notice, /The trace looks as tall as at TP1, but it is now drawn at 200 mV per division, not 1 V\.$/);
   });
   it('EX2-A-009: e07_tp4_open says why there is no decibel number', () => {
     assert.match(caption(LESSON_07, 'e07_tp4_open'), /GAIN FROM TP3 shows no number: with no signal out, the ratio is 0, and a ratio of 0 has no decibel number\.$/);
@@ -386,10 +387,10 @@ describe('FX2 ROUND 4 (second on-screen walk, 2026-12-15)', () => {
   it('WK2-A-6-01: the Lesson 6 seeing lines, short enough for 7 card lines at 375 wide (3 + 1 + 3, measured with the font)', () => {
     assert.deepEqual(GUIDE_06.screen.seeing, [
       'The scope screen: 10 divisions across by 8 up, and the trace of CH1 (channel 1, the scope input the probe feeds), its 0 V at the flag marked 1.',
-      'Under the screen: time base, coupling, scope factor.',
-      'Below, the hookup: OUTPUT of G to the probe tip, the probe’s factor beside it, REFERENCE to the clip, and the 50 Ω load, dim, lead dashed, while LOAD is OPEN.',
+      'Under it: TIME / DIV, coupling and the scope’s setting.',
+      'Below, OUTPUT of G goes to the probe tip, marked with its factor, and REFERENCE to the clip. The 50 Ω load is dim, its lead dashed, while LOAD is OPEN.',
     ]);
-    // A character cap that stands in for the measured wrap: 143 + 52 + 158 characters.
+    // A character cap that stands in for the measured wrap: 143 + 55 + 151 characters.
     assert.ok(GUIDE_06.screen.seeing.join(' ').length <= 360);
   });
   it('WK2-A-5-01: pick_a_dc names where the message is and quotes it', () => {
@@ -401,7 +402,7 @@ describe('FX2 ROUND 4 (second on-screen walk, 2026-12-15)', () => {
   });
   it('WK2-A-7-02: the record tour card says it shows as many readings as fit and counts the rest', () => {
     const t = LESSON_07.tour.find((x: AnyRec) => x.id === 't_record').says;
-    assert.match(t, /newest first, as many as fit, and counts the earlier ones it cannot show/);
+    assert.match(t, /newest first, and counts any earlier ones that do not fit/);
     assert.doesNotMatch(t, /lists every reading/);
   });
   it('WK2-A-7-03 / 7-04: a test point read without the one before it gets e07_tp_alone, which says why GAIN FROM has no number', () => {
@@ -441,7 +442,7 @@ describe('FX2 round 5 (third on-screen walk, 2026-12-15)', () => {
   });
   it('WK3-A-6-03: load_50 quotes only the printed PK-PK and RMS; the 500 mV peak is arithmetic from PK-PK', () => {
     const s = step(LESSON_06, 'load_50');
-    assert.equal(s.notice, 'Peak to peak reads 1 V and RMS reads 353.6 mV, both half of their values with LOAD OPEN. Half of 1 V peak to peak is a peak of 500 mV.');
+    assert.equal(s.notice, 'Peak to peak reads 1 V and RMS reads 353.6 mV, both half of their values with LOAD OPEN. The peak is half of the 1 V peak to peak: 500 mV.');
     const m = at6({ load: 'ohm_50', probe: 'x10_set_x10', coupling: 'ac' });
     assert.equal(bez(m, 'PK-PK'), '1 V');
     assert.equal(bez(m, 'RMS'), '353.6 mV');

@@ -48,11 +48,11 @@ const CHANGES: string[] = [
   'Each display colors its own scale: warmer near its top.',
   'LEVEL METER: PEAK (−3) tops RMS (−14). PEAK catches the biggest swings; RMS averages over time, so a short burst lifts it less.',
   'SPL METER: sound in air (78 dB SPL). LEVEL METER: dB below digital full scale (the max), 0 or less.',
-  'SPECTRUM (RTA): the low tone is the tallest, warmest bar; its harmonic, a weaker tone at 3× its frequency, is shorter, cooler.',
+  'SPECTRUM (RTA): the low tone is tallest and warmest; its harmonic, a weaker tone at 3× its frequency, is shorter and cooler.',
 ];
 
 const TRY_BURST =
-  'Find the short burst. In WAVEFORM it is the tallest, warmest bars, about 70% of the way across. In SPECTROGRAM it is a bright upright streak at the same point.';
+  'Find the short burst. In WAVEFORM it shows as the tallest, warmest bars, about 70% of the way across. In SPECTROGRAM it is a bright upright streak at the same point.';
 const TRY_SPL =
   'Compare SPL METER’s 78 dB SPL with LEVEL METER’s PEAK −3. 78 is the bigger number but the cooler color, because each meter colors its own scale.';
 const TRY_SCOPE =
@@ -61,7 +61,7 @@ const TRY_SCOPE =
 /** WHAT THIS TEACHES — the shared opening lines. */
 const TEACH_RULE = 'Wherever an Academy display shows level or amplitude, cooler colors mean less and warmer colors mean more.';
 const TEACH_TERMS = 'Amplitude is how big the swings are. Level is that size read as a number, counted in dB (decibels).';
-const TEACH_VIEWS = 'A waveform shows amplitude over time, a spectrum strength across frequency, a spectrogram both at once.';
+const TEACH_VIEWS = 'A waveform shows amplitude over time, a spectrum shows strength by frequency, and a spectrogram shows both at once.';
 const TEACH_AID = 'This color scale is a learning aid; real equipment and software use many schemes.';
 
 export const AMPLITUDE_SCREEN_GUIDES: Record<AmplitudeScreenId, ScreenGuide> = {
@@ -69,17 +69,17 @@ export const AMPLITUDE_SCREEN_GUIDES: Record<AmplitudeScreenId, ScreenGuide> = {
   lab: {
     intro: {
       // AMP-04 (owner 2026-11-15, "build waves 1 thru 3", D62): one popup, one promise.
-      learning: 'This lab teaches one thing: the color key every Academy display uses for level: cooler means less, warmer means more. Shown on six displays, then three quick questions.',
+      learning: 'This lab teaches one thing: the color key every Academy display uses for level. Cooler means less; warmer means more. See it on six displays, then answer three quick questions.',
       start: 'Read the color bar from LOW to HIGH. Then scroll through SIX VIEWS · ONE SIGNAL and find the short burst in WAVEFORM. Then try CHECK YOURSELF.',
     },
     seeing: [
       'Read the color bar: LOW (dark blue) to HIGH (red), marked quiet → loud, less → more, and pp, mp, f, fff (music marks, very soft to very loud).',
-      'SIX VIEWS · ONE SIGNAL: one example sound, drawn still in WAVEFORM, OSCILLOSCOPE, LEVEL METER, SPL METER, SPECTRUM (RTA) and SPECTROGRAM.',
+      'SIX VIEWS · ONE SIGNAL: still drawings of one sound in WAVEFORM,  OSCILLOSCOPE, LEVEL METER, SPL METER, SPECTRUM (RTA) and SPECTROGRAM.',
       'Then LEARNING CONVENTION, BLUE = LESS / RED = MORE, and CHECK YOURSELF — THREE QUICK READS (once passed: ✓ ORIENTATION COMPLETE).',
     ],
     control: [
       'Scroll the page. Nothing here plays sound or uses your microphone.',
-      'In CHECK YOURSELF, answer three questions by tapping one of two choices: two color swatches, then two pad grids, then two small spectrum displays. A wrong tap costs nothing: you get an amber hint and a small color ramp, and you try again.',
+      'In CHECK YOURSELF, answer three questions by tapping one of two choices: two color swatches, then two pad grids, then two small spectrum displays. A wrong tap costs nothing: you get an amber hint and a small color bar, and you try again.',
       'When all three are right, tap UNDERSTOOD — MARK REVIEWED. The lab gets its ✓ in the Labs menu and you see ✓ ORIENTATION COMPLETE.',
       'Passed the color check before, on any screen? Then the check is hidden. Tap MARK REVIEWED if the lab isn’t marked yet, or TEST YOURSELF AGAIN › to practice the questions.',
       'FINISH · SEE WHAT’S LEFT › at the bottom shows what you still have to do. ‹ leaves the lab.',
@@ -109,7 +109,7 @@ export const AMPLITUDE_SCREEN_GUIDES: Record<AmplitudeScreenId, ScreenGuide> = {
     control: [
       'Scroll the page. Nothing here plays sound or uses your microphone.',
       'In CHECK YOURSELF, answer three questions by tapping one of two choices: two color swatches, then two pad grids, then two small spectrum displays.',
-      'A wrong tap costs nothing: a short amber hint and a small color ramp appear, and you try again.',
+      'A wrong tap costs nothing: a short amber hint and a small color bar appear, and you try again.',
       'When all three are right, tap UNDERSTOOD — CONTINUE. The screen you chose opens right here, and this page won’t come back.',
       '‹ takes you back without finishing; this page shows again next time. The lab itself is marked reviewed only in Understanding Level & Amplitude.',
     ],

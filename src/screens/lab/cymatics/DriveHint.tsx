@@ -18,7 +18,7 @@ import { fonts } from '../../../theme/tokens';
 import { useStageTextScale } from '../rack/stageAspect';
 
 /** Hint wording per surface — the owner's default, "press play to drive the plate". */
-export function driveHintText(what: 'plate' | 'drum head' | 'cone'): string {
+export function driveHintText(what: 'plate' | 'drumhead' | 'cone'): string {
   return `PRESS ▶ PLAY TO DRIVE THE ${what.toUpperCase()}`;
 }
 
@@ -34,7 +34,7 @@ export function DriveHint({
   /** The tone engine is ready (▶ works). Without it only the silent drive
    *  moves the picture, so the hint names that instead of a dead ▶. */
   canPlay?: boolean;
-  what: 'plate' | 'drum head' | 'cone';
+  what: 'plate' | 'drumhead' | 'cone';
   /** Where the silent drive lives, e.g. "DRIVE › SILENT". */
   silentKey: string;
   /** Glass px from the top (before the text scale) — clears on-glass labels. */
@@ -43,8 +43,8 @@ export function DriveHint({
   const suppressed = useOverlaysSuppressed();
   const ts = useStageTextScale();
   if (driving || suppressed) return null;
-  const main = canPlay ? driveHintText(what) : `${silentKey} TO DRIVE THE ${what.toUpperCase()}`;
-  const sub = canPlay ? `or ${silentKey} — moves it without sound` : 'the tone is not available — the picture still moves';
+  const main = canPlay ? driveHintText(what) : `USE ${silentKey} TO DRIVE THE ${what.toUpperCase()}`;
+  const sub = canPlay ? `or ${silentKey} — moves it without sound` : 'the tone is not available — this moves the picture without it';
   return (
     <View pointerEvents="none" style={[styles.wrap, { top: top * ts }]}>
       <View style={[styles.pill, { paddingVertical: 3 * ts }]} accessible accessibilityRole="text" accessibilityLabel={`${main}. ${sub}.`}>

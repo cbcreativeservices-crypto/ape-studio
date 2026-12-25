@@ -56,8 +56,8 @@ export const SS_HUB_GUIDE: ScreenGuide = {
 
 export const SS_END_GUIDE: ScreenGuide = {
   intro: {
-    learning: 'Which parts of this mode’s view of the live system you’ve explored, and which links in the source-to-listener chain you haven’t met yet.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    learning: 'Which modules of this mode you’ve finished, and which links in the source-to-listener chain you haven’t covered yet.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'You’ve reached the end of this mode. The title reads WHAT\'S LEFT, or the mode’s name with COMPLETE (TROUBLESHOOT COMPLETE, for example) once every module in this mode is done. The other four modes keep their own lists on the lab’s home.',
@@ -70,7 +70,7 @@ export const SS_END_GUIDE: ScreenGuide = {
     'DONE · BACK TO SOUND SYSTEMS returns you to the lab’s home, where WHAT IS LEFT covers all five modes.',
   ],
   changes: [
-    'A module joins the ✓ line once you meet its goals, shown by the goal chips in its notes. Every module has goals, the summary modules too: opening a module never counts it on its own.',
+    'A module joins the ✓ line once you meet its goals, shown by the goal chips in its notes. Every module has goals, even the summary modules, so just opening a module is not enough to finish it.',
     'In LEARN, the check counts only when you’ve answered every question correctly.',
   ],
   teaches: [
@@ -92,8 +92,8 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       start: 'Slide STATION along the path and read each card’s IN and OUT. Then switch STAGE IN to Digital stagebox and HOUSE to Powered boxes, and watch which parts change.',
     },
     seeing: [
-      'The whole system on one map, in three columns read top to bottom: STAGE, CONSOLE · RACKS and LOUDSPEAKERS. Where a cable crosses columns, one section hands the signal on.',
-      'LEDs chase along the cables like a program playing. The card above the notes shows your station: what it takes IN, sends OUT, comes FROM and goes TO.',
+      'The whole system on one map, in three columns read top to bottom: STAGE, CONSOLE · RACKS and LOUDSPEAKERS. Where a cable crosses columns, one section hands the signal on to the next.',
+      'LEDs chase (light up in turn) along the cables. The card above the notes shows your station: what it takes IN, sends OUT, comes FROM and goes TO.',
       'STAGE IN and HOUSE show your two choices; STATION names the part you’re on.',
     ],
     control: [
@@ -103,8 +103,8 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'Open LAB NOTES for the chapter text and the goal chips that show what this module asks of you.',
     ],
     changes: [
-      'Switching STAGE IN or HOUSE redraws the map, but the ORDER never changes: source → stage input → console → processing → amplification → loudspeaker → listener.',
-      'A powered box folds the amplifier into the loudspeaker, and a stagebox turns the snake into a network link. Every job still happens; only its place moves.',
+      'Switching STAGE IN or HOUSE redraws the map, but the ORDER never changes: source, stage input, console, processing, amplification, loudspeaker, listener.',
+      'A powered box folds the amplifier into the loudspeaker, and a stagebox turns the snake into a network link. Every job still happens, but some of them now happen in a different place.',
     ],
     teaches: [
       'Every live system does the same jobs in the same order: pick up the sound, bring it to the console, process it, amplify it, and turn it back into sound for the listener.',
@@ -113,7 +113,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     tryThis: [
       'Switch STAGE IN between Analog snake and Digital stagebox: the hand-off to the console reads MULTICORE or NETWORK. Tap the Snake, then the Stagebox, and compare their OUT lines.',
       'Set HOUSE to Powered boxes: Processor and Amps leave the map, and the console feeds the Powered tops (MAIN L/R) and the Powered sub (SUB OUT) directly.',
-      'Tap the listener: the one station that cannot be replaced, moved or re-patched. Every other choice serves this one.',
+      'Tap the listener: the one station that cannot be replaced, moved or re-patched. Every other choice is made for the listener.',
     ],
   },
   'Trace the signal': {
@@ -124,7 +124,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     seeing: [
       'You’re looking at the nine stations of the house path. Each stays dark until you light it.',
       'LIT says how many stations are left to light, LAST names the one you lit last, and THREAD reads OK, WRONG or COMPLETE.',
-      'Once THREAD reads COMPLETE, the LEDs chase along the path as the program flows.',
+      'Once THREAD reads COMPLETE, the LEDs chase along the path to show the signal flowing.',
     ],
     control: [
       'Open STATION and tap the station the signal reaches next. The list stays open, so you can tap the whole path in a row.',
@@ -136,10 +136,10 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Signal travels in one fixed order, source to listener. Each station can only pass on what the station before it handed over.',
-      'That order is also the walk a technician makes on every fault: follow the signal and check each station in turn.',
+      'Technicians use the same order to find any fault: they follow the signal and check each station in turn.',
     ],
     tryThis: [
-      'Tap Source, then jump to Amplifier: THREAD turns WRONG. Read the note, RESET and go in order.',
+      'Tap Source, then jump to Amplifier: THREAD turns WRONG. Read the note, tap RESET and go in order.',
       'Light all nine in order and watch THREAD read COMPLETE as the LEDs start to chase.',
     ],
   },
@@ -158,15 +158,15 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'Each type redraws the plan with its own boxes and positions, and BOXES counts them.',
-      'Most types are set by the venue, from a small powered PA to a large line array. The others are ways any of them can be built out, such as passive boxes with external amplifiers.',
+      'Most types are set by the venue, from a small powered PA to a large line array. The others are ways to build any of them, such as passive boxes with external amplifiers.',
     ],
     teaches: [
-      'Systems differ by WHEN they are right, not just by what is in the case. The venue’s size, shape and use come first.',
+      'Each kind of system suits some venues and not others. Look at the venue’s size, shape and use first, then at the gear.',
       'Some choices, like passive boxes with external amplifiers, aren’t a kind of system at all: they’re a way to build any kind.',
     ],
     tryThis: [
       'Compare the Large-format line-array system with the Distributed loudspeaker system: one big source flown high, or many small ones close to the listeners.',
-      'Read NOT WHEN on the Small powered-loudspeaker PA, then on the Outdoor performance system. What does each one run out of?',
+      'Read NOT WHEN on the Small powered-loudspeaker PA, then on the Outdoor performance system. What makes each one the wrong choice?',
     ],
   },
   'Match the venue': {
@@ -182,7 +182,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'Tap the system you would carry in for each venue. A wrong pick says what that system is built for, so you can compare it with the venue; the explanation shows once you pick the right one.',
     ],
     changes: [
-      'Each answer shows why that system does or doesn’t suit the venue. A correct one locks the card with a ✓.',
+      'A wrong answer shows what that system is built for. A correct one shows why it suits the venue and locks the card with a ✓.',
     ],
     teaches: [
       'A venue’s size, use and audience decide the kind of system. That choice comes before any box is chosen.',
@@ -195,13 +195,13 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
   },
   'Output configurations': {
     intro: {
-      learning: 'The ways a console’s outputs can feed a room, from mono to stereo, LCR and separate subs, and what each one gains or costs.',
-      start: 'Slide CONFIG through THIRTEEN OUTPUT CONFIGURATIONS. For each one, find the hatched floor where two boxes overlap, and read FEEDS and SUBS.',
+      learning: 'The ways a console’s outputs can feed a room, from mono to stereo, LCR and separate subs, and what each one gives you or costs you.',
+      start: 'Slide CONFIG through THIRTEEN OUTPUT CONFIGURATIONS. Read FEEDS and SUBS for each one. On Stereo, Dual mono and LCR, also find the hatched floor where two boxes overlap.',
     },
     seeing: [
-      'One output configuration from above. Each box shows its coverage sector (edge = −6 dB), a tag for what it carries, and where it lands.',
-      'Hatched floor is where two arrivals overlap and comb-filter (see Wave Physics): arriving at slightly different times, they cancel some frequencies and boost others. A seam marks a pair’s middle.',
-      'CONFIG names it; POSITIONS, FEEDS and SUBS (NONE, MONO or STEREO) describe it.',
+      'You see one configuration from above. Each box shows its coverage sector (edges 6 dB quieter) and a tag for what it carries.',
+      'Hatched floor is where two arrivals overlap. Slightly out of time, they cancel some frequencies and boost others (comb filtering, see Wave Physics). For a left/right pair, that is down the middle.',
+      'CONFIG names the setup. POSITIONS, FEEDS and SUBS (NONE, MONO or STEREO) describe it.',
     ],
     control: [
       'Slide CONFIG through THIRTEEN OUTPUT CONFIGURATIONS, from Mono to Lobby, recording and broadcast feeds.',
@@ -234,8 +234,8 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'A correct answer shows why: the room or the brief decides, not the gear.',
     ],
     teaches: [
-      'A brief turns into an output configuration: the room’s size and shape, what it carries and who must hear it decide which outputs you need.',
-      'Delays are extra boxes partway back, timed to the main speakers. A matrix builds a separate feed from the finished mix.',
+      'A brief turns into an output configuration: the room’s size and shape, what the system must carry and who must hear it decide which outputs you need.',
+      'Delay loudspeakers are extra boxes partway back, timed to the main speakers. A matrix builds a separate feed from the finished mix.',
     ],
     tryThis: [
       'For the outdoor stage, ask what the back rows need that the front rows do not.',
@@ -274,15 +274,15 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     seeing: [
       'Six channels sit on the left, the console buses in the middle, and the processor and two cabinets on the right. The title names the feed method.',
       'Blue lines show what reaches the subwoofer.',
-      'REACHES says what gets to the sub, CONTROL where its level is set, and VOCAL reads CLEAR, or IN SUBS.',
+      'REACHES says what gets to the sub, and CONTROL says where its level is set. VOCAL reads CLEAR until you send the vocal to the sub; then it reads IN SUBS.',
     ],
     control: [
       'FEED: pick Crossover-fed, Aux-fed or Matrix-fed. Each option says WHEN it fits.',
-      'VOCAL → SUB works only on the aux feed. Turn it on to send the vocal to the sub aux by mistake, and see where it ends up.',
+      'VOCAL → SUB works only on the aux feed. Turn it on to make a mistake on purpose: send the vocal to the sub aux and see where it ends up.',
     ],
     changes: [
       'Crossover-fed: the processor’s crossover sends everything in the mix below its split point to the sub. Aux-fed: only the channels you send. Matrix-fed: whatever buses the matrix takes.',
-      'Send the vocal on the aux feed and VOCAL reads IN SUBS: the singer’s chest booms from the subwoofers. The send is to blame, not the crossover.',
+      'Send the vocal on the aux feed and VOCAL reads IN SUBS: the low part of the singer’s voice booms from the subwoofers. The send is to blame, not the crossover.',
     ],
     teaches: [
       'How a sub is fed decides what reaches it: crossover-fed takes the low end of the whole mix; aux-fed takes only what you send.',
@@ -295,7 +295,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
   },
   'Subwoofer placement and arrays': {
     intro: {
-      learning: 'Why subwoofer placement decides where the bass is even: separated subs add in some places and cancel in others, and delay can keep bass from spilling behind the stage.',
+      learning: 'Why subwoofer placement decides where the bass is even: separated subs add in some places and cancel in others, and delay can keep bass from spilling back onto the stage.',
       start: 'Slide LAYOUT from Left / right to Center cluster and watch the blue glow down the middle of the floor. Then try Cardioid stacks and read PATTERN.',
     },
     seeing: [
@@ -308,22 +308,22 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'Two subs a room-width apart add down the middle and cancel at some frequencies off to the sides. Low notes have wavelengths meters long, so the gap between subs matters.',
-      'Cardioid and end-fire arrays use delay. Cardioid also turns one box backward and flips its polarity. Either way, the glow stays in front of the subs and stops behind them.',
+      'Cardioid and end-fire arrays use delay. Cardioid also turns one box backward and flips its polarity. Either way, the glow is strong in front of the subs, with almost none behind them.',
     ],
     teaches: [
       'Sub placement is mostly geometry: fewer separated sources, and boundaries such as the floor and walls used on purpose, give more even bass.',
       'Delay and polarity can steer bass forward, away from the stage behind the subs.',
-      'Real rooms add their own modes, so measure before you trust a layout.',
+      'Real rooms add their own modes (low notes that build up in some spots and fade in others), so measure before you trust a layout.',
     ],
     tryThis: [
       'Compare Left / right with Center cluster and watch the middle of the floor.',
-      'Compare Cardioid stacks with End-fire array and watch where the glow stops behind the stage.',
-      'Switch to Flown subs and check RIG. Then look at how the glow covers the floor from overhead.',
+      'Compare Cardioid stacks with End-fire array and watch how little glow reaches behind the subs.',
+      'Switch to Flown subs and check RIG. Then look at how the glow from the overhead subs covers the floor.',
     ],
   },
   'Stage monitors': {
     intro: {
-      learning: 'Monitors are a second sound system aimed at the performers. Each type, from floor wedge to in-ears, needs its own kind of feed from the console.',
+      learning: 'Monitors are a second sound system aimed at the performers. Each type, from floor wedge to in-ears, needs the right kind of feed from the console.',
       start: 'Slide MONITOR from Floor wedge to In-ear monitors, or tap a monitor on the stage. Read FED BY for each one.',
     },
     seeing: [
@@ -331,11 +331,11 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'The card names the monitor you picked and where it stands. FED BY shows which console send drives it; SEEN says how many are left to open.',
     ],
     control: [
-      'Slide MONITOR through THE MONITOR WORLD: Floor wedge, Side fill, Drum fill and In-ear monitors. Or tap a monitor on the stage.',
+      'Slide MONITOR through FOUR KINDS OF MONITOR: Floor wedge, Side fill, Drum fill and In-ear monitors. Or tap a monitor on the stage.',
       'For each one, read the card: where it stands, who it is for, and its FED BY.',
     ],
     changes: [
-      'FED BY changes with each type. A wedge or drum fill gets ONE AUX · PRE: one mix, for the player in front of it.',
+      'FED BY shows the feed each type needs. A wedge or drum fill gets ONE AUX · PRE: one mix, for the player in front of it.',
       'Side fills get a STEREO AUX. In-ears get a STEREO AUX · TX: a stereo mix sent to a transmitter (TX) that carries it to the performer.',
       'PRE means the send is taken before the channel fader.',
     ],
@@ -360,13 +360,13 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'CHECKS tracks your answers to the notes’ two questions.',
     ],
     control: [
-      'MON GAIN: you are the monitor engineer, raising a preamp from +0 to +12 dB.',
+      'MON GAIN: you are the monitor engineer, raising a preamp by 0 to 12 dB.',
       'SPLIT: Analog split (two preamps, one per console) or Digital gain sharing (one preamp on a network that both consoles use).',
       'Read the notes and answer their two questions.',
     ],
     changes: [
       'On Analog split, FOH HEARS stays UNCHANGED: each console has its own preamp.',
-      'On Digital gain sharing, one preamp feeds both. So the house console applies a matching digital trim, and FOH HEARS reads TRIM minus the same amount. That setting is called gain compensation.',
+      'On Digital gain sharing, one preamp feeds both. So the house console applies a matching digital trim, and FOH HEARS shows the amount: at MON GAIN +6 dB it reads TRIM −6. That setting is called gain compensation.',
     ],
     teaches: [
       'One microphone can reach two consoles: through an analog split with a preamp for each, or through one shared preamp on a network.',
@@ -375,12 +375,12 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     ],
     tryThis: [
       'Slide MON GAIN to +6 dB on Analog split, then switch SPLIT to Digital gain sharing: FOH HEARS changes from UNCHANGED to TRIM −6.',
-      'Answer both questions in the notes. If one stalls you, switch SPLIT again and watch what FOH HEARS does.',
+      'Answer both questions in the notes. If you get stuck on one, switch SPLIT again and watch what FOH HEARS does.',
     ],
   },
   'Wiring and connections': {
     intro: {
-      learning: 'Why a connector’s shape never tells you the signal level on its cable, and which level mismatches only go quiet and which can damage equipment.',
+      learning: 'Why a connector’s shape never tells you the signal level on its cable, and which level mismatches only leave the signal too quiet and which can damage equipment.',
       start: 'Read the five signal levels below the connections first. Then, for the first pair, name the level leaving one device and the level the other expects, and tap CONNECT or REFUSE.',
     },
     seeing: [
@@ -420,7 +420,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'BRIDGED: join the amplifier’s two channels into one more powerful channel.',
     ],
     changes: [
-      'Every cabinet added in parallel lowers the total load, always below the lowest single cabinet, and the amplifier must supply more current.',
+      'Every cabinet added in parallel lowers the total load, so the amplifier must supply more current. The total is always fewer ohms than any single cabinet.',
       'Bridging doubles the voltage swing and doubles the minimum load, so a load that was fine unbridged can become unsafe.',
       'Parallel load: 1/Z = 1/Z1 + 1/Z2 + … For equal cabinets, divide one cabinet’s ohms by the count.',
     ],
@@ -432,7 +432,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     tryThis: [
       'With 8 Ω cabinets, set CABINETS to 2: TOTAL LOAD 4 Ω, VERDICT MARGINAL, INTO LOAD 500 W. Then 3: 2.67 Ω and UNSAFE.',
       'Choose 16 Ω cabinets and set CABINETS to 2: 8 Ω, SAFE, 300 W.',
-      'Back to one 8 Ω cabinet and turn BRIDGED on: AMP MIN becomes 8 Ω and INTO LOAD reads 1000 W.',
+      'Go back to one 8 Ω cabinet and turn BRIDGED on: AMP MIN becomes 8 Ω and INTO LOAD reads 1000 W.',
     ],
   },
   'Power and headroom': {
@@ -454,7 +454,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'Every doubling of power adds 3 dB; every doubling of distance costs 6 dB. That is why coverage is solved with placement before watts.',
     ],
     teaches: [
-      'An amplifier is matched to a loudspeaker by its ratings. Too small is risky too, because a clipping amplifier can destroy tweeters.',
+      'An amplifier is matched to a loudspeaker by its ratings. An amplifier that is too small is a risk, because a clipping amplifier can destroy tweeters.',
       'Doubling the power gains only 3 dB, but doubling the distance loses 6 dB. Putting loudspeakers closer to listeners does more than adding watts.',
     ],
     tryThis: [
@@ -480,7 +480,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'Steps 9 and 10 show the core rule: check the routing with the amplifiers off, then power up.',
     ],
     teaches: [
-      'A professional setup is a sequence, not a preference: each step depends on the ones before it.',
+      'A professional setup follows a fixed order, because each step depends on the ones before it.',
       'Checking the routing with the amplifiers off finds a wrong patch in silence, before it can reach a loudspeaker.',
       'One common show-day order is outputs, then inputs, then gain.',
     ],
@@ -491,7 +491,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
   },
   'Gain structure': {
     intro: {
-      learning: 'Why the preamp should do the work while later stages sit near unity, and how noise and headroom through a whole system are decided at the first stage.',
+      learning: 'Why the preamp should add most of the gain while later stages sit near unity (no boost, no cut), and how noise and headroom through a whole system are decided at the first stage.',
       start: 'VERDICT starts at NOISY. Raise PREAMP to +40 dB and watch it read CLIPPING. Then tap WHICH STAGE and bring FADER, MAIN and PROC IN back to 0.',
     },
     seeing: [
@@ -503,9 +503,9 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'Double-tap the slider to land on that stage’s unity.',
     ],
     changes: [
-      'At the start the preamp is starved, so every later stage adds gain to make up, and lifts its own noise floor with the signal: VERDICT NOISY.',
-      'Gain placed early lifts the signal above every later floor. A stage pushed past its clip line clips, and every stage after it inherits the distortion.',
-      'Clean, but any stage under 12 dB of headroom: VERDICT TIGHT, HEADROOM orange. At 12 dB it turns green: VERDICT OK.',
+      'At the start the preamp gain is too low, so every later stage adds gain and lifts its own noise with the signal: VERDICT NOISY.',
+      'Gain added early lifts the signal above the noise of later stages. A stage pushed past its clip line clips, and every stage after it inherits the distortion.',
+      'With under 12 dB of headroom in any stage, a clean signal reads TIGHT (HEADROOM orange). At 12 dB or more it is OK (green).',
     ],
     teaches: [
       'The preamp does the work: gain added first lifts the signal clear of every later stage’s noise.',
@@ -525,7 +525,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       'Two main speakers at the corners of the deck (the stage), each with its coverage sector: where it is no more than 6 dB below its level straight ahead. The floor shows the two summed.',
-      'Hatched floor is where both arrive and comb-filter: some frequencies cancel, others rise, as on Output configurations.',
+      'Hatched floor is where both arrive and comb-filter: some frequencies cancel and others rise, as in the Output configurations module.',
       'COVERAGE, AIM, RIG and FILLS show your settings.',
     ],
     control: [
@@ -535,7 +535,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'Narrow coverage puts more level on its axis, so it reaches farther and overlaps less. Wide coverage fills a wide room and also hits the side walls.',
-      'Toeing in tightens the overlap into the middle. Flown main speakers fire over the front rows, so they go dark; front fills bring them back.',
+      'Toeing the speakers in pulls the overlap toward the middle. Flown main speakers fire over the front rows, so those rows go dark; front fills bring them back.',
     ],
     teaches: [
       'Coverage, overlap and comb filtering are geometry first: angle and aim decide who hears what before any EQ.',
@@ -564,12 +564,12 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'Sound covers about 343 m each second at 20 °C, roughly 2.9 ms per meter. The towers must wait until the main speakers’ sound reaches them.',
-      'Aligned (within 2 ms), the ring just touches the towers.',
-      'Warm air is faster, so the needed delay falls as the air warms.',
+      'When the towers are aligned (within 2 ms), the ring just touches them.',
+      'Sound travels faster in warm air, so the needed delay falls as the air warms.',
     ],
     teaches: [
       'Delay loudspeakers are aligned to the main speakers from distance and temperature: about 2.9 ms per meter at 20 °C.',
-      'Without delay, a listener near a tower hears it before the stage, like an echo.',
+      'Without delay, a listener near a tower hears the tower first and the stage a moment later, like an echo.',
       'Many engineers then add a few ms more, so the stage sound arrives first and the sound still seems to come from the stage.',
     ],
     tryThis: [
@@ -580,11 +580,11 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
   'Processing and tuning': {
     intro: {
       learning: 'What each processing block in a live system does, and where it belongs: on one channel, on the whole system, or on the monitor outputs.',
-      start: 'Open Input EQ vs system EQ and read where each one lives. Then open Parametric EQ and Graphic EQ and compare their homes.',
+      start: 'Open Input EQ vs system EQ and read where each one lives. Then open Parametric EQ and Graphic EQ and compare where they live.',
     },
     seeing: [
       'Nine processing blocks, each with where it lives: channel strip, processor or monitor outputs.',
-      'Below them, a short system-tuning order and links to the RTA, SPL meter and Spectrogram tools, used to measure the system in the room.',
+      'Below them are the steps for tuning a system, in order, and links to the RTA, SPL meter and Spectrogram tools, used to measure the system in the room.',
     ],
     control: [
       'Tap a block to open it; a ✓ marks the ones you have read.',
@@ -595,7 +595,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
       'Where a block lives decides what it touches: one channel, everything the audience hears, or one performer’s monitor.',
     ],
     teaches: [
-      'What each processing block is for and where it sits in the chain.',
+      'Each processing block has its own job and its own place in the chain.',
       'The same kind of tool does a different job in a different place: an EQ on a channel shapes a voice, an EQ in the processor shapes the system.',
       'Limiters protect the loudspeakers, so they are set from ratings, not by ear during the show.',
     ],
@@ -606,7 +606,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
   },
   'Feedback control': {
     intro: {
-      learning: 'Why a wedge feeds back: the mic hears the wedge, and the loop rings once the send passes its limit. Moving the wedge wins far more than a notch.',
+      learning: 'Why a wedge feeds back: the mic hears the wedge, and the loop rings once the send passes its limit. Moving the wedge helps far more than a notch (a narrow cut at one frequency).',
       start: 'Raise SEND from −12 dB to −11 dB and watch LOOP turn to RINGING. Then set WEDGE to In the null and see LOOP LIMIT jump to 0 dB.',
     },
     seeing: [
@@ -659,20 +659,20 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
     ],
     tryThis: [
       'Slide WALK forward one step at a time and say what you expect before each reading appears.',
-      'Press ▶ RUN and count the probes: three readings, one answer, no boxes swapped.',
+      'Press ▶ RUN and count the probes: three readings find the fault, and you never have to swap a box.',
     ],
   },
   'What you now know': {
     intro: {
       learning: 'How the fourteen LEARN chapters join into one picture of a live system: choosing and wiring it, routing it, setting gain, controlling feedback and finding faults.',
-      start: 'Read the summary, then tap each of the four practice modes to read what it practices. When you’re ready, tap NEXT for the understanding check.',
+      start: 'Read the summary, then tap each of the four practice modes to read what you practice in it. When you’re ready, tap NEXT for the understanding check.',
     },
     seeing: [
-      'You’ve reached the close of LEARN: a summary of what the fourteen chapters covered, from the system map to fault-finding.',
+      'You’ve reached the end of LEARN: a summary of what the fourteen chapters covered, from the system map to fault-finding.',
       'It also shows where BUILD, ROUTE, OPERATE and TROUBLESHOOT take each idea next, and tells you the understanding check follows this module.',
     ],
     control: [
-      'Tap BUILD, ROUTE, OPERATE and TROUBLESHOOT, one at a time, to read what each mode practices.',
+      'Tap BUILD, ROUTE, OPERATE and TROUBLESHOOT, one at a time, to read what you practice in each mode.',
       'Tap NEXT to open the understanding check.',
       'Tap “Lab home — what is left” to return to the lab home and see which parts you haven’t done yet.',
     ],
@@ -694,7 +694,7 @@ export const SS_LEARN_GUIDES: Record<string, ScreenGuide> = {
 export const SS_CHECK_GUIDE: ScreenGuide = {
   intro: {
     learning: 'How the ideas from LEARN connect: system types, outputs, routing, subs, monitors, wiring, loads, gain, coverage, alignment, feedback and the source-forward walk.',
-    start: 'Read the first question and tap the option you think is right. If NOT QUITE — TRY ANOTHER appears, read what it says to look at again before you choose.',
+    start: 'Read the first question and tap the option you think is right. If NOT QUITE — TRY ANOTHER appears, read its hint before you choose again.',
   },
   seeing: [
     'This is the understanding check: every question from LEARN in one module, each with its options.',
@@ -712,7 +712,7 @@ export const SS_CHECK_GUIDE: ScreenGuide = {
   ],
   tryThis: [
     'After a wrong answer, read its reason and look back at that chapter before you choose again.',
-    'If a question stalls you, tap the MODULE readout ▾ in the strip, pick its chapter from the list, then return.',
+    'If you get stuck on a question, tap the MODULE readout ▾ in the strip, pick its chapter from the list, then return.',
   ],
 };
 
@@ -726,13 +726,13 @@ const BUILD_CONTROL = [
 ];
 
 const BUILD_CHANGES = [
-  'Each cable is checked as you run it. It’s accepted at its level, or refused with the reason: the wrong level, an input that’s already full, or a loop.',
+  'Each cable is checked as you run it. It’s accepted and takes its level’s color, or it’s refused with the reason: the wrong level, an input that’s already full, or a loop.',
   'A loudspeaker moves from SILENT to LIVE only when an unbroken path of valid cables runs to it from a source. One missing link anywhere keeps it silent.',
 ];
 
 /** The capstones' shared lines (one wording on every capstone). */
 const CAPSTONE_READOUTS_LINE = 'Watch PLACED, CABLES, LIVE and REQS: the checklist fills itself in as you build.';
-const CAPSTONE_CONSOLE_LINE = 'CONSOLE: route it. ▲/▼ steps a level, PRE lights the pre-fader tap, and the buses show who hears what.';
+const CAPSTONE_CONSOLE_LINE = 'CONSOLE: route the channels here. ▲/▼ steps a level up or down, PRE takes a send from before the fader, and the buses show who hears what.';
 
 /** One capstone's own text; every other line is shared. */
 type CapstoneText = {
@@ -755,11 +755,11 @@ type CapstoneText = {
 function capstone(n: number, t: CapstoneText): ScreenGuide {
   return {
     intro: t.intro,
-    seeing: [`Capstone ${n}: ${t.venue} Seen from above, deck (the stage) at the top.`, t.build, CAPSTONE_READOUTS_LINE],
+    seeing: [`Capstone ${n}: ${t.venue} From above, the deck (stage) is at the top.`, t.build, CAPSTONE_READOUTS_LINE],
     control: t.routing ? [...BUILD_CONTROL.slice(0, 3), CAPSTONE_CONSOLE_LINE, BUILD_CONTROL[3]] : BUILD_CONTROL,
     changes: [
       t.cableCheck ?? BUILD_CHANGES[0],
-      `${t.routing ? 'Each requirement checks itself the moment the plot or the console meets it' : 'Each requirement checks itself the moment the plot meets it'}; REQS says how many are left and reads PASS when every one is met. ${t.open}`,
+      `${t.routing ? 'Each requirement is checked off the moment the plot or the console meets it' : 'Each requirement is checked off the moment the plot meets it'}; REQS says how many are left and reads PASS when every one is met. ${t.open}`,
     ],
     teaches: t.teaches,
     tryThis: t.tryThis,
@@ -795,9 +795,9 @@ export const SS_BUILD_GUIDES: Record<string, ScreenGuide> = {
     },
     venue: 'a meeting room for sixty, with one presenter.',
     build: 'THE PARTS BIN holds a vocal mic, a console, powered loudspeakers and AC power. The checklist asks for a mic, a console, main speakers left and right, every box live, and everything through the console.',
-    open: 'Wire only one side and ‘every box live’ stays open.',
+    open: 'Wire only one side and the requirement “Every loudspeaker is live from the microphone” stays open.',
     teaches: [
-      'The simplest complete system: one mic, one console, two main speakers. Every rule of the larger systems is already in it.',
+      'The simplest complete system: one mic, one console, two main speakers. The larger systems follow this same chain and add more links to it.',
       'Sending everything through the console gives one place to set the presenter’s level and to mute the room.',
     ],
     tryThis: [
@@ -810,32 +810,32 @@ export const SS_BUILD_GUIDES: Record<string, ScreenGuide> = {
       learning: 'Why one loudspeaker position covers a narrow room better than a left/right pair whose overlapping arrivals cancel some frequencies, and how a sub beneath it adds the low end.',
       start: 'Place the powered loudspeaker at the center main position and the powered sub at the center sub position. Then cable the vocal mic, instrument mic, DI and playback into the console.',
     },
-    venue: 'a café corner, a singer with guitar, plus a backing track.',
+    venue: 'a café corner, with a singer-guitarist and a backing track.',
     build: 'THE PARTS BIN holds a vocal mic, an instrument mic, a DI, playback, a console, a powered loudspeaker and a powered sub. The plan: ONE box at the center main position, a sub under it, no left/right pair.',
     open: 'Place a left/right pair and the single-position requirement stays open.',
     teaches: [
       'In a narrow room, one loudspeaker position reaches every seat from one place. Two boxes overlap down the middle, where their arrivals cancel some frequencies and boost others.',
-      'The sub adds the low end under the box. Feeding it from MAIN MONO, a sub aux or a matrix decides who sets its level, and from where.',
+      'The sub adds the low end under the box. The output that feeds it (MAIN MONO, a sub aux or a matrix) decides which control on the console sets its level.',
     ],
     tryThis: [
       'Put the single box at the center main position and the sub at the center sub position.',
-      'Give the center box MAIN MONO, and the sub MAIN MONO, AUX 6 or MTX 1 · SUBS. Which choice lets you turn the bass down without touching the singer?',
+      'Give the center box MAIN MONO, and the sub MAIN MONO, AUX 6 or MTX 1 · SUBS. Which choices let you turn the bass down without touching the singer?',
     ],
   }),
   'Capstone 3 · 2.1 with a dedicated subwoofer output': capstone(3, {
     intro: {
-      learning: 'How a dedicated sub output turns the bass level into one control at the console, separate from the tops, so the low end becomes its own decision.',
+      learning: 'How a dedicated sub output turns the bass level into one control at the console, separate from the tops (the main speakers), so you can set the low end on its own.',
       start: 'Place the playback, the console, the powered tops and the powered sub. Cable the sub from the console on its own link, then give it AUX 6 or MTX 1 · SUBS with OUTPUT.',
     },
     venue: 'a DJ night in a bar, playback only. A 2.1 system means two tops plus one sub.',
     build: 'THE PARTS BIN holds playback, a wireless receiver, a console, powered tops and a powered sub. For this build the sub takes its own console output and the tops are fed straight from the console.',
-    open: 'The sub requirement wants the sub on its own console output.',
+    open: 'The sub requirement stays open until the sub has its own console output.',
     teaches: [
       'With the sub on its own console output, the bass level becomes a fader move at the console, separate from the tops.',
-      'On a sub fed through a top, the bass can only change at the box. Its own output puts that choice with the engineer at the console.',
+      'When a sub is fed through a top, its level can only be changed at the box. With its own output, the engineer can change it at the console.',
     ],
     tryThis: [
-      'Cable the sub from the console on its own link, not through a top, so the console sets its level by itself.',
+      'Cable the sub from the console on its own link, not through a top, so you can set its level separately at the console.',
       'Give the sub AUX 6 or MTX 1 · SUBS, and the tops MAIN L and MAIN R (or MAIN MONO into both).',
     ],
   }),
@@ -863,15 +863,15 @@ export const SS_BUILD_GUIDES: Record<string, ScreenGuide> = {
       start: 'Place the stagebox and cable every source into it, none straight to the console. Then run ONE network link from the stagebox to the console.',
     },
     venue: 'a festival side stage, with a long run to front of house (the mix position in the audience).',
-    build: 'The plan: every source into the stagebox, ONE network link to the console, and the outputs back down the same link to leave the stagebox. No analog snake.',
+    build: 'The plan: every source into the stagebox, ONE network link to the console, and the console’s outputs sent back on the same link to come out of the stagebox. No analog snake.',
     open: 'A source cabled straight to the console, or a processor fed from the console, leaves a requirement open.',
     teaches: [
       'A digital stagebox puts the preamps on stage and turns the snake into one network cable that carries every channel both ways.',
-      'On a long run, the fragile mic-level signals stay short: they become digital on stage, so the long cable carries no mic level at all.',
+      'On a long run, the fragile mic-level signals travel only a short way: they become digital on stage, so the long cable carries no mic level at all.',
     ],
     tryThis: [
       'Cable every source into the stagebox — none straight to the console.',
-      'Feed the processor from the stagebox, not from the console, and watch the returns requirement get checked.',
+      'Feed the processor from the stagebox, not from the console, and watch the requirement for the console’s outputs get checked off.',
     ],
   }),
   'Capstone 6 · Band with four monitor mixes': capstone(6, {
@@ -897,7 +897,7 @@ export const SS_BUILD_GUIDES: Record<string, ScreenGuide> = {
       learning: 'How a subgroup sums audio, a post-fader effect send follows the fader, and a DCA moves faders by remote, all working together in one theater mix.',
       start: 'Build a working system first. Then open CONSOLE, put kick, snare and overheads on the DRUMS subgroup, and send both vocals to Aux 5 with PRE off.',
     },
-    venue: 'the same theater, mixed properly.',
+    venue: 'the theater from Capstone 6, now with subgroups and effects.',
     build: 'A working system first, then the console: drums on the DRUMS subgroup reaching the main mix, both vocals sent POST-fader to Aux 5 (reverb), every band channel on the BAND DCA.',
     open: 'A DRUMS subgroup that doesn’t reach the main mix keeps its requirement open.',
     teaches: [
@@ -912,14 +912,14 @@ export const SS_BUILD_GUIDES: Record<string, ScreenGuide> = {
   }),
   'Capstone 8 · Matrices for mains, fills and lobby': capstone(8, {
     intro: {
-      learning: 'How matrices build extra outputs from the finished mix, so front fills, subs and a lobby each get their own level while following every house move.',
+      learning: 'How matrices build extra outputs from the finished mix, so front fills, subs and a lobby each get their own level while following every change to the house mix.',
       start: 'Place the main speakers, front fills and subs. Give the fills MTX 2 · FILLS and the subs MTX 1 · SUBS with OUTPUT, then set those matrices to take MAIN in CONSOLE.',
     },
-    venue: 'a conference hall with front fills and a lobby overflow.',
+    venue: 'a conference hall with front fills, plus an overflow audience in the lobby.',
     build: 'Main speakers, front fills and subs placed and live. On the console: Matrix 2 (fills) and Matrix 1 (subs) take MAIN; Matrix 3 (lobby) takes MAIN plus Aux 7, with the announce mic sent to Aux 7.',
     open: 'A lobby matrix without Aux 7 keeps its requirement open.',
     teaches: [
-      'A matrix mixes finished buses into a further output with its own level, so the fills, subs and lobby follow every house move.',
+      'A matrix mixes finished buses into a further output with its own level, so the fills, subs and lobby follow every change to the house mix.',
       'The lobby takes MAIN plus Aux 7, so the announce mic arrives there twice and sits louder than the rest of the mix.',
     ],
     tryThis: [
@@ -933,7 +933,7 @@ export const SS_BUILD_GUIDES: Record<string, ScreenGuide> = {
       learning: 'Why front fills and delay loudspeakers go through the processor: the delays must wait for the main speakers’ sound to reach them, so many boxes act as one system.',
       start: 'Place the main speakers, subs, front fills and the delay towers left and right. Cable the delays from the processor, not straight from the console, and give every passive box an amplifier.',
     },
-    venue: 'a park stage for two thousand, ninety meters deep.',
+    venue: 'a park stage for two thousand people, with the audience reaching ninety meters back.',
     build: 'The plan: main speakers, subs, front fills and delay loudspeakers left and right — ALL through the processor, every passive box amplified.',
     cableCheck: 'Each cable is checked as you run it. A line output straight into a passive box is the wrong level and is refused with the reason; so is a full input or a loop.',
     open: 'A delay cabled straight from the console keeps its requirement open, since the processor is where its delay is set.',
@@ -956,7 +956,7 @@ export const SS_BUILD_GUIDES: Record<string, ScreenGuide> = {
     open: 'A vocal left on Aux 6 keeps its requirement open.',
     teaches: [
       'A complete system is the smaller ones joined: a stagebox and network link, a processed PA, pre-fader monitor mixes, a sub aux and a matrix feed for recording.',
-      'Aux 6 feeds the subs, so only kick, bass and keys belong there. A vocal on it puts the singer’s chest in the subwoofers.',
+      'Aux 6 feeds the subs, so only kick, bass and keys belong there. A vocal on it puts the lowest part of the singer’s voice in the subwoofers.',
     ],
     tryThis: [
       'Build the PA side first (stagebox, processor, amplifiers, main speakers, subs), then the stage side, then open CONSOLE.',
@@ -982,13 +982,13 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
       'STATION: slide THE CHANNEL, TOP TO BOTTOM — input and preamp, high-pass filter, EQ, insert, fader, pan and mute, aux sends, assignment, direct output — or tap a block on the strip.',
     ],
     changes: [
-      'AUDIO tells you what each block does to the signal: THROUGH (the whole channel passes it), A COPY (a send or direct out), or THE PATH (where the main path goes).',
+      'AUDIO tells you what each block does to the signal: THROUGH (the whole channel passes through it), A COPY (a send or direct out), or THE PATH (where the main path goes).',
       'A copy taken at the PRE tap point ignores the fader; one taken at POST follows it.',
     ],
     teaches: [
       'An insert sends the whole channel out to a processor and back: the signal goes through it.',
       'A send or a direct out takes a copy and leaves the channel itself untouched.',
-      'The assignment decides where the main path goes; a DCA or mute group only controls channels, with no audio in it. Through, copy, path, control: four words that end most routing confusion.',
+      'The assignment decides where the main path goes; a DCA or mute group only controls channels, with no audio in it. When routing confuses you, ask what each block does: pass the signal through, copy it, choose its path or only control it.',
     ],
     tryThis: [
       'Slide STATION from Input and preamp down to Assignment and say THROUGH, A COPY or THE PATH before AUDIO does.',
@@ -998,7 +998,7 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
   'Pre-fader and post-fader': {
     intro: {
       learning: 'Why monitor sends are taken pre-fader and effect sends post-fader: the singer’s wedge must ignore house fader moves, and the reverb must follow them.',
-      start: 'Before changing anything, pull VOX FADER to −20 dB and watch WEDGE HEARS and REVERB HEARS. Then set WEDGE TAP to PRE and FX TAP to POST and try again.',
+      start: 'Before you change either tap, pull VOX FADER to −20 dB and watch WEDGE HEARS and REVERB HEARS. Then set WEDGE TAP to PRE and FX TAP to POST and try again.',
     },
     seeing: [
       'The vocal channel feeds three buses: AUX 1 · SINGER’S WEDGE, AUX 5 · REVERB and MAIN MIX. Each shows what it hears.',
@@ -1018,13 +1018,13 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
       'Effect sends are post-fader: pull the vocal down and its reverb comes down with it, instead of hanging on by itself.',
     ],
     tryThis: [
-      'Before changing anything, pull VOX FADER to −20 dB: WEDGE HEARS drops with it and REVERB HEARS stays put — backwards.',
+      'Before you change either tap, pull VOX FADER to −20 dB: WEDGE HEARS drops with it and REVERB HEARS stays put. That is backwards.',
       'Set WEDGE TAP to PRE and FX TAP to POST, then pull the fader down again and watch which bus moves now.',
     ],
   },
   'Subgroup, aux, matrix or DCA?': {
     intro: {
-      learning: 'Which console tool fits which job: an aux makes a new mix, a subgroup sums audio, a matrix feeds from finished buses, and a DCA moves faders by remote.',
+      learning: 'Which console tool fits which job: an aux makes a new mix, a subgroup sums audio, a matrix builds outputs from finished buses, and a DCA moves faders by remote.',
       start: 'Read the first situation. Before you tap a tool, ask: does audio need to pass through it, and should it follow the house mix or ignore it?',
     },
     seeing: [
@@ -1035,7 +1035,7 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'A correct answer locks the card and explains the job that tool does.',
-      'A wrong answer isn’t wasted: its explanation shows what that tool really does, which is half the lesson.',
+      'A wrong answer helps too: its explanation shows what that tool really does.',
     ],
     teaches: [
       'An aux builds a new mix from channels, such as a wedge mix or an effect send. A subgroup sums channels into one audio path.',
@@ -1050,7 +1050,7 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
   'Four monitor mixes': {
     intro: {
       learning: 'How one console gives four performers four different monitor mixes, and why every monitor send is taken before the channel fader.',
-      start: 'Pick a CHANNEL, slide SEND, then tap the slider’s key to open TO WHICH WEDGE and choose W1 · SINGER. Tap PRE to light the pre-fader tap.',
+      start: 'Pick a CHANNEL, slide SEND, then tap the slider’s key to open TO WHICH WEDGE and choose W1 · SINGER. Tap PRE to take the send from before the fader.',
     },
     seeing: [
       'Each wedge is its own mix on its own bus: W1 · SINGER, W2 · GUITAR, W3 · BASS and W4 · DRUMS. Each one lists the channels that performer hears.',
@@ -1059,12 +1059,12 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
     ],
     control: [
       'Pick a source with CHANNEL. That’s the channel you’re about to send to a wedge.',
-      'Ride the SEND lane to set how much of it goes out. Tap the slider’s key to open TO WHICH WEDGE and choose the wedge.',
-      'Tap PRE to light the pre-fader tap, so the copy leaves before the channel fader.',
-      'Open CONSOLE to see the whole desk. ▲/▼ step a send up or down, PRE lights that send’s tap, and ALL PRE sets a whole wedge column to pre-fader at once.',
+      'Slide SEND to set how much of that channel goes out. Tap the slider’s key to open TO WHICH WEDGE and choose the wedge.',
+      'Tap PRE so the copy leaves before the channel fader.',
+      'Open CONSOLE to see the whole mixer. ▲/▼ step a send up or down, PRE takes that send from before the fader, and ALL PRE sets a whole wedge column to pre-fader at once.',
     ],
     changes: [
-      'Every send you raise shows up on that wedge’s bus at the level you set. The same channels build four different lists.',
+      'Every send you raise shows up on that wedge’s bus at the level you set. The same channels can build four different mixes.',
       'With PRE lit, the copy leaves before the fader. When the house engineer moves a fader, the performer’s wedge stays exactly as it was.',
     ],
     teaches: [
@@ -1093,7 +1093,7 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'A subgroup carries audio. The channels sum in it, and its fader turns that sum up or down on its way to the main mix.',
-      'A DCA carries none. It moves each member’s fader by remote, so anything tapped before the fader, like the drummer’s wedge, never feels it.',
+      'A DCA carries no audio. It moves each member’s fader by remote, so anything tapped before the fader, like the drummer’s wedge, does not change.',
     ],
     teaches: [
       'A subgroup is a real bus: the whole kit flows through it as one signal you can turn up, turn down or process together.',
@@ -1107,12 +1107,12 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
   },
   'Mute groups, solo and direct outs': {
     intro: {
-      learning: 'How a mute group silences a whole set of channels in one press, and how PFL and AFL solo (pre-fade and after-fade listen) let you hear one channel privately.',
+      learning: 'How a mute group silences a whole set of channels in one press, and how PFL and AFL solo (pre-fader and after-fader listen) let you hear one channel privately.',
       start: 'Press BAND MUTE and watch MAIN HEARS and STILL LIVE change. Then press ALL MICS as well and see which channel is still live.',
     },
     seeing: [
       'MAIN MIX — WHO IS STILL LIVE lists every channel still reaching the main PA.',
-      'BAND MUTE shows whether that group is pressed, MAIN HEARS counts the channels still in the main mix, and STILL LIVE names them. CHECK tracks the question in the notes.',
+      'BAND MUTE shows whether that group is pressed, MAIN HEARS counts the channels still in the main mix, and STILL LIVE reads MC · PB when only the announce mic and the playback are left. CHECK tracks the question in the notes.',
       'The notes also explain solo (PFL and AFL), inserts and direct outs.',
     ],
     control: [
@@ -1120,12 +1120,12 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
       'Press ALL MICS for a second mute group that covers every microphone, whatever its job.',
     ],
     changes: [
-      'BAND MUTE closes every channel in its group. The announce mic and the playback aren’t in it, so they stay live: STILL LIVE reads MC · PB (MC is the announce mic, PB the playback).',
+      'BAND MUTE mutes every channel in its group. The announce mic and the playback aren’t in it, so they stay live: STILL LIVE reads MC · PB (MC is the announce mic, PB the playback).',
       'A mute group moves no faders. Release it and the band comes back exactly as you set it.',
     ],
     teaches: [
-      'A mute group switches a whole scene in one press, like a changeover or a speech, without touching a fader.',
-      'PFL (pre-fade listen) lets you hear a channel before its fader; AFL (after-fade listen) hears it after. Both go to your headphones, not the main PA.',
+      'A mute group silences a whole set of channels in one press, for a changeover or a speech, without touching a fader.',
+      'PFL (pre-fader listen) lets you hear a channel before its fader; AFL (after-fader listen) lets you hear it after. Both go to your headphones, not the main PA.',
       'A direct out sends a copy of one channel elsewhere, such as a recorder.',
     ],
     tryThis: [
@@ -1139,7 +1139,7 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
       start: 'In MATRICES, tap the crosspoint where MAIN meets Matrix 2 to give the front fills the main mix. Then slide MC → AUX 7 up.',
     },
     seeing: [
-      'Three matrix buses, each a separate output: MX 2 · FRONT FILLS, MX 3 · LOBBY and MX 4 · RECORDING. Each lists what reaches it.',
+      'Three matrix buses, each a separate output: MX 2 · FRONT FILLS, MX 3 · LOBBY and MX 4 · RECORDING. The AUX 7 · ANNOUNCE bus is shown too. Each bus lists what reaches it.',
       'FILLS TAKE, LOBBY TAKES and REC TAKES name the buses each matrix is taking. MC → AUX 7 shows the announce mic’s send.',
     ],
     control: [
@@ -1148,7 +1148,7 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
       'Open CONSOLE to see the announce mic, the vocal and the kick, with their L/R and Aux 7 cells.',
     ],
     changes: [
-      'A matrix mixes finished BUSES, not single channels, into a further output with its own level. So the fills, lobby and recorder follow every house move.',
+      'A matrix mixes finished BUSES, not single channels, into a further output with its own level. So the fills, lobby and recorder follow every change to the house mix.',
       'The lobby takes MAIN plus AUX 7, so the announce mic arrives there twice: louder than the rest.',
     ],
     teaches: [
@@ -1164,10 +1164,10 @@ export const SS_ROUTE_GUIDES: Record<string, ScreenGuide> = {
   'Output patching': {
     intro: {
       learning: 'Why every console output has to leave the right stagebox socket, and what the room hears when a bus lands on the wrong loudspeaker.',
-      start: 'Slide SOCKET to the first line output and read its tape and where its cable runs. Use BUS to choose what feeds it, and watch FED FROM turn green or red.',
+      start: 'Slide SOCKET to the first line output and read where its cable runs. Use BUS to choose what feeds it, and watch FED FROM turn green or red.',
     },
     seeing: [
-      'The stagebox’s seven line outputs. Above each socket is a strip of tape naming its bus, and you can see where its cable runs.',
+      'The stagebox’s seven line outputs. Above each socket is a strip of tape that names its bus once you patch one, and below the socket you can see where its cable runs.',
       'Nothing is patched yet. SOCKET names the output you’ve picked, FED FROM shows the bus feeding it, and PATCHED says how many sockets are left to patch.',
     ],
     control: [
@@ -1196,19 +1196,19 @@ export const SS_OPERATE_GUIDES: Record<string, ScreenGuide> = {
   'Power-up sequence': {
     intro: {
       learning: 'Why a system powers up in order: stage devices and console first, amplifiers last, so every turn-on thump happens before anything can pass it to a loudspeaker.',
-      start: 'Tap STEP and choose what to switch on first. Watch ORDER: if it reads WRONG, read which step must come first, tap RESET and try again.',
+      start: 'Tap STEP and choose the step that comes first. Watch ORDER: if it reads WRONG, read which step must come first, tap RESET and try again.',
     },
     seeing: [
       'The whole system starts dark: stage devices, console, processor, amplifiers and loudspeakers. Each device shows ● ON as you switch it on.',
       'POWER UP · YOUR ORDER lists the steps you’ve taken. STEPS says how many are left, LAST names the latest, ORDER says whether it’s safe, and LIT says how many devices are on.',
     ],
     control: [
-      'Tap STEP and pick the next thing to switch on. You choose the order; ORDER tells you whether it’s safe.',
+      'Tap STEP and pick the next step. You choose the order; ORDER tells you whether it’s safe.',
       'RESET appears once you’ve started. Tap it to clear your order and begin again.',
     ],
     changes: [
       'Tap a step too early and ORDER reads WRONG, naming the step it must come after.',
-      'In the right order, each turn-on thump goes into a system that can’t pass it on. The amplifiers wake last, into silence.',
+      'In the right order, each turn-on thump goes into a system that can’t pass it on. The amplifiers come on last, when everything before them is already on and quiet.',
     ],
     teaches: [
       'Power up from the source end: stage devices and console first, then processing, and amplifiers or powered boxes last.',
@@ -1217,7 +1217,7 @@ export const SS_OPERATE_GUIDES: Record<string, ScreenGuide> = {
     ],
     tryThis: [
       'Tap “Verify routing — amps OFF”, then “Amps and powered boxes”: ORDER reads WRONG. Read why, RESET, and go again.',
-      'Before each tap, ask which device would be listening if this one thumped.',
+      'Before each tap, ask which devices that are already on could pass a thump from this one to the loudspeakers.',
     ],
   },
   'Line check': {
@@ -1236,9 +1236,9 @@ export const SS_OPERATE_GUIDES: Record<string, ScreenGuide> = {
       'MARK OK or MARK FAULT records your verdict. Decide from the two readings, not from a hunch.',
     ],
     changes: [
-      'On an input, LED lit but meter flat means the signal reaches the stagebox but not the channel: the input patch. LED dark means nothing arrives: the cable or the source.',
-      'On an output, signal present but the wrong feed playing means the output patch.',
-      'A wrong mark says “Read it again”. Three of these lines are faults.',
+      'On an input, LED lit but meter flat means the signal reaches the stagebox but not the channel, so suspect the input patch. LED dark means nothing arrives, so suspect the cable or the source.',
+      'On an output, signal present but the wrong feed playing means the output patch is wrong.',
+      'A wrong mark says “Read it again”. Three of these lines have faults.',
     ],
     teaches: [
       'A line check tests one path at a time before the band arrives, so faults turn up in a quiet room, not mid-show.',
@@ -1247,7 +1247,7 @@ export const SS_OPERATE_GUIDES: Record<string, ScreenGuide> = {
     ],
     tryThis: [
       'Probe Ch 5 · Keys DI: STAGEBOX LED LIT, CH METER FLAT. Decide what that pattern means before you mark it.',
-      'Probe Ch 7 · Backing vocal: the LED stays DARK. Which part of the path is left?',
+      'Probe Ch 7 · Backing vocal: the LED stays DARK. Which part of the path could be at fault?',
     ],
   },
   'Establish gain structure': {
@@ -1285,16 +1285,16 @@ export const SS_OPERATE_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       'The stage shows the wedge you picked, with its mic’s pickup pattern. Three wedges start in the live angle; Wedge 3 · Bass already sits in the null.',
-      'The readouts show every wedge’s send, W1 SINGER, W2 GUITAR, W3 BASS and W4 DRUMS, with a ! on any wedge that is ringing.',
+      'The readouts show the SEND level of all four wedges: W1 SINGER, W2 GUITAR, W3 BASS and W4 DRUMS. A ! marks any wedge that is ringing.',
     ],
     control: [
       'WEDGE picks the wedge you’re ringing out.',
       'SEND sets that wedge’s level, from −30 to +6 dB.',
-      'POSITION moves it: In the live angle, where the mic still hears it, or In the null, where the mic hears it least.',
+      'POSITION moves the wedge: “In the live angle”, where the mic still hears it, or “In the null”, where the mic hears it least.',
       'NOTCH cuts the frequency that rings.',
     ],
     changes: [
-      'In this lab a wedge in the live angle rings 12 dB sooner. The null buys those 12 dB back; a notch buys only 4 more.',
+      'In this lab, a wedge in the live angle starts to ring at a SEND level 12 dB lower than a wedge in the null. Moving it into the null gives you those 12 dB back; a notch gives you only 4 dB more.',
       'Every wedge starts at −18 dB. Your goal is every wedge at −6 dB or louder, with none ringing.',
     ],
     teaches: [
@@ -1309,11 +1309,11 @@ export const SS_OPERATE_GUIDES: Record<string, ScreenGuide> = {
   },
   'Shutdown and documentation': {
     intro: {
-      learning: 'Why power-down mirrors power-up: outputs muted, then amplifiers off first, so nothing switched off later can thump through them. And why the show gets written down.',
-      start: 'Tap STEP and choose what to switch off first. If ORDER reads WRONG, read why, tap RESET and try again. Then open DOCUMENT.',
+      learning: 'Why power-down mirrors power-up: you mute the outputs, then switch off the amplifiers before any other device, so nothing switched off later can thump through them. And why you write the setup down.',
+      start: 'Tap STEP and choose what to do first. If ORDER reads WRONG, read why, tap RESET and try again. Then open DOCUMENT.',
     },
     seeing: [
-      'The whole system starts on. Each device shows ○ OFF as you switch it off.',
+      'At the start, the whole system is on. Each device shows ○ OFF as you switch it off.',
       'POWER DOWN · YOUR ORDER lists your steps. STEPS says how many are left, LAST names the latest, ORDER says whether the order is safe, and DARK says how many devices are off.',
     ],
     control: [
@@ -1322,7 +1322,7 @@ export const SS_OPERATE_GUIDES: Record<string, ScreenGuide> = {
       'RESET clears your order so you can start again.',
     ],
     changes: [
-      'Power-down is the mirror of power-up: mute the outputs, then switch the amplifiers off FIRST.',
+      'Power-down is the mirror of power-up: mute the outputs, then switch off the amplifiers before any other device.',
       'With the amplifiers already off, a thump from any device switched off later has no way to reach a loudspeaker.',
     ],
     teaches: [
@@ -1370,7 +1370,7 @@ function faultGroup(title: string, t: FaultGroupText): ScreenGuide {
     ],
     changes: [
       t.healthy,
-      'GRADE gives ✓ for the right diagnosis and ✓✓ when every probe also went forward. A backward probe is recorded, but not as a forward walk.',
+      'GRADE gives ✓ for the right diagnosis, and ✓✓ when you also walked forward from the starting station to the fault. If you jump backward, a right answer still earns ✓, but not ✓✓.',
     ],
     teaches: t.teaches,
     tryThis: t.tryThis,
@@ -1400,7 +1400,7 @@ export const SS_TROUBLESHOOT_GUIDES: Record<string, ScreenGuide> = {
       'Swapping boxes at random wastes time and can hide the real cause; a reading proves it.',
     ],
     tryThis: [
-      'In the example, point to the station where the reading changes, then check it against the sentence above the map.',
+      'In the example, tap the station where the reading changes, then read the line under the map to see if you found it.',
       'Say where a walk should start for “one vocal is dead, the band is fine”.',
     ],
   },
@@ -1410,24 +1410,24 @@ export const SS_TROUBLESHOOT_GUIDES: Record<string, ScreenGuide> = {
       start: 'Tap CASE to put a fault on the bench and read its symptom. PROBE the starting station first, then walk forward one station at a time.',
     },
     blurb: 'nothing at all, or nothing from one place. Your job is to find where the signal stops.',
-    probe: 'PROBE: read a station, or tap it on the map. Each probe shows what a technician would find there: signal, or NO SIGNAL.',
+    probe: 'PROBE: read a station, or tap it on the map. Each probe shows what a technician would find there: OK, NO SIGNAL, or INTERMITTENT when the signal comes and goes.',
     fault: 'FAULT: name the fault once you’ve seen where the signal disappears.',
-    healthy: 'Here, healthy means signal is present. Once one station reads NO SIGNAL, every station after it will too, so only the first one matters.',
+    healthy: 'Here, healthy means the signal is present and steady. The first station that isn’t healthy marks the fault. Later stations can read OK again when other sound still passes through them.',
     teaches: [
-      'A dead signal stops at one point, and everything downstream goes silent with it. Look for a station that reads NO SIGNAL right after one that reads OK.',
+      'A signal goes dead at one point and is missing from there on. Look for the first station that doesn’t read OK.',
       'When only one source is dead, the parts it shares with the others are already proven, so the fault is on the path that source uses alone.',
     ],
     tryThis: [
       'Open a case and read the symptom. Before you probe, say which stations it already clears, then probe the starting station first.',
-      'Stop at the first NO SIGNAL that follows an OK and name the fault. Compare your probe count with the minimum in the verdict.',
+      'Stop at the first reading that isn’t OK and name the fault. Then compare your probe count with the minimum shown under THE WALK.',
     ],
   }),
   'Level, noise and distortion': faultGroup('Level, noise and distortion', {
     intro: {
-      learning: 'How clipping, hum and over-compression enter at one stage and travel on to every stage after it, and how a forward walk finds where it starts.',
-      start: 'Open a CASE and read whether it’s clipping, hum, squash or a rattle. PROBE the starting station, then walk forward until a reading turns dirty.',
+      learning: 'How clipping, hum and over-compression enter at one stage and travel on to every stage after it, and how a forward walk finds where they start.',
+      start: 'Open a CASE and read the symptom: is it clipping, hum, squash (the sound pressed flat) or a rattle? PROBE the starting station, then walk forward until a reading turns dirty.',
     },
-    blurb: 'it plays, but wrong. Clipping, hum, squash (the sound pressed flat) or a rattle.',
+    blurb: 'the system plays, but it sounds wrong. You may hear clipping, hum, squash (the sound pressed flat) or a rattle.',
     probe: 'PROBE: read a station, or tap it on the map, to see what a technician would find there. Ask: is it clean, and at a sensible level?',
     fault: 'FAULT: name the fault once you’ve found the first station where the sound goes wrong.',
     healthy: 'Here the signal is present everywhere, so the question is quality. Distortion or hum added at one station rides along to every station after it. So the first dirty reading matters, not the worst one.',
@@ -1448,38 +1448,38 @@ export const SS_TROUBLESHOOT_GUIDES: Record<string, ScreenGuide> = {
     blurb: 'the signal exists and arrives somewhere, just not where it should. Your job is to find where it takes the wrong turn.',
     probe: 'PROBE: read a station, or tap it on the map. Ask two things at each: is there signal, and is it the right signal for this path?',
     fault: 'FAULT: name the fault once you’ve found where the signal leaves its proper path.',
-    healthy: 'A routing fault can show healthy signal at a station that should be getting something else. The first station carrying the wrong thing marks the fault.',
+    healthy: 'A routing fault can show healthy signal at a station that should be getting something else, or NO SIGNAL at a station the signal never reached. The first station with the wrong signal, or none, marks the fault.',
     teaches: [
       'In a routing fault nothing is broken. The signal is healthy, but a send, an assignment or a patch points it to the wrong place.',
-      'Swapping cables or boxes won’t fix it. Following where the signal is meant to go, and checking where it actually goes, will.',
+      'Swapping cables or boxes won’t fix it. Work out where the signal is meant to go, then check where it actually goes. The fault is where the two stop matching.',
     ],
     tryThis: [
       'Open a case and read the symptom. Say where the signal is supposed to go, then probe the starting station first.',
-      'At each station, ask whether it carries the right signal. Name the fault at the first wrong one and compare your probe count with the minimum.',
+      'At each station, ask whether it carries the right signal. Name the fault at the first wrong one, then compare your probe count with the minimum shown under THE WALK.',
     ],
   }),
   'Time, polarity and crossover': faultGroup('Time, polarity and crossover', {
     intro: {
-      learning: 'Why loudspeakers that each work can still fight each other through timing, polarity or crossover errors, and how a walk finds which piece disagrees.',
-      start: 'Open a CASE and read the symptom. Ask which two parts of the system must agree, then PROBE the starting station and walk forward.',
+      learning: 'Why loudspeakers that each work can still fight each other through timing, polarity or crossover errors, and how a walk finds which part is wrong.',
+      start: 'Open a CASE and read the symptom. Ask which two parts of the system must match in time, polarity or crossover setting, then PROBE the starting station and walk forward.',
     },
-    blurb: 'everything is present, but the pieces disagree with each other. Your job is to find which piece is out of step.',
+    blurb: 'every signal is present, but two parts of the system don’t match. Your job is to find which one is set or connected wrong.',
     probe: 'PROBE: read a station, or tap it on the map. Compare each reading with what the system needs, not just whether sound is there.',
-    fault: 'FAULT: name the fault once you’ve found the reading that disagrees.',
-    healthy: 'Every station can pass signal and still be wrong. A delay that’s off, a flipped polarity or a wrong crossover makes loudspeakers cancel or pile up instead of joining. The first reading that disagrees marks the fault.',
+    fault: 'FAULT: name the fault once you’ve found the reading that doesn’t match what the system needs.',
+    healthy: 'Every station can pass signal and still be wrong. A wrong delay time, a flipped polarity or a wrong crossover makes the loudspeakers’ sound cancel or pile up instead of blending. The first reading that looks wrong marks the fault.',
     teaches: [
-      'Two loudspeakers playing the same sound only add up when they arrive in time and in the same polarity. Out of step, they cancel, often around the crossover.',
+      'When two loudspeakers play the same sound, it adds up fully only when it arrives from both at the same time and in the same polarity. Out of step, it cancels at some frequencies, often around the crossover.',
       'A crossover splits the signal by frequency. Set wrong, it leaves a gap or a pile-up between the subs and the tops.',
     ],
     tryThis: [
-      'Open a case and read the symptom. Say which two parts of the system have to agree, then probe the starting station first.',
-      'Probe forward until a reading disagrees with what the system needs, then name the fault. Check it against the verdict’s minimum probe count.',
+      'Open a case and read the symptom. Say which two parts of the system have to match, then probe the starting station first.',
+      'Probe forward until a reading doesn’t match what the system needs, then name the fault. Compare your probe count with the minimum shown under THE WALK.',
     ],
   }),
   'Digital, network and acoustic': faultGroup('Digital, network and acoustic', {
     intro: {
       learning: 'How clicks, dropouts and a ring each point to a different kind of fault, and why a careful walk proves the cause where swapping boxes only hides it.',
-      start: 'Open a CASE and decide whether it’s clicks, dropouts or a ring. PROBE the starting station, then walk forward until a reading changes.',
+      start: 'Open a CASE and decide whether the problem is clicks, dropouts or a ring. PROBE the starting station, then walk forward until a reading isn’t healthy.',
     },
     blurb: 'clicks, dropouts or a ring. Your job is to find where the trouble starts.',
     probe: 'PROBE: read a station, or tap it on the map. A click can come and go, so trust each reading over what you think you heard.',
@@ -1487,12 +1487,12 @@ export const SS_TROUBLESHOOT_GUIDES: Record<string, ScreenGuide> = {
     healthy: 'Clicks and dropouts mean the digital stream is being interrupted. A ring means sound is looping back into a microphone. Each starts at one station. The first reading that isn’t healthy marks the fault.',
     teaches: [
       'Digital and network faults often come and go, so a station-by-station reading proves more than listening.',
-      'They’re solved by a careful walk, not by swapping boxes. A swap can make a fault vanish for a while without showing its cause.',
+      'You solve these faults with a careful walk, not by swapping boxes. A swap can make a fault vanish for a while without showing its cause.',
       'A ring is feedback: the loop from microphone to loudspeaker and back has too much gain at one frequency.',
     ],
     tryThis: [
       'Open a case: clicks, dropouts or a ring? Say which part of the system each one points to, then probe the starting station.',
-      'Don’t swap anything. Walk forward until a reading changes, name the fault, and compare your probe count with the minimum in the verdict.',
+      'Don’t swap anything. Walk forward until a reading isn’t healthy, name the fault, and compare your probe count with the minimum shown under THE WALK.',
     ],
   }),
 };

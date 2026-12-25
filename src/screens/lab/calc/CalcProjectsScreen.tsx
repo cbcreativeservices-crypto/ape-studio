@@ -198,7 +198,7 @@ export function CalcProjectsScreen() {
       // project in the list with nothing said.
       () =>
         void workflowStore.deleteProject(p.id).then((ok) => {
-          if (!ok) return notify('Not deleted', 'That could not be removed from this device. Nothing was changed — try again.');
+          if (!ok) return notify('Not deleted', 'The item could not be removed from this device. Nothing was changed — try again.');
           reload();
         }),
       { destructive: true },
@@ -492,8 +492,8 @@ export function CalcProjectsScreen() {
               <Text style={styles.addBtnText}>＋ ADD VALUE</Text>
             </Pressable>
             <Text style={styles.caption}>
-              Rows without a label or a valid number are skipped on save. Workflows only offer a
-              project value to inputs of the SAME kind — a power never fills a voltage.
+              Rows without a label or a valid number are skipped when you save. Workflows only offer a
+              project value to inputs of the SAME kind: a power value never goes into a voltage box.
             </Text>
           </>
         </ScrollView>

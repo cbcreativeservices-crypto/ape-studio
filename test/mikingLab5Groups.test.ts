@@ -20,6 +20,7 @@
  *   • vocal starting points measured from the lips and aimed at the mouth;
  *   • the lessons validate, serve the eight pages, follow the item rules,
  *     carry no research name; Lab 5 lists them (no total hard-coded).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -171,7 +172,7 @@ describe('3:1 — one definition: mic to mic, against the larger mic-to-singer d
     assert.ok(E02_31.ok && E02_31.ratio > 10);
     const s = lessonById('E02')!.scenarios.find((q) => q.id === 'bv.31')!;
     assert.match(s.correct, /from each other$/);
-    assert.ok(s.options.some((o) => /from each other singer/.test(o)) && s.correct !== s.options.find((o) => /singer/.test(o)), 'the old wording is the distractor');
+    assert.ok(s.options.some((o) => /from the next singer/.test(o)) && s.correct !== s.options.find((o) => /singer/.test(o)), 'the old wording is the distractor');
   });
   it('E05: two area mics 9 ft apart pass; three at the 6 ft church spacing do not (D-CH1, said in the setup)', () => {
     assert.ok(E05_31.two.ok, `two: ${E05_31.two.ratio.toFixed(2)}`);

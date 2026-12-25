@@ -90,7 +90,7 @@ export function TraceSvg({ wave, durMs, height = 120, a11y, w, h }: { wave: Floa
         {ticks.map((t, i) => (
           <SvgText key={t} x={tx(t)} y={H - 5} fontSize={10} fill={colors.textMuted} textAnchor={i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle'} fontFamily={F}>{i === ticks.length - 1 ? `${t} ms` : `${t}`}</SvgText>
         ))}
-        <SvgText x={W - 10} y={11} fontSize={9} fill={colors.textMuted} textAnchor="end" fontFamily={F}>dashed = full scale (the loudest a recorder takes)</SvgText>
+        <SvgText x={W - 10} y={11} fontSize={9} fill={colors.textMuted} textAnchor="end" fontFamily={F}>dashed = full scale (the loudest a recorder can take)</SvgText>
       </Svg>
     </View>
   );

@@ -11,7 +11,7 @@ export const GUIDE: MixingGuide = {
   "title": "Lo-fi / Chillhop",
   "expects": "Listeners want a steady, warm, nostalgic mood that never demands attention: dusty jazz or soul chords, vinyl crackle, rain, a lazy behind-the-beat groove.",
   "glance": {
-    "origin": "Instrumental hip-hop beat scenes of the late 1990s–2000s (J Dilla and Madlib in the US, Nujabes in Tokyo); grew into a streaming genre from about 2013–2017, driven by a French 24/7 livestream and a Rotterdam label",
+    "origin": "Instrumental hip-hop beat scenes of the late 1990s–2000s (J Dilla and Madlib in the US, Nujabes in Tokyo); grew into a streaming genre from about 2013–2017, driven by the French 24/7 livestream now called Lofi Girl and the Rotterdam label Chillhop Music",
     "tempo": "70–95 BPM (some chillhop up to 100), heavily swung 16ths",
     "ensemble": "Solo producer with sampler/laptop; live sets 1–2 people (sampler + keys), occasionally a 3–5 piece band (keys, guitar, bass, drums, horn)",
     "priority": "The warm, swung drum-and-keys pocket: a soft, round kick and dusty snare under a mellow, filtered chord loop, with nothing harsh",
@@ -55,7 +55,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "label": "Occasional live adds:",
+      "label": "Occasional live additions:",
       "text": "saxophone, flute, trumpet, vocal chops.",
       "bullet": true
     }
@@ -67,7 +67,7 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Lo-fi has small macro-dynamics: sections differ by 2–5 dB, mostly through filtering and arrangement drops rather than level jumps. Micro-dynamics are deliberately softened: transients are rounded by saturation, tape and gentle compression so the track can sit under conversation or concentration. Preserve the gentle swell of a breakdown into the full groove, but control spikes (snare hits, sample pops, a loud vocal chop). Consistency across a playlist matters more than in almost any other genre; a track that jumps 3 dB louder than its neighbors breaks the spell."
+      "text": "Lo-fi has small macro-dynamics: sections differ by 2–5 dB, mostly through filtering and arrangement drops rather than level jumps. Micro-dynamics are deliberately softened: transients are rounded by saturation, tape and gentle compression so the track can stay in the background while people talk or concentrate. Preserve the gentle swell of a breakdown into the full groove, but control spikes (snare hits, sample pops, a loud vocal chop). Consistency across a playlist matters more than in almost any other genre; a track that jumps 3 dB louder than its neighbors breaks the spell."
     }
   ],
   "balance": [
@@ -103,7 +103,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Keys / chord loop (electric piano, piano)",
-        "cut": "HPF 150–200 Hz; LPF 1.5–4 kHz (12 dB/oct), opened for breakdown lift",
+        "cut": "HPF 150–200 Hz; LPF 1.5–4 kHz (12 dB/oct), opened up as the groove returns after a breakdown",
         "boost": "+1–2 dB at 400–800 Hz (warmth)",
         "notes": "The classic “muffled” loop; automate cutoff for movement"
       },
@@ -111,7 +111,7 @@ export const GUIDE: MixingGuide = {
         "source": "Bass (upright/electric)",
         "cut": "HPF 35 Hz; −2 dB at 250 Hz",
         "boost": "+2 dB at 80–100 Hz; small lift at 700 Hz–1 kHz for laptop audibility",
-        "notes": "Sine subs need harmonics (saturation) to read on small speakers"
+        "notes": "Sine subs need harmonics (from saturation) to be heard on small speakers"
       },
       {
         "source": "Guitar",
@@ -135,7 +135,7 @@ export const GUIDE: MixingGuide = {
         "source": "Master",
         "cut": "HPF 25–30 Hz; optional gentle high shelf, −1 to −3 dB above 10–12 kHz",
         "boost": " — ",
-        "notes": "Master-bus top roll-off is a common genre choice"
+        "notes": "Rolling off the top end on the master bus is common in this style"
       }
     ],
     "notes": []
@@ -201,7 +201,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Many producers deliberately over-compress the 2-bus or run the whole beat through a compact sampler’s built-in compressor; aim for warmth and density, not audible pumping. Parallel drum compression (8:1, 8–10 dB, blended 20–30%) adds weight to quiet breaks. Gates are rarely used; noise and bleed are part of the sound. Keep master limiting to 1–3 dB of gain reduction."
+        "text": "Many producers deliberately over-compress the mix bus or run the whole beat through a compact sampler’s built-in compressor; aim for warmth and density, not audible pumping. Parallel drum compression (8:1, 8–10 dB, blended 20–30%) adds weight to quiet breaks. Gates are rarely used; noise and bleed are part of the sound. Keep master limiting to 1–3 dB of gain reduction."
       }
     ]
   },
@@ -247,7 +247,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Chorus / phaser / rotary",
         "appliedTo": "Electric piano, guitar",
         "setting": "0.3–0.8 Hz rate, low depth",
-        "amount": "Part of the tone"
+        "amount": "Enough to be part of the tone"
       }
     ],
     "notes": [
@@ -258,17 +258,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "Most lo-fi is instrumental; voices arrive as film or anime dialogue snippets, chopped soul vocals, or soft hums. Treat them as instruments: band-limited, 3–6 dB behind the loop, often with delay tails. Chillhop and lo-fi songs with singers (bedroom-pop crossover) want an intimate, close, breathy vocal: condenser at 15–20 cm, light pitch correction that stays inaudible, gentle saturation, a short plate, and a double or harmony tucked 8–12 dB under. Rapped verses over lo-fi beats (in the Madlib/Nujabes tradition) sit forward and dry with a slap of 80–120 ms. Live, use a warm dynamic or handheld condenser and avoid bright presence boosts; intelligibility comes from a clean 1–3 kHz, not from 8 kHz sizzle. Clear sample rights for spoken-word and vocal snippets before release."
+      "text": "Most lo-fi is instrumental; voices arrive as film or anime dialogue snippets, chopped soul vocals, or soft hums. Treat them as instruments: band-limited, 3–6 dB behind the loop, often with delay tails. Chillhop and lo-fi songs with singers (bedroom-pop crossover) want an intimate, close, breathy vocal: condenser at 15–20 cm, light pitch correction that stays inaudible, gentle saturation, a short plate, and a double or harmony tucked 8–12 dB under. Rapped verses over lo-fi beats (in the Madlib/Nujabes tradition) sit forward and dry with a slapback delay of 80–120 ms. Live, use a warm dynamic or handheld condenser and avoid bright presence boosts; intelligibility comes from a clean 1–3 kHz, not from 8 kHz sizzle. Clear sample rights for spoken-word and vocal snippets before release."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Lo-fi shows run from café and record-store sets (75–85 dBA) to club and festival beat sets (90–98 dBA LAeq,15min), with C-weighted levels around 100–110 dBC. The crowd often sits or sways; the goal is an immersive, warm level, not a loud one. At 90 dBA and above people must raise their voices or shout to talk, so run quieter where they want to chat. Keep C-minus-A under about 15 dB: a sine sub that sounds tame on earbuds can boom in a room, so HPF the PA around 35–40 Hz and watch 50–80 Hz. Samplers often output consumer-level signals (−10 dBV) with noisy floors; take them through good DIs and set gain so the crackle does not become hiss. Peaks rarely need to exceed 105 dBA."
+      "text": "Lo-fi shows run from café and record-store sets (75–85 dBA) to club and festival beat sets (90–98 dBA LAeq,15min), with C-weighted levels around 100–110 dBC. The crowd often sits or sways; the goal is an immersive, warm level, not a loud one. At 90 dBA and above people must raise their voices or shout to talk, so run quieter where they want to chat. Keep the dBC reading less than about 15 dB above the dBA reading: a sine sub that sounds tame on earbuds can boom in a room, so HPF the PA around 35–40 Hz and watch 50–80 Hz. Samplers often output consumer-level signals (−10 dBV) with a high noise floor; take them through good DIs and set the gain so that hiss does not build up on top of the crackle. Peaks rarely need to exceed 105 dBA."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Most releases land at −14 to −10 LUFS-I, with true peak at −1 dBTP (−2 dBTP if louder than −14 LUFS); a few catalog tracks run quieter (−16). Most streaming services normalize to about −14 LUFS, some to −16, so mastering hotter gains nothing and costs the softness the style needs. Because playlists matter so much, match loudness across an album or compilation within about 1 LU. PLR (peak minus loudness) of 8–13 dB and LRA of 3–6 LU are typical; the genre works with little dynamic range but suffers from squashed, clipped transients."
+      "text": "Most releases land at −14 to −10 LUFS-I, with true peak at −1 dBTP (−2 dBTP if louder than −14 LUFS); a few catalog tracks run quieter (−16). Most streaming services normalize to about −14 LUFS, some to −16, so mastering hotter gains nothing and costs the softness the style needs. Because playlists matter so much, match loudness across an album or compilation within about 1 LU. PLR (peak minus loudness) of 8–13 dB and a loudness range (LRA) of 3–6 LU are typical; the genre works with little dynamic range but suffers from squashed, clipped transients."
     }
   ],
   "liveStudio": {
@@ -321,7 +321,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Too much crackle and wow turns warm into seasick; automate textures and test at low listening level.",
+      "text": "Too much crackle and wow turns a warm sound into a seasick one; automate textures and test at a low listening level.",
       "bullet": true
     },
     {
@@ -345,10 +345,10 @@ export const GUIDE: MixingGuide = {
     "Nujabes, “Aruarian Dance”, 2004",
     "Nujabes feat. Cise Starr & Akin, “Feather”, 2005",
     "J Dilla, “Donuts” (album), 2006",
-    "Madvillain, Madvillainy, 2004",
-    "Knxwledge, Hud Dreems, 2015",
-    "Tomppabeats, Harbor LP, 2016",
-    "Various Artists (Chillhop Music), Chillhop Essentials Summer 2016, 2016",
+    "Madvillain, “Madvillainy” (album), 2004",
+    "Knxwledge, “Hud Dreems” (album), 2015",
+    "Tomppabeats, “Harbor LP”, 2016",
+    "Various Artists (Chillhop Music), “Chillhop Essentials Summer 2016”, 2016",
     "potsu feat. shiloh, “I’m Closing My Eyes”, 2017"
   ],
   "empty": []

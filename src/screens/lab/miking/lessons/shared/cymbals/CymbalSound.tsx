@@ -53,7 +53,7 @@ export function arrivalsLooking(model: Pick<InstrumentModel, 'variants' | 'defau
   if (drawn === chosen) return looking;
   const d = model.variants.find((v) => v.id === drawn);
   const name = d?.phrase ?? `the ${(d?.label ?? drawn).toLowerCase()} setup`;
-  return `${looking} · drawn with ${name}: the times belong to it`;
+  return `${looking} · drawn with ${name}; the times are for that setup`;
 }
 
 export function CymbalSoundPage({ lesson, art, answers, onAnswered, onInteractive, interactiveDone, variant, setVariant, hidden }: PageProps) {
@@ -137,7 +137,7 @@ export function CymbalSoundPage({ lesson, art, answers, onAnswered, onInteractiv
       value: (swing + 1) / 2,
       home: 1,
       onChange: (v) => setSwing(Math.round((v * 2 - 1) * 20) / 20),
-      format: () => (Math.abs(swing) < 0.05 ? 'passing through flat' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
+      format: () => (Math.abs(swing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
       formatShort: () => `${Math.round(swing * 100)} %`,
     },
     {
@@ -223,7 +223,7 @@ export function CymbalSoundPage({ lesson, art, answers, onAnswered, onInteractiv
             shape={shape}
             strikeMm={areaR}
             swing={swing}
-            accessibilityLabel={`${X.shapes.looking}, in the shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through flat.' : 'Blue regions move toward you, amber away.'} The stick on the ${area.label.toLowerCase()} moves ${pct} percent of this shape's peak.`}
+            accessibilityLabel={`${X.shapes.looking}, in the shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through rest.' : 'Blue regions move toward you, amber away.'} Under the stick, on the ${area.label.toLowerCase()}, the cymbal moves ${pct} percent of this shape's peak.`}
           />
         ),
         badge: X.shapes.badge,

@@ -77,12 +77,12 @@ export function CompareTable({ items }: { items: CompareItem[] }) {
       ))}
       <Text style={styles.verdict}>
         {sameHz && !sameStudio
-          ? 'Same frequency, different objects — whatever differs in the figures, the tone did not do it.'
+          ? 'Same frequency, different objects, so the tone is not what makes the figures differ.'
           : sameHz
-            ? 'Same frequency. If the figures differ, something about the object differs: read the rows above for which setting.'
+            ? 'Same frequency. If the figures differ, something about the object differs: read the rows above to see which setting it is.'
             : sameStudio
               ? 'Different frequencies on the same kind of object — each figure is one of the object’s own modes.'
-              : 'Different objects at different frequencies — compare the modes, not the notes.'}
+              : 'Different objects at different frequencies — compare which mode each figure shows, not which note was played.'}
       </Text>
     </View>
   );

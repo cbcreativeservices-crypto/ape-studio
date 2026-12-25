@@ -24,7 +24,7 @@ import type { EwGuide } from '../ewWalk';
  *  imported: electronicsGuides.ts imports this file once the lead registers GUIDE_08, and an import back would be a
  *  cycle that leaves both strings undefined while this module runs. */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   pot: { rule: { param: 'view', eq: 'pot' }, hint: 'First, tap VIEW and pick WITH POT.' },
@@ -97,7 +97,7 @@ export const GUIDE_08: EwGuide = {
   finish: FINISH_08,
   screen: {
     intro: {
-      learning: 'How a potentiometer divides a voltage, why the LINEAR and LOG tapers turn differently, and how a source’s own resistance and its load set what arrives.',
+      learning: 'How a potentiometer divides a voltage, why LINEAR and LOG tapers give different voltages at the same setting, and how a source’s own resistance and its load set what arrives.',
       start: 'Drag WIPER to 50 %: OUT reads 500 mV, half the 1 V source. Then tap TAPER and pick LOG: OUT drops to 100 mV.',
     },
     seeing: [
@@ -112,18 +112,18 @@ export const GUIDE_08: EwGuide = {
       'WIPER, TAPER and FAULT work only WITH POT; in DIRECT they are locked.',
     ],
     changes: [
-      'The wiper splits the track into two parts, a voltage divider: more turn, more of the 1 V at OUT.',
+      'The wiper splits the track into two parts that form a voltage divider. The higher you set WIPER, the more of the 1 V reaches OUT.',
       'On LOG, half the turn gives only a tenth of the voltage; on LINEAR, half.',
       'A load draws current through the source’s own resistance and the track, so OUT falls.',
       'OPEN WIPER with no load gives no reading; with a load fitted, OUT reads 0 V.',
     ],
     teaches: [
       'A potentiometer is a voltage divider that turns.',
-      'A log taper spreads loudness more evenly across the knob, as hearing judges by ratios.',
-      'Bridging, a load many times the source resistance, keeps nearly all the voltage; matching loses half.',
+      'A log taper spreads loudness more evenly across the knob, because our hearing judges loudness by ratios.',
+      'Bridging, a load many times the source resistance, keeps nearly all the voltage. Matching, a load equal to the source resistance, loses half.',
     ],
     tryThis: [
-      'WITH POT, LOAD OPEN, WIPER 50 %: OUT reads 500 mV. Set LOAD to 10 kΩ: OUT falls to 400 mV, as the load pulls on the lower half of the track.',
+      'WITH POT, LOAD OPEN, WIPER 50 %: OUT reads 500 mV. Set LOAD to 10 kΩ: OUT falls to 400 mV, because the load is now in parallel with the lower half of the track.',
       'DIRECT with SOURCE 10 kΩ: LOAD 10 kΩ reads 500 mV, LEVEL −6.02 dB; LOAD 100 kΩ reads 909.1 mV, LEVEL −0.83 dB.',
       'FAULT DIRTY WIPER on TAPER LINEAR: at WIPER 47 % OUT shows no reading; at 50 % it reads 500 mV again.',
     ],

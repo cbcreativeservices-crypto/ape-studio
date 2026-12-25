@@ -17,6 +17,8 @@
  *      the app, nothing listens to a microphone or measures a real room — so
  *      neither header shows AccuracyNote; the playback honesty it carried is
  *      in the home guide.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -163,13 +165,13 @@ describe('2. each guide quotes its screen’s real names', () => {
     eq: [...DRILL, 'SOURCE', 'Synth', 'Piano', 'Guitar', 'Boost', 'Cut', 'Is B boosted or cut?', 'wide bell (Q 1.4)', 'narrow bell (Q 4.0)', 'SEE IT'],
     band: [...DRILL, 'Which band changed from A to B?', 'Sub Bass', 'Low Mid', 'Upper Mid', 'Presence', 'Brilliance', 'Air', 'BASS', 'BRILL', 'SOURCE', 'CLOSE', 'My playback can’t reproduce sub-bass'],
     noise: [...DRILL, 'What are you hearing?', 'Which clip is pink noise?', 'Sawtooth', 'Triangle', 'SPECTRUM', '−6 dB/oct'],
-    defect: [...DRILL, 'What problem do you hear?', 'What problem is hiding in the program?', 'Hum', 'Hiss', 'Click', 'Distortion', 'Clipping', 'Dropout', 'Ground loop (emulation)', 'Buzz', 'Crackle', 'Pop', 'Digital glitch', 'RF interference (emulation)', 'SPECTRUM', 'WAVEFORM'],
+    defect: [...DRILL, 'What problem do you hear?', 'What problem is hiding in the music?', 'Hum', 'Hiss', 'Click', 'Distortion', 'Clipping', 'Dropout', 'Ground loop (emulation)', 'Buzz', 'Crackle', 'Pop', 'Digital glitch', 'RF interference (emulation)', 'SPECTRUM', 'WAVEFORM'],
     stereo: [...DRILL, 'HEADPHONES REQUIRED', 'I’M ON HEADPHONES', 'What is this stereo image doing?', 'Left', 'Right', 'Centered (mono)', 'Wide', 'Narrow', 'Out of phase', 'Which clip is wider?', 'GONIOMETER', 'M up · S across', 'corr'],
     loudness: ['NEXT TRIAL ›', 'FINISH · SEE WHAT’S LEFT ›', 'Which is louder?', 'By about how much do A and B differ?', 'A is louder', 'B is louder'],
     delay: [...DRILL, 'About how long is the delay?', 'WAVEFORM'],
     reverb: [...DRILL, '(emulation)', 'Short', 'Medium', 'Long', 'Room', 'Hall', 'Plate', 'Chamber', 'Spring', 'Bright', 'Dark', 'WAVEFORM', 'SPECTRUM'],
     compression: [...DRILL, 'None', 'Light', 'Moderate', 'Heavy', 'Pumping', 'WAVEFORM'],
-    pitch: [...DRILL, 'Which note is higher?', 'What interval is A up to B?', 'Unison', 'Perfect 5th', 'Octave', 'Major 3rd', 'Perfect 4th', 'Major 2nd', 'Minor 3rd', 'Major 6th', 'SPECTRUM'],
+    pitch: [...DRILL, 'Which note is higher?', 'What is the interval from A up to B?', 'Unison', 'Perfect 5th', 'Octave', 'Major 3rd', 'Perfect 4th', 'Major 2nd', 'Minor 3rd', 'Major 6th', 'SPECTRUM'],
     polarity: [...DRILL, 'Which sum is fuller?', 'Normal sum', 'Polarity flipped', 'Partial cancellation', 'SPECTRUM'],
     comb: [...DRILL, 'linear Hz', ' ÷ ', 'X is A', 'X is B'],
     clipping: [...DRILL, 'How clipped is this?', 'Clean', 'Mild', 'Moderate', 'Severe', 'SPECTRUM', 'WAVEFORM'],
@@ -397,7 +399,7 @@ describe('3. every number the guides state is what the screen prints', () => {
     const M = code('src/features/ear/modules/pitch.ts');
     assert.match(M, /const HL_STEPS = \[12, 7, 4, 2, 1\];/);
     assert.match(M, /const root = 110 \* Math\.pow\(2, rng\(\) \* 2\);/, '110–440 Hz');
-    const deck = (lvl: number) => ans(find('pitch', lvl, (t) => t.question === 'What interval is A up to B?'));
+    const deck = (lvl: number) => ans(find('pitch', lvl, (t) => t.question === 'What is the interval from A up to B?'));
     assert.deepEqual(deck(1), ['Unison', 'Perfect 5th', 'Octave']);
     assert.deepEqual(deck(2), ['Unison', 'Major 3rd', 'Perfect 4th', 'Perfect 5th', 'Octave']);
     assert.deepEqual(deck(3), ['Unison', 'Major 2nd', 'Minor 3rd', 'Major 3rd', 'Perfect 4th', 'Perfect 5th', 'Major 6th', 'Octave']);
@@ -409,7 +411,7 @@ describe('3. every number the guides state is what the screen prints', () => {
       const t = mod('polarity').makeTrial(1, s);
       const peaks = t.clips.map((c) => Math.max(...Array.from(c.buf as Float32Array, Math.abs)));
       assert.equal(peaks.filter((p) => p === 0).length, 1, 'exactly one clip is digital silence');
-      assert.equal(t.question, 'Two mic copies, summed twice. Which sum is fuller?');
+      assert.equal(t.question, 'The same two mic copies, summed two ways. Which sum is fuller?');
     }
     const T = code('src/features/ear/modules/time.ts');
     assert.match(T, /const offsetMs = level === 1 \? 0 : level === 2 \? 0\.2 : 0\.5;\s*const mismatchDb = level >= 3 \? -3 : 0;/);
@@ -573,11 +575,11 @@ describe('6. vetted review fixes (2026-10-31): each claim re-proved from the cod
   });
   it('Pitch: notes stop at 16 harmonics, so only B’s peaks up to A’s highest line up', () => {
     assert.match(code('src/features/ear/earDsp.ts'), /const maxK = Math\.min\(16, Math\.floor\(SR \/ 2 \/ f0\)\);/);
-    assert.ok(tryOf('pitch').includes('up to A’s highest peak, each peak of B lands on every second peak of A'));
+    assert.ok(tryOf('pitch').includes('up to A’s highest peak, B’s peaks land on every second peak of A'));
   });
   it('Stereo: “single” centered source; the Wide cloud matches the screen caption', () => {
     const SP6 = code('src/features/ear/modules/spatial.ts');
-    assert.ok(SP6.includes('a single centered source IS mono'));
+    assert.ok(SP6.includes('A single centered source is the same thing as mono'));
     assert.ok(SP6.includes('Cloud = wide'));
     assert.ok(GUIDES.stereo.teaches.join(' ').includes('A single centered source is mono'));
     assert.ok(GUIDES.stereo.changes[1].includes('turned up (a cloud)'));
@@ -591,13 +593,13 @@ describe('6. vetted review fixes (2026-10-31): each claim re-proved from the cod
       const label = t.clips[silent].label;
       // owner 2026-11-21: American English in learner text (cancelled -> canceled)
       assert.ok(t.seeIt.caption.startsWith(`Clip ${label} canceled to total silence`), t.seeIt.caption);
-      assert.doesNotMatch(t.seeIt.caption, /unmistakable/);
+      assert.doesNotMatch(t.seeIt.caption, /unmistakable|clear hole/);
     }
     // Levels 2–3 keep the hole caption (partial cancellation is real there).
     for (let seed = 1; seed <= 40; seed++) {
       const t = M12.makeTrial(2, seed);
       if (t.seeIt?.kind === 'spectrum' && t.clips.length === 2) {
-        assert.match(t.seeIt.caption, /low-frequency hole is unmistakable/);
+        assert.match(t.seeIt.caption, /clear hole in the low frequencies/);
         break;
       }
     }

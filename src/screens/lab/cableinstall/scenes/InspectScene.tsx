@@ -337,7 +337,7 @@ export function FacilityScene({
   }, []);
   return (
     <View>
-      <Svg width={w} height={h} viewBox="0 0 360 240" accessibilityLabel="Facility inspection scene — use the suspect list below for accessible selection">
+      <Svg width={w} height={h} viewBox="0 0 360 240" accessibilityLabel="Facility inspection scene — use the findings list below to pick a finding without tapping the drawing">
         <Rect x={0} y={0} width={360} height={240} rx={10} fill="#101014" />
         {/* the facility assembles zone by zone, then the runs install
             themselves, then the findings arrive */}
@@ -569,8 +569,8 @@ export function InspectScene({ width, completed, onComplete, onDims, openSources
     if (!active || !activeMistake) return;
     const right = text === activeMistake.correction;
     if (!right) {
-      setMissNote('✕ That correction doesn\u2019t address this finding — check the WHY.');
-      AccessibilityInfo.announceForAccessibility('That correction doesn\'t address this finding — check the WHY.');
+      setMissNote('✕ That correction doesn\u2019t fix this finding. Read the note above the choices and try again.');
+      AccessibilityInfo.announceForAccessibility('That correction doesn\'t fix this finding. Read the note above the choices and try again.');
       return;
     }
     setMissNote(null);
@@ -642,10 +642,10 @@ export function InspectScene({ width, completed, onComplete, onDims, openSources
     <View style={{ gap: 14 }}>
       {phase === 'inspect' ? (
         <>
-          <CiSection title={`WALK THE FACILITY — ${defects.length} FINDINGS TO PROCESS THIS ATTEMPT`}>
+          <CiSection title={`WALK THE FACILITY — ${defects.length} FINDINGS TO CORRECT`}>
             <Text style={styles.lead}>
               Tap a numbered marker (or open the FINDINGS LIST), classify what kind of problem it is, then choose the
-              correction. Pass at {required} of {defects.length} processed. Each attempt draws a different set.
+              correction. You pass when {required} of the {defects.length} findings are corrected. Each attempt gives you a different set.
             </Text>
             {width > 40 ? (
               <ExpandableFigure
@@ -658,8 +658,8 @@ export function InspectScene({ width, completed, onComplete, onDims, openSources
               />
             ) : null}
             <FindCounter found={processedCount} required={required} total={defects.length} />
-            <Pressable onPress={() => setListOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: listOpen }} aria-expanded={listOpen} accessibilityLabel="Findings list — accessible alternative to tapping the drawing">
-              <Text style={styles.listToggle}>{listOpen ? '▾ FINDINGS LIST' : '▸ FINDINGS LIST (accessible alternative)'}</Text>
+            <Pressable onPress={() => setListOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: listOpen }} aria-expanded={listOpen} accessibilityLabel="Findings list. Use it instead of tapping the drawing.">
+              <Text style={styles.listToggle}>{listOpen ? '▾ FINDINGS LIST' : '▸ FINDINGS LIST (instead of tapping the drawing)'}</Text>
             </Pressable>
             {listOpen
               ? defects.map((d, i) => {
@@ -763,7 +763,7 @@ export function InspectScene({ width, completed, onComplete, onDims, openSources
         <Appear>
         <CiSection title={`KNOWLEDGE CHECK — ${quizSolved} / ${quiz.length}`}>
           <Text style={styles.lead}>
-            Scenario judgment, not trivia. Wrong options are real technician mistakes — solve all {quiz.length} to
+            Each question asks you to judge a real job situation. The wrong options are mistakes technicians really make. Solve all {quiz.length} to
             complete the lab.
           </Text>
           {quiz.map((q, qi) => (
@@ -779,8 +779,8 @@ export function InspectScene({ width, completed, onComplete, onDims, openSources
         <Reveal style={styles.doneCard}>
           <Text style={styles.doneHead}>FINAL INSPECTION COMPLETE</Text>
           <Text style={styles.lead}>
-            Inspection signed off and knowledge check passed. Press NEXT for your knowledge profile and the field-check
-            reward — or run another inspection attempt (a different defect draw) below.
+            Inspection signed off and knowledge check passed. Press NEXT for your knowledge profile and the field check, or start another inspection below
+            with a different set of defects.
           </Text>
           <Pressable
             style={styles.retryBtn}
@@ -794,7 +794,7 @@ export function InspectScene({ width, completed, onComplete, onDims, openSources
               setQuizSolved(0);
             }}
             accessibilityRole="button"
-            accessibilityLabel="New inspection attempt with a different defect draw"
+            accessibilityLabel="New inspection attempt with a different set of defects"
           >
             <Text style={styles.retryText}>NEW INSPECTION ATTEMPT ↻</Text>
           </Pressable>

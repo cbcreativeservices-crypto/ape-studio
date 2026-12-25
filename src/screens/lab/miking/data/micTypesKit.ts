@@ -59,7 +59,7 @@ export const KIT_MIC_TYPES: Record<string, MicType> = {
     mount: 'boom',
     examples: SIDE_EX,
     art: 'sideLdc',
-    blurb: 'A larger condenser that hears out of the FACE of its body — aim the face at the kit, not the end. Heavier on a boom: counterweight it. Needs phantom power.',
+    blurb: 'A larger condenser that picks up sound at the FACE of its body, not at the end — aim the face at the kit. Heavier on a boom: counterweight it. Needs phantom power.',
   },
   roomPencil: {
     id: 'roomPencil',

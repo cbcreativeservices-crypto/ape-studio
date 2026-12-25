@@ -4,6 +4,7 @@
  * Calculator Lab. Owner approval (2026-11-14): "Begin fixing all bugs found
  * and do obvious (my decision is not required) fixes as you suggestted in the
  * report." Each block below would have failed before its fix.
+ * wording updated 2026-12-24, text audit.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -80,7 +81,7 @@ describe('Gain Staging', () => {
   });
   it('M8: one search strategy (either end), not forward on the card and backward in the well', () => {
     assert.doesNotMatch(X, /so work back upstream\)/);
-    assert.match(X, /search\n\s*from either end/);
+    assert.match(X, /Inspect ONE device at a time, from either end, and find the FIRST stage\n\s*that clips\./);
   });
   it('M3: the first stage to clip is named in words', () => {
     assert.match(L, /const firstClip = nodes\.find\(\(n\) => n\.stageClipped\) \?\? null;/);
@@ -149,7 +150,7 @@ describe('Cable labs', () => {
     assert.match(s, /<Text style=\{styles\.tag\}>\{s\.tag\}<\/Text>/);
   });
   it('Cable Fundamentals L5: the guide counts the four connections the page shows', () => {
-    assert.match(read('src/screens/lab/cable/cableScreenGuides.ts'), /three separate jobs around one loudspeaker, met in four connections/);
+    assert.match(read('src/screens/lab/cable/cableScreenGuides.ts'), /three separate jobs around one loudspeaker\. Four connections show why/);
   });
   it('Cable Dressing stage 3: the best pick never wears a ✕', () => {
     const r = read('src/screens/lab/cableinstall/scenes/RouteScene.tsx');
@@ -171,7 +172,7 @@ describe('Cable labs', () => {
   });
   it('Connector Selection p6: a failed check explains the red rows in words', () => {
     const b = read('src/screens/lab/connectorselect/pagesB.tsx');
-    assert.match(b, /each is either a real job you left unmarked or an impostor you marked/);
+    assert.match(b, /A red row is either a real job you left unmarked or an impostor you marked/);
   });
 });
 
@@ -346,7 +347,7 @@ describe('Phase 2 · end screens name what is missing; state-neutral WHERE TO ST
     assert.match(read('src/screens/lab/gain/GainModuleScreen.tsx'), /detail: GAIN_LEFT\[m\.id\]/);
   });
   it('every F6 end guide starts state-neutral', () => {
-    const NEU = 'Read WHERE TO START at the top: it names the next thing to do from where you are.';
+    const NEU = 'Read WHERE TO START at the top: it tells you what to do next.';
     for (const f of ['amp/ampScreenGuides.ts', 'meter/meterScreenGuides.ts', 'gain/gainScreenGuides.ts', 'digital/digitalScreenGuides.ts', 'patchbay/patchbayScreenGuides.ts', 'connectorselect/connectorSelectScreenGuides.ts', 'tube/tubeScreenGuides.ts']) {
       assert.ok(read(`src/screens/lab/${f}`).includes(`start: '${NEU}'`), f);
     }
@@ -764,7 +765,7 @@ describe('Phase 3 · decision 5: long pages, beginner core first', () => {
     assert.ok(A.indexOf('<GoalCheck spec={CHECK_ALIAS} />') < A.indexOf('PART 2 ·'));
     fold(Q, 'PART 2 · DITHER', ['DITHER — THE FIX FOR CORRELATED ERROR', '<GoalCheck spec={CHECK_DITHER} />']);
     fold(fnBody(D, 'DacModule'), 'PART 2 · OVERSAMPLING AND INTER-SAMPLE PEAKS', ['SPECTRAL IMAGES & OVERSAMPLING', 'INTER-SAMPLE PEAK EXPLORER', 'Every sample in a file sits below 0 dBFS.']);
-    fold(fnBody(D, 'ErrorsModule'), 'PART 2 · MYTHS, DATA RATE AND THE LAB REVIEW', ['MODULE 8 · MYTH vs REALITY', 'DATA RATE — THE MENTAL MATH', 'Which signal chain is in the correct order?', 'A sensible format pairing?']);
+    fold(fnBody(D, 'ErrorsModule'), 'PART 2 · MYTHS, DATA RATE AND THE LAB REVIEW', ['MODULE 8 · MYTH vs REALITY', 'DATA RATE — THE MENTAL MATH', 'Which signal chain is in the correct order?', 'Which pair of formats makes sense?']);
   });
   it('Cable lesson 3 opens its connector record folded', () => {
     assert.match(read('src/screens/lab/cable/lessons/lesson03.tsx'), /<ConnectorCard rec=\{rec\} folded \/>/);

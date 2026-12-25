@@ -16,7 +16,7 @@ export const STAGE1_DEFINE: StageDef = {
   num: 1,
   title: "Define the Project",
   intro: "Before anything is booked or plugged in, write down what you are making and why. Everything later in this lab is checked against what you decide here.",
-  whyItMatters: "Most productions that go wrong were never clearly defined. The budget, the schedule and the gear list can all be correct and the work still fails, because nobody agreed what finished looked like. A brief that fits on one page prevents more problems than any amount of equipment.",
+  whyItMatters: "Most productions that go wrong were never clearly defined. The budget, the schedule and the gear list can all be correct and the work still fails, because nobody agreed on what the finished work should be. A brief that fits on one page prevents more problems than any amount of equipment.",
   notices: [
     {
       kind: "legal",
@@ -27,7 +27,7 @@ export const STAGE1_DEFINE: StageDef = {
     {
       sectionId: "brief",
       title: "Project Brief",
-      intro: "Twelve answers that fit on one page. If you cannot answer one yet, that gap is the most useful thing on this screen.",
+      intro: "Twelve answers that fit on one page. If you cannot answer one yet, you have found something to settle before the work starts.",
       fields: [
         {
           fieldId: "project_name",
@@ -54,7 +54,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "purpose",
           label: "Why is it being created?",
           kind: "longText",
-          help: "The reason this exists, not the thing you are making. A release, a pitch, a service, a fundraiser, a record of a performance.",
+          help: "The reason this exists, not the thing you are making. For example: to release new music, pitch an idea, hold a service, raise money, or keep a record of a performance.",
           required: true
         },
         {
@@ -68,7 +68,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "creative_objective",
           label: "What should the audience understand or feel?",
           kind: "longText",
-          help: "One sentence. This is the line you will come back to when two good options disagree.",
+          help: "One sentence. This is the line you will come back to when you have to choose between two good options.",
           required: true
         },
         {
@@ -136,8 +136,8 @@ export const STAGE1_DEFINE: StageDef = {
             live: "How many performances or sets?"
           },
           helpBy: {
-            music: "Count the songs you owe finished, not the ones you hope to attempt.",
-            podcast: "Count the episodes in this commitment, not the series you imagine.",
+            music: "Count the songs you have promised to finish, not the ones you hope to attempt.",
+            podcast: "Count the episodes you have promised to finish, not the longer series you hope to make.",
             live: "Count each performance, including any you must also record or stream."
           },
           unit: "items"
@@ -160,7 +160,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "constraints",
           label: "What limitations already exist?",
           kind: "longText",
-          help: "Money, dates, rooms, people, equipment, permissions. The ones you already know about are the cheap ones.",
+          help: "Money, dates, rooms, people, equipment, permissions. The limits you already know about cost the least to plan around.",
           required: false
         },
         {
@@ -248,7 +248,7 @@ export const STAGE1_DEFINE: StageDef = {
           labelBy: {
             music: "How many performers?",
             podcast: "How many voices, including remote guests?",
-            live: "How many performers on stage at the largest moment?"
+            live: "What is the largest number of performers on stage at once?"
           },
           helpBy: {
             music: "Count everyone who plays or sings on the record, including session players and guests.",
@@ -273,9 +273,9 @@ export const STAGE1_DEFINE: StageDef = {
             live: "Inputs from the stage"
           },
           helpBy: {
-            music: "Count the largest simultaneous setup, such as a full band tracking together. Overdubs later do not add to this number.",
+            music: "Count the largest simultaneous setup, such as a full band tracking together. Overdubs recorded later do not add to this number.",
             podcast: "One microphone per voice in the room, plus each remote feed and any playback. Small numbers still need to be written down.",
-            live: "Count every input on the stage plot for the largest act, including spares you intend to patch. This drives the console, the stage box and the recorder."
+            live: "Count every input on the stage plot for the largest act, including spares you intend to patch. This number decides which console, stage box and recorder you need."
           },
           unit: "channels"
         },
@@ -283,7 +283,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "location_count",
           label: "How many locations?",
           kind: "number",
-          help: "Rooms, studios, venues or remote sites. Each extra location adds transport, setup, and a second chance for something to be left behind.",
+          help: "Rooms, studios, venues or remote sites. Each extra location adds transport, setup, and another chance for something to be left behind.",
           required: true,
           unit: "locations"
         },
@@ -291,7 +291,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "location_type",
           label: "What kind of locations?",
           kind: "multiChoice",
-          help: "Select everything that applies. Outdoor and remote locations bring their own planning in the schedule stage.",
+          help: "Select everything that applies. Outdoor and remote locations need extra planning, which you will do in the schedule stage.",
           required: false,
           options: [
             {
@@ -324,7 +324,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "format",
           label: "Channel format of the main deliverable",
           kind: "choice",
-          help: "What you owe, not what you would like. An immersive delivery changes the capture, the mix room and the schedule; decide it here, not at mix.",
+          help: "What you owe, not what you would like. An immersive delivery changes the capture, the mix room and the schedule; decide it here, not when you start mixing.",
           required: true,
           options: [
             {
@@ -357,7 +357,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "alternate_versions",
           label: "Alternate versions included",
           kind: "multiChoice",
-          help: "Every version you owe beyond the main one. Each is a separate deliverable with its own approval, and it is priced whether or not you noticed.",
+          help: "Every version you owe beyond the main one. Each is a separate deliverable with its own approval, and each one costs time and money, even if you forgot to price it.",
           required: false,
           options: [
             {
@@ -406,7 +406,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "archive_plan",
           label: "Who keeps the session and project files afterwards?",
           kind: "choice",
-          help: "Multitracks, project files and raw media outlive the delivery. Decide now who holds them, or the answer becomes whoever's drive they happen to be on.",
+          help: "Multitracks, project files and raw media outlive the delivery. Decide now who holds them, or the answer becomes whoever owns the drive they happen to be on.",
           required: false,
           options: [
             {
@@ -431,7 +431,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "archive_retention",
           label: "How long must they be kept?",
           kind: "duration",
-          help: "The period you are committing to keep the files retrievable. Storage that nobody is paying for is storage that eventually disappears.",
+          help: "How long you are promising to keep the files available. If nobody pays for the storage, the files will eventually disappear.",
           required: false,
           unit: "months"
         }
@@ -455,7 +455,7 @@ export const STAGE1_DEFINE: StageDef = {
           },
           helpBy: {
             music: "Genre and sub-genre, and where it sits between raw and polished. 'Indie folk, sparse, mostly live takes' is enough to start.",
-            podcast: "Interview, panel, narrative, solo, or a mix. Scripted or conversational. Each changes how it is recorded and edited.",
+            podcast: "Interview, panel, narrative, solo, or a mix. Scripted or conversational. Each choice changes how the show is recorded and edited.",
             live: "Concert, theater, worship, corporate, festival stage, comedy. The show type sets the priorities for the mix and the schedule."
           }
         },
@@ -463,7 +463,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "tone_mood",
           label: "Tone and mood",
           kind: "longText",
-          help: "Warm, tense, playful, formal, raw, polished. Words are fine here as long as the references below back them up.",
+          help: "Warm, tense, playful, formal, raw, polished. Adjectives are fine here as long as the references below back them up.",
           required: true
         },
         {
@@ -495,14 +495,14 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "emotional_arc",
           label: "Intended emotional response",
           kind: "longText",
-          help: "What the listener should feel, and where. The one-line objective in the brief is the summary; this is the shape.",
+          help: "What the listener should feel, and where. The brief has your one-sentence summary. Here, describe how the feeling changes from start to finish.",
           required: false
         },
         {
           fieldId: "references",
           label: "Reference productions",
           kind: "table",
-          help: "A reference is only useful with a reason. Name what you are pointing at in it: the vocal sound, the balance, the space, the dynamics. 'Sounds like this' is not a reason.",
+          help: "A reference is only useful with a reason. Name the part of it you want to use as a guide: the vocal sound, the balance, the space, the dynamics. 'Sounds like this' is not a reason.",
           required: false,
           columns: [
             {
@@ -568,7 +568,7 @@ export const STAGE1_DEFINE: StageDef = {
             },
             {
               columnId: "ref_note",
-              label: "Specifically",
+              label: "Note: what to listen for",
               kind: "text"
             },
             {
@@ -617,7 +617,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "artist_preferences",
           label: "Client or artist preferences",
           kind: "longText",
-          help: "Working preferences that change the plan: tracking together or separately, headphones or wedges, number of takes, who is in the room.",
+          help: "Working preferences that change the plan: tracking together or separately, headphones or wedges (floor monitors), number of takes, who is in the room.",
           required: false
         },
         {
@@ -661,7 +661,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Nobody can end this project. Is that intended?",
-      detail: "Without a named approver there is no moment when the work is finished. Revisions continue until someone runs out of money or patience, and which of those happens first is not planning.",
+      detail: "Without a named approver there is no moment when the work is finished. Revisions continue until someone runs out of money or patience, and waiting for that to happen is not a plan.",
       fixHint: "Name the one person whose approval ends the project. If several people must agree, name who decides when they disagree."
     },
     {
@@ -673,7 +673,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "attention",
       kind: "conflict",
       title: "More than one person has the final yes",
-      detail: "Two approvers means two sets of notes, and eventually two notes that contradict each other. The cost lands on whoever is holding the session when it happens.",
+      detail: "With two approvers you get two sets of notes, and eventually two notes that contradict each other. The extra work falls on whoever is working on the session when that happens.",
       fixHint: "Name one final approver. Everyone else reviews and advises.",
       needsLogic: true,
       logicIntent: "Flag when the approver field appears to name more than one person or a group rather than an individual. Nudge only."
@@ -687,7 +687,7 @@ export const STAGE1_DEFINE: StageDef = {
       kind: "missing",
       title: "Success has not been defined. Is that intended?",
       detail: "This is the question most often skipped and the one that decides whether the project ever feels finished. A definition you can check on the day protects you and the client equally.",
-      fixHint: "Write one sentence you could hold up on delivery day and agree on."
+      fixHint: "Write one sentence that you and the client could check together on delivery day."
     },
     {
       ruleId: "define-audience-missing",
@@ -708,7 +708,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "blocker",
       kind: "conflict",
       title: "The completion date has already passed",
-      detail: "Every schedule built from here would be planning backwards from a date that is gone.",
+      detail: "Any schedule you build now would be planned backward from a date that has already passed.",
       fixHint: "Set the real delivery date, then build the schedule to meet it.",
       needsLogic: true,
       logicIntent: "Compare the target date against today. Blocker when it is in the past."
@@ -721,7 +721,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "A live project with no live destination. Is that intended?",
-      detail: "The plan describes a performance, but no venue, livestream or broadcast destination is selected. Whichever is missing carries its own requirements, and they are usually the ones with deadlines attached.",
+      detail: "The plan describes a performance, but no venue, livestream or broadcast destination is selected. Each of these has its own requirements, and they usually come with deadlines.",
       fixHint: "Select every destination this performance reaches, including any recording or stream.",
       needsLogic: true,
       logicIntent: "On the live pathway, flag when no live-shaped destination is selected among venue, livestream, radio or television.",
@@ -759,7 +759,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "The scope is larger than the time, money, people or equipment behind it",
-      detail: "The item count, the services included and the number of sources add up to a quantity of work. When that quantity does not fit the production days, the budget, the crew or the channel count, something is cut on the day, and it is chosen under pressure rather than on purpose.",
+      detail: "The item count, the services included and the number of sources tell you how much work there is. When that work does not fit the production days, the budget, the crew or the channel count, something is cut on the day, and it is chosen under pressure rather than on purpose.",
       fixHint: "Reduce the count, drop a service or an alternate version, add production days or people, or mark the surplus as a stretch goal that the client has agreed is optional.",
       needsLogic: true,
       logicIntent: "Estimate the work implied by the stage 1 scope: item count multiplied by the services selected, weighted by performer and source counts, location count and alternate versions. Compare it against the resources recorded in stage 4: production days and hours per day, total budget, crew count and available recording channels. Also compare the calendar distance between today and the target date against the services selected, since mixing and mastering need review time after tracking. Warn when the work exceeds the resources with no allowance for setup, changeovers, breaks and review. Do not fire until the stage 4 fields exist; when only the target date is known, use the calendar comparison alone. ccode chooses every threshold. Every comparison here is a judgment warning at this severity; the hard comparison of source count against available channels is a separate blocker in stage 4."
@@ -772,7 +772,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A reference has been named without saying what it is for. Is that intended?",
-      detail: "A track or show on its own tells the mixer nothing they can act on. The client may mean the vocal sound, you may hear the drum balance, and the mastering engineer will match its loudness. Three people will chase three different things and none of them will be wrong.",
+      detail: "A track or show on its own tells the mix engineer nothing they can act on. The client may mean the vocal sound, you may hear the drum balance, and the mastering engineer will match its loudness. Three people will chase three different things and none of them will be wrong.",
       fixHint: "For each reference, select at least one aspect you are pointing at, and add a short note saying specifically what to listen for.",
       needsLogic: true,
       logicIntent: "For every row of the references table that has a title or source, fire when the aspect column is empty. Fire once per offending row, or once with a count; ccode decides. Do not fire when the table is empty."
@@ -785,7 +785,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Nobody has said which services are included. Is that intended?",
-      detail: "The client will assume everything is included, and the quote was written assuming it was not. The gap between those two assumptions is the argument at delivery.",
+      detail: "The client will assume everything is included, and the quote was written assuming it was not. The gap between those two assumptions becomes an argument at delivery.",
       fixHint: "Select every service you are responsible for. Then write what is excluded, in words the client will read."
     },
     {
@@ -825,7 +825,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "The number of revision rounds is not written down. Is that intended?",
-      detail: "When nothing is agreed, the client's number is unlimited and yours is whatever you can afford. Every round beyond the number you priced takes unpaid time away from your next project.",
+      detail: "When nothing is agreed, the client's number is unlimited and yours is whatever you can afford. Every round beyond the number you priced is unpaid work, and it takes time away from your next project.",
       fixHint: "Enter the number of rounds agreed with the client. If it has not been agreed, that is the conversation to have before the first session."
     },
     {
@@ -836,7 +836,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "info",
       kind: "missing",
       title: "Nobody has agreed who keeps the files afterwards. Is that intended?",
-      detail: "Multitracks and project files are asked for months or years later, for a remix, a license or a re-release. If nobody agreed to keep them, they are on a drive that has since been reused.",
+      detail: "Clients ask for multitracks and project files months or years later, for a remix, a license or a re-release. If nobody agreed to keep them, the drive they were on may already have been reused.",
       fixHint: "Agree who holds the session files and for how long, and write it into the scope.",
       needsLogic: true,
       logicIntent: "Fire when archive_plan is empty or set to not_agreed."
@@ -860,6 +860,6 @@ export const STAGE1_DEFINE: StageDef = {
       "define.revisions_included": ""
     },
     passWhen: "The purpose names a real use rather than only adjectives; an audience and at least one platform are chosen; a single approver is named; at least one service is selected and a revision count is entered; and the definition of success is something that could be checked on delivery day.",
-    debrief: "Nothing in that original sentence was wrong. It was simply unusable, and it is close to what most real briefs look like when they arrive. The skill is not rejecting the vague brief but converting it, in one conversation, before a quote is given. Notice that the questions you needed answering were mostly not technical. The gear list follows from these answers; it cannot replace them."
+    debrief: "Nothing in that original sentence was wrong. It was simply unusable, and it is close to what most real briefs look like when they arrive. You do not need to reject a vague brief. Turn it into a usable one, in one conversation, before you give a quote. Notice that the questions you needed answering were mostly not technical. The gear list follows from these answers; it cannot replace them."
   }
 };

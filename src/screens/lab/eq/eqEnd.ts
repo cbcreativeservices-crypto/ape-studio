@@ -25,7 +25,7 @@ export function eqEndUnits(modules: readonly { id: string; title: string; blurb?
     const goal = EQ_MODULE_GOAL[m.id];
     return { id: m.id, label: m.title, ...(goal ? { detail: `Still to do: ${goal}` } : {}) };
   });
-  if (hasCheck) units.push({ id: UNDERSTANDING_UNIT, label: 'Check your understanding', kind: 'check', detail: 'Every answer correct — retry until you are.' });
+  if (hasCheck) units.push({ id: UNDERSTANDING_UNIT, label: 'Check your understanding', kind: 'check', detail: 'Get every answer right — retry as often as you need.' });
   return units;
 }
 
@@ -39,14 +39,14 @@ export const EQ_MODULE_GOAL: Readonly<Record<string, string>> = {
   qband: 'answer its CHECK YOURSELF on reaching a narrower range.',
   shapes: 'answer its CHECK YOURSELF on the filter that removes the lows.',
   slopes: 'answer its CHECK YOURSELF on “24 dB per octave”.',
-  gvp: 'answer its CHECK YOURSELF on graphic against parametric bands.',
+  gvp: 'answer its CHECK YOURSELF on graphic versus parametric bands.',
   graphic: 'answer its CHECK YOURSELF on the line the sliders draw.',
   multiband: 'answer its CHECK YOURSELF on two bells at one frequency.',
   liveEq: 'pick a LOW CUT and shape the band (FREQ, GAIN or Q).',
   findFreq: 'find the boosted frequency, cut it, and get PASS on CHECK.',
-  matchCurve: 'match the target until SCORE reads 90% or more.',
-  fixSignal: 'fix one case until CHECK reads FIXED.',
-  challenges: 'answer its CHECK YOURSELF on boosting against cutting.',
+  matchCurve: 'match the target, then tap SCORE and get 90% or more.',
+  fixSignal: 'fix one case, then tap CHECK and get FIXED.',
+  challenges: 'answer its CHECK YOURSELF on boosting versus cutting.',
 };
 
 /** The rule every module row shares, said ONCE above the list (S2 `howItCounts`). */

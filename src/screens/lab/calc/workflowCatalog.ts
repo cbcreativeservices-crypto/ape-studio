@@ -117,7 +117,7 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
     { workspaceId: 'distdelay', fnKey: 'distToDelay', note: 'Turn the distance from the main PA to the delay speaker into milliseconds.', carry: { temp: inp(0, 'temp') } },
     { workspaceId: 'latency', fnKey: 'bufLatency', note: 'Account for the processor’s own buffer latency.' },
   ]),
-  tpl('spl-estimate', 'Loudspeaker SPL Estimate', 'Predicted SPL from sensitivity/power, then at the listener distance.', [
+  tpl('spl-estimate', 'Loudspeaker SPL Estimate', 'Predicted SPL at the listener from sensitivity and power, then at another seat.', [
     { workspaceId: 'speakerpower', fnKey: 'predictspl', note: 'Predict SPL from sensitivity and amplifier power.' },
     // The level AND the distance it was worked out at (audit item 1): L₁ alone
     // left d₁ to the "often 1 m" hint — 79.93 dB at 8 m for a true 99.93 dB.
@@ -131,7 +131,7 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
     { workspaceId: 'cable', fnKey: 'loss', note: 'Check the loss for this length and gauge.' },
     { workspaceId: 'cable', fnKey: 'recgauge', note: 'Confirm the suggested gauge for the run.', carry: { len: inp(0, 'len'), z: inp(0, 'z') } },
   ]),
-  tpl('room-modes', 'Room Mode Review', 'Axial modes, then the reverb-time picture.', [
+  tpl('room-modes', 'Room Mode Review', 'Axial modes, then the reverb time (RT60).', [
     { workspaceId: 'roommodes', fnKey: 'axial', note: 'List the room’s axial modes.' },
     { workspaceId: 'sabine', fnKey: 'rtFromVA', note: 'Estimate RT60 for the same room.' },
   ]),
@@ -168,7 +168,7 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
   tpl('bass-boundaries', 'Bass & Boundaries', 'Axial modes, boundary cancellations, and the Schroeder transition.', [
     { workspaceId: 'roommodes', fnKey: 'axial', note: 'The room’s axial modes.' },
     { workspaceId: 'boundary', fnKey: 'sbir', note: 'Boundary cancellations & reinforcements (SBIR).', carry: { temp: inp(0, 'temp') } },
-    { workspaceId: 'schroeder', fnKey: 'fs', note: 'Where modal behavior gives way to a diffuse field.' },
+    { workspaceId: 'schroeder', fnKey: 'fs', note: 'The frequency where separate room modes give way to a diffuse field.' },
   ]),
   tpl('wireless-link', 'Wireless Mic Link', 'Free-space path loss, then the received power and link margin.', [
     { workspaceId: 'rflink', fnKey: 'pathLoss', note: 'Path loss at this distance and frequency.' },
@@ -195,8 +195,8 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
     { workspaceId: 'crossover', fnKey: 'secondOrder', note: '12 dB/oct Butterworth values.', carry: { fx: inp(0, 'fx'), z: inp(0, 'z') } },
   ]),
   tpl('line-array', 'Line-Array Aim', 'Directivity control, spatial aliasing, and far-throw loss.', [
-    { workspaceId: 'linearray', fnKey: 'directivity', note: 'Where the array controls directivity.' },
-    { workspaceId: 'linearray', fnKey: 'aliasing', note: 'Where the element spacing makes the array start to lobe.', carry: { temp: inp(0, 'temp') } },
+    { workspaceId: 'linearray', fnKey: 'directivity', note: 'The frequencies where the array controls directivity.' },
+    { workspaceId: 'linearray', fnKey: 'aliasing', note: 'The frequency where the element spacing starts to cause side lobes.', carry: { temp: inp(0, 'temp') } },
     { workspaceId: 'linearray', fnKey: 'distanceLoss', note: 'Level lost to the far seats.' },
   ]),
   tpl('sub-enclosure', 'Subwoofer Enclosure', 'Sealed tuning, vented port length, and displacement-limited SPL.', [
@@ -249,9 +249,9 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
     { workspaceId: 'sabine', fnKey: 'rtFromVA', note: 'The room’s RT60 now, from its volume and total absorption. Don’t know the absorption? Tap I DON’T KNOW IT for a typical untreated room; the answer is labeled as an estimate.', estimate: { absA: 'untreated-room' } },
     { workspaceId: 'sabine', fnKey: 'neededA', note: 'Absorption needed for the target RT60.', carry: { vol: inp(0, 'vol'), absA: inp(0, 'absA') } },
     { workspaceId: 'treatment', fnKey: 'panels', note: 'Panels for the same target. The volume and both RT60s come in from steps 1 and 2. In PANEL AREA (EACH) enter ONE panel’s face area, not the absorption figure.', carry: { vol: inp(0, 'vol'), rtCur: ans(0, 'RT60'), rtTgt: inp(1, 'targetRt') } },
-    { workspaceId: 'transloss', fnKey: 'massTL', note: 'Isolation from a wall’s mass at a frequency.' },
+    { workspaceId: 'transloss', fnKey: 'massTL', note: 'How much sound the wall’s mass blocks at one frequency.' },
   ]),
-  tpl('monitor-latency', 'Monitoring Latency', 'One buffer’s latency, then the round-trip in-and-out.', [
+  tpl('monitor-latency', 'Monitoring Latency', 'One buffer’s latency, then the round-trip latency, in and out.', [
     { workspaceId: 'latency', fnKey: 'bufLatency', note: 'Latency of one processing buffer.' },
     { workspaceId: 'latency', fnKey: 'roundTrip', note: 'Round-trip in + out monitoring latency.', carry: { inBuf: inp(0, 'buf'), outBuf: inp(0, 'buf'), sr: inp(0, 'sr') } },
   ]),

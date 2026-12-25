@@ -111,7 +111,7 @@ const EVENT_ON_GLASS: Requirement = {
  *  −21 to −31 dB; the page opens at −25. */
 const CEILING_BETWEEN: Requirement = {
   rule: { param: 'ceiling', min: -31, max: -21, show: -25 },
-  restore: 'These words need CEILING under the loud start and over the held part. Drag the CEILING slider to −25 dB (decibels).',
+  restore: 'These words are about a CEILING under the loud start and over the held part. Drag the CEILING slider to −25 dB (decibels).',
   tap: ['lane:ceiling'],
 };
 /** "The held part comes out as tall as on IN" holds at RLS 30 ms. */
@@ -155,7 +155,7 @@ export const LIMITER_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, each sound event (one note) goes IN, through LIMIT and OUT. The dashed line is the CEILING. Sound over the line is turned down to it. Sound under the line gets through untouched.',
+        line: 'On the display, each sound event (one note) goes IN, through LIMIT, and OUT. The dashed line is the CEILING. Sound over the line is turned down to it. Sound under the line gets through untouched.',
         introduces: ['display'],
         requires: [EVENT_ON_GLASS],
       },
@@ -194,7 +194,7 @@ export const LIMITER_WALK: Walk | undefined = {
       id: 'rest',
       anchor: ['limit.gr', 'limit.ladder', 'limit.out'],
       title: 'AT 0 dB UNTIL A PEAK COMES',
-      line: 'Between sound events no sound is over the dashed CEILING line, so nothing is turned down: the GR graph and the GR meter stay at 0 dB. The loud start is turned down: they dip. Then they climb back.',
+      line: 'Between sound events no sound is over the dashed CEILING line, so nothing is turned down: the GR graph and the GR meter stay at 0 dB. When the loud start is turned down, both dip, then climb back.',
       requires: [EVENT_ON_GLASS, CEILING_BETWEEN],
     },
     // A new fact gets its own card (rule 64). It also says why the readout
@@ -208,7 +208,7 @@ export const LIMITER_WALK: Walk | undefined = {
     },
     ...tourWith({
       readouts: {
-        line: 'The readouts show CEIL (CEILING), RLS (RELEASE) and GR: the level the limiter holds sound down to, how fast it stops turning it down, and how much it turns it down now. Long-press one for its lesson.',
+        line: 'The readouts show CEIL (CEILING), RLS (RELEASE) and GR: the level the limiter holds sound down to, how fast it lets go, and how much it is turning the sound down now. Long-press one for its lesson.',
         introduces: ['bezel:ceil', 'bezel:rls', 'bezel:gr'],
         // About the readouts, true whatever the settings: assumes nothing.
         requires: [],

@@ -98,7 +98,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     control: [
       'Tap TOP JACK or BOTTOM JACK in the dock to put a patch cord into that jack, or take it out.',
-      'Tapping a jack on the drawing does the same. A breathing ring marks a jack you haven’t used yet.',
+      'Tapping a jack on the drawing does the same. A pulsing ring marks a jack you haven’t used yet.',
       'HIDE DISPLAY gives the text more room; FULL SCREEN zooms the drawing while the dock keeps working.',
       'Read the status line under the display: it spells out what is connected to what.',
     ],
@@ -150,7 +150,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     tryThis: [
       'Turn on TOP JACK only: the status reads “PATCHED — CONSOLE OUT 1 goes only into the cord” and DEST HEARS reads NOTHING.',
       'Add BOTTOM JACK: the drawing shows ONE CORD, TOP TO BOTTOM, and DEST HEARS reads PATCH.',
-      'Now take TOP JACK out: the bottom cord brings an ALT SOURCE. The console is out of the route.',
+      'Now turn TOP JACK off: the bottom cord brings in an ALT SOURCE. The console is out of the route.',
     ],
   },
 
@@ -173,7 +173,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'Inside a normalled pair, a contact joins the top jack’s rear wiring to the bottom jack’s rear wiring.',
       'So the source reaches the destination with no cord: the default route is there before you touch the bay.',
-      'Compare the THRU pair you just used, where the same two jacks had nothing between them.',
+      'Compare this with the THRU pair you just used, where the same two jacks had nothing between them.',
     ],
     teaches: [
       'Normal: a connection that exists before you plug in a patch cable.',
@@ -195,7 +195,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     seeing: [
       'INSIDE THE JACK — CUTAWAY: the FRONT PANEL, the plug waiting outside (PLUG OUT), the TIP SPRING fed FROM SOURCE · REAR, and the NORMAL CONTACT wired TO DESTINATION · REAR.',
       'As the plug moves, watch INSERTION, CONTACTS (TOUCHING or OPEN) and NORMAL (INTACT or BROKEN).',
-      'The CONCEPTUAL MODEL badge: this jack opens at 85%. It’s drawn ENLARGED with only the tip spring; a real jack has a ring spring too.',
+      'In this CONCEPTUAL MODEL, the contacts open at 85%. The ENLARGED drawing shows only the tip spring; a real jack has a ring spring too.',
     ],
     control: [
       'Drag the PLUG INSERTION fader in the dock, 0–100% in 1% steps, to drive the plug into the jack.',
@@ -205,7 +205,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'At rest, the tip spring presses on the normal contact, so the source flows on to the destination.',
       'Late in its travel, the plug’s tip lifts the spring off: CONTACTS OPEN, NORMAL BROKEN. The spring now touches the plug, so the source rides the cord instead.',
-      'Pull the plug back and the spring returns, closing the normal. It’s a switch, not a setting.',
+      'Pull the plug back and the spring returns, closing the normal. The contact works like a switch: it is either closed or open.',
     ],
     teaches: [
       'A normal is a spring contact, and a plug physically opens it.',
@@ -215,14 +215,14 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     tryThis: [
       'Slide PLUG INSERTION to 84%: CONTACTS still read TOUCHING. One step more, at 85%, they read OPEN and NORMAL reads BROKEN.',
       'Stop at 50%: the plug is half in, yet CONTACTS read TOUCHING. The switch moves only late in the travel.',
-      'Push to 100%, then back to 0%: both goal chips are checked as the normal breaks, then restores.',
+      'Push to 100%, then back to 0%: both goal chips are checked as the normal breaks, then closes again.',
     ],
   },
 
   // ── 6 · Full-normal: the four states (rack) ───────────────────────────────
   p6: {
     intro: {
-      learning: 'On a full-normal pair, a plug in either jack breaks the normal. Every pair has four states, and a top plug alone silences the destination.',
+      learning: 'On a full-normal pair, a plug in either jack breaks the normal. The pair has four states, and a top plug alone silences the destination.',
       start: 'Light all four goal chips: nothing patched, then TOP JACK only, BOTTOM JACK only, and both. Watch NORMAL and DEST HEARS each time.',
     },
     seeing: [
@@ -290,10 +290,10 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p8: {
     intro: {
       learning: 'Why half-normal has its name: only one of the pair’s two jacks breaks the normal, and that decides what each jack is good for.',
-      start: 'Compare the FULL-NORMAL and HALF-NORMAL (COMMON BAY) rows on the scoreboard card. Then answer the UNDERSTANDING CHECK.',
+      start: 'Compare the FULL-NORMAL and HALF-NORMAL (COMMON BAY) rows on the card. Then answer the UNDERSTANDING CHECK.',
     },
     seeing: [
-      'A scoreboard card. FULL-NORMAL: top insert breaks, bottom insert breaks. HALF-NORMAL (COMMON BAY): top does not break, bottom breaks.',
+      'A card with two rows. FULL-NORMAL: top insert breaks, bottom insert breaks. HALF-NORMAL (COMMON BAY): top does not break, bottom breaks.',
       'Read the short explanation under it, then answer the UNDERSTANDING CHECK.',
     ],
     control: [
@@ -328,7 +328,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     control: [
       'Use TOP JACK and BOTTOM JACK in the dock, or tap the jacks on the drawing.',
       'Goal chips: TAP THE MIX (top only — nothing interrupted) and REPLACE THE SOURCE (bottom — normal breaks). You need both to finish the page.',
-      'Before you read the readout, predict what the bottom plug did to the console’s signal.',
+      'Before you look at the readouts, predict what the bottom plug will do to the console’s signal.',
     ],
     changes: [
       'Top cord: the normal stays closed. The recording keeps running and the analyzer gets a copy (SPLIT).',
@@ -366,12 +366,12 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Thru: never, because no normal exists. Full: only with both jacks empty. Half (common): until the bottom jack is used.',
     ],
     teaches: [
-      'Thru has no default route. Full-normal breaks on either jack. Common half-normal breaks only on the bottom jack.',
+      'Thru has no default route. A plug in either jack breaks a full-normal connection, but only a plug in the bottom jack breaks a common half-normal one.',
       '“Through” and “non-normalled” are other names for thru.',
     ],
     tryThis: [
       'Cover the HALF (COMMON) column, say each answer, then uncover it to check.',
-      'Find the rows where FULL and HALF (COMMON) disagree. They are the same difference, said twice.',
+      'Find the rows where FULL and HALF (COMMON) disagree. Both rows describe the same difference in two ways.',
     ],
   },
 
@@ -408,7 +408,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p12: {
     intro: {
       learning: 'How to name a pair’s wiring from what it does: whether signal flows with no cords, and what a plug in the top jack does to it.',
-      start: 'Read the ▸ test results on the first CASE card. Rule out one wiring per test, then tap YOUR VERDICT: Full-normal, Half-normal or Thru.',
+      start: 'Read the ▸ test results on the first CASE card. Use each test to rule out wirings that do not fit, then tap YOUR VERDICT: Full-normal, Half-normal or Thru.',
     },
     seeing: [
       'You’re the detective now. Each of the three CASE cards gives you a pair with no label, followed by the result of each test run on it, marked ▸.',
@@ -428,7 +428,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Working backwards from results is how you check an unfamiliar bay before a session depends on it.',
     ],
     tryThis: [
-      'Before each verdict, cross out one wiring per ▸ test until only one is left standing.',
+      'Before each verdict, cross out every wiring that a ▸ test rules out, until only one is left.',
       'Pick a wrong verdict on purpose and see which test the feedback points to.',
     ],
   },
@@ -464,7 +464,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p14: {
     intro: {
       learning: 'A studio bay is many single pairs side by side, each with its own wiring: everyday paths on half-normal pairs, processor pairs left thru.',
-      start: 'Ride PAIR through 01–08 and watch NORMAL. Find the two pairs where it reads NONE. Then select 05 and turn on TOP JACK.',
+      start: 'Slide PAIR through 01–08 and watch NORMAL. Find the two pairs where it reads NONE. Then select 05 and turn on TOP JACK.',
     },
     seeing: [
       'You’re looking at the first eight pairs of a 24-pair studio bay. The pair you select gets a cyan outline and is drawn again below as a signal path.',
@@ -487,8 +487,8 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'You read a bay one column at a time: that column’s wiring decides what each plug does.',
     ],
     tryThis: [
-      'Ride PAIR to 07: PAIR reads 07 THRU, NORMAL reads NONE, DEST HEARS reads NOTHING.',
-      'On 05 (INTERFACE OUT 1 → MONITOR CTRL L), turn on TOP JACK: DEST HEARS stays SOURCE. A tap, as on the common bay.',
+      'Slide PAIR to 07: PAIR reads 07 THRU, NORMAL reads NONE, DEST HEARS reads NOTHING.',
+      'On 05 (INTERFACE OUT 1 → MONITOR CTRL L), turn on TOP JACK: DEST HEARS stays SOURCE. This is a tap: your cable gets a copy and nothing is interrupted.',
       'Patch a jack, then select another pair: the new pair starts with empty jacks, and your gold stub disappears from the bay.',
     ],
   },
@@ -497,7 +497,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p15: {
     intro: {
       learning: 'A well-designed normalled bay carries the studio’s everyday signal path with no front cords at all; patch cords are there to change it.',
-      start: 'Check that FRONT CORDS reads 0. Turn on SHOW THE INVISIBLE NORMALS and see which columns light a flowing line. Then answer the check.',
+      start: 'Check that FRONT CORDS reads 0. Turn on SHOW THE INVISIBLE NORMALS and see which columns show a flowing line. Then answer the check.',
     },
     seeing: [
       'This is the 8-pair studio bay with no cords in it at all.',
@@ -509,7 +509,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Answer the check. The page completes once you’ve picked the right answer and shown the normals at least once.',
     ],
     changes: [
-      'With the normals shown, pairs 01–06 light a flowing line between their jacks. That line is each pair’s normal, carrying its default route.',
+      'With the normals shown, pairs 01–06 show a flowing line between their jacks. That line is each pair’s normal, carrying its default route.',
       'Pairs 07 and 08 show the word THRU instead: nothing inside joins their jacks.',
       'The routing never changes when you flip the switch. It only shows you what was already there.',
     ],
@@ -528,7 +528,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p16: {
     intro: {
       learning: 'The normal path is what an empty bay connects; an overpatch is a cord that replaces it, and only for as long as the cord stays in.',
-      start: 'With no cords, read DEST HEARS: SOURCE. Turn on BOTTOM JACK to bring in the SYNTH, then turn it off and watch NORMAL return to INTACT.',
+      start: 'With no cords, DEST HEARS reads SOURCE. Turn on BOTTOM JACK to bring in the SYNTH, then turn it off and watch NORMAL return to INTACT.',
     },
     seeing: [
       'You’re back on the half-normal pair: CONSOLE OUT 1 over INTERFACE IN 1. A bottom cord brings in SYNTH (SOURCE C).',
@@ -546,7 +546,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Normal path: the connection made with an empty bay. Overpatch: a cord that changes it.',
-      'How engineers say it: the tape returns are normalled to the monitor path; overpatch line 3 if you need the drum machine.',
+      'How engineers say it: “The tape returns are normalled to the monitor path. Overpatch line 3 if you need the drum machine.”',
       'An overpatch lasts only while its cord is in. Pull the cord and the normal path comes back by itself.',
     ],
     tryThis: [
@@ -569,7 +569,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     control: [
       'The INSERT COMPRESSOR switch patches both cords at once, or pulls both out to bypass.',
       'VIEW switches the display between VOCAL PAIR and PROCESSOR PAIR. Both pairs’ status lines stay in the text below the display.',
-      'Goal chips: INSERT THE COMPRESSOR, BYPASS IT AGAIN and SERVICE CALL (answer below). All three complete the page.',
+      'Goal chips: INSERT THE COMPRESSOR, BYPASS IT AGAIN and SERVICE CALL (answer below). You need all three to finish the page.',
     ],
     changes: [
       'Inserted: ① SEND taps the vocal at the top, with no break. ② RETURN enters the bottom and breaks the normal, so the console hears the compressor.',
@@ -583,7 +583,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     tryThis: [
       'Turn INSERT COMPRESSOR on: COMPRESSOR reads IN, NORMAL reads BROKEN, DEST HEARS reads PATCH on the vocal pair.',
-      'With it off, set VIEW to PROCESSOR PAIR: NORMAL reads NONE and DEST HEARS reads NOTHING. The compressor waits.',
+      'With INSERT COMPRESSOR off, set VIEW to PROCESSOR PAIR: NORMAL reads NONE and DEST HEARS reads NOTHING. No signal reaches the compressor.',
       'The SERVICE CALL pulls just one cord, which the switch can’t do, so work it out in your head: which jack’s plug was holding the normal open?',
     ],
   },
@@ -591,23 +591,23 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 18 · What’s wrong with this patch? (reading) ──────────────────────────
   p18: {
     intro: {
-      learning: 'How a bay’s wiring and the direction of a patch explain a fault, read from the symptom and the drawn signal path.',
+      learning: 'How a bay’s wiring or the direction of a patch can cause a fault, and how the symptom and the drawn signal path show which one it is.',
       start: 'Read the first CALL card’s situation. If it shows a signal path, trace it with a finger, then tap YOUR DIAGNOSIS.',
     },
     seeing: [
       'Four service calls. Each CALL card gives a title and a situation, the way a problem reaches you in a working studio.',
-      'Three calls also show the pair as a signal path. Under each, YOUR DIAGNOSIS asks what went wrong.',
+      'Three calls also show the pair as a signal path. Under every call, YOUR DIAGNOSIS asks what went wrong.',
     ],
     control: [
       'Tap a diagnosis for each call. Wrong answers point at the evidence and you try again.',
       'Solve all four calls to complete the page.',
     ],
     changes: [
-      'Each fault comes from misreading how a pair is wired, or from forgetting which way signal moves: from an output on top to an input below.',
+      'Each fault comes from wiring a pair the wrong way, misreading its wiring, or forgetting which way signal moves: from an output on top to an input below.',
       'The drawings show the patch exactly as it stands: dashes where signal flows, a ✕ where a normal is held open.',
     ],
     teaches: [
-      'How a bay’s wiring and a patch’s direction explain a fault, read from the symptoms and the drawing.',
+      'A bay’s wiring and a patch’s direction explain a fault. Look for both in the symptoms and the drawing.',
       'Most patching faults come from rules you already know, applied to the wrong pair or the wrong jack.',
       'A symptom alone can fit more than one fault; the drawn path shows which one it is.',
     ],
@@ -625,12 +625,12 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       'This half-normal pair breaks on the TOP: TAPE OUT 1 over CONSOLE TAPE RTN 1, with outputs still on top.',
-      'A top cord goes to YOUR CABLE; a bottom cord brings an ALT SOURCE.',
-      'Watch TOP, BOTTOM, NORMAL and DEST HEARS as you patch. Below, light the two goal chips and read THE RULE THAT TRAVELS.',
+      'A top cord is marked YOUR CABLE; a bottom cord brings in an ALT SOURCE.',
+      'Watch TOP, BOTTOM, NORMAL and DEST HEARS as you patch. Below, light the two goal chips and read THE RULE TO REMEMBER.',
     ],
     control: [
       'Use TOP JACK and BOTTOM JACK in the dock, or tap the jacks on the drawing.',
-      'Goal chips: BREAK IT FROM THE TOP and SEE THE CLASH (bottom on this bay). Both complete the page.',
+      'Goal chips: BREAK IT FROM THE TOP and SEE THE CLASH (bottom on this bay). You need both to finish the page.',
     ],
     changes: [
       'Top cord: this bay breaks on top, so the normal opens and the tape return hears NOTHING.',
@@ -640,7 +640,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     teaches: [
       '“Half-normal” alone does not say which side breaks.',
       'On a well-wired half-normal pair, the INPUT jack breaks and the output jack taps.',
-      'On an unfamiliar bay, verify: the label, the manual, or a quick detective test.',
+      'On an unfamiliar bay, check which side breaks: read the label or the manual, or run a quick test on each jack.',
     ],
     tryThis: [
       'Turn on TOP JACK only: NORMAL reads BROKEN and DEST HEARS reads NOTHING, both in red.',
@@ -652,11 +652,11 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 20 · Inside the cord: T · R · S (rack, cutaway) ───────────────────────
   p20: {
     intro: {
-      learning: 'Each line on a patchbay is one balanced circuit on three conductors, and a real breaking jack switches both signal legs together.',
+      learning: 'Each line on a patchbay is one balanced circuit on three conductors, and a real breaking jack switches both signal conductors, tip and ring, together.',
       start: 'The plug starts 90% in: find its T, R and S bands. Pull PLUG INSERTION back to 84%, then push it to 100% and read CONTACTS each time.',
     },
     seeing: [
-      'The jack cutaway from The switching contact page, with the plug starting 90% in. Past 30%, its metal bands are labeled T, R and S.',
+      'This is the jack cutaway from the page “The switching contact”, with the plug starting 90% in. Past 30%, its metal bands are labeled T, R and S.',
       'As the plug moves, watch INSERTION, CONTACTS and NORMAL. The CONCEPTUAL MODEL badge sits under the drawing.',
       'Below, read the T · R · S card, then answer the UNDERSTANDING CHECK.',
     ],
@@ -667,7 +667,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'TIP and RING carry the balanced signal pair; SLEEVE is the shield/ground.',
       'You see only the TIP spring here. A real jack gives the RING its own spring and contact, switched by the same plug; the sleeve is not switched, and how its ground is wired depends on the bay.',
-      'The contacts still open at 85%, just as before.',
+      'The contacts open at 85%, the same point as on the page “The switching contact”.',
     ],
     teaches: [
       'Every “one line” in this lab is one balanced circuit: three conductors.',
@@ -683,7 +683,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 21 · Phantom power + patchbays (reading) ──────────────────────────────
   p21: {
     intro: {
-      learning: 'Why patching a mic line while +48 V phantom power is on can pop the speakers and harm gear, and what has to happen before you patch.',
+      learning: 'Why patching a mic line while +48 V phantom power is on can send a loud pop through the speakers and harm gear, and what to do before you patch.',
       start: 'Read all five points on the ⚠ PHANTOM POWER + PATCHBAYS card, then the note on what it does NOT say. Then answer the check.',
     },
     seeing: [
@@ -695,12 +695,12 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Read, then answer the check about re-patching a mic line with phantom on. The right answer completes the page.',
     ],
     changes: [
-      'As a plug slides in or out, its tip, ring and sleeve briefly touch the wrong contacts. With +48 V on the line, that makes a sudden spike: a loud pop in the speakers, and it can harm the preamp’s input and some mics (ribbons especially).',
+      'As a plug slides in or out, its tip, ring and sleeve briefly touch the wrong contacts. With +48 V on the line, that causes a sudden spike. The spike makes a loud pop in the speakers and can harm the preamp’s input and some mics (ribbons especially).',
       'Bays handle grounding differently, so not every TRS or TT bay suits mic circuits.',
     ],
     teaches: [
       'Mic-level circuits with phantom need proper system design, not improvisation.',
-      'Phantom off (wait a few seconds for it to drain) and the channel down before patching mic-level points.',
+      'Turn phantom power off and turn the channel down. Then wait a few seconds for the phantom power to drain before patching or unpatching mic-level points.',
       'Mics can live on a patchbay when the system is built for it.',
     ],
     tryThis: [
@@ -712,7 +712,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 22 · Design your own bay (reading) ────────────────────────────────────
   p22: {
     intro: {
-      learning: 'How a pair’s job decides its wiring, and the tradeoff each choice brings: a default route, a free tap, or a surprise waiting.',
+      learning: 'How a pair’s job decides its wiring, and what each choice brings: a default route, a tap that interrupts nothing, or trouble later.',
       start: 'Start with CONSOLE DIRECT OUT 1 → INTERFACE INPUT 1. Tap FULL-NORMAL, HALF-NORMAL and THRU in turn, and read each consequence.',
     },
     seeing: [
@@ -720,16 +720,16 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Each card has three buttons: FULL-NORMAL, HALF-NORMAL, THRU. A count of settled pairs sits at the bottom.',
     ],
     control: [
-      'Tap a configuration on each card to read its consequence. ✓ means the pick suits the job (its note may still name a tradeoff); △ means it does not suit it.',
+      'Tap a configuration on each card to read its consequence. ✓ means the pick suits the job (its note may still name a tradeoff); △ means the pick does not suit the job.',
       'Several cards accept more than one answer. A card settles on its first ✓ and stays open to explore.',
       'Settle all six to complete the page.',
     ],
     changes: [
-      'Each pick shows the tradeoff for that job: a default route, a free tap, or a surprise waiting.',
+      'Each pick shows what that wiring brings to the job: a default route, a tap that interrupts nothing, or trouble later.',
       'The processor and spare pairs accept only THRU: a normal there would feed a processor’s output back into its input, or connect unknown gear.',
     ],
     teaches: [
-      'A pair’s wiring follows from its job, not from definitions.',
+      'Choose a pair’s wiring by the job the pair has to do.',
       'Half-normal suits daily paths you sometimes tap; thru suits processors and spares.',
       'Full-normal can carry a daily path too, at a cost: a plug in its top jack silences the destination.',
     ],
@@ -742,28 +742,28 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 23 · Final proficiency assessment (reading) ───────────────────────────
   p23: {
     intro: {
-      learning: 'How every idea in this lab comes back to one fact: when does this pair’s normal survive a plug, and when does it break?',
+      learning: 'How every idea in this lab comes back to one question: when does this pair’s normal survive a plug, and when does it break?',
       start: 'On each scenario, name the wiring and which jack takes the plug before you read the answers. Then predict, and tap your answer.',
     },
     seeing: [
       'Ten working-studio scenarios, each with a heading such as IDENTIFY THE CONFIGURATION or SPOT THE HAZARD.',
       'Some show the pair’s path once solved: “Confirmed — read the path.”',
-      'A solved count, LAB COMPLETE once all are done, and THE PATCHBAY MANTRA.',
+      'At the bottom, a count of solved scenarios sits above THE PATCHBAY MANTRA. Once all ten are done, an ALL TEN SOLVED card replaces the count.',
     ],
     control: [
-      'Tap an answer on each scenario. Wrong answers explain and you try again.',
+      'Tap an answer on each scenario. A wrong answer explains its mistake, and you can try again.',
       'Solve all ten to complete the page. On this last page, NEXT reads FINISH: it opens a list of anything not yet done.',
     ],
     changes: [
-      'Each question mixes the lab’s ideas: identify a wiring, predict both jacks, find a broken normal, route without interrupting, replace a source, spot a hazard.',
+      'The questions cover the lab’s ideas: identify a wiring, predict what a plug in each jack does, find a broken normal, route without interrupting, replace a source, spot a hazard.',
     ],
     teaches: [
-      'Every patchbay question comes back to one fact: when does this pair’s normal survive a plug?',
+      'Every patchbay problem comes back to one question: when does this pair’s normal survive a plug?',
       'Know the wiring and the jack, and you can predict the result; know the result, and you can work back to the wiring.',
     ],
     tryThis: [
-      'Before each answer, name the wiring and which jack moves, then predict.',
-      'Want to review Full vs Half vs Thru — the table? Visit it before you start: leaving this page clears the answers you’ve solved so far.',
+      'Before each answer, name the wiring and which jack takes the plug, then predict.',
+      'Want to review the table on the Full vs Half vs Thru page? Go there before you start: leaving this page clears your answers so far.',
     ],
   },
 };
@@ -781,8 +781,8 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
  */
 export const PATCHBAY_END_GUIDE: ScreenGuide = {
   intro: {
-    learning: 'A review of the lab’s core idea: every pair’s behavior comes down to when its normal survives a plug, whether it is wired thru, full-normal or half-normal.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    learning: 'A review of the lab’s core idea: every pair’s behavior comes down to whether it has a normal, and when that normal survives a plug.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'The title reads WHAT’S LEFT, or LAB COMPLETE once you’ve finished every page.',
@@ -803,9 +803,9 @@ export const PATCHBAY_END_GUIDE: ScreenGuide = {
     'START OVER (PRACTICE), last in CONTENTS, asks first, then takes you back to page 1.',
   ],
   teaches: [
-    'Thru pairs connect nothing until you patch. Full-normal pairs break on either jack. Common half-normal pairs break only on the bottom jack.',
+    'Thru pairs connect nothing until you patch. A plug in either jack breaks a full-normal connection, but only a plug in the bottom jack breaks a common half-normal one.',
     'A normal is a spring contact inside the jack, and a plug physically opens it.',
-    'On a common half-normal pair, a top plug taps a copy without interrupting; a bottom plug replaces the source.',
+    'On a common half-normal pair, a top plug taps a copy without interrupting the signal; a bottom plug replaces the source.',
   ],
   tryThis: [
     'A page still listed? Open the first one and finish its task. Pages 1, 2 and 13 are finished once you leave them with NEXT.',

@@ -10,6 +10,7 @@
  * Ratchet: the listener's depth fraction stays within 30–45 %, the geometry
  * stays equilateral and clear of the walls/treatment, and the words
  * "three quarters" never come back to the copy or the guide.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -98,6 +99,6 @@ describe('Mastering room copy and guide match the drawing', () => {
   });
   it('the room guide bullet matches, and nothing in the guides says "three quarters"', () => {
     assert.doesNotMatch(guides, /three quarters/i);
-    assert.match(guides, /third corner of an equilateral triangle with the monitors, away from the walls\.',\n\s*'A suggested starting point is about 38% of the way back from the front wall, then refined by measuring\./);
+    assert.match(guides, /third corner of an equilateral triangle with the monitors, away from the walls\.',\n\s*'A suggested starting point for your seat is about 38% of the way from the front wall to the rear wall\. Then refine it by measuring\./);
   });
 });

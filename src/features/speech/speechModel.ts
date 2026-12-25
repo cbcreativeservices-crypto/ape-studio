@@ -39,12 +39,12 @@ export const ANATOMY: AnatomyPart[] = [
   { id: 'trachea', name: 'Trachea (windpipe)', short: 'Trachea', role: 'The air pipe from the lungs up to the larynx, held open by rings of cartilage.', x: 252, y: 236, ax: 138, ay: 232 },
   { id: 'larynx', name: 'Larynx & vocal folds', short: 'Larynx', role: 'The sound source. Two folds of tissue that air pressure blows apart and their own springiness (helped by the pressure drop) pulls back together, about 80 to several hundred times a second — the buzz that becomes voice. The leaf above them is the epiglottis, a swallowing flap, not a speech part.', x: 92, y: 222, ax: 128, ay: 196 }, // NEW COPY (epiglottis sentence)
   { id: 'pharynx', name: 'Pharynx (throat)', short: 'Pharynx', role: 'The first resonating chamber above the folds. Its length and width shape the buzz.', x: 252, y: 170, ax: 152, ay: 156 },
-  { id: 'velum', name: 'Soft palate (velum)', short: 'Soft palate', role: 'A movable flap. Raised, it seals the nose off; lowered, air flows through the nose — that is what makes M, N and NG nasal.', x: 252, y: 118, ax: 136, ay: 132 },
+  { id: 'velum', name: 'Soft palate (velum)', short: 'Soft palate', role: 'A movable flap. Raised, it seals the nose off; lowered, it lets air flow through the nose — that is what makes M, N and NG nasal.', x: 252, y: 118, ax: 136, ay: 132 },
   { id: 'nasal', name: 'Nasal cavity', short: 'Nasal cavity', role: 'A second resonator, used only when the soft palate lets air in. Too much of it and the voice sounds "nasal".', x: 24, y: 62, ax: 100, ay: 103 },
   { id: 'palate', name: 'Hard palate', short: 'Hard palate', role: 'The roof of the mouth. The tongue presses or nearly presses on its front ridge for T, D and S, and further back for SH and Y.', x: 24, y: 106, ax: 100, ay: 118 },
-  { id: 'tongue', name: 'Tongue', short: 'Tongue', role: 'The main articulator. Its height and front-back position set the vowel; its tip and body make most consonants.', x: 110, y: 146, ax: 110, ay: 146 },
-  { id: 'teeth', name: 'Teeth', short: 'Teeth', role: 'The edge that air is forced past for S and Z, the brightest sibilants; the lower lip meets the upper teeth for F and V.', x: 24, y: 150, ax: 72, ay: 130 },
-  { id: 'lips', name: 'Lips', short: 'Lips', role: 'Round for O and U, spread for E; close and burst apart for P and B — the source of plosive pops.', x: 24, y: 194, ax: 64, ay: 140 },
+  { id: 'tongue', name: 'Tongue', short: 'Tongue', role: 'The main articulator (a part that moves to shape speech sounds). Its height and front-back position set the vowel; its tip and body make most consonants.', x: 110, y: 146, ax: 110, ay: 146 },
+  { id: 'teeth', name: 'Teeth', short: 'Teeth', role: 'The edge that air is forced past for S and Z, the brightest of the hissing sounds called sibilants. The lower lip meets the upper teeth for F and V.', x: 24, y: 150, ax: 72, ay: 130 },
+  { id: 'lips', name: 'Lips', short: 'Lips', role: 'They round for O and U, and spread for I (EE). They close and burst apart for P and B, which is the source of plosive pops.', x: 24, y: 194, ax: 64, ay: 140 },
   { id: 'jaw', name: 'Jaw', short: 'Jaw', role: 'Opens to enlarge the mouth cavity — open vowels like AH need it low.', x: 24, y: 238, ax: 80, ay: 162 },
 ];
 
@@ -58,10 +58,10 @@ export type Stage = { id: string; name: string; what: string; see: string };
 
 export const PRODUCTION: Stage[] = [
   { id: 'breath', name: 'Breath', what: 'The lungs\' elastic recoil, helped by the rib and belly muscles, pushes air up while the diaphragm relaxes under control. Airflow is the energy for everything that follows.', see: 'Steady air pressure below the larynx — no sound yet.' },
-  { id: 'phonation', name: 'Vocal folds', what: 'For voiced sounds the folds are brought together; the air pressure blows them apart, the gap closes again, and the cycle repeats — a buzz rich in harmonics.', see: 'A pulse train: the buzz has a fundamental (the pitch) and many harmonics above it.' },
-  { id: 'resonance', name: 'Resonance', what: 'The throat, mouth and (sometimes) nose act as tuned cavities that boost some harmonics and swallow others. Those boosted regions are the formants.', see: 'The flat harmonic comb becomes a shape with peaks — the vowel is born here.' },
+  { id: 'phonation', name: 'Vocal folds', what: 'For voiced sounds the folds are brought together; the air pressure blows them apart, the gap closes again, and the cycle repeats — a buzz rich in harmonics.', see: 'A pulse train (a steady row of pulses). The buzz has a fundamental (the pitch) and many harmonics above it.' },
+  { id: 'resonance', name: 'Resonance', what: 'The throat, mouth and (sometimes) nose act as tuned cavities that boost some harmonics and swallow others. Those boosted regions are the formants.', see: 'The row of harmonics takes on a shape with peaks. Those peaks make the vowel.' },
   { id: 'articulation', name: 'Articulation', what: 'Tongue, lips, teeth, jaw and soft palate move to shape vowels and interrupt the air for consonants.', see: 'Fast changes: bursts, hisses, nasal hums, glides between shapes.' },
-  { id: 'speech', name: 'Speech', what: 'Sequences of these shapes, tens of milliseconds each, strung into syllables and words.', see: 'A stream of alternating transients (consonants) and sustained tones (vowels).' },
+  { id: 'speech', name: 'Speech', what: 'These shapes, each lasting tens of milliseconds, are strung together into syllables and words.', see: 'A stream of alternating transients (consonants) and sustained tones (vowels).' },
 ];
 
 /* ── 3. voiced vs unvoiced ─────────────────────────────────────────────── */
@@ -180,12 +180,12 @@ export type ConsonantCategory = {
 };
 
 export const CONSONANTS: ConsonantCategory[] = [
-  { id: 'plosive', name: 'Plosives (stops)', how: 'Airflow is blocked completely, pressure builds, then bursts out.', examples: 'P B T D K G', energy: 'A broadband click plus a low-frequency blast of air', bandLoHz: 20, bandHiHz: 4000, micNote: 'The air blast is what pops a microphone — the sound is fine, the wind is the problem.' },
-  { id: 'fricative', name: 'Fricatives', how: 'Air is forced through a narrow gap and turns turbulent — a continuous hiss.', examples: 'F V S Z SH ZH TH H', energy: 'Noise-like; S and Z peak roughly 4–10 kHz, SH lower, F and TH weaker and broader', bandLoHz: 2000, bandHiHz: 10000, micNote: 'S and Z, and the lower SH, are the sibilants a de-esser hunts.' },
+  { id: 'plosive', name: 'Plosives (stops)', how: 'Airflow is blocked completely, pressure builds, then the air bursts out.', examples: 'P B T D K G', energy: 'A broadband click plus a low-frequency blast of air', bandLoHz: 20, bandHiHz: 4000, micNote: 'The air blast is what makes a microphone pop. The sound of the consonant is not the problem.' },
+  { id: 'fricative', name: 'Fricatives', how: 'Air is forced through a narrow gap and turns turbulent — a continuous hiss.', examples: 'F V S Z SH ZH TH H', energy: 'Noise-like; S and Z peak roughly 4–10 kHz, SH lower, F and TH weaker and broader', bandLoHz: 2000, bandHiHz: 10000, micNote: 'S and Z, and the lower SH, are the sibilants (hissing sounds) that a de-esser turns down.' },
   { id: 'affricate', name: 'Affricates', how: 'A stop released straight into a fricative — burst then hiss.', examples: 'CH J', energy: 'A click followed by a short SH-like hiss', bandLoHz: 1500, bandHiHz: 8000, micNote: 'Can need both a pop filter and a de-esser.' },
   { id: 'nasal', name: 'Nasals', how: 'The mouth passage is blocked (lips for M, tongue for N and NG) and the soft palate drops, so the voiced buzz resonates out through the nose.', examples: 'M N NG', energy: 'Low, hum-like — strong below ~500 Hz, weak highs', bandLoHz: 80, bandHiHz: 800, micNote: 'Weak in the highs already, so muffling changes them little; S, F and TH are the sounds that fade first.' },
-  { id: 'liquid', name: 'Liquids', how: 'The tongue shapes the airway without fully blocking it; voiced and vowel-like.', examples: 'L R', energy: 'Vowel-like formant structure; R lowers the third formant, L adds a gap (antiresonance) in the spectrum', bandLoHz: 200, bandHiHz: 2500, micNote: 'Rarely a microphone problem.' },
-  { id: 'glide', name: 'Glides (semivowels)', how: 'A fast movement from one vowel shape to another.', examples: 'W Y', energy: 'Vowel-like, sliding formants', bandLoHz: 200, bandHiHz: 2500, micNote: 'Rarely a microphone problem.' },
+  { id: 'liquid', name: 'Liquids', how: 'The tongue shapes the airway without fully blocking it; voiced and vowel-like.', examples: 'L R', energy: 'Vowel-like formant structure; R lowers the third formant, L adds a gap (antiresonance) in the spectrum', bandLoHz: 200, bandHiHz: 2500, micNote: 'These rarely cause trouble.' },
+  { id: 'glide', name: 'Glides (semivowels)', how: 'A fast movement from one vowel shape to another.', examples: 'W Y', energy: 'Vowel-like, sliding formants', bandLoHz: 200, bandHiHz: 2500, micNote: 'These rarely cause trouble.' },
 ];
 
 /* ── 6–7. plosives & sibilance ─────────────────────────────────────────── */
@@ -345,14 +345,14 @@ export type SpeechProblem = {
 
 // NEW COPY: every `see` string, the sibilance fix (was "cut less treble" — which reads as the opposite of the intent), the band labels.
 export const PROBLEMS: SpeechProblem[] = [
-  { id: 'sibilance', name: 'Sibilance', cause: 'Air forced over the teeth on S and Z makes intense hiss between roughly 4 and 10 kHz (SH a little lower); bright mics, close placement and treble EQ make it worse.', hear: 'Piercing "ess" sounds that spit.', see: 'The orange hump above 4 kHz — energy the clean voice (gray) does not have.', fix: 'Angle the mic slightly off-axis, back off a little, go easier on any treble boost — then a de-esser for what remains.', visual: 'spectrum', band: { lo: 4000, hi: 10000, kind: 'excess', label: 'EXCESS' } },
-  { id: 'plosives', name: 'Plosives', cause: 'The air blast from P, B, T and K hits the capsule as a push of moving air (wind) far bigger than the sound.', hear: 'Low thumps and pops on P and B.', see: 'A short silence and click (the P), then one slow, huge swing — the air blast — dwarfing the voice that rides on it.', fix: 'A pop filter or foam windscreen, mic slightly above or beside the mouth, high-pass filter for what gets through.', visual: 'trace' },
-  { id: 'clicks', name: 'Mouth clicks', cause: 'Saliva and a dry mouth make tiny ticks as the tongue and lips separate — a close mic hears every one.', hear: 'Small dry ticks between words.', see: 'Sharp single spikes sitting on the vowel wave — not part of the voice at all.', fix: 'Water before the take, a slightly larger distance, then editing or a de-clicker.', visual: 'trace' },
-  { id: 'nasality', name: 'Nasality', cause: 'The soft palate lets too much of the voice resonate through the nose, or the mic sits where the nasal path is loudest.', hear: 'A honky, pinched tone around 800 Hz–1.5 kHz.', see: 'A bump around 1 kHz, and less energy above 2.5 kHz than the clean voice.', fix: 'Reposition the mic lower and closer to the mouth; a narrow EQ cut in the honk region.', visual: 'spectrum', band: { lo: 800, hi: 1500, kind: 'excess', label: 'HONK' } },
-  { id: 'muffled', name: 'Muffled', cause: 'Something absorbs or blocks the highs: hand over the grille, mic behind a pop filter that is too dense, talking away from the capsule, a thick blanket over the mic.', hear: 'Dull, indistinct consonants; words blur.', see: 'The right-hand side collapses: everything above about 2 kHz falls further and further below the clean voice.', fix: 'Clear the path to the capsule, aim it at the mouth, gentle presence lift only after the placement is fixed.', visual: 'spectrum', band: { lo: 2000, hi: 12000, kind: 'loss', label: 'LOST' } },
-  { id: 'offaxis', name: 'Off-axis', cause: 'Speaking to the side of a directional mic — the pattern rolls off the highs and the level drops.', hear: 'Thinner, duller, quieter; changes as the head moves.', see: 'Everything sits below the clean voice, and the top end falls away fastest.', fix: 'Aim the front of the capsule at the mouth and keep the head still; a wider pattern if the talker moves a lot.', visual: 'spectrum', band: { lo: 3000, hi: 12000, kind: 'loss', label: 'LOST' } },
+  { id: 'sibilance', name: 'Sibilance', cause: 'Air forced over the teeth on S and Z makes intense hiss between roughly 4 and 10 kHz (SH a little lower); bright mics, close placement and treble EQ make it worse.', hear: 'Piercing "ess" sounds that spit.', see: 'The orange hump above 4 kHz — energy the clean voice (gray) does not have.', fix: 'Angle the mic slightly off-axis, back off a little and go easier on any treble boost. Then use a de-esser on what remains.', visual: 'spectrum', band: { lo: 4000, hi: 10000, kind: 'excess', label: 'EXCESS' } },
+  { id: 'plosives', name: 'Plosives', cause: 'The air blast from P, B, T and K hits the capsule as a push of moving air (wind) far bigger than the sound.', hear: 'Low thumps and pops on P and B.', see: 'A short silence and a click (the P), then one slow, huge swing — the air blast — dwarfing the voice that rides on it.', fix: 'Use a pop filter or foam windscreen, place the mic slightly above or beside the mouth, and add a high-pass filter for what gets through.', visual: 'trace' },
+  { id: 'clicks', name: 'Mouth clicks', cause: 'Saliva and a dry mouth make tiny ticks as the tongue and lips separate — a close mic hears every one.', hear: 'Small dry ticks between words.', see: 'Sharp single spikes sitting on the vowel wave — not part of the voice at all.', fix: 'Drink water before the take and move back a little from the mic. Then edit out the clicks that remain, or use a de-clicker.', visual: 'trace' },
+  { id: 'nasality', name: 'Nasality', cause: 'The soft palate lets too much of the voice resonate through the nose, or the mic sits where the nasal path is loudest.', hear: 'A honky, pinched tone around 800 Hz–1.5 kHz.', see: 'A bump around 1 kHz, and less energy above 2.5 kHz than the clean voice.', fix: 'Move the mic lower and closer to the mouth, then make a narrow EQ cut in the honk region.', visual: 'spectrum', band: { lo: 800, hi: 1500, kind: 'excess', label: 'HONK' } },
+  { id: 'muffled', name: 'Muffled', cause: 'Something absorbs or blocks the highs: hand over the grille, mic behind a pop filter that is too dense, talking away from the capsule, a thick blanket over the mic.', hear: 'Dull, indistinct consonants; words blur.', see: 'The right-hand side collapses: everything above about 2 kHz falls further and further below the clean voice.', fix: 'Clear the path to the capsule and aim the mic at the mouth. Add a gentle presence lift only after the placement is fixed.', visual: 'spectrum', band: { lo: 2000, hi: 12000, kind: 'loss', label: 'LOST' } },
+  { id: 'offaxis', name: 'Off-axis', cause: 'Speaking to the side of a directional mic — the pattern rolls off the highs and the level drops.', hear: 'Thinner, duller, quieter; changes as the head moves.', see: 'Everything sits below the clean voice, and the top end falls away fastest.', fix: 'Aim the front of the capsule at the mouth and keep the head still. Use a wider pattern if the talker moves a lot.', visual: 'spectrum', band: { lo: 3000, hi: 12000, kind: 'loss', label: 'LOST' } },
   { id: 'distance', name: 'Excessive distance', cause: 'Direct sound falls 6 dB every time distance doubles; the room and the noise floor do not.', hear: 'Roomy, distant, noisy after the gain is raised.', see: 'The voice sinks toward a flat floor of room and noise that does not sink with it.', fix: 'Halve the distance before touching the gain; treat the room only after that.', visual: 'spectrum' },
-  { id: 'breath', name: 'Popping breath', cause: 'Fast inhales and exhales straight into the capsule, especially after long sentences.', hear: 'Gasps and whooshes between phrases.', see: 'Past the middle the voice stops and a shapeless rush swells and fades — noise, not a pitched wave — then the voice comes back.', fix: 'Turn the head slightly to breathe, mic to the side of the airflow, a windscreen; edit or gate the rest.', visual: 'trace' },
+  { id: 'breath', name: 'Popping breath', cause: 'Fast breaths in or out right at the mic, especially after long sentences.', hear: 'Gasps and whooshes between phrases.', see: 'Past the middle the voice stops and a shapeless rush swells and fades — noise, not a pitched wave — then the voice comes back.', fix: 'Turn the head slightly to breathe, keep the mic to the side of the airflow and use a windscreen. Edit or gate the rest.', visual: 'trace' },
 ];
 
 /** A clean voice spectrum on `n` bands (20 Hz – 12 kHz, log spaced), 0..1. */
@@ -502,7 +502,7 @@ export const SPEECH_CHECKS: SpeechCheck[] = [
       'Nothing changes until you raise the gain',
     ],
     correct: 1,
-    explain: 'Direct sound follows the inverse-square law — about 6 dB per halving of distance. The reverberant room is roughly the same level everywhere in the room, so the direct-to-room ratio improves by about 6 dB.',
+    explain: 'Direct sound follows the inverse-square law — about 6 dB per halving of distance. The reverberant sound is at roughly the same level everywhere in the room, so the direct-to-room ratio improves by about 6 dB.',
   },
   {
     id: 'voicing', where: 'final',
@@ -514,7 +514,7 @@ export const SPEECH_CHECKS: SpeechCheck[] = [
       'Z rounds the lips slightly to lower the hiss',
     ],
     correct: 1,
-    explain: 'Same mouth, folds off versus on. Put a finger on your throat: Z buzzes, S does not — that buzz is the only thing Z adds.',
+    explain: 'The mouth does the same thing for both; only the vocal folds change. Put a finger on your throat: Z buzzes, S does not — that buzz is the only thing Z adds.',
   },
   {
     id: 'vowel', where: 'final',
@@ -538,7 +538,7 @@ export const SPEECH_CHECKS: SpeechCheck[] = [
       'The mesh adds distance, so the inverse-square law tames the P',
     ],
     correct: 1,
-    explain: 'Sound is a tiny pressure ripple that passes the mesh almost untouched; the gust is moving air that the mesh disperses. It is not an EQ.',
+    explain: 'Sound is a tiny pressure ripple that passes the mesh almost untouched; the gust is moving air that the mesh disperses. The mesh is not an EQ.',
   },
   {
     id: 'velum', where: 'final',
@@ -574,7 +574,7 @@ export const SPEECH_CHECKS: SpeechCheck[] = [
       'Its formants must also sit near 200 Hz, one per harmonic',
     ],
     correct: 2,
-    explain: 'The bands are typical, not fixed: a high male voice, a low female voice and a child can all speak near 200 Hz. Use the number to set a high-pass filter and gain, not to label the person.',
+    explain: 'The bands are typical, not fixed: a high male voice, a low female voice and a child can all speak near 200 Hz. Use the number to set a high-pass filter, not to label the person.',
   },
   {
     id: 'proximity', where: 'final',
@@ -586,7 +586,7 @@ export const SPEECH_CHECKS: SpeechCheck[] = [
       'Plosive air blasts are now feeding the capsule continuously',
     ],
     correct: 1,
-    explain: 'Inverse-square raises every frequency equally — it changes level, not tone. The bass lift is the proximity effect, a property of directional (pressure-gradient) mics that grows as the source gets close. Fix it with distance or the mic’s low-cut.',
+    explain: 'The inverse-square law raises every frequency equally — it changes level, not tone. The bass lift is the proximity effect, a property of directional (pressure-gradient) mics that grows as the source gets close. Fix it with distance or the mic’s low-cut.',
   },
 ];
 

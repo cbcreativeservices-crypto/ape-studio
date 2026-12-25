@@ -167,7 +167,7 @@ export function SSound({ lesson, art, answers, onAnswered, onInteractive, intera
           value: (pairSwing + 1) / 2,
           home: 1,
           onChange: (v) => setPairSwing(Math.round((v * 2 - 1) * 20) / 20),
-          format: () => (Math.abs(pairSwing) < 0.05 ? P.rest : `${Math.round(Math.abs(pairSwing) * 100)} % of the way, ${pairSwing > 0 ? 'one way' : 'the other way'}`),
+          format: () => (Math.abs(pairSwing) < 0.05 ? P.rest : `${Math.round(Math.abs(pairSwing) * 100)} % of the full swing, ${pairSwing > 0 ? 'in one direction' : 'in the other direction'}`),
           formatShort: () => `${Math.round(pairSwing * 100)} %`,
         },
         {
@@ -220,7 +220,7 @@ export function SSound({ lesson, art, answers, onAnswered, onInteractive, intera
       well: (
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={C.sound.looking[variant] ?? 'Side view'} prompt="Go EVENT by EVENT through it, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
+          <Landing looking={C.sound.looking[variant] ?? 'Side view'} prompt="Go EVENT by EVENT through the drawing, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
           <Card>
             <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stageText(shown - 1)}</Point>
           </Card>

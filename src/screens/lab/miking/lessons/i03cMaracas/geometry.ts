@@ -17,7 +17,7 @@ function parts(s: MarState): Part[] {
   s.m.forEach((m, i) => {
     const side = m.side === 'R' ? 'right-hand' : 'left-hand';
     out.push({ id: `mar.head${i}.${s.id}`, label: `${side} head`, short: 'head', role: 'The hollow vessel with the seeds inside — where the sound is made. Watch where each head travels, not the bottom of the handle.', moving: true, prov: MAR_DIMS.headH.prov, solid: { kind: 'capsule', a: v3(m.head.x, m.head.y - (HH - HW), m.head.z), b: v3(m.head.x, m.head.y + (HH - HW), m.head.z), r: HW } });
-    out.push({ id: `mar.handle${i}.${s.id}`, label: `${side} handle`, short: 'handle', role: 'The handle the player holds. It makes little sound itself; a mic aimed at the handles hears the heads off its axis, duller.', moving: true, prov: MAR_DIMS.len.prov, solid: { kind: 'cyl', a: v3(m.head.x, m.head.y + HH - 6, m.head.z), b: v3(m.head.x, m.head.y + HH - 6 + HANDLE, m.head.z), r: MAR_DIMS.handleD.mm / 2 } });
+    out.push({ id: `mar.handle${i}.${s.id}`, label: `${side} handle`, short: 'handle', role: 'The handle the player holds. It makes little sound itself; a mic aimed at the handles hears the heads off its axis, so they sound duller.', moving: true, prov: MAR_DIMS.len.prov, solid: { kind: 'cyl', a: v3(m.head.x, m.head.y + HH - 6, m.head.z), b: v3(m.head.x, m.head.y + HH - 6 + HANDLE, m.head.z), r: MAR_DIMS.handleD.mm / 2 } });
   });
   out.push({ id: `mar.seeds.${s.id}`, label: 'seeds (the fill inside each head)', short: 'seeds', role: 'Seeds or beads inside the heads: they strike and rub the vessel on each stroke — and roll around it when the wrist circles.', prov: ill('the fill is drawn as beads; material and amount vary') });
   if (s.id === 'singer') out.push({ id: 'mar.vocal', label: 'the singer’s vocal mic and its boom', short: 'vocal mic', role: 'The singer’s own mic, at the mouth. It hears the maracas too — more when a head passes near it.', prov: ill('a vocal mic at the mouth (proposal: h 1600 at the face); its boom is a drawing default'), solid: { kind: 'capsule', a: VOCAL.front, b: VOCAL.tail, r: 26 } });
@@ -39,7 +39,7 @@ function state(s: MarState, label: string, blurb: string, phrase: string): State
     ref: { id: `p0.${s.id}`, partId: `mar.head0.${s.id}`, label: 'the midpoint between the heads', point: PM, normal: v3(1, 0, 0) },
     surfaces: s.id === 'pair' ? s.m.map((m, i) => ({ id: `head.${m.side}.pair`, partId: `mar.head${i}.pair`, label: m.side === 'R' ? 'the right-hand head' : 'the left-hand head', point: m.head, normal: v3(1, 0, 0), target: true })) : [],
     envelopes: env,
-    regions: s.m.map((m, i) => ({ id: `r.head${i}.${s.id}`, partId: `mar.head${i}.${s.id}`, label: 'head', anchor: m.head, prov: MAR_DIMS.headH.prov, note: 'The head radiates the seeds’ impacts — the sound is made here, not at the handle.' })),
+    regions: s.m.map((m, i) => ({ id: `r.head${i}.${s.id}`, partId: `mar.head${i}.${s.id}`, label: 'head', anchor: m.head, prov: MAR_DIMS.headH.prov, note: 'The head sends out the sound of the seeds striking its wall. The sound is made here, not at the handle.' })),
   };
 }
 

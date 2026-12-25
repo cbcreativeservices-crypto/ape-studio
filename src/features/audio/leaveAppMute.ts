@@ -98,8 +98,8 @@ export function onLeaveApp(
 /** The enable-audio popup's body sentence — true for the current setting. */
 export function enableAudioBody(muteOnLeaveOn: boolean): string {
   return muteOnLeaveOn
-    ? "Hold the button for 5 seconds to allow sound. It stays on while you're using the app, mutes itself after 20 minutes untouched, and mutes when you leave the app — so nothing is left playing behind you."
-    : "Hold the button for 5 seconds to allow sound. It stays on while you're using the app and mutes itself after 20 minutes untouched. When you leave the app, any sound that is playing stops — so nothing is left playing behind you.";
+    ? "Hold the button for 5 seconds to allow sound. It stays on while you're using the app, mutes itself after 20 minutes untouched, and mutes when you leave the app — so nothing keeps playing in the background."
+    : "Hold the button for 5 seconds to allow sound. It stays on while you're using the app and mutes itself after 20 minutes untouched. When you leave the app, any sound that is playing stops — so nothing keeps playing in the background.";
 }
 
 /**
@@ -127,4 +127,4 @@ export function audioOnHint(opts: { muteOnLeaveOn: boolean; idleBypass: boolean;
 /** Settings row copy. */
 export const MUTE_ON_LEAVE_LABEL = 'Mute audio when I leave the app';
 export const MUTE_ON_LEAVE_HINT =
-  'On: switching apps or locking the phone turns audio output off, and you re-enable it when you come back (not when you ticked "Keep audio on for this session"). Off: any sound that is playing stops when you leave, but audio output stays on for when you return (it still turns itself off after 20 minutes untouched).';
+  'On: switching apps or locking the phone turns audio output off, and you turn it back on when you return. If you checked "Keep audio on for this session", audio output stays on. Off: any sound that is playing stops when you leave, but audio output stays on for when you return (it still turns itself off after 20 minutes untouched).';

@@ -10,6 +10,7 @@
  *   21 Envelope sweeps longer than 4 s ran fast but read "about real time".
  *   25 Foundations M10: OUT captioned "sum level" while it prints frequencies.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -300,7 +301,7 @@ describe('21 · Envelope: a sweep is never faster than real time, and its note s
   const old = (total: number) => {
     const sweepMs = Math.round(Math.max(1600, Math.min(4000, total * 4)));
     const slow = sweepMs / total;
-    return { sweepMs, label: slow >= 1.5 ? `×${slow < 10 ? slow.toFixed(1) : slow.toFixed(0)} slower than real time` : 'about real time' };
+    return { sweepMs, label: slow >= 1.5 ? `${slow < 10 ? slow.toFixed(1) : slow.toFixed(0)} times slower than real time` : 'about real time' };
   };
   it('6000 ms and 10 319 ms now sweep in real time (they ran 1.5× and 2.6× fast)', () => {
     for (const total of [6000, 10319]) {
@@ -426,7 +427,7 @@ describe('checker corrections (owner 2026-11-25, round 2)', () => {
   it('S4: the two tray sentences say what TREATED and the desk now do', () => {
     const t = read(`${RD}modules/modTreatment.tsx`);
     assert.match(t, /TREATED counts only the reflection paths that land on a panel or pass through a freestanding one/);
-    assert.match(t, /no panel mounts on a desk top, though a freestanding panel standing in that path counts/);
+    assert.match(t, /no panel mounts on a desk top\. A freestanding panel in that path still counts\./);
     assert.doesNotMatch(t, /nothing in the kit treats a desk top/);
   });
   it('N5: the model states the gobo always faces down the room', () => {

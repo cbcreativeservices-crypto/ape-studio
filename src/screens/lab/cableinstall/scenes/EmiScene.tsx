@@ -79,8 +79,8 @@ type EmiSource = { id: string; label: string; noise: number; tint: string; role:
 const EMI_SOURCES: EmiSource[] = [
   { id: 'feeder', label: 'AC FEEDER', noise: 0.8, tint: '#ff5a48', role: 'High-current supply run' },
   { id: 'xfmr', label: 'TRANSFORMER', noise: 0.85, tint: '#ff5a48', role: 'Stray magnetic field at the core' },
-  { id: 'motor', label: 'MOTOR', noise: 0.8, tint: '#ff5a48', role: 'Broadband electrical hash' },
-  { id: 'dimmer', label: 'DIMMER RACK', noise: 1, tint: '#ff5a48', role: 'Phase-chopped current — the classic offender' },
+  { id: 'motor', label: 'MOTOR', noise: 0.8, tint: '#ff5a48', role: 'Electrical noise across a wide range of frequencies' },
+  { id: 'dimmer', label: 'DIMMER RACK', noise: 1, tint: '#ff5a48', role: 'Dims lights by chopping up the AC wave, which makes a lot of electrical noise' },
   { id: 'network', label: 'NETWORK CABLE', noise: 0.3, tint: CI_CLASS_TINTS.network, role: 'Low-level balanced data — a quiet neighbor' },
 ];
 
@@ -91,8 +91,8 @@ const EMI_LEVERS: { name: string; blurb: string }[] = [
   { name: 'SHIELDING', blurb: 'A correctly terminated shield blocks ELECTRIC-field pickup. Low-frequency MAGNETIC hum (feeders, transformers) passes through it: twisting and distance reduce that.' },
   { name: 'CURRENT', blurb: 'More current in the neighbor, more magnetic field around it.' },
   { name: 'DISTANCE', blurb: 'Exposure falls fast as separation grows.' },
-  { name: 'GEOMETRY', blurb: 'Long parallel runs couple; steep crossings barely do.' },
-  { name: 'GROUNDING', blurb: 'Bonding and shield practice decide what becomes audible.' },
+  { name: 'GEOMETRY', blurb: 'Long side-by-side runs pick up a lot of noise. Crossings near a right angle pick up very little.' },
+  { name: 'GROUNDING', blurb: 'How gear is bonded (its metal parts joined together electrically) and how shields are connected affect how much noise you hear.' },
 ];
 
 type ExposureBand = { word: 'LOW' | 'MODERATE' | 'HIGH'; tint: string };
@@ -633,7 +633,7 @@ export function EmiScene({ width, completed, onComplete, openSources }: CiModule
     setLastPick(id);
     setPicked((p) => (p.includes(id) ? p : [...p, id]));
     setNonces((n) => ({ ...n, [id]: (n[id] ?? 0) + 1 }));
-    AccessibilityInfo.announceForAccessibility(`${c.ok ? 'Sound choice' : 'Poor geometry'}. ${c.note}`);
+    AccessibilityInfo.announceForAccessibility(`${c.ok ? 'Good choice' : 'Poor geometry'}. ${c.note}`);
   };
 
   /* completion */
@@ -693,13 +693,13 @@ export function EmiScene({ width, completed, onComplete, openSources }: CiModule
 
   return (
     <View style={{ gap: 16 }}>
-      {completed ? <Text style={s.replayNote}>✓ Stage already recorded complete — replay freely.</Text> : null}
+      {completed ? <Text style={s.replayNote}>✓ You have already completed this stage. Replay it any time.</Text> : null}
 
       {/* (a) THE CONCEPT FIELD */}
       <CiSection title="THE CONCEPT FIELD — MOVE THE SIGNAL CABLE">
         <Text style={s.lead}>
-          One signal cable near one noisy neighbor. Pick the neighbor, slide the cable, and flip the interconnect between
-          balanced and unbalanced — exposure is judged in words, not numbers, because noise coupling has several levers, not one magic distance.
+          One signal cable near one noisy neighbor. Pick the neighbor, slide the cable, and switch the connection between
+          balanced and unbalanced. Exposure is given in words, not numbers, because noise coupling (noise crossing into a nearby cable) depends on several things, not on distance alone.
         </Text>
         {srcChips}
         <ExpandableFigure
@@ -712,14 +712,14 @@ export function EmiScene({ width, completed, onComplete, openSources }: CiModule
         />
         <Text style={s.caption}>
           {`${src.label} — ${src.role}. `}
-          The glow marks a conceptual coupling-risk region — not measured values, and no universal separation distance
-          exists. Training colors — field cable colors vary.
+          The glow shows where noise is more likely to get into the signal cable. It is a teaching picture, not a measurement, and no single separation distance
+          is right for every job. Training colors — field cable colors vary.
         </Text>
         {exposureRow}
         {distanceSlider}
         {stepChips}
         <View style={s.leverCard}>
-          <Text style={s.leverHead}>THE REAL LEVERS — NOT A MAGIC NUMBER</Text>
+          <Text style={s.leverHead}>WHAT CHANGES HOW MUCH NOISE GETS IN</Text>
           {EMI_LEVERS.map((l, i) => (
             <Stagger key={l.name} index={i} from={6} style={s.leverRow}>
               <Text style={s.leverName}>{l.name}</Text>
@@ -734,8 +734,7 @@ export function EmiScene({ width, completed, onComplete, openSources }: CiModule
       {/* (b) THE CROSSING */}
       <CiSection title="THE CROSSING — POWER ROUTE MEETS SIGNAL ROUTE">
         <Text style={s.lead}>
-          The signal route has to get past the feeder route. Four geometries — judge them. You can try more than one; the
-          verdict for each appears below.
+          The signal route has to get past the feeder route. Here are four ways to lay it out. Tap the one you would choose. You can try more than one, and the verdict for each appears below.
         </Text>
         <View style={s.grid}>
           {CI_EMI_CHOICES.map((c, i) => {
@@ -749,7 +748,7 @@ export function EmiScene({ width, completed, onComplete, openSources }: CiModule
                   accessibilityRole="button"
                   accessibilityState={{ selected: isLast }}
                   aria-pressed={isLast}
-                  accessibilityLabel={`${c.label}${wasPicked ? (c.ok ? '. Judged: sound choice.' : '. Judged: poor geometry.') : ''}`}
+                  accessibilityLabel={`${c.label}${wasPicked ? (c.ok ? '. Judged: good choice.' : '. Judged: poor geometry.') : ''}`}
                 >
                   <CrossPreview kind={c.id} w={cardW - 22} nonce={nonces[c.id] ?? 0} />
                   <Text style={s.crossLabel}>
@@ -778,9 +777,9 @@ export function EmiScene({ width, completed, onComplete, openSources }: CiModule
             <View style={s.keyCard}>
               <Text style={s.keyHead}>PRACTICE, NOT A CODE CLAUSE</Text>
               <Text style={s.keyBody}>
-                “Cross near perpendicular” is engineering / professional practice — it minimizes shared length. It becomes a
-                requirement only when a standard, the project or a manufacturer specifies separation for the scenario; those
-                scenario-specific requirements govern when they exist.
+                “Cross near perpendicular” (close to a right angle) is good engineering practice. It keeps the length where the two cables run close together as short as possible. It becomes a
+                requirement only when a standard, the project or a manufacturer sets separation rules for the job. When
+                those rules exist, follow them.
               </Text>
             </View>
           </Appear>
@@ -788,7 +787,7 @@ export function EmiScene({ width, completed, onComplete, openSources }: CiModule
       </CiSection>
 
       <Text style={[s.checkLine, allDone && { color: colors.green }]} accessibilityLiveRegion="polite">
-        {`${moved ? '✓' : '○'} MOVE DISTANCE   ${toggled ? '✓' : '○'} FLIP BALANCED/UNBALANCED   ${answeredOk ? '✓' : '○'} SOLVE THE CROSSING`}
+        {`${moved ? '✓' : '○'} CHANGE DISTANCE   ${toggled ? '✓' : '○'} FLIP BALANCED/UNBALANCED   ${answeredOk ? '✓' : '○'} SOLVE THE CROSSING`}
       </Text>
     </View>
   );

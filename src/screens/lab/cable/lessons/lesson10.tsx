@@ -221,8 +221,8 @@ export function Lesson10Body() {
         <Text style={st.simText}>{SIMULATION_BADGE}</Text>
       </View>
       <Text style={s.body}>
-        Eight leads are on the bench. Test each one, name the fault, then decide what happens to the cable. Wrong picks
-        stay open.
+        Eight leads are on the bench. Test each one, name the fault, then decide what happens to the cable. If a pick
+        is wrong, try again.
       </Text>
 
       <View style={s.chipWrap}>
@@ -245,7 +245,7 @@ export function Lesson10Body() {
             <Text style={s.hint}>{cable.connectorEnds}</Text>
             <ContinuityMap cable={cable} />
             <Text style={st.solvedLine}>{`✓ Fault: ${faultLabel(cable)}`}</Text>
-            <Text style={st.solvedLine}>{`✓ Disposition: ${dispositionLabel(cable.disposition)}`}</Text>
+            <Text style={st.solvedLine}>{`✓ Decision: ${dispositionLabel(cable.disposition)}`}</Text>
           </DetailCard>
           <VerdictBanner verdict="correct" text={cable.explain} />
         </>
@@ -299,7 +299,7 @@ export function Lesson10Body() {
 
           {tested && faultSolved ? (
             <>
-              <Eyebrow text="DECIDE THE DISPOSITION" />
+              <Eyebrow text="DECIDE WHAT HAPPENS TO THE CABLE" />
               <View style={s.chipWrap}>
                 {TESTER_DISPOSITIONS.map((d) => (
                   <OptionChip
@@ -317,7 +317,7 @@ export function Lesson10Body() {
       ) : null}
 
       {allDone ? (
-        <CheckDoneBanner text="Bench cleared — all eight cables tested de-energized, every fault named from its map, every disposition decided." />
+        <CheckDoneBanner text="Bench cleared. You tested all eight cables de-energized, named each fault from its map, and decided what happens to each cable." />
       ) : null}
       {/* Practice is always allowed (owner 2026-09-29; bug hunt 2026-09-30).
           The TESTER_UNIT is banked in labCompletion — this clears only the run. */}

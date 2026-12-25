@@ -412,7 +412,7 @@ export function buildLute(kind: LuteKind, words: Record<string, PartWords>, name
     );
     const reg = (id: string, partId: string, label: string, p: Vec3, note: string) => regions.push({ id: pid(kind, id), partId: pid(kind, partId), label, anchor: P(p), prov: ill('a point chosen to stand for the region'), note });
     reg('tabli', 'tabli', 'the soundboard (tabli)', v(-70, 0, 2), 'The thin soundboard on the gourd, driven through the broad bridge: much of the sitar’s sound leaves from here, toward a mic in front.');
-    reg('jawari', 'jawari', 'the broad bridge', v(0, 0, 24), 'The strings graze the bridge’s broad, curved top as they swing — the bright, buzzing edge the player shapes. It is heard most directly close in.');
+    reg('jawari', 'jawari', 'the broad bridge', v(0, 0, 24), 'The strings graze the bridge’s broad, curved top as they swing. That makes the bright buzz the player shapes. A mic close to the bridge hears it most directly.');
     reg('taraf', 'sympathetic', 'the sympathetic strings', v(420, 0, 8), 'Under the frets, the sympathetic strings ring on when a played note matches their tuning — a shimmer that keeps going after the note.');
   }
 
@@ -440,8 +440,8 @@ export function buildLute(kind: LuteKind, words: Record<string, PartWords>, name
     );
     const reg = (id: string, partId: string, label: string, p: Vec3, note: string) => regions.push({ id: pid(kind, id), partId: pid(kind, partId), label, anchor: P(p), prov: ill('a point chosen to stand for the region'), note });
     reg('plate', 'plate', 'the top plate', v(-90, 0, 2), 'The top plate over the big resonator, moved by the bridge. It tends to send out the most sound, and its pattern changes with frequency, direction and distance.');
-    reg('bridge', 'bridge', 'the flat bridge', v(0, 0, 18), 'The strings vibrate against the broad, flat bridge — the buzz the player intends. Close in, it is heard most directly.');
-    reg('gourd', 'gourd', 'the neck-end gourd', v(g.gourd.x, 0, g.gourd.z), 'A support for the neck on the thigh — not a second main soundboard. Do not expect it to radiate like the top plate.');
+    reg('bridge', 'bridge', 'the flat bridge', v(0, 0, 18), 'The strings vibrate against the broad, flat bridge. That makes the buzz the player wants. A mic close to the bridge hears it most directly.');
+    reg('gourd', 'gourd', 'the neck-end gourd', v(g.gourd.x, 0, g.gourd.z), 'This gourd rests on the thigh and supports the neck. It is not a second main soundboard. Do not expect it to radiate like the top plate.');
   }
 
   // Reference surfaces (unit normals) and their lines (each surface's radial

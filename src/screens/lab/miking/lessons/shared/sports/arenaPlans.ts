@@ -56,7 +56,7 @@ function track(): VenueScene {
   return {
     id: 'track',
     label: 'Track start',
-    blurb: 'The start cue, the block departure, footfalls and the finish — a start mic hears the runners for only a moment before they leave it.',
+    blurb: 'The start cue, the push out of the blocks, footfalls and the finish — a start mic hears the runners for only a moment before they are gone.',
     play: rect(f),
     surface: 'track',
     markings: [{ pts: rect(f), closed: true }, ...Array.from({ length: lanes - 1 }, (_, i) => line(p2(f.x0, (i + 1) * lw), p2(f.x1, (i + 1) * lw))), line(p2(0, 0), p2(0, W))],
@@ -92,7 +92,7 @@ function gymnastics(): VenueScene {
   return {
     id: 'gymnastics',
     label: 'Gymnastics',
-    blurb: 'Run-up, board, hands on the table, the landing and the routine’s music — separate contributors; the apparatus carries its own rattles.',
+    blurb: 'Run-up, board, hands on the table, the landing and the routine’s music — each one is a separate sound source, and the apparatus adds rattles of its own.',
     play: rect(f),
     surface: 'mat',
     markings: [{ pts: rect(f), closed: true }, { pts: rect(run), closed: true }, { pts: rect({ x0: 31.6, y0: 5.4, x1: 32.6, y1: 6.6 }), closed: true }, { pts: rect(mat), closed: true }],
@@ -132,8 +132,8 @@ function boxing(): VenueScene {
     surface: 'canvas',
     markings: [],
     keepClear: [
-      ...bandAround(ring, 0.6).map((poly, i) => ({ id: `apron.${i}`, label: 'the apron', short: 'KEEP CLEAR', poly, basis: 'drawing' as const, note: 'The apron and the corners are the seconds’, the officials’ and the medical team’s — not spare audio space.' })),
-      ...band('ringside', apron, 1.4, 'the ringside working space', 'drawing', 'Steps, judges’ views, towels, water, cleaning and medical access all live here.'),
+      ...bandAround(ring, 0.6).map((poly, i) => ({ id: `apron.${i}`, label: 'the apron', short: 'KEEP CLEAR', poly, basis: 'drawing' as const, note: 'The apron and the corners belong to the seconds (the corner helpers), the officials and the medical team. They are not spare space for audio.' })),
+      ...band('ringside', apron, 1.4, 'the ringside working space', 'drawing', 'The steps, the judges’ views, towels, water, cleaning and medical access all need this space.'),
     ],
     routes: [
       { id: 'red', label: 'a corner team’s route to its corner', short: 'CORNER', pts: [p2(-4, -4), p2(-0.8, -0.8)], kind: 'bench' },
@@ -171,7 +171,7 @@ function wrestling(): VenueScene {
     surface: 'mat',
     markings: [{ pts: [], circle: { c, r: r - 1 } }, { pts: [], circle: { c, r: 0.5 } }],
     keepClear: [
-      { id: 'protect', label: 'the protection border', short: 'KEEP CLEAR', poly: ringPts(c, r, r + border), basis: 'rule', note: `A ${CLEAR_ZONE_WORDS}: about 9 m across for the wrestling area, with about 1.5 m of protection border around it at top events. The action can carry on into the border before a stop — it is never a mic strip.` },
+      { id: 'protect', label: 'the protection border', short: 'KEEP CLEAR', poly: ringPts(c, r, r + border), basis: 'rule', note: `A ${CLEAR_ZONE_WORDS}. The wrestling area is about 9 m across, with about 1.5 m of protection border around it at top events. The action can carry on into the border before the referee stops it, so the border is never a place for a mic.` },
       { id: 'open', label: 'the open space around the mat', short: 'KEEP CLEAR', poly: ringPts(c, r + border, r + border + 1.5), basis: 'drawing', note: 'Open space around the whole mat: officials, coaches and the medical team move through it.' },
     ],
     routes: [
@@ -200,11 +200,11 @@ function judo(): VenueScene {
   return {
     id: 'judo',
     label: 'Judo',
-    blurb: 'Grips, throws and landings on the tatami — the same independent-perimeter idea as wrestling, checked against judo’s own layout.',
+    blurb: 'Grips, throws and landings on the tatami (the mats). As in wrestling, the mics stand on their own supports around the outside; check their places against judo’s own layout.',
     play: rect(f),
     surface: 'mat',
     markings: [{ pts: rect(f), closed: true }],
-    keepClear: band('safety', f, 3, 'the safety area', 'drawing', 'The safety area around the competition area. Its size here is a drawing only — check the event plan; nothing hard is hidden at a tile joint and no cable runs under active tatami.'),
+    keepClear: band('safety', f, 3, 'the safety area', 'drawing', 'The safety area around the competition area. The size shown here is only for this drawing, so check the event plan. Never hide anything hard at a joint between the mats, and never run a cable under tatami in use.'),
     routes: [
       { id: 'ref', label: 'the referees’ and judges’ places', short: 'OFFICIALS', pts: [p2(-2.6, -3.6), p2(-3.6, -2.6)], kind: 'officials' },
       { id: 'med', label: 'the medical route', short: 'MEDICAL', pts: [p2(S + 5.5, S / 2), p2(S + 3.4, S / 2)], kind: 'medical' },
@@ -258,7 +258,7 @@ function circuit(): VenueScene {
     markings: [{ pts: near }, { pts: far }],
     keepClear: [
       { id: 'runoff', label: 'the run-off outside the bend', short: 'KEEP CLEAR', poly: [...near, ...fence.slice().reverse()], basis: 'drawing', note: 'The run-off between the track and the barrier: where a car goes when it leaves the track, and the marshals’ working space. Nobody from audio stands in it, at any time.' },
-      { id: 'inside', label: 'the verge inside the bend', short: 'KEEP CLEAR', poly: [...far, ...inside.slice().reverse()], basis: 'drawing', note: 'The verge inside the bend: part of the track’s safety space, never a mic place.' },
+      { id: 'inside', label: 'the verge inside the bend', short: 'KEEP CLEAR', poly: [...far, ...inside.slice().reverse()], basis: 'drawing', note: 'The verge inside the bend: part of the track’s safety space, never a place for a mic.' },
     ],
     routes: [
       { id: 'escape', label: 'the marshals’ escape route', short: 'MARSHALS', pts: [p2(22, -2.6), p2(22, -7.4)], kind: 'exit' },
@@ -289,11 +289,11 @@ function jumping(): VenueScene {
   return {
     id: 'jumping',
     label: 'Jumping arena',
-    blurb: 'Hoof rhythm, take-off, the landing and a rail touched — on soft footing, from outside the arena only; the arena is closed while a horse competes.',
+    blurb: 'Hoof rhythm on soft footing, take-off, landing and the tap of a hoof on a rail. Work from outside the arena only; the arena is closed while a horse competes.',
     play: rect(f),
     surface: 'sand',
     markings: fences.map(fenceLine),
-    keepClear: fences.map((c, i) => ({ id: `env.${i}`, label: 'a fence’s approach, landing and recovery', short: 'KEEP CLEAR', poly: rect({ x0: c.x - 3.2, y0: c.y - 6, x1: c.x + 3.2, y1: c.y + 6 }), basis: 'drawing' as const, note: 'Each fence’s approach, take-off, landing, refusal, run-out and recovery: nothing inside the arena, and nothing that changes a fence.' })),
+    keepClear: fences.map((c, i) => ({ id: `env.${i}`, label: 'a fence’s approach, landing and recovery', short: 'KEEP CLEAR', poly: rect({ x0: c.x - 3.2, y0: c.y - 6, x1: c.x + 3.2, y1: c.y + 6 }), basis: 'drawing' as const, note: 'Keep clear of the space each fence needs for approach, take-off, landing, refusal, run-out and recovery. Put nothing inside the arena, and do nothing that changes a fence.' })),
     routes: [
       { id: 'gate', label: 'the in-gate and out-gate', short: 'GATE', pts: [p2(L - 6, -0.4), p2(L - 6, -6)], kind: 'exit' },
       { id: 'vet', label: 'the veterinary and medical route', short: 'VET · MEDICAL', pts: [p2(-0.4, W - 8), p2(-6, W - 8)], kind: 'medical' },
@@ -301,7 +301,7 @@ function jumping(): VenueScene {
     ],
     footprints: [
       { id: 'p1', label: 'an assigned perimeter position outside the arena fence', short: 'APPROVED', rect: { x0: 46, y0: -5.4, x1: 50, y1: -3.4 } },
-      { id: 'p2', label: 'an assigned perimeter position, the long side', short: 'APPROVED', rect: { x0: L + 3.4, y0: 28, x1: L + 5.4, y1: 32 } },
+      { id: 'p2', label: 'an assigned perimeter position on the short side', short: 'APPROVED', rect: { x0: L + 3.4, y0: 28, x1: L + 5.4, y1: 32 } },
     ],
     cameras: [{ id: 'cam', label: 'the main camera', p: p2(L / 2, W + 7), dirDeg: 180, halfDeg: 32, reach: 30 }],
     sectors: [crowd('cr', 'the stands', { x0: 2, y0: W + 9, x1: L - 2, y1: W + 14 }), pa('pa1', p2(-4, W / 2), 6, 'the arena loudspeaker')],
@@ -323,12 +323,12 @@ function pool(): VenueScene {
   return {
     id: 'pool',
     label: 'Pool',
-    blurb: 'Starts, the entry splash, strokes near the surface, turns and whistles — on a wet, reflective deck where the officiating systems come first.',
+    blurb: 'Starts, the entry splash, strokes near the surface, turns and whistles. The deck is wet and reflects sound, and the officiating systems come before any mic.',
     play: rect(f),
     surface: 'water',
     markings: Array.from({ length: lanes - 1 }, (_, i) => line(p2(0.4, ((i + 1) * W) / lanes), p2(L - 0.4, ((i + 1) * W) / lanes))),
     keepClear: [
-      { id: 'starts', label: 'the start end: blocks, officials and the swimmers’ access', short: 'KEEP CLEAR', poly: rect({ x0: -3.5, y0: -1, x1: 0, y1: W + 1 }), basis: 'drawing', note: 'The blocks, the start system, the timing and the officials: no stand, cable or mic — and no exposed cable on the deck at all.' },
+      { id: 'starts', label: 'the start end: blocks, officials and the swimmers’ access', short: 'KEEP CLEAR', poly: rect({ x0: -3.5, y0: -1, x1: 0, y1: W + 1 }), basis: 'drawing', note: 'The blocks, the start system, the timing equipment and the officials are here. No stand, cable or mic goes in this area, and no exposed cable goes anywhere on the deck.' },
       { id: 'turns', label: 'the turn end', short: 'KEEP CLEAR', poly: rect({ x0: L, y0: -1, x1: L + 3, y1: W + 1 }), basis: 'drawing', note: 'The turn end, its touch panels and the turn judges.' },
     ],
     routes: [
@@ -337,7 +337,7 @@ function pool(): VenueScene {
     ],
     footprints: [
       { id: 'side', label: 'an approved dry deck position beside the start end', short: 'APPROVED · DRY', rect: { x0: 4, y0: -5.6, x1: 8, y1: -3.4 } },
-      { id: 'far', label: 'an approved dry position, the far side', short: 'APPROVED · DRY', rect: { x0: 30, y0: W + 3.2, x1: 34, y1: W + 5.2 } },
+      { id: 'far', label: 'an approved dry position on the far side', short: 'APPROVED · DRY', rect: { x0: 30, y0: W + 3.2, x1: 34, y1: W + 5.2 } },
     ],
     cameras: [{ id: 'cam', label: 'a camera at the start end', p: p2(-6, W + 4), dirDeg: -120, halfDeg: 22, reach: 20 }],
     sectors: [crowd('cr', 'the stands', { x0: 2, y0: W + 7, x1: L - 2, y1: W + 12 }), pa('pa1', p2(L / 2, W + 6.2))],
@@ -386,11 +386,11 @@ function arena(): VenueScene {
   return {
     id: 'arena',
     label: 'Arena',
-    blurb: 'A court inside a seating bowl: the action on the floor, the audience all around, the PA overhead and every camera’s frame — the complete picture.',
+    blurb: 'A court inside a seating bowl: the action on the floor, the audience all around, the PA overhead and the cameras framing the play.',
     play: rect(f),
     surface: 'court',
     markings: basketballMarkings(L, W),
-    keepClear: band('band', f, 2, 'the clear band around the court', 'drawing', 'The clear band around the floor: benches, officials and players chasing a ball use it.'),
+    keepClear: band('band', f, 2, 'the clear band around the court', 'drawing', 'Keep the band around the floor clear: people from the benches, officials and players chasing a ball use it.'),
     routes: [
       { id: 'bench', label: 'the benches and the officials’ table', short: 'BENCH · TABLE', pts: [p2(L / 2 - 8, -2.8), p2(L / 2 + 8, -2.8)], kind: 'bench' },
       { id: 'tunnel', label: 'the players’ tunnel and the medical route', short: 'TUNNEL · MEDICAL', pts: [p2(L + 2.4, W / 2), p2(L + 6.2, W / 2)], kind: 'medical' },
@@ -399,7 +399,7 @@ function arena(): VenueScene {
     footprints: [
       { id: 'main', label: 'an approved platform for the main ambience array', short: 'MAIN ARRAY', rect: { x0: L / 2 - 1.5, y0: W + 7.6, x1: L / 2 + 1.5, y1: W + 8.8 } },
       { id: 'spotL', label: 'an approved audience-spot position', short: 'SPOT', rect: { x0: 2, y0: -7.2, x1: 4.4, y1: -6.2 } },
-      { id: 'spotR', label: 'an approved audience-spot position, the other end', short: 'SPOT', rect: { x0: L - 4.4, y0: -7.2, x1: L - 2, y1: -6.2 } },
+      { id: 'spotR', label: 'an approved audience-spot position at the other end', short: 'SPOT', rect: { x0: L - 4.4, y0: -7.2, x1: L - 2, y1: -6.2 } },
       { id: 'action', label: 'an approved action position beyond the band', short: 'ACTION', rect: { x0: -4.6, y0: -4.6, x1: -2.6, y1: -2.6 } },
       { id: 'comm', label: 'the commentary position', short: 'COMMENTARY', rect: { x0: L / 2 + 3, y0: -7.4, x1: L / 2 + 7, y1: -6.2 } },
     ],

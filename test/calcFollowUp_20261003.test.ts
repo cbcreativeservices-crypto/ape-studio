@@ -19,6 +19,7 @@
  * F8  ★ while the favourites are unreadable did nothing and said nothing.
  * F9  useWorkflowList had no callers.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -162,12 +163,12 @@ describe('F4 — Reflection Path refuses the impossible and names "no comb"', ()
     assert.match(row(o, 'NOT A REFLECTION')?.text ?? '', /shorter than the direct path/);
     assert.match(steps('reflection', 'comb', v), /never arrive by a shorter route/);
   });
-  it('equal paths say "no path difference → no comb-filter nulls", not "—"', () => {
+  it('equal paths say "with no path difference, there are no comb-filter nulls", not "—"', () => {
     const v = { dDirect: 0.5, dReflected: 0.5, temp: 20 };
     const o = outs('reflection', 'comb', v);
     assert.ok(o.every((r) => typeof r.value !== 'number' || Number.isFinite(r.value)));
     assert.equal(row(o, 'FIRST NULL'), undefined);
-    assert.match(row(o, 'COMB FILTERING')?.text ?? '', /No path difference → no comb-filter nulls/);
+    assert.match(row(o, 'COMB FILTERING')?.text ?? '', /With no path difference, there are no comb-filter nulls/);
     assert.match(steps('reflection', 'comb', v), /no comb-filter nulls/);
   });
   it('the placeholder is untouched: Δd 0.45 m', () => {

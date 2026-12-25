@@ -47,7 +47,7 @@ const VENUES: readonly SportId[] = ['arena', 'soccer', 'hockey'];
 
 function B17Meet(p: PageProps) {
   const { lesson, journey } = p;
-  const tour = usePlanTourStep({ sports: VENUES, title: 'The venues', prompt: 'Step through LAYER on each venue: the action, what stays clear, the routes, the approved places — and the crowd and the PA all around.', a11yLead: 'A plan of' });
+  const tour = usePlanTourStep({ sports: VENUES, title: 'The venues', prompt: 'Step through LAYER on each venue: the action, what stays clear, the routes, the approved places — and the crowd and the PA all around.', a11yLead: 'A plan of the venue:' });
   const range = useRangeStep({ scene: PRACTICE_CROWD, from: PC.S, fromH: PC.hS, fromLabel: 'S', prediction: lesson.predictions.meet, prompt: 'Step through TARGET: the action and the three audience places, as seen from the stereo center S.' });
   const box = PRACTICE_CROWD.frame;
   const steps: MikingStep[] = [
@@ -77,7 +77,7 @@ function B17Meet(p: PageProps) {
 const ROWS = [SPORTS_SAFETY.approval, SPORTS_SAFETY.play, SPORTS_SAFETY.lightning, SPORTS_SAFETY.weather, SPORTS_SAFETY.electrics, SPORTS_SAFETY.hearing, SPORTS_SAFETY.feedback, SPORTS_SAFETY.withdraw];
 
 function B17Setups(p: PageProps) {
-  const setups = useSetupsStep({ p, scene: PRACTICE_CROWD, setups: B17_SETUPS, prompt: 'Step through SETUP: find each mic or pair at its approved place with its aim, and check the corner box for it at its height.' });
+  const setups = useSetupsStep({ p, scene: PRACTICE_CROWD, setups: B17_SETUPS, prompt: 'Step through SETUP: find each mic or pair at its approved place and see where it aims. The corner box shows the mic itself at its height.' });
   const steps: MikingStep[] = [setups, hearsStep(p.lesson, 'An audience mic hears the whole venue — and some things far more than others:'), beforeStep(p, ROWS)];
   return <PageSteps steps={steps} />;
 }
@@ -86,14 +86,14 @@ function B17Setups(p: PageProps) {
 
 const METHODS: Method[] = [
   { id: 'mono', label: 'One mono audience mic', short: 'MONO', gives: 'A simple, stable audience bed — the fallback that survives the loss of everything else.', limit: 'No spatial information; a nearby voice or the PA can dominate one mic.', mics: [MONO_S] },
-  { id: 'xy', label: 'A coincident XY pair', short: 'XY', gives: 'Width from level differences only: a solid mono sum.', limit: 'Its off-axis tone at the sides; the width depends on the angle between the capsules.', mics: [XY_S], note: 'A starting comparison: cardioids about 90° apart.' },
+  { id: 'xy', label: 'A coincident XY pair', short: 'XY', gives: 'Width from level differences only: a solid mono sum.', limit: 'Sounds far to the sides arrive off axis, so their tone can change. The width depends on the angle between the capsules.', mics: [XY_S], note: 'A starting comparison: cardioids about 90° apart.' },
   { id: 'ortf', label: 'A near-coincident pair', short: 'NEAR-COINC.', gives: 'Level and arrival differences together: a wider, more open image.', limit: 'Some color in the mono sum from the small spacing.', mics: [ORTF_S], note: 'Two cardioids 17 cm apart, 110° between their axes — a fixed geometry.' },
-  { id: 'ab', label: 'Spaced omnis', short: 'SPACED', gives: 'A spacious picture with the venue’s low end.', limit: 'Larger arrival differences: a shared announcement or action transient can color in mono; more nearby movement.', mics: [AB_S], note: 'A suggested start: about 0.5 m apart, the separation logged.' },
+  { id: 'ab', label: 'Spaced omnis', short: 'SPACED', gives: 'A spacious picture with the venue’s low end.', limit: 'Larger arrival differences: an announcement or a sharp action sound that both mics hear can change tone in mono. The omnis also pick up more nearby movement.', mics: [AB_S], note: 'A suggested start: about 0.5 m apart. Write down the spacing you use.' },
   { id: 'ms', label: 'Mid-Side', short: 'M/S', gives: 'A forward Mid and a side-facing figure-8, decoded to left and right — the width chosen after the capture.', limit: 'The Side’s lobes need to be aimed and decoded correctly. A polarity flip on one path swaps left and right; a delay between the paths blurs the image.', mics: [MS_S], note: 'Decode once; check that a source at the positive lobe appears on the intended side.' },
 ];
 
 function B17Microphone(p: PageProps) {
-  const methods = useMethodsStep({ scene: PRACTICE_CROWD, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD: what it gives the audience picture, and what limits it.', done: 'No array is flawless in every room: choose by the coverage you need and check every output — stereo, mono and any downmix.' });
+  const methods = useMethodsStep({ scene: PRACTICE_CROWD, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD to see what it gives the audience picture and what limits it.', done: 'No array is flawless in every room: choose by the coverage you need and check every output — stereo, mono and any downmix.' });
   const ms = useMsWidthStep({ sources: B17_MS_SOURCES, onInteractive: p.onInteractive, done: p.interactiveDone.has('msWidth') });
   return <PageSteps steps={[methods, ms, checkStep(p, 'microphone')]} />;
 }
@@ -107,7 +107,7 @@ function B17Placement(p: PageProps) {
     title: 'an XY audience pair at S',
     pieces: [
       { key: 'WHERE', value: 'S', title: 'WHERE TO BEGIN', text: 'The pair’s center at S, in its own footprint behind the audience — no seat, aisle, exit or camera view blocked.' },
-      { key: 'HEIGHT', value: '≈ 1.5 m', title: 'THE HEIGHT', text: 'The capsules about 1.5 m up. Higher hears a broader area but needs approved access; lower brings the nearest voices forward.' },
+      { key: 'HEIGHT', value: '≈ 1.5 m', title: 'THE HEIGHT', text: 'The capsules about 1.5 m up. A higher pair hears a broader area but needs approved access; a lower pair brings the nearest voices forward.' },
       { key: 'AIM', value: 'ON U2', title: 'THE AIM', text: 'The pair’s middle on U2, across the useful audience region — not at the nearest person. U1 and U3 lie about 27° to either side.' },
       { key: 'RANGE', value: '2.0 m', title: 'THE RANGE', text: 'About 2 m to U2, about 2.24 m to U1 and U3, about 4 m to the action at A — the lesson’s own layout.' },
       { key: 'L · R', value: 'NAMED', title: 'LEFT AND RIGHT', text: 'Name left and right from the chosen viewpoint, and check them with a gentle source at each side before the event.' },
@@ -126,7 +126,7 @@ function B17Placement(p: PageProps) {
     place,
     ...placementLearnStep(
       p,
-      'After our research, each blue starting point is where we suggest you begin — a broad, stable viewpoint first, a closer one only for a named gap. They are starting points, not rules: move only the pair’s center, keep the source the same, and listen in stereo and in mono. Experimentation is encouraged.',
+      'After our research, each blue starting point is where we suggest you begin — a broad, stable viewpoint first, a closer one only for a gap you can name. They are starting points, not rules: move only the pair’s center, keep the source the same, and listen in stereo and in mono. Experimentation is encouraged.',
       'For a real event, every viewpoint, platform and cable route is approved by the venue — no blocked seats, aisles, exits, accessibility routes or camera views.',
     ),
   ];
@@ -190,9 +190,9 @@ function B17Context(p: PageProps) {
       done: 'Commentary, action and audience each reach the program on their own faders, the audience stays out of the PA, and the talkback stays in the earpiece: a clean plan.',
     },
     points: [
-      { title: 'INTERNATIONAL SOUND', text: 'An agreed effects and venue mix without the local commentary: what goes into it — the PA, music, interviews — is decided by the rights and the contract.' },
+      { title: 'INTERNATIONAL SOUND', text: 'An agreed mix of the effects and the venue sound, without the local commentary. The rights and the contract decide what goes into it, such as the PA, music and interviews.' },
       { title: 'MUTED FOR TALKBACK', text: 'When the commentator mutes to talk to the producer, the audience bed stays steady underneath — the crowd should not vanish with the speech.' },
-      { title: 'REPLAYS', text: 'Avoid doubled live and replay effects, and a delayed return looping back into the mix.' },
+      { title: 'REPLAYS', text: 'Do not let the live effects and the replay’s effects play at once, and keep a delayed return feed from looping back into the mix.' },
     ],
   });
   const down = useDownmixStep({ onInteractive: note, done: got.has('downmix') });
@@ -219,7 +219,7 @@ function B17TwoMic(p: PageProps) {
   const lead = (
     <Card>
       <Point title="A CALCULATED EXAMPLE">{`A path difference of 3.43 m is about ${EX_DT.toFixed(0)} ms at the speed of sound; two equal copies of one sound that far apart cancel near ${EX_N.map((f) => `${Math.round(f)}`).join(', ')} Hz and on up. Real levels, reflections and responses make the notches shallower or move them — an idea to check by ear, not a stadium measurement.`}</Point>
-      <Point title="USE A DELAY FOR A NAMED PROBLEM">Measure a stationary, shared transient, try a delay on the earlier path, keep an untouched comparison — and retest elsewhere. Avoid delaying the whole ambience to line it up with one action: the later room arrival can be the perspective you want.</Point>
+      <Point title="USE A DELAY FOR ONE KNOWN PROBLEM">Pick a short sound that both mics hear, made in one fixed place, and measure the time difference. Try a delay on the mic that hears it first, keep an untouched copy to compare, and test again with sounds from other places. Avoid delaying the whole ambience to line it up with one action: the later room arrival can be the perspective you want.</Point>
     </Card>
   );
   return <PageSteps steps={[overlap, checkStep(p, 'twoMic', lead)]} />;

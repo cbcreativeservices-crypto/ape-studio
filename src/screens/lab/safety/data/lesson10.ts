@@ -20,13 +20,13 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
   num: 10,
   title: 'Electrical hazards, fire and hazardous energy',
   purpose:
-    'Electrical faults, fire and damaged batteries can threaten people’s lives. This lesson sorts what can carry on, what must leave service, and what is an emergency where people come first.',
+    'Electrical faults, fire and damaged batteries can threaten people’s lives. This lesson helps you sort what can stay in use, what must be taken out of use, and what is an emergency where people come first.',
   points: [
     'Inspect cords and plugs before use. Damaged insulation, moisture on powered gear, a missing ground pin on grounded (Class I) equipment, overheating, a burning smell or smoke all mean stop. Double-insulated (Class II) gear with a maker-fitted two-pin plug is not automatically faulty.',
     'Never defeat protective earth (the safety ground connection through the ground pin), bypass a protective device, fit a higher-rated fuse, or keep resetting a breaker that trips. A ground-fault device (a GFCI or RCD, which cuts the power when current leaks out of the circuit) helps with some faults but does not guarantee protection.',
-    'A tingle or shock report means stop: keep everyone from touching the gear, notify the responsible person, and suggest a medical check. Hum alone is a noise problem; a shock is a possible electrical hazard.',
+    'If someone reports a tingle or a shock, stop: keep everyone from touching the gear, notify the responsible person, and suggest a medical check. Hum alone is a noise problem; a tingle or a shock is a warning sign of an electrical hazard.',
     'If someone may be in contact with energized gear, do not touch them. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
-    'Smoke or fire: raise the alarm, clear people out and call emergency services according to the site plan. Equipment comes last. Use an extinguisher only if you are trained, authorized, it is the right type and your escape route is clear.',
+    'Smoke or fire: raise the alarm, clear people out and call emergency services according to the site plan. Equipment comes last. Use an extinguisher only if you are trained and authorized, it is the right type, and your escape route is clear.',
     'A lock or tag on a switch means someone controls that energy. Never remove or work around another person’s lock or tag.',
   ],
   figure: {
@@ -86,12 +86,12 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'b_remove',
             text: 'Remove it from use and notify the responsible person; it stays out until a qualified technician restores it',
-            why: 'Right. A Class I device with its protective earth missing leaves service until it is properly repaired or replaced. It is never adapted to fit.',
+            why: 'Right. A Class I device with its protective earth missing must stay out of service until it is properly repaired or replaced. It is never adapted to fit.',
           },
           {
             id: 'a_use',
             text: 'Use it tonight, since it powers on and sounds fine, and report the plug afterward so it can be fixed before the next show',
-            why: 'This choice is a safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live (carrying dangerous voltage).',
+            why: 'This choice is a safety-critical failure. An amp that powers on can still be dangerous. Without its ground connection, a fault could leave its metal parts live (carrying dangerous voltage).',
           },
           {
             id: 'c_adapter',
@@ -114,7 +114,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'b_remove',
             text: 'Keep everyone clear of the cord, have the responsible person isolate the power, then have it taken out of use',
-            why: 'Right. A damaged power cord is a shock and fire hazard. Nobody handles it while it is energized. Once the power is isolated, it leaves service and is replaced.',
+            why: 'Right. A damaged power cord is a shock and fire hazard. Nobody handles it while it is energized. Once the power is isolated, the cord is taken out of service and replaced.',
           },
           {
             id: 'a_tape',
@@ -125,7 +125,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_routine',
             text: 'Routine use: the speaker still works, so the wires inside are not broken, and the jacket is only there to keep the cord tidy',
-            why: 'This choice is a safety-critical failure. Working is not the test. Exposed conductors mean remove from use.',
+            why: 'This choice is a safety-critical failure. A speaker that still works can have a dangerous cord. If wires are exposed, the cord must be taken out of use.',
           },
         ],
         correctId: 'b_remove',
@@ -175,12 +175,12 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_cover',
             text: 'Cover it with a plastic sheet to keep the rain off, and carry on with the show, since the strip is already switched on and working',
-            why: 'This choice is a safety-critical failure. It is already wet and not rated for it. A cover does not remove the hazard.',
+            why: 'This choice is a safety-critical failure. The box is already wet, and it is not rated for wet use. A cover does not remove the hazard.',
           },
           {
             id: 'b_hold',
             text: 'Do not touch it. Keep people away, stop using that feed, and get the responsible person to cut the power by the proper means',
-            why: 'Right. Moisture on energized gear is a hazard. Avoid contact, stop, and escalate.',
+            why: 'Right. Moisture on energized gear is a hazard. Do not touch it, stop using that feed, and tell the responsible person.',
           },
         ],
         correctId: 'b_hold',
@@ -194,7 +194,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'b_investigate',
             text: 'Stop using that circuit and have the responsible person find the cause',
-            why: 'Right. A protective device that keeps operating needs investigation, never more resets.',
+            why: 'Right. When a breaker keeps tripping, the responsible person must find the cause. Never keep resetting it.',
           },
           {
             id: 'a_reset',
@@ -230,7 +230,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_routine',
             text: 'Routine use: keep the vents clear and keep an eye on it',
-            why: 'Right. Warm within the maker’s ratings is normal. Hot, smelling, smoking or a warning light would change the answer.',
+            why: 'Right. Warm within the maker’s ratings is normal. Too much heat, a burning smell, smoke or a warning light would change the answer.',
           },
         ],
         correctId: 'a_routine',
@@ -253,12 +253,12 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'b_alarm',
             text: 'Raise the alarm, clear people out by the planned route, and call emergency services according to the site plan',
-            why: 'Right. Alarm and evacuate first. Power is cut only if that is part of your authorized role and you can do it without exposure.',
+            why: 'Right. Raise the alarm and evacuate first. Cut the power only if that is part of your authorized role and you can do it without putting yourself in danger.',
           },
           {
             id: 'c_extinguisher',
             text: 'Grab the nearest extinguisher and put it out before anyone notices, so the show can start',
-            why: 'This choice is a safety-critical failure. An extinguisher is only for people who are trained, authorized, have the right type and a clear escape route. Raising the alarm always comes first.',
+            why: 'This choice is a safety-critical failure. An extinguisher is only for people who are trained and authorized, and who have the right type and a clear escape route. Raising the alarm always comes first.',
             dangerous: true,
           },
         ],
@@ -281,7 +281,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'b_remove',
             text: 'Stop using it, do not charge it, keep people back, and tell the responsible person, who follows the site and maker’s guidance',
-            why: 'Right. A swollen or damaged battery is taken out of use. If it gets hot or starts to smoke, treat it as a fire emergency: alarm and evacuate.',
+            why: 'Right. A swollen or damaged battery is taken out of use. If it gets hot or starts to smoke, treat it as a fire emergency: raise the alarm and evacuate.',
           },
           {
             id: 'c_bin',
@@ -338,12 +338,12 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'b_call',
             text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means',
-            why: 'Right. Rescuers can become current paths. Call for help and have the power cut at once; nobody touches the person until the power is confirmed off. Anyone with an electrical injury needs emergency medical care.',
+            why: 'Right. A rescuer who touches the person can become part of the current path. Call for help and have the power cut at once; nobody touches the person until the power is confirmed off. Anyone with an electrical injury needs emergency medical care.',
           },
           {
             id: 'c_unplug',
             text: 'Reach past them and yank the damaged cord out of the outlet, so the rack is dead before you touch them, then pull them clear',
-            why: 'This choice is a safety-critical failure. Reaching in brings you into contact with possibly energized gear. Isolation is by authorized means.',
+            why: 'This choice is a safety-critical failure. Reaching in brings you into contact with possibly energized gear. Only an authorized person cuts the power, by the proper means.',
             dangerous: true,
           },
         ],
@@ -425,12 +425,12 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         {
           id: 'b_alarm',
           text: 'Raise the alarm, get people out by the planned route and call emergency services per the site plan',
-          why: 'Right. Alarm and evacuate first. Leave the gear.',
+          why: 'Right. Raise the alarm and evacuate first. Leave the gear.',
         },
         {
           id: 'a_gear',
           text: 'Move the gear away from the smoke, then unplug the charger and let it cool down by itself',
-          why: 'People come before equipment. Approaching smoke and heat exposes you.',
+          why: 'People come before equipment. Going near the smoke and heat puts you in danger.',
         },
         {
           id: 'c_report',
@@ -442,7 +442,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     },
   ],
   checkUnit: 's10_check',
-  takeaway: 'Electrical hazards are life-safety issues, not opportunities to troubleshoot through a show.',
+  takeaway: 'Electrical hazards can kill. Never try to troubleshoot one just to keep a show going.',
   // Exact live glossary names only (verified later; unverified names are dropped).
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
   glossary: ['Safety ground', 'Circuit Breaker', 'Fuse', 'GFCI', 'RCD'],
@@ -450,7 +450,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     {
       title: 'Where the technical detail lives',
       body: [
-        'How protective earth, breakers, fuses and ground-fault devices work is covered in the Grounding & Electrical lab. This lesson covers the decisions: carry on, remove from use, or emergency.',
+        'How protective earth, breakers, fuses and ground-fault devices work is covered in the Grounding & Electrical lab. This lesson covers the decisions: carry on, remove the gear from use, or treat it as an emergency.',
       ],
     },
     {

@@ -52,11 +52,11 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
     correctIdx: 2,
     why: {
       0: 'XLR pushes straight in and clicks with a latch. No turning collar.',
-      1: 'A speakON-style plug twists the whole body to lock; there are no bayonet pins on a collar.',
+      1: 'A speakON-style plug twists the whole body to lock; it has no separate bayonet collar.',
       3: 'RCA just pushes on and is held by friction. Nothing turns or locks.',
     },
     reveal:
-      'That is the BNC bayonet: push, quarter-twist, positive stop — and a gentle pull-back confirms it, because a seated BNC does not come off without twisting. speakON-style connectors also twist, but it is the whole body that turns to a click; the quarter-turn bayonet collar is the BNC signature.',
+      'That is the BNC bayonet. Push it on and give the collar a quarter turn until it stops. Then pull back gently to check it: a seated BNC does not come off without twisting. speakON-style connectors also twist, but it is the whole body that turns to a click; the quarter-turn bayonet collar is the BNC signature.',
     wrongHint: 'Only one of these locks with a quarter-turn BAYONET collar.',
   },
   // 2 · source→destination routing — from speakon_nl2 (commonMistakes: powered
@@ -73,8 +73,8 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
     correctIdx: 1,
     why: {
       0: 'A powered speaker has its own amplifier inside; it takes a line-level feed, not speaker level.',
-      2: 'Instrument cable carries tiny unbalanced signals. A fit is not a reason.',
-      3: 'The power cord feeds the speaker’s amplifier, never the program.',
+      2: 'Instrument cable is for tiny unbalanced signals. Plugs that fit are not a reason to use it.',
+      3: 'The power cord only powers the speaker’s amplifier. It never carries the audio.',
     },
     reveal:
       'A powered loudspeaker amplifies INSIDE the cabinet, so the mixer sends it a line-level feed — typically XLR. Its power arrives separately, on a power cable: two connections, two different things traveling. An amplifier output into a PASSIVE loudspeaker is a different connection, and the two are not interchangeable.',
@@ -98,14 +98,14 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
       2: 'Fiber carries light, for data. A loudspeaker needs electrical current.',
     },
     reveal:
-      'Loudspeaker cable is two heavier unshielded conductors sized for the current, the run length and the load. The single small-gauge shielded conductor is instrument cable — and the identical TS plug can sit on either, which is why the jacket printing and the construction identify a cable, never the plug.',
-    wrongHint: 'Amplifier current needs conductor size; a shield is for small signals.',
+      'Loudspeaker cable is two heavier unshielded conductors sized for the current, the run length and the load. The single small-gauge shielded conductor is instrument cable. The same TS plug can be on either one, so identify a cable by its jacket printing and construction, never by its plug.',
+    wrongHint: 'Amplifier current needs large conductors; a shield is for small signals.',
   },
   // 4 · balanced vs unbalanced — from trs_quarter (limitations, safety caution,
   //     commonMistakes: "assuming TRS means balanced").
   {
     id: 'q_balanced_trs_proof',
-    question: 'A cable wears 1/4-inch TRS plugs. What does that prove about the connection being balanced?',
+    question: 'A cable has 1/4-inch TRS plugs. What does that tell you about whether the connection is balanced?',
     options: [
       'Nothing by itself — the equipment decides what TRS carries',
       'TRS always means balanced',
@@ -119,14 +119,14 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
       3: 'The plug never proves what kind of cable is behind it.',
     },
     reveal:
-      'Three contacts serve three different jobs — balanced mono, unbalanced stereo, and insert duty — and the contact count does not tell you which. Identify the jack’s job before patching; fit proves nothing.',
+      'The same three contacts can do three different jobs — balanced mono, unbalanced stereo, or an insert (send and return) — and counting them does not tell you which. Identify the jack’s job before patching; a plug that fits proves nothing.',
     wrongHint: '“Assuming a TRS plug means balanced” is one of the classic mistakes this lab corrects.',
   },
   // 5 · signal vs speaker vs power levels — from combo_xlr_trs
   //     (notInterchangeableWith ts_speaker_legacy + safety caution).
   {
     id: 'q_levels_amp_into_input',
-    question: 'A power amplifier’s speaker output is patched into a mixer’s line input by mistake. The technically honest outcome:',
+    question: 'A power amplifier’s speaker output is patched into a mixer’s line input by mistake. What can happen?',
     options: [
       'Nothing — the input pads it down automatically',
       'The mixer just plays louder than intended',
@@ -140,8 +140,8 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
       3: 'Many speaker outputs and line inputs share the same 1/4-inch plug.',
     },
     reveal:
-      'Never patch amplifier outputs into inputs. The plugs CAN fit — a speaker cable with a TS plug seats in a combo input’s 1/4-inch path — and speaker-level signals are far above what an input expects. This is one of the few wrong patches in this lab that goes beyond “no signal.”',
-    wrongHint: 'Rank what travels: signal level, loudspeaker level, AC power. What just arrived where it does not belong?',
+      'Never patch amplifier outputs into inputs. The plugs CAN fit — a speaker cable with a TS plug seats in a combo input’s 1/4-inch path — and speaker-level signals are far above what an input expects. This is one of the wrong patches in this lab that can damage equipment.',
+    wrongHint: 'Put these in order, weakest first: line level, loudspeaker level, AC power. Which one does a line input expect, and which one did it get?',
   },
   // 6 · connector vs protocol — from ethernet_8p8c (limitations,
   //     notInterchangeableWith: different protocol on the same connector).
@@ -168,12 +168,12 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
   //     commonMistakes: "ignoring a snapped latch tab").
   {
     id: 'q_inspect_latch_tab',
-    question: 'A network cable’s latch tab has snapped off, but the plug still seats in the jack and passes signal. The call:',
+    question: 'A network cable’s latch tab has snapped off, but the plug still seats in the jack and passes signal. What should you do with the cable?',
     options: [
       'Keep it in service — it still passes signal',
       'Tape the plug into the jack',
       'Replace it only after audio actually drops out',
-      'Retire it — the plug will seat but WILL work loose',
+      'Retire it — the plug still seats but WILL work loose',
     ],
     correctIdx: 3,
     why: {
@@ -182,7 +182,7 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
       2: 'Waiting until it drops out means the failure happens during the show.',
     },
     reveal:
-      'A plug with a snapped-off tab will seat but WILL work loose. Retire it — inspection judgment acts on what a fault will do in service, not only on whether signal passes on the bench.',
+      'A plug with a snapped-off tab still seats, but it WILL work loose. Retire it. When you inspect a cable, think about what a fault will do in use, not only whether signal passes on the bench.',
     wrongHint: 'Ask what the latch DOES for a cable in service.',
   },
   // 8 · troubleshooting from symptoms — from trs_quarter
@@ -190,7 +190,7 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
   {
     id: 'q_symptom_thin_hollow',
     question:
-      'A stereo TRS source was patched into a balanced mono TRS input. The program sounds thin and hollow, with the vocal nearly missing. Why?',
+      'A stereo TRS source was patched into a balanced mono TRS input. The music sounds thin and hollow, with the vocal nearly missing. Why?',
     options: [
       'The input keeps L minus R, so the center cancels',
       'The cable has a broken shield',
@@ -200,11 +200,11 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
     correctIdx: 0,
     why: {
       1: 'A broken shield adds hum and buzz; it does not remove the center of the mix.',
-      2: 'Phantom power is DC. It does not take away one part of the program.',
+      2: 'Phantom power is DC. It does not take away one part of the music.',
       3: 'A pad lowers everything evenly; it would not make the vocal vanish.',
     },
     reveal:
-      'Left lands on the + leg and right on the − leg, and a balanced input hears L minus R: center-panned content — vocals, bass — largely cancels. Wrong connection, no damage.',
+      'Left lands on the + leg and right on the − leg, and a balanced input hears L minus R: center-panned content — vocals, bass — largely cancels. The connection is wrong, but nothing is damaged.',
     wrongHint: 'The symptom is CENTER content missing. What arithmetic does a balanced input perform on its two legs?',
   },
   // 9 · contact-role tracing — from xlr3 (balanced_analog pinout).
@@ -219,7 +219,7 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
       3: 'The shell is not a signal contact.',
     },
     reveal:
-      'Pin 2 is signal + (non-inverting, “hot”), pin 3 is signal − (inverting, “cold”), and pin 1 ties the cable shield to the equipment reference.',
+      'Pin 2 is signal + (non-inverting, “hot”), pin 3 is signal − (inverting, “cold”), and pin 1 connects the cable shield to ground in the equipment.',
     wrongHint: 'Pin 1 is the shield — the signal pair lives on the other two pins.',
   },
   // 10 · same plug, different job — from ts_quarter constructionNote +
@@ -241,7 +241,7 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
       3: 'Boot color is a maker’s choice, not a marking of the cable type.',
     },
     reveal:
-      'The plug does not define the cable. Instrument cable is a small shielded conductor for tiny signals; speaker cable is two heavier unshielded conductors for amplifier current. Swapped, one direction costs reliability under load and can put the amplifier at risk — the other direction collects hum because there is no shield.',
+      'The plug does not define the cable. Instrument cable is a small shielded conductor for tiny signals; speaker cable is two heavier unshielded conductors for amplifier current. An instrument cable used for a loudspeaker is unreliable under load and can put the amplifier at risk. A speaker cable used for an instrument picks up hum, because it has no shield.',
     wrongHint: 'The lab’s central principle: shape is not proof.',
   },
 ];
@@ -279,7 +279,7 @@ export const SAFETY_QUESTIONS: SafetyCheckItem[] = [
     id: 'q_safety_damaged_cord',
     question: 'A power cord has a cracked jacket with inner conductors showing, but the equipment still powers up. What happens to that cord?',
     options: [
-      'It leaves service now — damaged cords are never taped',
+      'Take it out of service now — damaged cords are never taped',
       'Tape the damaged section and keep using it',
       'Downgrade it to low-power equipment only',
       'Keep it as an emergency spare',
@@ -291,7 +291,7 @@ export const SAFETY_QUESTIONS: SafetyCheckItem[] = [
       3: 'An emergency spare that can shock is not a spare.',
     },
     reveal:
-      'Cracked jackets, exposed conductors and heat-marked plugs leave service immediately. A detachable cordset is replaced whole — never repaired inline, and never taped. “It still works” is not a condition report.',
+      'Take any cord with a cracked jacket, exposed conductors or a heat-marked plug out of service immediately. A detachable cordset is replaced whole — never repaired inline, and never taped. “It still works” does not mean the cord is safe.',
     wrongHint: '“It still works” is exactly the reasoning this rule exists to stop.',
   },
   // q_safety_m2m_mains — from mains_wall (commonMistakes + directionality:
@@ -308,7 +308,7 @@ export const SAFETY_QUESTIONS: SafetyCheckItem[] = [
     ],
     correctIdx: 2,
     why: {
-      0: 'Speed does not cover the moment the free end is live.',
+      0: 'Being quick does not help. The free end is live the instant the other end is plugged in.',
       1: 'A label does not stop the exposed pins from carrying line voltage.',
       3: 'Feeding a building backward this way endangers line workers. It is never the answer.',
     },
@@ -330,7 +330,7 @@ export const SAFETY_QUESTIONS: SafetyCheckItem[] = [
     ],
     correctIdx: 1,
     why: {
-      0: 'Quick and careful does not stop water conducting through you.',
+      0: 'Being quick and careful does not stop current from flowing through the water and through you.',
       2: 'Feeling dry is no proof; water may be inside the connector.',
       3: 'The jacket is not a safety barrier when the connection is wet and live.',
     },
@@ -372,16 +372,16 @@ export const SAFETY_QUESTIONS: SafetyCheckItem[] = [
       'Beginner work, if a tutorial is followed closely',
       'Beginner work, as long as the cord is unplugged',
       'Beginner work for low-current couplers only',
-      'Qualified-person work, however simple it looks',
+      'A qualified person’s job, however simple it looks',
     ],
     correctIdx: 3,
     why: {
       0: 'A tutorial does not make anyone qualified for AC wiring.',
-      1: 'Unplugged while you work, but live again the moment it is plugged in.',
+      1: 'The cord is unplugged while you work, but it is live again the moment it is plugged in.',
       2: 'Low current or not, it is still AC wiring.',
     },
     reveal:
-      'Every power connector in this lab draws the same line: identification, inspection and safe use are beginner skills; internal AC wiring, termination and repair belong to qualified people. The boundary does not move with confidence, cord size, or convenience.',
+      'The same rule holds for every power connector in this lab: identification, inspection and safe use are beginner skills; internal AC wiring, termination and repair belong to qualified people. That does not change because you feel confident, the cord is small, or it would be convenient.',
     wrongHint: 'The boundary is about the work itself, not about how careful the worker plans to be.',
   },
   // q_safety_speakon_mains — from speakon_nl2 / speakon_nl4 (safety cautions +
@@ -405,11 +405,11 @@ export const SAFETY_QUESTIONS: SafetyCheckItem[] = [
       3: 'A similar locking action does not make them the same family.',
     },
     reveal:
-      'The twist-lock resemblance is a look-alike, not an equivalence. A mismade adapter would put AC voltage on loudspeaker wiring — equipment damage and electrical danger. Read the connector markings and the cable label before connecting; never let fit be the test.',
+      'The two connectors look alike, but they are not the same. Any adapter between them would put AC voltage on loudspeaker wiring. That means equipment damage and electrical danger. Read the connector markings and the cable label before connecting; never let fit be the test.',
     wrongHint: 'One carries loudspeaker output, the other carries wall power. Can an adapter change what either one is?',
   },
 ];
 
 /** Lesson takeaway (LessonBanner idiom). */
 export const L12_LESSON =
-  'Routing, construction, contact roles and troubleshooting can all be reasoned out from what a connection carries. The critical safety rules cannot be reasoned around — they are rules. And a connector fitting is never proof the connection is correct or safe.';
+  'You can work out routing, construction, contact roles and troubleshooting from what a connection carries. The critical safety rules are different: follow them every time, with no exceptions. And a connector that fits is never proof that the connection is correct or safe.';

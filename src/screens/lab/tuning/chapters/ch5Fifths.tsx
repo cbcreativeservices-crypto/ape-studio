@@ -144,7 +144,7 @@ export function Ch5Fifths({ ctx }: ChapterProps) {
         </>
       }
     >
-      <Lead>Build using one rule.</Lead>
+      <Lead>Build every note with one rule.</Lead>
       <Card>
         <Eyebrow>ACTIVE RULE</Eyebrow>
         <Text style={styles.rule}>× 3/2 — then fold into the octave</Text>
@@ -185,21 +185,21 @@ export function Ch5Fifths({ ctx }: ChapterProps) {
           <Body>Twelve pure fifths generate all twelve pitch classes — but the final pitch does not land exactly on the starting pitch class. B♯ sits at {CHAIN[12].cents.toFixed(2)} ¢, just above C at 0 ¢. Continue to see exactly why.</Body>
         </Card>
       ) : (
-        <Prompt>{revealed === 0 ? 'Add the first fifth: C × 3/2 = G.' : revealed === 1 ? 'Add another. Watch 3/2 × 3/2 = 9/4 need a ÷2 before it can be D.' : `Keep going — ${12 - revealed} fifth${12 - revealed > 1 ? 's' : ''} to go.`}</Prompt>
+        <Prompt>{revealed === 0 ? 'Add the first fifth: C × 3/2 = G.' : revealed === 1 ? 'Add another: 3/2 × 3/2 = 9/4. Watch what happens to 9/4 before D lands on the rail.' : `Keep going — ${12 - revealed} fifth${12 - revealed > 1 ? 's' : ''} to go.`}</Prompt>
       )}
 
       {/* NEW COPY — asked once the learner has SEEN a ÷2 happen (step 2). */}
       {revealed >= 2 ? (
         <UnderstandingCheck
-          question="After 3/2 × 3/2 = 9/4, why divide by 2 before naming the note D?"
-          options={['9/4 is above the octave; ÷2 keeps the pitch class inside it', 'Every fifth must be halved to remain a pure 3:2', '9/4 is not a whole number, so it must be reduced', 'Dividing by 2 turns the fifth into a fourth']}
+          question="After 3/2 × 3/2 = 9/4, why divide by 2 before placing D on the rail?"
+          options={['9/4 is above the octave; ÷2 brings the note back inside it', 'Every fifth must be halved to remain a pure 3:2', '9/4 is not a whole number, so it must be reduced', 'Dividing by 2 turns the fifth into a fourth']}
           correct={0}
           explain="9/4 ≥ 2, so it sits above the comparison octave. ÷2 gives 9/8 — the same pitch class, D, inside 1 ≤ r < 2."
           wrong={[
             undefined,
-            'Halving never touches the fifth’s purity — each ×3/2 stays exact. ÷2 only moves octaves.',
+            'Halving never touches the fifth’s purity — each ×3/2 stays exact. ÷2 only moves the note down an octave.',
             'Whole numbers have nothing to do with it: 9/8 is not whole either. The rule is about the range 1 ≤ r < 2.',
-            '÷2 is an octave, not an inversion. 9/4 and 9/8 are the same pitch class, D, one octave apart.',
+            '÷2 moves a note down one octave, so its name stays the same. 9/4 and 9/8 are both D, one octave apart.',
           ]}
         />
       ) : null}

@@ -16,6 +16,7 @@
  *      mark always finds a free spot; a view never has more than three panels;
  *   5. the source ratchet: lesson16.tsx and lesson17.tsx hold no Math, no engine import, no number formatting.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -626,7 +627,7 @@ describe('Lesson 17: a BLOCK step reached on another symptom says how to bring t
       assert.deepEqual(req[0].rule, { param: 'view', eq: 'blocks' }, `${id}: the BLOCKS view is the first requirement`);
       for (const r of req.slice(1)) {
         assert.ok(r.restore.length <= 200, `${id}: ${r.restore.length} chars`);
-        assert.match(r.restore, /^Bring the symptom card (back )?to .+: tap BLOCK and pick/);
+        assert.match(r.restore, /^To (reach|go back to) the symptom card for .+, tap BLOCK and pick/);
         assert.deepEqual(r.tap, ['key:block']);
       }
     }

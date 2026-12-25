@@ -6,6 +6,8 @@
  * These tests check RELATIONSHIPS a learner is taught (one instance changes,
  * the other does not; the count never passes the limit; a withdrawn change
  * never plays) — not the implementation's own arithmetic re-run.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
@@ -611,7 +613,7 @@ describe('H — the voice budget', () => {
     assert.ok(gaPlaying(s, 'bed_room') && gaPlaying(s, 'bed_yard'), 'and they are still instances: the scene was not switched off');
     assert.equal(gaFact(s, 'stolen'), stolenBefore, 'lowering the budget is not counted as a theft by a new voice');
     assert.equal(gaFact(s, 'shed'), 3);
-    assert.ok(texts(s).some((t) => t.startsWith('Over the budget: Room tone (i1) gives up its voice. It is a loop: VIRTUAL until a voice is free')));
+    assert.ok(texts(s).some((t) => t.startsWith('Over the budget: Room tone (i1) gives up its voice. Room tone is a loop: VIRTUAL until a voice is free')));
   });
 });
 
@@ -1065,7 +1067,7 @@ describe('audit 2 — the log is the instrument (L-02, L-03, L-25, W1 F07, F20)'
     let s = run(on(), { type: 'door' }, { type: 'machine', id: 'generator-1', on: true }).s;
     s = run(s, { type: 'move', who: 'player', x: 1, y: 9 }).s;
     assert.equal(gaVirtualCount(s), 2);
-    assert.equal(s.log.filter((l) => l.text === 'Generator left its maximum distance: VIRTUAL (tracked, not played)').length, 1);
+    assert.equal(s.log.filter((l) => l.text === 'Generator is now beyond its maximum distance: VIRTUAL (tracked, not played)').length, 1);
     s = run(s, { type: 'move', who: 'player', x: 8, y: 5 }).s;
     assert.equal(s.log.filter((l) => l.text === 'Generator is back in range: played again').length, 1);
   });
@@ -1132,8 +1134,8 @@ describe('audit 2 — the budget: a stolen loop goes virtual and comes back (dec
     const thefts = s.log.filter((l) => l.kind === 'stop' && l.text.startsWith('Voice STOLEN from'));
     assert.equal(thefts.length, 9);
     assert.deepEqual(thefts.slice(0, 5).map((l) => l.text.split(' (')[0].replace('Voice STOLEN from ', '')), ['Room tone', 'Courtyard wind', 'Fountain', 'Generator · hum', 'Generator · fan']);
-    assert.ok(thefts[0].text.includes('It is a loop: VIRTUAL until a voice is free'), thefts[0].text);
-    assert.ok(thefts[8].text.includes('It is a one-shot: it stops'), thefts[8].text);
+    assert.ok(thefts[0].text.includes('Room tone is a loop: VIRTUAL until a voice is free'), thefts[0].text);
+    assert.ok(thefts[8].text.includes('Crate impact · impact is a one-shot: it stops'), thefts[8].text);
     assert.equal(s.log.filter((l) => l.kind === 'stop').length, 9, 'no second line per theft');
     // the engine was told to stop each stolen loop, and nothing else of them
     assert.equal(stops(r.cmds).length, 9);

@@ -25,16 +25,16 @@ const WS_DISTDELAY: Workspace = {
   tagline: 'Meters ↔︎ milliseconds ↔︎ samples',
   section: 'waves',
   intro:
-    'Sound in air, time on the clock, and samples in the box are three views of the same ' +
+    'The distance sound travels, the time it takes, and the number of samples are three ways to measure the same ' +
     'journey. Convert any one into the others: how long a distance takes, how far a delay ' +
     'reaches, and how many samples that is at common sample rates.',
   whyItMatters:
-    'System alignment, delay towers, drum-mic compensation, and plugin delay all live in this ' +
-    'triangle. A speaker two meters closer arrives ~6 ms early; a DAW that reports latency in ' +
-    'samples is telling you a time; a time is telling you a distance. Fluency here is what lets ' +
+    'System alignment, delay towers, drum-mic compensation, and plugin delay all depend on ' +
+    'converting between distance, time, and samples. A speaker two meters closer arrives ~6 ms early; a DAW that reports latency in ' +
+    'samples is giving you a time, and any time can be turned into a distance. Knowing how they connect lets ' +
     'you move between a tape measure, a delay knob, and a sample counter without hesitation.',
   example:
-    'A delay tower sits 30 m behind the main PA at 20 °C. c ≈ 343.2 m/s, so t = 30 ÷ 343.2 ≈ 87.4 ms ' +
+    'A delay tower stands in the audience, 30 m out from the main PA, at 20 °C. c ≈ 343.2 m/s, so t = 30 ÷ 343.2 ≈ 87.4 ms ' +
     '— dial that in, plus about 5–10 ms more, so the mains arrive first and the sound still ' +
     'seems to come from the stage. At 48 kHz the 87.4 ms is ' +
     '0.08741 × 48000 ≈ 4196 samples; a DSP that only accepts whole samples is at most half a ' +
@@ -105,7 +105,7 @@ const WS_DISTDELAY: Workspace = {
       formula: 't = d / c',
       plainFormula: 'The delay equals the distance divided by the speed of sound.',
       explain:
-        'Sound in air, time on the clock, and samples in the box are three views of one journey. This turns a distance into the time it takes to travel — the basis of delay-tower alignment and drum-mic compensation. The speed of sound comes from the air temperature.',
+        'The distance sound travels, the time it takes, and the number of samples are three ways to measure one journey. This turns a distance into the time it takes to travel — the basis of delay-tower alignment and drum-mic compensation. The speed of sound comes from the air temperature.',
       keySymbols: ['/', 'c'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -179,7 +179,7 @@ const WS_DISTDELAY: Workspace = {
       formula: 't = N / sr',
       plainFormula: 'The time equals the number of samples divided by the sample rate.',
       explain:
-        'Converts a sample count — a plugin delay report, a DSP setting, a region offset — into a time, and the equivalent distance in air. A time is telling you a distance; a sample count is telling you a time.',
+        'Converts a sample count — a plugin delay report, a DSP setting, a region offset — into a time, and into the equivalent distance in air.',
       keySymbols: ['/'],
       compute: (v) => {
         const t = n(v.smp) / n(v.sr);
@@ -208,7 +208,7 @@ const WS_DISTDELAY: Workspace = {
       formula: 'N = t · sr',
       plainFormula: 'The number of samples equals the time times the sample rate.',
       explain:
-        'The reverse: how many samples a delay time is. A DSP that only accepts whole samples must pick a whole number, leaving a tiny residual — usually negligible, but that residual is why fractional-delay processing exists for precise alignment.',
+        'The reverse: how many samples fit in a delay time. A DSP that only accepts whole samples must pick a whole number, leaving a tiny residual — usually negligible, but that residual is why fractional-delay processing exists for precise alignment.',
       keySymbols: ['·'],
       compute: (v) => {
         const N = denoise(n(v.delay) * n(v.sr));
@@ -224,7 +224,7 @@ const WS_DISTDELAY: Workspace = {
         const N = denoise(t * sr);
         return [
           `N = ${fmt(t * 1000)} ms × ${fmt(sr)} Hz = ${fmtSamples(N)} samples.`,
-          `A sample-only DSP must pick a whole number: nearest is ${fmtInt(N)}, leaving ${fmt(Math.abs(Math.round(N) - N) / sr * 1e6)} µs of residual — usually negligible, but it is why fractional-delay processing exists.`,
+          `A DSP that only accepts whole samples must pick a whole number: the nearest is ${fmtInt(N)}, leaving ${fmt(Math.abs(Math.round(N) - N) / sr * 1e6)} µs of residual — usually negligible, but it is why fractional-delay processing exists.`,
         ];
       },
       table: (v) => {
@@ -257,12 +257,12 @@ const WS_PHASE: Workspace = {
   section: 'waves',
   intro:
     'Phase is time offset expressed as a fraction of one cycle. The same delay is a different number of degrees ' +
-    'at every frequency — which is exactly why two arrivals can add at one frequency and cancel ' +
+    'at every frequency, so two arrivals can add at one frequency and cancel ' +
     'at another. Convert between degrees, milliseconds, and path lengths, and find the ' +
     'frequencies where a given delay lands at 90°, 180°, and 360°.',
   whyItMatters:
-    'Every polarity check, mic-pair placement, and system-alignment decision is a phase decision. ' +
-    'The trap is that "phase" on a plugin knob is a per-frequency quantity: a fixed 0.5 ms offset ' +
+    'Polarity checks, mic-pair placement, and system alignment all come down to how two signals add together. ' +
+    'The trap is that one delay gives a different phase angle at every frequency: a fixed 0.5 ms offset ' +
     'is a harmless 18° at 100 Hz and a full cancellation at 1 kHz. Thinking in time offset (Δt) first and ' +
     'degrees second keeps you out of that trap.',
   example:
@@ -277,7 +277,7 @@ const WS_PHASE: Workspace = {
     'Confusing polarity inversion (180° at ALL frequencies, zero time) with a delay that happens to hit 180° at one frequency — the fix for one is a switch, for the other a mic move.',
   ],
   warnings:
-    'These are single-frequency, two-arrival idealizations. Real transfer-function phase ' +
+    'These formulas cover an ideal case: one frequency and two arrivals. Real transfer-function phase ' +
     '(dual-FFT measurement) includes the device and room response, and unwrapping it to a true ' +
     'delay needs the whole curve, not one frequency. Path-difference math uses the classroom ' +
     'dry-air speed of sound.',
@@ -353,7 +353,7 @@ const WS_PHASE: Workspace = {
         const total = 360 * denoise(f * dt);
         return [
           `One cycle at ${fmt(f)} Hz lasts ${fmt(1000 / f)} ms; ${fmt(dt * 1000)} ms is ${fmt(f * dt)} of those cycles.`,
-          `φ = 360° × ${fmt(f)} × ${fmt(dt)} s = ${fmt(total)}° total = ${fmtInt(Math.floor(snapWhole(total / 360)))} full cycle(s) plus ${fmt(((total % 360) + 360) % 360)}°.`,
+          `φ = 360° × ${fmt(f)} × ${fmt(dt)} s = ${fmt(total)}° total (full cycles: ${fmtInt(Math.floor(snapWhole(total / 360)))}), which leaves ${fmt(((total % 360) + 360) % 360)}°.`,
         ];
       },
     },
@@ -364,9 +364,9 @@ const WS_PHASE: Workspace = {
       formula: 'Δt = φ / (360 · f)',
       plainFormula: 'The time offset equals the phase divided by the product of 360 degrees and the frequency.',
       explain:
-        'The reverse: the smallest delay that produces a phase reading. Because phase repeats every 360°, a single reading cannot fix the absolute delay — offsets one full cycle apart look identical, so the true value needs the impulse response or the broadband phase slope.',
+        'The reverse: the smallest delay that produces a phase reading. Because phase repeats every 360°, a single reading cannot pin down the absolute delay — offsets one full cycle apart look identical, so the true value needs the impulse response or the broadband phase slope.',
       keySymbols: ['Δ', 'φ', '/', '·', 'f'],
-      note: 'Cycle ambiguity: phase repeats every 360°, so φ, φ+360°, φ+720°… all fit — a single phase reading cannot fix the absolute delay.',
+      note: 'Cycle ambiguity: phase repeats every 360°, so φ, φ+360°, φ+720°… all fit — a single phase reading cannot pin down the absolute delay.',
       compute: (v) => {
         // Wrapped into 0–360° first (bug pass 2, 2026-09-30): 450° printed a
         // "SMALLEST" offset of 1.25 ms when 0.25 ms fits, and −90° a negative
@@ -375,7 +375,7 @@ const WS_PHASE: Workspace = {
         const cycle = 1 / n(v.f);
         return [
           { label: 'SMALLEST TIME OFFSET', value: dt, quantity: 'time', meaning: 'time:delay', unit: 'ms' },
-          { label: 'ALSO CONSISTENT', text: `${fmt((dt + cycle) * 1000)} ms, ${fmt((dt + 2 * cycle) * 1000)} ms … (add ${fmt(cycle * 1000)} ms per hidden cycle)` },
+          { label: 'OTHER DELAYS THAT FIT', text: `${fmt((dt + cycle) * 1000)} ms, ${fmt((dt + 2 * cycle) * 1000)} ms … (add ${fmt(cycle * 1000)} ms per hidden cycle)` },
           { label: 'ONE FULL CYCLE AT THIS f', value: cycle, quantity: 'time', unit: 'ms', chainable: false },
         ];
       },
@@ -399,7 +399,7 @@ const WS_PHASE: Workspace = {
       plainFormula:
         'The time offset equals the path difference over the speed of sound; the phase is then 360 degrees times the frequency times that offset.',
       explain:
-        'Turns an extra path length into a phase angle at a frequency. The longer path adds travel time, and that time becomes a phase angle in degrees at the chosen frequency. It is the geometry behind mic-pair placement and how a small position change reshapes the phase relationship.',
+        'Turns an extra path length into a phase angle at a frequency. The longer path adds travel time, and that time becomes a phase angle in degrees at the chosen frequency. It is the geometry behind mic-pair placement: a small change in position changes the phase.',
       keySymbols: ['Δ', '/', 'c', 'φ', '·', 'f'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -430,15 +430,15 @@ const WS_PHASE: Workspace = {
       plainFormula:
         'The 90-degree frequency is one divided by four times the offset; the 180-degree frequency (first cancellation) is one divided by twice the offset; and the 360-degree frequency is one divided by the offset.',
       explain:
-        'Where a fixed delay lands at key phase angles: quarter cycle, half cycle (first cancellation), and full cycle (back in step, one cycle late). These repeat up the spectrum, so one fixed delay combs the whole range; below the 90° frequency the arrivals mostly reinforce — the safe zone for summation.',
+        'This finds the frequencies where a fixed delay lands at key phase angles: quarter cycle, half cycle (first cancellation), and full cycle (back in step, one cycle late). These points repeat up the spectrum, so one fixed delay causes peaks and dips across the whole range. Below the 90° frequency the two arrivals mostly reinforce each other, which makes it the safe zone for summation.',
       keySymbols: ['/', 'Δ', 'x₁'],
-      note: 'These repeat: 180° recurs at every odd multiple of f₁₈₀, full cycles at every multiple of f₃₆₀ — one fixed delay combs the whole spectrum.',
+      note: 'These repeat: 180° recurs at every odd multiple of f₁₈₀, full cycles at every multiple of f₃₆₀ — one fixed delay causes peaks and dips across the whole spectrum.',
       compute: (v) => {
         const dt = n(v.dt);
         return [
           { label: 'FIRST 90° FREQUENCY', value: 1 / (4 * dt), quantity: 'frequency', meaning: 'frequency:point' },
           { label: 'FIRST 180° FREQUENCY (first cancel)', value: 1 / (2 * dt), quantity: 'frequency', meaning: 'frequency:point' },
-          { label: 'FIRST 360° FREQUENCY (first re-sum)', value: 1 / dt, quantity: 'frequency', meaning: 'frequency:point' },
+          { label: 'FIRST 360° FREQUENCY (back in step)', value: 1 / dt, quantity: 'frequency', meaning: 'frequency:point' },
         ];
       },
       steps: (v) => {
@@ -446,7 +446,7 @@ const WS_PHASE: Workspace = {
         return [
           `An offset of ${fmt(dt * 1000)} ms is a quarter cycle when the period is 4×Δt: f₉₀ = 1 ÷ (4 × ${fmt(dt)}) = ${fmt(1 / (4 * dt))} Hz.`,
           `Half a cycle (cancellation) at f₁₈₀ = 1 ÷ (2 × ${fmt(dt)}) = ${fmt(1 / (2 * dt))} Hz; a full cycle (back in step, one cycle late) at f₃₆₀ = 1 ÷ ${fmt(dt)} = ${fmt(1 / dt)} Hz.`,
-          `Below f₉₀ the two arrivals mostly reinforce — the practical "safe zone" for summation with this offset.`,
+          `Below f₉₀ the two arrivals mostly reinforce each other — the practical "safe zone" for summation with this offset.`,
         ];
       },
     },
@@ -459,9 +459,9 @@ const WS_PHASE: Workspace = {
 
 /** Zero extra path: the second arrival is in step with the first. */
 const NO_COMB_SAME_PATH =
-  'No path difference → no comb-filter nulls: the second arrival lands in step with the first and simply adds to it.';
+  'With no path difference, there are no comb-filter nulls: the second arrival lands in step with the first and simply adds to it.';
 const NO_COMB_NO_DELAY =
-  'No delay → no comb-filter nulls: the second arrival lands in step with the first and simply adds to it.';
+  'With no delay, there are no comb-filter nulls: the second arrival lands in step with the first and simply adds to it.';
 
 const WS_COMB: Workspace = {
   id: 'comb',
@@ -475,8 +475,8 @@ const WS_COMB: Workspace = {
   whyItMatters:
     'Two arrivals of the same signal — a mic plus a nearby reflection, two mics on one source, ' +
     'two speakers covering one seat — carve this exact comb into the sound. It is the physics ' +
-    'behind the "hollow", "phasey" tone of a badly placed mic and the seat-to-seat tonal drift ' +
-    'in overlapping PA coverage. Knowing where the nulls fall tells you to treat it as a ' +
+    'behind the "hollow", "phasey" tone of a badly placed mic, and behind sound that changes from seat to seat ' +
+    'in overlapping PA coverage. When you find evenly spaced nulls, treat them as a ' +
     'placement problem, not an EQ problem.',
   example:
     'A mic picks up a floor reflection 0.5 ms behind the direct sound. First null = 1/(2 × ' +
@@ -484,9 +484,9 @@ const WS_COMB: Workspace = {
     'notched midrange is unmistakable on a spectrum analyzer — and it moves the moment you ' +
     'raise or angle the mic.',
   mistakes: [
-    'EQing against a comb instead of moving the mic: the notches are too narrow, too deep, and too position-dependent for EQ — centimeters of mic movement do what no equalizer can.',
+    'EQing against a comb instead of moving the mic: the notches are too narrow, too deep, and too position-dependent for EQ. Moving the mic a few centimeters works better.',
     'Expecting the comb to fade at lower levels: it depends on the ratio between the two arrivals, so turning everything down changes nothing; only the relative level or timing of the second arrival does.',
-    'Forgetting combs move when distances change: a performer leaning toward the stand or a speaker retilt reshuffles every null — a comb "fixed" for one position returns in another.',
+    'Forgetting that combs move when distances change: a performer leaning toward the stand, or a speaker tilted to a new angle, moves every null — a comb "fixed" for one position returns in another.',
     'Reading comb math as the full story at all frequencies: a reflection weaker than the direct sound produces shallower notches, and absorption makes the second arrival frequency-dependent.',
   ],
   warnings:
@@ -532,7 +532,7 @@ const WS_COMB: Workspace = {
       plainFormula:
         'Nulls fall at odd multiples of one over twice the delay; peaks fall at whole multiples of one over the delay; and the comb spacing is one over the delay.',
       explain:
-        'Mixing a signal with a delayed copy carves evenly spaced peaks and notches — a comb. The delay alone sets where the first null lands and how the whole comb is spaced. Shorter delays push it higher and wider; longer delays crowd it into the low mids. It is a placement problem, not an EQ problem.',
+        'Mixing a signal with a delayed copy carves evenly spaced peaks and notches — a comb. The delay alone sets where the first null lands and how the whole comb is spaced. Shorter delays push the comb higher and space it wider; longer delays crowd it into the low mids. Fix it by moving a mic or speaker, not with EQ.',
       keySymbols: ['/', 'Δ'],
       compute: (v) => {
         const dt = n(v.dt);
@@ -541,7 +541,7 @@ const WS_COMB: Workspace = {
         if (dt === 0) return [{ label: 'COMB FILTERING', text: NO_COMB_NO_DELAY, refusal: true }];
         return [
           { label: 'FIRST NULL', value: 1 / (2 * dt), quantity: 'frequency', meaning: 'frequency:point' },
-          { label: 'NULL/NULL SPACING', value: 1 / dt, quantity: 'frequency' },
+          { label: 'NULL-TO-NULL SPACING', value: 1 / dt, quantity: 'frequency' },
           { label: 'FIRST PEAK ABOVE 0 Hz', value: 1 / dt, quantity: 'frequency', chainable: false },
         ];
       },
@@ -576,7 +576,7 @@ const WS_COMB: Workspace = {
       plainFormula:
         'The delay equals the path difference over the speed of sound; then the nulls fall at odd multiples of one over twice that delay.',
       explain:
-        'The same comb, driven by the extra distance a reflection travels rather than a delay setting. It converts the path-length difference to a delay, then to the comb’s nulls. Measure the reflection’s EXTRA path — source to surface to mic, minus source to mic — not the surface distance alone.',
+        'This finds the same comb from the extra distance a reflection travels, instead of from a delay setting. It converts the path-length difference to a delay, then to the comb’s nulls. Measure the reflection’s EXTRA path — source to surface to mic, minus source to mic — not the surface distance alone.',
       keySymbols: ['Δ', '/', 'c'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -595,7 +595,7 @@ const WS_COMB: Workspace = {
           { label: 'EQUIVALENT DELAY', value: dt, quantity: 'time', meaning: 'time:delay', unit: 'ms' },
           { label: 'PATH DIFFERENCE', value: n(v.pathDiff), quantity: 'length', chainable: false },
           { label: 'FIRST NULL', value: 1 / (2 * dt), quantity: 'frequency', meaning: 'frequency:point' },
-          { label: 'NULL/NULL SPACING', value: 1 / dt, quantity: 'frequency' },
+          { label: 'NULL-TO-NULL SPACING', value: 1 / dt, quantity: 'frequency' },
         ];
       },
       steps: (v) => {
@@ -606,7 +606,7 @@ const WS_COMB: Workspace = {
         return [
           `The reflected path is ${fmt(d)} m longer; at ${fmt(c)} m/s that is Δt = ${fmt(dt * 1000)} ms.`,
           `First null = 1 ÷ (2 × ${fmt(dt)}) = ${fmt(1 / (2 * dt))} Hz; the comb repeats every ${fmt(1 / dt)} Hz above it.`,
-          `Note the reflection's EXTRA path is what counts — measure source→surface→mic minus source→mic, not the surface distance alone.`,
+          `Only the reflection’s EXTRA path counts: measure from source to surface to mic, then subtract the direct distance from source to mic. Do not use the surface distance alone.`,
         ];
       },
       table: (v) => {
@@ -643,7 +643,7 @@ const WS_LATENCY: Workspace = {
     'A vocalist monitoring through the DAW hears themselves late by the whole round trip — in ' +
     'through the converter and input buffer, through plugins, back out through the output ' +
     'buffer. Somewhere past ~10 ms that starts to feel like singing in a small hard room; past ' +
-    '~20 ms timing falls apart. Knowing the arithmetic tells you whether a smaller buffer, ' +
+    '~20 ms, timing falls apart. Knowing the arithmetic tells you whether a smaller buffer, ' +
     'fewer plugins, or direct monitoring is the fix.',
   example:
     'A 128-sample buffer at 48 kHz is 128 ÷ 48000 = 2.67 ms per buffer. With a 128-sample input ' +
@@ -657,7 +657,7 @@ const WS_LATENCY: Workspace = {
     'Ignoring plugin latency reports: one look-ahead limiter or linear-phase EQ in the monitor path can add more delay than the whole buffer chain.',
   ],
   warnings:
-    'This is the arithmetic floor, not a measurement. Real interfaces add driver and ' +
+    'This is the calculated minimum, not a measurement. Real interfaces add driver and ' +
     'safety-buffer overhead the spec sheet may not show, so measured round trips (loopback ' +
     'test) usually exceed this total. When the number matters, measure it: record a click ' +
     'through a physical loopback and read the offset.',
@@ -734,7 +734,7 @@ const WS_LATENCY: Workspace = {
       formula: 't = N / sr',
       plainFormula: 'The buffer latency equals the buffer size in samples divided by the sample rate.',
       explain:
-        'Audio is processed in buffers, and each buffer of N samples costs N over the sample rate in time. This gives that single-buffer delay and how many buffers the computer fills per second — smaller buffers mean less delay but more frequent, riskier processing deadlines.',
+        'Audio is processed in buffers, and each buffer of N samples adds a delay of N divided by the sample rate. This gives that single-buffer delay and how many buffers the computer fills per second — smaller buffers mean less delay, but the computer has less time to fill each one, so clicks and dropouts in the sound are more likely.',
       keySymbols: ['/'],
       compute: (v) => {
         const t = n(v.buf) / n(v.sr);
@@ -748,7 +748,7 @@ const WS_LATENCY: Workspace = {
         const sr = n(v.sr);
         return [
           `t = ${fmtCount(N)} samples ÷ ${fmt(sr)} Hz = ${fmt((N / sr) * 1000)} ms per buffer.`,
-          `The computer fills ${fmt(sr / N)} of these buffers every second — smaller buffers mean less delay but more frequent (and riskier) processing deadlines.`,
+          `The computer fills ${fmt(sr / N)} of these buffers every second — smaller buffers mean less delay, but the computer has less time to fill each one, so clicks and dropouts in the sound are more likely.`,
         ];
       },
     },
@@ -760,7 +760,7 @@ const WS_LATENCY: Workspace = {
       plainFormula:
         'The round-trip latency equals the input buffer over the sample rate, plus the output buffer over the sample rate, plus the extra processing time.',
       explain:
-        'What a performer monitoring through the DAW actually feels: in through the converter and input buffer, through any plugins, and back out through the output buffer. Past about 10 ms it feels like a small hard room; past 20 ms, timing falls apart. It shows whether a smaller buffer, fewer plugins, or direct monitoring is the fix.',
+        'This is the delay a performer monitoring through the DAW actually feels. The sound goes in through the converter and input buffer, through any plugins, and back out through the output buffer. Past about 10 ms it feels like a small hard room; past 20 ms, timing falls apart. It shows whether a smaller buffer, fewer plugins, or direct monitoring is the fix.',
       keySymbols: ['/'],
       compute: (v) => {
         const sr = n(v.sr);
@@ -786,7 +786,7 @@ const WS_LATENCY: Workspace = {
         return [
           `Input buffer: ${fmtCount(n(v.inBuf))} ÷ ${fmt(sr)} = ${fmt(tin * 1000)} ms. Output buffer: ${fmtCount(n(v.outBuf))} ÷ ${fmt(sr)} = ${fmt(tout * 1000)} ms.`,
           `Round trip = ${fmt(tin * 1000)} + ${fmt(tout * 1000)} + ${fmt(n(v.proc) * 1000)} ms processing = ${fmt(rt * 1000)} ms (${fmtCount(rt * sr)} samples).`,
-          `This is what a performer monitoring through the DAW actually feels — roughly like standing ${fmt(rt * speedOfSoundAir(20))} m from their own voice (sound in air at 20 °C).`,
+          `This is what a performer monitoring through the DAW actually feels — roughly like hearing their own voice from ${fmt(rt * speedOfSoundAir(20))} m away (sound in air at 20 °C).`,
         ];
       },
     },
@@ -797,7 +797,7 @@ const WS_LATENCY: Workspace = {
       formula: 't = N / sr',
       plainFormula: 'The time equals the number of samples divided by the sample rate.',
       explain:
-        'A plain sample-count-to-milliseconds conversion — reading a plugin’s reported delay, a region offset, or a loopback measurement as a time.',
+        'Converts a sample count to milliseconds, so you can read a plugin’s reported delay, a region offset, or a loopback measurement as a time.',
       keySymbols: ['/'],
       compute: (v) => [
         { label: 'TIME', value: n(v.smp) / n(v.sr), quantity: 'time', meaning: 'time:latency', unit: 'ms' },
@@ -836,17 +836,17 @@ const WS_LATENCY: Workspace = {
 const WS_FFT: Workspace = {
   id: 'fft',
   name: 'FFT & Frequency Resolution',
-  tagline: 'Bin spacing · window length · the time–frequency trade',
+  tagline: 'Bin spacing · window length · the time–frequency tradeoff',
   section: 'digital',
   intro:
-    'An FFT chops the spectrum into evenly spaced bins: spacing = sample rate ÷ FFT size. The ' +
+    'An FFT (fast Fourier transform) splits the spectrum into evenly spaced slots called bins: spacing = sample rate ÷ FFT size. The ' +
     'price of finer bins is a longer analysis window — you cannot have sharp frequency detail ' +
-    'and sharp timing from the same transform. Work the trade in both directions.',
+    'and sharp timing from the same transform. Calculate this tradeoff in both directions.',
   whyItMatters:
-    'Every analyzer, tuner, and spectral plugin lives on this trade. If your RTA cannot tell ' +
+    'Every analyzer, tuner, or spectral plugin that uses an FFT has this tradeoff. If your RTA (real-time analyzer) cannot tell ' +
     '41 Hz (low E) from 44 Hz, the FFT is too short — but stretching it far enough to resolve ' +
     'them means each display frame averages over a longer slice of time, smearing fast events. ' +
-    'Reading an analyzer well starts with knowing which side of this trade its settings sit on.',
+    'To read an analyzer well, first know whether its settings favor sharp frequency detail or sharp timing.',
   example:
     'A 4096-point FFT at 48 kHz: bin spacing = 48000 ÷ 4096 ≈ 11.7 Hz, window = 4096 ÷ 48000 ≈ ' +
     '85.3 ms. To separate bass notes 5 Hz apart, aim for bins about half the gap (2.5 Hz): ' +
@@ -854,7 +854,7 @@ const WS_FFT: Workspace = {
     'window: fine for a sustained note, hopeless for a drum fill.',
   mistakes: [
     'Expecting fine low-frequency resolution from short windows: a 1024-point FFT at 48 kHz has ~47 Hz bins — the entire bottom octave of a bass lands in one or two bins.',
-    'Reading bin spacing as measurement accuracy: a peak can be pinned between bins far more precisely (interpolation), and a bin value is energy over the whole window, not an instantaneous reading.',
+    'Reading bin spacing as measurement accuracy: software can estimate where a peak falls between bins far more precisely (interpolation), and a bin value is energy over the whole window, not an instantaneous reading.',
     'Forgetting the window function: Hann, Blackman and similar windows widen each bin’s effective bandwidth by roughly 1.5–2×, so two tones one bin apart still merge.',
     'Assuming more points always helps: past the length of the sound itself, longer FFTs just analyze more silence (or more room decay) around the event.',
   ],
@@ -912,7 +912,7 @@ const WS_FFT: Workspace = {
       plainFormula:
         'The bin spacing equals the sample rate over the FFT size; the window duration equals the FFT size over the sample rate; and the cycles in the window equal the frequency times the FFT size over the sample rate.',
       explain:
-        'An FFT chops the spectrum into evenly spaced bins — spacing is sample rate over FFT size — while looking at one window of signal that is FFT-size samples long. It also counts how many cycles of a frequency fit in the window, since the FFT needs about one full cycle before it can place a component at all.',
+        'An FFT chops the spectrum into evenly spaced bins — spacing is sample rate over FFT size — while looking at one window of signal that is FFT-size samples long. This calculation also counts how many cycles of a frequency fit in the window, since the FFT needs about one full cycle before it can show where that frequency sits.',
       keySymbols: ['Δ', '/', '·', 'f'],
       compute: (v) => {
         const N = n(v.N);
@@ -933,7 +933,7 @@ const WS_FFT: Workspace = {
         return [
           `Bin spacing Δf = ${fmt(sr)} Hz ÷ ${fmtCount(N)} points = ${fmt(sr / N)} Hz between bins.`,
           `The transform looks at ${fmtCount(N)} ÷ ${fmt(sr)} = ${fmt((N / sr) * 1000)} ms of signal at a time.`,
-          `${fmt(f)} Hz completes ${fmt((f * N) / sr)} cycles inside that window — the FFT needs at least about one full cycle in the window before it can place a component at all.`,
+          `${fmt(f)} Hz completes ${fmt((f * N) / sr)} cycles inside that window — the FFT needs about one full cycle or more in the window before it can show where that frequency sits.`,
         ];
       },
     },
@@ -980,7 +980,7 @@ const WS_FFT: Workspace = {
           Number.isInteger(snapWhole(N))
             ? `N = ${fmt(sr)} Hz ÷ ${fmt(df)} Hz = ${fmtCount(N)} points minimum.`
             : `N = ${fmt(sr)} Hz ÷ ${fmt(df)} Hz = ${fmt(N, 6)}, so at least ${fmtInt(Math.ceil(snapWhole(N)))} points.`,
-          `FFTs want powers of two, so round UP to ${fmtInt(pow2)}: actual spacing = ${fmt(sr)} ÷ ${fmtInt(pow2)} = ${fmt(sr / pow2)} Hz, and the window is ${fmt((pow2 / sr) * 1000)} ms.`,
+          `Most FFTs use a power of two, so round UP to ${fmtInt(pow2)}: actual spacing = ${fmt(sr)} ÷ ${fmtInt(pow2)} = ${fmt(sr / pow2)} Hz, and the window is ${fmt((pow2 / sr) * 1000)} ms.`,
           `Rounding up buys finer bins at the cost of a longer window — check that the sound you are analyzing lasts at least that long.`,
         ];
       },
@@ -993,7 +993,7 @@ const WS_FFT: Workspace = {
       plainFormula:
         'The bin spacing times the window duration always equals one, because the spacing is the sample rate over the FFT size and the window is its inverse.',
       explain:
-        'The time–frequency trade in one line: sharpen frequency detail and you lengthen the window, smearing timing by the same factor. The FFT size only chooses WHERE on that line you sit — you cannot have both sharp frequency and sharp timing from one transform.',
+        'Sharper frequency detail needs a longer window, which smears timing by the same factor. The FFT size only sets the balance between the two — you cannot have both sharp frequency and sharp timing from one transform.',
       keySymbols: ['Δ', '·', '/'],
       note: 'The product of bin spacing and window length is always exactly 1 — improving one side worsens the other by the same factor.',
       compute: (v) => {
@@ -1007,11 +1007,11 @@ const WS_FFT: Workspace = {
           { label: 'BIN SPACING', value: df, quantity: 'frequency' },
           { label: 'WINDOW DURATION', value: T, quantity: 'time', meaning: 'time:window', unit: 'ms' },
           {
-            label: 'THE TRADE',
+            label: 'THE TRADEOFF',
             text:
-              `With ${fmtCount(N)} points at ${fmt(sr)} Hz you resolve frequencies ${fmt(df)} Hz apart but ` +
-              `average ${fmt(T * 1000)} ms of time per frame — double N for ${fmt(df / 2)} Hz bins and you ` +
-              `smear ${fmt(T * 2000)} ms; halve it for ${fmt(T * 500)} ms frames and bins widen to ${fmt(df * 2)} Hz.`,
+              `With ${fmtCount(N)} points at ${fmt(sr)} Hz, the bins sit ${fmt(df)} Hz apart and you ` +
+              `average ${fmt(T * 1000)} ms of time per frame. Double N for ${fmt(df / 2)} Hz bins and you ` +
+              `average ${fmt(T * 2000)} ms; halve N for ${fmt(T * 500)} ms frames and the bins widen to ${fmt(df * 2)} Hz.`,
           },
         ];
       },
@@ -1020,7 +1020,7 @@ const WS_FFT: Workspace = {
         const sr = n(v.sr);
         return [
           `Δf = ${fmt(sr)} ÷ ${fmtCount(N)} = ${fmt(sr / N)} Hz; T = ${fmtCount(N)} ÷ ${fmt(sr)} = ${fmt((N / sr) * 1000)} ms.`,
-          `Δf × T = ${fmt((sr / N) * (N / sr))} — always exactly 1. Frequency detail is bought with time, and time detail with frequency; the FFT size only chooses WHERE on that line you sit.`,
+          `Δf × T = ${fmt((sr / N) * (N / sr))} — always exactly 1. Finer frequency detail costs timing, and finer timing costs frequency detail. The FFT size only sets the balance between the two.`,
         ];
       },
     },

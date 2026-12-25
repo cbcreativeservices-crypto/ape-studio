@@ -402,7 +402,7 @@ function amplifier(v: BenchValues): Model13 {
       { k: 'LOW', v: loL, vA11y: `the collector falls to ${say(loL)}` },
       ibCell,
     ],
-    summary: `${stage} SIGNAL ${sig === 'small' ? 'SMALL' : 'LARGE'} swings the collector current ${say(fmtAmps(swing))} above and below ${say(icL)}, so the collector moves between ${say(loL)} and ${say(hiL)}, resting at ${say(vcL)}. ${shape} ${ibWords}`,
+    summary: `${stage} SIGNAL ${sig === 'small' ? 'SMALL' : 'LARGE'} is set to swing the collector current ${say(fmtAmps(swing))} above and below ${say(icL)}. The collector moves between ${say(loL)} and ${say(hiL)}, resting at ${say(vcL)}. ${shape} ${ibWords}`,
     keyHere: keyAmplifier(ce.collectorAmps > 0, glowing),
     scene,
   };
@@ -431,7 +431,7 @@ function switchView(v: BenchValues): Model13 {
     { k: 'GATE', v: gateL, vA11y: `${say(gateL)} from the gate to the source` },
     { k: 'LED', v: lit ? 'LIT' : 'DARK', vA11y: lit ? 'the LED is lit' : 'the LED is dark' },
   ];
-  const stage = `SWITCH view, power ${on ? 'on' : 'off'}: an N-channel MOSFET with its source on the reference point, and an LED with its resistor between the 5 volt supply and the drain. The gate is at ${say(gateL)} from the source.`;
+  const stage = `SWITCH view, power ${on ? 'on' : 'off'}: an N-channel MOSFET with its source on the reference point, and an LED with its resistor between the 5 volt supply and the drain. The gate reads ${say(gateL)}, measured from the source.`;
   if (!on) {
     return { states: ['e13_off'], bezel, summary: `${stage} No current flows, and the LED is dark.`, keyHere: keySwitch(false), scene };
   }

@@ -19,6 +19,8 @@
  *   S2-B-007   Lesson 9 opening: three scenes and the task card.
  *
  * Not pinned (ruled HOLD): S2-A-005, S2-A-010.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -228,7 +230,7 @@ describe('S2-A-003 / S2-A-004 · Lesson 3: the LISTENER tag follows the cards', 
   it('the help text no longer says the earpieces stay out for all of SETTING UP', () => {
     const changes: string[] = SAFETY_SCREEN_GUIDES_A.s03_monitors_audience.changes;
     // B8 (2026-12-15): the line now names the cards that put the earpieces back in
-    assert.ok(changes.some((l) => l === 'With all three right, LISTENER reads WEARING again and LIMITER reads CONFIGURED; add “Bringing the mix up” and SETTING UP becomes LISTENING.'));
+    assert.ok(changes.some((l) => l === 'With all three right, in any order, LISTENER reads WEARING again and LIMITER reads CONFIGURED. Get “Bringing the mix up” right too, and STATUS goes from SETTING UP to LISTENING.'));
     assert.ok(!changes.join(' ').includes('earpieces out until the checks are done'));
     assert.ok(!changes.join(' ').includes('(muted, turned down, earpieces out)'));
   });
@@ -259,8 +261,8 @@ describe('S2-A-006 / S2-A-007 / S2-A-008 · learner lines', () => {
   });
 
   it('S2-A-008: “One choice on each card fits”, and that is true of every Lesson 4 card', () => {
-    assert.ok(lesson(4).interaction.intro.includes('One choice on each card fits; the wrong ones are missing protection,'));
-    assert.ok(GA.includes('One choice on each card fits; the wrong ones miss protection,'));
+    assert.ok(lesson(4).interaction.intro.includes('One choice on each card fits. In the others, protection is missing, wrong or damaged, or PPE is used instead of a control.'));
+    assert.ok(GA.includes('One choice on each card fits; the wrong ones leave protection out, use the wrong kind, use damaged gear, or use PPE (protective equipment) in place of a control.'));
     assert.ok(!L4.includes('More than one combination can be right'));
     assert.ok(!GA.includes('More than one mix can be right'));
     for (const c of lesson(4).interaction.cards as AnyRec[]) {
@@ -283,7 +285,7 @@ describe('S2-A-009 / S2-B-007 · guide finish layer', () => {
   });
 
   it('S2-B-007: Lesson 9 opens three scenes and the task card', () => {
-    assert.equal(SAFETY_WALKS[9].walkIntro.next, 'You’ll open three scenes and the task card, and read what makes each one go or stop.');
+    assert.equal(SAFETY_WALKS[9].walkIntro.next, 'You’ll open three scenes and the task card, and read what lets the work go ahead or makes it stop.');
     assert.ok(!read(`${SP}pages/safetyGuides.ts`).includes('four scenes'));
     const steps = SAFETY_WALKS[9].steps as AnyRec[];
     assert.equal(steps.filter((s) => anchorsOf(s).includes('sa.09.scenes')).length, 3);

@@ -91,8 +91,8 @@ export const KICK_ZONES: DocumentedZone[] = [
     requires: { variant: 'ported', micTypeIds: ['kickDynSuper'] },
     aim: { maxOffAxis: 30, prov: ill('the row assumes the mic faces the head it is measured from; ±30° is the lab’s tolerance') },
     start: { p: { x: 60, y: STRIKE_Y, z: 40 }, az: 0, el: 0 },
-    tendency: 'A sharp, defined attack with plenty of low end, and the loudest spot of these starting points. Why so much low end this close? A directional mic near a radiating head lifts its own lows (proximity effect) — that is this mic at this distance, not a rule that deeper means more bass. Move it and listen.',
-    checks: ['Clearance from the batter head, the damping and the beater', 'The total tone, on this drum', 'Input overload on the strongest strokes'],
+    tendency: 'A sharp, defined attack with plenty of low end. This is also the loudest of these starting points. Why so much low end this close? A directional mic this close to a vibrating head picks up extra lows (proximity effect). That comes from this mic at this distance; it is not a rule that deeper means more bass. Move it and listen.',
+    checks: ['Clearance from the batter head, the damping and the beater', 'The overall sound, on this drum', 'Input overload on the strongest strokes'],
   },
   {
     id: 'in.far',
@@ -108,8 +108,8 @@ export const KICK_ZONES: DocumentedZone[] = [
     requires: { variant: 'ported', micTypeIds: ['kickDynSuper'] },
     aim: { maxOffAxis: 30, prov: ill('the row assumes the mic faces the head it is measured from; ±30° is the lab’s tolerance') },
     start: { p: { x: 250, y: STRIKE_Y, z: 0 }, az: 0, el: 0 },
-    tendency: 'A softer attack and a more balanced sound. Compare attack and resonance on this drum — only where the drum and the mic physically fit.',
-    checks: ['The whole assembly still clears the port edge, the damping and the beater', 'Articulation against resonance, on this drum'],
+    tendency: 'A softer attack and a more balanced sound. Compare attack and resonance on this drum. Use this spot only if the mic physically fits there.',
+    checks: ['The whole assembly still clears the port edge, the damping and the beater', 'Attack against resonance, on this drum'],
   },
   {
     id: 'in.pillow',
@@ -140,7 +140,7 @@ export const KICK_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['kickDynCard'] },
     start: { p: { x: L + 40, y: 0, z: 0 }, az: 0, el: 0 },
     tendency: 'Less attack and more resonance — a smoother, fuller sound than close to the batter head.',
-    checks: ['Room and kit spill', 'Port-air noise, if the head is ported', 'The usable balance in context'],
+    checks: ['Room and kit spill', 'Port-air noise, if the head is ported', 'Whether the balance works in the mix'],
   },
   {
     id: 'out.edge',
@@ -158,7 +158,7 @@ export const KICK_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 30, prov: ill('the row assumes the mic faces the head it is measured from; ±30° is the lab’s tolerance') },
     start: { p: { x: L + 60, y: -220, z: 0 }, az: 0, el: 0 },
     tendency: 'Sometimes more impact. A natural choice when the front head has no port. It tends to hear more of the kit around the drum, too.',
-    checks: ['The head’s contribution', 'The surrounding kit sound', 'The gain available before feedback, if used live'],
+    checks: ['How much of the front head you hear', 'The surrounding kit sound', 'The gain available before feedback, if used live'],
   },
   {
     id: 'in.offset',

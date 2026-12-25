@@ -141,8 +141,8 @@ export const CSN_MODEL: InstrumentModel = {
   parts,
   regions: [
     { id: 'r.stick', partId: 'csn.batter', label: 'stick strike', anchor: CSN_ANCHORS['csn.stick.strike'], prov: DRAW, note: 'The sticks strike the batter head: the attack of every stroke and roll starts here.' },
-    { id: 'r.snares', partId: 'csn.snareHead', label: 'snares', anchor: CSN_ANCHORS['csn.snareHead.center'], prov: W.strands.prov, note: 'The snare-side head slaps the snares: their buzz radiates mostly downward and out to the sides.', variants: ['on'] },
-    { id: 'r.shell', partId: 'csn.shell', label: 'shell', anchor: { x: R, y: D / 2, z: 0 }, prov: SPEC.depth.prov, note: 'Both heads, the air inside and the shell ring together; the shell, tuning and muffling shape how long.' },
+    { id: 'r.snares', partId: 'csn.snareHead', label: 'snares', anchor: CSN_ANCHORS['csn.snareHead.center'], prov: W.strands.prov, note: 'The snares slap against the snare-side head, and their buzz radiates mostly downward and out to the sides.', variants: ['on'] },
+    { id: 'r.shell', partId: 'csn.shell', label: 'shell', anchor: { x: R, y: D / 2, z: 0 }, prov: SPEC.depth.prov, note: 'Both heads, the air inside and the shell ring together; the shell, tuning and muffling affect how long they ring.' },
   ],
   surfaces: [
     { id: 'batter', partId: 'csn.batter', label: 'the batter head', point: { x: 0, y: 0, z: 0 }, normal: { x: 0, y: -1, z: 0 }, plus: { words: 'above', key: 'ABOVE' }, minus: { words: 'below', key: 'BELOW' } },
@@ -181,7 +181,7 @@ export const CSN_MODEL: InstrumentModel = {
   ],
   variants: [
     { id: 'on', label: 'SNARES ON', blurb: 'The snares pressed against the bottom head: the concert snare’s usual sound.', phrase: 'the snares on' },
-    { id: 'off', label: 'SNARES OFF', blurb: 'The throw-off released: the snares hang clear and the drum rings like a small tom. Players switch during a piece.', phrase: 'the snares off' },
+    { id: 'off', label: 'SNARES OFF', blurb: 'The throw-off released: the snares hang clear and the drum rings like a small tom. Players switch the snares on and off during a piece.', phrase: 'the snares off' },
   ],
   defaultVariant: 'on',
   views: {

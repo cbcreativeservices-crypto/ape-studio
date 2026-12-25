@@ -29,7 +29,7 @@ import { eqPlotChannel, filterChannel } from './eqPlotChannel';
 const TERMS = [
   { term: 'EQ band', def: 'A slice of the frequency range with its own knob. This mixer has three: LOW (below about 250 Hz), MID, and HIGH (above about 2.5 kHz).' },
   { term: 'Isolator', def: 'An EQ whose cut goes all the way: at the end stop a band is removed — a “kill” — not just turned down. Boost is small (+6 dB here); cut is deep.' },
-  { term: 'Filter', def: 'One knob for a sweep: a high-pass (right) lets the highs through and removes the lows — thinner; a low-pass (left) removes the highs — darker, further away.' },
+  { term: 'Filter', def: 'One knob for a sweep. Turned right it is a high-pass: it lets the highs through and removes the lows, for a thinner sound. Turned left it is a low-pass: it removes the highs, for a darker sound that seems further away.' },
   { term: 'Resonance', def: 'A peak at the filter’s edge. A little adds character to a sweep; a lot whistles — and costs headroom. It does nothing while the filter is off.' },
 ] as const;
 
@@ -220,9 +220,9 @@ function PageEq({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={4}>
         <Do>Kill deck B’s LOW, then hand the bass over: bring LOW 2 up as you take LOW 1 down. Then sweep a filter with resonance.</Do>
-        <P>A bass handover is one way to blend, not the only way. Some tracks blend fine with both lows partly down; some sound better with a filter. Compare at the same level and trust what you hear in the room — suggested starting points, not rules.</P>
+        <P>A bass handover is one way to blend, not the only way. Some tracks blend fine with both lows partly down; some sound better with a filter. These are suggested starting points, not rules. Compare at the same level and trust what you hear in the room.</P>
         <GoalChips goals={goals.slice(0, 3)} latched={latched.slice(0, 3)} />
-        <Note>These ranges, crossovers and slopes are this lab’s mixer. Real mixers differ — some isolators kill a band fully at the end stop, some EQs only cut −12 dB. Check your own.</Note>
+        <Note>These ranges, crossovers and slopes belong to this lab’s mixer. Real mixers differ: some isolators kill a band fully at the end stop, and some EQs cut it by only 12 dB. Check your own.</Note>
       </Step>
       <Step n={5}>
         <Do>On your own: make deck A sound far away, as if from the next room — without touching its EQ.</Do>
@@ -254,7 +254,7 @@ function PageEq({ ctx }: { ctx: PageCtx }) {
             );
           }}
           fixed={booth.decks.A.playing && booth.decks.B.playing && booth.ch[1].fader > 0.5 && booth.ch[2].fader > 0.5 && Math.min(booth.ch[1].eq.lo, booth.ch[2].eq.lo) <= 0.35}
-          hints={['Look at CH1 LOW and CH2 LOW on the readout strip.', 'Both lows are boosted, on two bass-heavy tracks at full faders.', 'Take one deck’s LOW well down (or kill it) for the blend.']}
+          hints={['Look at CH1 LOW and CH2 LOW on the readout strip.', 'Both lows are boosted, on two bass-heavy tracks with both faders all the way up.', 'Take one deck’s LOW well down (or kill it) for the blend.']}
           why="Two boosted low ends were masking each other. With one deck’s LOW cut, its kick and bass make room for the other’s — the blend is cleaner and you have headroom back."
           onFixed={() => setFaultFixed(true)}
         />

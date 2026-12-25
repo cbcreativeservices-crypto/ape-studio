@@ -181,7 +181,7 @@ function useBuilderRack(b: ReturnType<typeof useBuilder>, kinds: readonly GearKi
       name: (x) => `${exhausted(x.id as GearKind) ? '✓ ' : ''}${gearSpec(x.id as GearKind).name}`,
       short: (x) => gearSpec(x.id as GearKind).short,
       empty: 'nothing in hand — tap to pick a part',
-      blurb: (x) => (exhausted(x.id as GearKind) ? `${gearSpec(x.id as GearKind).name}: already in the build. Tap it on the plot to select it.` : `${gearSpec(x.id as GearKind).blurb} Stands at: ${SLOTS.filter((s) => slotAccepts(s.id, x.id as GearKind)).map((s) => s.label).slice(0, 4).join(', ')}${SLOTS.filter((s) => slotAccepts(s.id, x.id as GearKind)).length > 4 ? '…' : ''}.`),
+      blurb: (x) => (exhausted(x.id as GearKind) ? `${gearSpec(x.id as GearKind).name}: already in the build. Tap it on the plot to select it.` : `${gearSpec(x.id as GearKind).blurb} Stands at: ${SLOTS.filter((s) => slotAccepts(s.id, x.id as GearKind)).map((s) => s.label).slice(0, 4).join(', ')}${SLOTS.filter((s) => slotAccepts(s.id, x.id as GearKind)).length > 4 ? '…' : '.'}`),
     }),
     ...outputs,
     ...(extras.console ? [extras.console] : []),
@@ -280,7 +280,7 @@ function useBuilderRack(b: ReturnType<typeof useBuilder>, kinds: readonly GearKi
           onTapLink={b.tapLink}
           linkA11y={(l) => cableWords(linkCarries(b.system, l, b.walk))}
           cableTag={(l) => twinCableTag(b.system, l, b.walk)}
-          a11y={`The venue plot. ${b.system.placed.length} device${b.system.placed.length === 1 ? '' : 's'} placed, ${b.system.links.length} cable${b.system.links.length === 1 ? '' : 's'}, ${b.live.size} loudspeaker${b.live.size === 1 ? '' : 's'} live.${b.part ? ` ${b.targets.length} positions accept the ${gearSpec(b.part).name.toLowerCase()}.` : ''}`}
+          a11y={`The venue plot. ${b.system.placed.length} device${b.system.placed.length === 1 ? '' : 's'} placed, ${b.system.links.length} cable${b.system.links.length === 1 ? '' : 's'}, ${b.live.size} loudspeaker${b.live.size === 1 ? '' : 's'} live.${b.part ? ` ${b.targets.length} position${b.targets.length === 1 ? ' accepts' : 's accept'} the ${gearSpec(b.part).name.toLowerCase()}.` : ''}`}
         />
       );
       return extras.title ? (
@@ -392,19 +392,19 @@ function PageFreeBuild({ ctx }: { ctx: PageCtx }) {
   const goals = [
     { label: 'Place a source, a console and a loudspeaker', hit: b.system.placed.some((p) => p.kind === 'console') && b.system.placed.some((p) => gearSpec(p.kind).radiates) && b.system.placed.some((p) => isSource(p.kind) && p.kind !== 'powerDistro') },
     { label: 'Make a loudspeaker live', hit: b.live.size > 0 },
-    { label: 'Read one refusal', hit: b.refusals > 0 },
+    { label: 'Try a cable that gets refused', hit: b.refusals > 0 },
   ];
   const latched = useVisitGoals(ctx, goals);
   const r = useBuilderRack(b, ALL_KINDS);
   return (
     <SoundSystemsRackLayout rack={r.rack} caption="Tap PART, pick a part, then tap a highlighted position on the plot. Tap a device, then another, to run a cable; tap a cable to remove it. The loudspeakers light when a source reaches them." wellTop={r.wellTop}>
       <ChapterTag n={0}>BUILD · THE EMPTY VENUE</ChapterTag>
-      <Body>An empty venue in plan — the deck and its riser at the top, wings on either side, the audience below — and every part in the catalog. Build anything; the loudspeakers light when a source reaches them.</Body>
+      <Body>This is an empty venue seen from above: the deck and its riser at the top, wings on either side, the audience below. You have every part in the catalog. Build anything; the loudspeakers light when a source reaches them.</Body>
       <Prompt>{r.prompt}</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <CableLegend levels={['mic', 'line', 'speaker', 'digital', 'wireless']} />
       <Text style={styles.status}>{r.status}</Text>
-      <KeyFact>A loudspeaker is LIVE only when an unbroken path of valid links runs from a source to it. A dim loudspeaker is a placed loudspeaker with no such path — the most common state of a real system at four in the afternoon, mid-setup before the show. The lab refuses a link with its reason — most often the wrong level, a full input, or a loop — and the one hazardous refusal (speaker level into a line input) is drawn as a warning. An analog cable carries one console output; a multicore or a network link carries them all. Tap the same two devices again for a second cable where the far one has a free input — a stereo in-ear feed is two cables from the stagebox to the transmitter, Aux 9 and Aux 10, each with its own OUTPUT key — never the same output twice.</KeyFact>
+      <KeyFact>A loudspeaker is LIVE only when an unbroken path of valid links runs from a source to it. A dim loudspeaker is in place but has no such path yet, which is normal partway through a real setup. When the lab refuses a link, it tells you why: most often the wrong level, a full input, or a loop. The one hazardous link, speaker level into a line input, is drawn as a warning. An analog cable carries one console output; a multicore or a network link carries them all. If the second device has a free input, tap the same two devices again to run a second cable. For example, a stereo in-ear feed is two cables from the stagebox to the transmitter, Aux 9 and Aux 10. Each cable has its own OUTPUT key, and the two never carry the same output.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -547,7 +547,7 @@ function CapstonePage({ capstone, ctx }: { capstone: Capstone; ctx: PageCtx }) {
         valueLabel: routeReqs.length ? leftWord(routeMet, routeReqs.length, 'ALL MET') : 'Open',
         render: () => (
           <View style={{ gap: 10 }}>
-            <Body>▲/▼ step a level; PRE lights the pre-fader tap. Check the buses below for who hears what — worked out from your settings. The plot above stays live.</Body>
+            <Body>▲ and ▼ raise or lower a level. Tap PRE to take a send from before the fader. Check the buses below for who hears what — worked out from your settings. The plot above stays live.</Body>
             {core ? <Body>Start with WEDGE 1 · SINGER: tap ▲ on Lead vocal, then give each musician their own instrument.</Body> : null}
             {steps ? (
               steps.map((st, i) => {
@@ -634,7 +634,7 @@ function CapstonePage({ capstone, ctx }: { capstone: Capstone; ctx: PageCtx }) {
     title: { title: capstone.title, subtitle: `Capstone ${capstone.n} · ${capstone.venue}` },
   });
   return (
-    <SoundSystemsRackLayout rack={r.rack} caption={`Capstone ${capstone.n} · ${venueSentence(capstone.venue)} Build it on the plot from the bin in PART${ui ? ', then open CONSOLE to route it' : ''} — the checklist below fills itself in as you go.`} wellTop={r.wellTop}>
+    <SoundSystemsRackLayout rack={r.rack} caption={`Capstone ${capstone.n} · ${venueSentence(capstone.venue)} Build it on the plot with parts from the PART list${ui ? ', then open CONSOLE to route it' : ''} — the checklist below fills itself in as you go.`} wellTop={r.wellTop}>
       <ChapterTag n={capstone.n}>{`CAPSTONE ${capstone.n} · ${capstone.venue.toUpperCase()}`}</ChapterTag>
       <Body>{capstone.brief}</Body>
       {!capstone.routing && capstone.bin.some((k) => k === 'poweredSub' || k === 'passiveSub') ? <Text style={styles.small}>{CONSOLE_PRESET_NOTE}</Text> : null}

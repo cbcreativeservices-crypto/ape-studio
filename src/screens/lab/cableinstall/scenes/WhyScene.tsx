@@ -20,12 +20,12 @@ import type { CiModuleProps } from '../registry';
 import { ExampleArt, WHY_ASPECT, type ExampleId } from './whyArt';
 
 const CONSEQUENCES: { id: string; title: string; body: string }[] = [
-  { id: 'safety', title: 'SAFETY', body: 'Trip hazards, damaged power cables, falling cable, obstructed access — cable placed wrong hurts people first.' },
-  { id: 'reliability', title: 'RELIABILITY', body: 'Poor strain relief, excessive stress and damaged connectors become the intermittent faults that eat entire days.' },
-  { id: 'signal', title: 'SIGNAL INTEGRITY', body: 'Interference exposure, deformed twisted pairs, over-bent fiber and careless routing all degrade the thing the cable exists to carry.' },
-  { id: 'service', title: 'SERVICEABILITY', body: 'Technicians must identify, trace, disconnect, replace and troubleshoot — dressing decides whether that takes minutes or a shift.' },
-  { id: 'mech', title: 'MECHANICAL PROTECTION', body: 'Abrasion, pinch points, crush and unsupported weight damage cable, often where you cannot see it — crush and over-tight ties harm the inside first.' },
-  { id: 'work', title: 'PROFESSIONAL WORKMANSHIP', body: 'An installation should be organized, understandable and maintainable — by someone who has never seen it before.' },
+  { id: 'safety', title: 'SAFETY', body: 'Badly placed cable can hurt people. It causes trip hazards, damaged power cables, falling cable and blocked access.' },
+  { id: 'reliability', title: 'RELIABILITY', body: 'Poor strain relief, excessive stress and damaged connectors cause intermittent faults, which come and go and can take whole days to find.' },
+  { id: 'signal', title: 'SIGNAL INTEGRITY', body: 'Interference, twisted pairs pulled out of shape, fiber bent too tightly and careless routing all degrade the signal the cable is there to carry.' },
+  { id: 'service', title: 'SERVICEABILITY', body: 'Technicians must identify, trace, disconnect, replace and troubleshoot — how the cable is dressed decides whether that takes a few minutes or a whole shift.' },
+  { id: 'mech', title: 'MECHANICAL PROTECTION', body: 'Abrasion, pinch points, crushing and unsupported weight all damage cable, often where you cannot see it. Crushing and over-tight ties harm the inside first.' },
+  { id: 'work', title: 'PROFESSIONAL WORKMANSHIP', body: 'An installation should be organized, easy to understand and easy to maintain, even for someone who has never seen it before.' },
 ];
 
 /** Before the pick each close-up shows only its letter and a plain look at
@@ -40,16 +40,16 @@ const EXAMPLES: { id: ExampleId; name: string; caption: string; blind: string; v
     blind: 'A dead-straight, symmetrical bundle, every tie pulled snug.',
     verdict: 'bad',
     verdictRule: 'mech-restraint-tension',
-    short: 'Gorgeous — and the over-tight restraints are deforming every cable in the loom.',
+    short: 'It looks gorgeous, but the over-tight ties are deforming every cable in the bundle.',
   },
   {
     id: 'b',
     name: 'B — THE PROFESSIONAL',
     caption: 'Less photogenic: gentle bends, labeled ends, supported weight, reachable connectors.',
-    blind: 'Loose bends, labels on the ends, cables resting on bars across the back.',
+    blind: 'Loose bends, labels on the ends, cables resting on a bar across the back.',
     verdict: 'good',
     verdictRule: 'rack-not-max-tight',
-    short: 'Approve it. Supported, serviceable, honest geometry — this is what correct looks like.',
+    short: 'This is the one to approve. The cables are supported, easy to service and laid in gentle bends.',
   },
   {
     id: 'c',
@@ -63,11 +63,11 @@ const EXAMPLES: { id: ExampleId; name: string; caption: string; blind: string; v
   {
     id: 'd',
     name: 'D — THE BLOCKADE',
-    caption: 'A tidy loom dressed straight across the ventilation grille and the service panel.',
-    blind: 'A tidy, straight loom running across the back panel.',
+    caption: 'A tidy bundle dressed straight across the ventilation grille and the service panel.',
+    blind: 'A tidy, straight bundle running across the back panel.',
     verdict: 'bad',
     verdictRule: 'rack-airflow',
-    short: 'Neat — and it blocks cooling and service access. Tidy in the wrong place is still wrong.',
+    short: 'It is neat, but it blocks cooling and service access. A tidy bundle in the wrong place is still wrong.',
   },
 ];
 
@@ -96,7 +96,7 @@ export function WhyScene({ width, completed, onComplete, openSources }: CiModule
     if (firstPick == null) setFirstPick(id);
     setPick(id);
     const right = id === 'b';
-    AccessibilityInfo.announceForAccessibility(right ? 'Approved — correct call.' : 'Not the one a professional approves.');
+    AccessibilityInfo.announceForAccessibility(right ? 'Approved — correct call.' : 'That is not the one a professional would approve.');
     if (right && consequencesDone && !fired) {
       const scoredRight = (firstPick ?? id) === 'b';
       setFired(true);
@@ -112,7 +112,7 @@ export function WhyScene({ width, completed, onComplete, openSources }: CiModule
           MARK STAGE COMPLETE sits after them. Nothing removed, credit unchanged. */}
       <CiSection title="WHICH INSTALLATION WOULD YOU APPROVE?">
         <Text style={styles.lead}>
-          Four closeups from the same job site. Only one earns a professional sign-off — and it isn’t the prettiest.
+          Here are four close-ups from the same job site. Only one earns a professional sign-off — and it isn’t the prettiest.
         </Text>
         <View style={{ gap: 10 }}>
           {EXAMPLES.map((ex) => {
@@ -132,7 +132,7 @@ export function WhyScene({ width, completed, onComplete, openSources }: CiModule
                   accessibilityState={{ selected: picked, disabled: locked }}
                   aria-pressed={picked}
                   aria-disabled={locked}
-                  accessibilityLabel={`${revealed ? ex.name : `Close-up ${ex.id.toUpperCase()}`}. ${revealed ? ex.caption : ex.blind}${revealed ? (ex.verdict === 'good' ? '. This is the correct approval.' : '. Not approvable.') : ''}`}
+                  accessibilityLabel={`${revealed ? ex.name : `Close-up ${ex.id.toUpperCase()}`}. ${revealed ? ex.caption : ex.blind}${revealed ? (ex.verdict === 'good' ? ' This is the one to approve.' : ' This one should not be approved.') : ''}`}
                 >
                   <Text style={styles.exampleName}>{revealed ? ex.name : ex.id.toUpperCase()}</Text>
                 </Pressable>
@@ -159,7 +159,7 @@ export function WhyScene({ width, completed, onComplete, openSources }: CiModule
                       accessibilityLabel={`Approve close-up ${ex.id.toUpperCase()}`}
                     >
                       <Text style={styles.fsApproveText}>
-                        {picked ? (ex.verdict === 'good' ? '✓ APPROVED' : '✕ NOT APPROVABLE') : `APPROVE ${ex.id.toUpperCase()}`}
+                        {picked ? (ex.verdict === 'good' ? '✓ APPROVED' : '✕ NOT APPROVED') : `APPROVE ${ex.id.toUpperCase()}`}
                       </Text>
                     </Pressable>
                   }
@@ -181,8 +181,8 @@ export function WhyScene({ width, completed, onComplete, openSources }: CiModule
           <View style={styles.lessonCard}>
             <Text style={styles.lessonHead}>NEAT ≠ CORRECT</Text>
             <Text style={styles.lessonBody}>
-              A professional installation must simultaneously satisfy safety, performance, mechanical requirements,
-              serviceability, documentation and workmanship. Appearance is a byproduct of doing those six right — never a
+              A professional installation must be safe and reliable, carry a clean signal, be easy to service, be protected from
+              damage and show good workmanship. A neat look comes from doing those six things right. It is never a
               substitute for them.
             </Text>
             {/* Says what it COSTS, not what it forbids. NEXT works regardless
@@ -190,7 +190,7 @@ export function WhyScene({ width, completed, onComplete, openSources }: CiModule
                 visible way on, which is the opposite of a lab. */}
             {!consequencesDone ? (
               <Text style={styles.pendingNote}>
-                Open all six consequences below to earn credit for this stage. You can move on without them and come
+                Open all six cards below to earn credit for this stage. You can move on without them and come
                 back — the completion screen tracks what is left.
               </Text>
             ) : null}

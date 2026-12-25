@@ -50,7 +50,7 @@ export const PA_C = v3(2200, -1800, -2600);
 export const B11_VARIANTS: Variant[] = [
   { id: 'coach', label: 'COACH', blurb: 'A coach at the sideline: an approved chest mic or a broadcast headset — their own team headset is a separate system — and a perimeter boom outside play if a mount is refused.', phrase: 'on a coach at the sideline' },
   { id: 'official', label: 'OFFICIAL', blurb: 'An official with an announcement headset, opened on purpose to the PA; the officials’ private circuit stays closed.', phrase: 'on an official' },
-  { id: 'athlete', label: 'ATHLETE', blurb: 'An athlete in contact gear, where the event approves a mount: a body mic at the approved place only — protective equipment only if that is the approved place.', phrase: 'on an athlete, where approved' },
+  { id: 'athlete', label: 'ATHLETE', blurb: 'An athlete in contact gear, where the event approves a mount: a body mic at the approved place only, and on protective equipment only if that is the approved place.', phrase: 'on an athlete, where approved' },
 ];
 
 export const B11_VIEWS: Record<'coach' | 'official' | 'athlete', { side: ViewBox; top: ViewBox }> = {
@@ -69,12 +69,12 @@ const parts: Part[] = [
   { id: 'v.head', ...W.head, label: 'head and face', role: 'The head turns to the play, to the bench, to a player: a headset boom turns with it; a chest mic does not.', solid: S.head, prov: FIG },
   { id: 'v.chest', label: 'chest', short: 'chest', role: 'A body mic clips at the breastbone — at the APPROVED place only, clear of fabric edges, zippers, badges, straps and pads.', solid: S.torso, prov: FIG },
   { id: 'player.neck', label: 'neck', short: 'neck', role: 'The neck, chin to collar.', solid: S.neck, listIn: [], prov: FIG },
-  { id: 'player.legs', label: 'legs', short: 'legs', role: 'Where the wearer stands and runs: no cable loop a hand or a foot can catch.', solid: S.legs, listIn: [], prov: FIG },
-  { id: 'b11.pack', label: 'the bodypack at the small of the back', short: 'pack', role: 'In its approved low-profile place, retained so it cannot move, no hard edge pressing in; the antenna straight, never coiled or folded.', prov: DD },
+  { id: 'player.legs', label: 'legs', short: 'legs', role: 'The wearer stands and runs, so leave no cable loop that a hand or a foot can catch.', solid: S.legs, listIn: [], prov: FIG },
+  { id: 'b11.pack', label: 'the bodypack at the small of the back', short: 'pack', role: 'In its approved low-profile place, secured so it cannot move, with no hard edge pressing in. Keep the antenna straight, never coiled or folded.', prov: DD },
   { id: 'b11.cable', mark: { as: ['b11.pack', 'v.chest'] }, label: 'the cable and its strain-relief loop', short: 'cable', role: 'A small loop at the mic and enough slack for the head and the torso to move — no exposed loop that can catch a hand, an opponent or equipment.', prov: DD },
   { id: 'b11.teamset', label: 'the team’s own headset', short: 'team headset', role: 'The coach’s or the official’s own communications — a separate system. A broadcast mic never taps into it.', variants: ['coach', 'official'], prov: DD },
   { id: 'b11.field', mark: { ground: true }, label: 'the field of play', short: 'field', role: 'In front of the wearer: no crew goes into play to fix or refit a mic — mute it and use the fallback.', prov: DD },
-  { id: 'b11.operator', label: 'the perimeter boom operator', short: 'operator', role: 'Outside play along the sideline: the fallback when a mount is refused — a farther, different perspective, never sold as a close mic.', solid: { kind: 'box', ...OPERATOR.box }, variants: ['coach'], prov: DD },
+  { id: 'b11.operator', label: 'the perimeter boom operator', short: 'operator', role: 'Outside play along the sideline: the fallback when a mount is refused — a farther, different perspective, never presented as a close mic.', solid: { kind: 'box', ...OPERATOR.box }, variants: ['coach'], prov: DD },
   { id: 'b11.pa', label: 'the PA', short: 'PA', role: 'High to the front-left: the official’s announcement goes out through it — and the official’s open mic hears it back.', variants: ['official'], prov: DD },
   { id: 'clamp', label: 'how far the clip, the boom or the pole reaches', short: 'reach', role: 'A clip grips where it is; a headset boom reaches only so far from the ear; a pole only so far from the hands.', listIn: [], prov: ill('a clip’s reach (4 cm), a headset boom’s (17 cm) and a pole’s (2.5 m): drawing defaults') },
 ];

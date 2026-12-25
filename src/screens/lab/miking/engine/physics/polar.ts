@@ -45,7 +45,7 @@ export const PATTERN_BLURBS: Record<MicPattern, string> = {
   omni: 'Hears all around about equally: no quiet side.',
   cardioid: 'Hears the front best; quietest straight behind.',
   supercardioid: 'A tighter front; quietest a little to each side of the back, with a small rear pickup.',
-  hypercardioid: 'Tighter still in front; quiet spots further toward the sides, with a larger rear pickup.',
+  hypercardioid: 'Tighter still in front; quiet spots farther toward the sides, with a larger rear pickup.',
   figure8: 'Hears front and back equally; quietest at the sides.',
   unstated: 'This mic’s pattern is not drawn here.',
   halfCardioid: 'A boundary mic: hears only above the surface it lies on, best toward its front.',

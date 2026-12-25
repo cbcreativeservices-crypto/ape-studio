@@ -22,8 +22,8 @@ const SPEC = ensembleHandSpec({
   firstZone: 'bv.hand',
   firstMic: 'vocDynCard',
   mic: {
-    intro: 'A transducer category alone does not decide tone, spill or headroom: read the real mic’s specifications. Live, a handheld vocal dynamic per part — cardioid, or supercardioid beside loud drums. A large condenser with a pattern switch for a group sharing one mic: cardioid for an arc, omni for a circle. Matching mics does not match voices.',
-    mountLine: () => 'Mount: a stand with a boom and a heavy base, clear of the singers’ feet, faces and moves; the cable dressed out of the choreography',
+    intro: 'A mic type (dynamic, condenser or ribbon) alone does not decide tone, spill or headroom: read the real mic’s specifications. Live, try a handheld vocal dynamic for each part: a cardioid, or a supercardioid beside loud drums. For a group sharing one mic, try a large condenser with a pattern switch: cardioid for an arc, omni for a circle. Matching mics does not match voices.',
+    mountLine: () => 'Mount: a stand with a boom and a heavy base, clear of the singers’ feet, faces and moves; the cable kept out of the singers’ path',
   },
   ctx: {
     pose: HAND.start,
@@ -32,12 +32,12 @@ const SPEC = ensembleHandSpec({
     side: { u0: -1100, u1: 1100, v0: -2050, v1: 250 },
     creditWedge: 'wedge',
     looking: 'The middle singer’s handheld and the wedge in front of them',
-    prompt: 'The wedge stays on the floor in front of the singer, facing back at them. Aim the handheld (AIM) or change its PATTERN until the wedge sits in its rejection — keep its front on the mouth.',
-    label: 'the middle backing singer with a handheld about 6 cm from the lips and a floor wedge in front,',
+    prompt: 'The wedge stays on the floor in front of the singer, facing back at them. Aim the handheld (AIM) or change its PATTERN until its rejection faces the wedge — and keep the mic’s front on the mouth.',
+    label: 'the middle backing singer with a handheld about 6 cm from the lips;',
     learn: [
-      { title: 'LIVE', text: 'Enough voice over the band with margin before feedback: close, directional handhelds, matched, 3:1 apart, each wedge where its pattern rejects most, the fewest open mics. Mute and unmute to hear what the group gives without the PA.' },
-      { title: 'THE STUDIO', text: 'A matched, repeatable stack — the same mic, distance, screen and position for each part — or one shared mic or an omni circle in a quiet, flattering room. Doubles are separate takes; a stereo pair does not make one.' },
-      { title: 'MOVING SINGERS', text: 'Rehearse shared-mic moves and handoffs; most crews mute a handheld before it is passed. A headset steadies the distance for a singer who must move — each one’s position, windscreen and monitor checked.' },
+      { title: 'LIVE', text: 'You need enough voice over the band, with margin before feedback. Use close, directional, matched handhelds, 3:1 apart. Put each wedge where the mic rejects most, and keep as few mics open as you can. Mute and unmute to hear what the group gives without the PA.' },
+      { title: 'THE STUDIO', text: 'Record a matched, repeatable stack, with the same mic, distance, screen and position for each part. You can also use one shared mic, or a circle around one omni, in a quiet, flattering room. A double is a separate take of the same part; recording one take with a stereo pair does not make a double.' },
+      { title: 'MOVING SINGERS', text: 'Rehearse shared-mic moves and handoffs; most crews mute a handheld before it is passed. A headset keeps the distance steady for a singer who must move. Check each headset’s position and windscreen, and each singer’s monitor.' },
     ],
   },
   two: {
@@ -45,12 +45,12 @@ const SPEC = ensembleHandSpec({
     B: { zone: 'bv.hand2', mic: 'vocDynCard' },
     names: { A: 'MIDDLE SINGER’S MIC', B: 'HIGH SINGER’S MIC' },
     looking: 'Two mics · A the middle singer’s handheld, B the high singer’s',
-    prompt: 'Flip MIC B POLARITY both ways, then move a mic. Then change SOURCE: each singer reaches their own mic first and the other one later.',
+    prompt: 'Flip MIC B POLARITY both ways, then move a mic. Then change SOURCE: each singer’s voice reaches their own mic first and the other mic later.',
     label: 'Two backing singers, each with a handheld: A the middle singer’s, B the high singer’s',
-    warn: 'This simplified graph shows one point source and straight paths, no room. Real voices move and turn: listen to each mic alone, then the sum in mono.',
+    warn: 'This simplified graph shows one point source and straight paths, with no room reflections. Real voices move and turn: listen to each mic alone, then the sum in mono.',
     learn: [
-      'Each singer reaches their own mic first and the neighbor’s later and quieter. The relevant distance is the difference in paths from that singer to each mic — 1 m is about 2.9 ms.',
-      'Spaced 3:1 or more, the neighbor’s copy is quiet and the comb shallow. Too close, it is loud and the stack turns phasey — fewer mics, closer mics, or more space.',
+      'Each singer’s voice reaches their own mic first, and the neighbor’s mic later and quieter. The delay comes from the path difference: how much farther the voice travels to the second mic. 1 m of path difference is about 2.9 ms.',
+      'Spaced 3:1 or more, the neighbor’s copy is quiet and the comb shallow. If the mics are too close together, that copy is loud and the stack turns phasey: try fewer mics, each mic closer to its singer, or more space between the singers.',
     ],
   },
   practice: {
@@ -59,13 +59,13 @@ const SPEC = ensembleHandSpec({
     secondId: 'bv.prac.3',
     mixIds: ['bv.nom', 'bv.31why', 'bv.ring'],
     mixIntro: 'Three cards from earlier modules, mixed: open mics and the margin, what 3:1 does, and the first ring.',
-    sheetNote: 'For a real group, with the singers’ agreement. Write tendencies in words — what you heard, not a promised result.',
+    sheetNote: 'Use this sheet with a real group. Get the singers’ agreement first. Write down what you heard in your own words. Treat it as a tendency, not a promised result.',
   },
   words: {
     placeBadge: 'Blue = suggested starting points · gray dashes = the singers’ space · pinch to zoom',
     clearance: 'Clearance comes first: the singers’ faces, hands and feet as they move, and their way in and out of a shared mic.',
-    cardioidTried: 'What you just saw: a cardioid rejects most directly behind it. A handheld aimed level at the mouth has its back toward the wedge — but the wedge is low, so tilt or a tighter pattern decides how much it hears.',
-    sourceNote: 'What you just saw: a voice reaches two mics at different times. Summed, the late copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late: comb-filter notches. Polarity flips the sign — the notches and peaks swap places; it does not remove the delay. Change the SOURCE: each singer gives their own delay.',
+    cardioidTried: 'What you just saw: a cardioid rejects the most sound from directly behind it. A handheld aimed level at the mouth has its back toward the wedge — but the wedge is low, so the mic’s tilt and pattern decide how much of the wedge it hears.',
+    sourceNote: 'What you just saw: a voice reaches two mics at different times. When the two mics are summed, the late copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late. Those frequencies are the comb-filter notches. Flipping polarity turns the signal upside down. The notches and peaks swap places, but the delay stays. Change the SOURCE: each singer gives their own delay.',
   },
 });
 

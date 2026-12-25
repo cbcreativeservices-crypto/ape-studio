@@ -16,6 +16,7 @@
  *      carries no guide / accuracy field yet. Like the siblings, the wiring
  *      assertion reads the field names from FxLabScreen and is a todo until
  *      they exist — enforced from then on.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -225,14 +226,14 @@ describe('3. each guide quotes its screen’s real names', () => {
     const c = EQUALIZER_SCREEN_GUIDES.check;
     const t = [textOf(GUIDES.check), c.intro!.learning, c.intro!.start].join('\n');
     // answers: narrower; high-pass; graphic fixes freq + width; another 24 dB per octave (a rate); headroom
-    assert.doesNotMatch(t, /narrower|HIGH-PASS|rumble-and-mud|a rate|not a set amount|fixed frequency|headroom/i);
+    assert.doesNotMatch(t, /narrower|HIGH-PASS|rumble[- ]and[- ]mud|a rate|not (?:a|by one) set amount|fixed frequency|headroom/i);
     assert.doesNotMatch(t, /switch Q from 0\.7 WIDE to 8 NARROW|read (HIGH-PASS|its slope)/);
     // owner 2026-11-21: 'Build all 40' (collapsed-sections proposal): the LEARN block starts closed, so the guide says open it.
     assert.match(c.tryThis[0], /switch to LEARN, open CONTROLS and reread the Q entry/);
     // owner 2026-11-21: 'Build all 40' (collapsed-sections proposal): the LEARN block starts closed, so the guide says open it.
     assert.match(c.tryThis[1], /switch to LEARN and open FORMULA \/ CONCEPT/);
     // the HIGH-PASS note it no longer points to does give two answers away
-    assert.match(EQ_CFG, /label: 'HIGH-PASS',[^\n]*not a set amount of cut\. The rumble-and-mud eraser\./);
+    assert.match(EQ_CFG, /label: 'HIGH-PASS',[^\n]*not by one set amount\. Use it to remove rumble and mud\./);
   });
 });
 
@@ -241,7 +242,7 @@ describe('4. TRY THIS is what the screen prints', () => {
     assert.match(EQ_CFG, /initial: 1000,/);
     assert.match(EQ_CFG, /initial: 6,/);
     assert.match(EQ_CFG, /initial: EQ_BAND_TYPES\.peak/);
-    assert.match(EQ_CFG, /`\$\{v\[EQ_GAIN\] > 0 \? '\+' : ''\}\$\{v\[EQ_GAIN\]\} dB at \$\{f\}, Q \$\{v\[EQ_Q\]\}\. `/);
+    assert.match(EQ_CFG, /`\$\{v\[EQ_GAIN\] > 0 \? '\+' : ''\}\$\{minusSign\(v\[EQ_GAIN\]\)\} dB at \$\{f\}, Q \$\{v\[EQ_Q\]\}\. `/);
     assert.match(EQ_CFG, /const f = v\[EQ_FREQ\] >= 1000 \? `\$\{v\[EQ_FREQ\] \/ 1000\} kHz` : `\$\{v\[EQ_FREQ\]\} Hz`;/);
     const fq = 1000;
     const f = fq >= 1000 ? `${fq / 1000} kHz` : `${fq} Hz`;

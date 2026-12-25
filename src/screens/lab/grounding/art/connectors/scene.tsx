@@ -113,8 +113,8 @@ function Drawing() {
         <LinearGradient start={vec(0, 56)} end={vec(0, 102)} colors={['#000000', '#0b0c0f', '#101216']} />
       </Path>
       {/* the cavity's top wall is in shadow; its bottom lip catches the light */}
-      <Path path={mkP('M153 57.5 L207 57.5')} style="stroke" strokeWidth={2.4} color="rgba(0,0,0,0.85)" />
-      <Path path={mkP('M162 101.2 L198 101.2 L207.2 92')} style="stroke" strokeWidth={0.7} color="rgba(255,255,255,0.28)" />
+      <Path path={mkP('M162.6 57.5 L197.4 57.5')} style="stroke" strokeWidth={2.4} color="rgba(0,0,0,0.85)" />
+      <Path path={mkP('M153 101.2 L207.2 101.2')} style="stroke" strokeWidth={0.7} color="rgba(255,255,255,0.28)" />
       <Path path={mkP(IEC.outline)} style="stroke" strokeWidth={1.1} color="#6a6e78" />
       {[IEC.pe, IEC.pinA, IEC.pinB].map((pin, i) => (
         <Blade key={i} cx={pin.cx} cy={(pin.y0 + pin.y1) / 2} len={pin.y1 - pin.y0} thick={IEC.thick} />

@@ -196,16 +196,16 @@ const SEC: Record<string, SecDef> = {
   drums: { id: 'drums', label: 'drum kit', short: 'DRUMS', family: 'percussion', radiates: 'From every head and cymbal at once — loud, and spread across about two meters: the kit reaches every open mic on the stage.' },
   gtr: { id: 'gtr', label: 'electric guitar', short: 'GUITAR', family: 'amplified', radiates: 'From its amp’s speaker, not the guitar: strongest straight out of the grille, the highs in the narrowest beam. Which way the amp faces decides who hears it.' },
   bass: { id: 'bass', label: 'electric bass', short: 'BASS', family: 'amplified', radiates: 'From the bass amp’s speakers — the low notes spread all around the stage — and, as a clean electrical copy, from its DI box.' },
-  keys: { id: 'keys', label: 'keyboard', short: 'KEYS', family: 'keys', radiates: 'Nothing acoustic worth a mic: it leaves by its line output, through a DI box. On the stage it is heard from the wedges and the PA.' },
+  keys: { id: 'keys', label: 'keyboard', short: 'KEYS', family: 'keys', radiates: 'The keyboard itself makes no sound worth miking. Its signal leaves by the line output, through a DI box. On the stage, you hear it from the wedges and the PA.' },
   vox: { id: 'vox', label: 'lead vocal', short: 'VOCAL', family: 'voices', radiates: 'From the singer’s mouth, forward — often one of the quietest sources on a band stage, which is why its mic goes right at the lips.' },
-  pno: { id: 'pno', label: 'grand piano', short: 'PIANO', family: 'keys', radiates: 'From the soundboard and strings under the lid; the open lid throws much of it toward the audience — and the drums reach in under the lid too.' },
-  ub: { id: 'ub', label: 'upright bass', short: 'BASS', family: 'strings', radiates: 'From the top plate and the f-holes, low and wide, and into the floor through the endpin: easily masked by the drums and the piano.' },
+  pno: { id: 'pno', label: 'grand piano', short: 'PIANO', family: 'keys', radiates: 'From the soundboard and strings under the lid; the open lid throws much of it toward the audience — and sound from the drums gets in under the lid too.' },
+  ub: { id: 'ub', label: 'upright bass', short: 'BASS', family: 'strings', radiates: 'From the top plate and the f-holes, low and wide, and into the floor through the endpin. The drums and the piano easily cover it.' },
   sax: { id: 'sax', label: 'tenor sax', short: 'SAX', family: 'winds', radiates: 'From the bell AND the open tone holes along the body — not the bell alone — and the player moves as they solo.' },
   tpt: { id: 'tpt', label: 'trumpet', short: 'TRUMPET', family: 'brass', radiates: 'From the bell, forward and narrow in the highs: loud on its axis, much less to the side.' },
   jgtr: { id: 'jgtr', label: 'guitar', short: 'GUITAR', family: 'amplified', radiates: 'From its amp’s speaker. Here the amp is turned away from the drums, so less of it reaches the drum mics.' },
-  ag: { id: 'ag', label: 'acoustic guitar', short: 'GUITAR', family: 'strings', radiates: 'From the top and the sound hole, forward from the player’s lap: a mic straight at the hole hears it boomy; toward the 12th fret, more balanced.' },
+  ag: { id: 'ag', label: 'acoustic guitar', short: 'GUITAR', family: 'strings', radiates: 'From the top and the sound hole, forward from the player’s lap: a mic aimed straight at the hole sounds boomy; one aimed toward the 12th fret sounds more balanced.' },
   mdn: { id: 'mdn', label: 'mandolin', short: 'MANDOLIN', family: 'strings', radiates: 'From a small top and its openings — bright, and strongest straight out from the picking hand.' },
-  fid: { id: 'fid', label: 'fiddle', short: 'FIDDLE', family: 'strings', radiates: 'Up and out from the top plate and the f-holes, under the player’s chin — bright along the bow’s line.' },
+  fid: { id: 'fid', label: 'fiddle', short: 'FIDDLE', family: 'strings', radiates: 'Up and out from the top plate and the f-holes, under the player’s chin, with the brightest high frequencies straight out from the top.' },
 };
 function sections(seats: readonly Seat[], order: readonly string[]): Section[] {
   return order.filter((id) => seats.some((s) => s.section === id)).map((id) => ({ ...SEC[id], seats: seats.filter((s) => s.section === id).map((s) => s.id) }));
@@ -302,7 +302,7 @@ function bandRoom(): Seating {
   return {
     id: 'band.room',
     label: 'The band in one room',
-    blurb: 'Tracking together in a studio room: the rhythm section faces in, the amps face the walls with a gobo by the guitar amp, the singer screened by a gobo — headphones, no wedges.',
+    blurb: 'Tracking together in a studio room: the rhythm section faces in, and the amps face the walls. One gobo (a movable sound screen) stands by the guitar amp and another screens the singer. Everyone wears headphones, so there are no wedges.',
     seats,
     sections: sections(seats, ['drums', 'gtr', 'bass', 'vox']),
     risers: [],
@@ -428,7 +428,7 @@ function acousticDuo(): Seating {
   return {
     id: 'acoustic.duo',
     label: 'Guitar and mandolin',
-    blurb: 'A seated duo turned a little toward each other, both open to the audience: one pair in front can hear them as one group.',
+    blurb: 'A seated duo turned a little toward each other, both open to the audience: one pair of mics in front can hear them as one group.',
     seats,
     sections: sections(seats, ['ag', 'mdn']),
     risers: [],

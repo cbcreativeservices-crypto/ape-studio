@@ -99,14 +99,14 @@ function useFrameStep(): MikingStep {
         setSeen((prev) => (prev.has(s) ? prev : new Set([...prev, s])));
       },
       sticky: true,
-      options: SHOT_IDS.map((s) => ({ id: s, label: `${SHOTS[s].label} — ${SHOTS[s].words}`, blurb: s === 'wide' ? 'Room above the head grows: the boom backs off.' : s === 'close' ? 'Little space above the head: the boom can come closest.' : 'The talker to the waist.' })),
+      options: SHOT_IDS.map((s) => ({ id: s, label: `${SHOTS[s].label} — ${SHOTS[s].words}`, blurb: s === 'wide' ? 'More space above the head: the boom backs off.' : s === 'close' ? 'Little space above the head: the boom can come closest.' : 'Some space above the head: the boom sits a little farther away.' })),
     },
   ];
   const bezel: BezelItem[] = [
     { k: 'SHOT', v: SHOTS[shot].label, flex: 0.9 },
     { k: 'BOOM → LIPS', v: cm(dBoom), flex: 1.1 },
     { k: 'BODY MIC', v: cm(dLav), flex: 1 },
-    { k: 'BOOM vs BODY', v: `≈ ${db.toFixed(0)} dB`, flex: 1.1 },
+    { k: 'BOOM vs BODY', v: `≈ −${db.toFixed(0)} dB`, flex: 1.1 },
   ];
   return {
     key: 'frame',
@@ -150,8 +150,8 @@ function useFrameStep(): MikingStep {
         <Card>
           <Point title={`${SHOTS[shot].label} SHOT`}>{`The frame’s top edge sits ${shot === 'close' ? 'just' : shot === 'medium' ? 'a little' : 'well'} above the head. The boom’s tip stays 15 cm above that edge, aimed down at the mouth — its capsule ${cm(dBoom)} from the lips. The body mic on the chest stays ${cm(dLav)} away whatever the shot: here the boom hears the voice about ${db.toFixed(0)} dB weaker than the body mic does (by distance alone).`}</Point>
         </Card>
-        {seen.size === 3 ? <Note tone="ok">A wider shot pushes the boom farther from the mouth — more room and noise against the voice. The body mic keeps its distance, but sounds chest-heavy and picks up clothing noise. Often both are recorded, each on its own channel, and the editor chooses.</Note> : null}
-        <Body>The camera, its distance and the three shots are examples chosen for the drawing; the distances and the dB come from the drawing, by distance alone — a simplified picture. Move a mic, not the gain.</Body>
+        {seen.size === 3 ? <Note tone="ok">A wider shot pushes the boom farther from the mouth, so it hears more room and noise compared with the voice. The body mic keeps its distance, but sounds chest-heavy and picks up clothing noise. Often both are recorded, each on its own channel, and the editor chooses.</Note> : null}
+        <Body>The camera, its distance and the three shots are examples chosen for the drawing; the distances and the dB come from the drawing, by distance alone — a simplified picture. If the voice is weak, move a mic closer instead of raising the gain.</Body>
       </>
     ),
   };
@@ -192,7 +192,7 @@ function useTurnStep(hidden: boolean): MikingStep {
   const l0 = micToMouth(LAV_P, null, LIP, v3(1, 0, 0));
   const axisEnd = v3(m.mouth.x + m.dir.x * 520, 0, m.mouth.z + m.dir.z * 520);
   const side = yaw > 2 ? 'to their right' : yaw < -2 ? 'to their left' : 'straight ahead';
-  const a11y = `From above: the talker’s head turned ${Math.abs(Math.round(yaw))} degrees ${side}. The boom ${follow ? 'follows the mouth' : 'stays where it was'}: ${cm(b.d)} from the lips, ${deg(b.offAxis)} off the mouth’s axis${b.aimErr != null && b.aimErr > 3 ? `, pointing ${deg(b.aimErr)} away from the mouth` : ''}. The body mic on the chest: ${cm(l.d)}, ${deg(l.offAxis)} off the axis.`;
+  const a11y = `From above: the talker’s head at ${Math.abs(Math.round(yaw))} degrees, ${side}. The boom ${follow ? 'follows the mouth' : 'stays where it was'}: ${cm(b.d)} from the lips, ${deg(b.offAxis)} off the mouth’s axis${b.aimErr != null && b.aimErr > 3 ? `, pointing ${deg(b.aimErr)} away from the mouth` : ''}. The body mic on the chest: ${cm(l.d)}, ${deg(l.offAxis)} off the axis.`;
   const params: DockParam[] = [
     {
       kind: 'fader',
@@ -279,7 +279,7 @@ function useTurnStep(hidden: boolean): MikingStep {
           <Point title="THE BOOM">{`${cm(b.d)} from the lips, ${deg(b.offAxis)} off the mouth’s axis (${deg(b0.offAxis)} when facing the camera)${follow ? ' — the operator turns the mic with the head, so it still points at the mouth.' : b.aimErr != null && b.aimErr > 3 ? ` — left where it was, it now points ${deg(b.aimErr)} away from the mouth.` : '.'}`}</Point>
           <Point title="THE BODY MIC">{`${cm(l.d)} from the lips, ${deg(l.offAxis)} off the axis (${deg(l0.offAxis)} when facing the camera): on the chest, it does not move with the head.`}</Point>
         </Card>
-        {reached.left && reached.right ? <Note tone="ok">The voice’s highest frequencies go out ahead of the mouth. As the head turns, a mic that stays put drifts off the mouth’s axis and hears a duller voice: a boom is re-aimed through the whole line, rehearsed. A body mic keeps one distance — but under the chin it never was on the axis.</Note> : null}
+        {reached.left && reached.right ? <Note tone="ok">The voice’s highest frequencies mostly go straight out from the mouth. As the head turns, a mic that stays in place ends up off the mouth’s axis and hears a duller voice. The operator rehearses the spoken line and re-aims the boom all the way through it. A body mic keeps one distance, but it sits below the chin, so it was never on the axis.</Note> : null}
       </>
     ),
   };
@@ -336,7 +336,7 @@ function F09Sound(p: PageProps) {
           <Card>
             <Point title="SPEECH">{S.body}</Point>
             <Point title="CONSONANTS AND BREATH">{S.attack}</Point>
-            <Point title="THE PRACTICAL SOUND">Keys put down, a door, a switch: real sounds of the scene, captured while filming or in a permitted separate take. A door has its impact, its hinge and its latch — each may want a different place. Decide, moment by moment, whether the words or the action come first.</Point>
+            <Point title="THE PRACTICAL SOUND">Keys put down, a door, a switch: real sounds of the scene, captured while filming or in a permitted separate take. A door has its impact, its hinge and its latch — each may need a different mic position. Decide, moment by moment, whether the words or the action come first.</Point>
           </Card>
           <Note>This lab never plays a sound and draws no frequency curve for the voice: a real voice depends on the talker, the words, the mic and the place. The pictures show where the sound comes from and where it goes.</Note>
           <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'sound')} answers={answers} onAnswered={onAnswered} />
@@ -356,11 +356,11 @@ const F09Setting = makeVoiceSetting({
   path: {
     title: 'Each mic on its own channel',
     points: [
-      { title: 'LABELED, SEPARATE TRACKS', text: 'Keep each useful mic — boom, body mic, plant, camera reference — on its own labeled channel, with notes on noise and the shot. A boom and a body mic are two perspectives to choose between or blend on purpose, not the two sides of a stereo picture.' },
-      { title: 'SOLO, THEN TOGETHER IN MONO', text: 'Listen to each alone, then to any blend in mono: a hollow, thin sound means some frequencies cancel between two mics at different distances. Favor the channel that serves the scene; polarity is a test, not a cure for a delay.' },
-      { title: 'LIVE: SEPARATE PATHS', text: 'Live, check what goes to the stream, the recorder and the local PA as separate paths, so an ambience or backup mic never feeds a loudspeaker by accident. Fewest open mics: each one adds room and lowers the margin before feedback.' },
+      { title: 'LABELED, SEPARATE TRACKS', text: 'Keep each useful mic — boom, body mic, planted mic, camera reference — on its own labeled channel, with notes on noise and the shot. A boom and a body mic are two perspectives to choose between or blend on purpose, not the two sides of a stereo picture.' },
+      { title: 'SOLO, THEN TOGETHER IN MONO', text: 'Listen to each alone, then to any blend in mono: a hollow, thin sound means some frequencies cancel between two mics at different distances. Favor the channel that serves the scene; flipping the polarity is a test, not a cure for a delay.' },
+      { title: 'LIVE: SEPARATE PATHS', text: 'Live, check what goes to the stream, the recorder and the local PA as separate paths, so an ambience or backup mic never feeds a loudspeaker by accident. Keep as few mics open as you can: each one adds room sound and lowers the margin before feedback.' },
     ],
-    note: 'Record a separate room tone for editing — it smooths the cuts, but it cannot bring back a lost word.',
+    note: 'Record a separate room tone (the sound of the place with nobody talking) for editing — it smooths the cuts, but it cannot bring back a lost word.',
   },
 });
 

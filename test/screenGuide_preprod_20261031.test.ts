@@ -20,6 +20,7 @@
  */
 // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item SH-71): gap findings are
 // asked as questions ("… Is that intended?"), so the titles pinned here carry the question.
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
@@ -297,7 +298,7 @@ describe('Audio Pre-Production: the home, packet and exercise claims, replayed',
     assert.ok(g.activities['build-the-input-list'].tryThis[0].includes('17 rows asking for 19 channels on a 16-channel system'));
     assert.equal(columnLabel(LAB, 'technical', 'cue_mixes', 'cm_content'), 'What they need in it');
     // Save the production: exactly the two checks the guide names pass on the fresh copy.
-    assert.deepEqual(activityState(LAB, 'save-the-production').met, ['The blocks fit between the call and the hard out', 'The live recording is still in the services']);
+    assert.deepEqual(activityState(LAB, 'save-the-production').met, ['The blocks fit between the call and the hard out', 'The live recording is still one of the included services']);
     // …and its second experiment: Stage 1 lists 24 sources, and the channels fix works on every project type.
     assert.equal(LABS[LAB].stages.find((s: { stageId: string }) => s.stageId === 'schedule').activity.seed['define.source_count'], 24);
     for (const pw of ['music', 'podcast', 'live'] as const) {
@@ -341,8 +342,8 @@ describe('Production guides: the challenged claims, checked against the screens 
     const K = code('src/screens/lab/production/ProductionPacketScreen.tsx');
     const at = (s: string) => K.indexOf(s);
     assert.ok(at('WHAT’S LEFT') < at('SHARE AS PDF') && at('SHARE AS PDF') < at('built.model.control.map'));
-    assert.ok(g.packet.seeing[1].includes('The PDF holds the title, verdict and all below SHARE AS PDF; the type and WHAT’S LEFT stay off it.'));
-    assert.ok(G.PRODUCTION_SCREEN_GUIDES.postprod.packet.seeing[1].includes('The PDF holds the title, verdict and all below SHARE AS PDF, not WHAT’S LEFT or the type.'));
+    assert.ok(g.packet.seeing[1].includes('The PDF has the title, verdict and everything below SHARE AS PDF, not the type or WHAT’S LEFT.'));
+    assert.ok(G.PRODUCTION_SCREEN_GUIDES.postprod.packet.seeing[1].includes('The PDF leaves out WHAT’S LEFT and the project type.'));
     for (const gd of [g.packet, G.PRODUCTION_SCREEN_GUIDES.postprod.packet]) {
       assert.ok(!gd.seeing.join(' ').includes('what you read here is what prints'));
     }
@@ -367,7 +368,7 @@ describe('Production guides: the challenged claims, checked against the screens 
     assert.match(S, /finding: \{[^}]*borderLeftColor: colors\.amber/);
     assert.match(S, /findingBlocker: \{ borderLeftColor: colors\.red \}/);
     const st = g.stages.define as { seeing: string[]; control: string[] };
-    assert.ok(st.seeing.join(' ').includes('amber flagged or optional left blank') && st.seeing.join(' ').includes('dark gray not applicable'));
+    assert.ok(st.seeing.join(' ').includes('amber = flagged, or optional and blank') && st.seeing.join(' ').includes('dark gray = not applicable'));
     assert.ok(st.control.join(' ').includes('OPEN QUESTIONS IN THIS PLAN (red edge: a blocker; amber: flagged)'));
   });
   it('SCORE: each attention finding costs 0.02 (2 points), capped at 0.2 and at 40% of what is earned; a blocker caps the score at 99', () => {
@@ -375,8 +376,8 @@ describe('Production guides: the challenged claims, checked against the screens 
     assert.match(R, /const attention = findings\.filter\(\(f\) => f\.severity === 'attention'\)\.length;/);
     assert.match(R, /const penalty = Math\.min\(0\.2, attention \* 0\.02, base \* 0\.4\);/);
     assert.match(R, /export const BLOCKED_CEILING = 99;/);
-    assert.ok(g.home.changes.join(' ').includes('Flagged findings cost up to 2 points each, 20 max. An open blocker keeps the score under 100 and Not Ready for Production.'));
-    assert.ok(G.PRODUCTION_SCREEN_GUIDES.postprod.home.changes.join(' ').includes('Flagged findings cost up to 2 points each, 20 max. Open blockers keep the score under 100 and Not Approved.'));
+    assert.ok(g.home.changes.join(' ').includes('Flagged findings cost up to 2 points each, 20 max. An open blocker means Not Ready for Production and a score under 100.'));
+    assert.ok(G.PRODUCTION_SCREEN_GUIDES.postprod.home.changes.join(' ').includes('Flagged findings cost up to 2 points each, 20 max. Any open blocker means Not Approved and a score under 100.'));
   });
   it('START: the input-list exercise is Music and Live only, and the guide says so', () => {
     const only = Object.fromEntries(LABS[LAB].stages.map((s: { stageId: string; activity: { onlyFor?: string[] } }) => [s.stageId, s.activity.onlyFor ?? null]));

@@ -20,6 +20,7 @@
  *   • the plan draws the set turned into its own frame, and no other lesson's
  *     plan changes;
  *   • no learner word still speaks of a pair of drums.
+ * wording updated 2026-12-24, text audit
  */
 import './_mikingTsxLoader.ts';
 import assert from 'node:assert/strict';
@@ -81,7 +82,7 @@ describe('the frame’s words are true of what is drawn', () => {
     const ax = copyOf(L).axes;
     assert.match(ax.x.plus, /player’s left/);
     assert.match(ax.x.minus, /player’s right/);
-    assert.match(ax.z.plus, /^front of/);
+    assert.match(ax.z.plus, /^in front of/);
     assert.match(ax.z.minus, /^behind/);
     assert.doesNotMatch(JSON.stringify(ax), /centre|PLAYER’S RIGHT/);
   });

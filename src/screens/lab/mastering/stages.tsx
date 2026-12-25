@@ -96,7 +96,7 @@ export function PipelineStage({ width, height, index }: { width: number; height:
         <Line x1={200} y1={84} x2={296} y2={84} stroke={ink.green} strokeWidth={1.6} />
         <Line x1={200} y1={88} x2={296} y2={88} stroke={ink.green} strokeWidth={1.6} />
         <Path d="M296 80 l10 0 l-5 6 z" fill={ink.green} transform="translate(0,2)" />
-        <SvgText x={16} y={110} fontSize={FONT} fill={ink.cyan} fontFamily={fonts.barlowMedium}>many tracks (the mix)</SvgText>
+        <SvgText x={16} y={110} fontSize={FONT} fill={ink.cyan} fontFamily={fonts.barlowMedium}>many tracks (in the mix)</SvgText>
         <SvgText x={W - 6} y={110} fontSize={FONT} fill={ink.green} textAnchor="end" fontFamily={fonts.barlowMedium}>ONE stereo file (the master)</SvgText>
       </G>
       <SvgText x={W / 2} y={126} fontSize={F2} fill={ink.amber} textAnchor="middle" fontFamily={fonts.barlowMedium}>
@@ -245,7 +245,7 @@ export function WaveOverviewStage({ width, height, ov, grDb, maxGrDb, ceilingDb,
           const yB = mid - lo * half;
           return <Rect key={c} x={x0 + c * cw} y={yT} width={Math.max(0.8, cw)} height={Math.max(0.8, yB - yT)} fill={levelColor(ov.level[c])} />;
         }) : (
-          <SvgText x={(x0 + x1) / 2} y={mid + 4} fontSize={F2} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>{preparing ? 'preparing the audio… ▶ plays as soon as it is ready' : 'press ▶ on a version — the render draws here'}</SvgText>
+          <SvgText x={(x0 + x1) / 2} y={mid + 4} fontSize={F2} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>{preparing ? 'preparing the audio… ▶ plays as soon as it is ready' : 'press ▶ on a version to draw it here'}</SvgText>
         )}
         {ceilY != null ? (
           <G>
@@ -407,7 +407,7 @@ export function MonitorLevelStage({ width, height, levelDb }: { width: number; h
       <SvgText x={x1 - 4} y={bot - 6} fontSize={FONT} fill={ink.amber} textAnchor="end" fontFamily={fonts.barlowMedium}>
         {`bass ${bassDb > 0 ? '+' : ''}${bassDb.toFixed(1)} · treble ${trebleDb > 0 ? '+' : ''}${trebleDb.toFixed(1)} dB`}
       </SvgText>
-      <SvgText x={x0 + 4} y={bot + 24} fontSize={FONT} fill={ink.dim} fontFamily={fonts.barlowRegular}>50 Hz · ISO 226-style model, simplified · vs 83 dB SPL (C)</SvgText>
+      <SvgText x={x0 + 4} y={bot + 24} fontSize={FONT} fill={ink.dim} fontFamily={fonts.barlowRegular}>bass at 50 Hz · simplified ISO 226 model · vs 83 dB SPL (C)</SvgText>
       {/* the level bar on the SPL safety ramp */}
       <Rect x={barX} y={barTop} width={18} height={barBot - barTop} rx={3} fill="#0b0b0e" stroke={ink.stroke} strokeWidth={0.6} />
       {Array.from({ length: 24 }, (_, i) => {
@@ -462,7 +462,7 @@ export function MonitorPathStage({ width, height, chain, grade, reason, next }: 
       {kinds.length ? (
         <ChainArt chain={chain} ghost={ghost} xs={xs} cy={cy} />
       ) : (
-        <SvgText x={W / 2} y={cy + 4} fontSize={FONT} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>choose a DEVICE, then + CONNECT — the chain draws here</SvgText>
+        <SvgText x={W / 2} y={cy + 4} fontSize={FONT} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>choose a DEVICE, then + CONNECT to draw the chain here</SvgText>
       )}
       <Rect x={6} y={132} width={W - 12} height={54} rx={5} fill={fill} stroke={tone} strokeWidth={1} />
       <SvgText x={12} y={147} fontSize={FONT} fill={tone} fontFamily={fonts.oswaldMedium}>{headline}</SvgText>
@@ -565,7 +565,7 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
             { name: 'HI GAIN', val: fmtGain(hi), frac: (hi + 6) / 12, stepped: true },
           ]}
         />
-        {frame(view === 'eq' ? 'TILT EQ · broad tonal shaping' : 'ANALOG EQ · a different hand, same decision')}
+        {frame(view === 'eq' ? 'TILT EQ · broad tonal shaping' : 'ANALOG EQ · a different tool, same decision')}
         {[-12, -6, 0, 6, 12].map((db) => (
           <G key={db}>
             <Line x1={x0} y1={midY - (db / 12) * ((bot - top) / 2)} x2={x1} y2={midY - (db / 12) * ((bot - top) / 2)} stroke={db === 0 ? MIDLINE_BLUE : '#1f1f24'} strokeWidth={db === 0 ? 1 : 0.6} />
@@ -666,7 +666,7 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
         <SvgText x={x0 + 6} y={bot - 26} fontSize={fsS} fill={ink.dim} fontFamily={fonts.mono}>−1</SvgText>
         <SvgText x={x0 + 106} y={bot - 26} fontSize={fsS} fill={ink.dim} textAnchor="end" fontFamily={fonts.mono}>+1</SvgText>
         <SvgText x={x1 - 4} y={bot - 6} fontSize={fs} fill={ink.amber} textAnchor="end" fontFamily={fonts.barlowMedium}>{`width ×${wmult.toFixed(2)} · correlation ${corr.toFixed(2)}`}</SvgText>
-        <SvgText x={x0} y={H - 4} fontSize={fs} fill={corr < 0.3 ? PEAK_RED : ink.dim} fontFamily={fonts.barlowRegular}>{corr < 0.3 ? 'wide here, hollow in mono — the fold cancels the sides' : 'model: side level half the mid — check the real fold'}</SvgText>
+        <SvgText x={x0} y={H - 4} fontSize={fs} fill={corr < 0.3 ? PEAK_RED : ink.dim} fontFamily={fonts.barlowRegular}>{corr < 0.3 ? 'wide here, hollow in mono — the fold cancels the sides' : 'model: sides at half the mid level — check in mono'}</SvgText>
       </Svg>
     );
   }
@@ -679,7 +679,7 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
       <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={width} height={height} viewBox={`0 0 ${W} ${H}`}>
         <LoudnessMeterFace x={8} y={4} w={W - 16} h={H - 40} hist={hist} ts={bst} />
         <SvgText x={x0} y={H - 16} fontSize={fs} fill={ink.dim} fontFamily={fonts.barlowRegular}>S = short-term (3 s) · I = integrated (the whole song)</SvgText>
-        <SvgText x={x0} y={H - 4} fontSize={fs} fill={ink.dim} fontFamily={fonts.barlowRegular}>TP = true peak: over the −1 dBTP line it reads red</SvgText>
+        <SvgText x={x0} y={H - 4} fontSize={fs} fill={ink.dim} fontFamily={fonts.barlowRegular}>TP = true peak: over the −1 dBTP line it turns red</SvgText>
       </Svg>
     );
   }
@@ -709,7 +709,7 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
         const yT = midY - hi * fadeG * (bot - top - 40) / 2;
         const yB = midY - ov.lo[c] * fadeG * (bot - top - 40) / 2;
         return <Rect key={c} x={x0 + 4 + c * cw2} y={yT} width={Math.max(0.6, cw2)} height={Math.max(0.6, yB - yT)} fill={levelColor(ov.level[c] * fadeG)} />;
-      }) : <SvgText x={(x0 + x1) / 2} y={midY} fontSize={fsS} fill={ink.dim} textAnchor="middle" fontFamily={fonts.mono}>the program draws here after the first render</SvgText>}
+      }) : <SvgText x={(x0 + x1) / 2} y={midY} fontSize={fsS} fill={ink.dim} textAnchor="middle" fontFamily={fonts.mono}>tap ▶ DRAW MIX to see the program here</SvgText>}
       {fadeSec > 0 ? <Line x1={x1 - 4 - (fadeSec / 10) * (x1 - x0 - 8)} y1={top + 20} x2={x1 - 4} y2={midY} stroke={ink.amber} strokeWidth={1} strokeDasharray="3,2" /> : null}
       <SvgText x={x1 - 4} y={bot - 6} fontSize={fs} fill={ink.amber} textAnchor="end" fontFamily={fonts.barlowMedium}>{`fade-out ${fadeSec.toFixed(1)} s`}</SvgText>
       <SvgText x={x0} y={H - 4} fontSize={fs} fill={ink.dim} fontFamily={fonts.barlowRegular}>editing the stereo program: fades, gaps, tops and tails</SvgText>
@@ -722,10 +722,10 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
 export const FLOW_ASPECT = 360 / 162;
 
 export const WORKFLOW_STEPS: readonly { id: string; name: string; short: string; detail: string }[] = [
-  { id: 'receive', name: 'Receive and inspect', short: 'INSPECT', detail: 'Format, version, sample rate, bit depth, channel layout, notes, references, delivery requirements — and a peak meter and a DC-offset check before monitoring at level.' },
-  { id: 'listen', name: 'Listen before processing', short: 'LISTEN', detail: 'The whole mix, start to end. Strengths, concerns, against the goals and references.' },
-  { id: 'decide', name: 'Decide whether it is ready', short: 'DECIDE', detail: 'What mastering can address vs what needs a revision — and say so now, not after.' },
-  { id: 'change', name: 'Make considered changes', short: 'CHANGE', detail: 'Only when it serves the goal. Compare against the unprocessed mix at matched level.' },
+  { id: 'receive', name: 'Receive and inspect', short: 'INSPECT', detail: 'Format, version, sample rate, bit depth, channel layout, notes, references, delivery requirements — and a peak meter and a DC-offset check before you turn the monitors up.' },
+  { id: 'listen', name: 'Listen before processing', short: 'LISTEN', detail: 'The whole mix, start to end. Note strengths and concerns, with the goals and references in mind.' },
+  { id: 'decide', name: 'Decide whether it is ready', short: 'DECIDE', detail: 'Sort what mastering can address from what needs a revision, and say so now, not after.' },
+  { id: 'change', name: 'Make considered changes', short: 'CHANGE', detail: 'Only when they serve the goal. Compare against the unprocessed mix at matched level.' },
   { id: 'sequence', name: 'Sequence and shape', short: 'SEQUENCE', detail: 'Order, spacing, fades, consistency across the set.' },
   { id: 'deliver', name: 'Prepare deliverables', short: 'DELIVER', detail: 'By destination — verify the current spec rather than assume one setting.' },
   { id: 'qc', name: 'Quality-check the exports', short: 'QC', detail: 'Reopen and audition: beginning, end, fades, channel count, naming, metadata, requested limits.' },
@@ -787,8 +787,8 @@ export type PlaybackSystem = { id: string; name: string; bands: EqBandSpec[]; no
  *  translation picture, not measurements of any product. */
 export const PLAYBACK_SYSTEMS: readonly PlaybackSystem[] = [
   { id: 'mains', name: 'Main monitors (treated room)', bands: [], note: 'The reference: full range, the room under control. Decisions are made here.' },
-  { id: 'phones', name: 'Headphones', bands: [{ type: 'peak', freq: 3000, q: 1.2, gainDb: 2 }, { type: 'lowShelf', freq: 100, q: 0.7, gainDb: 1.5 }], note: 'Detail and no room — but bass and image are judged differently on them. A check.' },
-  { id: 'small', name: 'Small speaker', bands: [{ type: 'highPass', freq: 150, q: 0.7, gainDb: 0 }, { type: 'peak', freq: 2500, q: 1, gainDb: 3 }], note: 'Little below 150 Hz; the mids carry everything. Does the kick still exist as a pattern?' },
+  { id: 'phones', name: 'Headphones', bands: [{ type: 'peak', freq: 3000, q: 1.2, gainDb: 2 }, { type: 'lowShelf', freq: 100, q: 0.7, gainDb: 1.5 }], note: 'Clear detail and no room sound, but bass and stereo image seem different. Use them as a check.' },
+  { id: 'small', name: 'Small speaker', bands: [{ type: 'highPass', freq: 150, q: 0.7, gainDb: 0 }, { type: 'peak', freq: 2500, q: 1, gainDb: 3 }], note: 'Little below 150 Hz; the mids carry everything. Can you still follow the kick pattern?' },
   { id: 'phone', name: 'Phone speaker (mono)', bands: [{ type: 'highPass', freq: 400, q: 0.8, gainDb: 0 }, { type: 'peak', freq: 3500, q: 1, gainDb: 4 }], note: 'Mono and almost no low end. Width disappears; anything that only lived in the sides goes with it.', mono: true },
   { id: 'car', name: 'Car', bands: [{ type: 'lowShelf', freq: 120, q: 0.7, gainDb: 5 }, { type: 'highShelf', freq: 6000, q: 0.7, gainDb: -3 }], note: 'Bass-heavy, dull, noisy. Vocals and top end have to survive the road noise.' },
 ];
@@ -999,7 +999,7 @@ export function SequenceStage({ width, height, blocks, totalSec, maxStepLu, cros
               </G>
             ) : null}
             <SvgText x={(aEnd + bStart) / 2} y={zTop + 10} fontSize={fsS} fill={crossfade ? ink.cyan : gap > 0 ? ink.amber : ink.dim} textAnchor="middle" fontFamily={fonts.mono}>
-              {crossfade ? `XF ${XF_OVERLAP_SEC} s` : gap > 0 ? `gap ${gap.toFixed(1)} s` : 'butt — no gap'}
+              {crossfade ? `XF ${XF_OVERLAP_SEC} s` : gap > 0 ? `gap ${gap.toFixed(1)} s` : 'no gap'}
             </SvgText>
             <SvgText x={px0 + 3} y={zBot + 12 * bst} fontSize={fsS} fill={ta} fontFamily={fonts.oswaldMedium}>{a.title.toUpperCase().slice(0, 9)}</SvgText>
             <SvgText x={px1 - 3} y={zBot + 12 * bst} fontSize={fsS} fill={tb} textAnchor="end" fontFamily={fonts.oswaldMedium}>{b.title.toUpperCase().slice(0, 9)}</SvgText>

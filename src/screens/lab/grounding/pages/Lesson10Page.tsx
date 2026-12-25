@@ -60,9 +60,9 @@ const WALK = GROUNDING_WALKS[10];
 
 /** The one line the page says when the audio gate is declined (sound stays
  *  off; nothing is locked). */
-export const SOUND_OFF_NOTE = 'Sound is off. The written symptom and the spectrum carry the same information.';
+export const SOUND_OFF_NOTE = 'Sound is off. The written symptom and the spectrum give the same information as the sound.';
 /** The one line the page says when an example could not load. */
-export const SOUND_FAILED_NOTE = 'This sound could not play. The written symptom and the spectrum carry the same information.';
+export const SOUND_FAILED_NOTE = 'This sound could not play. The written symptom and the spectrum give the same information as the sound.';
 
 /** The one sentence the stage says about itself (charter §12). */
 const MODEL_NOTE = 'Sounds made in the app, not recordings; a spectrum is evidence, never a diagnosis.';

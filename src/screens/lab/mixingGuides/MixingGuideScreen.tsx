@@ -60,7 +60,7 @@ import { ScreenGuideHost } from '../../../features/lab/screenGuide';
 import { MIXING_GUIDE_READER_GUIDE, MIXING_GUIDES_END_GUIDE } from './mixingGuidesScreenGuides';
 
 const ACCURACY_DETAIL =
-  'The SPL and loudness figures are typical ranges, for learning. Always follow venue limits and local rules, and measure with a calibrated SPL meter and certified loudness metering. LAeq,15min is the A-weighted level averaged over 15 minutes; dBC readings count more of the bass. LUFS-I is the average loudness of a whole track, and dBTP is its true peak.';
+  'The SPL and loudness figures are typical ranges, for learning. Always follow venue limits and local rules, and measure with a calibrated SPL meter and a loudness meter that follows the ITU-R BS.1770 standard. LAeq,15min is the A-weighted level averaged over 15 minutes; dBC readings count more of the bass. LUFS-I is the average loudness of a whole track, and dBTP is its true peak.';
 
 const UNITS = MIXING_GUIDE_INDEX.map((g) => ({ id: g.id, title: g.title }));
 
@@ -382,7 +382,7 @@ function TableBody({ guide, k }: { guide: MixingGuide; k: TableKey }) {
             r[c.key] && r[c.key] !== '—' ? (
               <Text key={c.key} style={styles.rowLine}>
                 <Text style={styles.rowLabel}>{`${c.label}: `}</Text>
-                {r[c.key]}
+                {r[c.key].replace(/−([\d.]+)–([\d.]+) dB/g, '−$1 to −$2 dB')}
               </Text>
             ) : null,
           )}

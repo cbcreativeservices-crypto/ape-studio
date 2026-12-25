@@ -52,31 +52,31 @@ function PageParallel({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Parallel processing is the have-it-both-ways move: the untouched signal stays in charge, and a HEAVILY processed copy rides underneath, blended to taste. New York drum compression is the classic case.</Lead>
+      <Lead>Parallel processing lets you have it both ways: you keep the untouched signal and blend a HEAVILY processed copy in underneath it, to taste. New York drum compression is the classic case.</Lead>
       <Card>
         <Eyebrow>INSERT VS PARALLEL, HEARD</Eyebrow>
-        <Prompt>The kit three ways, level-matched: dry · the crush as an INSERT (it replaces the signal) · the same crush in PARALLEL, blended −6 dB under the dry kit. (Here per drum; the classic New York move runs one crushed copy of the whole KIT bus.)</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={(id) => setMode(id as ParallelMode)} note="Insert: the crush is the sound. Parallel: the dry transients lead, the crush thickens underneath — density without surrendering the punch." />
+        <Prompt>Hear the kit three ways, level-matched: dry, with heavy compression (the “crush”) as an INSERT that replaces the signal, and with the same crush in PARALLEL, blended 6 dB under the dry kit. (Here each drum has its own crushed copy. The classic New York move runs one crushed copy of the whole KIT bus.)</Prompt>
+        <AbPlayer pb={pb} variants={variants} onPick={(id) => setMode(id as ParallelMode)} note="As an insert, the crushed sound is all you hear. In parallel, the dry drums keep their punch, and the crushed copy thickens the sound underneath." />
         <ParallelArt mode={mode} />
         <Text style={styles.combLine}>
           {m ? `AS HEARD (level-matched): PEAK ${fmtDb(m.peakDb)} · RMS ${fmtDb(m.rmsDb)} · CREST ${(m.peakDb - m.rmsDb).toFixed(1)} dB` : 'Play a version to measure its peak, RMS and crest factor.'}
         </Text>
-        {m ? <Body>Same loudness, different shape: the crest factor (peak above RMS) is the punch. The insert crush flattens it; the parallel blend keeps the dry peaks on top.</Body> : null}
-        <Body>Drawn here as a split inside the insert. On a desk or in a DAW the same move is just as often a send to a bus with its own compressor, or the compressor’s own MIX knob.</Body>
+        {m ? <Body>The loudness is the same, but the shape is different. The crest factor (how far the peak is above RMS) shows how much punch there is. The insert crush flattens it; the parallel blend keeps the dry peaks on top.</Body> : null}
+        <Body>It is drawn here as a split inside the insert. On a mixer or in a DAW, the same move is just as often a send to a bus with its own compressor, or the compressor’s own MIX knob.</Body>
       </Card>
       <Card tone="note">
         <Eyebrow>MULTIBUS THINKING</Eyebrow>
-        <Body>Scale the idea up: drums bus, music bus, vocal bus, parallels — each a deliberate path with its own processing, all meeting at the mix bus. The architecture is not complexity for its own sake; it is one decision applied to many tracks at once, WHERE the decision belongs.</Body>
+        <Body>You can use the same idea across a whole mix: a drum bus, a music bus, a vocal bus and parallel paths. Each path has its own processing, and they all meet at the mix bus. A bus lets you make one decision for many tracks at once.</Body>
       </Card>
       <UnderstandingCheck
         question="Your parallel drum crush sounds huge — until the mix bus clips. What did the parallel path change that an insert would not have?"
         options={['Nothing — parallel and insert load the bus identically', 'It ADDED a second copy’s energy, so the summed level rose', 'Parallel compression always removes level', 'The clip means the compressor is broken']}
         correct={1}
-        explain="Parallel means dry PLUS wet — real summed energy the insert version never adds. Every parallel path is a level commitment: blend it in, then re-check the bus headroom."
+        explain="Parallel means dry PLUS wet. The two signals add up to more level, which does not happen with an insert. Each time you blend in a parallel path, check the bus headroom again."
         wrong={[
-          'Watch the bus meter as you switch the two — they do not load it the same.',
+          'They do not load the bus the same way. An insert replaces the signal. What does a parallel path do?',
           undefined,
-          'Check the bus meter — which direction did it move when you blended the path in?',
+          'A parallel path keeps the dry signal and blends a copy in. Which way does the total level go?',
           'The compressor did its job; the SUM of two paths is what crossed the ceiling.',
         ]}
         onCorrect={() => setCheckDone(true)}
@@ -120,10 +120,10 @@ function PageAdvEq({ ctx }: { ctx: PageCtx }) {
   const pb = useMixPlayback(variants);
   const [eqView, setEqView] = useState<'clash' | 'compl'>('clash');
   const conceptItems = [
-    { id: 'compl', name: 'Complementary EQ', blurb: 'Cut the crowd where the star lives, lift the star gently in the same range — opposite moves, one pocket.' },
-    { id: 'dyneq', name: 'Dynamic EQ', blurb: 'A band that only cuts WHEN the masker plays — surgical, and only as often as needed. (Deep dive: the EQ Lab.)' },
-    { id: 'ms', name: 'Mid/side EQ', blurb: 'Different EQ for the center and the sides — brighten the sides’ air without sharpening the centered vocal.' },
-    { id: 'lowmgmt', name: 'Low-frequency management', blurb: 'Below ~120 Hz almost everything fights. Decide the owners (kick, bass), high-pass the tourists, and check in mono.' },
+    { id: 'compl', name: 'Complementary EQ', blurb: 'Cut the competing parts in the range where the lead lives, and lift the lead gently in that same range. The two opposite moves make room for the lead.' },
+    { id: 'dyneq', name: 'Dynamic EQ', blurb: 'This EQ band cuts only WHEN the part that masks the lead gets loud. The rest of the time, it leaves that part alone. (The EQ Lab covers this in more detail.)' },
+    { id: 'ms', name: 'Mid/side EQ', blurb: 'Use different EQ for the center and the sides. For example, add air to the sides without making the centered vocal harsher.' },
+    { id: 'lowmgmt', name: 'Low-frequency management', blurb: 'Below about 120 Hz, almost every part fights for space. Decide which parts own that range (often kick and bass), high-pass the others, and check in mono.' },
   ] as const;
   const [seen, setSeen] = useState<Set<string>>(new Set());
   const goals = [
@@ -134,36 +134,36 @@ function PageAdvEq({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Beginning EQ cleared one collision. Advanced EQ manages a WHOLE SPECTRUM of tenants — complementary moves, bands that duck on demand, different tone for center and sides, and a firm hand on the low end.</Lead>
+      <Lead>In Beginning Mixing, EQ cleared up one clash. Advanced EQ manages the WHOLE SPECTRUM: complementary moves, bands that cut only when needed, different tone for the center and the sides, and a firm hand on the low end.</Lead>
       <Card>
         <Eyebrow>COMPLEMENTARY EQ, HEARD</Eyebrow>
-        <Prompt>Keys and guitar crowd the lead’s presence range. COMPLEMENTARY cuts both crowders at 2.6 kHz and lifts the lead 2 dB in the same pocket — three small moves, one opened window.</Prompt>
+        <Prompt>Keys and guitar crowd the lead’s presence range. COMPLEMENTARY cuts both of them at 2.6 kHz and lifts the lead 2 dB at the same frequency. Three small moves make room for the lead.</Prompt>
         <AbPlayer pb={pb} variants={variants} onPick={(id) => setEqView(id as 'clash' | 'compl')} note="Level-matched. Notice the lead comes forward without a fader move — the space around it changed." />
         <EqPlot
           curves={eqView === 'compl' ? COMPL_CURVES : CROWDED_CURVES}
           band={{ lo: 2000, hi: 4000, label: 'LEAD’S PRESENCE' }}
           a11y={
             eqView === 'compl'
-              ? 'EQ curves, complementary: keys cut 5 dB and guitar cut 4 dB at 2.6 kilohertz, the lead lifted 2 dB in the same pocket.'
+              ? 'EQ curves, complementary: keys cut 5 dB and guitar cut 4 dB at 2.6 kilohertz, the lead lifted 2 dB at the same frequency.'
               : 'EQ curves, crowded: no EQ on keys, guitar or lead — all three flat, all at full level inside the lead’s 2 to 4 kilohertz presence range.'
           }
         />
       </Card>
       <Card>
-        <GoDeeper title="THE ADVANCED TOOLKIT" openWhen={latched[0]} note="The check below draws on this list; it opens by itself once the experiment above is done.">
+        <GoDeeper title="THE ADVANCED TOOLKIT" openWhen={latched[0]} note="The check below draws on this list. The list opens by itself once you have played every version above.">
           <ConceptList items={conceptItems.map((c) => ({ id: c.id, name: c.name, blurb: c.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
         </GoDeeper>
       </Card>
       <UnderstandingCheck
-        question="The acoustic guitar masks the vocal — but only in the chorus, when it strums hard. The precise tool:"
+        question="The acoustic guitar masks the vocal — but only in the chorus, when it strums hard. What is the most precise tool?"
         options={['A static EQ cut on the guitar, all song long', 'A dynamic EQ band on the guitar, triggered by its level', 'Mute the guitar in every chorus section', 'Raise the vocal’s fader for every chorus']}
         correct={1}
-        explain="The collision is CONDITIONAL, so the cut should be too. Dynamic EQ dips the guitar’s band only while it earns the dip — verses keep the full guitar."
+        explain="The clash happens only SOME of the time, so the cut should too. Dynamic EQ dips the guitar’s band only while the strumming is loud, so the verses keep the full guitar."
         wrong={[
-          'A static cut pays the chorus’s price all song — the verses lose guitar body for nothing.',
+          'A static cut stays on for the whole song, so the verses lose some of the guitar’s body for no reason.',
           undefined,
-          'Muting solves masking the way demolition solves a leaky roof. Keep the part; manage the range.',
-          'A fader ride can help, but it moves the WHOLE vocal against one band’s collision — bigger move than the problem.',
+          'Muting stops the masking, but the chorus loses the whole guitar part. Keep the part and fix only the range that clashes.',
+          'A fader ride can help, but it raises the WHOLE vocal to fix a clash in one band. That is a bigger move than the problem needs.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -190,11 +190,11 @@ function PageAdvDynamics({ ctx }: { ctx: PageCtx }) {
   const pb = useMixPlayback(variants);
   const [ducked, setDucked] = useState(false);
   const toolItems = [
-    { id: 'serial', name: 'Serial compression', blurb: 'Two gentle stages instead of one working hard — each catches what the other missed, neither audibly grabbing.' },
+    { id: 'serial', name: 'Serial compression', blurb: 'Use two gentle stages instead of one working hard. The second catches what the first lets through, and neither one grabs so hard that you hear it.' },
     { id: 'multiband', name: 'Multiband compression', blurb: 'Compression per frequency band — tame a boomy low end without touching the mids. Powerful, and easy to overuse.' },
-    { id: 'expansion', name: 'Expansion & gating', blurb: 'The mirror tool: make quiet quieter. Tighten bleed, deepen the space between hits.' },
-    { id: 'transient', name: 'Transient shaping', blurb: 'Attack and sustain as direct handles, usually no threshold — sharpen a snare or soften a pluck at almost any level.' },
-    { id: 'deess', name: 'Advanced de-essing', blurb: 'Frequency-conscious dynamics for the S band. The De-Esser lab is the deep dive.' },
+    { id: 'expansion', name: 'Expansion & gating', blurb: 'These do the opposite of compression: they make quiet sounds quieter. Use them to reduce bleed and deepen the space between hits.' },
+    { id: 'transient', name: 'Transient shaping', blurb: 'This tool gives you one control for attack and one for sustain, usually with no threshold. It can sharpen a snare or soften a pluck, whether the sound is loud or quiet.' },
+    { id: 'deess', name: 'Advanced de-essing', blurb: 'This is compression that acts only on the band where harsh S sounds sit. The De-Esser lab covers it in depth.' },
   ] as const;
   const [seen, setSeen] = useState<Set<string>>(new Set());
   const goals = [
@@ -205,19 +205,19 @@ function PageAdvDynamics({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Advanced dynamics is compression with INTENT beyond level: chains of gentle stages, bands compressed alone, dynamics keyed from OTHER signals — movement designed, not just controlled.</Lead>
+      <Lead>Advanced dynamics uses compression for MORE than level control. You can chain gentle stages, compress one band alone, or let ANOTHER signal trigger the compressor. That lets you design how the mix moves.</Lead>
       <Card>
         <Eyebrow>SIDECHAIN, HEARD</Eyebrow>
-        <Prompt>Kick and bass only. In KICK DUCKS BASS, the bass compressor’s detector listens to the KICK — every kick hit presses the bass down for a moment, then releases. The low end takes turns instead of colliding.</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={(id) => setDucked(id === 'duck')} note="Deliberately NOT level-matched: the ducking dip IS the event you are listening for. Notice the kick suddenly has room without you touching the bass fader — the bass only dips while the kick speaks, then comes right back." />
+        <Prompt>Kick and bass only. In KICK DUCKS BASS, the bass compressor’s detector listens to the KICK — every kick hit turns the bass down for a moment, then lets it come back. The kick and bass take turns instead of clashing.</Prompt>
+        <AbPlayer pb={pb} variants={variants} onPick={(id) => setDucked(id === 'duck')} note="These two versions are NOT level-matched, on purpose: the dip in the bass is what you are listening for. Notice that the kick has room even though you did not touch the bass fader. The bass dips only when the kick hits, then comes right back." />
       </Card>
       <Card>
         <Eyebrow>THE KEY, DRAWN FROM THE REAL KICK</Eyebrow>
-        <Prompt>The kick track itself, two bars of it — and underneath, the gain the bass compressor applies, computed by the same detector that shapes what you hear.</Prompt>
+        <Prompt>Here are two bars of the real kick track. Underneath is the gain the bass compressor applies, worked out by the same detector that shapes what you hear.</Prompt>
         <DuckArt ducking={ducked} />
       </Card>
       <Card>
-        <GoDeeper title="THE ADVANCED TOOLKIT" openWhen={latched[0]} note="The check below draws on this list; it opens by itself once the experiment above is done.">
+        <GoDeeper title="THE ADVANCED TOOLKIT" openWhen={latched[0]} note="The check below draws on this list. The list opens by itself once you have played every version above.">
           <ConceptList items={toolItems.map((c) => ({ id: c.id, name: c.name, blurb: c.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
         </GoDeeper>
       </Card>
@@ -225,11 +225,11 @@ function PageAdvDynamics({ ctx }: { ctx: PageCtx }) {
         question="Why do engineers often prefer two compressors doing 3 dB each over one doing 6 dB?"
         options={['Two plugins always sound better than one plugin', 'Each stage works gently, so neither is audibly grabbing', 'It uses the computer more efficiently', 'The second one fixes the first one’s mistakes automatically']}
         correct={1}
-        explain="Serial staging keeps every gain-reduction element in its gentle zone. Same total control, far less of the pumping a single hard-working stage betrays."
+        explain="Two compressors in a row can each work gently. You get the same total control, with far less of the pumping you hear when one compressor works hard."
         wrong={[
-          'Count is not quality — ask what each stage is being asked to do.',
+          'More plugins do not always sound better. Think about how hard each stage has to work.',
           undefined,
-          'It costs MORE CPU, not less. The win is sonic, not computational.',
+          'It costs MORE CPU, not less. The benefit is in the sound.',
           'Nothing automatic happens between the two stages.',
         ]}
         onCorrect={() => setCheckDone(true)}
@@ -258,10 +258,10 @@ function PagePhase({ ctx }: { ctx: PageCtx }) {
   const peaks = ms != null ? combPeaksHz(ms, 3) : null;
   return (
     <View style={styles.page}>
-      <Lead>The same sound reaches two microphones at different times. Summed, some frequencies cancel and some reinforce — a COMB rakes through the tone. This page gives you the arithmetic that predicts exactly where.</Lead>
+      <Lead>The same sound reaches two microphones at different times. When the two mics are summed, some frequencies cancel and some get stronger. The canceled ones form a row of notches, like the teeth of a COMB, so this is called comb filtering. This page gives you the math that predicts where the notches land.</Lead>
       <Card>
         <Eyebrow>THE COMB CALCULATOR</Eyebrow>
-        <Prompt>Pick the delay between two paths and read where the notches land. First notch = 1 / (2 × delay).</Prompt>
+        <Prompt>Pick the delay between two paths and read where the notches land. First notch in Hz = 1 / (2 × delay in seconds).</Prompt>
         <Row>
           {COMB_CHOICES.map((c) => (
             <Btn
@@ -289,22 +289,22 @@ function PagePhase({ ctx }: { ctx: PageCtx }) {
             NOTCHES: {notches.map((f) => (f >= 1000 ? `${(f / 1000).toFixed(1)}k` : Math.round(f))).join(' · ')} Hz — PEAKS: {peaks.map((f) => (f >= 1000 ? `${(f / 1000).toFixed(1)}k` : Math.round(f))).join(' · ')} Hz
           </Text>
         ) : null}
-        {ms != null ? <Body>{ms <= 1 ? 'Shorter delays put the first notch higher: 1 kHz at 0.5 ms, 500 Hz at 1 ms.' : 'Longer delays pull the first notch down into the body of the sound — the tone thins where it hurts.'} Move a mic ~34 cm and you move the delay ~1 ms.</Body> : null}
+        {ms != null ? <Body>{ms <= 1 ? 'Shorter delays put the first notch higher: 1 kHz at 0.5 ms, 500 Hz at 1 ms.' : 'Longer delays pull the first notch down into the body of the sound, so it sounds thinner.'} Moving a mic about 34 cm changes the delay by about 1 ms.</Body> : null}
       </Card>
       <Card tone="note">
         <Eyebrow>POLARITY IS NOT DELAY</Eyebrow>
-        <Body>The Ø button MIRRORS the waveform — it can perfectly fix a mis-wired cable, and it costs nothing to try on any multi-mic pair. A TIME offset needs alignment (nudge or delay), not a mirror: no polarity flip un-delays a signal. Check pairs by summing to mono and choosing whichever combination is FULLER, then confirm on the correlation meter (+1 friendly, near −1 danger).</Body>
+        <Body>The Ø button flips the waveform UPSIDE DOWN, like a mirror image. It can perfectly fix a mis-wired cable, and it costs nothing to try on any multi-mic pair. A TIME offset needs alignment (nudge or delay) instead, because a polarity flip cannot undo a delay. To check a pair, sum it to mono and choose the setting that sounds FULLER. Then confirm on the correlation meter: near +1 is good, near −1 means trouble.</Body>
       </Card>
       <UnderstandingCheck
         question="Snare top and bottom mics: summed, the drum goes thin and papery. Flipping Ø on the bottom mic makes it full again. Why did that work?"
-        options={['The bottom mic was broken and the flip repaired it', 'Top and bottom heard the head move opposite ways and canceled', 'The flip added a small delay that aligned the two mics', 'Thin snares always need polarity flips as a default move']}
+        options={['The bottom mic was broken and the flip repaired it', 'The two mics picked up opposite motion, so they canceled', 'The flip added a small delay that aligned the two mics', 'A thin snare always needs a polarity flip']}
         correct={1}
         explain="As a snare’s top head moves away from its mic, the bottom head moves toward its mic — near-mirror waveforms. Summed, they cancel; one flip turns the cancellation into reinforcement. The flip adds no time, but top and bottom still sit a small time apart, so fine alignment can follow."
         wrong={[
-          'Nothing was broken — both mics told the truth from opposite sides of one moving drum.',
+          'Nothing was broken. Both mics picked up the drum correctly, but from opposite sides.',
           undefined,
-          'Ø adds NO time — it mirrors. The small time gap between top and bottom is fixed by alignment, not by the flip.',
-          'It worked because of the geometry, not a rule of thumb — always CHECK, never assume.',
+          'Ø adds NO time. It only flips the waveform upside down. The small time gap between top and bottom is fixed by alignment, not by the flip.',
+          'The flip worked because these two mics face opposite sides of the drum. That is not the cause of every thin snare, so always CHECK before you flip.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -339,9 +339,9 @@ function PageAdvDepth({ ctx }: { ctx: PageCtx }) {
   const [space, setSpace] = useState<'room' | 'hall'>('room');
   const depthItems = [
     { id: 'multi', name: 'Multiple spaces', blurb: 'A tight room for the band, a longer space for the vocal, a plate for the snare — layers of distance, each on its own return.' },
-    { id: 'predelay', name: 'Pre-delay as position', blurb: 'Longer pre-delay = the voice steps FORWARD of its room. The gap before the reverb answers is a distance dial.' },
+    { id: 'predelay', name: 'Pre-delay as position', blurb: 'Pre-delay is the gap before the reverb starts. A longer gap makes the voice seem closer, out in FRONT of its room.' },
     { id: 'filtered', name: 'Filtered ambience', blurb: 'High-pass the return so the room never muddies the low end; low-pass it to push the space farther back.' },
-    { id: 'tempo', name: 'Tempo delays & throws', blurb: 'Delays locked to the beat vanish into the groove. An automated THROW on one word makes a moment.' },
+    { id: 'tempo', name: 'Tempo delays & throws', blurb: 'Delays locked to the beat blend into the groove. A THROW uses automation to send just one word to the delay, so only that word echoes.' },
   ] as const;
   const [seen, setSeen] = useState<Set<string>>(new Set());
   const goals = [
@@ -352,32 +352,32 @@ function PageAdvDepth({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Beginning built ONE shared room. Advanced depth is set design: several spaces at different distances, shaped returns, delays that live inside the tempo — a front-to-back stage, built on purpose.</Lead>
+      <Lead>In Beginning Mixing, the whole mix shared ONE room. Here you design depth like a stage set: several spaces at different distances, filtered returns, and delays timed to the tempo, so the mix has a clear front and back.</Lead>
       <Card>
         <Eyebrow>THE SIZE OF THE ROOM, HEARD</Eyebrow>
-        <Prompt>Same sends, two different shared spaces, level-matched: a TIGHT ROOM keeps everything close; a BIG HALL pushes the same parts back and apart.</Prompt>
-        <AbPlayer pb={pb} variants={variants} onPick={(id) => setSpace(id as 'room' | 'hall')} note="Depth is a decision, not a preset: the question is never 'which reverb is best' — it is 'how far away should THIS part live?'" />
+        <Prompt>Same sends, two different shared spaces, level-matched: a TIGHT ROOM keeps everything close; a BIG HALL pushes the same parts farther back.</Prompt>
+        <AbPlayer pb={pb} variants={variants} onPick={(id) => setSpace(id as 'room' | 'hall')} note="Decide the distance first. Ask how far away THIS part should sound, then choose the reverb that puts it there." />
       </Card>
       <Card>
         <Eyebrow>THE TWO SPACES, MEASURED</Eyebrow>
-        <Prompt>The shared reverb’s own decay, measured: how long each space takes to fall 60 dB (its RT60). A longer tail reads as a bigger, farther room.</Prompt>
+        <Prompt>This is the measured decay of the shared reverb: how long the sound in each space takes to fall 60 dB (its RT60). A longer tail reads as a bigger, farther room.</Prompt>
         <DecayPlot space={space} />
       </Card>
       <Card>
-        <GoDeeper title="THE SET-DESIGN TOOLKIT" openWhen={latched[0]} note="The check below draws on this list; it opens by itself once the experiment above is done.">
+        <GoDeeper title="THE SET-DESIGN TOOLKIT" openWhen={latched[0]} note="The check below draws on this list. The list opens by itself once you have played every version above.">
           <ConceptList items={depthItems.map((c) => ({ id: c.id, name: c.name, blurb: c.blurb }))} opened={seen} onOpen={(id) => setSeen((s) => new Set(s).add(id))} />
         </GoDeeper>
       </Card>
       <UnderstandingCheck
-        question="The vocal needs a lush, long reverb — but the mix gets muddy the moment you add it. The set-design fix:"
-        options={['Use a shorter reverb and accept losing the lushness', 'Keep it — high-pass the return and open the pre-delay', 'Turn the whole reverb down until the mud finally goes', 'Move the reverb onto the mix bus where it is efficient']}
+        question="The vocal needs a lush, long reverb — but the mix gets muddy the moment you add it. What is the best fix?"
+        options={['Use a shorter reverb and accept losing the lushness', 'Keep it — high-pass the return and lengthen the pre-delay', 'Turn the whole reverb down until the mud finally goes', 'Move the reverb onto the mix bus where it is efficient']}
         correct={1}
-        explain="The mud lives in the tail’s LOW end and in the tail crowding the voice itself. Filter the return (no low rumble in the room) and open the pre-delay (the voice speaks, THEN the hall answers) — lush stays, mud goes."
+        explain="The mud comes from the LOW end of the reverb tail, and from the tail covering the voice. High-pass the return to remove the low rumble. Lengthen the pre-delay so you hear the voice first, THEN the hall. The reverb stays lush and the mud goes away."
         wrong={[
-          'Shorter is one answer — but the surgical one keeps the lushness you wanted.',
+          'A shorter reverb would clear some of the mud, but you would lose the lush sound. Look for the fix that keeps it.',
           undefined,
-          'Turning it down only swaps mud for dryness. Shaping the return breaks that trade.',
-          'A bus reverb bathes EVERYTHING — the opposite of placing one voice in one space.',
+          'Turning it down only swaps mud for a dry vocal. Shaping the return lets you keep the reverb without the mud.',
+          'A reverb on the mix bus covers EVERYTHING. You want it on the voice alone.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />

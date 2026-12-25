@@ -41,14 +41,14 @@ export const OSCILLATOR_SCREEN_GUIDES: Record<OscillatorScreenId, ScreenGuide> =
   explore: {
     intro: {
       // OSC-05 (owner 2026-11-15, "build waves 1 thru 3"): the plain recipe idea first, and bar 1 is the note.
-      learning: 'Every sound shape is built from simple tones stacked up, like a recipe. Bar 1 is the note; bars 2 to 12 set its color.',
+      learning: 'Every repeating wave is built from simple tones added together, like a recipe. Bar 1 is the note; bars 2 to 12 set its color.',
       // A first step that needs no sound (novice audit 2026-11-14), then the sound.
       start: 'Open WAVE and switch between SINE, SQUARE and SAW, and watch which bars light up: SQUARE empties every even bar. Then tap ▶ and switch again to hear the tone color change while the pitch stays put.',
     },
     seeing: [
       'On top, the wave: two cycles traveling left to right, colored by level — redder toward full scale.',
       'Below: its recipe. Bars 1 to 12 are the first twelve harmonics; a bar’s height is how strong that harmonic is next to bar 1, the fundamental.',
-      'Readouts: WAVE, F0 (the fundamental), VIEW (IDEAL or SPEAKER). Under the display: drawn from the math, not measured; with SPKR on, the 150 Hz high-pass filter.',
+      'Readouts: WAVE, F0 (the fundamental), VIEW (IDEAL or SPEAKER). Note under the display: drawn from the math, not measured; with SPKR on, the 150 Hz high-pass filter.',
     ],
     control: [
       '▶ in the header plays the wave you see; ■ stops it. A tap on the display does the same.',
@@ -65,7 +65,7 @@ export const OSCILLATOR_SCREEN_GUIDES: Record<OscillatorScreenId, ScreenGuide> =
     ],
     teaches: [
       'Every repeating sound is a stack of sines (Fourier). The classic waves differ only in which ones, and how strong.',
-      'Sine: one. Square: odd at 1/n. Triangle: odd at 1/n², far softer. Saw: all at 1/n. Pulse 25%: every 4th gone.',
+      'Sine: bar 1. Square: odd bars at 1/n. Triangle: odd at 1/n², softer. Saw: all at 1/n. Pulse 25%: every 4th gone.',
       'Digital waves must leave out harmonics above half the sample rate (Nyquist), or they fold back as aliasing.',
       'Even with a weak fundamental, you still hear the pitch, from the harmonics.',
     ],
@@ -85,7 +85,7 @@ export const OSCILLATOR_SCREEN_GUIDES: Record<OscillatorScreenId, ScreenGuide> =
     seeing: [
       'You’re on the LEARN tab: this lab’s guided lesson as one page to read. Nothing on it moves, but ▶ in the header still plays or stops the wave.',
       'First, what the lab is. Then CONTROLS: the display, each wave (SINE, SQUARE, SAW, TRIANGLE, PULSE 25%), F0, Noise, FM and AM.',
-      'Then COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT.',
+      'It ends with COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT.',
     ],
     control: [
       'Scroll to read. The tabs under the title switch between LEARN, EXPLORE and CHECK.',
@@ -121,7 +121,7 @@ export const OSCILLATOR_SCREEN_GUIDES: Record<OscillatorScreenId, ScreenGuide> =
     control: [
       'Tap an answer. Right: it turns green, its number turns to ✓ and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
       'The tabs under the title go to LEARN or EXPLORE.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: the check’s status and the way back to labs.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows the check’s status and the way back to labs.',
     ],
     changes: [
       'Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one is right starts the check over.',

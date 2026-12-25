@@ -92,7 +92,7 @@ export const CELLO_ZONES: DocumentedZone[] = [
   },
   {
     id: 'vc.clip',
-    label: 'Miniature on the strings, under them',
+    label: 'Miniature on a clip, under the strings',
     band: 'Clip it to the two outer strings below the bridge; the capsule reaches past the bridge to about 4–9 cm from the bridge’s foot on the fingerboard side — under the strings, below the bow’s path.',
     kind: 'sourced',
     src: 'DPA-VC',
@@ -126,7 +126,7 @@ export const CELLO_ZONES: DocumentedZone[] = [
     draw: { side: zoneDisc('side', FH, 38), top: zoneDisc('top', FH, 38) },
     start: aimAt(FH, A.fholeT),
     tendency: 'More level, and often more low-mid body — and, in some setups, a duller or more uneven sound than aiming at the bridge. Check feedback on stage.',
-    checks: ['The bow’s path, as before', 'Boomy or uneven notes', 'Feedback with the monitors on'],
+    checks: ['The bow never meets the gooseneck', 'Boomy or uneven notes', 'Feedback with the monitors on'],
   },
 ];
 

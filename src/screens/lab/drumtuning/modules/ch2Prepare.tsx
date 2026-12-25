@@ -95,8 +95,8 @@ const HARDWARE_CHIPS: { id: DrumPart; label: string; text: string }[] = [
   { id: 'rods', label: 'RODS', text: 'Each turns freely, none bent. A rod that backs out under playing loses tension at its lug: the drum "will not hold tuning".' },
   { id: 'lugs', label: 'LUGS', text: 'Casings tight on the shell, inserts not stripped, washers present and flat. One bad lug makes one unreliable rod.' },
   { id: 'hoop', label: 'HOOPS', text: 'Flat and round — set one on a table; it should touch all the way around. A bent hoop cannot press the head down evenly.' },
-  { id: 'batter', label: 'HEAD', text: 'Coating worn through, dents, a stretched collar, a year kept at very high tension — replace it. Old heads tune unevenly and drift.' },
-  { id: 'edge', label: 'EDGE', text: 'Clean, level, no chips. Grit between head and edge is a buzz or a dead spot that LOOKS like a tuning problem.' },
+  { id: 'batter', label: 'HEAD', text: 'Replace the head if its coating is worn through, if it has dents or a stretched collar, or if it has spent a year at very high tension. Old heads tune unevenly and drift.' },
+  { id: 'edge', label: 'EDGE', text: 'Clean, level, no chips. Grit between the head and the edge causes a buzz or a dead spot that LOOKS like a tuning problem.' },
 ];
 
 export function Ch2Prepare({ onInteractive }: ChapterProps) {
@@ -303,10 +303,10 @@ export function Ch2Prepare({ onInteractive }: ChapterProps) {
           },
           well: (
             <>
-              <Landing looking="the drum you are about to tune, from above, drawn to size." prompt="Ride DRUM." />
+              <Landing looking="the drum you are about to tune, from above, drawn to scale." prompt="Ride DRUM to see each drum and the range it responds well in." />
               <Card>
-                <Point title="Size and type">Before a rod turns, know what you are tuning and for what. Size and type set the band where the drum responds well (RESPONDS is this lab's starting band — a place to begin listening, not a rule); a snare's thin bottom head and wires make it a different instrument; a bass drum is a beater and a decision about the front head.</Point>
-                <Point title="Playing style and the sound you want">Hard hitters often choose thicker or two-ply batter heads and more damping; jazz and brush players commonly tune higher and leave the drum open. Short and controlled, open, low and full, a clear bend — Chapter 5 tunes toward each. Decide first; the method is the same.</Point>
+                <Point title="Size and type">Before you turn a rod, know which drum you are tuning and what sound you want. Size and type set the band where the drum responds well (RESPONDS is this lab's starting band — a place to begin listening, not a rule). A snare also has a thin bottom head and wires to set. A bass drum has a beater, and you decide what to do with its front head.</Point>
+                <Point title="Playing style and the sound you want">Hard hitters often choose thicker or two-ply batter heads and more damping; jazz and brush players commonly tune higher and leave the drum open. Chapter 5 tunes toward four sounds: short and controlled, open and resonant, low and full, and a clear pitch bend. Decide first which one you want; the method is the same.</Point>
               </Card>
             </>
           ),
@@ -321,7 +321,7 @@ export function Ch2Prepare({ onInteractive }: ChapterProps) {
               <Card tone="accent">
                 <Point title={HARDWARE_CHIPS.find((c) => c.id === hw)?.label ?? ''}>{HARDWARE_CHIPS.find((c) => c.id === hw)?.text ?? ''}</Point>
               </Card>
-              <Body>The next steps put this on a simulated drum: an animated cross-pattern for a new head, a known condition you can hear, and an inspection you carry out yourself.</Body>
+              <Body>The next steps use a simulated drum. You will watch an animated cross-pattern for a new head, hear a head brought up from a known starting point, and carry out an inspection yourself.</Body>
             </>
           ),
         },
@@ -353,8 +353,8 @@ export function Ch2Prepare({ onInteractive }: ChapterProps) {
             <>
               <Landing looking="the order to tighten the rods on a new head." prompt="Press ▶ RUN, or ride ORDER by hand; change LUGS for 6, 8 and 10." />
               <Card>
-                <Point title="Seating, then small steps">Clean edge; head on; hoop on, centered; every rod started by hand so none is cross-threaded; finger-tight all around — the known condition. Then half a turn per rod in this opposing order, round and round. Some players press the center of the head firmly between rounds to seat the collar; a few cracking sounds from the film are normal.</Point>
-                <Point title="Why opposing">Tightening neighbors in a row pulls the hoop down on one side first: the head wrinkles there and the far side stays slack. Opposite pairs keep the hoop parallel to the edge. Some manufacturers describe exactly this opposing pattern as the way to apply tension evenly.</Point>
+                <Point title="Seating, then small steps">Clean the edge, put the head on and center the hoop over it. Start every rod by hand so none is cross-threaded, then bring them all to finger-tight. That is the known condition. Next, give each rod half a turn in this opposing order, round and round. Some players press the center of the head firmly between rounds to seat the collar; a few cracking sounds from the film are normal.</Point>
+                <Point title="Why opposite pairs">Tightening neighbors in a row pulls the hoop down on one side first: the head gets tight there, while the far side stays slack and can wrinkle. Opposite pairs keep the hoop parallel to the edge. Some manufacturers describe exactly this opposing pattern as the way to apply tension evenly.</Point>
               </Card>
               <Card tone="warn">
                 <Point title={CAUTION_TITLE}>{CAUTION_TEXT}</Point>
@@ -388,8 +388,8 @@ export function Ch2Prepare({ onInteractive }: ChapterProps) {
               <Landing looking="the same head brought up two ways; SPREAD is the gap in cents between its highest and lowest lug. The numbers on the head are the order the rods turned, the drum key is on the current rod, and each bar is how far that rod has turned." prompt="Ride TURNS and ▶ STRIKE at each one, then flip to RANDOM and strike again." />
               <DrumStatus playing={knownStrike.playing} pending={knownStrike.pending} failed={knownStrike.failed} rendering={knownStrike.status === 'rendering'} idle="stopped · ride TURNS, press ▶ STRIKE; flip EVEN STEPS / RANDOM" label="the floor tom" />
               <Card>
-                <Point title="Even steps vs random turns">From finger-tight (SPREAD 0), EVEN STEPS raise the head as one color and the pitch climbs clean: each step is a whole round of the star. Rod 1, 5, 3, 7, 2, 6, 4, 8, as numbered on the hoop. RANDOM applies the same eight moves as big turns on single rods: the map goes mottled hundreds of cents apart and the strike warbles — and big turns on one rod are also the way hoops go out of round.</Point>
-                <Point title="When a drum is a mess, do not chase it">Back every rod off to finger-tight and come up again in the pattern, an eighth or a quarter of a turn at a time. It is faster than hunting one lug, and it finds hardware faults on the way.</Point>
+                <Point title="Even steps vs random turns">From finger-tight (SPREAD 0), EVEN STEPS keep the map one color while the pitch climbs cleanly. Each step is a whole round of the star. Rod 1, 5, 3, 7, 2, 6, 4, 8: that is the order, as numbered around the drum. With RANDOM, each step is one big turn on a single rod. The map goes mottled, with lugs hundreds of cents apart, and the strike warbles. Big turns on one rod are also how hoops go out of round.</Point>
+                <Point title="When a drum is a mess, start over">Back every rod off to finger-tight and come up again in the pattern, an eighth or a quarter of a turn at a time. It is faster than hunting one lug, and it finds hardware faults on the way.</Point>
               </Card>
             </>
           ),
@@ -426,7 +426,7 @@ export function Ch2Prepare({ onInteractive }: ChapterProps) {
                 <Feedback tone="warn">{revealWaitLine(notLooked)}</Feedback>
               ) : null}
               <Card>
-                <Point title="Credit">Every fault found and nothing extra flagged, on any drum. A fault is drawn only where you have looked — walk every rod. ↺ NEW DRUM deals another; a repeat never removes credit.</Point>
+                <Point title="Credit">Find every fault on any one drum and flag nothing extra. A fault is drawn only where you have looked — walk every rod. ↺ NEW DRUM deals another; a repeat never removes credit.</Point>
               </Card>
             </>
           ),
@@ -436,13 +436,13 @@ export function Ch2Prepare({ onInteractive }: ChapterProps) {
           body: (
             <>
               <YourRun lines={[
-                runs.length ? `Checklist: ${runs.length} drum${runs.length === 1 ? '' : 's'} revealed — ${runs.map((r) => `found ${r.found}${r.missed ? `, missed ${r.missed}` : ''}${r.extra ? `, ${r.extra} extra` : ''}`).join('; ')}${runs.some((r) => r.perfect) ? ' — one of them perfect.' : ' — none perfect yet.'}` : 'Checklist: no drum revealed yet.',
-                `Known condition: you took it ${kStep} turn${kStep === 1 ? '' : 's'} on ${approach === 'even' ? 'EVEN STEPS' : 'RANDOM'}; SPREAD reads ${knownSpread.toFixed(0)} ¢.`,
+                runs.length ? `Checklist: ${runs.length} drum${runs.length === 1 ? '' : 's'} revealed — ${runs.map((r) => `found ${r.found}${r.missed ? `, missed ${r.missed}` : ''}${r.extra ? `, ${r.extra} extra` : ''}`).join('; ')}${runs.some((r) => r.perfect) ? `. Perfect: ${runs.filter((r) => r.perfect).length}.` : ' — none perfect yet.'}` : 'Checklist: no drum revealed yet.',
+                `Known condition: you set TURNS to ${kStep} of 8 on ${approach === 'even' ? 'EVEN STEPS' : 'RANDOM'}; SPREAD reads ${knownSpread.toFixed(0)} ¢.`,
               ]} />
               <SectionTitle>SAY IT BEFORE YOU READ IT</SectionTitle>
               <RecallCard q="A drum will not hold tuning. Name two hardware causes to check before you retune." a="A rod backing out under vibration; a worn or missing washer, a stripped lug insert, a cracked casing." />
               <RecallCard q="Why tighten in an opposing (star) pattern?" a="Opposite pairs keep the hoop parallel to the edge, so the head rises evenly instead of wrinkling on one side." />
-              <RecallCard q="What is the known condition, and when do you go back to it?" a="Every rod finger-tight, the head flat. Go back to it when a drum is a mess instead of chasing one lug at a time." />
+              <RecallCard q="What is the known condition, and when do you go back to it?" a="Every rod finger-tight, the head flat. When a drum is a mess, go back to it instead of chasing one lug at a time." />
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
                 <Body>• Know the drum and the goal before turning a rod.</Body>
@@ -450,7 +450,7 @@ export function Ch2Prepare({ onInteractive }: ChapterProps) {
                 <Body>• A head has a working range; turn rods with a drum key and your fingers only, not pliers or a drill.</Body>
               </Card>
               <KeyTerms terms={DRUM_KEY_TERMS.prepare} />
-              <Body>TRY NEXT: on the checklist, walk every rod BEFORE you read the map — the loose rod and the uneven head look alike on the map and nowhere else.</Body>
+              <Body>TRY NEXT: on the checklist, walk every rod BEFORE you read the map — a loose rod and an uneven head look alike on the map, but a look at the rod itself tells them apart.</Body>
             </>
           ),
         },

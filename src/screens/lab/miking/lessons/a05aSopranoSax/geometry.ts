@@ -16,6 +16,6 @@ export const SOPRANO_VIEWS = {
 
 export const SOPRANO_SAX = saxFamily(SOPRANO, SOPRANO_VIEWS, {
   standing: 'The player stands, the straight soprano held in front, pointing down and forward, the bell about level with the hips.',
-  seated: 'The player sits: the same hold — the knees part and the bell sits between them; the floor and the chair come closer.',
+  seated: 'The player sits and holds the horn the same way as when standing, with the knees apart and the bell between them. The floor and the chair are closer to the horn.',
 });
 export const SOPRANO_MODEL = SOPRANO_SAX.MODEL;

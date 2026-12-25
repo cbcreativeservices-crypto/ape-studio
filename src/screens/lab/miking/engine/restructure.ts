@@ -134,11 +134,11 @@ function meetContent(lesson: Lesson): PageContent {
   return {
     title: 'Meet it — where the sound comes from',
     goal: lesson.noun.person
-      ? `Meet the ${noun} in brief — the person and what is around them — and see where their voice leaves: those are the places a mic can hear them best.`
-      : `Meet the ${noun} in brief — what it is and its parts — and see where its sound leaves it: those are the places a mic can hear it best.`,
+      ? `Meet the ${noun} in brief — the person and what is around them — and see where the voice leaves, because a mic can hear the voice best there.`
+      : `Meet the ${noun} in brief, learn the parts, and see where the sound leaves: a mic can hear it best there.`,
     credit: {
       scenarios,
-      note: scenarios.length ? `Answer the ${scenarios.length === 1 ? 'check' : `${scenarios.length} checks`} on where the sound leaves.` : 'Credited when you move on from the last step — explore as much as you like.',
+      note: scenarios.length ? `Answer the ${scenarios.length === 1 ? 'check' : `${scenarios.length} checks`} on where the sound comes from.` : 'Credited when you move on from the last step — explore as much as you like.',
     },
     takeaway: snd?.takeaway ?? src?.takeaway ?? '',
   };
@@ -149,7 +149,7 @@ function setupsContent(lesson: Lesson): PageContent {
   const scenarios = (set?.credit.scenarios ?? []).filter((id) => !isRetired(lesson.id, id));
   return {
     title: setupsTitle(lesson.id),
-    goal: `See real mic setups on the ${lesson.noun.subject ?? lesson.noun.one}, drawn where the mic goes — its type, its aim and its distance — one at a time. Then what else reaches the mic on a stage and in a studio, and what to settle before any mic goes up.`,
+    goal: `See real mic setups on the ${lesson.noun.subject ?? lesson.noun.one}, one at a time. Each drawing shows the type of mic, where it goes, its aim and its distance. Then see what else reaches the mic on a stage and in a studio, and what to settle before any mic goes up.`,
     credit: {
       scenarios,
       interactive: 'setupsSeen',

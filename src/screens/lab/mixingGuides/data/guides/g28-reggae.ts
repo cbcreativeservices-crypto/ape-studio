@@ -16,13 +16,13 @@ export const GUIDE: MixingGuide = {
     "origin": "Kingston, Jamaica, late 1960s (out of ska and rocksteady); roots and dub (echo-heavy remix style) through the 1970s; UK sound systems in London from the mid-1950s and lovers rock there from the mid-1970s",
     "tempo": "60–85 BPM half-time feel (120–170 counted in double time); lovers rock 65–80",
     "ensemble": "6–10 piece band: drums, bass, rhythm (skank) guitar, lead guitar, organ, piano/keys, percussion, 2–3 horns, lead vocal plus 2–3 harmony singers",
-    "priority": "Drum and bass: a deep, round, melodic bass line locked to a dry one-drop kick, with the lead vocal clear on top",
-    "liveSpl": "97–103 dBA LAeq,15min; 118–128 dBC (sub-heavy, C-minus-A gap often 20–25 dB); sound-system dances run louder in the low end",
+    "priority": "Bass and drums: a deep, round, melodic bass line locked to a dry one-drop kick (on beat three), with the lead vocal clear on top",
+    "liveSpl": "97–103 dBA LAeq,15min; 118–128 dBC (sub-heavy, dBC often 20–25 dB above dBA); sound-system dances run louder in the low end",
     "studioLoudness": "Roots/lovers masters commonly −12 to −9 LUFS-I (modern roots-revival and pop crossover −9 to −7); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Reggae is music for slow dancing, meditation and message. Roots reggae carries Rastafari faith and anti-oppression themes; lovers rock, born in 1970s London, is romance; dub (echo-heavy remix style) makes the engineer the composer, stripping songs to drum and bass and rebuilding them with echo. Underneath all three is sound-system culture: selectors (who pick and play the records), operators (who run the rig) and DJs or MCs (who toast: chant rhythmically over the music) playing to crowds who come to feel the bass. Hedley Jones’s 1940s Kingston systems already split the signal into low, mid and high bands for live tone shaping, and that “play the controls” attitude runs through the genre. Audiences expect bass felt in the chest but never boomy, a relaxed groove behind the beat, and words they can follow. They will say “that sounded wrong” if the bass is thin or flabby, the skank (offbeat chord chop) buried, the snare fat and rock-tuned, the drums pumping, or the mix harsh. At dances, crowd “forwards” (surges toward the booth, calls for a rewind) tell you a tune landed."
+      "text": "Reggae is music for slow dancing, for meditation and for carrying a message. Roots reggae carries Rastafari faith and anti-oppression themes; lovers rock, born in 1970s London, is romance; dub (echo-heavy remix style) makes the engineer the composer, stripping songs to drum and bass and rebuilding them with echo. Underneath all three is sound-system culture: selectors (who pick and play the records), operators (who run the rig) and DJs or MCs (who toast: chant rhythmically over the music) playing to crowds who come to feel the bass. Hedley Jones’s 1940s Kingston systems already split the signal into low, mid and high bands for live tone shaping, and that “play the controls” attitude runs through the genre. Audiences expect bass felt in the chest but never boomy, a relaxed groove behind the beat, and words they can follow. They will say “that sounded wrong” if the bass is thin or flabby, the skank (offbeat chord chop) buried, the snare fat and rock-tuned, the drums pumping, or the mix harsh. At dances, crowd “forwards” (surges toward the booth, calls for a rewind) tell you a tune landed."
     }
   ],
   "instruments": [
@@ -33,7 +33,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Bass:",
-      "text": "a passive four-string with flatwounds, plucked near the neck, tone rolled off. Aston “Family Man” Barrett used big bass cabinets for depth; synth bass appears in later UK styles.",
+      "text": "a passive four-string bass with flatwound strings, plucked near the neck, tone rolled off. Aston “Family Man” Barrett used big bass cabinets for depth; synth bass appears in later UK styles.",
       "bullet": true
     },
     {
@@ -59,17 +59,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Drums sit upstage center with bass beside the drummer (the riddim section), guitars and keys flanking, horns on a riser to one side and harmony singers stage left or right. The grid interlocks: kick and rim click drop on beat three (one drop), rockers puts the kick on one and three, steppers runs four on the floor. Skank (offbeat chord chop) guitar and piano hit the offbeats, organ bubbles around them, and the bass sings a melodic, gap-filled line that is the song’s hook. Horns take intros and answers. Arrangements are cyclical; changes come from dropping instruments out and in, a horn break, or a dub (echo-heavy remix style) section stripped to drum and bass. Roots singles often carried a “version” (dub) on the B-side."
+      "text": "Drums sit upstage center with bass beside the drummer (the “riddim section,” or rhythm section), guitars and keys flanking, horns on a riser to one side and harmony singers stage left or right. The parts interlock. In the one-drop drum pattern, the kick and rim click land on beat three. In the rockers pattern, the kick plays on one and three. In the steppers pattern, it plays on all four beats (four on the floor). Skank (offbeat chord chop) guitar and piano hit the offbeats, organ bubbles around them, and the bass plays the song’s hook, a melodic line with plenty of gaps. Horns take intros and answers. Arrangements are cyclical; changes come from dropping instruments out and in, a horn break, or a dub (echo-heavy remix style) section stripped to drum and bass. Roots singles often carried a “version” (dub) on the B-side."
     }
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics are modest: the groove is steady, and drama comes from mutes and effects throws, not loud choruses. Micro-dynamics matter greatly: the space between notes is the music, so preserve the rim click’s attack, the bass note’s decay and the silence after each skank (offbeat chord chop). Keep the bass even, keep drum transients alive, and avoid bus compression that fills the gaps. Dub (echo-heavy remix style) throws can jump 6–10 dB above the band, so leave headroom and limit the delay return."
+      "text": "Macro-dynamics are modest: the groove is steady, and drama comes from mutes and effects throws, not loud choruses. Micro-dynamics matter greatly: the space between notes is part of the music, so preserve the rim click’s attack, the bass note’s decay and the silence after each skank (offbeat chord chop). Keep the bass even, keep drum transients alive, and avoid bus compression that fills the gaps. Dub (echo-heavy remix style) throws can jump 6–10 dB above the band, so leave headroom and limit the delay return."
     }
   ],
   "balance": [
     {
-      "text": "Loudest to quietest: bass and lead vocal at roughly equal perceived weight, kick and rim click, skank (offbeat chord chop) and organ bubble, horns (up for their lines), lead guitar, piano, percussion, harmonies, effects returns. The bass owns 40–80 Hz with a round fundamental and little top; the kick is a tight 80–100 Hz thump just above it with short decay and a touch of click, so it reads as a “drop,” not a second bass note. Don’t boost both at the same frequency; a 1–2 dB sidechain duck of bass from kick helps live. Vocal, kick, snare and bass center; skank and piano 20–40% opposite each other, organ off center, horns and harmonies spread. Classic Jamaican mixes were near-mono; don’t over-widen."
+      "text": "Loudest to quietest: bass and lead vocal at roughly equal perceived weight, kick and rim click, skank (offbeat chord chop) and organ bubble, horns (up for their lines), lead guitar, piano, percussion, harmonies, effects returns. The bass owns 40–80 Hz with a round fundamental and little top; the kick is a tight 80–100 Hz thump just above it with short decay and a touch of click, so it reads as a “drop,” not a second bass note. Don’t boost both at the same frequency; live, it helps to duck the bass 1–2 dB with a sidechain from the kick. Keep the vocal, kick, snare and bass in the center. Pan the skank and the piano 20–40% to opposite sides, set the organ off center, and spread the horns and harmonies. Classic Jamaican mixes were near-mono; don’t over-widen."
     }
   ],
   "eq": {
@@ -102,7 +102,7 @@ export const GUIDE: MixingGuide = {
         "source": "Skank (offbeat chord chop) guitar",
         "cut": "HPF 150–250 Hz; −2 dB at 300–500 Hz",
         "boost": "+2–3 dB at 2–3 kHz; shelf +1–2 dB at 6–8 kHz",
-        "notes": "Should “chick” through on tone, not level"
+        "notes": "Its short “chick” sound should cut through by tone, not level"
       },
       {
         "source": "Organ bubble",
@@ -113,8 +113,8 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Piano",
         "cut": "HPF 100–150 Hz; −2 dB at 250–300 Hz",
-        "boost": "+2 dB at 2–4 kHz",
-        "notes": "Doubles the skank — give it a different tonal spot"
+        "boost": "+2 dB at 2–4 kHz; nearer 4 kHz if the skank guitar is boosted lower down",
+        "notes": "Doubles the skank — give it its own frequency range"
       },
       {
         "source": "Horns",
@@ -145,7 +145,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "20–30 ms / 150–300 ms",
         "gainReduction": "3–6 dB",
-        "notes": "Even notes are vital; tape saturation or an opto helps roundness"
+        "notes": "Keeping the notes even is vital; tape saturation or an opto adds roundness"
       },
       {
         "source": "Lead vocal",
@@ -198,7 +198,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Gate kick and toms live (50–80 ms hold). De-ess at 5–8 kHz for 2–3 dB. Classic Jamaican studio records used tape as the compressor; a tape emulation on bass and drum bus is a good stand-in. Limit the master by 3 dB at most."
+        "text": "Gate kick and toms live (50–80 ms hold). De-ess the vocal at 5–8 kHz for 2–3 dB. Classic Jamaican studio records used tape as the compressor; a tape emulation on bass and drum bus is a good stand-in. Limit the master by 3 dB at most."
       }
     ]
   },
@@ -207,13 +207,13 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Tape echo (classic tape-loop style)",
         "appliedTo": "Skank (offbeat chord chop) guitar, rim click, vocal throws",
-        "setting": "Dotted-eighth or quarter note (at a 75 BPM half-time pulse about 600 ms dotted-eighth and 800 ms quarter; half those if you count the 150 BPM double time), 25–45% feedback, HPF 200 Hz / LPF 4–5 kHz on return",
+        "setting": "Dotted-eighth or quarter note (at a 75 BPM half-time pulse about 600 ms dotted-eighth and 800 ms quarter; halve those if you count it as 150 BPM double time), 25–45% feedback, HPF 200 Hz / LPF 4–5 kHz on return",
         "amount": "Moderate in songs; heavy in dub (echo-heavy remix style)"
       },
       {
         "effect": "Feedback loop / runaway echo",
         "appliedTo": "Dub drops",
-        "setting": "~0.7 s, feedback raised until 4–5 repeats; return fed back to itself; limiter on return",
+        "setting": "~0.7 s, feedback raised until you hear 4–5 repeats; return fed back to itself; limiter on return",
         "amount": "Heavy, momentary"
       },
       {
@@ -232,7 +232,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Sweeping HPF / filter",
         "appliedTo": "Riddim (instrumental backing track), horns, skank",
         "setting": "80 Hz to 1–2 kHz and back over 1–4 bars",
-        "amount": "Signature dub move"
+        "amount": "Used often in dub; a signature of the style"
       },
       {
         "effect": "Phaser / flanger",
@@ -249,24 +249,24 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal matches the bass in weight and sits slightly in front of the band, warm and intimate rather than bright. Patois (Jamaican Creole) deliveries need consonants clear at 2–4 kHz, so cut mud rather than adding top. Lovers rock wants a sweeter, soul-styled vocal with plate and lush harmonies; roots favors a drier sound with echo on line ends. Pitch correction, if any, should be invisible. Harmony singers (I-Threes style) are compressed together, panned wide and tucked 4–8 dB under the lead. Live, dynamic mics are standard; guest DJs/toasters often work closer and louder, so ride them and skip reverb wash on fast passages."
+      "text": "The lead vocal matches the bass in weight and sits slightly in front of the band, warm and intimate rather than bright. Patois (Jamaican Creole) deliveries need consonants clear at 2–4 kHz, so cut mud before you add top end. Lovers rock wants a sweeter, soul-styled vocal with plate reverb and lush harmonies; roots favors a drier sound with echo on line ends. Pitch correction, if any, should be invisible. Harmony singers (I-Threes style) are compressed together, panned wide and tucked 4–8 dB under the lead. Live, dynamic mics are standard; guest DJs/toasters often work closer and louder, so ride them and skip reverb wash on fast passages."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Theater and festival reggae typically runs 97–103 dBA LAeq,15min at FOH with 118–128 dBC; a C-minus-A gap of 20–25 dB is normal here, and more usually means boom. Peaks reach 108–112 dBA. Sound-system dances push the sub harder, so cardioid or end-fire sub arrays (10–15 dB less rear energy) and trimming 40–63 Hz rather than the master help meet boundary limits of about 55–65 dBA. Reggae needs more sub than rock but less top; outdoors, a high-shelf trim after dark may help. NIOSH advises no more than about 15 minutes a day at 100 dBA, so offer earplugs."
+      "text": "Theater and festival reggae typically runs 97–103 dBA LAeq,15min at FOH with 118–128 dBC; a dBC reading 20–25 dB above the dBA reading is normal here, and a wider gap usually means boom. Peaks reach 108–112 dBA. Sound-system dances push the sub harder, so cardioid or end-fire sub arrays (10–15 dB less rear energy) and trimming 40–63 Hz rather than the master help meet noise limits of about 55–65 dBA at the edge of the site. Reggae needs more sub than rock but less top; outdoors, high frequencies often carry farther after dark, so a small high-shelf trim may help. NIOSH advises no more than about 15 minutes a day at 100 dBA, so offer earplugs."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Roots and lovers rock masters land around −12 to −9 LUFS-I, with true peak at −2 dBTP, since they are louder than −14. Most streaming services normalize to about −14 LUFS, some to −16, so loud masters gain nothing. Keep limiting light and distortion low so the bass stays round: at −2 dBTP, −12 to −9 LUFS-I is a PLR (peak-to-loudness ratio) of 7–10 dB, and a PLR of 10–13 dB (−12 to −15 LUFS-I) keeps more punch. Check on a sub, in a car and on a phone, where only the bass’s 600–800 Hz overtones carry the line."
+      "text": "Roots and lovers rock masters land around −12 to −9 LUFS-I, with true peak at −2 dBTP, because masters louder than −14 LUFS need that extra room to avoid distortion when the file is encoded for streaming. Most streaming services normalize to about −14 LUFS, some to −16, so loud masters gain nothing. Keep limiting light and distortion low so the bass stays round: at −2 dBTP, −12 to −9 LUFS-I is a PLR (peak-to-loudness ratio) of 7–10 dB, and a PLR of 10–13 dB (−12 to −15 LUFS-I) keeps more punch. Check on a sub, in a car and on a phone, where only the bass’s 600–800 Hz overtones carry the line."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Low end",
-        "live": "Big stage bass rigs; manage room buildup, sub arrays, dB(C) limits",
+        "live": "Big stage bass rigs; manage room buildup, sub arrays, dBC limits",
         "studio": "Shape bass tone and kick decay precisely on full-range monitors"
       },
       {
@@ -320,11 +320,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Learn the riddim’s (backing track’s) form before dubbing (live dub-mixing) it; throw and close effects in time.",
+      "text": "Learn the form of the riddim (the backing track) before you dub-mix it live; open and close the effects sends in time with the beat.",
       "bullet": true
     },
     {
-      "text": "Live, make the beat-three drop one tight event: align kick and bass, time-align subs.",
+      "text": "Live, make the drop on beat three hit as one tight sound: align the kick and bass, and time-align the subs.",
       "bullet": true
     },
     {

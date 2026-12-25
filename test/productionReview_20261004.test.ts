@@ -17,6 +17,7 @@
  *   3. The packet's empty WHAT'S LEFT said "no rule is asking about anything"
  *      while the document under it could still print information findings.
  */
+// wording updated 2026-12-24, text audit
 // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item SH-71): gap findings are
 // asked as questions ("… Is that intended?"), so the titles pinned here carry the question.
 import assert from 'node:assert/strict';
@@ -88,7 +89,7 @@ describe('1 · correction applied after it was ruled out is still caught', () =>
     const src = read('src/features/production/postprod/stage5.data.ts');
     assert.match(src, /showWhen: \{ field: "correction_decision", notEquals: \["none_needed"\] \},\n\s*label: "What is being corrected"/);
     // owner 2026-11-21: American English in learner text (ticked -> checked)
-    assert.match(src, /If correction was ruled out, leave this empty\. Anything checked here is a change to a performance that nobody agreed to\./);
+    assert.match(src, /If correction was ruled out, leave this empty\. In that case, anything checked here is a change to a performance that nobody agreed to\./);
     for (const lab of ['preprod', 'postprod'] as const) {
       assert.deepEqual(validateStages(LABS[lab].stages), [], lab);
       assert.deepEqual(validateSeeds(LABS[lab].stages), [], lab);
@@ -107,9 +108,9 @@ describe('2 · the timecode plan covers show-control timecode, not only picture'
 });
 
 describe('3 · an empty WHAT\'S LEFT does not overclaim', () => {
-  it('says nothing is flagged, and that any notes below are information', () => {
+  it('says nothing is flagged, that safety, qualified-personnel and legal notes below still apply, and that other notes are information', () => {
     const scr = read('src/screens/lab/production/ProductionPacketScreen.tsx');
     assert.doesNotMatch(scr, /no rule is asking about anything/);
-    assert.match(scr, /nothing is flagged for you to look at\. Any notes printed below are for information\./);
+    assert.match(scr, /nothing is flagged for you to look at\. Any safety, qualified-personnel or legal notes printed below still apply; any other notes are for information\./);
   });
 });

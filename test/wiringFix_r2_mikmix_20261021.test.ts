@@ -51,6 +51,7 @@
  *   R2-MS-02  Mic Select art comment: the male XLR's recessed pin insert.
 
  */
+// wording updated 2026-12-24, text audit
 
 import assert from 'node:assert/strict';
 
@@ -583,11 +584,11 @@ describe('R2-MX-02 / R2-MX-03: Mixing words hedged and true', () => {
 
   const b = src('src/screens/lab/mixing/pagesAdvB.tsx');
 
-  it('effects usually ride post, cue feeds usually ride pre', () => {
+  it('effects sends are usually post-fader, cue sends usually pre-fader', () => {
 
-    assert.ok(a.includes('That is why effects usually ride post and cue feeds usually ride pre.'));
+    assert.ok(a.includes('That is why effects sends are usually post-fader and cue (headphone) sends are usually pre-fader.'));
 
-    assert.ok(!a.includes('effects ride post and cue feeds ride pre'));
+    assert.doesNotMatch(a, /effects ride post and cue feeds ride pre|effects sends are post-fader|sends are pre-fader/);
 
   });
 
@@ -629,7 +630,7 @@ describe('R2-MG-01: Gospel guide — choir mics out of the choir wedges, excepti
 
   it('the hand-edited line', () => {
 
-    assert.ok(g.includes('keep choir mics out of the choir wedges where you can (in-ears are the exception; if the choir needs some in its wedges, add only a little, with care)'));
+    assert.ok(g.includes('keep choir mics out of the choir wedges where you can (in-ears are the exception; if the choir needs to hear itself in its wedges, add only a little, with care)'));
 
     assert.ok(!g.includes('never send choir mics to choir wedges'));
 
@@ -645,7 +646,7 @@ describe('R2-MS-01 / R2-MS-02: Mic Select', () => {
 
     const r = POWER_CASES.find((p) => p.key === 'ribbon')!;
 
-    assert.ok(r.lines.includes('Leave phantom off while patching; check the mic’s manual (some ribbons can be harmed; active ribbons need it).'));
+    assert.ok(r.lines.includes('Leave phantom power off while you plug in or patch cables. Check the mic’s manual before you turn phantom power on: it can harm some ribbons, but active ribbons need it.'));
 
   });
 

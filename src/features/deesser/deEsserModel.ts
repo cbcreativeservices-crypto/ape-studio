@@ -175,7 +175,7 @@ export const OVER_STAGES: OverStage[] = [
   { id: 'controlled', name: 'Controlled', maxGrDb: 7, symptoms: 'S’s clearly softened. Fine for a bright voice or a bright microphone.' },
   { id: 'noticeable', name: 'Noticeable', maxGrDb: 10, symptoms: 'Consonants start to blur; “s” begins to sound like “th”. Sibilants pump in and out.' },
   { id: 'lisp', name: 'Lisping', maxGrDb: 14, symptoms: 'The talker sounds like they have a lisp. Words with S’s lose their definition and intelligibility drops.' },
-  { id: 'dull', name: 'Dull and lifeless', maxGrDb: Infinity, symptoms: 'Every S is a hole. In broadband mode the whole voice ducks on each one — the sound breathes and goes dark.' },
+  { id: 'dull', name: 'Dull and lifeless', maxGrDb: Infinity, symptoms: 'Each S is almost gone and leaves a hole in the word. In broadband mode the whole voice ducks on each one, so the level pumps up and down and the voice sounds dark.' },
 ];
 
 export function overStage(meanGrDb: number): OverStage {
@@ -240,10 +240,10 @@ export const PATH_SPLIT: Block[] = [
 export const PATH_SIDECHAIN: Block[] = [
   { id: 'bpf', name: 'Band-pass filter', what: 'A copy of the input, filtered so only the hiss region remains. The de-esser listens here, not to the whole voice. This lab’s de-esser listens through a band-pass; many offer a high-pass or a switch between the two.' },
   { id: 'det', name: 'Level detector', what: 'Measures how loud the filtered copy is, moment to moment.' },
-  { id: 'thr', name: 'Threshold compare', what: 'Is the hiss level above the threshold? If not, do nothing.' },
+  { id: 'thr', name: 'Threshold compare', what: 'Checks whether the hiss level is above the threshold. If it is not, nothing gets turned down.' },
   // NEW COPY (review 2026-09-02): names the ratio, which the model has but the copy never mentioned.
   // Checker fix (owner 2026-11-15: "build waves 1 thru 3", D62 DES-03): a plain name for the block.
-  { id: 'gc', name: 'How much to turn down', what: 'Works out how far to turn the sound down from the amount above the threshold: the ratio sets what fraction of the excess is removed, and the range caps how far the gain may fall.' },
+  { id: 'gc', name: 'How much to turn down', what: 'Uses the amount above the threshold to work out how far to turn the sound down. The ratio sets what fraction of that excess is removed, and the range caps how far the gain may fall.' },
 ];
 
 /** The signal-chain screens that the connections card points at (route names
@@ -251,9 +251,9 @@ export const PATH_SIDECHAIN: Block[] = [
 // NEW COPY (review 2026-09-02): each line now says what to DO there and which
 // page of this lab it extends, so the card is a study plan rather than a list.
 export const CONNECTIONS: { name: string; why: string; route: string }[] = [
-  { name: 'EQ Lab', why: 'Build the static cut from page 2 as a real EQ band and hear why it is always on.', route: 'EqLabHome' },
-  { name: 'Compression', why: 'The same detector → threshold → how-much step, listening to the whole signal instead of a filtered copy.', route: 'CompressionLab' },
-  { name: 'Gate / Expander', why: 'The same threshold, used the other way round: opening on signal instead of ducking on hiss.', route: 'GateLab' },
+  { name: 'EQ Lab', why: 'Build the static cut from page 2 as a real EQ band and hear that it never switches off.', route: 'EqLabHome' },
+  { name: 'Compression', why: 'The same detector, threshold and how-much step, listening to the whole signal instead of a filtered copy.', route: 'CompressionLab' },
+  { name: 'Gate / Expander', why: 'The same threshold, used the other way around: a gate opens when the sound is loud enough, while a de-esser turns the hiss down.', route: 'GateLab' },
   { name: 'Visual Audio Analysis', why: 'Watch the hiss band on a live spectrum before you pick the detector frequency (page 5).', route: 'MeterLab' },
   { name: 'Speech & Voice Lab', why: 'Where the S is made — teeth, air and turbulence — and why some voices hiss more than others.', route: 'SpeechLab' },
 ];

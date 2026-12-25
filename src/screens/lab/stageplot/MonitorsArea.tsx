@@ -98,9 +98,9 @@ type Popup = { kind: 'mix'; id: SpId } | { kind: 'device'; id: SpId; fromMix?: S
 const MIX_OR_DEVICE =
   'A mix is what a performer hears.\n\n' +
   'A monitor device is the equipment that plays or receives it. It can be a wedge, a wireless in-ear transmitter, a receiver pack, a wired headphone amplifier or a fill.\n\n' +
-  'Several devices can share one mix. Two wedges on the same mix are still one mix. So this area counts three things separately. They are mixes, monitor feed audio channels requested from the house console, and monitor devices.\n\n' +
-  'A mono mix is 1 audio channel. A stereo mix is 2. A console may show a stereo mix as one linked strip, so the plan says “audio channels”.\n\n' +
-  'Only a mix that the house console creates is requested from the house console. A mix your band creates in the band monitor rig is shown apart. It is never added to that number.';
+  'Several devices can share one mix. Two wedges on the same mix are still one mix. So this area counts three things separately: mixes, monitor feed audio channels requested from the house console, and monitor devices.\n\n' +
+  'A mono mix is 1 audio channel. A stereo mix is 2. A console may show both sides of a stereo mix on one strip of controls, so the plan counts “audio channels” instead of strips.\n\n' +
+  'Only a mix that the house console creates is requested from the house console. A mix your band creates in the band monitor rig is shown separately. It is never added to the number of audio channels requested from the house console.';
 
 function MixCard({ mix, selected, onEdit, onNeeds }: { mix: SpMix; selected: boolean; onEdit: () => void; onNeeds: () => void }) {
   const { project: p } = useSpEditor();
@@ -297,7 +297,7 @@ export function MonitorsArea() {
         <View style={[cardColumn, styles.column]}>
           {/* the questions lead the area (beginner waves 2026-11-15, PLOT-02) */}
           {questions.length ? (
-            <Section title="QUESTIONS ABOUT MONITORS" hint="Answer them here. GO TO opens the mix or the device where an answer is typed. A question you leave is printed in the packet as unresolved.">
+            <Section title="QUESTIONS ABOUT MONITORS" hint="Answer them here. GO TO opens the mix or the device where you type the answer. A question you leave unanswered is printed in the packet as unresolved.">
               <IssueList issues={questions} onGoTo={goToQuestion} onAction={answerQuestion} />
             </Section>
           ) : null}
@@ -336,7 +336,7 @@ export function MonitorsArea() {
             </Box>
             </>
             )}
-            {nothingYet ? <Note>There is no monitor plan yet. Use ADD A MIX for each different thing a performer needs to hear. Then add the devices that play it.</Note> : null}
+            {nothingYet ? <Note>There is no monitor plan yet. Use ADD A MIX for each performer or group that needs to hear something different. Then add the devices that play it.</Note> : null}
             <HelpTip title="Mix or device: what is the difference?" body={MIX_OR_DEVICE} />
           </Section>
 
@@ -384,7 +384,7 @@ export function MonitorsArea() {
                 </View>
               ))}
               <Button label="AUTO-ASSIGN RETURNS" tone="primary" onPress={autoReturns} a11yLabel="Give every mix requested from the house console, with no return yet, the next unused return on the stage box nearest its devices. Returns you chose by hand are not moved." />
-              <Line tone="dim">AUTO-ASSIGN RETURNS gives each mix with no return the next unused return on the box nearest its wedges or speakers. A stereo mix gets two side by side. Returns you chose yourself, and mixes set to come from the console, are left alone. UNDO puts every return back.</Line>
+              <Line tone="dim">AUTO-ASSIGN RETURNS gives each mix with no return the next unused return on the box nearest its wedges or speakers. A stereo mix gets two side by side. Returns you chose yourself, and mixes set to come from the console, are left alone. UNDO puts every return back the way it was.</Line>
               {retSaid ? <Note>{retSaid}</Note> : null}
             </Section>
           ) : null}
@@ -410,12 +410,12 @@ export function MonitorsArea() {
           </Section>
 
           <View onLayout={onNeedsLayout}>
-            <Section title="WHAT EACH MIX NEEDS TO HEAR" hint="Four words for each input. Not faders, not numbers.">
+            <Section title="WHAT EACH MIX NEEDS TO HEAR" hint="Choose one of four answers for each input. You do not set faders or numbers here.">
               <NeedsPanel mixId={needsMix} onPickMix={setNeedsMix} />
             </Section>
           </View>
 
-          <Section title="CLICK, CUE AND TALKBACK" hint={`${SPM_CUE_MEANS} They start as monitor only, and as “Must exclude” in every mix.`}>
+          <Section title="CLICK, CUE AND TALKBACK" hint={`${SPM_CUE_MEANS} They start as monitor only, and as “Must exclude” in every mix until you change that.`}>
             {cueLines.length ? (
               cueLines.map((c) => (
                 <View key={c.inputId} style={styles.cue}>

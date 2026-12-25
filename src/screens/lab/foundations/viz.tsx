@@ -2941,7 +2941,7 @@ export function EqualLoudnessView({
           sat on the curve's high-frequency fall; at the left the curve is 20–40 dB
           below the line, so the name never touches it. */}
       <OText style={[tickText, { left: (AX + 2) * ts, top: Math.max(0, ySend - 12) * ts, color: WAVE }]} numberOfLines={1}>
-        YOU SEND — same at every Hz
+        YOU SEND — same at every frequency
       </OText>
       <OText style={[tickText, { left: (AX + 2) * ts, top: Math.min(gh - 26, yDb(heard(fLo)) - 12) * ts, color: stops[0] }]} numberOfLines={1}>
         YOU HEAR

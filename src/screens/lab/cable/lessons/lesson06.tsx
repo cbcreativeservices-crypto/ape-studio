@@ -68,8 +68,7 @@ export function Lesson06Body() {
 
       <Eyebrow text="THE CONNECTORS — BROWSE ALL TEN" />
       <Text style={s.body}>
-        Pick a family, then a connector. A protocol is the data language both devices must speak, and a matching plug
-        never proves it: each card says what its port really carries.
+        Pick a family, then a connector. A protocol is the data language both devices must speak. A matching plug never proves that they do, so each card says what its port really carries.
       </Text>
       <View style={s.chipWrap}>
         {L06_GROUPS.map((g, i) => (
@@ -111,12 +110,12 @@ export function Lesson06Body() {
       <PrincipleBanner />
 
       <Eyebrow text={`KNOWLEDGE CHECK · SOLVE ALL ${L06_CHECKS.length}`} />
-      <Text style={s.hint}>Wrong picks stay open — keep trying until every question is solved.</Text>
+      <Text style={s.hint}>If a pick is wrong, try again. Keep going until every question is solved.</Text>
       {L06_CHECKS.map((spec) => (
         <CheckQuestion key={spec.question} spec={spec} onSolved={onSolved} />
       ))}
       {allDone ? (
-        <CheckDoneBanner text="Lesson check complete — compatibility proven by protocol, cable class and direction, never by the plug fitting." />
+        <CheckDoneBanner text="Lesson check complete. Protocol, cable class and direction prove that two devices are compatible. A plug that fits does not." />
       ) : null}
 
       <LessonBanner text={L06_LESSON} />

@@ -7,6 +7,7 @@
  * Driven for real: the dock renderer, M7Rack and the treatment toggle are cut
  * from their sources, transpiled with the repo's TypeScript and run against a
  * stub createElement, then their keys are pressed as a finger would.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -146,14 +147,14 @@ describe('Foundations Module 7: the keys wait for the TIME or SPACE call', () =>
 
   it('all three are locked with one reason while the cover is up; PLAY is not', () => {
     const p = byId(mount(null));
-    for (const id of ['probe', 'freeze', 'freq']) assert.match(p[id].locked ?? '', /call it on the display first: TIME or SPACE/i, id);
+    for (const id of ['probe', 'freeze', 'freq']) assert.match(p[id].locked ?? '', /answer TIME or SPACE on the display first/i, id);
     assert.equal(p.play.locked, undefined);
   });
 
   it('a tap on locked FREEZE in the real dock changes nothing and says why', () => {
     const d = dock(mount(null).props.params);
     d.key('freeze')!.props.onPress();
-    assert.equal(d.note(), 'FREEZE — locked: call it on the display first: TIME or SPACE');
+    assert.equal(d.note(), 'FREEZE — locked: answer TIME or SPACE on the display first');
   });
 
   it('the cover buttons make the call; after it nothing is locked', () => {

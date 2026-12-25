@@ -46,7 +46,7 @@ export const SAFETY: Readonly<Record<SafetyId, SafetyCard>> = {
   traffic: {
     id: 'traffic',
     title: 'TRAFFIC AND PATHS',
-    text: 'Keep stands, cables and crew off vehicle lanes, walking paths and access routes. Never set up on an active roadway: a stand or a cone is not traffic control. Nothing and nobody inside a moving source’s path, its possible deviation or its stopping room.',
+    text: 'Keep stands, cables and crew off vehicle lanes, walking paths and access routes. Never set up on an active roadway: a stand or a cone is not traffic control. Keep everything and everyone out of a moving source’s path, the space it could swerve into and the space it needs to stop.',
   },
   water: {
     id: 'water',

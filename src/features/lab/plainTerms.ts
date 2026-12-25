@@ -44,7 +44,7 @@ export const PLAIN_TERMS: Readonly<Record<PlainTermKey, PlainTerm>> = {
   rt60: {
     term: 'RT60',
     short: 'decay time',
-    sentence: 'RT60 is the decay time: how many seconds a sound takes to die away in a room after it stops, until it is 60 dB quieter.',
+    sentence: 'RT60 is the decay time: how many seconds the sound in a room takes to get 60 dB quieter after its source stops.',
   },
   ms: {
     term: 'ms',

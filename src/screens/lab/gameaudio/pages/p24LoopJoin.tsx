@@ -140,7 +140,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
     >
       <Step n={1}>
         <Look>The strip under the picture draws each bed as a loop: a mark shows where it is playing, and a line shows its join.</Look>
-        <P>A loop repeats, so the join where its end meets its start must be prepared, or it jumps on every pass.</P>
+        <P>A loop repeats, so the join where its end meets its start must be prepared, or the level jumps each time the loop passes it.</P>
         <P>A fade does not repair a badly cut loop.</P>
         <Terms items={TERMS} />
       </Step>
@@ -164,7 +164,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
           question="A wind loop jumps in level every 10 seconds. Someone makes the crossfade at the doorway twice as long. What happens to the jump?"
           options={[
             'It stays, because the join inside the file is unchanged',
-            'It goes, because a crossfade smooths every change of level',
+            'It goes away, because a crossfade smooths every change of level',
             'It comes half as often, because the fade is twice as long',
             'It moves to the doorway, where the crossfade happens',
           ]}
@@ -172,7 +172,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
           explain="The jump is at the loop’s join, inside the file. The crossfade at the doorway works only while you cross. The file has to be prepared as a loop."
           wrong={[
             undefined,
-            'A crossfade works between two sounds while you cross. This jump is inside one file, on every pass.',
+            'The doorway’s crossfade works between two sounds as you walk through. This jump is inside one file, and it comes back on every pass.',
             'The file is still 10 seconds long, so it still passes its join every 10 seconds.',
             'The join is a moment in the file. It is not a place in the scene.',
           ]}

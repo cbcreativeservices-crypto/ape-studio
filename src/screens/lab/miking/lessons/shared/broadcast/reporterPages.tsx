@@ -89,7 +89,7 @@ export type InterviewSpec = {
 
 type Bearing = 'guest' | 'side' | 'reporter';
 const BEARINGS: Readonly<Record<Bearing, { deg: number; label: string; blurb: string }>> = {
-  guest: { deg: 0, label: 'Behind the guest', blurb: 'The loud source behind the guest — facing the reporter and the camera.' },
+  guest: { deg: 0, label: 'Behind the guest', blurb: 'The loud source is behind the guest, so its sound heads toward the reporter and the camera.' },
   side: { deg: 90, label: 'Off to the side', blurb: 'The loud source off to one side of the pair.' },
   reporter: { deg: 180, label: 'Behind the reporter', blurb: 'The pair turned around: the loud source now behind the reporter.' },
 };
@@ -160,7 +160,7 @@ export function useInterviewStep(spec: InterviewSpec): MikingStep {
       },
       options: [
         { id: 'speaker', label: 'At the speaking mouth', blurb: 'The front turned to whoever is speaking.' },
-        { id: 'between', label: 'Between the two mouths', blurb: 'Pointed at the gap between them, hoping to catch both — the thing to avoid with a directional mic.' },
+        { id: 'between', label: 'Between the two mouths', blurb: 'Pointed at the gap between them to try to catch both voices. Avoid this with a directional mic.' },
       ],
     },
     {
@@ -191,9 +191,9 @@ export function useInterviewStep(spec: InterviewSpec): MikingStep {
     },
   ];
   const bezel: BezelItem[] = [
-    { k: 'TO SPEAKER', v: cm(R.rSpeaker), flex: 1 },
+    { k: 'TO TALKER', v: cm(R.rSpeaker), flex: 1 },
     { k: 'OVER OTHER', v: db(R.totalDb), tint: R.totalDb < 3 ? RED : undefined, flex: 1 },
-    { k: 'LOUD SOURCE', v: pattern === 'omni' ? 'ALL ROUND' : db(R.noiseDb), tint: pattern === 'omni' ? undefined : R.noiseDb <= -6 ? '#5bff85' : undefined, flex: 1.1 },
+    { k: 'LOUD SOURCE', v: pattern === 'omni' ? 'ALL AROUND' : db(R.noiseDb), tint: pattern === 'omni' ? undefined : R.noiseDb <= -6 ? '#5bff85' : undefined, flex: 1.1 },
   ];
   const labels: StaticLabel[] = [
     { id: 'g', text: 'GUEST', u: spec.pair.b.x - 160, v: spec.pair.b.z + 360, align: 'center', tone: who === 'b' ? 'amber' : 'muted' },
@@ -204,11 +204,11 @@ export function useInterviewStep(spec: InterviewSpec): MikingStep {
   const verdict =
     pattern === 'omni'
       ? Math.abs(s - 0.5) < 0.08
-        ? 'Shared, the omni favors neither voice — fine in a quiet place, and it needs no rushed aiming. It hears the loud source from every side just as well: being a dynamic does not make it pick out a voice.'
-        : `Moved ${where}: ${R.distDb >= 0 ? `the speaker is ${Math.round(R.distDb)} dB above the other voice by distance alone, and closer than the street.` : `the speaker is ${Math.round(-R.distDb)} dB BELOW the other voice: the mic is nearer the wrong mouth.`} The pattern adds nothing: an omni hears all around.`
+        ? 'Shared, the omni favors neither voice — fine in a quiet place, and it needs no rushed aiming. But it hears the loud source just as well, wherever that source is: being a dynamic mic does not make it pick out a voice.'
+        : `Held ${where}: ${R.distDb >= 0 ? `the speaker’s voice is ${Math.round(R.distDb)} dB above the other voice by distance alone, and the mic is closer to the speaking mouth than to the loud source.` : `the speaker’s voice is ${Math.round(-R.distDb)} dB BELOW the other voice: the mic is nearer the wrong mouth.`} The pattern adds nothing: an omni hears all around.`
       : aimMode === 'between'
         ? `Pointed between the mouths, the cardioid serves neither: the speaking voice arrives about ${Math.round(R.offSpeaker / 5) * 5}° off its front. Turn it to whoever is speaking.`
-        : `Its front on ${whoWord}: the other voice arrives ${Math.round(R.offOther / 5) * 5}° off its front, ${Math.abs(Math.round(R.patternDb))} dB less by the pattern. A missed aim or a turned head costs the speaker the same way.`;
+        : `The mic’s front points at ${whoWord}, so the other voice arrives ${Math.round(R.offOther / 5) * 5}° off its front, ${Math.abs(Math.round(R.patternDb))} dB less by the pattern. If the aim misses or a head turns away, the speaker’s voice drops the same way.`;
   return {
     key: 'interview',
     title: 'One mic, two people',
@@ -274,7 +274,7 @@ export function useInterviewStep(spec: InterviewSpec): MikingStep {
           }
         </FieldStage>
       ),
-      badge: 'From above, the side in the corner · amber = the voice speaking, blue = the other voice, red = the loud source · white dashed = the pattern’s shape · by distance and an ideal pattern: a simplified picture · silent',
+      badge: 'From above, the side in the corner · amber = the voice speaking, blue = the other voice, red = the loud source · white dashed = the pattern’s shape · levels by distance and an ideal pattern: a simplified picture · silent',
       bezel,
       params,
       initialParam: 'at',
@@ -283,12 +283,12 @@ export function useInterviewStep(spec: InterviewSpec): MikingStep {
       <>
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
-          <Point title="THE VOICES">{`${whoWord === 'the guest' ? 'The guest' : 'The reporter'} is ${cm(R.rSpeaker)} from the mic, the other voice ${cm(R.rOther)}: ${db(R.distDb)} by distance alone${pattern === 'omni' ? '' : `, ${db(R.patternDb)} by the pattern`} — ${db(R.totalDb)} together.`}</Point>
+          <Point title="THE VOICES">{`${whoWord === 'the guest' ? 'The guest' : 'The reporter'} is ${cm(R.rSpeaker)} from the mic, and the other voice is ${cm(R.rOther)} away. The speaker’s level compared with the other voice: ${db(R.distDb)} by distance alone${pattern === 'omni' ? '' : `, ${db(R.patternDb)} by the pattern — ${db(R.totalDb)} together`}.`}</Point>
           <Point title={pattern === 'omni' ? 'THE OMNI' : aimMode === 'between' ? '✕ POINTED BETWEEN' : 'THE CARDIOID'}>{verdict}</Point>
           <Point title="THE LOUD SOURCE">{pattern === 'omni' ? 'An omni hears it about as well from any side: turning the pair changes little for the mic — closeness to the speaking mouth does the work. Turn the pair only for the camera’s shot or for shelter, and never toward the traffic.' : R.noiseDb <= -6 ? `It sits ${Math.round(R.offNoise / 5) * 5}° off the mic’s front: about ${Math.abs(Math.round(R.noiseDb))} dB less than the speaker by the pattern. Turning the pair so the loud source is behind the mic helps a directional mic.` : `It sits ${Math.round(R.offNoise / 5) * 5}° off the mic’s front — the pattern takes little off it here. Turn the pair so the loud source falls behind the mic, not in front.`}</Point>
         </Card>
         {done ? <Note tone="ok">{spec.words.done}</Note> : <Note>{'Try the shared place (MIC AT in the middle), then all the way to the guest; then a CARDIOID pointed BETWEEN them.'}</Note>}
-        <Body>Distances are calculated from the drawing; levels by distance and an ideal, first-order pattern only. Real patterns change with frequency, and the street’s walls, the wind and the crowd change the real picture — listen at the program.</Body>
+        <Body>The distances are calculated from the drawing. The levels come from distance and an ideal mic pattern only. Real patterns change with frequency, and the street’s walls, the wind and the crowd change the result too, so listen to the program.</Body>
       </>
     ),
   };
@@ -340,7 +340,7 @@ export function useReporterWindStep(spec: { words: { looking: string; prompt: st
     layout: 'rack',
     rack: {
       render: (w, h) => <ReporterWindScene w={w} h={h} cover={cover} site={site} accessibilityLabel={`The reporter’s handheld, ${C.label.toLowerCase()}, ${S.label.toLowerCase()}. ${v.words}`} />,
-      badge: 'Close up, from the side · the air from the left · the curls at the capsule = wind there, drawn larger: never a level · silent',
+      badge: 'Close up, from the side · the air from the left · the curls at the capsule = wind there, drawn larger to show it, not to measure it · silent',
       bezel: [
         { k: 'PLACE', v: S.short, flex: 1.1 },
         { k: 'COVER', v: C.short, flex: 0.9 },

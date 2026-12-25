@@ -32,7 +32,7 @@ export const G14: ScreenGuide = {
   ],
   tryThis: [
     'Set CHANGE AT to NEXT PHRASE. Press the MOOD key that is not marked, then the other one before the phrase ends. The log says WITHDRAWN, and the first change does not play.',
-    'Switch DRIVE on with CHANGE AT on NOW, then again on NEXT BAR. Listen to where the new layer enters against the beat.',
+    'Set CHANGE AT to NOW and switch DRIVE on. Switch it off, set CHANGE AT to NEXT BAR, and switch it on again. Listen for where the new layer enters against the beat.',
     'Press STINGER. A short swell leads to a hit on the boundary you chose, over the music. Press it twice: only one stinger waits at a time.',
   ],
 };

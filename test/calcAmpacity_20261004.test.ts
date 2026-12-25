@@ -15,6 +15,7 @@
  * Every expected number below is written by hand from the published tables —
  * never by calling the app. All of it fails on HEAD (no 'ampacity' workspace;
  * the old 4-row, 3-column loudness table).
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -325,7 +326,7 @@ describe('calcAmpacity — loudness targets, verified 2026-10-04', () => {
   it('a source column, and the "they change" note', () => {
     assert.deepEqual(tbl().cols, ['Platform / standard', 'Loudness', 'True peak', 'What it is', 'Source']);
     for (const r of tbl().rows) assert.ok(r[4].length > 0, r[0]);
-    assert.match(fn('loudnorm', 'normalize').note ?? '', /As published by each platform; they change — check the platform’s current spec\./);
+    assert.match(fn('loudnorm', 'normalize').note ?? '', /Each figure comes from the source listed beside it\. Platforms change their figures, so check the platform’s current spec\./);
   });
   it('streaming levels are marked as playback levels, NOT mastering requirements', () => {
     for (const who of [/^Spotify$/, /^Apple Music$/, /^YouTube$/, /^Amazon Music$/, /^TIDAL$/]) assert.match(row(who)[3], /not a mastering requirement/);

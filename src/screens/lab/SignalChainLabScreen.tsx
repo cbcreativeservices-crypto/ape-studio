@@ -212,34 +212,34 @@ const eqNodeOn = (en: Record<number, boolean>) => !!(en[FX.eq] || en[LOW_CUT]);
 const SCENARIOS: { key: string; label: string; short: string; enable: number[]; sourceIdx: number; lesson: string; hot: number[] }[] = [
   {
     key: 'bass_comp', label: 'EQ BOOST → COMP', short: 'EQ→COMP', enable: [FX.eq, FX.comp], sourceIdx: 1, hot: [2],
-    lesson: 'The +9 dB low shelf feeds the compressor MORE bass — watch its GR rise: EQ before compression changes what the compressor reacts to. On the phone speaker most of the boosted bass is filtered out at the source, before the chain, to protect the speaker, so GR stays near 0 — use headphones with the volume turned down first, or set SOURCE to SINE 220.',
+    lesson: 'The +9 dB low shelf feeds the compressor MORE bass. Bypass EQ, then put it back in and watch COMP’s GR rise: EQ before compression changes what the compressor reacts to. On the phone speaker most of the boosted bass is filtered out at the source, before the chain, to protect the speaker, so GR stays near 0 — use headphones with the volume turned down first, or set SOURCE to SINE 220.',
   },
   {
     key: 'delay_reverb', label: 'DELAY → REVERB', short: 'DLY→REV', enable: [FX.delay, FX.reverb], sourceIdx: 0, hot: [7],
-    lesson: 'Each echo excites the reverb — repeats get washed into space. Reverb→delay would echo the WASH instead: order is a creative choice.',
+    lesson: 'Each echo goes into the reverb, so every repeat gets its own reverb tail. With the delay after the reverb, that whole tail would repeat instead. The order is a creative choice.',
   },
   {
     key: 'gate_click', label: 'GATE THE CLICK', short: 'GATE', enable: [FX.gate], sourceIdx: 0, hot: [3],
-    lesson: 'The gate opens on every hit and slams shut between — watch its GR drop to zero on each click and return in the silence.',
+    lesson: 'The gate opens on every click and slams shut in between. Watch its GR drop to zero on each click and come back in the silence.',
   },
   {
     // `short` keeps the button's own words (beginner audit 2026-11-14: SCENE
     // read "SQUASH" while the button said HOT INTO LIMITER).
     key: 'squash', label: 'HOT INTO LIMITER', short: 'HOT→LIMIT', enable: [FX.eq, FX.comp, FX.limiter], sourceIdx: 1, hot: [2, 9],
-    lesson: 'The +9 dB boost runs hot down the chain — watch BOTH meters share the work. If the limiter barely moves, the compressor got there first: gain-staging happening in order. On the phone speaker most of the boosted bass is filtered out at the source, before the chain, to protect the speaker, so both meters stay near 0 — use headphones with the volume turned down first, or set SOURCE to SINE 220.',
+    lesson: 'The +9 dB boost sends a hotter signal down the chain. Watch BOTH meters, COMP and LIMIT. If LIMIT barely moves, COMP has already turned the signal down, so LIMIT has little left to do. On the phone speaker most of the boosted bass is filtered out at the source, before the chain, to protect the speaker, so both meters stay near 0 — use headphones with the volume turned down first, or set SOURCE to SINE 220.',
   },
   {
     // All TEN units (LOW CUT joined 2026-11-22) — the name says FULL and the lesson says "the whole path
     // lit"; it used to light only six (Bug+Hater night I2-02).
     key: 'full', label: 'FULL CHAIN', short: 'FULL', enable: [LOW_CUT, FX.eq, FX.comp, FX.gate, FX.dist, FX.mod, FX.delay, FX.reverb, FX.stereo, FX.limiter], sourceIdx: 0, hot: [],
-    lesson: 'The whole path lit. Toggle modules one at a time — the difference between the sum and the parts IS the interaction.',
+    lesson: 'Every unit is switched in. Bypass modules one at a time and notice what changes in the sound and on the GR meters. That shows you how the units affect each other.',
   },
 ];
 
 const SOURCES: { label: string; short: string; gen: GenParams; srcKey: string; blurb: string }[] = [
   { label: 'CLICK 90', short: 'CLICK', gen: { mode: GEN_MODES.click, clickBpm: 90 }, srcKey: 'click', blurb: 'A dry click at 90 BPM — sharp and separate, so every echo and tail the chain adds is exposed.' },
-  { label: 'PINK NOISE', short: 'PINK', gen: { mode: GEN_MODES.pink }, srcKey: 'pink', blurb: 'Steady broadband noise — perfect for HEARING tone changes (EQ, damping) but it hides echoes.' },
-  { label: 'SINE 220', short: 'SINE', gen: { mode: GEN_MODES.sine, frequency: 220 }, srcKey: 'sine', blurb: 'One pure tone. Any new frequencies you hear were ADDED by the chain — distortion has nowhere to hide.' },
+  { label: 'PINK NOISE', short: 'PINK', gen: { mode: GEN_MODES.pink }, srcKey: 'pink', blurb: 'Steady noise with every frequency in it. It is good for HEARING what EQ changes, but it hides echoes.' },
+  { label: 'SINE 220', short: 'SINE', gen: { mode: GEN_MODES.sine, frequency: 220 }, srcKey: 'sine', blurb: 'One pure tone. Any new frequencies you hear were ADDED by the chain, so distortion is easy to hear.' },
 ];
 
 /** Recognition checks (learning pass 2026-08-31): the lab had ZERO retrieval —
@@ -259,8 +259,8 @@ const CHAIN_CHECKS: CheckSpec[] = [
       2: 'A boost adds level, so the compressor sees MORE, not less.',
     },
     reveal:
-      'The compressor only knows what it is fed. Boost bass first and the compressor clamps on every bass note — the EQ\u2019s tone change becomes a dynamics change too. That is why order matters.',
-    wrongHint: 'Run EQ BOOST \u2192 COMP and watch the COMP meter as the chain lights.',
+      'The compressor reacts to whatever reaches it. Boost the bass first and it turns the level down on every bass note, so the EQ\u2019s tone change becomes a change in dynamics too. That is why order matters.',
+    wrongHint: 'Run EQ BOOST \u2192 COMP and tap ▶. Then bypass EQ and watch the COMP meter.',
   },
   {
     question: 'Where does a brickwall limiter belong in the chain?',
@@ -275,24 +275,24 @@ const CHAIN_CHECKS: CheckSpec[] = [
       1: 'The effects after it can still add level, so the ceiling would not hold.',
     },
     reveal:
-      'The limiter is the output ceiling: it must see everything — every boost, echo and tail — or something can still sneak past it. Anything after the limiter can exceed the ceiling it just enforced.',
-    wrongHint: 'What could get louder AFTER the limiter if anything ran downstream of it?',
+      'The limiter sets the output ceiling, so every boost, echo and tail has to pass through it. Anything placed after the limiter can push the level back over that ceiling.',
+    wrongHint: 'If another unit came AFTER the limiter, what could it do to the level?',
   },
   {
     question: 'DELAY \u2192 REVERB and REVERB \u2192 DELAY sound different. Why?',
     options: [
       'They don\u2019t — both add the same two effects',
-      'Delay\u2192reverb blurs each echo; reverb\u2192delay repeats the wash',
+      'Delay\u2192reverb blurs each echo; reverb\u2192delay repeats the tail',
       'Reverb always has to come last in any chain',
     ],
     correctIdx: 1,
     why: {
-      0: 'Same two units, different order: each one processes what the other hands it.',
+      0: 'Same two units, different order: the second one always processes what the first one hands it.',
       2: 'Order is a creative choice; there is no rule that reverb always goes last.',
     },
     reveal:
-      'Each stage processes what the previous stage hands it. Echoes INTO the reverb = every repeat gets its own tail. Reverb INTO the delay = the whole wash repeats. Neither is wrong — it is a creative choice you make by ordering.',
-    wrongHint: 'Run DELAY \u2192 REVERB on the click, then imagine feeding the wash back through the delay.',
+      'Each stage processes what the previous stage hands it. When echoes go INTO the reverb, every repeat gets its own tail. When reverb goes INTO the delay, the whole reverb tail repeats. Neither is wrong: the order is a creative choice.',
+    wrongHint: 'Run DELAY \u2192 REVERB on the click, then imagine the delay coming second and repeating the whole reverb tail.',
   },
 ];
 
@@ -499,7 +499,7 @@ export function SignalChainLabScreen() {
       title="SIGNAL CHAIN BUILDER"
       subtitle="Effects interact"
       intro={getLabLesson('chain').whatItIs}
-      exploreCaption="Tap modules in or out of the chain — or start from a scenario that demonstrates a signature interaction."
+      exploreCaption="Tap modules in or out of the chain, or start from a scenario that shows how the units affect each other."
       // Screen Guide (2026-10-31): the ⓘ explains the tab on screen (EXPLORE
       // rack, LEARN reading page). A CONCEPT lab — its GR numbers are this
       // engine's own exact gain reduction on a synthetic test source, nothing
@@ -525,7 +525,7 @@ export function SignalChainLabScreen() {
           // Ten units are four rows of three (LOW CUT joined 2026-11-22): one more row than 'L' holds.
           phoneHeight: 310,
           // S3's plain model note (phase 3, owner decision 3), not an all-caps badge.
-          modelNote: 'Each unit runs lab-default settings; the GR meters are measured live.',
+          modelNote: 'Each unit uses fixed teaching settings; the GR meters are measured live.',
           // Silent learner (phase 2, S3): the lab's own line, true here: every
           // step can be read with sound off, and ▶ gives the GR numbers.
           soundOffLine: 'Sound off? Every step still works: build the chain, then tap ▶ for the GR numbers each unit would show.',
@@ -651,14 +651,14 @@ export function SignalChainLabScreen() {
           is the caption above LAB NOTES. */}
       <CollapsibleSection title="ABOUT THIS RACK’S SETTINGS AND ORDER" startOpen={false}>
         <Text style={styles.caption}>
-          Modules run their lab-default teaching settings — each module’s full controls live in its
-          own lab. The order is this rack’s fixed order, not a universal one; WHY order matters is in the ⓘ mistakes.
+          Each module uses fixed teaching settings. You will find its full controls in its
+          own lab. The order is this rack’s fixed order, not a universal one; COMMON MISTAKES in the ⓘ GUIDED LESSON explains WHY order matters.
           LOW CUT comes first, where engineers usually put it: it clears rumble below 80 Hz before any later unit
           reacts to it. On the phone speaker the deep bass is already cut before the chain, so LOW CUT changes
           little there; use headphones with the volume turned down first. One
-          honest quirk: this rack runs COMP before GATE, while on a real console you
-          would usually gate FIRST, so the compressor doesn’t lift the noise the gate is there to remove — the mistakes list
-          explains. The limiter’s ceiling is set LOW (−25 dB) on purpose, so it has work to do on
+          thing is unusual: this rack runs COMP before GATE. On a real mixer you
+          would usually gate FIRST, so the compressor doesn’t lift the noise the gate is there to remove. COMMON MISTAKES
+          explains this too. The limiter’s ceiling is set LOW (−25 dB) on purpose, so it has work to do on
           this −20 dB test source; a real output ceiling sits just under full scale (commonly
           around −1 dBTP).
         </Text>
@@ -679,8 +679,8 @@ export function SignalChainLabScreen() {
         // learner made it theirs (learning pass 2026-08-31). NEW COPY — owner
         // review.
         <Text style={styles.scenarioLesson}>
-          Your own chain — toggle ONE module at a time and watch what the GR meters (and your ears)
-          say changed.
+          This is your own chain. Toggle ONE module at a time, watch the GR meters and listen for
+          what changed.
         </Text>
       ) : null}
 
@@ -690,7 +690,7 @@ export function SignalChainLabScreen() {
             <Text style={styles.caption}>
               {`${SOURCES[sourceIdx].label.toLowerCase()} → ${
                 MODULES.filter((m) => enabled[m.id]).map((m) => m.label.toLowerCase()).join(' → ') || '(nothing)'
-              } → output. Toggle modules while it plays (header ▶).`}
+              } → output. Tap ▶ in the header, then toggle modules while the chain plays.`}
             </Text>
             {genError ? <Text style={styles.error}>{genError}</Text> : null}
           </>

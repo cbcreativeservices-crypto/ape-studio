@@ -62,8 +62,8 @@ type PageFn = (p: PageProps) => ReactNode;
 
 function B15Meet(p: PageProps) {
   const { lesson, journey } = p;
-  const tour = usePlanTourStep({ sports: TRACK_GYM_COMBAT, title: 'The venues', prompt: 'Step through LAYER on each SPORT: where the action is, what stays clear, the routes people need, the places a mic may be approved, and what nothing may be attached to.', a11yLead: 'A plan of' });
-  const range = useRangeStep({ scene: PRACTICE_SMALL, from: PS.M1, fromH: PS.h, fromLabel: 'M1', prediction: lesson.predictions.meet, prompt: 'Step through TARGET: one equipment area, three source points on the walk — each a different range and angle.' });
+  const tour = usePlanTourStep({ sports: TRACK_GYM_COMBAT, title: 'The venues', prompt: 'Step through LAYER on each SPORT: where the action is, what stays clear, the routes people need, the places a mic may be approved, and the parts where nothing may be attached.', a11yLead: 'A plan of the venue:' });
+  const range = useRangeStep({ scene: PRACTICE_SMALL, from: PS.M1, fromH: PS.h, fromLabel: 'M1', prediction: lesson.predictions.meet, prompt: 'Step through TARGET: one equipment area and three source points on the walk. Compare the range and the angle to each one.' });
   const box = PRACTICE_SMALL.frame;
   const steps: MikingStep[] = [
     startStep(lesson, journey, '', { ownIntro: true }),
@@ -92,10 +92,10 @@ function B15Meet(p: PageProps) {
 const ROWS = [SPORTS_SAFETY.approval, SPORTS_SAFETY.play, SPORTS_SAFETY.protective, SPORTS_SAFETY.lightning, SPORTS_SAFETY.weather, SPORTS_SAFETY.hearing, SPORTS_SAFETY.feedback, SPORTS_SAFETY.withdraw];
 
 function B15Setups(p: PageProps) {
-  const setups = useSetupsStep({ p, scene: PRACTICE_SMALL, setups: B15_SETUPS, prompt: 'Step through SETUP. Each mic is drawn at its approved place with its aim and the range to its source point; the corner box shows the mic itself at its height.' });
+  const setups = useSetupsStep({ p, scene: PRACTICE_SMALL, setups: B15_SETUPS, prompt: 'Step through SETUP. Each mic is drawn at its approved place with its aim. In the practice room you also see the range to its source point, and the corner box shows the mic itself at its height.' });
   const steps: MikingStep[] = [
     setups,
-    hearsStep(p.lesson, 'An action mic hears whatever sits on its axis and reaches its place. These decide where it goes and what covers the rest:'),
+    hearsStep(p.lesson, 'An action mic picks up whatever is on its axis, along with other sound that reaches it. The things below decide where the mic goes and what has to cover the sounds it misses:'),
     beforeStep(p, ROWS, <Note tone="warn">Never stand near a start device, a bell or a loudspeaker just to get a stronger signal — and never ask for hard landings, punches or throws to test a mic.</Note>),
   ];
   return <PageSteps steps={steps} />;
@@ -108,17 +108,17 @@ const GYM = sportPlan('gymnastics');
 const RS = BOX.footprints.find((f) => f.id === 'rs1')!.rect;
 const CORNER = GYM.footprints.find((f) => f.id === 'corner')!.rect;
 const METHODS_RAW: Method[] = [
-  { id: 'fixed', label: 'A fixed directional', short: 'FIXED', gives: 'Repeatable detail at one chosen region — a start group, a landing area, a ring sector.', limit: 'Its rejection depends on frequency, not a universal reach. Aim at the source’s real height, and check the near, middle and far points and what its rear hears.', mics: [SG_B], note: 'Compare it with a compact directional from the same place, especially in a reflective arena.' },
-  { id: 'compact', label: 'A compact directional', short: 'COMPACT', gives: 'Broader aim tolerance than many shotguns: kinder to a source that moves.', limit: 'More of the room and the crowd with it.', mics: [CMP_B], note: 'An indoor arena does not rule out either mic: the room and the motion decide.' },
-  { id: 'boundary', label: 'A boundary mic on a hard surface', short: 'BOUNDARY', gives: 'An airborne floor perspective, where a large, flat, hard surface is expressly approved.', limit: 'A soft mat, or a raised or small surface, does not give it the geometry it is built for.', mics: [BND_M1], note: 'Log the surface, the height and the distance; a soft mat is not its surface.' },
-  { id: 'plant', label: 'An approved low plant', short: 'PLANT', gives: 'Local apparatus or ring detail — only where the whole installation is expressly approved.', limit: 'A rigid mount carries the structure’s rattles and rumble; a small capsule does not make an attachment safe.', mics: [{ id: 'pl', kind: 'compact', label: 'low plant', at: { x: (RS.x0 + RS.x1) / 2, y: (RS.y0 + RS.y1) / 2 }, h: 0.8, aimAt: p2(1.2, 3.05), aimH: 0.9, pattern: 'supercardioid' }], scene: BOX, box: { x0: -9, y0: -7, x1: 12, y1: 12 }, note: 'Separate approval, retention and a vibration test — and a contact sensor is a different path again, not a stand-in for air.' },
-  { id: 'ambience', label: 'Mono or stereo ambience', short: 'AMBIENCE', gives: 'The venue and its continuity when detail is blocked — the bed every detail feed sits on.', limit: 'Nearby spectators or the PA can dominate it; stereo still has to work in mono.', mics: [{ id: 'amb', kind: 'xy', label: 'stereo pair', at: { x: (CORNER.x0 + CORNER.x1) / 2, y: (CORNER.y0 + CORNER.y1) / 2 }, h: 1.6, aimAt: p2(6, 6), aimH: 1.2, pattern: 'cardioid' }], scene: GYM, box: { x0: -5, y0: -5, x1: 20, y1: 16 }, note: 'Choose a perspective, not a mic count: one useful detail sector and the ambience first.' },
+  { id: 'fixed', label: 'A fixed directional mic', short: 'FIXED', gives: 'Repeatable detail at one chosen region — a start group, a landing area, a ring sector.', limit: 'How well it rejects sound depends on frequency, and it has no fixed reach. Aim at the source’s real height, and check the near, middle and far points and what the mic picks up from behind.', mics: [SG_B], note: 'Compare it with a compact directional from the same place, especially in a reflective arena.' },
+  { id: 'compact', label: 'A compact directional mic', short: 'COMPACT', gives: 'The aim can be less exact than with many shotguns, so a moving source is easier to cover.', limit: 'It also picks up more of the room and the crowd.', mics: [CMP_B], note: 'An indoor arena does not rule out a compact directional mic or a shotgun: the room and the motion decide.' },
+  { id: 'boundary', label: 'A boundary mic on a hard surface', short: 'BOUNDARY', gives: 'Sound in the air, heard from floor level, where a large, flat, hard surface is expressly approved.', limit: 'This mic is not built to work on a soft mat, or on a raised or small surface.', mics: [BND_M1], note: 'Log the surface, the height and the distance. A soft mat is the wrong surface for this mic.' },
+  { id: 'plant', label: 'An approved low plant', short: 'PLANT', gives: 'Close detail from the apparatus or the ring — only where the whole installation is expressly approved.', limit: 'A rigid mount carries the structure’s rattles and rumble; a small capsule does not make an attachment safe.', mics: [{ id: 'pl', kind: 'compact', label: 'low plant', at: { x: (RS.x0 + RS.x1) / 2, y: (RS.y0 + RS.y1) / 2 }, h: 0.8, aimAt: p2(1.2, 3.05), aimH: 0.9, pattern: 'supercardioid' }], scene: BOX, box: { x0: -9, y0: -7, x1: 12, y1: 12 }, note: 'It needs its own approval, a secure way to hold it in place (retention) and a vibration test. A contact sensor works in another way: it picks up vibration, so it does not replace a mic that hears sound through the air.' },
+  { id: 'ambience', label: 'Mono or stereo ambience', short: 'AMBIENCE', gives: 'The steady sound of the venue, even when detail is blocked — the bed every detail feed sits on.', limit: 'Nearby spectators or the PA can dominate it; stereo still has to work in mono.', mics: [{ id: 'amb', kind: 'xy', label: 'stereo pair', at: { x: (CORNER.x0 + CORNER.x1) / 2, y: (CORNER.y0 + CORNER.y1) / 2 }, h: 1.6, aimAt: p2(6, 6), aimH: 1.2, pattern: 'cardioid' }], scene: GYM, box: { x0: -5, y0: -5, x1: 20, y1: 16 }, note: 'Choose the perspective first, then the number of mics. Start with one useful detail sector and the ambience.' },
 ];
 /** A method drawn on a venue outline shows no close-up (its height is a drawing default); the hydrophone keeps its section, beside the plan. */
 const METHODS: Method[] = METHODS_RAW.map((m) => (!m.scene ? m : m.mics[0]?.kind === 'hydrophone' ? { ...m, box: withInsetRoom(m.box ?? m.scene.frame) } : { ...m, noCloseUp: true }));
 
 function B15Microphone(p: PageProps) {
-  const methods = useMethodsStep({ scene: PRACTICE_SMALL, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD: what it gives, and what limits it.', done: 'Fixed detail favors a place, ambience favors continuity, and air and structure are different paths. Start with one useful sector and the ambience; add a channel only for a gap you can name.' });
+  const methods = useMethodsStep({ scene: PRACTICE_SMALL, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD to see what it gives and what limits it.', done: 'A fixed detail mic covers one place, ambience keeps the venue’s sound steady, and sound through the air and vibration through a structure are different paths. Start with one useful sector and the ambience; add a channel only for a gap you can name.' });
   return <PageSteps steps={[methods, checkStep(p, 'microphone')]} />;
 }
 
@@ -128,13 +128,13 @@ function B15Placement(p: PageProps) {
   const worked = useWorkedStep({
     scene: PRACTICE_SMALL,
     mic: SG_B,
-    title: 'a short shotgun at M1 on B',
+    title: 'a short shotgun at M1, aimed at B',
     pieces: [
       { key: 'WHERE', value: 'M1', title: 'WHERE TO BEGIN', text: 'In equipment area M1, 2 m to one side of B — the stand, the cable loop and the windshield all inside the area, none reaching into the walking path.' },
       { key: 'HEIGHT', value: '≈ 1 m', title: 'THE HEIGHT', text: 'The capsule about 1 m up, at the gentle clap’s height. Log it; the range is measured to the source’s own height.' },
       { key: 'AIM', value: 'ON B', title: 'THE AIM', text: 'The axis on B. A and C lie 45° to either side: farther, and off the axis.' },
       { key: 'RANGE', value: '2.0 m', title: 'THE RANGE', text: 'About 2 m to B, about 2.83 m to A and C — the lesson’s own layout. Keep the gain fixed through A, B and C.' },
-      { key: 'CLEAR', value: 'IN AREA', title: 'CLEARANCE', text: 'Nothing in the walking path or its clearance; the way out behind clear.' },
+      { key: 'CLEAR', value: 'IN AREA', title: 'CLEARANCE', text: 'Nothing stands in the walking path or its clearance, and the way out stays clear.' },
     ],
   });
   const place = usePlacementStep({
@@ -151,7 +151,7 @@ function B15Placement(p: PageProps) {
     ...placementLearnStep(
       p,
       'After our research, each blue starting point is where we suggest you begin — from the approved equipment area, the axis on a named source point, at a height you log. They are starting points, not rules: compare one change at a time — aim, height, pattern, range — and use your ears. Experimentation is encouraged.',
-      'For a real event, replace these practice distances with the approved survey: never carry them into a live venue, and never move toward the action to get closer.',
+      'For a real event, replace these practice distances with the ones in the approved survey. Never carry the practice distances into a live venue, and never move toward the action to get closer.',
     ),
   ];
   return <PageSteps steps={steps} />;
@@ -198,7 +198,7 @@ function B15Context(p: PageProps) {
         label: 'CUE FEED',
         options: [
           { id: 'own', label: 'On its own input', blurb: 'The authorized start-cue feed comes in on its own line input, to the program and the recording.', sends: {} },
-          { id: 'none', label: 'Left to the action mic', blurb: 'No cue feed: the cue reaches the program only as whatever the action mic hears of it.', sends: { cue: [] } },
+          { id: 'none', label: 'Left to the action mic', blurb: 'No cue feed: the program gets only what the action mic picks up of the cue.', sends: { cue: [] } },
         ],
       },
       {
@@ -216,8 +216,8 @@ function B15Context(p: PageProps) {
       done: 'The cue arrives on its own controllable input, the action and the ambience reach the program and the recording, and nothing loops through the PA: a clean plan.',
     },
     points: [
-      { title: 'A SUPPLIED CUE IS ITS OWN INPUT', text: 'An authorized production feed of the start cue or the routine’s music is separate from the action mic: check its level, its delay against the room and its rights with the timing or presentation team. It is never an official timing record — and the start and timing systems are never split, patched or loaded for audio.' },
-      { title: 'ACTION AND CROWD STAY OFF THE PA', text: 'Action and crowd mics generally need no reinforcement in the venue. Route to the PA only what is asked for, reviewed by the venue engineer — never just to see whether it feeds back.' },
+      { title: 'A SUPPLIED CUE IS ITS OWN INPUT', text: 'An authorized production feed of the start cue or the routine’s music is separate from the action mic. With the timing or presentation team, check its level, its delay compared with the room sound, and your right to use it. It is never an official timing record — and the start and timing systems are never split, patched or loaded for audio.' },
+      { title: 'ACTION AND CROWD STAY OFF THE PA', text: 'Action and crowd mics generally need no reinforcement in the venue. Route to the PA only what is asked for and reviewed by the venue engineer — never just to see whether it feeds back.' },
     ],
   });
   return <PageSteps steps={[coverage, plant, headroom, routing, checkStep(p, 'context')]} />;
@@ -234,7 +234,7 @@ function B15TwoMic(p: PageProps) {
     onInteractive: p.onInteractive,
     done: p.interactiveDone.has('polarityVsDelay'),
     prediction: p.lesson.predictions.twoMic,
-    intro: 'M2 at its place and M1 moved to its farther place: walk the source from A to C (WALK) — the two mics hear it at different times. Flip the POLARITY of the second mic, M1, both ways and watch which readouts change.',
+    intro: 'MIC A is at M2, and MIC B is at M1’s farther place. Use WALK to move the source from A to C: the two mics hear it at different times. Flip the POLARITY of MIC B both ways and watch which readouts change.',
   });
   return <PageSteps steps={[overlap, checkStep(p, 'twoMic')]} />;
 }

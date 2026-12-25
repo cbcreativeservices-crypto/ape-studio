@@ -55,13 +55,13 @@ const CHECK: CheckSpec = {
   ],
   correctIdx: 1,
   reveal:
-    'Relative balance can end up similar — but boosting everything around a problem raises the whole signal (headroom, noise, gain staging), while a targeted cut removes only the excess. Sometimes cutting is more effective; boosting is still a legitimate tool.',
+    'Relative balance can end up similar — but boosting everything around a problem raises the whole signal, which uses up headroom, raises the noise too and makes gain staging harder, while a targeted cut removes only the excess. Sometimes cutting is more effective; boosting is still a legitimate tool.',
   // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
   why: {
-    0: 'The balance can look alike, but read the overall-shift readout under the graph for each strategy.',
+    0: 'The balance can look alike, but read the overall-shift readout above the graph for each strategy.',
     2: 'The cut touched only the region around 250 Hz; the rest of the low end is still there on the graph.',
   },
-  wrongHint: 'Look at the overall-shift readout under the graph.',
+  wrongHint: 'Look at the overall-shift readout above the graph.',
 };
 
 export function EqChallengesModule(p: EqModuleComponentProps) {
@@ -122,7 +122,7 @@ export function EqChallengesModule(p: EqModuleComponentProps) {
   return (
     <View style={styles.root}>
       <GlossaryText style={styles.body}>
-        This signal has an EXCESSIVE 250 Hz region (bold line vs the dim healthy reference). Goal:
+        This signal has TOO MUCH energy around 250 Hz (bold line) compared with the healthy reference (dim line). Goal:
         reduce it. Try both strategies and compare what else changes.
       </GlossaryText>
 
@@ -170,30 +170,30 @@ export function EqChallengesModule(p: EqModuleComponentProps) {
         <View style={styles.compareCol}>
           <Text style={styles.compareHead}>CUT −6 @ 250 Hz</Text>
           <Text style={styles.compareLine}>• Removes only the excess</Text>
-          <Text style={styles.compareLine}>• Overall level ~unchanged</Text>
+          <Text style={styles.compareLine}>• Overall level barely changes</Text>
           <Text style={styles.compareLine}>• One move, surgical</Text>
         </View>
         <View style={styles.compareCol}>
           <Text style={styles.compareHead}>BOOST +6 AROUND IT</Text>
-          <Text style={styles.compareLine}>• Balance improves relatively</Text>
+          <Text style={styles.compareLine}>• Relative balance improves</Text>
           <Text style={styles.compareLine}>• Whole signal gets louder</Text>
           <Text style={styles.compareLine}>
-            • Costs headroom and complicates gain staging — the louder signal leaves less headroom into the next stage
+            • Makes gain staging harder: the louder signal leaves less headroom at the next stage
           </Text>
         </View>
       </View>
 
       <Text style={styles.caption}>
-        EQ is fundamentally about changing spectral balance. Sometimes cutting the unwanted region
+        EQ changes the balance between frequencies. Sometimes cutting the unwanted region
         is more effective than boosting everything around it — but boosting is not inherently
-        wrong. Choose deliberately.
+        wrong. Pick the one that suits the sound.
       </Text>
 
       {/* Work done (phase 3, owner's decision 1): this module counts when its check is answered right. */}
       <CheckQuestion spec={CHECK} onSolved={p.onDone} />
 
       <Text style={styles.caption}>
-        More challenges live inside the lab: FLAT → SMOOTH → JAGGED (in “What a Graphic EQ
+        You will find more challenges in this lab: FLAT → SMOOTH → JAGGED (in “What a Graphic EQ
         Really Does”) and the five Fix-the-Signal scenarios.
       </Text>
     </View>

@@ -11,6 +11,7 @@
  *  - R3-SS-03: the LEARN "digital" row names AES3's own cable.
  *  - R3-SS-04: BUILD feed tags sit clear of every cable lane in every
  *    reference build, on a dark keyline plate.
+ * wording updated 2026-12-24, text audit
  */
 import './_mikingTsxLoader.ts';
 import { describe, it } from 'node:test';
@@ -135,10 +136,10 @@ describe('R3-SS-02: fills and delays on their own feeds, their own side', () => 
     assert.match(why(delayOnFills), /A delay speaker takes its own side’s main or MONO — the processor gives it its own level and delay\. Matrix 2 belongs to the front fills/);
     const leftFillOnRight = repoint(s, 'frontFillL', 'mainR');
     assert.deepEqual(grade('outdoor', leftFillOnRight, cs).unmet, ['feeds']);
-    assert.match(why(leftFillOnRight), /A front fill needs its own level and delay.*A left fill belongs on the left side\./);
+    assert.match(why(leftFillOnRight), /A front fill needs its own level and delay.*For a left fill, that is the left main\./);
     assert.deepEqual(grade('outdoor', repoint(s, 'frontFillL', 'mainL'), cs).unmet, []);
     assert.deepEqual(grade('outdoor', repoint(s, 'delayR', 'mainMono'), cs).unmet, []);
-    assert.match(cap('outdoor').requirements.find((r) => r.id === 'feeds')!.text, /each front fill on Matrix 2, MONO or its own side’s main; each delay on its own side’s main or MONO/);
+    assert.match(cap('outdoor').requirements.find((r) => r.id === 'feeds')!.text, /each front fill on Matrix 2, MAIN MONO or its own side’s main; each delay on its own side’s main or MAIN MONO/);
   });
 });
 

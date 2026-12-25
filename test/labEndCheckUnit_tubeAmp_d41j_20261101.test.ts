@@ -14,6 +14,7 @@
  * Cymatics (title "ALL MODULES OPENED", never LAB COMPLETE) and Smart
  * Processors (a hub with no end screen) are not changed here.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -104,7 +105,8 @@ describe('Amp: the understanding check joins the modules and the final', () => {
   it('the end guide says so', async () => {
     const { AMP_END_GUIDE } = await import('../src/screens/lab/amp/ampScreenGuides.ts');
     // Wording from the Guided Lessons return (2026-11-08); the facts are unchanged.
-    assert.match(AMP_END_GUIDE.seeing.join(' '), /CHECK row for Check your understanding\. LAB COMPLETE appears only when all are done, including a passed check/);
+    assert.match(AMP_END_GUIDE.seeing.join(' '), /CHECK row for Check your understanding\. LAB COMPLETE appears only when everything on the list is done, including the check\./);
+    assert.match(AMP_END_GUIDE.seeing.join(' '), /CHECK YOUR UNDERSTANDING, the lab menu’s quiz\. You need to pass it to complete the lab\./);
     assert.match(AMP_END_GUIDE.control.join(' '), /the Check your understanding row scrolls to the check on this screen/); // D41 K6
     assert.match(AMP_END_GUIDE.changes.join(' '), /RESET LAB PROGRESS keeps it passed/);
   });

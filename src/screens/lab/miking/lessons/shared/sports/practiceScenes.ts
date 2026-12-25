@@ -110,7 +110,7 @@ export const PRACTICE_FIELD: VenueScene = {
   keepClear: [
     {
       id: 'offset',
-      label: 'the 6 m practice offset',
+      label: 'the practice offset',
       short: 'KEEP CLEAR',
       poly: [p2(-2, PF_CREW.y1), p2(32, PF_CREW.y1), p2(32, 0), p2(-2, 0)],
       basis: 'lesson',

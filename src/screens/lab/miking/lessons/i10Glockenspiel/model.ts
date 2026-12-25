@@ -26,12 +26,12 @@ export const GLOCK_FAM: MalletFamily = {
   roles: {
     naturals: 'Steel bars, all the same width, nearest the player. A hard mallet strikes; the bar rings bright and long.',
     accidentals: 'The sharps and flats in the far row, a little higher — laid out like the piano’s black keys.',
-    resonators: 'Short tubes under the naturals and under only the sharps and flats that need one, open at the top and closed at the bottom. The highest are barely longer than a fingertip.',
-    cords: 'The bars hang on strings through holes drilled in their sides, at their still points. Nothing clamps to a bar or a damper.',
+    resonators: 'Short tubes under the naturals, and under the sharps and flats that need one. They are open at the top and closed at the bottom. The tubes for the highest notes are barely longer than a fingertip.',
+    cords: 'The bars hang on strings through holes drilled in their sides, at the still points, which barely move when the bar rings. Never clamp anything to a bar or a damper.',
     frame: 'The frame and its legs: a gas spring sets the height. Never strike or open the gas spring; lower the instrument before it is rolled.',
-    damper: 'A damper under the bars, worked by the pedal: up, it stops the notes; down, they ring.',
+    damper: 'A damper under the bars, worked by the pedal. With the pedal up, it stops the notes; with the pedal down, they ring.',
     pedal: 'The damper pedal at the player’s feet — the player’s space. Keep stand legs and cables away from it.',
-    case: 'A wooden case that holds the bars: its box can be the resonating chamber. It sits on a table — not a mic mount.',
+    case: 'A wooden case that holds the bars: its box can be the resonating chamber. It sits on a table. It is not a mic mount.',
     lid: 'The lid, open and standing behind the bars on the audience side. Nobody props or moves it for a mic without the owner’s agreement.',
     table: 'The table under the case: it must be stable and level.',
   },
@@ -57,7 +57,7 @@ export const GLOCK_ZONES: DocumentedZone[] = [
     words: {
       label: 'Higher, slightly toward the audience',
       band: 'Start about 45–60 cm (1½–2 ft) from the bars, above them and a little toward the audience side, aimed down across the bars the part plays.',
-      tendency: 'The higher, more integrated view of a bright instrument: pitched body and ring with less click, and more of the room.',
+      tendency: 'On this bright instrument, a higher mic blends more of the keyboard: more pitch and ring, less click, and more of the room.',
       checks: ['The whole mallet arc and the damping hand, through the passage', 'Pitch and ring on the lowest and highest notes', 'The full decay, not cut off'],
     },
   }),
@@ -77,7 +77,7 @@ export const GLOCK_ZONES: DocumentedZone[] = [
       label: 'Closer, slightly toward the audience',
       band: 'Start about 30–45 cm (1–1½ ft) from the bars, above them and a little toward the audience side, aimed down across the played bars — only where every stroke clears it.',
       tendency: 'A closer, more immediate view: more attack and less of the room, and it can favor one area of the keyboard. Compare it with the higher view at matched level.',
-      checks: ['The strongest stroke and the damping hand clear it', 'Click against pitch', 'An even run from the lowest to the highest note'],
+      checks: ['The strongest stroke and the damping hand clear it', 'The balance of click and pitch', 'An even run from the lowest to the highest note'],
     },
   }),
   slantZone(GLOCK_FAM, {
@@ -94,8 +94,8 @@ export const GLOCK_ZONES: DocumentedZone[] = [
     words: {
       label: 'A safe lateral angle — audience side',
       band: 'To compare: lower and farther toward the audience, about 40–70 cm (1¼–2¼ ft) from the bars at a slant, aimed back across them.',
-      tendency: 'An oblique view across the bars: tends to soften the attack. Compare it with the higher view at matched level.',
-      checks: ['The player’s and conductor’s sightlines', 'Click against pitch', 'Neighbors and monitors in the pickup'],
+      tendency: 'A slanted view across the bars tends to soften the attack. Compare it with the higher view at matched level.',
+      checks: ['The player’s and conductor’s sightlines', 'The balance of click and pitch', 'Neighbors and monitors in the pickup'],
     },
   }),
 ];

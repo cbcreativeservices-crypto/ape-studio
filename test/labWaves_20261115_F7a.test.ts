@@ -7,6 +7,7 @@
  *
  * Every test here would have failed before its change.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -98,15 +99,15 @@ describe('ST-01 / ST-04 · Stereo Imaging says MONO CHECK everywhere and starts 
     const st = checks.slice(checks.indexOf('const STEREO'), checks.indexOf('const BINAURAL'));
     assert.doesNotMatch(st, /MONO-FOLD/);
   });
-  it('ST-04: the start opens on WIDTH (no ▶ first) and names MONO CHECK as how a phone speaker hears the mix', async () => {
+  it('ST-04: the start opens on WIDTH (no ▶ first) and names MONO CHECK as how a phone speaker plays the mix', async () => {
     const { STEREO_SCREEN_GUIDES } = await import('../src/screens/lab/stereoScreenGuides.ts');
     const start = STEREO_SCREEN_GUIDES.explore.intro!.start;
     assert.match(start, /^Drag WIDTH/);
     assert.doesNotMatch(start, /▶/);
-    assert.match(start, /MONO CHECK on: that is how a phone speaker hears your mix/);
+    assert.match(start, /MONO CHECK on: the two traces merge into one line\. That is how a phone speaker plays your mix/);
     assert.ok(start.split(/\s+/).length <= 40);
     // …and the reason sits on the control itself, as the ON choice's one-line meaning
-    assert.match(STEREO, /\{ label: 'ON', value: 1, blurb: 'Left and right are added into one, the way a phone speaker hears your mix\.' \}/);
+    assert.match(STEREO, /\{ label: 'ON', value: 1, blurb: 'Left and right are added into one, the way a phone speaker plays your mix\.' \}/);
   });
 });
 
@@ -250,9 +251,9 @@ describe('EQL-01/02/03/05 · EQ Lab: beginner page first, primer announced, plai
     assert.equal(EQ_MODULES[9].id, 'graphic');
     assert.equal(EQ_MODULES[10].id, 'liveEq');
   });
-  // Checker fix: the primer also gates tools (SPL Meter, RTA…), so it says "what you chose", not "your lesson".
-  it('EQL-02: the primer says it is one time, about a minute, and what you chose opens right after', () => {
-    assert.match(code('src/screens/lab/amplitude/AmplitudeOrientation.tsx'), /const GATE_INTRO =\s*'A one-time stop, about a minute: the color language our audio visualizers use\. What you chose opens right after\.';/);
+  // Checker fix: the primer also gates tools (SPL Meter, RTA…), so it says "the screen you chose", not "your lesson".
+  it('EQL-02: the primer says it is one time, about a minute, and the screen you chose opens next', () => {
+    assert.match(code('src/screens/lab/amplitude/AmplitudeOrientation.tsx'), /const GATE_INTRO =\s*'A one-time stop, about a minute: learn the color language our audio visualizers use, and then the screen you chose opens\.';/);
   });
   it('EQL-03: no "Butterworth"/"poles" in module 7, PHASE explained in module 10, no "COMB" or "FFT" in module 11', () => {
     const fs = code('src/screens/lab/eq/modules/FilterSlopes.tsx');

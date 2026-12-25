@@ -26,7 +26,7 @@ import type { EwGuide } from '../ewWalk';
 /** pages/electronicsGuides.ts EW_END_NEXT and EW_FREE_PLAY, word for word (the test pins the match). Copied, not
  *  imported (an import back would be a cycle once the lead registers GUIDE_06). */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   clipRef: { rule: { param: 'clip', eq: 'reference' }, hint: 'First, tap CLIP and pick REFERENCE.' },
@@ -43,7 +43,7 @@ const K = {
 const FINISH_06: GuideFinish = {
   walkIntro: {
     learn: 'How an oscilloscope draws a signal over time, and how its settings change what it shows.',
-    next: 'You’ll size a wave on the screen, shift it, then match the probe and load the generator.',
+    next: 'You’ll size a wave on the screen, shift it, then match the scope to the probe and connect a load to the generator.',
   },
   abbreviations: {
     RMS: 'root mean square',
@@ -100,14 +100,14 @@ export const GUIDE_06: EwGuide = {
     // 3 + 1 + 3 lines, 138 px, and still 7 lines at 300 px wide.
     seeing: [
       'The scope screen: 10 divisions across by 8 up, and the trace of CH1 (channel 1, the scope input the probe feeds), its 0 V at the flag marked 1.',
-      'Under the screen: time base, coupling, scope factor.',
-      'Below, the hookup: OUTPUT of G to the probe tip, the probe’s factor beside it, REFERENCE to the clip, and the 50 Ω load, dim, lead dashed, while LOAD is OPEN.',
+      'Under it: TIME / DIV, coupling and the scope’s setting.',
+      'Below, OUTPUT of G goes to the probe tip, marked with its factor, and REFERENCE to the clip. The 50 Ω load is dim, its lead dashed, while LOAD is OPEN.',
     ],
     control: [
       'TIME / DIV and VOLTS / DIV: what one division across and one division up stand for.',
       'OFFSET: 0 V or +2 V added to the wave. COUPLING: DC shows everything, AC only the changing part.',
       'PROBE / SCOPE SET: the probe’s factor and the scope’s setting. LOAD: OPEN or 50 Ω.',
-      'CLIP: REFERENCE, or OUTPUT, which the bench refuses with no trace until CLIP is back on REFERENCE.',
+      'CLIP: REFERENCE or OUTPUT. The bench refuses OUTPUT and shows no trace until CLIP is back on REFERENCE.',
     ],
     changes: [
       'A smaller TIME / DIV spreads a cycle wider; a smaller VOLTS / DIV draws the wave taller.',

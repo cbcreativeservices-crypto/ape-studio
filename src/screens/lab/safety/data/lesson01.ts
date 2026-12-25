@@ -24,10 +24,10 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
   points: [
     'A hazard is anything that could cause harm. Risk is how likely that harm is and how bad it would be, given who could be harmed (who is exposed) and the controls already in place. An incident is an event that caused harm or could have. A near miss is an incident where, this time, no one was hurt and nothing was damaged.',
     'Describe risk in words: severity (minor, serious, or potentially fatal or life-altering), likelihood (unlikely, plausible, likely or unknown) and urgency (routine correction, hold work, or immediate emergency). A low chance of a potentially fatal outcome never justifies carrying on with an uncontrolled hazard.',
-    'Prefer the strongest control first: remove the hazard (elimination), swap in something that really is less hazardous (substitution), guard or separate it (engineering), change how and when people work (administrative), and only then protective equipment (PPE). Often the best answer uses several of these controls together. PPE is the last line of defense, never a reason to keep a dangerous setup.',
-    'The shared response has seven steps, in this order: Recognize; Stop or hold if needed; Protect people without exposing yourself; Notify the responsible person or emergency services; Correct through authorized controls; Verify with the responsible qualified person; Resume only with authorization when required.',
+    'Prefer the strongest control first: remove the hazard (elimination), swap in something that really is less hazardous (substitution), guard or separate it (engineering), change how and when people work (administrative), and only then add personal protective equipment (PPE). Often the best answer uses several of these controls together. PPE is the last line of defense, never a reason to keep a dangerous setup.',
+    'The shared response is how every lesson in this lab handles a hazard. It has seven steps, in this order: Recognize; Stop or hold if needed; Protect people without putting yourself in danger; Notify the responsible person or emergency services; Correct through authorized controls; Verify with the responsible qualified person; Resume only with authorization when required.',
     'Safety is shared by the worker, crew lead, venue, employer, organizer and qualified specialists, and who does what varies by job and by place. Everyone can stop their own unsafe work, report a concern and follow the site’s emergency plan.',
-    'Training is not authorization. Knowing about a task does not make you the person approved to do it, and an unverified condition is not the same as a routine, known risk.',
+    'Training is not authorization. Knowing about a task does not make you the person approved to do it. Also, do not treat a condition that nobody has checked as a routine, known risk.',
   ],
   figure: {
     caption:
@@ -47,7 +47,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     kind: 'cards',
     unit: 's01_task',
     intro:
-      'A fictional crowded rehearsal room, one hour before people arrive. For each hazard, think about who could be harmed, how badly, and which controls fit. When several controls work together, the best answer combines them; when safety cannot be established, the answer is to hold and get qualified help.',
+      'This is a fictional rehearsal room. In one hour, people will arrive and it will be crowded. For each hazard, think about who could be harmed, how badly, and which controls fit. When several controls work together, the best answer combines them; when safety cannot be established, the answer is to hold and get qualified help.',
     cards: [
       {
         id: 's01_card_cable_aisle',
@@ -55,13 +55,13 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         details: [
           'A loose audio cable runs straight across the main aisle between the stage and the seats.',
           'Crew, performers and members of the public will all walk this aisle, some carrying gear or looking at their phones.',
-          'There is a longer route along the wall that no one walks on.',
+          'The cable could also take a longer route along the wall, where no one walks.',
         ],
         choices: [
           {
             id: 'b_boots',
             text: 'Leave it; the crew wear protective boots and know where it is, and the audience will see it once the house lights are up before the show, so nobody needs to move it',
-            why: 'Boots do not stop anyone tripping, and the public and performers have none. PPE alone never controls a hazard that everyone walks through.',
+            why: 'Boots do not keep anyone from tripping, and the public and performers have none. PPE alone never controls a hazard that everyone walks through.',
           },
           {
             id: 'c_sign',
@@ -97,7 +97,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
           {
             id: 'c_nobody',
             text: 'No one; minor; unlikely, because people can see it',
-            why: 'People look ahead, carry things and walk in low light. Being visible does not remove a trip hazard.',
+            why: 'People look ahead, carry things and walk in low light. A trip hazard is still a hazard when people can see it.',
           },
         ],
         correctId: 'b_everyone_serious',
@@ -143,12 +143,12 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
           {
             id: 'b_hold',
             text: 'Hold work under it, keep the area below clear, and refer it to the venue’s qualified rigger or lead',
-            why: 'Right. When an overhead load cannot be confirmed, the response is hold, exclusion and qualified help. The rehearsal waits until it is checked.',
+            why: 'Right. When no one can confirm that an overhead load is secure, hold the work, keep people out from under it and get qualified help. The rehearsal waits until it is checked.',
           },
           {
             id: 'a_tighten',
             text: 'Climb up and tighten the bolt yourself, since the loose bolt is the only problem anyone can see',
-            why: 'Never. Overhead attachments are work for a qualified person, and climbing up to it exposes you to a fall and the people below to anything dropped.',
+            why: 'Never. Overhead attachments are work for a qualified person, and climbing up to one exposes you to a fall and the people below to anything you drop.',
             dangerous: true,
           },
           {
@@ -169,14 +169,14 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         id: 's01_card_overhead_risk',
         title: 'How should the overhead fixture be rated?',
         details: [
-          'This is the same heavy fixture above the stage. No one knows how it is attached, and no one can say how likely it is to fall.',
+          'This is the same heavy fixture above the stage. No one knows whether it is attached safely, and no one can say how likely it is to fall.',
           'Choose the description that fits best.',
         ],
         choices: [
           {
             id: 'c_fatal_unknown_hold',
             text: 'Potentially fatal; likelihood unknown; hold work for a qualified check',
-            why: 'Right. Uncertainty about a credible serious hazard triggers a hold and escalation, whatever the odds seem to be.',
+            why: 'Right. When you cannot rule out a hazard that could seriously harm someone, hold the work and get qualified help, whatever the odds seem to be.',
           },
           {
             id: 'a_minor_routine',
@@ -209,7 +209,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
           {
             id: 'b_thank_refer',
             text: 'Thank them, keep the hold in place, and wait for the venue’s authorized person',
-            why: 'Right. Respectfully keep the hold and refer it. Knowing about a task is not the same as being approved to do it.',
+            why: 'Right. Respectfully keep the hold and leave the job to the venue’s authorized person. Knowing about a task is not the same as being approved to do it.',
           },
           {
             id: 'c_watch_them',
@@ -269,7 +269,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     },
     {
       id: 's01_q3',
-      prompt: 'Which hazard is potentially fatal even though it may rarely happen?',
+      prompt: 'Which hazard could kill someone, even though that rarely happens?',
       choices: [
         {
           id: 'a_overhead',
@@ -284,7 +284,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         {
           id: 'c_cold_coffee',
           text: 'A cup of cold coffee left on a desk away from any equipment',
-          why: 'Worth tidying, but it is not a credible path to serious harm.',
+          why: 'It is worth tidying up, but it is very unlikely to seriously hurt anyone.',
         },
       ],
       correctId: 'a_overhead',
@@ -301,7 +301,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         {
           id: 'a_try',
           text: 'Try it carefully, go slowly, and ask for help if something starts to go wrong',
-          why: 'If you cannot establish that a task is within your competence, starting it is the risk.',
+          why: 'If you are not sure you are trained and authorized for a task, just starting it is a risk, however carefully you go.',
         },
         {
           id: 'c_video',
@@ -321,14 +321,14 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
       title: 'Residual risk',
       body: [
         'Residual risk is the risk left after controls are in place. Almost every task has some.',
-        'The question is whether what remains is understood, as low as the available controls can make it, and accepted by the person responsible, not whether risk has reached zero.',
+        'Risk does not have to reach zero. The risk that remains has to be understood, be as low as the available controls can make it, and be accepted by the person responsible.',
       ],
     },
     {
       title: 'Who is responsible for what',
       body: [
-        'Workers, crew leads, venues, employers, organizers and specialists each carry parts of the responsibility. Exactly who must do what, and who may stop work for everyone, depends on the job, the contract and local law.',
-        'This lab never assumes every worker has the same legal power to stop a whole site. It does teach that you can always stop your own unsafe work, report a concern and follow the emergency plan.',
+        'Workers, crew leads, venues, employers, organizers and specialists each carry part of the responsibility. Exactly who must do what, and who may stop work for everyone, depends on the job, the contract and local law.',
+        'This lab never assumes every worker has the same legal power to stop a whole site. It does teach that you should always stop your own unsafe work, report a concern and follow the emergency plan.',
       ],
     },
     {
@@ -342,7 +342,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     {
       id: 't_drawing',
       anchor: 'sa.01.drawing',
-      says: 'A fictional rehearsal room seen from above, with a hazard in the aisle, by the exit and overhead.',
+      says: 'A fictional rehearsal room seen from above, with hazards in the aisle, by the exit and overhead.',
     },
     {
       id: 't_key',
@@ -388,7 +388,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
       anchor: ['sa.01.card_case_exit', 'sa.01.alert'],
       do: 'On the card “Heavy case beside the exit”, pick the response that fits.',
       notice: 'The case is rolled to storage, clear of the exit path, and the crew lead is told so the path stays clear.',
-      why: 'A required exit is cleared. A sign or a warning never takes the place of a clear exit.',
+      why: 'A required exit must always be kept clear. A sign or a warning never takes the place of a clear exit.',
       target: { control: 's01_card_case_exit', value: 'b_clear' },
       showMe: false,
     },

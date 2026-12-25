@@ -36,7 +36,7 @@ const onPageDone = (index: number) => reportTrainingComplete(mixingPageKeyAt('be
 // OVER (PRACTICE) — credit is never shown as missing (toddler pass 2026-10-13).
 const PAGE_KEYS = PAGES.map((_, i) => mixingPageKeyAt('beg', i));
 const BEG_ACCURACY_DETAIL =
-  'In this lab: the peak and RMS meters and every level-matched comparison measure the lab’s own rendered mixes, played through this device’s uncalibrated output. Learn the decisions here; judge a real mix on calibrated monitors and meters.';
+  'In this lab: the peak and RMS meters read the lab’s own mixes, and every level-matched comparison is set by measured RMS (average level). You hear the mixes through this device’s uncalibrated output. Learn the decisions here; judge a real mix on calibrated monitors and meters.';
 
 /**
  * WHAT'S LEFT, row by row (phase 2, 2026-11-14): each unfinished page names
@@ -52,13 +52,13 @@ export const BEG_PAGE_DETAIL: readonly string[] = [
   'Goals: play MIX A and MIX B, then vote blind · play the reveal · pass the check.',
   'Goals: play the unmixed wall · commit to an anchor · shape at least five tracks · compare against the wall.',
   'Goals: open all six moves · try three moves on the chorus · pass the check.',
-  'Goals: place three supports off-center · play the mono fold · pass the check.',
+  'Goals: place three supporting parts off-center · play the mono fold · pass the check.',
   'Goals: play the clash · play two different fixes · pass the check.',
   'Goals: open all five parameters · play dry, fast and slow attack · pass the check.',
   'Goals: play dry, shared and drowned · pass the check.',
   'Goals: open all six terms · pass the check.',
-  'Goals: pull the fader on the cue rig · solve the double-routing case · pass the check.',
-  'Goals: play static vs automated · change the chorus lift · pass the check.',
+  'Goals: pull the lead fader all the way down · solve the double-routing case · pass the check.',
+  'Goals: play STATIC and AUTOMATED · change the chorus lift · pass the check.',
   'Goals: open all six habits · run the mono check · pass the check.',
   'Goals: choose rate and depth · build the file name · inspect the bounce · pass the check.',
   'Goal: complete all eight steps of THE PROCESS.',

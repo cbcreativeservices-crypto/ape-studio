@@ -66,7 +66,7 @@ function F13Sound({ lesson, answers, onAnswered }: PageProps) {
       badge: 'Straight paths at 20 °C · dashed rings = one bounce off each surface (the mirror-image picture) · simplified',
       prompt: 'Drag TIME and watch the direct sound arrive, then each reflection; change POINT between the three seats.',
       looking: 'The room',
-      note: 'As if the source made one click. Each dashed ring is the sound that bounced once off one surface, arriving as if from the source’s mirror image behind it. After these first bounces come thousands more, ever weaker: the decay. Real surfaces absorb and scatter — the picture shows the paths and the times, not the levels.',
+      note: 'Imagine that the source made one click. Each dashed ring is the sound that bounced once off one surface, arriving as if from the source’s mirror image behind it. After these first bounces come thousands more, ever weaker: the decay. Real surfaces absorb and scatter — the picture shows the paths and the times, not the levels.',
       arrived: 'arrived after',
       pending: 'arrives after',
       subject: 'the room',
@@ -88,7 +88,7 @@ function F13Sound({ lesson, answers, onAnswered }: PageProps) {
       onAnswered,
       <>
         <Card>
-          <Point title="DIRECT">The sound straight from the source: first to arrive, and weaker the farther the seat.</Point>
+          <Point title="DIRECT">The sound straight from the source. It arrives first, and it is weaker at seats farther away.</Point>
           <Point title="EARLY">The first reflections, from the floor, the ceiling and the nearest walls — a few milliseconds behind, and different at every seat.</Point>
           <Point title="LATE: THE DECAY">Reflections of reflections, ever denser and weaker, until they sink under the room’s noise floor. How fast that energy falls — band by band — is what the decay figures describe.</Point>
           <Point title="ONE PAIR, ONE RESULT">An impulse response belongs to one source position and one receiver: move either and it changes. And the room’s state — doors, curtains, people, air handling — is part of it.</Point>
@@ -102,13 +102,13 @@ function F13Sound({ lesson, answers, onAnswered }: PageProps) {
 
 const F13Before = makeBeforePage({
   points: [
-    { title: 'THE QUESTION AND THE STATE', text: 'Write down the purpose — the room’s own reverberation, the installed system at a listener seat, a treatment change, one recording position — and the room’s state: doors, curtains, movable panels, furniture, people, the air handling. Empty and occupied can differ.' },
-    { title: 'THE SOURCE', text: 'For the room itself, a broadly radiating test source with a known output where the method calls for one. A sweep through the installed PA measures the system plus the room — useful, and labeled as such.' },
-    { title: 'THE NOISE FIRST', text: 'Before the test, log the room’s noise, band by band, with the air handling and the people as they will be. Turn off or shut out a noise source you can do without only if the intended state allows it — or come back at a quieter time.' },
-    { title: 'IN A LIVE SPACE', text: 'Coordinate the test with the operator and the venue, mute unrelated program, keep stands and cables out of public routes, and never run an unannounced sweep near performers or an audience. Loudspeakers go on rated supports; flown systems are for qualified riggers.' },
+    { title: 'THE QUESTION AND THE STATE', text: 'Write down the purpose — the room’s own reverberation, the installed system at a listener seat, a treatment change, one recording position — and the room’s state: doors, curtains, movable panels, furniture, people, the air handling. An empty room and a full one can sound different.' },
+    { title: 'THE SOURCE', text: 'For the room itself, use a test source that sends sound out broadly, with a known output where the method calls for one. A sweep through the installed PA measures the system plus the room. That is useful too, as long as you label it system + room.' },
+    { title: 'THE NOISE FIRST', text: 'Before the test, log the room’s noise, band by band, with the air handling and the people as they will be. If the room state you want to test allows it, turn off or shut out any noise source you can do without. If it does not, come back at a quieter time.' },
+    { title: 'IN A LIVE SPACE', text: 'Coordinate the test with the operator and the venue, mute any audio that is not part of the test, keep stands and cables out of public walkways, and never run an unannounced sweep near performers or an audience. Loudspeakers go on rated supports; flown systems are for qualified riggers.' },
   ],
   safety: [
-    'No explosive or firearm-like sources in this lab — ever. Use modest test levels and protect hearing: raise the source only within safe, clean limits.',
+    'No explosive or firearm-like sources in this lab — ever. Use modest test levels and protect hearing: turn the source up only within safe, clean limits.',
     'The measurement mic goes to the analyzer or recorder only, never back to the PA.',
   ],
 });
@@ -138,7 +138,7 @@ function F13Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       answers,
       onAnswered,
       <Card>
-        <Point title="THE RECEIVER AND ITS CHAIN">An omni measurement mic, calibrated or verified, is the common receiver: note its model, response, check, gain and any windscreen. Turn off automatic gain, noise reduction, gating and changing dynamics; confirm the sample rate, the channel map, the polarity and the clock.</Point>
+        <Point title="THE RECEIVER AND ITS CHAIN">An omni measurement mic, calibrated or verified, is the usual receiver: note its model, response, calibration check, gain and any windscreen. Turn off automatic gain, noise reduction, gating and any other processing that changes the dynamics; confirm the sample rate, the channel map, the polarity and the clock.</Point>
       </Card>,
     ),
   ];
@@ -181,9 +181,9 @@ function F13Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
       answers,
       onAnswered,
       <Card>
-        <Point title="A STUDIO OR A BOOTH">Compare representative source and mic positions; repeat after moving panels or curtains with the geometry and the state logged. A shorter decay alone does not mean better recordings — early reflections, color and position matter too.</Point>
-        <Point title="A CONCERT OR REHEARSAL SPACE">Sample the performers’ and the audience’s areas in the intended occupancy and curtain state; an empty hall’s figure may not predict a full one.</Point>
-        <Point title="AN INSTALLED PA">Measure at listener seats with the actual loudspeakers, preset and a safe procedure; the result is system + room — check coverage and intelligibility separately.</Point>
+        <Point title="A STUDIO OR A BOOTH">Compare source and mic positions that match how the room is used. Log the positions and the room’s state, then repeat after moving panels or curtains. A shorter decay alone does not mean better recordings — early reflections, color and position matter too.</Point>
+        <Point title="A CONCERT OR REHEARSAL SPACE">Measure in the performers’ area and the audience’s area, with the people and the curtains as they will be in real use. A figure from an empty hall may not hold for a full one.</Point>
+        <Point title="AN INSTALLED PA">Measure at listener seats with the actual loudspeakers and preset, and follow a safe procedure; the result is system + room — check coverage and intelligibility separately.</Point>
       </Card>,
     ),
   ];
@@ -212,7 +212,7 @@ function F13TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
       layout: 'read',
       body: (
         <Card>
-          <Point title="THE TAIL AND THE FLOOR">Record the full excitation and a tail long enough to reach the floor; watch the input for clipping and the output for limiting; repeat each setup to catch a cough, a door or a failed run. A decay that merges into the floor supports no late slope.</Point>
+          <Point title="THE TAIL AND THE FLOOR">Record the whole test signal and a tail long enough to reach the noise floor; watch the input for clipping and the output for limiting; repeat each setup to catch a cough, a door or a failed run. Once a decay has sunk into the noise floor, you cannot read a slope from that part.</Point>
           <Point title="BAND BY BAND">Look at the impulse response and the decay curve in bands, not one broadband figure. Report T20, T30 and EDT separately, mark the bands with too little range, and keep each position’s result visible before any average.</Point>
           <Point title="NOT ONE CLEAN SLOPE">In small rooms, or where sound does not arrive evenly from all directions (not diffuse), the decay may bend: early spikes, two slopes, low-frequency modes. Say so rather than forcing one number.</Point>
         </Card>

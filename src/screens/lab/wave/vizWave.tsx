@@ -2405,7 +2405,7 @@ export function RoomSceneView(p: RoomSceneProps) {
               // "−0 dB" read as a typo: an opening says so, and a wall that
               // stops nothing at this frequency reads a plain 0 dB (QA).
               const text =
-                scene.boundary[b] === 'open' ? 'NO WALL — ALL OF IT' : Math.round(tl) === 0 ? 'THROUGH 0 dB' : `THROUGH −${Math.round(tl)} dB`;
+                scene.boundary[b] === 'open' ? 'OPEN — ALL GETS OUT' : Math.round(tl) === 0 ? 'THROUGH 0 dB' : `THROUGH −${Math.round(tl)} dB`;
               const T = wallPx;
               // Side zones are narrow: their tags run vertically down the
               // middle of the zone, like the side wall names.

@@ -92,11 +92,11 @@ export const LESSON_07: ElectronicsLessonDef = {
     'Finding a fault in a signal chain starts with a prediction: what each test point should read. You’ll see how to compare each reading with its prediction, which tool answers which question, how a gain is written in decibels, and why RMS (root mean square: the steady voltage that would heat a resistor just as much) is not always the peak divided by 1.414.',
   points: [
     'Predict before you probe. The drawing prints the level the healthy chain should show at each test point (TP1 to TP4, the marked places to measure). A fault sits between a test point that matches its prediction and the next one that does not.',
-    'Each question has its tool. A steady DC (direct current) level: the meter on DC. Clipping, a wave with its top or bottom flattened: the scope. An open connection: the meter on Ω or BEEP with the power off, or tracing the signal with the scope. Frequency response, how the level changes with frequency: the generator and the scope together.',
+    'Each question has its tool. Use the meter on DC to read a steady DC (direct current) level. Use the scope to see clipping, which flattens the top or bottom of a wave. To find an open connection, use the meter on Ω or BEEP with the power off, or trace the signal with the scope. To measure frequency response, how the level changes with frequency, use the generator and the scope together.',
     'A point can carry a DC level and an audio signal at once. The gain stage runs on a 9 V supply and its output rests at 4.5 V DC (its operating point), so the signal can swing both up and down. The meter on DC reads that 4.5 V; the scope on AC coupling, which blocks the steady DC part, shows only the signal, centered on the screen’s 0 V line.',
     'Gain is the output divided by the input. 200 mV RMS in and 400 mV RMS out is a gain of 2. Both readings must be taken the same way, for example both as RMS.',
     'A gain is also written in decibels (dB). 0 dB means the same size, a plus sign means larger and a minus sign smaller: twice the voltage is +6.02 dB, half is −6.02 dB and one fifth is −13.98 dB.',
-    'RMS depends on the wave’s shape. A sine wave that swings from −1 V to +1 V is 707.1 mV RMS, its peak divided by about 1.414. A square wave that swings from −1 V to +1 V spends all its time at 1 V, so it is 1 V RMS.',
+    'RMS depends on the wave’s shape. A sine wave that swings from −1 V to +1 V is 707.1 mV RMS, its peak divided by about 1.414. A square wave that swings from −1 V to +1 V is always a full 1 V away from 0 V, so it is 1 V RMS.',
   ],
   figure: {
     caption:
@@ -122,7 +122,7 @@ export const LESSON_07: ElectronicsLessonDef = {
     kind: 'simulator',
     unit: 'e07_trace',
     intro:
-      'Three jobs share this chain. In each job one stage may have a fault, or none may. Read the test points, compare each reading with the level printed beside it, then name the stage with FOUND IT. An answer counts only after you have taken the readings that prove it.',
+      'Three jobs share this chain. In each job, one stage may have a fault, or the whole chain may be working. Read the test points, compare each reading with the level printed under its test point, then name the stage with FOUND IT. An answer counts only after you have taken the readings that prove it.',
     controls: [
       { id: 'job', label: 'JOB', range: '1 / 2 / 3', note: 'Picks which of three chains is on the bench. The number says nothing about the fault.' },
       { id: 'test_point', label: 'TEST POINT', range: 'TP1 / TP2 / TP3 / TP4', note: 'Moves the probe to a test point. GAIN FROM gives the change in decibels from the test point just before it in the chain, once you have read that point on SCOPE with the same WAVE.' },
@@ -140,12 +140,12 @@ export const LESSON_07: ElectronicsLessonDef = {
       {
         id: 'e07_tp1_sine',
         label: 'TP1, sine',
-        caption: 'TP1 reads 707.1 mV RMS, swinging from −1 V to +1 V: the generator’s sine wave, as predicted. For a sine wave, RMS is the peak divided by about 1.414.',
+        caption: 'TP1 reads 707.1 mV RMS, and the wave swings from −1 V to +1 V: this is the generator’s sine wave, as predicted. For a sine wave, RMS is the peak divided by about 1.414.',
       },
       {
         id: 'e07_tp1_square',
         label: 'TP1, square',
-        caption: 'TP1 reads 1 V RMS, swinging from −1 V to +1 V like the sine wave. The square wave sits at its peaks all the time, so its RMS equals its peak.',
+        caption: 'TP1 reads 1 V RMS, and the wave swings from −1 V to +1 V like the sine wave. The square wave sits at its peaks all the time, so its RMS equals its peak.',
       },
       {
         id: 'e07_tp2',
@@ -166,7 +166,7 @@ export const LESSON_07: ElectronicsLessonDef = {
       {
         id: 'e07_tp4_ok',
         label: 'TP4 as predicted',
-        caption: 'TP4 reads the same as the reading at TP3: 400 mV RMS with the square wave, 282.8 mV RMS with the sine wave. The output stage passes the signal to the load unchanged, as predicted.',
+        caption: 'TP4 reads the same as TP3: 400 mV RMS with the square wave, 282.8 mV RMS with the sine wave. The output stage passes the signal to the load unchanged, as predicted.',
       },
       {
         id: 'e07_tp4_high',
@@ -197,12 +197,12 @@ export const LESSON_07: ElectronicsLessonDef = {
       {
         id: 'e07_no_fault_right',
         label: 'No fault found',
-        caption: 'Counted. The input and the output both match their predictions, so this chain works as drawn. Not every complaint is a failed part.',
+        caption: 'Counted. The input and the output both match their predictions, so this chain works as drawn. When someone reports a problem, a failed part is not always the cause.',
       },
       {
         id: 'e07_found_wrong',
-        label: 'Not that stage',
-        caption: 'Not that stage. Compare each reading with the level printed beside its test point: the fault sits after the last test point that matches and before the first one that does not.',
+        label: 'Not what the readings prove',
+        caption: 'Your readings do not prove that answer. Compare each reading with the level printed under its test point: a fault sits after the last test point that matches and before the first one that does not. If every reading matches, the answer is NO FAULT.',
       },
     ],
   },
@@ -273,7 +273,7 @@ export const LESSON_07: ElectronicsLessonDef = {
         {
           id: 'c_reversed',
           text: 'The sine wave is 1 V RMS and the square wave is 707.1 mV RMS.',
-          why: 'The other way round. The square wave stays at 1 V the whole time, so its RMS is the full 1 V. The sine wave spends most of its time below its peak, so its RMS is lower.',
+          why: 'It is the other way around. The square wave is a full 1 V away from 0 V the whole time, so its RMS is 1 V. The sine wave spends most of its time below its peak, so its RMS is lower.',
         },
       ],
       correctId: 'b_right',
@@ -287,7 +287,7 @@ export const LESSON_07: ElectronicsLessonDef = {
     {
       title: 'How the decibel number is worked out',
       body: [
-        'The decibel number of a voltage ratio is 20 times the base-10 logarithm of that ratio. The logarithm of a number is the power of 10 that gives it: the logarithm of 100 is 2, because 10 × 10 is 100.',
+        'The decibel number of a voltage ratio is 20 times the base-10 logarithm of that ratio. The base-10 logarithm of a number is the exponent that turns 10 into that number: the logarithm of 100 is 2, because 10 × 10 is 100.',
         'The logarithm of 2 is about 0.301, so twice the voltage is 20 × 0.301, about +6.02 dB.',
       ],
     },
@@ -300,7 +300,7 @@ export const LESSON_07: ElectronicsLessonDef = {
     {
       title: 'Uncertainty and the noise floor',
       body: [
-        'No reading is exact. Every instrument has an accuracy limit, and every circuit has some noise, the small random signal that is always there (its level is the noise floor). Compare a reading with its prediction allowing a small difference.',
+        'No reading is exact. Every instrument has an accuracy limit, and every circuit has some noise, the small random signal that is always there (its level is the noise floor). When you compare a reading with its prediction, allow for a small difference.',
         'A reading close to the noise floor cannot tell a weak signal from no signal at all.',
       ],
     },
@@ -320,7 +320,7 @@ export const LESSON_07: ElectronicsLessonDef = {
     {
       id: 't_predict',
       anchor: 'ew.07.drawing',
-      says: 'TP1 to TP4 are the test points. Under each one is the level the healthy chain should show with the present TOOL. That is your prediction: compare every reading with it.',
+      says: 'TP1 to TP4 are the test points. Under each one is the level the healthy chain should show with the TOOL you picked. That is your prediction: compare every reading with it.',
     },
     {
       id: 't_job',
@@ -335,7 +335,7 @@ export const LESSON_07: ElectronicsLessonDef = {
     {
       id: 't_record',
       anchor: ['ew.07.readouts', 'ew.07.record'],
-      says: 'The readout shows the present reading. The record shows this job’s readings, newest first, as many as fit, and counts the earlier ones it cannot show. Each row: test point, tool, should read, reads.',
+      says: 'The readout shows the reading you are taking now. The record lists this job’s readings, newest first, and counts any earlier ones that do not fit. Its columns are TP, TOOL, SHOULD READ and READS.',
     },
     {
       id: 't_found',
@@ -349,8 +349,8 @@ export const LESSON_07: ElectronicsLessonDef = {
       id: 'scope_tp1',
       anchor: ['ew.07.tool', 'ew.07.readouts'],
       do: 'Tap TOOL and pick SCOPE.',
-      notice: 'TP1 reads 707.1 mV RMS, swinging from −1 V to +1 V: the generator’s sine wave, as predicted. On METER DC, TP1 reads 0 V, because the signal averages to zero.',
-      why: 'The meter on DC answers one question: the steady level. To see an audio signal and measure its RMS, use the scope.',
+      notice: 'TP1 reads 707.1 mV RMS, and the wave swings from −1 V to +1 V: this is the generator’s sine wave, as predicted. On METER DC, TP1 reads 0 V, because the signal averages to zero.',
+      why: 'The meter on DC shows one thing: the steady level. To see an audio signal and measure its RMS, use the scope.',
       target: { control: 'tool', value: 'scope' },
     },
     {
@@ -365,7 +365,7 @@ export const LESSON_07: ElectronicsLessonDef = {
       id: 'read_tp2',
       anchor: ['ew.07.test_point', 'ew.07.readouts'],
       do: 'Tap TEST POINT and pick TP2.',
-      notice: 'TP2 reads 200 mV RMS, one fifth of TP1’s 1 V RMS, as predicted. GAIN FROM TP1 reads −13.98 dB (decibels). The trace looks as tall as at TP1: a smaller signal, drawn at 200 mV per division.',
+      notice: 'TP2 reads 200 mV RMS, one fifth of TP1’s 1 V RMS, as predicted. GAIN FROM TP1 reads −13.98 dB (decibels). The trace looks as tall as at TP1, but it is now drawn at 200 mV per division, not 1 V.',
       why: 'In decibels (dB), 0 dB means the same size, a plus sign larger and a minus sign smaller: one fifth is −13.98 dB. The attenuator matches its prediction, so it is not where the fault is.',
       target: { control: 'test_point', value: 'tp2' },
     },
@@ -382,14 +382,14 @@ export const LESSON_07: ElectronicsLessonDef = {
       anchor: ['ew.07.tool', 'ew.07.readouts'],
       do: 'Tap TOOL and pick METER DC.',
       notice: 'TP3 reads 4.5 V on the meter: the gain stage’s output rests at 4.5 V, the steady level the signal swings around.',
-      why: 'The meter on DC and the scope on AC coupling answer different questions at one point: the steady level, and the signal on it.',
+      why: 'The meter on DC and the scope on AC coupling show different things at one point: the steady level, and the signal on it.',
       target: { control: 'tool', value: 'meter_dc' },
     },
     {
       id: 'scope_tp3',
       anchor: ['ew.07.tool', 'ew.07.drawing', 'ew.07.readouts'],
       do: 'Tap TOOL and pick SCOPE.',
-      notice: 'TP3 reads 400 mV RMS again, the wave centered on the screen’s 0 V line: AC coupling leaves out the steady 4.5 V.',
+      notice: 'TP3 reads 400 mV RMS again, with the wave centered on the screen’s 0 V line: AC coupling leaves out the steady 4.5 V.',
       why: 'AC coupling blocks the steady DC part, so the scope shows only the signal. The meter on DC reads the level the signal rides on.',
       target: { control: 'tool', value: 'scope' },
     },
@@ -414,17 +414,17 @@ export const LESSON_07: ElectronicsLessonDef = {
   task: [
     {
       id: 'e07_t1',
-      text: 'In JOB 1, read the test points on SCOPE and compare each reading with the level printed beside the test point. Name the stage between the last matching reading and the first wrong reading with FOUND IT.',
+      text: 'In JOB 1, read the test points on SCOPE and compare each reading with the level printed under the test point. Then use FOUND IT to name the stage between the last matching reading and the first wrong reading.',
       proof: ['e07_tp4_open', 'e07_found_right'],
     },
     {
       id: 'e07_t2',
-      text: 'In JOB 2, read the test points on SCOPE and compare each reading with the level printed beside the test point. Name what the readings prove with FOUND IT: a stage, or NO FAULT.',
+      text: 'In JOB 2, read the test points on SCOPE and compare each reading with the level printed under the test point. Then use FOUND IT to name what the readings prove: a stage, or NO FAULT.',
       proof: ['e07_no_fault_right'],
     },
     {
       id: 'e07_t3',
-      text: 'In JOB 3, read the test points on SCOPE and compare each reading with the level printed beside the test point. Name what the readings prove with FOUND IT: a stage, or NO FAULT.',
+      text: 'In JOB 3, read the test points on SCOPE and compare each reading with the level printed under the test point. Then use FOUND IT to name what the readings prove: a stage, or NO FAULT.',
       proof: ['e07_tp3_high', 'e07_found_right'],
     },
   ],

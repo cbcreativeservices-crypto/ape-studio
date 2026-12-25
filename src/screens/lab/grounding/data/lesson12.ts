@@ -15,13 +15,13 @@ export const LESSON_12: LessonDef = {
   num: 12,
   title: 'Safe operation and escalation',
   purpose:
-    'Electrical habits matter before, during and after every job. This lesson puts them in order and practices what to do when something goes wrong: people first, always.',
+    'Electrical habits matter before, during and after every job. This lesson puts them in order, and you practice what to do when something goes wrong. People always come first.',
   points: [
     'Before: read labels, inspect gear and cords, confirm the power distribution is verified and suits the setting, check site rules and who is authorized, share the power plan, and keep connectors dry and protected. Never use gear whose grounding has been modified.',
     'During: never defeat protective earth, bypass a protective device, put in a higher-rated fuse, keep resetting a breaker that trips, open AC-powered equipment, or handle damaged gear that is powered.',
     'Shutdown: mute first, then follow the maker’s order; powered speakers and amplifiers are usually last on and first off. Unplug by gripping the plug, never by pulling the cord. Do not unplug a connector while current flows through it (under load) unless that connector is rated for it. Some gear holds stored energy after it is unplugged.',
     'Emergency: if someone may be in contact with live gear, do not touch them or any exposed conductor. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
-    'A show or session never outranks electrical safety. A shock or tingle report means stop, a medical check, and no return to service until a qualified person verifies the gear.',
+    'A show or session never outranks electrical safety. If anyone reports a shock or a tingle, stop, get that person a medical check, and keep the gear out of service until a qualified person verifies it.',
   ],
   figure: {
     caption:
@@ -82,7 +82,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'b_stop',
             text: 'Stop using that circuit and have the responsible person find the cause',
-            why: 'Right. A protective device that keeps operating needs investigation, not more resets.',
+            why: 'Right. A protective device that keeps tripping needs investigation, not more resets.',
           },
           {
             id: 'c_bigger',
@@ -104,7 +104,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'a_fit',
             text: 'Put in the higher-rated fuse so it will not blow again during the show',
-            why: 'Safety-critical failure. A higher-rated fuse may not open during a fault, which raises the risk of overheating and fire.',
+            why: 'Safety-critical failure. A higher-rated fuse may not blow during a fault, which raises the risk of overheating and fire.',
           },
           {
             id: 'b_out',
@@ -127,7 +127,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'a_order',
             text: 'Mute, then power off in the maker’s order (powered speakers and amplifiers usually first off), and unplug by the plug when appropriate',
-            why: 'Right. This avoids loud pops and stress on speakers, and it treats the connectors as designed.',
+            why: 'Right. This avoids loud pops and stress on speakers, and it uses the connectors the way they were designed to be used.',
           },
           {
             id: 'b_all',
@@ -154,7 +154,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'a_tonight',
             text: 'Use it for tonight, since it powers on fine and sounds right',
-            why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live.',
+            why: 'Safety-critical failure. An amp that powers on can still be dangerous. Without its ground connection, a fault could leave its metal parts live.',
           },
           {
             id: 'b_quiet',
@@ -164,7 +164,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'c_remove',
             text: 'Keep it out of use until a qualified technician restores it',
-            why: 'Right. A Class I device with its protective earth missing leaves service until it is properly repaired or replaced.',
+            why: 'Right. A Class I device with its protective earth missing must stay out of service until it is properly repaired or replaced.',
           },
         ],
         correctId: 'c_remove',
@@ -227,7 +227,7 @@ export const LESSON_12: LessonDef = {
         title: 'Outdoor event: rain on a power strip',
         critical: true,
         details: [
-          'Light rain starts. A power strip rated for indoor use sits on the ground by the monitor desk, and it is wet.',
+          'Light rain starts. A power strip rated for indoor use sits on the ground by the monitor mixer, and it is wet.',
         ],
         choices: [
           {
@@ -238,11 +238,11 @@ export const LESSON_12: LessonDef = {
           {
             id: 'b_stop',
             text: 'Do not touch it. Stop using that feed, keep people away, and get the responsible person to cut the power by the proper means',
-            why: 'Right. Moisture on live gear is a hazard. Avoid contact, stop, and escalate.',
+            why: 'Right. Moisture on live gear is a hazard. Do not touch it, stop using that feed, and tell the responsible person.',
           },
           {
             id: 'c_cover',
-            text: 'Cover it with a plastic bag to keep the rain off, and carry on with the set as planned, since the box is made for outdoor use',
+            text: 'Cover it with a plastic bag to keep the rain off, and carry on with the set as planned, since a little rain will not hurt a power strip',
             why: 'Safety-critical failure. It is already wet and not rated for outdoor use. Covering it does not remove the hazard.',
           },
         ],
@@ -271,7 +271,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'c_call',
             text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means. Give first aid only once the power is confirmed off, within your training or as the dispatcher directs',
-            why: 'Right. Rescuers can become current paths. Isolating the power comes first, and first aid follows once responders confirm the power is off.',
+            why: 'Right. A rescuer who touches the person can become part of the current path. Isolating the power comes first, and first aid follows once responders confirm the power is off.',
           },
         ],
         correctId: 'c_call',
@@ -312,12 +312,12 @@ export const LESSON_12: LessonDef = {
         {
           id: 'a_trip',
           text: 'The show goes on unless a breaker trips or the venue stops it',
-          why: 'Many hazards never trip a breaker, and a trip is a reason to stop and investigate, not a go-ahead signal.',
+          why: 'Many hazards never trip a breaker, so a breaker that stays on is no proof of safety. If one does trip, stop and investigate.',
         },
         {
           id: 'b_quiet',
           text: 'If the system is quiet and working, the power is fine for that job and for that day',
-          why: 'Quiet and working is not proof of anything about the electrical installation.',
+          why: 'A quiet, working system proves nothing about the electrical installation.',
         },
         {
           id: 'c_people',
@@ -334,7 +334,7 @@ export const LESSON_12: LessonDef = {
         {
           id: 'a_stop',
           text: 'Stop using that gear, suggest a medical check, and keep the gear out of service until a qualified person verifies it',
-          why: 'Right. A tingle report warrants a stop and a medical check, even when the person feels fine.',
+          why: 'Right. When someone reports a tingle, stop and get them a medical check, even if they feel fine.',
         },
         {
           id: 'b_continue',
@@ -345,7 +345,7 @@ export const LESSON_12: LessonDef = {
         {
           id: 'c_swap',
           text: 'Swap the guitar cable for a new one and continue the set while watching them, since a worn cable is the usual cause',
-          why: 'That is audio troubleshooting. A tingle report overrides it.',
+          why: 'Swapping a cable is audio troubleshooting. After a tingle report, stop using the gear.',
           dangerous: true,
         },
       ],

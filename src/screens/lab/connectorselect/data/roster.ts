@@ -42,13 +42,13 @@ export const BENCH_GROUPS: readonly BenchGroup[] = [
   {
     id: 'analog',
     title: 'Core analog connectors',
-    blurb: 'The everyday analog plugs — and the reason their shape alone never tells you the signal.',
+    blurb: 'The everyday analog plugs. Their shape alone never tells you the signal.',
     ids: ['xlr3', 'ts_quarter', 'trs_quarter', 'trs_35', 'trrs_35', 'rca', 'combo_xlr_trs'],
   },
   {
     id: 'speaker',
     title: 'Loudspeaker connections',
-    blurb: 'Amplifier power moves through these — different rules, different cable, different consequences.',
+    blurb: 'Amplifier power runs through these. They have their own rules and their own cable, and a mistake can damage equipment.',
     ids: ['speakon_nl2', 'speakon_nl4', 'binding_post', 'banana', 'bare_wire', 'ts_speaker_legacy'],
   },
   {
@@ -66,13 +66,13 @@ export const ROSTER: readonly ConnectorId[] = BENCH_GROUPS.flatMap((g) => [...g.
  *  prominent banner, not buried in prose). */
 export const CARD_FLAGS: Partial<Record<ConnectorId, string>> = {
   midi_din5: 'MIDI DATA — NOT AUDIO. A MIDI cable carries musical instructions (which note, how hard, which knob), never an audio signal.',
-  hdmi: 'ARC / eARC: on equipped ports, HDMI can also RETURN audio from a TV back down the same cable — a port capability, not a cable guarantee.',
+  hdmi: 'ARC / eARC: on equipped ports, HDMI can also RETURN audio from a TV back down the same cable — a feature of the port, not of the cable.',
   usb_c: 'Capabilities vary by device AND by cable. Two USB-C cables can look identical and support different data rates, power levels and video modes.',
 };
 
 /** The four questions (Station 1 — asked before every connection, forever). */
 export const FOUR_QUESTIONS: readonly { q: string; why: string }[] = [
-  { q: '1 · Does it physically fit?', why: 'Fit is the FIRST test, not the last. Passing it proves geometry, nothing else.' },
+  { q: '1 · Does it physically fit?', why: 'Fit is the FIRST test, not the last. Passing it proves that the shapes match, nothing else.' },
   { q: '2 · What signal or protocol (data language) does the equipment expect?', why: 'The equipment on each end defines the job. Read the panel and the manual — not the plug.' },
   { q: '3 · Is the cable construction correct?', why: 'What is inside the jacket must match the job: shielded pair, speaker gauge, 75-ohm coax, category pair, fiber.' },
   { q: '4 · Is the connection safe?', why: 'Levels, phantom power (the +48 V a mixer sends up a mic cable), amplifier outputs, AC power — some wrong connections just fail; a few damage equipment.' },
@@ -95,9 +95,9 @@ export const CABLE_PARTS: readonly CablePart[] = [
   { id: 'plug', name: 'Cable connector (plug)', blurb: 'The hardware on the cable end. It mates with the equipment — and it is the ONLY part of this list people usually look at.' },
   { id: 'jack', name: 'Equipment jack (receptacle)', blurb: 'The mating half mounted on the equipment. The equipment behind it — not the jack shape — defines what the connection expects.' },
   { id: 'contacts', name: 'Contacts / pins', blurb: 'The metal points where signal actually crosses. Their count and assignment differ by application — the same three contacts can serve three different jobs.' },
-  { id: 'conductors', name: 'Signal conductors', blurb: 'The wires that carry the signal itself. How many there are, and their gauge, is the cable construction question.' },
+  { id: 'conductors', name: 'Signal conductors', blurb: 'The wires that carry the signal itself. Their number and their gauge (thickness) are part of the cable’s construction.' },
   { id: 'shield', name: 'Shield', blurb: 'A conductive screen around the signal conductors that drains interference. Speaker and optical cables manage without one — for different reasons.' },
-  { id: 'insulation', name: 'Insulation', blurb: 'The dielectric separating each conductor from its neighbors. Damaged insulation is how shorts start.' },
-  { id: 'jacket', name: 'Outer jacket', blurb: 'The cable’s skin. Its printing is where the construction is declared — read it instead of guessing from the plug.' },
-  { id: 'relief', name: 'Strain relief', blurb: 'The transition that spreads bending stress where cable meets connector. The most common failure point on any cable.' },
+  { id: 'insulation', name: 'Insulation', blurb: 'The non-conducting material (dielectric) that separates each conductor from its neighbors. Damaged insulation is how shorts start.' },
+  { id: 'jacket', name: 'Outer jacket', blurb: 'The cable’s skin. The printing on it tells you how the cable is built — read it instead of guessing from the plug.' },
+  { id: 'relief', name: 'Strain relief', blurb: 'The part that spreads bending stress where the cable meets the connector. The most common failure point on any cable.' },
 ];

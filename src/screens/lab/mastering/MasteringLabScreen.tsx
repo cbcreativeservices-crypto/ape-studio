@@ -58,7 +58,7 @@ export const MASTERING_LAB_TITLE = 'Mastering Lab';
 const SUBTITLE = 'From Final Mix to Release';
 
 const ACCURACY_DETAIL =
-  'This lab MODELS mastering on your phone. The LISTEN pages render a synthesized session through real offline DSP and measure it with BS.1770-style loudness and true-peak ESTIMATES, heard through an UNCALIBRATED output; the diagrams are models. Learn the decisions here; master with calibrated monitoring and certified metering.';
+  'This lab MODELS mastering on your phone. The LISTEN pages render a synthesized session through real offline DSP and measure it with BS.1770-style loudness and true-peak ESTIMATES, heard through an UNCALIBRATED output; the diagrams are models. Learn the decisions here; master with calibrated monitoring and a loudness meter that follows the BS.1770 standard.';
 
 /**
  * WHAT'S LEFT, row by row (phase 2, 2026-11-14): what THIS module still
@@ -452,7 +452,7 @@ export function MasteringLabScreen() {
       openModule('what', 0);
     });
   const confirmReset = () => {
-    const message = `Starts ${MASTERING_LAB_TITLE} again from Module 1. Credit you have already earned stays.`;
+    const message = `Starts the ${MASTERING_LAB_TITLE} again from Module 1. Credit you have already earned stays.`;
     if (Platform.OS === 'web') {
       const confirm = (globalThis as unknown as { confirm?: (m: string) => boolean }).confirm;
       if (typeof confirm !== 'function' || confirm(`Start a fresh practice run? ${message}`)) doReset();
@@ -486,8 +486,8 @@ export function MasteringLabScreen() {
         {done
           ? 'This module is credited. Review it any time — practicing never removes credit.'
           : mod.id === 'project'
-            ? `Credit for this module: answer the ${scenarios.length} track decisions and complete the QC checklist (${answeredCount} answered so far). Credit lands the moment the last one does. FINISH still moves on; you can come back.`
-            : `Credit for this module: answer its ${scenarios.length} decisions on the PRACTICE step (${answeredCount} so far). A wrong pick is fine — the explanation is the point. Credit lands the moment the last one does. FINISH still moves on; you can come back.`}
+            ? `Credit for this module: answer the ${scenarios.length} track decisions and complete the QC checklist (${answeredCount} answered so far). You get the credit as soon as both are done. FINISH still moves on; you can come back.`
+            : `Credit for this module: answer its ${scenarios.length} decisions on the PRACTICE step (${answeredCount} so far). A wrong pick is fine — the explanation is the point. You get the credit as soon as you answer the last one. FINISH still moves on; you can come back.`}
       </Text>
       {/* The way back the credit line names (novice audit G4, 2026-11-14:
           the review said "on the PRACTICE step" and offered no way there). */}

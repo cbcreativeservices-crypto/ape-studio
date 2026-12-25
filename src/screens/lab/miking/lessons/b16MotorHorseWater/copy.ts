@@ -13,9 +13,9 @@ export const B16_COPY: Partial<LessonCopy> = {
   sceneSubject: { room: 'a practice room with a walking line and two equipment areas' },
   viewTag: { side: 'SIDE · ALONG THE WALK', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { plus: 'along the walk toward C', minus: 'along the walk toward A', label: 'ALONG', blurb: 'Along the walking line (x).' },
-    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Heights are read from the floor.' },
-    z: { plus: 'back from the walk', minus: 'toward the walk', label: 'OUT · IN', blurb: 'Back from the walking line or toward it (z).' },
+    x: { plus: 'along the walk toward C', minus: 'along the walk toward A', label: 'ALONG', blurb: 'Along the walking line.' },
+    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down. Heights are read from the floor.' },
+    z: { plus: 'back from the walk', minus: 'toward the walk', label: 'OUT · IN', blurb: 'Back from the walking line or toward it.' },
   },
   instrument: {
     figureBadge: 'The practice room from above',
@@ -28,21 +28,21 @@ export const B16_COPY: Partial<LessonCopy> = {
   placement: {
     workedZone: { room: 'mo.sg.B' },
     workedLine: 'This starting point also reads how far the mic is from the walking line.',
-    workedAim: 'Put the axis on the source point — the lab counts it within about {tol}°.',
+    workedAim: 'Put the axis on the source point — the lab accepts an aim within about {tol}°.',
     workedClear: 'In its equipment area, nothing reaching into the walking path.',
     blocked: {},
     reveal: '',
     typeNotes: {
       shotgunShort: 'Ideas to try with the shotgun: aimed across the walk at B, then along it toward A; the walk from A to C and back with the mic fixed.',
-      scSupercard: 'Ideas to try with the compact directional: the same walk from the same place, its own gain logged.',
+      scSupercard: 'Ideas to try with the compact directional: the same walk from the same place as the shotgun, with this mic’s own gain logged.',
     },
     note: 'Every stand, cable loop and windshield stays in its equipment area, out of the walking path.',
     availableLead: 'Starting points for this mic',
     learn: {
-      intro: 'After our research, each starting point is where we suggest you begin — from an approved place, the axis across or along the path. They are starting points, not rules. Experimentation is encouraged.',
+      intro: 'After our research, each starting point is where we suggest you begin — from an approved place, with the mic’s axis across the path or along it. They are starting points, not rules. Experimentation is encouraged.',
       separate: 'Range, height and aim are separate decisions; change one at a time and log each.',
       clearance: 'Only an approved place: never the course, a run-off, a gate or a route.',
-      tendencies: 'Aimed across, a short strong sector; aimed along, a longer one with more of what lies beyond. Tendencies, to check by ear.',
+      tendencies: 'Aimed across the walk, the mic covers a short, strong sector. Aimed along it, the mic covers a longer sector and hears more of what lies beyond. These are tendencies, so check them by ear.',
     },
   },
   twoMic: {
@@ -52,7 +52,7 @@ export const B16_COPY: Partial<LessonCopy> = {
     B: { typeId: 'shotgunShort', pattern: 'supercardioid', zone: 'mo.m2.B' },
     learn: [
       'A moving source changes its path to each of two fixed mics. Unless the mics are mirror images across its path, the two paths stop being equal, so an alignment made at one pass-by point does not hold everywhere.',
-      'Choose a dominant detail feed per sector and reduce the overlap before adding delay. Polarity flips the sign; it never removes a delay.',
+      'Choose a dominant detail feed per sector and reduce the overlap before adding delay. Flipping polarity turns the signal upside down; it never removes a delay.',
     ],
     warn: 'This simplified picture treats the source as one point and both mics as hearing it along straight paths; a real venue adds the crowd, the PA and reflections.',
   },
@@ -61,7 +61,7 @@ export const B16_COPY: Partial<LessonCopy> = {
     instrument: 'the practice room',
     aimRef: 'the source point',
     startIntro: 'This lesson is about moving action at motorsport, equestrian and aquatic events: fixed detail from approved places, a moving source past fixed mics, and a stable venue view.',
-    startNew: 'Good — NEXT takes you through the practice room and the venues first. You can change how you started here at any time.',
+    startNew: 'Good — NEXT takes you through the practice room and the venues first. You can change this choice here at any time.',
     refTitle: 'MEASURED TO',
     otherRef: 'Ranges are read from the capsule to the source point, at its height.',
     noAim: 'This starting point gives no aim: aim into the named sector.',

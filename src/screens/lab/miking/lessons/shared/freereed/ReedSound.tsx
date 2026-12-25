@@ -99,7 +99,7 @@ export function makeReedSound(spec: ReedSoundSpec) {
         kind: 'WATCH',
         layout: 'rack',
         rack: {
-          render: (w, h) => <ReedSequence w={w} h={h} shown={st.shown} voice={spec.voice} accessibilityLabel={`One reed cut open, step ${st.shown} of ${n}: ${S.stages[st.shown - 1].title}. ${stageText(st.shown - 1)}`} />,
+          render: (w, h) => <ReedSequence w={w} h={h} shown={st.shown} voice={spec.voice} accessibilityLabel={`One reed cut open, event ${st.shown} of ${n}: ${S.stages[st.shown - 1].title}. ${stageText(st.shown - 1)}`} />,
           badge: 'The order of events, not their speed or size · one reed cut open · motion drawn larger · silent',
           bezel: seqBezel,
           params: st.params,
@@ -112,7 +112,7 @@ export function makeReedSound(spec: ReedSoundSpec) {
             <Card>
               <Point title={`${st.shown} · ${S.stages[st.shown - 1].title.toUpperCase()}`}>{stageText(st.shown - 1)}</Point>
             </Card>
-            <Body>{`Activity: ${reached ? 'done — you reached the last step' : `step ${st.shown}`}.`}</Body>
+            <Body>{`Activity: ${reached ? 'done — you reached the last event' : `event ${st.shown}`}.`}</Body>
             {reached && predicted != null ? <Note tone="ok">{`You predicted “${predicted}”. The reed is a valve that swings: it lets the air through in puffs, at its own frequency — the puffs are the sound.`}</Note> : null}
           </>
         ),
@@ -123,7 +123,7 @@ export function makeReedSound(spec: ReedSoundSpec) {
         kind: 'TRY',
         layout: 'rack',
         rack: {
-          render: (w, h) => <ReedShapes w={w} h={h} mode={mode} swing={swing} accessibilityLabel={`A reed held at one end, seen from the side, in vibration shape ${mode + 1}: ${SHAPE_WORDS[mode]}. Its pitch is ${REED_RATIOS[mode].toFixed(2)} times the lowest shape’s.`} />,
+          render: (w, h) => <ReedShapes w={w} h={h} mode={mode} swing={swing} accessibilityLabel={`A reed held at one end, seen from the side, vibrating in ${SHAPE_WORDS[mode]}. Its pitch is ${REED_RATIOS[mode].toFixed(2)} times the lowest shape’s.`} />,
           badge: 'A simplified picture: an ideal bar held at one end · blue moving up, amber moving down · white dashes = still points',
           bezel: shapeBezel,
           params: shapeParams,
@@ -135,12 +135,12 @@ export function makeReedSound(spec: ReedSoundSpec) {
             <Card>
               <Point title={`SHAPE ${mode + 1} · ${mode === 0 ? 'THE LOWEST' : `${nodes.length} STILL POINT${nodes.length === 1 ? '' : 'S'}`}`}>
                 {mode === 0
-                  ? 'The whole tongue bends one way, most at its loose tip, still only at the rivet. A reed swings mostly like this — it sets the note’s pitch.'
-                  : `This shape’s pitch is ${REED_RATIOS[mode].toFixed(2)} times the lowest one’s — far apart, not a neat series of whole numbers. A reed’s rich tone comes mostly from how it chops the air into puffs, not from these higher shapes.`}
+                  ? 'The whole tongue bends one way. It moves most at its loose tip and stays still only at the rivet. A reed swings mostly like this — it sets the note’s pitch.'
+                  : `This shape’s pitch is ${REED_RATIOS[mode].toFixed(2)} times the lowest one’s. The shapes’ pitches are far apart, and they do not form a neat series of whole numbers. A reed’s rich tone comes mostly from how it chops the air into puffs, not from these higher shapes.`}
               </Point>
             </Card>
             <Note>{spec.shapesNote}</Note>
-            {tried ? <Note tone="ok">The held end never moves; the tip moves most in the lowest shape. The higher shapes have still points along the tongue and sit far above the note.</Note> : null}
+            {tried ? <Note tone="ok">The held end never moves; the tip moves most in the lowest shape. The higher shapes have still points along the tongue, and their pitches are far above the note.</Note> : null}
           </>
         ),
       },

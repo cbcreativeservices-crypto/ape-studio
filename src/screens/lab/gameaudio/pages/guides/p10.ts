@@ -15,17 +15,17 @@ export const G10: ScreenGuide = {
   seeing: [
     'Two zones, joined by one door. Streaks over the courtyard and a band in the workshop show each bed while it plays.',
     'The strip under the picture shows each bed’s level and how many copies of it are playing.',
-    'ZONE shows COURTYARD or WORKSHOP. BEDS counts the copies of the two beds that are playing: 2 in a clean scene.',
+    'ZONE shows COURTYARD or WORKSHOP. BEDS counts the copies of the two beds that are playing: 2 is normal; more means a bed started again.',
     'The log on this page shows only STATE, MIX, FAULT and NOTE lines.',
   ],
   control: [
-    'WALK moves you along the stone path and through the doorway; with the door closed you stop at the wall. ‹ STEP WEST and STEP EAST › at its ends walk one step, with a footstep.',
+    'WALK moves you along the stone path and through the doorway; with the door closed you stop at the wall. ‹ STEP WEST and STEP EAST › at its ends move you one step, with a footstep.',
     'SOUNDS opens a tray. Its SCENE chip switches the two beds and the fountain on or off. OPEN DOOR is beside it.',
-    'In the same tray, ONCE, WITH THE SCENE and ON EVERY UPDATE choose when a bed starts. A ✓ marks the rule in use: IN PROJECT, or IN BUILD once a fault has shown itself.',
+    'In the same tray, two chips choose when a bed starts: “ONCE, WITH THE SCENE” or “ON EVERY UPDATE”. A ✓ marks the rule in use. The heading above the choices also says IN PROJECT, or IN BUILD once a fault has shown itself.',
   ],
   changes: [
     'With the scene running, a crossing prints one ZONE line: the wind fades down while the room tone fades up, over 1.5 seconds.',
-    'If a bed starts again as you step inside one zone, BEDS, PLAYING and VOICES climb, and a FAULT line counts copies.',
+    'If a bed starts again as you walk around inside one zone, BEDS, PLAYING and VOICES climb, and a FAULT line counts the copies.',
   ],
   teaches: [
     'A bed has no position. A local emitter, such as the fountain, has one. Spot sounds, such as the birds, keep a bed from sounding the same on every pass.',

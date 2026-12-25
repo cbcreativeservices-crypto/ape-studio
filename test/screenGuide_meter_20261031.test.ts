@@ -18,6 +18,7 @@
  *      built-in teaching signals (badged on every stage), nothing measures the
  *      learner's sound or a real room — so neither header shows AccuracyNote,
  *      and the stage honesty badges stay.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -213,7 +214,7 @@ describe('3. every TRY THIS number is what the screen prints', () => {
     assert.ok(t.includes(`+3.0 dB it reads ${wave('speech', 3).clip} and the wave turns red`));
     assert.ok(t.includes(`CREST drops from ${wave('speech', 0).crest} dB to ${wave('whitenoise', 0).crest} dB`));
     const d = wave('speech', 0, 0.3);
-    assert.ok(t.includes(`DC reads ${d.dc} % (the recording carries ${wave('speech', 0).dc} % of its own) and CLIP trips ${d.clip}`));
+    assert.ok(t.includes(`DC reads ${d.dc} % (the recording carries ${wave('speech', 0).dc} % of its own) and CLIP reads ${d.clip}`));
     // Ø POL: with DC at 0 only DC's sign flips; with an offset it does not simply mirror.
     const inv = (s: string, g: number, dc: number) => {
       const p = E.renderSignal(s).map((v: number) => -v * gl(g) + dc).map((v: number) => Math.max(-1, Math.min(1, v)));
@@ -263,7 +264,7 @@ describe('3. every TRY THIS number is what the screen prints', () => {
     const t = tryOf('vu');
     const s = vu('snare');
     const o = vu('organ');
-    assert.ok(t.includes(`PEAK ${m(f1(s.peak))}, but NDL MAX only ${m(f1(s.ndl))}`));
+    assert.ok(t.includes(`PEAK reads ${m(f1(s.peak))}, but NDL MAX reads only ${m(f1(s.ndl))}`));
     assert.ok(Number(f1(s.peak)) - Number(f1(s.ndl)) > 21, '"more than 21 dB under the peak"');
     assert.ok(t.includes('more than 21 dB under the peak'));
     // GAIN cancels out of CREST on this (unclipped) path.
@@ -345,7 +346,7 @@ describe('3. every TRY THIS number is what the screen prints', () => {
     assert.equal(E.waterfallRidge({ ...base, damping01: 0, eqGains: { bell220q6: 12 } }).ratio.toFixed(1), bare.ratio.toFixed(1));
     const r250 = E.waterfallRt({ ...base, eqGains: { bell220q6: 12 } }, 250).toFixed(2);
     assert.equal(r250, E.waterfallRt(base, 250).toFixed(2), 'EQ changes level, not decay');
-    assert.ok(t.includes(`RT60 · 250 Hz below the display stays at ${r250} s`));
+    assert.ok(t.includes(`the RT60 · 250 Hz reading under the display stays at ${r250} s`));
     // The default's DAMPING label.
     assert.match(B, /d < 0\.25 \? 'CONCRETE'/);
     assert.ok(textOf(GUIDES.waterfall).includes('CONCRETE · 15%'));

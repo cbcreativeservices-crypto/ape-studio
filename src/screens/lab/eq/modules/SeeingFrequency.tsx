@@ -380,7 +380,7 @@ export function SeeingFrequencyModule(p: EqModuleComponentProps) {
       <View style={styles.well}>
         {/* Signature-moment framing (spec: appears very early, before any EQ). */}
         <GlossaryText style={styles.body}>
-          Your room isn’t silent at low frequencies. Watch the lower end of the spectrum — HVAC,
+          Your room isn’t silent at low frequencies. Watch the lower end of the spectrum — heating and air conditioning (HVAC),
           traffic, handling noise, vibration and wind put energy below 100 Hz even when you don’t
           perceive much sound.
         </GlossaryText>
@@ -394,7 +394,7 @@ export function SeeingFrequencyModule(p: EqModuleComponentProps) {
         )}
         {!micPaused && state === 'starting' && <Text style={styles.starting}>Starting the analyzer…</Text>}
         {anyUnresolvable && (
-          <Text style={styles.grayNote}>grayed bands: insufficient resolution at this setting</Text>
+          <Text style={styles.grayNote}>Gray bands: there is not enough detail to measure these correctly</Text>
         )}
 
         <Text style={styles.caption}>
@@ -405,8 +405,8 @@ export function SeeingFrequencyModule(p: EqModuleComponentProps) {
 
         <Text style={styles.body}>
           This is why low-cut controls appear on microphones, consoles, preamps and channel
-          strips. The lesson is not “low frequencies are bad”: remove UNWANTED low-frequency
-          energy while preserving useful content.
+          strips. Low frequencies are not bad. The aim is to remove UNWANTED low-frequency
+          energy and keep the useful content.
         </Text>
 
         {/* Retrieval (learning pass 2026-08-31) — NEW COPY, owner review. */}
@@ -434,7 +434,7 @@ export function SeeingFrequencyModule(p: EqModuleComponentProps) {
 
         {/* Spec ruling: the caveat is stated, but unobtrusively. */}
         <Text style={styles.caveat}>
-          A phone microphone is an educational measurement source, not a calibrated reference. 1/3
+          A phone microphone is fine for learning, but it is not a calibrated measuring tool. 1/3
           OCT · FFT {FFT_SIZE}.
         </Text>
       </View>

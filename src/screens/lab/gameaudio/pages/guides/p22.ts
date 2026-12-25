@@ -16,11 +16,11 @@ export const G22: ScreenGuide = {
   seeing: [
     'You are looking down on the courtyard and the workshop, with every sound of the lab ready and none running.',
     'SURFACE names what is under your feet. MUSIC shows OFF, CALM or ALERT. The strip under the picture shows the bus meters, or the music’s bars while you use the MUSIC tray.',
-    'In the well are seven goals, a hint button, and a summary card that lists your choices and what you have connected.',
+    'Below the picture are seven goals, a hint button, and a summary card that lists your choices and what you have connected.',
   ],
   control: [
     'MOVE opens STEP FORWARD and three places to go. Its slider turns you through a full circle, once you close the tray.',
-    'SOUNDS opens the door, SCENE, GENERATOR 1, the GUIDE LINE, the ALARM and its VISUAL CUE, and CLEAN SCENE. Its slider is the generator’s speed, from 0 to 100%, once you close the tray.',
+    'SOUNDS opens a tray with OPEN DOOR, SCENE, GENERATOR 1, GUIDE LINE, ALARM and its VISUAL CUE, and CLEAN SCENE. Its slider is the generator’s speed, from 0 to 100%, once you close the tray.',
     'While the MOVE or SOUNDS tray is open, the slider still controls what it did before. The tray’s title says so.',
     'MUSIC opens the music switch, two layers, STINGER and the mood.',
     'REPORT opens SHARE SUMMARY, then PLATFORM and LISTENING. These choices do not change the sound.',
@@ -31,7 +31,7 @@ export const G22: ScreenGuide = {
     'A music change waits for the next bar. A guide line ducks the other buses while it speaks.',
   ],
   teaches: [
-    'One scene uses every idea together: events start sounds, switches and parameters steer them, buses group them, and a state changes many of them together.',
+    'One scene uses every idea together: events start sounds, switches and parameters steer them, buses group them, and a state changes many of them at once.',
     'A request and its result are two different things. The log is where the result is read.',
     'An important sound can have a second way to reach the player, such as a sign in the picture.',
   ],

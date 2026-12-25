@@ -74,7 +74,7 @@ function top(id: string, v: 'crash1' | 'crash2', label: string): DocumentedZone 
     requires: { variant: v, micTypeIds: ['sdcCard', 'smallDynCard'] },
     drawn: bandDrawn(c, b),
     start: poseToward(bandMid(c, b, { r: 0.5, h: 0.4 }), at(c, R * 0.55, far, 0)),
-    tendency: 'The crash on its own, with more of its attack than the overheads give. Toward the edge tends to bring more of the crash’s spread; toward the bell, a brighter, more focused tone.',
+    tendency: 'The crash on its own, with more of its attack than the overheads give. Aiming toward the edge tends to bring more of the crash’s wide, spread-out sound; aiming toward the bell, a brighter, more focused tone.',
     checks: ['Above the glancing stroke and the player’s arm', 'Clear of the swing after the hardest crash', 'Does it add what the overheads are missing?'],
   };
 }
@@ -100,8 +100,8 @@ function under(id: string, v: 'crash1' | 'crash2'): DocumentedZone {
     requires: { variant: v, micTypeIds: ['sdcCard'] },
     drawn: bandDrawn(c, b),
     start: poseToward(bandMid(c, b, { r: 0.45, h: 0.5 }), at(c, 60, (b.th[0] + b.th[1]) / 2, 0)),
-    tendency: 'Out of the stick’s way, hearing the underside the overheads hear less of, its rear toward the floor and the monitors. From below there tends to be less stick and more of the plate’s wash.',
-    checks: ['Below the plate’s downward swing after the hardest crash', 'Clear of the crash’s own boom and the drums below', 'Its rear faces the floor: good for the monitors'],
+    tendency: 'A mic here tends to hear less of the stick and more of the plate’s wash than a mic above the crash. It picks up the underside, which the overheads hear less of. It sits out of the stick’s way, with its rear toward the floor and the monitors.',
+    checks: ['Below the plate’s downward swing after the hardest crash', 'Clear of the crash’s own boom and the drums below', 'Its rear faces the floor, which helps reject the monitors'],
   };
 }
 

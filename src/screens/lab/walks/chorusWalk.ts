@@ -132,7 +132,7 @@ export const CHORUS_WALK: Walk = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, the sound goes IN, through CHORUS and OUT. The gray line is the original sound. The original sound is drawn again, fainter, on OUT, so you can compare it with the two new lines there.',
+        line: 'On the display, the sound goes IN, through CHORUS, and OUT. The gray line is the original sound. The original sound is drawn again, fainter, on OUT, so you can compare it with the two new lines there.',
         introduces: ['display'],
         // True on either source and at every setting: assumes nothing.
         requires: [],
@@ -147,7 +147,7 @@ export const CHORUS_WALK: Walk = {
       anchor: 'chorus.out',
       hide: ['chorus.graph'],
       title: 'THE COPY',
-      line: 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line and is never quite in step with it.',
+      line: 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line: sometimes in step with it, sometimes not.',
       requires: [SLOW_ENOUGH],
     },
     {
@@ -173,7 +173,7 @@ export const CHORUS_WALK: Walk = {
       id: 'graph',
       anchor: 'chorus.graph',
       title: 'THE COPY DELAY GRAPH',
-      line: 'The COPY DELAY graph shows how late the copy is, in ms (milliseconds: thousandths of a second), over the last 4 seconds. Higher is later. The waves cover only 7 ms: too short to show the copy’s delay.',
+      line: 'The COPY DELAY graph shows how late the copy is, in ms (milliseconds: thousandths of a second), over the last 4 seconds. Higher is later. IN and OUT show only 7 ms: too little to show the whole delay.',
       requires: [],
     },
     // A new fact gets its own card (rule 64): how to read the two numbers.
@@ -195,7 +195,7 @@ export const CHORUS_WALK: Walk = {
       id: 'cents',
       anchor: 'chorus.pitch',
       title: 'CENTS',
-      line: 'Pitch bend is measured in cents. 100 cents is one semitone: the step from one piano key to the next one. With the original, a small bend sounds like a second player. A big bend sounds out of tune.',
+      line: 'Pitch bend is measured in cents. 100 cents is one semitone: the step from one piano key to the next. Mixed with the original, a small bend sounds like a second player. A big bend sounds out of tune.',
       requires: [],
     },
     ...tourWith({

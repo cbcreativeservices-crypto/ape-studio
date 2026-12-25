@@ -96,11 +96,11 @@ export function sendFeedback(kind: FeedbackKind, tag?: string, context?: Feedbac
     ...Object.entries(ctx).filter(([k]) => k !== 'tier' && k !== 'studentId'),
   ];
   detailLines.push(buildDataLine(dataFields));
-  const details = `\n\n— Details (please keep so we can locate this) —\n${detailLines.join('\n')}`;
+  const details = `\n\n— Details (please keep these lines so we can look into this) —\n${detailLines.join('\n')}`;
 
   const body =
     (tag ? `Regarding: ${tag}\n\n` : '') +
-    'Please describe your feedback here:\n\n\n' +
+    'Please write your feedback here:\n\n\n' +
     details +
     '\n\nThank you for your support!';
   const url = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

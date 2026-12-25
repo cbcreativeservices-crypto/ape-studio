@@ -261,13 +261,13 @@ export function MonitoringModule({ ctx }: { ctx: RoomLabCtx }) {
   const sbirL = analysis.sbir.filter((s) => s.speaker === 'L');
   const sbirLine =
     sbirL.length > 0
-      ? `First cancellations at the seat, L (ESTIMATED, woofer band): ${sbirL.map((s) => `${s.surface} ${fmtLen(s.distance, units, { small: true })} → ~${fmtHz(s.notchHz)}`).join(' · ')}. Shown below ~${SBIR_MAX_HZ} Hz, where the woofer radiates in every direction; higher nulls at odd multiples. Distances are to the woofer/baffle.`
+      ? `First cancellations at the seat from the L speaker (ESTIMATED, woofer band): ${sbirL.map((s) => `${s.surface} ${fmtLen(s.distance, units, { small: true })} → ~${fmtHz(s.notchHz)}`).join(' · ')}. Only cancellations under ~${SBIR_MAX_HZ} Hz are listed, because there the woofer radiates in every direction. Each one repeats at odd multiples of its frequency. Distances are measured to the front of the speaker, where the woofer is.`
       : `No boundary cancellation below ~${SBIR_MAX_HZ} Hz at the seat (ESTIMATED).`;
 
   return (
     <RoomRackLayout
       rack={{ stage, badge: BADGE.monitoring, bezel, params, initialParam: 'spread', hideDragTag: true }}
-      caption="Drag the speakers and the listener on the plan (tap SIDE VIEW for heights), or slide SPREAD (it sets the pair evenly about the room's center line), FRONT, SEAT (the listener) and HEIGHT (HEIGHT opens the side view). SETUP picks stereo, stereo + sub or multichannel, nearfield or midfield (printed under the listening angle, amber when the speakers sit outside that distance), and toe-in."
+      caption="Drag the speakers and the listener on the plan (tap SIDE VIEW for heights), or slide SPREAD (it sets the pair evenly about the room's center line), FRONT, SEAT (the listener) and HEIGHT (HEIGHT opens the side view). SETUP picks stereo, stereo + sub or multichannel, the listening distance (nearfield or midfield), and toe-in. The distance name is printed under the listening angle and turns amber when the speakers sit outside that distance."
       captionFirst
       wellTop={
         <View style={{ gap: 6 }}>
@@ -277,7 +277,7 @@ export function MonitoringModule({ ctx }: { ctx: RoomLabCtx }) {
             </Text>
           ) : st ? (
             <Text style={styles.line}>
-              {`Listening angle ${st.angleDeg.toFixed(0)}° · L ${fmtLen(st.distL, units)} · R ${fmtLen(st.distR, units)} · difference ${fmtLen(st.pathDiff, units, { small: true })} ${st.pathDiff > SYM_TOL ? '— beyond the ' + fmtLen(SYM_TOL, units, { small: true }) + ' tolerance, the center image pulls' : '— within tolerance'}.`}
+              {`Listening angle ${st.angleDeg.toFixed(0)}° · L ${fmtLen(st.distL, units)} · R ${fmtLen(st.distR, units)} · difference ${fmtLen(st.pathDiff, units, { small: true })} ${st.pathDiff > SYM_TOL ? '— beyond the ' + fmtLen(SYM_TOL, units, { small: true }) + ' tolerance, so the center image pulls to one side' : '— within tolerance'}.`}
             </Text>
           ) : null}
           {st ? (
@@ -287,14 +287,14 @@ export function MonitoringModule({ ctx }: { ctx: RoomLabCtx }) {
           ) : null}
           {channels.length > 0 ? (
             <Text style={styles.line}>
-              {`BS.775 check · ${channels.map((c) => `${c.role} ${c.angleDeg.toFixed(0)}° ${fmtLen(c.distance, units)}${c.flags.length ? ` ! ${c.flags.join(', ')}` : ' ✓'}`).join(' · ')}. Surrounds belong at ±100–120°, all speakers equidistant from the ears or delay-aligned.`}
+              {`Surround layout check (ITU-R BS.775) · ${channels.map((c) => `${c.role} ${c.angleDeg.toFixed(0)}° ${fmtLen(c.distance, units)}${c.flags.length ? ` ! ${c.flags.join(', ')}` : ' ✓'}`).join(' · ')}. Surrounds belong at ±100–120°, with all speakers the same distance from the ears or delayed to match.`}
             </Text>
           ) : null}
           {subGain ? (
             <Text style={styles.line}>
               {subGain.count > 0
-                ? `SUB boundary gain (ESTIMATED): close to ${subGain.count} boundar${subGain.count === 1 ? 'y' : 'ies'} (${subGain.names.join(', ')}) → up to about +6 dB per boundary in the low bass, well below ~190 Hz. A floor sub gets gain from its boundaries, not a notch.`
-                : 'SUB away from every boundary: no boundary gain, and the middle of the room drives the first modes weakly (ESTIMATED).'}
+                ? `SUB boundary gain (ESTIMATED): close to ${subGain.count} boundar${subGain.count === 1 ? 'y' : 'ies'} (${subGain.names.join(', ')}). That gives up to about +6 dB per boundary in the low bass, well below ~190 Hz. A floor sub gets gain from its boundaries, not a notch.`
+                : 'SUB away from every boundary: no boundary gain, and a sub toward the middle of the room drives the first modes only weakly (ESTIMATED).'}
             </Text>
           ) : null}
           <Caption>{sbirLine}</Caption>
@@ -314,16 +314,16 @@ export function MonitoringModule({ ctx }: { ctx: RoomLabCtx }) {
       }
     >
       <Body>
-        A good starting point, not a law: the two speakers and your head form an equilateral triangle (a 60° listening angle), the two speakers sit at the same distance from their side walls and from the front wall, and the listening position is on the room's center line. Matched left and right geometry is what the makers of monitors ask for first, because the two early-reflection sets then arrive alike and the center image stays put.
+        A good starting point, not a law: the two speakers and your head form an equilateral triangle (a 60° listening angle), the two speakers sit at the same distance from their side walls and from the front wall, and the listening position is on the room's center line. Matched left and right geometry is what the makers of monitors ask for first, because the early reflections from the left and right sides then match, and the center image stays put.
       </Body>
-      <Caption>A stand must be rated for the monitor's mass with a wide or weighted base; midfields and anything on a wall bracket go into structure with rated hardware. Route cables along the wall; if one must cross a walkway, use a cable ramp or tape it flat.</Caption>
+      <Caption>A stand must be rated for the monitor's weight and must have a wide or weighted base. Midfields, and anything on a wall bracket, must be fastened into the structure of the building (studs or masonry) with rated hardware. Route cables along the wall; if one must cross a walkway, use a cable ramp or tape it flat.</Caption>
       <Caption>{SAFETY_LEVEL_NOTE}</Caption>
       {/* owner 2026-11-21: "build the second-pass collapse fixes too": the method behind the task starts CLOSED, one tap away, every word kept. */}
       <CollapsibleSection title="MORE DETAIL · DISTANCE, HEIGHT AND THE CANCELLATION GUIDE" startOpen={false}>
         <Body>
-          Nearfield monitors are meant to be heard from about 1–1.5 m, midfields from about 2–4 m; farther away the room takes over from the speaker. Tweeters at or slightly above ear height, with the speakers toed in so their axes cross at or just behind your head, is where most people begin — then they listen, and move things.
+          Nearfield monitors are meant to be heard from about 1–1.5 m, midfields from about 2–4 m; farther away the room takes over from the speaker. Most people begin with the tweeters at or slightly above ear height and the speakers toed in so their axes cross at or just behind your head. Then they listen, and move things.
         </Body>
-        <Caption>{`The cancellation guide above comes from the image-source path difference at the seat: the bounce arrives Δ = path − direct late and cancels where Δ is half a wavelength, f = c ÷ (2 × Δ). Only straight out from the wall does that reduce to the familiar c ÷ (4 × distance).`}</Caption>
+        <Caption>{`The cancellation guide above compares the two paths to the seat. The bounce travels farther than the direct sound by Δ = path − direct, and it cancels where Δ is half a wavelength: f = c ÷ (2 × Δ). That becomes the familiar c ÷ (4 × distance) only when you sit straight out from the wall, in line with the speaker.`}</Caption>
       </CollapsibleSection>
     </RoomRackLayout>
   );
@@ -339,10 +339,10 @@ function SetupTray({ ctx }: { ctx: RoomLabCtx }) {
     <View style={{ gap: 10 }}>
       <TrayHeading>CONFIGURATION</TrayHeading>
       <Chips items={CONFIGS} value={design.monitoring.config} onPick={(id) => update((d) => applyConfig(d, id))} />
-      <Caption>Stereo + sub adds a subwoofer you can drag anywhere; multichannel adds a center and two surrounds. The sub's position changes which room modes it drives — try it in a corner and in the middle and compare. Two subs in mirrored positions often even the bass out; or do the sub crawl: play a bass loop with the sub at the seat and crawl the floor for the evenest spot, then put the sub there.</Caption>
+      <Caption>Stereo + sub adds a subwoofer you can drag anywhere; multichannel adds a center and two surrounds. The sub's position changes which room modes it drives — try it in a corner and in the middle and compare. Two subs in mirrored positions often even the bass out. With one sub, try the sub crawl: put the sub at the seat, play a bass loop and crawl around the floor to find where the bass sounds most even. Then put the sub there.</Caption>
       <Caption>Set the sub's crossover, polarity and phase/delay by measuring at the seat — the wrong polarity makes a hole at the crossover frequency.</Caption>
-      <Caption>ITU-R BS.775: center 0°, L/R ±30°, surrounds ±100–120°, all equidistant from the ears or delay-aligned. The surrounds start on that circle; the readouts above flag an angle or a distance that drifts.</Caption>
-      <Caption>After calibrating, leave the monitors' own gain alone and set level at the monitor controller; red clip lights on a monitor mean turn down, not treat the room.</Caption>
+      <Caption>ITU-R BS.775 is a standard layout for surround speakers: center 0°, L/R ±30°, surrounds ±100–120°, all the same distance from the ears or delayed to match. The surrounds start on that circle; the readouts above flag an angle or a distance that drifts.</Caption>
+      <Caption>After calibrating, leave the monitors' own gain alone and set level at the monitor controller; if a monitor's red clip light comes on, turn the level down. Treating the room will not fix clipping.</Caption>
       <TrayHeading>LISTENING DISTANCE CLASS</TrayHeading>
       <Chips items={FIELDS} value={design.monitoring.field} onPick={(id) => update((d) => ({ ...d, monitoring: { ...d.monitoring, field: id } }))} />
       <TrayHeading>TOE-IN</TrayHeading>

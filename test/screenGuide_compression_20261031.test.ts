@@ -17,6 +17,7 @@
  *      assertion is a TODO until the shared FxLabConfig `guide` / `accuracy`
  *      pass-through lands (reported to the coordinator).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -253,9 +254,9 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
       assert.ok(a.mx - a.mn < 0.1, 'it HOLDS (steady tone)');
       for (const thr of [-20, -15, -10]) assert.equal(+run(sine(440), thr, 4, 5, 120, speaker).mx.toFixed(1), 0, `THRESH ${thr}`);
     });
-    it(`EXPLORE 2 on ${route}: RATIO 2:1 / 4:1 / 8:1 / 20:1 at −30 (RELEASE 30) → about 4 / 6 / 7 / 8, all under 10`, () => {
-      const got = [2, 4, 8, 20].map((r) => run(sine(440), -30, r, 5, 30, speaker).mx);
-      assert.deepEqual(got.map(Math.round), [4, 6, 7, 8]);
+    it(`EXPLORE 2 on ${route}: RATIO 2:1 / 4:1 / 8:1 / 20:1 at −30 (the opening ATTACK 0.5, RELEASE 30) → about 5 / 7 / 8 / 9, all under 10`, () => {
+      const got = [2, 4, 8, 20].map((r) => run(sine(440), -30, r, 0.5, 30, speaker).mx);
+      assert.deepEqual(got.map(Math.round), [5, 7, 8, 9]);
       for (const g of got) assert.ok(g < 10);
     });
     it(`EXPLORE 3 + LEARN 2 on ${route}: CLICK 120 at −40 kicks then falls to 0.0; 50 ms PUNCH stays 0.0; 0.5 ms FAST kicks deeper`, () => {
@@ -284,7 +285,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     const t = GUIDES.explore.tryThis;
     assert.match(t[0], /THRESH at −30 dB: GR stays at about 7 dB\. Drag THRESH up to −20 dB: GR falls to 0\.0/);
     // RATIO is a slider since owner 2026-12-02.
-    assert.match(t[1], /drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8/);
+    assert.match(t[1], /drag RATIO: 2:1 about 5 dB, 4:1 about 7, 8:1 about 8, 20:1 about 9 — never more than 10 dB/);
     assert.match(COMP, /fader: \{\s*min: 1, max: 20, log: true, snap: compRatioSnap,/);
     assert.match(COMP, /fader: \{ min: 0, max: 12, snap: \(v\) => Math\.round\(v \* 2\) \/ 2, format: compMakeupText, home: 0 \}/);
     // Owner 2026-12-03 ("The attack should change the SLOPE of the GR AND NOT the amount of GR"): no GR PEAK per ATTACK.
@@ -298,7 +299,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     // '2 dB'), with other numbers, so no guide step hands over that answer
     assert.match(CHECKS, /input rises 8 dB above the threshold[\s\S]*?correct: '2 dB'/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /8 ÷ 4|8 dB over at 4:1|8 dB over leaves 2/);
-    assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 4 to 8 dB/);
+    assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 5 to 9 dB/);
     assert.match(GUIDES.explore.changes.join(' '), /At the start \(ATTACK 0\.5 ms FAST, RELEASE 30 ms\) GR PEAK reads 15\.0 dB\./);
     assert.doesNotMatch(textOf(GUIDES.explore), /at the start GR reads 0\.0/);
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'[\s\S]*?initial: -40,/);

@@ -337,7 +337,7 @@ export function KitPlan({ w, h, scene, variant, items, own: ownIn, OwnArt, offse
   return (
     <View style={{ width: w, height: h }}>
       <Pressable onPress={(e) => tap(e.nativeEvent.locationX, e.nativeEvent.locationY)} accessible={false} style={{ width: w, height: h }}>
-        <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={cue ? `${accessibilityLabel} The drummer’s own headphone mixer stands at the drummer’s right, the headphones resting on the throne, its cable running back to the control room box on the wall behind.` : accessibilityLabel}>
+        <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={cue ? `${accessibilityLabel} The drummer’s own headphone mixer stands at the drummer’s right, with the headphones resting on the throne. The mixer’s cable runs back to the control room box on the wall behind.` : accessibilityLabel}>
           <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }, { rotate: T.rotate }]}>
             {scene === 'studio' ? (
               <>

@@ -41,9 +41,9 @@ if (__DEV__ && PAGES.length !== CONNECTOR_SELECT_PAGE_COUNT) {
 const PAGE_DETAIL: Readonly<Record<number, string>> = {
   0: 'Still to do: tap all 8 cable parts and open all 4 questions.',
   1: 'Still to do: view both jobs of the plug and pass the check.',
-  2: 'Still to do: open 4 connector cards on the analog bench.',
-  3: 'Still to do: open 3 connector cards on the loudspeaker bench.',
-  4: 'Still to do: open four cards, the MIDI card among them.',
+  2: 'Still to do: have 4 connector cards open together on the analog bench.',
+  3: 'Still to do: have 3 connector cards open together on the loudspeaker bench.',
+  4: 'Still to do: have four cards open together, and open the MIDI card.',
   5: 'Still to do: match every job on 3 connector families.',
   6: 'Still to do: declare and solve all 3 connections.',
   7: 'Still to do: view all 8 constructions and pass the check.',
@@ -54,7 +54,7 @@ const PAGE_DETAIL: Readonly<Record<number, string>> = {
   12: 'Still to do: diagnose every cable in the fault finder.',
   13: 'Still to do: acknowledge all 9 rules (I WILL WORK THIS WAY).',
   14: 'Still to do: bust all 9 myths.',
-  15: 'Still to do: pass the job, with every safety call right.',
+  15: 'Still to do: pass the final, with every safety call right.',
 };
 const pageDetail = (i: number): string | undefined => PAGE_DETAIL[i];
 
@@ -85,12 +85,12 @@ export function ConnectorSelectLabScreen() {
       unitNoun="page"
       labId="connector-select"
       title="Audio Connectors & Cable Selection"
-      subtitle="A connector’s shape does not determine the signal, cable construction, level, or protocol — ask what the equipment expects, what the cable is built as, and whether the connection is safe."
+      subtitle="A connector’s shape does not determine the signal, cable construction, level, or protocol — ask what the equipment expects, how the cable is built, and whether the connection is safe."
       pages={PAGES}
       onPageDone={onPageDone}
       creditLabKey={CONNECTOR_SELECT_LAB_KEY}
       pageDetail={pageDetail}
-      handsOnDetail="A page counts once all its goal pills are lit; NEXT moves on without counting it."
+      handsOnDetail="A page counts once all its goal chips are lit; NEXT moves on without counting it."
       pageGuide={connectorSelectPageGuide}
       endGuide={CONNECTOR_SELECT_END_GUIDE}
       // ACCURACY CHIP RULE (owner 2026-10-31): the measurement note stays only

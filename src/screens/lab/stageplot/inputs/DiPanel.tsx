@@ -88,7 +88,7 @@ export function DiEditor({ deviceId, onClose }: { deviceId: SpId; onClose: () =>
       <TextField label="Name of this DI device" value={d.label} onCommit={(t) => (t && t !== d.label ? set({ label: t }) : undefined)} placeholder="Bass DI, Keys stereo DI" />
       <Choice<Channels> label="Mono or stereo" value={d.channels === 2 ? '2' : '1'} options={CHANNELS} onChange={(v) => (Number(v) === d.channels ? undefined : set({ channels: v === '2' ? 2 : 1 }))} hint="A mono device carries one DI channel. A stereo device carries two." />
       <FocusMark k="kind">
-        <Choice<SpDiDevice['kind']> label="Passive or active" value={d.kind} options={KIND} onChange={(kind) => (kind === d.kind ? undefined : set({ kind }))} hint={`To be confirmed is a real answer, never guessed. ${SP_TBC_PRINTED}`} />
+        <Choice<SpDiDevice['kind']> label="Passive or active" value={d.kind} options={KIND} onChange={(kind) => (kind === d.kind ? undefined : set({ kind }))} hint={`If you do not know, choose To be confirmed. The tool never guesses. ${SP_TBC_PRINTED}`} />
       </FocusMark>
       <FocusMark k="supplier">
         <Choice<SpSupplier> label="Who brings it" value={d.supplier} options={SUPPLIER} onChange={(supplier) => (supplier === d.supplier ? undefined : set({ supplier }))} hint="This is also the answer for every DI channel on this device." />
@@ -113,7 +113,7 @@ export function DiEditor({ deviceId, onClose }: { deviceId: SpId; onClose: () =>
         )}
         {used > d.channels ? (
           <Note tone="warning">
-            This device has {d.channels === 1 ? '1 channel' : '2 channels'} and is asked to carry {used}. {d.channels === 1 ? 'Take a channel off, or make the device stereo if it is a stereo device.' : 'Take a channel off, or add another DI device.'}
+            This device has {d.channels === 1 ? '1 channel' : '2 channels'} and is asked to carry {used}. {d.channels === 1 ? 'Take a channel off, or choose Stereo above if the real device has 2 channels.' : 'Take a channel off, or add another DI device.'}
           </Note>
         ) : null}
       </View>

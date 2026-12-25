@@ -586,7 +586,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Cajón, two microphones',
     category: 'percussion',
     source: 'Cajón',
-    assumes: 'Two microphones: one at the sound port in the back (the low end), one low at the front plate (the slap).',
+    assumes: 'Two microphones: one at the sound port in the back (the low end), one in front, aimed at the plate the player strikes (the slap).',
     rows: [mic('Cajón back', 'Kick drum microphone', 'short-boom'), mic('Cajón front', 'Dynamic instrument microphone', 'short-boom')],
   },
   {
@@ -626,7 +626,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Steel pans, stereo pair',
     category: 'percussion',
     source: 'Steel pans',
-    assumes: 'A set of two or more pans (double seconds or lower) with a pair of microphones above them, left and right.',
+    assumes: 'A set of two or more pans (double seconds or lower-pitched pans) with a pair of microphones above them, left and right.',
     stereo: true,
     rows: [
       { ...mic('Pans L', 'Small-diaphragm condenser microphone', 'tall-boom'), side: 'L' },
@@ -691,7 +691,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Trombone microphone',
     category: 'horns',
     source: 'Trombone',
-    assumes: 'One microphone on a tall boom stand, in front of the bell and to the side of the slide, so the slide clears it. For one trombone.',
+    assumes: 'One microphone on a tall boom stand, in front of the bell and to the side of the slide, so the slide clears it. This setup is for one trombone.',
     rows: [mic('Trombone', 'Dynamic instrument microphone', 'tall-boom')],
   },
   // A CHOIR OF ANY SIZE (round 2): the package that matches the choir's
@@ -715,7 +715,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Marimba, two microphones',
     category: 'percussion',
     source: 'Marimba',
-    assumes: 'A pair about 20 in (0.5 m) above the bars, one over each half, on booms reaching in from the audience side above the mallets. (A 4.3-octave marimba is about 6 ft 7 in × 3 ft, or 2.0 × 0.9 m.)',
+    assumes: 'A pair of microphones about 20 in (0.5 m) above the bars, one over each half, on booms reaching in from the audience side above the mallets. (A 4.3-octave marimba is about 6 ft 7 in × 3 ft, or 2.0 × 0.9 m.)',
     stereo: true,
     rows: [
       { ...mic('Marimba low', 'Small-diaphragm condenser microphone', 'tall-boom'), side: 'L' },
@@ -742,7 +742,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Flute, microphone on a stand',
     category: 'horns',
     source: 'Flute',
-    assumes: 'About 6 in (15 cm) from the lip plate and slightly above, aimed between the lip plate and the first keys, never into the air stream, with a windscreen; the boom comes in from the player’s left, clear of the flute. On a loud stage a dynamic vocal microphone feeds back less. The flute is often one of the quietest instruments on the stage: it needs a strong monitor, with the wedge off the microphone’s front.',
+    assumes: 'Place the microphone about 6 in (15 cm) from the lip plate and slightly above it. Aim it between the lip plate and the first keys, never into the air stream, and use a windscreen. Bring the boom in from the player’s left, clear of the flute. On a loud stage a dynamic vocal microphone feeds back less. The flute is often one of the quietest instruments on the stage: it needs a strong monitor, with the wedge placed away from the front of the microphone.',
     rows: [mic('Flute', 'Small-diaphragm condenser microphone', 'tall-boom')],
   },
   {
@@ -750,7 +750,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Flute, clip-on microphone',
     category: 'horns',
     source: 'Flute',
-    assumes: 'A clip-on microphone on the headjoint, its gooseneck above the embouchure hole, so the player can move.',
+    assumes: 'A clip-on microphone on the headjoint, its gooseneck above the hole the player blows across (the embouchure hole). A clip-on lets the player move.',
     rows: [mic('Flute', 'Clip-on condenser microphone', 'clamp')],
   },
   {
@@ -758,7 +758,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Harmonium, one microphone',
     category: 'keys',
     source: 'Harmonium',
-    assumes: 'One microphone on a low boom, 8 to 12 in (20 to 30 cm) from the reed openings behind the keys, clear of the bellows hand: the player sits on the floor (qawwali parties often sit on a low platform).',
+    assumes: 'One microphone on a low boom, 8 to 12 in (20 to 30 cm) from the reed openings behind the keys, clear of the hand that pumps the bellows. The boom is low because the player sits on the floor (qawwali groups often sit on a low platform).',
     rows: [mic('Harmonium', 'Small-diaphragm condenser microphone', 'short-boom')],
   },
   {
@@ -766,7 +766,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Harmonium with the player’s vocal',
     category: 'keys',
     source: 'Harmonium',
-    assumes: 'In kirtan and qawwali the lead singer often plays the harmonium: one microphone at the reed openings, and the vocal microphone on a low boom for a seated singer.',
+    assumes: 'In kirtan and qawwali (South Asian devotional singing), the lead singer often plays the harmonium: one microphone at the reed openings, and the vocal microphone on a low boom for a seated singer.',
     rows: [mic('Harmonium', 'Small-diaphragm condenser microphone', 'short-boom'), mic('Harmonium vocal', 'Dynamic vocal microphone', 'short-boom')],
   },
   {
@@ -782,7 +782,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Harmonica through its own amplifier',
     category: 'other',
     source: 'Harmonica',
-    assumes: 'The player’s own bullet microphone goes into the player’s amplifier, and the amplifier’s speaker is miked (place an amplifier symbol and name it “Harp amp”). The amplifier needs power. Many harmonica players also sing: if yours does, add a vocal microphone.',
+    assumes: 'The player’s own bullet microphone goes into the player’s amplifier, and the amplifier’s speaker is miked (place an amplifier symbol and name it “Harmonica amp”). The amplifier needs power. Many harmonica players also sing: if yours does, add a vocal microphone.',
     rows: [mic('Harmonica amp', 'Dynamic instrument microphone', 'short-boom')],
   },
   {
@@ -790,7 +790,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Harmonica, line out',
     category: 'other',
     source: 'Harmonica',
-    assumes: 'From the player’s harmonica preamp or pedals, often unbalanced: a DI with a high-impedance input. Many harmonica players also sing: if yours does, add a vocal microphone.',
+    assumes: 'The signal comes from the player’s harmonica preamp or pedals and is often unbalanced, so it goes through a DI with a high-impedance input. Many harmonica players also sing: if yours does, add a vocal microphone.',
     rows: [di('Harmonica DI', 'DI with a high-impedance input')],
   },
 ];
@@ -823,7 +823,7 @@ export function spTimpaniPackages(setup: 'american' | 'german'): SpPackage[] {
       name: 'Timpani, a pair above',
       category: 'percussion',
       source: 'Timpani',
-      assumes: `A pair of microphones 3 to 5 ft (1 to 1.5 m) above the drums, from the audience side. ${drawn} ${am ? 'Timpani R' : 'Timpani L'} is over the 32 and 29 in drums.`,
+      assumes: `A pair of microphones 3 to 5 ft (1 to 1.5 m) above the drums, from the audience side. ${drawn} The ${am ? 'Timpani R' : 'Timpani L'} microphone is over the 32 in and 29 in drums.`,
       stereo: true,
       rows: [
         { ...mic('Timpani L', 'Small-diaphragm condenser microphone', 'tall-boom'), side: 'L' },
@@ -835,7 +835,7 @@ export function spTimpaniPackages(setup: 'american' | 'german'): SpPackage[] {
       name: 'Timpani, one microphone per drum',
       category: 'percussion',
       source: 'Timpani',
-      assumes: `One microphone 12 to 20 in (0.3 to 0.5 m) above each head, between the center and the edge on the side away from the player, out of the mallets’ path (the heads are about 31 in or 0.8 m up, so the stands are tall). Named by drum size, largest first. ${drawn}`,
+      assumes: `One microphone 12 to 20 in (0.3 to 0.5 m) above each head, between the center and the edge on the side away from the player, out of the mallets’ path (the heads are about 31 in or 0.8 m up, so the stands are tall). The microphones are named by drum size, largest first. ${drawn}`,
       rows: [
         mic('Timpani 32 in', 'Small-diaphragm condenser microphone', 'tall-boom'),
         mic('Timpani 29 in', 'Small-diaphragm condenser microphone', 'tall-boom'),
@@ -857,7 +857,7 @@ function choirPackages(): SpPackage[] {
       name: n === 1 ? 'Choir, one microphone' : `Choir, ${words[k]!.toLowerCase()} microphones`,
       category: 'vocals' as const,
       source: 'Choir',
-      assumes: `${words[k]} small-diaphragm condenser microphone${n === 1 ? '' : 's'} on tall stands in front of the choir${n === 2 ? ', left and right' : n === 3 ? ', left, center and right' : ''}: about one for every 8 ft (2.5 m) of choir width, as few as cover it, because every open microphone adds feedback.`,
+      assumes: `${words[k]} small-diaphragm condenser microphone${n === 1 ? ' on a tall stand' : 's on tall stands'} in front of the choir${n === 2 ? ', left and right' : n === 3 ? ', left, center and right' : ''}: about one for every 8 ft (2.5 m) of choir width. Use only as many as you need to cover the choir, because every open microphone makes feedback more likely.`,
       rows: Array.from({ length: n }, (_, i) => mic(label(n, i), 'Small-diaphragm condenser microphone', 'tall-boom')),
     };
   });
@@ -875,7 +875,7 @@ function stringPackages(): SpPackage[] {
   const list: { id: string; source: string; category: SpCategory; micEq: string; stand: SpStand; micWhere: string }[] = [
     { id: 'upright-bass', source: 'Upright bass', category: 'bass', micEq: 'Clip-on condenser microphone', stand: 'clamp', micWhere: 'a clip-on microphone near the bridge or the f-hole (on a quiet stage, a microphone on a short stand works too)' },
     { id: 'cello', source: 'Cello', category: 'other', micEq: 'Clip-on condenser microphone', stand: 'clamp', micWhere: 'a clip-on microphone on the instrument' },
-    { id: 'violin', source: 'Violin', category: 'other', micEq: 'Clip-on condenser microphone', stand: 'clamp', micWhere: 'a clip-on microphone on the instrument (the player moves)' },
+    { id: 'violin', source: 'Violin', category: 'other', micEq: 'Clip-on condenser microphone', stand: 'clamp', micWhere: 'a clip-on microphone on the instrument, because the player moves' },
     { id: 'harp', source: 'Harp', category: 'other', micEq: 'Small-diaphragm condenser microphone', stand: 'short-boom', micWhere: 'a microphone on the player’s side, aimed at the soundboard' },
     { id: 'banjo', source: 'Banjo', category: 'guitars', micEq: 'Small-diaphragm condenser microphone', stand: 'short-boom', micWhere: 'a microphone aimed at the head' },
     { id: 'mandolin', source: 'Mandolin', category: 'guitars', micEq: 'Small-diaphragm condenser microphone', stand: 'short-boom', micWhere: 'a microphone aimed at the top, near the sound hole' },

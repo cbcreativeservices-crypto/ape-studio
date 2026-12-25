@@ -72,12 +72,12 @@ export const LESSON_17: ElectronicsLessonDef = {
   purpose:
     'An audio interface turns a voltage into numbers and turns numbers back into a voltage. You’ll see what each block on its board does, why a frequency above half the sampling rate comes out as a false one, and which block to test first for each kind of fault.',
   points: [
-    'An audio interface passes the signal through a chain of blocks: an input stage; an anti-alias filter, a low-pass filter that removes frequencies too high to sample; the analog-to-digital converter (ADC), which measures the voltage at every tick of the clock and writes it as a number; digital processing; the digital-to-analog converter (DAC); a reconstruction filter that smooths the steps back into a wave; and an output buffer that drives the cable.',
-    'Sampling 8,000 times a second (8 kHz) can only carry frequencies below 4 kHz, half the sampling rate, called the Nyquist frequency. A higher frequency comes out as a false lower one: a 5 kHz sine becomes 3 kHz, because 8 kHz − 5 kHz = 3 kHz. This is aliasing.',
-    'The anti-alias filter has to act before the converter. Once sampled, a false 3 kHz is the same numbers as a real 3 kHz, and nothing later in the chain can tell them apart. In a real interface the filter rarely fails; a false pitch more often comes from a wrong sample-rate or clock setting.',
-    'Three places can clip: the analog input stage, the converter at its full scale (the largest number it can write), and the output stage. A signal too hot for the converter is clipped right there, and turning the digital volume down afterward cannot repair it.',
-    'The clock times every sample, so a clock fault can disturb every channel at once. Digital circuits switch fast and draw current in sharp bursts, so a board keeps its digital and analog parts, their supply rails and their return paths (the routes current takes back to its source) apart, or that noise can leak into the audio.',
-    'Each sample is also rounded to the nearest step the converter can write, which is called quantization. Digital Audio Systems covers sampling and bit depth (how many steps each sample can use) in depth.',
+    'An audio interface passes the signal through a chain of blocks: an input stage; an anti-alias filter (a low-pass filter that removes frequencies too high to sample); the analog-to-digital converter (ADC), which measures the voltage at every tick of the clock and writes it as a number; digital processing; the digital-to-analog converter (DAC); a reconstruction filter that smooths the steps back into a wave; and an output buffer that drives the cable.',
+    'Sampling 8,000 times a second (8 kHz) can only carry frequencies below 4 kHz. That limit, half the sampling rate, is called the Nyquist frequency. A higher frequency comes out as a false lower one: a 5 kHz sine becomes 3 kHz, because 8 kHz − 5 kHz = 3 kHz. This is aliasing.',
+    'The anti-alias filter has to act before the converter. Once sampled, a false 3 kHz gives the same numbers as a real 3 kHz, and nothing later in the chain can tell them apart. In a real interface the filter rarely fails; a false pitch more often comes from a wrong sample-rate or clock setting.',
+    'Three places can clip: the analog input stage, the converter at its full scale (the largest number it can write), and the output stage. A signal too hot (too high in level) for the converter is clipped right there, and turning the digital volume down afterward cannot repair it.',
+    'The clock times every sample, so a clock fault can disturb every channel at once. Digital circuits switch fast and draw current in sharp bursts, and those bursts can leak into the audio as noise. So a board keeps its digital and analog parts apart, and it keeps their supply rails and their return paths (the routes current takes back to its source) apart too.',
+    'Each sample is also rounded to the nearest step the converter can write, which is called quantization. The Digital Audio Systems lab covers sampling and bit depth (how many steps each sample can use) in detail.',
   ],
   figure: {
     caption:
@@ -159,7 +159,7 @@ export const LESSON_17: ElectronicsLessonDef = {
         id: 'e17_too_hot',
         label: 'LEVEL TOO HOT',
         caption:
-          'The wave is bigger than the converter’s full scale, so every sample past full scale is written as full scale: those sample dots sit flat on the FS lines. The lower graph is the same recording turned down afterward to half its level, −6.02 dB (decibels): smaller, and those dots still sit in a flat row. Between the dots the solid line, the wave rebuilt from them, can bulge past the FS lines; the dots are the numbers actually stored, and their flat rows are the clipping, written into the recording. In the BLOCKS view the ADC shows OVER.',
+          'The wave is bigger than the converter’s full scale, so every sample past full scale is written as full scale: those sample dots sit flat on the FS lines. The lower graph is the same recording turned down afterward to half its level, −6.02 dB (decibels). The wave is smaller, but those dots still sit in a flat row. Between the dots the solid line, the wave rebuilt from them, can bulge past the FS lines; the dots are the numbers actually stored, and their flat rows are the clipping, written into the recording. In the BLOCKS view the ADC shows OVER.',
       },
       {
         id: 'e17_sym_alias',
@@ -176,7 +176,7 @@ export const LESSON_17: ElectronicsLessonDef = {
         id: 'e17_sym_alias_wrong',
         label: 'Symptom: a false pitch, wrong block',
         caption:
-          'Not the first place to test. A pitch that was never played appeared below the one that was: that is the sign of a frequency too high to sample reaching the converter.',
+          'Not the first place to test. A pitch that was never played appeared below the one that was: that is a sign that a frequency too high to sample has reached the converter.',
       },
       {
         id: 'e17_sym_overload',
@@ -299,12 +299,12 @@ export const LESSON_17: ElectronicsLessonDef = {
         {
           id: 'a_yes_6db',
           text: 'Yes, if it is turned down by at least 6 dB (decibels).',
-          why: 'Turning down makes the whole wave smaller, flat tops included. The shape was cut when the samples were written.',
+          why: 'Turning the volume down makes the whole wave smaller, flat tops included. The shape was cut when the samples were written.',
         },
         {
           id: 'b_no',
           text: 'No. The flat tops are already in the samples.',
-          why: 'Right. The flat tops were written into the samples, and turning down only makes them smaller. The fix is a lower level going into the converter, before the numbers are written.',
+          why: 'Right. The flat tops were written into the samples, and turning the volume down only makes them smaller. The fix is a lower level going into the converter, before the numbers are written.',
         },
         {
           id: 'c_yes',
@@ -320,7 +320,7 @@ export const LESSON_17: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_before',
-          text: 'After sampling, a false 3 kHz is the same numbers as a real one.',
+          text: 'After sampling, a false 3 kHz gives the same numbers as a real one.',
           why: 'Right. Once sampled, nothing later in the chain can pick the false 3 kHz out. The only place the 5 kHz can still be told apart is before it is sampled, so the filter removes it there.',
         },
         {
@@ -330,7 +330,7 @@ export const LESSON_17: ElectronicsLessonDef = {
         },
         {
           id: 'c_either',
-          text: 'It could sit on either side; before the converter is only tidier.',
+          text: 'It could sit on either side; putting it before the converter is just tidier.',
           why: 'After the converter, the 5 kHz is already a false 3 kHz. A filter there would have to remove real 3 kHz along with it.',
         },
       ],
@@ -359,7 +359,7 @@ export const LESSON_17: ElectronicsLessonDef = {
     {
       id: 't_readouts',
       anchor: ['ew.17.readouts', 'ew.17.cards'],
-      says: 'The readouts show the sampling rate, 8 kHz, the frequency going in and the frequency coming out. In the BLOCKS view a symptom card describes a fault to trace.',
+      says: 'The readouts show the sampling rate (8 kHz), the frequency going in and the frequency coming out. In the BLOCKS view a symptom card describes a fault to trace.',
     },
     {
       id: 't_signal_keys',

@@ -52,18 +52,18 @@ import { PEAK_RED } from './shared';
 
 const TERMS = [
   { term: 'House left', def: 'Which speaker is LEFT is the venue’s call. In live sound it is usually HOUSE LEFT — the crowd’s left, your RIGHT as you face them. Ask the engineer; many club systems run mono. (This lab draws PA L at house left.)' },
-  { term: 'Balanced line', def: 'Two signal wires and a shield; the input takes the difference between them, so hum picked up equally on both cancels. That is why long runs to a venue are usually XLR.' },
+  { term: 'Balanced line', def: 'Two signal wires and a shield; the input takes the difference between them, so hum that both wires pick up equally cancels out. That is why long runs to a venue are usually XLR.' },
   { term: 'Crossover', def: 'Splits the music by frequency: the tops get the part above the crossover point (100 Hz here), the subs the part below. Bass is usually sent to the subs in MONO.' },
-  { term: 'Coverage angle', def: 'A speaker’s nominal angle is where it is 6 dB down from straight ahead — a 90° top is −6 dB at 45° each side. Outside that, the level falls away fast. A single sub spreads almost evenly all around.' },
+  { term: 'Coverage angle', def: 'A speaker’s coverage angle is measured between the two edges where it is 6 dB quieter than straight ahead: a 90° top is 6 dB down at 45° to each side. Outside that, the level falls away fast. A single sub spreads almost evenly all around.' },
 ] as const;
 
-export const GOALS_PA = ['Hand off DJ L and DJ R, balanced', 'Raise the room by the engineer’s gain', 'Crossover on: flat where tops meet subs', 'Tops placed: no hole, decks out of the beam', '4-hour dose at the decks ≤ 100 %', 'On your own: tops behind you, dose ≤ 100 %', 'Find the hum on the floor', 'Pass the check'] as const;
+export const GOALS_PA = ['Hand off DJ L and DJ R, balanced', 'Raise the room with the engineer’s gain', 'Crossover on: flat where tops meet subs', 'Tops placed: no hole, decks out of the beam', '4-hour dose at the decks ≤ 100 %', 'On your own: tops behind you, dose ≤ 100 %', 'Find the hum on the floor', 'Pass the check'] as const;
 
 type View3 = 'ROOM' | 'HANDOFF' | 'SYSTEM';
 
 const LOOK: Record<View3, string> = {
   ROOM: 'You are looking down on the venue: the stage at the top, the floor colored by level, the tops with their −6 dB edges, the subs and the booth. PA L stands at house left — on your left here, the DJ’s right.',
-  HANDOFF: 'You are looking at the back of the mixer and the venue’s stage box at the side of the stage, about 20 m of cable away: MASTER L and R into the inputs this venue has labeled DJ L and DJ R (13 and 14 here; every venue numbers its own — ask the engineer).',
+  HANDOFF: 'You are looking at the back of the mixer and the venue’s stage box at the side of the stage, about 20 m of cable away. MASTER L and R belong in the inputs this venue has labeled DJ L and DJ R (13 and 14 here; every venue numbers its own, so ask the engineer).',
   SYSTEM: 'You are looking at the venue’s system: the crossover’s response (TOPS, SUB and their SUM), and below, a top and a sub drawn to scale.',
 };
 
@@ -309,7 +309,7 @@ function VenueTray({ tr, onAsk }: { tr: Transport; onAsk: (msg: string) => void 
         <LabChip label="XLR (BALANCED)" selected={v.cable === 'XLR'} onPress={() => set({ cable: 'XLR' })} compact />
         <LabChip label="JACK CABLE + XLR ADAPTER" selected={v.cable === 'UNBAL'} onPress={() => set({ cable: 'UNBAL' })} compact />
       </Row>
-      {v.cable === 'UNBAL' ? <TrayNote tone="warn">A jack cable with an XLR adapter — unbalanced: an XLR-to-jack cable from your MASTER OUT, its 6.35 mm TS jack in a jack-to-XLR adapter at the stage box. Every plug fits, but the TS jack ties pin 3 to pin 1, so the line no longer balances.</TrayNote> : null}
+      {v.cable === 'UNBAL' ? <TrayNote tone="warn">This run is unbalanced. An XLR-to-jack cable leaves your MASTER OUT, and its 6.35 mm TS jack goes into a jack-to-XLR adapter at the stage box. Every plug fits, but the TS jack ties pin 3 to pin 1, so the line no longer balances.</TrayNote> : null}
       <Row head={`ASK THE ENGINEER (their gain on your feed: ${v.gainDb >= 0 ? '+' : '−'}${Math.abs(v.gainDb)} dB)`}>
         <LabChip label="“UP 3 dB, PLEASE”" selected={false} onPress={() => ask(3)} compact />
         <LabChip label="“DOWN 3 dB”" selected={false} onPress={() => ask(-3)} compact />
@@ -471,7 +471,7 @@ function PagePa({ ctx }: { ctx: PageCtx }) {
               <PlanView spec={{ map, place: v.place, subPos: v.subPos, subs: v.subs, feedDbfs: feed > -90 ? feed : -20, monitors: true, turntable: true, edges: map === 'TOPS', points: true, djTone: dose != null && dose > 100 ? '#ff5a48' : '#5bff85' }} />
             </Scene>
           ) : view === 'HANDOFF' ? (
-            <Scene w={w} h={h} frame={H_FRAME} motion={motion} focus={{ x: 150, y: -20, w: 320, h: 260 }} a11y={`${LOOK.HANDOFF} DJ L gets ${v.djL ?? 'nothing'}, DJ R gets ${v.djR ?? 'nothing'}; the run is ${v.cable === 'XLR' ? 'balanced XLR' : 'a jack cable with an XLR adapter at the stage box — unbalanced'}.`} obstacles={handoffObstacles} callouts={handoffCallouts}>
+            <Scene w={w} h={h} frame={H_FRAME} motion={motion} focus={{ x: 150, y: -20, w: 320, h: 260 }} a11y={`${LOOK.HANDOFF} DJ L gets ${v.djL ? (v.djL === 'MST_L' ? 'MASTER L' : 'MASTER R') : 'nothing'}, DJ R gets ${v.djR ? (v.djR === 'MST_R' ? 'MASTER R' : 'MASTER L') : 'nothing'}; the run is ${v.cable === 'XLR' ? 'balanced XLR' : 'a jack cable with an XLR adapter at the stage box — unbalanced'}.`} obstacles={handoffObstacles} callouts={handoffCallouts}>
               <HandoffView booth={booth} />
             </Scene>
           ) : (
@@ -524,22 +524,22 @@ function PagePa({ ctx }: { ctx: PageCtx }) {
     >
       <Step n={1}>
         <Look>{LOOK[view]}</Look>
-        <P>In a venue your MASTER is a line feed to someone else’s system: hand it over labeled and balanced, at its unity mark, and let the engineer set the room. The stage box inputs are mic preamps: the engineer pads them or sets the gain low for your line feed. What the crowd hears then depends on the processor, the speakers and where they stand.</P>
+        <P>In a venue your MASTER is a line feed to someone else’s system: hand it over labeled and balanced, at its unity mark, and let the engineer set the room. The stage box inputs are mic preamps: the engineer switches on a pad, which lowers the level, or sets the gain low for your line feed. What the crowd hears then depends on the processor, the speakers and where they stand.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do>Open VENUE and play deck A. Put MASTER L into DJ L and MASTER R into DJ R on XLR — read DJ L · DJ R on the strip.</Do>
-        <P>The room is quiet: ask the engineer for more (“UP 3 dB”) until the FLOOR reads about 88 dBA (a suggested level for a busy floor in this lab’s simulation: the loudest a 4-hour night stays within the NIOSH allowance from Screen 1; a real venue’s limit and its engineer decide), with your MASTER at its unity mark. Pushing your MASTER into the red instead just sends them distortion.</P>
+        <P>The room is quiet: ask the engineer for more (“UP 3 dB”) until the FLOOR reads about 88 dBA, with your MASTER at its unity mark. That is a suggested level for a busy floor in this lab’s simulation: the loudest level that keeps a 4-hour night within the NIOSH allowance from Screen 1. In a real venue, the venue’s limit and its engineer decide. Pushing your MASTER into the red instead just sends the engineer distortion.</P>
         {engineer ? <Note tone="try">{engineer}</Note> : null}
         {swapped ? <Note>L and R are swapped against the venue’s labels: swap the two inputs.</Note> : null}
       </Step>
       <Step n={3}>
-        <P>In SYSTEM, the crossover is OFF: the tops’ and the sub’s own roll-offs overlap and the SUM bulges around 100 Hz. Turn it ON and watch SUM go flat — the tops above, the sub below, in mono. It is flat here because this sub and these tops arrive together; in a real system the engineer also time-aligns them (a delay and the polarity at the processor), and a sub far from its tops can cancel around the crossover point.</P>
+        <P>In SYSTEM, the crossover is OFF: the tops’ and the sub’s own roll-offs overlap and the SUM bulges around 100 Hz. Turn it ON and watch SUM go flat — the tops above, the sub below, in mono. It is flat here because the sound from this sub and these tops arrives together; in a real system the engineer also time-aligns them (a delay and the polarity at the processor), and a sub far from its tops can cancel around the crossover point.</P>
         <P>A venue with ONE input for the DJ gets a mono mix: the mixer’s MONO switch, or a summing box — never a Y-cable joining two outputs, which makes them fight each other.</P>
-        <P>In the ROOM, the tops aimed straight down leave a hole in front of the floor. Try each placement: the front corners, aimed in, cover the floor evenly and keep the decks out of their beam; behind the DJ, the decks become the loudest seat in the house. (The map is a simplified picture of the mid range: no height, no reflections. The SUBS map shows 60 Hz: two spaced subs add in step in some places and cancel in others — move a meter and the bass changes.)</P>
+        <P>In the ROOM, the tops aimed straight down the room leave a quiet hole at the front of the floor. Try each placement: the front corners, aimed in, cover the floor evenly and keep the decks out of their beam; behind the DJ, the decks become the loudest seat in the house. (The map is a simplified picture of the mid range: no height, no reflections. The SUBS map shows 60 Hz: two spaced subs add in step in some places and cancel in others — walk one meter and the bass changes.)</P>
         <Note>The TT LOOP (turntable loop) reading on the ROOM’s strip is a different loop from mic feedback: the subs shake the table and the turntable’s stylus plays the shaking back — low and slow (Screen 17). Mic feedback rings at whatever pitch the loop peaks first, often the mids or highs. Distance and isolation cure the turntable loop; turning a mic down does not.</Note>
-        <Note tone="safety">Real stands: on level ground, legs fully out, the top locked on the pole, the legs marked with tape so no one trips on them, and kept within the stand’s rated height and load. With passive speakers, the amplifier is OFF (or its level down) while you connect or move a speaker cable — its terminals can carry a shock-level voltage on a big amplifier.</Note>
-        <Note tone="safety">At the decks you hear the PA’s spill AND the booth monitors, for hours. This dose counts the room at the decks only — your headphones add to it, often more than the room. A 4-hour set at more than about 88 dBA is over the NIOSH guideline from Screen 1 (85 dBA for 8 hours, half the time for every 3 dB more; the OSHA legal limit is 90 dBA for 8 hours, halving the time for every 5 dB above that). Turn the BOOTH down before you turn the headphones up; take breaks; wear musicians’ earplugs. This is a modeled level — a phone’s volume is not your ears’ level.</Note>
+        <Note tone="safety">Set real stands on level ground with the legs fully out, and lock the top on the pole. Mark the legs with tape so no one trips on them, and stay within the stand’s rated height and load. With passive speakers, turn the amplifier OFF (or its level down) before you connect or move a speaker cable, and keep it that way until you finish: on a big amplifier, the terminals can carry a shock-level voltage.</Note>
+        <Note tone="safety">At the decks you hear the PA’s spill AND the booth monitors, for hours. This dose counts the room at the decks only — your headphones add to it, often more than the room. A 4-hour set at more than about 88 dBA is over the NIOSH guideline from Screen 1 (85 dBA for 8 hours, half the time for every 3 dB more; the OSHA legal limit is 90 dBA for 8 hours, halving the time for every 5 dB above that). Turn the BOOTH down before you turn the headphones up; take breaks; wear musicians’ earplugs. This is a modeled level: it does not tell you how loud your phone is at your ears.</Note>
       </Step>
       <Step n={4}>
         <Do>Hand off DJ L and DJ R on XLR, get the room to about 88 dBA through the engineer, turn the crossover on, place the tops, and bring your 4-hour dose at the decks to 100 % or less.</Do>
@@ -547,8 +547,8 @@ function PagePa({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <EvidenceCheck
-          eyebrow="ON YOUR OWN"
-          task="the tops now stand BEHIND THE DJ. Bring your 4-hour dose back to 100 % or less without moving them — only the booth level and the engineer’s gain — with the floor still at 88 dBA or more."
+          eyebrow="YOUR TURN"
+          task="the tops now stand BEHIND THE DJ. Bring your 4-hour dose back to 100 % or less without moving them. Use only the booth level and the engineer’s gain, and keep the floor at 88 dBA or more."
           start={() => {
             void audio.requestSound();
             updateBooth((b, t) => {
@@ -559,7 +559,7 @@ function PagePa({ ctx }: { ctx: PageCtx }) {
           }}
           met={fresh && v.place === 'BEHIND' && playing && dose != null && dose <= 100 && floor != null && floor >= FLOOR_TARGET_DBA}
           progress={v.place === 'BEHIND' && dose != null ? `4-HOUR DOSE ${dose} % · FLOOR ${fmtDba(floor)} dBA` : null}
-          explain="Behind the DJ, the tops’ beam passes the decks: the booth monitors and the engineer’s gain are all you have, and the margin is thin. That is why tops belong in front of the DJ line."
+          explain="With the tops behind the DJ, their beam hits the decks. The booth monitors and the engineer’s gain are all you can change, and they leave little to spare. That is why tops belong in front of the DJ line."
           onMet={() => setOwn(true)}
         />
         <UnderstandingCheck
@@ -567,7 +567,7 @@ function PagePa({ ctx }: { ctx: PageCtx }) {
           question="A small bar’s system has ONE input for the DJ. Someone offers a Y-cable that joins your MASTER L and MASTER R outputs into it. What do you do?"
           options={['Use the mixer’s MONO switch, then send one output', 'Use the Y-cable — it is the same as mono', 'Send MASTER L only; the right side is a copy', 'Send the booth output into it instead']}
           correct={0}
-          explain="A Y-cable ties two outputs straight together: each drives into the other, which can load them, distort and, on some gear, damage them. Sum L and R properly — the mixer’s MONO master, or a summing circuit — and check the mix in mono: anything only on one side gets quieter, and anything out of phase between the sides can vanish."
+          explain="A Y-cable ties two outputs straight together: each drives into the other. That can overload them, make them distort and, on some gear, damage them. Sum L and R properly — the mixer’s MONO master, or a summing circuit — and check the mix in mono: anything only on one side gets quieter, and anything out of phase between the sides can vanish."
           wrong={[undefined, 'Joining two outputs with a cable is not a summing circuit: they fight each other.', 'L and R are rarely identical: whatever sits only on the right would disappear.', 'The booth output follows the BOOTH knob, and it is still stereo.']}
           onCorrect={() => setCheck(true)}
         />
@@ -583,8 +583,8 @@ function PagePa({ ctx }: { ctx: PageCtx }) {
             setView('ROOM');
           }}
           fixed={venueHandoffOk(evOf(booth).venue) && !floorHum}
-          hints={['The booth and the headphones are clean, so where does the hum get in: before the mixer, or after it?', 'Look at the HANDOFF: what kind of cable makes the 20 m run to the stage box?', 'Open VENUE: the 20 m run.']}
-          why="This run is a jack cable with an XLR adapter — unbalanced: the 6.35 mm TS jack ties pin 3 to pin 1, so its shield is also the music’s return wire — and over 20 m its shield also carries ground current between the booth’s ground and the stage’s ground: that is the hum. A balanced line carries the music on two wires and the input cancels whatever both pick up. A hum only on the venue’s feed, not in the booth or the headphones, entered after the mixer."
+          hints={['The booth and the headphones are clean, so where does the hum get in: before the mixer, or after it?', 'Look at the HANDOFF: what kind of cable makes the 20 m run to the stage box?', 'Open VENUE and change the cable on the 20 m run.']}
+          why="This run is a jack cable with an XLR adapter, so it is unbalanced. The 6.35 mm TS jack ties pin 3 to pin 1, which makes the cable’s shield the music’s return wire too. Over 20 m, that shield also carries ground current between the booth’s ground and the stage’s ground, and that is the hum. A balanced line carries the music on two wires and the input cancels whatever both pick up. A hum only on the venue’s feed, not in the booth or the headphones, entered after the mixer."
           onFixed={() => setFaultFixed(true)}
         />
         <GoalChips goals={goals.slice(5)} latched={latched.slice(5)} />

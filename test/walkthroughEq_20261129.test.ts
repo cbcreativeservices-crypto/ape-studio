@@ -34,6 +34,8 @@
  *  14. the builder checklist of 2026-12-05 on the approved guide: the Hz card,
  *      step 5's cutoff near 1 kHz, and the numbers in the walk's header re-run
  *      from the drawing's own math (the TYPE card and the graph are in 11).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -1125,9 +1127,9 @@ describe('13. the opening card calms (rule 2)', () => {
   });
   it('the display card says what the drawing shows, true at every setting: three model test tones, one per lane (owner 2026-11-30: one summed wave did not look real), a tone turned up is louder and its wave bigger, one turned down smaller (owner 2026-12-01: a sound gets louder, never taller) (age-13 words, owner 2026-11-30)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /the SOURCE sound goes IN, through the green EQ \(EQUALIZER\) stage, to OUT/);
+    assert.match(display.line, /the sound goes IN, through the green EQ \(EQUALIZER\), and OUT/);
     // Rule 74 (owner 2026-12-06): the picture says what is heard: louder and bigger, quieter and smaller.
-    assert.match(display.line, /Frequencies turned up \(a boost\) sound louder, shown bigger on OUT\. Turned down \(a cut\), quieter, shown smaller\./);
+    assert.match(display.line, /Frequencies turned up \(a boost\) sound louder, shown bigger on OUT\. Turned down \(a cut\), they sound quieter, shown smaller\./);
     // Rule 34: everyday words first, the term in brackets after; never "lifts" or a bare "cuts".
     assert.doesNotMatch(display.line, /\blifts?\b|\bcuts\b/);
     // RATCHET (rule 34): "lift" never comes back anywhere the student reads.

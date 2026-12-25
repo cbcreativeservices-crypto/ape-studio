@@ -7,6 +7,7 @@
  *       drawing's LIMITER tag shows CONFIGURED in the state that card describes.
  *   H1, H2, L7: learner lines made true (see the pins).
  * Tests that read source normalise line endings.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -69,7 +70,7 @@ describe('H1, H2, L7: learner lines made true', () => {
   it('H1: Lesson 3’s intro no longer says the tags follow the cards in order', () => {
     const L3 = read(`${SA}data/lesson03.ts`);
     assert.ok(!L3.includes('follow four of the cards, in order'));
-    assert.ok(L3.includes('The tags on the drawing follow four of the cards, in any order: “Starting condition”, “Verifying the signal” and “Before a test signal on stage” each set their own tags, and “Bringing the mix up” turns the status to LISTENING once those three are right.'));
+    assert.ok(L3.includes('Four of the cards change the tags on the drawing. “Starting condition”, “Verifying the signal” and “Before a test signal on stage” each set their own tags, and you can do them in any order. Once those three are right, “Bringing the mix up” turns the status to LISTENING.'));
   });
   it('H2: Lesson 11’s two studio NOTICE lines speak of the card, as steps 3 and 4 do', () => {
     const L11 = read(`${SA}data/lesson11.ts`);

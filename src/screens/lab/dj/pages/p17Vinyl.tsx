@@ -37,10 +37,10 @@ import { Choices, TrayNote, s2Of, s2styles } from './s2kit';
 import { SkipOptional } from './skipOptional';
 
 const TERMS = [
-  { term: 'Tracking force', def: 'How hard the stylus presses into the groove, in grams — set by the counterweight. Each cartridge states its range; this one 3–5 g.' },
+  { term: 'Tracking force', def: 'How hard the stylus presses into the groove, in grams — set by the counterweight. Each cartridge states its range; for this one it is 3–5 g.' },
   { term: 'Anti-skate', def: 'A small outward push that cancels the record’s pull toward the center, so the stylus presses both groove walls evenly.' },
-  { term: 'Phono stage', def: 'The preamp a raw cartridge needs: about +36 dB for the moving-magnet cartridges DJs use, and the RIAA curve undone (bass back up, treble back down). Exactly one in the chain.' },
-  { term: 'Ground wire', def: 'The thin wire from the turntable to the mixer’s GND post. A SIGNAL ground against hum — never a reason to touch the safety ground.' },
+  { term: 'Phono stage', def: 'The preamp a raw cartridge needs. With the moving-magnet cartridges DJs use, it adds about 36 dB. It also undoes the RIAA curve (bass back up, treble back down). You need exactly one in the chain.' },
+  { term: 'Ground wire', def: 'The thin wire from the turntable to the mixer’s GND post. It is a SIGNAL ground that keeps hum out. Hum is never a reason to disconnect or change a power plug’s safety ground.' },
 ] as const;
 
 /** Booth seconds between two needle skips (useBoothAudio's FIRST_CHUNK_S). */
@@ -84,14 +84,14 @@ function ArmTray({ onView }: { onView: () => void }) {
           }}
         />
       </View>
-      {thump ? <TrayNote warn>THUMP — the stylus moved on a live channel with its fader up. For real that is a loud thump through the PA, and a dropped stylus can chip. Pull FADER 1 down first (PLATTER), then use the cue lever.</TrayNote> : null}
+      {thump ? <TrayNote warn>THUMP — the stylus moved on a live channel with its fader up. On a real system, that is a loud thump through the PA, and a dropped stylus can chip. Pull FADER 1 down first (PLATTER), then use the cue lever.</TrayNote> : null}
       <Choices head="TURN THE COUNTERWEIGHT (the ring turns with it)" value={-1} items={[{ id: -0.5, label: '◀ −0.5' }, { id: -0.1, label: '−0.1' }, { id: 0.1, label: '+0.1' }, { id: 0.5, label: '+0.5 ▶' }]} onPick={(d) => turn(d as number)} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
         <LabChip label="ZERO THE DIAL RING" selected={false} onPress={() => { onView(); setV((x) => zeroDial(x)); }} compact />
         <LabChip label={v.scale ? 'STYLUS SCALE: ON' : 'STYLUS SCALE'} selected={v.scale} onPress={() => { onView(); setV((x) => ({ scale: !x.scale && !x.armUp })); }} compact />
       </View>
       <Choices head="ANTI-SKATE DIAL" value={v.antiSkate} items={[0, 1, 2, 3, 4, 5].map((g) => ({ id: g, label: String(g) }))} onPick={(g) => { onView(); setV(() => ({ antiSkate: g as number })); }} />
-      <TrayNote>The method: lift the arm clear of the record (cue lever down, so it floats free) and turn the weight until the arm FLOATS level; zero the ring without moving the weight; then turn weight and ring together to the force. Check with a scale if you have one. (A slipmat under the record lets it slip for cueing; it is not part of the signal.)</TrayNote>
+      <TrayNote>The method: lift the arm clear of the record, where it floats free with the cue lever down, and turn the weight until the arm FLOATS level; zero the ring without moving the weight; then turn weight and ring together to the force. Check with a scale if you have one. (A slipmat under the record lets it slip for cueing; it is not part of the signal.)</TrayNote>
     </View>
   );
 }
@@ -115,7 +115,7 @@ function PhonoTray({ onView }: { onView: () => void }) {
     <View style={s2styles.tray}>
       <Choices head="TURNTABLE PREAMP SWITCH (on its back)" value={b.ttPreamp} items={[{ id: 'PHONO', label: 'PHONO (raw)' }, { id: 'LINE', label: 'LINE (preamp on)' }]} onPick={(m) => { onView(); updateBooth((x) => ({ ...x, ttPreamp: m as 'PHONO' | 'LINE' })); }} />
       <Choices head="TURNTABLE PLUGS GO INTO" value={plugTarget(b)} items={[{ id: 'phono', label: 'CH1 PHONO' }, { id: 'line', label: 'CH1 LINE' }]} onPick={(k) => plugTo(k as 'phono' | 'line')} />
-      {hot ? <TrayNote warn>HOT-PATCH — those plugs moved on a channel the crowd is hearing. The lab keeps it quiet; for real, pull CH1’s fader down first.</TrayNote> : null}
+      {hot ? <TrayNote warn>HOT-PATCH — those plugs moved on a channel the crowd is hearing. The lab keeps it quiet; on a real system, pull CH1’s fader down first.</TrayNote> : null}
       <Choices head="CH1 INPUT SELECTOR" value={b.ch[1].input} items={[{ id: 'PHONO', label: 'PHONO' }, { id: 'LINE', label: 'LINE' }]} onPick={(i) => { onView(); updateBooth((x) => ({ ...x, ch: { ...x.ch, 1: { ...x.ch[1], input: i as 'PHONO' } } })); }} />
       <Choices head="GROUND WIRE → MIXER GND POST" value={v.gnd ? 'on' : 'off'} items={[{ id: 'on', label: 'CONNECTED' }, { id: 'off', label: 'LOOSE' }]} onPick={(g) => { onView(); setV(() => ({ gnd: g === 'on' })); }} note="A signal ground. If a buzz stays with the wire on, look at the cables and the turntable’s own ground — never lift the power plug’s ground." />
     </View>
@@ -133,7 +133,7 @@ function RoomTray({ onView }: { onView: () => void }) {
       <Choices head="BOOTH MONITOR LEVEL" value={Math.round(b.mixer.booth * 100) / 100} items={[0.3, 0.45, 0.6, 0.75, 0.9].map((x) => ({ id: x, label: pct(x) }))} onPick={(x) => { onView(); updateBooth((y) => ({ ...y, mixer: { ...y.mixer, booth: x as number } })); }} />
       <Choices head="THE BOOTH MONITOR STANDS" value={v.monitorNear ? 'near' : 'away'} items={[{ id: 'near', label: 'ON THE TABLE, NEAR' }, { id: 'away', label: 'ON A STAND, AWAY' }]} onPick={(p) => { onView(); setV(() => ({ monitorNear: p === 'near' })); }} />
       <Choices head="UNDER THE TURNTABLE" value={v.feet ? 'iso' : 'plain'} items={[{ id: 'plain', label: 'ITS OWN FEET' }, { id: 'iso', label: 'ISOLATION FEET' }]} onPick={(f) => { onView(); setV(() => ({ feet: f === 'iso' })); }} />
-      <TrayNote>This feedback is through the AIR, the TABLE and the stylus — different from microphone feedback. The booth monitor does it here; in a club the PA’s subs often do it too (Screen 20). The lab holds the howl at a safe level and plays it quietly.</TrayNote>
+      <TrayNote>This feedback travels through the AIR, the TABLE and the stylus — different from microphone feedback. The booth monitor does it here; in a club the PA’s subs often do it too (Screen 20). The lab holds the howl at a safe level and plays it quietly.</TrayNote>
     </View>
   );
 }
@@ -272,7 +272,7 @@ function PageVinyl({ ctx }: { ctx: PageCtx }) {
               // view grew); the PHONO chain and its RIAA plot stay pinned
               return view === 'ARM' ? <ArmSide b={b} v={v} ang={armAng} k={kk} zoom={zStep} /> : view === 'PHONO' ? <PhonoChain b={b} preamp={booth.ttPreamp} input={booth.ch[1].input} count={count} plugTo={plugTarget(booth)} gnd={v.gnd} k={kk} /> : <RoomView b={b} v={v} ang={armAng} gain={G} howlDb={s2?.howlDb ?? -120} k={kk} zoom={zStep} />;
             }}
-            a11y={`You are looking at ${view === 'ARM' ? 'the tonearm from the side — its gimbal, counterweight and dial ring, the cue lever, the headshell and cartridge over the record' : view === 'PHONO' ? 'the phono chain from the cartridge to the channel, the turntable’s and the mixer’s rear panels with the leads and the ground wire, and the RIAA playback curve' : 'the booth from the side, drawn to one scale: the table, the turntable on its feet and the booth monitor, with the sound’s path through the air and, as an overlay, the electrical path'}, above the turntable from the top. Dial ${dialReads(v).toFixed(1)} grams; tracking ${trackWord.toLowerCase()}.`}
+            a11y={`You are looking at ${view === 'ARM' ? 'the tonearm from the side — its gimbal, counterweight and dial ring, the cue lever, the headshell and cartridge over the record' : view === 'PHONO' ? 'the phono chain from the cartridge to the channel, the turntable’s and the mixer’s rear panels with the leads and the ground wire, and the RIAA playback curve' : 'the booth from the side, drawn to one scale: the table, the turntable on its feet and the booth monitor, with the sound’s path through the air and, as an overlay, the electrical path'}. Below it is the turntable, seen from the top. Dial ${dialReads(v).toFixed(1)} grams; tracking readout: ${trackWord.toLowerCase()}.`}
           >
             <TurntableTop x={0} y={0} d={tt} playing={tt.playing} highlight={hl} slipmat={v.slipmat} armOn={armOn} armAway={VINYL_ARM_AWAY} />
           </Scene>
@@ -280,7 +280,7 @@ function PageVinyl({ ctx }: { ctx: PageCtx }) {
         bezel: [
           { k: 'DIAL', caption: 'what dial says', v: `${dialReads(v).toFixed(1)} g`, tint: colors.textPrimary },
           { k: 'TRUE FORCE', caption: 'scale reading', v: v.scale && !v.armUp ? `${Math.max(0, F).toFixed(1)} g` : '—', sub: v.scale ? (tooHeavy(v) ? 'TOO HEAVY' : inRange(v) ? 'IN RANGE' : 'TOO LIGHT') : 'USE A SCALE', tint: v.scale ? (inRange(v) ? colors.green : '#ff8a7e') : colors.textSub },
-          { k: 'TRACKING', caption: 'needle hold', v: trackWord, tint: trackWord === 'CLEAN' ? colors.green : trackWord === 'ARM UP' ? colors.textSub : '#ff8a7e' },
+          { k: 'TRACKING', caption: 'groove contact', v: trackWord, tint: trackWord === 'CLEAN' ? colors.green : trackWord === 'ARM UP' ? colors.textSub : '#ff8a7e' },
           view === 'ROOM'
             ? { k: 'LOOP GAIN', caption: 'over 1 = howl', v: `×${G.toFixed(2)}`, sub: G >= 1 ? 'HOWL' : G >= 0.6 ? 'BOOMY' : 'OK', tint: G >= 1 ? '#ff5a48' : G >= 0.6 ? colors.amber : colors.green }
             : { k: 'STAGES', caption: 'phono stages', v: count < 0 ? '—' : String(count), sub: !v.gnd ? 'HUM: NO GND' : count === 1 ? 'RIGHT' : 'WRONG', tint: count === 1 && v.gnd ? colors.green : '#ff8a7e' },
@@ -319,16 +319,16 @@ function PageVinyl({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Step n={1}>
-        <Look>{`You are looking at ${view === 'ARM' ? 'the tonearm from the side (counterweight and dial on the right, the cartridge over the record on the left)' : view === 'PHONO' ? 'the phono chain, cartridge to channel, with the rear panels and the RIAA playback curve' : 'the booth from the side, to scale: table, turntable, booth monitor'} above the turntable seen from the top. ARM, PHONO and ROOM each bring up their own view.`}</Look>
-        <P>A turntable’s stylus traces a groove with a few grams of force; the cartridge turns that into a few thousandths of a volt, which needs one phono stage to become line level.</P>
+        <Look>{`You are looking at ${view === 'ARM' ? 'the tonearm from the side (counterweight and dial on the right, the cartridge over the record on the left)' : view === 'PHONO' ? 'the phono chain, cartridge to channel, with the rear panels and the RIAA playback curve' : 'the booth from the side, to scale: table, turntable, booth monitor'}. Below it is the turntable, seen from the top. ARM, PHONO and ROOM each bring up their own view.`}</Look>
+        <P>A turntable’s stylus traces a groove with a few grams of force; the cartridge turns the stylus’s movement into a few thousandths of a volt, which needs one phono stage to become line level.</P>
         <P>Set the force in three moves (balance, zero, set), keep the signal’s ground connected, and keep the turntable away from its own sound.</P>
         <Terms items={TERMS} />
         <SkipOptional ctx={ctx} here={17} />
       </Step>
       <Step n={2}>
-        <Do>Open PLATTER and start the turntable. The dial says 4.0 g — but listen: the loud, bright moments spit and fizz. Open ARM, put the STYLUS SCALE under the needle: the real force is 2.5 g. The ring was never zeroed.</Do>
-        <P>So set it properly: LIFT the arm clear of the record (cue lever down, so it floats free), turn the weight until it FLOATS LEVEL, ZERO THE DIAL RING, lower it, then turn the weight to 4.0 g. Set the ANTI-SKATE to match.</P>
-        <Note tone="safety">Lift and lower the arm with the cue lever, and with the channel fader down (PLATTER → FADER 1 DOWN): a dropped stylus is a loud thump through the PA, and can chip the stylus. The lab flags a THUMP when you move the arm on a live channel.</Note>
+        <Do>Open PLATTER and start the turntable. The dial says 4.0 g — but listen: the loud, bright moments spit and fizz. Stop the turntable. Open ARM and put the STYLUS SCALE under the needle: the real force is 2.5 g. The ring was never zeroed.</Do>
+        <P>So set it properly: LIFT the arm clear of the record, where it floats free with the cue lever down. Turn the weight until the arm FLOATS LEVEL, ZERO THE DIAL RING, lower the arm onto the record, then turn the weight to 4.0 g. Set the ANTI-SKATE to match, then start the turntable again.</P>
+        <Note tone="safety">Lift and lower the arm with the cue lever, and with the channel fader down (PLATTER → FADER 1 DOWN): dropping the stylus sends a loud thump through the PA and can chip the stylus. The lab flags a THUMP when you move the arm on a live channel.</Note>
       </Step>
       <Step n={3}>
         <P>Open PHONO and loosen the GROUND WIRE: a 60 Hz buzz under the music (50 Hz in many countries). Connect it again. Then switch the turntable’s preamp to LINE while it still feeds CH1 PHONO: two phono stages — loud, boomy, distorted. Switch it back.</P>
@@ -337,7 +337,7 @@ function PageVinyl({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={4}>
         <Do>Balance, zero and set 4 g; check it with the scale; match the anti-skate; then loosen the ground wire, hear the buzz and connect it again.</Do>
-        <P>Many scratch DJs set the anti-skate to zero so the arm never skates off a back-cue; many others follow the instructions and set it to the force. Try both — starting points, not rules.</P>
+        <P>Many scratch DJs set the anti-skate to zero so the arm is less likely to jump outward when they pull the record back by hand; many others follow the instructions and set it to the force. Try both. These are starting points, not rules.</P>
         <GoalChips goals={goals.slice(0, 4)} latched={latched.slice(0, 4)} />
       </Step>
       <Step n={5}>
@@ -345,7 +345,7 @@ function PageVinyl({ ctx }: { ctx: PageCtx }) {
         <UnderstandingCheck
           eyebrow="CHECK YOURSELF"
           question="The force is set to 4 g, but on loud passages the RIGHT channel distorts while the left stays clean. What do you check?"
-          options={['The anti-skate: too little leaves the right wall', 'The ground wire to the mixer’s GND post', 'The tracking force — it must be far too heavy', 'The record’s RIAA curve at the phono stage']}
+          options={['The anti-skate — it may be set too low', 'The ground wire to the mixer’s GND post', 'The tracking force — it must be far too heavy', 'The record’s RIAA curve at the phono stage']}
           correct={0}
           explain="A spinning record pulls the arm toward the center (skating), pressing the inner groove wall (left) and easing off the outer wall (right). Anti-skate cancels that pull; without it the right channel mistracks first."
           wrong={[undefined, 'A missing ground is a steady buzz on both sides, not distortion on loud passages.', 'Too heavy wears the record but tracks fine; one-sided distortion points at the skating force.', 'The RIAA curve is undone by the phono stage for both channels alike.']}
@@ -366,7 +366,7 @@ function PageVinyl({ ctx }: { ctx: PageCtx }) {
           }}
           fixed={tt.playing && phonoCount(booth) === 1 && !!channelRoute(booth, 1).L}
           hints={['Open PHONO and read the chain: how many phono stages are there?', 'The turntable’s own preamp is OFF (PHONO), and it feeds a LINE input — no phono stage at all.', 'Switch the turntable to LINE, or move its plugs to CH1 PHONO with the selector on PHONO.']}
-          why="A raw cartridge gives a few thousandths of a volt, cut in the bass and lifted in the treble by the RIAA recording curve. Into a LINE input nothing undid either: about 36 dB too quiet, thin and hissy. Exactly one phono stage — the turntable’s own, or the mixer’s PHONO input."
+          why="A raw cartridge gives a few thousandths of a volt, cut in the bass and lifted in the treble by the RIAA recording curve. A LINE input neither boosts the signal nor undoes that curve, so the record came out about 36 dB too quiet, thin and hissy. Use exactly one phono stage: the turntable’s own, or the mixer’s PHONO input."
           onFixed={() => setFaultFixed(true)}
         />
         <GoalChips goals={goals.slice(4)} latched={latched.slice(4)} />

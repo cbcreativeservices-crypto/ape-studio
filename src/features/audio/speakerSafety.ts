@@ -161,5 +161,5 @@ export const LEVEL_HEARING_WARNING_BODY =
 /** Shared honest disclosure — the built-in speaker can't reproduce the lowest
  *  frequencies, and the guard high-passes them. */
 export const LOW_FREQ_ADVISORY =
-  `Low frequencies are high-passed (${SPEAKER_HPF_HZ} Hz, −12 dB/oct) to protect the phone speaker. ` +
+  `A high-pass filter (${SPEAKER_HPF_HZ} Hz, −12 dB/oct) turns down the low frequencies to protect the phone speaker. ` +
   `To hear the full low end, use headphones with the volume turned down first. Toggle PHONE SPEAKER OUTPUT to see exactly what the filter does.`;

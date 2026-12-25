@@ -13,18 +13,18 @@ export const GUIDE: MixingGuide = {
   "id": "disco-nu-disco",
   "num": 49,
   "title": "Disco / Nu-Disco",
-  "expects": "Audiences expect an unbroken, physical groove: a kick that hits the chest steadily, a bass line you can sing, hi-hats that shimmer, and a lush, glamorous top of strings, horns and soaring vocals.",
+  "expects": "Audiences expect an unbroken, physical groove: a kick that hits the chest steadily, a bass line you can sing, hi-hats that shimmer, and a lush, glamorous top layer of strings, horns and soaring vocals.",
   "glance": {
     "origin": "United States, early–mid 1970s: Philadelphia soul (MFSB), New York underground clubs and DJs; also Munich, Germany (Moroder); nu-disco and disco-pop revival from the 2000s (Europe, US, UK, Australia)",
     "tempo": "100–130 BPM (classic disco ~112–128; nu-disco/disco house 115–125; disco-pop 100–124)",
-    "ensemble": "Classic: 8–20+ (drums, bass, 2 guitars, keys, percussion, 3–5 horns, strings, 2–4 backing vocals, lead); revival: 4-piece band + BGVs + tracks, or DJ/producer + playback",
+    "ensemble": "Classic: 8–20+ (drums, bass, 2 guitars, keys, percussion, 3–5 horns, strings, 2–4 backing vocals, lead); revival: 4-piece band + BGVs (backing vocals) + tracks, or DJ/producer + playback",
     "priority": "The four-on-the-floor kick and the octave-jumping bass locked as one pulse, with the open hi-hat driving the offbeat",
-    "liveSpl": "97–102 dBA LAeq,15min; roughly 112–120 dBC; club/DJ settings often sit 96–100 dBA",
+    "liveSpl": "97–102 dBA LAeq,15min; roughly 112–120 dBC; club/DJ settings often sit at 96–100 dBA",
     "studioLoudness": "Classic remasters around −12 to −9 LUFS-I; modern disco-pop/nu-disco masters commonly −9 to −6 LUFS-I; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Disco is music for the dance floor first. It grew out of DJ-led underground clubs serving Black, gay and Latino dancers in early-1970s New York, and that sense of community and release is still central. The first extended club mixes held dancers in long “suites,” using breaks to reset tension. Audiences expect an unbroken, physical groove: a kick that hits the chest steadily, a bass line you can sing, hi-hats that shimmer, and a lush, glamorous top of strings, horns and soaring vocals. The modern revival (Daft Punk, Dua Lipa, Kylie, Jessie Ware) adds tighter low end and sidechain pump. Listeners say “that sounded wrong” when the kick is soft or wanders in level, the bass blurs into the kick, the hats are dull, the strings are harsh or buried, or the energy dips between sections."
+      "text": "Disco is music for the dance floor first. It grew out of DJ-led underground clubs serving Black, gay and Latino dancers in early-1970s New York, and that sense of community and release is still central. The first extended club mixes kept people dancing through long “suites” of music, with breaks to reset the tension. Audiences expect an unbroken, physical groove: a kick that hits the chest steadily, a bass line you can sing, hi-hats that shimmer, and a lush, glamorous top layer of strings, horns and soaring vocals. The modern revival (Daft Punk, Dua Lipa, Kylie, Jessie Ware) adds tighter low end and sidechain pump. Listeners say “that sounded wrong” when the kick is soft or wanders in level, the bass blurs into the kick, the hats are dull, the strings are harsh or buried, or the energy dips between sections."
     }
   ],
   "instruments": [
@@ -50,7 +50,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Percussion:",
-      "text": "congas, bongos, timbales (two metal-shelled drums with cymbal and cowbells), tambourine, shaker, cowbell, claps.",
+      "text": "congas, bongos, timbales (two metal-shelled drums with a cymbal and cowbells), tambourine, shaker, cowbell, claps.",
       "bullet": true
     },
     {
@@ -60,7 +60,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Strings:",
-      "text": "violins, violas, cellos (classic sessions often 10–25 players); live tours usually a quartet to small section or playback.",
+      "text": "violins, violas, cellos (classic sessions often 10–25 players); live tours usually use a quartet, a small section or playback.",
       "bullet": true
     },
     {
@@ -71,17 +71,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "On stage: drums and percussion upstage center, bass near the drummer, guitars and keys flanking, horns and strings on opposite risers, backing vocals on a riser, lead center. Drums, bass and rhythm guitar are the engine; percussion fills the sixteenth grid; keys hold harmony; strings carry sweeping countermelodies and swells; horns punctuate. Arrangements are long and layered: intro builds part by part, verses sit leaner, choruses add strings and horns, and the classic “disco break” strips down to drums, bass and percussion before instruments return one at a time. Nu-disco uses filter sweeps, sidechained pads and 8/16-bar builds and drops, often arranged for DJs with long intros and outros."
+      "text": "On stage: drums and percussion upstage center, bass near the drummer, guitars and keys flanking, horns and strings on opposite risers, backing vocals on a riser, lead center. Drums, bass and rhythm guitar are the engine; percussion fills in the sixteenth notes; keys hold harmony; strings carry sweeping countermelodies and swells; horns punctuate. Arrangements are long and layered: the intro builds part by part, verses are leaner, choruses add strings and horns, and the classic “disco break” strips down to drums, bass and percussion before instruments return one at a time. Nu-disco uses filter sweeps, sidechained pads and 8/16-bar builds and drops, often arranged for DJs with long intros and outros."
     }
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics come from arrangement density rather than playing volume: the drummer plays at near-constant intensity, and a break-to-full-band move may be 4–8 dB. The kick should stay rock-steady in level. Preserve the breakdown contrast and the lift when strings and horns re-enter, and control micro-dynamics on bass, vocal and horns firmly. Ride sections; don’t flatten them."
+      "text": "Macro-dynamics come from arrangement density rather than playing volume: the drummer plays at near-constant intensity, and a break-to-full-band move may be 4–8 dB. The kick should stay rock-steady in level. Preserve the breakdown contrast and the lift when strings and horns re-enter, and control micro-dynamics on bass, vocal and horns firmly. Ride the faders from section to section; don’t flatten the contrast."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: kick and lead vocal, bass, snare/clap, hi-hat, rhythm guitar, strings and horns (pushed for their features), keys, percussion, backing vocals, reverb returns. Low end: the kick owns a tight 50–70 Hz thump and the beater; the bass owns 80–250 Hz and its octave pops. In classic disco the bass is often equal to or slightly louder than the kick; in nu-disco the kick usually wins, with the bass ducked 2–6 dB on each hit. Keep kick, bass, snare and lead centered and everything below ~120 Hz mono. Hi-hat slightly off center; rhythm guitar to one side (or doubled wide); electric piano/clav opposite; strings wide with violins left, cellos right; horns spread moderately; congas and timbales (two metal-shelled drums with cymbal and cowbells) placed as on stage."
+      "text": "Hierarchy, loudest to quietest: kick and lead vocal, bass, snare/clap, hi-hat, rhythm guitar, strings and horns (pushed for their features), keys, percussion, backing vocals, reverb returns. Low end: the kick owns a tight 50–70 Hz thump and the click of the beater; the bass owns 80–250 Hz and its octave pops. In classic disco the bass is often equal to or slightly louder than the kick; in nu-disco the kick usually wins, with the bass ducked 2–6 dB on each hit. Keep kick, bass, snare and lead centered and everything below ~120 Hz mono. Hi-hat slightly off center; rhythm guitar to one side (or doubled wide); electric piano/clav opposite; strings wide with violins left, cellos right; horns spread moderately; congas and timbales (two metal-shelled drums with a cymbal and cowbells) placed as on stage."
     }
   ],
   "eq": {
@@ -132,19 +132,19 @@ export const GUIDE: MixingGuide = {
         "source": "Horns",
         "cut": "HPF 100–150 Hz (trumpet 150–200 Hz); −2–3 dB at 3–4 kHz if piercing",
         "boost": "+1–2 dB at 800 Hz–1.5 kHz (punch); gentle 10 kHz shelf",
-        "notes": "Ribbons smooth brass naturally"
+        "notes": "Ribbon mics smooth brass naturally"
       },
       {
         "source": "Congas / timbales (metal-shelled drums)",
         "cut": "HPF 80–120 Hz; −2 dB at 400 Hz",
         "boost": "+2 dB at 200 Hz (tone); +2 dB at 4–6 kHz (slap)",
-        "notes": "Timbale (metal-shelled drum) fills want snap and some room"
+        "notes": "Timbale (metal-shelled drum) fills need snap and a little room sound"
       },
       {
         "source": "Lead vocal",
         "cut": "HPF 80–100 Hz; −2 dB at 250–300 Hz",
         "boost": "+2–3 dB at 3–5 kHz; +2 dB shelf at 10–12 kHz (air)",
-        "notes": "Diva and falsetto voices need control around 2–4 kHz on belts"
+        "notes": "Diva and falsetto voices need control around 2–4 kHz on loud, high notes"
       }
     ],
     "notes": [
@@ -210,7 +210,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1+ or LFO volume shaper",
         "attackRelease": "~0 ms / 1/8–1/4 note",
         "gainReduction": "2–6 dB on bass/pads",
-        "notes": "Key from kick; subtle on vocals (10–40% depth at most)"
+        "notes": "Key it from the kick; keep it subtle on vocals (10–40% depth, no more)"
       },
       {
         "source": "Mix bus",
@@ -223,7 +223,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Parallel drum compression (8:1+, 8–12 dB reduction, blended 15–30%) adds density without killing the hats. Gates are rarely needed in the studio; live, gate toms and timbales (two metal-shelled drums with cymbal and cowbells) lightly. De-ess vocals and bright violins at 5–8 kHz. Limit masters 2–4 dB; clipping the kick ruins the groove."
+        "text": "Parallel drum compression (8:1+, 8–12 dB reduction, blended 15–30%) adds density without killing the hats. Gates are rarely needed in the studio; live, gate toms and timbales (two metal-shelled drums with a cymbal and cowbells), but only lightly. De-ess vocals and bright violins at 5–8 kHz. Limit masters by 2–4 dB; clipping the kick ruins the groove."
       }
     ]
   },
@@ -257,17 +257,17 @@ export const GUIDE: MixingGuide = {
         "effect": "Phaser",
         "appliedTo": "Electric piano, string machine, guitar",
         "setting": "Slow rate 0.2–0.5 Hz",
-        "amount": "Moderate as part of the tone"
+        "amount": "Moderate, part of the tone"
       },
       {
         "effect": "Filter sweep",
         "appliedTo": "Full mix, pads, loops (nu-disco)",
         "setting": "LPF/HPF automated over 8–16 bars, mild resonance",
-        "amount": "Section-based"
+        "amount": "Varies by section"
       },
       {
         "effect": "Short room",
-        "appliedTo": "Congas, timbales (two metal-shelled drums with cymbal and cowbells), horns",
+        "appliedTo": "Congas, timbales (two metal-shelled drums with a cymbal and cowbells), horns",
         "setting": "0.4–0.8 s",
         "amount": "Subtle"
       }
@@ -286,24 +286,24 @@ export const GUIDE: MixingGuide = {
   "loudness": [
     {
       "label": "Live:",
-      "text": "Theater and arena disco-pop typically runs 97–102 dBA LAeq,15min at FOH, with C-weighted levels around 112–120 dBC; club nights and DJ sets average around 96–100 dBA. The kick and bass need solid sub, but disco wants punch more than EDM-style sub weight, so keep C-minus-A gaps under about 18–20 dB. Respect venue and festival limits (often 100 dBA over 15–60 minutes) and keep peaks below about 115 dBA. A 96 dBA club over four hours is far past NIOSH advice (85 dBA for 8 hours, halving the time for every 3 dB above that) and past the US legal limit (OSHA: 90 dBA for 8 hours, halving the time for every 5 dB above that); offer earplugs and protect staff."
+      "text": "Theater and arena disco-pop typically runs 97–102 dBA LAeq,15min at FOH, with C-weighted levels around 112–120 dBC; club nights and DJ sets average around 96–100 dBA. The kick and bass need solid sub, but disco wants punch more than EDM-style sub weight, so keep the dBC reading less than about 18–20 dB above the dBA reading. Respect venue and festival limits (often 100 dBA over 15–60 minutes) and keep peaks below about 115 dBA. Four hours in a 96 dBA club is far past NIOSH advice (85 dBA for 8 hours, halving the time for every 3 dB above that) and past the US legal limit (OSHA: 90 dBA for 8 hours, halving the time for every 5 dB above that); offer earplugs and protect staff."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Classic disco catalog and remasters land around −12 to −9 LUFS-I; modern disco-pop and nu-disco commonly −9 to −6 LUFS-I. Most streaming services normalize to about −14 LUFS, some to −16; keep true peak below −1 dBTP (−2 dBTP for masters louder than −14). For more punch, aim for a PLR of roughly 8–11 dB so the kick transient survives (at −2 dBTP that means a master at about −10 LUFS-I or quieter); DJ-focused club masters often run louder but should keep the kick from clipping. Deliver extended/club mixes alongside radio edits."
+      "text": "Classic disco catalog and remasters land around −12 to −9 LUFS-I; modern disco-pop and nu-disco commonly −9 to −6 LUFS-I. Most streaming services normalize to about −14 LUFS, some to −16; keep true peak below −1 dBTP (−2 dBTP for masters louder than −14). For more punch, aim for a PLR (peak-to-loudness ratio) of roughly 8–11 dB so the kick transient survives (at −2 dBTP that means a master at about −10 LUFS-I or quieter); DJ-focused club masters often run louder but should keep the kick from clipping. Deliver extended/club mixes alongside radio edits."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Kick / bass",
-        "live": "Lock on the PA, mono sub, steady fader; often bass via DI or modeler, no stage cabinets",
-        "studio": "Fine sidechain/EQ carving, parallel saturation for phone translation"
+        "live": "Kick and bass locked together on the PA, mono sub, steady fader; bass often via DI or modeler, no stage cabinets",
+        "studio": "Fine sidechain/EQ carving, parallel saturation so the bass comes across on phones"
       },
       {
         "area": "Strings",
-        "live": "Clip-on or close mics fight feedback and bleed; often supplemented with playback",
-        "studio": "Section miked with a three-omni tree plus spots; lush hall/plate"
+        "live": "Clip-on or close mics to limit feedback and bleed; often supplemented with playback",
+        "studio": "Section miked with a tree of three omni mics plus spot mics; lush hall/plate"
       },
       {
         "area": "Horns",
@@ -317,12 +317,12 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Percussion",
-        "live": "Many inputs; HPF hard and keep only what reads",
+        "live": "Many inputs; set the HPFs high and keep only what can be heard in the mix",
         "studio": "Every hit placed in the stereo field"
       },
       {
         "area": "Effects",
-        "live": "Tapped delays, one plate, one hall, chorus on guitar",
+        "live": "Tap-tempo delays, one plate, one hall, chorus on guitar",
         "studio": "Multiple plates, delays, phasers, filter automation"
       },
       {
@@ -335,7 +335,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Build the mix from kick, bass and hi-hat; if that loop doesn’t groove soloed, nothing on top will fix it.",
+      "text": "Build the mix from kick, bass and hi-hat; if those three don’t groove on their own, nothing on top will fix it.",
       "bullet": true
     },
     {
@@ -343,7 +343,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Make sure octave bass lines read on phones — add midrange or parallel saturation rather than more sub.",
+      "text": "Make sure octave bass lines come through on phones — add midrange or parallel saturation rather than more sub.",
       "bullet": true
     },
     {
@@ -351,7 +351,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t over-pump sidechain on classic-style tracks; a light 2–3 dB duck feels like analog compression, more feels like house.",
+      "text": "Don’t over-pump sidechain on classic-style tracks; a light 2–3 dB duck feels like analog compression, but more than that feels like house.",
       "bullet": true
     },
     {

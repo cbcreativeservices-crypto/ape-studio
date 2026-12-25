@@ -17,6 +17,8 @@
  *      that sits before the chain);
  *   5. wiring: LabShell gets the per-tab guide function, and the chip
  *      decision is pinned — a CONCEPT lab, so `accuracy={false}`.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -144,7 +146,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     // holds before and after the Part A lesson load (old titles, or the rewrite's wording)
     const lesson = code('src/features/lab/guidedLessons/content.ts');
     assert.match(lesson, /EQ (BEFORE compression|before it changes what the compressor reacts to)/);
-    assert.match(lesson, /Gain-staging into the limiter|LIMIT overworks/);
+    assert.match(lesson, /Gain-staging into the limiter|LIMIT has to work too hard/);
   });
   it('the five scenarios and three sources are exactly the ones the guide lists', () => {
     const s = code(SCREEN);
@@ -321,7 +323,7 @@ describe('5. wiring + the accuracy-chip decision', () => {
     for (const c of calls) assert.match(c, /^(gen|fx)[A-Z]\w*$|^(isAvailable|engineVersion)$/, `ApeDsp.${c} — not a generator/effects call`);
     assert.doesNotMatch(s, /useMicrophone|getUserMedia|AudioRecorder|requestRecordingPermissions|getFrame|getMeterFrame/);
     // The honesty disclosure stays on the faceplate.
-    assert.match(s, /modelNote: 'Each unit runs lab-default settings; the GR meters are measured live\.'/);
+    assert.match(s, /modelNote: 'Each unit uses fixed teaching settings; the GR meters are measured live\.'/);
   });
 });
 

@@ -9,6 +9,7 @@
  * through the model; each job WALKED to passed through pages/caseFlow.ts with the page's locks as CasePage applies them
  * (no POWER key on this bench); no give-away between jobs; the case text's numbers against the bench.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -418,7 +419,7 @@ describe('benches/caseAModel.ts', () => {
   it('a BEEP reading carries the note (why the record does not take it); no other reading does', () => {
     assert.equal(
       M.BEEP_NOTE,
-      'The service record takes each number from the Ω setting, because BEEP shows only a mark, and the point where a meter starts to beep differs from one meter to another.',
+      'The service record takes each number from the Ω setting. BEEP gives no number, and the point where a meter starts to beep differs from one meter to another.',
     );
     for (const j of JOB_IDS)
       for (const rep of [false, true])

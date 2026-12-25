@@ -84,7 +84,7 @@ const CRAFT_DECISIONS: CraftDecision[] = [
     id: 'route',
     prompt: '① Mic lines from the snake head to the three vocal stands:',
     options: [
-      { id: 'lane', label: 'STRAIGHT ACROSS THE PLAYING AREA', ok: false, short: 'That web sits exactly where performers move — feet find cable every time.' },
+      { id: 'lane', label: 'STRAIGHT ACROSS THE PLAYING AREA', ok: false, short: 'That web of cable lies exactly where performers move, so someone will trip on it.' },
       { id: 'edge', label: 'UP THE SR EDGE, ALONG THE RISER FACE, TAPED', ok: true, short: 'Bundled up the edge and taped along the riser face — nothing crosses the playing area, and each line drops in beside its singer, not under their feet.' },
     ],
   },
@@ -92,16 +92,16 @@ const CRAFT_DECISIONS: CraftDecision[] = [
     id: 'slack',
     prompt: '② The spare mic-cable length:',
     options: [
-      { id: 'loops', label: 'LEAVE LOOSE LOOPS ON DECK', ok: false, short: 'Loose loops migrate into lanes and snag feet, stands and wheels.' },
-      { id: 'dressed', label: 'DRESS THE SLACK AT THE BOX', ok: true, short: 'Working slack lives coiled at the box with its end capped — reachable, kept out from underfoot, and not plugged into a return.' },
+      { id: 'loops', label: 'LEAVE LOOSE LOOPS ON DECK', ok: false, short: 'Loose loops drift into the walkways and snag feet, stands and wheels.' },
+      { id: 'dressed', label: 'DRESS THE SLACK AT THE BOX', ok: true, short: 'Keep the spare length coiled at the box with its end capped. There it is easy to reach, out from underfoot, and not plugged into a return (a line that carries sound back to the stage).' },
     ],
   },
   {
     id: 'mon',
     prompt: '③ Monitor feeds from MON to the three wedges:',
     options: [
-      { id: 'bare', label: 'RUN THEM BARE ACROSS THE DECK', ok: false, short: 'Bare lines where performers walk get stepped on all show — and fail at the downbeat.' },
-      { id: 'dressed', label: 'DRESS THE LIP + PROTECT THE STAIR CROSSING', ok: true, short: 'Taped along the lip behind the wedges; where feet come up the stair, a low-profile cover and glow tape. Keep any hump off the top of the stair.' },
+      { id: 'bare', label: 'RUN THEM BARE ACROSS THE DECK', ok: false, short: 'Bare lines where performers walk get stepped on all show and can fail in the middle of a song.' },
+      { id: 'dressed', label: 'DRESS THE LIP + PROTECT THE STAIR CROSSING', ok: true, short: 'The feeds are taped along the lip behind the wedges. Where people come up the stair, the feeds run under a low-profile cover marked with glow tape. Keep any hump off the top of the stair.' },
     ],
   },
 ];
@@ -1463,7 +1463,7 @@ function CoilArt({ w, signs, done }: { w: number; signs: number[]; done: boolean
       width={w}
       height={h}
       viewBox="0 0 360 150"
-      accessibilityLabel={`Coil, training visualization: ${signs.length} of 6 loops made. Over loops lean one way, under loops mirror.`}
+      accessibilityLabel={`Coil, training visualization: ${signs.length} of 6 loops made. Over loops lean one way, and under loops lean the other way.`}
     >
       <Rect x={0} y={0} width={360} height={150} rx={10} fill="#0c0c10" />
       {/* cable lead-in from the connector */}
@@ -1476,7 +1476,7 @@ function CoilArt({ w, signs, done }: { w: number; signs: number[]; done: boolean
       {signs.map((sign, i) => (
         <CoilLoop key={i} i={i} sign={sign} writhe={writhe} settle={settle} newest={i === signs.length - 1} />
       ))}
-      <Callout x={180} y={143} text="OVER LOOPS LEAN ONE WAY — UNDER LOOPS MIRROR" size={10.5} color={PLAN_LABEL} bg={null} />
+      <Callout x={180} y={143} text="OVER LOOPS LEAN ONE WAY — UNDER LOOPS THE OTHER" size={10.5} color={PLAN_LABEL} bg={null} />
     </Svg>
   );
 }
@@ -1530,7 +1530,7 @@ export function FloorScene({ width, completed, onComplete, openSources }: CiModu
         ? { label: 'LOW', tint: colors.green, frac: 0.3 }
         : twist === 2
           ? { label: 'BUILDING', tint: colors.amber, frac: 0.6 }
-          : { label: 'HIGH — will fight deployment', tint: '#ff9b8f', frac: Math.min(1, 0.55 + twist * 0.14) };
+          : { label: 'HIGH — will kink', tint: '#ff9b8f', frac: Math.min(1, 0.55 + twist * 0.14) };
   const lastWrong =
     signs.length > 0 && signs.length < 6 && signs[signs.length - 1] !== expectedSign(signs.length - 1);
   const stepIdx = signs.length === 0 ? 0 : signs.length === 1 ? 1 : signs.length < 6 ? 2 : 3;
@@ -1658,7 +1658,7 @@ export function FloorScene({ width, completed, onComplete, openSources }: CiModu
       </View>
       {lastWrong ? (
         <Appear>
-          <Text style={s.warnLine}>⚠ Twist is building — the next loop should be the reverse lay.</Text>
+          <Text style={s.warnLine}>⚠ That loop breaks the over-under pattern. Restart the coil and alternate, starting with an OVER loop.</Text>
         </Appear>
       ) : null}
       <View style={s.loopBtnRow}>
@@ -1695,12 +1695,12 @@ export function FloorScene({ width, completed, onComplete, openSources }: CiModu
 
   return (
     <View style={{ gap: 16 }}>
-      {completed ? <Text style={s.replayNote}>✓ Stage already recorded complete — replay freely.</Text> : null}
+      {completed ? <Text style={s.replayNote}>✓ You have already completed this stage. Replay it any time.</Text> : null}
 
       {/* (A) STAGE CRAFT */}
       <CiSection title="STAGE CRAFT — CLEAN UP THE DECK">
         <Text style={s.lead}>
-          Soundcheck in an hour. The deck is as found — the numbered badges mark three hazards: ① mic lines webbed
+          Soundcheck is in an hour. This is the deck as you found it, and the numbered badges mark three hazards: ① mic lines webbed
           across the playing area, ② spare cable in loose loops, ③ monitor feeds bare across the deck. Make three calls —
           the plot redraws each part the professional way as you get it right. (SR / SL = stage right / stage left, as the performer faces the audience; the riser is the raised platform.)
         </Text>
@@ -1792,22 +1792,22 @@ export function FloorScene({ width, completed, onComplete, openSources }: CiModu
           keyPoint={{
             head: 'PROTECTION MATCHES THE TRAFFIC',
             body:
-              'A mat is not load-rated protection. Where cases and forklifts roll, the crossing needs a vehicle-rated protector — deliberate, marked, and clear of the door swing.',
+              'A mat is not load-rated protection. Where cases and forklifts roll, the crossing needs a vehicle-rated protector. Put it at one marked spot, clear of the door swing.',
           }}
         />
       </CiSection>
 
       {/* (D) OVER-UNDER COILING */}
-      <CiSection title="STRIKE — COIL THE SNAKE OVER-UNDER">
+      <CiSection title="STRIKE — COIL THE CABLE OVER-UNDER">
         <Text style={s.lead}>
-          Coil the snake so it deploys straight tomorrow: alternate a natural OVER loop with a reversed UNDER loop, six
+          Coil the cable so it deploys straight tomorrow: alternate a natural OVER loop with a reversed UNDER loop, six
           loops total. Watch the coil — and the twist you are storing in the cable.
         </Text>
         <ExpandableFigure
           width={artW}
           aspect={360 / 150}
           title="COIL"
-          badge="Training visualization — training tint; field cable colors vary."
+          badge="Training visualization — teaching colors; field cable colors vary."
           render={(w) => <CoilArt w={w} signs={signs} done={coilDone} />}
           controls={<View style={{ paddingHorizontal: 12 }}>{coilDock}</View>}
         />
@@ -1817,8 +1817,8 @@ export function FloorScene({ width, completed, onComplete, openSources }: CiModu
           <Appear>
             <View style={s.coilFailCard}>
               <Text style={s.coilFailText}>
-                ✕ This coil is storing twist — it will deploy in loops and kinks. Shake it out and start again, alternating
-                from a natural OVER loop.
+                ✕ These loops do not go over, under, over, under, so the cable can come out in loops and kinks. Shake it out and start
+                again with a natural OVER loop.
               </Text>
               <Pressable style={s.restartBtn} onPress={restartCoil} accessibilityRole="button" accessibilityLabel="Restart the coil">
                 <Text style={s.restartText}>RESTART THE COIL</Text>
@@ -1838,7 +1838,7 @@ export function FloorScene({ width, completed, onComplete, openSources }: CiModu
               <RuleFeedback
                 ruleId="floor-overunder"
                 verdict="info"
-                short="Over-under cancels the twist each loop adds — the coil deploys straight and the cable keeps its behavior. Specialized fiber, hybrid and large feeder cable follow the manufacturer's procedure instead."
+                short="Over-under cancels the twist each loop adds — the coil deploys straight and the cable stays easy to handle. For specialized fiber, hybrid and large feeder cable, follow the manufacturer's procedure instead."
                 openSources={openSources}
               />
             </View>

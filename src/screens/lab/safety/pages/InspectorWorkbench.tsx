@@ -179,7 +179,7 @@ export function InspectorWorkbench({
         <Text style={styles.modeHead}>{mode === 'guided' ? 'GUIDED PRACTICE' : 'FINAL INSPECTION · UNMARKED'}</Text>
         <Text style={styles.modeText}>
           {count !== null
-            ? `This site has ${count} hazards, each marked with a diamond ! on the plan and "marked hazard" in the list. The other objects are normal items. Inspect every object.`
+            ? `This site has ${count} hazards, each marked with an ! in a diamond on the plan and with “marked hazard” in the list. The other objects are normal items. Inspect every object.`
             : 'Nothing is marked and there is no count of hazards. Inspect every object, decide what each one needs, then finish the inspection.'}
         </Text>
       </View>
@@ -539,7 +539,7 @@ function InspectorDebrief({
           {result.missedCritical.length ? `Critical hazards not addressed: ${result.missedCritical.map(name).join('; ')}. A pass needs every one addressed.` : 'Critical hazards: every one found and addressed.'}
         </Text>
         {result.nonCritical.total > 0 ? <Text style={styles.verdictLine}>{otherHazardsLine(result.nonCritical)}</Text> : null}
-        {result.unsafeOnNormal.length ? <Text style={[styles.verdictLine, { color: '#ffb3a8' }]}>{`Unsafe action on a normal item: ${result.unsafeOnNormal.map(name).join('; ')}. That alone means the inspection is retried.`}</Text> : null}
+        {result.unsafeOnNormal.length ? <Text style={[styles.verdictLine, { color: '#ffb3a8' }]}>{`Unsafe action on a normal item: ${result.unsafeOnNormal.map(name).join('; ')}. That alone means you must retry the inspection.`}</Text> : null}
         {result.pending.length ? <Text style={styles.verdictLine}>{`Held, pending qualified confirmation: ${result.pending.map(name).join('; ')}. Work there waits for the qualified person.`}</Text> : null}
         {passed ? <Text style={styles.endLine}>{INSPECTOR_END_LINE}</Text> : null}
       </View>

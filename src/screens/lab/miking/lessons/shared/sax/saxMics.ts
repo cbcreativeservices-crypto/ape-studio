@@ -37,7 +37,7 @@ export const SAX_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'Shure SM57 (the compact instrument dynamic the S-SAX engineers use close on horns)', fact: '"Dynamic (moving coil)"; "Cardioid"; 157 mm long, 32 mm grille.', src: 'S-SM57-UG' }],
     art: 'smallDynamic',
-    blurb: 'A compact instrument dynamic with a cardioid pattern — a common close choice on a horn, live and in the studio. It takes the level a few centimeters from a bell. Needs no power.',
+    blurb: 'A compact instrument dynamic with a cardioid pattern — a common close choice on a horn, live and in the studio. It can handle the high sound level a few centimeters from a bell. Needs no power.',
   },
   saxLdc: {
     id: 'saxLdc',
@@ -87,6 +87,6 @@ export const SAX_MIC_TYPES = {
     clip: { reach: placeholder(140, 'the bell clip’s gooseneck reach from the rim to the capsule (proposal §4: ≤ 140)') },
     examples: [{ model: 'DPA 4099S on the saxophone clip', fact: '"do not point the microphone directly into the bell, but angle it between the bell and the keys"; "low-cut filter at 80 Hz in the transmitter… built into the adapter supplied with 4099G, 4099V, 4099S and 4099T"; dedicated foam windscreen and shock-absorbing mount.', src: 'DPA-MOUNT' }],
     art: 'gooseneck',
-    blurb: 'A tiny condenser on a short gooseneck, held by a clip made for the bell rim: it moves with the horn, so the player can move. Needs phantom power through its adapter; the XLR adapter also cuts the lows below about 80 Hz, which can thin a baritone’s lowest notes. Only a clip made for this bell, with the player’s agreement.',
+    blurb: 'A tiny condenser on a short gooseneck, held by a clip made for the bell rim: it moves with the horn, so the player can move. Needs phantom power through its adapter; the XLR adapter also cuts the lows below about 80 Hz, which can thin a baritone’s lowest notes. Use only a clip made for this bell, and only with the player’s agreement.',
   },
 } satisfies Record<string, MicType>;

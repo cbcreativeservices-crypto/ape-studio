@@ -4,6 +4,7 @@
  * cymatics, cable, envelope, speech, mixing guides, FM and the SPL meter.
  * Each fix is pinned so the wrong claim cannot come back.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -78,8 +79,8 @@ describe('F005078: a DMX/audio mismatch can damage gear (phantom power)', () => 
 
 describe('F009150: two pure sines have no partials to beat', () => {
   it('describes the secondary beat, not loud/silent partial cancellation', () => {
-    assert.ok(HARM.includes('Two pure sines have no extra partials to line up.'));
-    assert.ok(HARM.includes('You hear a faint, slow throb, not loud then silent.'));
+    assert.ok(HARM.includes('At those ratios, two pure sines have no extra partials to line up.'));
+    assert.ok(HARM.includes('you hear a faint, slow throb, not loud then silent.'));
     assert.ok(!HARM.includes('loud where they agree, silent where they cancel'));
   });
 });
@@ -100,17 +101,18 @@ describe('F011163: 6.02N + 1.76 is the UNDITHERED SNR', () => {
 
 describe('F012559: a FAST, heavy compressor smears onsets', () => {
   it('no longer blames a slow compressor', () => {
-    assert.ok(ENV.includes('Squash or smear the onsets — a fast, heavy compressor, a boomy room — and the words run together.'));
+    assert.ok(ENV.includes('If a fast, heavy compressor squashes the onsets, or a boomy room smears them, the words run together.'));
     assert.ok(!ENV.includes('Smear the onsets — a slow compressor'));
+    assert.doesNotMatch(ENV, /slow(, heavy)? compressor (squashes|smears)/);
   });
 });
 
 describe('F013922 / F013926 / F013927: waterfall time runs back (t = 0) to front', () => {
   it('the quiz agrees with the axis label', () => {
-    assert.ok(MB.includes("'TIME — each ridge nearer the front is the spectrum a moment later',"));
+    assert.ok(MB.includes("'TIME — each slice nearer the front is the spectrum a moment later',"));
     assert.ok(MB.includes('The back edge is the start (t = 0)'));
     assert.ok(MB.includes("v: 'time (t=0 at back)'"));
-    assert.ok(!MB.includes('each ridge behind the front is the spectrum a moment later'));
+    assert.doesNotMatch(MB, /each (ridge|slice) behind the front is the spectrum a moment later/);
     assert.ok(!MB.includes('Z = time receding'));
     assert.ok(!MB.includes('LINGERS far behind its neighbors'));
   });

@@ -113,8 +113,8 @@ const dbWords = (x: number) => `${Math.round(x)} dB`;
 export function spillWords(m: PlotReadout['mics'][number]): string {
   const w = m.worst;
   if (!w) return `${m.label}: no neighbor on this stage.`;
-  const pat = w.s.patternDb == null ? 'and it sits in the pattern’s null' : w.s.patternDb < 1 ? 'and it is in front of the mic — the pattern takes almost nothing off' : `and the pattern takes about ${dbWords(w.s.patternDb)} more`;
-  return `${m.label}: its own source ${fmtDist(w.s.rOwn)} away; the ${w.label}, ${fmtDist(w.s.rOther)} — about ${dbWords(w.s.distanceDb)} lower by distance alone, ${pat}.`;
+  const pat = w.s.patternDb == null ? 'and it sits in the pattern’s null' : w.s.patternDb < 1 ? 'and it is in front of the mic — the pattern takes almost nothing off' : `and the mic’s pattern takes off about ${dbWords(w.s.patternDb)} more`;
+  return `${m.label}: its own source is ${fmtDist(w.s.rOwn)} away. Its loudest neighbor, the ${w.label}, is ${fmtDist(w.s.rOther)} away and arrives about ${dbWords(w.s.distanceDb)} lower by distance alone, ${pat}.`;
 }
 const fmtDist = (mm: number) => (mm < 1000 ? `${Math.round(mm / 10)} cm` : fmtM(mm));
 
@@ -137,8 +137,8 @@ function devSetupIndex(): number {
 type ViewWords = Record<StageView, { label: string; blurb: string; tag: string }>;
 const VIEW_WORDS: ViewWords = {
   plan: { label: 'FROM ABOVE', blurb: 'The seating plan as the conductor sees it: the conductor at the bottom, the ensemble beyond.', tag: 'FROM ABOVE · THE CONDUCTOR’S VIEW' },
-  section: { label: 'FROM THE SIDE', blurb: 'Cut along the middle and seen from the conductor’s right: heights, rows and how far forward everything is. A player hidden behind a nearer one is drawn faint, with a dashed outline; the view from above names everyone.', tag: 'FROM THE SIDE · ALONG THE MIDDLE' },
-  front: { label: 'FROM THE HALL', blurb: 'As the audience sees the stage: heights and how wide everything is. A player hidden behind a nearer one is drawn faint, with a dashed outline.', tag: 'FROM THE HALL' },
+  section: { label: 'FROM THE SIDE', blurb: 'Cut along the middle and seen from the conductor’s right: heights, rows and how far forward everything is. Anyone hidden behind someone nearer is drawn faint, with a dashed outline; the view from above names everyone.', tag: 'FROM THE SIDE · ALONG THE MIDDLE' },
+  front: { label: 'FROM THE HALL', blurb: 'As the audience sees the stage: heights and how wide everything is. Anyone hidden behind someone nearer is drawn faint, with a dashed outline.', tag: 'FROM THE HALL' },
 };
 /** A group with no conductor, seated for the room: the same drawings, said from the hall. */
 const SEATING_VIEW_WORDS: ViewWords = {
@@ -272,7 +272,7 @@ export function EnsembleMeet(p: PageProps) {
             </Card>
           ) : secId === 'cond' ? (
             <Card>
-              <Point title="THE CONDUCTOR">{s.podium ? 'On the podium in front, facing the ensemble. Everything on this page is said as the conductor faces the players: the conductor’s left is the left of the plan.' : 'This group plays without a conductor.'}</Point>
+              <Point title="THE CONDUCTOR">{s.podium ? 'On the podium in front, facing the ensemble. Left and right on this page are the conductor’s, looking toward the group: the conductor’s left is the left side of the plan.' : 'This group plays without a conductor.'}</Point>
             </Card>
           ) : (
             <Note>{E.meet.sectionsNote}</Note>
@@ -305,7 +305,7 @@ export function EnsembleMeet(p: PageProps) {
       },
       well: (
         <>
-          <Landing looking={voices ? 'Where the sound leaves each singer' : 'Where the sound leaves each instrument'} prompt={voices ? `The arcs show where each singer’s voice leaves: the mouth, ahead. Then read how far the nearest and farthest singers are from the ${mainWord}.` : `${manyFamilies ? 'Choose a FAMILY: the' : 'The'} arcs show where each instrument’s sound leaves it. Then read how far the nearest and farthest players are from a main pair.`} />
+          <Landing looking={voices ? 'Where the sound leaves each singer' : 'Where the sound leaves each instrument'} prompt={voices ? `The arcs show how each singer’s voice leaves the mouth and travels forward. Then read how far the nearest and farthest singers are from the ${mainWord}.` : `${manyFamilies ? 'Choose a FAMILY: the' : 'The'} arcs show where each instrument’s sound leaves it. Then read how far the nearest and farthest players are from a main pair.`} />
           <Card>
             {(fam === 'all' ? secs : secs.filter((q) => q.family === fam)).slice(0, 6).map((q) => (
               <Point key={q.id} title={q.label.toUpperCase()}>
@@ -314,7 +314,7 @@ export function EnsembleMeet(p: PageProps) {
             ))}
           </Card>
           <Note>{E.meet.soundNote}</Note>
-          {showMain ? <Body>{`At the ${mainWord}, ${fmtM(-M.y)} up: the nearest ${who} is ${fmtM(dNear)} away, the farthest ${fmtM(dFar)} — about ${bias.toFixed(0)} dB apart by distance alone (calculated from the drawing). ${voices ? 'The singers balance much of that themselves — by how they sing and where they stand; the mic hears the balance they make.' : 'The players and the hall balance much of that; the pair hears the balance they make.'}`}</Body> : null}
+          {showMain ? <Body>{`At the ${mainWord}, ${fmtM(-M.y)} up: the nearest ${who} is ${fmtM(dNear)} away, the farthest ${fmtM(dFar)} — about ${bias.toFixed(0)} dB apart by distance alone (calculated from the drawing). ${voices ? 'The singers even out much of that difference themselves, by how they sing and where they stand; the mic hears the balance they make.' : 'The players and the hall even out much of that difference; the pair hears the balance they make.'}`}</Body> : null}
         </>
       ),
     },
@@ -362,7 +362,7 @@ function SetupCard({ s, seating }: { s: EnsembleSetup; seating: Seating }) {
         </Text>
       ) : null}
       <Text style={styles.tendency}>
-        <Text style={styles.key}>{'TENDS TO · '}</Text>
+        <Text style={styles.key}>{'WHAT TO EXPECT · '}</Text>
         {s.line}
       </Text>
       {r ? (
@@ -371,7 +371,7 @@ function SetupCard({ s, seating }: { s: EnsembleSetup; seating: Seating }) {
           {s.arrayWords?.check ?? ARRAYS[r.id].check}
         </Text>
       ) : null}
-      {seating.podium && r ? <Text style={styles.small}>{`Height ${fmtStage(-r.place.c.y)} above the floor; ${r.place.c.z >= 0 ? `${fmtStage(r.place.c.z)} in front of the front row` : `${fmtStage(-r.place.c.z)} behind it`}.`}</Text> : null}
+      {seating.podium && r ? <Text style={styles.small}>{`Height ${fmtStage(-r.place.c.y)} above the floor; ${r.place.c.z >= 0 ? `${fmtStage(r.place.c.z)} in front of the front row` : `${fmtStage(-r.place.c.z)} behind the front row`}.`}</Text> : null}
       {s.di?.length ? (
         <Text style={styles.line}>
           <Text style={styles.key}>{'DI · '}</Text>
@@ -393,11 +393,11 @@ function SetupCard({ s, seating }: { s: EnsembleSetup; seating: Seating }) {
 function PlotCard({ r }: { r: PlotReadout }) {
   return (
     <Card>
-      <Point title={`OPEN MICS · ${r.open}`}>{r.open > 1 ? `Each doubling of open mics costs about 3 dB of gain before feedback: ${r.open} open mics, about ${r.nom.toFixed(1)} dB less margin before feedback than one (MARGIN LOST). Close the ones a song does not need.` : 'One open mic: the most gain before feedback this plot can have.'}</Point>
+      <Point title={`OPEN MICS · ${r.open}`}>{r.open > 1 ? `Each doubling of open mics costs about 3 dB of gain before feedback. With ${r.open} open mics, you have about ${r.nom.toFixed(1)} dB less margin before feedback than with one (MARGIN LOST). Close the ones a song does not need.` : 'One open mic: the most gain before feedback this plot can have.'}</Point>
       {r.mics.length ? (
         <Point title="WHAT ELSE EACH CLOSE MIC HEARS">{r.mics.map((m) => spillWords(m)).join(' ')}</Point>
       ) : null}
-      {r.three ? <Point title={`3:1 · ${r.three.ok ? 'MET' : 'NOT MET'}`}>{`The closest pair, ${r.three.a} and ${r.three.b}: ${fmtDist(r.three.apart)} apart; the guideline asks for ${fmtDist(r.three.need)} (3 × the farther mic’s distance to its own source).${r.three.ok ? '' : ' Move a mic closer to its source, move the sources apart, or accept the bleed as part of the sound.'}`}</Point> : null}
+      {r.three ? <Point title={`3:1 · ${r.three.ok ? 'MET' : 'NOT MET'}`}>{`The tightest case is ${r.three.a} and ${r.three.b}: they are ${fmtDist(r.three.apart)} apart, and the guideline asks for ${fmtDist(r.three.need)} (3 × the farther mic’s distance to its own source).${r.three.ok ? '' : ' Move a mic closer to its source, move the sources apart, or accept the bleed as part of the sound.'}`}</Point> : null}
       <Text style={styles.small}>A simplified picture: equal source levels, straight paths, ideal patterns, no room — what the drawing implies, not a measurement.</Text>
     </Card>
   );
@@ -429,7 +429,7 @@ export function EnsembleSetups(p: PageProps) {
   // Memoised per setup (L5-R1-03): stepping SETUP fast re-drew every stage piece twice (the seen list update).
   const st = useMemo(() => (sel ? stageOf(sel) : { rigs: [], singles: [] }), [sel]);
   const c = sel?.rig?.place.c ?? sel?.singles?.[0]?.p ?? null;
-  const a11y = sel ? `${sel.role}: ${sel.title}. ${sel.mics}. ${sel.start}` : 'No setup.';
+  const a11y = sel ? `${sel.role}: ${sel.title}. ${sel.mics} ${sel.start}` : 'No setup.';
   const around = aroundItems(lesson.setting.items);
   const VW = viewWordsOf(s);
   // Group 4: a stage plot's derived readouts and the spill paths drawn.
@@ -484,7 +484,7 @@ export function EnsembleSetups(p: PageProps) {
             </Card>
           ) : null}
           {plot ? <PlotCard r={plot} /> : null}
-          <Body>The Placement Studio starts from the last one you look at.</Body>
+          <Body>The Placement Studio starts from the last setup you look at.</Body>
         </>
       ),
     },
@@ -495,7 +495,7 @@ export function EnsembleSetups(p: PageProps) {
       layout: 'read',
       body: (
         <>
-          <Body>{`Before you choose a setup: what reaches the mics besides the ${lesson.noun.one}, what the stands and the mics keep clear of, and what changes for a recording or a live show.`}</Body>
+          <Body>{`Before you choose a setup, look at what reaches the mics besides the ${lesson.noun.one}, what the stands and the mics must stay clear of, and what changes for a recording or a live show.`}</Body>
           {around.near.length ? (
             <Card>
               <Text style={styles.key}>AROUND IT</Text>
@@ -607,9 +607,9 @@ export function EnsemblePlacement(p: PageProps) {
     ? [
         { title: 'WHERE TO BEGIN', text: `${worked!.title}. ${WW.begin}`, view: av('plan'), cell: 0 },
         { title: single ? 'THE MIC' : 'THE ARRAY', text: `${ARRAYS[exRig.id].name}: ${ARRAYS[exRig.id].what}`, view: av('plan'), cell: 0 },
-        { title: 'THE HEIGHT', text: WW.height ?? `${fmtStage(-exC.y)} above the floor — high enough to see past the nearest players to the ones behind. Higher hears more of the players at the back and the hall; lower, more of the nearest players.`, view: av('section'), cell: 1 },
-        { title: 'HOW FAR FORWARD', text: WW.forward ?? `${exC.z >= 0 ? `${fmtStage(exC.z)} in front of the front row` : `${fmtStage(-exC.z)} behind the front row`}${s.podium ? ', over or just behind the podium' : ''}. Closer tends to give more direct sound and more weight to the nearest players; farther back, more blend and more of the room.`, view: av('section'), cell: 2 },
-        { title: 'THE AIM', text: WW.aim ?? `${ARRAYS[exRig.id].recordingAngle ? `Facing the middle of the ensemble; its ${ARRAYS[exRig.id].recordingAngle}° recording angle (the amber wedge) should take in the whole width.` : 'Facing the middle of the ensemble, tilted down toward it.'} Move the whole array to change what it covers — not one mic of it.`, view: av('plan'), cell: 3 },
+        { title: 'THE HEIGHT', text: WW.height ?? `${fmtStage(-exC.y)} above the floor — high enough to see past the nearest players to the ones behind. A higher position hears more of the hall and of the players at the back; a lower one hears more of the nearest players.`, view: av('section'), cell: 1 },
+        { title: 'HOW FAR FORWARD', text: WW.forward ?? `${exC.z >= 0 ? `${fmtStage(exC.z)} in front of the front row` : `${fmtStage(-exC.z)} behind the front row`}${s.podium ? ', over or just behind the podium' : ''}. Moving closer tends to give more direct sound and more weight to the nearest players; farther back, more blend and more of the room.`, view: av('section'), cell: 2 },
+        { title: 'THE AIM', text: WW.aim ?? `${ARRAYS[exRig.id].recordingAngle ? `Facing the middle of the ensemble; its ${ARRAYS[exRig.id].recordingAngle}° recording angle (the amber wedge) should take in the whole width.` : 'Facing the middle of the ensemble, tilted down toward it.'} To change what it covers, move the whole array, not just one of its mics.`, view: av('plan'), cell: 3 },
         { title: 'CLEARANCE', text: WW.clearance, view: av('front'), cell: 3 },
       ]
     : [];
@@ -743,7 +743,7 @@ export function EnsemblePlacement(p: PageProps) {
       },
       format: (v) => {
         const x = Math.round((A.lo + v * (A.hi - A.lo)) / 50) * 50;
-        return axis === 'h' ? `${fmtStage(x)} above the floor` : axis === 'z' ? (x >= 0 ? `${fmtStage(x)} in front of ${front}` : `${fmtStage(-x)} behind it`) : acrossWords(x);
+        return axis === 'h' ? `${fmtStage(x)} above the floor` : axis === 'z' ? (x >= 0 ? `${fmtStage(x)} in front of ${front}` : `${fmtStage(-x)} behind ${front}`) : acrossWords(x);
       },
       formatShort: () => (axis === 'h' ? fmtM(-c.y) : axis === 'z' ? fmtM(c.z) : acrossKey(c.x)),
       chooser: { title: 'MOVE THE ARRAY', selectedId: axis, onSelect: (id) => pickAxis(id as Axis), options: axes.map((k) => ({ id: k, label: AX[k].label, blurb: AX[k].blurb })) },
@@ -779,7 +779,7 @@ export function EnsemblePlacement(p: PageProps) {
     one ? { k: 'NEAREST', v: `${Math.round(dNearNow / 10)} cm`, flex: 0.9 } : ra ? { k: `IN ${ra}°`, v: `${inside} / ${s.sections.length}`, flex: 0.9 } : { k: 'EDGES Δt', v: `${dtEdge.toFixed(1)} ms`, flex: 1 },
     { k: 'ZONE', v: blocked ? 'BLOCKED' : zone ? 'IN ZONE' : '—', tint: blocked ? '#ff6b5e' : zone ? '#5bff85' : undefined, flex: 1 },
   ];
-  const nowWords = `The ${def.name.toLowerCase()} is ${fmtStage(-c.y)} up, ${c.z >= 0 ? `${fmtStage(c.z)} in front of ${front}` : `${fmtStage(-c.z)} behind ${front}`}${Math.abs(c.x) > 50 ? `, ${fmtStage(Math.abs(c.x))} to the ${who}’s ${c.x < 0 ? 'left' : 'right'}` : ''}. The nearest and farthest ${them} arrive about ${bias.toFixed(0)} dB apart by distance; ${one ? `the nearest mouth is ${Math.round(dNearNow / 10)} cm from the mic` : ra ? `${inside} of ${s.sections.length} sections sit inside its ${ra}° recording angle` : `the outermost ${them} reach the two sides up to ${dtEdge.toFixed(1)} ms apart`}.${zone ? ` At a suggested starting point: ${zone.label}.` : ' Not at a suggested starting point.'}${blocked ? ` Blocked: it would touch ${blocked}.` : ''}`;
+  const nowWords = `${def.name}: ${fmtStage(-c.y)} up, ${c.z >= 0 ? `${fmtStage(c.z)} in front of ${front}` : `${fmtStage(-c.z)} behind ${front}`}${Math.abs(c.x) > 50 ? `, ${fmtStage(Math.abs(c.x))} to the ${who}’s ${c.x < 0 ? 'left' : 'right'}` : ''}. The sound of the nearest and farthest ${them} arrives about ${bias.toFixed(0)} dB apart by distance alone; ${one ? `the nearest mouth is ${Math.round(dNearNow / 10)} cm from the mic` : ra ? `the pair’s ${ra}° recording angle takes in ${inside} of ${s.sections.length} sections` : `sound from the outermost ${them} reaches the array’s two sides up to ${dtEdge.toFixed(1)} ms apart`}.${zone ? ` At a suggested starting point: ${zone.label}.` : ' Not at a suggested starting point.'}${blocked ? ` Blocked: it would touch ${blocked}.` : ''}`;
   const zonesDrawn: StageZone[] = zones.map((z) => ({ key: z.id, box: z.box, on: zone?.id === z.id }));
   // group 2: one shared mic shows its distance to the nearest mouth, not its height and front.
   const rigNow: StageRig[] = useMemo(() => [{ key: 'now', id: preset, params, place, mount, ...(one ? { dimTo: soundPoint(nf.near) } : {}) }], [preset, params, c, face, tilt, mount, one, nf.near]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -805,13 +805,13 @@ export function EnsemblePlacement(p: PageProps) {
       },
       well: (
         <>
-          <Landing looking={`Worked example · ${worked?.title.toLowerCase() ?? ''}`} prompt="Step through how this starting point is read, piece by piece: the array, its height, how far forward, its aim, the clearance." />
+          <Landing looking={`Worked example · ${worked?.title ?? ''}`} prompt="Use PIECE to step through this starting point: the array, its height, how far forward it is, its aim and the clearance." />
           {wk ? (
             <Card>
               <Point title={`${exStep + 1} · ${wk.title}`}>{wk.text}</Point>
             </Card>
           ) : null}
-          {exStep === pieces.length - 1 ? <Note tone="ok">That is the whole reading. Next, start from a setup and move the array yourself.</Note> : null}
+          {exStep === pieces.length - 1 ? <Note tone="ok">That is how to read a starting point. Next, start from a setup and move the array yourself.</Note> : null}
           <Body>{exCaps.length === 1 ? 'One mic, on its own stand.' : `${exCaps.length} capsules in this array.`}</Body>
         </>
       ),
@@ -834,14 +834,14 @@ export function EnsemblePlacement(p: PageProps) {
           <Landing looking={`${def.name} · ${start ? `started from ${start.role.toLowerCase()}` : ''}`} prompt={`MOVE the array (choose ${axes.slice(0, -1).map((k) => AX[k].label).join(', ')} or ${AX[axes[axes.length - 1]].label}) and let go to rest it, or open ZONE to jump into one. Rest its center in two different blue zones. Watch what the readouts do.`} />
           <NowLine text={nowWords} />
           {seesHeight ? null : <Body>{`From above, height cannot be seen, so there is no UP–DOWN move. The height comes from the START you choose, and each blue zone includes a height: rest the array in a zone and it takes that zone’s height. HEIGHT reads ${fmtM(-c.y)} now.`}</Body>}
-          {eqNow ? <Body>{`Equal distance: the players are ${fmtDist(eqNow.near)} to ${fmtDist(eqNow.far)} from the array’s center — ${fmtDist(eqNow.spread)} apart. The white dotted ring shows it from above.`}</Body> : null}
+          {eqNow ? <Body>{`Equal distance: the players are ${fmtDist(eqNow.near)} to ${fmtDist(eqNow.far)} from the array’s center, a spread of ${fmtDist(eqNow.spread)}. The white dotted ring, seen from above, marks equal distance.`}</Body> : null}
           {blocked ? <Note tone="warn">{`It would touch ${blocked}: ${blockedWords(s)} come first. Move it.`}</Note> : null}
           {zone ? (
             <Card>
               <Point title={`SUGGESTED STARTING POINT · ${zone.label.toUpperCase()}`}>{`${zone.band} ${zone.tendency}`}</Point>
             </Card>
           ) : (
-            <Body>{`Not at a suggested starting point. For this seating: ${zones.map((z) => z.label).join('; ')}.`}</Body>
+            <Body>{`Not at a suggested starting point. For this seating, the suggested ones are: ${zones.map((z) => z.label).join('; ')}.`}</Body>
           )}
           <Body>{zoneActivityLine([...visited].map((id) => zones.find((z) => z.id === id)?.label ?? id), one ? 'the mic' : 'the array’s center', 'clear of the players')}</Body>
           {predicted != null && visited.size >= 2 && pred ? <Note tone="ok">{pred.after}</Note> : null}

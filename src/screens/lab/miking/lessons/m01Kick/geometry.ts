@@ -70,7 +70,7 @@ export const KICK_GEOM = {
 /* ── PARTS (ids stable: progress and taps key on them) ── */
 const shellProv = from(D.R.prov);
 const parts: Part[] = [
-  { id: 'kick.batter', label: 'batter head', short: 'batter', role: 'The head the beater strikes, on the player’s side. Its attack starts here.', moving: true, clearance: D.headClear, prov: shellProv, solid: { kind: 'slab', c: { x: 0, y: 0, z: 0 }, r: R, x0: -0.5, x1: 0.5 } },
+  { id: 'kick.batter', label: 'batter head', short: 'batter', role: 'The head the beater strikes, on the player’s side. The attack starts here.', moving: true, clearance: D.headClear, prov: shellProv, solid: { kind: 'slab', c: { x: 0, y: 0, z: 0 }, r: R, x0: -0.5, x1: 0.5 } },
   { id: 'kick.reso', label: 'resonant head (intact)', short: 'front head', role: 'The front head, facing the audience. With no port, outside pickup is the normal option.', moving: true, clearance: D.headClear, prov: shellProv, variants: ['intact'], solid: { kind: 'slab', c: { x: L, y: 0, z: 0 }, r: R, x0: L - 0.5, x1: L + 0.5 } },
   { id: 'kick.resoPorted', label: 'resonant head (ported)', short: 'front head', role: 'The front head, facing the audience. An existing port lets an internal mic in — work with the head the player brings.', moving: true, clearance: D.headClear, prov: shellProv, variants: ['ported'], solid: { kind: 'slab', c: { x: L, y: 0, z: 0 }, r: R, x0: L - 0.5, x1: L + 0.5, hole: { c: KICK_ANCHORS['bd.port.center'], r: portR } } },
   { id: 'kick.port', label: 'port (5 in, offset)', short: 'port', role: 'An opening in the front head. Air leaves here too: port air can make a pop or wind-like burst.', prov: D.portD.prov, variants: ['ported'] },

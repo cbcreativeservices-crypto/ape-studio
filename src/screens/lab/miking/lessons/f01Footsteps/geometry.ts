@@ -64,21 +64,21 @@ const VARIANTS: Variant[] = [
   { id: 'tile', label: 'TILE', blurb: 'Tile on a concrete bed: a hard, solid surface — sharp contact, little give.', phrase: 'on tile' },
   { id: 'wood', label: 'HOLLOW WOOD', blurb: 'Wood boards over an air gap: the panel and the gap under it can ring with each step.', phrase: 'on a hollow wood panel' },
   { id: 'gravel', label: 'GRAVEL', blurb: 'Loose gravel on a sand bed: crunch, scatter and uneven steps — the walker needs room to work the material.', phrase: 'on loose gravel' },
-  { id: 'carpet', label: 'CARPET', blurb: 'Carpet laid over a wood floor: a quiet step, the boards under it still heard — a carpet always lies on something.', phrase: 'on carpet over wood' },
+  { id: 'carpet', label: 'CARPET', blurb: 'Carpet laid over a wood floor: a quiet step, with the boards under it still heard, because a carpet always lies on something.', phrase: 'on carpet over wood' },
   { id: 'live', label: 'LIVE STAGE', blurb: 'A Foley booth at the side of a theater stage: a concrete slab in the pit, the PA beside the stage and a wedge in front of the performer. The audience sees the artist.', phrase: 'in a live Foley booth' },
 ];
 
 const shellProv = src('FF-PIT', 'Dimensions of 1.2 x 1 meter are optimal; concrete framing at least 70 millimeters … I prefer 100 mm');
 const layerRole: Readonly<Record<string, string>> = {
   tile: 'Tile on a concrete bed: the step meets a hard, stiff surface — a sharp contact and a short tail.',
-  wood: 'Boards over an air gap: the panel flexes under the step, and it and the gap can add a low boom.',
+  wood: 'Boards over an air gap: the panel flexes under the step, and both the panel and the gap can add a low boom.',
   gravel: 'Loose stones on a sand bed: each step pushes and scatters them — crunch, grains, uneven strikes.',
   carpet: 'A soft carpet over boards: the contact is quiet and the wood under it can still be heard.',
-  live: 'A concrete slab in the booth’s pit: a hard, solid step that reads clearly through a PA.',
+  live: 'A concrete slab in the booth’s pit: a hard, solid step that comes through clearly on a PA.',
 };
 const underRole: Readonly<Record<string, string>> = {
-  tile: 'The concrete bed under the tiles: solid, so little of the step goes into it as a boom.',
-  wood: 'The air gap and the sleepers under the boards: the hollow part. A hollow panel can boom — choose and support the panel before you move the mic.',
+  tile: 'The concrete bed under the tiles: solid, so it adds very little boom to the step.',
+  wood: 'The air gap and the sleepers (the wood strips that hold the boards up): the hollow part. A hollow panel can boom — choose and support the panel before you move the mic.',
   gravel: 'The sand bed under the stones: it soaks up the push of the step.',
   carpet: 'The boards and the gap under the carpet — the hidden floor every carpet step lands on.',
   live: 'The slab itself: there is no hollow part to boom.',
@@ -86,18 +86,18 @@ const underRole: Readonly<Record<string, string>> = {
 
 function parts(): Part[] {
   const out: Part[] = [
-    { id: 'f01.walker', label: 'the Foley artist, walking', short: 'artist', role: 'The performer walks the cue in place, facing the screen and the mics: the shoes, the clothes and the breath are all near the mic. Their whole movement — feet, arms and body — is a keep-out.', moving: true, prov: ill('the shared adult figure, mid-stride (drawing default)') },
-    { id: 'f01.shoe', label: 'shoe — heel, sole and toe', short: 'shoe', role: 'The heel lands first, the sole rolls, the toe pushes off — and a scuff drags along. The shoe’s sole material is half of every footstep: choose the shoe first.', moving: true, prov: ill('the shared figure’s shoe (drawing default)') },
+    { id: 'f01.walker', label: 'the Foley artist, walking', short: 'artist', role: 'The performer walks the cue, facing the screen and the mics: the shoes, the clothes and the breath are all near the mic. Their whole movement — feet, arms and body — must be kept clear of mics, stands and cables.', moving: true, prov: ill('the shared adult figure, mid-stride (drawing default)') },
+    { id: 'f01.shoe', label: 'shoe — heel, sole and toe', short: 'shoe', role: 'The heel lands first, the sole rolls, and the toe pushes off. In a scuff, the sole drags along the surface. The shoe’s sole material is half of every footstep: choose the shoe first.', moving: true, prov: ill('the shared figure’s shoe (drawing default)') },
     { id: 'f01.pitRim', label: 'pit and its concrete rim', short: 'pit', role: 'A pit about 1.2 × 1 m, framed in concrete about 10 cm wide: one surface to walk on, set into the stage floor. Stands stay outside it.', prov: shellProv, solid: { kind: 'box', min: v3(-PIT.hx - PIT.rim, 0, -PIT.hz - PIT.rim), max: v3(PIT.hx + PIT.rim, PIT.depth, PIT.hz + PIT.rim) } },
     { id: 'f01.slab', label: 'base slab under the stage', short: 'slab', role: 'A massive concrete slab, about 35 cm thick on this stage, on dense sand: the floor under every pit. A slab this heavy keeps the floor itself from booming.', prov: src('FF-PIT', 'their own 35 centimeter monolithic cement slab laying on a thick layer of dense sand') },
-    { id: 'f01.room', label: 'the stage room', short: 'room', role: 'The room around the pit: its walls, the ventilation and the other props. A farther mic hears more of it — wanted for a wide shot, unwanted when the scene is somewhere else.', prov: ill('a generic Foley stage room (drawing default)') },
+    { id: 'f01.room', label: 'the stage room', short: 'room', role: 'The room around the pit: its walls, the ventilation and the other props. A farther mic hears more of it — wanted for a wide shot, unwanted when the room’s sound does not fit the scene.', prov: ill('a generic Foley stage room (drawing default)') },
   ];
   for (const v of ['tile', 'wood', 'gravel', 'carpet', 'live']) {
     const s = surfaceOf(v);
     out.push({ id: `f01.surface.${v}`, label: `walking surface — ${s.label}`, short: s.short.toLowerCase(), role: layerRole[v], prov: src('NF-FOLEY', 'carpet, concrete, grass, tile, metal, creaky wood floor, laminate, wood plank, dirt, rock, sand, snow, and a low water pit'), variants: [v] });
     out.push({ id: `f01.under.${v}`, mark: { as: ['f01.slab'] }, label: s.hollow ? 'under the surface — the hollow part' : 'under the surface', short: s.hollow ? 'hollow' : 'under', role: underRole[v], prov: src('FF-CUE', 'a carpet is always laid on another surface. There is always tile, concrete, hardwood, or hollow wood underneath.'), variants: [v] });
   }
-  out.push({ id: 'f01.pa', label: 'PA loudspeaker, beside the stage', short: 'PA', role: 'The PA faces the audience — and every open mic on stage hears it too. That is the feedback path a live Foley mic has to live with.', prov: ill('a typical theater layout (drawing default)'), variants: ['live'], solid: boothSolids(0).pa });
+  out.push({ id: 'f01.pa', label: 'PA loudspeaker, beside the stage', short: 'PA', role: 'The PA faces the audience — and every open mic on stage hears it too. That is the feedback path to watch for with a live Foley mic.', prov: ill('a typical theater layout (drawing default)'), variants: ['live'], solid: boothSolids(0).pa });
   out.push({ id: 'f01.booth', label: 'the Foley booth’s front rail', short: 'booth', role: 'The booth at the side of the stage, open so the audience can see the artist: a fixed station, its props and mics set before the show.', prov: src('ENO-FOLEY', 'A special booth is constructed stage left … so that the foley artist is visible to the audience'), variants: ['live'], solid: boothSolids(0).rail });
   return out;
 }
@@ -109,8 +109,8 @@ function regions(): RadiatingRegion[] {
   ];
   for (const v of ['tile', 'wood', 'gravel', 'carpet', 'live']) {
     const s = surfaceOf(v);
-    out.push({ id: `r.surface.${v}`, partId: `f01.surface.${v}`, label: 'the surface', anchor: v3(0, 0, 0), prov: ill('the middle of the footfall area — the lesson’s reference point'), variants: [v], note: s.loose ? 'The stones scatter and grind around the shoe: a texture that spreads over the whole area the walker works.' : 'The surface under the shoe rings or hushes: tile clicks, boards knock, carpet whispers — its texture is part of the step.' });
-    if (s.hollow) out.push({ id: `r.under.${v}`, partId: `f01.under.${v}`, label: 'the hollow under it', anchor: v3(0, 60, 0), prov: ill('the panel’s air gap (drawing default)'), variants: [v], note: 'The boards flex and the air gap under them rings: a low boom that travels through the floor into the step.' });
+    out.push({ id: `r.surface.${v}`, partId: `f01.surface.${v}`, label: 'the surface', anchor: v3(0, 0, 0), prov: ill('the middle of the footfall area — the lesson’s reference point'), variants: [v], note: s.loose ? 'The stones scatter and grind around the shoe: a texture that spreads over the whole area the walker steps on.' : 'The surface under the shoe makes the step ring or softens it: tile clicks, boards knock, carpet whispers — its texture is part of the step.' });
+    if (s.hollow) out.push({ id: `r.under.${v}`, partId: `f01.under.${v}`, label: 'the hollow under it', anchor: v3(0, 60, 0), prov: ill('the panel’s air gap (drawing default)'), variants: [v], note: 'The boards flex and the air gap under them rings: a low boom that travels through the floor and becomes part of the step’s sound.' });
   }
   return out;
 }

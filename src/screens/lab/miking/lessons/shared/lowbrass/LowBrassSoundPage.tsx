@@ -223,7 +223,7 @@ export function makeLowBrassSoundPage(cfg: LowBrassSoundConfig): (p: PageProps) 
       ? [
           { k: 'SPREAD', v: SPREAD_WORD[register], flex: 1.2 },
           { k: 'DIRECT', v: `${(refl.direct / 1000).toFixed(1)} m`, flex: 0.9 },
-          { k: 'BY THE WALL', v: `+ ${(refl.extra / 1000).toFixed(1)} m`, flex: 1.1 },
+          { k: 'VIA THE WALL', v: `+ ${(refl.extra / 1000).toFixed(1)} m`, flex: 1.1 },
           { k: 'LATER BY', v: `${refl.delayMs.toFixed(1)} ms`, flex: 1 },
         ]
       : [
@@ -250,7 +250,7 @@ export function makeLowBrassSoundPage(cfg: LowBrassSoundConfig): (p: PageProps) 
         well: (
           <>
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-            <Landing looking="From the player’s right side" prompt="Go EVENT by EVENT through it, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
+            <Landing looking="From the player’s right side" prompt="Go EVENT by EVENT through the drawing, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
             <Card>
               <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stageText}</Point>
             </Card>
@@ -284,7 +284,7 @@ export function makeLowBrassSoundPage(cfg: LowBrassSoundConfig): (p: PageProps) 
             <Landing looking={`The ${lesson.noun.one}’s tube, unrolled · pressure shape ${shapeN}`} prompt="Step through SHAPE, then drag SWING by hand. Where does the pressure stand still — and where is it always greatest?" />
             <Card>
               <Point title={`SHAPE ${shapeN} · ${nodes.length} STILL POINT${nodes.length > 1 ? 'S' : ''}`}>
-                {`The air in the tube vibrates in standing waves; this is one of them. The pressure swings most at the lips (red ring), where the mouthpiece closes the tube, and stands still at the open bell (white dots: ${shapeN === 1 ? 'only the bell end' : `the bell end and ${nodes.length - 1} more along the tube`}). In a plain tube like this one the pitches would be 1, 3, 5 … times the lowest. A real ${lesson.noun.one}’s flaring bell and its mouthpiece pull them into a nearly whole-number series — so the lips can pick a whole row of notes without touching a valve.`}
+                {`The air in the tube vibrates in standing waves; this is one of them. The pressure swings most at the lips (red ring), where the mouthpiece closes the tube, and stands still at the open bell (white dots: ${shapeN === 1 ? 'only the bell end' : `the bell end and ${nodes.length - 1} more along the tube`}). In a plain tube like this one the pitches would be 1, 3, 5 … times the lowest. A real ${lesson.noun.one}’s flaring bell and its mouthpiece move them close to 2, 3, 4, 5 … times one low note, with no numbers skipped. That is why the player can get a whole row of notes with the lips alone, without pressing a valve.`}
               </Point>
             </Card>
             <Note>{cfg.shapesNote}</Note>
@@ -293,7 +293,7 @@ export function makeLowBrassSoundPage(cfg: LowBrassSoundConfig): (p: PageProps) 
       },
       {
         key: 'spread',
-        title: 'Where it leaves',
+        title: 'Where the sound leaves',
         kind: 'COMPARE',
         layout: 'rack',
         rack: {
@@ -305,7 +305,7 @@ export function makeLowBrassSoundPage(cfg: LowBrassSoundConfig): (p: PageProps) 
                 s={scene}
                 wallBehind={wallBehind}
                 register={register}
-                accessibilityLabel={`From above: the horn player, the bell pointing back toward a wall ${(wallBehind / 1000).toFixed(1)} meters behind the chair, and a listener in front. The sound reaching the listener by the wall travels ${(refl.extra / 1000).toFixed(1)} meters farther than the direct way and arrives ${refl.delayMs.toFixed(1)} milliseconds later. ${REG_LABEL[register]}: ${cfg.registers[register]}`}
+                accessibilityLabel={`From above: the horn player, the bell pointing back toward a wall ${(wallBehind / 1000).toFixed(1)} meters behind the chair, and a listener in front. The sound that reaches the listener after bouncing off the wall travels ${(refl.extra / 1000).toFixed(1)} meters farther than the direct sound and arrives ${refl.delayMs.toFixed(1)} milliseconds later. ${REG_LABEL[register]}: ${cfg.registers[register]}`}
               />
             ) : (
               <BellSpread w={w} h={h} s={scene} register={register} accessibilityLabel={`From the player's right: the ${lesson.noun.one} with its bell ${orient === 'up' ? 'up' : 'to the front'}. ${REG_LABEL[register]}: ${cfg.registers[register]}`} />
@@ -320,7 +320,7 @@ export function makeLowBrassSoundPage(cfg: LowBrassSoundConfig): (p: PageProps) 
             <Landing looking={cfg.wall ? 'From above · the wall behind, a listener in front' : `From the player’s right · the bell ${orient === 'up' ? 'up' : 'to the front'}`} prompt={cfg.wall ? 'Move the WALL, then switch REGISTER. Which way does the bell send the high overtones — and how do they reach a listener in front?' : 'Switch REGISTER, then turn the BELL. Where would a mic hear the high overtones most strongly?'} />
             <Card>
               <Point title={REG_LABEL[register]}>{cfg.registers[register]}</Point>
-              {cfg.wall ? <Point title="BY THE WALL">{`The way by the wall is ${(refl.extra / 1000).toFixed(1)} m longer than the direct way here, so that sound arrives about ${refl.delayMs.toFixed(1)} ms later. A hard wall sends it on brightly, a curtain softens it — part of the horn’s sound in the room.`}</Point> : null}
+              {cfg.wall ? <Point title="VIA THE WALL">{`Here the path that bounces off the wall is ${(refl.extra / 1000).toFixed(1)} m longer than the direct path, so the reflected sound arrives about ${refl.delayMs.toFixed(1)} ms later. A hard wall keeps the reflected sound bright, and a curtain softens it. This reflection is part of the horn’s sound in the room.`}</Point> : null}
             </Card>
             <Note>{cfg.spreadNote}</Note>
           </>

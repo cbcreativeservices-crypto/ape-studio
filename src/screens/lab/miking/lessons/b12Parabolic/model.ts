@@ -102,8 +102,8 @@ const BB = sportPlan('basketball');
 const CORNER = BB.footprints.find((f) => f.id === 'corner')!.rect;
 
 export const B12_SETUPS: SportSetup[] = [
-  { id: 'su.one', role: 'ONE MIC', core: true, title: 'A dish from the operator’s place, on a target zone', type: 'a parabolic dish, its omni element at the focus, hand-held', start: 'At the approved place M, the dish’s axis on A; small turns to find the action and the least background; the arc marked.', line: 'Selected distant detail — the high frequencies of whatever is on its axis.', mics: [DISH_A] },
-  { id: 'su.two', role: 'TWO MICS', core: true, title: 'The dish plus a fixed perimeter shotgun', type: 'the dish at M; a short shotgun on a stand at the approved place F', start: 'The dish tracks inside its arc; the fixed shotgun covers B — the zone to hand off to.', line: 'Tracked detail with a dependable fallback; both open on one source can double the attack.', mics: [DISH_A, SG_F] },
+  { id: 'su.one', role: 'ONE MIC', core: true, title: 'A dish from the operator’s place, on a target zone', type: 'a parabolic dish, its omni element at the focus, hand-held', start: 'At the approved place M, with the arc marked, put the dish’s axis on A. Make small turns to find the action and the least background.', line: 'Selected distant detail — the high frequencies of whatever is on its axis.', mics: [DISH_A] },
+  { id: 'su.two', role: 'TWO MICS', core: true, title: 'The dish plus a fixed perimeter shotgun', type: 'the dish at M; a short shotgun on a stand at the approved place F', start: 'The dish tracks inside its arc; the fixed shotgun covers B — the zone to hand off to.', line: 'Tracked detail with a dependable fallback; with both open on one source, the attack can double.', mics: [DISH_A, SG_F] },
   {
     id: 'su.close',
     role: 'CLOSE · LIVE',
@@ -111,13 +111,13 @@ export const B12_SETUPS: SportSetup[] = [
     title: 'Indoors: a close permitted perimeter mic instead',
     type: 'a short shotgun at an approved corner, beyond the court’s clear band',
     start: 'In a reflective indoor venue, an approved closer perimeter place may give more natural detail than a long-distance dish.',
-    line: 'Decide by the target against the background and the tone you hear — not by the equipment’s label.',
+    line: 'More natural detail, perhaps. Decide by how clearly the target stands out from the background and by the tone you hear, not by the equipment’s label.',
     mics: [m('sgc', 'shotgun', 'perimeter shotgun', { x: (CORNER.x0 + CORNER.x1) / 2, y: (CORNER.y0 + CORNER.y1) / 2 }, 1.2, { x: 4, y: 7.5 }, 1.2, 'shotgun')],
     scene: BB,
     noRange: true,
   },
-  { id: 'su.far', role: 'FARTHER BACK · STUDIO', core: true, title: 'A wider ambience pair at E', type: 'two small cardioids, crossed, on one stand', start: 'At the approved mark E, aimed into the field — the bed when tracking fails or atmosphere is the goal.', line: 'A clearer venue perspective, less isolated action — labeled as ambience.', mics: [AMB_E] },
-  { id: 'su.feet', role: 'ANOTHER START', core: false, title: 'An idea to try: aim toward a distant player’s feet', type: 'the dish, its axis a little below the target', start: 'At M, the axis toward C’s feet, so the pickup takes in the player and less of the crowd beyond; raise it as the player comes nearer.', line: 'Less crowd beyond the target, perhaps — test it with your own dish and geometry; it is not a fixed angle.', mics: [m('dfeet', 'dish', 'dish, aimed low', PF.M, DISH_H, PF.C, 0.1)] },
+  { id: 'su.far', role: 'FARTHER BACK · VENUE', core: true, title: 'A wider ambience pair at E', type: 'two small cardioids, crossed, on one stand', start: 'At the approved mark E, aimed into the field. It gives a steady background sound for when tracking fails or atmosphere is the goal.', line: 'A clearer venue perspective, less isolated action — labeled as ambience.', mics: [AMB_E] },
+  { id: 'su.feet', role: 'ANOTHER START', core: false, title: 'An idea to try: aim toward a distant player’s feet', type: 'the dish, its axis a little below the target', start: 'At M, aim the axis at the feet of a player at C, so the pickup takes in the player and less of the crowd beyond; raise it as the player comes nearer.', line: 'Less crowd beyond the target, perhaps — test it with your own dish and geometry; it is not a fixed angle.', mics: [m('dfeet', 'dish', 'dish, aimed low', PF.M, DISH_H, PF.C, 0.1)] },
   { id: 'su.second', role: 'ANOTHER START', core: false, title: 'A second dish at a second approved place', type: 'two dishes, two operators, two zones', start: 'A second operator at F covers the far zone; the two hand off with radio coordination.', line: 'Separate action zones — at the cost of coordination, and a doubled transient if both are open.', mics: [DISH_A, m('d2', 'dish', 'second dish', F, DISH_H, PF.B, SPEECH_H)] },
 ];
 

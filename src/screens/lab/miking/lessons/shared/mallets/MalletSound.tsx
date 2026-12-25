@@ -370,7 +370,7 @@ export function TubeAir({ w, h, o, swing, accessibilityLabel }: { w: number; h: 
   const labels: StaticLabel[] = [];
   if (t) {
     labels.push({ id: 'mouth', text: 'OPEN MOUTH — AIR MOVES MOST', short: 'MOUTH: MOVES MOST', u: t.z + (t.kind === 'helmholtz' ? 90 : t.d / 2 + 12), v: t.yTop + 22, align: 'left', tone: 'blue' });
-    labels.push({ id: 'end', text: t.kind === 'helmholtz' ? 'BOX: AIR SPRINGS' : 'CLOSED END — PRESSES MOST', short: t.kind === 'helmholtz' ? 'BOX' : 'CLOSED END', u: t.z + (t.kind === 'helmholtz' ? 90 : t.d / 2 + 12), v: t.yBot - 16, align: 'left', tone: 'blue' });
+    labels.push({ id: 'end', text: t.kind === 'helmholtz' ? 'BOX: AIR ACTS AS A SPRING' : 'CLOSED END — PRESSES MOST', short: t.kind === 'helmholtz' ? 'BOX' : 'CLOSED END', u: t.z + (t.kind === 'helmholtz' ? 90 : t.d / 2 + 12), v: t.yBot - 16, align: 'left', tone: 'blue' });
   }
   labels.push({ id: 'ex', text: 'MOTION DRAWN LARGER', short: 'DRAWN LARGER', u: box.u0 + 10, v: box.v1 - 20, align: 'left', tone: 'illustrative' });
   return (

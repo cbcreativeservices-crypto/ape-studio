@@ -3,6 +3,7 @@
  * labsSound. Each ruling is pinned here: behaviour where the code is pure (or
  * runs on a fake AsyncStorage), the source line otherwise. Sources are read
  * with CRLF normalised (Windows checkouts).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -159,7 +160,7 @@ describe('FM, guides, Modular, Harmonograph, Harmonic', () => {
     const n = (await import('../src/screens/lab/noiseScreenGuides.ts')).NOISE_SCREEN_GUIDES;
     const o = (await import('../src/screens/lab/oscillatorScreenGuides.ts')).OSCILLATOR_SCREEN_GUIDES;
     for (const gd of [n, o]) assert.ok(gd.check.control.some((l: string) => l.includes('FINISH · SEE WHAT’S LEFT ›')));
-    assert.match(read(`${LAB}/harmonicScreenGuides.ts`), /Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are/);
+    assert.match(read(`${LAB}/harmonicScreenGuides.ts`), /Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen/);
   });
   it('Modular: PLUCK with SEQ OFF says one pluck, then silence', () => {
     const s = read(`${LAB}/ModularLabScreen.tsx`);

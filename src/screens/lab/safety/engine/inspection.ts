@@ -159,7 +159,7 @@ export const MISS_WORDS: Readonly<Record<MissReason, string>> = {
 export type SimulatedState = 'addressed' | 'pending' | 'normal' | 'not_addressed' | 'unsafe';
 
 export const SIM_WORDS: Readonly<Record<SimulatedState, string>> = {
-  addressed: 'Simulated controls addressed',
+  addressed: 'Hazard addressed in this exercise',
   pending: 'Held: pending qualified confirmation',
   normal: 'No apparent hazard: kept in normal use',
   not_addressed: 'Not addressed',
@@ -362,7 +362,7 @@ export const GROUP_IN_SENTENCE: Readonly<Record<Group, string>> = {
 export function sceneFactsLine(obj: InspectObject): string | undefined {
   if (!obj.hazard || !obj.exposed?.length || !obj.severity) return undefined;
   const who = listWords(obj.exposed.map((g) => GROUP_IN_SENTENCE[g]));
-  return `In this scene: ${who} could be harmed; severity ${SEVERITY_WORDS[obj.severity].toLowerCase()}. Of the four decisions, the one that fits here is “${DECISION_WORDS[obj.decision]}”.`;
+  return `In this scene, ${who} could be harmed. The severity is ${SEVERITY_WORDS[obj.severity].toLowerCase()}. Of the four decisions, the one that fits here is “${DECISION_WORDS[obj.decision]}”.`;
 }
 
 // ── what each mode may show ─────────────────────────────────────────────────

@@ -28,15 +28,15 @@ const WHERE: Record<SpGuidedStep['id'], { area: SpAreaId; go: string; how: strin
   sources: { area: 'inputs', go: 'Inputs', how: 'In Inputs, add what each performer plays or sings. For someone who plays nothing that reaches the sound system, add a source with no sound system connection.' },
   monitors: { area: 'monitors', go: 'Monitors', how: 'In Monitors, put each performer on a mix, or say they need none.' },
   review: { area: 'export', go: 'Export', how: 'The tab bar marks each area that has a question. Export lists them all.' },
-  export: { area: 'export', go: 'Export', how: 'In Export, download, print or share the full or compact packet. A plot-only page does not complete this step, and marking it Ready or copying the summary does not make a packet.' },
+  export: { area: 'export', go: 'Export', how: 'In Export, download, print or share the full or compact packet. A plot-only page does not complete this step, and neither does choosing Ready to advance or copying the summary.' },
 };
 
 /** What the task earns, said plainly (owner 2026-11-13): only a plot started
  *  from a blank stage completes this lab; an example band is for practice. */
-export const SP_GUIDED_EARNS_BLANK = 'All five steps on a plot started from a blank stage complete this lab.';
-export const SP_GUIDED_EARNS_EXAMPLE = 'This plot started from an example band, so it is for practice. A plot started from a blank stage completes this lab.';
+export const SP_GUIDED_EARNS_BLANK = 'To complete this lab, finish all five steps on a plot started from a blank stage.';
+export const SP_GUIDED_EARNS_EXAMPLE = 'This plot started from an example band, so it is for practice. To complete this lab, finish the five steps on a plot started from a blank stage.';
 /** A plot saved before the lab recorded where a plot starts. */
-export const SP_GUIDED_EARNS_UNKNOWN = 'This plot is for practice: only a plot started from a blank stage completes this lab.';
+export const SP_GUIDED_EARNS_UNKNOWN = 'This plot is for practice. To complete this lab, finish the five steps on a plot started from a blank stage.';
 export const spGuidedEarns = (p: { startedBlank: boolean; startedFrom: string }): string => (p.startedBlank ? SP_GUIDED_EARNS_BLANK : p.startedFrom ? SP_GUIDED_EARNS_EXAMPLE : SP_GUIDED_EARNS_UNKNOWN);
 
 /** The user's own SHOW / HIDE, remembered while the app is open: a visit to

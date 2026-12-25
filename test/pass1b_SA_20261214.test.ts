@@ -25,6 +25,8 @@
  *
  * Not pinned (ruled HOLD or not done here): S-CODE-005 … 008, S-CODE-016,
  * S-TXT2-026.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -220,7 +222,7 @@ describe('S-CODE-012 / S-TXT3-004 the scene line under a recorded hazard', () =>
     assert.deepEqual(I.GROUP_IN_SENTENCE, { crew: 'crew', performer: 'performers', public: 'the public', self: 'you' });
     assert.equal(
       I.sceneFactsLine({ hazard: true, exposed: ['crew', 'self'], severity: 'potentially_fatal', decision: 'hold' }),
-      'In this scene: crew and you could be harmed; severity potentially fatal or life-altering. Of the four decisions, the one that fits here is “Hold”.',
+      'In this scene, crew and you could be harmed. The severity is potentially fatal or life-altering. Of the four decisions, the one that fits here is “Hold”.',
     );
   });
   it('every hazard in every environment gets the line, with its own fitting decision; no normal item does', () => {
@@ -236,7 +238,7 @@ describe('S-CODE-012 / S-TXT3-004 the scene line under a recorded hazard', () =>
         assert.notEqual(o.decision, 'proceed', `${e.id}/${o.id}: a hazard is never "Proceed"`);
         assert.doesNotMatch(line, /Yourself|The public|Crew|Performers/, 'option labels are not sentence words');
         const who = I.listWords(o.exposed!.map((g) => I.GROUP_IN_SENTENCE[g]));
-        assert.ok(line.startsWith(`In this scene: ${who} could be harmed; severity `), `${e.id}/${o.id}`);
+        assert.ok(line.startsWith(`In this scene, ${who} could be harmed. The severity is `), `${e.id}/${o.id}`);
         if (o.exposed!.length > 1) assert.match(who, / and [a-z ]+$/, 'the last two are joined with "and"');
       }
     }
@@ -319,7 +321,7 @@ describe('S-TXT3-021 the status legend uses the words the list and the sheet pri
     assert.doesNotMatch(code(PAGE15), /Addressed in the simulation|'Pending qualified confirmation'/);
   });
   it('the note no longer says every object carries one', () => {
-    assert.match(code(PAGE15), /These are the tags a hazard moves through\. Inspected is not corrected; pending means controlled for now, waiting for the qualified person\./);
+    assert.match(code(PAGE15), /These are the tags a hazard moves through\. An inspected hazard is not corrected yet\. A pending hazard is controlled for now and waits for the qualified person\./);
     assert.doesNotMatch(code(PAGE15), /Each object carries one of these/);
   });
 });

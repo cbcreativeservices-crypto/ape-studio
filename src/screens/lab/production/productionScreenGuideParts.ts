@@ -37,9 +37,9 @@ export const CHIPS_LINE =
  *  room left under the longest section lists.) */
 export function stageSeeing(kicker: string, sections: string): string[] {
   return [
-    `You’re in ${kicker}: the name, its % or BLOCKED, the intro and WHY THIS MATTERS.`,
+    `You’re in ${kicker}. You see its name, % or BLOCKED, intro and WHY THIS MATTERS.`,
     `Sections: ${sections}.`,
-    'Dots: green done, amber flagged or optional left blank, red conflict, gray required and open, dark gray not applicable.',
+    'Dots: green = done; amber = flagged, or optional and blank; red = conflict; gray = to do; dark gray = not applicable.',
   ];
 }
 
@@ -52,8 +52,8 @@ export function stageControl(packetName: string, word: PlanWord = 'PLAN'): strin
   return [
     'Answer by typing, tapping chips (some take several) or filling a table: + ADD ROW, ✕ removes a row, UNDO restores it.',
     'Tap “Not applicable?”, type why, then SAVE. A skip with a reason counts as a decision; UNDO undoes it.',
-    'Answers save as you go. If one fails, a red warning stays on top until a later one saves.',
-    `SEE THEM ↓ opens OPEN QUESTIONS IN THIS ${word} (red edge: a blocker; amber: flagged). The bottom link opens WHAT’S LEFT IN THE WHOLE ${word} · ${packetName.toUpperCase()}.`,
+    'Answers save as you go. If one can’t be saved, a red warning stays on top until a later one is saved.',
+    `SEE THEM ↓ jumps to OPEN QUESTIONS IN THIS ${word} (red edge: a blocker; amber: flagged). The bottom link opens WHAT’S LEFT IN THE WHOLE ${word} · ${packetName.toUpperCase()}.`,
     `‹ goes back to where you came from: the lab home, the ${packetName} or an exercise. ${CHIPS_LINE}`,
   ];
 }
@@ -63,8 +63,8 @@ export function stageControl(packetName: string, word: PlanWord = 'PLAN'): strin
 /** WHAT YOU'RE SEEING on any exercise screen. */
 export function activitySeeing(stageNum: number, title: string, offeredOn: string): string[] {
   return [
-    `This is STAGE ${stageNum} · EXERCISE: “${title}”, offered on ${offeredOn}.`,
-    'Read the brief first: it describes a job that has already gone wrong. Under it: the project type, and the exercise’s setting if it differs.',
+    `This is STAGE ${stageNum} · EXERCISE: “${title}”, offered for ${offeredOn}.`,
+    'Read the brief first: it describes a job that has already gone wrong. Under the brief: your project type, and the exercise’s setting if different.',
     'The checklist shows ✓ for each check you’ve passed and ○ for each one still open. It reads SOLVED once every check passes.',
   ];
 }
@@ -73,7 +73,7 @@ export function activitySeeing(stageNum: number, title: string, offeredOn: strin
 export function activityControl(word: PlanWord): string[] {
   return [
   `Tap OPEN THE ${word} AND FIX IT to repair the broken version on the real stage screen. Once you’ve solved it, the button reads REVIEW YOUR WORK.`,
-  'READ THE REASONING explains the exercise at any time, but it gives the answer away, so open it when you choose. After you solve it, it reads READ THE DEBRIEF.',
+  'READ THE REASONING explains the exercise at any time, but it gives the answer away, so try the repair first if you want to work it out yourself. Once you’ve solved the exercise, the button reads READ THE DEBRIEF.',
   'START AGAIN asks you to confirm, then puts the original broken version back.',
   `‹ returns to the lab home. ${CHIPS_LINE}`,
   ];
@@ -82,7 +82,7 @@ export const ACTIVITY_CONTROL: string[] = activityControl('PLAN');
 
 /** WHAT CHANGES on any exercise screen: the loop, and why it is built that way. */
 export const ACTIVITY_CHANGES: string[] = [
-  'The broken version is a practice project, kept apart from your own. Nothing you do to it changes them or counts toward the lab.',
+  'The broken version is a practice copy, kept apart from your projects. Nothing you do to it changes them or counts toward the lab.',
   'You fix it on the same stage screen you use for your own work, so every check and finding behaves exactly as it would there.',
   'Each time you come back here, the checklist is checked again: a ○ turns ✓ only when your fix passes that check. Leave midway and your work waits for you.',
 ];

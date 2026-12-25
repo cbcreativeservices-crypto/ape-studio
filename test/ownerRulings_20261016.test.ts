@@ -9,6 +9,7 @@
  *  4. B04 setup 5 (the boom below the frame): the operator holds the pole
  *     LOW — an opt-in, setup-only grip (Rim.zones); every other boom setup
  *     unchanged.
+ * (wording updated 2026-12-24, text audit)
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -53,7 +54,7 @@ test('3 · Small groups: a hidden player is ghosted, never left out', () => {
   assert.match(src, /ghostLines/);
   assert.match(src, /<DashPathEffect intervals=\{\[g\.keyW \* 2\.2, g\.keyW \* 1\.6\]\} \/>/);
   const pages = read('screens/lab/miking/lessons/shared/ensemble/ensemblePages.tsx');
-  assert.match(pages, /A player hidden behind a nearer one is drawn faint, with a dashed outline/);
+  assert.match(pages, /Anyone hidden behind someone nearer is drawn faint, with a dashed outline/);
   assert.doesNotMatch(pages, /is named from above\./);
 });
 

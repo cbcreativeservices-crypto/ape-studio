@@ -299,7 +299,7 @@ export function modelB(v: BenchValues, jobId: string, repaired: boolean): ModelB
       { k: 'SHAPE', v: shapeWord, vA11y: s ? (s.shape === 'clean' || s.shape === 'flattened' ? `the wave is ${shapeWord.toLowerCase()}` : 'the scope shows no signal') : 'no reading', flex: BEZEL_FLEX_B.SHAPE },
     );
     const shs = sh && sh.tool === 'scope' ? sh : null;
-    bezel.push({ k: 'SHOULD', v: shs ? shs.peakDisplay : NO_READING, vA11y: shs ? `with every part right, the scope shows ${sayB(shs.display)} here with POWER ON` : 'no working value for this position', flex: BEZEL_FLEX_B.SHOULD });
+    bezel.push({ k: 'SHOULD', v: shs ? shs.peakDisplay : NO_READING, vA11y: shs ? `with POWER ON, the scope on a working preamp shows ${sayB(shs.display)}` : 'no working value for this position', flex: BEZEL_FLEX_B.SHOULD });
   } else if (tool === 'meter_vdc') {
     const m = r.ok && r.tool === 'meter_vdc' ? r : null;
     const shm = sh && sh.tool === 'meter_vdc' ? sh : null;
@@ -310,17 +310,17 @@ export function modelB(v: BenchValues, jobId: string, repaired: boolean): ModelB
       );
       bezel.push(
         shm
-          ? { k: 'SHOULD', v: shm.displays[0]!, sub: shm.displays[1]!, vA11y: `with every part right, the rails read ${sayB(shm.display)} with POWER ON` }
+          ? { k: 'SHOULD', v: shm.displays[0]!, sub: shm.displays[1]!, vA11y: `with POWER ON, the rails of a working preamp read ${sayB(shm.display)}` }
           : { k: 'SHOULD', v: NO_READING, vA11y: 'no working value for this position' },
       );
     } else {
       bezel.push({ k: 'V DC', v: m ? m.display : NO_READING, vA11y: m ? `the meter reads ${sayB(m.display)} DC` : 'no reading' });
-      bezel.push({ k: 'SHOULD', v: shm ? shm.display : NO_READING, vA11y: shm ? `with every part right, the meter reads ${sayB(shm.display)} here with POWER ON` : 'no working value for this position' });
+      bezel.push({ k: 'SHOULD', v: shm ? shm.display : NO_READING, vA11y: shm ? `a working preamp reads ${sayB(shm.display)} here with POWER ON` : 'no working value for this position' });
     }
   } else {
     const m = r.ok && r.tool === 'meter_ohms' ? r : null;
     bezel.push({ k: 'Ω', v: m ? m.display : NO_READING, vA11y: m ? `the meter reads ${sayB(m.display)}` : 'no reading' });
-    bezel.push({ k: 'SHOULD', v: sh ? sh.display : NO_READING, vA11y: sh ? `with every part right, the meter reads ${sayB(sh.display)} here with POWER OFF` : 'no working value for this position' });
+    bezel.push({ k: 'SHOULD', v: sh ? sh.display : NO_READING, vA11y: sh ? `a working preamp reads ${sayB(sh.display)} here with POWER OFF` : 'no working value for this position' });
   }
 
   // ── the scene ──
@@ -391,13 +391,13 @@ export function modelB(v: BenchValues, jobId: string, repaired: boolean): ModelB
   else if (tool === 'scope') {
     if (!r.ok && r.reason === 'clip_not_on_reference') where = `${pw}, the scope’s reference clip is on the output, TP3, which the bench refuses, so the scope shows no reading.`;
     else if (!r.ok) where = `${pw}, TEST POINT is on ${label}, which is not a scope position, so the scope probe is parked and the scope shows no reading.`;
-    else if (!powered) where = `${pw}, the preamp and the generator are off, so the scope probe on ${label}, with its reference clip on REF, shows a flat line at ${perDivWords(vpd)}: ${sayB(display)}.`;
+    else if (!powered) where = `${pw}, the preamp and the generator are off, so the scope, set to ${perDivWords(vpd)} with its probe on ${label} and its reference clip on REF, shows a flat line: ${sayB(display)}.`;
     else where = `${pw}, the scope probe is on ${label} with its reference clip on REF, at ${perDivWords(vpd)}, and the scope shows ${sayB(display)}.`;
   } else if (tool === 'meter_vdc') {
     if (!r.ok) where = `${pw}, the meter on V DC shows no reading.`;
     else if (point === 'rails') where = `${pw}, the meter on V DC reads each supply rail against 0 volts: ${sayB(display)}.`;
     else if (point === 'rf') where = `${pw}, the meter on V DC has its leads across RF and reads ${sayB(display)}.`;
-    else where = `${pw}, the meter on V DC has its red lead on ${label} and its black lead on 0 volts, and reads ${sayB(display)}.`;
+    else where = `${pw}, the meter on V DC has its red lead on ${label} and its black lead on REF, and reads ${sayB(display)}.`;
   } else if (!r.ok) {
     where = powered
       ? `${pw}, the meter is set to Ω, which the bench refuses on a powered circuit, so the meter shows no reading.`
@@ -406,8 +406,8 @@ export function modelB(v: BenchValues, jobId: string, repaired: boolean): ModelB
   const extra = [
     sh
       ? tool === 'meter_ohms'
-        ? `With every part right and POWER OFF, the meter here reads ${sayB(sh.display)}.`
-        : `With every part right, the source at ${sayB(SOURCE_LEVEL)} and POWER ON, the ${tool === 'scope' ? 'scope here shows' : 'meter here reads'} ${sayB(sh.display)}.`
+        ? `On a working preamp with POWER OFF, the meter here reads ${sayB(sh.display)}.`
+        : `On a working preamp, with POWER ON and the source at ${sayB(SOURCE_LEVEL)}, the ${tool === 'scope' ? 'scope here shows' : 'meter here reads'} ${sayB(sh.display)}.`
       : '',
     repair === 'rf'
       ? `A new Rf of ${sayB(VALUES.rf)} is fitted.`

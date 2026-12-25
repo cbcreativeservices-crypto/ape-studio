@@ -150,19 +150,19 @@
  {
   "id": "08-86",
   "file": "src/features/lab/labEndContent.ts",
-  "has": "A wind sound starts at the lips, a reed or an air jet, and leaves through a bell, open holes, the embouchure, reeds or pipes.",
+  "has": "A wind instrument’s sound starts at the lips, a reed or an air jet. It leaves through a bell, open holes, the embouchure hole, reeds or pipes.",
   "gone": "A wind sound starts at the lips, a reed, an air jet or bellows, and leaves through a bell, open holes, the embouchure, reeds or pipes."
  },
  {
   "id": "03-9",
   "file": "src/screens/lab/mastering/masteringScreenGuides.ts",
-  "has": "EQ tilts: one end goes up as the other goes down, up to ±3.0 dB. ANALOG moves its low band (120 Hz) and its highs up or down together, up to 3.0 and 2.5 dB.",
+  "has": "EQ tilts: one end goes up as the other goes down, up to ±3.0 dB. ANALOG moves its low band (120 Hz, up to 3.0 dB) and highs (up to 2.5 dB) up or down together.",
   "gone": "EQ and ANALOG tilt by the same amount at both ends, up to ±3.0 dB."
  },
  {
   "id": "03-16",
   "file": "src/screens/lab/mastering/masteringScreenGuides.ts",
-  "has": "COMPLETE needs a monitor controller and all five jobs: playback, conversion, level, amplification and sound. One device can do two jobs.",
+  "has": "COMPLETE needs a monitor controller and all five jobs: playback, conversion, level control, amplification and loudspeakers. One device can do two jobs.",
   "gone": "COMPLETE needs a monitor controller and at least four of the five jobs: playback, conversion, level, amplification and sound."
  },
  {
@@ -174,13 +174,13 @@
  {
   "id": "03-21",
   "file": "src/screens/lab/mastering/masteringScreenGuides.ts",
-  "has": "Peak, true peak, integrated loudness and dynamic range answer four different questions. Gain moves the first three together, so dynamic range, the gap, stays the same.",
+  "has": "Peak, true peak, integrated loudness and dynamic range answer four different questions. Gain moves the first three together, so dynamic range, the gap between peaks and average, stays the same.",
   "gone": "Peak, true peak, integrated loudness and dynamic range answer four different questions, and gain moves them together without changing the gaps between them."
  },
  {
   "id": "03-26",
   "file": "src/screens/lab/mastering/masteringScreenGuides.ts",
-  "has": "Phone speaker: the level falls away below about 400 Hz, folded to MONO.",
+  "has": "Phone speaker: the level falls away below about 400 Hz, and left and right are folded to MONO.",
   "gone": "Phone speaker: almost nothing below about 400 Hz, folded to MONO."
  },
  {
@@ -239,7 +239,7 @@
  {
   "id": "03-40",
   "file": "src/screens/lab/mastering/masteringContent.ts",
-  "has": "Small here, and safe. Check the peak meter and the DC offset BEFORE monitoring at level: a large DC step or a hot start can damage a speaker.",
+  "has": "Small here, and safe. Check the peak meter and the DC offset BEFORE you turn the monitors up: a large DC step or a hot start can damage a speaker.",
   "gone": "Checked on the peak meter and a DC-offset read BEFORE monitoring at level: a DC step or a hot start can crack a speaker."
  },
  {
@@ -286,7 +286,7 @@
  {
   "id": "03-23",
   "file": "src/screens/lab/mastering/modules/mod6Loudness.tsx",
-  "has": "A full mix: the peak sits about 10 dB above the loudness. That gap is what a limiter spends.",
+  "has": "A full mix: the peak sits about 10 dB above the loudness. A limiter makes that gap smaller.",
   "gone": "A full mix: peaks ride far above the average — the LUFS-vs-peak lesson."
  },
  {
@@ -310,7 +310,7 @@
  {
   "id": "03-43",
   "file": "src/screens/lab/mastering/modules/mod6Loudness.tsx",
-  "has": "For a finished song: how far the peaks sit above the average (PLR, crest factor) and how much the loudness moves over time (loudness range). For equipment, the same words mean the distance from the noise floor to the loudest clean level.",
+  "has": "In a finished song, dynamic range can mean two things: how far the peaks sit above the average (PLR, crest factor), and how much the loudness moves over time (loudness range). Limiting mostly reduces the first, and compression reduces the second. For equipment, the same words mean the distance from the noise floor to the loudest clean level.",
   "gone": "How far the peaks sit above the average (PLR, crest factor) and how much the loudness moves over time (loudness range)."
  },
  {
@@ -363,8 +363,8 @@
  {
   "id": "04-22",
   "file": "src/screens/lab/mixingGuides/data/guides/g10-k-pop.ts",
-  "has": "“MR” (live singing over an instrumental track, sometimes with backing vocals)",
-  "gone": "“MR” (live singing over a track with backing vocals)"
+  "has": "live singing over “MR” (a recorded instrumental track, sometimes with backing vocals)",
+  "gone": "“MR” (live singing over"
  },
  {
   "id": "04-23",
@@ -465,19 +465,19 @@
  {
   "id": "04-36",
   "file": "src/screens/lab/mixingGuides/data/guides/g44-mpb-bossa-nova.ts",
-  "has": "Evens note level without flattening the groove",
+  "has": "Evens out note levels without flattening the groove",
   "gone": "Evens note level without losing the walk"
  },
  {
   "id": "04-37",
   "file": "src/screens/lab/mixingGuides/data/guides/g50-french-variete-chanson.ts",
-  "has": "Less presence and wider than the lead",
+  "has": "Less presence than the lead, and panned wider",
   "gone": "Duller and wider than the lead"
  },
  {
   "id": "04-38",
   "file": "src/screens/lab/mixingGuides/data/guides/g48-musical-theatre.ts",
-  "has": "with true peak at −1 dBTP (−2 dBTP for masters louder than −14 LUFS).",
+  "has": "with true peak at −2 dBTP for masters louder than −14 LUFS (−1 dBTP is enough for quieter masters).",
   "gone": "with true peak at −1 dBTP."
  },
  {
@@ -494,7 +494,7 @@
  {
   "id": "04-45",
   "file": "src/screens/lab/mixingGuides/MixingGuideScreen.tsx",
-  "has": "The SPL and loudness figures are typical ranges, for learning. Always follow venue limits and local rules, and measure with a calibrated SPL meter and certified loudness metering. LAeq,15min is the A-weighted level averaged over 15 minutes; dBC readings count more of the bass. LUFS-I is the average loudness of a whole track, and dBTP is its true peak."
+  "has": "The SPL and loudness figures are typical ranges, for learning. Always follow venue limits and local rules, and measure with a calibrated SPL meter and a loudness meter that follows the ITU-R BS.1770 standard. LAeq,15min is the A-weighted level averaged over 15 minutes; dBC readings count more of the bass. LUFS-I is the average loudness of a whole track, and dBTP is its true peak."
  },
  {
   "id": "04-46",
@@ -517,7 +517,7 @@
  {
   "id": "04-49",
   "file": "src/screens/lab/mixingGuides/data/guides/g13-bollywood-indian-film-music.ts",
-  "has": "+2 dB at 3–5 kHz (the sitar’s jawari, or curved-bridge, buzz / the santoor’s hammer attack)",
+  "has": "+2 dB at 3–5 kHz (the sitar’s jawari buzz from its curved bridge / the santoor’s hammer attack)",
   "gone": "+2 dB at 3–5 kHz (jawari buzz / hammer attack)"
  },
  {
@@ -659,7 +659,7 @@
  {
   "id": "05-27",
   "file": "src/screens/lab/micselect/micSelectData.ts",
-  "has": "High gain-before-feedback (can be turned up far before it howls)",
+  "has": "High gain-before-feedback (it can be turned up a long way before it howls)",
   "gone": "High gain-before-feedback for a tiny mic"
  },
  {
@@ -701,7 +701,7 @@
  {
   "id": "06-70",
   "file": "src/screens/lab/miking/lessons/shared/handdrums/pages/HTwoMic.tsx",
-  "has": "Added together with one copy inverted, the lowest frequencies thin out and the dips sit at other frequencies: see the comb drawing and the 1ST NOTCH readout.",
+  "has": "When they are added with one copy inverted, the lowest frequencies thin out and the dips move to other frequencies: see the comb drawing and the 1ST NOTCH readout.",
   "gone": "Added together with one copy inverted, the lowest notes thin out and the dips sit at other pitches: see the comb drawing and the 1ST NOTCH readout."
  },
  {
@@ -773,7 +773,7 @@
  {
   "id": "06-54",
   "file": "src/screens/lab/miking/lessons/m05Djembe/lesson.ts",
-  "has": "Flipping the low mic is a common first thing to try, because the two mics usually start opposite. Keep the flip only if it sounds better in mono, at matched level.",
+  "has": "Flipping the low mic is a common first thing to try, because the two signals usually start out opposite in polarity. Keep the flip only if it sounds better in mono, at matched level.",
   "gone": "Never reverse a channel just because it sits below the drum."
  },
  {
@@ -797,7 +797,7 @@
  {
   "id": "06-90",
   "file": "src/screens/lab/miking/lessons/m08HeadedTambourine/lesson.ts",
-  "has": "explaining how two mic positions sound different, keeping the loudest peaks clean and checking studio and live in mono",
+  "has": "explaining how two mic positions sound different, keeping the loudest peaks clean, and checking the studio and live mic combinations in mono. More than one setup can pass.",
   "gone": "explaining two tonal perspectives, avoiding transient overload and checking studio and live in mono"
  },
  {
@@ -827,8 +827,8 @@
  {
   "id": "06-95",
   "file": "src/screens/lab/miking/lessons/spk/pages.tsx",
-  "has": "Slide FREQUENCY from low to high and watch the spread narrow.",
-  "gone": "Slide PITCH from low to high and watch the spread narrow."
+  "has": "Slide PITCH from low to high and watch the spread narrow.",
+  "gone": "Slide FREQUENCY from low to high and watch the spread narrow."
  },
  {
   "id": "06-96",
@@ -839,7 +839,7 @@
  {
   "id": "06-60",
   "file": "src/screens/lab/miking/lessons/m12Tonbak/lesson.ts",
-  "has": "Place it about 25–40 cm from the head, on the audience side; check the hands’ full paths",
+  "has": "Place the mic about 25–40 cm from the head, on the audience side; check the hands’ full paths",
   "gone": "Place it about 25–40 cm from the audience side; check the hands’ full paths"
  },
  {
@@ -851,7 +851,7 @@
  {
   "id": "06-62",
   "file": "src/screens/lab/miking/lessons/m12Tonbak/lesson.ts",
-  "has": "It hears a small rear lobe there (about 11 dB down).",
+  "has": "It has a small rear lobe there, so it still hears a little (about 11 dB down).",
   "gone": "It hears a small rear lobe there (about 12 dB down)."
  },
  {
@@ -893,7 +893,7 @@
  {
   "id": "06-69",
   "file": "src/screens/lab/miking/lessons/shared/handdrums/pages/HSound.tsx",
-  "has": "A struck head vibrates in several shapes at once. Each has a name like (1,1): the first number counts the still lines across the head, the second the still circles, with the rim as one. At this spot the strike drives ${HEAD_SHAPES[top.i].label} most (${Math.round(top.v * 100)} % of its peak), and the lowest shape (0,1) ${Math.round(shares[0] * 100)} %."
+  "has": "A struck head vibrates in several shapes at once. Each has a name like (1,1): the first number counts the still lines across the head, the second counts the still rings, and the rim is one of them. At this spot the strike drives ${HEAD_SHAPES[top.i].label} most (${Math.round(top.v * 100)} % of its peak)${top.i === 0 ? '. This is the lowest shape' : `, and the lowest shape, (0,1), at ${Math.round(shares[0] * 100)} %`}."
  },
  {
   "id": "06-71",
@@ -927,7 +927,7 @@
  {
   "id": "06-77",
   "file": "src/screens/lab/miking/lessons/m04aCongas/lesson.ts",
-  "has": "each mic at least three times as far from the next mic as from its own drum",
+  "has": "You use one mic per conga. With 3:1 spacing, each mic is at least three times as far from the next mic as from its own drum. Does that help?",
   "gone": "each mic at least three times nearer its own drum than the next mic is"
  },
  {
@@ -939,7 +939,7 @@
  {
   "id": "06-79",
   "file": "src/screens/lab/miking/lessons/m04bBongos/lesson.ts",
-  "has": "On heads at the same tension the smaller macho sounds higher — and players tune the pair apart on purpose.",
+  "has": "With both heads at the same tension, the smaller macho sounds higher. Players also tune the two drums to different pitches on purpose.",
   "gone": "On heads at the same tension the smaller macho’s shapes sit higher — players tune the pair apart on purpose."
  },
  {
@@ -1011,7 +1011,7 @@
  {
   "id": "07-42",
   "file": "src/screens/lab/miking/lessons/i01cCrash/copy.ts",
-  "has": "A crash reaches the close mic first, then the tom mic below, then the overhead, each at its own moment — and a vocal mic nearby too.",
+  "has": "A crash reaches the close mic first, then the tom mic below, then the overhead, each at its own moment. A vocal mic nearby hears it too. That is why",
   "gone": "A crash reaches the close mic first, then the overhead and the tom mic below, each at its own moment — and a vocal mic nearby too."
  },
  {
@@ -1053,7 +1053,7 @@
  {
   "id": "07-48",
   "file": "src/screens/lab/miking/lessons/i04Tambourine/lesson.ts",
-  "has": "In front, each forward stroke comes straight at the mic. From above, the same stroke passes under the mic, so the distance changes less, though it depends on the arc and the pattern.",
+  "has": "With the mic in front, each forward stroke comes straight at it. With the mic above, the same stroke passes under it, so the distance changes less. How much this helps depends on the arc and the mic’s pattern.",
   "gone": "From above, a lateral motion moves the instrument across the mic’s view, not toward and away — though it depends on the arc and the pattern."
  },
  {
@@ -1095,7 +1095,7 @@
  {
   "id": "07-50",
   "file": "src/screens/lab/miking/lessons/i04Tambourine/model.ts",
-  "has": "A view down onto the jingles: compare its attack and shimmer with the front position by ear. Check the hand and the arm stay clear.",
+  "has": "A view down onto the jingles: compare the attack and shimmer here with the front position by ear. Check the hand and the arm stay clear.",
   "gone": "A view down onto the jingles that a lateral shake passes under — the distance tends to change less than from the front. Check the hand and the arm stay clear."
  },
  {
@@ -1107,7 +1107,7 @@
  {
   "id": "07-54",
   "file": "src/screens/lab/miking/lessons/i03bEgg/copy.ts",
-  "has": "With two eggs close together, one mic in front, aimed between them; wide apart, perhaps one each.",
+  "has": "With two eggs close together, try one mic in front, aimed between them. With the hands wide apart, perhaps use one mic for each egg.",
   "gone": "With two eggs close together, one mic between them; wide apart, perhaps one each."
  },
  {
@@ -1119,13 +1119,13 @@
  {
   "id": "07-55",
   "file": "src/screens/lab/miking/lessons/i03bEgg/lesson.ts",
-  "has": "Two eggs close together: one mic in front, aimed between them.",
+  "has": "Start with one mic outside the motion, about 30–60 cm from the middle of the playing area. With two eggs close together, put one mic in front and aim it between them. With the hands wide apart, try one mic for each hand if the arrangement needs it.",
   "gone": "Two eggs close together: one mic between them."
  },
  {
   "id": "07-57",
   "file": "src/screens/lab/miking/lessons/i06aTriangle/geometry.ts",
-  "has": "The top corner, far from the stroke:",
+  "has": "The top corner is far from the stroke, but it sends out sound too: the whole bent bar rings, and sound leaves all along it.",
   "gone": "The far end of the rod from the stroke:"
  },
  {
@@ -1173,7 +1173,7 @@
  {
   "id": "07-68",
   "file": "src/screens/lab/miking/lessons/i11bWurlitzer/lesson.ts",
-  "has": "That buries the mic before you know the cause. Hear each alone and in mono first, then move the mic or rebalance.",
+  "has": "That buries the mic before you know the cause. Hear each alone, then both together in mono, before you move the mic or rebalance.",
   "gone": "More of one source does not undo a cancellation between them."
  },
  {
@@ -1202,7 +1202,7 @@
  {
   "id": "07-72",
   "file": "src/screens/lab/miking/lessons/i12Gong/lesson.ts",
-  "has": "A front mic and a room mic about 1.3 m apart.",
+  "has": "The front mic (A) and the room mic (B) are about 1.3 m apart.",
   "gone": "A front mic and a room mic about 2 m apart."
  },
  {
@@ -1238,7 +1238,7 @@
  {
   "id": "07-82",
   "file": "src/screens/lab/miking/lessons/i01cCrash/lesson.ts",
-  "has": "striking it with a glancing blow — drawing the stick away at once, or in a curve like the letter J — lets the plate open up rather than choking it.",
+  "has": "The outer edge, called the crash area, responds immediately. Striking it with a glancing blow — drawing the stick away at once, or in a curve like the letter J — lets the plate open up instead of choking it (cutting its ring short).",
   "gone": "striking it with a glancing blow — drawing the stick away, or a “J” stroke — lets the plate open up rather than choking it."
  },
  {
@@ -1262,7 +1262,7 @@
  {
   "id": "07-88",
   "file": "src/screens/lab/miking/lessons/i02Cajon/model.ts",
-  "has": "About 30–40 cm (12–16 in) from the middle of the plate, just below",
+  "has": "About 30–40 cm (12–16 in) from the middle of the plate, in front of it and just below the height of the box’s top edge, angled down at the middle of the plate",
   "gone": "About 30–40 cm from the middle of the plate, just below"
  },
  {
@@ -1280,7 +1280,7 @@
  {
   "id": "07-92",
   "file": "src/screens/lab/miking/lessons/i05aCowbell/lesson.ts",
-  "has": "the mouth’s shape and any damping matter, but it does not work like a trumpet’s bell.",
+  "has": "the shape of the mouth and any damping both make a difference, but the mouth does not work like a trumpet’s bell.",
   "gone": "the mouth’s shape and any damping matter, but a brass-bell analogy is unsound."
  },
  {
@@ -1334,7 +1334,7 @@
  {
   "id": "08-36",
   "file": "src/screens/lab/miking/lessons/shared/woodwinds/windItems.ts",
-  "has": "Only from ${w.exciter} end, where each note’s sound starts",
+  "has": "Only from ${w.exciter}, where each note’s sound starts",
   "gone": "From ${w.exciter} end, where each note’s sound starts"
  },
  {
@@ -1352,7 +1352,7 @@
  {
   "id": "08-39",
   "file": "src/screens/lab/miking/lessons/shared/sax/saxLesson.ts",
-  "has": "Toward the player’s left or right (z).",
+  "has": "Toward the player’s left or right.",
   "gone": "Toward the player’s left or right (z) — the horn hangs to the right."
  },
  {
@@ -1364,7 +1364,7 @@
  {
   "id": "08-90",
   "file": "src/screens/lab/miking/lessons/shared/sax/saxLesson.ts",
-  "has": "raise it only when the balance needs it. Check it in mono, and make sure it does not pull the player forward.",
+  "has": "the ${s} mic is a spot mic: raise it only when the balance needs it. Check it in mono, and make sure the player does not sound closer than the rest of the section.",
   "gone": "raise it only for a stated balance, and check it in mono so it does not pull the player forward."
  },
  {
@@ -1394,7 +1394,7 @@
  {
   "id": "08-45",
   "file": "src/screens/lab/miking/lessons/a01Trumpet/lesson.ts",
-  "has": "With the player stopped, place it a little off the bell’s axis, clear of everything; secure the stand and cable"
+  "has": "With the player stopped, place the mic a little off the bell’s axis, clear of everything; secure the stand and cable"
  },
  {
   "id": "08-49",
@@ -1471,13 +1471,13 @@
  {
   "id": "08-55",
   "file": "src/screens/lab/miking/lessons/a05bAltoSax/geometry.ts",
-  "has": "the bottom of the horn beside the right hip.",
+  "has": "The player stands with the alto on a neck strap. The horn is angled across to the right, and its bottom end is beside the right hip.",
   "gone": "the bell beside the right thigh."
  },
  {
   "id": "08-56",
   "file": "src/screens/lab/miking/lessons/a05cTenorSax/geometry.ts",
-  "has": "the bottom of the horn beside the right thigh.",
+  "has": "The player stands with the tenor on a neck strap. The horn is angled across to the right and hangs lower than an alto, with its bottom end beside the right thigh.",
   "gone": "the bell beside the right thigh."
  },
  {
@@ -1507,7 +1507,7 @@
  {
   "id": "08-60",
   "file": "src/screens/lab/miking/lessons/a08bBassClarinet/lesson.ts",
-  "has": "The front row: behind a mic aimed back at the bass clarinet, so a cardioid hears less of them.",
+  "has": "They sit in the front row, behind a mic that is aimed back at the bass clarinet, so a cardioid hears less of them.",
   "gone": "The front row: in front of a bass clarinet mic aimed back at the player."
  },
  {
@@ -1531,7 +1531,7 @@
  {
   "id": "08-63",
   "file": "src/screens/lab/miking/lessons/a09bBassoon/lesson.ts",
-  "has": "Right in front of the bassoons. A mic facing back at the bassoon has them behind it: a cardioid hears less of them there, an omni does not.",
+  "has": "Right in front of the bassoons. A mic facing back at the bassoon has them behind it: a cardioid hears less of them there, but an omni picks up just as much from behind.",
   "gone": "Right in front of the bassoons; a bassoon mic aimed forward hears them too."
  },
  {
@@ -1597,7 +1597,7 @@
  {
   "id": "08-81",
   "file": "src/screens/lab/miking/lessons/a12Organ/pages.tsx",
-  "has": "so a move of a few steps can take the pair from strong pedal to almost none. The higher the note, the shorter the move.",
+  "has": "The room has its own resonances, called room modes. Near a low pedal note, the pressure swings strongly in some places and stays still in others (the still lines). So a move of a few steps can take the pair from strong pedal to almost none. The higher the note, the shorter the move it takes.",
   "gone": "so a step or two can take the pair from strong pedal to almost none."
  },
  {
@@ -1609,7 +1609,7 @@
  {
   "id": "08-85",
   "file": "src/screens/lab/miking/lessons/a12Organ/pages.tsx",
-  "has": "Close to the Great, the Swell and the Pedal arrive later and quieter; farther back, the paths even out — the room blends them.",
+  "has": "When you listen close to the Great, sound from the Swell and the Pedal arrives later and quieter. Farther back, the paths are closer to equal, and the room blends the divisions.",
   "gone": "Close to one division, the others arrive much later and quieter; farther back, the paths even out — the room blends them."
  },
  {
@@ -1627,7 +1627,7 @@
  {
   "id": "08-111",
   "file": "src/screens/lab/miking/lessons/a12Organ/pages.tsx",
-  "has": "'done — you tried all three positions' : `positions tried: ${seen.size}`",
+  "has": "'done — you tried all three positions' : `you have tried ${seen.size} of the positions so far`",
   "gone": "'done — you listened from all three positions' : `positions heard: ${seen.size}`"
  },
  {
@@ -1639,19 +1639,19 @@
  {
   "id": "08-79",
   "file": "src/screens/lab/miking/lessons/a12Organ/lesson.ts",
-  "has": "FROM EARLIER · Close to the Great, how do the Swell and the Pedal arrive?",
+  "has": "FROM EARLIER · Close to the Great, how does sound from the Swell and the Pedal arrive?",
   "gone": "FROM EARLIER · Close to the Great, how do the other divisions arrive?"
  },
  {
   "id": "08-80",
   "file": "src/screens/lab/miking/lessons/a12Organ/lesson.ts",
-  "has": "Before you look: close to the Great, how do the Swell and the Pedal arrive?",
+  "has": "Before you look: you are listening close to the Great. When does the sound of the Swell and the Pedal reach you, compared with the Great?",
   "gone": "Before you look: close to the Great, how do the other divisions arrive?"
  },
  {
   "id": "08-84",
   "file": "src/screens/lab/miking/lessons/a12Organ/lesson.ts",
-  "has": "A spot near the Great hears it early and strongly; the Swell and the Pedal arrive later, from farther away — a narrower view of the organ.",
+  "has": "A spot near the Great hears it early and strongly; sound from the Swell and the Pedal arrives later, from farther away. So the spot gives a narrower view of the organ.",
   "gone": "A spot near one division hears it first and loudest; the others arrive later, from farther away — a narrower view of the organ."
  },
  {
@@ -1681,7 +1681,7 @@
  {
   "id": "08-88",
   "file": "src/screens/lab/miking/lessons/shared/woodwinds/WindSoundPage.tsx",
-  "has": "Every note is a mix of frequencies, called partials. Partials below about ${spec.cutoff.words} leave mostly by the first open holes;"
+  "has": "Every note is a mix of frequencies, called partials. Partials below the cutoff (${spec.cutoff.words}) leave mostly by the first open holes;"
  },
  {
   "id": "08-91",
@@ -1758,7 +1758,7 @@
  {
   "id": "09-33",
   "file": "src/screens/lab/miking/lessons/shared/bowed/bassWords.ts",
-  "has": "The bassist stands behind it and plucks near the lower end of the fingerboard.",
+  "has": "The bassist stands behind the bass and plucks near the lower end of the fingerboard.",
   "gone": "The bassist stands behind it and plucks a little above the bridge."
  },
  {
@@ -1800,7 +1800,7 @@
  {
   "id": "09-41",
   "file": "src/screens/lab/miking/lessons/c04Steel/lesson.ts",
-  "has": "General amp practice, to test on the steel’s amp:",
+  "has": "This is general amp practice to test on the steel’s amp: measure",
   "gone": "General amp practice, tested on a steel amp:"
  },
  {
@@ -1866,13 +1866,13 @@
  {
   "id": "09-57",
   "file": "src/screens/lab/miking/lessons/c12Clavinet/lesson.ts",
-  "has": "Two mics on one speaker, or a mic and a direct track, arrive at different times: in mono that can comb.",
+  "has": "The signals from two mics on one speaker, or from a mic and a direct track, arrive at different times: in mono they can comb.",
   "gone": "Two signals of the same speaker arrive at different times: in mono that can comb."
  },
  {
   "id": "09-58",
   "file": "src/screens/lab/miking/lessons/c14Sitar/copy.ts",
-  "has": "Its omni capsule suits the close spot below the bridge: being that close helps the sitar stand out from room noise.",
+  "has": "With an omni capsule, this mic suits the close spot below the bridge: being that close helps the sitar stand out from room noise.",
   "gone": "Its omni capsule suits the close spot below the bridge in a quiet room."
  },
  {
@@ -1914,7 +1914,7 @@
  {
   "id": "09-68",
   "file": "src/screens/lab/miking/lessons/c05aBanjo/lesson.ts",
-  "has": "and the short fifth string about 50 cm (20 in) long.",
+  "has": "strings 67 cm (26¼ in) long from bridge to nut, and a short fifth string about 50 cm (20 in) long.",
   "gone": "and the short fifth string about 50 cm long."
  },
  {
@@ -1956,7 +1956,7 @@
  {
   "id": "10-40",
   "file": "src/screens/lab/miking/lessons/shared/ensemble/ensemblePages.tsx",
-  "has": "high enough to see past the nearest players to the ones behind. Higher hears more of the players at the back and the hall; lower, more of the nearest players.",
+  "has": "high enough to see past the nearest players to the ones behind. A higher position hears more of the hall and of the players at the back; a lower one hears more of the nearest players.",
   "gone": "high enough to see past the front players to the rows behind. Higher hears more of the back rows and the hall; lower, more of the front desks (the front music stands and their players)."
  },
  {
@@ -1974,19 +1974,19 @@
  {
   "id": "10-42",
   "file": "src/screens/lab/miking/lessons/e11StringQuartet/geometry.ts",
-  "has": "The same place. As drawn, its 95° recording angle leaves out some outer players: 1st violins, cellos and basses.",
+  "has": "Above or just behind the podium, about 3–4 m (10–13 ft) up. As drawn, the pair’s 95° recording angle leaves out some outer players: 1st violins, cellos and basses.",
   "gone": "The same place; its 95° recording angle taking in the sections’ width."
  },
  {
   "id": "10-43",
   "file": "src/screens/lab/miking/lessons/e11StringQuartet/lesson.ts",
-  "has": "After our research, this is where we suggest you begin: a central pair in front of and above the players, with a view across all of them. It is a trial to start from, not the one best place.",
+  "has": "After our research, this is where we suggest you begin: a central pair in front of and above the players, with a view across all of them. It is a place to start, not the one best place.",
   "gone": "After our research, this is where we suggest you begin with a quartet: a central pair in front of and above the group, with a view across all four — a trial to start from, not the one best place."
  },
  {
   "id": "10-44",
   "file": "src/screens/lab/miking/lessons/e11StringQuartet/lesson.ts",
-  "has": "The stand in front of the group, clear of the bows’ sweep, the cello endpins, the players’ sightlines and any conductor; its cable dressed flat and out of the way.",
+  "has": "Put the stand in front of the group, clear of the bows’ sweep, the cello endpins, the players’ sightlines and any conductor. Lay its cable flat and out of the way.",
   "gone": "The stand in front of the quartet, clear of the bows’ sweep, the cello’s endpin and the players’ sightlines; its cable dressed flat and out of the way."
  },
  {
@@ -2010,7 +2010,7 @@
  {
   "id": "10-79",
   "file": "src/screens/lab/miking/lessons/e14FullOrchestra/lesson.ts",
-  "has": "To go higher than a stand safely reaches, ask the venue: a flown array is its rigging, by a qualified rigger.",
+  "has": "Keep the stand behind the podium, out of the conductor’s and the players’ way and off the walkways, with nothing over the players. To go higher than a stand safely reaches, ask the venue: a flown array is the venue’s rigging job, done by a qualified rigger.",
   "gone": "Higher and safer is fine — a flown array is the venue’s rigging, by a qualified rigger."
  },
  {
@@ -2040,13 +2040,13 @@
  {
   "id": "10-51",
   "file": "src/screens/lab/miking/lessons/e05Choir/lesson.ts",
-  "has": "Aiming back evens the levels: the far row gets the mic’s front, the near row a little less.",
+  "has": "Aiming at the back evens the levels: the far row is on the mic’s axis, where the mic hears best, and the near row is off the axis, so the mic hears it a little less.",
   "gone": "Aiming back evens the distances to the rows."
  },
  {
   "id": "10-52",
   "file": "src/screens/lab/miking/lessons/e05Choir/lesson.ts",
-  "has": "Raising the mic or moving it back evens the distances out; aiming at the back rows gives them the mic’s front.",
+  "has": "Raising the mic or moving it back evens the distances out; aiming it at the back rows points its front, where it hears best, toward them.",
   "gone": "Raising the mic, aiming at the back rows, or moving back evens the distances out."
  },
  {
@@ -2070,7 +2070,7 @@
  {
   "id": "10-88",
   "file": "src/screens/lab/miking/lessons/e05Choir/geometry.ts",
-  "has": "About 1.3 m (4 ft) in front and 0.7 m (2 ft) above the heads; move the whole pair, never its spacing.",
+  "has": "About 1.3 m (4 ft) in front and 0.7 m (2 ft) above the heads; move the whole pair, but never change its spacing.",
   "gone": "The same place; move the whole pair, never its spacing."
  },
  {
@@ -2094,7 +2094,7 @@
  {
   "id": "10-56",
   "file": "src/screens/lab/miking/lessons/e06ChildrensChoir/lesson.ts",
-  "has": "The close mic hears the soloist a few milliseconds before the pair:",
+  "has": "The close mic hears the soloist a few milliseconds before the pair does. When the two are summed, the late copy can cause comb filtering.",
   "gone": "The close mic hears the soloist long before the pair:"
  },
  {
@@ -2136,7 +2136,7 @@
  {
   "id": "10-92",
   "file": "src/screens/lab/miking/lessons/e09CompleteBand/lesson.ts",
-  "has": "Open the Drum Overheads lesson for its full geometry, how to measure the snare distances, and its checks. Do not set it up from memory.",
+  "has": "Open the Drum Overheads lesson for the method’s full layout, how to measure the snare distances, and what to check. Do not set it up from memory.",
   "gone": "Treat it as an optional drum branch: open the Drum Overheads lesson for its full geometry, the snare-distance measurement and its checks — never an unverified version from memory."
  },
  {
@@ -2172,7 +2172,7 @@
  {
   "id": "10-63",
   "file": "src/screens/lab/miking/lessons/e08AcousticGroup/lesson.ts",
-  "has": "Seat the players inside the pair’s angle, or move the pair so the whole group fits it.",
+  "has": "Seat the players inside the pair’s angle, or move the pair so the whole group fits inside it.",
   "gone": "Fill the pair’s angle with the group, or move the pair so the group fits it."
  },
  {
@@ -2190,7 +2190,7 @@
  {
   "id": "10-96",
   "file": "src/screens/lab/miking/lessons/e16BigBand/geometry.ts",
-  "has": "then compare nearer, farther, higher and lower.",
+  "has": "Start the main pair about 2–3 m (6.5–10 ft) in front of the horn rows and about 2.2–3 m up, on a mount the venue approves. Then compare nearer, farther, higher and lower.",
   "gone": "then compare fore and aft and the height."
  },
  {
@@ -2262,7 +2262,7 @@
  {
   "id": "10-81",
   "file": "src/screens/lab/miking/lessons/e04Duets/lesson.ts",
-  "has": "and keep both mouths the same distance from the mic.",
+  "has": "At one mic, distance sets the balance, so keep both mouths the same distance from the mic. A singer who moves 15 cm closer gets clearly louder. Move the singers before adding mics.",
   "gone": "and keep both on the same acoustic plane."
  },
  {
@@ -2280,7 +2280,7 @@
  {
   "id": "10-97",
   "file": "src/screens/lab/miking/lessons/e16BigBand/art.tsx",
-  "has": "turn down mics you do not need;",
+  "has": "Work closer where needed, turn down mics you do not need, and place wedges where each mic really rejects sound.",
   "gone": "attenuate unneeded mics;"
  },
  {
@@ -2310,7 +2310,7 @@
  {
   "id": "11-69",
   "file": "src/screens/lab/miking/lessons/shared/foley/foleyCopy.ts",
-  "has": "with feet instead of inches from 3 m up, so don’t read distances to the millimeter.",
+  "has": "Distances are measured to the capsule, which on a shotgun is at the back of its tube, not at its grille. Distances under 1 m are rounded to about 5 mm, and longer ones to bigger steps, so don’t read them to the millimeter. From 3 m up, the value in parentheses is in feet, not inches.",
   "gone": "with feet also shown from 3 m, so don’t read distances to the millimeter."
  },
  {
@@ -2358,7 +2358,7 @@
  {
   "id": "11-76",
   "file": "src/screens/lab/miking/lessons/f04Impacts/copy.ts",
-  "has": "The water hits the surface: a crown of splash, the first sharp moment — and the one that can reach a mic too close. Set the gain on the loudest part of a rehearsed pour.",
+  "has": "The water hits the surface and throws up a crown of splash. This is the first sharp moment — and the splash can reach a mic that is too close. Set the gain on the loudest part of a rehearsed pour.",
   "gone": "The water hits the surface: a crown of splash, the loudest and shortest moment — the one the gain is set on, and the one that can reach a mic too close."
  },
  {
@@ -2405,13 +2405,13 @@
  {
   "id": "11-88",
   "file": "src/screens/lab/miking/lessons/f10SpatialField/copy.ts",
-  "has": "The close mic is about 6 m nearer the singer, so it hears each sound about 17 ms before the spatial mic does. Summed as they are, the two make a comb of notches packed close together, heard as color or as a doubled voice.",
+  "has": "The close mic is about 6 m nearer the singer, so it hears the voice about 17 ms before the spatial mic does. Summed as they are, the two make a comb of notches packed close together, heard as a change in tone color or as a doubled voice.",
   "gone": "The close mic hears the singer about 6 m — about 17 ms — before the spatial mic does. Summed as they are, the two make a comb of notches packed close together, heard as color or as an echo."
  },
  {
   "id": "11-89",
   "file": "src/screens/lab/miking/lessons/f10SpatialField/lesson.ts",
-  "has": "with its positive side unknown, left and right can end up swapped.",
+  "has": "The decode adds and subtracts the figure-8’s signal, called the Side. If you do not know which side of the figure-8 is positive, left and right can end up swapped.",
   "gone": "with its positive side unknown, left and right swap."
  },
  {
@@ -2447,7 +2447,7 @@
  {
   "id": "11-93",
   "file": "src/screens/lab/miking/lessons/f12SoundLevel/copy.ts",
-  "has": "at the wall, the traffic with its reflection close behind.",
+  "has": "The meter receives something different at each position. In the open spot, it receives the traffic. At 2 m from the facade, it receives the traffic and its reflection. At the wall, that reflection arrives close behind the direct sound.",
   "gone": "at the wall, nearly the most the facade can add."
  },
  {
@@ -2459,7 +2459,7 @@
  {
   "id": "11-95",
   "file": "src/screens/lab/miking/lessons/f13RoomAcoustics/lesson.ts",
-  "has": "it arrives early — part of why that seat differs. A bare wall sends back a strong one; drawn curtains soften it, the highs most.",
+  "has": "The bounce off the nearby wall travels only a little farther than the direct sound, so it arrives early. That is part of why the side seat differs from the others. A bare wall sends back a strong reflection; closed curtains soften it, the highs most.",
   "gone": "it arrives early and strong — part of why that seat differs."
  },
  {
@@ -2471,7 +2471,7 @@
  {
   "id": "11-125",
   "file": "src/screens/lab/miking/lessons/f13RoomAcoustics/lesson.ts",
-  "has": "Interrupted noise (steady noise, suddenly stopped) can estimate band decays too.",
+  "has": "A controlled sweep from a stable source is repeatable when nothing clips and the whole tail is captured. Software then deconvolves the recording (turns it into an impulse response). Interrupted noise (steady noise, suddenly stopped) can estimate the decay in each band too.",
   "gone": "Interrupted noise can estimate band decays too."
  },
  {
@@ -2483,7 +2483,7 @@
  {
   "id": "11-98",
   "file": "src/screens/lab/miking/lessons/f13RoomAcoustics/model.ts",
-  "has": "A real seat with a wall close by: an early reflection, strong off a bare wall and softer off curtains, and a decay that can differ from mid-audience.",
+  "has": "This is a real seat with a wall close by. The early reflection is strong off a bare wall and softer off curtains, and the decay can differ from the one at mid-audience. Keep this seat in the set; do not average it away.",
   "gone": "A real seat with a wall close by: a strong early reflection, and a decay that can differ from mid-audience."
  },
  {
@@ -2518,7 +2518,7 @@
  {
   "id": "11-102",
   "file": "src/screens/lab/miking/lessons/f15Machinery/lesson.ts",
-  "has": "the wall’s bounce does not, because the wall is close to C and far from A.",
+  "has": "At the same radius, the direct sound reaches A and C at the same time. The wall’s bounce does not, because the wall is close to C and far from A.",
   "gone": "the table, the floor and the wall reach each one by different paths."
  },
  {
@@ -2530,7 +2530,7 @@
  {
   "id": "11-104",
   "file": "src/screens/lab/miking/lessons/f15Machinery/model.ts",
-  "has": "on the other side of the fan, at a right angle to its airflow — only the angle changes.",
+  "has": "Keep the same 1 m radius and height as position A, but move to the other side of the fan, at a right angle to its airflow. Only the angle changes.",
   "gone": "a quarter-turn to the other side of the fan — only the angle changes."
  },
  {
@@ -2560,7 +2560,7 @@
  {
   "id": "11-111",
   "file": "src/screens/lab/miking/lessons/f02Clothing/lesson.ts",
-  "has": "Bunched up, the fabric rubs everywhere at once: noise without a shape instead of a movement. Use the whole item, moved precisely",
+  "has": "Bunched up, the fabric rubs everywhere at once: you hear shapeless noise instead of one clear movement. Use the whole item, moved precisely",
   "gone": "Bunched up, the fabric rubs everywhere at once: undifferentiated noise instead of a movement. Use the whole item, moved precisely and strategically"
  },
  {
@@ -2620,7 +2620,7 @@
  {
   "id": "11-126",
   "file": "src/screens/lab/miking/lessons/f14SystemMeasurement/lesson.ts",
-  "has": "and an analyzer that compares the two and draws the result as a curve, called a trace.",
+  "has": "To measure a loudspeaker or a sound system, you put a measurement mic at a chosen point. The analyzer compares the mic’s signal with a copy of the signal feeding the system, called the reference. It draws the result as a curve, called a trace. The mic measures only the pressure at its own position.",
   "gone": "and an analyzer that compares the two."
  },
  {
@@ -2638,7 +2638,7 @@
  {
   "id": "12-31",
   "file": "src/screens/lab/miking/lessons/b01RadioHost/pages.tsx",
-  "has": "The nearer the mic is to the mouth, the weaker the desk’s copy against the voice: it matters less. Low over a hard desk, the bounce’s path is shorter and arrives stronger, although a mic aimed up at the mouth turns its rear toward the desk. Lift the capsule away from the desk where you can; a soft cloth on the desk is another idea to try.",
+  "has": "The nearer the mic is to the mouth, the weaker the desk’s copy is compared with the voice, so the copy matters less. When the mic is low over a hard desk, the bounce takes a shorter path and arrives stronger, even though a mic aimed up at the mouth turns its rear toward the desk. Lift the capsule away from the desk where you can; a soft cloth on the desk is another idea to try.",
   "gone": "The nearer the mic is to the mouth — and the farther from the desk — the later and weaker the desk’s copy: it matters less. A mic low over a hard desk hears the bounce strongly. Lift the capsule away from the desk where you can; a soft cloth on the desk is another idea to try."
  },
  {
@@ -2650,19 +2650,19 @@
  {
   "id": "12-32",
   "file": "src/screens/lab/miking/lessons/b01RadioHost/lesson.ts",
-  "has": "P, B and T push a puff of air straight out of the lips; S sends a narrow hiss forward. A close desk mic in that path hears pops and harsh S sounds. A small offset above or to one side softens both; a pop screen stops the puffs, not the hiss.",
+  "has": "P, B and T push a puff of air straight out of the mouth; S sends a narrow hiss forward. A close desk mic in that path hears pops and harsh S sounds. A small offset above or to one side softens both; a pop screen stops the puffs, not the hiss.",
   "gone": "P, B and T push a puff of air straight out of the lips; S sends a narrow hiss forward. A close desk mic in that path hears pops and harsh S sounds — a small offset above or to one side, or a pop screen, keeps them off the capsule."
  },
  {
   "id": "12-33",
   "file": "src/screens/lab/miking/lessons/b07Voiceover/pages.tsx",
-  "has": "A hard stand near the mouth sends a second, later copy of the voice to a mic in front of it. Keeping the mic close to the mouth makes that copy weaker against the voice; tilting the stand, or raising the mic well above the script, can make it miss the mic.",
+  "has": "A hard stand near the mouth sends a second, later copy of the voice to a mic in front of it. Keeping the mic close to the mouth makes that copy weaker compared with the voice; tilting the stand, or raising the mic well above the script, can make it miss the mic.",
   "gone": "A hard stand near the mouth sends a second, later copy of the voice to a mic in front of it. Tilting the stand, keeping the mic close to the mouth, or mounting it above the script lets that copy miss the mic or arrive much weaker."
  },
  {
   "id": "12-34",
   "file": "src/screens/lab/miking/lessons/shared/sports/headroom.ts",
-  "has": "The nearest and loudest credible event you can make safely: an excited nearby voice, or a firm clap at a safe distance. Never a hazardous peak made for testing.",
+  "has": "The nearest and loudest realistic sound you can make safely: an excited nearby voice, or a firm clap at a safe distance. Never a hazardous peak made for testing.",
   "gone": "The nearest and loudest credible event you can make safely: an excited nearby voice, a natural bat or glove transient at a safe distance. Never a hazardous peak made for testing."
  },
  {
@@ -2674,13 +2674,13 @@
  {
   "id": "12-37",
   "file": "src/screens/lab/miking/lessons/shared/broadcast/audiencePages.tsx",
-  "has": "Not far enough round — the pattern takes less off the PA here.",
+  "has": "'The PA is not far enough off the axis yet — the pattern turns it down less here.'",
   "gone": "Too near its front — the PA arrives nearly as loud as the people."
  },
  {
   "id": "12-39",
   "file": "src/screens/lab/miking/lessons/b06Panels/pages.tsx",
-  "has": "The gooseneck stays fairly near, but any turn takes the mouth off its line. The shared boundary lies between two panelists: a turn toward that neighbor faces it more, and a turn the other way leaves it well off the mouth’s axis. It is farther away, so it also hears more room and the neighbor.",
+  "has": "Turning to a neighbor points the mouth away from a fixed mic. The gooseneck is still fairly near, but the voice no longer goes straight to it. The shared boundary lies between two panelists. A turn toward the neighbor on that side points the mouth more toward the boundary; a turn the other way leaves the boundary well off the mouth’s axis. It is also farther away, so it hears more of the room and the neighbor.",
   "gone": "The gooseneck, close and below the mouth, stays fairly near; the shared boundary, farther away and low on the table, changes more with each turn — and hears the neighbor too."
  },
  {
@@ -2692,7 +2692,7 @@
  {
   "id": "12-40",
   "file": "src/screens/lab/miking/lessons/b06Panels/lesson.ts",
-  "has": "A panelist turns away. Why can their voice sink into the room more easily at a shared boundary mic?",
+  "has": "Two panelists share a boundary mic (a flat mic lying on the table). One of them turns away. Why can that voice get lost in the room sound more easily at this mic?",
   "gone": "Why can a shared boundary mic between two panelists change more with each head turn?"
  },
  {
@@ -2704,7 +2704,7 @@
  {
   "id": "12-43",
   "file": "src/screens/lab/miking/lessons/b05Lavalier/pages.tsx",
-  "has": "The lavs stay on the chest while the mouth moves. A turn usually takes the mouth a little farther from them and more off its axis; the lapel lav changes more on one side than the other. Looking down brings the mouth nearer to both.",
+  "has": "The lavs stay on the chest while the mouth moves. A turn usually moves the mouth a little farther from them and points it away; the lapel lav changes more on one side than the other. Looking down brings the mouth nearer to both.",
   "gone": "The lavs stay on the chest while the mouth swings: the voice reaches them a little farther away and well off the mouth’s axis — the lapel one more on one side than the other."
  },
  {
@@ -2740,13 +2740,13 @@
  {
   "id": "12-49",
   "file": "src/screens/lab/miking/lessons/b03FieldReporter/model.ts",
-  "has": "The guest’s mic stays on them however they move, with no mic in their face — but a turn of the head still changes the sound, it takes time to fit, it hears clothing, and it adds a channel to route and check.",
+  "has": "The guest’s mic stays on them however they move, with no mic in their face — but a turn of the head still changes the sound, and a lav takes time to fit, hears clothing, and adds a channel to route and check.",
   "gone": "The guest at one distance however they turn, with no mic in their face — but it takes time to fit, it hears clothing, and it adds a channel to route and check."
  },
  {
   "id": "12-50",
   "file": "src/screens/lab/miking/lessons/b08Audience/pages.tsx",
-  "has": "Raised about 3 m above the floor (as drawn): the front row is still nearer than the middle, but only about 5 dB louder, against about 12 dB with the mic down low.",
+  "has": "Raised about 3.2 m above the floor (as drawn). The front row is still nearer than the middle, but only about 5 dB louder, compared with about 12 dB with the mic down low.",
   "gone": "Raised about 3 m above the floor (as drawn): high enough that the front row is not much nearer than the middle."
  },
  {
@@ -2788,13 +2788,13 @@
  {
   "id": "12-71",
   "file": "src/screens/lab/miking/lessons/b15TrackGymCombat/lesson.ts",
-  "has": "The protection border is part of the competition space: the action can carry on into it before a stop. It is never a mic strip. The mic goes outside the mat, the border and the open space around them.",
+  "has": "The protection border is part of the competition space: the action can carry on into it before the match is stopped. The border is never a place for a mic. The mic goes outside the mat, the border and the open space around them.",
   "gone": "The protection border is part of the competition space: the action can carry on into it before a stop. It is never a mic strip — the mic goes outside the whole envelope."
  },
  {
   "id": "12-56",
   "file": "src/screens/lab/miking/lessons/b17CrowdComplete/copy.ts",
-  "has": "x: { plus: 'across, to the right of the audience', minus: 'across, to the left of the audience', label: 'ACROSS', blurb: 'Across the venue (x).' },",
+  "has": "x: { plus: 'across, to the right of the audience', minus: 'across, to the left of the audience', label: 'ACROSS', blurb: 'Across the venue.' },",
   "gone": "x: { plus: 'across, to the left of the audience', minus: 'across, to the right of the audience', label: 'ACROSS', blurb: 'Across the venue (x).' },"
  },
  {
@@ -2836,7 +2836,7 @@
  {
   "id": "12-66",
   "file": "src/screens/lab/miking/lessons/b11Athletes/copy.ts",
-  "has": "A chest mic tends to pick up more chest resonance and fewer highs, but it does not turn with the head, so its tone and level shift as the head turns; a headset boom keeps one distance and hears more breath. People and gear vary, so “it depends on this person” is fair too.",
+  "has": "A chest mic tends to pick up more chest resonance and fewer highs. It does not turn with the head, so its tone and level shift as the head turns; a headset boom keeps one distance and hears more breath. People and gear vary, so “it depends on this person” is fair too.",
   "gone": "A chest mic tends to sound fuller in the chest, but it does not turn with the head, so its tone and level shift as the head turns; a headset boom keeps one distance and hears more breath. People and kit vary, so “it depends on this person” is fair too."
  },
  {
@@ -2848,13 +2848,13 @@
  {
   "id": "12-69",
   "file": "src/screens/lab/miking/lessons/b13FieldDiamond/pages.tsx",
-  "has": "Approval comes first: never into the offset, the play or a route to get closer. The plan solves distance; the operator never walks closer.",
+  "has": "Approval comes first: never go into the offset, the play or a route to get closer. If the sound is too far away, change the plan; the operator never walks closer.",
   "gone": "Approval comes first: never into the offset, the play or a route to get closer — distance is the plan’s to solve, not the operator’s legs."
  },
  {
   "id": "12-70",
   "file": "src/screens/lab/miking/lessons/b13FieldDiamond/pages.tsx",
-  "has": "An action mic hears whatever sits on its axis and whatever reaches it. These decide where it goes and what covers the rest:",
+  "has": "An action mic hears whatever sits on its axis and whatever else reaches it. The points below decide where it goes and which other mics cover the rest:",
   "gone": "An action mic hears whatever sits on its axis and reaches its place. These decide where it goes and what covers the rest:"
  },
  {
@@ -2878,7 +2878,7 @@
  {
   "id": "13-31",
   "file": "src/features/production/preprod/stage5.data.ts",
-  "has": "It had seventeen rows asking for nineteen channels on a sixteen-channel system, and seven of the rows were quietly wrong. The overheads, keys and playback had only one console channel for a stereo source, the hi-hat and lead vocal condensers had no phantom power, and the bass and acoustic guitar had no DI.",
+  "has": "It had seventeen rows asking for nineteen channels on a sixteen-channel system, and seven of the rows had mistakes that were easy to miss. The overheads, keys and playback had only one console channel for a stereo source, the playback also had phantom power switched on when it should be off, the hi-hat and lead vocal condensers had no phantom power, and the bass and acoustic guitar had no DI. Notice that you fixed the list with decisions, not with new gear: what to sum, what to drop, where the DI goes, and who hears the click.",
   "gone": "It had seventeen rows asking for nineteen channels on a sixteen-channel system, and four of the rows were quietly wrong in ways that would have cost the overheads, the keys, the hi-hat and the lead vocal."
  },
  {
@@ -2944,7 +2944,7 @@
  {
   "id": "13-38",
   "file": "src/features/production/preprod/stage6.data.ts",
-  "has": "The recorder already had a backup, but no way to switch to it, no time and no person. The wireless microphone had no backup at all, and nobody owned a hazard that everyone had noticed.",
+  "has": "none of it needed new equipment to solve. All it took was a laptop already in the case, a wired microphone on a stand, a cable ramp and a named person for each job. The recorder already had a backup, but nothing said how to switch to it, how long that would take or who would do it. The wireless microphone had no backup at all, and nobody owned a hazard that everyone had noticed.",
   "gone": "What the plan lacked was not backups but the switch, the time and the person, and a hazard that everyone had noticed and nobody owned."
  },
  {
@@ -2998,7 +2998,7 @@
  {
   "id": "14-16",
   "file": "src/features/production/postprod/stage1.data.ts",
-  "has": "because without it the call recording is the best you are likely to have of that guest, and if the local file exists, the whole second half should be re-cut from it.",
+  "has": "the remote guest's local recording. Without it, the recording of the call is the best you are likely to have of that guest. If the local file exists, the whole second half should be re-cut from it.",
   "gone": "because the version you were given is the call recording, and if the local file exists, the whole second half should be re-cut from it."
  },
  {
@@ -3067,7 +3067,7 @@
  {
   "id": "14-47",
   "file": "src/features/production/postprod/stage3.data.ts",
-  "has": "a sample-rate mismatch is converted. Pull-up and pull-down are the 0.1% speed changes between film and video rates."
+  "has": "For the wrong sample rate, convert the file. Pull-up and pull-down are the 0.1% speed changes between film and video rates."
  },
  {
   "id": "14-23",
@@ -3078,7 +3078,7 @@
  {
   "id": "14-24",
   "file": "src/features/production/postprod/stage4.data.ts",
-  "has": "Two of the four original decisions were the wrong kind. Re-recording a guest to remove a mouth noise nobody would notice costs a session, a favor and a performance that will not match the one around it. Repairing clicks that are only audible when you listen for them can leave marks that are easier to hear than the clicks.",
+  "has": "Two of the four original decisions were the wrong kind. Re-recording a guest to remove a mouth noise nobody would notice costs a session and a favor, and the new line will not match the performance around it. Repairing clicks that are only audible when you listen for them can leave marks that are easier to hear than the clicks.",
   "gone": "Two of the five original decisions were the expensive kind. Re-recording a guest to remove a mouth noise nobody would notice costs a session, a favor and a performance that will not match the one around it — and ADR for the same reason is worse."
  },
  {
@@ -3090,30 +3090,30 @@
  {
   "id": "14-48",
   "file": "src/features/production/postprod/stage4.data.ts",
-  "has": "The chosen action is the decision this whole stage exists to make well. ADR means re-recording a spoken line in a studio, in time with the original."
+  "has": "Choosing the right action for each problem is the decision that matters most here. ADR means re-recording a spoken line in a studio, in time with the original."
  },
  {
   "id": "14-25",
   "file": "src/features/production/postprod/logic2.ts",
-  "has": "Nothing barely audible is being repaired, re-recorded or replaced with ADR",
+  "has": "No barely audible problem is being repaired, re-recorded or replaced with ADR",
   "gone": "Nothing barely audible is being re-recorded or replaced with ADR"
  },
  {
   "id": "14-30",
   "file": "src/features/production/postprod/logic2.ts",
-  "has": "A separate mix version, a gain structure, a cross-check, level-matched comparisons and a steady monitoring level",
+  "has": "There is a separate mix version, a gain structure, a check on other systems, level-matched comparisons and a steady monitoring level",
   "gone": "A separate mix version, a gain structure, a cross-check and a steady monitoring level"
  },
  {
   "id": "14-34",
   "file": "src/features/production/postprod/logic2.ts",
-  "has": "Caption timing is verified against the final master, and the episode is compared across the series",
+  "has": "Caption timing is verified against the final master, and the episode is compared with the rest of the series",
   "gone": "Caption timing is verified against the final master and across the series"
  },
  {
   "id": "14-39",
   "file": "src/features/production/postprod/logic2.ts",
-  "has": "Two copies in recorded locations, a tested restore, an agreed retention period, and the session, originals, masters and README",
+  "has": "The archive has two copies in recorded locations, a tested restore, an agreed retention period, and the session, originals, masters and README",
   "gone": "Two copies in recorded locations, a tested restore, and the session, originals, masters and README"
  },
  {
@@ -3125,7 +3125,7 @@
  {
   "id": "14-49",
   "file": "src/features/production/postprod/stage6.data.ts",
-  "has": "Many problems people reach for EQ and compression to solve are level and panning problems, and they stay that way underneath the processing.",
+  "has": "People often reach for EQ and compression to solve what are really level and panning problems. Those problems are still there underneath the processing.",
   "gone": "Almost everything people reach for EQ and compression to solve is a level and panning problem, and it stays one underneath the processing."
  },
  {
@@ -3149,7 +3149,7 @@
  {
   "id": "14-33",
   "file": "src/features/production/postprod/stage7.data.ts",
-  "has": "The automated checks are recorded, the file was played in full, and the QC log is empty. A listen that finds nothing at all in a whole program has usually not been looking.",
+  "has": "The automated checks are recorded, the file was played in full, and the QC log is empty. If you find nothing at all in a whole program, you were probably not listening closely enough.",
   "gone": "Every issue logged is a technical measurement. A pass that finds no editorial issues at all in a whole program has usually not been looking for them."
  },
  {
@@ -3245,7 +3245,7 @@
  {
   "id": "16-25",
   "file": "src/screens/lab/roomdesign/roomModel.ts",
-  "has": "speaker is too close to level with the listening position, or behind it — the stereo triangle has collapsed.",
+  "has": "speaker is not far enough in front of the listening position, or is behind it — the stereo triangle has collapsed.",
   "gone": "speaker is level with or behind the listening position — the stereo triangle has collapsed."
  },
  {
@@ -3257,13 +3257,13 @@
  {
   "id": "16-16",
   "file": "src/screens/lab/roomdesign/modules/modReview.tsx",
-  "has": "Mix translation: the mid-band decay estimate is in or close to the 0.2–0.4 s small mix rooms aim for; what remains is the bass and the early reflections above.",
+  "has": "Mix translation: the mid-band decay estimate is in or close to the 0.2–0.4 s range that small mix rooms aim for; what is left to work on is the bass and the early reflections above.",
   "gone": "Mix translation: the decay estimate is in the range small mix rooms aim for, and the bass and treble decays are in step; what remains is the bass and the early reflections above."
  },
  {
   "id": "16-17",
   "file": "src/screens/lab/roomdesign/modules/modReview.tsx",
-  "has": ", and the early wall reflections are treated, late or weak",
+  "has": "'; the early wall reflections are treated, late or weak'",
   "gone": ", and the early wall reflections are treated or late"
  },
  {
@@ -3293,13 +3293,13 @@
  {
   "id": "16-26",
   "file": "src/screens/lab/roomdesign/modules/modMonitoring.tsx",
-  "has": "close to ${subGain.count} boundar${subGain.count === 1 ? 'y' : 'ies'} (${subGain.names.join(', ')}) → up to about +6 dB per boundary in the low bass, well below ~190 Hz.",
+  "has": "close to ${subGain.count} boundar${subGain.count === 1 ? 'y' : 'ies'} (${subGain.names.join(', ')}). That gives up to about +6 dB per boundary in the low bass, well below ~190 Hz.",
   "gone": "within λ/4 of ${subGain.count} boundar${subGain.count === 1 ? 'y' : 'ies'} (${subGain.names.join(', ')}) → up to about +6 dB per boundary below ~190 Hz."
  },
  {
   "id": "16-27",
   "file": "src/screens/lab/roomdesign/modules/modExplore.tsx",
-  "has": "with pressure maxima at the walls and corners and nulls in between: the first mode has one null, halfway; the second has two, at the quarter points; higher modes have more.",
+  "has": "Every pair of parallel surfaces holds standing waves, called room modes, at f = n·c/2L (n = 1, 2, 3…, c = speed of sound, L = the distance between them). Their pressure is highest at the walls and corners, with nulls in between. The first mode has one null, halfway; the second has two, at the quarter points; higher modes have more.",
   "gone": "with pressure maxima at the walls and corners and nulls at the quarter and half points, depending on the order."
  },
  {
@@ -3335,7 +3335,7 @@
  {
   "id": "17-32",
   "file": "src/features/stageplot/spCatalog.ts",
-  "has": "In kirtan and qawwali the lead singer often plays the harmonium:",
+  "has": "In kirtan and qawwali (South Asian devotional singing), the lead singer often plays the harmonium:",
   "gone": "In kirtan and qawwali the lead singer plays the harmonium:"
  },
  {
@@ -3425,7 +3425,7 @@
  {
   "id": "06-75",
   "file": "src/screens/lab/miking/lessons/m10Room/lesson.ts",
-  "has": "a picture of the whole kit as one sound, from low and close",
+  "has": "To add space. That can be a picture of the whole kit as one sound from low and close, a natural room sound from farther out, or wide ambience. Distance alone does not make a mic a “room mic” — what the mic hears depends on the room, the kit, the pattern and the aim.",
   "gone": "an integrated kit picture from low and close"
  },
  {
@@ -3512,7 +3512,7 @@
  {
   "id": "07-83",
   "file": "src/screens/lab/miking/lessons/i04Tambourine/lesson.ts",
-  "has": "can change the sound from stroke to stroke",
+  "has": "As the tambourine moves, the arrival times change, so the sound can change from stroke to stroke.",
   "gone": "can change the color from stroke to stroke"
  },
  {
@@ -3542,7 +3542,7 @@
  {
   "id": "07-93",
   "file": "src/screens/lab/miking/lessons/i05aCowbell/copy.ts",
-  "has": "Move and aim the mic so the bell is closer to it than the cymbals.",
+  "has": "Do the cymbals drown out the bell? Move and aim the mic so the bell is closer to it than the cymbals are.",
   "gone": "Improve the bell-to-mic versus cymbal-to-mic relationship by placement and pattern."
  },
  {
@@ -3577,8 +3577,8 @@
  {
   "id": "07-101",
   "file": "src/screens/lab/miking/lessons/shared/mallets/MSound.tsx",
-  "has": "and the resonator under it, seen from the low end",
-  "gone": "and the tube under it, seen from the low end"
+  "has": "and what is under it, seen from the high end",
+  "gone": "and the tube under it, seen from"
  },
  {
   "id": "07-101",
@@ -3612,7 +3612,7 @@
  {
   "id": "07-101",
   "file": "src/screens/lab/miking/lessons/shared/mallets/MSound.tsx",
-  "has": "watch the resonator’s length follow the note",
+  "has": "Step BAR from one end of the keyboard to the other. Where a bar has a resonator, watch its length follow the note, and drag SWING to see the air move.",
   "gone": "watch the tube’s length follow the note"
  },
  {
@@ -3630,7 +3630,7 @@
  {
   "id": "08-90",
   "file": "src/screens/lab/miking/lessons/a07Piccolo/lesson.ts",
-  "has": "earns its place only when the balance needs it",
+  "has": "Add a spot only when the balance needs it. Then bring it in gently, check it in mono, and listen to how near or far the piccolo sounds.",
   "gone": "earns its place by a stated balance need"
  },
  {
@@ -3744,7 +3744,7 @@
  {
   "id": "10-42",
   "file": "src/screens/lab/miking/lessons/e14FullOrchestra/geometry.ts",
-  "has": "about 3–4 m up. As drawn, its 95° recording angle leaves out some outer players.",
+  "has": "Above or just behind the podium, about 3–4 m (10–13 ft) up. As drawn, some outer players sit outside the pair’s 95° recording angle (the part of the stage it spreads between the two speakers).",
   "gone": "about 3–4 m up, its 95° recording angle taking in the orchestra’s width."
  },
  {
@@ -3822,7 +3822,7 @@
  {
   "id": "11-74",
   "file": "src/screens/lab/miking/lessons/shared/foley/medium.ts",
-  "has": "a windshield is for wind, not water.",
+  "has": "Keep the mic outside the splash envelope, the area the splash can reach. A windshield is for wind, not water.",
   "gone": "a windshield is for wind and handling, not water."
  },
  {
@@ -3840,7 +3840,7 @@
  {
   "id": "11-106",
   "file": "src/screens/lab/miking/lessons/f07Wildlife/pages.tsx",
-  "has": "prompt: 'Move FREQ below and above the dish’s line, and change DISH.'",
+  "has": "prompt: 'Move PITCH below and above the frequency shown at HELPS ABOVE, then change DISH.'",
   "gone": "prompt: 'Move PITCH below and above the dish’s line, and change DISH.'"
  },
  {
@@ -3866,7 +3866,7 @@
  {
   "id": "11-107",
   "file": "src/screens/lab/miking/lessons/f09LocationSpeech/lesson.ts",
-  "has": "(at least 3.1 m)",
+  "has": "(at least 3.1 m, or 10 ft)')",
   "gone": "(at least 3 m)"
  },
  {
@@ -3975,7 +3975,7 @@
  {
   "id": "11-120",
   "file": "src/screens/lab/miking/lessons/f08Passby/model.ts",
-  "has": "at the same spot — about 1.5 m (5 ft) up, 2–4 m (7–13 ft) back from the path’s line",
+  "has": "start with an X/Y or M/S pair at the listening point — about 1.5 m (5 ft) up, 2–4 m (7–13 ft) back from the path’s line",
   "gone": "at the same spot — about 1.5 m up, 2–4 m back from the path’s line"
  },
  {
@@ -3999,7 +3999,7 @@
  {
   "id": "11-116",
   "file": "src/screens/lab/miking/lessons/f05Perspective/lesson.ts",
-  "has": "takeaway: 'The shot, whether it must work in mono, a job for each mic",
+  "has": "takeaway: 'Know the shot, each mic’s job and whether the cue must work in mono. Check the room against the picture, mark the path and keep it clear.",
   "gone": "takeaway: 'The shot, the mono destination, a job for each mic"
  },
  {
@@ -4083,7 +4083,7 @@
  {
   "id": "12-33",
   "file": "src/screens/lab/miking/lessons/b07Voiceover/lesson.ts",
-  "has": "to the page; raised well above it, the mic can miss the stand’s reflection.",
+  "has": "With the mic above the script, the reader looks under it to the page. Raised well above the script, the mic can miss the stand’s reflection. Check how the voice sounds from that angle, and check that the mount is firm.",
   "gone": "to the page, and the stand’s reflection reaches it less."
  },
  {
@@ -4095,25 +4095,25 @@
  {
   "id": "12-50",
   "file": "src/screens/lab/miking/lessons/b08Audience/lesson.ts",
-  "has": "Raised, the front row is only a few dB louder than the middle: no single person dominates.",
+  "has": "With the mic raised, the front row is only a few dB louder than the middle, so no single person dominates.",
   "gone": "Raised, the front row is not much nearer than the middle: no single person dominates."
  },
  {
   "id": "12-50",
   "file": "src/screens/lab/miking/lessons/shared/broadcast/audiencePages.tsx",
-  "has": "the front row is less than twice as near as the middle: the section arrives at a similar level.",
+  "has": "With the mic raised above and a little in front, the middle of the section is less than twice as far away as the front row, so the whole section reaches the mic at a similar level. With the mic low, the nearest person clapping or talking is much closer than everyone else. If that person is more than about ${DOMINATE_DB} dB louder at the mic (one doubling of distance), they can dominate.",
   "gone": "the mic is nearly as far from the front row as from the middle: the section arrives together."
  },
  {
   "id": "12-50",
   "file": "src/screens/lab/miking/lessons/b08Audience/lesson.ts",
-  "has": "so the section arrives at a similar level and",
+  "has": "A crowd mic starts raised and aimed at the faces, so it hears the whole section at a similar level, with the PA off its front.",
   "gone": "so the section arrives together and"
  },
  {
   "id": "12-50",
   "file": "src/screens/lab/miking/lessons/b08Audience/pages.tsx",
-  "has": "the section arrives at a similar level; low,",
+  "has": "With the mic raised above and a little in front, the sound from the whole section arrives at a similar level. With the mic low, the nearest person dominates.",
   "gone": "the section arrives together; low,"
  },
  {
@@ -4137,7 +4137,7 @@
  {
   "id": "12-72",
   "file": "src/screens/lab/miking/lessons/b17CrowdComplete/lesson.ts",
-  "has": "never an unapproved plant (a mic fixed on the field of play) as a stand-in.",
+  "has": "The audience pair keeps the sound of the venue going when the action mic is lost. Plan the level so the change is not a jump — and never use an unapproved plant (a mic fixed on the field of play) as a stand-in.",
   "gone": "never an unapproved plant as a stand-in."
  },
  {
@@ -4167,7 +4167,7 @@
  {
   "id": "12-52",
   "file": "src/screens/lab/miking/lessons/b11Athletes/lesson.ts",
-  "has": "Approval first; protective equipment never altered; never into play.",
+  "has": "Get approval first, never alter protective equipment, and never go into play.",
   "gone": "Approval first; protective equipment never touched; never into play."
  },
  {
@@ -4203,13 +4203,13 @@
  {
   "id": "12-52",
   "file": "src/screens/lab/miking/lessons/shared/broadcast/sportPages.tsx",
-  "has": "· hatched = no mount without approval · silent",
+  "has": "· hatched = no mount without approval, and never on the shin pads · silent",
   "gone": "· hatched = never mount here · silent"
  },
  {
   "id": "12-52",
   "file": "src/screens/lab/miking/lessons/b11Athletes/pages.tsx",
-  "has": "hatched = no mount without approval'",
+  "has": "hatched = no mount without approval, and never on the shin pads'",
   "gone": "hatched = never mount here'"
  },
  {
@@ -4233,7 +4233,7 @@
  {
   "id": "12-35",
   "file": "src/screens/lab/miking/lessons/shared/broadcast/standing.ts",
-  "has": "return `${ok.length ? ` A mic only with the athlete’s and the team’s approval on: ${names(ok)}.` : ''}${never.length ? ` Never mount on: ${names(never)}.` : ''}`;"
+  "has": "return `${ok.length ? ` Mount a mic on these only with the athlete’s and the team’s approval: ${names(ok)}.` : ''}${never.length ? ` Never mount on: ${names(never)}.` : ''}`;"
  },
  {
   "id": "12-35",
@@ -4268,7 +4268,7 @@
  {
   "id": "12-65",
   "file": "src/screens/lab/miking/lessons/b10Sideline/lesson.ts",
-  "has": "the play area behind the sideline,",
+  "has": "the play area beyond the sideline,",
   "gone": "the play area behind the touchline,"
  },
  {
@@ -4286,13 +4286,13 @@
  {
   "id": "12-65",
   "file": "src/screens/lab/miking/lessons/b12Parabolic/copy.ts",
-  "has": "plus: 'along the sideline to the right', minus: 'along the sideline to the left', label: 'ALONG', blurb: 'Along the sideline (x).'",
+  "has": "plus: 'along the sideline to the right', minus: 'along the sideline to the left', label: 'ALONG', blurb: 'Along the sideline.'",
   "gone": "plus: 'along the touchline to the right', minus: 'along the touchline to the left', label: 'ALONG', blurb: 'Along the touchline (x).'"
  },
  {
   "id": "12-65",
   "file": "src/screens/lab/miking/lessons/b12Parabolic/copy.ts",
-  "has": "'Back from the sideline or toward the play (z).'",
+  "has": "'Back from the sideline or toward the play.'",
   "gone": "'Back from the touchline or toward the play (z).'"
  },
  {
@@ -4326,7 +4326,7 @@
  {
   "id": "15-7",
   "file": "src/screens/lab/patchbay/pagesD.tsx",
-  "has": "The lesson is that mic-level + phantom requires PROPER SYSTEM DESIGN, not"
+  "has": "The lesson is that mic-level circuits with phantom power need PROPER SYSTEM DESIGN, not"
  },
  {
   "id": "15-7",
@@ -4421,7 +4421,7 @@
  {
   "id": "17-40",
   "file": "src/features/stageplot/spCatalog.ts",
-  "has": "A pair about 20 in (0.5 m) above the bars, one over each half, on booms reaching in from the audience side above the mallets. (A 4.3-octave marimba is about 6 ft 7 in × 3 ft, or 2.0 × 0.9 m.)",
+  "has": "A pair of microphones about 20 in (0.5 m) above the bars, one over each half, on booms reaching in from the audience side above the mallets. (A 4.3-octave marimba is about 6 ft 7 in × 3 ft, or 2.0 × 0.9 m.)",
   "gone": "A pair about 0.5 m above the bars, one over each half, on booms reaching in from the audience side above the mallets. (A 4.3-octave marimba is about 2.0 × 0.9 m.)"
  },
  {
@@ -4433,7 +4433,7 @@
  {
   "id": "17-40",
   "file": "src/features/stageplot/spCatalog.ts",
-  "has": "'About 6 in (15 cm) from the lip plate",
+  "has": "'Place the microphone about 6 in (15 cm) from the lip plate and slightly above it. Aim it between the lip plate and the first keys, never into the air stream, and use a windscreen. Bring the boom in from the player’s left, clear of the flute.",
   "gone": "'About 15 cm from the lip plate"
  },
  {

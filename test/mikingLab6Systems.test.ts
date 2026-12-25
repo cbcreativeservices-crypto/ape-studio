@@ -19,6 +19,8 @@
  *     sound; the probe reads cos θ; the air/water references differ by 26 dB
  *     and nothing teaches subtracting them;
  *   • the chain and ladder data validate, and the safety refusals are exact.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import './_mikingTsxLoader.ts';
 import assert from 'node:assert/strict';
@@ -345,7 +347,7 @@ describe('the chains of group 5 (chainsSystems.ts)', () => {
     const C = chains.SYSTEM_CHAIN;
     for (const b of C.briefs) {
       const c = chainModel.checkChain(C, b, { reference: 'pre', mic: 'meas', route: 'console', processing: 'fixed' });
-      assert.ok(c.refused.some((r: { safety?: boolean; reason: string }) => r.safety && /never returns to the live PA/.test(r.reason)));
+      assert.ok(c.refused.some((r: { safety?: boolean; reason: string }) => r.safety && /Never send the measurement mic’s signal to the live PA/.test(r.reason)));
     }
   });
   it('the tap answers the question: pre for the whole path, post for what the processor works with', () => {

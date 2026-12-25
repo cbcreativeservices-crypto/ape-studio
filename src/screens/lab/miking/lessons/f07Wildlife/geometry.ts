@@ -43,14 +43,14 @@ const SITE = ill('a drawing default: the site is illustrated (field_wildlife_dis
 const RING = src('NPS-WILD', '25 yards from most wildlife and 100 yards from predators like bears and wolves; If animals react to your presence you are too close (US national parks; local rules first)');
 
 const PARTS: Part[] = [
-  { id: 'bird', label: 'the bird calling', short: 'bird', role: 'One bird calling from the canopy: a clear, high call from one direction — the case a dish suits best. Never lure it, call it or play recordings to it.', prov: SITE, variants: ['bird'] },
+  { id: 'bird', label: 'the bird calling', short: 'bird', role: 'One bird calling from the canopy: a clear, high call from one direction — the kind of sound a dish suits best. Never lure it, call it or play recordings to it.', prov: SITE, variants: ['bird'] },
   { id: 'ring', label: 'the setback ring', short: 'setback', role: 'An example distance — 25 yards (about 23 m) in US national parks for most wildlife, 100 yards from bears and wolves. Local rules come first; if the animal reacts, you are too close.', prov: RING, variants: ['bird', 'distant'] },
   { id: 'trail', mark: { ground: true }, label: 'the trail', short: 'trail', role: 'Visitors use it: tripods, poles and dishes stay off it, and you never step back onto it while aiming.', prov: SITE, variants: ['bird', 'flock'] },
   { id: 'brook', label: 'the brook behind you', short: 'brook', role: 'Running water: a background that competes with the call. A quieter position away from it helps more than any gain.', prov: SITE, variants: ['bird'] },
   { id: 'canopy', mark: { as: ['bird'] }, label: 'the woodland edge', short: 'trees', role: 'The trees where the bird calls: their leaves move in the wind, and the edge reflects a little.', prov: SITE, variants: ['bird'] },
   { id: 'flock', label: 'the flock in flight', short: 'flock', role: 'Many birds moving fast across a wide field: a narrow dish cannot follow them; a shotgun or a wider pickup copes better.', moving: true, prov: SITE, variants: ['flock'] },
   { id: 'hedge', label: 'the hedgerow', short: 'hedgerow', role: 'Shelter for birds — and the far edge of the open ground.', prov: SITE, variants: ['flock'] },
-  { id: 'animal', label: 'a large animal, far off', short: 'animal', role: 'A bison’s low, deep call from far away: little help from a small dish at such long wavelengths. Never approach to shorten the distance — and from a bear or a wolf, 70 m would be too close.', prov: SITE, variants: ['distant'] },
+  { id: 'animal', label: 'a large animal, far off', short: 'animal', role: 'A bison’s low, deep call comes from far away, and a small dish gives little help at such long wavelengths. Never approach to shorten the distance — and from a bear or a wolf, 70 m would be too close.', prov: SITE, variants: ['distant'] },
 ];
 
 const REGIONS: RadiatingRegion[] = [

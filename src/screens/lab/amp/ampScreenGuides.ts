@@ -31,11 +31,11 @@ const STRIP = 'Use the strip under the title to move between steps and modules. 
 
 export const AMP_HOME_GUIDE: ScreenGuide = {
   intro: {
-    learning: 'How an amplifier builds a bigger copy of your signal: the power supply pays, your signal steers, and the load decides what the amplifier must deliver.',
+    learning: 'How an amplifier builds a bigger copy of your signal: the power supply provides the energy, your signal controls it, and the load decides what the amplifier must deliver.',
     start: 'Tap a module’s name in the MODULE MAP to read what it covers. New to amplifiers? Tap START · MODULE 1 › and take the modules in order.',
   },
   seeing: [
-    'You’re on the Amplifier Principles Lab menu. Its first line is the lab in one sentence: the power supply pays, your signal steers.',
+    'You’re on the Amplifier Principles Lab menu. Its first line is the lab in one sentence: what provides the energy, and what controls it.',
     'At the top: your progress line, and a START or RESUME button for your next unfinished module.',
     'Below: the MODULE MAP (✓ on each finished module), ▸ FINAL CHECK: AFTER THE MODULES, SEE WHAT’S LEFT ›, a safety note and RESET LAB PROGRESS.',
   ],
@@ -54,25 +54,25 @@ export const AMP_HOME_GUIDE: ScreenGuide = {
   ],
   teaches: [
     'An amplifier’s output power comes from its power supply, not the input. You’ll also see what load it drives and what each class trades away.',
-    'Vacuum Tube Fundamentals showed one way to amplify. Here the same ideas carry over to transistors, transformers and switching amplifiers.',
+    'The Vacuum Tube Fundamentals lab shows one way to amplify. Here the same ideas carry over to transistors, transformers and switching amplifiers.',
     'The numbers are teaching values from a model amplifier, not bench measurements. The lab explains principles, not repair.',
   ],
   tryThis: [
     'New to amplifiers? Tap START · MODULE 1 › and work through in order. Each module sets up the next.',
     'Tap a module in the MODULE MAP to read its description before you open it.',
-    'Coming back later? Tap SEE WHAT’S LEFT › to find any module, or the final, still to do.',
+    'Coming back later? Tap SEE WHAT’S LEFT › to see which modules you have not finished, and whether the final is done.',
   ],
 };
 
 export const AMP_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'Which of the lab’s ideas you still need to revisit: bias and classes, Class D, supply limits, loads and gain structure.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'WHAT’S LEFT lists the modules you haven’t marked complete, the Final assessment (your best score once you submit) and, last, the CHECK row for Check your understanding.',
-    'LAB COMPLETE appears only when all are done, including a passed check. Finished items fold into one ✓ DONE row; REVIEW ▾ lists them.',
-    'Below: CHECK YOUR UNDERSTANDING, the lab menu’s quiz. You need it passed to complete the lab.',
+    'LAB COMPLETE appears only when everything on the list is done, including the check. Finished items fold into one ✓ DONE row; REVIEW ▾ lists them.',
+    'Below: CHECK YOUR UNDERSTANDING, the lab menu’s quiz. You need to pass it to complete the lab.',
   ],
   control: [
     'Tap a row to open it. The Final assessment row opens Module 8; the Check your understanding row scrolls to the check on this screen.',
@@ -86,8 +86,8 @@ export const AMP_END_GUIDE: ScreenGuide = {
     'If your saved progress can’t be read, the title says YOUR PROGRESS and every row stays listed and open.',
   ],
   teaches: [
-    'The lab’s three questions fit any amplifier you meet: what it does to the signal, what load it sees, and where the energy comes from.',
-    'Amplifier ideas work together when you read an output against its rails, match a class to a job, or judge a load or a gain setting.',
+    'You can ask three questions about any amplifier you meet: what does it do to the signal, what load does it see, and where does the energy come from?',
+    'You use the lab’s ideas together when you read an output against its rails, match a class to a job, or judge a load or a gain setting.',
   ],
   tryThis: [
     'Open the first row on the list and work down in order.',
@@ -103,18 +103,18 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       kind: 'rack',
       guide: {
         intro: {
-          learning: 'An amplifier doesn’t stretch your signal or create energy: it builds a bigger copy, with the input steering and the power supply paying.',
+          learning: 'An amplifier doesn’t stretch your signal or create energy: it builds a bigger copy, with the input in control and the power supply providing the energy.',
           start: 'Make your prediction under PREDICT, THEN TRY. Then raise LEVEL slowly and watch OUTPUT: past about 67% it flips from CLEAN to CLIP and the peaks flatten at the red rail lines.',
         },
         seeing: [
           'INPUT (signal) is on top and OUTPUT (to load) below. The red dashed lines are the rail limits: the furthest the power supply lets the output swing.',
-          'Color shows size, blue near zero to red at the rails. A clipped peak is drawn heavier.',
+          'Color shows the size of the signal, from blue near zero to red at the rails. A clipped peak is drawn heavier.',
           'Readouts: OUTPUT (CLEAN or CLIP) and SUPPLY (energy drawn from the power supply). HEAT, efficiency and load come in later modules.',
         ],
         control: [
           'LEVEL fader (0–100%) sets the input signal. The output is 1.5 times the input, up to the rails.',
           RUN_SLOW,
-          'Scroll below the display for PREDICT, THEN TRY, the SIGNAL PATH figure and an APPLIED COMPARISON; ▸ LEARN MORE holds the three kinds of gain and the watts worked out.',
+          'Scroll below the display for PREDICT, THEN TRY, the SIGNAL PATH figure and an APPLIED COMPARISON; ▸ LEARN MORE explains the three kinds of gain and shows how the watts are worked out.',
           STRIP,
         ],
         changes: [
@@ -123,7 +123,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           'Once clipped, the output stops following the input. The flat tops carry harmonics the input never had, and you hear them as distortion.',
         ],
         teaches: [
-          'An amplifier doesn’t stretch your signal or create energy. It builds a bigger copy: the input steers, the supply pays.',
+          'An amplifier doesn’t stretch your signal or create energy. It builds a bigger copy: the input controls the output, and the supply provides the energy.',
           'Gain comes in three kinds, voltage, current and power, each with its own decibel formula.',
           'A line output can’t drive a speaker on its own. It delivers far too little power, so a power amplifier sits in between.',
         ],
@@ -158,7 +158,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           STRIP,
         ],
         changes: [
-          'Below 15% the device is OFF: no current flows. Above that, current follows the control: the useful region. Above 85% it’s FULLY DRIVEN, and more control changes nothing.',
+          'Below 15% the device is OFF: no current flows. Above that is the useful region: current follows the control. Above 85% it’s FULLY DRIVEN, and more control changes nothing.',
           'The energy always comes from the supply. The device only controls how much of it reaches the load.',
           'Each device names its terminals differently: BJT base, collector, emitter; MOSFET gate, drain, source; tube control grid, plate, cathode.',
         ],
@@ -185,7 +185,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         seeing: [
           'This is a transformer: PRIMARY · Np and SECONDARY · Ns windings on a laminated steel CORE. The changing magnetic field loops around the core.',
           'The input wave sits at the left. The output wave at the right grows or shrinks with the turns ratio.',
-          'Readouts: KIND, RATIO (Np to Ns), Vs and Is: the secondary’s volts and amps when the primary gets 120 V and 1 A.',
+          'Readouts: KIND, RATIO (Np to Ns), Vs and Is (the secondary’s volts and amps when the primary gets 120 V and 1 A).',
         ],
         control: [
           'Np and Ns faders set the turns on each winding: 100 to 1000, in steps of 50.',
@@ -199,7 +199,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         ],
         teaches: [
           'A transformer trades voltage for current and adds no power. Real ones lose a little on the way.',
-          'Transformers earn their place in power supplies, tube amp outputs, 70 V and 100 V speaker lines, and isolation.',
+          'You find transformers in power supplies, tube amp outputs, and 70 V and 100 V speaker lines. They also isolate one circuit from another.',
           'The turns ratio sets it all: voltage by the ratio, current by its inverse, impedance by its square.',
         ],
         tryThis: [
@@ -288,12 +288,12 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       guide: {
         intro: {
           learning: 'How two push-pull devices share one waveform, why too little bias leaves a crossover notch at zero, and why too much bias only adds idle heat.',
-          start: 'At the start HANDOFF reads NOTCH. Open ZERO CROSS to see the flat step, then raise BIAS to 44% and watch it close.',
+          start: 'At the start HANDOFF reads NOTCH. Open ZERO CROSS to see the flat step, then raise BIAS to 44% and watch the step disappear.',
         },
         seeing: [
           'Two devices share the work: INPUT (signal), DEVICE CURRENTS (+ gold solid · − purple dashed) and OUTPUT (to load).',
           'Readouts: HANDOFF (NOTCH, CLEAN or OVERBIAS), IDLE, SUPPLY and HEAT.',
-          'Below: YOUR TASK, and the ZERO CROSS figure, which magnifies the output around zero ×3.2.',
+          'Below: YOUR TASK, and the ZERO CROSS figure, which shows the output around zero magnified ×3.2.',
         ],
         control: [
           'BIAS fader (0–100%) sets the output stage’s bias, which decides how much the two devices overlap.',
@@ -302,14 +302,14 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           STRIP,
         ],
         changes: [
-          'With little bias, each device waits for the signal to pass its threshold, so nothing handles the region around zero: a flat step called crossover distortion.',
+          'With little bias, each device waits for the signal to pass its threshold, so neither device conducts near zero. That leaves a flat step in the wave, called crossover distortion.',
           'More bias makes both devices conduct around zero. From 44%, the notch is gone.',
-          'Bias also raises idle current and supply draw. From 84% HANDOFF reads OVERBIAS and IDLE turns gold at 8.1%, just past YOUR TASK’s 8% ceiling.',
+          'Bias also raises idle current and supply draw. From 84%, HANDOFF reads OVERBIAS and IDLE turns gold at 8.1%, just past YOUR TASK’s 8% ceiling.',
         ],
         teaches: [
           'In push-pull, each device handles one half of the wave. Crossover distortion comes from the gap where they hand over.',
           'The notch matters most at low levels, where it’s a large part of the signal.',
-          'That’s the Class AB idea: just enough bias to close the gap, and no more.',
+          'The Class AB idea is to use just enough bias to close the gap, and no more.',
         ],
         tryThis: [
           'At the start (10%), HANDOFF reads NOTCH. Open ZERO CROSS and find the flat step.',
@@ -327,7 +327,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       kind: 'rack',
       guide: {
         intro: {
-          learning: 'How Classes A, B, AB and C each trade efficiency, heat and distortion, why AB is the analog workhorse, and why Class C suits radio, not audio.',
+          learning: 'How Classes A, B, AB and C each balance efficiency, heat and distortion, why AB is the analog workhorse, and why Class C suits radio, not audio.',
           start: 'With CLASS on Class A and LEVEL at 80%, read EFFIC. Then switch CLASS to B and compare EFFIC. and DISTORT. Then pick AB and raise AB BIAS.',
         },
         seeing: [
@@ -343,20 +343,20 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           STRIP,
         ],
         changes: [
-          'A: one device conducts all 360°. With no signal IDLE CURRENT stays 100%, heat high: low efficiency.',
-          'B: each device ideally conducts half the cycle (180°). CONDUCT. reads 165°, as each needs a small turn-on voltage; that gap is the NOTCH. Idle 0%, more efficient.',
-          'AB: more AB BIAS overlaps the devices past zero: the notch closes, idle rises.',
-          'C: pulses ring a tuned circuit into a sine, only near its tuning.',
+          'A: one device conducts all 360°. IDLE CURRENT is 100% even with no signal, so heat is high and efficiency low.',
+          'B: each device ideally conducts 180°. CONDUCT. reads 165°, as each needs a turn-on voltage; that gap is the NOTCH. Idle is 0%, so B wastes less.',
+          'AB: more AB BIAS makes both conduct near zero. The notch closes; idle rises.',
+          'C: pulses make a tuned circuit ring as a sine, only near its tuned frequency.',
         ],
         teaches: [
-          'Each class trades efficiency, heat and distortion. There is no “best” class.',
+          'Each class balances efficiency, heat and distortion differently. There is no “best” class.',
           'AB is the workhorse of analog power amplifiers: it closes B’s notch for a little idle current. Class C rings at one tuned frequency, so it suits radio, not audio.',
           'Efficiency figures are theoretical maxima or illustrative values, never guarantees.',
         ],
         tryThis: [
           'Class A at the start (LEVEL 80%): EFFIC. reads 16%. Switch CLASS to B: 48%, and DISTORT. reads NOTCH. Both are illustrative figures at this level, not specs.',
           'Pick AB and raise AB BIAS from 0% to 50%: DISTORT. turns CLEAN and CONDUCT. rises from 165° to 190°.',
-          'Pick C and set TUNE to 1.05×: DISTORT. reads DETUNED. Back at 1.00× it reads CLEAN.',
+          'Pick C and set TUNE to 1.05×: DISTORT. reads MISTUNED. Back at 1.00× it reads CLEAN.',
         ],
       },
     },
@@ -385,13 +385,13 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           STRIP,
         ],
         changes: [
-          'Where the audio is above the carrier, the switch goes high; below it, low. Only two levels exist, so the audio lives in the pulse widths.',
+          'Where the audio is above the carrier, the switch goes high; below it, low. Only two levels exist, so the widths of the pulses carry the audio.',
           'Louder audio swings the widths further: AT PEAK rises as AT TROUGH falls. Silence sits at 50% for both.',
           'The output filter averages the pulses. That short-term average follows the audio, and it’s what reaches the loudspeaker.',
         ],
         teaches: [
-          'A switching amplifier turns audio into pulses, then a filter turns them back into a wave: pulse-width modulation.',
-          'Class D isn’t digital and isn’t a bigger Class C. Its output is analog audio recovered by a filter.',
+          'A switching amplifier uses pulse-width modulation to turn audio into pulses. Then a filter turns them back into a wave.',
+          'Class D isn’t digital, and it isn’t a more powerful version of Class C. Its output is analog audio recovered by a filter.',
           'Its devices are only ever fully on or fully off, never held halfway, which is why Class D wastes so little power as heat.',
         ],
         tryThis: [
@@ -411,7 +411,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         },
         seeing: [
           'A half-bridge: +RAIL and −RAIL, a HIGH SIDE and a LOW SIDE device meeting at the switching node, then L and C (the output filter’s inductor and capacitor) and the LOAD speaker, returning to 0 V.',
-          'One switching period is drawn over the node wire. Its high part is the high side’s share at the peak.',
+          'One switching period is drawn over the node wire. Its high part shows how long the high side is on at the audio peak.',
           'Readouts: AT PEAK, TO LOAD (share of supply power reaching the speaker) and AS HEAT (share lost).',
         ],
         control: [
@@ -423,10 +423,10 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         changes: [
           'The high side ties the node to +rail, the low side to −rail, never both at once. If both were on, the rails would short through them.',
           'Higher LEVEL widens the high side’s on-time at the peak, so AT PEAK rises.',
-          'At low level, the fixed losses are most of what the supply pays for, so TO LOAD falls and AS HEAT rises.',
+          'At a low LEVEL, the fixed losses take a bigger share of the supply’s power, so TO LOAD falls and AS HEAT rises.',
         ],
         teaches: [
-          'Class D runs cool but never at 100%: real switches have resistance, take time to switch and need gate drive, and the filter loses a little too.',
+          'Class D runs cool but never at 100% efficiency: real switches have resistance, take time to switch and need gate drive, and the filter loses a little too.',
           'Efficiency drops at low output, because the fixed losses stay while the useful power shrinks.',
           'Dead time, a short gap with both switches off, keeps the rails from shorting through them.',
         ],
@@ -449,9 +449,9 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           start: 'At 8 Ω, raise LEVEL until STATE turns V-CLIP and the peaks flatten at the rails. Then switch LOAD to 2 Ω and watch I-LIMIT flatten them below the rails.',
         },
         seeing: [
-          'INPUT (signal) and OUTPUT (to load) against red dashed working rails. Faint outer lines show the idle rails once they sag; current limiting adds a gold dashed ceiling.',
+          'INPUT (signal) and OUTPUT (to load) against red dashed rails. If they sag, faint outer lines show the idle level; current limiting adds a gold dashed ceiling.',
           'Readouts: STATE (CLEAN, V-CLIP, I-LIMIT or PROTECT), RAILS, OUTPUT (volts rms), CURRENT (amps rms) and POWER (watts).',
-          'The numbers are a teaching example: ±40 V rails, a current limit of 12.7 A peak (9 A rms on a clean sine), 13 A protection.',
+          'The numbers are a teaching example: ±40 V rails, a current limit of 12.7 A peak (9 A rms on a clean sine) and protection at 13 A rms.',
         ],
         control: [
           'LEVEL fader sets the drive. RAIL fader sets the nominal rails, ±12 V to ±40 V.',
@@ -461,17 +461,17 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         ],
         changes: [
           'Too much drive into 8 Ω and the peaks flatten at the rails: voltage clipping.',
-          'Current draw sags a linear supply’s rails, so clipping starts below the nominal figure. A switch-mode supply holds up better.',
-          'Into 2 Ω the output stage hits its current limit before the rails, so the peaks flatten below them. Past 13 A of demand, protection mutes the output.',
+          'Current draw makes a linear supply’s rails sag, so clipping starts below the nominal figure. A switch-mode supply holds up better.',
+          'Into 2 Ω the output stage hits its current limit before the rails, so the peaks flatten below them. If the load asks for 13 A rms or more, protection mutes the output.',
         ],
         teaches: [
           'Every amplifier runs out of voltage or current somewhere, and each limit leaves a different shape on the waveform.',
           'Lower impedance draws more current for the same voltage: I = V ÷ R, and P = Vrms² ÷ R.',
-          'Clipping isn’t harmless, and real amplifiers hold lethal voltage inside.',
+          'Clipping isn’t harmless. Real amplifiers hold lethal voltage inside.',
         ],
         tryThis: [
           'At 8 Ω, raise LEVEL: STATE turns V-CLIP at 75%, with RAILS sagged to ±37 V.',
-          'Switch LOAD to 2 Ω: I-LIMIT from 51% at 9.0 A. Push on: the flattened wave reads up to 10.5 A, then PROTECT from 74%.',
+          'Switch LOAD to 2 Ω: STATE turns I-LIMIT at LEVEL 51%, with CURRENT at 9.0 A. Keep raising LEVEL: CURRENT climbs to 10.5 A as the wave flattens, then STATE turns PROTECT at 74%.',
           'Back at 8 Ω, pick Switch-mode supply: clipping now starts at 79%, because its rails sag less.',
         ],
       },
@@ -486,7 +486,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       guide: {
         intro: {
           learning: 'Gain structure: distortion starts at the first stage to clip, turning the amp down can’t undo it, and AMP IN sets sensitivity, not watts.',
-          start: 'With all three faders at 50%, read VERDICT. Then raise SOURCE to 63% and lower AMP IN, and watch whether VERDICT changes.',
+          start: 'With all three faders at 50%, read VERDICT. Then raise SOURCE to 63% and read it again. Now lower AMP IN and see whether VERDICT changes.',
         },
         seeing: [
           'The chain: SOURCE → MIXER / DSP → AMP INPUT → AMP OUTPUT (rails) → SPEAKER. Meters under SOURCE, MIXER / DSP and AMP OUTPUT read % of clip.',
@@ -505,8 +505,8 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         ],
         teaches: [
           'Gain structure means every stage runs at a healthy level, with headroom left for peaks.',
-          'The upstream-clipping trap: the sound turns harsh while the amp’s CLIP light stays dark.',
-          'Real amplifiers carry lethal voltage and stored charge. Never short an output, or tie two outputs together.',
+          'The upstream-clipping trap: an earlier stage clips, so the sound turns harsh while the amp’s CLIP light stays dark.',
+          'Real amplifiers carry lethal voltage and stored charge. Never short an output, and never tie two outputs together.',
         ],
         tryThis: [
           'At the start (all 50%), the meters read 80%, 64% and 51% of clip, and VERDICT reads HEALTHY.',
@@ -520,12 +520,12 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       kind: 'read',
       guide: {
         intro: {
-          learning: 'How speaker loads add in parallel and series, how load sets current and power, and what bridging really does to the load.',
+          learning: 'How speaker loads combine in parallel and in series, how load sets current and power, and what bridging really does to the load.',
           start: 'With two 8 Ω cabinets in Parallel, the load builder reads Ztotal ≈ 4.00 Ω. Tap + 8 Ω once more and watch the warning appear.',
         },
         seeing: [
-          'This page is three worked tools: the speaker-load builder, power and current, and bridged operation. The next page carries on with loudness, risk and spec sheets.',
-          'Every figure is a resistive teaching example. A real speaker’s impedance changes with frequency, so its load moves around the nominal figure.',
+          'This page has three tools: the speaker-load builder, power and current, and bridged operation. The next page carries on with loudness, risk and spec sheets.',
+          'Every figure is a teaching example that treats the speaker as a plain resistor. A real speaker’s impedance changes with frequency, so its load moves around the nominal figure.',
         ],
         control: [
           'Load builder: Parallel or Series. + 16 Ω, + 8 Ω or + 4 Ω adds a cabinet (up to four); CLEAR starts again.',
@@ -534,15 +534,15 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         ],
         changes: [
           'Cabinets in parallel lower the total impedance; in series they raise it. Below the amp’s 4 Ω minimum, expect protection, limiting or heat.',
-          'Halve the load and the current doubles at the same voltage. Bridging doubles the voltage, but each channel sees half the load.',
+          'Halve the load’s impedance and the current doubles at the same voltage. Bridging doubles the voltage, but each channel sees half the impedance.',
         ],
         teaches: [
-          'How working engineers read speaker loads and bridge mode.',
-          'Why minimum-load ratings exist: a lower load draws more current and runs the amplifier hotter.',
+          'How engineers work out speaker loads, and what bridge mode asks of the amplifier.',
+          'Why minimum-load ratings exist: a lower impedance draws more current and runs the amplifier hotter.',
         ],
         tryThis: [
-          'Two 8 Ω in parallel read Ztotal ≈ 4.00 Ω, within the minimum. Tap + 8 Ω: 2.67 Ω, and the warning appears.',
-          'In POWER AND CURRENT pick 4 Ω: 7.08 A and 200 W, against 3.54 A and 100 W at 8 Ω. Same voltage, half the load, double the current.',
+          'Two 8 Ω cabinets in parallel read Ztotal ≈ 4.00 Ω, right at the amp’s minimum. Tap + 8 Ω: 2.67 Ω, and the warning appears.',
+          'In POWER AND CURRENT pick 4 Ω: 7.08 A and 200 W, against 3.54 A and 100 W at 8 Ω. At the same voltage, half the impedance draws double the current.',
         ],
       },
     },
@@ -551,21 +551,21 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       kind: 'read',
       guide: {
         intro: {
-          learning: 'Why twice the power is only about 3 dB louder, how clipping endangers loudspeakers, and how to read a rack and a power rating.',
+          learning: 'Why twice the power is only about 3 dB louder, how clipping endangers loudspeakers, and how to inspect a rack and read a power rating.',
           start: 'The power ratio starts at 2.00×: read the dB it gives. Then slide it to 10× and compare.',
         },
         seeing: [
-          'This page is four worked tools: watts and loudness, clipping risk, a rack inspection and a specification decoder.',
+          'This page has four parts: watts and loudness, clipping risk, a rack inspection and a specification decoder.',
           'Every figure is a teaching example; a real rating only means something with its test conditions.',
         ],
         control: [
           'Watts: slide the Power ratio P2 ÷ P1 from 0.25× to 10×.',
-          'Inspection: pick a Rack, then the finding you see. Decoder: pick a Sheet, check what’s missing, then tap CHECK.',
+          'Inspection: pick a Rack, then the finding you see. Decoder: pick a Sheet, mark what’s missing, then tap CHECK.',
           'At the end: CHECK YOURSELF questions, the TAKEAWAY and MARK COMPLETE ›.',
         ],
         changes: [
           'Twice the power is only about +3 dB. Roughly ten times the power sounds about twice as loud.',
-          'A rating without its load, bandwidth and distortion figure leaves gaps the decoder marks.',
+          'A rating is incomplete without its load, bandwidth and distortion figure. The decoder marks what is missing.',
         ],
         teaches: [
           'A power rating means little without its test conditions, such as the load it was measured into.',
@@ -586,7 +586,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       kind: 'rack',
       guide: {
         intro: {
-          learning: 'What each amplifier fault looks like: where the flat tops sit against the rails tells clipping, current limiting, sag, crossover and protection apart.',
+          learning: 'What each amplifier fault looks like, and how the shape of the output tells clipping, current limiting, sag, crossover distortion and protection apart.',
           start: 'Find the flat tops in the OUTPUT picture: at the rail lines, below them, or inside faint outer lines. Then tap the reading that matches.',
         },
         seeing: [
@@ -595,7 +595,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           'Below are eight possible readings to choose from.',
         ],
         control: [
-          'Tap the reading you see. You get one pick per picture, then the evidence explains it.',
+          'Tap the reading you see. You get one pick per picture. Then the Evidence line explains the answer.',
           'NEXT WAVEFORM › moves on. After the last picture, REPEAT THE ROUND › starts again.',
           RUN_SLOW,
           STRIP,
@@ -611,8 +611,8 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           'A clean output doesn’t reveal the class: filtered Class D and a clean linear amp look alike.',
         ],
         tryThis: [
-          'Before you tap, check where the flat tops sit: at the rail lines, below them, or inside faint outer lines.',
-          'Finish every picture. The round ends with your score and, if some fooled you, the modules to revisit.',
+          'Before you tap, look for flat tops. If you see any, check where they sit: at the rail lines, below them, or inside faint outer lines.',
+          'Finish every picture. The round ends with your score and, if you missed more than two, the modules to revisit.',
         ],
       },
     },
@@ -621,7 +621,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       kind: 'read',
       guide: {
         intro: {
-          learning: 'Which amplifier class suits which job, and why: the brief decides, whether it asks for efficiency, low-level linearity or one tuned frequency.',
+          learning: 'Which amplifier class suits which job, and why: the brief decides, whether it asks for efficiency, low distortion at low levels or one tuned frequency.',
           start: 'Read the job in 2 · CHOOSE AN AMPLIFIER and decide what the brief needs most. Then tap a class and read why it is or isn’t defensible.',
         },
         seeing: [
@@ -634,7 +634,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           STRIP,
         ],
         changes: [
-          'The brief decides, not the class letter: efficiency for batteries and touring, low-level linearity for a desk monitor, one tuned frequency for radio.',
+          'The brief decides, not the class letter: efficiency for batteries and touring, low distortion at low levels for a studio monitor, one tuned frequency for radio.',
           'Each myth answer shows the correction and the detail behind it.',
         ],
         teaches: [
@@ -653,11 +653,11 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       kind: 'rack',
       guide: {
         intro: {
-          learning: 'Why a whole amplifier system falls short of clean operation, and the six things to check: signal, load, connections, heat, headroom and operating mode.',
+          learning: 'Why a whole amplifier system may not run cleanly, and the six things to check: signal, load, connections, heat, headroom and operating mode.',
           start: 'Read FAULT and HEAT first. Then open SETUP and compare each setting with the brief, and tap SCORE THIS CONFIGURATION to see which of the six dimensions still fall short.',
         },
         seeing: [
-          'INPUT (signal) and OUTPUT (to load) against the rails. A hot SOURCE arrives already flat-topped.',
+          'INPUT (signal) and OUTPUT (to load) against the rails. With SOURCE set too high, the signal arrives already flat-topped.',
           'Readouts: OUTPUT (share of full), FAULT (the main problem, or NONE), HEAT, LOAD and SCORE.',
           'Below: the brief, the fault banner, SCORE THIS CONFIGURATION and the result for six dimensions.',
         ],
@@ -668,12 +668,12 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           STRIP,
         ],
         changes: [
-          'The rig arrives misconfigured: a hot source, a 2 Ω load on a 4 Ω amplifier, and blocked vents. They trap heat, enough to trip thermal limiting at 4 Ω.',
+          'The rig arrives misconfigured: SOURCE set too high, a 2 Ω load on a 4 Ω amp, and blocked vents that trap enough heat to trip thermal limiting even at 4 Ω.',
           'A lower SOURCE stops upstream clipping, and 8 Ω or 4 Ω meets the load rating. Bridging is no fix: each channel then sees half the impedance, a heavier load.',
           'The target: clean output between 50% and 85% of full, with no load, thermal or connection faults.',
         ],
         teaches: [
-          'Why a system falls short of clean operation, and which cause to check first.',
+          'Why a system may not run cleanly, and which cause to check first.',
           'The six things to check: signal, load, connections, heat, headroom and operating mode.',
           'Fixing one fault can uncover the next: correct the load, and the upstream clipping shows up.',
         ],
@@ -689,12 +689,12 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
       kind: 'read',
       guide: {
         intro: {
-          learning: 'Whether the lab’s ideas hold together for you: bias and classes, Class D, supply limits, loads and gain structure, and which idea needs another look.',
+          learning: 'How well you know the lab’s main ideas (bias and classes, Class D, supply limits, loads and gain structure), and which one needs another look.',
           start: 'Answer all 12 questions in 5 · FINAL ASSESSMENT, then tap SUBMIT FINAL. Read why each answer is right, then open a NEEDS REVIEW item.',
         },
         seeing: [
           '5 · FINAL ASSESSMENT: 12 questions drawn from a larger pool. A retake draws a different set.',
-          '6 · COMPLETION SUMMARY: every module (✓ when complete), the checks you answered right, NEEDS REVIEW, and your latest and best FINAL score.',
+          '6 · COMPLETION SUMMARY: every module (✓ when complete), the checks you got right on the first pick, NEEDS REVIEW, and your latest and best FINAL score.',
         ],
         control: [
           'Pick an answer for every item. SUBMIT FINAL unlocks once all are answered.',
@@ -707,7 +707,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
           'Your best result is kept: a weaker retake never lowers it.',
         ],
         teaches: [
-          'How the lab’s ideas connect: bias and class, supply and load limits, and gain structure, each tied to what you see on the waveform and hear in the sound.',
+          'How the lab’s ideas connect: bias and class, supply and load limits, and gain structure, each tied to what you see on the waveform.',
         ],
         tryThis: [
           'Answer all 12 and submit, then open one NEEDS REVIEW item to revisit its module.',

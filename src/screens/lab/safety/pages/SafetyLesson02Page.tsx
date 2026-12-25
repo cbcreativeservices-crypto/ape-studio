@@ -92,7 +92,7 @@ export function exposureBezel(dose: DoseResult, plan: Plan): BezelItem[] {
       tint: r?.status === 'unmeasured' ? colors.amber : undefined,
       caption: 'its share',
     },
-    { k: 'ALLOWED', kNarrow: 'ALLOW.', ...timeCell(allowed), vA11y: s && allowed !== '—' ? `At ${fmtDba(s.dBA)} the model allows ${allowed} for 100%` : 'No allowed time for this segment', caption: 'time for 100%' },
+    { k: 'ALLOWED', kNarrow: 'ALLOW.', ...timeCell(allowed), vA11y: s && allowed !== '—' ? `At ${fmtDba(s.dBA)} the model allows ${allowed} for 100% of the daily dose` : 'The model cannot give an allowed time here', caption: 'time for 100%' },
     { k: 'DAY', ...timeCell(fmtTime(dose.totalHours)), vA11y: `The day adds up to ${fmtTime(dose.totalHours)}` },
   ];
 }
@@ -100,7 +100,7 @@ export function exposureBezel(dose: DoseResult, plan: Plan): BezelItem[] {
 /** The day in words (free play, and the drawing's spoken summary). */
 export function dayLine(dose: DoseResult): string {
   if (!dose.ok) return `No total: ${dose.message}`;
-  if (dose.segments.length === 0) return 'No segments yet: the planner shows nothing to add.';
+  if (dose.segments.length === 0) return 'No segments yet, so there is nothing to add up.';
   const parts = dose.segments.map((s) =>
     s.status === 'unmeasured'
       ? `${s.label}, level unknown, ${fmtTime(s.hours)}`
@@ -156,7 +156,7 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
               <LabChip key={s.id} label={`${i + 1} · ${s.label}`} selected={s.id === plan.selected} onPress={() => { picked(); setPlan((p) => select(p, s.id)); }} />
             ))}
           </View>
-          <Text style={styles.trayHead}>{full ? `ADD A SEGMENT · THE DAY HOLDS ${MAX_SEGMENTS}` : 'ADD A SEGMENT AT THE END OF THE DAY'}</Text>
+          <Text style={styles.trayHead}>{full ? `THE DAY IS FULL · IT HOLDS ${MAX_SEGMENTS} SEGMENTS` : 'ADD A SEGMENT AT THE END OF THE DAY'}</Text>
           <View style={styles.chipRow}>
             {PRESETS.map((p) => (
               <LabChip key={p.id} label={`${p.label} ${fmtDba(p.dBA)} · ${fmtTime(p.hours)}`} selected={false} onPress={() => setPlan((q) => addPreset(q, p.id))} />
@@ -234,7 +234,7 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
       valueLabel: unmeasured ? 'UNMEAS.' : 'KNOWN',
       valueA11y: unmeasured ? 'UNMEASURED' : 'KNOWN',
       options: [
-        { id: 'known', label: 'KNOWN', blurb: 'The selected segment has a declared level.' },
+        { id: 'known', label: 'KNOWN', blurb: 'The level of the selected segment is known.' },
         { id: 'unmeasured', label: 'UNMEASURED', blurb: STATE.partial?.caption },
       ],
       selectedId: sel ? (unmeasured ? 'unmeasured' : 'known') : null,
@@ -326,7 +326,7 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
                     s.status === 'unmeasured'
                       ? `level unknown, ${fmtTime(s.hours)}. Not counted as zero.`
                       : s.status === 'below_model'
-                        ? `below ${MODEL_MIN_DBA} dBA, ${fmtTime(s.hours)}. Below the model’s range: no modeled dose, not “no risk”.`
+                        ? `below ${MODEL_MIN_DBA} dBA, ${fmtTime(s.hours)}. That is below the model’s range, so the model counts no dose. It does not mean “no risk”.`
                         : `${fmtDba(s.dBA)} for ${fmtTime(s.hours)}. The model allows ${fmtTime(s.allowedHours ?? 0)}, so this is ${fmtPct(s.pct)}.`
                   }`}
                 </Text>
@@ -334,7 +334,7 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
             ) : (
               <Text style={partStyles.p}>{dayLine(dose)}</Text>
             )}
-            {dose.ok && dose.segments.length ? <Text style={styles.total}>{`TOTAL ${fmtPct(dose.totalPct)}${dose.partial ? ' · PARTIAL' : ''}. Below 100% never means harmless.`}</Text> : null}
+            {dose.ok && dose.segments.length ? <Text style={styles.total}>{`TOTAL ${fmtPct(dose.totalPct)}${dose.partial ? ' · PARTIAL' : ''}. A total below 100% never means harmless.`}</Text> : null}
           </Section>
           <SafetyReading L={L} intro={SIM.intro} controls={SIM.controls} />
           <SafetyLessonEnd L={L} anchor="sa.02.checks" answers={answers} allRight={allRight} onPick={pick} goalLeft={goalReached || ctx.isDone ? null : simGoalLine(WALK, walkState)} />

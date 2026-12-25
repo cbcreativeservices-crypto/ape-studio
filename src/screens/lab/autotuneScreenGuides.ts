@@ -37,12 +37,12 @@ export const AUTOTUNE_SCREEN_GUIDES: Record<AutotuneScreenId, ScreenGuide> = {
       // AUT-04 (owner 2026-11-15, "build waves 1 thru 3"): how to read the marks first, a silent step, play second.
       // In the code GRAY is the note as sung and the GRIDLINE is the right note (the target).
       learning: 'Each row is one sung note: gray is the note as sung; its amber curve bends toward the gridline, the right note. AMOUNT sets how far, SPEED how fast.',
-      start: 'Slide AMOUNT to OFF and watch each amber curve lie on its gray line, then back to 100% and watch it bend onto the gridline. Then tap PLAY and switch SPEED to hear snap and glide.',
+      start: 'Slide AMOUNT to OFF and watch each amber curve lie on its gray line, then back to 100% and watch it bend onto the gridline. Then tap PLAY and switch SPEED to hear the snap and the glide.',
     },
     seeing: [
       'The cents grid has one vertical line per semitone, note names along the top. A cent is 1/100 of a semitone. Each row is one note of a six-note demo melody, sung out of tune on purpose.',
       'The gray line is the pitch as sung (−45¢ is the worst error). The amber curve is the corrected pitch; time runs down each row.',
-      'Readouts: AMOUNT, SPEED, NOTE (playing now) and ENDS (where the 45¢-flat note finishes).',
+      'Readouts: AMOUNT, SPEED, NOTE (playing now) and ENDS (how far off pitch the 45¢-flat note ends).',
     ],
     control: [
       'Slide the AMOUNT fader to set how far each note is pulled toward its line, from OFF to 100%. Every curve re-bends as you slide.',
@@ -61,7 +61,7 @@ export const AUTOTUNE_SCREEN_GUIDES: Record<AutotuneScreenId, ScreenGuide> = {
       'The demo singer is a steady tone generator, not a voice, so here you hear the snap itself.',
     ],
     tryThis: [
-      'Slide AMOUNT all the way left until it reads OFF. The amber curves lie dashed on the gray lines and ENDS reads 45¢: no correction at all.',
+      'Slide AMOUNT all the way left until it reads OFF. The amber curves turn into dashed lines on top of the gray lines, and ENDS reads 45¢: no correction at all.',
       'Back at 100%, pick SLOW — GLIDE: ENDS reads 3¢, because the note ends before the glide is done. Pick FAST — SNAP: ENDS reads 0¢.',
       'Tap PLAY on FAST — SNAP at 100%, then switch to SLOW — GLIDE. Listen to the hard snap turn into a gentle drift onto pitch.',
     ],
@@ -93,7 +93,7 @@ export const AUTOTUNE_SCREEN_GUIDES: Record<AutotuneScreenId, ScreenGuide> = {
       'Why a cent is a ratio, not a fixed number of hertz: the same cent error is a different hertz gap at every pitch.',
     ],
     tryThis: [
-      'Read the PRO TIP about OFF → 50% → 100%. Then on EXPLORE, light PLAY and move AMOUNT: each change plays the melody again.',
+      'Read the PRO TIP about sliding AMOUNT from OFF to 50% to 100%. Then on EXPLORE, tap PLAY so it lights, and move AMOUNT: each change plays the melody again.',
       'Read the mistake about short notes. Then on EXPLORE set 100% and SLOW — GLIDE: ENDS reads 3¢, because the glide hasn’t finished.',
     ],
   },
@@ -111,10 +111,10 @@ export const AUTOTUNE_SCREEN_GUIDES: Record<AutotuneScreenId, ScreenGuide> = {
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
-      'Use the tabs under the title to go back to LEARN or EXPLORE at any time; a right answer stays right.',
+      'Use the tabs under the title to go back to LEARN or EXPLORE at any time; a question you got right stays marked right.',
     ],
     changes: [
-      'Each right answer locks its card green.',
+      'Each card turns green and locks once you answer it right.',
       'Get all four right and the check is passed.',
     ],
     teaches: [

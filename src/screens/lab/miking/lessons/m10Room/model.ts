@@ -75,7 +75,7 @@ export const M10_ZONES: DocumentedZone[] = [
     box: { min: { x: -5000, y: yAt(2200), z: -450 }, max: { x: 9000, y: yAt(300), z: 450 }, prov: ill('"in front of the drum kit": within 45 cm either side of the kick’s axis is the lab’s tolerance') },
     drawn: { side: { u0: KICK_FRONT.x + 1000, u1: KICK_FRONT.x + 2000, v0: yAt(1450), v1: yAt(550) }, top: { u0: KICK_FRONT.x + 1000, u1: KICK_FRONT.x + 2000, v0: -450, v1: 450 } },
     start: pose(FRONT_LDC),
-    tendency: 'A front-of-kit picture with more of the kick; moving it over the kit tends to bring more cymbals. A model-specific starting point — check this mic’s own manual.',
+    tendency: 'A front-of-kit picture with more of the kick; moving the mic over the kit tends to bring more cymbals. A model-specific starting point — check this mic’s own manual.',
     checks: ['Its FACE toward the kit (a side-address mic)', 'The stand clear of walkways and the kit', 'Kick and snare body against the cymbals'],
   },
   {
@@ -133,13 +133,13 @@ export const M10_ZONES: DocumentedZone[] = [
     box: { min: { x: -5000, y: yAt(1800), z: -500 }, max: { x: 9000, y: yAt(1200), z: 500 }, prov: ill('in front of the kit, about head height (1.2–1.8 m, within 50 cm of the kick’s axis; drawing defaults)') },
     drawn: { side: { u0: TRIAL_B.x - 200, u1: TRIAL_B.x + 200, v0: yAt(1800), v1: yAt(1200) }, top: { u0: TRIAL_B.x - 200, u1: TRIAL_B.x + 200, v0: -500, v1: 500 } },
     start: pose(TRIAL_B),
-    tendency: 'Farther out tends to bring more of the room — reflections and decay — and less direct kit. Whether that helps depends on this room: farther is not always better.',
+    tendency: 'Moving farther out tends to bring more of the room — reflections and decay — and less direct kit. Whether that helps depends on this room: farther is not always better.',
     checks: ['Only the distance changed since spot A', 'Early reflections and decay against direct sound', 'Spill from other players, or the PA when live'],
   },
   {
     id: 'rm.corner',
     label: 'Far out, in a front corner of the room',
-    band: 'One production example, not a rule: a pair about 4.6 m (15 ft) from the kit, in the room’s corners — drawn here about 30 cm from both walls.',
+    band: 'One production example, not a rule: a pair about 4.6 m (15 ft) from the kit, in the room’s corners. Here each mic is drawn about 30 cm from the two nearest walls.',
     kind: 'sourced',
     src: 'UA-STEREO',
     quote: 'an ambient pair about 15 feet away in the corners of the room',
@@ -175,7 +175,7 @@ export const M10_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 30, prov: ill('"facing down": within 30° of straight down') },
     drawn: { side: { u0: OVER_LDC.x - 150, u1: OVER_LDC.x + 150, v0: OVER_LDC.y - 160, v1: OVER_LDC.y + 160 }, top: { u0: OVER_LDC.x - 150, u1: OVER_LDC.x + 150, v0: OVER_LDC.z - 150, v1: OVER_LDC.z + 150 } },
     start: { p: OVER_LDC, az: 0, el: -90 },
-    tendency: 'More cymbals than the front position, from the same mic. Compare a modest move in front with raising it over the kit.',
+    tendency: 'More cymbals than the front position, from the same mic. Compare a small move of the mic in front of the kit with raising it over the kit.',
     checks: ['A secured, counterweighted boom, clear of the player’s head', 'Its face toward the kit', 'Cymbals against drums'],
   },
 ];

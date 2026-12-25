@@ -62,8 +62,8 @@ function zonesFor(g: HarpGeom, pre: 'hp' | 'lv', S: '' | 'L'): DocumentedZone[] 
         top: { u0: M.x + g.n[0] * 450, u1: M.x + g.n[0] * 750, v0: -700, v1: 700 },
       },
       start: aimedAt(front, M),
-      tendency: 'A defined, practical single view — one register or the board’s resonance can stand out. Move it a little in height and sideways while the harpist plays the whole range.',
-      checks: ['Clear of the harpist’s hands, the strings and their sight line', 'Bass, treble and glissandi all present?', 'The stand’s feet clear of the pedals'],
+      tendency: 'A clear, practical view from one mic, but one register or the board’s resonance can stand out. Move it a little in height and sideways while the harpist plays the whole range.',
+      checks: ['Clear of the strings and of the harpist’s hands and sight line', 'Bass, treble and glissandi all present?', 'The stand’s feet clear of the pedals'],
     },
     {
       id: `${pre}.pillar`,
@@ -84,7 +84,7 @@ function zonesFor(g: HarpGeom, pre: 'hp' | 'lv', S: '' | 'L'): DocumentedZone[] 
         top: { u0: g.crown.c[0] - 300 * k, u1: g.crown.c[0] + 500 * k, v0: -650, v1: 650 },
       },
       start: aimedAt({ x: crownTop.x + 160 * k, y: crownTop.y - 90, z: 280 }, v3(g.boardAt(0.55))),
-      tendency: 'Detail without aiming at the boomy middle of the board — more of the upper strings, and it can pull the harp forward in the picture. Bring it up only as far as the music needs.',
+      tendency: 'Detail without aiming at the boomy middle of the board — more of the upper strings, and it can pull the harp forward in the mix. Bring it up only as far as the music needs.',
       checks: ['A secure stand: nothing swings over the harp or the harpist’s head', 'Clear of the neck and the crown', 'How far forward it pulls the harp in the mix'],
     },
     {
@@ -107,13 +107,13 @@ function zonesFor(g: HarpGeom, pre: 'hp' | 'lv', S: '' | 'L'): DocumentedZone[] 
         top: { u0: -1150, u1: -420 * k, v0: 250, v1: 800 },
       },
       start: aimedAt({ x: -760, y: -1480, z: 470 }, v3(g.boardAt(0.5))),
-      tendency: 'A gentler spot than the pillar — when the pillar view sounds too forward or bright.',
+      tendency: 'A gentler spot than the pillar, for when the pillar view sounds too forward or bright.',
       checks: ['A secure stand and boom: never over the harpist’s head', 'Clear of the harpist’s sight line and arms'],
     },
     {
       id: `${pre}.pair`,
       label: 'About 30 cm from the soundboard (an upper and a lower spot)',
-      band: 'Start each of two cardioids about 30 cm (12 in) from the soundboard, one toward its upper half and one lower, from beside the strings — and bring the upper one up a little more.',
+      band: 'Start each of two cardioids about 30 cm (12 in) from the soundboard, one toward its upper half and one lower, from beside the strings — and set the upper mic a little louder than the lower one.',
       kind: 'sourced',
       src: 'DPA-HARP',
       quote: 'One from right behind the harp, facing the sound board from about 30 cm distance, the other looking at the sound board horizontally, from about the same distance… mixed with the top microphone twice as loud as the lower one',
@@ -149,8 +149,8 @@ function zonesFor(g: HarpGeom, pre: 'hp' | 'lv', S: '' | 'L'): DocumentedZone[] 
         top: { u0: hole.x - 90 * k, u1: hole.x + 60 * k, v0: -60, v1: 60 },
       },
       start: aimedAlong(add(hole, out, 40, 18), { x: g.n[0], y: g.n[1], z: 0 }),
-      tendency: 'A close, concealed signal on a stage — with its own coloring of the sound near the hole, and more feedback margin than an open stand mic, not unlimited.',
-      checks: ['The owner’s agreement, and an approved holder', 'Nothing blocking the hole; no foam pushed in', 'Cable relief so a pull cannot reach the harp'],
+      tendency: 'A close signal from a concealed mic on a stage. The sound near the hole has its own coloring. You get more feedback margin than with an open stand mic, but it is not unlimited.',
+      checks: ['The owner’s agreement, and an approved holder', 'Nothing blocking the hole; no foam pushed in', 'Strain relief on the cable so a pull cannot reach the harp'],
     },
   ];
 }

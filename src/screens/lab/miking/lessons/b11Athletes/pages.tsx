@@ -31,11 +31,11 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
     who: 'talker.wearer',
     wearers: ['coach', 'official', 'athlete'],
     words: {
-      looking: 'Front or side · a body mic on the wearer · hatched = no mount without approval',
+      looking: 'Front or side · a body mic on the wearer · hatched = no mount without approval, and never on the shin pads',
       prompt: 'Choose the WEARER, then the MIC, and look from the FRONT and the SIDE. TURN the head and read what a chest mic loses.',
-      done: 'The mic goes where the approval says; the pack sits low and retained at the small of the back, its antenna straight; the cable leaves the mic with a small loop and slack for the head and the torso. Protective equipment is never altered, and holds a mic only where the athlete and the team approve. A chest mic stays on the chest when the head turns — a headset turns with it.',
+      done: 'The mic goes where the approval says; the pack sits low and secure at the small of the back, its antenna straight; the cable leaves the mic with a small loop and slack for the head and the torso. Protective equipment is never altered, and holds a mic only where the athlete and the team approve. A chest mic stays on the chest when the head turns — a headset turns with it.',
       wearer: {
-        coach: 'A coach at the sideline: an approved chest mic leaves both hands for the work; an approved headset holds a steadier distance. Their team headset is their own system — a broadcast mic never taps into it.',
+        coach: 'A coach at the sideline: an approved chest mic lets the coach use both hands for the work; an approved headset holds a steadier distance. Their team headset is their own system — a broadcast mic never taps into it.',
         official: 'An official: the event’s announcement mic or headset, opened on purpose to the PA and muted again. The officials’ private circuit is a different system and stays closed.',
         athlete: 'An athlete in contact gear, only where the rules, the team and the athlete approve: the exact approved place, clear of the helmet, the pads and the contact zones. Many sports refuse a mount entirely.',
       },
@@ -52,9 +52,9 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
     pitch: true,
     words: {
       subject: 'a coach with a mic clipped at the breastbone',
-      looking: 'From above · the coach, a mic fixed on the chest · the side in the corner',
+      looking: 'From above · the coach, a mic fixed on the chest · side view in the corner',
       prompt: 'TURN the coach’s head both ways, then LOOK down. Watch the distance and the angle at the chest mic.',
-      done: 'The chest stays; the mouth turns. A chest mic hears the voice change as the head turns to the play or the bench, and looking down muffles it a little. A headset boom turns with the head: one distance through every turn.',
+      done: 'The chest stays still while the mouth turns. A chest mic hears the voice change as the head turns to the play or the bench, and looking down muffles it a little. A headset boom turns with the head: one distance through every turn.',
     },
   });
   return [body, turn];
@@ -64,7 +64,7 @@ const B11Sound = makeBroadcastSound({
   v2: V2,
   who: 'talker.wearer',
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a chest mic below the chin hears a duller, chestier voice than a mic in front, and the head’s turns change it. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: a chest mic below the chin hears a duller, chestier voice than a mic in front, and the head’s turns change it. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real body mic sounds depends on the voice, the mic, the gear and the movement. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -82,13 +82,13 @@ const B11Setting = makeBroadcastSetting({
       chain: true,
       words: {
         looking: 'A signal-flow drawing · the coach’s mic, the official’s announcement mic · the officials’ private circuit, closed, below',
-        prompt: 'TRACE each source. Switch the OFFICIAL MIC off, to the PA, to the PA and the program — then set PRIVATE to Put on air.',
-        done: 'The coach’s mic only to its approved destination; the official’s mic opened on purpose to the PA and muted again; the officials’ private circuit on its own route, never on air: a clean plan.',
+        prompt: 'TRACE each source. Set the OFFICIAL MIC to “Off”, then “To the PA”, then “PA + air”. Last, try setting PRIVATE to “Put on air” and see what the lab does.',
+        done: 'That is a clean plan: the coach’s mic goes only to its approved destination, the official’s mic is opened on purpose to the PA and muted again, and the officials’ private circuit stays on its own route, never on air.',
       },
       points: [
         { title: 'THE DESTINATION IS PART OF THE APPROVAL', text: 'Write down where each mic may go and when: live, delayed, recorded for review — or nowhere. An athlete’s or a coach’s mic may capture bystanders: follow the event’s rights and privacy policy.' },
-        { title: 'PUBLIC AND PRIVATE', text: 'A public announcement is opened on purpose and muted again. The inter-official, medical or tactical channel stays on its approved route — never opened into the program by assumption.' },
-        { title: 'ONE VOICE, ONE OPEN MIC', text: 'Never leave a body mic and a headset or an announcement mic open on the same voice without a deliberate choice: the two copies comb.' },
+        { title: 'PUBLIC AND PRIVATE', text: 'A public announcement is opened on purpose and muted again. The officials’ own channel, and any medical or tactical channel, stays on its approved route. Never open one into the program just because you assume it is allowed.' },
+        { title: 'ONE VOICE, ONE OPEN MIC', text: 'Never leave a body mic and a headset or an announcement mic open on the same voice without a deliberate choice: the two copies arrive at different times, and some frequencies cancel.' },
       ],
     }),
 });

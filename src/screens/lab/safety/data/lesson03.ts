@@ -21,7 +21,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
   num: 3,
   title: 'Protecting performers, clients and audiences',
   purpose:
-    'The person running the audio decides what reaches other people’s ears. Preventing unexpected excessive sound is part of the job, not just reacting to complaints.',
+    'The person running the audio decides what reaches other people’s ears. Part of the job is to prevent unexpected sound that is too loud, instead of waiting for someone to complain.',
   points: [
     'In-ear monitors (IEMs) depend on fit: a good seal blocks outside sound so less level is needed, while a poor fit tempts people to turn the level up. The mix itself (stereo or mono), the headphone amplifier and the cue send (the console control that sets how much of each sound goes to that listener) all change what reaches the ear.',
     'Start controlled: outputs muted and turned down, routing verified, and the performer warned before any test signal. Mute an output before patching or changing routing, and follow the maker’s power-on order.',
@@ -32,7 +32,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A schematic monitor console page: a monitor path from the console through an IEM (in-ear monitor) transmitter to a listener shown as a box labeled LISTENER, with an in-ear pack and earphones drawn inside it. Status tags show each part of the state, and a relative level meter (a visual model, not a sound level) sits beside the output. A second panel shows an audience area in front of speakers.',
+      'A schematic monitor console page: a monitor path from the console through an IEM (in-ear monitor) transmitter to a listener shown as a box labeled LISTENER, with an in-ear pack and earphones drawn inside it. Status tags show the condition of each part of the setup, and a relative level meter (a visual model, not a sound level) sits beside the output. A second panel shows an audience area in front of speakers.',
     key: [
       'Monitor path: console, then transmitter, then listener',
       'Path MUTED / UNMUTED tag',
@@ -50,7 +50,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     kind: 'cards',
     unit: 's03_task',
     intro:
-      'A fictional vocalist’s in-ear monitor mix at soundcheck. Each card is one moment and states its own status in words. The tags on the drawing follow four of the cards, in any order: “Starting condition”, “Verifying the signal” and “Before a test signal on stage” each set their own tags, and “Bringing the mix up” turns the status to LISTENING once those three are right. The meter is a relative visual model only, and no sound plays. More than one order can work; what matters is that no one is exposed to an untested or unexpected signal.',
+      'You are setting up a fictional vocalist’s in-ear monitor mix at soundcheck. Each card is one moment and states its own status in words. Four of the cards change the tags on the drawing. “Starting condition”, “Verifying the signal” and “Before a test signal on stage” each set their own tags, and you can do them in any order. Once those three are right, “Bringing the mix up” turns the status to LISTENING. The meter is a relative visual model only, and no sound plays. More than one order can work; what matters is that no one is exposed to an untested or unexpected signal.',
     cards: [
       {
         id: 's03_card_start',
@@ -127,7 +127,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
           {
             id: 'a_meters_cue',
             text: 'Check it on the meters and on your own cue at a low, controlled level, with no one wearing the earpieces',
-            why: 'Right. Verify on meters or controlled listening of your own, never through someone else’s ears.',
+            why: 'Right. Verify on meters or by listening yourself at a low, controlled level, never through someone else’s ears.',
           },
         ],
         correctId: 'a_meters_cue',
@@ -169,7 +169,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
           {
             id: 'a_gradual',
             text: 'Unmute at the low setting and raise it gradually, asking for feedback, stopping where the vocalist is comfortable',
-            why: 'Right. A gradual rise with consent and feedback keeps the listener in control of their own ears.',
+            why: 'Right. Raising the level gradually, with the vocalist’s consent, lets them tell you to stop before it is too loud.',
           },
           {
             id: 'b_snap_up',
@@ -189,14 +189,14 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         id: 's03_card_spike',
         title: 'Unexpected spike in the cue',
         details: [
-          'Mid-soundcheck, the relative meter jumps to its top and the FEEDBACK FAULT marker lights.',
+          'Mid-soundcheck, the relative meter jumps to the top and the FEEDBACK FAULT marker lights.',
           'The vocalist flinches and reaches for the earpieces.',
         ],
         choices: [
           {
             id: 'c_mute_verify',
             text: 'Mute at once, warn the vocalist, find the cause, and re-verify the path before unmuting',
-            why: 'Right. Mute, communicate, correct, verify, then resume. Restarting is never automatic.',
+            why: 'Right. Mute, communicate, correct, verify, then resume. Never unmute until the path is verified again.',
           },
           {
             id: 'a_pull_down',
@@ -280,7 +280,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         {
           id: 'b_eq',
           text: 'Reach for the EQ to remove the problem frequency before it happens again',
-          why: 'That can come later. Muting ends the exposure first.',
+          why: 'That can come later. Mute first, because muting ends the exposure.',
         },
         {
           id: 'c_ask',
@@ -302,7 +302,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         {
           id: 'b_warn',
           text: 'Mute and verify the routing, tell the people nearby what and when, get the go-ahead, then start low',
-          why: 'Right. Verify, communicate and start controlled. No one is surprised by it.',
+          why: 'Right. Verify the path, tell people, and start low, so no one is surprised by the sound.',
         },
         {
           id: 'c_limiter',
@@ -353,7 +353,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
       title: 'Why no single limiter number',
       body: [
         'The sound level at the eardrum from an in-ear monitor depends on the earpiece, how well it fits, the amplifier and its settings. The same console setting can be very different in two people’s ears.',
-        'That is why this lab gives no universal limiter threshold. Appropriate measurement and trained oversight set limits for a real system.',
+        'That is why this lab gives no universal limiter threshold. On a real system, trained people take proper measurements and set the limits.',
       ],
     },
     {
@@ -377,7 +377,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     {
       id: 't_status',
       anchor: ['sa.03.status', 'sa.03.meter'],
-      says: 'Six status tags show the state of the path: PATH, LISTENER, ROUTING, TEST, LIMITER and PERFORMER. The meter is a relative model. It does not show the level at the ear.',
+      says: 'Six status tags show the state of the path: PATH, LISTENER, ROUTING, TEST, LIMITER and PERFORMER. The meter is relative: it only goes from LOW to HIGH. It does not show the level at the ear.',
     },
     {
       id: 't_cards',

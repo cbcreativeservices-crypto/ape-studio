@@ -13,7 +13,7 @@ export const STAGE3_SESSION: StageDef = {
   num: 3,
   title: "Build and Synchronize the Session",
   intro: "Configure the session to match both the material and the delivery, organize it so somebody else could open it, and get every recording lined up against the same clock.",
-  whyItMatters: "A session is a set of assumptions made once and then trusted for weeks. If the frame rate is wrong, or the start time is off by an hour, or two recorders were running on their own clocks, nothing announces it — the work simply drifts, and the further in you get the more expensive the correction becomes. Organization matters for the same reason: the person most inconvenienced by a session nobody can read is usually you, three weeks from now.",
+  whyItMatters: "A session is a set of assumptions made once and then trusted for weeks. If the frame rate is wrong, or the start time is off by an hour, or two recorders were running on their own clocks, nothing warns you. The error stays hidden while you work, and the further in you get, the more it costs to fix. Organization matters for the same reason: the person most inconvenienced by a session nobody can read is usually you, three weeks from now.",
   notices: [
     {
       kind: "legal",
@@ -95,7 +95,7 @@ export const STAGE3_SESSION: StageDef = {
           fieldId: "pan_law",
           label: "Pan law",
           kind: "choice",
-          help: "How much quieter a sound is made in the center than at hard left or right, so it seems equally loud everywhere. Worth knowing rather than inheriting, especially if a session moves between rooms.",
+          help: "How much quieter a sound is made in the center than at hard left or right, so it seems equally loud everywhere. Check this setting instead of trusting the template, especially if the session moves between studios.",
           options: [
             { value: "0", label: "0 dB" },
             { value: "-2_5", label: "−2.5 dB" },
@@ -155,7 +155,7 @@ export const STAGE3_SESSION: StageDef = {
           fieldId: "track_layout",
           label: "Track layout",
           kind: "table",
-          help: "The groups your session is organized into, in the order they appear. Not every track — the structure.",
+          help: "The groups your session is organized into, in the order they appear. List the groups, not every track.",
           required: true,
           columns: [
             { columnId: "tl_group", label: "Group", kind: "text" },
@@ -202,7 +202,7 @@ export const STAGE3_SESSION: StageDef = {
           fieldId: "colour_meaning",
           label: "What the colors mean",
           kind: "text",
-          help: "Color is a convenience, not a system. Whatever it means here, the names and the hierarchy still have to work without it.",
+          help: "Color is only a convenience. Whatever it means here, the track names and the groups still have to make sense without it.",
           allowNa: true
         }
       ]
@@ -210,13 +210,13 @@ export const STAGE3_SESSION: StageDef = {
     {
       sectionId: "naming",
       title: "Naming and Versions",
-      intro: "The rules that keep a folder from filling with files whose names are opinions.",
+      intro: "The rules that keep a folder from filling with files called Final, Final Final and Newest.",
       fields: [
         {
           fieldId: "naming_rule",
           label: "Naming convention",
           kind: "text",
-          help: "A pattern with parts in an order, not a description. Project, item, version, format, date.",
+          help: "Use a pattern, not a description, and keep its parts in the same order every time. The parts can be project, item, version, format and date.",
           required: true,
           placeholder: "e.g. NG_E04_MIX_STEREO_48k24_v03_PR"
         },
@@ -224,7 +224,7 @@ export const STAGE3_SESSION: StageDef = {
           fieldId: "version_fields",
           label: "What every session version records",
           kind: "multiChoice",
-          help: "A version whose name does not say what changed is a version nobody can go back to.",
+          help: "If nothing records what changed in a version, nobody can tell which one to go back to.",
           options: [
             { value: "project", label: "Project identifier" },
             { value: "date", label: "Date" },
@@ -238,7 +238,7 @@ export const STAGE3_SESSION: StageDef = {
           fieldId: "version_log",
           label: "Where the revision descriptions live",
           kind: "text",
-          help: "A text file in the session folder is enough. Somewhere that travels with the project.",
+          help: "A text file in the session folder is enough, because it travels with the project.",
           allowNa: true
         }
       ]
@@ -246,7 +246,7 @@ export const STAGE3_SESSION: StageDef = {
     {
       sectionId: "sync",
       title: "Synchronization",
-      intro: "How every recording is lined up against the same clock, and what you do when one of them will not stay there.",
+      intro: "How every recording is lined up against the same clock, and what you do when one of them will not stay lined up.",
       fields: [
         {
           fieldId: "sync_sources",
@@ -283,7 +283,7 @@ export const STAGE3_SESSION: StageDef = {
           fieldId: "sync_table",
           label: "Synchronization status by source",
           kind: "table",
-          help: "One row per recording or group of recordings. The offset column is where a pattern becomes visible.",
+          help: "One row per recording or group of recordings. In the offset column, note how far each one was moved, so a pattern is easy to see.",
           columns: [
             { columnId: "sy_source", label: "Source", kind: "text" },
             {
@@ -301,7 +301,7 @@ export const STAGE3_SESSION: StageDef = {
             { columnId: "sy_offset", label: "Offset applied", kind: "text" },
             {
               columnId: "sy_holds",
-              label: "Does it hold",
+              label: "Does it hold?",
               kind: "choice",
               options: [
                 { value: "holds", label: "Holds across the whole file" },
@@ -315,9 +315,9 @@ export const STAGE3_SESSION: StageDef = {
         },
         {
           fieldId: "drift_diagnosis",
-          label: "If anything drifts, why",
+          label: "If anything drifts, why?",
           kind: "choice",
-          help: "The cause decides the cure. A constant offset is moved; a drift is stretched or reconformed; a sample-rate mismatch is converted. Pull-up and pull-down are the 0.1% speed changes between film and video rates.",
+          help: "The cause decides the cure. For a constant offset, move the file. For a steady drift, stretch the file or reconform it (rebuild it from the source to match the reference timing). For the wrong sample rate, convert the file. Pull-up and pull-down are the 0.1% speed changes between film and video rates.",
           options: [
             { value: "none", label: "Nothing drifts" },
             { value: "constant_offset", label: "Constant offset only" },
@@ -334,7 +334,7 @@ export const STAGE3_SESSION: StageDef = {
           label: "What you did about it",
           kind: "choice",
           showWhen: { field: "drift_diagnosis", notEquals: ["none"] },
-          help: "Whatever you choose, it happens to the working copy. The originals do not move.",
+          help: "Whatever you choose, do it to the working copy. Leave the originals as they are.",
           options: [
             { value: "move", label: "Moved it — constant offset" },
             { value: "stretch", label: "Stretched or resampled it" },
@@ -346,9 +346,9 @@ export const STAGE3_SESSION: StageDef = {
         },
         {
           fieldId: "sync_checked_at_end",
-          label: "Was sync checked at the END of the longest file",
+          label: "Was sync checked at the END of the longest file?",
           kind: "choice",
-          help: "The single most useful check in this stage. Drift is invisible at the head and obvious at the tail.",
+          help: "This is the most useful check in this stage. Drift does not show at the start of a file (the head), but it is obvious at the end (the tail).",
           required: true,
           options: [
             { value: "yes", label: "Yes" },
@@ -375,7 +375,7 @@ export const STAGE3_SESSION: StageDef = {
       watches: ["session.session_depth", "brief.target_bit_depth"],
       severity: "attention",
       kind: "mismatch",
-      title: "The session is shallower than the delivery",
+      title: "The session bit depth is lower than the delivery needs",
       detail: "Working at a lower bit depth than you must deliver means the extra resolution you are asked for does not exist. It cannot be added back at the end.",
       fixHint: "Raise the session to at least the delivery depth. Reducing depth belongs at the final export, with dither applied once.",
       needsLogic: true,
@@ -387,7 +387,7 @@ export const STAGE3_SESSION: StageDef = {
       severity: "blocker",
       kind: "conflict",
       title: "The session frame rate is not the delivery frame rate",
-      detail: "The session and the specification disagree. Everything synced in this session is lined up against the wrong clock, and the error grows steadily through the program rather than showing up as a single obvious fault.",
+      detail: "The session and the specification disagree. The timecode in this session will not match the delivery, and the difference can grow through the program rather than showing up as a single obvious fault.",
       fixHint: "Set the session to the required rate and re-establish sync before any more editing happens. The longer this runs, the more work sits on top of it.",
       needsLogic: true,
       logicIntent: "Fire when both brief.frame_rate and session_frame_rate are set to real rates and they differ. Treat 29.97 drop-frame and 29.97 non-drop as DIFFERENT. Do not fire when either is none or unknown.",
@@ -400,7 +400,7 @@ export const STAGE3_SESSION: StageDef = {
       kind: "missing",
       title: "A 29.97 session with no start time recorded. Is that intended?",
       detail: "At 29.97 the difference between drop-frame and non-drop adds up to about 3.6 seconds an hour. Without a recorded start timecode there is nothing to check the session against.",
-      fixHint: "Record the program start timecode from the picture department, and confirm which of drop-frame or non-drop their timecode is.",
+      fixHint: "Record the program start timecode from the picture department, and confirm whether their timecode is drop-frame or non-drop.",
       needsLogic: true,
       logicIntent: "Fire when session_frame_rate is either 29.97 variant and session_start is empty.",
       onlyFor: ["podcast", "live"]
@@ -422,7 +422,7 @@ export const STAGE3_SESSION: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Sync was only checked at the start",
-      detail: "Material lined up at the head and never checked at the tail is material that might be lined up. Drift is defined by being invisible where people look for it.",
+      detail: "If you line recordings up at the start and never check the end, you do not know whether they stay together. Drift does not show at the start, which is where most people look.",
       fixHint: "Go to the end of the longest file and check a transient that appears on more than one recording. It takes a minute.",
       needsLogic: true,
       logicIntent: "Fire when sync_checked_at_end is no, or when any sync_table row has sy_holds unchecked."
@@ -445,7 +445,7 @@ export const STAGE3_SESSION: StageDef = {
       kind: "mismatch",
       title: "That correction does not match that cause",
       detail: "Material that drifts steadily cannot be corrected by moving it — moving lines up one point and leaves every other point wrong. Equally, stretching a file that only needed an offset damages it for no reason.",
-      fixHint: "Drift from clocks, rate mismatch or a missing pull-up or pull-down needs stretching, resampling or reconforming. A constant offset needs moving, and nothing else.",
+      fixHint: "Drift from clocks, rate mismatch or a missing pull-up or pull-down needs stretching, resampling or reconforming. For a constant offset, move the file and do nothing else.",
       needsLogic: true,
       logicIntent: "Fire when drift_diagnosis is clock_drift, rate_mismatch, pull or speed AND drift_action is move or accept. Also fire when drift_diagnosis is constant_offset and drift_action is stretch."
     },
@@ -466,7 +466,7 @@ export const STAGE3_SESSION: StageDef = {
       severity: "info",
       kind: "unrealistic",
       title: "Several recorders aligned entirely by hand",
-      detail: "Hand alignment works for one pair of files and stops scaling immediately after that. It also leaves no record of what was assumed.",
+      detail: "Lining files up by hand works for one pair, but it gets hard to manage as soon as there are more. It also leaves no record of what was assumed.",
       fixHint: "If timecode exists anywhere in this material, use it. If it does not, waveform matching against a common source is the next best thing and is repeatable.",
       needsLogic: true,
       logicIntent: "Fire when recorder_count is several_free or several_locked and sync_sources contains manual and none of embedded_tc, recorded_tc, slate or waveform."
@@ -478,7 +478,7 @@ export const STAGE3_SESSION: StageDef = {
       kind: "missing",
       title: "No folder structure recorded. Is that intended?",
       detail: "Without an agreed layout, exports land next to originals, review versions get mistaken for masters, and the archive at the end has to be assembled by guesswork.",
-      fixHint: "Write the folders down, even if it is six lines. Originals, working, sessions, exports, review, deliverables, documentation.",
+      fixHint: "Write the folders down, even if it is only a few lines: originals, working, sessions, exports, review, deliverables and documentation.",
       needsLogic: true,
       logicIntent: "Fire when folder_structure is empty."
     },
@@ -487,9 +487,9 @@ export const STAGE3_SESSION: StageDef = {
       watches: ["session.naming_rule"],
       severity: "attention",
       kind: "mismatch",
-      title: "That is a hope, not a naming convention",
-      detail: "Names like Final, Final Final, Newest or Use This defer the decision to whoever opens the folder next, and they always arrive in pairs.",
-      fixHint: "Use a pattern with parts in a fixed order and a version number that increments. Any pattern beats any adjective.",
+      title: "That is not a naming convention",
+      detail: "Names like Final, Final Final, Newest or Use This do not tell you which file is really the latest, so whoever opens the folder next has to guess.",
+      fixHint: "Use a pattern with parts in a fixed order and a version number that goes up by one each time. Even a simple pattern is clearer than a word like Final or Newest.",
       needsLogic: true,
       logicIntent: "Fire when naming_rule contains final, final final, newest, use this, latest, new, copy or corrected, or when it has no separator or placeholder suggesting a repeating pattern. Same detection as the Pre-Production rule."
     },
@@ -500,7 +500,7 @@ export const STAGE3_SESSION: StageDef = {
       kind: "missing",
       title: "A version nobody can go back to. Is that intended?",
       detail: "Session versions do not record a number, a date or what changed, so there is no way to return to the state a client approved.",
-      fixHint: "Record at least a version number, a date and one line of description. The approval status is what makes a revision round survivable.",
+      fixHint: "Record at least a version number, a date and one line of description. Add the approval status too, so you can find the version the client approved.",
       needsLogic: true,
       logicIntent: "Fire when version_fields lacks number or lacks both date and description, or when it includes description but version_log is empty and not marked not applicable."
     },
@@ -510,7 +510,7 @@ export const STAGE3_SESSION: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "No track structure. Is that intended?",
-      detail: "The session has no recorded organization, which is survivable alone and not survivable the moment anybody else opens it — including you after a gap.",
+      detail: "The session has no recorded organization. You can manage that while you work alone, but not once somebody else opens it, or once you come back to it after a break.",
       fixHint: "Group the tracks by what they contain and say where each group routes. The stem structure in the mix stage is built directly on this.",
       needsLogic: true,
       logicIntent: "Fire when track_layout is empty."
@@ -522,7 +522,7 @@ export const STAGE3_SESSION: StageDef = {
       kind: "unrealistic",
       title: "Detailed work against a cut that can still change",
       detail: "The picture in the session is not locked. Anything cut to frame — Foley, effects placement, ADR timing, music hits — is at risk of having to be done again.",
-      fixHint: "Get a lock date. Until then, work at the level that survives a re-cut: dialogue editing, cleanup and organization, rather than frame-accurate detail.",
+      fixHint: "Get a lock date. Until then, do the work that will survive a re-cut, such as dialogue editing, cleanup and organization, and leave the frame-accurate detail for later.",
       needsLogic: true,
       logicIntent: "Fire when video_reference is unlocked.",
       onlyFor: ["podcast", "live"]
@@ -556,6 +556,6 @@ export const STAGE3_SESSION: StageDef = {
       ]
     },
     passWhen: "Sync is checked at the end of the longest file; the drift is diagnosed as something other than unknown; the correction matches the cause, which means the steadily drifting backup is stretched, resampled or reconformed rather than moved or accepted; every row in the synchronization table has a method that is no longer manual-only and a hold state that is no longer unchecked; and a real synchronization source is recorded alongside the manual one.",
-    debrief: "Three sources, two different problems, and only one of them had been noticed. The backup recorder was free-running, so it drifts — and moving it, which is what had already been done, lines up the moment you are looking at and leaves every other moment wrong. That is why the diagnosis has to come before the cure. The remote guest's file was never checked at the tail at all. It is at a different sample rate: left unconverted, it plays at the wrong speed and pitch, so it is converted once to the session rate. It was also made on the guest's own clock, so even converted it can drift like the backup, and only a check at the end shows that. A slow, steady slide comes from free-running clocks, like the backup recorder's. And the main multitrack, the one with timecode, needed nothing. Notice that the sample-rate fix was available in stage 2, where somebody could have decided the conversion policy once. Post-production problems are very rarely where you find them."
+    debrief: "Three sources, two different problems, and only one of them had been noticed. The backup recorder was free-running, so it drifts — and moving it, which is what had already been done, lines up the moment you are looking at and leaves every other moment wrong. That is why the diagnosis has to come before the cure. The remote guest's file was never checked at the tail at all. It is at a different sample rate: left unconverted, it plays at the wrong speed and pitch, so it is converted once to the session rate. It was also made on the guest's own clock, so even converted it can drift like the backup, and only a check at the end shows that. A slow, steady slide comes from free-running clocks like these two. The main multitrack, the one with timecode, needed nothing. Notice that the sample-rate fix was available in stage 2, where somebody could have decided the conversion policy once. A problem you find in one stage of post-production often started in an earlier one."
   }
 };

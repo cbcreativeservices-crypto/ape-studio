@@ -10,7 +10,7 @@ import type { ClaimLadder } from '../shared/measure/claimLadder.ts';
 export const F15_LADDER: ClaimLadder = {
   id: 'productClaims',
   rungs: [
-    { id: 'creative', label: 'A creative perspective', short: 'CREATIVE', needs: 'Any honest recording, its processing said.' },
+    { id: 'creative', label: 'A creative perspective', short: 'CREATIVE', needs: 'Any honest recording, with its processing stated.' },
     { id: 'relative', label: 'A relative comparison', short: 'RELATIVE', needs: 'The same position, gain and cycle, before and after.' },
     { id: 'pressure', label: 'A calibrated pressure at one position', short: 'PRESSURE', needs: 'A calibrated chain, checks, a stated position and metric.' },
     { id: 'power', label: 'A sound power, under a named method', short: 'POWER', needs: 'A defined surface, a qualifying room, the method’s corrections.' },
@@ -22,8 +22,8 @@ export const F15_LADDER: ClaimLadder = {
     { id: 'survey', label: 'A qualified team under the named sound-power method', short: 'FORMAL SURVEY', blurb: 'A defined surface around the fan in a qualifying room, the method’s positions and corrections, done by a qualified team.', reach: 'power' },
   ],
   claims: [
-    { id: 'bright', text: 'The fan sounds airier from the side', short: 'AIRIER FROM THE SIDE', needs: 'creative', why: 'A heard character can be shown by any honest recording — said as a perspective, not a measurement.' },
-    { id: 'blade', text: 'The new blade is about 3 dB quieter at A', short: '3 dB QUIETER AT A', needs: 'relative', why: 'A before-and-after at one position needs the same mic, gain, position and cycle — not an absolute level.' },
+    { id: 'bright', text: 'The fan sounds airier from the side', short: 'AIRIER FROM THE SIDE', needs: 'creative', why: 'Any honest recording can show this difference in sound, as long as you call it a perspective, not a measurement.' },
+    { id: 'blade', text: 'The new blade is about 3 dB quieter at A', short: '3 dB QUIETER AT A', needs: 'relative', why: 'A before-and-after comparison at one position needs the same mic, gain, position and cycle. It does not need an absolute level.' },
     { id: 'spl', text: 'The level at the user’s seat is 52 dBA', short: '52 dBA AT THE SEAT', needs: 'pressure', why: 'An absolute level needs a calibrated chain, the checks, the metric and the position stated.' },
     { id: 'power', text: 'The fan’s sound power is 62 dB', short: 'SOUND POWER 62 dB', needs: 'power', why: 'Sound power is a property of the source, worked out under a named method — over a defined surface or in a qualifying room. A few positions picked by ear cannot give it.' },
     { id: 'dose', text: 'A worker beside it gets a safe daily dose', short: 'A SAFE DAILY DOSE', needs: null, why: 'A dose needs the exposure method, the duration and the work pattern: a short fixed sample is not a personal dose, whatever the setup.' },

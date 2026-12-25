@@ -71,11 +71,11 @@ export const DE_ENERGIZED_RULE =
 
 /** Generic retry nudge for a wrong fault pick. */
 export const FAULT_RETRY_HINT =
-  'Read the map row by row — every ✕ marks a measured reading that disagrees with the expected one, and the pattern of ✕ rows IS the fault. Try again.';
+  'Read the map row by row. Every ✕ marks a reading that does not match the expected one, and the ✕ rows together show you the fault. If there is no ✕, every reading matched. Try again.';
 
 /** Lesson takeaway (LessonBanner idiom). */
 export const L10_LESSON =
-  'A cable that fits — even one that passes audio — can still be wired wrong. The continuity map is the proof a connector’s shape can never give: test disconnected at both ends, read every row, and let the result decide whether a cable returns to service, gets repaired and retested, or leaves service for good.';
+  'A cable that fits — even one that passes audio — can still be wired wrong. The shape of a connector can never prove the wiring; the continuity map can. Disconnect both ends of the cable from all equipment before you test it, and read every row. The result decides whether the cable returns to service, gets repaired and retested, or leaves service for good.';
 
 /** The four dispositions, always offered in this order. */
 export const TESTER_DISPOSITIONS: { id: TesterDisposition; label: string }[] = [
@@ -124,7 +124,7 @@ export const TESTER_CABLES: TesterCable[] = [
     disposition: 'requalify',
     dispositionHint: 'Every row matched. What does a full pass earn a cable?',
     explain:
-      'A pass is the only thing that returns a cable to service. The connector fitting the receptacle never proved anything — this map is what proof looks like, and this lead goes back in the case as tested and known good.',
+      'A pass is the only thing that returns a cable to service. The fact that the connector fits never proved anything; this map is the proof. The cable goes back in the case, tested and known good.',
   },
 
   // ── Cable B — pins 2/3 reversed. Source: connectors.analog.ts › xlr3
@@ -157,12 +157,12 @@ export const TESTER_CABLES: TesterCable[] = [
       { id: 'shield_open', label: 'Shield (pin 1) open' },
     ],
     faultExplain:
-      'Pins 2 and 3 are swapped end to end — the cross paths read closed where the straight paths should. A cable wired 2↔3 still carries audio, and inverts polarity while doing it: a working-sounding cable is not a correct cable.',
+      'Pins 2 and 3 are swapped end to end — the cross paths read closed where the straight paths should. A cable wired this way still carries audio, but it inverts the polarity. A cable can sound fine and still be wired wrong.',
     disposition: 'repair_qualified',
     dispositionHint:
-      'It works — and it is still wrong. A mis-wired signal lead gets corrected and retested; anything else keeps its fault in circulation.',
+      'It works — and it is still wrong. A mis-wired signal lead gets corrected and retested; anything else leaves a faulty cable in use.',
     explain:
-      'Flag and correct: a qualified person rewires one end straight through, and the lead passes a retest before it returns to service. Relabeling it as-is would keep a polarity-inverting lead circulating as if inversion were a kind of correct — it is a fault, and faults get corrected.',
+      'Flag and correct: a qualified person rewires one end straight through, and the lead passes a retest before it returns to service. Relabeling it as-is would keep a cable that inverts polarity in use. Inverted polarity is a fault, and a fault has to be corrected.',
   },
 
   // ── Cable C — one pin open. Source: connectors.analog.ts › xlr3
@@ -195,10 +195,10 @@ export const TESTER_CABLES: TesterCable[] = [
       { id: 'pin_open', label: 'Pin 3 open — broken conductor or failed joint' },
     ],
     faultExplain:
-      'Pin 3 reads open on every path it appears in — a broken conductor or a failed joint at one connector. A pass requires all three pins straight through with the shield intact; a missing path is a hard fail even though the shells mate perfectly.',
+      'Pin 3 reads open from end to end — a broken conductor or a failed joint at one connector. A pass requires all three pins straight through with the shield intact; a missing path is a hard fail even though the shells mate perfectly.',
     disposition: 'repair_qualified',
     dispositionHint:
-      'The shells are fine; one path through the cable is not. Signal-lead faults like this are correctable — and then proven again on the bench.',
+      'The shells are fine; one path through the cable is not. A fault like this in a signal lead can be corrected. Then the lead must pass a new test on the bench.',
     explain:
       'A failed joint or broken conductor in a signal lead is repair work for a qualified person. Repair, then a full retest — every straight path closed, every cross path open — before this lead carries a signal again.',
   },
@@ -225,16 +225,16 @@ export const TESTER_CABLES: TesterCable[] = [
     ],
     faultId: 'intermittent_joint',
     faultOptions: [
-      { id: 'no_fault', label: 'No fault — every static reading is correct' },
+      { id: 'no_fault', label: 'No fault — it reads correctly when held still' },
       { id: 'tip_sleeve_short', label: 'Tip shorted to sleeve' },
       { id: 'intermittent_joint', label: 'Intermittent sleeve joint — drops under flex' },
       { id: 'tip_open', label: 'Tip conductor open' },
     ],
     faultExplain:
-      'Every static reading passes — the fault only appears when the cable is flexed at the plug, where the sleeve path drops out. An intermittent drop under flex means a failing joint: this is exactly why the test includes flexing the cable at each plug while watching the reading.',
+      'With the cable held still, every reading passes. The fault only appears when the cable is flexed at the plug, where the sleeve path drops out. A reading that comes and goes as the cable flexes means a failing joint. That is why the test includes flexing the cable at each plug while watching the reading.',
     disposition: 'repair_qualified',
     dispositionHint:
-      'A failing joint in a signal lead: correct it, then prove it. Leaving it in service just postpones the fault to a worse moment.',
+      'This is a failing joint in a signal lead. It can be repaired, and then the lead must be tested again. Leaving it in service just postpones the fault to a worse moment.',
     explain:
       'Repair by a qualified person, then retest — this simple two-contact connector is easy to test and re-solder. Left in service, an intermittent joint becomes the crackle that appears only mid-performance and vanishes on the bench.',
   },
@@ -269,12 +269,12 @@ export const TESTER_CABLES: TesterCable[] = [
       { id: 'no_fault', label: 'No fault — wired straight through' },
     ],
     faultExplain:
-      'Tip and ring are crossed end to end — not bridged: the straight paths read open while the cross paths read closed. On a balanced line those contacts are signal + and signal −, so the cross inverts polarity; on stereo wiring they are left and right, so the channels swap. Crossed contacts misroute signal.',
+      'Tip and ring are crossed end to end — not bridged: the straight paths read open while the cross paths read closed. On a balanced line those contacts are signal + and signal −, so the cross inverts polarity; on stereo wiring they are left and right, so the channels swap.',
     disposition: 'repair_qualified',
     dispositionHint:
-      'The cable stock is healthy; the wiring at one end is not. Think correction, then proof on the bench.',
+      'The cable itself is good; the wiring at one end is not. What corrects that, and how do you prove it on the bench?',
     explain:
-      'Qualified repair and a retest: one end is rewired straight through, and the lead must show every straight path closed and every cross path open before it carries a session again.',
+      'A qualified person rewires one end straight through, and then the lead is retested. It must show every straight path closed and every cross path open before it goes back into use.',
   },
 
   // ── Cable F — loudspeaker polarity reversed. Source: connectors.speaker.ts ›
@@ -307,12 +307,12 @@ export const TESTER_CABLES: TesterCable[] = [
       { id: 'bridged', label: '1+ bridged to 1− (short)' },
     ],
     faultExplain:
-      'The + and − conductors are swapped end to end. This lead still makes sound — and inverts polarity: alongside correctly wired loudspeakers the result is thin, weakened low end. Flag and correct it.',
+      'The + and − conductors are swapped end to end. The loudspeaker still makes sound, but its polarity is inverted. Next to correctly wired loudspeakers, the low end turns thin and weak. Flag the cable and get the fault corrected.',
     disposition: 'repair_qualified',
     dispositionHint:
-      'A loudspeaker cable that inverts polarity is a fault to correct, not a quirk to keep — and never a reason to relabel.',
+      'A loudspeaker cable that inverts polarity has a fault, and the fault must be corrected. A new label does not correct it.',
     explain:
-      'Repair by a qualified person, then retest. And notice the discipline this whole bench runs on: the lead was disconnected at both ends before the tester ever touched it — a continuity tester never belongs on an energized loudspeaker line.',
+      'Repair by a qualified person, then retest. Notice the rule behind every test on this bench: the lead was disconnected from all equipment at both ends before the tester ever touched it. A continuity tester never belongs on an energized loudspeaker line.',
   },
 
   // ── Cable G — split pair. Source: connectors.digital.ts › ethernet_8p8c
@@ -360,12 +360,12 @@ export const TESTER_CABLES: TesterCable[] = [
       { id: 'conductor_open', label: 'An open conductor' },
     ],
     faultExplain:
-      'Every pin lands on the right pin, so simple continuity passes completely — but the circuits on pins 3+6 and 4+5 are riding wires from two different twisted pairs. Pair twisting is what rejects interference, so a split pair passes a basic test and still fails at speed: a reliability failure, not a broken wire.',
+      'Every pin lands on the right pin, so simple continuity passes completely — but the circuits on pins 3+6 and 4+5 are using wires from two different twisted pairs. Pair twisting is what rejects interference, so a split pair passes a basic test and still fails at speed: a reliability failure, not a broken wire.',
     disposition: 'repair_qualified',
     dispositionHint:
       'The copper is fine — the termination is not. What fixes a termination, and what must the retest check besides the pin map?',
     explain:
-      'Re-termination is the repair — field termination is skill-sensitive work — and the retest must pass BOTH the pin map and the pairing. Relabeling it for lighter duty would just keep a defective termination in circulation.',
+      'The repair is re-termination, which means putting a new plug on the wires. Doing that by hand takes skill, and the retest must pass BOTH the pin map and the pairing. Relabeling the cable for lighter duty would just leave a bad termination in use.',
   },
 
   // ── Cable H — open protective earth. Source: connectors.power.ts ›
@@ -385,16 +385,16 @@ export const TESTER_CABLES: TesterCable[] = [
       { path: 'Wide → NEUTRAL', value: 'CLOSED' },
       { path: 'Round → GROUND', value: 'CLOSED' },
       { path: 'L ↔ N', value: 'OPEN' },
-      { path: 'L ↔ E', value: 'OPEN' },
-      { path: 'N ↔ E', value: 'OPEN' },
+      { path: 'L ↔ GROUND', value: 'OPEN' },
+      { path: 'N ↔ GROUND', value: 'OPEN' },
     ],
     actualMap: [
       { path: 'Narrow → LINE', value: 'CLOSED' },
       { path: 'Wide → NEUTRAL', value: 'CLOSED' },
       { path: 'Round → GROUND', value: 'OPEN' },
       { path: 'L ↔ N', value: 'OPEN' },
-      { path: 'L ↔ E', value: 'OPEN' },
-      { path: 'N ↔ E', value: 'OPEN' },
+      { path: 'L ↔ GROUND', value: 'OPEN' },
+      { path: 'N ↔ GROUND', value: 'OPEN' },
     ],
     faultId: 'earth_open',
     faultOptions: [
@@ -407,8 +407,8 @@ export const TESTER_CABLES: TesterCable[] = [
       'Line and neutral read perfectly — this cord will power the equipment and everything will appear to work. But the safety ground path is open, and the ground conductor is part of the equipment’s fault protection: a cord with a broken ground conductor is not a working cord, even though the equipment powers up.',
     disposition: 'remove',
     dispositionHint:
-      'It powers the equipment — and it is still not a working cord. A power cord with a failed safety conductor is never taped, adapted, or “watched.”',
+      'It powers the equipment — and it is still not a working cord. A power cord with a failed safety conductor is never taped, never adapted, and never kept in use while someone “keeps an eye on it.”',
     explain:
-      'Remove from service. Damaged power cords leave service immediately: a detachable cordset is replaced whole, never repaired inline, and never taped over. Power cord wiring is qualified-person work in every case — and for this cordset the answer is replacement, not rescue.',
+      'Remove from service. Damaged power cords must be taken out of service immediately: a detachable cordset is replaced whole, never repaired inline, and never taped over. In every case, power cord wiring is a job for a qualified person only, and this cordset must be replaced, never repaired.',
   },
 ];

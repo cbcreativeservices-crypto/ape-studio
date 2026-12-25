@@ -16,6 +16,8 @@
  *  E5  units: dBA exposure, MB/s, dBi antennas
  *  E6  steps that were false as written (rounded K, "−9.5 dB down", 1/0)
  *  E7  sister cards agree; plurals; text corrections
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -344,7 +346,7 @@ describe('E6 — worked steps that are true as written', () => {
     assert.match(getWorkspace('comb').functions[0].formula, /\(2k−1\)\/\(2Δt\).*k = 1, 2, 3/);
     const r = run('comb', 'combFromDelay', { dt: 0 });
     assert.ok(r.refused);
-    assert.match(r.outputs[0].text!, /^No delay → no comb-filter nulls/);
+    assert.match(r.outputs[0].text!, /^With no delay, there are no comb-filter nulls/);
     assert.equal(r.table?.rows.length ?? 0, 0);
   });
   it('the phase wrap is stated and the verdict follows the sum', () => {
@@ -401,7 +403,7 @@ describe('E7 — sister cards, plurals, and the corrected text', () => {
     assert.match(read('workspaces/powerElec.ts'), /remote 48 V supplies/);
     assert.doesNotMatch(read('workspaces/powerElec.ts'), /phantom-power feeds|nuisance-trip/);
     assert.match(read('workspaces/splSafety.ts'), /The NIOSH recommended exposure limit is 85 dBA for 8 hours, halving the time for every 3 dB above that; the US legal limit \(OSHA\) is 90 dBA for 8 hours, halving the time for every 5 dB above that\./);
-    assert.match(read('workspaces/splSafety.ts'), /preamp’s input clip point at minimum gain — engage a pad before this SPL/);
+    assert.match(read('workspaces/splSafety.ts'), /preamp’s input clip point at minimum gain\. Engage a pad before the sound gets this loud/);
     assert.match(read('workspaces/roomsAdvanced.ts'), /bass is most often the weakest link/);
     assert.match(read('workspaces/wavesAdv.ts'), /twice one tone, plus or minus the other/);
   });

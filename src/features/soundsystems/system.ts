@@ -160,8 +160,8 @@ export function pairIndex(system: SoundSystem, l: Link): number {
  *      would carry the same thing. */
 function secondCableVerdict(system: SoundSystem, pair: readonly Link[], a: Placed, b: Placed, out: ConsoleOut | undefined): ConnectVerdict | null {
   if (pair.length === 0) return null;
-  const fromName = gearSpec(a.kind).name.toLowerCase();
-  const toName = gearSpec(b.kind).name.toLowerCase();
+  const fromName = gearSpec(a.kind).name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
+  const toName = gearSpec(b.kind).name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
   if (!carriesOutputs(system, { from: a.id, to: b.id, level: pair[0].level })) {
     return { ok: false, reason: `Already connected — one cable carries everything the ${fromName} sends the ${toName}. Tap the cable to remove it.` };
   }
@@ -187,10 +187,10 @@ export function canConnect(system: SoundSystem, fromId: string, toId: string, ou
   const from = gearSpec(a.kind);
   const to = gearSpec(b.kind);
   if (from.emits.length === 0) {
-    return { ok: false, reason: `${from.name} has no signal output${from.kind === 'powerDistro' ? ' — it carries AC power, not audio' : ' — the sound leaves it as air'}.` };
+    return { ok: false, reason: `${from.name} has no signal output${from.kind === 'powerDistro' ? ' — it carries AC power, not audio' : ' — it turns the signal into sound'}.` };
   }
   if (to.accepts.length === 0 || to.accepts.every((l) => l === 'acoustic')) {
-    return { ok: false, reason: `${to.name} is a source — signal starts there and cannot be fed into it.` };
+    return { ok: false, reason: `${to.name} has no signal input — no cable can feed a signal into it.` };
   }
   // Safety first: speaker level into anything but a passive loudspeaker.
   if (from.emits.includes('speaker') && !to.accepts.includes('speaker')) {
@@ -204,7 +204,7 @@ export function canConnect(system: SoundSystem, fromId: string, toId: string, ou
   const emits = a.kind === 'snake' ? passthroughLevels(system, a.id, from.emits) : from.emits;
   const common = LEVEL_PRIORITY.filter((l) => emits.includes(l) && to.accepts.includes(l));
   if (common.length === 0) {
-    return { ok: false, reason: mismatchReason(from.kind, to.kind, from.emits, to.accepts) };
+    return { ok: false, reason: mismatchReason(from.kind, to.kind, emits, to.accepts) };
   }
   const inbound = system.links.filter((l) => l.to === toId).length;
   if (inbound >= inputCapacity(b.kind)) {
@@ -215,7 +215,7 @@ export function canConnect(system: SoundSystem, fromId: string, toId: string, ou
   // the same cable (the network, or the return pairs in the same jacket).
   const returnPath = a.kind === 'console' && (b.kind === 'stagebox' || b.kind === 'snake');
   if (!returnPath && reaches(system, toId, fromId)) {
-    return { ok: false, reason: 'That would feed the signal back into itself — a loop, not a system.' };
+    return { ok: false, reason: 'That would make a loop: the signal would feed back into itself.' };
   }
   return { ok: true, level: common[0] };
 }
@@ -235,10 +235,10 @@ function mismatchReason(fromKind: GearKind, toKind: GearKind, emits: readonly Si
   const from = gearSpec(fromKind);
   const to = gearSpec(toKind);
   if (emits.every((l) => l === 'mic') && accepts.includes('line') && !accepts.includes('mic')) {
-    return `${from.name} is MIC LEVEL — roughly 40–60 dB below line level, about 100 to 1,000 times smaller in voltage, too small for ${to.name}. It needs a preamp first: route it through the console or a stagebox (some powered loudspeakers carry a mic input — a preamp inside the box).`;
+    return `${from.name} puts out MIC LEVEL — roughly 40–60 dB below line level, about 100 to 1,000 times smaller in voltage, too small for the next device (${to.name}). The signal needs a preamp first: route it through the console or a stagebox (some powered loudspeakers carry a mic input — a preamp inside the box).`;
   }
   if (accepts.every((l) => l === 'speaker')) {
-    return `${to.name} is passive — it needs a POWER AMPLIFIER between ${from.name} and the cabinet. Line level is far too weak to drive a cone.`;
+    return `${to.name} is passive — it needs a POWER AMPLIFIER between the two devices. Even line level is far too weak to drive a cone.`;
   }
   if (accepts.every((l) => l === 'wireless')) {
     return `${to.name} only listens to its transmitter. Feed the in-ear transmitter, and it feeds the pack.`;
@@ -268,13 +268,13 @@ export type PlaceVerdict = { ok: true; system: SoundSystem; id: string } | { ok:
 
 export function place(system: SoundSystem, kind: GearKind, slot: SlotId): PlaceVerdict {
   if (!slotAccepts(slot, kind)) {
-    return { ok: false, reason: `${gearSpec(kind).name} does not belong at ${slotDef(slot).label.toLowerCase()}.` };
+    return { ok: false, reason: `${gearSpec(kind).name} does not belong at this position: ${slotDef(slot).label}.` };
   }
   if (system.placed.some((p) => p.slot === slot)) {
     return { ok: false, reason: `${slotDef(slot).label} is taken — remove what is there first.` };
   }
   if (!gearSpec(kind).many && system.placed.some((p) => p.kind === kind)) {
-    return { ok: false, reason: `This build already has a ${gearSpec(kind).name.toLowerCase()}.` };
+    return { ok: false, reason: `The ${gearSpec(kind).name.toLowerCase()} is already in this build.` };
   }
   const id = mintId(system, kind);
   return { ok: true, id, system: { placed: [...system.placed, { id, kind, slot }], links: system.links } };

@@ -53,15 +53,15 @@ export type PresetKey =
 /** Tray blurbs (owner 2026-08-28): each recipe in one breath — which harmonics
  *  and what that does to the sound. Read inside the open tray while A/B-ing. */
 export const PRESET_BLURBS: Record<PresetKey, string> = {
-  sine: 'H1 alone — one frequency, no harmonics at all. Every other wave here is built by ADDING to this.',
-  square: 'Odd harmonics only (1, 3, 5…), each 1/n as strong. Hollow and reedy — a clarinet-like recipe.',
-  triangle: 'Odd harmonics again, but fading as 1/n² — far gentler. Sounds like a soft, dark sine.',
-  saw: 'EVERY harmonic, each 1/n as strong — the fullest recipe. Bright and buzzy; the classic synth starting point.',
-  pulse: 'A 25% duty pulse: all harmonics EXCEPT every 4th, which the duty cycle cancels. Listen for the missing ones.',
+  sine: 'H1 alone — one frequency, with no overtones at all. Every other wave here is built by ADDING to this.',
+  square: 'Odd harmonics only (1, 3, 5…), each at 1/n the strength of H1: H3 is 1/3, H5 is 1/5. Hollow and reedy — a clarinet-like recipe.',
+  triangle: 'Odd harmonics again, but they fade much faster (1/n²): H3 is only 1/9 as strong as H1. Sounds soft and mellow, close to a plain sine.',
+  saw: 'EVERY harmonic, each at 1/n the strength of H1 (H2 is 1/2, H3 is 1/3) — the fullest recipe. Bright and buzzy; the classic synth starting point.',
+  pulse: 'A pulse that stays high for 25% of each cycle (25% duty). That timing cancels every 4th harmonic: look for the gaps at H4, H8 and H12.',
   symClip: 'A sine clipped the SAME on top and bottom. Symmetry adds only ODD harmonics — classic overdrive.',
   asymClip: 'A sine clipped MORE on one side. Broken symmetry adds EVEN harmonics too — thicker, warmer distortion.',
-  softSat: 'Gentle rounding instead of flat clipping: a few low harmonics, softly — "warmth" before it becomes fuzz.',
-  hardClip: 'Slammed flat: a wall of strong high harmonics. This is what digital clipping puts into your signal.',
+  softSat: 'Gentle rounding instead of flat clipping: it adds a few quiet low harmonics, the "warmth" you hear before the sound turns to fuzz.',
+  hardClip: 'The peaks are cut off flat, which adds a wall of strong high harmonics. This is what digital clipping puts into your signal.',
 };
 
 export const PRESETS: { key: PresetKey; label: string }[] = [

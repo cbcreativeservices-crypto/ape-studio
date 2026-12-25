@@ -22,6 +22,7 @@
  *     answer looks like and where to type it.
  * Then the house copy rules on the area's own source, and the screen guide.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -248,7 +249,7 @@ describe('requested from the house console, apart from what the band creates its
     assert.equal(allChannels(p), 8, 'the four stereo mixes are 8 audio channels in all');
     assert.equal(c.houseFeedChannels, 0, 'and NONE of them is requested from the house console');
     assert.equal(c.mixLine, '4 mixes, all stereo.');
-    assert.deepEqual(c.apartLines, ['Apart, and not added to that number: 8 audio channels in 4 mixes that your band creates in the band monitor rig.']);
+    assert.deepEqual(c.apartLines, ['Not included in the number above: 8 audio channels in 4 mixes that your band creates in the band monitor rig.']);
     assert.equal(c.devices, 8);
     assert.deepEqual(
       c.byType.map((x) => `${x.n} ${x.label}`),
@@ -290,7 +291,7 @@ describe('requested from the house console, apart from what the band creates its
       // engineer review renamed "return lines from the house position")
       'For M3, requested from the venue: return lines to the stage (from FOH or the monitor position).',
       'For M4, nothing is requested from the venue: no monitor feeds.',
-      'For M2, what is requested from the venue is to be confirmed.',
+      'For M2, the request to the venue is still to be confirmed.',
     ]);
     // a house mix is never in these lines
     assert.deepEqual(spmVenueFeedLines(make('four-piece')), []);
@@ -300,7 +301,7 @@ describe('requested from the house console, apart from what the band creates its
     assert.equal(SPM_FEED_HINT.split('\n').length, 5);
     assert.match(SPM_FEED_HINT, /^An input split: a copy of every stage input for the mixer that makes this mix\./);
     // a return line runs from the mixing position BACK to the stage (review 2)
-    assert.match(SPM_FEED_HINT, /\nReturn lines: cables in the venue’s snake \([^)]+\)\. They carry signals from the mixing position back to the stage: from FOH \(the desk in the audience\) or a monitor position\.\n/);
+    assert.match(SPM_FEED_HINT, /\nReturn lines: cables in the venue’s snake\. They carry signals back to the stage from FOH \(front of house, the mixing position in the audience\) or from a monitor position\.\n/);
     assert.ok(spmFeedWhy('band-console').includes(SPM_BAND_RIG_MEANS));
     assert.match(spmFeedWhy('band-console'), /it is not requested from the house console/);
     assert.ok(!/your band creates/i.test(spmFeedWhy('personal-mixer')), 'a personal mixer system is not called the band’s');
@@ -315,7 +316,7 @@ describe('requested from the house console, apart from what the band creates its
     assert.equal(spmBandSentence(t), 'Your band creates 3 mixes in the band monitor rig (all stereo). That is 6 audio channels that are not requested from the house console.');
     assert.equal(c.mixes, 4);
     assert.equal(c.houseFeedChannels, 2);
-    assert.deepEqual(c.apartLines, ['Apart, and not added to that number: 6 audio channels in 3 mixes that your band creates in the band monitor rig.']);
+    assert.deepEqual(c.apartLines, ['Not included in the number above: 6 audio channels in 3 mixes that your band creates in the band monitor rig.']);
     assert.equal(allChannels(q), 8);
   });
 
@@ -328,12 +329,12 @@ describe('requested from the house console, apart from what the band creates its
     assert.equal(c.houseFeedChannels, 3);
     assert.equal(allChannels(q), 6, 'the plan still holds 6 audio channels');
     assert.deepEqual(c.apartLines, [
-      'Apart, and not added to that number: 2 audio channels in 1 mix on a personal mixer system (not mixed on the house console).',
-      'Apart, and not added to that number: 1 audio channel in 1 mix, with who creates it still to be confirmed.',
+      'Not included in the number above: 2 audio channels in 1 mix on a personal mixer system (not mixed on the house console).',
+      'Not included in the number above: 1 audio channel in 1 mix. Who creates it is still to be confirmed.',
     ]);
     assert.equal(spmBandSentence(t), '', 'a personal mixer system is not the band monitor rig: a venue may own one');
     assert.equal(spmPersonalSentence(t), '1 mix is made on a personal mixer system (stereo), not mixed on the house console. That is 2 audio channels inside that system.');
-    assert.equal(spmTbcSentence(t), 'For 1 mix, who creates it is to be confirmed. It is not counted for the house console or for the band monitor rig.');
+    assert.equal(spmTbcSentence(t), '1 mix still needs an answer about who creates it. It is not counted for the house console or for the band monitor rig.');
     const groups = spmMixGroups(q);
     assert.deepEqual(
       groups.map((g) => [g.key, g.title]),
@@ -358,7 +359,7 @@ describe('requested from the house console, apart from what the band creates its
         assert.equal(c.houseFeedChannels, house, `${t}/${provider}`);
         const apart = c.apartLines.map((line) => Number(/: (\d+) audio channel/.exec(line)?.[1]));
         assert.equal(house + apart.reduce((a, b) => a + b, 0), totals.all.channels, `${t}/${provider}: every audio channel is said once, in one place`);
-        for (const line of c.apartLines) assert.match(line, /^Apart, and not added to that number: /);
+        for (const line of c.apartLines) assert.match(line, /^Not included in the number above: /);
       }
     }
   });
@@ -656,9 +657,9 @@ describe('what each mix needs to hear: four words, one mix at a time', () => {
     const m3 = mixByCode(p, 'M3');
     const m4 = mixByCode(p, 'M4');
     const clashA = spSetNeed(p, m3.id, click.id, 'exclude');
-    assert.match(spmClickNotes(clashA, mixByCode(clashA, 'M3'))[0], /“Click required”, and Click is kept out of what it hears/);
+    assert.match(spmClickNotes(clashA, mixByCode(clashA, 'M3'))[0], /“Click required”, but it leaves out Click\./);
     const clashB = spSetNeed(p, m4.id, click.id, 'supporting');
-    assert.match(spmClickNotes(clashB, mixByCode(clashB, 'M4'))[0], /“No click”, and Click is set to be heard in it/);
+    assert.match(spmClickNotes(clashB, mixByCode(clashB, 'M4'))[0], /“No click”, but it is set to include Click\./);
     // a note changes nothing by itself
     assert.equal(mixByCode(clashA, 'M3').instructions.includes('Click required'), true);
     const salsa = make('salsa');

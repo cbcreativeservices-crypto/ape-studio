@@ -24,7 +24,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "C-pop is above all a singer’s and a lyricist’s music. Its emotional center is the love ballad (qingge): songs of longing, regret and nostalgia that listeners sing in KTV (karaoke) rooms, in the car and at concerts. Teresa Teng’s soft, close-miked delivery set a template of intimacy that still defines the genre, and lyricists such as Vincent Fang and Lin Xi are stars in their own right. Mandarin and Cantonese are tonal languages, so a muffled consonant or a buried vowel can change the meaning of a word."
+      "text": "C-pop is above all a singer’s and a lyricist’s music. Its emotional center is the love ballad (qingge): songs of longing, regret and nostalgia that listeners sing in KTV (karaoke) rooms, in the car and at concerts. Teresa Teng’s soft, close-miked delivery set the intimate style that still defines the genre, and lyricists such as Vincent Fang and Lin Xi are stars in their own right. Mandarin and Cantonese are tonal languages: the pitch of a syllable is part of the word. Many words also differ by only one small sound, so a muffled consonant or a buried vowel can change the meaning."
     },
     {
       "text": "At concerts, fans wave synchronized lightsticks, sing whole choruses back (the “big chorus,” 大合唱) and judge live vocals harshly; post-show complaints often say the singer could not be heard. Listeners notice at once when the vocal is buried, sibilant or swimming in reverb, when the ballad sections are loud and harsh, or when a famous intro, such as a piano figure or an erhu (two-string fiddle) line, is missing or thin."
@@ -59,17 +59,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "The singer works a catwalk or B-stage in front of the PA; band upstage on risers, featured erhu (two-string fiddle) or guzheng (plucked zither) player on a riser. Arrangements build: intro hook (piano or Chinese instrument), sparse piano verse, pre-chorus adding bass and strings, full chorus, drop-out bridge, then often a half- or whole-step key change into a final double chorus. Zhongguofeng (“China wind” style) tracks pair pentatonic melodies and traditional timbres with R&B or hip-hop beats. Drums and bass carry rhythm, piano and strings harmony, and the voice the melody, with Chinese instruments answering between vocal phrases."
+      "text": "The singer works a catwalk or B-stage in front of the PA, the band is upstage on risers, and a featured erhu (two-string fiddle) or guzheng (plucked zither) player has a riser too. Arrangements build: intro hook (piano or Chinese instrument), sparse piano verse, pre-chorus adding bass and strings, full chorus, drop-out bridge, then often a half- or whole-step key change into a final double chorus. Zhongguofeng (“China wind” style) tracks pair pentatonic melodies and traditional timbres with R&B or hip-hop beats. Drums and bass carry the rhythm, piano and strings carry the harmony, and the voice carries the melody, with Chinese instruments answering between vocal phrases."
     }
   ],
   "dynamics": [
     {
-      "text": "Ballads have wide macro-dynamics: a piano-and-voice verse can sit 10–14 dB below the final chorus. That contrast is the emotional arc and must be preserved, but the soft verse still has to be heard over crowd noise and, in arenas, over the audience singing. Ride by section live rather than compressing flat; in the studio, automate so whispered phrases stay intelligible and the climax opens up without shrillness. Dance and idol tracks are denser and more controlled, closer to K-pop in dynamics."
+      "text": "Ballads have wide macro-dynamics: a piano-and-voice verse can sit 10–14 dB below the final chorus. That contrast is the emotional arc and must be preserved, but the soft verse still has to be heard over crowd noise and, in arenas, over the audience singing. Live, ride the faders section by section rather than compressing everything flat; in the studio, automate so whispered phrases stay intelligible and the climax opens up without shrillness. Dance and idol tracks are denser and more controlled, closer to K-pop in dynamics."
     }
   ],
   "balance": [
     {
-      "text": "Loudest to quietest: lead vocal (often 2–4 dB more forward than in rock), piano or main harmonic instrument, featured Chinese instrument in its spots, kick and bass, strings, drums and guitars, backing vocals, effects. In ballads the kick is soft and rounded; bass provides warmth from 50–150 Hz without boom. In dance tracks the 808 or synth bass carries the sub (35–60 Hz) and the kick sits on top at 60–90 Hz. Lead vocal, kick, snare and bass are centered; piano is a wide but not hard-panned stereo image; strings wide; erhu (two-string fiddle) or dizi (bamboo flute) slightly off-center or centered when it carries a melody; guzheng (plucked zither) and yangqin (hammered dulcimer) in stereo with modest width. Backing vocals spread wide and tucked under the lead."
+      "text": "Loudest to quietest: lead vocal (often 2–4 dB more forward than in rock), piano or main harmonic instrument, featured Chinese instrument in its spots, kick and bass, strings, drums and guitars, backing vocals, effects. In ballads the kick is soft and rounded; bass provides warmth from 50–150 Hz without boom. In dance tracks the 808 or synth bass carries the sub (35–60 Hz) and the kick sits on top at 60–90 Hz. Lead vocal, kick, snare and bass are centered; piano is a wide but not hard-panned stereo image; strings wide; erhu (two-string fiddle) or dizi (bamboo flute) slightly off-center or centered when it carries a melody; guzheng (plucked zither) and yangqin (hammered dulcimer) in stereo with modest width. Backing vocals are spread wide and tucked under the lead."
     }
   ],
   "eq": {
@@ -78,7 +78,7 @@ export const GUIDE: MixingGuide = {
         "source": "Lead vocal",
         "cut": "HPF 80–100 Hz (male), 100–140 Hz (female); −2–3 dB at 250–400 Hz",
         "boost": "+1–3 dB at 2.5–4 kHz (clarity); +1–2 dB shelf at 10–12 kHz (air)",
-        "notes": "Watch 5–8 kHz: Mandarin retroflexes (zh, ch, sh) and Cantonese s and c add sibilance"
+        "notes": "Watch 5–8 kHz: Mandarin zh, ch and sh, and Cantonese s and c, add sibilance"
       },
       {
         "source": "Piano",
@@ -90,7 +90,7 @@ export const GUIDE: MixingGuide = {
         "source": "Erhu (two-string fiddle)",
         "cut": "HPF 150–200 Hz; −2–4 dB at 2.5–3.5 kHz if nasal or scratchy",
         "boost": "+1–2 dB at 600 Hz–1 kHz (warmth/voice)",
-        "notes": "Close mics pick up bow and snake-skin resonator noise; mic the soundbox"
+        "notes": "Very close mics pick up noise from the bow and the snakeskin front; in the studio, aim at the soundbox from 30–60 cm"
       },
       {
         "source": "Guzheng (plucked zither)",
@@ -132,7 +132,7 @@ export const GUIDE: MixingGuide = {
         "source": "Strings",
         "cut": "HPF 80–120 Hz (violins 150 Hz); −2 dB at 2–4 kHz under the vocal",
         "boost": "Shelf +1–2 dB at 10 kHz",
-        "notes": "Strings should support, not cover, the vocal’s presence band"
+        "notes": "Strings should support the vocal, not cover its presence band"
       }
     ],
     "notes": [
@@ -150,7 +150,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "3–10 ms / 50–100 ms",
         "gainReduction": "2–4 dB on peaks",
-        "notes": "Catch belts in the final chorus; leave whispered verses natural"
+        "notes": "Catch the loud, belted notes in the final chorus; leave whispered verses natural"
       },
       {
         "source": "Lead vocal (stage 2, opto)",
@@ -262,16 +262,16 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal sits in front, clean and intimate, with the lyric always understandable. Tone is warm and smooth; avoid a harsh 3 kHz bump or brittle air, since the consonants already add high-mid energy. Pitch correction is standard in the studio but expected to be invisible on ballads; audible tuning is accepted only on dance, idol and R&B-flavored tracks. Doubles are sparing on ballad choruses (6–10 dB under) and heavy on idol pop. Backing harmonies swell on the last chorus, where ad-libs after the key change need headroom."
+      "text": "The lead vocal sits in front, clean and intimate, with the lyric always understandable. Tone is warm and smooth; avoid a harsh 3 kHz bump or brittle air, since the consonants already add high-mid energy. Pitch correction is standard in the studio but expected to be invisible on ballads; audible tuning is accepted only on dance, idol and R&B-flavored tracks. Doubles are used sparingly on ballad choruses (6–10 dB under the lead) and heavily on idol pop. Backing harmonies swell on the last chorus, where ad-libs after the key change need headroom."
     },
     {
-      "text": "Live, RF handhelds on catwalks in front of the PA need tight patterns, a firm HPF and notches around 250 Hz and 2–3 kHz. In bilingual Mandarin/Cantonese sets, adjust de-essing per song."
+      "text": "Live, wireless handhelds on catwalks in front of the PA need tight pickup patterns, a firm HPF and notches around 250 Hz and 2–3 kHz. In bilingual Mandarin/Cantonese sets, adjust de-essing per song."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Arena and stadium C-pop typically runs 94–100 dBA LAeq,15min at FOH, with ballad sections 88–94 dBA and up-tempo encores to about 102 dBA, around 110–118 dBC. Some tours run loud and bass-rich, but sub should never mask the vocal. Fans singing famous choruses can rival the PA; pull the band slightly rather than push the vocal into feedback. In Hong Kong, outdoor events are limited to 10 dBA above background at nearby residences, measured as LAeq,15min, before 11 p.m. and must be inaudible after; cardioid subs help. NIOSH advises no more than about 15 minutes a day at 100 dBA."
+      "text": "Arena and stadium C-pop typically runs 94–100 dBA LAeq,15min at FOH, with ballad sections 88–94 dBA and up-tempo encores to about 102 dBA. C-weighted levels are around 110–118 dBC. Some tours run loud and bass-rich, but sub should never mask the vocal. Fans singing famous choruses can rival the PA; pull the band down slightly rather than push the vocal into feedback. In Hong Kong, outdoor events are limited to 10 dBA above background at nearby residences, measured as LAeq,15min, before 11 p.m. and must be inaudible after; cardioid subs help. NIOSH advises no more than about 15 minutes a day at 100 dBA."
     },
     {
       "label": "Studio / streaming:",
@@ -282,7 +282,7 @@ export const GUIDE: MixingGuide = {
     "rows": [
       {
         "area": "Vocal",
-        "live": "RF handheld on catwalk in front of PA; feedback is the main limit; ride against crowd sing-alongs",
+        "live": "Wireless handheld on a catwalk in front of the PA; feedback is the main limit; ride against crowd sing-alongs",
         "studio": "Close condenser, detailed comping, invisible tuning, line-by-line rides"
       },
       {
@@ -297,18 +297,18 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "One plate and one hall, tapped delay, snapshot per song",
+        "live": "One plate and one hall, one tap-tempo delay, snapshot per song",
         "studio": "Multiple automated reverbs and throws"
       },
       {
         "area": "Dynamics",
         "live": "Mix by section; leave headroom for key changes and encores",
-        "studio": "Fader automation sculpts the ballad arc"
+        "studio": "Fader automation shapes the ballad from quiet verse to full chorus"
       },
       {
         "area": "Playback",
         "live": "Timecoded strings, choirs and Chinese-instrument stems; check blend with live band",
-        "studio": "Real sessions or sample libraries mixed as one space"
+        "studio": "Real players or sample libraries, mixed to sound like one room"
       },
       {
         "area": "Loudness",
@@ -324,7 +324,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Do not use a bright English-language vocal chain unchanged; Mandarin and Cantonese sibilance sits differently and can become fatiguing.",
+      "text": "Do not use a bright vocal chain made for English lyrics without changing it; Mandarin and Cantonese sibilance sits differently and can become fatiguing.",
       "bullet": true
     },
     {
@@ -336,7 +336,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Plan the key change: headroom, vocal ride, strings up.",
+      "text": "Plan for the key change: leave headroom, ride the vocal and bring the strings up.",
       "bullet": true
     },
     {

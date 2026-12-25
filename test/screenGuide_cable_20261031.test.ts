@@ -8,7 +8,9 @@
  *      PageDef titles in pagesA–D); five sections, 1–5 bullets, 2–3 TRY THIS;
  *   2. every step fits its no-scroll budget (SCREEN_GUIDE_BUDGET);
  *   3. house copy rules: knowledge not skills, no "N of total", "suggest"
- *      not "recommend", no build notes, no gear brand names;
+ *      not "recommend", no build notes, no gear brand names (since the owner
+ *      lifted the brand-name ban on 2026-11-09, the one exception is a
+ *      connector name the lab screen itself shows — ON_SCREEN_BRANDS);
  *   4. each guide quotes its screen's REAL names — every name pinned here is
  *      in both the guide and that lab's source (rename one → update both);
  *   5. the numbers TRY THIS quotes are the ones the data produces;
@@ -20,6 +22,8 @@
  *   7. the ACCURACY CHIP decision: both are CONCEPT labs (nothing measured;
  *      the Cable lab's tester is labelled a simulation, the Connector lab's is
  *      a drawn tester with lamps) — the chip / note is gone.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -164,16 +168,33 @@ describe('2. every step fits its no-scroll budget', () => {
 });
 
 describe('3. house copy rules', () => {
-  it('knowledge not skills, no "N of total", no "recommend", no build notes, no gear brand names', () => {
+  // The connector chips whose on-screen names carry a product word: the guide of
+  // that one lesson may quote the chip, exactly as written. Nothing else may.
+  const ON_SCREEN_BRANDS: Record<string, { file: string; names: string[] }> = {
+    'cable.l05_loudspeaker': { file: 'lesson05.ts', names: ['SPEAKON-STYLE 2-POLE', 'SPEAKON-STYLE 4-POLE'] },
+    'cable.l06_digital': { file: 'lesson06.ts', names: ['ETHERCON-STYLE'] },
+    'cable.l07_power': { file: 'lesson07.ts', names: ['powerCON'] },
+  };
+  it('the only product words in a guide are chip names its own screen shows', () => {
+    const guides = Object.fromEntries(allGuides);
+    for (const [id, { file, names }] of Object.entries(ON_SCREEN_BRANDS)) {
+      const src = code(`${CABLE_DIR}/data/${file}`);
+      for (const n of names) {
+        assert.ok(src.includes(`'${n}'`), `${id}: no chip on the screen reads "${n}"`);
+        assert.ok(textOf(guides[id]).includes(n), `${id}: the guide never names "${n}"`);
+      }
+    }
+  });
+  it('knowledge not skills, no "N of total", no "recommend", no build notes, no gear brand names beyond the chips on screen', () => {
     for (const [id, gd] of allGuides) {
       const t = textOf(gd);
       assert.doesNotMatch(t, /\byou(’|')?ll (master|build|mix|be able)|\bmaster(y)?\b|\byou will learn to\b/i, `${id}: claims a skill`);
       assert.doesNotMatch(t, /\b\d+\s+of\s+\d+\b|\b\d+\s*\/\s*\d+\s+(UNITS|SOLVED|CLEARED)/i, `${id}: an "N of total"`);
       assert.doesNotMatch(t, /\brecommend/i, `${id}: "recommend" (house word is "suggest")`);
       assert.doesNotMatch(t, /\b(TODO|FIXME|placeholder|walkthrough|ART SLOT|owner 20\d\d)\b/i, `${id}: a build note in learner text`);
-      // The labs themselves say "-style" for these product families; the
-      // guides describe them instead (no maker or product names).
-      assert.doesNotMatch(t, /speakon|ethercon|powercon|opticalcon|neutrik|socapex|\bdante\b|aes50/i, `${id}: a gear brand name`);
+      // No maker or product names, once the chip names this screen shows are set aside.
+      const rest = (ON_SCREEN_BRANDS[id]?.names ?? []).reduce((s, n) => s.replaceAll(n, ''), t);
+      assert.doesNotMatch(rest, /speakon|ethercon|powercon|opticalcon|neutrik|socapex|\bdante\b|aes50/i, `${id}: a gear brand name`);
     }
   });
 });
@@ -182,34 +203,34 @@ describe('4. each guide quotes its screen’s real names', () => {
   const CABLE_NAMES: Record<string, string[]> = {
     l01_what_travels: ['WHAT CAN TRAVEL THROUGH A CABLE?', 'MIC-LEVEL AUDIO', 'POWER + DATA TOGETHER', 'WHAT MUST TRAVEL HERE?', 'NEXT PAIR ›', 'FINISH CHECK ✓', 'LOUDSPEAKER-LEVEL AUDIO'],
     l02_anatomy: ['THE CONNECTOR, PART BY PART', 'INSIDE THE CABLE', 'CABLE JACKET', 'FIBER CORE & CLADDING', 'SEVEN CONSTRUCTIONS', 'BALANCED PAIR', 'PEEL THE FIRST LAYER ›', 'PEEL DEEPER ›', 'FULLY PEELED — WHAT YOU CANNOT SEE FROM OUTSIDE', 'DIELECTRIC', 'CENTER CONDUCTOR', 'TWISTED PAIR'],
-    l03_analog: ['THE ANALOG FAMILY', 'PINOUT INK KEY', 'WHY THIS ONE MATTERS', 'CONTACTS & USES', 'INSPECT & TEST', 'BALANCED VS UNBALANCED', 'ALSO RECOGNIZE', '3-PIN XLR', '3.5 MM TRRS', 'COMBO XLR/TRS', 'STANDARD', 'CONVENTION', 'EQUIPMENT-DEPENDENT', 'FULL SCREEN', 'CTIA/AHJ', 'OMTP'],
-    l04_same_plug: ['THE PLUG BOTH CABLES WEAR', 'WHY THEY LOOK ALIKE', 'Interchangeable?', 'IT DEPENDS', 'THE HONEST RESULT OF CHOOSING WRONG', 'NEXT LOOK-ALIKE ›', 'One way only'],
+    l03_analog: ['THE ANALOG FAMILY', 'PINOUT COLOR KEY', 'WHY THIS ONE MATTERS', 'CONTACTS & USES', 'INSPECT & TEST', 'BALANCED VS UNBALANCED', 'ALSO RECOGNIZE', '3-PIN XLR', '3.5 MM TRRS', 'COMBO XLR/TRS', 'STANDARD', 'CONVENTION', 'EQUIPMENT-DEPENDENT', 'FULL SCREEN', 'CTIA/AHJ', 'OMTP'],
+    l04_same_plug: ['THE PLUG THESE CABLES SHARE', 'WHY THEY LOOK ALIKE', 'Interchangeable?', 'IT DEPENDS', 'WHAT REALLY HAPPENS IF YOU CHOOSE WRONG', 'NEXT LOOK-ALIKE ›', 'One way only'],
     l05_loudspeaker: ['THE FOUR DIFFERENT CONNECTIONS', 'WHAT TRAVELS', 'CONNECTORS THAT SERVE IT', 'THE LOUDSPEAKER CONNECTORS', 'BINDING POST', 'BANANA PLUG', 'BARE WIRE', 'LEGACY 1/4-INCH TS', 'INSTRUMENT CABLE VS LOUDSPEAKER CABLE', 'SAME PLUG — DIFFERENT CABLE', 'ROUTING PICKS', 'NEXT SCENARIO ›', 'Passive loudspeaker (full-range)'],
     l06_digital: ['THE CONNECTORS — BROWSE ALL TEN', 'WHAT THE CARDS TEACH', 'USB — THE PLUG DOES NOT DEFINE THE CABLE', 'MIDI — INSTRUCTIONS, NOT AUDIO', 'ETHERNET — ONE PLUG, MANY SYSTEMS', 'COAX & OPTICAL', 'AV & CONTROL', 'USB MICRO-B', 'ETHERNET 8P8C', 'MIDI DIN-5', 'CONNECTING IT', 'CABLE BEHIND IT'],
     l07_power: ['TWO KINDS OF POWER', 'AC POWER', 'LOW-VOLTAGE DC', 'THREE CONDUCTORS, THREE ROLES', 'NEMA 5-15', 'POWER CONNECTOR BROWSER · 10 CONNECTORS', 'THE NEVER LIST', 'RECOGNIZE — NEVER HANDLE', 'WALL & IEC', 'DC & NEGOTIATED', 'DC BARREL', 'NEMA TWIST-LOCK', 'STAGE PIN', 'CAM FEEDER', 'MULTICIRCUIT', 'Safety ground'],
     l08_selection: ['FOURTEEN CONNECTIONS TO CABLE', 'MIC → MIXER', 'DC SUPPLY → DEVICE', 'DECISION', 'NEXT DECISION ›', 'SOLVE CONNECTION ✓', 'NEXT CONNECTION ›', 'NOTHING — XLR IS HOT-SAFE', 'GUITAR → DI', 'YES — THE PLUGS MATCH', 'MIXER → POWERED SPKR'],
     l09_handling: ['CORRECT PRACTICES', 'GRIP THE BODY', 'DEFECTIVE = OUT', 'THE INSPECTION EYE', 'THE INSPECTION SCENE', 'FAULT', 'NEXT ITEM ›', 'FINISH INSPECTION ✓', 'COIL OVER-UNDER', 'NO KNOTS, NO TIGHT BENDS', 'SIGNAL APART FROM AC POWER'],
-    l10_tester: ['VIRTUAL CABLE TESTER', 'INSIDE THE CABLE', 'PATH', 'EXPECTED', 'MEASURED', 'FAULT', 'NETWORK', 'POWER', 'CONNECT BOTH ENDS ›', 'RUN TEST ›', 'NAME THE FAULT', 'DECIDE THE DISPOSITION', 'PASSES — RETURN TO SERVICE', 'RELABEL IT AND KEEP USING IT', 'REPAIR (QUALIFIED PERSON), THEN RETEST', 'REMOVE FROM SERVICE', 'PRACTICE AGAIN ↻', 'Round → GROUND', 'Pin 2 → Pin 3', 'DROPS ON FLEX', 'SPLIT'],
+    l10_tester: ['VIRTUAL CABLE TESTER', 'INSIDE THE CABLE', 'PATH', 'EXPECTED', 'MEASURED', 'FAULT', 'NETWORK', 'POWER', 'CONNECT BOTH ENDS ›', 'RUN TEST ›', 'NAME THE FAULT', 'DECIDE WHAT HAPPENS TO THE CABLE', 'PASSES — RETURN TO SERVICE', 'RELABEL IT AND KEEP USING IT', 'REPAIR (QUALIFIED PERSON), THEN RETEST', 'REMOVE FROM SERVICE', 'PRACTICE AGAIN ↻', 'Round → GROUND', 'Pin 2 → Pin 3', 'DROPS ON FLEX', 'SPLIT'],
     l11_challenge: ['TWO SYSTEMS TO CABLE, END TO END', 'SHOW A', 'STUDIO B', 'SIGNAL PATH', 'POWER-UP SEQUENCE', 'FAULT HUNT', 'DATA & CONTROL', 'WHAT TRAVELS HERE?', 'NEXT CONNECTION ›', 'FINISH STAGE ✓', 'CONFIRM ORDER', 'NAME WHY IT FAILS', 'WHICH WAY AROUND?', 'Powered main loudspeakers'],
     l12_final: ['WHAT’S LEFT', 'LAB COMPLETE', 'GENERAL', 'CRITICAL SAFETY', 'REVIEW CONNECTORS ›', 'RETRY FINAL CHALLENGE ›'],
   };
   const CONN_NAMES: Record<string, string[]> = {
-    threeThings: ['STATION 1 · CONNECTOR, CABLE AND SIGNAL', 'THE CENTRAL LESSON', 'THE EXPLODED CABLE', 'Cable connector (plug)', 'Strain relief', 'Outer jacket', 'ASK THESE FOUR QUESTIONS — EVERY TIME, FOREVER', '1 · Does it physically fit?'],
+    threeThings: ['STATION 1 · CONNECTOR, CABLE AND SIGNAL', 'THE CENTRAL LESSON', 'THE EXPLODED CABLE', 'Cable connector (plug)', 'Strain relief', 'Outer jacket', 'ASK THESE FOUR QUESTIONS EVERY TIME', '1 · Does it physically fit?'],
     samePlug: ['STATION 1 · THE SAME PLUG, TWO JOBS', 'BALANCED MONO', 'STEREO PHONES', 'Right channel', 'The number of contacts on the plug', 'ASSIGNMENT'],
     benchAnalog: ['STATION 2 · IDENTIFICATION BENCH — ANALOG', 'FIND A CONNECTOR — ALL FAMILIES', 'ALSO CALLED', 'CONTACTS', 'MAY CARRY', 'TYPICALLY FROM', 'TYPICALLY INTO', 'RETENTION', 'MOST COMMON MISTAKE', 'SAFETY', 'aux'],
     benchSpeaker: ['STATION 2 · IDENTIFICATION BENCH — LOUDSPEAKER', 'THE FAMILY RULE', 'MOST COMMON MISTAKE', 'OFF'],
     benchDigital: ['STATION 2 · IDENTIFICATION BENCH — DIGITAL, DATA & MIDI', 'Open four cards', 'Open the MIDI card', 'MIDI DATA — NOT AUDIO', 'Control data'],
     jobsMatrix: ['STATION 3 · SAME CONNECTOR, DIFFERENT JOB', 'FAMILIES — SWIPE →', 'CHECK MY MARKS', 'TRY AGAIN', 'REAL JOB', 'NOT A JOB', '3-pin XLR', '1/4-inch TRS', 'HDMI'],
     declare: ['STATION 3 · DECLARE BEFORE YOU CONNECT', 'AES OUT', 'Analog microphone signal', 'COAXIAL DIGITAL OUT', 'Any RCA interconnect that fits', 'CH 5 INSERT', 'COMPATIBLE', 'LABEL'],
-    inside: ['STATION 4 · WHAT IS INSIDE THE CABLE', 'CONSTRUCTIONS — SWIPE →', 'THE CUT END, ON THE BENCH', 'BUILT FOR', 'THE REQUIRED COMPARISON', 'Balanced shielded twisted pair', 'Heavy-gauge speaker cable', '75-ohm coaxial digital cable', 'A continuity test across both ends'],
+    inside: ['STATION 4 · WHAT IS INSIDE THE CABLE', 'CONSTRUCTIONS — SWIPE →', 'THE CUT END, ON THE BENCH', 'BUILT FOR', 'INSTRUMENT CABLE VS. SPEAKER CABLE', 'Balanced shielded twisted pair', 'Heavy-gauge speaker cable', '75-ohm coaxial digital cable', 'A continuity test across both ends'],
     buildStage: ['STATION 5 · BUILD THE SYSTEM — STAGE BASICS', '1 · Physically fits', '2 · Signal the equipment expects', '3 · Cable construction correct', '4 · Connection safe', 'CORRECT CABLE', 'UNVERIFIED', 'WRONG SIGNAL LEVEL', 'DOES NOT FIT', 'FITS — BUT VERIFY', 'TWO OUTPUTS JOINED', '1/4-inch TS instrument cable', 'XLR-shell lighting/data cable'],
     buildMonitors: ['STATION 5 · BUILD THE SYSTEM — MONITORS & POWER', 'SPEAKER OUTPUT INTO AN INPUT', 'WRONG CABLE CONSTRUCTION', 'mixer LINE INPUT', 'Headphones vs headset'],
     buildSources: ['STATION 5 · BUILD THE SYSTEM — SOURCES & DATA', 'PROTOCOL MISMATCH', 'CD/LINE', 'PHONO', 'non-ARC', 'charge-only USB-C cable'],
-    tester: ['STATION 6 · THE CABLE TESTER', 'ON THE BENCH', 'END A', 'END B', 'FLEX THE CABLE', 'INSPECT', 'RESEAT PLUG', 'LIT', 'DARK', 'FLICKERING', 'LOCKED', 'dead-vocal', 'borrowed-gear', 'crackling'],
-    faultFinder: ['STATION 6 · FAULT FINDER', 'PASS', 'FLICKERING', 'RESEAT PLUG', 'INSTRUMENT CABLE', 'Headphone extension', 'dead stage drop', 'amp-to-cabinet', 'L·C', 'R·S'],
-    safety: ['STATION 7 · SAFETY & PROFESSIONAL PRACTICE', 'COILING & ROUTING LIVE NEXT DOOR', 'I WILL WORK THIS WAY', 'ACKNOWLEDGED', 'OPEN CABLE DRESSING & INSTALLATION', 'Acknowledge all 9 rules', 'LAST', 'FIRST'],
+    tester: ['STATION 6 · THE CABLE TESTER', 'ON THE BENCH', 'END A', 'END B', 'FLEX THE CABLE', 'INSPECT', 'RESEAT PLUG', 'LIT', 'DARK', 'FLICKERING', 'LOCKED', 'dead vocal', 'borrowed-gear', 'crackling'],
+    faultFinder: ['STATION 6 · FAULT FINDER', 'PASS', 'FLICKERING', 'RESEAT PLUG', 'INSTRUMENT CABLE', 'Headphone extension', 'mic line that went dead on stage', 'amp-to-cabinet', 'L·C', 'R·S'],
+    safety: ['STATION 7 · SAFETY & PROFESSIONAL PRACTICE', 'COILING & ROUTING HAVE THEIR OWN LAB', 'I WILL WORK THIS WAY', 'ACKNOWLEDGED', 'OPEN CABLE DRESSING & INSTALLATION', 'Acknowledge all 9 rules', 'LAST', 'FIRST'],
     myths: ['THE MISCONCEPTIONS CHALLENGE', 'TRUE', 'FALSE', 'Bust all 9 myths', 'MIDI cables carry musical audio', 'Balanced means stereo'],
-    final: ['FINAL · YOU’RE ON THE JOB', 'SAFETY-CRITICAL', 'CLOCK IN — DRAW MY 12', 'TURN IN THE JOB SHEET', 'NEW ATTEMPT — FRESH DRAW', 'RUN IT AGAIN ANYWAY', 'NOT YET'],
+    final: ['FINAL · YOU’RE ON THE JOB', 'SAFETY-CRITICAL', 'CLOCK IN — GET 12 QUESTIONS', 'TURN IN THE JOB SHEET', 'NEW ATTEMPT — FRESH DRAW', 'RUN IT AGAIN ANYWAY', 'NOT YET'],
   };
   it('a name list for every screen of both labs', () => {
     assert.deepEqual(Object.keys(CABLE_NAMES).sort(), Object.keys(CABLE).sort());
@@ -456,7 +477,7 @@ describe('6b. the END guide says only what this lab’s end screen does', () => 
     assert.match(code(`${CONN_DIR}/pagesA.tsx`), /title: 'Connector, cable, signal'/);
     // The line under the title: how much is left + whether the work is saved (every endLead branch).
     assert.match(LE, /<Text style=\{styles\.lead\}>\{endLead\(w, \{ mode, noun, guest: isGuest, preview: inPreview, carry: sessionCarryOpen\(\), account \}\)\}<\/Text>/);
-    assert.ok(T.includes('The line under the title says how much is left and if your work is saved'));
+    assert.ok(T.includes('The line under the title says what’s left and whether your work is saved'));
     // Unreadable: the note replaces the lead; rows still split by what could be read, so the guide says "still opens", not "listed".
     assert.match(LE, /\{unreadable \? \(\s*<ProgressUnreadableNote \/>/);
     assert.ok(T.includes('a note says why, and every page still opens'));
@@ -500,7 +521,7 @@ describe('6b. the END guide says only what this lab’s end screen does', () => 
     }
     assert.equal((code(`${CONN_DIR}/pagesC.tsx`).match(/= makeScenarioPage\(/g) ?? []).length, 3);
     const PD = code(`${CONN_DIR}/pagesD.tsx`);
-    assert.match(PD, /label: `Pass the job: \$\{PASS_PCT\}% \+ every safety call right`, hit: passedOnce/);
+    assert.match(PD, /label: `Pass the final: \$\{PASS_PCT\}% \+ every safety call right`, hit: passedOnce/);
     // Goals live in the page's own state + a per-mount ref, and PagedLab swaps the
     // page component on every jump, so a half-done page restarts at ○ next visit.
     assert.match(BITS, /const seen = useRef<boolean\[\]>\(goals\.map\(\(\) => ctx\.isDone\)\);/);
@@ -518,7 +539,7 @@ describe('6b. the END guide says only what this lab’s end screen does', () => 
     const LC = code('src/features/lab/labCompletion.ts');
     assert.match(LC, /if \(getLabPreview\(\)\.active\) return;\s*(\/\/[^\n]*\n\s*)*holdSessionWork<HeldUnits>\(CARRY_KEY, [^\n]*\{ guestOnly: true \}\);/);
     assert.match(LJ, /sign in before you close the app to keep your progress/);
-    assert.ok(T.includes('Signed out, the line under the title says if signing in can still keep them. A preview saves nothing'));
+    assert.ok(T.includes('Signed out? The line under the title says whether signing in can keep them. A preview saves nothing'));
     assert.doesNotMatch(T, /not when signed out/);
   });
   it("the way in: FINISH on the last page, or WHAT'S LEFT in the contents", () => {

@@ -66,7 +66,7 @@ export function aLevelSpoken(g: number): string {
   const db = aDb(g);
   if (db == null) return 'zero level';
   const r = Math.round(db);
-  return `${r < 0 ? 'minus ' : r > 0 ? 'plus ' : ''}${Math.abs(r)} decibels`;
+  return `${r < 0 ? 'minus ' : r > 0 ? 'plus ' : ''}${Math.abs(r)} ${Math.abs(r) === 1 ? 'decibel' : 'decibels'}`;
 }
 /** The width of one legend letter at k = 1, on the safe side (the label
  *  face, 9.5 pt, spaced; measured at 320 wide: "NONE SENT YET" 59.8 px,
@@ -278,7 +278,7 @@ export function aCatsSummary(cats: readonly ACat[]): string {
   const shut = cats.filter((c) => c.state === 'shut').map((c) => c.name.toLowerCase());
   return (
     'Kinds of game sound, one cell each. ' +
-    (on.length ? `Sounding now, with its computed level: ${on.join(', ')}.` : 'No kind is sounding.') +
+    (on.length ? `Sounding now, each with its computed level: ${on.join(', ')}.` : 'None of them is sounding.') +
     (zero.length ? ` Running at zero level: ${zero.join(', ')}.` : '') +
     (off.length ? ` Running, but silenced by the mix: ${off.join(', ')}.` : '') +
     (shut.length ? ` Not running, and shut out by the mix: ${shut.join(', ')}.` : '')
@@ -497,7 +497,7 @@ export function aSyncNextUnmark(y: ASync, now: number): number | null {
 export const A_SURFACE_WORD: Readonly<Record<GaSurfaceId, string>> = { wood: 'WOOD', stone: 'STONE', gravel: 'GRAVEL' };
 
 export function aSyncSummary(y: ASync): string {
-  const t = y.trigger ? `The last trigger was ${y.trigger.what === 'DOOR' ? 'the door' : 'a foot contact'} from ${y.trigger.from === 'YOU' ? 'you' : y.trigger.from === 'GUIDE' ? 'the guide' : 'the door'}.` : 'No trigger has been sent on this page yet.';
+  const t = y.trigger ? `The last trigger was ${y.trigger.what === 'DOOR' ? 'the door' : `a foot contact from ${y.trigger.from === 'GUIDE' ? 'the guide' : 'you'}`}.` : 'No trigger has been sent on this page yet.';
   return (
     'The four kinds of game information. ' +
     `Trigger: ${t} ` +
@@ -622,7 +622,7 @@ export function aTakesSummary(takes: readonly ATake[], variation: boolean): stri
   const list = takes.map((t) => `take ${t.take} of ${t.of}${t.same ? ' again' : ''}`).join(', ');
   const last = takes[takes.length - 1];
   const run = aTakesRun(takes);
-  return `The last ${takes.length === 1 ? 'take' : `${takes.length} takes`}, oldest first: ${list}. The newest was ${signed(last.pitchCents)} cents in pitch and ${signed(last.gainDb, 1)} decibels in level. Variation is ${variation ? 'on' : 'off'}.${run >= 2 ? ` The same take has played ${run} times in a row.` : ''}`;
+  return `The last ${takes.length === 1 ? 'take' : `${takes.length} takes, oldest first`}: ${list}. The newest was ${signed(last.pitchCents)} cents in pitch and ${signed(last.gainDb, 1)} decibels in level. Variation is ${variation ? 'on' : 'off'}.${run >= 2 ? ` The same take has played ${run} times in a row.` : ''}`;
 }
 
 /* ── page 10: the beds, the loop and its join ───────────────────────────── */
@@ -679,7 +679,7 @@ export function aBedsSummary(list: readonly ABed[], s: GaState): string {
   const on = list.filter((b) => b.copies > 0);
   if (!on.length) return `The two ambience beds. Neither is playing. The listener is in the ${z}.`;
   const each = on
-    .map((b) => `${b.name.toLowerCase()} at ${aLevelSpoken(b.level)}${b.copies > 1 ? `, ${b.copies} copies playing` : ''}, ${Math.round(b.pos * b.loopS)} seconds into its ${b.loopS} second loop${b.raw && b.passes > 0 ? `, ${b.passes} ${b.passes === 1 ? 'jump' : 'jumps'} at the join so far` : ''}`)
+    .map((b) => `${b.name.toLowerCase()} at ${aLevelSpoken(b.level)}${b.copies > 1 ? `, ${b.copies} copies playing` : ''}, ${Math.round(b.pos * b.loopS)} of ${b.loopS} seconds into its loop${b.raw && b.passes > 0 ? `, ${b.passes} ${b.passes === 1 ? 'jump' : 'jumps'} at the join so far` : ''}`)
     .join('; ');
   return `The two ambience beds. The listener is in the ${z}. ${each}.`;
 }

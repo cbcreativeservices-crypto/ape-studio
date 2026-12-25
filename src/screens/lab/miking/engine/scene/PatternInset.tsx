@@ -83,7 +83,7 @@ export function PatternInset({ w, h, view, box, avoid, typeId, pattern, angle, s
   // PolarCompare centres its lobe at 52% of its height: line that up with the window.
   const top = side / 2 - tall * 0.52;
   const corner = clearCorner(w, h, side + 6, side + ROW_H * scale + 6, view, box, avoid);
-  const label = `Inset: the ${pattern} pattern's shape, with ${name.toLowerCase()} ${Math.round(angle)} degrees off the front axis.`;
+  const label = `Inset: the ${pattern} pattern's shape, with the ${name.toLowerCase()} ${Math.round(angle)} degrees off the front axis.`;
   return (
     <View style={{ width: w, height: h }}>
       {children(corner ? w : w - side - 8)}

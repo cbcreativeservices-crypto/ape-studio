@@ -81,7 +81,7 @@ function F12Sound({ lesson, answers, onAnswered }: PageProps) {
       badge: 'Straight paths at 20 °C · dashed rings = reflections, as if from a mirror-image source · a simplified picture',
       prompt: 'Drag TIME and watch each sound arrive; change POINT between receiver A, receiver B and the wall.',
       looking: 'The site',
-      note: 'As if the car and the air unit each made one click at the same instant. Receiver B and the wall position also hear the car’s reflection off the facade; receiver A, out in the open, does not. A real road is a line of moving sources, and the ground’s reflection depends on what it is made of — the picture shows the paths, not the levels.',
+      note: 'Imagine that the car and the air unit each make one click at the same instant. Receiver B and the wall position also hear the car’s reflection off the facade; receiver A, out in the open, does not. A real road is a line of moving sources, and the ground’s reflection depends on what it is made of — the picture shows the paths, not the levels.',
       arrived: 'arrived after',
       pending: 'arrives after',
       subject: 'the site',
@@ -117,11 +117,11 @@ const F12Before = makeBeforePage({
   points: [
     { title: 'THE QUESTION, THE RECEIVER, THE TIME', text: 'Name the source, the receiver or area, the operating condition and the decision the result must support. A neighborhood baseline, a traffic study, a venue’s boundary and a worker’s exposure are four different questions. Get the method — the local permit, the project’s specification — before a formal claim.' },
     { title: 'THE DESCRIPTOR FIRST', text: 'Write the descriptor and the window before measuring: an average over the window (LAeq), the loudest fast level (LAFmax), the levels exceeded part of the time (L10, L50, L90), or a peak. Each answers a different question.' },
-    { title: 'SAFE, AUTHORIZED POSITIONS', text: 'Choose positions you are allowed to use and can reach safely, away from roads, tracks, water edges, moving equipment and electrical hazards. If a receiver is unsafe to reach, use remote placement or qualified site coordination. Keep the tripod and cable from becoming a hazard to the public.' },
-    { title: 'ORDINARY OPERATION', text: 'Measure the source as it normally runs. Never raise a level to make a meter respond, and use hearing protection where the staff need it.' },
+    { title: 'SAFE, AUTHORIZED POSITIONS', text: 'Choose positions you are allowed to use and can reach safely, away from roads, tracks, water edges, moving equipment and electrical hazards. If a receiver is unsafe to reach, do not go there: place the meter remotely, or arrange it with a qualified site coordinator. Keep the tripod and cable from becoming a hazard to the public.' },
+    { title: 'ORDINARY OPERATION', text: 'Measure the source as it normally runs. Never raise a level to make a meter respond, and use hearing protection wherever you or the people working with you need it.' },
   ],
   safety: [
-    'Overhead power lines: keep any pole, mast or stand at least 3.1 m (10 ft) away from them — farther if you are unsure, and if you cannot be sure, do not raise it.',
+    'Overhead power lines: keep any pole, mast or stand at least 3.1 m (10 ft) away from them — farther for higher voltages or if you do not know the voltage. If you cannot be sure of the clearance, do not raise it.',
     'Lightning: if you hear thunder or the sky looks bad, get into a solid building or a hard-topped car at once — not under a tree, a tent or an open shelter. Wait 30 minutes after the last lightning or thunder before you go back out.',
   ],
 });
@@ -151,7 +151,7 @@ function F12Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       answers,
       onAnswered,
       <Card>
-        <Point title="WRITE THE METER’S OWN LABEL">dBA, dBC, LAeq over the window, LAFmax, the peak — never a bare “dB”. A recorder’s dBFS is not a sound pressure level. Fit the windscreen, and check the meter’s field response and its outdoor correction as the measurement-mic lesson taught.</Point>
+        <Point title="WRITE THE METER’S OWN LABEL">dBA, dBC, LAeq over the window, LAFmax, the peak — never a bare “dB”. A recorder’s dBFS is not a sound pressure level. Fit the windscreen, and check the meter’s field response and its outdoor correction. The measurement-mic lesson covers both.</Point>
       </Card>,
     ),
   ];
@@ -167,7 +167,7 @@ function F12Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
       title: 'Background',
       badge: 'Three meters on one absolute scale · the subtraction is in energy · your method sets the limit',
       looking: 'The source, the background, the total',
-      prompt: 'Move BACKGROUND toward TOTAL and watch the source alone — then past the limit, where it is refused.',
+      prompt: 'Move BACKGROUND toward TOTAL and watch SOURCE ALONE. Then go past the limit, where the subtraction is refused.',
     },
     onDone: done,
   });
@@ -180,9 +180,9 @@ function F12Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
       layout: 'read',
       body: (
         <Card>
-          <Point title="THE WINDSCREEN">Fit the windscreen, and watch for gusts buffeting the capsule in the lows. A windscreen reduces buffeting — it does not make a high-wind interval valid, and it does not waterproof the mic.</Point>
+          <Point title="THE WINDSCREEN">Fit the windscreen, and watch for low-frequency bursts when gusts buffet the capsule. A windscreen reduces buffeting — it does not make a high-wind interval valid, and it does not waterproof the mic.</Point>
           <Point title="ONE PROTOCOL’S WIND LIMIT">One park-monitoring protocol leaves out intervals with wind over 5 m/s (11 mph) because of false readings. That limit belongs to that protocol; your method names its own.</Point>
-          <Point title="LOG IT, DO NOT FIX IT">Note wind, rain, temperature and humidity as the method asks, and the aircraft, speech, construction or rain that change what a level means. No arbitrary filter, noise reduction or “wind correction” to get a cleaner number; keep the raw records and a written reason for every interval you leave out.</Point>
+          <Point title="LOG IT, DO NOT FIX IT">Note wind, rain, temperature and humidity as the method asks, and any aircraft, speech or construction noise that changes what a level means. Do not use an arbitrary filter, noise reduction or “wind correction” to get a cleaner number. Keep the raw records and a written reason for every interval you leave out.</Point>
         </Card>
       ),
     },
@@ -218,7 +218,7 @@ function F12TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
       body: (
         <Card>
           <Point title="ONE CLOCK, TWO RECORDS">Synchronize the two meters’ clocks, and keep each one’s calibration, position, height and orientation on the sheet.</Point>
-          <Point title="LONG ENOUGH">A few minutes can scout a site; they cannot stand for an hour, a day or a season. Choose a window that holds the variation the question is about — traffic cycles, a production shift, a quiet night.</Point>
+          <Point title="LONG ENOUGH">A few minutes are enough for a first look at a site, but they cannot stand for an hour, a day or a season. Choose a window that covers the changes the question is about, such as traffic cycles, a production shift or a quiet night.</Point>
           <Point title="KEEP WHAT HAPPENED">Decide which events are part of the question before collecting. Keep the original histories and a written reason for any excluded interval — never delete an inconvenient loud event after seeing the result.</Point>
         </Card>
       ),

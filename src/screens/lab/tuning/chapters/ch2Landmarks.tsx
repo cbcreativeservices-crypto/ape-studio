@@ -155,7 +155,7 @@ export function Ch2Landmarks({ ctx }: ChapterProps) {
         <UnitRow n={num} label="upper note" color={colors.gold} />
         <UnitRow n={den} label="lower note" color={colors.cyanBright} />
         <Body>
-          In the time the lower note completes {den} cycle{den > 1 ? 's' : ''}, the upper completes {num}. Small whole-number ratios often create strong harmonic alignment in harmonic sounds — how strongly that is heard also depends on timbre, register, loudness, context and culture.
+          In the time the lower note completes {den} cycle{den > 1 ? 's' : ''}, the upper completes {num}. Small whole-number ratios often make the two notes’ harmonics (the higher frequencies inside each note) line up well. How strongly you hear that also depends on timbre, register, loudness, context and culture.
         </Body>
       </Card>
 
@@ -188,7 +188,7 @@ export function Ch2Landmarks({ ctx }: ChapterProps) {
 
 function UnitRow({ n, label, color }: { n: number; label: string; color: string }) {
   return (
-    <View style={styles.unitRow} accessible accessibilityLabel={`${label}: ${n} equal frequency units`}>
+    <View style={styles.unitRow} accessible accessibilityLabel={`${label}, cycles in the same time: ${n}`}>
       <Text style={[styles.unitLabel, { color }]}>{label}</Text>
       <View style={{ flexDirection: 'row', gap: 3, flex: 1 }}>
         {Array.from({ length: n }, (_, i) => (

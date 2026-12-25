@@ -102,7 +102,7 @@ export function makeWindSettingPage(cfg: WindSettingConfig): (p: PageProps) => R
     ];
     const bezel = (sel: SettingItem | undefined, extra?: BezelItem): BezelItem[] => [
       { k: 'ITEM', v: sel ? sel.short : 'TAP ONE', flex: 1.4 },
-      { k: `FOR A ${lesson.noun.one.toUpperCase()} MIC`, v: sel ? sel.tag : '—', flex: 1.4 },
+      { k: `FOR THE ${lesson.noun.one.toUpperCase()} MIC`, v: sel ? sel.tag : '—', flex: 1.4 },
       ...(extra ? [extra] : []),
     ];
     const kitSelItem = byId(kitSel);
@@ -142,14 +142,14 @@ export function makeWindSettingPage(cfg: WindSettingConfig): (p: PageProps) => R
         layout: 'rack',
         rack: {
           render: render(where, wideSel, pickWide, `${where === 'stage' ? cfg.a11y.stage : `${cfg.a11y.studio} Every player and the conductor have a personal headphone mixer, fed from the control room.`} ${wideSelItem ? `Highlighted: ${wideSelItem.label}.` : ''}`),
-          badge: where === 'stage' ? 'From above · two wedges where a stage often puts them · the audience below' : 'From above · a studio room · a main pair above the conductor',
+          badge: where === 'stage' ? 'From above · two wedges where they often stand on a stage · the audience below' : 'From above · a studio room · a main pair above the conductor',
           bezel: bezel(wideSelItem, { k: 'WHERE', v: where === 'stage' ? 'LIVE' : 'STUDIO', flex: 1 }),
           params: wideParams,
           initialParam: 'item',
         },
         well: (
           <>
-            <Landing looking={where === 'stage' ? `Plan · the ${lesson.noun.one} on a stage` : `Plan · the ${lesson.noun.one} in a studio`} prompt="Switch STAGE / STUDIO, and tap what is new around the section." />
+            <Landing looking={where === 'stage' ? `Plan · the ${lesson.noun.one} on a stage` : `Plan · the ${lesson.noun.one} in a studio`} prompt="Switch between STAGE and STUDIO, and tap what is new around the section." />
             <Body>{where === 'stage' ? lesson.setting.stage : lesson.setting.studio}</Body>
             {card(wideSelItem, where === 'stage' ? cfg.stageIdle : cfg.studioIdle)}
           </>

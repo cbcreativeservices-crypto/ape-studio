@@ -326,7 +326,7 @@ export function pairStatus(state: PairState, sourceLabel: string, destLabel: str
   const status = !sourceLive
     ? flow.bottomFeedsDestination
       ? `PATCHED — the cord feeds ${destLabel}; ${sourceLabel} itself is idle`
-      : `${flow.normalActive ? 'NORMAL CONNECTED' : flow.normalBroken ? 'NORMAL BROKEN' : 'NO CONNECTION'} — ${sourceLabel} is idle, nothing flows`
+      : `${flow.normalActive ? 'NORMAL CONNECTED' : flow.normalBroken ? 'NORMAL BROKEN' : 'NO CONNECTION'} — ${sourceLabel} is idle, so nothing flows`
     : flow.isSplit
       ? `SPLIT — ${sourceLabel} feeds ${destLabel} AND the patch cord`
       : flow.isMerge
@@ -480,7 +480,7 @@ export function PatchPairDrawing({
 
   const a11y =
     `Patch pair, ${state.config === 'thru' ? 'thru' : state.config === 'full' ? 'full normal' : 'half normal'} configuration. ` +
-    `Top jack ${state.topPlugged ? 'has a patch cord' : 'empty'}, bottom jack ${state.bottomPlugged ? 'has a patch cord' : 'empty'}. ${status}.`;
+    `The top jack ${state.topPlugged ? 'has a patch cord' : 'is empty'}, and the bottom jack ${state.bottomPlugged ? 'has a patch cord' : 'is empty'}. ${status}.`;
 
   return (
       <View style={{ width: w, gap: (w * FACE_GAP) / W }}>

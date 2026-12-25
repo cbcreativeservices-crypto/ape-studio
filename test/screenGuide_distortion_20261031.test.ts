@@ -15,6 +15,8 @@
  *      the DC block and the MIX blend — re-run here;
  *   5. the chip decision is pinned: a CONCEPT lab, `accuracy` false, because
  *      both displays are badged as drawn from the model, not measured.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -289,7 +291,7 @@ describe('4. the numbers follow from the lab’s own math', () => {
     const top = Math.max(...c), bot = -Math.min(...c);
     assert.ok(top < bot - 0.15, `top ${top.toFixed(3)} vs bottom ${bot.toFixed(3)}`);
     assert.ok(Math.abs(top - 0.78) < 0.01 && Math.abs(bot - 1.01) < 0.01);
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.tryThis[1], /top flattens lower than the bottom/);
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.tryThis[1], /top flattens under its 0 dBFS line/);
     // verified review 2026-10-31: the DC-blocked TUBE bottom passes full scale (−1.01 at +24,
     // worst ≈ −1.08 at +30) while HARD and SOFT never do — so the guide must not call the
     // dashed lines a ceiling for every TYPE.
@@ -298,7 +300,7 @@ describe('4. the numbers follow from the lab’s own math', () => {
       assert.ok(Math.max(...cycle('hard', d).map(Math.abs)) <= 1 + 1e-12);
       assert.ok(Math.max(...cycle('soft', d).map(Math.abs)) <= 1 + 1e-12);
     }
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.tryThis[1], /bottom, which edges just past 0 dBFS/);
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.tryThis[1], /the bottom goes just past its own/);
     // 2026-12-04: "stop at them" (the same fact: HARD and SOFT reach the lines and go no further).
     assert.match(DISTORTION_SCREEN_GUIDES.explore.seeing[2], /0 dBFS; HARD and SOFT stop at them\./);
     assert.doesNotMatch(DISTORTION_SCREEN_GUIDES.explore.seeing.join(' '), /the ceiling/);
@@ -323,13 +325,13 @@ describe('4. the numbers follow from the lab’s own math', () => {
     assert.ok(Math.abs(thd(full) - 0.171) < 0.003 && Math.abs(thd(half) - 0.157) < 0.003, `THD ${thd(full).toFixed(3)} → ${thd(half).toFixed(3)}`);
     // the dry is the UN-driven −20 dBFS input (Effects.hpp: inL * (1 - mix)): under 8 % of the output fundamental
     assert.ok(0.05 / harm(half, 1) < 0.08);
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.tryThis[2], /About 5 dB quieter, yet nearly as gritty/);
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.changes.join(' '), /At MIX 50%, \+24 dB, the clean wave is 20 dB under the driven one, so grit stays; in practice you turn the driven copy down/);
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.tryThis[2], /about 5 dB quieter but nearly as gritty/);
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.changes.join(' '), /At MIX 50%, DRIVE \+24 dB, the clean wave is 20 dB under the driven one, so grit stays; in practice, turn the driven copy down/);
     for (const [id, gd] of allGuides) assert.doesNotMatch(textOf(gd), /clean tone|half clean/i, `${id}: promises a clean tone the lab cannot play`);
     // 2026-10-31 (two verifiers): the lab's own copy no longer promises the clean body at 50% —
     // the check, the lesson's Mix entry and the CHECK guide all state the ~20 dB gap at +24 dB.
     assert.doesNotMatch(CHECK_DIST + LESSON, /without losing the dry body|keeps clarity while adding grit/);
-    assert.match(CHECK_DIST, /about 20 dB under the clipped one at DRIVE \+24 dB, so 50% PARALLEL sounds about 5 dB quieter/);
+    assert.match(CHECK_DIST, /At DRIVE \+24 dB that is about 20 dB under the clipped copy, so 50% PARALLEL sounds about 5 dB quieter/);
     assert.match(LESSON, /In this lab the dry is about 20 dB below the clipped signal at \+24 dB|at DRIVE \+24 dB the clean copy is about 20 dB quieter than the distorted one/);
     assert.doesNotMatch(textOf(DISTORTION_SCREEN_GUIDES.check), /keeps the clean body/);
     // the OUT wave's crisp stroke is the level gradient (red at ±full scale), not amber
@@ -350,7 +352,7 @@ describe('4. the numbers follow from the lab’s own math', () => {
     assert.ok(Math.max(...cycle('soft', 20)) < 0.8, 'SOFT +20: bending without reaching 0 dBFS');
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item DS-03): HARD CLIP reads HARD (FLAT TOPS); the line says HARD for the room.
     assert.match(DISTORTION_SCREEN_GUIDES.explore.changes[0], /^On HARD, DRIVE \+12 dB/);
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.changes[0], /SOFT and TUBE bend gently long before\./);
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.changes[0], /SOFT and TUBE bend it gently before that\./);
   });
   it('the readouts ⓘ opens the lesson display entry (the moving display first, then the LAB NOTES waveshape); SOURCE notes open on a long-press', () => {
     assert.match(FXSCREEN, /onGuide: \(\) => openLesson\('display'\)/);
@@ -363,7 +365,7 @@ describe('4. the numbers follow from the lab’s own math', () => {
     const next = LESSON_DIST.slice(d0 + 5).search(/key: ["']/);
     const entry = LESSON_DIST.slice(d0, next < 0 ? undefined : d0 + 5 + next);
     assert.match(entry, /name: ["']What the display shows["']/);
-    assert.match(entry, /IN[\s\S]*passes the green DRIVE stage and leaves at OUT/);
+    assert.match(entry, /IN[\s\S]*goes through the green DRIVE stage and leaves at OUT/);
     for (const name of ['IN ▸', '▸ OUT', "'IN = −20 dBFS sine'", "label: 'DRIVEN (before clip)'", "label: '0 dBFS'", "case 'distortion': return 'DRIVE';"]) assert.ok(ANIM.includes(name), `fxAnim: ${name}`);
     assert.match(entry, /DRIVEN \(before clip\)/);
     assert.doesNotMatch(entry, /curve/i, 'not a transfer curve');
@@ -372,7 +374,7 @@ describe('4. the numbers follow from the lab’s own math', () => {
     assert.match(entry, /the FREQUENCY GRAPH draws each frequency at OUT as an upright line: the white NOTE, the amber HARMONICS and the purple ALIASES\./);
     // The guide no longer says the ⓘ entry covers the LAB NOTES drawing (the Part A entry does not):
     // the ⓘ explains the moving display; DESIGNED RESPONSE is named as its own LAB NOTES item.
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.control.join(' '), /the ⓘ after the readouts explains this display\. DESIGNED RESPONSE in LAB NOTES draws one still, captioned cycle/);
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.control.join(' '), /the ⓘ after the readouts explains this display\. DESIGNED RESPONSE in LAB NOTES is a still image of one cycle/);
     assert.match(DISTORTION_SCREEN_GUIDES.learn.changes.join(' '), /The display entry explains the moving display on EXPLORE\./);
     assert.doesNotMatch(DISTORTION_SCREEN_GUIDES.learn.seeing.join(' '), /Nothing plays/, 'the header ▶ plays on every tab');
     assert.match(SHELL, /\{headerAction \? <View style=\{styles\.headerAction\}/);

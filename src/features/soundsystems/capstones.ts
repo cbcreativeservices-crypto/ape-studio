@@ -202,11 +202,11 @@ export function wedgeFromProcessor(s: SoundSystem): boolean {
 
 /** The one plain line the FEEDS row shows for a wedge through the processor. */
 export const WEDGE_FROM_PROCESSOR_WHY =
-  'A wedge is fed through the loudspeaker processor — that carries the house mix with its EQ, delay and limiting for the PA, not the performer’s mix. Monitor feeds come from the console’s aux outputs: run each wedge (or its amplifier) from the console or a stagebox return, on its own aux.';
+  'One of your wedges gets its signal through the loudspeaker processor. The processor carries the house mix, not the performer’s mix, and its EQ, delay and limiting are set for the PA. Monitor feeds come from the console’s aux outputs: run each wedge (or its amplifier) from the console or a stagebox return, on its own aux.';
 
 /** The one plain line the FEEDS row shows for it. */
 export const IEM_FROM_PROCESSOR_WHY =
-  'The in-ear transmitter is fed from the loudspeaker processor — that carries the house mix with its EQ, delay and limiting for the PA, not the performer’s in-ear mix. Feed it from the stagebox: Aux 8 on one cable, or for stereo Aux 9 and Aux 10 on two cables.';
+  'Your in-ear transmitter is connected to the loudspeaker processor. The processor carries the house mix, not the performer’s in-ear mix, and its EQ, delay and limiting are set for the PA. Feed it from the stagebox: Aux 8 on one cable, or for stereo Aux 9 and Aux 10 on two cables.';
 /** Stereo: MAIN L into the left main, MAIN R into the right — mono to both is not stereo. */
 const stereoLR = (v: FeedView) => {
   const l = inSlot(v.s, 'mainL');
@@ -254,7 +254,7 @@ const feedsReq = (text: string, extra: (v: FeedView) => boolean = () => true): R
 /** The plain reason when one amplifier would have to run a passive top and a
  *  passive sub on one channel (round-8 grade R7-SS-02, rule S2). */
 export function topAndSubWhy(outs: readonly ConsoleOut[]): string {
-  return `One amplifier is driving a passive top and a passive sub from ${outs.map(outTag).join(' and ')} — with more mixes than its two channels, a top and a sub end up sharing one channel, with no crossover split between them. Tops and subs need their own amp channels after the processor’s crossover: give the subs an amplifier (or channels) of their own.`;
+  return `One amplifier is driving a passive top and a passive sub from ${outs.map(outTag).join(' and ')}. The amplifier has only two channels, which is not enough here, so a top and a sub end up sharing one channel, with no crossover split between them. Tops and subs need their own amp channels after the processor’s crossover: give the subs an amplifier (or channels) of their own.`;
 }
 
 /** The plain reason a fill, a delay or an in-ear pack is on the wrong
@@ -268,8 +268,8 @@ function misfitWhy(s: SoundSystem): string | null {
     if (!f || feedFits(p, f)) continue;
     const role = slotDef(p.slot).role;
     const side = slotDef(p.slot).x < 180 ? 'left' : 'right';
-    if (role === 'fill') return `A front fill needs its own level and delay: give it Matrix 2 (front fills), or MONO or its own side’s main. A ${side} fill belongs on the ${side} side.`;
-    if (role === 'delay') return `A delay speaker takes its own side’s main or MONO — the processor gives it its own level and delay. Matrix 2 belongs to the front fills, and a ${side} delay belongs on the ${side} side.`;
+    if (role === 'fill') return `A front fill needs its own level and delay: give it Matrix 2 (front fills), or MONO or its own side’s main. For a ${side} fill, that is the ${side} main.`;
+    if (role === 'delay') return `A delay speaker takes its own side’s main or MONO — the processor gives it its own level and delay. Matrix 2 belongs to the front fills, and a ${side} delay takes the ${side} main or MONO.`;
   }
   const pack = s.placed.find((p) => p.kind === 'iemPack' && (v.w.arriving.get(p.id)?.size ?? 0) === 2 && !iemOnPair(v.w, p.id));
   if (pack) return 'A stereo in-ear mix uses the In-ears L/R pair: Aux 9 and Aux 10. Aux 7 is the announce feed for the lobby.';
@@ -360,7 +360,7 @@ export const CAPSTONES: readonly Capstone[] = [
     n: 1,
     title: 'Speech system',
     venue: 'A meeting room for sixty. One presenter.',
-    brief: 'One microphone, two powered loudspeakers, a small console. The simplest complete system — and every rule of the larger ones is already in it.',
+    brief: 'One microphone, two powered loudspeakers, a small console. This is the simplest complete system, and the larger ones are built on the same signal path.',
     bin: ['vocalMic', 'console', 'poweredSpeaker', 'powerDistro'],
     routing: false,
     requirements: [
@@ -387,7 +387,7 @@ export const CAPSTONES: readonly Capstone[] = [
       req('sub', 'A subwoofer at the center sub position', 'build', (s) => anySubIn(s, 'subC')),
       req('live', 'Every loudspeaker live, every source connected', 'build', live),
       VIA_CONSOLE,
-      feedsReq('Outputs: the center box on MAIN MONO; the sub on MONO, Aux 6 or Matrix 1'),
+      feedsReq('Outputs: the center box on MAIN MONO; the sub on MAIN MONO, Aux 6 or Matrix 1'),
     ],
   },
   {
@@ -395,7 +395,7 @@ export const CAPSTONES: readonly Capstone[] = [
     n: 4,
     title: 'Stereo band system with subwoofers',
     venue: 'A 300-capacity club. Four-piece band.',
-    brief: 'Left and right mains, left and right subs, a processor between the console and the amplification so crossover and limiting live in one place. Passive cabinets — so the amplifiers are yours to place and wire.',
+    brief: 'Build left and right mains and left and right subs. Put a processor between the console and the amplifiers, so the crossover and limiting are in one place. The cabinets are passive, so you also place and wire the amplifiers.',
     bin: ['vocalMic', 'instrumentMic', 'di', 'stagebox', 'console', 'processor', 'amp', 'passiveSpeaker', 'passiveSub', 'powerDistro'],
     routing: false,
     requirements: [
@@ -415,7 +415,7 @@ export const CAPSTONES: readonly Capstone[] = [
     n: 3,
     title: '2.1 with a dedicated subwoofer output',
     venue: 'A DJ night in a bar. Playback only.',
-    brief: 'Two common ways to wire a 2.1: (a) the tops fed from the powered sub’s HIGH-PASSED outputs, and the sub’s own crossover does the split. A sub with two inputs takes two cables (L and R); one with a single input, like this lab’s, takes one cable, a mono feed. (b) The sub on its OWN console output and the tops fed direct, each with its own high-pass. Build (b) here, because it makes the sub level a fader move at the console. Stereo or MONO into both tops both pass: many small systems run mono, so every seat hears the whole mix rather than one side of it.',
+    brief: 'Two common ways to wire a 2.1: (a) The tops are fed from the powered sub’s HIGH-PASSED outputs, and the sub’s own crossover does the split. A sub with two inputs takes two cables (L and R); one with a single input, like this lab’s, takes one cable, a mono feed. (b) The sub has its OWN console output, and the tops are fed direct, each with its own high-pass filter. Build (b) here, because it makes the sub level a fader move at the console. You can feed the tops in stereo or send MONO to both, and either one passes. Many small systems run mono, so every seat hears the whole mix rather than one side of it.',
     bin: ['playback', 'wirelessRx', 'console', 'poweredSpeaker', 'poweredSub', 'powerDistro'],
     routing: false,
     requirements: [
@@ -437,7 +437,7 @@ export const CAPSTONES: readonly Capstone[] = [
     n: 6,
     title: 'Band with four monitor mixes',
     venue: 'A theater stage. Four musicians who each want something different.',
-    brief: 'Four wedges, four positions, four mixes. Build the stage side: the wedges and what drives them. Then open the console and give each aux a mix — pre-fader, so the house faders never touch them.',
+    brief: 'This stage has four wedges in four positions, and each one gets its own mix. First build the stage side: the wedges and what drives them. Then open the console and give each aux a mix. Send it pre-fader, so the house faders never change it.',
     bin: ['vocalMic', 'instrumentMic', 'di', 'stagebox', 'console', 'amp', 'poweredSpeaker', 'wedge', 'poweredWedge', 'powerDistro'],
     routing: true,
     requirements: [
@@ -455,8 +455,8 @@ export const CAPSTONES: readonly Capstone[] = [
     id: 'groups-fx',
     n: 7,
     title: 'Subgroups and effects',
-    venue: 'The same theater, mixed properly.',
-    brief: 'A routing capstone. Put the drums on their subgroup and make sure the subgroup reaches the house; send the vocals to the reverb POST-fader; and hang the whole band on one DCA so a speech cue is one fader move.',
+    venue: 'The theater from Capstone 6, now with subgroups and effects.',
+    brief: 'A routing capstone. Put the drums on their subgroup and make sure the subgroup reaches the house; send the vocals to the reverb POST-fader; and assign the whole band to one DCA, so one fader brings the band down for a speech.',
     bin: ['vocalMic', 'instrumentMic', 'di', 'console', 'poweredSpeaker', 'powerDistro'],
     routing: true,
     requirements: [
@@ -474,7 +474,7 @@ export const CAPSTONES: readonly Capstone[] = [
     n: 8,
     title: 'Matrices for mains, fills and lobby',
     venue: 'A conference hall with front fills and a lobby overflow.',
-    brief: 'The mains take the main mix. The front fills take the main mix through a matrix so they can have their own level and delay. The lobby takes the main mix PLUS the announcement microphone — sent to an aux kept for exactly that, so no wedge hears it — through another matrix. The subs are matrix-fed from the main mix on a matrix of their own, with their own level and delay.',
+    brief: 'The mains take the main mix. The front fills take the main mix through a matrix so they can have their own level and delay. The lobby takes the main mix PLUS the announcement microphone through another matrix. The microphone gets there on an aux used only for that, so it reaches no wedge. The subs take the main mix through a matrix of their own, with their own level and delay.',
     bin: ['vocalMic', 'wirelessRx', 'playback', 'console', 'processor', 'poweredSpeaker', 'poweredSub', 'powerDistro'],
     routing: true,
     requirements: [
@@ -491,8 +491,8 @@ export const CAPSTONES: readonly Capstone[] = [
     id: 'outdoor',
     n: 9,
     title: 'Outdoor system with front fills and delays',
-    venue: 'A park stage for two thousand, ninety meters deep.',
-    brief: 'Mains and subs left and right, front fills for the first rows the mains fly over, and delay loudspeakers halfway back — every one of them through the processor, because alignment is what makes this one system rather than six.',
+    venue: 'A park stage for two thousand people. The field is ninety meters deep.',
+    brief: 'Build mains and subs left and right, front fills for the first rows, which the mains fire over, and delay loudspeakers halfway back. Feed every one of them through the processor, because lining up their arrival times is what makes them work as one system.',
     bin: ['vocalMic', 'instrumentMic', 'di', 'stagebox', 'console', 'processor', 'amp', 'passiveSpeaker', 'passiveSub', 'poweredSpeaker', 'powerDistro'],
     routing: false,
     requirements: [
@@ -504,7 +504,7 @@ export const CAPSTONES: readonly Capstone[] = [
       req('amps', 'Every passive cabinet has an amplifier', 'build', passiveAmped),
       req('live', 'Everything live', 'build', live),
       VIA_CONSOLE,
-      feedsReq('Outputs: MAIN L to the left main, MAIN R to the right; the subs on MAIN MONO, a sub aux or matrix; each front fill on Matrix 2, MONO or its own side’s main; each delay on its own side’s main or MONO', stereoLR),
+      feedsReq('Outputs: MAIN L to the left main, MAIN R to the right; the subs on MAIN MONO, a sub aux or matrix; each front fill on Matrix 2, MAIN MONO or its own side’s main; each delay on its own side’s main or MAIN MONO', stereoLR),
     ],
   },
   {
@@ -531,7 +531,7 @@ export const CAPSTONES: readonly Capstone[] = [
     n: 10,
     title: 'Festival-style complete system',
     venue: 'Main stage. Mains, subs, monitors and a recording feed.',
-    brief: 'Everything at once. Stagebox on stage, processor in the rack, mains and subs through it, four monitor mixes, an in-ear system for the singer — and on the console, a recording matrix and an aux-fed sub bus that carries kick, bass and keys and nothing else. One console mixes house AND monitors here; on a real main stage the inputs are split to a separate monitor console at side stage.',
+    brief: 'This build uses everything at once: a stagebox on stage, a processor in the rack that feeds the mains and subs, four monitor mixes, and an in-ear system for the singer. On the console, set up a recording matrix and an aux-fed sub bus that carries only kick, bass and keys. One console mixes house AND monitors here; on a real main stage the inputs are split to a separate monitor console at side stage.',
     bin: ['vocalMic', 'instrumentMic', 'di', 'wirelessRx', 'stagebox', 'console', 'processor', 'amp', 'passiveSpeaker', 'passiveSub', 'wedge', 'poweredWedge', 'iemTx', 'iemPack', 'powerDistro'],
     routing: true,
     requirements: [
@@ -626,7 +626,7 @@ export function linkWarning(c: Pick<Capstone, 'id'> | null, before: SoundSystem,
   // The networked stage: every source into the stagebox, the console's outputs back down the link.
   if (c.id === 'network') {
     if (isSource(fromKind) && fromKind !== 'powerDistro' && toKind !== 'stagebox') {
-      return 'Accepted, but this build puts every source into the stagebox: a long mic-level run straight to the console is the fragile cable the stagebox is here to remove.';
+      return 'Accepted, but this build puts every source into the stagebox, so no long analog cable has to run from the stage to the console.';
     }
     if (fromKind === 'console' && toKind !== 'stagebox') {
       return 'Accepted, but this build sends the console’s outputs back down the network link: cable the console to the stagebox, and the loudspeakers from the stagebox.';

@@ -23,6 +23,7 @@
  *   R7-SS-12  Tie marks tie lanes of ONE level group only (rule book R8).
  *   R7-DJ-01  MASTER_R evidence is the unplugged PA R cable, not the meter.
  */
+// wording updated 2026-12-24, text audit
 import './_mikingTsxLoader.ts';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -100,7 +101,7 @@ describe('R7-SS-02 — a passive top and a passive sub never share one amp chann
 describe('R7-SS-03 — an aux is usually one performer’s mix', () => {
   it('LEARN and ROUTE say one or more wedges, or one in-ear transmitter', () => {
     assert.match(src('screens/lab/soundsystems/pagesLearnB.tsx'), /Each aux is usually one performer’s mix — one or more wedges, or one in-ear transmitter;/);
-    assert.match(src('screens/lab/soundsystems/pagesRoute.tsx'), /Each aux is then usually one performer’s mix — one or more wedges, or one in-ear transmitter\./);
+    assert.match(src('screens/lab/soundsystems/pagesRoute.tsx'), /Each aux usually carries one performer’s mix, to one or more wedges or to one in-ear transmitter\./);
     for (const p of ['pagesLearnB.tsx', 'pagesRoute.tsx']) assert.doesNotMatch(src('screens/lab/soundsystems/' + p), /feeds one wedge amplifier channel/);
   });
 });
@@ -182,7 +183,7 @@ describe('R7-SS-11 — monitor feeds come from the console’s auxes, never the 
     assert.equal(feedsReq('festival').test(viaProc, cs), false);
     assert.equal(feedsReq('festival').why!(viaProc, cs), caps.WEDGE_FROM_PROCESSOR_WHY);
     assert.match(caps.WEDGE_FROM_PROCESSOR_WHY, /Monitor feeds come from the console’s aux outputs/);
-    assert.match(caps.IEM_FROM_PROCESSOR_WHY, /^The in-ear transmitter is fed from the loudspeaker processor — that carries the house mix/);
+    assert.match(caps.IEM_FROM_PROCESSOR_WHY, /^Your in-ear transmitter is connected to the loudspeaker processor\. The processor carries the house mix, not the performer’s in-ear mix/);
   });
   it('no reference build feeds a wedge through the processor', () => {
     for (const c of caps.CAPSTONES) assert.equal(caps.wedgeFromProcessor(referenceBuild(c.id).s), false, c.id);

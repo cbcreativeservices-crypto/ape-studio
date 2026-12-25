@@ -105,7 +105,7 @@ export function Ch10Equal({ ctx }: ChapterProps) {
       caption="Press ADD ×r twelve times, or ride STEPS, and watch the hertz added grow while the ratio stays the same. A / B plays one short pattern in C, then the same pattern starting on F — its notes light on the rail as it sounds."
     >
       <Lead>What if every semitone used exactly the same frequency ratio?</Lead>
-      <Body>Twelve positions on a logarithmic cents rail — equal spacing here means equal ratios, not equal hertz.</Body>
+      <Body>Here are twelve positions on a rail marked in cents. Equal spacing here means equal ratios, not equal hertz.</Body>
       {/* The derivation folds under MATH (owner 2026-11-15, D62 TU-01). */}
       {ctx.mathView ? <EquationStage
         title="TWELVE IDENTICAL STEPS"
@@ -140,8 +140,8 @@ export function Ch10Equal({ ctx }: ChapterProps) {
         wrong={[
           `The step is a RATIO (2^(1/12)), not a fixed amount. Doubling the start doubles the hertz added: ${(root * 2).toFixed(2)} × ${(ET_SEMITONE_RATIO - 1).toFixed(5)} = ${stepC5.toFixed(2)}.`,
           undefined,
-          `Cents are not hertz. 100 ¢ is the ratio 2^(1/12) ≈ ${ET_SEMITONE.decimalLabel} — about 6 % of whatever you start from.`,
-          'Steps GROW with pitch, they never shrink — the same ratio applied to a bigger number adds more hertz.',
+          `Cents are not hertz. 100 ¢ is the ratio 2^(1/12) ≈ ${ET_SEMITONE.decimalLabel} — one step adds about 6 % of whatever you start from.`,
+          'Steps GROW with pitch. They never shrink, because the same ratio applied to a bigger number adds more hertz.',
         ]}
       />
 
@@ -154,9 +154,9 @@ export function Ch10Equal({ ctx }: ChapterProps) {
       </Card>
 
       <Eyebrow>TRANSPOSITION</Eyebrow>
-      <Body>The same short major pattern in C and starting on F — the A / B key. Every interval containing the same number of semitones has the same ratio in every key — timbre and register still affect how it sounds.</Body>
+      <Body>Use the A / B key to hear one short major pattern in C, then the same pattern starting on F. Intervals with the same number of semitones have the same ratio in every key. Timbre and register still affect how they sound.</Body>
 
-      <Body>Equal temperament keeps the octave exact and distributes smaller discrepancies consistently across the twelve notes.</Body>
+      <Body>Equal temperament keeps the octave exact and spreads the small mismatches evenly across the twelve notes.</Body>
     </TuningRackLayout>
   );
 }

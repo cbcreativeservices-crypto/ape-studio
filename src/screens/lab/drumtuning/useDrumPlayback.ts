@@ -207,7 +207,7 @@ export function useDrumPlayback(key: string, make: () => RenderResult, draw = tr
     if (loadedKeyRef.current === k && playerRef.current) return true;
     if (!quiet) {
       setStatus('rendering');
-      AccessibilityInfo.announceForAccessibility?.('Rendering the drum.');
+      AccessibilityInfo.announceForAccessibility?.('Making the sound. One moment.');
     }
     await new Promise((r) => setTimeout(r, 0));
     if (!aliveRef.current || my !== seqRef.current) return false;

@@ -22,33 +22,33 @@ import { F16_COPY } from './copy.ts';
 const pages: LessonPages = {
   instrument: {
     title: 'Meet the array room',
-    goal: 'Meet the room the array works in — the marked origin, the taped axes, the test source and its side point — before any element goes up.',
+    goal: 'Meet the room the array works in — the marked origin, the taped axes, the test source and its side point — before any element (one of the array’s mics) goes up.',
     credit: { scenarios: [], note: 'Credited when you move on from the last step — explore as much as you like; there is nothing to answer here.' },
-    takeaway: 'An array is its geometry: a marked origin, axes, each element’s coordinate, one clock. Name the medium and the quantity before placing a sensor.',
+    takeaway: 'An array is defined by its layout and its timing: a marked origin, axes, each element’s coordinate, and one clock. Name the medium and the quantity before placing a sensor.',
   },
   sound: {
     title: 'The baseline',
-    goal: 'See a click reach two elements on a straight baseline — together from the center, the right one first from the side, and the same from the side point’s mirror behind.',
+    goal: 'See a click reach two elements on a straight baseline (the line between them): both at once from the center, the right one first from the side, and the right one first again from the matching point behind the line.',
     credit: { scenarios: ['ar.snd.1', 'ar.snd.2', 'ar.snd.3'], note: 'Answer the three checks.' },
     takeaway: 'A baseline gives an arrival order and a time difference — not a unique direction: a straight pair cannot tell front from back. A third element off the line can.',
   },
   setting: {
     title: 'Before any element',
-    goal: 'Settle the medium and the quantity, the origin and axes, the clock and the matching — and the safety lines — before any element goes up.',
+    goal: 'Settle the medium and the quantity, the origin and axes, the clock and the matching — and the safety rules — before any element goes up.',
     credit: { scenarios: ['ar.set.1', 'ar.set.2', 'ar.set.3'], note: 'Answer the three checks.' },
     takeaway: 'Origin, axes, one clock, matched channels, raw data kept. No probe into running machinery; no unverified ultrasound; specialist gear with a qualified operator.',
   },
   microphone: {
     title: 'The array and its spacing',
-    goal: 'Build an array chain that can answer which element heard a click first, and find a spacing that keeps a uniform line clear of ambiguous lobes (false extra beams) up to the top frequency.',
+    goal: 'Build an array chain that can show which element heard a click first, and find a spacing that keeps a uniform line clear of ambiguous lobes (false extra beams) up to the top frequency.',
     credit: { scenarios: ['ar.mic.1', 'ar.mic.2', 'ar.mic.3', 'ar.rec.1'], interactive: 'spacing', note: 'In HALF A WAVELENGTH find a spacing that stays clear of aliasing and one that aliases, and answer the four checks.' },
-    takeaway: 'One clock, matched elements, the geometry logged, the raw channels kept. For a uniform line, spacing at or below half a wavelength of the top frequency — fmax = c ÷ 2d (c, the speed of sound; d, the spacing).',
+    takeaway: 'One clock, matched elements, the geometry logged, the raw channels kept. For a uniform line, keep the spacing at or below half a wavelength of the top frequency — fmax = c ÷ 2d (c, the speed of sound; d, the spacing).',
   },
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and place the elements yourself — the baseline pair, a wider pair, a third element off the line — each at a logged coordinate from the origin.',
     credit: { scenarios: ['ar.place.1', 'ar.place.2', 'ar.place.3', 'ar.rec.2'], interactive: 'twoZones', note: 'Rest an element, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
-    takeaway: 'Every element at a coordinate written from the marked origin, on the axis it belongs to, on the same clock. Change one element at a time and return to the center run.',
+    takeaway: 'Put every element at a coordinate measured from the marked origin, on the axis it belongs to, on the same clock. Change one element at a time and return to the center run.',
   },
   context: {
     title: 'The intensity probe, on paper',
@@ -58,21 +58,21 @@ const pages: LessonPages = {
   },
   twoMic: {
     title: 'Specialist gear and claims',
-    goal: 'Look at the specialist gear as objects — an acoustic camera, an ultrasonic detector, a hydrophone and its units — then judge which claims each setup can support.',
+    goal: 'Look at three pieces of specialist gear — an acoustic camera, an ultrasonic detector, a hydrophone and its units — then judge which claims each setup can support.',
     credit: { scenarios: ['ar.two.1', 'ar.two.2', 'ar.two.3'], interactive: 'kitClaims', note: 'In THE SPECIALIST GEAR look at all three; on THE CLAIM LADDER judge every claim correctly for one setup; and answer the three checks.' },
-    takeaway: 'A hot spot is an estimate; a sample-rate label does not prove a frequency response; water and air levels are not directly comparable. Each claim no bigger than the setup behind it.',
+    takeaway: 'A hot spot is an estimate; a sample-rate label does not prove a frequency response; water and air levels are not directly comparable. Never claim more than your setup can support.',
   },
   troubleshoot: {
     title: 'Troubleshoot',
     goal: 'Match each symptom to the first things to check.',
-    credit: { scenarios: [], interactive: 'symptoms', note: 'Choose the first checks for all six symptoms (a retry is explained, never penalized).' },
-    takeaway: 'Check the clock, the channel map, the geometry and the band before the physics: most surprises are a drifting recorder, a swapped channel or a spacing too wide.',
+    credit: { scenarios: [], interactive: 'symptoms', note: 'Choose the first checks for all six symptoms (a wrong choice is explained, and you can try again without a penalty).' },
+    takeaway: 'Check the clock, the channel map, the geometry and the band before you look for a cause in the sound itself: most surprises come from a drifting recorder, a swapped channel or a spacing that is too wide.',
   },
   practice: {
     title: 'Practice',
     goal: 'Put an array session in order, choose a setup for two briefs, and name the claim each setup cannot support.',
     credit: { scenarios: ['ar.prac.order', 'ar.prac.gain', 'ar.prac.setup1', 'ar.prac.setup2', 'ar.prac.3', 'ar.mix.1', 'ar.mix.2', 'ar.mix.3'], note: 'Put the session in order, answer the headroom card, complete both briefs, and answer the four reasoning cards. The observation sheet is optional.' },
-    takeaway: 'Keep the geometry and the timing, report an arrival order without a false location, keep each medium’s units and each safety line explicit.',
+    takeaway: 'Keep the geometry and the timing, report an arrival order without claiming a location, and state each medium’s units and each safety rule clearly.',
   },
 };
 
@@ -83,12 +83,12 @@ const scenarios: MikingScenario[] = [
     id: 'ar.snd.1',
     page: 'sound',
     prompt: 'A click straight in front of the baseline’s center. What do L and R show?',
-    options: ['They hear it at the same time', 'L hears it first, being on the left', 'R hears it first, as it is wired second'],
+    options: ['They hear it at the same time', 'L hears it first, being on the left', 'R hears it first, as it is wired first'],
     correct: 'They hear it at the same time',
     explain: 'Straight in front, the two paths are equal: the arrivals coincide. A difference appears only when the source moves off the center line.',
     why: {
       'L hears it first, being on the left': 'Neither side is favored: the paths are equal.',
-      'R hears it first, as it is wired second': 'The wiring order does not change when sound arrives — though a swapped channel map would mislabel it.',
+      'R hears it first, as it is wired first': 'The wiring order does not change when sound arrives — though a swapped channel map would mislabel it.',
     },
   },
   {
@@ -107,11 +107,11 @@ const scenarios: MikingScenario[] = [
     id: 'ar.snd.3',
     page: 'sound',
     prompt: 'What can a two-element arrival order tell you on its own?',
-    options: ['Which side was earlier', 'The source’s exact angle', 'How far away the source is'],
-    correct: 'Which side was earlier',
-    explain: 'Arrival order shows which side heard it first. A unique azimuth (direction angle) or range needs more elements, known geometry and checks.',
+    options: ['Which side heard it first', 'The source’s exact angle', 'How far away the source is'],
+    correct: 'Which side heard it first',
+    explain: 'Arrival order shows which side heard it first. A unique azimuth (direction angle) or range (distance) needs more elements, known geometry and checks.',
     why: {
-      'The source’s exact angle': 'One baseline has front/back and other ambiguities: not a unique angle.',
+      'The source’s exact angle': 'One baseline cannot tell front from back, and it has other ambiguities too, so it cannot give one exact angle.',
       'How far away the source is': 'A single difference does not give the range.',
     },
   },
@@ -124,16 +124,16 @@ const scenarios: MikingScenario[] = [
     explain: 'Mark the coordinate origin, the axes, the source region and the obstacles: every position and time difference is read from them.',
     why: {
       'The loudest spot anywhere in the room': 'Loudness does not define a coordinate system.',
-      'The recorder’s highest gain': 'Gain is set for headroom, not as the first mark.',
+      'The recorder’s highest gain': 'Gain is a setting you choose for headroom. It is not something you mark in the room.',
     },
   },
   {
     id: 'ar.set.2',
     page: 'setting',
     prompt: 'You could get a cleaner map by pushing the probe through the guard. What do you do?',
-    options: ['Stay outside it; leave it to an operator', 'Push it through quickly while it is running', 'Take the guard off for one quick pass'],
-    correct: 'Stay outside it; leave it to an operator',
-    explain: 'Never put a probe through a guard or into moving, hot or energized machinery. Specialist work is for a qualified operator, with the machine’s owner.',
+    options: ['Stay out; leave it to a qualified operator', 'Push it through quickly while it is running', 'Take the guard off for one quick pass'],
+    correct: 'Stay out; leave it to a qualified operator',
+    explain: 'Never put a probe through a guard or into moving, hot or energized machinery. Specialist work is for a qualified operator, working with the machine’s owner.',
     why: {
       'Push it through quickly while it is running': 'Never into moving machinery, however quickly.',
       'Take the guard off for one quick pass': 'Guards stay on; a cleaner map is no reason.',
@@ -157,9 +157,9 @@ const scenarios: MikingScenario[] = [
     prompt: 'Two recorders, one per mic, started by hand. What do you get?',
     options: ['Two clocks that drift apart', 'A coherent pair, at the same rate', 'A coherent pair, started together'],
     correct: 'Two clocks that drift apart',
-    explain: 'Two independent recorders drift and start apart: the time between their tracks is not the sound’s. Use one synchronized clock.',
+    explain: 'Two independent recorders start at different moments and drift apart, so the time between their tracks is not the sound’s real time difference. Use one synchronized clock.',
     why: {
-      'A coherent pair, at the same rate': 'The same nominal rate still drifts apart sample by sample.',
+      'A coherent pair, at the same rate': 'Two recorders set to the same rate still drift apart, sample by sample.',
       'A coherent pair, started together': 'Started by hand, they are never exactly together — and they drift after.',
     },
   },
@@ -179,12 +179,12 @@ const scenarios: MikingScenario[] = [
     id: 'ar.mic.3',
     page: 'microphone',
     prompt: 'A uniform line, elements 60 mm apart. Up to about what frequency is it clear of aliasing?',
-    options: ['About 2.9 kHz', 'About 29 kHz or so', 'About 290 Hz or so'],
+    options: ['About 2.9 kHz', 'About 29 kHz', 'About 290 Hz'],
     correct: 'About 2.9 kHz',
     explain: 'fmax = c ÷ 2d = 343 m/s ÷ 0.12 m ≈ 2.9 kHz. Above that, ambiguous lobes can appear.',
     why: {
-      'About 29 kHz or so': 'Ten times too high: half a wavelength at 29 kHz is about 6 mm.',
-      'About 290 Hz or so': 'Ten times too low: half a wavelength at 290 Hz is about 59 cm.',
+      'About 29 kHz': 'Ten times too high: half a wavelength at 29 kHz is about 6 mm.',
+      'About 290 Hz': 'Ten times too low: half a wavelength at 290 Hz is about 59 cm.',
     },
   },
   {
@@ -193,19 +193,19 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · The side click reaches R before L. What does that support?',
     options: ['An arrival order', 'A unique source angle', 'The source’s power'],
     correct: 'An arrival order',
-    explain: 'Which side was earlier, on one clock — not yet a direction, and not a power.',
+    explain: 'It shows which side heard the click first, on one clock. It does not give a direction or the source’s power.',
     why: {
       'A unique source angle': 'A straight baseline has a front/back mirror.',
-      'The source’s power': 'Power needs a method, calibrated gear and a surface.',
+      'The source’s power': 'Sound power needs a named method, calibrated gear and a defined surface around the source.',
     },
   },
   {
     id: 'ar.place.1',
     page: 'placement',
-    prompt: 'Where do you write each element’s position from?',
+    prompt: 'What point do you measure each element’s position from?',
     options: ['The marked origin', 'The nearest wall', 'The recorder’s position'],
     correct: 'The marked origin',
-    explain: 'Every coordinate from one origin, along the marked axes — so a time difference can be tied to a geometry.',
+    explain: 'Measure every coordinate from one origin, along the marked axes, so a time difference can be tied to the geometry.',
     why: {
       'The nearest wall': 'A wall is not the array’s reference: the origin is.',
       'The recorder’s position': 'The recorder’s place has nothing to do with the geometry.',
@@ -241,7 +241,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · After moving an element, what do you repeat first?',
     options: ['The center run', 'The side run only', 'Nothing yet'],
     correct: 'The center run',
-    explain: 'Return to the center to check that the arrivals still coincide — the setup did not drift.',
+    explain: 'Return to the center to check that the arrivals still coincide and that the setup did not drift.',
     why: {
       'The side run only': 'The center run is the check that the geometry still holds.',
       'Nothing yet': 'A moved element needs a check before the next run.',
@@ -277,7 +277,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · Two drifting recorders, one per element. What can you still report?',
     options: ['What each heard, not the timing', 'An arrival order, if you align them', 'A direction, with care'],
     correct: 'What each heard, not the timing',
-    explain: 'Without one clock, the time between the tracks is not the sound’s: report observations, not an order.',
+    explain: 'Without one clock, the time between the tracks is not the sound’s real time difference. Report what you observed, not an order.',
     why: {
       'An arrival order, if you align them': 'Aligning on the click wipes out the gap you came for; a sync mark still leaves two clocks that drift.',
       'A direction, with care': 'Care does not fix a drifting clock.',
@@ -301,7 +301,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A 48 kHz recorder for bat calls that reach 60 kHz. What happens?',
     options: ['It keeps only what is below 24 kHz', 'It keeps them: 48 is close to 60', 'It keeps them with a good enough mic'],
     correct: 'It keeps only what is below 24 kHz',
-    explain: 'A sample rate must exceed twice the highest frequency kept: 48 kHz keeps below 24 kHz. And the mic and the filter must reach the band too.',
+    explain: 'A sample rate must exceed twice the highest frequency kept: 48 kHz keeps only what is below 24 kHz. And the mic and the filter must reach the band too.',
     why: {
       'It keeps them: 48 is close to 60': 'The rate must be more than twice the frequency, not close to it.',
       'It keeps them with a good enough mic': 'A good mic cannot beat the sample rate’s limit.',
@@ -310,12 +310,12 @@ const scenarios: MikingScenario[] = [
   {
     id: 'ar.two.3',
     page: 'twoMic',
-    prompt: 'An underwater level in dB re 1 µPa and an airborne one in dB re 20 µPa. How do you compare them?',
-    options: ['Report each with its medium', 'Subtract 26 dB from the water', 'Add 26 dB to the airborne one'],
+    prompt: 'You have an underwater level in dB re 1 µPa and an airborne one in dB re 20 µPa. What do you do with them?',
+    options: ['Report each with its medium', 'Subtract 26 dB from the water one', 'Add 26 dB to the airborne one'],
     correct: 'Report each with its medium',
     explain: 'The references differ, and water and air carry sound differently: the numbers are not directly comparable, and the 26 dB between the references is only part of it.',
     why: {
-      'Subtract 26 dB from the water': 'The references account for only part of the difference; water and air also carry sound differently.',
+      'Subtract 26 dB from the water one': 'The references account for only part of the difference; water and air also carry sound differently.',
       'Add 26 dB to the airborne one': 'The same mistake the other way around: report each with its own medium and reference.',
     },
   },
@@ -325,7 +325,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Before the runs, how do you set the two channels’ gains?',
     options: ['The same, with headroom, logged', 'Each to fill its own meter', 'High, to catch the very quietest clicks'],
     correct: 'The same, with headroom, logged',
-    explain: 'Matched channels: the same gain, headroom for the loudest event, written down — so a level difference belongs to the sound.',
+    explain: 'Give both channels the same gain, leave headroom for the loudest event, and write the gain down. Then a level difference comes from the sound, not from the settings.',
     why: {
       'Each to fill its own meter': 'Different gains add their own level difference.',
       'High, to catch the very quietest clicks': 'A high gain clips the loud events.',
@@ -337,10 +337,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'Which claim can one synchronized baseline not support?',
     options: ['A unique direction', 'An arrival order', 'An observation'],
     correct: 'A unique direction',
-    explain: 'A single baseline has a front/back mirror: an order and an observation, yes; a unique direction, no.',
+    explain: 'A single baseline has a front/back mirror. It can support an arrival order or an observation, but not a unique direction.',
     why: {
       'An arrival order': 'That is what a synchronized baseline does support.',
-      'An observation': 'An honest observation is always within reach.',
+      'An observation': 'You can always give an honest report of what you observed.',
     },
   },
   {
@@ -358,10 +358,10 @@ const scenarios: MikingScenario[] = [
   {
     id: 'ar.mix.2',
     page: 'practice',
-    prompt: 'A detector set to 192 kHz for calls up to 60 kHz. What else do you check?',
+    prompt: 'A bat detector records at a sample rate of 192 kHz for calls up to 60 kHz. What else do you check?',
     options: ['The mic and filter reach 60 kHz', 'The calls are louder than speech', 'Nothing: the rate decides it'],
     correct: 'The mic and filter reach 60 kHz',
-    explain: '192 kHz keeps everything below 96 kHz — enough for 60 kHz calls on paper. But a high enough rate is not enough on its own: the mic and the anti-alias filter must reach the band too.',
+    explain: 'On paper, 192 kHz keeps everything below 96 kHz, which covers 60 kHz calls. But the rate alone does not decide it: the mic and the anti-alias filter must reach the band too.',
     why: {
       'The calls are louder than speech': 'Loudness is not the question: the band is.',
       'Nothing: the rate decides it': 'A high enough rate is needed, but a sample-rate label alone does not prove usable ultrasonic sensitivity.',
@@ -373,7 +373,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A click from the side point, on the right, shows up first on the L channel. What do you check first?',
     options: ['The channel map', 'The speed of sound', 'The room’s size'],
     correct: 'The channel map',
-    explain: 'A swapped channel map reverses every order. Check the map with a known source before the physics.',
+    explain: 'A swapped channel map reverses every order. Check the map with a known source before you look for a cause in the sound itself.',
     why: {
       'The speed of sound': 'It is the same for both elements.',
       'The room’s size': 'The room does not swap left and right.',
@@ -400,22 +400,22 @@ const symptoms: Symptom[] = [
     firstChecks: 'The channel map and timing, with a known source',
     options: ['The timing: one channel offset', 'The right mic, which is louder', 'The baseline, which is too short'],
     correct: 'The timing: one channel offset',
-    explain: 'An offset channel favors one side whatever the source; a swapped one reverses every order. Check the map and the timing with a known source.',
+    explain: 'An offset channel favors one side wherever the source is; a swapped channel map reverses every order. Check the map and the timing with a known source.',
     why: {
       'The right mic, which is louder': 'Loudness does not move an arrival in time.',
-      'The baseline, which is too short': 'A short baseline shrinks the difference; it does not fix its sign.',
+      'The baseline, which is too short': 'A short baseline makes the time difference smaller. It does not decide which side comes first.',
     },
   },
   {
     id: 'ar.sym.3',
     observation: 'The map shows two sources where there is one',
     firstChecks: 'Reflections, sidelobes, spacing against the band',
-    options: ['A sidelobe or a reflection', 'A second fault in the device', 'A failed element, surely'],
+    options: ['A sidelobe or a reflection', 'A second fault in the device', 'A failed array element'],
     correct: 'A sidelobe or a reflection',
     explain: 'A mapped peak can be a reflection, a sidelobe or an artifact — or spatial aliasing above the array’s band. Repeat from another viewpoint.',
     why: {
       'A second fault in the device': 'A second peak is not proof of a second source: check it independently.',
-      'A failed element, surely': 'Possible, but the geometry and the band are the more common causes.',
+      'A failed array element': 'Possible, but the geometry and the band are the more common causes.',
     },
   },
   {
@@ -424,7 +424,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'Its angle to the surface’s normal',
     options: ['Its angle: it is across the flow', 'The panel, which must be quiet', 'The spacer, which must be broken'],
     correct: 'Its angle: it is across the flow',
-    explain: 'Across the flow the axial component is near zero, even when the pressure is high. Turn it onto the outward normal.',
+    explain: 'Turned across the flow, the probe reads close to zero along its axis, even when the pressure is high. Turn it to point along the outward normal.',
     why: {
       'The panel, which must be quiet': 'The pressure is high: the probe’s aim is the issue.',
       'The spacer, which must be broken': 'A near-zero reading across the flow is what a working probe does.',
@@ -432,13 +432,13 @@ const symptoms: Symptom[] = [
   },
   {
     id: 'ar.sym.5',
-    observation: 'Ultrasonic calls show up folded down into the audible band',
+    observation: 'Ultrasonic bat calls show up folded down into the audible band',
     firstChecks: 'The sample rate and the anti-alias filter',
     options: ['The rate: too low for the band', 'The bats, which are calling lower', 'The detector’s battery, running low'],
     correct: 'The rate: too low for the band',
     explain: 'Content above half the sample rate folds down unless filtered out: raise the rate and check the filter and the mic’s band.',
     why: {
-      'The bats, which are calling lower': 'Folded calls are an artifact of sampling, not of the animals.',
+      'The bats, which are calling lower': 'The folding comes from the sampling, not from the animals.',
       'The detector’s battery, running low': 'A low battery does not fold frequencies.',
     },
   },
@@ -448,10 +448,10 @@ const symptoms: Symptom[] = [
     firstChecks: 'The reference pressure and the medium',
     options: ['The references and the medium', 'The hydrophone, overloading', 'The water, being too loud'],
     correct: 'The references and the medium',
-    explain: 'Water levels use 1 µPa, air 20 µPa, and water carries sound differently: the numbers are not directly comparable.',
+    explain: 'Underwater levels use a reference of 1 µPa and airborne levels use 20 µPa, and water carries sound differently. The numbers are not directly comparable.',
     why: {
-      'The hydrophone, overloading': 'The difference is in the units first, not in the sensor.',
-      'The water, being too loud': 'The number is bigger partly because of the reference — not a louder sound.',
+      'The hydrophone, overloading': 'The references and the medium explain the difference, not the sensor.',
+      'The water, being too loud': 'The number is bigger partly because water uses a smaller reference. It does not mean the sound is louder.',
     },
   },
 ];
@@ -465,11 +465,11 @@ const orderTasks: OrderTask[] = [
       { text: 'Name the medium and quantity; mark the origin and the axes', early: 'The medium, the quantity and the origin come first.' },
       { text: 'Place the elements at logged coordinates, on one clock', early: 'The elements go up once the origin is marked.' },
       { text: 'Check the channels with a known source at a modest level', early: 'The check comes before the runs.' },
-      { text: 'Center runs and repeats, then side runs and repeats', early: 'The runs follow the check.' },
-      { text: 'Return to the center to check it repeats', early: 'The return closes the runs.' },
-      { text: 'Report the order, the limits, and the claim it cannot support', early: 'The report comes last.' },
+      { text: 'Do the center run and repeat it, then do the side run and repeat it', early: 'The runs follow the check.' },
+      { text: 'Return to the center to check that the first result repeats', early: 'The return to the center comes after all the other runs.' },
+      { text: 'Report the arrival order, its limits, and the claim this setup cannot support', early: 'The report comes last.' },
     ],
-    explain: 'Medium and origin, elements on one clock, a known-source check, the runs and the return — then an honest report with its limits.',
+    explain: 'Start with the medium and the origin. Put the elements on one clock, check with a known source, do the runs and return to the center. Then report the result with its limits.',
   },
 ];
 
@@ -478,27 +478,27 @@ const setupTasks: SetupTask[] = [
   {
     id: 'ar.prac.setup1',
     page: 'practice',
-    brief: 'BRIEF 1 · Show which side of the room a click came from, center and side. A two-channel recorder and two omni measurement mics.',
+    brief: 'BRIEF 1 · Show which side of the room a click came from, with the source at the center and then at the side. You have a two-channel recorder and two omni measurement mics.',
     setups: [
-      { id: 'b50', label: 'Matched pair, 50 cm baseline, one recorder, origin logged', ok: true, power: 'phantom', feedback: 'One clock, matched elements, the geometry written: an honest arrival order.' },
-      { id: 'b100', label: 'Matched pair, 1 m baseline, one recorder, origin logged', ok: true, power: 'phantom', feedback: 'A wider baseline: larger differences, the same honest claim.' },
-      { id: 'two', label: 'One mic on each of two phones, started together by hand', ok: false, power: 'none', feedback: 'Two clocks drift, and a hand start is off by more than the sound’s own difference: the order cannot be trusted.' },
+      { id: 'b50', label: 'Matched pair, 50 cm baseline, one recorder, origin logged', ok: true, power: 'phantom', feedback: 'The matched elements share one clock and the geometry is written down, so the arrival order can be trusted.' },
+      { id: 'b100', label: 'Matched pair, 1 m baseline, one recorder, origin logged', ok: true, power: 'phantom', feedback: 'The wider baseline gives larger time differences, and it supports the same claim: an arrival order.' },
+      { id: 'two', label: 'One mic on each of two phones, started together by hand', ok: false, power: 'none', feedback: 'Two clocks drift, and a start by hand is off by more than the time difference you want to measure, so the order cannot be trusted.' },
     ],
     reasons: [
-      R('clock', 'Both elements on one synchronized clock', 'required', 'The time difference must be the sound’s.'),
+      R('clock', 'Both elements on one synchronized clock', 'required', 'The time difference must come from the sound, not from two separate clocks.'),
       R('logged', 'The baseline and the origin written down', 'required', 'An order means nothing without the geometry.'),
-      R('repeat', 'A return to the center to check it repeats', 'optional', 'It shows nothing drifted.'),
+      R('repeat', 'A return to the center to check that the first result repeats', 'optional', 'It shows that nothing drifted.'),
       R('angle', 'The result is reported as the source’s exact angle', 'wrong', 'One baseline gives an order, not a unique angle.'),
     ],
-    explain: 'Either baseline passes: one clock, matched elements, the geometry logged, an honest claim.',
+    explain: 'Either baseline passes. Both use matched elements on one clock with the geometry logged, and both support an arrival order and nothing more.',
   },
   {
     id: 'ar.prac.setup2',
     page: 'practice',
-    brief: 'BRIEF 2 · Plan, on paper, where a small device’s sound energy leaves it. No specialist operator is available today.',
+    brief: 'BRIEF 2 · Plan, on paper, how to find where the sound energy leaves a small device. No specialist operator is available today.',
     setups: [
-      { id: 'paper', label: 'An enclosing surface drawn with outward normals and a safe scan path', ok: true, power: 'none', feedback: 'A layout a qualified operator can use: honest about what it is.' },
-      { id: 'plan', label: 'The surface, its normals, and the probe’s spacer and checks listed', ok: true, power: 'none', feedback: 'The prerequisites written down too: a fuller plan.' },
+      { id: 'paper', label: 'An enclosing surface drawn with outward normals and a safe scan path', ok: true, power: 'none', feedback: 'A qualified operator can use this layout, and it does not claim to be a measurement.' },
+      { id: 'plan', label: 'The surface, its normals, and the probe’s spacer and checks listed', ok: true, power: 'none', feedback: 'This plan also lists the spacer and the checks, so it is more complete.' },
       { id: 'probe', label: 'Borrow a probe and scan the running device yourself', ok: false, power: 'none', feedback: 'Specialist equipment needs a qualified operator. Nothing goes through a guard or into moving parts.' },
     ],
     reasons: [
@@ -507,14 +507,14 @@ const setupTasks: SetupTask[] = [
       R('method', 'The method and its validity checks named for the operator', 'optional', 'A survey is a method, not a pass over one panel.'),
       R('power', 'The plan is reported as the device’s sound power', 'wrong', 'A paper layout is not a measurement.'),
     ],
-    explain: 'Either paper plan passes: a layout for a qualified operator, not a survey done by hand.',
+    explain: 'Either paper plan passes, because each one is a layout for a qualified operator, not a survey you do yourself.',
   },
 ];
 
 const predictions: Partial<Record<SourcePageId, Prediction>> = {
-  microphone: { prompt: 'Two recorders, one per mic, started together by hand. Will the time difference be the sound’s?', options: ['Probably not', 'Yes', 'Only for loud clicks'], after: 'Build the chain and read why one clock matters.' },
+  microphone: { prompt: 'Two recorders, one per mic, are started together by hand. Can you trust the time difference between their tracks?', options: ['Probably not', 'Yes', 'Only for loud clicks'], after: 'Build the chain and read why one clock matters.' },
   placement: { prompt: 'You widen the baseline. What happens to the time difference for the side point?', options: ['It grows', 'It shrinks', 'It stays the same'], after: 'Place the wider pair and compare.' },
-  context: { prompt: 'Turned 90° to the flow, what does an intensity probe read?', options: ['Nearly nothing', 'The full flow', 'The pressure'], after: 'Turn the probe and read the axis.' },
+  context: { prompt: 'What does an intensity probe read when it is turned 90° to the flow?', options: ['Nearly nothing', 'The full flow', 'The pressure'], after: 'Turn the probe and watch the ALONG THE AXIS readout.' },
   twoMic: { prompt: 'A bright spot on an acoustic camera’s map: is it the fault?', options: ['Not on its own', 'Yes', 'Only if it is red'], after: 'Look at the camera, then judge the claims.' },
 };
 
@@ -522,7 +522,7 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'ar.q.1',
     covers: 'sound',
-    prompt: 'A source in front and its mirror behind a straight baseline give what?',
+    prompt: 'A click comes from in front of a straight baseline, off to one side. A second click comes from its mirror point behind. What do the two clicks give?',
     options: ['The same time difference', 'Opposite time differences', 'No time difference at all'],
     correct: 'The same time difference',
     explain: 'A straight baseline is symmetric about its line: it cannot tell front from back.',
@@ -538,10 +538,10 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'Where may a probe or mic go near a running machine?',
     options: ['Outside its guards only', 'Through the guard, briefly', 'Into the airflow, if quick'],
     correct: 'Outside its guards only',
-    explain: 'Never through a guard or into moving, hot or energized machinery; specialist work with a qualified operator.',
+    explain: 'Never put a probe or mic through a guard or into moving, hot or energized machinery. Specialist work is for a qualified operator.',
     why: {
       'Through the guard, briefly': 'Never through a guard, however briefly.',
-      'Into the airflow, if quick': 'Moving machinery is a hazard, quick or not.',
+      'Into the airflow, if quick': 'Stay out of the airflow: moving machinery is a hazard, however quick you are.',
     },
   },
   {
@@ -549,12 +549,12 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'An unverified ultrasound emitter for a demo: what do you do?',
-    options: ['Leave it off: inaudible is not harmless', 'Play it: nobody nearby will ever notice', 'Play it, but only briefly and very loudly'],
+    options: ['Leave it off: inaudible is not harmless', 'Play it: nobody nearby will ever notice', 'Play it, but only very briefly'],
     correct: 'Leave it off: inaudible is not harmless',
     explain: 'Never emit unverified ultrasound; you cannot judge its level by ear.',
     why: {
-      'Play it: nobody nearby will ever notice': 'That is why you cannot judge it.',
-      'Play it, but only briefly and very loudly': 'Brief does not make an unverified level safe.',
+      'Play it: nobody nearby will ever notice': 'Nobody can hear it, and that is exactly why you cannot judge its level.',
+      'Play it, but only very briefly': 'Playing it briefly does not make an unverified level safe.',
     },
   },
   {
@@ -563,10 +563,10 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'What makes two elements a coherent pair?',
     options: ['One synchronized clock', 'The same color of cable', 'Two recorders at once'],
     correct: 'One synchronized clock',
-    explain: 'Both channels sampled on one clock; independent recorders drift.',
+    explain: 'In a coherent pair, both channels are sampled on one clock. Independent recorders drift apart.',
     why: {
       'The same color of cable': 'Cables do not set the timing.',
-      'Two recorders at once': 'Two unlocked recorders are two clocks.',
+      'Two recorders at once': 'Two recorders that are not synchronized run on two different clocks.',
     },
   },
   {
@@ -575,10 +575,10 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'What does a two-element arrival order show?',
     options: ['Which side was first', 'The exact source angle', 'The source’s distance'],
     correct: 'Which side was first',
-    explain: 'An order, not a unique direction or a range.',
+    explain: 'It shows which side was first, not a unique direction or a distance.',
     why: {
-      'The exact source angle': 'One baseline has a front/back mirror.',
-      'The source’s distance': 'A single difference does not give range.',
+      'The exact source angle': 'One baseline cannot tell front from back, so it cannot give one exact angle.',
+      'The source’s distance': 'A single time difference does not tell you the distance.',
     },
   },
   {
@@ -590,7 +590,7 @@ const diagnostic: DiagnosticItem[] = [
     explain: 'Every coordinate is written from the origin, along the axes.',
     why: {
       'The loudest point': 'Loudness is not a coordinate system.',
-      'The recorder’s spot': 'The recorder’s place is not the geometry.',
+      'The recorder’s spot': 'Where the recorder sits has nothing to do with the array’s geometry.',
     },
   },
 ];
@@ -599,8 +599,8 @@ export const F16_LESSON: Lesson = {
   id: 'F16',
   labId: 'field',
   title: 'Scientific Arrays and Specialized Sensors',
-  subtitle: 'A marked origin, one clock, the right spacing — an arrival order without a false location, each medium in its own units',
-  noun: { one: 'array', many: 'arrays', subject: 'array room' },
+  subtitle: 'A marked origin, one clock, the right spacing — which sensor hears the sound first, no guess about where it came from, each medium in its own units',
+  noun: { one: 'array', many: 'arrays', about: 'measuring sound with an array: several mics at known places', subject: 'test source' },
   model: F16_MODEL,
   micTypeIds: ['measFF', 'measRI'],
   zones: F16_ZONES,
@@ -611,14 +611,14 @@ export const F16_LESSON: Lesson = {
   setupTasks,
   predictions,
   setupPairs: [
-    { label: 'The baseline: L and R, 50 cm apart', A: { zone: 'ar.L' }, B: { zone: 'ar.R' }, line: 'Two matched omni elements on one clock, the origin between them: an arrival order, not yet a direction.' },
-    { label: 'A wider baseline: 1 m', A: { zone: 'ar.L2' }, B: { zone: 'ar.R2' }, more: true, line: 'Larger time differences for the same source — and the same front/back mirror.' },
+    { label: 'The baseline: L and R, 50 cm apart', A: { zone: 'ar.L' }, B: { zone: 'ar.R' }, line: 'Two matched omni elements on one clock, with the origin between them, give an arrival order but not yet a direction.' },
+    { label: 'A wider baseline: 1 m', A: { zone: 'ar.L2' }, B: { zone: 'ar.R2' }, more: true, line: 'This pair gives larger time differences for the same source, but it still cannot tell front from back.' },
   ],
   orient: [
     { title: 'WHAT IT IS', text: 'An array combines pressures measured at known places; an intensity probe estimates the energy flow along its axis; a hydrophone senses pressure under water. Each needs its own geometry, calibration, band and units.', src: 'F16-LESSON' },
     { title: 'WHERE YOU MEET IT', text: 'Finding where a sound comes from, mapping a product’s noise, sound-power surveys, underwater and ultrasonic recording — mostly specialist work, run by a qualified operator.', src: 'F16-LESSON' },
     { title: 'THE EXERCISE', text: 'Two omni measurement mics on a straight baseline, one synchronized recorder, a marked origin and axes, and a stationary source at a modest level — a click at the center, then at the side.', src: 'F16-LESSON' },
-    { title: 'THE DRAWING', text: 'A controlled room, a 50 cm baseline 1.2 m above the floor, a source 2 m in front: these sizes are for the drawing only. The arrival times are straight paths at 20 °C.', src: 'MW-ULA' },
+    { title: 'THE DRAWING', text: 'A controlled room, a 50 cm baseline 1.2 m above the floor, a source 2 m in front: these sizes are for the drawing only. The arrival times are worked out for straight paths at 20 °C.', src: 'MW-ULA' },
   ],
   sound: {
     stages: [
@@ -632,17 +632,17 @@ export const F16_LESSON: Lesson = {
   },
   setting: {
     items: [
-      { id: 'clock', label: 'the recorder and its clock', short: 'ONE CLOCK', note: 'Every element on one synchronized recorder; two independent recorders drift apart.', prov: { kind: 'sourced', src: 'F16-LESSON', quote: 'An ordinary stereo pair with two independent, drifting recorders is not automatically a coherent measurement array (F16 L6)' }, tag: 'ONE CLOCK', scene: 'all' },
-      { id: 'walls', label: 'walls and obstacles', short: 'REFLECTIONS', note: 'A reflection can arrive stronger than the direct sound and fool an arrival order: note the walls and obstacles near the array.', prov: { kind: 'sourced', src: 'F16-LESSON', quote: 'reflections can create a misleading arrival (F16 L13)' }, tag: 'REFLECTIONS', scene: 'all' },
-      { id: 'machines', label: 'running machinery nearby', short: 'KEEP CLEAR', note: 'No probe or mic through a guard or into moving, hot or energized machinery; arrays stay outside turbulent airflow.', prov: { kind: 'sourced', src: 'F16-LESSON', quote: 'They do not insert a probe through guards or into moving, hot or energized machinery (F16 L27)' }, tag: 'KEEP CLEAR', scene: 'studio' },
+      { id: 'clock', label: 'the recorder and its clock', short: 'ONE CLOCK', note: 'Put every element on one synchronized recorder, because two independent recorders drift apart.', prov: { kind: 'sourced', src: 'F16-LESSON', quote: 'An ordinary stereo pair with two independent, drifting recorders is not automatically a coherent measurement array (F16 L6)' }, tag: 'ONE CLOCK', scene: 'all' },
+      { id: 'walls', label: 'walls and obstacles', short: 'REFLECTIONS', note: 'A reflection can arrive stronger than the direct sound and give a misleading arrival order. Note the walls and obstacles near the array.', prov: { kind: 'sourced', src: 'F16-LESSON', quote: 'reflections can create a misleading arrival (F16 L13)' }, tag: 'REFLECTIONS', scene: 'all' },
+      { id: 'machines', label: 'running machinery nearby', short: 'KEEP CLEAR', note: 'Never put a probe or mic through a guard or into moving, hot or energized machinery. Keep arrays outside turbulent airflow.', prov: { kind: 'sourced', src: 'F16-LESSON', quote: 'They do not insert a probe through guards or into moving, hot or energized machinery (F16 L27)' }, tag: 'KEEP CLEAR', scene: 'studio' },
       { id: 'water', label: 'water, permissions and wildlife', short: 'PERMISSIONS', note: 'Under water or in the field, the site’s permissions, the survey protocol and the non-disturbance rules come first.', prov: { kind: 'sourced', src: 'F16-LESSON', quote: 'follow the species survey protocol, site permissions, weather and non-disturbance rules (F16 L39)' }, tag: 'PERMISSIONS', scene: 'stage' },
     ],
-    stage: 'IN THE FIELD: the medium and the permissions first; a sensor rated and calibrated for the deployment; its depth, mooring, orientation and the conditions written down.',
-    studio: 'IN A CONTROLLED ROOM: a stationary source at a modest, agreed level, a marked origin and axes, one clock, the raw channels kept — and a return to the center run.',
+    stage: 'IN THE FIELD: settle the medium and the permissions first. Use a sensor rated and calibrated for the deployment. Write down its depth, mooring and orientation, and the conditions.',
+    studio: 'IN A CONTROLLED ROOM: use a stationary source at a modest, agreed level, a marked origin and axes, and one clock. Keep the raw channels, and return to the center run at the end.',
   },
   diagnostic,
   practice: {
-    task: 'Choose a setup for two briefs, and name the claim each one cannot support. With calibrated equipment and a qualified operator, you can log what you did below.',
+    task: 'Choose a setup for each of the two briefs, and name the claim each setup cannot support. With calibrated equipment and a qualified operator, you can log what you did on the OBSERVATION SHEET in the next step, Mixed review.',
     fields: ARRAY_SHEET,
   },
   unknowns: [

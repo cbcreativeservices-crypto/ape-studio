@@ -91,7 +91,7 @@ const GREEN = '#5bff85';
 
 /** A mic on a plan: where it stands (m), its capsule height, what it aims at. */
 export type SportMic = { id: string; kind: PlanMicKind; label: string; at: P2; h: number; aimAt: P2; aimH: number; pattern?: 'shotgun' | 'supercardioid' | 'cardioid' | null };
-export type SetupRole = 'ONE MIC' | 'TWO MICS' | 'CLOSE · LIVE' | 'FARTHER BACK · STUDIO' | 'ANOTHER START';
+export type SetupRole = 'ONE MIC' | 'TWO MICS' | 'CLOSE · LIVE' | 'FARTHER BACK · VENUE' | 'ANOTHER START';
 /** A STARTING SETUP drawn on a plan (the lesson's own, from its research). */
 /** `noRange`: drawn on a real sport's outline (its size a drawing default) —
  *  no range is printed. */
@@ -299,12 +299,12 @@ const LAYERS: readonly { id: LayerId; label: string; short: string; text: (s: Ve
     id: 'keepClear',
     label: 'Keep clear',
     short: 'KEEP CLEAR',
-    text: (s) => (s.keepClear.length ? s.keepClear[0].note : 'This plan marks no extra band — the barrier itself is the edge. Check your event’s rules for the space around it.'),
+    text: (s) => (s.keepClear.length ? s.keepClear[0].note : 'This plan marks no extra keep-clear space — the barrier itself is the edge. Check your event’s rules for the space around it.'),
   },
-  { id: 'routes', label: 'Routes people need', short: 'ROUTES', text: (s) => (s.routes.length ? `${s.routes.map((r) => r.label).join('; ')}. A route is never a place to stand; a cable crosses it only where the event approves, under a cover.` : 'No route is marked here.') },
-  { id: 'footprints', label: 'Approved places', short: 'APPROVED', text: (s) => `${s.footprints.map((f) => f.label).join('; ')}. A mic goes only where the event has approved it — a credential is not an approval.` },
-  { id: 'fixtures', label: 'Fixtures', short: 'FIXTURES', text: (s) => (s.badges.length || s.barriers.length ? [...s.badges.map((b) => `${b.label}: ${BADGE_WORDS[b.kind]}`), ...s.barriers.map((b) => `${b.label}: on its far side is live play.`)].filter((x, i, a) => a.indexOf(x) === i).join(' ') : 'No fixture is marked here.') },
-  { id: 'sound', label: 'Cameras, crowd and PA', short: 'CROWD · PA', text: () => 'The cameras’ frames, the crowd and the PA: keep the mic out of every shot, and expect to hear the crowd and PA besides the play.' },
+  { id: 'routes', label: 'Routes people need', short: 'ROUTES', text: (s) => (s.routes.length ? `Marked here: ${s.routes.map((r) => r.label).join('; ')}. A route is never a place to stand; a cable crosses it only where the event approves, under a cover.` : 'No route is marked here.') },
+  { id: 'footprints', label: 'Approved places', short: 'APPROVED', text: (s) => `Marked here: ${s.footprints.map((f) => f.label).join('; ')}. A mic goes only where the event has approved it — a credential is not an approval.` },
+  { id: 'fixtures', label: 'Fixtures', short: 'FIXTURES', text: (s) => (s.badges.length || s.barriers.length ? [...s.badges.map((b) => `${b.label.charAt(0).toUpperCase()}${b.label.slice(1)}: ${BADGE_WORDS[b.kind]}`), ...s.barriers.map((b) => `Live play is on the far side of ${b.label}.`)].filter((x, i, a) => a.indexOf(x) === i).join(' ') : 'No fixture is marked here.') },
+  { id: 'sound', label: 'Cameras, crowd and loudspeakers', short: 'CROWD · PA', text: () => 'The cameras’ frames, the crowd and the PA: keep the mic out of every shot, and expect to hear the crowd and the PA as well as the play.' },
 ];
 
 export function usePlanTourStep({ sports, title, prompt, a11yLead }: { sports: readonly SportId[]; title: string; prompt: string; a11yLead: string }): MikingStep {
@@ -383,7 +383,7 @@ export function useRangeStep({ scene, from, fromH, fromLabel, prediction, box, p
   const slant = slantRange(from, fromH, t.p, t.h);
   const aim = aimRel(from, t.p);
   const db = rangeDb(r0, slant);
-  const words = `${t.label}: ${fmtM1(plan)} from ${fromLabel} seen from above, ${fmtM1(slant)} to the source’s height; ${aimWords(aim)}; about ${Math.abs(db).toFixed(1)} dB ${db >= 0 ? 'weaker' : 'stronger'} than ${ts[0].short} (direct sound, open ground).`;
+  const words = `${t.label}: ${fmtM1(plan)} from ${fromLabel} seen from above, ${fmtM1(slant)} in a straight line from the mic to the source; ${aimWords(aim)}; ${k === 0 ? 'the other targets are compared with this one' : `its direct sound is about ${Math.abs(db).toFixed(1)} dB ${db >= 0 ? 'weaker' : 'stronger'} than the direct sound from ${ts[0].short}, on open ground`}.`;
   return {
     key: 'range',
     title: 'Where the sound comes from',
@@ -436,10 +436,10 @@ export function useRangeStep({ scene, from, fromH, fromLabel, prediction, box, p
         <Landing looking={`From ${fromLabel} · ${t.label}`} prompt={prompt} />
         <NowLine text={words} />
         <Card>
-          <Point title="DISTANCE">{`${fmtRange(slant)} to the source’s height. Each doubling of distance costs about 6 dB of direct sound in the open; the background does not drop with it.`}</Point>
-          <Point title="ANGLE">{Math.round(aim) === 0 ? 'Straight ahead: on the axis of a mic aimed this way.' : `${aimWords(aim)}: a mic aimed straight ahead hears it off its axis — weaker, the higher frequencies first.`}</Point>
+          <Point title="DISTANCE">{`${fmtRange(slant)} in a straight line from the mic to the source. Each doubling of distance costs about 6 dB of direct sound in the open; the background does not drop with it.`}</Point>
+          <Point title="ANGLE">{Math.round(aim) === 0 ? 'Center: this target is on the axis of a mic aimed straight ahead.' : `${aimWords(aim)}: a mic aimed straight ahead hears this target off the mic’s axis. The target sounds weaker, and the higher frequencies drop first.`}</Point>
         </Card>
-        {seen.size === ts.length ? <Note tone="ok">{`Each target is a different range and angle from the same approved mark: a mic aimed at one hears the others less well. No mic zooms — the plan decides who covers what. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : null}
+        {seen.size === ts.length ? <Note tone="ok">{`Each target is at a different range and angle from the same approved mark: a mic aimed at one hears the others less well. A mic cannot zoom in, so the plan decides which mic covers which target. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : null}
       </>
     ),
   };
@@ -589,7 +589,7 @@ export function useSetupsStep({ p, scene, setups, box, prompt }: { p: PageProps;
               {sel.start}
             </Text>
             <Text style={styles.line}>
-              <Text style={styles.key}>{'TENDS TO · '}</Text>
+              <Text style={styles.key}>{'WHAT TO EXPECT · '}</Text>
               {sel.line}
             </Text>
           </Card>
@@ -644,7 +644,7 @@ export function beforeStep(p: PageProps, rows: readonly SafetyRow[], extra?: Rea
         </Card>
         {extra}
         <Note tone="warn">{PRACTICE_RULES}</Note>
-        <Body>Then the checks.</Body>
+        <Body>Now answer the checks.</Body>
         <ScenarioList items={p.lesson.scenarios.filter((q) => q.page === 'setups')} answers={p.answers} onAnswered={p.onAnswered} />
       </>
     ),
@@ -777,11 +777,11 @@ export function useWorkedStep({ scene, mic, pieces, box, title }: { scene: Venue
     },
     well: (
       <>
-        <Landing looking={`Worked example · ${title}`} prompt="Step through how this starting point is read, piece by piece." />
+        <Landing looking={`Worked example · ${title}`} prompt="Use PIECE to read this starting point one piece at a time." />
         <Card>
           <Point title={`${ex + 1} · ${pc.title}`}>{pc.text}</Point>
         </Card>
-        {ex === pieces.length - 1 ? <Note tone="ok">That is the whole reading. Next, start from a setup and move the mic yourself.</Note> : null}
+        {ex === pieces.length - 1 ? <Note tone="ok">That is how to read a starting point. Next, start from a setup and move the mic yourself.</Note> : null}
       </>
     ),
   };
@@ -789,7 +789,7 @@ export function useWorkedStep({ scene, mic, pieces, box, title }: { scene: Venue
 
 type Axis = 'x' | 'y' | 'h';
 const AXIS_WORDS: Record<Axis, { label: string; blurb: string }> = {
-  x: { label: 'ALONG', blurb: 'Along the line (left or right as you face the field).' },
+  x: { label: 'ALONG', blurb: 'Along the line (left or right as you face the action).' },
   y: { label: 'OUT · IN', blurb: 'Back from the line, or toward the play.' },
   h: { label: 'HEIGHT', blurb: 'The capsule’s height above the ground.' },
 };
@@ -1005,7 +1005,7 @@ export function usePlacementStep({ p, scene, zones, starts, box, ranges, arc: ar
         {prediction ? <PredictCard p={prediction} value={predicted} onPick={setPredicted} /> : null}
         <Landing looking={`${start.title} · from above`} prompt="MOVE the mic (ALONG, OUT · IN or HEIGHT) and AIM it, then let go to rest it — or open ZONE to jump into one. Rest it in two different blue starting points; TARGET chooses what the readouts measure to." />
         <NowLine text={nowWords} />
-        {refused ? <Note tone="warn">{`It would stand in ${refused.label}. ${refuseWords ?? 'Only on an approved place: not in play, keep-clear space or a route, unless the event approves that one spot.'}`}</Note> : null}
+        {refused ? <Note tone="warn">{`It would stand in ${refused.label}. ${refuseWords ?? 'A mic may stand only in an approved place: never in play, in keep-clear space or on a route, unless the event approves that one spot.'}`}</Note> : null}
         {outOfArc && arc ? <Note tone="warn">Outside the approved turn arc: stop tracking and hand off to a fixed mic or the ambience — never step or lean out of the operating box.</Note> : null}
         {zone ? (
           <Card>
@@ -1014,8 +1014,8 @@ export function usePlacementStep({ p, scene, zones, starts, box, ranges, arc: ar
         ) : (
           <Body>{`Not at a suggested starting point. On this plan: ${zones.filter((z) => z.kinds.includes(kind)).map((z) => z.label).join('; ')}.`}</Body>
         )}
-        {target && Number.isFinite(range) ? <Body>{`To ${target.label}: ${fmtRange(range)} (slant, capsule ${fmtM1(h)} to a source ${fmtM1(target.h)} up) — calculated from the drawing.`}</Body> : null}
-        <Body>{zoneActivityLine([...visited].map((id) => zones.find((z) => z.id === id)?.label ?? id), 'the mic', 'on an approved place')}</Body>
+        {target && Number.isFinite(range) ? <Body>{`To ${target.label}: ${fmtRange(range)} in a straight line from the capsule (${fmtM1(h)} up) to the source (${fmtM1(target.h)} up), calculated from the drawing.`}</Body> : null}
+        <Body>{zoneActivityLine([...visited].map((id) => zones.find((z) => z.id === id)?.label ?? id), 'the mic', 'each in an approved place')}</Body>
         {predicted != null && visited.size >= 2 && prediction ? <Note tone="ok">{prediction.after}</Note> : null}
       </>
     ),
@@ -1122,7 +1122,7 @@ export function useCoverageStep({ scene, tasks, mics, box, onInteractive, done }
           <Point title="HANDOFF">{z.handoff}</Point>
           {touched.has(z.id) ? <Point title={z.ok.includes(tag) ? 'A FAIR CALL' : 'THINK AGAIN'}>{z.why}</Point> : null}
         </Card>
-        {allFair ? <Note tone="ok">Every zone has a fair tag and a handoff. On a real day the tags come from listening — this map is the plan you test.</Note> : <Body>Start with a stable ambience source and one prioritized action zone; add a channel only when a tested gap justifies it.</Body>}
+        {allFair ? <Note tone="ok">Every zone has a fair tag and a handoff. On a real day the tags come from listening — this map is the plan you test.</Note> : <Body>Start with a steady ambience pickup and the one action zone that matters most. Add another channel only when testing shows a gap.</Body>}
       </>
     ),
   };
@@ -1189,13 +1189,13 @@ export function useHeadroomStep({ onInteractive, done, prediction }: { onInterac
     well: (
       <>
         {prediction ? <PredictCard p={prediction} value={predicted} onPick={setPredicted} /> : null}
-        <Landing looking={`The chain · ${EVENTS[ev].label.toLowerCase()}`} prompt={`Find the first overloaded stage, then set the gains so the loudest safe rehearsal peak reads near ${TRIAL_DBFS} dBFS at the converter — and nothing is over for the real-event surprise either. Try every EVENT.`} />
+        <Landing looking={`The chain · ${EVENTS[ev].label.toLowerCase()}`} prompt={`Find the first overloaded stage, then set the gains so the loudest safe rehearsal peak reads near ${TRIAL_DBFS} dBFS at the converter — and no stage is over in the real-event surprise either. Try every EVENT.`} />
         <NowLine text={words} />
         <Card>
           <Point title={firstOver ? `FIRST OVERLOADED · ${firstOver.label.toUpperCase()}` : 'NO STAGE IS OVER'}>{firstOver ? firstOver.blurb : `The converter reads ${fmtDbfs(r.adcDbfs)} for ${EVENTS[ev].label.toLowerCase()}.`}</Point>
         </Card>
         {s.fader !== START_SETTINGS.fader && r.firstOver && r.firstOver !== 'bus' ? <Note tone="warn">The output fader changed only the bus output. The clip happened upstream — a low output fader does not undo it, and a high-pass filter cannot repair it.</Note> : null}
-        {good && tried.size === EVENT_IDS.length ? <Note tone="ok">{`The loudest safe rehearsal peak sits near ${TRIAL_DBFS} dBFS, and the surprise still has room. A suggested starting point, not a delivery standard: keep more margin when the real event is less predictable, and follow your own equipment’s manual.`}</Note> : <Body>{`Events still to try: ${EVENT_IDS.length - tried.size}.`}</Body>}
+        {good && tried.size === EVENT_IDS.length ? <Note tone="ok">{`The loudest safe rehearsal peak sits near ${TRIAL_DBFS} dBFS, and the surprise still has room. This is a suggested starting point, not a delivery standard: keep more margin when the real event is less predictable, and follow your own equipment’s manual.`}</Note> : <Body>{`Events still to try: ${EVENT_IDS.length - tried.size}. Keep setting the gains until no stage is over in any event and the loudest safe rehearsal peak reads near ${TRIAL_DBFS} dBFS.`}</Body>}
       </>
     ),
   };
@@ -1265,7 +1265,7 @@ export function useOverlapStep({ scene, a, b, box, onInteractive, done, predicti
   const gA = 1 / Math.max(0.5, o.dA);
   const gB = 1 / Math.max(0.5, o.dB);
   const lvl = rangeDb(o.dA, o.dB);
-  const words = `The source ${fmtM1(o.dA)} from mic A and ${fmtM1(o.dB)} from mic B: mic B hears it ${Math.abs(o.dtMs).toFixed(1)} ms ${o.dtMs >= 0 ? 'later' : 'earlier'}; ${o.notches[0] ? `the first notch of the sum near ${Math.round(o.notches[0])} Hz` : 'no notch in the sum'}; polarity ${pol === 1 ? 'normal' : 'flipped'}.`;
+  const words = `The source is ${fmtM1(o.dA)} from mic A and ${fmtM1(o.dB)} from mic B: mic B hears it ${Math.abs(o.dtMs).toFixed(1)} ms ${o.dtMs >= 0 ? 'later' : 'earlier'}; ${o.notches[0] ? `the first notch of the sum is near ${Math.round(o.notches[0])} Hz` : 'no notch in the sum'}; polarity ${pol === 1 ? 'normal' : 'flipped'}.`;
   return {
     key: 'overlap',
     title: 'Two mics, one moving source',
@@ -1322,7 +1322,7 @@ export function useOverlapStep({ scene, a, b, box, onInteractive, done, predicti
             setFlipped((fl) => (next === -1 ? { ...fl, a: true } : { ...fl, b: true }));
           },
           options: [
-            { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes as wired.' },
+            { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes through unchanged.' },
             { id: 'inverted', label: '− INVERTED', blurb: 'Mic B’s signal is turned upside down. The delay does not change.' },
           ],
         },
@@ -1336,7 +1336,7 @@ export function useOverlapStep({ scene, a, b, box, onInteractive, done, predicti
         <NowLine text={words} />
         <Card>
           <Point title="THE DELAY">{`Mic B hears the source ${Math.abs(o.dtMs).toFixed(1)} ms ${o.dtMs >= 0 ? 'after' : 'before'} mic A — from the drawing’s distances and the speed of sound. Walk the source: the delay changes, so a delay set for one point is wrong at the next.`}</Point>
-          <Point title="POLARITY">{pol === 1 ? 'Normal. Flip mic B’s polarity and watch what changes: the notches and peaks swap places — the delay does not change.' : 'Flipped: the notches and peaks swapped places, and the delay stayed exactly the same. Polarity flips the sign, never the time.'}</Point>
+          <Point title="POLARITY">{pol === 1 ? 'Normal. Flip mic B’s polarity and watch what changes: the notches and peaks swap places — the delay does not change.' : 'Flipped: the notches and peaks swapped places, and the delay stayed exactly the same. Flipping polarity turns the signal upside down; it never changes the arrival time.'}</Point>
         </Card>
         {flipped.a && flipped.b && walked ? <Note tone="ok">{`Polarity is not time alignment. With two open action mics, pick a dominant mic per zone or hand off smoothly — and check the sum in mono. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : <Body>Flip mic B’s polarity both ways AND walk the source.</Body>}
       </>
@@ -1373,7 +1373,7 @@ export function useTrackStep({ scene, dish, arc, path, fixed, box, onInteractive
   const onAir = hand ? 'FIXED' : 'DISH';
   const dishAt: SportMic = { ...dish, aimAt: { x: dish.at.x - Math.sin((aim * Math.PI) / 180) * 10, y: dish.at.y + Math.cos((aim * Math.PI) / 180) * 10 } };
   const fixedAt: SportMic = { ...fixed, aimAt: fixed.aimAt };
-  const words = `The source ${fmtM1(range)} from the dish, at ${aimWords(want)}. ${inArc ? 'Inside the turn arc: the dish follows it.' : 'Outside the turn arc: the operator stops at the edge.'} On air: the ${hand ? 'fixed mic' : 'dish'}.`;
+  const words = `The source is ${fmtM1(range)} from the dish, at ${aimWords(want)}. ${inArc ? 'Inside the turn arc: the dish follows it.' : 'Outside the turn arc: the operator stops at the edge.'} On air: the ${hand ? 'fixed mic' : 'dish'}.`;
   return {
     key: 'track',
     title: 'Track, then hand off',
@@ -1395,7 +1395,7 @@ export function useTrackStep({ scene, dish, arc, path, fixed, box, onInteractive
           )}
         </PlanStage>
       ),
-      badge: 'Amber wedge = the approved turn arc · blue = the dish’s path · amber line = the fixed mic’s · calculated from the drawing',
+      badge: 'Amber wedge = the approved turn arc · blue = the path to the dish · amber line = the path to the fixed mic · calculated from the drawing',
       bezel: [
         { k: 'RANGE', v: fmtM1(hand ? fixedRange : range), flex: 1 },
         { k: 'TARGET', v: Math.round(want) === 0 ? '0°' : `${Math.abs(Math.round(want))}° ${want > 0 ? 'L' : 'R'}`, flex: 0.9 },
@@ -1413,10 +1413,10 @@ export function useTrackStep({ scene, dish, arc, path, fixed, box, onInteractive
         <Landing looking="Tracking from the approved place · from above" prompt="WALK the source from A past C toward the near corner. The dish follows only inside the arc. When it cannot, HAND OFF to the fixed mic — the operator never steps out." />
         <NowLine text={words} />
         <Card>
-          <Point title={inArc ? 'INSIDE THE ARC' : 'OUTSIDE THE ARC — STOP'}>{inArc ? 'Small, smooth turns, listening as well as looking: the dish follows the action while the operator stays in the box.' : 'The target has left the safe turn arc. Stop at the edge and hand off at the rehearsed cue — to a fixed mic or the ambience.'}</Point>
-          <Point title="THE HANDOFF">{hand ? `The fixed mic is on air: ${fmtM1(fixedRange)} from the source. A smooth, modest crossfade — both open at once can double the attack.` : 'The dish is on air. Plan the handoff before the play needs it.'}</Point>
+          <Point title={inArc ? 'INSIDE THE ARC' : 'OUTSIDE THE ARC — STOP'}>{inArc ? 'Make small, smooth turns, and listen as well as look: the dish follows the action while the operator stays in the box.' : 'The target has left the safe turn arc. Stop at the edge and hand off at the rehearsed cue — to a fixed mic or the ambience.'}</Point>
+          <Point title="THE HANDOFF">{hand ? `The fixed mic is on air: ${fmtM1(fixedRange)} from the source. Use a smooth, gentle crossfade: with both mics open at once, you can hear the attack twice.` : 'The dish is on air. Plan the handoff before the play needs it.'}</Point>
         </Card>
-        {seen.out && seen.handedOut ? <Note tone="ok">You let the target go and handed off. A good angle never justifies moving into an unsafe or unapproved place — the plan, not the operator’s feet, covers the rest.</Note> : <Body>Walk the source out of the arc, and hand off there.</Body>}
+        {seen.out && seen.handedOut ? <Note tone="ok">You let the target go and handed off. A good angle never justifies moving into an unsafe or unapproved place. The operator stays put, and the plan covers the rest of the action.</Note> : <Body>Walk the source out of the arc, and hand off there.</Body>}
       </>
     ),
   };

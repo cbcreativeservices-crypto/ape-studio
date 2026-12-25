@@ -17,6 +17,7 @@
  *     needs sound (version 1's steps 5 and 6 were heard);
  *   • the DELAY R fader snaps to 0.1 ms, so 1.1 ms is the only value the
  *     "440 Hz: 5% KEPT" and "440 Hz: 100% KEPT" NOTICEs hold for.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -303,7 +304,7 @@ describe('2. content', () => {
       'At OUT the amber L and the blue R draw as one line, so the two channels match: both speakers play the same tone. The graph is a flat line at 100%. Adding L and R would leave every frequency whole.',
       'The line at OUT is flat and reads SILENCE: THE TWO SIDES ERASED EACH OTHER. The graph is at 0% for every frequency. Nothing is left of the sound.',
       'The line at OUT shrinks until it is nearly flat: the tone nearly vanishes. On the graph, gaps appear, and the white dot at 440 Hz sits in the first gap. The reading says 440 Hz: 5% KEPT.',
-      'The line at OUT grows back to full height: the tone is heard at full volume. The reading says 440 Hz: 100% KEPT. The graph still has gaps. They now sit where its line was at 100% at FLIP R NORMAL.',
+      'The line at OUT grows back to full height: the tone is heard at full volume. The reading says 440 Hz: 100% KEPT. The graph still has gaps. They’re now where the line was at 100% with FLIP R on NORMAL.',
       'PINK NOISE has every frequency, so the graph is filled in under the line. Each flip moves the gaps, but there are always gaps. At OUT the noise changes shape and sounds hollow, unlike the noise at IN.',
       'The gaps are gone. The graph is a flat line at 100% again, and the noise at OUT matches the noise at IN: the noise no longer sounds hollow.',
     ]);

@@ -53,24 +53,24 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Live:",
-      "text": "much of this comes from playback stems run from two redundant computers, with live drums, keys, guitar and bass on top. Expect 16–32 playback channels plus click and cues.",
+      "text": "much of this comes from playback stems run from two computers, a main and a backup, with live drums, keys, guitar and bass on top. Expect 16–32 playback channels plus click and cues.",
       "bullet": true
     }
   ],
   "arrangement": [
     {
-      "text": "The artist is center stage with a wireless vocal mic, backing singers on one side, and band risers behind (drums center, keys and guitar on the wings). The drums and bass carry the groove, keys and pads fill in the harmony, and the lead vocal carries the melody. Backing vocals, vocal stacks and synth hooks act as counter-melodies. Arrangements follow a set shape. Verses are sparse (often just kick, bass and a single texture), pre-choruses build with risers and filters, and choruses add stacked vocals, wider synths and fuller drums. Many pop songs strip back for a bridge, then come back in for a final chorus with extra layers. Every part is arranged to leave room around the vocal."
+      "text": "The artist is center stage with a wireless vocal mic, backing singers on one side, and the band on raised platforms behind (drums center, keys and guitar at the sides). The drums and bass carry the groove, keys and pads fill in the harmony, and the lead vocal carries the melody. Backing vocals, vocal stacks and synth hooks act as counter-melodies. Arrangements follow a set shape. Verses are sparse (often just kick, bass and a single texture), pre-choruses build with risers and filters, and choruses add stacked vocals, wider synths and fuller drums. Many pop songs strip back for a bridge, then build up again for a final chorus with extra layers. Every part is arranged to leave room around the vocal."
     }
   ],
   "dynamics": [
     {
-      "text": "Micro-dynamics are tightly controlled. Vocals, bass and drums are compressed and the master is limited, so the waveform looks dense. Macro-dynamics still matter: the chorus should feel about 2–4 dB bigger than the verse, though much of that “size” comes from arrangement and width, not raw level. Ballads tolerate more range. In the studio, keep the section-to-section contrast and control everything else. Live, use the vocal compressor and fader rides to keep the singer on top during choreography, when mic distance changes constantly. Also leave headroom for the crowd singing along, which can raise the room level by several dB."
+      "text": "Micro-dynamics (level changes from moment to moment) are tightly controlled. Vocals, bass and drums are compressed and the master is limited, so the waveform looks dense. Macro-dynamics (level changes between sections) still matter: the chorus should feel about 2–4 dB bigger than the verse, though much of that “size” comes from arrangement and width, not raw level. Ballads tolerate more range. In the studio, keep the section-to-section contrast and control everything else. Live, use the vocal compressor and fader rides to keep the singer on top during choreography, when mic distance changes constantly. Also leave headroom for the crowd singing along, which can raise the room level by several dB."
     }
   ],
   "balance": [
     {
       "label": "Hierarchy (loudest → quietest):",
-      "text": "lead vocal → kick and snare/clap → bass/sub → main hook (synth or vocal chop) → backing vocals → keys/guitars/pads → percussion and FX. Low end: pick one element to own the lowest octave. If the 808 or sub carries 40–60 Hz, let the kick live at 60–100 Hz for punch with a clear click at 2–4 kHz. Sidechain the bass from the kick (fast attack, short release) so they take turns. Front vs. back: the vocal, kick and snare sit centered and dry-ish up front. Pads, reverbs and doubles sit behind. Stereo: kick, snare, bass and lead vocal stay in mono at center. Pan harmony stacks hard L/R, and spread hats/percussion and stereo synths wide. Check mono compatibility, since phones and many club and venue systems sum the low end to mono."
+      "text": "lead vocal → kick and snare/clap → bass/sub → main hook (synth or vocal chop) → backing vocals → keys/guitars/pads → percussion and FX. Low end: pick one element to own the lowest octave. If the 808 or sub carries 40–60 Hz, let the kick live at 60–100 Hz for punch with a clear click at 2–4 kHz. Sidechain the bass from the kick (fast attack, short release) so they take turns. Front vs. back: the vocal, kick and snare sit centered and dry-ish up front. Pads, reverbs and doubles sit behind. Stereo: kick, snare, bass and lead vocal stay in mono at center. Pan harmony stacks hard L/R, and spread hats/percussion and stereo synths wide. Check mono compatibility, since some phones play in mono, and many club and venue systems sum the low end to mono."
     }
   ],
   "eq": {
@@ -89,45 +89,45 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Kick",
-        "cut": "−3 to −5 dB at 250–400 Hz (box)",
+        "cut": "−3 to −5 dB at 250–400 Hz (boxiness)",
         "boost": "+2–3 dB at 60–80 Hz; +2 dB at 3–4 kHz",
         "notes": "HPF at ~30 Hz if the sub owns the bottom"
       },
       {
         "source": "Snare / clap",
         "cut": "−2 to −4 dB at 400–800 Hz (ring)",
-        "boost": "+2 dB at 200 Hz body; +2–3 dB at 5–8 kHz snap",
+        "boost": "+2 dB at 200 Hz (body); +2–3 dB at 5–8 kHz (snap)",
         "notes": "Layered claps: HPF 200–300 Hz"
       },
       {
         "source": "Bass / 808",
         "cut": "HPF 25–30 Hz; notch where it fights the kick",
         "boost": "+2 dB at 700 Hz–1.5 kHz for audibility on small speakers",
-        "notes": "Add saturation so phones can “hear” the sub"
+        "notes": "Add saturation so the sub can be heard on phones"
       },
       {
         "source": "Synth pads",
-        "cut": "HPF 150–250 Hz; −2–3 dB at 400–600 Hz",
+        "cut": "HPF 150–250 Hz; −2 to −3 dB at 400–600 Hz",
         "boost": "Gentle 3 kHz lift if needed",
         "notes": "Dynamic EQ dip at 2–4 kHz keyed from the vocal"
       },
       {
         "source": "Acoustic / electric guitar",
         "cut": "HPF 100–150 Hz; −2 dB at 1–2 kHz if honky",
-        "boost": "+2 dB at 5–8 kHz shimmer",
+        "boost": "+2 dB at 5–8 kHz (shimmer)",
         "notes": "Strummed acoustics are usually a texture, so thin them"
       },
       {
         "source": "Piano",
         "cut": "HPF 60–80 Hz (in a full mix); −2 dB at 200–300 Hz",
         "boost": "+1–2 dB at 3–5 kHz",
-        "notes": "Ballads: keep fuller and more natural"
+        "notes": "Ballads: keep it fuller and more natural"
       },
       {
         "source": "Hi-hats / percussion",
         "cut": "HPF 300–500 Hz",
         "boost": "+1–2 dB shelf at 10 kHz",
-        "notes": "Watch harshness at 6–8 kHz when compressed"
+        "notes": "Watch for harshness at 6–8 kHz when compressed"
       }
     ],
     "notes": [
@@ -153,7 +153,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1 (opto)",
         "attackRelease": "10–20 ms / auto",
         "gainReduction": "2–4 dB",
-        "notes": "Opto-style leveling; pre-ride with clip gain or automation"
+        "notes": "Opto-style leveling; even out the level first with clip gain or automation"
       },
       {
         "source": "Backing vocal bus",
@@ -199,7 +199,7 @@ export const GUIDE: MixingGuide = {
     "notes": [
       {
         "label": "Other dynamics:",
-        "text": "De-ess lead vocals at 5–8 kHz (female) or 4–6 kHz (male), 3–6 dB of reduction on “s” sounds. Gate or expand live toms and kick mics. Use a multiband compressor or dynamic EQ on the vocal at 200–400 Hz to control proximity boom. Final limiting belongs to mastering. In the studio, mix into a limiter for client approvals, but bypass it on the mixes and stems you send to mastering."
+        "text": "De-ess lead vocals at 5–8 kHz (female) or 4–6 kHz (male), with 3–6 dB of reduction on “s” sounds. Gate or expand live toms and kick mics. Use a multiband compressor or dynamic EQ on the vocal at 200–400 Hz to control proximity boom. Final limiting belongs to mastering. In the studio, mix into a limiter for client approvals, but bypass it on the mixes and stems you send to mastering."
       }
     ]
   },
@@ -225,13 +225,13 @@ export const GUIDE: MixingGuide = {
       },
       {
         "effect": "Stereo widener / micro-pitch",
-        "appliedTo": "Lead vocal, BGVs",
+        "appliedTo": "Lead vocal, backing vocals",
         "setting": "±5–10 cents detune, 10–20 ms offsets",
-        "amount": "Subtle on lead, moderate on BGVs"
+        "amount": "Subtle on lead, moderate on backing vocals"
       },
       {
         "effect": "Hall / large room",
-        "appliedTo": "BGVs, pads, snare",
+        "appliedTo": "Backing vocals, pads, snare",
         "setting": "2–3 s decay, 20–40 ms pre-delay",
         "amount": "Moderate; more in ballads"
       },
@@ -239,12 +239,12 @@ export const GUIDE: MixingGuide = {
         "effect": "Saturation",
         "appliedTo": "Vocal, 808, mix bus",
         "setting": "Tape/tube, 1–3 dB of drive",
-        "amount": "Subtle; helps translation on small speakers"
+        "amount": "Subtle; helps the mix hold up on small speakers"
       },
       {
         "effect": "Short room / ambience",
         "appliedTo": "Drums, claps",
-        "setting": "0.4–0.8 s",
+        "setting": "0.4–0.8 s decay",
         "amount": "Moderate"
       }
     ],
@@ -252,7 +252,7 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal sits roughly 3–6 dB above the dense part of the arrangement on the meter, but judge it by ear: it should sit clearly on top and feel close-up. Tone is bright, present and smooth, with plenty of air, little harshness and controlled low-mids. Pitch correction is standard. Use transparent note-by-note (graphical) correction for most pop; fast-retune, audible correction is a stylistic choice for the artist and producer. Doubles are tucked 6–10 dB under the lead and panned or kept center. Harmony stacks are panned wide. Ad-libs are filtered or panned and often get delay. Intelligibility comes first: consonants must cut through at 2–5 kHz. In the studio, large-diaphragm condensers are typical. Live, most artists use wireless handheld dynamics or condensers chosen for consistency as mic distance changes. A headset mic for choreography brings more gain-before-feedback problems, so lean harder on EQ. If you run live pitch correction, make sure it can be bypassed or adjusted quickly."
+      "text": "The lead vocal sits roughly 3–6 dB above the dense part of the arrangement on the meter, but judge it by ear: it should sit clearly on top and feel close-up. Tone is bright, present and smooth, with plenty of air, little harshness and controlled low-mids. Pitch correction is standard. Use transparent note-by-note (graphical) correction for most pop; fast-retune, audible correction is a stylistic choice for the artist and producer. Doubles are tucked 6–10 dB under the lead and panned or kept center. Harmony stacks are panned wide. Ad-libs are filtered or panned and often get delay. Intelligibility comes first: consonants must cut through at 2–5 kHz. In the studio, large-diaphragm condensers are typical. Live, most artists use wireless handheld dynamics or condensers chosen for consistency as mic distance changes. A headset mic for choreography gives you less gain before feedback, so lean harder on EQ. If you run live pitch correction, make sure it can be bypassed or adjusted quickly."
     }
   ],
   "loudness": [
@@ -269,12 +269,12 @@ export const GUIDE: MixingGuide = {
     "rows": [
       {
         "area": "Low end",
-        "live": "Sub arrays and cardioid subs; aim for the feel without masking the vocal; watch dBC",
-        "studio": "Translates to earbuds/phones via saturation and upper harmonics"
+        "live": "Sub arrays and cardioid subs; aim for bass that people can feel but that doesn’t mask the vocal; watch dBC",
+        "studio": "Saturation and upper harmonics keep the bass audible on earbuds and phones"
       },
       {
         "area": "Vocal",
-        "live": "Fighting stage bleed, moving singer and wireless; heavier compression and fader rides; gain-before-feedback",
+        "live": "Stage bleed, a moving singer and wireless to manage; heavier compression and fader rides; limited gain before feedback",
         "studio": "Every word automated; detailed de-essing and clip-gain"
       },
       {
@@ -300,7 +300,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Consistency",
         "live": "Scenes/snapshots per song to match the record",
-        "studio": "Recall and revisions; reference against the release"
+        "studio": "Session recall and revisions; check the mix against released songs"
       }
     ],
     "notes": []
@@ -322,13 +322,13 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "label": "Sidechain the bus compressor.",
+      "label": "Filter the bus compressor’s sidechain.",
       "text": "HPF the sidechain at about 60–120 Hz so the kick doesn’t pump the whole mix.",
       "bullet": true
     },
     {
       "label": "Live: gain-stage the playback.",
-      "text": "Producers bounce stems hot; trim per song and label everything. Have a backup rig on standby.",
+      "text": "Producers often export stems at high levels. Trim each song and label everything. Have a backup rig on standby.",
       "bullet": true
     },
     {
@@ -338,17 +338,17 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Mistake:",
-      "text": "Over-brightening. Stacked air boosts plus compression make harsh “s” sounds and fatigue. De-ess before you boost.",
+      "text": "Over-brightening. Stacked air boosts plus compression cause harsh “s” sounds and tire the ear. De-ess before you boost.",
       "bullet": true
     },
     {
       "label": "Mistake:",
-      "text": "Chasing loudness in the mix. Give mastering a mix with 3–6 dB of headroom and let normalization reward dynamics.",
+      "text": "Chasing loudness in the mix. Give mastering a mix with 3–6 dB of headroom and keep its dynamics. Streaming services turn very loud masters down anyway.",
       "bullet": true
     },
     {
       "label": "Mistake:",
-      "text": "Live low-end war. Kick and sub both pushed until the vocal disappears; set the sub level by ear relative to the vocal, not the meter.",
+      "text": "Too much low end live. The kick and sub are both pushed until the vocal disappears. Set the sub level by ear against the vocal, not by the meter.",
       "bullet": true
     }
   ],

@@ -63,7 +63,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'info',
     studentText: 'Judge a route on safety, protection, pathway quality and serviceability — not just length.',
     whyText:
-      'A short route through a mechanical space or across a doorway saves cable and costs everything else: damage exposure, service access, and safety. Professional routing weighs the whole life of the cable, not the pull day.',
+      'A short route across a floor or through a doorway saves cable, but it can damage the cable, block service access and put people at risk. Professional routing looks at the whole life of the cable, not only the day it is pulled.',
     sourceRefs: ['bicsi_tdmm', 'tia569'],
   },
   {
@@ -74,7 +74,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Route through the pathways provided for cabling — tray, conduit, raceway — before inventing your own.',
     whyText:
-      'Pathways exist to provide support, protection, capacity planning and future access. A cable outside the pathway system is undocumented, unsupported and in the way of every other trade.',
+      'Pathways exist to provide support, protection, capacity planning and future access. A cable outside the pathway system is often undocumented, poorly supported and in the way of other trades.',
     sourceRefs: ['tia569', 'bicsi_n1', 'bicsi_tdmm'],
   },
   {
@@ -96,7 +96,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Do not stuff a pathway full; fill limits and future growth both matter.',
     whyText:
-      'Overfilled pathways crush cable at the bottom of the pile, make pulls damaging, and leave no room for the next add. Applicable fill limits depend on the pathway type and the governing code/standard — check them, don\'t guess.',
+      'Overfilled pathways crush the cable at the bottom of the pile, can damage cable during a pull, and leave no room for new cable. Applicable fill limits depend on the pathway type and the governing code/standard — check them, don\'t guess.',
     sourceRefs: ['tia569', 'nec', 'mfr_support'],
     numericValueIsScenarioSpecific: true,
   },
@@ -109,7 +109,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'critical',
     studentText: 'A cable must be rated/approved for the space it passes through — verify before routing.',
     whyText:
-      'Environmental-air spaces, risers and other building spaces carry requirements for what may be installed in them (where the electrical code is adopted). The route can be perfect and the installation still wrong if the jacket rating is not.',
+      'Where the electrical code is adopted, it limits what may be installed in environmental-air spaces (where building air flows), risers (shafts between floors) and other building spaces. The route can be perfect and the installation still wrong if the cable\'s jacket rating does not suit the space.',
     correctionText: 'Identify the space classification, then select cable listed for it — or reroute.',
     sourceRefs: ['nec', 'bldg_fire'],
   },
@@ -123,7 +123,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Check THIS cable\'s minimum bend radius — there is no universal number.',
     whyText:
-      'Bend limits differ by construction: twisted-pair geometry, coax dielectric, fiber stress limits and multipair fillers all behave differently, and installed vs. under-pull limits differ too. The governing figure is the manufacturer\'s, sometimes tightened by the applicable standard for that cabling class.',
+      'Bend limits depend on how the cable is built: twisted pair, coax, fiber and multipair all react differently to a bend. The limit during a pull can also differ from the limit once installed. Follow the manufacturer\'s number; the standard for that class of cabling may be stricter.',
     correctionText: 'Ease the bend to meet the specified radius, or re-form the route to remove the tight turn.',
     sourceRefs: ['mfr_cable', 'tia568', 'bicsi_n1'],
     numericValueIsScenarioSpecific: true,
@@ -136,7 +136,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Pull smoothly within the cable\'s rated tension. If it binds, stop and find the snag instead of yanking it through.',
     whyText:
-      'Exceeding pull tension stretches conductors, deforms pairs, and breaks fiber — damage you cannot see from outside the jacket. Sharp turns under tension multiply sidewall pressure at the bend.',
+      'Exceeding pull tension stretches conductors, deforms pairs, and breaks fiber — damage you cannot see from outside the jacket. A sharp turn under tension also greatly raises the sidewall pressure (how hard the cable is squeezed against the inside of the bend).',
     correctionText: 'Stop, find the snag, add a pulling aid or re-feed — do not force it.',
     sourceRefs: ['mfr_cable', 'bicsi_itsimm'],
     numericValueIsScenarioSpecific: true,
@@ -160,19 +160,19 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Tighten ties/straps to secure, not deform. If the bundle changes shape, it\'s too tight.',
     whyText:
-      'Over-tight restraints deform pair geometry, pinch fiber and damage jackets — the restraint becomes the hazard. The right restraint and tension depend on the cable type, its specification and the environment; the goal is support and organization.',
+      'Over-tight restraints squeeze wire pairs out of shape, pinch fiber and damage jackets. The right restraint and tension depend on the cable type, its specification and the environment; the goal is support and organization.',
     correctionText: 'Back the restraint off (or swap to a wider/softer restraint) until the bundle is held without deformation.',
     sourceRefs: ['mfr_cable', 'bicsi_n1', 'avixa_f502_01'],
   },
   {
     id: 'mech-ties-not-banned',
-    title: 'Cable ties are a tool, not a sin',
+    title: 'Cable ties are fine when used correctly',
     category: 'mechanical',
     authorityClass: 'professional_practice',
     severity: 'info',
     studentText: 'Ties aren\'t universally prohibited — the right restraint depends on cable, spec and environment.',
     whyText:
-      'Some projects specify hook-and-loop for sensitive or frequently-serviced bundles; others permit ties correctly tensioned. What is universal: the restraint must not damage the cable, and project/manufacturer requirements win.',
+      'Some projects specify hook-and-loop for sensitive or frequently-serviced bundles; others permit ties correctly tensioned. Two rules always apply: the restraint must not damage the cable, and project or manufacturer requirements come first.',
     sourceRefs: ['mfr_cable', 'avixa_f502_01'],
   },
   {
@@ -183,7 +183,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Sharp edges, door pinch points, casters and foot traffic all need physical protection between them and the cable.',
     whyText:
-      'Jacket damage is cumulative and often invisible until failure. Bushings, grommets, sleeves, protectors and simple rerouting are cheap compared to re-pulling a damaged run.',
+      'Jacket damage is cumulative and often invisible until failure. Bushings, grommets, sleeves, protectors and simple rerouting are cheap compared to replacing a damaged run.',
     correctionText: 'Add a fitting/bushing/protector at the contact point, or move the route away from the hazard.',
     sourceRefs: ['bicsi_itsimm', 'mfr_cable'],
   },
@@ -195,22 +195,22 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Support the cable so the connector carries signal, not weight.',
     whyText:
-      'A connector loaded by cable weight is under constant tension plus every vibration and service touch. Terminations should be approached with strain relieved by supports, dressing or service loops.',
-    correctionText: 'Add support ahead of the termination and dress slack so the connector floats strain-free.',
+      'A connector that holds up its cable is under constant tension, and every vibration or bump adds to it. Use supports, dressing or service loops to take the strain off before the cable reaches the termination.',
+    correctionText: 'Add support just before the termination, and leave enough slack that nothing pulls on the connector.',
     sourceRefs: ['avixa_f502_01', 'bicsi_itsimm', 'mfr_cable'],
   },
 
   /* ── SUPPORTS & PATHWAYS ────────────────────────────────────────────── */
   {
     id: 'sup-purpose-built',
-    title: 'Support cable with supports',
+    title: 'Use only supports made for cable',
     category: 'supports',
     authorityClass: 'code',
     jurisdiction: 'US',
     severity: 'critical',
     studentText: 'Use purpose-built, appropriately rated supports — not other trades\' pipes, ceilings or equipment.',
     whyText:
-      'Where adopted, the electrical code requires cabling to be supported by approved means and prohibits using ceiling grids/support wires and other systems as carriers. Sprinkler pipes, conduit belonging to another system, and ductwork are life-safety or licensed systems — hanging cable on them creates hazards in both directions.',
+      'Where adopted, the electrical code requires cabling to be supported by approved means and prohibits using ceiling grids/support wires and other systems as carriers. Sprinkler pipes, conduit belonging to another system, and ductwork are life-safety or licensed systems — hanging cable on them puts both the cable and that system at risk.',
     correctionText: 'Move the cable onto a listed support (J-hook, tray, strap) anchored to structure.',
     sourceRefs: ['nec', 'bicsi_n1', 'mfr_support'],
   },
@@ -220,9 +220,9 @@ export const CI_RULES: CiRule[] = [
     category: 'supports',
     authorityClass: 'manufacturer',
     severity: 'major',
-    studentText: 'Space supports per the support system\'s design criteria and the applicable standard — not a folklore number.',
+    studentText: 'Space supports per the support system\'s design criteria and the applicable standard — not a number you once heard on a job.',
     whyText:
-      'Allowable span depends on the support product, its load rating, and the cable weight in it. The exercise gives you the simulated system\'s criteria: meeting the given spec IS the skill.',
+      'Allowable span depends on the support product, its load rating, and the cable weight in it. The exercise gives you the criteria for a simulated system, and your job is to meet them.',
     sourceRefs: ['mfr_support', 'bicsi_n1', 'tia569'],
     numericValueIsScenarioSpecific: true,
   },
@@ -246,7 +246,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'critical',
     studentText: 'Cable may not lie on ceiling tiles or hang from tile grid/support wires.',
     whyText:
-      'Tiles and grid are a finish system, not structure — cable loads them, blocks access, and where the electrical code is adopted this is a violation, not a shortcut (confirm with the AHJ, the official who approves the work). Independent, approved supports exist precisely for this.',
+      'Tiles and grid are a finish system, not structure. Cable on them adds weight and blocks access. Where the electrical code is adopted, it is also a violation (confirm with the AHJ, the official who approves the work). Use independent, approved supports instead.',
     correctionText: 'Lift the cable onto J-hooks/tray/straps anchored to structure, clear of the tiles.',
     sourceRefs: ['nec', 'bicsi_n1'],
   },
@@ -260,7 +260,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Give AC power and signal classes planned, separated routes through the rack — not an interleaved bundle.',
     whyText:
-      'AV rack standards call for deliberate class routing: it reduces coupling risk into low-level audio, and it makes every later service task sane. Which side carries what matters less than that the plan exists and is followed.',
+      'AV rack standards call for a planned route for each class of cable. That lowers the risk of noise getting into low-level audio, and it makes later service work easier. Which class goes on which side matters less than having a plan and following it.',
     sourceRefs: ['avixa_f502_01', 'avixa_f502_02', 'aes48'],
   },
   {
@@ -271,7 +271,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Keep bundles clear of intakes, exhausts and fan paths — each unit\'s maker sets its cooling needs.',
     whyText:
-      'A beautiful loom across a vent is a heat failure on a schedule. Equipment thermal requirements come from its manufacturer; rack design standards require preserving the cooling plan.',
+      'A neat loom across a vent can make the equipment overheat and fail. A unit\'s cooling needs come from its manufacturer; rack design standards require you to keep the cooling plan intact.',
     correctionText: 'Re-route the bundle around the ventilation path, using managers/side rails.',
     sourceRefs: ['mfr_cable', 'avixa_f502_02'],
   },
@@ -283,7 +283,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Any single cable should be removable without disturbing its neighbors.',
     whyText:
-      'A rack is serviced tens of times in its life. Managers, planned slack and per-device dressing make single-cable replacement routine; a maximally tight loom means every repair disturbs working connections.',
+      'A rack is serviced dozens of times in its life. Managers, planned slack and dressing done device by device make it easy to replace a single cable. When a loom is pulled as tight as it will go, every repair disturbs working connections.',
     sourceRefs: ['avixa_f502_01', 'bicsi_itsimm'],
   },
   {
@@ -303,9 +303,9 @@ export const CI_RULES: CiRule[] = [
     category: 'rack',
     authorityClass: 'professional_practice',
     severity: 'minor',
-    studentText: 'Cables need natural bends, connector approach angles and room to breathe — rigid geometry is its own defect.',
+    studentText: 'Cables need natural bends, an easy angle into each connector and a little room to move. Dressing them too rigidly is also a defect.',
     whyText:
-      'Real cable has diameter, weight and bend behavior. Forcing perfectly parallel, tensioned lines stresses terminations and makes service worse. Professional means installable, traceable, serviceable — not mathematical art.',
+      'Real cable has thickness, weight and its own natural bend. Forcing it into perfectly parallel, tight lines stresses the terminations and makes service harder. A professional job is easy to install, trace and service; it does not have to look perfect.',
     sourceRefs: ['avixa_f502_01', 'mfr_cable'],
   },
 
@@ -319,7 +319,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'critical',
     studentText: 'Unknown wall? VERIFY the assembly before drilling — find out first, penetrate after.',
     whyText:
-      'Fire-resistance-rated assemblies are life-safety construction; an unapproved penetration defeats them and is a code violation where adopted. Verification (drawings, markings, the project team, the AHJ — the official who approves the work) comes before the drill.',
+      'Fire-resistance-rated assemblies are life-safety construction; an unapproved penetration defeats them and, where the code is adopted, is a code violation. Verification (drawings, markings, the project team, the AHJ — the official who approves the work) comes before the drill.',
     correctionText: 'Stop. Identify the assembly from documents or the responsible party, then use the penetration method the assembly requires.',
     sourceRefs: ['bldg_fire', 'nec', 'firestop_listed'],
   },
@@ -337,14 +337,14 @@ export const CI_RULES: CiRule[] = [
   },
   {
     id: 'wall-doorway',
-    title: 'Cable does not fight doors',
+    title: 'Keep cable clear of doors',
     category: 'floor',
     authorityClass: 'professional_practice',
     severity: 'major',
     studentText: 'Keep cable out of door pinch points — go over, under (protected), around, or through a proper pathway.',
     whyText:
-      'A door cycles thousands of times; a pinched cable fails and can hold the door itself out of its safe operation. Temporary events may protect a threshold crossing properly; permanent runs belong in building pathways, and flexible cord is not permanent building wiring.',
-    correctionText: 'Reroute via a pathway, or protect a temporary crossing with a suitable threshold solution.',
+      'A door cycles thousands of times; a pinched cable fails, and it can stop the door from working safely. At a temporary event, a properly protected threshold crossing may be allowed; permanent runs belong in building pathways, and flexible cord is not permanent building wiring.',
+    correctionText: 'Reroute via a pathway, or protect a temporary crossing with a suitable threshold protector.',
     sourceRefs: ['osha', 'nec', 'bicsi_itsimm'],
   },
   {
@@ -353,9 +353,9 @@ export const CI_RULES: CiRule[] = [
     category: 'wall',
     authorityClass: 'professional_practice',
     severity: 'major',
-    studentText: 'A raw opening needs a bushing, grommet, sleeve or fitting before the cable does.',
+    studentText: 'A raw opening needs a bushing, grommet, sleeve or fitting before any cable goes through it.',
     whyText:
-      'Unfinished edges — cut metal studs, drilled plates, raceway ends — abrade jackets with every micro-movement. The fix costs pennies during install and a re-pull after.',
+      'Unfinished edges — cut metal studs, drilled plates, raceway ends — abrade jackets with every micro-movement. The fix costs pennies during the install. Skip it, and you may have to pull the whole run again.',
     sourceRefs: ['bicsi_itsimm', 'mfr_support'],
   },
 
@@ -390,7 +390,7 @@ export const CI_RULES: CiRule[] = [
     category: 'ceiling',
     authorityClass: 'professional_practice',
     severity: 'major',
-    studentText: 'Route so tiles lift, lights service, and mechanicals stay reachable.',
+    studentText: 'Route cable so that tiles can be lifted out, lights can be serviced and mechanical equipment stays in reach.',
     whyText:
       'Every trade above that ceiling will return. A run that blocks a VAV box (an airflow control unit) or pins a light fixture guarantees your cable gets moved — badly — by whoever gets there next.',
     sourceRefs: ['bicsi_tdmm', 'tia569'],
@@ -406,7 +406,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'critical',
     studentText: 'Keep walking/working surfaces free of trip hazards — route around, overhead, or protect the crossing properly.',
     whyText:
-      'Workplace regulations require walking-working surfaces be kept safe; egress paths carry further fire-code requirements, and public accessible routes bring accessibility requirements. A cable across a path is everyone\'s problem.',
+      'Workplace regulations require walking and working surfaces to be kept safe. Egress paths (the ways out) must also meet fire-code requirements, and public accessible routes must meet accessibility requirements. One cable across a path can break several of these rules at once.',
     correctionText: 'Prefer perimeter/overhead routes; where a crossing is unavoidable, use a protector suitable for the traffic and verify route requirements still hold.',
     sourceRefs: ['osha', 'bldg_fire', 'ada'],
   },
@@ -418,7 +418,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'Protectors must suit the load, the traffic, and the route — egress and accessibility still apply.',
     whyText:
-      'A ramp rated for foot traffic dies under a forklift; a tall protector in an accessible route or egress path can itself be a violation. The protector is one tool inside a route decision, not a permission slip.',
+      'A ramp rated for foot traffic will break under a forklift, and a tall protector in an accessible route or egress path can itself be a violation. A protector is only one part of planning a route. Having one does not, by itself, make a crossing acceptable.',
     sourceRefs: ['mfr_support', 'ada', 'osha'],
   },
   {
@@ -427,9 +427,9 @@ export const CI_RULES: CiRule[] = [
     category: 'floor',
     authorityClass: 'professional_practice',
     severity: 'major',
-    studentText: 'Route along edges and lanes, keep performer paths clear, secure at boxes, and separate working slack from loose spaghetti.',
+    studentText: 'Route along edges and lanes, keep performer paths clear, secure cable at the boxes, and store the working slack neatly so it does not tangle.',
     whyText:
-      'Stages combine traffic, movement, and show-critical timing. Intentional routes with dressed slack survive the show and strike (the teardown); random webs fail at downbeat.',
+      'Stages combine traffic, movement and tight show timing. Planned routes with dressed slack last through the show and the strike (the teardown). A random tangle can fail just as the show starts.',
     sourceRefs: ['bicsi_itsimm', 'osha'],
   },
   {
@@ -440,7 +440,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'info',
     studentText: 'Alternate normal and reversed loops so the cable stores without twist and deploys straight.',
     whyText:
-      'Over-under cancels the twist each loop adds, so the cable pays out flat and its behavior lasts. It applies to appropriate flexible production/audio cable — specialized fiber, hybrid and large feeder follow their manufacturer\'s procedure instead.',
+      'Over-under cancels the twist each loop adds, so the cable lies flat when you run it out and keeps handling well over time. It applies to appropriate flexible production/audio cable — specialized fiber, hybrid and large feeder follow their manufacturer\'s procedure instead.',
     sourceRefs: ['bicsi_itsimm', 'mfr_cable'],
   },
 
@@ -451,9 +451,9 @@ export const CI_RULES: CiRule[] = [
     category: 'emi',
     authorityClass: 'professional_practice',
     severity: 'info',
-    studentText: 'Coupling risk depends on level, balancing, shielding, current, distance, geometry and grounding — manage exposure, don\'t recite a number.',
+    studentText: 'Coupling risk depends on level, balancing, shielding, current, distance, geometry and grounding — plan around these instead of quoting one number.',
     whyText:
-      'A balanced mic pair beside a lighting dimmer feed is a different problem than shielded data beside clean receptacle power. Where a standard, project or manufacturer specifies separation for a scenario, that specific requirement governs; otherwise the engineering levers are distance, parallel length, crossing angle and pathway choice.',
+      'A balanced mic pair beside a lighting dimmer feed is a different problem than shielded data beside clean receptacle power. Where a standard, project or manufacturer specifies separation for a scenario, that specific requirement governs; otherwise, you can change the distance, the parallel length, the crossing angle and the pathway.',
     sourceRefs: ['bicsi_n1', 'en50174', 'aes48'],
     numericValueIsScenarioSpecific: true,
   },
@@ -465,7 +465,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'minor',
     studentText: 'Prefer separation and short, near-perpendicular crossings over long close parallel runs with noisy neighbors.',
     whyText:
-      'Coupling grows with shared length and shrinks with distance; crossing at a steep angle minimizes shared length. That is engineering practice — not a universal electrical-code clause — and it is why tray layouts and rack dressing plan class routes.',
+      'Coupling grows with shared length and shrinks with distance; crossing at a steep angle minimizes shared length. That is engineering practice — not a universal electrical-code clause — and it is why trays and racks give each class of cable its own planned route.',
     sourceRefs: ['bicsi_n1', 'aes48', 'en50174'],
   },
   {
@@ -476,7 +476,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'info',
     studentText: 'Healthy balanced interconnects with correct shield practice reject most induced noise — routing is the second layer.',
     whyText:
-      'Audio interconnection practice (shield termination, pin-1 handling, bonding) determines how much induced energy becomes audible. Routing distance buys margin; correct interconnection rejects most of the rest.',
+      'The way audio gear is connected (the shields, pin 1 of each XLR and the ground bonds) decides how much of the induced noise you hear. Correct connections reject most of it, and distance between cables adds extra margin.',
     sourceRefs: ['aes48', 'tia607'],
   },
 
@@ -491,12 +491,12 @@ export const CI_RULES: CiRule[] = [
     studentText: 'A rated penetration needs the tested/listed system matched to that assembly — not "red caulk."',
     whyText:
       'Listed firestop systems specify the assembly, the penetrating items, the annular space (the gap between the opening and what passes through) and the materials together. A tube labeled "fire rated" means nothing outside its tested system; the wrong system is a failed assembly.',
-    correctionText: 'Identify the assembly, select a listed system that matches it and the penetrants, and install per that system\'s documentation.',
+    correctionText: 'Identify the assembly, select a listed system that matches both the assembly and the items passing through it, and install per that system\'s documentation.',
     sourceRefs: ['bldg_fire', 'firestop_listed', 'nec'],
   },
   {
     id: 'fire-plenum-not-assumed',
-    title: 'Ceiling cavity ≠ automatically plenum',
+    title: 'A ceiling cavity is not automatically a plenum',
     category: 'fire',
     authorityClass: 'code',
     jurisdiction: 'US',
@@ -513,9 +513,9 @@ export const CI_RULES: CiRule[] = [
     authorityClass: 'code',
     jurisdiction: 'US',
     severity: 'major',
-    studentText: 'Floor-to-floor runs bring riser/penetration requirements — cable rating and penetration treatment both.',
+    studentText: 'Floor-to-floor runs bring riser requirements for both the cable rating and the way each floor penetration is protected.',
     whyText:
-      'Vertical pathways can carry fire between floors; where adopted, code addresses both what cable may run there and how floor penetrations are protected. Identify the space, then install to it.',
+      'Vertical pathways can carry fire between floors; where adopted, code addresses both what cable may run there and how floor penetrations are protected. Identify the space, then install to its requirements.',
     sourceRefs: ['nec', 'bldg_fire', 'tia569'],
   },
   {
@@ -526,7 +526,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'critical',
     studentText: 'Unknown assembly, unknown space, unknown system: stop and verify with documents, the project team, or the AHJ (the official who approves the work).',
     whyText:
-      'Guessing at life-safety construction converts an installer into a liability. Verification is the professional behavior the whole industry\'s documents assume.',
+      'Guessing about life-safety construction puts people in danger and makes the installer a liability. The industry\'s documents all assume that a professional verifies first.',
     sourceRefs: ['bldg_fire', 'firestop_listed'],
   },
 
@@ -539,7 +539,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'A unique, consistent identifier at each end (and at service points) is what makes a system serviceable.',
     whyText:
-      'Labeling standards for AV and telecom exist because unlabeled cable turns every fault into archaeology. Unique IDs matched in the records let a technician trace, isolate and swap without disturbing working circuits.',
+      'Labeling standards for AV and telecom exist because unlabeled cable turns every fault into a long search. Unique IDs matched in the records let a technician trace, isolate and swap without disturbing working circuits.',
     sourceRefs: ['avixa_f501_01', 'tia606'],
   },
   {
@@ -561,7 +561,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'major',
     studentText: 'The cable schedule/as-builts (as-installed drawings) must reflect what is actually installed — update them when anything changes.',
     whyText:
-      'Documentation that disagrees with the wall is worse than none: it sends the next technician confidently to the wrong place. Administration standards tie identifiers to records for exactly this reason.',
+      'Documentation that does not match what is installed is worse than none: it sends the next technician to the wrong place. That is why cabling administration standards tie identifiers to records.',
     sourceRefs: ['tia606', 'avixa_verify'],
   },
 
@@ -574,7 +574,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'minor',
     studentText: 'Provide enough accessible slack to service and re-terminate — no more, no less — stored deliberately.',
     whyText:
-      'Too little slack makes every re-termination a re-pull; a giant unmanaged loop blocks pathways and access. The right amount and storage depend on cable type, location, service needs and project/manufacturer requirements — never one universal length.',
+      'With too little slack, one damaged termination means pulling a new cable; a giant unmanaged loop blocks pathways and access. The right amount and storage depend on cable type, location, service needs and project/manufacturer requirements — never one universal length.',
     sourceRefs: ['bicsi_itsimm', 'avixa_f502_01', 'mfr_cable'],
     numericValueIsScenarioSpecific: true,
   },
@@ -589,7 +589,7 @@ export const CI_RULES: CiRule[] = [
     severity: 'critical',
     studentText: 'Permanent AC wiring must be installed by appropriately qualified personnel under applicable local requirements — this lab teaches recognition and coordination, not electrical installation.',
     whyText:
-      'Electrical distribution is regulated, licensed work. The AV professional\'s job around it: recognize approved cable and routing, protect it, coordinate separation, and never modify distribution, open energized equipment, or defeat grounding.',
+      'Electrical distribution is regulated, licensed work. The AV professional\'s job is to recognize approved cable and routing, protect it and coordinate separation. Never modify distribution, open energized equipment, or defeat grounding.',
     sourceRefs: ['nec', 'osha'],
   },
 ];

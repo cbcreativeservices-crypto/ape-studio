@@ -31,6 +31,6 @@ export const SMALL_PERC_MIC_TYPES: Record<string, MicType> = {
     // cajon/SOURCES.md MEINL-MPMCC (header).
     examples: [{ model: 'a clip-on dynamic on a padded cajón port clamp', fact: 'Mic body: "Ø 41 mm, length 63 mm". Clamp (cajon/SOURCES.md): "Adjustable clamping mechanism compatible with all common cajon sound ports"; "Foam padding"; "250g".', src: 'SN-904-2019' }],
     art: 'clipDynamic',
-    blurb: 'A compact dynamic on a padded clamp made for a cajón’s sound port. Needs no power. Only with a clamp designed for the port, the player’s agreement, and the air from the port in mind.',
+    blurb: 'A compact dynamic on a padded clamp made for a cajón’s sound port. Needs no power. Use it only with a clamp designed for the port and with the player’s agreement, and keep in mind the air that blows from the port.',
   },
 };

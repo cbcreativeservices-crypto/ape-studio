@@ -14,6 +14,7 @@
  *   6. CHIP DECISION: a concept lab (synthesized tones, CALCULATED numbers)
  *      carries no AccuracyNote — not in the reading chapter, not in the well.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -113,7 +114,7 @@ describe('2. every step fits its no-scroll budget', () => {
 describe('3. each guide quotes its chapter’s real names', () => {
   const SHARED = [`${DIR}/rackLayout.tsx`, `${DIR}/TuningLabScreen.tsx`, `${DIR}/components/octaveElevator.tsx`, `${DIR}/components/stageFigures.tsx`, `${DIR}/components/harmonicLadder.tsx`, 'src/screens/lab/kit/LabNavBar.tsx', 'src/screens/lab/kit/labNav.ts', 'src/screens/lab/rack/RackUnit.tsx', 'src/screens/lab/LabShell.tsx', `${DIR}/chapters/index.ts`].map(code).join('\n');
   const NAMES: string[][] = [
-    ['ROOT', 'OCTAVE', 'SOUND', 'STOPPED', 'HEAR IT', '■ STOP', 'SCOPE ⓘ', 'BEGIN LAB ›', 'To finish:', 'BASIC', // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item TU-03): To finish: replaces the IN THIS CHAPTER kicker
+    ['ROOT', 'OCTAVE', 'SOUND', 'STOPPED', 'HEAR IT', '■ STOP', 'ABOUT THIS LAB ⓘ', 'BEGIN LAB ›', 'To finish:', 'BASIC', // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item TU-03): To finish: replaces the IN THIS CHAPTER kicker
  'MATH', '‹ PREV', 'NEXT ›'],
     ['RATIO', 'CENTS', 'INTERVAL', 'UPPER', 'ROOT', 'UPPER NOTE', 'TOGETHER', 'C3–C4', 'C4–C5', 'SHOW ME', 'TWO OCTAVES, TWO REGISTERS', 'minor 3rd', 'major 3rd', 'fourth', 'fifth', 'between'],
     ['RATIO', 'CENTS', 'MARKER', 'SHOW ME', '3:2 · YOUR ANSWER', 'WHOLE-NUMBER RELATIONSHIP'],
@@ -173,7 +174,7 @@ describe('4. TRY THIS numbers are what the chapters print (A4 = 440)', () => {
     assert.equal(M.PURE_FIFTH.exactLabel, '3/2');
     assert.equal(f2(C4 - C4 / 2), '130.81');
     assert.equal(f2(C4 * 2 - C4), '261.63');
-    for (const s of ['RATIO 3/2, CENTS 701.96 ¢', '130.81 → 261.63']) assert.ok(t(1).includes(s), s);
+    for (const s of ['RATIO 3/2, CENTS 701.96 ¢', 'the hertz gap doubles, from 130.81 to 261.63 Hz']) assert.ok(t(1).includes(s), s);
   });
   it('ch2: 5/4 at 386.31 ¢; 3:2 solved at 701.96 ¢; 261.63 × 3/2 = 392.44 Hz', () => {
     assert.equal(f2(M.JUST_MAJOR_THIRD.cents), '386.31');
@@ -189,7 +190,7 @@ describe('4. TRY THIS numbers are what the chapters print (A4 = 440)', () => {
     assert.equal((27 / 16).toFixed(4), '1.6875');
     assert.ok(3 / 8 < 1);
     assert.match(code(`${DIR}/chapters/ch3Octave.tsx`), /const CHALLENGES: Frac\[\] = \[frac\(9, 4\), frac\(27, 8\), frac\(3, 4\)\];/);
-    for (const s of ['VALUE 2.2500', '(1.1250, INSIDE)', 'VALUE 3.3750', '27/16, VALUE 1.6875', '3/8 drops further BELOW']) assert.ok(t(3).includes(s), s);
+    for (const s of ['VALUE 2.2500', '(1.1250, INSIDE)', 'VALUE 3.3750', '27/16, VALUE 1.6875', 'the ratio drops to 3/8, further BELOW']) assert.ok(t(3).includes(s), s);
   });
   it('ch4: Equal +13.69 ¢ / +10.38 Hz; Pythagorean 407.82 ¢, +21.51 ¢ / +16.35 Hz', () => {
     const diff = (ratio: number) => M.partialDifferenceHz(M.harmonicFrequency(C4 * ratio, 4), M.harmonicFrequency(C4, 5));
@@ -302,9 +303,9 @@ describe('4. TRY THIS numbers are what the chapters print (A4 = 440)', () => {
     assert.equal((4 * M.JUST_MAJOR_THIRD.numericRatio).toFixed(4), '5.0000');
     assert.match(code(`${DIR}/chapters/ch13Apply.tsx`), /const MIN = 370, MAX = 430;/);
     for (const id of ['just', 'equal', 'pythagorean']) assert.ok(t(13).includes(`${f2(M.TUNING_SYSTEMS[id].notes[2].value.cents)} ¢`), id);
-    for (const s of ['VALUE 1.1250, REGION INSIDE', 'THIRD 386.31 ¢ and 4 × RATIO reads 5.0000']) assert.ok(t(13).includes(s), s);
+    for (const s of ['VALUE 1.1250, REGION INSIDE', 'THIRD reads 386.31 ¢ while 4 × RATIO reads 5.0000']) assert.ok(t(13).includes(s), s);
   });
-  it('ch13: DONE sits on FOLD and THIRD only; every challenge ticks on a right answer, not a first try', () => {
+  it('ch13: LEFT sits on FOLD and THIRD only; every challenge ticks on a right answer, not a first try', () => {
     const s13 = code(`${DIR}/chapters/ch13Apply.tsx`);
     assert.equal(s13.split('\n').filter((l) => l.trim() === 'doneCell,').length, 2);
     assert.match(s13, /\.\.\.E_SYSTEMS\.map[^\n]*\n\s*soundCell\(status, 0\.9\),/);
@@ -312,7 +313,7 @@ describe('4. TRY THIS numbers are what the chapters print (A4 = 440)', () => {
     for (const n of [2, 4, 5]) assert.ok(s13.includes(`onCorrect={() => mark(${n})}`), `challenge ${n + 1} ticks on a right answer`);
     const g = all(13);
     // Phase 3, owner 2026-11-14: "remove progress N-of-total" — the DONE n/6 cell now counts what is LEFT.
-    assert.ok(g.includes('LEFT (still to do) shows on FOLD (1) and THIRD (4), and E MOVES (6) shows the three E’s and SOUND'));
+    assert.ok(g.includes('FOLD (1) and THIRD (4) include LEFT, the challenges still to do. E MOVES (6) shows the three E’s and SOUND.'));
     assert.ok(g.includes('do challenge 2 (match the rule) and answer the questions for 3, 5 and 6'));
     assert.ok(g.includes('gets a check mark once you get it right'));
     assert.doesNotMatch(g, /perfect answers are not needed/);

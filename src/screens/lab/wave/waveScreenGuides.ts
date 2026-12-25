@@ -33,14 +33,14 @@ export const WAVE_HOME_GUIDE: ScreenGuide = {
   },
   seeing: [
     'Four groups (SOUND MEETS A WALL, SOUND BENDS AND ADDS UP, SPEAKERS, ECHO AND REVERB) list one experiment per row, with plain words under each name. ✓ marks a passed one.',
-    'PUT IT ALL TOGETHER · MODULE 16 opens the Room Builder: every effect, in one room.',
+    'PUT IT ALL TOGETHER · MODULE 16 opens the Room Builder: the main effects, in one room.',
     'GUIDED LESSON at the top explains every control; SEE WHAT’S LEFT at the bottom lists what’s not done.',
   ],
   control: [
     'Tap a module’s name to read its one-line description, then tap OPEN to start it.',
-    'Every module is laid out the same way: the display on top with readouts on its frame, the controls in the dock at the bottom, and notes to scroll below.',
+    'Every module is laid out the same way: the display on top with readouts on its frame, the controls in the dock at the bottom, and notes when you scroll down.',
     'Use the strip under a module’s title to move between modules. Tap ‹ to leave the lab.',
-    'Tap ⓘ beside a module’s title to have that screen explained. Long-press any control to read its guided-lesson entry.',
+    'Tap ⓘ beside a module’s title to have that screen explained. Long-press any control to read its explanation.',
   ],
   changes: [
     'Modules 1–3: sound hitting surfaces. It reflects, is absorbed or is scattered.',
@@ -70,27 +70,27 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     },
     seeing: [
       'You’re looking down on an 8 m × 6 m room, each wall named by its material: CONCRETE to start. Drag the speaker or the listener.',
-      'RAYS: amber is the direct sound, blue bounces once, faint bounces twice.',
+      'RAYS: amber is the direct sound, blue rays bounced once, faint rays twice.',
       'PRESSURE: rings, with one pulse dot per path. ARRIVALS: when each path lands, and how loud.',
       'DIRECT and 1ST REFL: arrival times. REFL LVL: first reflection vs direct. LOSS/BNC: level lost per bounce.',
     ],
     control: [
       'Drag the speaker or the listener: every ray and readout updates as you move.',
       'FREQ fader (63 Hz–8 kHz): picks the frequency. It changes how much the walls absorb, not where the paths go.',
-      'MAT key: one material for all four walls: concrete, glass, wood, drywall, curtains, acoustic foam or fiberglass. Long-press foam or fiberglass to see a photo.',
+      'MAT key: sets all four walls to concrete, glass, wood, drywall, curtains, acoustic foam or fiberglass. Long-press foam or fiberglass to see a photo.',
       'LAYERS key: turn PRESSURE, WAVE FIELD, RAYS and ARRIVALS on or off.',
     ],
     changes: [
       'Move the speaker or listener: path lengths change, so times change. Sound covers about 34 cm per millisecond.',
       'Each ray leaves a wall at the angle it hit, measured from the normal: the line at 90° to the wall.',
-      'A reflection always arrives later and quieter: a longer trip, and the wall keeps a share.',
+      'A reflection always arrives later and quieter: it goes farther and the wall absorbs some.',
       'MAT and FREQ change REFL LVL and LOSS/BNC, never the paths. Soft walls take mids and highs but return the bass.',
     ],
     teaches: [
       'The law of reflection: angle in equals angle out, measured from the normal, never from the wall’s surface.',
       'The image source: a reflection acts as if it came from a mirror-image speaker behind the wall. It’s a way to draw the path, not a real source.',
       'Every bounce costs energy; how much depends on material and frequency.',
-      'A reflection’s extra distance is a time delay: the cause of comb filtering (Module 7).',
+      'A reflection’s extra distance adds a time delay, which causes comb filtering (Module 7).',
     ],
     tryThis: [
       'Drag the listener right up to a wall: 1ST REFL nears DIRECT and REFL LVL rises toward 0 dB. Near a wall, the reflection is early and almost as strong as the direct sound.',
@@ -102,7 +102,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
   // ── 2 ─────────────────────────────────────────────────────────────────────
   absorption: {
     intro: {
-      learning: 'In Reflection every bounce lost energy. Here you see how much each material absorbs (α, 0 to 1) at each frequency, and why thin soft panels barely touch bass.',
+      learning: 'In Module 1, every bounce lost energy. Here you see how much each material absorbs (α, 0 to 1) at each frequency, and why thin soft panels barely touch bass.',
       start: 'Set MAT to ACOUSTIC FOAM and compare α 125 Hz with α 4 kHz. Then slide FREQ and watch α @ and 1 BOUNCE.',
     },
     seeing: [
@@ -116,8 +116,8 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'LAYERS key: PRESSURE, WAVE FIELD, RAYS and ARRIVALS. Drag the speaker or listener to move the paths.',
     ],
     changes: [
-      'More absorption gives a higher α, less left after a bounce and a shorter RT60 (below the display): the time the room takes to fall 60 dB.',
-      'Porous materials (foam, fiberglass, curtains, carpet) lose α at low frequencies. They work where air moves fastest, a quarter wavelength off the wall: 69 cm at 125 Hz.',
+      'More absorbent walls have a higher α, leave less energy after a bounce and shorten the RT60 (below the display): the time the room takes to fall 60 dB.',
+      'Porous materials (foam, fiberglass, curtains, carpet) have a lower α for bass. They work where air moves fastest, a quarter wavelength off the wall: 69 cm at 125 Hz.',
       'Drywall and glass flex at low frequencies, so they absorb some bass and reflect the highs.',
     ],
     teaches: [
@@ -127,7 +127,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'Too much absorption makes a room sound dead.',
     ],
     tryThis: [
-      'Pick ACOUSTIC FOAM: α 125 Hz reads 0.11 and α 4 kHz reads 0.99. The same panel is nearly useless low and nearly perfect high.',
+      'Pick ACOUSTIC FOAM: α 125 Hz reads 0.11 and α 4 kHz reads 0.99. The same panel is nearly useless for bass and nearly perfect for highs.',
       'At 125 Hz, switch between DRYWALL and ACOUSTIC FOAM: drywall absorbs more bass (α 0.29 against 0.11).',
       'Pick FIBERGLASS and sweep FREQ down: α stays near 1 down to about 500 Hz, then falls to 0.29.',
     ],
@@ -152,9 +152,9 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     ],
     changes: [
       'Deeper wells reach lower: MIN ƒ ≈ speed of sound ÷ (2 × depth), about 860 Hz at 0.20 m.',
-      'Below MIN ƒ the waves are too long to notice the wells, so the panel acts like a flat wall (BELOW ƒ).',
+      'Below MIN ƒ the waves are too long to be affected by the wells, so the panel acts like a flat wall (BELOW ƒ).',
       'Above it, the reflection spreads in many directions and smears slightly in time: no hard slap.',
-      'ENERGY RETURNED (below the display) stays the same on or off: scattering spreads energy, it doesn’t remove it.',
+      'ENERGY RETURNED (below the display) stays the same on or off: scattering spreads energy but doesn’t remove it.',
     ],
     teaches: [
       'Diffusion spreads reflected energy; absorption removes it.',
@@ -206,7 +206,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
   // ── 5 ─────────────────────────────────────────────────────────────────────
   diffraction: {
     intro: {
-      learning: 'Why low frequencies wrap around a wall while high frequencies cast a shadow behind it: whether a wave bends depends on its wavelength against the obstacle’s size.',
+      learning: 'Why low frequencies wrap around a wall while high frequencies cast a shadow behind it: how much a wave bends depends on its wavelength compared with the obstacle’s size.',
       start: 'With BARRIER at 4 m, slide FREQ from bottom to top and watch LOSS @ climb. Then raise BARRIER and watch FRESNEL N and the SHADOW ZONE grow.',
     },
     seeing: [
@@ -215,7 +215,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'Readouts: λ (wavelength), BARRIER, FRESNEL N (how many half-wavelengths longer the path over the top is) and LOSS @ (frequency).',
     ],
     control: [
-      'FREQ fader (63 Hz–8 kHz): the rings tighten as it rises. At high frequencies RING GAP > λ appears: the real wavelength is too short to draw ring by ring, so the rings you see are spaced wider than it.',
+      'FREQ fader (63 Hz–8 kHz): the rings tighten as it rises. At high frequencies RING GAP > λ appears: the real wavelength is too short to draw ring by ring, so the rings you see are drawn farther apart.',
       'BARRIER fader (2–8 m): the wall’s height, drawn to scale.',
     ],
     changes: [
@@ -233,7 +233,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     tryThis: [
       'With BARRIER at 4 m, slide FREQ from bottom to top: LOSS goes from under 9 dB to about 28 dB. The same wall gives the highs about 19 dB more shadow.',
       'At 1 kHz, raise BARRIER from 2 m to 8 m: FRESNEL N climbs and the shadow darkens.',
-      'Below the display, compare LOW REF — LOSS @ 80 Hz with HIGH REF — LOSS @ 8 kHz: that gap is the shadow.',
+      'Below the display, compare LOW REF — LOSS @ 80 Hz with HIGH REF — LOSS @ 8 kHz: that gap shows how much deeper the shadow is for the highs.',
     ],
   },
 
@@ -241,12 +241,12 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
   interference: {
     intro: {
       learning: 'How two speakers playing the same sound add where their waves arrive in step and cancel where they arrive opposed, so loudness changes from place to place.',
-      start: 'Note vs 1 SPKR at the start, then turn on POL Ø S2 and watch it drop to NULL. Turn it off and drag the listener sideways through the loud (warm) and quiet (cool) bands.',
+      start: 'Read the vs 1 SPKR number at the start, then turn on POL Ø S2 and watch the number drop to NULL. Turn POL Ø S2 off and drag the listener sideways through the loud (warm) and quiet (cool) bands.',
     },
     seeing: [
       'From above, an 8 m × 6 m open space: two speakers (S1 left, S2 right) and a listener. With no walls, only the two direct sounds meet.',
       'WAVE FIELD: loudness at this frequency, red where the waves add, blue streaks where they cancel. PRESSURE: rings from both speakers.',
-      'Readouts: S1 PATH, S2 PATH, Δ PATH (their difference in wavelengths, λ) and vs 1 SPKR (the pair vs one speaker: up to +6 dB, or NULL).',
+      'Readouts: S1 PATH, S2 PATH, Δ PATH (their difference, counted in wavelengths, λ) and vs 1 SPKR (the pair vs one speaker: up to +6 dB, or NULL).',
     ],
     control: [
       'Drag either speaker or the listener.',
@@ -258,7 +258,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'Δ PATH a whole number (0, 1, 2…): the waves arrive in step and add, about +6 dB.',
       'Δ PATH a whole number plus a half (0.5, 1.5…): they arrive opposed and cancel, toward NULL.',
       'Higher FREQ means a shorter wavelength, so the bands crowd together; lower spreads them out.',
-      'DELAY shifts S2 in time, so the bands slide; POL Ø turns its wave over, so add and cancel bands swap. The speakers never move.',
+      'DELAY shifts S2 in time, so the bands slide; POL Ø turns its wave over, so the add and cancel bands swap. The speakers never move.',
     ],
     teaches: [
       'Interference: sources add where they arrive in step and cancel where they arrive opposed.',
@@ -282,7 +282,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     seeing: [
       'Top: a speaker, a microphone and one hard wall at right. The other sides are open, so the mic hears the direct sound plus one reflection.',
       'Bottom: the response at the mic, 20 Hz–20 kHz (0 dB = the direct sound alone). The dips are notches, like a comb’s teeth.',
-      'Δt is how much later the reflection lands. Then 1ST NULL (the lowest notch), SPACING (between notches) and MIC→WALL.',
+      'Readouts: Δt (how much later the reflection lands), 1ST NULL (the lowest notch), SPACING (between notches) and MIC→WALL.',
     ],
     control: [
       'WALL fader (3–10 m): moves the hard wall farther away.',
@@ -297,7 +297,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     ],
     teaches: [
       'Comb filtering: a sound plus a delayed copy of itself makes evenly spaced notches.',
-      'It comes from time and position, not tone. EQ can’t fix it; moving the mic or treating the surface can.',
+      'It is a timing and position problem, not a tone problem. EQ can’t fix it; moving the mic or treating the surface can.',
       'A move of a few inches shifts every notch.',
       'It’s a delayed copy added to the sound, not a room resonance (a room mode).',
     ],
@@ -312,7 +312,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
   standing: {
     intro: {
       learning: 'Why certain low notes build into a pattern that stands still in a room, loud at antinodes and nearly gone at nodes, and why the room’s size sets those notes.',
-      start: 'With the listener mid-room, read VERDICT and PRESSURE, then drag it to the left or right wall. Then slide WIDTH and watch the mode’s frequency move.',
+      start: 'With the listener mid-room, read VERDICT and PRESSURE, then drag the listener to the left or right wall. Next, slide WIDTH and watch the mode’s frequency move.',
     },
     seeing: [
       'You’re looking down on a 5 m × 4 m concrete room filled with one room mode. The speaker sits in a corner; drag the listener.',
@@ -320,7 +320,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'Readouts: MODE (two numbers) and frequency; TYPE (AXIAL: two walls; TANGENTIAL: all four); PRESSURE (% of max at the listener); VERDICT (NODE / ANTINODE / BETWEEN).',
     ],
     control: [
-      'WIDTH fader (2–10 m): the room’s left-to-right size. DEPTH fader (2–10 m): its top-to-bottom size.',
+      'WIDTH fader (2–10 m): the room’s left-to-right size. DEPTH fader (2–10 m): its size from top to bottom on the screen.',
       'MODE key: (1,0), (0,1), (1,1), (2,0), (2,1) or (3,0). The first number counts half-wavelengths across the width, the second down the depth.',
       'Drag the listener through the pattern.',
     ],
@@ -355,20 +355,20 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     ],
     control: [
       'FREQ fader (80 Hz–8 kHz). AIM fader (−60° to +60°): turns the speaker.',
-      'COV key: the rated pattern: 40°, 60°, 90° or 120°.',
+      'COV key: sets the rated pattern to 40°, 60°, 90° or 120°.',
       'Drag the listener anywhere. LAYERS key: PRESSURE, HEAT, RAYS and ARRIVALS.',
     ],
     changes: [
       'Raise FREQ: the dashed edges swing in and EFF narrows. Highs beam; lows spread.',
-      'This speaker meets its rated angle near 1 kHz: wider below, narrower above.',
+      'This speaker meets its rated angle near 2 kHz: wider below, narrower above.',
       'Off to the side the highs go first, so vs ON-AXIS falls more at high frequencies.',
-      'AIM turns the whole pattern. Outside the high-frequency edges a seat sounds dull, even with good bass.',
+      'AIM turns the whole pattern. At a seat outside the high-frequency edges, the sound is dull even when the bass is good.',
     ],
     teaches: [
       'Directivity: a loudspeaker’s coverage narrows as frequency rises.',
       'On-axis and off-axis sound differ; coverage is about what the off-axis seats hear.',
       'Lows spread almost everywhere, even behind the speaker.',
-      'Aim the high-frequency pattern at the audience, not the cabinet at the room.',
+      'Aim the speaker so that its high-frequency pattern covers the audience.',
     ],
     tryThis: [
       'Drag the listener well off to one side and sweep FREQ up: vs ON-AXIS barely moves at first, then drops as the highs beam away.',
@@ -380,7 +380,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
   // ── 10 ────────────────────────────────────────────────────────────────────
   linearray: {
     intro: {
-      learning: 'Why a line array’s length sets how low it can control and its splay sets where its coverage lands: the boxes join at low frequencies and beam at high ones.',
+      learning: 'Why a line array’s length sets the lowest frequency it controls, and its splay sets where its coverage lands: the boxes join at low frequencies and beam at high ones.',
       start: 'With 4 boxes, slide FREQ down until LF CTRL flips to NO. Then slide BOXES to 8 and do it again.',
     },
     seeing: [
@@ -390,14 +390,14 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     ],
     control: [
       'FREQ fader (60 Hz–8 kHz).',
-      'BOXES fader (2–8). SPLAY fader: the angle between neighboring boxes (0°–8° per box). HEIGHT fader: the hang depth, how far down from the top the array hangs (0.40–3.00 m).',
+      'BOXES fader (2–8). SPLAY fader: the angle between neighboring boxes (0°–8° per box). HANG fader: the hang depth, how far down from the top the array hangs (0.40–3.00 m).',
       'LAYERS key: PRESSURE, HEAT, RAYS and ARRIVALS.',
     ],
     changes: [
-      'When the wavelength is long, close boxes act as one tall source. More boxes give a longer LEN and control down to lower notes.',
+      'When the wavelength is long, boxes hung close together act as one tall source. More boxes give a longer LEN and control down to lower notes.',
       'When λ is longer than the array (LF CTRL: NO), the lows spill everywhere.',
-      'SPLAY fans the boxes. Too little gives a tight beam that misses the near seats; too much leaves gaps or lobes.',
-      'HEIGHT moves the array, changing where its beam lands.',
+      'SPLAY fans the boxes. Too little gives a tight beam that misses the near seats; too much leaves gaps or lobes (stray beams).',
+      'HANG moves the array up or down, changing where its beam lands.',
     ],
     teaches: [
       'An array’s length controls its lows; its splay shapes its coverage.',
@@ -437,27 +437,27 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     ],
     teaches: [
       'Time alignment: matching arrival times so a sub and a main add instead of cancel.',
-      'Alignment is time, not distance: delay inside a processor adds time no tape measure can see.',
+      'Alignment is about time, not only distance: a processor adds its own delay, which a tape measure can’t show.',
       'Polarity and delay are different tools: a flip can’t fix a delay.',
       'An alignment has to be checked at more than one seat.',
     ],
     tryThis: [
       'At the start OFF BY reads about −6.96 ms. Tap AUTO-ALIGN: OFF BY goes to about 0 and SUM to about 0.0 dB.',
-      'Now drag the listener toward the main speaker: REQ changes and SUM slips below 0 dB. One seat fits best.',
-      'Set DELAY back to 0, try MAIN POLARITY Ø and sweep XOVER: the flip helps some frequencies and hurts others.',
+      'Now drag the listener toward the main speaker: REQ changes and SUM slips below 0 dB. The delay you set is exact for only one seat.',
+      'Set DELAY back to 0, tap MAIN POLARITY Ø and sweep XOVER: the flip helps some frequencies and hurts others. LUCKY FLIP means the two add only because of the flip, not the timing.',
     ],
   },
 
   // ── 12 ────────────────────────────────────────────────────────────────────
   cardioidsub: {
     intro: {
-      learning: 'How two subs, one delay and one polarity flip send bass forward and cancel it behind, and why getting one of the three wrong puts the null on the audience.',
+      learning: 'How two subs, one delay and one polarity flip send bass forward and cancel it behind, and why leaving out the flip puts the null on the audience.',
       start: 'Note F − R, then open MODE and tap CARDIOID: watch blue form behind the stack. Then tap WRONG WAY and watch FRONT drop.',
     },
     seeing: [
       'You’re looking down on FRONT SUB and REAR SUB, 1.2 m apart. The rear label shows its delay (and Ø when flipped). AUDIENCE ↓ points toward the bottom.',
       'The listener is the FRONT probe: drag it. REAR MIC is fixed 3 m behind the stack. HEAT: red loud, blue quiet.',
-      'Readouts: DELAY (on the rear sub), FRONT and REAR (the level at each probe) and F − R (front minus back).',
+      'Readouts: DELAY (on the rear sub), FRONT and REAR (the level at each probe) and F − R (front minus rear).',
     ],
     control: [
       'DELAY fader (0–8 ms): delays the rear sub. FREQ fader (40–120 Hz).',
@@ -465,28 +465,28 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'LAYERS key: PRESSURE, HEAT, RAYS and ARRIVALS.',
     ],
     changes: [
-      'CARDIOID delays the rear sub by the 1.2 m crossing time (about 3.5 ms) and flips it. Behind, both arrive together but opposite and largely cancel.',
-      'In front the rear sound lands later, so they mostly add; FRONT varies a little with frequency.',
+      'CARDIOID flips the rear sub and delays it about 3.5 ms, the time sound takes to go 1.2 m. Behind, the two arrive opposed and largely cancel.',
+      'In front the rear sound lands later, so they mostly add; FRONT changes by about 6 dB with frequency.',
       'WRONG WAY: same delay, normal polarity. The null flips onto the audience, deepest near 71 Hz.',
-      'SOLO FRONT SUB: one sub, an even circle: nothing to cancel against.',
+      'SOLO FRONT SUB: one sub spreads in an even circle; nothing cancels it.',
     ],
     teaches: [
-      'Two subs, one delay and one polarity flip: bass forward, canceled behind.',
-      'Directional bass needs at least two sources: one sub alone can’t be cardioid.',
+      'Two subs, one delay and one polarity flip send bass forward and cancel it behind.',
+      'Directional bass needs at least two sources: one ordinary sub alone can’t be cardioid.',
       'Spacing, delay and polarity must match, or the null lands in the wrong place.',
       'Rear rejection works over a limited frequency band and depends on the geometry.',
     ],
     tryThis: [
       'Tap CARDIOID: blue forms behind the stack and F − R jumps from about 0 dB to about 15 dB.',
-      'With CARDIOID on, sweep FREQ from 40 to 120 Hz: REAR stays near −20 dB while FRONT moves only a little.',
-      'Tap WRONG WAY near 71 Hz: FRONT drops. Then tap SOLO FRONT SUB: F − R falls to about 3 dB, which is just distance.',
+      'With CARDIOID on, sweep FREQ from 40 to 120 Hz: REAR stays near −20 dB while FRONT changes by about 6 dB.',
+      'Set FREQ near 71 Hz and tap WRONG WAY: FRONT drops and F − R goes below 0 dB. Then tap SOLO FRONT SUB: F − R rises to about 3 dB, only because REAR MIC is farther from the sub.',
     ],
   },
 
   // ── 13 ────────────────────────────────────────────────────────────────────
   beamsteer: {
     intro: {
-      learning: 'How a steady delay step from box to box tilts a row of subs’ beam without moving them, and why steering too far at higher frequencies creates extra beams.',
+      learning: 'How a steady delay step between the subs in a row tilts their beam without moving them, and why steering too far at higher frequencies creates extra beams.',
       start: 'Set STEER to 20° and watch the amber delay bars form a staircase as the beam swings. Then raise FREQ to 120 Hz and push STEER past 30°.',
     },
     seeing: [
@@ -503,7 +503,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'Δt = spacing × sin(angle) ÷ speed of sound. Each box starts a little after its neighbor, so the wavefront tilts toward the later boxes.',
       'The boxes never move; only their timing changes.',
       'More boxes make a longer array and a narrower beam.',
-      'High frequency plus a big angle gives grating lobes: extra beams, once the wavelength is short next to the 2 m spacing.',
+      'A high frequency plus a big angle gives grating lobes: extra beams that appear when the wavelength is short compared with the 2 m spacing.',
     ],
     teaches: [
       'A steady delay step tilts an array’s beam without tilting the boxes.',
@@ -524,8 +524,8 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       start: 'Open ROOM and pick GYM, then compare GAP with FAR WALL on the timeline. Then pick CANYON and see 1ST REFL read ECHO.',
     },
     seeing: [
-      'Top: a big space from above: the source at left, the listener and labeled surfaces (ROCK in the canyon). The highlighted line is the far-wall echo path.',
-      'Bottom: the timeline. Each stem is an arrival, taller is louder: gray direct, amber within 50 ms, red later. FAR WALL marks the echo.',
+      'Top: the space from above, with the source at left, a listener and labeled surfaces (ROCK in CANYON). The highlighted line is the far-wall echo path.',
+      'Bottom: the timeline. Each stem is an arrival; taller is louder. Gray is direct, amber within 50 ms, red later. FAR WALL marks the echo.',
       'Readouts: DIRECT, GAP (to the first reflection), 1ST REFL (FUSES or ECHO) and FAR WALL (its delay after the direct sound).',
     ],
     control: [
@@ -533,9 +533,9 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'Drag the listener anywhere. LAYERS key: PRESSURE, HEAT, RAYS and ARRIVALS.',
     ],
     changes: [
-      'Your hearing blends a reflection within about 50 ms into the direct sound, as fullness rather than a repeat: FUSES.',
-      'Later, and loud enough, it’s heard as a separate repeat: an echo.',
-      'In everyday rooms the nearest surface answers first and fuses; a distant hard wall answers late, and that’s the echo.',
+      'A reflection that arrives within about 50 ms blends into the direct sound as fullness, not a repeat. 1ST REFL reads FUSES.',
+      'A later reflection that is loud enough is heard as a separate repeat: an echo.',
+      'In everyday rooms the nearest surface’s reflection comes first and fuses; a distant hard wall’s comes late, and that’s the echo.',
       'Many late returns packed close together become reverberation (Module 15).',
     ],
     teaches: [
@@ -545,9 +545,9 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'An echo is a separate repeat; reverberation is a dense, continuous tail.',
     ],
     tryThis: [
-      'Pick GYM: GAP is about 12 ms and FUSES, while FAR WALL returns about 117 ms later as an echo. You get both at once.',
-      'Pick CANYON: even the side rock is far enough that 1ST REFL reads ECHO. The far rock face answers about 290 ms later.',
-      'In any space, drag the listener up to a side wall: GAP shrinks and 1ST REFL flips to FUSES.',
+      'Pick GYM: GAP is about 12 ms and 1ST REFL reads FUSES, while the FAR WALL echo lands about 117 ms after the direct sound. One room gives you both.',
+      'Pick CANYON: even the side rock is far enough that 1ST REFL reads ECHO. The echo from the far rock face lands about 290 ms after the direct sound.',
+      'In CANYON, drag the listener up to a side wall: GAP shrinks and 1ST REFL flips from ECHO to FUSES.',
     ],
   },
 
@@ -559,8 +559,8 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     },
     seeing: [
       'Top: a 12 m × 9 m room from above with a source and a listener. The walls are concrete; a treated wall turns to fiberglass, and the top one starts treated.',
-      'Bottom: the decay, level against time. Amber is this room, dim is the all-concrete room. A playhead moves with the pulse.',
-      'Readouts: RT 125, RT 500 and RT 2K (time to fall 60 dB at low, mid and high) and GAP (direct sound to first reflection).',
+      'Bottom: the decay, level against time. Amber is this room; dim is the all-concrete room. A playhead moves with the pulse.',
+      'Readouts: RT 125, RT 500 and RT 2K (time to fall 60 dB at low, mid and high frequencies) and GAP (direct sound to first reflection).',
     ],
     control: [
       'ABSORB fader: how many of the four walls are fiberglass, from 0/4 to 4/4.',
@@ -573,7 +573,7 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       'Reverb builds: the direct sound, a few early reflections, then a dense fading tail.',
     ],
     teaches: [
-      'Reverberation is a build-up of many reflections, not a single thing.',
+      'Reverberation is a build-up of many reflections, not one reflection on its own.',
       'RT60: the time sound takes to fall 60 dB after the source stops.',
       'Porous absorption shortens the highs more than the lows, so the bass rings longest.',
       'Rooms with the same RT60 can still sound different: early reflections matter.',
@@ -592,15 +592,15 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
       start: 'Open ROOM and shrink the room to about 4 × 3 m, then set FREQ between 40 and 120 Hz and look for mode bands. Then use WALLS to make two walls FIBERGLASS.',
     },
     seeing: [
-      'You’re looking down on a 12 m × 8 m room, drywall to start, with one loudspeaker and a listener. A selected source wears an amber ring.',
-      'HEAT: loudness at the FREQ setting. Outside, the rings carry on; each wall’s tag reads THROUGH −N dB: what that wall stops.',
+      'You’re looking down on a 12 m × 8 m room, drywall to start, with one loudspeaker and a listener. A selected source has an amber ring.',
+      'HEAT: loudness at the FREQ setting. Outside, the rings carry on; each wall’s tag, such as THROUGH −20 dB, shows how much sound that wall stops.',
       'Readouts: ROOM, LVL @ (frequency) at the listener, 1ST ARR (first arrival) and RT60 (at 500 Hz).',
     ],
     control: [
       'Drag any source or the listener; tap a source to select it.',
       'FREQ fader (40 Hz–8 kHz): the frequency the whole picture shows.',
       'ROOM key: a WIDTH and a DEPTH slider, side by side (3–30 m). WALLS key: pick TOP, RIGHT, BOTTOM or LEFT, then its material.',
-      'SRC key: add a POINT, SPEAKER or SUB (up to four). For the selected one: LEVEL, DELAY, POLARITY Ø INVERT, plus AIM and coverage for a speaker, or remove it.',
+      'SRC key: add a POINT, SPEAKER or SUB (up to four). For the selected one, set LEVEL, DELAY and POLARITY Ø INVERT, plus AIM and coverage for a speaker, or remove it.',
       'LAYERS key: PRESSURE, HEAT, RAYS and ARRIVALS.',
     ],
     changes: [
@@ -612,12 +612,12 @@ export const WAVE_SCREEN_GUIDES: Record<WaveModuleId, ScreenGuide> = {
     teaches: [
       'How the lab’s separate effects combine in a real room.',
       'Diagnosis: matching a symptom (a boom at one seat, a hollow sound near a wall, dull highs at the back) to its cause.',
-      'Absorption is not isolation (keeping sound in): soft walls tame reflections but let bass out.',
+      'Absorption is not isolation (keeping sound in or out): soft walls tame reflections but let bass out.',
       'Position is the cheapest fix: moving a source or listener often beats EQ.',
     ],
     tryThis: [
       'Shrink the room to about 4 × 3 m and set FREQ between 40 and 120 Hz: mode bands appear. Make two walls FIBERGLASS: RT60 falls.',
-      'Add two SUBs and drag one 1.2 m behind the other; delay the rear one about 3.5 ms with POLARITY Ø INVERT. At about 60 Hz: energy forward, quiet behind.',
+      'Remove the loudspeaker and add two SUBs. Drag one 1.2 m behind the other; delay the rear one about 3.5 ms with POLARITY Ø INVERT. At about 60 Hz, the bass goes forward and it is quieter behind.',
       'Make one wall CURTAINS and one CONCRETE, then sweep FREQ down: the curtain lets nearly everything through.',
     ],
   },

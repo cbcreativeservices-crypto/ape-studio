@@ -153,9 +153,9 @@ describe('2. each guide quotes its screen’s real names', () => {
     coverage: ['NOM COV', 'vs ON-AXIS', 'AIM', 'COV', 'HEAT'],
     // Lab fix round 2026-11-14 (owner: "Begin fixing all bugs found and do obvious
     // (my decision is not required) fixes"): ARRAY's three stacked sliders became
-    // the BOXES / SPLAY / HEIGHT dock faders, and Room Builder's ROOM tray shows
+    // the BOXES / SPLAY / HANG dock faders, and Room Builder's ROOM tray shows
     // WIDTH and DEPTH side by side, so no slider hides behind "more ↓".
-    linearray: ['BOXES', 'LEN', 'LF CTRL', 'SPLAY', 'HEIGHT', 'per box', 'hang depth'],
+    linearray: ['BOXES', 'LEN', 'LF CTRL', 'SPLAY', 'HANG', 'per box', 'hang depth'],
     delayalign: ['REQ', 'SET', 'OFF BY', 'SUM', 'XOVER', 'AUTO-ALIGN', 'MAIN POLARITY Ø', 'THE WRONG TOOL'],
     cardioidsub: ['FRONT SUB', 'REAR SUB', 'AUDIENCE ↓', 'REAR MIC', 'F − R', 'CARDIOID', 'WRONG WAY', 'REAR POLARITY Ø INVERT', 'SOLO FRONT SUB'],
     beamsteer: ['STEER', 'Δt/BOX', 'GRATING', 'IN FIELD', 'vs STRAIGHT', 'BOXES'],

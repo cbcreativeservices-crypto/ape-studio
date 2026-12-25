@@ -5,6 +5,7 @@
  * assertion fails if the wrong wording, logic or geometry comes back.
  * Source-reading where the module imports Skia or RN.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -74,7 +75,7 @@ describe('Connector Select', () => {
     assert.match(s, /the tray choice most likely to damage equipment directly/);
   });
   it('CS-R2-04 a TS plug in a balanced TRS output grounds the output’s cold leg', () => {
-    assert.match(lab('connectorselect/data/scenarios.ts'), /At the interface end the TS sleeve also grounds the output’s cold leg — some balanced outputs do not like that, so check the manual/);
+    assert.match(lab('connectorselect/data/scenarios.ts'), /At the interface end the TS sleeve also grounds the output’s cold leg — that can be a problem for some balanced outputs, so check the manual/);
   });
 });
 

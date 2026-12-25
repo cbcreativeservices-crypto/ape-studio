@@ -201,7 +201,7 @@ export const POINT_NOT_FOR_SCOPE =
 export const POINT_NOT_FOR_METER =
   'The meter on Ω reads between two points: POT TRACK, WIPER TO TRACK or TP3 TO 0 V. TP1 to TP4 are scope positions. Slide PROBES to one of the meter positions, or tap TOOL and pick SCOPE.';
 export const OHMS_ON_POWERED =
-  'Ω is refused while POWER is ON. On a powered circuit a resistance reading means nothing and can damage the meter. Tap POWER and pick OFF first.';
+  'The bench will not take an Ω reading while POWER is ON. On a powered circuit a resistance reading means nothing and can damage the meter. Tap POWER and pick OFF first.';
 
 /** RMS volts → the scope's RMS readout and its trace. */
 function scopeReading(point: ScopePoint, rms: number): Case20ScopeReading | Refusal {

@@ -53,7 +53,7 @@ export const PA_C = v3(1500, FLOOR - 1700, 1500);
 export const PACK = packAt(true);
 
 export const B05_VARIANTS: Variant[] = [
-  { id: 'studio', label: 'STUDIO', blurb: 'A studio: the presenter standing in front of a camera, a close shot, no loudspeakers — a clean voice and the picture.', phrase: 'in a studio, on camera' },
+  { id: 'studio', label: 'STUDIO', blurb: 'A studio: the presenter standing in front of a camera, a close shot, no loudspeakers. A clean voice and the picture matter most.', phrase: 'in a studio, on camera' },
   { id: 'live', label: 'LIVE', blurb: 'Live on a stage: the presenter at a lectern that has its own gooseneck, the PA at the stage’s front corner on their right.', phrase: 'live, at a lectern with a PA' },
 ];
 
@@ -70,15 +70,15 @@ const HS_TYPES = ['vocHeadset', 'hsCard'];
 const parts: Part[] = [
   { id: 'v.mouth', ...W.mouth, role: 'Where the voice leaves the presenter — almost all of it. Every distance here is measured from the lips to the front of the mic.', prov: FIG },
   { id: 'v.nose', ...W.nose, prov: FIG },
-  { id: 'v.head', ...W.head, label: 'head and face', role: 'The head turns, reads down and smiles: a headset turns with it; a mic on the chest does not. Nothing presses on the face or the ear.', solid: S.head, prov: FIG },
+  { id: 'v.head', ...W.head, label: 'head and face', role: 'The presenter turns their head, looks down to read and smiles. A headset moves with the head; a mic on the chest does not. Make sure nothing presses on the face or the ear.', solid: S.head, prov: FIG },
   { id: 'v.chest', label: 'chest (where a lav clips)', short: 'chest', role: 'A lavalier clips here — over the breastbone, on a lapel, the collar, the tie or the neckline — with the wearer’s agreement. It moves with the chest, not with the head.', solid: S.torso, prov: FIG },
   { id: 'player.neck', label: 'neck', short: 'neck', role: 'The neck, chin to collar: a lav right under the chin hears the jaw and the collar as well.', solid: S.neck, listIn: [], prov: FIG },
-  { id: 'player.legs', label: 'the presenter’s legs and feet', short: 'legs', role: 'Standing: the pack’s cable and any stand stay clear of the feet.', solid: S.legs, listIn: [], prov: FIG },
-  { id: 'b5.jacket', label: 'the jacket and the shirt', short: 'jacket', role: 'The garments a lav clips to and hides under: their edges hold the clip, their layers can rub and dull a hidden capsule. Wardrobe approves any change to them.', prov: DD },
+  { id: 'player.legs', label: 'the presenter’s legs and feet', short: 'legs', role: 'The presenter is standing. Keep the pack’s cable and any stand clear of the feet.', solid: S.legs, listIn: [], prov: FIG },
+  { id: 'b5.jacket', label: 'the jacket and the shirt', short: 'jacket', role: 'The garments a lav clips to and hides under: their edges hold the clip, and their layers can rub and dull a hidden capsule. Wardrobe approves any change to them.', prov: DD },
   { id: 'b5.pack', label: 'the bodypack transmitter', short: 'pack', role: 'On the belt at the back: secured where it cannot fall, press into the wearer or pull the cable; its antenna hangs as its manual says.', prov: DD },
-  { id: 'bc.camera', label: 'the camera', short: 'camera', role: 'What the shot shows decides between a visible lav, a hidden one and a headset. A mic on the chest is in the picture; a hidden one is not.', solid: { kind: 'box', ...CAMERA_BOX }, variants: ['studio'], prov: DD },
-  { id: 'b5.lectern', label: 'the lectern and its gooseneck', short: 'lectern', role: 'A lectern with its own gooseneck: when the headset or the lav is live, the lectern mic is muted — two open mics on one voice comb.', solid: { kind: 'box', min: v3(LECTERN.x0, LECTERN.top + 10, -LECTERN.halfW), max: v3(LECTERN.x1, FLOOR, LECTERN.halfW) }, variants: ['live'], prov: ill('the lectern of B06 (panels_press drawing default)') },
-  { id: 'b5.pa', label: 'the PA loudspeaker', short: 'PA', role: 'It faces the audience; every open mic on the stage hears its back and side. A capsule near the mouth keeps the voice ahead of it.', variants: ['live'], prov: DD },
+  { id: 'bc.camera', label: 'the camera', short: 'camera', role: 'What the shot shows decides between a visible lav, a hidden one and a headset. A visible lav is in the picture; a hidden one is not.', solid: { kind: 'box', ...CAMERA_BOX }, variants: ['studio'], prov: DD },
+  { id: 'b5.lectern', label: 'the lectern and its gooseneck', short: 'lectern', role: 'A lectern with its own gooseneck: when the headset or the lav is live, the lectern mic is muted, because two open mics on one voice cause comb filtering.', solid: { kind: 'box', min: v3(LECTERN.x0, LECTERN.top + 10, -LECTERN.halfW), max: v3(LECTERN.x1, FLOOR, LECTERN.halfW) }, variants: ['live'], prov: ill('the lectern of B06 (panels_press drawing default)') },
+  { id: 'b5.pa', label: 'the PA loudspeaker', short: 'PA', role: 'It faces the audience, but sound from its back and side still reaches every open mic on the stage. A capsule near the mouth hears the voice louder than the PA.', variants: ['live'], prov: DD },
   REACH_PART,
 ];
 

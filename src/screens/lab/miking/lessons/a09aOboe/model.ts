@@ -39,7 +39,7 @@ const DPA_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 30, prov: ill('aimed at the holes: within 30°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.third, N, 40, 150, 200),
-  tendency: 'A natural spot sound: the holes and some bell together, the reed’s edge and the keys present but not leading. Play low, middle and high — the color can change as the open holes move.',
+  tendency: 'A natural spot sound: the holes and some bell together, the reed’s edge and the keys present but not leading. Ask for low, middle and high notes — the color can change as the open holes move.',
   checks: ['The hands, the keys and the oboe’s pivot stay clear of the mic and boom', 'Low, middle and high passages — not one held note', 'Key clicks and reed edge at this distance'],
 };
 
@@ -58,14 +58,14 @@ const FOOT_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 30, prov: ill('aimed at the holes: within 30°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.holes, N, 45, 250, 350),
-  tendency: 'A little more blend than the close spot — holes, bell and reed together — with more of the room and the neighbors.',
+  tendency: 'A little more blend than the close spot — holes, bell and reed together — with more of the room and the nearby instruments.',
   checks: ['The room and the neighbors at this distance', 'Quiet passages against the noise floor', 'The stand’s base clear of the feet'],
 };
 
 const BELL_Z: Omit<DocumentedZone, 'start'> = {
   id: 'ob.bell',
   label: 'A few inches from the bell',
-  band: 'For a bright, isolated live sound: try a few centimeters from the bell (about 5–11 cm), a little off its axis — and play the whole range.',
+  band: 'For a bright, isolated live sound: try a few inches from the bell (about 5–11 cm), a little off its axis — and have the player play the whole range.',
   kind: 'sourced',
   src: 'S-REC',
   quote: 'A few inches from bell — Bright — Minimizes feedback and leakage.',
@@ -77,8 +77,8 @@ const BELL_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 40, prov: ill('aimed at the bell, slightly off its axis allowed: within 40°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.bell, BELL_AXIS, 60, 50, 110),
-  tendency: 'Bright and isolated — less of the stage and the monitors. The lowest notes leave mainly from here, so the balance can tilt toward them and away from the open holes: compare it with a view of the holes.',
-  checks: ['The bell’s movement as the player breathes and phrases', 'Low notes against the rest of the range', 'Brightness: compare a hole-facing view at matched level'],
+  tendency: 'Bright and isolated — less of the stage and the monitors. The lowest notes leave mainly from here, so the balance can tilt toward them and away from the open holes: compare it with a mic that faces the holes.',
+  checks: ['The bell’s movement as the player breathes and phrases', 'Low notes against the rest of the range', 'Brightness: compare with a mic facing the holes, at matched levels'],
 };
 
 const FRONT_Z: Omit<DocumentedZone, 'start'> = {
@@ -96,14 +96,14 @@ const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 25, prov: ill('aimed at the middle of the oboe: within 25°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.mid, FORWARD, 35, 600, 1200),
-  tendency: 'The whole oboe blended with the room — reed, holes and bell together, the keys falling back. More of the room and the neighbors come with it.',
-  checks: ['How much room and how many neighbors it hears', 'Quiet passages against the noise floor', 'The stand clear of the player’s sightline'],
+  tendency: 'The whole oboe blended with the room — reed, holes and bell together, with quieter key clicks. More of the room and the neighbors come with it.',
+  checks: ['How much of the room and the neighboring players the mic hears', 'Quiet passages against the noise floor', 'The stand clear of the player’s sightline'],
 };
 
 const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   id: 'ob.clip',
   label: 'Miniature on a clip above the bell, aimed at the keys',
-  band: 'On a strap just above the bell, bring the capsule about 3–13 cm out and aim it back up at the keys — not into the bell. With a longer gooseneck, look back toward the upper joint.',
+  band: 'On a strap just above the bell, bring the capsule about 3–13 cm out and aim it back up at the keys — not into the bell. With a longer gooseneck (the bendable arm), aim the capsule farther up, toward the upper joint.',
   kind: 'sourced',
   src: 'DPA-OB',
   quote: 'fixed around the oboe at the top, close to the bell, but not necessarily pointed into the bell! Point it toward the keys instead (DPA-MOUNT: extend the gooseneck … point it towards the upper joint)',
@@ -115,7 +115,7 @@ const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 45, dir: UP_INSTRUMENT, prov: ill('aimed back up the instrument, toward the keys: within 45°') },
   requires: { micTypeIds: ['wwMini'] },
   draw: draws(A.joint, N, 75, 30, 130),
-  tendency: 'A steady close sound that moves with the oboe — isolation for a loud stage. Its narrow view can make some notes stand out; aimed farther up toward the upper joint, the range tends to even out.',
+  tendency: 'A steady, close sound, because the mic moves with the oboe. It also helps isolate the oboe on a loud stage. Its narrow view can make some notes stand out; aiming it farther up toward the upper joint tends to even out the range.',
   checks: ['A clip made for this oboe, with the player’s agreement', 'Nothing on the reed, a ring key, a rod, a pad or a joint', 'The cable clear of the fingers; phantom power through its adapter'],
 };
 

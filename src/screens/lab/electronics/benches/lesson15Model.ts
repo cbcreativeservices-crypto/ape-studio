@@ -343,7 +343,7 @@ function loading(v: BenchValues): Model15Raw {
     buffer: { in: buffered, label: 'BUF' as const, inputLabel: bufInL, gainLabel: fmtRatio(1) },
     referenceLabel: 'REF' as const,
   };
-  const circuit = `LOADING view: a pickup making ${say(srcL)} behind ${say(rsL)} of source impedance, feeding an input of ${say(rinL)}${buffered ? ` through a buffer with a ${say(bufInL)} input and a gain of 1` : ' directly'}.`;
+  const circuit = `LOADING view: a pickup making ${say(srcL)}, with ${say(rsL)} of source impedance, feeding an input of ${say(rinL)}${buffered ? ` through a buffer with a ${say(bufInL)} input and a gain of 1` : ' directly'}.`;
   if (!on) {
     return {
       states: ['e15_off'],
@@ -362,7 +362,7 @@ function loading(v: BenchValues): Model15Raw {
   return {
     states: [buffered ? 'e15_load_buffered' : 'e15_load_direct'],
     bezel: buffered ? [pickup, { k: 'BUF IN', kNarrow: 'BUF', v: atL, vA11y: `the buffer's input receives ${say(atL)}` }, input, level] : [pickup, input, level],
-    summary: `${circuit} Power on: that input receives ${say(atL)}, ${say(dbL)} against the pickup's own ${say(srcL)}.`,
+    summary: `${circuit} Power on: the input of ${say(rinL)} receives ${say(atL)}, ${say(dbL)} against the pickup's own ${say(srcL)}.`,
     keyHere: keyLoading(buffered, true),
     scene: { ...sceneBase, powered: true, atBuffer: buffered ? atL : null, atInput: atL, levelDb: dbL },
   };

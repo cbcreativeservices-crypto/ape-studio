@@ -24,7 +24,7 @@ const CATEGORY = SP_CATEGORY_ORDER.map((value) => ({ value, label: SP_CATEGORY_W
 type Reason = 'acoustic' | 'self-contained' | '';
 const REASON: { value: Reason; label: string }[] = [
   { value: 'acoustic', label: 'Acoustic: heard without the sound system' },
-  { value: 'self-contained', label: 'Self-contained: it has its own sound' },
+  { value: 'self-contained', label: 'Self-contained: it has its own amplifier or speaker' },
   { value: '', label: 'To be confirmed' },
 ];
 

@@ -129,7 +129,7 @@ function MemoryCard() {
         <Text style={styles.memNote}>Working out the three sizes…</Text>
       )}
       <Text style={styles.memNote}>This lab keeps each sample as a 32-bit number, which is 4 bytes. One second of one channel at 48,000 samples per second is 48,000 × 4 = 192,000 bytes.</Text>
-      <Text style={styles.memNote}>A real game often keeps a sound compressed in memory and decodes it while it plays: less memory, more processing time. The file on disk is a different, smaller number, and an engine adds its own overhead.</Text>
+      <Text style={styles.memNote}>A real game often keeps a sound compressed in memory and decodes it while it plays: less memory, more processing time. The size of the file on disk is a different, smaller number, and an engine adds its own overhead.</Text>
     </InfoCard>
   );
 }
@@ -205,8 +205,8 @@ function Page({ ctx }: { ctx: PageCtx }) {
     format: (v) => budgetLaneWords(laneToBudget(v), s.voiceLimit, asked.current, protectedSounding(s)),
     formatShort: (v) => budgetShort(laneToBudget(v)),
     nudges: [
-      { label: '‹ FEWER', onPress: () => ask(budgetStep(gaGet().voiceLimit, -1), true), a11y: 'One step fewer voices' },
-      { label: 'MORE ›', onPress: () => ask(budgetStep(gaGet().voiceLimit, 1), true), a11y: 'One step more voices' },
+      { label: '‹ FEWER', onPress: () => ask(budgetStep(gaGet().voiceLimit, -1), true), a11y: 'Lower the budget by one step' },
+      { label: 'MORE ›', onPress: () => ask(budgetStep(gaGet().voiceLimit, 1), true), a11y: 'Raise the budget by one step' },
     ],
   };
   const burstKey: DockParam = { kind: 'action', id: 'burst', label: 'BURST', onPress: () => gaDispatch({ type: 'burst', count: BURST_COUNT }), tint: colors.amber };
@@ -215,7 +215,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
     id: 'sounds',
     label: 'SOUNDS',
     valueLabel: running ? `${running} ON` : 'QUIET',
-    valueA11y: running ? `${running} lasting sounds switched on` : 'no lasting sound switched on',
+    valueA11y: running ? `${running} lasting ${running === 1 ? 'sound' : 'sounds'} switched on` : 'no lasting sound switched on',
     render: () => <SoundsTray />,
   };
 
@@ -226,34 +226,34 @@ function Page({ ctx }: { ctx: PageCtx }) {
         initialParam: 'budget',
         hud: 'voices',
         readouts: [
-          { k: 'STOLEN', v: String(stolen), vA11y: `${stolen} voices stolen since you opened this page` },
-          { k: 'REFUSED', v: String(refused), vA11y: `${refused} sounds refused since you opened this page` },
+          { k: 'STOLEN', v: String(stolen), vA11y: `${stolen} ${stolen === 1 ? 'voice' : 'voices'} stolen since you opened this page` },
+          { k: 'REFUSED', v: String(refused), vA11y: `${refused} ${refused === 1 ? 'sound' : 'sounds'} refused since you opened this page` },
         ],
         showNames: true,
         assets: ASSETS,
       }}
     >
       <Step n={1}>
-        <Look>VOICES counts the voices in use against the budget. STOLEN and REFUSED count what the budget cost on this visit.</Look>
+        <Look>VOICES counts the voices in use against the budget. STOLEN counts voices taken on this visit; REFUSED counts sounds that got none.</Look>
         <P>A voice is one sound file playing at this moment. A limit on voices is called a playback limit.</P>
         <P>Voices are one budget. Memory and processing time are others.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do parts={['Set BUDGET to 8.', 'In SOUNDS, switch on SCENE and GENERATOR 1.', 'Press BURST.']} />
-        <P>Twelve crate impacts arrive within 0.3 s. The card lists whose voice was taken: voice stealing.</P>
-        <P>This lab’s teaching rule: at the limit, a new sound takes the voice of the least important sound playing. Of several equal ones, the oldest is taken. A protected sound keeps its voice, and so does a more important one. If no voice can be taken, the new sound is REFUSED.</P>
+        <P>Twelve crate impacts arrive within 0.3 s. The card lists each voice taken. This is called voice stealing.</P>
+        <P>This lab’s teaching rule: at the limit, a new sound takes the voice of the least important sound playing. If several tie, the oldest loses its voice. Protected sounds and sounds more important than the new one keep theirs. If no voice can be taken, the new sound is REFUSED.</P>
         <P>A stolen one-shot stops. A stolen loop becomes virtual: tracked and silent until a voice is free. GENERATOR 1 and SCENE stay on: their sounds return when the impacts end.</P>
         <LastBurstCard s={s} />
-        <Note>This scene counts a silent loop as a voice and leaves the music out. A real engine counts the music and usually makes a silent loop virtual.</Note>
+        <Note>Here, a loop at zero level counts as a voice, but music does not. A real engine counts the music and usually makes such a loop virtual.</Note>
         {/* 'mix' lets the model's BUDGET lines through, among them the one that says why the budget stays up (GA2 B-05) */}
         <ActivityLog state={s} lines={6} only={P17_LOG_KINDS} />
       </Step>
       <Step n={3}>
         <Do parts={['With BUDGET at 8, switch ALARM on in SOUNDS and press BURST.', 'Lower BUDGET to 1 and press BURST again.']} />
         <P>At a budget of 1 the protected alarm holds the only voice, so every impact is REFUSED.</P>
-        <Note tone="mistake">Reading every number as a measurement. The voice counts and decoded sizes here are exact. This lab measures no processing time.</Note>
-        <ProNote hint="Pro note: memory, the other budget, worked out for three sounds.">
+        <Note tone="mistake">Thinking this lab measures everything. The voice counts and decoded sizes are exact, but the lab does not measure processing time.</Note>
+        <ProNote hint="Pro note: the memory budget, worked out for three sounds.">
           <MemoryCard />
           <Terms items={PRO_TERMS} />
         </ProNote>
@@ -264,7 +264,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
+          eyebrow="QUESTION"
           question="The budget is 2. The alarm and the warning line, both protected, hold both voices. A crate impact, which is less important, is posted. What happens by this lab’s rule?"
           options={[
             'The impact is refused, and both sounds continue',
@@ -273,7 +273,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
             'The warning line is stopped, because a line is short',
           ]}
           correct={0}
-          explain="No voice can be taken: both are protected, as the strip and HELD: 2 PROTECTED show. So the new sound is refused and the count stays at the limit."
+          explain="No voice can be taken: both are protected. So the new sound is refused and the count stays at the limit."
           wrong={[
             undefined,
             'Age decides only between sounds of equal importance, and a protected voice is not taken at all.',

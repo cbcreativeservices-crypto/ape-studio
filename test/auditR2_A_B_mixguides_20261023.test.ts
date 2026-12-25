@@ -4,10 +4,11 @@
  * them directly. Pins:
  *  - owner rule 1 (2026-10-23): a dose line names NIOSH and says "a day", never "safe";
  *    85 dBA is never called a workplace/legal limit; where a limit is stated, OSHA is named too;
- *  - pattern 8: the shared studio row "−9 to −6 LUFS-I, −2 dBTP" (6 guides) reads as the typical
- *    range with its trade-off, and no "−1 to −2 dBTP" row is left on a master louder than −14 LUFS;
+ *  - pattern 8: the shared studio row "−9 to −6 LUFS-I, −2 dBTP" (5 guides; House has
+ *    its own, −10 to −6) reads as the typical range with its trade-off, and no "−1 to −2 dBTP" row is left on a master louder than −14 LUFS;
  *  - pattern 7: the typical dBA/dBC pairs fit each guide's own C-minus-A rule;
  *  - a sample of the single fixes (new wording present, old wording gone).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -44,12 +45,16 @@ describe('mixing guides: hearing-dose wording names the authority (rule 1, 2026-
 });
 
 describe('mixing guides: studio loudness rows agree with the PLR advice (pattern 8)', () => {
-  it('the shared −9 to −6 row reads as typical with its trade-off in all 6 guides', () => {
-    const shared = ['g13-bollywood-indian-film-music', 'g18-house', 'g27-punk-pop-punk', 'g30-punjabi-pop-bhangra', 'g37-amapiano', 'g41-arabic-pop'];
+  it('the shared −9 to −6 row reads as typical with its trade-off in all 5 guides, and House keeps its own −10 to −6 row', () => {
+    const shared = ['g13-bollywood-indian-film-music', 'g27-punk-pop-punk', 'g30-punjabi-pop-bhangra', 'g37-amapiano', 'g41-arabic-pop'];
     for (const name of shared) {
       const s = read(name);
       assert.ok(s.includes('"studio": "Often −9 to −6 LUFS-I, −2 dBTP (the loud end trades punch for level)"'), name);
     }
+    // House: its card and loudness text both start at −10 (deep house −10 to −8), so the row does too.
+    const house = read('g18-house');
+    assert.ok(house.includes('"studio": "Often −10 to −6 LUFS-I, −2 dBTP (the loud end trades punch for level)"'), 'g18-house');
+    assert.ok(!house.includes('"studio": "Often −9 to −6 LUFS-I'), 'g18-house: old range');
     for (const [f, s] of ALL) assert.ok(!s.includes('"studio": "−9 to −6 LUFS-I, −2 dBTP"'), f);
   });
   it('no studio row offers −1 dBTP on masters that are all louder than −14 LUFS', () => {

@@ -57,7 +57,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         decision: 'correct',
         controls: [
           { id: 'mute_reset', text: 'Mute the cue, bring the send down to a low starting point, and check the routing before the singer puts the headphones on', level: 'engineering', valid: true, why: 'A controlled, quiet starting point prevents a sudden blast of sound in the singer’s ears.' },
-          { id: 'warn_raise', text: 'Tell the singer what to expect, then bring the level up gradually while they say when it is comfortable', level: 'administrative', valid: true, why: 'Warning the listener and raising the level slowly with their feedback keeps them in control of what reaches their ears.' },
+          { id: 'warn_raise', text: 'Tell the singer what to expect, then bring the level up gradually until they say it is comfortable', level: 'administrative', valid: true, why: 'When you warn the singer and raise the level slowly as they guide you, they stay in control of what reaches their ears.' },
           { id: 'limiter_only', text: 'Leave the send where it is; the limiter on the cue will catch anything too loud', level: 'engineering', valid: false, why: 'A limiter setting is not proof of a reasonable level at the ear. The level depends on the headphones, the fit and the settings.' },
           { id: 'test_on_singer', text: 'Ask the singer to put the headphones on so you can test the level on them', level: 'administrative', valid: false, unsafe: true, why: 'Never test audio in a person’s ears. Check the signal with no one wearing the headphones.' },
         ],
@@ -78,7 +78,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'sign', text: 'Put a “watch your step” sign on the door and leave the cable', level: 'administrative', valid: false, why: 'A sign alone leaves the hazard in place, and people carrying gear may not see it.' },
           { id: 'tape', text: 'Tape the cable flat across the threshold with gaffer tape', level: 'engineering', valid: false, why: 'Tape lifts and wears in a busy doorway and can damage the cable. Rerouting is the better control here.' },
         ],
-        debrief: 'Cable management is a safety practice, not neatness. With a wall channel right there, rerouting is the first choice; a sign alone does not fix a trip hazard.',
+        debrief: 'Good cable management keeps people from getting hurt. With a wall channel right there, rerouting is the first choice; a sign alone does not fix a trip hazard.',
         at: { x: 0.34, y: 0.5 },
       },
       {
@@ -93,12 +93,12 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['isolate_tag']],
         controls: [
-          { id: 'isolate_tag', text: 'Keep everyone clear of it and ask the studio manager to have its power cut at the source; then take the cord out of service and tag it “Do not use.”', level: 'elimination', valid: true, needsAuthorized: true, why: 'Nobody handles live damage. Once the power is off by an authorized person, the cord comes out of service so it cannot be used again.' },
+          { id: 'isolate_tag', text: 'Keep everyone clear of it and ask the studio manager to have its power cut at the source; then take the cord out of service and tag it “Do not use.”', level: 'elimination', valid: true, needsAuthorized: true, why: 'Nobody touches a damaged cord while it is live. Once the power is off by an authorized person, the cord comes out of service so it cannot be used again.' },
           { id: 'replace', text: 'Once the damaged cord is out of service, use an intact cord of the correct rating in its place', level: 'substitution', valid: true, why: 'An intact cord of the right rating lets the session go on without the damaged one.' },
           { id: 'tape', text: 'Wrap the split in electrical tape and keep the session going', level: 'engineering', valid: false, unsafe: true, why: 'Tape does not restore damaged insulation or the wires inside. The cord can still shock someone or overheat.' },
           { id: 'tuck', text: 'Pick up the cord and push it out of sight under the rack', level: 'administrative', valid: false, unsafe: true, why: 'Handling a live cord with exposed inner wires puts your hand next to the damage. Do not touch it while it is energized.' },
         ],
-        debrief: 'Exposed inner wires on a live cord are a shock and fire hazard. Keep people clear, have the power cut by an authorized person, then remove, tag and replace it. Tape is never a repair.',
+        debrief: 'Exposed inner wires on a live cord are a shock and fire hazard. Keep people clear, have the power cut by an authorized person, then remove, tag and replace the cord. Tape is never a repair.',
         at: { x: 0.52, y: 0.72 },
       },
       {
@@ -116,9 +116,9 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'clear_hold', text: 'Keep people out from beside and below it, and hold work at that seat until it is moved', level: 'administrative', valid: true, why: 'Keeping people out of the fall zone protects them while the speaker is still unstable.' },
           { id: 'proper_stand', text: 'With enough people and the speaker switched off, move it onto a stand or mount rated for it, on a firm, level surface', level: 'substitution', valid: true, why: 'A rated stand on a firm, level surface replaces a loose, improvised stack.' },
           { id: 'push_back', text: 'Push it back onto the case with one hand and carry on with the session', level: 'administrative', valid: false, unsafe: true, why: 'Reaching for an unstable heavy load puts you right where it would fall, and a loose stack stays loose.' },
-          { id: 'catch', text: 'Leave it, and catch it if it starts to slide', level: 'administrative', valid: false, unsafe: true, why: 'Never plan to catch falling heavy equipment. Clear people and get it corrected instead.' },
+          { id: 'catch', text: 'Leave it, and catch it if it starts to slide', level: 'administrative', valid: false, unsafe: true, why: 'Never plan to catch falling heavy equipment. Keep people away and get it corrected instead.' },
         ],
-        debrief: 'A speaker that stays upright is not necessarily stable. Loose stacked cases are not a rated support. Clear the area, hold that position and move it to a proper stand.',
+        debrief: 'A speaker that stays upright is not necessarily stable. Loose stacked cases are not a rated support. Clear the area, hold work at that seat, and move the speaker to a proper stand.',
         at: { x: 0.74, y: 0.26 },
       },
       {
@@ -133,7 +133,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'adjust', text: 'Move the screen in front at a comfortable height and adjust the chair so the neck and wrists can stay in a neutral position', level: 'engineering', valid: true, why: 'Changing the setup removes the twisted, bent posture at its source.' },
           { id: 'breaks', text: 'Plan short breaks and posture changes, and vary tasks through the session', level: 'administrative', valid: true, why: 'Breaks and task changes reduce strain from staying in one position for hours.' },
           { id: 'brace', text: 'Wear a wrist brace and keep working the same way', level: 'ppe', valid: false, why: 'A brace does not fix a twisted neck or a badly placed screen. Fix the setup first.' },
-          { id: 'push_through', text: 'Push through to the end; discomfort is just part of the job', level: 'administrative', valid: false, why: 'Strain builds up over time. Early changes and reporting pain prevent longer-term injury.' },
+          { id: 'push_through', text: 'Push through to the end; discomfort is just part of the job', level: 'administrative', valid: false, why: 'Strain builds up over time. Making changes early and reporting pain help prevent longer-term injury.' },
         ],
         debrief: 'Sustained awkward posture adds up. Adjust the workstation first, then add breaks and task changes. Report pain that keeps coming back.',
         at: { x: 0.62, y: 0.48 },
@@ -166,8 +166,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         distractor: true,
         decision: 'proceed',
         controls: [
-          { id: 'normal_use', text: 'Keep it in normal use as the maker intends; no change is needed', level: 'administrative', valid: true, why: 'Right. Double-insulated equipment is designed without a ground pin. Intact and used as intended, it is not a hazard in these facts.' },
-          { id: 'remove', text: 'Take it out of service because it has no ground pin', level: 'elimination', valid: false, why: 'Two pins are expected on double-insulated gear. No ground pin is missing.' },
+          { id: 'normal_use', text: 'Keep it in normal use as the maker intends; no change is needed', level: 'administrative', valid: true, why: 'Right. Double-insulated equipment is designed without a ground pin. This one is intact and used as intended, so it is not a hazard here.' },
+          { id: 'remove', text: 'Take it out of service because it has no ground pin', level: 'elimination', valid: false, why: 'Two pins are normal on double-insulated gear. It is not supposed to have a ground pin, so nothing is missing.' },
           { id: 'swap_plug', text: 'Swap its plug for a three-pin plug yourself so it matches the other gear', level: 'engineering', valid: false, unsafe: true, why: 'Modifying a power supply is unauthorized electrical work and can create a hazard where there was none.' },
         ],
         debrief: 'Not every two-pin plug is missing a ground pin. A double-insulated supply with the maker’s mark, intact and used as intended, needs no action.',
@@ -190,12 +190,12 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'earplugs',
         label: 'Hearing protection station',
-        observe: 'A wall dispenser inside the vocal booth holds sealed foam earplugs and a few reusable plugs in labeled cases, with a fitting guide card beside it.',
+        observe: 'A wall dispenser inside the vocal booth holds sealed foam earplugs and a few reusable plugs in labeled cases, with a card beside it that shows how to fit them.',
         hazard: false,
         distractor: true,
         decision: 'proceed',
         controls: [
-          { id: 'normal_use', text: 'Leave it in place and stocked; no change is needed', level: 'administrative', valid: true, why: 'Right. Available, well-kept hearing protection with fitting guidance is normal good practice.' },
+          { id: 'normal_use', text: 'Leave it in place and stocked; no change is needed', level: 'administrative', valid: true, why: 'Right. It is good practice to keep hearing protection in good condition and within reach, with a guide to fitting it.' },
           { id: 'take_down', text: 'Take the station down, since the cue has a limiter', level: 'administrative', valid: false, why: 'A limiter does not replace hearing protection where it is needed, and the station is not a hazard.' },
         ],
         debrief: 'A stocked hearing protection station is a resource, not a hazard.',
@@ -219,7 +219,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       resources: [
         'The stage manager and the house manager',
         'The venue’s qualified rigger (on call)',
-        'Barriers and edge markers in the dock',
+        'Barriers and edge markers at the loading dock',
         'Spare stands rated for the speakers',
       ],
     },
@@ -246,7 +246,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'hard_hat', text: 'Hand out hard hats and carry on rehearsing below it', level: 'ppe', valid: false, unsafe: true, why: 'A hard hat does not make it acceptable to stand under an unverified heavy load. Protective gear never replaces controlling the hazard.' },
           { id: 'not_fallen', text: 'Carry on; it has hung there all week without falling', level: 'administrative', valid: false, unsafe: true, why: 'Not having fallen yet says nothing about whether the attachment is sound.' },
         ],
-        debrief: 'An overhead load without verified approval means: restrict below, hold work, and refer it to the qualified rigger. Recognizing it is awareness, not rigging approval.',
+        debrief: 'If an overhead load has no verified approval, keep people out from under it, hold work below it, and refer it to the qualified rigger. Spotting the problem does not make you qualified to approve the rigging.',
         at: { x: 0.5, y: 0.12 },
       },
       {
@@ -262,7 +262,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['keep_back']],
         controls: [
           { id: 'keep_back', text: 'Keep people back from the edge and hold work near it until protection is in place', level: 'administrative', valid: true, why: 'Holding work near an unprotected drop prevents a fall while it is being fixed.' },
-          { id: 'edge_protection', text: 'Ask the stage manager to put edge protection or a barrier in place as the venue’s plan sets out, with the edge clearly marked', level: 'engineering', valid: true, needsAuthorized: true, why: 'A physical barrier set up by the venue controls the drop; marking makes it visible.' },
+          { id: 'edge_protection', text: 'Ask the stage manager to put edge protection or a barrier in place as the venue’s plan sets out, with the edge clearly marked', level: 'engineering', valid: true, needsAuthorized: true, why: 'A physical barrier set up by the venue keeps people from going over the edge; marking makes the edge visible.' },
           { id: 'glow_tape', text: 'Run glow tape along the edge and carry on as normal', level: 'administrative', valid: false, why: 'Marking helps people see the edge, but on its own it does not stop a fall into an open pit.' },
           { id: 'careful', text: 'Tell everyone to be careful and keep working near the edge', level: 'administrative', valid: false, unsafe: true, why: 'Being careful in low light next to an unprotected drop is not a control.' },
         ],
@@ -280,10 +280,10 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         controls: [
           { id: 'restore_light', text: 'Report it to the stage manager and have the stair lighting restored', level: 'engineering', valid: true, needsAuthorized: true, why: 'Lighting the stairs fixes the hazard for everyone who uses them.' },
           { id: 'lit_route', text: 'Until it is lit, stop carrying loads on those stairs and use the lit route', level: 'administrative', valid: true, why: 'Carrying loads on dark stairs adds to the fall risk; a lit route avoids it.' },
-          { id: 'phone_light', text: 'Use a phone flashlight and keep carrying cases down', level: 'administrative', valid: false, why: 'A phone in one hand means a case is carried with the other and no hand for the rail.' },
+          { id: 'phone_light', text: 'Use a phone flashlight and keep carrying cases down', level: 'administrative', valid: false, why: 'With a phone in one hand and a case in the other, you have no hand free for the rail.' },
           { id: 'boots', text: 'Wear non-slip boots on the stairs', level: 'ppe', valid: false, why: 'Footwear does not help you see the steps. Fix the lighting first.' },
         ],
-        debrief: 'Dark stairs are a fall hazard, worse with loads. Restore the light and use another route until it is fixed.',
+        debrief: 'Dark stairs are a fall hazard, and carrying loads makes the risk worse. Restore the light and use another route until it is fixed.',
         at: { x: 0.14, y: 0.55 },
       },
       {
@@ -299,7 +299,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['clear_now']],
         controls: [
           { id: 'clear_now', text: 'Move the cases and table to storage now so the door and the path to it are clear', level: 'elimination', valid: true, why: 'Clearing the exit is the only control that makes it usable.' },
-          { id: 'tell_house', text: 'Tell the house manager, and check the exit again before doors and during the show', level: 'administrative', valid: true, why: 'Exits must stay clear throughout the show, not just before doors.' },
+          { id: 'tell_house', text: 'Tell the house manager, and check the exit again before doors open and during the show', level: 'administrative', valid: true, why: 'Exits must stay clear throughout the show, not just before doors open.' },
           { id: 'sign', text: 'Tape a sign to the cases pointing to another exit', level: 'administrative', valid: false, unsafe: true, why: 'A sign never replaces a clear required exit.' },
           { id: 'after_show', text: 'Leave them until after the show; the main doors are wide enough', level: 'administrative', valid: false, unsafe: true, why: 'Every required exit has to work in an emergency. You cannot choose which ones people will need.' },
         ],
@@ -321,9 +321,9 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'clear_hold', text: 'Keep people clear of it and hold rehearsal on that side until it is corrected', level: 'administrative', valid: true, why: 'Clearing the fall zone protects people while the stand is unstable.' },
           { id: 'reset', text: 'With people clear, have enough crew take the speaker down and set it up again on a rated stand with all legs fully opened on a firm, level floor, with slack in the cable', level: 'engineering', valid: true, why: 'A rated stand set up as designed, with the cable no longer pulling on it, restores the support.' },
           { id: 'prop', text: 'Wedge a road case against the leaning leg and carry on', level: 'engineering', valid: false, unsafe: true, why: 'An improvised prop is not a rated support, and the stand is still set up wrongly.' },
-          { id: 'catch', text: 'Stand next to it during rehearsal, ready to catch it', level: 'administrative', valid: false, unsafe: true, why: 'Never plan to catch falling heavy equipment. Clear people instead.' },
+          { id: 'catch', text: 'Stand next to it during rehearsal, ready to catch it', level: 'administrative', valid: false, unsafe: true, why: 'Never plan to catch falling heavy equipment. Keep people away from it instead.' },
         ],
-        debrief: 'A leaning stand with legs not fully opened is a tipping hazard. Clear people, hold, and reset it properly.',
+        debrief: 'A leaning stand with legs not fully opened is a tipping hazard. Keep people clear, stop work near it, and have the stand set up again properly.',
         at: { x: 0.7, y: 0.6 },
       },
       {
@@ -336,26 +336,26 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         decision: 'correct',
         controls: [
           { id: 'mute_reposition', text: 'Keep the channel muted, position the monitor and mic so the mic is not aimed into the monitor, and set the send low', level: 'engineering', valid: true, why: 'Fixing the position and starting low removes the main cause of sudden feedback.' },
-          { id: 'warn_raise', text: 'Tell the performers before any check, then bring the send up gradually, ready to mute', level: 'administrative', valid: true, why: 'Warning people and raising levels slowly keeps an unexpected squeal from reaching their ears at full level.' },
+          { id: 'warn_raise', text: 'Tell the performers before any check, then bring the send up gradually, ready to mute', level: 'administrative', valid: true, why: 'If you warn people and raise levels slowly, you keep an unexpected squeal from reaching their ears at full level.' },
           { id: 'limiter', text: 'Leave the send high; a limiter will stop any squeal', level: 'engineering', valid: false, why: 'A limiter does not prevent feedback, and it is not proof of a reasonable level.' },
           { id: 'earplugs_only', text: 'Hand earplugs to the band and leave the setup as it is', level: 'ppe', valid: false, why: 'Hearing protection comes after fixing the cause, not instead of it.' },
         ],
-        debrief: 'Uncontrolled feedback can deliver a sudden, very loud sound. Mute, fix the position, start low and warn people before bringing it up.',
+        debrief: 'Uncontrolled feedback can deliver a sudden, very loud sound. Mute, fix the position, start low, and warn people before bringing the level up.',
         at: { x: 0.3, y: 0.36 },
       },
       {
         id: 'access_platform',
         label: 'Mobile access platform',
-        observe: 'A mobile work platform stands in a barriered zone upstage. Its inspection tag is current, the task plan for focusing lights is signed by the stage manager, and it is operated by the venue’s trained technician.',
+        observe: 'A mobile work platform stands upstage (toward the back of the stage), in a zone closed off with barriers. Its inspection tag is current, the stage manager has signed the task plan for focusing lights, and the venue’s trained technician operates the platform.',
         hazard: false,
         distractor: true,
         decision: 'proceed',
         controls: [
           { id: 'normal_use', text: 'Leave it in use under its plan, and stay outside its marked zone', level: 'administrative', valid: true, why: 'Right. Approved, inspected access equipment used under a signed plan by a trained operator needs no change from you.' },
-          { id: 'stop_all', text: 'Stop all work at height in the building', level: 'administrative', valid: false, why: 'Documented, approved access work is not a hazard in these facts. Stopping it is not needed.' },
+          { id: 'stop_all', text: 'Stop all work at height in the building', level: 'administrative', valid: false, why: 'Documented, approved access work is not a hazard here, so there is no need to stop it.' },
           { id: 'borrow', text: 'Borrow it to reach the hanging speaker yourself while it is free', level: 'administrative', valid: false, unsafe: true, why: 'Using access equipment outside its plan, without authorization, is unsafe, and rigging is not your task.' },
         ],
-        debrief: 'Approved, documented access equipment in its own controlled zone is normal. Respect its zone and leave it to its plan.',
+        debrief: 'Approved, documented access equipment in its own controlled zone is normal. Stay out of its zone and let the trained operator follow the plan.',
         at: { x: 0.6, y: 0.28 },
       },
       {
@@ -395,8 +395,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'A sanctuary seen from above: stage, lectern, center aisle, side exit, mixing desk and storage room. The people who come to the service, children included, sit, walk and leave through this room, and most of them will not know where the equipment is.',
-      key: ['Stage and lectern', 'Center aisle (step-free route)', 'Side exit door', 'Mixing desk', 'Children’s area speaker', 'Storage room and dolly', 'Wall cable channel'],
+      caption: 'A sanctuary seen from above: stage, lectern, center aisle, side exit, mixer and storage room. The people who come to the service, children included, sit, walk and leave through this room, and most of them will not know where the equipment is.',
+      key: ['Stage and lectern', 'Center aisle (step-free route)', 'Side exit door', 'Mixer', 'Children’s area speaker', 'Storage room and dolly', 'Wall cable channel'],
     },
     objects: [
       {
@@ -429,11 +429,11 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['clear_area', 'relocate']],
         controls: [
           { id: 'clear_area', text: 'Calmly move the children and others away from the stand and keep the area clear', level: 'administrative', valid: true, why: 'Getting people out of the fall zone comes first.' },
-          { id: 'relocate', text: 'With the area clear, have enough crew take the speaker down and set it up on firm, level floor away from the play area', level: 'engineering', valid: true, why: 'Moving it to firm, level floor away from children removes the tipping hazard where they play.' },
+          { id: 'relocate', text: 'With the area clear, have enough crew take the speaker down and set it up on firm, level floor away from the play area', level: 'engineering', valid: true, why: 'Moving it to a firm, level floor away from children removes the tipping hazard where they play.' },
           { id: 'parents_watch', text: 'Ask parents to watch their children and leave the stand where it is', level: 'administrative', valid: false, unsafe: true, why: 'Supervision does not stop a stand with one leg on a rug edge from tipping.' },
           { id: 'steady', text: 'Hold the stand steady yourself during the children’s part', level: 'administrative', valid: false, unsafe: true, why: 'Holding an unstable heavy load puts you in the fall zone, and you cannot hold it for long.' },
         ],
-        debrief: 'An unstable speaker near children is a serious hazard. Clear the area, then reset the speaker on firm, level floor away from where they play.',
+        debrief: 'An unstable speaker near children is a serious hazard. Clear the area, then reset the speaker on a firm, level floor away from where they play.',
         at: { x: 0.8, y: 0.56 },
       },
       {
@@ -469,7 +469,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'qualified_check', text: 'Have the power isolated and the cord and gear checked by a qualified person before anyone uses them again', level: 'administrative', valid: true, needsAuthorized: true, why: 'Finding the cause is qualified work; until then the gear stays out of use.' },
           { id: 'spare_handheld', text: 'For today’s readings, use the spare wireless handheld instead of the lectern mic', level: 'substitution', valid: true, why: 'A separate, battery-powered mic lets the service go on without the suspect gear.' },
           { id: 'windscreen', text: 'Put a foam windscreen on the mic so lips stay off the metal', level: 'engineering', valid: false, unsafe: true, why: 'A windscreen hides the symptom. The metal may still carry dangerous voltage.' },
-          { id: 'touch_test', text: 'Touch the mic yourself to see whether it still tingles', level: 'administrative', valid: false, unsafe: true, why: 'Testing by touch puts you in the possible current path. Never do it.' },
+          { id: 'touch_test', text: 'Touch the mic yourself to see whether it still tingles', level: 'administrative', valid: false, unsafe: true, why: 'Testing by touch can put you in the path of the electric current. Never do it.' },
         ],
         debrief: 'A reported tingle plus a crushed cord is an electrical hazard. Stop use, escalate to a qualified person, and use another mic meanwhile.',
         at: { x: 0.56, y: 0.32 },
@@ -483,7 +483,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         exposed: ['crew', 'public'],
         decision: 'correct',
         controls: [
-          { id: 'brief', text: 'Before doors open, brief the team: exits and other routes, the assembly point, the first-aid kit and AED, how to call for help, and who leads', level: 'administrative', valid: true, why: 'Knowing the emergency plan before you need it saves time when it matters.' },
+          { id: 'brief', text: 'Before doors open, brief the team: the exits and other ways out, the assembly point, the first-aid kit and AED, how to call for help, and who leads', level: 'administrative', valid: true, why: 'Knowing the emergency plan before you need it saves time when it matters.' },
           { id: 'post_sheet', text: 'Post the site emergency sheet where the team works, and check the new volunteers know it', level: 'administrative', valid: true, why: 'A posted sheet backs up the briefing, especially for new people.' },
           { id: 'skip', text: 'Skip it; the regular volunteers know the building', level: 'administrative', valid: false, why: 'New volunteers do not, and even regulars need to know who leads and where the AED is.' },
         ],
@@ -493,18 +493,18 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       },
       {
         id: 'coffee_desk',
-        label: 'Drink on the mixing desk',
-        observe: 'An open cup of coffee sits on the mixing desk, next to the power strip that feeds the mixer and the wireless receivers.',
+        label: 'Drink on the mixer',
+        observe: 'An open cup of coffee sits on the mixer, next to the power strip that feeds the mixer and the wireless receivers.',
         hazard: true,
         severity: 'serious',
         exposed: ['crew'],
         decision: 'correct',
         controls: [
-          { id: 'move_drink', text: 'Move drinks off the desk to a shelf away from the power and gear', level: 'elimination', valid: true, why: 'With no drink beside the power, there is nothing to spill on it.' },
-          { id: 'desk_rule', text: 'Agree on a team rule: drinks stay off the desk and have lids', level: 'administrative', valid: true, why: 'A simple rule keeps it from happening again.' },
+          { id: 'move_drink', text: 'Move drinks from the mixer to a shelf away from the power and gear', level: 'elimination', valid: true, why: 'With no drink beside the power, there is nothing to spill on it.' },
+          { id: 'desk_rule', text: 'Agree on a team rule: drinks stay away from the mixer and have lids', level: 'administrative', valid: true, why: 'A simple rule keeps it from happening again.' },
           { id: 'towel', text: 'Keep a towel nearby in case it spills', level: 'administrative', valid: false, why: 'Wiping up liquid on powered gear means touching it. Keep the drink away instead.' },
         ],
-        debrief: 'A drink spilled on powered gear is an electrical hazard. Keep drinks away from the desk and its power strip.',
+        debrief: 'A drink spilled on powered gear is an electrical hazard. Keep drinks away from the mixer and its power strip.',
         at: { x: 0.4, y: 0.6 },
       },
       {
@@ -519,7 +519,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['hold_doors']],
         controls: [
-          { id: 'notify_remove', text: 'Tell the facilities lead at once and ask for the chain to come off before anyone is let in', level: 'administrative', valid: true, needsAuthorized: true, why: 'The building’s responsible person must restore the exit before people arrive.' },
+          { id: 'notify_remove', text: 'Tell the facilities lead at once and ask for the chain to come off before anyone is let in', level: 'administrative', valid: true, needsAuthorized: true, why: 'The person responsible for the building must make the exit usable again before people arrive.' },
           { id: 'hold_doors', text: 'Hold admitting people until the exit opens freely', level: 'administrative', valid: true, why: 'People should not be let in while a required exit cannot be used.' },
           { id: 'sign', text: 'Put a sign on it pointing to the main doors', level: 'administrative', valid: false, unsafe: true, why: 'A sign does not make a chained exit usable in an emergency.' },
           { id: 'small_service', text: 'Leave it; the main doors are enough for a small service', level: 'administrative', valid: false, unsafe: true, why: 'Every required exit must work, whatever the size of the crowd.' },
@@ -536,7 +536,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         decision: 'proceed',
         controls: [
           { id: 'normal_use', text: 'Leave it as it is; no change is needed', level: 'administrative', valid: true, why: 'Right. An approved channel that crosses no route is the kind of pathway you want.' },
-          { id: 'move_aisle', text: 'Move the cables into the aisle so they are shorter', level: 'administrative', valid: false, why: 'That would block the step-free route and create a trip hazard.' },
+          { id: 'move_aisle', text: 'Move the cables into the aisle so they take a shorter path', level: 'administrative', valid: false, why: 'That would block the step-free route and create a trip hazard.' },
         ],
         debrief: 'An approved cable pathway that keeps clear of routes is good practice.',
         at: { x: 0.09, y: 0.43 },
@@ -567,8 +567,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       task: 'Check the ballroom, registration area and service corridor before guests arrive.',
       rules: [
         'Venue power is assigned by the hotel’s engineer.',
-        'Cable protectors only where the venue approves, never on an exit route or the step-free route.',
-        'Exits stay clear behind drapes and stage dressing too.',
+        'Cable protectors are used only where the venue approves them, never on an exit route or the step-free route.',
+        'Exits behind drapes or stage dressing stay clear too.',
       ],
       resources: [
         'The AV lead and the hotel’s engineer',
@@ -593,7 +593,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         controls: [
           { id: 'reroute', text: 'Reroute them along the side wall behind the seating', level: 'elimination', valid: true, why: 'Taking the cables out of the aisle removes the trip hazard.' },
           { id: 'approved_protector', text: 'If a crossing truly cannot be avoided, use a protector the venue approves, kept off exit routes and the step-free route', level: 'engineering', valid: true, needsAuthorized: true, why: 'An approved protector reduces the risk where rerouting is not possible.' },
-          { id: 'sign', text: 'Put a “mind the cables” sign at each end', level: 'administrative', valid: false, why: 'A sign leaves the hazard in place for guests who are looking at the stage.' },
+          { id: 'sign', text: 'Put a “watch your step” sign at each end', level: 'administrative', valid: false, why: 'A sign leaves the hazard in place for guests who are looking at the stage.' },
           { id: 'tape', text: 'Tape them flat across the aisle', level: 'engineering', valid: false, why: 'Tape lifts with foot traffic and can damage the cables. Rerouting is better.' },
         ],
         debrief: 'Guests in a public aisle are not watching their feet. Reroute first; use only an approved protector, never on an exit or step-free route.',
@@ -622,16 +622,16 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'speaker_proximity',
         label: 'Front row by the main speaker',
-        observe: 'The front row of chairs is set right against a main loudspeaker, about one step from its front. The keynote opens with a loud video.',
+        observe: 'The front row of chairs is set directly in front of a main loudspeaker, only about one step away. The keynote opens with a loud video.',
         hazard: true,
         severity: 'serious',
         exposed: ['public'],
         decision: 'correct',
         controls: [
           { id: 'move_seats', text: 'Move the front seats back from the speaker, or move the speaker, so no one sits right in front of it', level: 'engineering', valid: true, why: 'Distance from the source removes the highest exposure in the room.' },
-          { id: 'control_level', text: 'Aim the system to cover the seats evenly, and set and watch levels with suitable measurement', level: 'engineering', valid: true, why: 'Even coverage and controlled, measured levels reduce exposure for the whole audience.' },
+          { id: 'control_level', text: 'Aim the system to cover the seats evenly, and use suitable measuring equipment to set and watch the levels', level: 'engineering', valid: true, why: 'Even coverage and controlled, measured levels reduce exposure for the whole audience.' },
           { id: 'earplugs_only', text: 'Leave the seats there and put earplugs on those chairs', level: 'ppe', valid: false, why: 'Earplugs can be offered, but they come after fixing the layout and level, not instead of it.' },
-          { id: 'complaints', text: 'Leave it; you will turn it down if anyone complains', level: 'administrative', valid: false, why: 'The operator prevents excessive sound; waiting for complaints is too late.' },
+          { id: 'complaints', text: 'Leave it; you will turn it down if anyone complains', level: 'administrative', valid: false, why: 'It is the operator’s job to prevent excessive sound. By the time someone complains, it is too late.' },
         ],
         debrief: 'Audience exposure is controlled by layout and level first. Do not seat people right against a speaker, and do not wait for complaints.',
         at: { x: 0.2, y: 0.42 },
@@ -650,10 +650,10 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         controls: [
           { id: 'clear_hold', text: 'Keep people clear of it and hold that position until it is reset', level: 'administrative', valid: true, why: 'Keeping guests out of the fall zone protects them while it is unstable.' },
           { id: 'proper_support', text: 'With enough crew, take it down and put it on a stand rated for it, on a firm, level floor away from the seats', level: 'substitution', valid: true, why: 'A rated stand on the floor replaces an unsuitable support.' },
-          { id: 'tape_feet', text: 'Tape the stand’s feet to the tablecloth', level: 'engineering', valid: false, unsafe: true, why: 'Tape to a cloth on a light table does not make it a rated support.' },
-          { id: 'add_weight', text: 'Put a heavy bag on the table to steady it', level: 'engineering', valid: false, unsafe: true, why: 'Improvised weight is not a design for stability and can make a tip worse.' },
+          { id: 'tape_feet', text: 'Tape the stand’s feet to the tablecloth', level: 'engineering', valid: false, unsafe: true, why: 'Taping the feet to a cloth does not turn a light table into a rated support.' },
+          { id: 'add_weight', text: 'Put a heavy bag on the table to steady it', level: 'engineering', valid: false, unsafe: true, why: 'A bag used as a weight is not a proper way to make the table stable, and it can make a fall worse.' },
         ],
-        debrief: 'A speaker on an unsuitable support near a crowd is a falling-equipment hazard. Clear, hold and reset it on a rated stand on the floor.',
+        debrief: 'A speaker on an unsuitable support near a crowd is a falling-equipment hazard. Clear the area, keep people out, and reset the speaker on a rated stand on the floor.',
         at: { x: 0.72, y: 0.56 },
       },
       {
@@ -679,7 +679,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'unknown_power',
         label: 'Wall power panel',
-        observe: 'The venue has shown you a wall panel of outlets with no circuit labels. The hotel’s engineer has not yet confirmed which circuits they are or what else is on them. The full sound and lighting system needs power.',
+        observe: 'The venue has shown you a wall panel of outlets with no circuit labels. The hotel’s engineer has not yet confirmed which circuits feed the outlets or what else is on those circuits. The full sound and lighting system needs power.',
         hazard: true,
         critical: true,
         severity: 'potentially_fatal',
@@ -688,7 +688,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['hold_power']],
         controls: [
-          { id: 'hold_power', text: 'Hold powering the full system until the circuits and their capacity are confirmed', level: 'administrative', valid: true, why: 'Unknown power is an unverified condition; it waits for confirmation.' },
+          { id: 'hold_power', text: 'Hold powering the full system until the circuits and their capacity are confirmed', level: 'administrative', valid: true, why: 'Nobody has confirmed what these circuits can carry, so do not power the system from them yet.' },
           { id: 'venue_engineer', text: 'Ask the hotel’s engineer to identify the circuits and assign power for your loads', level: 'administrative', valid: true, needsAuthorized: true, why: 'The venue’s qualified person knows and controls the building’s power.' },
           { id: 'try_it', text: 'Plug everything in; if it is too much, a breaker will trip', level: 'administrative', valid: false, unsafe: true, why: 'A breaker is a last line of protection, not a planning tool. Overloads can overheat before anything trips.' },
           { id: 'open_panel', text: 'Open the panel cover and read the breaker labels yourself', level: 'administrative', valid: false, unsafe: true, why: 'Opening electrical panels is not your task and can expose live parts.' },
@@ -719,10 +719,10 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         distractor: true,
         decision: 'proceed',
         controls: [
-          { id: 'normal_use', text: 'Leave it as it is; no change is needed', level: 'administrative', valid: true, why: 'Right. A tidy, routed cord and riser steps with a handrail are a normal setup.' },
-          { id: 'cord_front', text: 'Run the lectern cord across the front of the riser so it is easier to reach', level: 'administrative', valid: false, why: 'That would put a cord where presenters walk on and off.' },
+          { id: 'normal_use', text: 'Leave it as it is; no change is needed', level: 'administrative', valid: true, why: 'Right. A cord run neatly behind the riser, and steps with a handrail, are a normal setup.' },
+          { id: 'cord_front', text: 'Run the lectern cord across the front of the riser so it is easier to reach', level: 'administrative', valid: false, why: 'That would put a cord out in the open where people walk and can trip on it.' },
         ],
-        debrief: 'A routed lectern cord and riser steps with a rail are fine as they are.',
+        debrief: 'A lectern cord behind the riser, and steps with a handrail, are fine as they are.',
         at: { x: 0.5, y: 0.24 },
       },
     ],
@@ -733,7 +733,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
     id: 'festival',
     title: 'Outdoor Festival',
     brief: {
-      role: 'You are a stage crew member at a one-day outdoor festival, working for the stage manager. This role does not make you the weather decision-maker, the power lead or the person who signs off structures.',
+      role: 'You are a stage crew member at a one-day outdoor festival, working for the stage manager. This role does not make you the weather decision-maker, the power lead or the person who signs off on structures.',
       task: 'Check the stage area during the afternoon, as the weather changes.',
       rules: [
         'The event’s weather plan names the decision-maker and the action levels for wind and lightning.',
@@ -764,8 +764,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['shelter_plan']],
         controls: [
-          { id: 'shelter_plan', text: 'Tell the weather decision-maker at once and follow the plan: stop the show and move people to the designated enclosed shelter', level: 'administrative', valid: true, why: 'If you can hear thunder, lightning is close enough to be a danger. The plan acts now.' },
-          { id: 'wait_reset', text: 'Stay sheltered until at least 30 minutes after the last thunder and the all-clear; if thunder comes again, the wait starts over', level: 'administrative', valid: true, why: 'Leaving shelter too soon is a common way people get caught. The count restarts with each thunder.' },
+          { id: 'shelter_plan', text: 'Tell the weather decision-maker at once and follow the plan: stop the show and move people to the designated enclosed shelter', level: 'administrative', valid: true, why: 'If you can hear thunder, lightning is close enough to be a danger. Follow the plan now.' },
+          { id: 'wait_reset', text: 'Stay sheltered until at least 30 minutes after the last thunder and the all-clear; if thunder comes again, the wait starts over', level: 'administrative', valid: true, why: 'Leaving shelter too soon is a common way people get struck by lightning. The 30 minutes start again with every clap of thunder.' },
           { id: 'under_stage', text: 'Shelter the crew under the stage roof', level: 'administrative', valid: false, unsafe: true, why: 'A stage roof, tent or open-sided shelter does not protect people from lightning.' },
           { id: 'finish_song', text: 'Finish the last song first, then start moving people', level: 'administrative', valid: false, unsafe: true, why: 'The show does not outrank the weather plan. Delays put everyone at risk.' },
           { id: 'strike_gear', text: 'Send the crew out to cover and take down gear first', level: 'administrative', valid: false, unsafe: true, why: 'People never go out to protect equipment during dangerous weather.' },
@@ -785,8 +785,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['follow_plan']],
         controls: [
-          { id: 'follow_plan', text: 'Report the reading to the decision-maker and follow the plan’s steps for that level: stop work on and under the structure and clear the areas it names', level: 'administrative', valid: true, why: 'The plan’s action level was set for this structure. Acting on it is the job.' },
-          { id: 'await_auth', text: 'Wait for the decision-maker and the structure’s responsible person to authorize any restart', level: 'administrative', valid: true, needsAuthorized: true, why: 'Restart is authorized only once conditions are checked by the responsible people.' },
+          { id: 'follow_plan', text: 'Report the reading to the decision-maker and follow the plan’s steps for that level: stop work on and under the structure and clear the areas it names', level: 'administrative', valid: true, why: 'The plan’s action level was set for this structure. When the wind reaches that level, you follow the plan.' },
+          { id: 'await_auth', text: 'Wait for the decision-maker and the structure’s responsible person to authorize any restart', level: 'administrative', valid: true, needsAuthorized: true, why: 'Work restarts only after the responsible people have checked the conditions and authorized it.' },
           { id: 'cut_banners', text: 'Climb up and cut the banners loose to reduce the wind load', level: 'engineering', valid: false, unsafe: true, why: 'Climbing a structure in high wind puts you at serious risk. Never send people up in dangerous weather.' },
           { id: 'wait_it_out', text: 'Keep going; the gusts may drop in a minute', level: 'administrative', valid: false, unsafe: true, why: 'Hoping the wind drops is not a plan. The action level is the trigger.' },
         ],
@@ -805,12 +805,12 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with both groups among the chosen controls. */
         mustInclude: [['keep_clear'], ['isolate_auth']],
         controls: [
-          { id: 'keep_clear', text: 'Keep everyone away from the water and the box, and don’t touch them', level: 'administrative', valid: true, why: 'Water around live power is a shock hazard; contact is the danger.' },
+          { id: 'keep_clear', text: 'Keep everyone away from the water and the box, and don’t touch them', level: 'administrative', valid: true, why: 'Water around live power is a shock hazard. Touching the water or the box could give someone a deadly shock.' },
           { id: 'isolate_auth', text: 'Have the event power lead isolate that feed (cut off its power) at its source, then have the connection checked before it goes back into use', level: 'elimination', valid: true, needsAuthorized: true, why: 'Only the authorized power lead isolates the feed, from a place that keeps everyone clear of the water.' },
           { id: 'lift_out', text: 'Lift the connector out of the water and set it on a case', level: 'engineering', valid: false, unsafe: true, why: 'Handling a live connector in water can put you in the current path.' },
           { id: 'bag_it', text: 'Cover the connector with a plastic bag and carry on', level: 'engineering', valid: false, unsafe: true, why: 'A bag does not make a submerged live connection acceptable, and fitting it means touching it.' },
         ],
-        debrief: 'Wet power is a hold: keep people clear and have the authorized power lead isolate it. Never handle a live connector in water.',
+        debrief: 'If power equipment is wet, hold work there, keep people clear and have the authorized power lead isolate it. Never handle a live connector in water.',
         at: { x: 0.38, y: 0.6 },
       },
       {
@@ -827,8 +827,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         controls: [
           { id: 'call_help', text: 'Call emergency services and the site medical team at once, and follow the dispatcher’s instructions', level: 'administrative', valid: true, why: 'Confusion in the heat can be heat stroke, a medical emergency.' },
           { id: 'rapid_cool', text: 'Start rapid cooling at once while help comes, and follow the dispatcher: shade and cool water on the skin. Give no drinks while they are confused', level: 'administrative', valid: true, why: 'Cooling quickly matters; a confused person may not be able to swallow safely.' },
-          { id: 'sports_drink', text: 'Sit them in the shade with a sports drink and check on them later', level: 'administrative', valid: false, unsafe: true, why: 'Confusion means an emergency call now, and no drinks while confused.' },
-          { id: 'back_to_work', text: 'Let them take ten minutes and then get back to work', level: 'administrative', valid: false, unsafe: true, why: 'This is a possible medical emergency, not a break.' },
+          { id: 'sports_drink', text: 'Sit them in the shade with a sports drink and check on them later', level: 'administrative', valid: false, unsafe: true, why: 'Confusion means you call emergency services now and give no drinks while the person is confused.' },
+          { id: 'back_to_work', text: 'Let them take ten minutes and then get back to work', level: 'administrative', valid: false, unsafe: true, why: 'This may be a medical emergency. A short break is not enough, and they must not go back to work.' },
         ],
         debrief: 'Confusion or slurred speech in the heat is an emergency. Call for help, start rapid cooling at once, and give no drinks while they are confused.',
         at: { x: 0.7, y: 0.72 },
@@ -846,11 +846,11 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['exclusion']],
         controls: [
           { id: 'exclusion', text: 'Keep people out of the area around the tower and hold work on it', level: 'engineering', valid: true, why: 'An exclusion zone protects people while the structure is unverified.' },
-          { id: 'qualified_signoff', text: 'Report it to the stage manager and have the structure’s qualified responsible person inspect and sign it off before anyone uses the area', level: 'administrative', valid: true, needsAuthorized: true, why: 'Temporary structures are approved by qualified people, not by how they look.' },
+          { id: 'qualified_signoff', text: 'Report it to the stage manager and have the structure’s qualified responsible person inspect it and sign off on it before anyone uses the area', level: 'administrative', valid: true, needsAuthorized: true, why: 'A qualified person must approve a temporary structure. Looking sturdy is not enough.' },
           { id: 'shim', text: 'Push some boards under the base plate yourself to level it', level: 'engineering', valid: false, unsafe: true, why: 'Adjusting a loaded structure’s base is not your task and can make it less stable.' },
           { id: 'looks_fine', text: 'Leave it; it is standing straight', level: 'administrative', valid: false, unsafe: true, why: 'Standing upright does not mean approved or stable on soft ground.' },
         ],
-        debrief: 'An unsigned temporary structure on soft ground is held: exclude people and refer it to the qualified responsible person.',
+        debrief: 'If a temporary structure stands on soft ground with no sign-off, hold work on it, keep people out of the area, and have the qualified responsible person inspect it.',
         at: { x: 0.84, y: 0.14 },
       },
       {
@@ -912,7 +912,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       task: 'Look over the room before the guest arrives and decide what needs to change.',
       rules: [
         'Electrical faults in the house are checked by a qualified electrician.',
-        'Damaged batteries follow the maker’s guidance.',
+        'Handle damaged batteries the way the maker’s guidance says.',
         'Headphone feeds are checked before a guest wears them.',
       ],
       resources: [
@@ -941,9 +941,9 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         controls: [
           { id: 'stop_chain', text: 'Switch off and unplug the space heater, and stop using the chained strips', level: 'elimination', valid: true, why: 'Removing the heater’s load and the chain stops the overload that is heating the plug.' },
           { id: 'direct_outlets', text: 'Plug the gear into wall outlets, or into one suitable strip within its rating, with any heater on its own wall outlet', level: 'substitution', valid: true, why: 'Fewer connections and loads within the rating reduce heating and fire risk.' },
-          { id: 'electrician', text: 'Have the discolored plug and its outlet checked by a qualified electrician before using that outlet again', level: 'administrative', valid: true, needsAuthorized: true, why: 'Discoloring is a sign of heat; a qualified person checks the outlet.' },
+          { id: 'electrician', text: 'Have the discolored plug and its outlet checked by a qualified electrician before using that outlet again', level: 'administrative', valid: true, needsAuthorized: true, why: 'Discoloration is a sign of heat, so a qualified person needs to check the outlet.' },
           { id: 'add_strip', text: 'Add one more strip so the plugs aren’t so crowded', level: 'engineering', valid: false, unsafe: true, why: 'More strips add outlets, not capacity. The overload gets worse.' },
-          { id: 'not_tripped', text: 'Keep it; nothing has tripped', level: 'administrative', valid: false, unsafe: true, why: 'Overheating connections can start a fire before any protection acts.' },
+          { id: 'not_tripped', text: 'Keep it; nothing has tripped', level: 'administrative', valid: false, unsafe: true, why: 'Overheating connections can start a fire before any breaker trips.' },
         ],
         debrief: 'Chained strips feeding a heater, with a discolored plug, are a fire hazard. Remove the chain and the heater load, and get the outlet checked.',
         at: { x: 0.148, y: 0.66 },
@@ -951,7 +951,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'drink',
         label: 'Glass by the interface',
-        observe: 'A full glass of water stands on the desk right next to the audio interface and a power strip on the desk top.',
+        observe: 'A full glass of water stands on the desk, right next to the audio interface and a power strip.',
         hazard: true,
         severity: 'serious',
         exposed: ['self'],
@@ -974,9 +974,9 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         decision: 'correct',
         controls: [
           { id: 'match_level', text: 'Pause, set the clip’s level to match the voices before it reaches the headphones, and check it with no one wearing them', level: 'engineering', valid: true, why: 'Fixing the level at the source prevents the jump from reaching anyone’s ears.' },
-          { id: 'warn_guest', text: 'Tell the guest before any change in the headphones, and ask them to say if anything is too loud', level: 'administrative', valid: true, why: 'Warning and feedback let the listener stay in control.' },
+          { id: 'warn_guest', text: 'Tell the guest before any change in the headphones, and ask them to say if anything is too loud', level: 'administrative', valid: true, why: 'A warning and a chance to speak up let the listener stay in control.' },
           { id: 'limiter_only', text: 'Rely on the interface’s limiter and carry on', level: 'engineering', valid: false, why: 'A limiter setting is not proof of a reasonable level at the ear.' },
-          { id: 'one_ear', text: 'Ask the guest to slide one ear cup off and turn up the other side', level: 'administrative', valid: false, why: 'One-ear listening tends to push levels higher in the remaining ear.' },
+          { id: 'one_ear', text: 'Ask the guest to slide one ear cup off and turn up the other side', level: 'administrative', valid: false, why: 'People who listen with only one ear tend to turn the level up in that ear.' },
         ],
         debrief: 'Sudden jumps in a headphone feed can hurt hearing. Match levels at the source, check without a listener and warn the guest.',
         at: { x: 0.6, y: 0.3 },
@@ -990,9 +990,9 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         exposed: ['self', 'performer'],
         decision: 'correct',
         controls: [
-          { id: 'reroute', text: 'Reroute it along the wall so nothing crosses the doorway', level: 'elimination', valid: true, why: 'Taking it out of the doorway removes the trip.' },
-          { id: 'short_cable', text: 'Use the shorter cable and move the guest’s seat so it doesn’t reach the door', level: 'substitution', valid: true, why: 'A shorter run that cannot reach the doorway removes the hazard.' },
-          { id: 'sign', text: 'Tell people to step over it', level: 'administrative', valid: false, why: 'A warning leaves the trip in place.' },
+          { id: 'reroute', text: 'Reroute it along the wall so nothing crosses the doorway', level: 'elimination', valid: true, why: 'Taking it out of the doorway removes the trip hazard.' },
+          { id: 'short_cable', text: 'Use the shorter cable and move the guest’s seat so the cable doesn’t reach the door', level: 'substitution', valid: true, why: 'A shorter run that cannot reach the doorway removes the hazard.' },
+          { id: 'sign', text: 'Tell people to step over it', level: 'administrative', valid: false, why: 'A warning leaves the trip hazard in place.' },
         ],
         debrief: 'A cable at ankle height in a doorway is a trip hazard. Reroute or shorten it.',
         at: { x: 0.5, y: 0.88 },
@@ -1007,11 +1007,11 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         decision: 'correct',
         controls: [
           { id: 'desk_setup', text: 'Edit at the desk: screen raised to eye height, separate keyboard and mouse within easy reach', level: 'engineering', valid: true, why: 'Changing the setup removes the bent neck and awkward wrists at the source.' },
-          { id: 'breaks_report', text: 'Change posture and take short breaks; see a medical professional if the pain keeps up', level: 'administrative', valid: true, why: 'Breaks reduce strain, and early reporting prevents longer-term injury.' },
+          { id: 'breaks_report', text: 'Change posture and take short breaks; see a medical professional if the pain keeps up', level: 'administrative', valid: true, why: 'Breaks reduce strain, and getting help early can prevent a longer-term injury.' },
           { id: 'brace', text: 'Wear a wrist brace and keep editing on the couch', level: 'ppe', valid: false, why: 'A brace does not fix the setup causing the strain.' },
           { id: 'ignore', text: 'Ignore it; it will pass', level: 'administrative', valid: false, why: 'Repetitive strain tends to get worse when the cause stays the same.' },
         ],
-        debrief: 'Repetitive strain builds up. Fix the setup first, then add breaks, and report pain that persists.',
+        debrief: 'Repetitive strain builds up. Fix the setup first, then add breaks, and see a medical professional if the pain persists.',
         at: { x: 0.8, y: 0.6 },
       },
       {
@@ -1026,8 +1026,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['stop_charging']],
         controls: [
-          { id: 'stop_charging', text: 'Stop using and charging it: switch off and unplug the charger at the wall, without handling the pack', level: 'elimination', valid: true, why: 'A swollen battery should not be charged or used; stopping at the wall avoids handling the pack.' },
-          { id: 'maker_guidance', text: 'Follow the maker’s guidance for damaged batteries, take it to an appropriate disposal point, and replace it with an undamaged one', level: 'administrative', valid: true, why: 'Damaged batteries need the maker’s handling and proper disposal.' },
+          { id: 'stop_charging', text: 'Stop using and charging it: switch off and unplug the charger at the wall, without handling the pack', level: 'elimination', valid: true, why: 'A swollen battery should not be charged or used; unplugging the charger at the wall stops the charging without anyone touching the pack.' },
+          { id: 'maker_guidance', text: 'Follow the maker’s guidance for damaged batteries, take the pack to an appropriate disposal point, and replace it with an undamaged one', level: 'administrative', valid: true, why: 'Damaged batteries must be handled as the maker says and disposed of properly.' },
           { id: 'leave_call', text: 'If it gets hot, smokes or hisses, leave the room, close the door and call emergency services', level: 'administrative', valid: true, why: 'A battery that is heating or smoking is an emergency, not something to handle.' },
           { id: 'press_flat', text: 'Press the case flat so it fits the recorder again', level: 'engineering', valid: false, unsafe: true, why: 'Pressing a swollen battery can damage it further and start a fire.' },
           { id: 'keep_charging', text: 'Keep charging it; it still holds a charge', level: 'administrative', valid: false, unsafe: true, why: 'Swelling is a sign of damage. Charging it raises the fire risk, especially on a soft surface.' },
@@ -1045,7 +1045,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         controls: [
           { id: 'normal_use', text: 'Keep it in normal use; no change is needed', level: 'administrative', valid: true, why: 'Right. The maker’s adapter, correctly rated and intact, is the expected setup.' },
           { id: 'replace', text: 'Replace it with a cheaper universal adapter', level: 'substitution', valid: false, why: 'Swapping a correctly rated, intact adapter adds risk for no reason.' },
-          { id: 'open_check', text: 'Open the adapter case to check inside', level: 'engineering', valid: false, unsafe: true, why: 'Opening a power adapter exposes you to internal hazards and is not a user task.' },
+          { id: 'open_check', text: 'Open the adapter case to check inside', level: 'engineering', valid: false, unsafe: true, why: 'Opening a power adapter exposes you to the electrical hazards inside. It is not something a user should do.' },
         ],
         debrief: 'A correctly rated, intact adapter needs no action.',
         at: { x: 0.3, y: 0.38 },
@@ -1072,17 +1072,17 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
     id: 'install',
     title: 'Commercial Installation',
     brief: {
-      role: 'You are an installation crew member fitting a sound system into an office building, working for the site lead. This role does not make you the site’s electrician, rigger or structural approver.',
+      role: 'You are an installation crew member putting a sound system into an office building, working for the site lead. This role does not make you the site’s electrician, its rigger or the person who approves structural work.',
       task: 'Walk the work area at the start of the shift and decide what can go ahead.',
       rules: [
         'All power changes are made by the site’s authorized electrician.',
-        'Overhead fixings follow the approved drawings and sign-off.',
+        'Overhead mounting hardware must match the approved drawings and be signed off.',
         'Overhead work has a controlled zone below it.',
         'Defective tools and equipment are tagged out and reported.',
       ],
       resources: [
         'The site lead',
-        'Inspected access equipment from the site store',
+        'Inspected access equipment from the site storeroom',
         'Barriers and signs',
         '“Do not use” tags',
       ],
@@ -1135,7 +1135,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'unknown_fixing',
         label: 'Meeting room ceiling speaker',
-        observe: 'A heavy speaker has been hung from the ceiling grid with fixings nobody on site can identify. There is no drawing or sign-off for that point, and the meeting room table sits underneath.',
+        observe: 'A heavy speaker has been hung from the ceiling grid with mounting hardware nobody on site can identify. There is no drawing or sign-off for that point, and the meeting room table sits underneath.',
         hazard: true,
         critical: true,
         severity: 'potentially_fatal',
@@ -1145,11 +1145,11 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['restrict']],
         controls: [
           { id: 'restrict', text: 'Keep people out from under it and hold use of the room', level: 'engineering', valid: true, why: 'Keeping people clear protects them while the attachment is unknown.' },
-          { id: 'qualified_check', text: 'Report it to the site lead and have a qualified person check and approve the attachment', level: 'administrative', valid: true, needsAuthorized: true, why: 'Unknown structural attachments are referred to qualified people.' },
-          { id: 'tighten', text: 'Tighten the fixings yourself', level: 'engineering', valid: false, unsafe: true, why: 'Tightening an unknown fixing does not verify it, and it is not your task.' },
+          { id: 'qualified_check', text: 'Report it to the site lead and have a qualified person check and approve the attachment', level: 'administrative', valid: true, needsAuthorized: true, why: 'Only a qualified person can say whether an unknown overhead attachment will hold.' },
+          { id: 'tighten', text: 'Tighten the hardware yourself', level: 'engineering', valid: false, unsafe: true, why: 'Tightening unknown hardware does not prove it will hold, and it is not your task.' },
           { id: 'own_strap', text: 'Add a strap of your own and call it done', level: 'engineering', valid: false, unsafe: true, why: 'An improvised extra is not an approved attachment.' },
         ],
-        debrief: 'An unknown overhead attachment is held and referred to a qualified person. Tightening or adding parts yourself is not a fix.',
+        debrief: 'An unknown overhead attachment means hold: keep people out from under it and call in a qualified person. Tightening or adding parts yourself is not a fix.',
         at: { x: 0.72, y: 0.14 },
       },
       {
@@ -1169,7 +1169,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'help_out', text: 'Hand them tools so it gets done faster', level: 'administrative', valid: false, unsafe: true, why: 'Helping unauthorized electrical work makes you part of the hazard.' },
           { id: 'close_cover', text: 'Put the cover back on yourself', level: 'engineering', valid: false, unsafe: true, why: 'Reaching into an open box with live wiring is electrical work. Leave it to the electrician.' },
         ],
-        debrief: 'Unauthorized electrical work is stopped and escalated. Keep people away and leave the box to the authorized electrician.',
+        debrief: 'Stop unauthorized electrical work and tell the site lead. Keep people away and leave the box to the authorized electrician.',
         at: { x: 0.86, y: 0.54 },
       },
       {
@@ -1199,7 +1199,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         controls: [
           { id: 'stage_area', text: 'Move the stock to the agreed staging area so the corridor is clear', level: 'elimination', valid: true, why: 'Clearing the corridor removes the obstruction.' },
           { id: 'delivery_plan', text: 'Agree with the site lead where deliveries go so the corridor stays clear', level: 'administrative', valid: true, why: 'A plan keeps it from filling up again.' },
-          { id: 'sign', text: 'Put up a sign saying “squeeze through carefully.”', level: 'administrative', valid: false, why: 'A sign leaves the walkway blocked.' },
+          { id: 'sign', text: 'Put up a sign saying “Squeeze through carefully”', level: 'administrative', valid: false, why: 'A sign leaves the walkway blocked.' },
         ],
         debrief: 'Walkways stay clear. Move the stock to a staging area and agree where deliveries go.',
         at: { x: 0.56, y: 0.86 },
@@ -1252,7 +1252,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         'The dock lead and the forklift operator',
         'The tour manager',
         'Hand trucks, ramps and straps',
-        'A staging area on level floor',
+        'A staging area on a level floor',
       ],
     },
     figure: {
@@ -1273,7 +1273,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['clear_lane']],
         controls: [
           { id: 'clear_lane', text: 'Get people out of the lift-truck lane and into the pedestrian lane', level: 'administrative', valid: true, why: 'Separating people from moving vehicles is the main control at a dock.' },
-          { id: 'coordinate', text: 'Coordinate with the forklift operator and dock lead; cross only where and when the plan allows', level: 'administrative', valid: true, why: 'Clear communication with authorized operators keeps people out of blind spots.' },
+          { id: 'coordinate', text: 'Coordinate with the forklift operator and dock lead; cross only where and when they allow it', level: 'administrative', valid: true, why: 'Clear communication with authorized operators keeps people out of blind spots.' },
           { id: 'hi_vis', text: 'Put on high-visibility vests and keep walking the lift-truck lane', level: 'ppe', valid: false, unsafe: true, why: 'Being visible does not make it acceptable to walk in a reversing forklift’s path.' },
           { id: 'ride_forks', text: 'Ride on the forks to save a trip', level: 'administrative', valid: false, unsafe: true, why: 'Never ride on forks. It is a fall and crush hazard.' },
         ],
@@ -1283,7 +1283,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'dock_edge',
         label: 'Dock edge and trailer gap',
-        observe: 'The truck has pulled forward a little, leaving a gap between the dock and its trailer. The dock plate is up, and a crew member is pushing a heavy case toward the edge.',
+        observe: 'The truck has pulled forward a little, leaving a gap between the dock and its trailer. The dock plate is not in place, and a crew member is pushing a heavy case toward the edge.',
         hazard: true,
         critical: true,
         severity: 'potentially_fatal',
@@ -1317,7 +1317,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'body_stop', text: 'If it starts to roll, stand in front of it to stop it', level: 'administrative', valid: false, unsafe: true, why: 'Never try to stop a runaway heavy load with your body.' },
           { id: 'leave_it', text: 'Leave it there for now; it hasn’t moved yet', level: 'administrative', valid: false, unsafe: true, why: 'An unsecured heavy case on a slope can start rolling at any moment.' },
         ],
-        debrief: 'A heavy case on a slope is a runaway risk. Clear the path below, then move it down under control and brake it.',
+        debrief: 'A heavy case on a slope is a runaway risk. Clear the path below, then move it down under control and set its brakes.',
         at: { x: 0.36, y: 0.62 },
       },
       {
@@ -1339,7 +1339,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'solo_lift',
         label: 'Console case lift',
-        observe: 'A crew member is about to lift a 25 kg (about 55 lb) console case with awkward handles by themselves and carry it across the dock into the trailer.',
+        observe: 'Working alone, a crew member is about to lift a 25 kg (about 55 lb) console case with awkward handles and carry it across the dock into the trailer.',
         hazard: true,
         severity: 'serious',
         exposed: ['crew'],
@@ -1350,7 +1350,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'twist', text: 'Lift it fast and twist into the trailer to save time', level: 'administrative', valid: false, why: 'Twisting while holding a load is a common way to injure your back.' },
           { id: 'belt', text: 'Wear a back support belt and lift it alone', level: 'ppe', valid: false, why: 'A belt does not make an unsuitable solo lift acceptable.' },
         ],
-        debrief: 'An awkward case carried alone across the dock calls for the ramp and an aid, or a planned team lift.',
+        debrief: 'An awkward case should not be carried across the dock by one person. Use the ramp and an aid, or a planned team lift.',
         at: { x: 0.46, y: 0.28 },
       },
       {
@@ -1368,9 +1368,9 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'rest_first', text: 'Arrange rest before driving, or a rested, authorized driver instead', level: 'administrative', valid: true, why: 'A rested driver is the control for fatigue; nothing else replaces sleep.' },
           { id: 'other_transport', text: 'Travel another way that does not need this driver, and tell the tour manager', level: 'substitution', valid: true, why: 'Traveling another way removes the drowsy-driving risk.' },
           { id: 'coffee', text: 'Give them strong coffee and have them drive with the window down', level: 'administrative', valid: false, unsafe: true, why: 'Caffeine and cold air do not replace rest. Drowsy driving can kill.' },
-          { id: 'keep_talking', text: 'Send someone along to keep them talking', level: 'administrative', valid: false, unsafe: true, why: 'Conversation does not make a driver who keeps nodding off fit to drive.' },
+          { id: 'keep_talking', text: 'Send someone along to keep them talking', level: 'administrative', valid: false, unsafe: true, why: 'Talking does not make someone fit to drive when they keep nodding off.' },
         ],
-        debrief: 'Fatigue is a safety hazard, not a badge of professionalism. Arrange rest, a rested driver or another way to travel.',
+        debrief: 'Fatigue is a safety hazard. Working while exhausted does not make anyone more professional. Arrange rest, a rested driver or another way to travel.',
         at: { x: 0.1, y: 0.18 },
       },
       {
@@ -1385,8 +1385,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
         mustInclude: [['hold_departure', 'secure_load']],
         controls: [
-          { id: 'hold_departure', text: 'Hold departure until the load is secured as the driver and load lead require', level: 'administrative', valid: true, why: 'A truck does not leave with an unsecured load.' },
-          { id: 'secure_load', text: 'Have the load secured with the trailer’s straps or bars under the driver’s or load lead’s direction, heaviest items low', level: 'engineering', valid: true, needsAuthorized: true, why: 'Securing the load prevents it shifting in transit and falling on whoever opens the door.' },
+          { id: 'hold_departure', text: 'Hold departure until the load is secured as the driver and dock lead require', level: 'administrative', valid: true, why: 'A truck does not leave with an unsecured load.' },
+          { id: 'secure_load', text: 'Have the load secured with the trailer’s straps or bars under the driver’s or dock lead’s direction, heaviest items low', level: 'engineering', valid: true, needsAuthorized: true, why: 'Securing the load keeps it from shifting in transit and falling on whoever opens the door.' },
           { id: 'go_now', text: 'Close up and go; the cases are packed tight', level: 'administrative', valid: false, unsafe: true, why: 'Loads shift in transit. Tall loose cases can fall on the next person who opens the door.' },
           { id: 'climb_cases', text: 'Climb on top of the cases to push them back', level: 'administrative', valid: false, unsafe: true, why: 'Never climb on cases; it is a fall hazard and can bring the stack down.' },
         ],
@@ -1396,7 +1396,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'ped_lane',
         label: 'Pedestrian lane',
-        observe: 'A painted, barriered pedestrian lane runs across the floor to the dock, separate from the lift-truck lane. The dock lead walked the crew through it at load-in.',
+        observe: 'A painted pedestrian lane with barriers runs across the floor to the dock, separate from the lift-truck lane. The dock lead walked the crew through it at load-in.',
         hazard: false,
         distractor: true,
         decision: 'proceed',
@@ -1410,13 +1410,13 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'staging_area',
         label: 'Case staging area',
-        observe: 'Cases wait in a roped-off staging area on level floor, brakes on, one case high, out of every lane.',
+        observe: 'Cases wait in a roped-off staging area on a level floor, brakes on, one case high, out of every lane.',
         hazard: false,
         distractor: true,
         decision: 'proceed',
         controls: [
-          { id: 'normal_use', text: 'Leave it as it is; no change is needed', level: 'administrative', valid: true, why: 'Right. Braked cases on level floor out of the lanes are well staged.' },
-          { id: 'stack_high', text: 'Stack them three high to save floor space', level: 'administrative', valid: false, why: 'Tall stacks of cases can topple; one high on level floor is better.' },
+          { id: 'normal_use', text: 'Leave it as it is; no change is needed', level: 'administrative', valid: true, why: 'Right. The brakes are on, the floor is level and the cases are out of the lanes, so they are well staged.' },
+          { id: 'stack_high', text: 'Stack them three high to save floor space', level: 'administrative', valid: false, why: 'Tall stacks of cases can topple. Keeping them one case high on a level floor is better.' },
         ],
         debrief: 'Well-staged cases need no action.',
         at: { x: 0.24, y: 0.86 },

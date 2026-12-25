@@ -142,7 +142,7 @@ export const GA_GENRES: readonly GaGenreCard[] = [
       // (bug test 2026-11-13, B-S2-03): the line says what the picture shows
       // both actions land in one moment, so the line promises no "then"
       // (round 2, R2-GA1-13: there was no slower moment to compare)
-      line: 'The generator starts at high speed: its rings crowd close. An engine follows its speed without starting again.',
+      line: 'At high speed, the generator’s rings crowd close together. An engine follows speed without starting again.',
     },
   },
   {
@@ -169,7 +169,7 @@ export const GA_GENRES: readonly GaGenreCard[] = [
       // shows the moment it lands (heard or not, on the same line)
       actions: [{ type: 'musicStart' }, { type: 'stinger' }],
       // the stinger is an instance with no voice counted (round 2, R2-GA1-12)
-      line: 'A hit asked for now waits for the next bar line. PLAYING reads 1 when it lands. VOICES leaves music out.',
+      line: 'A music hit waits for the next bar line. PLAYING reads 1 when it lands. VOICES does not count music.',
     },
   },
   {
@@ -191,7 +191,7 @@ export const GA_GENRES: readonly GaGenreCard[] = [
     emphasis: ['Sound sources that stay in the world', 'Zones that change', 'Many things that could sound at the same time'],
     demo: {
       actions: [{ type: 'scene', on: true }, { type: 'machine', id: 'generator-1', on: true }, { type: 'move', who: 'player', ...GA_DEMO_FAR_WEST }],
-      line: 'YOU stand far west. The fountain plays. The far generator is tracked, not played: one gray dashed ring.',
+      line: 'YOU stand far to the west. The fountain plays. The far generator is tracked, not played: one gray dashed ring.',
     },
   },
   {

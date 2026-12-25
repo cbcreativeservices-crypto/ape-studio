@@ -104,7 +104,7 @@ const DETUNES = [
 ] as const;
 
 const INTRO =
-  'A virtual harmonograph: two damped oscillations drive the pen. Simple integer ' +
+  'A virtual harmonograph: two pendulums move the pen, and their swings slowly die away. Simple whole-number ' +
   'frequency ratios draw stable closed figures — and those same ratios are the musical ' +
   'intervals. Lock a ratio, watch the figure, and hear the interval it draws.';
 
@@ -442,7 +442,7 @@ export function HarmonographLabScreen() {
       title="HARMONOGRAPH LAB"
       subtitle="Frequency Ratios · Intervals · Beating"
       intro={INTRO}
-      exploreCaption="Lock a ratio and watch the figure — then detune slightly and watch it precess: that drift is beating."
+      exploreCaption="Lock a ratio and watch the figure — then detune slightly and watch it slowly turn (precess). That drift is a picture of beating."
       // Screen Guide (owner 2026-10-31): the ⓘ explains EXPLORE, LEARN and CHECK.
       // A CONCEPT lab — a drawing from the equations, no live mic, no real-world
       // measurement (the -20 dBFS output is labelled uncalibrated) — so the
@@ -563,7 +563,7 @@ export function HarmonographLabScreen() {
             // 2026-08-23: platform rotation is a separate control).
             kind: 'fader' as const,
             id: 'plat',
-            locked: rotary ? undefined : 'LATERAL keeps the paper still. Pick ROTARY in SHAPE to swing it',
+            locked: rotary ? undefined : 'LATERAL keeps the paper still. Pick ROTARY in SHAPE to swing it.',
             label: 'PLAT',
             value: platPosFromFreq(hz3),
             onChange: (v: number) => setN3(platFreqFromPos(v) / BASE_F0),
@@ -692,9 +692,9 @@ export function HarmonographLabScreen() {
           {isExact
             ? `A clean ${ratio.label} ratio (${ratio.interval.toLowerCase()}) — the pendulums repeat together and the figure closes.`
             : detuneActs
-              ? `Detuned +${detune * 100}% — the near-miss never closes; the slow precession is the picture of beating.`
+              ? `Detuned +${detune * 100}% — the figure never closes. It slowly turns instead (precession), and that is what beating looks like.`
               : ratioExact && !platSimple
-                ? `A clean ${ratio.label} ratio between the arms, but PLAT is only in a complex ratio with OSC 2 — the figure takes many swings to repeat, so it does not close within one drawing.`
+                ? `A clean ${ratio.label} ratio between the arms, but PLAT and OSC 2 are not in a simple ratio — the figure takes many swings to repeat, so it does not close within one drawing.`
                 : matched
                   ? `Near ${ratio.label} (${ratio.interval.toLowerCase()}) but not exact — the figure slowly precesses and never quite closes. Tap the ${ratio.label} chip in TUNE to set it exactly.`
                   : `Between simple ratios — the figure precesses and never quite closes, just like a slight detune.`}
@@ -714,7 +714,7 @@ export function HarmonographLabScreen() {
           The machine runs at the true frequency you set (0.5–10 Hz): 1 Hz is one full swing per
           second. Around 0.5–1 Hz you’re at real harmonograph pendulum speeds — slow enough to watch
           every swing. Push toward 10 Hz and the arms blur; the drawing fills in fast. In ROTARY the paper platform is a third pendulum with its own speed — the PLAT
-          lane; tiny platform detunes are what make the rose-shaped figure precess.
+          fader; a tiny detune of the platform is what makes the rose-shaped figure precess.
         </Text>
       </View>
 
@@ -726,7 +726,7 @@ export function HarmonographLabScreen() {
           <>
             <Text style={styles.caption}>
               {`The pendulums swing below hearing (${fmtHz(hz1)} : ${fmtHz(hz2)}), so PLAY (header ▶) raises BOTH by the same factor into hearing range — ` +
-                `${pairHz(soundNow.fL)} Hz on LEFT, ${pairHz(soundNow.fR)} Hz on RIGHT, hard-panned stereo. The exact ratio the machine is drawing` +
+                `${pairHz(soundNow.fL)} Hz on LEFT, ${pairHz(soundNow.fR)} Hz on RIGHT, hard-panned stereo. This is the exact ratio the machine is drawing` +
                 // Two PURE tones beat only when they sit a few Hz apart (a
                 // detuned unison: 220 vs 222.2 Hz → 2.2 beats a second; up near
                 // 20 Hz apart it is a fast flutter, so no "slow"). A detuned
@@ -734,12 +734,12 @@ export function HarmonographLabScreen() {
                 // about 51 cents out of tune, and only the FIGURE drifts (D42).
                 (detune !== 0 && !rotary
                   ? beatNear
-                    ? `, detune included: the two tones sit ${beatGapHz} Hz apart, so the wah-wah you hear is BEATING — the same drift the figure shows as precession.`
+                    ? `, detune included: the two tones sit ${beatGapHz} Hz apart. When speakers mix them in the air, the wah-wah you hear is BEATING — the same drift the figure shows as precession. On headphones each ear gets only one tone, so the beating is much fainter.`
                     : matched
                       ? `, detune included: the ${matched.interval.toLowerCase()} sounds out of tune. The figure shows that near-miss as a slow drift (precession).`
                       : `, detune included — a custom ratio, between the simple intervals; the figure drifts and never quite closes.`
                   : matched
-                    ? ` — a ${matched.interval.toLowerCase()}.`
+                    ? ` — the ${matched.interval.toLowerCase()}.`
                     : ` — a custom ratio, between the simple intervals; the figure drifts and never quite closes.`)}
             </Text>
             <Text style={styles.advisory}>
@@ -751,11 +751,11 @@ export function HarmonographLabScreen() {
             detune !== 0 ? (
               <Text style={styles.caption}>
                 Audio pauses under detune — the sound is built from exact whole-number harmonics, so a
-                detuned ratio cannot sound truthfully. Re-lock the ratio to play the interval.
+                detuned ratio cannot be played correctly. Re-lock the ratio to play the interval.
               </Text>
             ) : !matched ? (
               <Text style={styles.caption}>
-                A custom ratio has no exact interval to sound. Land on a clean ratio — tap a RATIO
+                A custom ratio has no exact interval to play. Land on a clean ratio — tap a RATIO
                 chip, or sweep an oscillator until the readouts name the interval — and PLAY plays
                 it.
               </Text>
@@ -764,7 +764,7 @@ export function HarmonographLabScreen() {
                 <Text style={styles.caption}>
                   {`The pendulums themselves are below hearing, so PLAY (header ▶) plays the ${ratio.label} ratio as sound` +
                     (stereoReady
-                      ? ` — HARD-PANNED STEREO, ${matched.n1 * BASE_F0} Hz on LEFT and ${matched.n2 * BASE_F0} Hz on RIGHT (harmonics ${matched.n1} & ${matched.n2} of ${BASE_F0} Hz). The same ratio the machine is drawing, as sound.`
+                      ? ` — HARD-PANNED STEREO, ${matched.n1 * BASE_F0} Hz on LEFT and ${matched.n2 * BASE_F0} Hz on RIGHT (harmonics ${matched.n1} & ${matched.n2} of ${BASE_F0} Hz). This is the same ratio the machine is drawing.`
                       : ` — harmonics ${matched.n1} and ${matched.n2} of ${BASE_F0} Hz, built by additive synthesis (${matched.n1 * BASE_F0} & ${matched.n2 * BASE_F0} Hz). Output ${GEN_LEVEL_DB} dBFS · uncalibrated.`)}
                 </Text>
                 <Text style={styles.advisory}>

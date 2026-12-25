@@ -58,7 +58,7 @@ export const STAGE2_DELIVER: StageDef = {
                 },
                 {
                   value: "mastered_program",
-                  label: "Mastered program or master"
+                  label: "Master (finished song or program)"
                 },
                 {
                   value: "instrumental",
@@ -151,7 +151,7 @@ export const STAGE2_DELIVER: StageDef = {
           fieldId: "clean_definition",
           label: "If a clean version is owed, what does clean mean here?",
           kind: "longText",
-          help: "Muted, reversed, replaced or re-recorded, which words, and by whose list. If the destination publishes its own standard, name it.",
+          help: "Write down which words must go, whose list you are using, and whether each word is muted, reversed, replaced or re-recorded. If the destination publishes its own standard, name it.",
           required: false
         },
         {
@@ -553,7 +553,7 @@ export const STAGE2_DELIVER: StageDef = {
           label: "Sync details",
           kind: "longText",
           showWhen: { field: "timecode_required", notEquals: ["no"] },
-          help: "What the audio must sync to, who owns the frame rate and sample rate on the picture side, and how sync is confirmed before the day.",
+          help: "What the audio must sync to, who sets the frame rate and sample rate on the picture side, and how sync is confirmed before the day.",
           required: false
         }
       ]
@@ -561,7 +561,7 @@ export const STAGE2_DELIVER: StageDef = {
     {
       sectionId: "destination",
       title: "Destination and Platform",
-      intro: "Where the work goes and how people will actually hear it. Each destination owns its own specification; your job is to obtain it, not to remember it.",
+      intro: "Where the work goes and how people will actually hear it. Each destination sets its own specification. Get a copy of it instead of working from memory.",
       fields: [
         {
           fieldId: "destination_list",
@@ -860,7 +860,7 @@ export const STAGE2_DELIVER: StageDef = {
             },
             {
               value: "schedule_slides",
-              label: "The delivery date moves by the same delay"
+              label: "The delivery date is delayed by the same number of days"
             },
             {
               value: "escalate",
@@ -894,7 +894,7 @@ export const STAGE2_DELIVER: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "No deliverables are defined. Is that intended?",
-      detail: "Without a list of what must be produced there is no specification to meet, no approval to seek and no moment at which the work is done. Everything in this stage hangs from this list.",
+      detail: "Without a list of what must be produced there is no specification to meet, no approval to seek and no moment at which the work is done. Everything in this stage depends on this list.",
       fixHint: "Add one row for each finished item you owe, including the ones the client assumes and has not mentioned."
     },
     {
@@ -937,7 +937,7 @@ export const STAGE2_DELIVER: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "The channel format does not match the destination",
-      detail: "A stereo file cannot drive an immersive installation, and a destination that only takes stereo cannot accept an immersive mix. Either way the mismatch is found by the person installing the file, after the mix room has been packed up.",
+      detail: "A stereo file cannot drive an immersive installation, and a destination that only takes stereo cannot accept an immersive mix. Either way, the mismatch is found by the person who loads the file at the destination, after the mix is finished.",
       fixHint: "Match the channel configuration of each deliverable to what its destination actually takes, and change the project format in stage 1 if that is where the error is.",
       needsLogic: true,
       logicIntent: "Fire when the stage 1 format is surround, immersive or binaural but every spec_table row is mono or stereo; when any spec_table row is surround, 7.1.4 or object-based but the stage 1 format is mono or stereo; or when a destination of type installation exists and no deliverable of type surround_mix or immersive_mix exists while the stage 1 format is not mono or stereo. Do not assume which destinations accept which formats; compare only what the user has recorded."
@@ -998,8 +998,8 @@ export const STAGE2_DELIVER: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Stems are owed but nobody has said which ones. Is that intended?",
-      detail: "Stems mean different things to different people, and the client may mean multitracks. A stem set built to the wrong definition is a full re-export at best, and at worst a re-mix.",
-      fixHint: "List every stem by name and content, and confirm the list with the client before the mix is printed.",
+      detail: "Stems mean different things to different people, and the client may mean multitracks. A stem set built to the wrong definition means a full re-export at best, and a re-mix at worst.",
+      fixHint: "List every stem by name and content, and confirm the list with the client before the final mix is exported.",
       needsLogic: true,
       logicIntent: "Fire when a deliverable of type stems or isolated_tracks exists and stem_list is empty."
     },
@@ -1026,7 +1026,7 @@ export const STAGE2_DELIVER: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A deliverable has no technical specification. Is that intended?",
-      detail: "A deliverable without a specification will be made to whatever the engineer assumes, and assumed formats are the ones that come back. This is usually the social excerpt or the instrumental, the items nobody thought needed a spec.",
+      detail: "A deliverable without a specification will be made to whatever the engineer assumes, and files made that way are the ones that get rejected. The one with no specification is usually the social excerpt or the instrumental, because nobody thought it needed one.",
       fixHint: "Add a specification row for every deliverable, even when the values are copied from another row.",
       needsLogic: true,
       logicIntent: "Fire when the number of deliverable_list rows exceeds the number of spec_table rows, or when a deliverable name has no spec row whose spec_item matches it. Match names loosely; ccode decides how."
@@ -1041,7 +1041,7 @@ export const STAGE2_DELIVER: StageDef = {
       severity: "attention",
       kind: "conflict",
       title: "The final approver is not settled. Is that intended?",
-      detail: "A different name here from the brief, or two reviewers both marked as able to approve, means two people believe they have the final yes. The disagreement is discovered at delivery, by the engineer, who has no authority to settle it.",
+      detail: "If the name here is not the one in the brief, or two reviewers are both marked as able to approve, two people believe they have the final yes. The disagreement is discovered at delivery, by the engineer, who has no authority to settle it.",
       fixHint: "Make the approver here match the brief, and mark exactly one reviewer as able to give final approval. Everyone else gives notes.",
       needsLogic: true,
       logicIntent: "Fire when final_approver and the stage 1 approver are both set and do not match, or when more than one reviewers row has rev_can_approve set to yes. Match names loosely."
@@ -1082,7 +1082,7 @@ export const STAGE2_DELIVER: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "Nothing says what happens when approval is late. Is that intended?",
-      detail: "A reviewer who goes quiet for two weeks has either approved the work or stopped the schedule, and unless it was decided in advance, both of you will assume the version that suits you.",
+      detail: "When a reviewer goes quiet for two weeks, either the work counts as approved or the schedule stops. Unless you agree in advance which one it is, you and the reviewer will each assume the answer that suits you.",
       fixHint: "Choose what a missed review deadline means, write it into the agreement, and tell every reviewer.",
       needsLogic: true,
       logicIntent: "Fire when silence_means is empty or undecided."
@@ -1100,7 +1100,7 @@ export const STAGE2_DELIVER: StageDef = {
       severity: "attention",
       kind: "conflict",
       title: "The deadlines are in the wrong order",
-      detail: "A review deadline after the delivery date, or a delivery date after the project's completion date, is a schedule that can only be met by skipping the review. That is what will happen, and the notes will arrive after the work is public.",
+      detail: "If a review deadline falls after the delivery date, or a delivery date falls after the project's completion date, the schedule can only be met by skipping the review. That is what will happen, and the notes will arrive after the work is public.",
       fixHint: "Put every review deadline before the delivery date it protects, and every delivery date on or before the project completion date. If they do not fit, reduce the rounds or move the completion date.",
       needsLogic: true,
       logicIntent: "Fire when any reviewer response deadline is later than any deliverable due date or spec deadline; when any deliverable due date or spec deadline is later than the stage 1 target date; or when review_rounds multiplied by review_period, counted back from the earliest delivery date, lands before today. Compare only dates the user has entered."
@@ -1212,6 +1212,6 @@ export const STAGE2_DELIVER: StageDef = {
       "deliver.silence_means": "undecided"
     },
     passWhen: "The immersive deliverable's channel configuration is no longer stereo; a specification row exists for every deliverable, including the radio edit and the social clips; the clean version has a written definition and a named decider; each destination's specification is marked obtained or requested with a location recorded; a single named final approver replaces ‘the board’; a review deadline is set that falls before the delivery date rather than after the launch; and the late-approval outcome is chosen.",
-    debrief: "The client's email was normal. Almost every request arrives like this, with the contradictions hidden inside ordinary words: a stereo file for an immersive room, a clean edit with no standard, approval from a group after the thing is already public. Notice that none of the fixes needed you to know more about audio than the client does. They needed you to ask before saying yes. The specification belongs to the destination, and the definition of done belongs to one named person; your job at this stage is to obtain both in writing."
+    debrief: "The client's email was normal. Almost every request arrives like this, with the gaps and contradictions hidden inside ordinary words: an immersive version with nothing said about its channels, a clean edit with no standard, approval from a group after the thing is already public. Notice that none of the fixes needed you to know more about audio than the client does. They needed you to ask before saying yes. The destination sets the specification, and one named person decides what counts as done; your job at this stage is to obtain both in writing."
   }
 };

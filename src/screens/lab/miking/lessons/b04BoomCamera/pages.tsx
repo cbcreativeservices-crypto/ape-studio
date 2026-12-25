@@ -69,7 +69,7 @@ const CUES: readonly { id: Cue; label: string; blurb: string }[] = [
   { id: 'B', label: 'At the interviewer', blurb: 'Cued to the interviewer’s mouth for their question.' },
 ];
 const PATTERNS: readonly { id: PatternId; label: string; blurb: string }[] = [
-  { id: 'supercardioid', label: 'Short shotgun', blurb: 'Drawn as a supercardioid: narrower at higher frequencies (a simplified picture).' },
+  { id: 'supercardioid', label: 'Short shotgun', blurb: 'Drawn as a supercardioid (a simplified picture). A real shotgun gets narrower at higher frequencies.' },
   { id: 'hypercardioid', label: 'Compact hypercardioid', blurb: 'A textbook hypercardioid.' },
 ];
 
@@ -180,7 +180,7 @@ function useTwoTalkerStep(): MikingStep {
         <Card>
           <Point title={`CUED ${cue === 'A' ? 'TO THE TALKER' : cue === 'B' ? 'TO THE INTERVIEWER' : 'BETWEEN THEM'}`}>{`The talker is ${deg5(a.th)} off the mic’s axis, ${cm(a.d)} away; the interviewer ${deg5(b.th)} off, ${cm(b.d)} away. ${Math.abs(diff) < 1 ? 'The two voices arrive about even' : `The ${diff > 0 ? 'talker' : 'interviewer'} is about ${Math.abs(diff).toFixed(0)} dB stronger`} on this simplified pattern. From one mouth to the other the boom swings about ${deg5(swing)}.`}</Point>
         </Card>
-        {seen.size === 3 ? <Note tone="ok">One narrow boom aimed at one talker hears the other well off its axis — duller and quieter. Cue the boom before each turn to speak; for overlapping talk or a very wide shot, give each person their own mic and test the program.</Note> : null}
+        {seen.size === 3 ? <Note tone="ok">When a narrow boom is aimed at one talker, the other talker is well off its axis and sounds duller and quieter. Cue the boom before each turn to speak; for overlapping talk or a very wide shot, give each person their own mic and test the program.</Note> : null}
         <Body>Cue smoothly, from the script or the interview’s plan, and avoid sweeping across a loud background on the way. Listen to the room along the mic’s axis behind each talker too.</Body>
       </>
     ),
@@ -211,7 +211,7 @@ function useTools() {
       subject: 'A talker standing',
       looking: 'Side view · the talker, the camera and its frame · from above in the corner',
       prompt: 'Switch SHOT: close, then wide. Then bring the BOOM from below and from the side. Which is closest — and where is the camera’s own mic?',
-      done: 'The boom goes as close as the picture allows: the wider the shot, the farther it must stay. Above is the usual first place; below and beside are for when the shot or the light rule it out. The camera’s mic is always as far as the camera — moved back, it went back too.',
+      done: 'The boom goes as close as the picture allows: the wider the shot, the farther it must stay. Above is the usual first place; below and beside are for when the shot or the light rule it out. The camera’s mic is always as far away as the camera: when the camera moved back, the mic went back too.',
     },
   });
   const turn = useBodyTurnStep({
@@ -231,7 +231,7 @@ function useTools() {
       subject: 'a talker with a boom above and a lav on the chest',
       looking: 'From above · the talker, the boom above, a lav on the chest · the side in the corner',
       prompt: 'TURN the head both ways and LOOK down, with the boom held still. Switch MIC: which one drifts off the mouth?',
-      done: 'Held still, the boom drifts off the turning mouth — so the operator re-aims it through the whole line, rehearsed. The lav keeps its place on the chest, but never was on the mouth’s axis. Two perspectives: kept on separate tracks, the program chooses.',
+      done: 'Held still, the boom drifts off the turning mouth — so the operator rehearses the move and keeps re-aiming the boom while the talker speaks. The lav keeps its place on the chest, but it was never on the mouth’s axis. These are two perspectives: keep them on separate tracks, and choose one for the program.',
     },
   });
   const two = useTwoTalkerStep();
@@ -243,7 +243,7 @@ const B04Sound = makeBroadcastSound({
   jacket: true,
   who: 'presenter',
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a boom above and in front hears them; when the talker turns away from it, or the mic is beside the frame, it hears a duller voice. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: a boom above and in front hears them; when the talker turns away from it, or the mic is beside the frame, it hears a duller voice. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice or a shotgun: how a real talker sounds depends on the voice, the mic, the room and the distance. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -292,13 +292,13 @@ const B04Setting = makeBroadcastSetting({
       ],
       words: {
         looking: 'A signal-flow drawing · the mics, the mixer, where each one goes',
-        prompt: 'TRACE each source. Then sum the lav into the program, and the camera’s mic — read what goes wrong.',
-        done: 'The boom on air; the lav and the camera’s mic each on its own track as a fallback and a reference; the producer in the earpiece only. One voice, one mic in the program.',
+        prompt: 'TRACE each source. Then sum the lav into the program, do the same with the camera’s mic, and read what goes wrong.',
+        done: 'The boom is on air. The lav is on its own track as a fallback, and the camera’s mic is on its own track as a reference. The producer is in the earpiece only. One voice, one mic in the program.',
       },
       points: [
-        { title: 'ONE MIC ON AIR PER VOICE', text: 'A boom and a lav on one talker hear the voice at two times: summed, it combs. Choose the intended feed; keep the other on its own track. A delay added by guesswork is not a cure — it lines up one position, and people move.' },
+        { title: 'ONE MIC ON AIR PER VOICE', text: 'A boom and a lav on one talker hear the voice at two slightly different times. When the two are summed, some frequencies cancel (comb filtering). Choose the intended feed; keep the other on its own track. A delay added by guesswork is not a cure — it lines up one position, and people move.' },
         { title: 'WHICH MIC IS LIVE', text: 'After every switch, confirm which mic is actually on air — and what goes to the program, the recorder, the earpiece and any PA.' },
-        { title: 'THE CAMERA’S INPUT', text: 'Check the camera mic’s power, its connector, mic or line level, and the camera’s automatic gain — a tested manual setting where you can. Monitor on headphones and play back what was recorded.' },
+        { title: 'THE CAMERA’S INPUT', text: 'Check the camera mic’s power, its connector, mic or line level, and the camera’s automatic gain. Use a tested manual setting where you can. Monitor on headphones and play back what was recorded.' },
       ],
     }),
 });

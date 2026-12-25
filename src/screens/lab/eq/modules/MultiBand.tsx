@@ -447,7 +447,7 @@ export function MultiBandModule(p: EqModuleComponentProps) {
     >
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
-          Real EQs run several filters at once — and the filters INTERACT. The thin colored curves are each band alone; the bold curve is what they produce TOGETHER. Drag a node right on the glass: sideways = frequency, up/down = gain. The BAND tray picks (and switches on) a band; its FREQ, GAIN and Q ride the fader.
+          Real EQs run several filters at once — and the filters INTERACT. The thin colored curves are each band alone; the bold curve is what they produce TOGETHER. Drag a band’s dot on the graph: sideways = frequency, up/down = gain. Open BAND to pick a band and switch it on or off; then set its FREQ, GAIN and Q with the fader.
         </GlossaryText>
 
         {!selBell && (
@@ -461,9 +461,9 @@ export function MultiBandModule(p: EqModuleComponentProps) {
         <EqAuditionBar bands={auditionBands} />
 
         <Text style={styles.caption}>
-          Overlap two boosts and the composite rises HIGHER than either band alone; stack a cut into
+          Overlap two boosts and the combined curve rises HIGHER than either band alone; stack a cut into
           a boost’s skirt (its sloped side) and they partly cancel. The combined curve — not any single band — is what
-          the signal experiences.
+          shapes the signal.
         </Text>
 
         {/* Retrieval (learning pass 2026-08-31) — NEW COPY, owner review. */}
@@ -471,7 +471,7 @@ export function MultiBandModule(p: EqModuleComponentProps) {
         <CheckQuestion
           onSolved={p.onDone}
           spec={{
-            question: 'Two +6 dB bells are both centered at 1 kHz. What does the signal experience there?',
+            question: 'Two +6 dB bells are both centered at 1 kHz. How much gain does the signal get there?',
             options: [
               'More than +6 dB: the two add up',
               'Exactly +6 dB: the louder band wins',
@@ -479,7 +479,7 @@ export function MultiBandModule(p: EqModuleComponentProps) {
             ],
             correctIdx: 0,
             reveal:
-              'Band responses SUM. Where two boosts overlap, the composite rises above either one — which is how modest-looking bands quietly stack into an ugly bump. Read the combined curve, not the knobs.',
+              'Band responses SUM. Where two boosts overlap, the combined curve rises above either one — which is how modest-looking bands quietly stack into an ugly bump. Read the combined curve, not the knobs.',
             // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
             why: {
               1: 'Bands do not compete; each one acts on the sound. Watch the bold combined curve.',

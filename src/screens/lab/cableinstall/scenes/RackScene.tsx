@@ -156,7 +156,7 @@ const HIT: Record<string, { x: number; y: number; w: number; h: number; mx: numb
   'ri-9': { x: 118, y: -4, w: 112, h: 28, mx: 192, my: 13, where: 'Top cable entry' },
   'ri-4': { x: 40, y: 44, w: 190, h: 40, mx: 110, my: 57, where: 'Patch panel — designation strip' },
   'ri-13': { x: 230, y: 24, w: 70, h: 38, mx: 253, my: 44, where: 'Patch panel — port 22 and its cable' },
-  'ri-1': { x: 56, y: 18, w: 134, h: 26, mx: 124, my: 29, where: 'Horizontal duct at the top' },
+  'ri-1': { x: 56, y: 18, w: 134, h: 26, mx: 124, my: 29, where: 'Top horizontal manager' },
   'ri-8': { x: 0, y: 84, w: 58, h: 48, mx: 50, my: 100, where: 'Left rail at the switch' },
   'ri-2': { x: 180, y: 106, w: 120, h: 46, mx: 214, my: 133, where: 'DSP inputs 6–8' },
   'ri-12': { x: 0, y: 150, w: 100, h: 68, mx: 52, my: 188, where: 'Interface inputs → left manager' },
@@ -1693,26 +1693,26 @@ export function RackSvg({
 const D_OPTIONS: { title: string; body: string; verdict: string; ok: boolean }[] = [
   {
     title: 'STRIP THE RACK',
-    body: 'Unplug every cable in the rack so nothing is in the way, swap the switch, reconnect everything from memory.',
-    verdict: 'Every system in the rack just went down for one device — and reconnecting from memory is where mystery faults are born. The dressing made this unnecessary.',
+    body: 'Unplug every cable in the rack so nothing is in the way, swap the switch, and reconnect everything from memory.',
+    verdict: 'Every system in the rack just went down for one device, and reconnecting from memory causes faults that are hard to find. With good dressing, none of this is necessary.',
     ok: false,
   },
   {
     title: 'CUT THE DRESSING',
-    body: 'Cut every tie and strap so the looms fall free, dig the switch out, tidy it all up later.',
-    verdict: 'One swap just destroyed the whole rack’s dressing — hours of rework, and every disturbed connection becomes a new suspect. Restraints come off selectively, never wholesale.',
+    body: 'Cut every tie and strap so the looms fall free, dig the switch out, and tidy it all up later.',
+    verdict: 'One swap just destroyed the whole rack’s dressing. That means hours of rework, and every connection you disturbed could now have a fault. Remove only the restraints you need to, never all of them.',
     ok: false,
   },
   {
     title: 'USE THE DRESSING',
-    body: 'Identify the switch’s own cables by their labels, unplug only those, take up their service slack from the managers, slide the switch out.',
-    verdict: 'Labels identify its cables, the managers keep every other loom in place, and the intentional slack lets this one unit move. Unrelated equipment never notices.',
+    body: 'Identify the switch’s own cables by their labels, unplug only those, pull their service slack out of the managers, and slide the switch out.',
+    verdict: 'Labels identify the switch’s cables, the managers keep every other loom in place, and the intentional slack lets this one unit move. Unrelated equipment keeps running.',
     ok: true,
   },
   {
     title: 'FORCE IT',
     body: 'Leave everything connected and muscle the switch out past the dressed looms — cable flexes, it will be fine.',
-    verdict: 'A dressed loom has almost no spare length — terminations and connectors tear, often unseen. Forcing gear past the dressing damages the exact cables that still work.',
+    verdict: 'The looms are tied in place, so forcing the switch past them tears terminations and connectors, often where you cannot see it. You end up damaging cables that were working fine.',
     ok: false,
   },
 ];
@@ -1725,8 +1725,8 @@ const PRINCIPLES: { text: string; ruleId?: string }[] = [
   { text: 'Power and signal routes follow the project’s plan' },
   { text: 'Airflow beats aesthetics — intakes and exhausts stay clear', ruleId: 'rack-airflow' },
   { text: 'Labels are readable where the technician actually stands' },
-  { text: 'Excess is intentional slack in managers — never a coil stuffed in a bay', ruleId: 'rack-excess' },
-  { text: 'Dressing is not maximum tightness — real cable needs natural bends', ruleId: 'rack-not-max-tight' },
+  { text: 'Extra cable is stored as planned slack in the managers — never as a coil stuffed in a bay', ruleId: 'rack-excess' },
+  { text: 'Well dressed does not mean as tight as possible — real cable needs natural bends', ruleId: 'rack-not-max-tight' },
 ];
 
 type Phase = 'a' | 'b' | 'c' | 'd';
@@ -1916,7 +1916,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
     AccessibilityInfo.announceForAccessibility(`Found: ${issue.label}.`);
     if (nx.size >= REQUIRED_FINDS && !aDone) {
       setADone(true);
-      announceComplete('Phase A complete — the rack is condemned. Dressing unlocked.');
+      announceComplete('Phase A complete — the rack is rejected. Phase B, Dress, is unlocked.');
     }
   };
   const onMissTap = () => {
@@ -1945,7 +1945,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
         }
       } else {
         AccessibilityInfo.announceForAccessibility(
-          `${wrong.length} ${wrong.length === 1 ? 'group is' : 'groups are'} off the plan — reassign until it matches.`,
+          `${wrong.length} ${wrong.length === 1 ? 'group is' : 'groups are'} off the plan — reassign until every group matches.`,
         );
       }
     }
@@ -1971,9 +1971,9 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
     const g = CI_RACK_GROUPS.find((x) => x.id === gId);
     if (!g) return '';
     const z = assigns[g.id];
-    if (z === 'z-entry') return `${g.name}: every loom passes the entry — its dressing home is a vertical manager.`;
-    if (z === 'z-hmgr') return `${g.name}: the horizontal manager organizes the patch-field row, not trunk groups.`;
-    return `${g.name}: this project’s plan dresses it down the ${g.zoneId === 'z-left' ? 'LEFT (signal-class)' : 'RIGHT (power / high-current)'} manager.`;
+    if (z === 'z-entry') return `${g.name}: every cable group passes through the top entry. This one belongs in a vertical manager.`;
+    if (z === 'z-hmgr') return `${g.name}: the horizontal manager is for the patch panel row, not for a whole cable group.`;
+    return `${g.name}: this project’s plan puts it in the ${g.zoneId === 'z-left' ? 'LEFT (signal-class)' : 'RIGHT (power / high-current)'} manager.`;
   };
 
   /* ── Phase C handlers ── */
@@ -1983,7 +1983,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
     if (replaced || cSel?.ok) return;
     if (n === 7) {
       setCSel({ jack: 7, ok: true });
-      AccessibilityInfo.announceForAccessibility('Input 7 selected. One cable highlights end to end: labeled A-007 at DSP input 7, along the analog harness, up the left manager, labeled A-007 again where it enters the rack. Everything else dims.');
+      AccessibilityInfo.announceForAccessibility('Input 7 selected. One cable is highlighted from end to end. It is labeled A-007 at DSP input 7, runs along the analog harness and up the left manager, and is labeled A-007 again where it enters the rack. Everything else is dimmed.');
     } else {
       wrongJacks.current += 1;
       setWrongGen((g) => g + 1);
@@ -1995,7 +1995,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
     setReplaced(true);
     if (!cDone) {
       setCDone(true);
-      announceComplete('Phase C complete — a thirty-second swap with zero collateral.');
+      announceComplete('Phase C complete — a thirty-second swap with nothing else disturbed.');
     }
   };
 
@@ -2136,17 +2136,17 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
 
       {/* ═══════════ PHASE A — inspect the bad rack ═══════════ */}
       {phase === 'a' ? (
-        <CiSection title="PHASE A — INSPECT: CONDEMN THIS RACK">
+        <CiSection title="PHASE A — INSPECT: FIND WHAT IS WRONG">
           <Text style={styles.lead}>
-            {'A contractor calls this rack "finished." Rear view. Document at least '}
+            {'A contractor calls this rack "finished." You are looking at it from the rear. Document at least '}
             {REQUIRED_FINDS}
-            {' problems before you sign anything — amber rings mark places to inspect: tap what’s wrong, or open the suspect list and inspect location by location.'}
+            {' problems before you sign anything. Amber rings mark places to inspect. Tap what’s wrong, or open the suspect list and check one location at a time.'}
           </Text>
           <ExpandableFigure
             width={width}
             aspect={VB_W / VB_H}
             title="RACK"
-            badge="Tap what is wrong — every marker works at every zoom."
+            badge="Tap what is wrong — you can zoom in for a closer look."
             render={(fw) => (
               <View style={{ width: fw, height: Math.round((fw * VB_H) / VB_W) }}>
                 <View
@@ -2202,7 +2202,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
           {missNote ? (
             <Appear>
               <Text style={styles.missNote}>
-                {'Nothing documented right there — inspect where cable meets gear: jacks, rails, vents, entries and label points.'}
+                {'There is no problem to record at that spot — look where cable meets gear: jacks, rails, vents, entries and label points.'}
               </Text>
             </Appear>
           ) : null}
@@ -2251,7 +2251,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
                 accessibilityRole="button"
                 accessibilityLabel="Continue to phase B, dress the rack"
               >
-                <Text style={styles.phaseNextText}>RACK CONDEMNED — NOW DRESS IT RIGHT ›</Text>
+                <Text style={styles.phaseNextText}>RACK REJECTED — NOW DRESS IT RIGHT ›</Text>
               </Pressable>
             </Appear>
           ) : null}
@@ -2284,7 +2284,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
             controls={bControls}
           />
           <Text style={styles.lead}>
-            {'Six cable groups arrive at the top entry. Pick a group, then pick where it dresses. Looms draw as you assign — reassign freely until the plan is satisfied.'}
+            {'Six cable groups arrive at the top entry. Pick a group, then pick where it goes. Each loom (a tied bundle of cables) is drawn as you assign it. Change any choice until every group matches the plan.'}
           </Text>
           {bControls}
           {wrongB != null ? (
@@ -2307,7 +2307,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
                 <RuleFeedback
                   ruleId="rack-power-signal-plan"
                   verdict="bad"
-                  short={`${wrongB.length} group${wrongB.length === 1 ? '' : 's'} off the plan — tap the flagged group and reassign it.`}
+                  short={`${wrongB.length} group${wrongB.length === 1 ? '' : 's'} off the plan — tap any group marked ✕ and reassign it.`}
                   openSources={openSources}
                 />
               </Appear>
@@ -2330,8 +2330,8 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
 
       {/* ═══════════ PHASE C — serviceability test ═══════════ */}
       {phase === 'c' ? (
-        <CiSection title="PHASE C — SERVICE: THE 30-SECOND SWAP">
-          <SpecCard text="WORK ORDER — DSP INPUT 7 reads dead at the console. Mute input 7, then identify that one cable end-to-end and replace it. Nothing else may be disturbed: the system is live." />
+        <CiSection title="PHASE C — SERVICE: SWAP ONE CABLE">
+          <SpecCard text="WORK ORDER — DSP INPUT 7 reads dead at the console. Mute input 7, then identify that one cable end to end and replace it. Nothing else may be disturbed: the system is live." />
           <ExpandableFigure
             width={width}
             aspect={VB_W / VB_H}
@@ -2381,7 +2381,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
                 <View style={styles.traceCard}>
                   <Text style={styles.traceHead}>TRACED — ONE CABLE, END TO END</Text>
                   <Text style={styles.traceBody}>
-                    {'A-007 where the line enters the rack → the left manager → the analog harness → A-007 again at DSP INPUT 7 (and at the stage-box end). Everything else stays exactly where the plan put it.'}
+                    {'The cable is labeled A-007 where it enters the rack. It runs down the left manager and along the analog harness, and it is labeled A-007 again at DSP INPUT 7 (and at the stage-box end). Everything else stays exactly where the plan put it.'}
                   </Text>
                 </View>
               </Appear>
@@ -2401,14 +2401,14 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
                   <Appear>
                     <VerdictBanner
                       verdict="correct"
-                      text="Cable identified, slack taken from the manager, replaced, records updated. Elapsed: about thirty seconds — with the rest of the system live."
+                      text="You identified the cable, took slack from the manager, replaced the cable and updated the records in about thirty seconds, while the rest of the system stayed live."
                     />
                   </Appear>
                   <Appear delay={CI_MOTION.quick}>
                     <RuleFeedback
                       ruleId="label-both-ends"
                       verdict="good"
-                      short="Labels at both ends plus a planned path made the trace instant — identification is what the dressing bought you."
+                      short="Labels at both ends and a planned path made the trace instant. That is what good dressing gives you."
                       openSources={openSources}
                     />
                   </Appear>
@@ -2419,7 +2419,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
                     <View style={{ flex: 1, gap: 4 }}>
                       <Text style={styles.beforeHead}>THE SAME JOB, BEFORE</Text>
                       <Text style={styles.beforeBody}>
-                        {'Unlabeled identical cables, classes interleaved, zero slack: you’d be tugging lines and guessing — on a live system. The dressing IS what made this thirty seconds.'}
+                        {'The cables looked identical, with no labels and no slack, and power and signal were mixed together. You’d be tugging on lines and guessing, on a live system. The dressing is what made this job quick.'}
                       </Text>
                     </View>
                   </Appear>
@@ -2468,7 +2468,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
                 <RuleFeedback
                   ruleId="rack-service-access"
                   verdict="good"
-                  short="Dress for the service call: labels identify, managers hold, slack lets the gear slide out for service — one device out, nothing else touched."
+                  short="Dress a rack so it can be serviced. Labels tell you which cables to unplug, managers hold the rest in place, and slack lets one device slide out while nothing else is touched."
                   openSources={openSources}
                 />
               ) : null}
@@ -2479,7 +2479,7 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
 
       {/* The lab's one cable-class color key, below the work (CI-01). */}
       <CollapsibleSection title="COLOR KEY · TEACHING COLORS" startOpen={false}>
-        <Text style={styles.tintNote}>{`Training visualization: the cable-class colors are a teaching language only; field cable colors vary. ${CI_CLASS_KEY}.`}</Text>
+        <Text style={styles.tintNote}>{`Training visualization: the cable colors are only for teaching; field cable colors vary. ${CI_CLASS_KEY}.`}</Text>
       </CollapsibleSection>
 
       {/* ═══════════ close: principles + completion ═══════════ */}
@@ -2487,12 +2487,12 @@ export function RackScene({ width, completed, onComplete, openSources }: CiModul
         <View style={{ gap: 10 }}>
           <Appear>
             <View style={styles.doneBanner}>
-              <Text style={styles.doneText}>✓ STAGE COMPLETE — CONDEMNED IT, DRESSED IT, PROVED IT.</Text>
+              <Text style={styles.doneText}>✓ STAGE COMPLETE — YOU INSPECTED, DRESSED AND TESTED THE RACK.</Text>
             </View>
           </Appear>
           <Appear delay={CI_MOTION.quick}>
             <View style={styles.prinCard}>
-              <Text style={styles.prinHead}>WHAT A DRESSED RACK HOLDS TRUE</Text>
+              <Text style={styles.prinHead}>WHAT IS TRUE OF A WELL-DRESSED RACK</Text>
               {PRINCIPLES.map((p, pi) => {
                 const rule = p.ruleId ? ruleFor(p.ruleId) : null;
                 return (

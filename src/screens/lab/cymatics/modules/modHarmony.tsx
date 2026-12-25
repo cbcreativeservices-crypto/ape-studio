@@ -69,8 +69,8 @@ const RATIOS: Ratio[] = [
 type ViewId = 'waves' | 'lissajous' | 'spectrum';
 const VIEWS: { id: ViewId; label: string; short: string; blurb: string }[] = [
   { id: 'waves', label: 'Wave addition', short: 'Waves', blurb: 'A, B and A + B, sines added point by point. A locked ratio repeats exactly. A detuned pair is drawn over about two and a half beats: across that window the shape of A + B drifts and comes back — near unison it swells and cancels. That drift IS the beat.' },
-  { id: 'lissajous', label: 'Lissajous figure', short: 'Lissa', blurb: 'x = A, y = B. A locked ratio closes into a stable figure. A detuned pair never quite closes and keeps turning — drawn at a steady pace to watch, not at the real rate; the real rate is the BEAT readout.' },
-  { id: 'spectrum', label: 'Spectrum', short: 'Spec', blurb: 'Two lines, nothing else. Consonance is a relationship between the lines — and a beat adds no line.' },
+  { id: 'lissajous', label: 'Lissajous figure', short: 'Lissa', blurb: 'Tone A moves the trace left and right, and tone B moves it up and down. A locked ratio closes into a stable figure. A detuned pair never quite closes, so the figure keeps turning. It turns at a steady pace that is easy to watch; the BEAT readout gives the real speed.' },
+  { id: 'spectrum', label: 'Spectrum', short: 'Spec', blurb: 'There are only two lines, one for each tone. Whether the pair sounds consonant (smooth together) depends on the ratio between them, and a beat does not add a line.' },
 ];
 
 function ratioPayload(f0: number, n1: number, n2: number): number[] {
@@ -359,7 +359,7 @@ export function HarmonyModule({ help, focused }: CymaticsModuleProps) {
       label: 'BASE',
       value: posFromB(base),
       onChange: (v) => setBase(Math.round(bFromPos(v))),
-      format: () => `${formatHz(base)} · ${nearestNote(base).label} — both tones climb, the figure stays`,
+      format: () => `${formatHz(base)} · ${nearestNote(base).label} — both tones move, the figure stays`,
       formatShort: () => `${Math.round(base)}Hz`,
       home: posFromB(110),
       helpKey: 'ratio',
@@ -376,7 +376,7 @@ export function HarmonyModule({ help, focused }: CymaticsModuleProps) {
         const t = Math.max(0, Math.min(1, v));
         setDetune(Math.round(t * t * DETUNE_MAX * 1e5) / 1e5);
       },
-      format: () => (detune > DETUNE_LOCK ? `+${(detune * 100).toFixed(2)} % on B → beats at ${beatHz.toFixed(2)} Hz` : 'locked — no beats'),
+      format: () => (detune > DETUNE_LOCK ? `+${(detune * 100).toFixed(2)}% on B: beats at ${beatHz.toFixed(2)} Hz` : 'locked — no beats'),
       formatShort: () => (detune > DETUNE_LOCK ? `+${(detune * 100).toFixed(2)}%` : 'lock'),
       home: 0,
       helpKey: 'beats',
@@ -414,7 +414,7 @@ export function HarmonyModule({ help, focused }: CymaticsModuleProps) {
         ],
         stage: (w, h) =>
           view === 'waves' ? (
-            <WavesStage w={w} h={h} fA={fA} fB={fB} fSum={fSum} labels={[`A · ${formatHz(f1)}`, `B · ${formatHz(f2)}`, tone.detuned ? `A + B over ${beatWindow.toFixed(2)} s — the envelope is the beat` : 'A + B']} />
+            <WavesStage w={w} h={h} fA={fA} fB={fB} fSum={fSum} labels={[`A · ${formatHz(f1)}`, `B · ${formatHz(f2)}`, tone.detuned ? `A + B over ${beatWindow.toFixed(2)} s — the changing shape is the beat` : 'A + B']} />
           ) : view === 'lissajous' ? (
             <LissajousStage w={w} h={h} n1={ratio.n1} n2={ratio.n2} detune={detune} running={focused} />
           ) : (
@@ -422,20 +422,20 @@ export function HarmonyModule({ help, focused }: CymaticsModuleProps) {
           ),
         params,
       }}
-      caption="Ride BASE: both tones climb and the figure does not change — harmony is the ratio. Then ride DETUNE and watch the beat appear."
+      caption="Ride BASE: both tones move together and the figure does not change, because harmony depends on the ratio. Then ride DETUNE and watch the beat appear."
     >
       <Text style={P.body}>
-        Musical harmony is about <Text style={P.strong}>ratios</Text> between frequencies, not about any one frequency. Two tones at a small-integer
+        Musical harmony is about <Text style={P.strong}>ratios</Text> between frequencies, not about any one frequency. Two tones at a small whole-number
         ratio line up again and again; detune them slightly and they drift in and out of step — you hear that as <Text style={P.strong}>beats</Text>.
-        Simple ratios draw stable figures and, with rich tones, sound consonant; plate modes are a different subject (they are inharmonic), so the two are never mixed here.
+        Simple ratios draw stable figures and, with rich tones (tones that carry many harmonics), sound consonant; plate modes are a different subject (they are inharmonic), so the two are never mixed here.
       </Text>
       <Text style={P.caption}>
         {!tone.engineReady
           ? 'This sound can’t play on this device.'
           : tone.detuned
             ? tone.dualReady
-              ? 'PLAY: two free sines summed in one channel — the beats you see are the beats you hear.'
-              : 'A detuned pair is SHOWN only — this version of the app plays one locked pair at a time, not two free tones. Set DETUNE back to lock to hear the ratio.'
+              ? 'PLAY sounds two separate sine waves mixed into one channel, so the beats you see are the beats you hear.'
+              : 'A detuned pair is shown but not played, because this version of the app can only play locked pairs. Set DETUNE back to lock to hear the ratio.'
             : tone.additiveReady
               ? `PLAY sounds the pair EXACTLY: harmonics ${ratio.n1} and ${ratio.n2} of ${formatHz(base)}, built by additive synthesis.`
               : 'The locked ratios can’t be played on this device.'}
@@ -447,20 +447,20 @@ export function HarmonyModule({ help, focused }: CymaticsModuleProps) {
             Beat frequency = |{ratio.n1} × f₂ − {ratio.n2} × f₁| = {beatHz.toFixed(1)} Hz
           </Text>
           <Text style={P.body}>
-            These two tones are a whole interval apart, so they do not beat the way a near-unison pair does — |f₂ − f₁| is the gap between
-            their pitches, not a rate. Two pure sines have no extra partials to line up. Instead, as B drifts off the ratio, the
-            {' '}<Text style={P.strong}>shape of their summed wave</Text> slowly cycles {beatHz.toFixed(1)} times a second. You hear a faint, slow
-            throb, not loud then silent. With rich tones, partial {ratio.n2} of A and partial {ratio.n1} of B really do sit on one frequency and
+            At 1 : 1 the two tones are close to unison and beat plainly: loud, then silent, again and again. At every other ratio here they are an interval apart, so |f₂ − f₁| is the gap between
+            their frequencies, not the beat rate. At those ratios, two pure sines have no extra partials to line up. Instead, as B drifts off the ratio, the
+            {' '}<Text style={P.strong}>shape of their summed wave</Text> cycles {beatHz.toFixed(1)} times a second. When that number is small, you hear a faint, slow
+            throb, not loud then silent. With rich tones, partial {ratio.n2} of A and partial {ratio.n1} of B land almost on the same frequency, so they
             beat at this rate. A beat is a slow swell; it is
-            {' '}<Text style={P.strong}>not</Text> a third tone (that needs a nonlinear element). Tuners use exactly this: zero beats = in tune.
+            {' '}<Text style={P.strong}>not</Text> a third tone (that needs a nonlinear element). People who tune instruments listen for exactly this: when the beats stop, the interval is in tune.
           </Text>
         </View>
       ) : null}
       <Text style={P.h}>DRIVE THE SIMULATION</Text>
       <Text style={P.body}>
-        A linear plate driven by two tones simply superposes both responses — each tone finds (or fails to find) its own mode. In the Plate
-        Studio, DRIVE › SECOND TONE adds a 2:1, 3:2 or 4:3 partner; in the Liquid Studio a second frequency is how the
-        “superlattice” patterns and, at other settings, quasiperiodic patterns are made.
+        When two tones drive the plate, it responds to each one, and the two motions add together. Each tone may or may not land on a mode. In the Plate
+        Studio, DRIVE › SECOND TONE adds a 2:1, 3:2 or 4:3 partner; in the Liquid Studio, a second frequency makes the
+        “superlattice” patterns (a larger pattern built on a smaller one) and, at other settings, quasiperiodic patterns (ordered, but never exactly repeating).
       </Text>
       <View style={P.chips}>
         <LabChip label="Plate studio · second tone ›" selected={false} onPress={() => goToCymatics(navigation, 'CymaticsPlateStudio', {})} />

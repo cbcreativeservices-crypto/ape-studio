@@ -141,7 +141,7 @@ export function cMixSpoken(s: GaState, selected?: string, t: number = s.t): stri
     if (m.silenced === 'mute') return `${name}: muted`;
     if (m.silenced === 'solo') return `${name}: silent, because another bus is soloed`;
     const level = m.db == null ? 'nothing playing' : `computed level ${cDbWord(m.db)}`;
-    return `${name}: ${level}, fader ${cDbWord(m.faderDb)}${m.solo ? ', soloed' : ''}${m.duckDb <= -0.5 ? `, ducked ${cDbWord(m.duckDb)}` : ''}${m.bus === selected ? ', the bus on the BUS key' : ''}`;
+    return `${name}: ${level}, fader ${cDbWord(m.faderDb)}${m.solo ? ', soloed' : ''}${m.duckDb <= -0.5 ? `, ducked ${cDbWord(m.duckDb)}` : ''}${m.bus === selected ? ', the bus chosen with the BUS key' : ''}`;
   });
   return `Bus meters. Levels are computed by the scene, not measured. ${parts.join('. ')}.`;
 }

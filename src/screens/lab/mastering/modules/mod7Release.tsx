@@ -37,7 +37,7 @@ export function Mod7Release({ onAnswered }: ModuleProps) {
           key: 'contexts', title: 'Delivery contexts', kind: 'LEARN', layout: 'read',
           body: (
             <>
-              <Body>Every destination has its own CURRENT requirements and every client has a request. Five briefs, five different deliveries — the facts, the labeled examples and the checklist for each are on the next page, beside the sheet.</Body>
+              <Body>Every destination has its own CURRENT requirements and every client has their own request. These five briefs need five different deliveries. The facts, the labeled examples and the checklist for each are on the next page, beside the sheet.</Body>
               {DESTINATIONS.map((d) => (
                 <Card key={d.id}>
                   <Point title={d.name}>{d.brief}</Point>
@@ -78,7 +78,7 @@ export function Mod7Release({ onAnswered }: ModuleProps) {
           },
           well: (
             <>
-              <Body>Ride DESTINATION, read the sample brief, then open CONFIRM and check each line as something you would verify before exporting. The sheet on the display fills in as you go — every destination has its own list. FACTS are facts; EXAMPLES are labeled as examples to verify against the destination's current specification — they are not the rule.</Body>
+              <Body>Ride DESTINATION, read the sample brief, then open CONFIRM and check each line as something you would verify before exporting. The sheet on the display fills in as you go — every destination has its own list. Lines marked FACT rarely change. Lines marked EXAMPLE are only samples, not the rule, so verify them against the destination's current specification.</Body>
               <Card tone="accent">
                 <Point title={dest.name}>{dest.brief}</Point>
                 {dest.facts.map((f) => <Body key={f}>• FACT — {f}</Body>)}
@@ -98,7 +98,7 @@ export function Mod7Release({ onAnswered }: ModuleProps) {
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
                 <Body>• Streaming, CD, vinyl, broadcast/picture and alternate versions each have their own current requirements.</Body>
-                <Body>• Facts (Red Book, BS.1770, what R128 and A/85 specify) change rarely — check the current revision; example numbers are verified against the spec of the day.</Body>
+                <Body>• Facts (Red Book, BS.1770, what R128 and A/85 specify) change rarely — check the current revision; always check example numbers against the current spec.</Body>
                 <Body>• Sample-rate conversion first, dither to 16-bit as the very last step, once.</Body>
                 <Body>• Metadata and documentation are part of the delivery.</Body>
               </Card>

@@ -13,10 +13,10 @@ export const GUIDE: MixingGuide = {
   "title": "Regional Mexican",
   "expects": "Fans sing every line, shout gritos (festive shouts) in the gaps, and expect the singer’s voice to be big, close and fully intelligible.",
   "glance": {
-    "origin": "Mexico and the US borderlands: banda (Mexican brass band) from Sinaloa (1880s onward), mariachi from Jalisco and western Mexico (19th century, standardized by the 1950s), norteño (northern Mexican accordion music) from Nuevo León/Texas (late 1800s–1930s), corridos tumbados (laid-back, trap-flavored corridos) from Sinaloa, Sonora and Los Angeles (late 2010s)",
-    "tempo": "Polka/norteño 2/4 at 100–130 BPM (felt in 2); cumbia 90–105; rancheras (Mexican country ballads) and boleros (slow romantic songs) 60–90; sones (Mexican folk dance songs) and huapangos (falsetto-led Huasteca songs) in 6/8 (dotted quarter ≈ 60–80); tumbados (trap-flavored corridos) mostly 6/8 or 3/4 around 120–150 BPM",
-    "ensemble": "Norteño/tumbado (northern accordion / trap-flavored corrido) 4–6 piece; mariachi 7–12; banda sinaloense (Sinaloa-style brass band) 14–20 plus 1–3 singers; stadium acts 17–24 on stage",
-    "priority": "The lead singer’s words and emotion on top of a firmly locked low end (tuba, tololoche (upright bass), guitarrón (large acoustic bass) or bass)",
+    "origin": "Mexico and the US borderlands: banda (Mexican brass band) from Sinaloa (1880s onward), mariachi from Jalisco and western Mexico (19th century, standardized by the 1950s), norteño (northern Mexican accordion music) from Nuevo León/Texas (late 1800s–1930s), corridos tumbados (laid-back, trap-flavored story songs) from Sinaloa, Sonora and Los Angeles (late 2010s)",
+    "tempo": "Polka/norteño 2/4 at 100–130 BPM (felt in 2); cumbia 90–105; rancheras (Mexican country ballads) and boleros (slow romantic songs) 60–90; sones (Mexican folk dance songs) and huapangos (falsetto-led songs from Mexico’s Huasteca region) in 6/8 (dotted quarter ≈ 60–80); tumbados (trap-flavored corridos) mostly 6/8 or 3/4 around 120–150 BPM",
+    "ensemble": "Norteño/tumbado (northern accordion / trap-flavored corrido) 4–6 players; mariachi 7–12; banda sinaloense (Sinaloa-style brass band) 14–20 plus 1–3 singers; stadium acts 17–24 on stage",
+    "priority": "The lead singer’s words and emotion on top of a firmly locked low end: tuba, tololoche (upright bass), guitarrón (large acoustic bass) or electric bass",
     "liveSpl": "Mariachi/norteño (northern Mexican accordion music) 92–98 dBA LAeq,15min; banda and arena shows 98–103 dBA, about 112–120 dBC",
     "studioLoudness": "Banda and norteño masters commonly −10 to −8 LUFS-I; tumbados −9 to −7; mariachi −14 to −11; most streaming services normalize to about −14 LUFS, some to −16"
   },
@@ -28,7 +28,7 @@ export const GUIDE: MixingGuide = {
   "instruments": [
     {
       "label": "Banda sinaloense (Sinaloa-style brass band):",
-      "text": "3–4 trumpets, 3–4 B-flat clarinets (singing melodic lines that often double the voice), 2–3 valve trombones, 2 E-flat alto horns (charchetas, playing off-beat chord “chucks”), sousaphone/tuba carrying the walking, arpeggiated bass line, tambora (20–26-inch bass drum with a cymbal on top, played by one person) and tarola (snare, timbales, cowbell, hats).",
+      "text": "3–4 trumpets, 3–4 B-flat clarinets (singing melodic lines that often double the voice), 2–3 valve trombones, 2 E-flat alto horns (charchetas, playing off-beat chord “chucks”), sousaphone/tuba carrying the walking, arpeggiated bass line, tambora (20–26-inch bass drum with a cymbal on top, played by one person) and tarola (snare drum, set up with timbales, cowbell and hats).",
       "bullet": true
     },
     {
@@ -43,7 +43,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Corridos tumbados (laid-back, trap-flavored corridos) / sierreño (acoustic guitar-trio style):",
-      "text": "requinto (fast, bright lead acoustic, often 6-string steel), 12-string “armonía” rhythm guitar, tololoche or electric bass; newer tracks add charcheta (off-beat alto horn), trombone, tuba and occasional 808s or trap percussion.",
+      "text": "requinto (fast, bright lead acoustic guitar, often with 6 steel strings), 12-string “armonía” rhythm guitar, tololoche or electric bass; newer tracks add charcheta (off-beat alto horn), trombone, tuba and occasional 808s or trap percussion.",
       "bullet": true
     },
     {
@@ -54,7 +54,7 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Banda (Mexican brass band) stages put percussion center-rear, tuba beside the tambora (cymbal-topped bass drum), brass in a line or riser behind the singers with clarinets on one side. Mariachi stands in a front line (violins one side, trumpets the other, rhythm strings in the middle) and often moves. Norteño (northern Mexican accordion music) is compact: accordion and singer front, bajo sexto (12-string bass-register rhythm guitar) beside, bass and drums behind. The arrangement roles are consistent: low instrument plus tambora/kick plays the downbeat, off-beat chords come from charchetas (alto horns on the off-beat), vihuela (small strummed guitar) or bajo sexto, and melody passes between voice and instruments. Intros and instrumental breaks feature tutti (full ensemble) brass or violin/trumpet unisons; verses thin out under the voice; clarinets or requinto (bright lead guitar) play adornos (short fills) between vocal lines; the last chorus brings everybody back."
+      "text": "Banda (Mexican brass band) stages put percussion center-rear, tuba beside the tambora (cymbal-topped bass drum), brass in a line or on a riser behind the singers with clarinets on one side. Mariachi stands in a front line (violins one side, trumpets the other, rhythm strings in the middle) and often moves. Norteño (northern Mexican accordion music) is compact: accordion and singer front, bajo sexto (12-string bass-register rhythm guitar) beside, bass and drums behind. The arrangement roles are consistent: the low instrument and the tambora/kick play the downbeat, off-beat chords come from charchetas (alto horns), vihuela (small strummed guitar) or bajo sexto, and melody passes between voice and instruments. Intros and instrumental breaks feature tutti (full ensemble) brass or violin/trumpet unisons; verses thin out under the voice; clarinets or requinto (bright lead guitar) play adornos (short fills) between vocal lines; the last chorus brings everybody back."
     }
   ],
   "dynamics": [
@@ -64,7 +64,7 @@ export const GUIDE: MixingGuide = {
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal, tuba/bass and tambora (cymbal-topped bass drum)/kick, lead melodic instrument for the section (trumpets, accordion, requinto (bright lead guitar) or violins), off-beat harmony (charchetas, vihuela (small strummed guitar), bajo sexto (12-string bass-register rhythm guitar)), clarinets and trombones, snare/tarola, backing vocals and effects. Low end: in banda (Mexican brass band) the tuba owns 40–120 Hz (fundamentals roughly 40–90 Hz) while the tambora is a punch around 60–100 Hz plus cymbal splash; keep the tambora shorter and let the tuba sustain. In tumbados (trap-flavored corridos), decide whether tololoche (upright bass) or 808 owns the sub and don’t let both fight. Center: lead vocal, tuba/bass, tambora/kick, accordion or requinto. Pan sections as they stand: trumpets slightly one way, clarinets or violins the other, charchetas and trombones inside them. Keep the image moderate live so the whole crowd hears the full section."
+      "text": "Hierarchy, loudest to quietest: lead vocal; tuba/bass and tambora (cymbal-topped bass drum)/kick; the lead melodic instrument for the section, such as trumpets, accordion, requinto (bright lead guitar) or violins; off-beat harmony from charchetas, vihuela (small strummed guitar) and bajo sexto (12-string bass-register rhythm guitar); clarinets and trombones; snare/tarola; backing vocals and effects. Low end: in banda (Mexican brass band) the tuba owns 40–120 Hz (fundamentals roughly 40–90 Hz) while the tambora is a punch around 60–100 Hz plus cymbal splash; keep the tambora shorter and let the tuba sustain. In tumbados (trap-flavored corridos), decide whether tololoche (upright bass) or 808 owns the sub, and don’t let the two fight. Center: lead vocal, tuba/bass, tambora/kick, accordion or requinto. Pan sections as they stand: trumpets slightly one way, clarinets or violins the other, charchetas and trombones inside them. Live, keep the stereo width moderate so the whole crowd hears the full section."
     }
   ],
   "eq": {
@@ -79,7 +79,7 @@ export const GUIDE: MixingGuide = {
         "source": "Tambora (cymbal-topped bass drum)",
         "cut": "HPF 35 Hz; −3–5 dB at 300–500 Hz",
         "boost": "+2–3 dB at 60–90 Hz; +2 dB at 2–3 kHz (beater)",
-        "notes": "Separate mic or overhead for the mounted cymbal; keep it shorter than the tuba"
+        "notes": "Separate mic or overhead for the mounted cymbal; keep the drum’s ring shorter than the tuba’s notes"
       },
       {
         "source": "Tarola (snare drum) / snare",
@@ -112,7 +112,7 @@ export const GUIDE: MixingGuide = {
         "notes": "Separate bass-side mic, HPF 60 Hz; dynamic mics pick up less button noise"
       },
       {
-        "source": "Bajo sexto (12-string bass-rhythm guitar) / 12-string / vihuela (small strummed guitar)",
+        "source": "Bajo sexto (12-string bass-register rhythm guitar) / 12-string / vihuela (small strummed guitar)",
         "cut": "HPF 100–120 Hz (vihuela 150 Hz); −2–3 dB at 200–300 Hz",
         "boost": "+2 dB at 3–5 kHz (strum attack); shelf at 10 kHz",
         "notes": "Keep these out of the tuba/bass range"
@@ -133,7 +133,7 @@ export const GUIDE: MixingGuide = {
         "source": "Guitarrón (large acoustic bass) / tololoche (upright bass)",
         "cut": "HPF 35–40 Hz; −2–3 dB at 150–250 Hz",
         "boost": "+2 dB at 70–90 Hz; +2 dB at 700 Hz–1 kHz (pluck)",
-        "notes": "Pickup plus mic blend; the pluck must read"
+        "notes": "Pickup plus mic blend; the pluck must be easy to hear"
       },
       {
         "source": "Lead vocal",
@@ -152,7 +152,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "5–10 ms / 80–150 ms",
         "gainReduction": "3–6 dB",
-        "notes": "Belted ranchera (Mexican country ballad) notes jump 15 dB; add an opto stage in the studio"
+        "notes": "Belted notes in rancheras (Mexican country ballads) jump 15 dB; add an opto stage in the studio"
       },
       {
         "source": "Tuba / tololoche (upright bass) / guitarrón (large acoustic bass)",
@@ -192,7 +192,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1",
         "attackRelease": "10–20 ms / auto",
         "gainReduction": "2–3 dB",
-        "notes": "Helps them survive next to trumpets"
+        "notes": "Helps them stay audible next to trumpets"
       },
       {
         "source": "808 (tumbados)",
@@ -213,7 +213,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "De-ess the lead at 5–8 kHz for 2–4 dB. Avoid gating clip-on brass mics; mute them in the console between songs instead. Master limiting of 3–5 dB is common on banda (Mexican brass band) and tumbado (trap-flavored corrido) releases; mariachi sounds better with 1–3 dB."
+        "text": "De-ess the lead at 5–8 kHz for 2–4 dB. Avoid gating clip-on brass mics; mute them at the mixer between songs instead. Master limiting of 3–5 dB is common on banda (Mexican brass band) and tumbado (trap-flavored corrido) releases; mariachi sounds better with 1–3 dB."
       }
     ]
   },
@@ -253,31 +253,31 @@ export const GUIDE: MixingGuide = {
         "effect": "Saturation",
         "appliedTo": "808, tololoche (upright bass), requinto (bright lead guitar)",
         "setting": "Light tape/tube, 1–3 dB of drive",
-        "amount": "Subtle; helps lows translate to phones"
+        "amount": "Subtle; helps the lows come through on phones"
       }
     ],
     "notes": []
   },
   "vocals": [
     {
-      "text": "The singer is the star and sits clearly in front, often 3–6 dB above the band by perceived level, closer to pop than rock. Rancheras (Mexican country ballads) and banda (Mexican brass band) ballads feature huge sustained notes, sobbing vibrato and falsetto breaks (huapango); leave headroom and ride the fader so climaxes are thrilling but not painful. Spanish diction must be clear: consonants live at 2–5 kHz, so carve that space out of the trumpets. Gritos (festive shouts) from the band or singer are part of the music; keep a channel or ambient mic open to catch them. Several featured singers are common in big bandas; set each one’s gain and EQ individually. Tumbado (trap-flavored corrido) vocals are delivered in a laid-back, conversational flow, often doubled and tuned. Live, use a robust dynamic or handheld condenser on wireless; singers often walk to the stage edge, so watch feedback at 2–4 kHz."
+      "text": "The singer is the star and sits clearly in front, often 3–6 dB above the band by perceived level, closer to pop than rock. Rancheras (Mexican country ballads) and banda (Mexican brass band) ballads feature huge sustained notes and sobbing vibrato, and huapangos add falsetto breaks; leave headroom and ride the fader so climaxes are thrilling but not painful. Spanish diction must be clear: consonants live at 2–5 kHz, so carve that space out of the trumpets. Gritos (festive shouts) from the band or singer are part of the music; keep a channel or ambient mic open to catch them. Several featured singers are common in big bandas; set each one’s gain and EQ individually. Tumbado (trap-flavored corrido) vocals are delivered in a laid-back, conversational flow, often doubled and tuned. Live, use a robust dynamic or handheld condenser on wireless; singers often walk to the stage edge, so watch feedback at 2–4 kHz."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Mariachi restaurants and weddings run 88–95 dBA; theater mariachi and norteño (northern Mexican accordion music) 92–98 dBA LAeq,15min; banda (Mexican brass band), palenque (cockfight-arena venue) and arena shows 98–103 dBA with 112–120 dBC and peaks of 110–115 dBA. The low end is tuba-and-tambora driven, not EDM sub; a C-minus-A gap over about 18 dB means too much sub. A banda horn line on stage is already loud, so in small rooms you may be reinforcing only the vocal and tuba. Cardioid sub arrays help monitor engineers working with 17-plus musicians. The NIOSH recommended exposure limit is 85 dBA for 8 hours, halving the time for every 3 dB above that, so it allows about 15 minutes a day at 100 dBA; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Offer earplugs and wear your own."
+      "text": "Mariachi in restaurants and at weddings runs 88–95 dBA; theater mariachi and norteño (northern Mexican accordion music) 92–98 dBA LAeq,15min; banda (Mexican brass band), palenque (cockfight-arena venue) and arena shows 98–103 dBA with 112–120 dBC and peaks of 110–115 dBA. The low end comes from the tuba and tambora, not from EDM-style sub; a dBC reading more than about 18 dB above the dBA reading means too much sub. A banda horn line on stage is already loud, so in small rooms you may be reinforcing only the vocal and tuba. Cardioid sub arrays keep low end off the stage, which helps monitor engineers working with 17-plus musicians. The NIOSH recommended exposure limit is 85 dBA for 8 hours, halving the time for every 3 dB above that, so it allows about 15 minutes a day at 100 dBA; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Offer earplugs and wear your own."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Banda and norteño masters typically land at −10 to −8 LUFS-I, tumbados (trap-flavored corridos) −9 to −7, mariachi and traditional recordings −14 to −11. Use −1 dBTP, or −2 dBTP for masters louder than −14 LUFS (a common streaming guideline). Most streaming services normalize to about −14 LUFS, some to −16, so excess limiting only dulls the brass. On mariachi and traditional recordings, aim for a PLR of 9–12 dB to keep horn transients alive; louder banda masters at −2 dBTP leave only 6–8 dB."
+      "text": "Banda and norteño masters typically land at −10 to −8 LUFS-I, tumbados (trap-flavored corridos) −9 to −7, mariachi and traditional recordings −14 to −11. Use −1 dBTP, or −2 dBTP for masters louder than −14 LUFS (a common streaming guideline). Most streaming services normalize to about −14 LUFS, some to −16, so excess limiting only dulls the brass. On mariachi and traditional recordings, aim for a PLR (peak-to-loudness ratio) of 9–12 dB to keep horn transients alive; louder banda masters at −2 dBTP leave only 6–8 dB."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Brass",
-        "live": "Clip-on condensers on each horn; heavy stage bleed, group to 2–4 VCAs",
+        "live": "Clip-on condensers on each horn; heavy stage bleed; group to 2–4 VCAs",
         "studio": "Distant section mics (1–3 m) plus spots for a fuller, smoother tone"
       },
       {
@@ -293,11 +293,11 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Strings",
         "live": "Violins and vihuela (small strummed guitar) fight trumpets and wedges; clip-ons, careful EQ",
-        "studio": "Room or spot mics, hall reverb, space to shine"
+        "studio": "Room or spot mics, hall reverb, more space in the mix"
       },
       {
         "area": "Effects",
-        "live": "One plate, one hall, a tapped delay",
+        "live": "One plate, one hall, one tap-tempo delay",
         "studio": "Several reverbs and delays automated by section"
       },
       {
@@ -310,11 +310,11 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Learn the 2/4 bounce: tuba or bass on the beat, charchetas (alto horns on the off-beat), vihuela (small strummed guitar) or bajo sexto (12-string bass-register rhythm guitar) on the off-beat. If the off-beat chord disappears, the music stops dancing.",
+      "text": "Learn the 2/4 bounce: tuba or bass on the beat, and charchetas (alto horns), vihuela (small strummed guitar) or bajo sexto (12-string bass-register rhythm guitar) on the off-beat. If the off-beat chord disappears, the music loses its dance feel.",
       "bullet": true
     },
     {
-      "text": "Don’t let the tambora’s (bass drum’s) boom swamp the tuba; the bass line carries the harmony.",
+      "text": "Don’t let the boom of the tambora (bass drum) swamp the tuba; the bass line carries the harmony.",
       "bullet": true
     },
     {
@@ -326,7 +326,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Leave gaps for gritos (festive shouts), and keep the vocal on top in brass tutti (full ensemble) with fader rides.",
+      "text": "Leave gaps for gritos (festive shouts), and use fader rides to keep the vocal on top during a brass tutti (full ensemble).",
       "bullet": true
     },
     {
@@ -341,10 +341,10 @@ export const GUIDE: MixingGuide = {
   "references": [
     "Los Tigres del Norte, “Contrabando y traición”, 1974",
     "Vicente Fernández, “Volver, volver”, 1972",
-    "Linda Ronstadt, Canciones de mi padre, 1987",
-    "Jenni Rivera, La Gran Señora, 2009",
+    "Linda Ronstadt, “Canciones de mi padre” (album), 1987",
+    "Jenni Rivera, “La Gran Señora” (album), 2009",
     "Christian Nodal, “Adiós amor”, 2017",
-    "Natanael Cano, Corridos Tumbados, 2019",
+    "Natanael Cano, “Corridos Tumbados” (album), 2019",
     "Grupo Firme and Carin León, “El tóxico”, 2020",
     "Eslabon Armado and Peso Pluma, “Ella baila sola”, 2023"
   ],

@@ -17,6 +17,7 @@
  *     the DI's ground lift apart from the mains earth; M5: the sitar's
  *     shimmer is not placed "not at the bridge" and overtones count.
  */
+// wording updated 2026-12-24, text audit
 import './_mikingTsxLoader.ts';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -88,7 +89,7 @@ describe('Lab 4 review fixes', () => {
     }
     assert.ok(L.zones.find((x: { id: string }) => x.id === 'gp.under').checks.includes('Blended with a mic above: compare both polarity states in mono'));
     const two5 = L.scenarios.find((s: Item) => s.id === 'pn.two.5');
-    assert.ok(two5 && two5.correct === 'Each alone, then mono, then this mic’s polarity both ways');
+    assert.ok(two5 && two5.correct === 'Hear each alone, then both in mono; try polarity both ways');
     assert.ok(L.pages?.twoMic?.credit?.scenarios?.includes?.('pn.two.5') ?? JSON.stringify(L).includes("pn.two.5"));
     const two1 = L.scenarios.find((s: Item) => s.id === 'pn.two.1');
     assert.doesNotMatch(Object.values(two1.why).join(' '), /Neither mic is inverted here/);

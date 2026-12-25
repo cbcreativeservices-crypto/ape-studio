@@ -331,21 +331,21 @@ export function headTop(s: Seat): number {
 type SecDef = { id: string; label: string; short: string; family: Family; radiates: string };
 const SECTIONS: Record<string, SecDef> = {
   vn1: { id: 'vn1', label: '1st violins', short: '1ST VIOLINS', family: 'strings', radiates: 'From the top plate and the f-holes, up and out from under the player’s chin — and from the strings where the bow meets them.' },
-  vn2: { id: 'vn2', label: '2nd violins', short: '2ND VIOLINS', family: 'strings', radiates: 'The same as the 1st violins: up and out from the top plate and f-holes, each instrument a little different.' },
-  va: { id: 'va', label: 'violas', short: 'VIOLAS', family: 'strings', radiates: 'Up and out from a larger top plate, lower in pitch: often an inner voice the main pair can lose.' },
-  vc: { id: 'vc', label: 'cellos', short: 'CELLOS', family: 'strings', radiates: 'Forward from the top plate between the player’s knees, low — and into the floor it stands on.' },
-  cb: { id: 'cb', label: 'double basses', short: 'BASSES', family: 'strings', radiates: 'From a large body standing on the floor: wide and low, with weight the main pair may already carry.' },
-  fl: { id: 'fl', label: 'flutes', short: 'FLUTES', family: 'winds', radiates: 'From the embouchure and the first open holes, out to the player’s right.' },
-  ob: { id: 'ob', label: 'oboes', short: 'OBOES', family: 'winds', radiates: 'From the open tone holes along the body and the bell, low in front of the player.' },
-  cl: { id: 'cl', label: 'clarinets', short: 'CLARINETS', family: 'winds', radiates: 'From the open holes along the body and the bell, down in front of the knees.' },
+  vn2: { id: 'vn2', label: '2nd violins', short: '2ND VIOLINS', family: 'strings', radiates: 'The same as any violin: up and out from the top plate and the f-holes, each instrument a little different.' },
+  va: { id: 'va', label: 'violas', short: 'VIOLAS', family: 'strings', radiates: 'Up and out from a top plate larger than a violin’s. A viola is lower in pitch and often plays an inner voice the main pair can lose.' },
+  vc: { id: 'vc', label: 'cellos', short: 'CELLOS', family: 'strings', radiates: 'Low and forward from the top plate, between the player’s knees — and into the floor the cello stands on.' },
+  cb: { id: 'cb', label: 'double basses', short: 'BASSES', family: 'strings', radiates: 'From a large body standing on the floor: wide and low. The main pair may already pick up enough of that low end.' },
+  fl: { id: 'fl', label: 'flutes', short: 'FLUTES', family: 'winds', radiates: 'From the hole the player blows across and the first open holes, out to the player’s right.' },
+  ob: { id: 'ob', label: 'oboes', short: 'OBOES', family: 'winds', radiates: 'From the open tone holes along the body and from the bell, low in front of the player.' },
+  cl: { id: 'cl', label: 'clarinets', short: 'CLARINETS', family: 'winds', radiates: 'From the open holes along the body and from the bell, down in front of the knees.' },
   bn: { id: 'bn', label: 'bassoons', short: 'BASSOONS', family: 'winds', radiates: 'From the holes along a long body and a bell high above the player’s head.' },
-  hn: { id: 'hn', label: 'horns', short: 'HORNS', family: 'brass', radiates: 'From bells that point BACK, past the players’ right: much of what the hall hears comes off the wall behind them.' },
+  hn: { id: 'hn', label: 'horns', short: 'HORNS', family: 'brass', radiates: 'From bells that point BACK, past the players’ right sides: much of what the hall hears comes off the wall behind them.' },
   tpt: { id: 'tpt', label: 'trumpets', short: 'TRUMPETS', family: 'brass', radiates: 'From bells pointing forward, toward the conductor and the hall: strong and direct.' },
   tbn: { id: 'tbn', label: 'trombones and tuba', short: 'TROMBONES · TUBA', family: 'brass', radiates: 'Trombone bells point forward over the slides; the tuba’s bell points up.' },
   timp: { id: 'timp', label: 'timpani', short: 'TIMPANI', family: 'percussion', radiates: 'From the heads, up and out — loud peaks from the back of the stage.' },
   perc: { id: 'perc', label: 'percussion', short: 'PERCUSSION', family: 'percussion', radiates: 'From each instrument struck: the bass drum’s heads, the snare, the cymbals — sharp, loud attacks.' },
   harp: { id: 'harp', label: 'harp', short: 'HARP', family: 'strings', radiates: 'From the soundboard under the strings: quiet against the orchestra.' },
-  kbd: { id: 'kbd', label: 'celesta', short: 'CELESTA', family: 'keys', radiates: 'From a small case: a quiet instrument that can need its own support.' },
+  kbd: { id: 'kbd', label: 'celesta', short: 'CELESTA', family: 'keys', radiates: 'From a small case: a quiet instrument that may need a mic of its own.' },
 };
 
 /** Desks on an arc round the podium: (radius, θ list, section per desk). θ in
@@ -480,7 +480,7 @@ function chamber(): Seating {
       sec('cb', 'double bass', 'BASS', 'strings', SECTIONS.cb.radiates),
       sec('fl', 'flute', 'FLUTE', 'winds', SECTIONS.fl.radiates),
       sec('cl', 'clarinet', 'CLARINET', 'winds', SECTIONS.cl.radiates),
-      sec('hn', 'horn', 'HORN', 'brass', 'From a bell that points back past the player’s right: the hall hears much of it off the wall behind.'),
+      sec('hn', 'horn', 'HORN', 'brass', 'From a bell that points back past the player’s right side: the hall hears much of it off the wall behind.'),
       sec('pno', 'grand piano', 'PIANO', 'keys', 'From the soundboard and strings under the lid; the open lid throws the sound toward the hall on its open side.'),
     ],
     risers: [],
@@ -515,7 +515,7 @@ function quartet(vaOut: boolean): Seating {
   return {
     id: vaOut ? 'quartet.arcVa' : 'quartet.arc',
     label: vaOut ? 'Viola on the right' : 'Cello on the right',
-    blurb: vaOut ? 'On an arc, as the audience faces them: 1st violin, 2nd violin, cello, viola.' : 'On an arc, as the audience faces them: 1st violin, 2nd violin, viola, cello.',
+    blurb: vaOut ? 'On an arc, left to right as the audience sees them: 1st violin, 2nd violin, cello, viola.' : 'On an arc, left to right as the audience sees them: 1st violin, 2nd violin, viola, cello.',
     seats,
     sections: order.map(([sec]) => ({ id: sec, label: lbl[sec][0], short: lbl[sec][1], family: 'strings' as const, radiates: rad[sec], seats: [`${sec}.1`] })),
     risers: [],
@@ -569,7 +569,7 @@ function hornsLine(): Seating {
       { id: 'tpt', label: 'trumpet', short: 'TRUMPET', family: 'brass', radiates: R_G5.tpt },
       { id: 'as', label: 'alto saxophone', short: 'ALTO SAX', family: 'reeds', radiates: R_G5.sax },
       { id: 'tbn', label: 'trombone', short: 'TROMBONE', family: 'brass', radiates: R_G5.tbn },
-      { id: 'btb', label: 'bass trombone', short: 'BASS TBN', family: 'brass', radiates: `${R_G5.tbn} Lower and heavier: protect the headroom.` },
+      { id: 'btb', label: 'bass trombone', short: 'BASS TBN', family: 'brass', radiates: `${R_G5.tbn} The sound is lower and heavier than a regular trombone’s, so leave extra headroom.` },
     ],
     [],
     { x0: -2300, x1: 2300, z0: -1300, z1: 2300 },
@@ -610,7 +610,7 @@ function hornsArc(): Seating {
 const BB_SECS: readonly SecG5[] = [
   { id: 'sax', label: 'saxophones', short: 'SAXES', family: 'reeds', radiates: 'From the open tone holes along each body and from the bells, low in front of the seated players; the baritone lowest of all.' },
   { id: 'tbn', label: 'trombones', short: 'TROMBONES', family: 'brass', radiates: 'From bells beside the players’ heads, pointing forward over slides that move in and out.' },
-  { id: 'tpt', label: 'trumpets', short: 'TRUMPETS', family: 'brass', radiates: 'From bells pointing forward, standing above the trombones: strong and direct, brighter on the axis.' },
+  { id: 'tpt', label: 'trumpets', short: 'TRUMPETS', family: 'brass', radiates: 'From bells pointing forward, above the trombones: strong and direct, brighter on the axis.' },
   { id: 'pno', label: 'piano', short: 'PIANO', family: 'rhythm', radiates: 'From the soundboard under the lid; the open lid throws much of it toward its open side.' },
   { id: 'gtr', label: 'guitar', short: 'GUITAR', family: 'rhythm', radiates: 'From the loudspeaker of its amplifier beside the player — the guitar itself is quiet.' },
   { id: 'cb', label: 'double bass', short: 'BASS', family: 'rhythm', radiates: 'From a large body standing on the floor: pitch and attack from the strings and the top, weight from the body.' },
@@ -690,7 +690,7 @@ function horseshoe(): Seating {
 }
 
 const PERC_SECS: readonly SecG5[] = [
-  { id: 'cg', label: 'congas', short: 'CONGAS', family: 'percussion', radiates: 'From the heads, up and out under the hands — and from the open lower ends, near the floor.' },
+  { id: 'cg', label: 'congas', short: 'CONGAS', family: 'percussion', radiates: 'From the heads under the hands, up and out — and from the open lower ends, near the floor.' },
   { id: 'mar', label: 'marimba', short: 'MARIMBA', family: 'percussion', radiates: 'From the wooden bars, up — and from the open tops of the tubes hanging under them, each tuned to boost its own bar; the low end is the long, wide end.' },
   { id: 'vib', label: 'vibraphone', short: 'VIBRAPHONE', family: 'percussion', radiates: 'From the metal bars and the tubes under them; with the pedal down the notes ring on; let it up and they stop.' },
   { id: 'tbl', label: 'small percussion', short: 'SMALL PERC', family: 'percussion', radiates: 'From each instrument as it is played: shakers and the tambourine move through the air; the cymbal on its stand rings out from its edge.' },

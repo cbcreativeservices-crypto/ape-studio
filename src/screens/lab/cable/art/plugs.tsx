@@ -719,7 +719,7 @@ export function SharedPlugFigure({ plug, width }: { plug: SharedPlug; width: num
   const k = Math.min(4.2, (W - 70) / len, (H - 18) / dia);
   const x = W - 16 - len * k;
   return (
-    <View style={{ width, height: (H * width) / W }} accessible accessibilityRole="image" accessibilityLabel="Drawing of the plug both cables share">
+    <View style={{ width, height: (H * width) / W }} accessible accessibilityRole="image" accessibilityLabel="Drawing of the plug these cables share">
       <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={width} height={(H * width) / W} viewBox={`0 0 ${W} ${H}`}>
         <PaintDefs uid={uid} />
         <Rect x={0} y={0} width={W} height={H} rx={8} fill={ART.bg} />

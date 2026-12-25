@@ -17,6 +17,7 @@
  * approved-scene caption that keeps "simulated controls addressed" (-012).
  * Since then the owner answered A3, T1, T3 and T4 (2026-12-15): those four are
  * applied and pinned in test/answers1215_SA_20261215.test.ts.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -32,16 +33,16 @@ const GB = read(`${SP}safetyScreenGuidesB.ts`);
 
 /** [finding, source text, the new words (present), the old words (gone)] */
 const LINES: readonly [string, string, string, string][] = [
-  // 002 · 005: the ROUTE CHECK box answers to BEFORE / AFTER, and names two blocks
+  // 002 · 005: the ROUTE CHECK box answers to BEFORE / AFTER, and lists three problems in BEFORE
   ['S-TXT1-002', L(6), 'Tap BEFORE and AFTER above the drawing and read the ROUTE CHECK box: a fix must not block', 'After each choice, look at the ROUTE CHECK box'],
-  ['S-TXT1-005', L(6), 'In BEFORE, the route check names two blocks: the proposed reroute through the exit door, and the case on the step-free route. In AFTER it reads CLEAR for both.', 'lists what blocks the exit path'],
+  ['S-TXT1-005', L(6), 'In BEFORE, the ROUTE CHECK box lists three problems: cases at the exit door, a reroute through that door, and a case on the step-free route. In AFTER, the exit path and the step-free route read CLEAR.', 'lists what blocks the exit path'],
   // 003: the ramp card no longer opens with crew in the downhill path
-  ['S-TXT1-003', L(8), 'Two crew are moving the case up the ramp, one on each side of it. A third crew member wants to help.', 'Two crew are pushing the case up the ramp.'],
+  ['S-TXT1-003', L(8), 'Two crew members are moving the case up the ramp, one on each side of it. A third crew member wants to help.', 'Two crew are pushing the case up the ramp.'],
   // 007: which cards the status tags follow
   // 2026-12-15 (independent check CK3 H1): “in order” was false since B8; the tags follow the cards in any order
-  ['S-TXT1-007', L(3), 'Each card is one moment and states its own status in words. The tags on the drawing follow four of the cards, in any order: “Starting condition”, “Verifying the signal” and “Before a test signal on stage” each set their own tags, and “Bringing the mix up” turns the status to LISTENING once those three are right.', 'read from the console’s status tags'],
+  ['S-TXT1-007', L(3), 'Each card is one moment and states its own status in words. Four of the cards change the tags on the drawing. “Starting condition”, “Verifying the signal” and “Before a test signal on stage” each set their own tags, and you can do them in any order. Once those three are right, “Bringing the mix up” turns the status to LISTENING.', 'read from the console’s status tags'],
   // 010 · 011: Lesson 7 names its readouts and its plate
-  ['S-TXT1-010', L(7), 'The plate on the drawing reads HOLD · PENDING QUALIFIED CORRECTION until it is fixed and verified.', 'The status reads PENDING QUALIFIED CORRECTION'],
+  ['S-TXT1-010', L(7), 'The plate on the drawing reads HOLD · PENDING QUALIFIED CORRECTION until the problem is fixed and the fix is verified.', 'The status reads PENDING QUALIFIED CORRECTION'],
   ['S-TXT1-011', L(7), 'The PROJECTION readout says INSIDE, THRESHOLD or OUTSIDE.', 'sideways. The readout says INSIDE'],
   ['S-TXT1-011', L(7), "notice: 'The PROJECTION readout says INSIDE: the projection line lands inside the base.'", "notice: 'The readout says INSIDE"],
   ['S-TXT1-011', L(7), 'and the PROJECTION readout says THRESHOLD.', 'and the readout says THRESHOLD.'],
@@ -50,13 +51,13 @@ const LINES: readonly [string, string, string, string][] = [
   // 013: nine NOTICE lines say what the right answer does
   ['S-TXT1-013', L(4), 'The answer keeps you out of the zone: the cable run goes around it, and the zone lead opens it if you need to pass.', 'and a hard hat hangs by the door.'],
   ['S-TXT1-013', L(4), 'The answer holds your work there until the site lead gets a qualified assessment of the dust and the right controls are named.', 'the only masks by the door are basic paper ones'],
-  ['S-TXT1-013', L(5), 'The answer holds the move. The crew lead is asked for an aid rated for the case and enough crew, or for a qualified handling plan.', 'the only cart is rated below the mass of the case'],
-  ['S-TXT1-013', L(5), 'The answer says no to the solo lift, then waits or asks the crew lead for help or a handling aid.', 'everyone else is busy, and the sub is'],
+  ['S-TXT1-013', L(5), 'The answer holds the move and asks the crew lead for an aid rated for the case and enough crew.', 'the only cart is rated below the mass of the case'],
+  ['S-TXT1-013', L(5), 'The answer says no to the solo lift and asks the crew lead for help or a handling aid.', 'everyone else is busy, and the sub is'],
   ['S-TXT1-013', L(6), 'The cases go to proper storage before anyone is let in, and the stage manager is told.', 'The stacked cases block one of the exits'],
   ['S-TXT1-013', L(6), 'The answer stops people walking near the open panel, keeps a person or a barrier at it, and tells the technician or venue staff.', 'while the technician is away, and people are walking nearby'],
-  ['S-TXT1-013', L(8), 'The answer stops the move before the ramp. The case is tagged, the caster is reported, and the rated cart carries the case from here.', "notice: 'One caster wobbles and drags"],
-  ['S-TXT1-013', L(8), 'The answer takes the pedestrian lane and waits for the lift-truck operator’s clear signal before stepping into any part of the truck’s area.', 'is the shorter route, and a lift truck is working in it'],
-  ['S-TXT1-013', L(8), 'The answer gets you out of the path of the case and shouts a warning to anyone ahead. Nobody tries to stop the case.', "notice: 'The case is rolling free"],
+  ['S-TXT1-013', L(8), 'The right answer is to stop the move before the ramp. The case is tagged, the caster is reported, and the rated cart carries the case from here.', "notice: 'One caster wobbles and drags"],
+  ['S-TXT1-013', L(8), 'The right answer is to take the pedestrian lane and wait for the lift-truck operator’s clear signal before stepping into any part of the truck’s area.', 'is the shorter route, and a lift truck is working in it'],
+  ['S-TXT1-013', L(8), 'The right answer is to get out of the path of the case and shout a warning to anyone ahead. Nobody tries to stop the case.', "notice: 'The case is rolling free"],
   // 014: build notes out of three captions
   ['S-TXT1-014', L(4), "a utility knife and a cutter with a cracked handle.',", 'No people or hands are drawn'],
   // A3 (owner answers 2026-12-15, pinned in test/answers1215_SA_20261215.test.ts): the captions now say what is drawn (round position marks).
@@ -68,13 +69,13 @@ const LINES: readonly [string, string, string, string][] = [
   // 016: control notes say what the control does
   ['S-TXT1-016', L(2), 'Add or remove a part of the day: LOAD-IN, SOUNDCHECK, REHEARSAL, SHOW PEAK, LOAD-OUT, AWAY FROM WORK. Order does not change the total.', 'Add or remove: load-in, soundcheck'],
   ['S-TXT1-016', L(2), "note: 'Hours and minutes. Zero time adds nothing.' }", 'negative or blank values are refused'],
-  ['S-TXT1-016', L(7), 'KEEP GOING. The choice is yours.', 'the page never picks it for you'],
+  ['S-TXT1-016', L(7), 'KEEP GOING. Open a scene first, then choose.', 'the page never picks it for you'],
   // 017
   ['S-TXT1-017', L(2), 'The planner’s “average level” is an equivalent continuous level: a changing sound described as one steady level with the same total energy.', '(Leq)'],
   ['S-TXT1-017', L(2), 'so sound exposure is planned across the whole day.', 'so it is planned for across the whole day'],
   // 018
   ['S-TXT1-018', L(5), 'More than one plan can control the risk. No number on a card makes a load right for one person to lift alone.', 'acceptable for anyone alone by its number'],
-  ['S-TXT1-018', GA, 'and why no number makes a load right for one person to lift alone.', 'no mass is acceptable for one person by its number'],
+  ['S-TXT1-018', GA, 'and why the weight alone never shows that one person can lift a load.', 'no mass is acceptable for one person by its number'],
   // 020
   ['S-TXT1-020', L(1), 'Seen from the floor, a bolt on the clamp looks loose.', 'looks loose from the floor'],
   ['S-TXT1-020', L(8), 'The job goes on with an approved handling aid and enough crew.', 'carry on the job'],
@@ -107,7 +108,7 @@ describe('pass-1 redo · SD1 · Safety Lessons 1–8 and guides A / B: the words
     assert.ok(L(6).includes('Removing the hazard from where people walk works better than warning about it.'));
     assert.ok(GA.includes('rerouting the cable is stronger than a sign or boots.'));
     assert.ok(GA.includes('Removing a hazard from the path works better than signs and tape.'));
-    assert.ok(GA.includes('and why slower and clear is better than fast.'));
+    assert.ok(GA.includes('and why a slower, clear route is better than a fast one.'));
   });
 
   it('S-TXT1-015: all six card-lesson guides say a dangerous pick on another card shows the same box', () => {

@@ -43,13 +43,13 @@ export const F05_ZONES: DocumentedZone[] = [
     variants: ['keys', 'live'],
     micTypeIds: ['shotgunShort', 'scSupercard'],
     bandProv: ill('"about 15 degrees" read as 15° off the artist’s front line in plan (O-4); the height a drawing default'),
-    tendency: 'The whole crossing as one mono event: the jingle and a little of the room. Nearer, it grows large and detailed; farther, more of the room — move it to fit the shot.',
-    checks: ['The whole crossing, start to finish', 'The detail against the room, for this shot', 'The stand outside the whole lane'],
+    tendency: 'The whole crossing as one mono event: the jingle and a little of the room. With the mic nearer, the keys sound large and detailed; farther back, you hear more of the room. Move the mic to fit the shot.',
+    checks: ['The whole crossing, start to finish', 'The detail compared with the room, for this shot', 'The stand outside the whole lane'],
   }),
   foleyZone({
     id: 'f05.room',
     label: 'The room mic, farther back and higher',
-    band: 'With the close mic kept, a second mic about 3 m (10 ft) out and about 2 m (6.5 ft) up, aimed at the action — on its own channel.',
+    band: 'Keep the close mic and add a second mic about 3 m (10 ft) out and about 2 m (6.5 ft) up, aimed at the action, on its own channel.',
     kind: 'sourced',
     src: 'MIX-2005',
     quote: 'another stage used "two mics: one close and one far away"; a U67 "functioning as room microphone"',
@@ -67,7 +67,7 @@ export const F05_ZONES: DocumentedZone[] = [
   foleyZone({
     id: 'f05.xy',
     label: 'A coincident pair facing the path',
-    band: 'For the action’s travel across the picture, try a coincident pair about 1.5 m (5 ft) from the middle of the path, facing it — capsules together, not touching.',
+    band: 'To record the action moving across the picture, try a coincident pair about 1.5 m (5 ft) from the middle of the path, facing it — capsules together, not touching.',
     kind: 'sourced',
     src: 'DPA-STEREO',
     quote: 'a pair of first-order cardioid microphones is arranged at a 90° angle (±45°); no comb filtering summing XY signals to mono',
@@ -97,13 +97,13 @@ export const F05_ZONES: DocumentedZone[] = [
     variants: ['keys'],
     micTypeIds: ['arrCard'],
     bandProv: ill('the 2 m distance is a drawing default; the ORTF geometry is sourced'),
-    tendency: 'A wider image from level and time; the time differences change through the crossing — check mono over the whole action.',
+    tendency: 'A wider image, made by differences in both level and time. The time differences change through the crossing, so check mono over the whole action.',
     checks: ['The geometry exact — never eyeballed', 'Mono over the whole crossing', 'The room it adds, for this scene'],
   }),
   foleyZone({
     id: 'f05.live',
     label: 'Close, at a fixed live station',
-    band: 'Live, start with one directional mic about 0.8–1.1 m from the middle of the path at a fixed station — close enough to keep the PA down in it — the wedge in its rejection.',
+    band: 'For a live show, start with one directional mic about 0.8–1.1 m from the middle of the path, at a fixed station. That is close enough that it picks up little of the PA. Aim the mic so its rejection faces the wedge.',
     kind: 'trial',
     src: 'S-AUTOMIX',
     quote: 'Begin with one stable, source-proximate directional mic at a repeatable station (F05 L35); every open mic reduces gain before feedback',
@@ -115,7 +115,7 @@ export const F05_ZONES: DocumentedZone[] = [
     variants: ['live'],
     micTypeIds: ['shotgunShort', 'scSupercard'],
     bandProv: ill('0.8–1.1 m is a drawing default for this station'),
-    tendency: 'The keys over the PA: one protected pickup; a moving action still changes its level — rehearse the whole crossing with the operator.',
+    tendency: 'One close mic lets the keys be heard over the PA. The level still changes as the keys move, so rehearse the whole crossing with the operator.',
     checks: ['The whole crossing at show level, with the operator', 'The wedge in the pattern’s rejection', 'Few open mics'],
   }),
 ];
@@ -126,7 +126,7 @@ const ortfC = around(v3(0, 0, 0), 2000, 0, 10);
 
 /** The pairs, drawn whole (facing the action: bearing 180 in frame F). */
 export const F05_PAIRS: SetupPairData[] = [
-  arraySetup({ label: 'X/Y pair facing the path (90°)', id: 'xy', zone: 'f05.xy', c: xyC, bearing: 180, typeA: 'arrCard', variants: ['keys'], more: true, line: 'The keys travel across the image by level — a strong mono sum. A coincident pair at one place: not two distances.' }),
-  arraySetup({ label: 'M/S pair facing the path', id: 'ms', zone: 'f05.xy', c: xyC, bearing: 180, typeA: 'arrCard', typeB: 'arrFig8', variants: ['keys'], more: true, line: 'Width set later in the matrix; summed to mono the Side cancels. Keep the raw Mid and Side labeled — and never call close + room M/S.' }),
+  arraySetup({ label: 'X/Y pair facing the path (90°)', id: 'xy', zone: 'f05.xy', c: xyC, bearing: 180, typeA: 'arrCard', variants: ['keys'], more: true, line: 'The keys move across the image by level alone, so the mono sum stays strong. Both capsules sit at one place, not at two distances.' }),
+  arraySetup({ label: 'M/S pair facing the path', id: 'ms', zone: 'f05.xy', c: xyC, bearing: 180, typeA: 'arrCard', typeB: 'arrFig8', variants: ['keys'], more: true, line: 'You set the width later in the matrix; summed to mono, the Side cancels. Keep the raw Mid and Side labeled, and never call a close mic and a room mic an M/S pair.' }),
   arraySetup({ label: 'ORTF pair a little farther back (17 cm, 110°)', id: 'ortf', zone: 'f05.ortf', c: ortfC, bearing: 180, typeA: 'arrCard', variants: ['keys'], more: true, line: 'A wider image with time differences that change as the keys move — check mono over the whole crossing.' }),
 ];

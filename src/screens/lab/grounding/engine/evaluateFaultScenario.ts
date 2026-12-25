@@ -45,7 +45,7 @@ const RESULTS: Readonly<Record<FaultCase, Omit<FaultScenarioResult, 'case' | 'st
     exposedMetalMayBeEnergized: false,
     protectionMayOperate: false,
     stopWork: false,
-    notes: ['Current flows out on L, through the load, and back on N to the source.', 'PE carries no load current, at most a small leakage.'],
+    notes: ['Current flows out on L, through the load, and back on N to the source.', 'PE carries no load current, only a small leakage current at most.'],
   },
   fault_pe: {
     construction: 'class1',
@@ -85,7 +85,7 @@ const RESULTS: Readonly<Record<FaultCase, Omit<FaultScenarioResult, 'case' | 'st
     stopWork: false,
     notes: [
       'Double or reinforced insulation keeps live parts away from anything you can touch, so it is designed without PE.',
-      'A different design, not a Class I device with its ground missing.',
+      'This is a different design, not a Class I device with its ground missing.',
     ],
   },
 };

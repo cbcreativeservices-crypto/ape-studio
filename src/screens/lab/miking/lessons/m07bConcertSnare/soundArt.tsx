@@ -85,7 +85,7 @@ export function ConcertSnareStrike({ w, h, variant, reveal, shown, accessibility
   if (shown >= 3) labels.push({ id: 's3', text: on ? '③ AIR → SNARES' : '③ AIR → SNARE HEAD', short: '③ AIR', u: 90, v: D + 105, align: 'left', tone: 'blue' });
   if (shown >= 4) {
     labels.push({ id: 's4a', text: '④ UP, FROM THE BATTER', short: '④ UP', u: 0, v: RIM_Y - 245, align: 'center', tone: 'blue' });
-    labels.push({ id: 's4b', text: on ? '④ DOWN, THE SNARES' : '④ DOWN', short: '④ DOWN', u: -200, v: D + 175, align: 'center', tone: 'blue' });
+    labels.push({ id: 's4b', text: on ? '④ DOWN, FROM THE SNARES' : '④ DOWN', short: '④ DOWN', u: -200, v: D + 175, align: 'center', tone: 'blue' });
   }
   labels.push({ id: 'ex', text: 'MOTION DRAWN LARGER', short: 'DRAWN LARGER', u: SOUND_BOX.u1 - 20, v: SOUND_BOX.v1 - 22, align: 'right', tone: 'illustrative' });
   return (

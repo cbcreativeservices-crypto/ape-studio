@@ -27,7 +27,7 @@ import Svg, { Circle, Defs, Ellipse, G, Line, LinearGradient, Path, Rect, Stop, 
 import Animated, { useAnimatedProps, useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { colors, fonts } from '../../../theme/tokens';
 import { useDecorativeMotion } from '../../../features/settings/decorativeMotion';
-import { ANATOMY } from '../../../features/speech/speechModel';
+import { ANATOMY, PRODUCTION } from '../../../features/speech/speechModel';
 import { ExpandableFigure } from '../kit/ExpandableFigure';
 
 const F = fonts.barlowMedium;
@@ -221,7 +221,7 @@ export function HeadCrossSection({ selected, onSelect, highlight, controls, fsTi
 }) {
   return (
     <ExpandableFigure aspect={300 / 320} title={fsTitle} controls={controls} render={(w, h) => (
-      <View accessible accessibilityLabel={`Side-view cross-section of the head and neck, with the chest below in front view, ${ANATOMY.length} numbered structures: ${ANATOMY.map((a, i) => `${i + 1} ${a.name}`).join(', ')}.${stage ? ` Stage shown: ${stage}.` : ''} Use the buttons below the drawing to select one.`} style={{ width: w, height: h }}>
+      <View accessible accessibilityLabel={`Side-view cross-section of the head and neck, with the chest below in front view, ${ANATOMY.length} numbered structures: ${ANATOMY.map((a, i) => `${i + 1} ${a.name}`).join(', ')}.${stage ? ` Stage shown: ${PRODUCTION.find((x) => x.id === stage)?.name ?? stage}.` : ''} Use the buttons below the drawing to select one.`} style={{ width: w, height: h }}>
         <HeadSvg w={w} h={h} selected={selected} onSelect={onSelect} highlight={highlight} stage={stage} reduceMotion={reduceMotion} />
       </View>
     )} />

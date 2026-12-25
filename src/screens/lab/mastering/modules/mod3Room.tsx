@@ -51,21 +51,21 @@ export function Mod3Room({ onAnswered }: ModuleProps) {
           key: 'room', title: 'Room and listening environment', kind: 'LEARN', layout: 'read',
           body: (
             <>
-              <Body>The room comes before the gear list. A mastering judgment is a judgment about what reached the ears, and the room is the last stage of that chain.</Body>
+              <Body>Think about the room before the gear. You can only judge the sound that reaches your ears, and the room is the last thing that changes it on the way.</Body>
               <ReadFigure aspect={ROOM_FIG_ASPECT} title="A TREATED ROOM" badge="ILLUSTRATION · one treated room from above, not a measurement" render={(w, h) => <RoomDiagram width={w} height={h} />} />
               <SectionTitle>ROOM DESIGN AND ACOUSTIC CONTROL</SectionTitle>
               <Card>
-                <Point title="Room noise">Fans, traffic, HVAC: a low noise floor is what lets quiet detail, fades and tails be heard at a moderate level.</Point>
+                <Point title="Room noise">Fans, traffic and air conditioning all add noise. A low noise floor lets you hear quiet details, fades and reverb tails at a moderate level.</Point>
                 <Point title="Reflections">Early reflections from nearby surfaces smear the direct sound; treatment at the first-reflection points (the amber pads in the drawing) keeps the stereo image honest.</Point>
-                <Point title="Low-frequency behavior">Room modes and boundary effects set the bass at the listening position — the corner traps are for this. It is the hardest part to get right and the one most likely to mislead a tonal decision.</Point>
-                <Point title="Listening position">Symmetrical and away from the walls: the listener sits on the center line, at the third corner of an equilateral triangle with the monitors. A common starting point is about 38% of the way from the front wall to the rear wall, refined by measuring. The drawing puts the listener there — the plan is to scale, a 5.0 × 4.3 m room with 330 × 400 mm monitors.</Point>
-                <Point title="Avoiding misleading coloration">Everything above is about ONE thing: hearing the program, not the room, so that what you fix is in the file.</Point>
+                <Point title="Low-frequency behavior">Room modes (bass frequencies that build up or cancel between the walls) and reflections from nearby walls shape the bass you hear at the listening position. The corner traps help control this. Bass is the hardest part to get right, and the one most likely to lead you to a wrong decision about tone.</Point>
+                <Point title="Listening position">Symmetrical and away from the walls: the listener sits on the center line, at the third corner of an equilateral triangle with the monitors. A common starting point is about 38% of the way from the front wall to the rear wall, refined by measuring. The drawing puts the listener there. It is drawn to scale: a 5.0 × 4.3 m room with 330 × 400 mm monitors.</Point>
+                <Point title="Avoiding misleading coloration">Everything above has ONE goal: to hear the program and not the room, so that the problems you fix are really in the file.</Point>
               </Card>
               <SectionTitle>MAIN MONITORS AND SECONDARY CHECKS</SectionTitle>
               <Card>
                 <Point title="Accurate full-range monitoring">The main pair (with a subwoofer if the room allows it) is where decisions are made.</Point>
-                <Point title="More than one playback system">A second, smaller pair or a deliberately ordinary speaker tells you how the decision travels.</Point>
-                <Point title="Headphones">A valuable supplement for detail, clicks and edits — they do not replace the main room for image, bass or level.</Point>
+                <Point title="More than one playback system">A second, smaller pair or a deliberately ordinary speaker tells you how your decisions will sound on other systems.</Point>
+                <Point title="Headphones">Headphones are very useful for checking detail, clicks and edits, but they do not replace the main room for stereo image, bass or level.</Point>
               </Card>
             </>
           ),
@@ -79,7 +79,7 @@ export function Mod3Room({ onAnswered }: ModuleProps) {
             bezel: [
               { k: 'SPL (C)', v: `${Math.round(level)} dB`, tint: splColorForDba(level), flex: 1.1, caption: 'how loud' },
               { k: 'BASS', v: `${shift.bassDb > 0 ? '+' : ''}${shift.bassDb.toFixed(1)} dB`, flex: 1.1, caption: 'bass you hear' },
-              { k: 'TREBLE', v: `${shift.trebleDb > 0 ? '+' : ''}${shift.trebleDb.toFixed(1)} dB`, flex: 1.1, caption: 'top you hear' },
+              { k: 'TREBLE', v: `${shift.trebleDb > 0 ? '+' : ''}${shift.trebleDb.toFixed(1)} dB`, flex: 1.1, caption: 'highs you hear' },
               { k: 'PER DAY', v: dailyLimitLabel(level), tint: toneTint, flex: 1.1, caption: 'safe hours' },
               // ≤ 6 characters: "SENSIBLE" cropped to an ellipsis at 375 wide.
               { k: 'READING', v: advice.tone === 'sensible' ? 'GOOD' : advice.tone === 'low' ? 'QUIET' : advice.tone.toUpperCase(), tint: toneTint, flex: 1.3 },
@@ -91,16 +91,16 @@ export function Mod3Room({ onAnswered }: ModuleProps) {
           },
           well: (
             <>
-              <Body>Ride MONITOR. The curve is a model of the equal-loudness picture: as the level drops, the ear's sensitivity to the bass (and a little of the treble) falls away faster than at 1 kHz, so a quiet listen reads thin and a loud one reads full — the same file. The ghost curves are 65, 83 and 95 dB for comparison. A tonal decision made at a different level from the last one is a decision about the level.</Body>
+              <Body>Ride MONITOR. The curve is a model of equal loudness, the way your ear's balance changes with level. As the level drops, the ear's sensitivity to the bass (and a little of the treble) falls away faster than at 1 kHz. The same file sounds thin when you play it quietly and full when you play it loud. The ghost curves are 65, 83 and 95 dB for comparison. If the level changes between two tonal decisions, you may be reacting to the level and not to the tone.</Body>
               <Card tone={advice.tone === 'sensible' ? 'accent' : advice.tone === 'low' ? 'plain' : 'warn'}>
-                <Point title={advice.tone === 'sensible' ? 'A sensible level' : advice.tone === 'low' ? 'Quiet' : advice.tone === 'hot' ? 'Hot' : 'Unsafe'}>{advice.note} The PER DAY readout is the NIOSH recommended daily limit: 8 h at 85 dBA, halved every 3 dB above. The US legal limit (OSHA) is looser: 90 dBA for 8 hours, halving the time for every 5 dB above that.</Point>
+                <Point title={advice.tone === 'sensible' ? 'A sensible level' : advice.tone === 'low' ? 'Quiet' : advice.tone === 'hot' ? 'Hot' : 'Unsafe'}>{advice.note} The PER DAY readout is the NIOSH recommended daily limit: 8 hours at 85 dBA, halving the time for every 3 dB above that. The US legal limit (OSHA) is looser: 90 dBA for 8 hours, halving the time for every 5 dB above that.</Point>
               </Card>
               <Card>
-                <Point title="Consistent, sensible monitoring levels">Pick one moderate working level and return to it. Comparisons mean something only when the level is the same each time; fatigue stays manageable; hearing is protected. The lab never suggests turning up to "hear it better".</Point>
-                <Point title="Smaller room → lower reference">83 dB SPL (C) is the large-room reference; small rooms commonly sit at 76–80. The number that matters is the one YOUR room repeats.</Point>
-                <Point title="Measure, don't guess">A calibrated SPL meter (C-weighted, slow) at the listening position. A common calibration — EXAMPLE figures — is pink noise at −20 dBFS RMS from one channel reading about 83 dB SPL C in a large room, lower (76–80) in a small room. Pick the number for your room, write it on the controller, return to it.</Point>
-                <Point title="Headphones hide the level">The room meter cannot measure headphone level, and headphone listening is usually louder than it feels. Treat the daily limit as reached sooner, not later.</Point>
-                <Point title="Listening fatigue">Judgment drifts with time and level. Short breaks, the same level, and the room's silence in between are part of the method.</Point>
+                <Point title="Consistent, sensible monitoring levels">Pick one moderate working level and return to it. Comparisons mean something only when the level is the same each time. A moderate level also keeps fatigue manageable and protects your hearing. Never turn up just to "hear it better".</Point>
+                <Point title="Smaller room, lower reference">83 dB SPL (C) is the large-room reference; small rooms commonly sit at 76–80. What matters is one number that you can return to every time in YOUR room.</Point>
+                <Point title="Measure, don't guess">Put a calibrated SPL meter (C-weighted, slow) at the listening position. A common calibration — EXAMPLE figures — is pink noise at −20 dBFS RMS from one channel reading about 83 dB SPL C in a large room, lower (76–80) in a small room. Pick the number for your room, write it on the controller, and return to it.</Point>
+                <Point title="Headphones hide the level">The room meter cannot measure headphone level, and headphone listening is usually louder than it feels. On headphones, assume that you reach the daily limit sooner, not later.</Point>
+                <Point title="Listening fatigue">Your judgment drifts after long or loud listening. Take short breaks in silence, then come back to the same level.</Point>
                 <Point title="Hearing safety">The scale on the display follows hearing-safety guidance: the orange band begins where the daily exposure limit is approached. Exposure limits are quoted A-weighted; a C-weighted music reading is a few dB higher, so this scale errs on the safe side. Mastering never needs a level that reads HOT or UNSAFE.</Point>
               </Card>
             </>
@@ -133,15 +133,15 @@ export function Mod3Room({ onAnswered }: ModuleProps) {
           },
           well: (
             <>
-              <Body>Choose a DEVICE — it appears faintly at the end of the chain, marked NEXT › — then + CONNECT it. Then choose the next DEVICE yourself: the order is the decision. Build the complete monitoring path: playback software → conversion → monitor control → power amplifier (if the loudspeakers need one) → loudspeakers. Each cable is drawn by what it carries: USB from the computer only into the converter (or a controller that converts inside itself), balanced line after conversion, the red-and-black speaker pair from a power amplifier. The display grades the order and the pairing: COMPLETE, WORKS · MINIMAL, or CHECK THE CHAIN.</Body>
+              <Body>Choose a DEVICE — it appears faintly at the end of the chain, marked NEXT › — then + CONNECT it. Then choose the next DEVICE yourself. Your job is to find the right order. Build the complete monitoring path: playback software, conversion, monitor control, a power amplifier (if the loudspeakers need one), and then the loudspeakers. Each cable is drawn by what it carries: USB from the computer only into the converter (or a controller with a converter built in), balanced line after conversion, the red-and-black speaker pair from a power amplifier. The display grades the order and the pairing: COMPLETE, WORKS · MINIMAL, or CHECK THE CHAIN.</Body>
               <Card tone={verdict.grade === 'complete' ? 'accent' : 'plain'}>
-                {verdict.notes.length ? verdict.notes.map((n) => <Body key={n}>• {n}</Body>) : <Body>Every stage in order. Try the other loudspeaker type: a passive pair needs the amplifier, an active pair makes it a mistake.</Body>}
+                {verdict.notes.length ? verdict.notes.map((n) => <Body key={n}>• {n}</Body>) : <Body>Every stage is in order. Now try the other loudspeaker type: a passive pair needs the power amplifier, but an active pair has its amplifiers built in, so adding one is a mistake.</Body>}
               </Card>
               <Card tone="warn">
-                <Point title="Power order">Amplifiers (or active monitors) on LAST and off FIRST; everything upstream settles before the speakers are live. Monitor controller down before power changes and before the first play of any unknown file.</Point>
+                <Point title="Power order">Turn amplifiers (or active monitors) on LAST and off FIRST, so everything upstream settles before the speakers are live. Turn the monitor controller down before you switch any power on or off, and before the first play of any unknown file.</Point>
               </Card>
               <Card>
-                <Point title="Real systems vary">A monitor controller may contain the converter; an audio interface may be both; active monitors contain their amplifiers; some rooms run a subwoofer and bass management after the controller. The ORDER of the jobs is what stays the same.</Point>
+                <Point title="Real systems vary">A monitor controller may contain the converter; an audio interface may do both jobs; active monitors contain their amplifiers; some rooms run a subwoofer and bass management after the controller. The ORDER of the jobs is what stays the same.</Point>
               </Card>
             </>
           ),
@@ -157,9 +157,9 @@ export function Mod3Room({ onAnswered }: ModuleProps) {
               <SectionTitle>KEY IDEAS</SectionTitle>
               <Card>
                 <Body>• The room is the last stage of the monitoring chain and the first thing to get right.</Body>
-                <Body>• Accurate main monitors make the decisions; a second system and headphones check them.</Body>
-                <Body>• One moderate, repeatable monitoring level, measured with a meter: for comparisons, for fatigue, for hearing.</Body>
-                <Body>• The path is an order of jobs — playback, conversion, level, amplification, air — and real systems vary in how the boxes share them. Amps on last, off first.</Body>
+                <Body>• Make decisions on accurate main monitors, then check them on a second system and headphones.</Body>
+                <Body>• Use one moderate, repeatable monitoring level, measured with a meter. It keeps comparisons fair, limits fatigue and protects your hearing.</Body>
+                <Body>• The path is a set of jobs in order (playback, conversion, level, amplification, loudspeakers), and real systems vary in how the boxes share them. Turn amps on last and off first.</Body>
               </Card>
               <KeyTerms terms={KEY_TERMS.room} />
             </>

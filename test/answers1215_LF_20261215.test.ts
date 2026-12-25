@@ -15,6 +15,8 @@
  * (1, the Safety C pin on the one quick-check card, is turned around in
  * test/screenGuide_safetyC_20261201.test.ts itself.)
  *
+ * wording updated 2026-12-24, text audit
+ *
  * Reads source as text, and loads the pure modules (the guides, the rule).
  */
 import assert from 'node:assert/strict';
@@ -349,7 +351,7 @@ describe('4. D1 + D5: a simulator lesson counts once its quick checks are right 
     const line = /const HANDS_ON = '([^']*)';/.exec(S)?.[1];
     assert.equal(
       line,
-      'A lesson counts once every one of its quick checks is answered correctly. A lesson with controls in the dock also needs one hands-on step; that lesson names the step under its quick checks. The capstone counts once you pass it. NEXT moves on without counting a page.',
+      'A lesson counts once every one of its quick checks is answered correctly. A lesson with controls in the dock also needs one hands-on step; that lesson names the step under its quick checks. The capstone counts once you pass it. NEXT moves on without counting the page.',
     );
     assert.doesNotMatch(String(line), /[—–]|recommend/);
     assert.match(S, /handsOnDetail=\{HANDS_ON\}/);

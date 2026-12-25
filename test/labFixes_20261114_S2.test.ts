@@ -9,6 +9,7 @@
  * Report: docs/labs/novice_audit_2026_11_14/LAB_BEGINNER_AUDIT_REPORT.md,
  * section 3 rows 4 and 5, quick wins 4 and 17, pattern 12.
  * API for phase 2: docs/labs/novice_audit_2026_11_14/fixes/SHARED_API.md (S2).
+ * wording updated 2026-12-24, text audit
  */
 import { strict as assert } from 'node:assert';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -154,15 +155,15 @@ describe('row 5 · a state-aware WHERE TO START', () => {
     const s = whereToStart(whatsLeft(U, new Set()), { noun: 'page' });
     assert.deepEqual(s, { kind: 'start', text: 'Start with the first page: Alpha. Tap here to open it.', jumpId: '0' });
   });
-  it('some done → pick up at the first one still listed', () => {
+  it('some done → pick up at the first one not finished', () => {
     const s = whereToStart(whatsLeft(U, new Set(['0'])), { noun: 'page' });
     assert.equal(s?.kind, 'resume');
     assert.equal(s?.jumpId, '1');
-    assert.match(s!.text, /^Pick up at Bravo, the first one still listed\./);
+    assert.match(s!.text, /^Pick up at Bravo, the first one you have not finished\./);
   });
-  it('only the check left → says so (G6: EQ Lab said "open the first module")', () => {
+  it('only the check left → says the check is next (G6: EQ Lab said "open the first module")', () => {
     const s = whereToStart(whatsLeft(U, new Set(['0', '1'])), { noun: 'page' });
-    assert.deepEqual(s, { kind: 'check', text: 'Only the check is left. Tap here to go to it.', jumpId: '2' });
+    assert.deepEqual(s, { kind: 'check', text: 'The check is next. Tap here to go to it.', jumpId: '2' });
   });
   it('a check-only lab with nothing done → start with the check', () => {
     const s = whereToStart(whatsLeft([U[2]], new Set()), { noun: 'check' });
@@ -352,7 +353,7 @@ describe('Mic Selection end check matches the lab’s own cards', () => {
     assert.ok(q.options.includes('One with a presence rise around 3–6 kHz'));
     assert.match(read('src/screens/lab/micselect/micSelectData.ts'), /name: 'B · Presence rise \(3–6 kHz\)'/);
     assert.doesNotMatch(JSON.stringify(q), /4 kHz/);
-    assert.match(q.why!['A perfectly flat response'], /Flat is a choice, not a fix\./);
+    assert.match(q.why!['A perfectly flat response'], /so the rumble stays in the sound\./);
   });
   it('label vs specs: the right answer no longer carries its reason; the explanation names the specs', () => {
     const q = qs.find((x) => x.id === 'label-vs-spec')!;
@@ -435,8 +436,8 @@ describe('Phase 3 · decision 3: the lab says its noun ONCE', () => {
     assert.doesNotMatch(P, /noun="page"|first page|page check marks|Credited pages/);
   });
   it('the words follow the noun', () => {
-    assert.equal(pageReadRule('chapter'), 'A reading chapter counts once you press NEXT (or FINISH) at its foot. Jumping to it from CONTENTS does not count it.');
-    assert.match(pageTaskRule('lesson'), /^A lesson with its own goal or check counts once that goal or check is met; NEXT moves on without counting it\.$/);
+    assert.equal(pageReadRule('chapter'), 'A reading chapter counts once you press NEXT (or FINISH) at the bottom. Opening it from CONTENTS is not enough.');
+    assert.match(pageTaskRule('lesson'), /^A lesson with its own goal or check counts once you meet the goal or pass the check\. NEXT moves on without counting it\.$/);
     assert.equal(howItCountsHeading('lesson'), 'HOW A LESSON COUNTS');
   });
 });

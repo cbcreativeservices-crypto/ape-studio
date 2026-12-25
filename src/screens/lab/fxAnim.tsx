@@ -6921,7 +6921,7 @@ export function FxAnimHero({ model, active, grDb = 0, clickAnchor, grLive }: { m
         if (lw !== w) setW(lw);
       }}
       accessible
-      accessibilityLabel="Animated signal-flow model: the input wave enters the effect stage and emerges transformed by the current settings"
+      accessibilityLabel="Animated signal-flow model: the input wave goes into the effect stage and comes out changed by the current settings"
     >
       {glassUnitsW >= 80 ? <FlowBody model={model} w={glassUnitsW} active={active} grDb={grDb} clickAnchor={clickAnchor} grLive={grLive} /> : <View style={{ height: FLOW_H * ts }} />}
     </View>

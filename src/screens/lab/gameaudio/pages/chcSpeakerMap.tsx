@@ -157,7 +157,7 @@ export function ChcSpeakerMap() {
         ) : null}
       </View>
       <Text style={styles.head}>A PICTURE OF A 5.1 SPEAKER LAYOUT</Text>
-      <Text style={styles.cap}>Five speakers around one listener, and a subwoofer for the lowest sounds. This is a picture of a layout: your phone is not sending surround.</Text>
+      <Text style={styles.cap}>Five speakers around one listener, and a subwoofer for the lowest sounds. This is a picture of a layout: your phone is not playing surround sound.</Text>
     </View>
   );
 }

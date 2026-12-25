@@ -2,6 +2,8 @@
  * Wiring fixes, Sound Systems Lab (owner go 2026-10-20) — ratchets for
  * SS-02, SS-04 … SS-10 in docs/wiring/WIRING_FINDINGS_2026_10_20.md.
  * Each block fails if the wrong logic or wording comes back.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -117,9 +119,9 @@ describe('SS-02 · every loudspeaker must be fed THROUGH the console', () => {
 });
 
 describe('SS-04 · the insert point is console-dependent', () => {
-  it('names pre-EQ on most compact analog desks and the digital choice', () => {
-    assert.match(ROUTE, /Where it sits depends on the console: this lab’s strip puts it after the EQ, most compact analog desks put it before the EQ/);
-    assert.match(ROUTE, /many digital desks let you choose pre- or post-EQ/);
+  it('names pre-EQ on most compact analog mixers and the digital choice', () => {
+    assert.match(ROUTE, /Where it sits depends on the console: this lab’s strip puts it after the EQ, most compact analog mixers put it before the EQ/);
+    assert.match(ROUTE, /many digital mixers let you choose pre- or post-EQ/);
   });
 });
 
@@ -181,8 +183,8 @@ describe('SS-08 · a matched pair carrying the same signal is correlated', () =>
 describe('SS-09 · double routing: usually one, parallel on purpose', () => {
   it('the strip and the subgroup page name deliberate parallel routing', () => {
     assert.doesNotMatch(ROUTE, /one or the other, never both/);
-    assert.match(ROUTE, /usually one or the other\. Both by accident is the double-routing fault/);
-    assert.match(ROUTE, /on purpose it is parallel processing/);
+    assert.match(ROUTE, /usually one or the other\. Using both by accident is the double-routing fault/);
+    assert.match(ROUTE, /If you did it on purpose, it is parallel processing/);
     assert.match(CONSOLE, /on purpose\n \* it is parallel processing/);
   });
 });

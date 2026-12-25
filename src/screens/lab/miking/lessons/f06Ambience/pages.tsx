@@ -58,7 +58,7 @@ function F06Sound({ lesson, answers, onAnswered, variant }: PageProps) {
       otherKey: 'BIRDS',
       mainWord: 'water',
       otherWord: 'birds',
-      note: 'The stream is a steady bed; the birds are events that come and go. Near moving water a few steps change the balance between them a lot — the mic’s position chooses the balance, not the fader.',
+      note: 'The stream is a steady bed; the birds are events that come and go. Near moving water a few steps change the balance between them a lot — the mic’s position sets the balance, not a fader on the mixer.',
       after: 'A few meters nearer the water and it takes over; back at the edge of the path the birds come forward a little. Choose the listening point for the balance the scene needs — then keep it while you record.',
     },
     box: { x0: -4000, x1: 16000, z0: -10500, z1: 10500 },
@@ -70,7 +70,7 @@ function F06Sound({ lesson, answers, onAnswered, variant }: PageProps) {
     main: (p) => nearestOnPolyline(STREAM_PTS, p, 0),
     others: BIRD_PTS,
     Background: Woods,
-    a11y: (x) => `Plan of the woodland stream from above. The listening point is ${Math.abs(x / 1000).toFixed(1)} meters ${x >= 0 ? 'toward' : 'back from'} the water from where it started.`,
+    a11y: (x) => `Plan of the woodland stream from above. The listening point has moved ${Math.abs(x / 1000).toFixed(1)} meters ${x >= 0 ? 'toward' : 'away from'} the water since the start.`,
     prediction: lesson.predictions.sound,
   });
   const plaza = useBalanceStep({
@@ -81,11 +81,11 @@ function F06Sound({ lesson, answers, onAnswered, variant }: PageProps) {
       looking: 'A city plaza, from above',
       prompt: 'Move LISTEN AT toward the road and back, and watch SINCE THE START.',
       mainKey: 'TRAFFIC',
-      otherKey: 'CAFÉ',
+      otherKey: 'WALKERS',
       mainWord: 'road',
-      otherWord: 'café',
+      otherWord: 'walkers',
       note: 'The traffic is the steady bed; the café’s voices and the footsteps are nearer events. Moving the listening point changes which one leads — and how much speech could be understood.',
-      after: 'Toward the road the traffic takes over; back toward the facade the square and its voices come forward, with the wall’s reflection behind. Decide which picture the scene needs before the stand is fixed.',
+      after: 'Toward the road, the traffic takes over. A few meters back toward the facade, the walkers stand out a little more against the traffic. Farther back, the walkers are farther away too, so that difference shrinks, and the wall’s reflection gets stronger. Decide which picture the scene needs before the stand is fixed.',
     },
     box: { x0: -9500, x1: 15000, z0: -12500, z1: 12500 },
     x: { min: -6500, max: 5000, start: 0 },
@@ -93,7 +93,7 @@ function F06Sound({ lesson, answers, onAnswered, variant }: PageProps) {
     main: (p) => ({ x: 10750, y: -600, z: p.z }),
     others: CAFE_PTS,
     Background: Plaza,
-    a11y: (x) => `Plan of the city plaza from above. The listening point is ${Math.abs(x / 1000).toFixed(1)} meters ${x >= 0 ? 'toward' : 'back from'} the road from where it started.`,
+    a11y: (x) => `Plan of the city plaza from above. The listening point has moved ${Math.abs(x / 1000).toFixed(1)} meters ${x >= 0 ? 'toward' : 'away from'} the road since the start.`,
     prediction: lesson.predictions.sound,
   });
   const steps: MikingStep[] = [
@@ -104,8 +104,8 @@ function F06Sound({ lesson, answers, onAnswered, variant }: PageProps) {
       answers,
       onAnswered,
       <Card>
-        <Point title="A BED AND ITS EVENTS">A place sounds like a continuous layer — water, wind in the trees, a city’s traffic — with events on top that come and go: a call, a bus, a voice. A take needs to be long enough to hold a normal cycle of them.</Point>
-        <Point title="WHAT THE TRACK IS FOR">An honest record of the site, a background under a picture, a live feed or a measurement: decide first. An unwanted event in a film bed may be the evidence in a documentary.</Point>
+        <Point title="A BED AND ITS EVENTS">The sound of a place is a continuous layer — water, wind in the trees, a city’s traffic — with events on top that come and go: a call, a bus, a voice. A take needs to be long enough to catch the events that normally happen there.</Point>
+        <Point title="WHAT THE TRACK IS FOR">An honest record of the site, background sound for a film, a live feed or a measurement: decide first. An event you do not want in a film bed may be just what a documentary needs.</Point>
       </Card>,
     ),
   ];
@@ -114,10 +114,10 @@ function F06Sound({ lesson, answers, onAnswered, variant }: PageProps) {
 
 const F06Before = makeFieldBefore({
   points: [
-    { title: 'LISTEN BEFORE YOU DEPLOY', text: 'Stand still and listen first: the main sources and where they move, the wind, the ground and the walls that reflect, how far the scene reaches — and whether speech could be understood. Come back at another time if the activity is not what the brief needs.' },
-    { title: 'THE DESTINATION AND THE LISTENER', text: 'Write one sentence for each site: who is listening, from where, and in what format — stereo, mono, headphones. It decides the pickup before any mic does.' },
+    { title: 'LISTEN BEFORE YOU SET UP', text: 'Stand still and listen first: the main sources and where they move, the wind, the ground and the walls that reflect, how far the scene reaches — and whether speech could be understood. Come back at another time if the activity is not what the brief needs.' },
+    { title: 'THE DESTINATION AND THE LISTENER', text: 'Write one sentence for each site: who is listening, from where, and in what format — stereo, mono, headphones. That sentence tells you what kind of pickup you need before you choose a mic.' },
     { title: 'PERMISSION AND PRIVACY', text: 'Check access, permissions and the privacy rules for the place before you capture identifiable conversation or publish a take — they vary from place to place.' },
-    { title: 'LABEL WHAT IT REALLY IS', text: 'Label each take with its real place and time. A filtered, assembled or looped bed is a deliverable — never claim it is one unaltered place.' },
+    { title: 'LABEL WHAT IT REALLY IS', text: 'Label each take with its real place and time. A filtered, assembled or looped bed is something you built. Never claim it is an unaltered recording of one place.' },
   ],
   safety: ['lightning', 'wildlife', 'traffic', 'water', 'hearing'],
 });
@@ -129,7 +129,7 @@ function F06Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
   const wind = useWindStep({
     start: urban(variant) ? 'plaza' : 'forest',
     words: {
-      title: 'Wind before a filter',
+      title: 'Stop the wind before you filter',
       badge: 'The wind layers drawn as real objects · the curls at the capsule show wind reaching it, not a level',
       looking: 'A short shotgun and its wind protection',
       prompt: 'Add the layers with COVER, then try each SITE. What does each place need?',
@@ -142,13 +142,13 @@ function F06Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
   const steps: MikingStep[] = [
     wind,
     readStep('levels', 'Levels and the log', [
-      { title: 'HEADROOM FOR THE LOUDEST EVENT', text: 'Test on the loudest likely event — a passing vehicle, a shout, a close bird — and leave room so it does not clip. Raising the gain later raises the mic’s own noise and the place’s noise with it; in a quiet place, a quieter position often helps more than more gain.' },
+      { title: 'HEADROOM FOR THE LOUDEST EVENT', text: 'Test on the loudest likely event — a passing vehicle, a shout, a close bird — and leave room so it does not clip. Raising the gain later raises the mic’s own noise and the place’s noise with it; in a quiet place, a quieter position often helps more than extra gain.' },
       { title: 'NO SINGLE TARGET LEVEL', text: 'There is no one correct level for every ambience: the scene and the recorder decide the practical headroom. Watch the real input meters and listen on headphones.' },
       { title: 'THE FIELD LOG', text: 'Date, local time and time zone, the site, the weather and wind, the mic and its pattern, the array and which way it faced, the height, the wind protection, the recorder’s settings and filters, the channel map, the take length, what happened, and any limits on use. A creative bed is not a calibrated measurement — the log says which one you made.' },
     ]),
     readStep('live', 'Studio, live and broadcast', [
-      { title: 'FOR A FILM OR STUDIO', text: 'Keep an identifiable bed and separate foreground options, and say in the log where each layer was recorded.' },
-      { title: 'LIVE AND BROADCAST', text: 'An ambience mic can bring the audience or the place to a remote listener. Place it for useful pickup with little of the PA or the monitors in it, and route it on purpose: every open mic near a loudspeaker takes away gain before feedback. A quiet field pair made for later editing is not automatically safe as an open live feed.' },
+      { title: 'FOR A FILM OR STUDIO', text: 'Keep a labeled bed and separate foreground sounds to choose from, and say in the log where each layer was recorded.' },
+      { title: 'LIVE AND BROADCAST', text: 'An ambience mic can bring the audience or the place to a remote listener. Place it for useful pickup with little of the PA or the monitors in it, and route it on purpose: every open mic near a loudspeaker takes away gain before feedback. A mic pair set up to record quiet places for later editing is not automatically safe as an open live feed.' },
       { title: 'NO UNCONTROLLED FEEDBACK', text: 'Mute unused ambience channels, and check every path to the speakers, streams and recorders at a controlled level. Never push the output up to find where it rings.' },
     ]),
     fieldCheckStep(lesson, 'context', answers, onAnswered),
@@ -165,9 +165,9 @@ function F06TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
     words: {
       title: 'A pair and its image',
       badge: 'Textbook patterns, free field · the image from level and time is a simplified picture',
-      looking: city ? 'The plaza, a source swept around the pair' : 'The wood, a bird swept around the pair',
+      looking: city ? 'The plaza, a source swept around the pair' : 'The woods, a bird swept around the pair',
       prompt: 'Sweep BEARING from left to right, then change PAIR and sweep again.',
-      after: 'X/Y and M/S place the source by level alone and hold together in mono; ORTF and the spaced omnis add time differences — wider, and a comb in a mono sum to listen for. Width is not the same as depth.',
+      after: 'X/Y and M/S place the source by level alone and hold together in mono; ORTF and the spaced omnis add time differences: the image is wider, but listen for a comb in the mono sum. Width is not the same as depth.',
     },
     arrays: ['xy', 'ortf', 'ab', 'ms'],
     params: { ab: { spacing: 600 } },
@@ -185,13 +185,13 @@ function F06TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
     image,
     {
       key: 'mono',
-      title: 'Check the fold-down',
+      title: 'Check the mono sum',
       kind: 'LEARN',
       layout: 'read',
       body: (
         <>
           <Card>
-            <Point title="LEFT, RIGHT AND MONO">Check left and right and the mono sum at the start, the middle and the end of a take. For X/Y and decoded M/S the center should stay useful; for ORTF and spaced omnis listen for changes in the low end and the transients.</Point>
+            <Point title="LEFT, RIGHT AND MONO">Check left and right and the mono sum at the start, the middle and the end of a take. For X/Y and decoded M/S the center should stay solid; for ORTF and spaced omnis, listen for changes in the low end and the transients.</Point>
             <Point title="M/S STAYS LABELED">Record the Mid and the Side as their own tracks, or decode them correctly to left and right. The raw Side is not a right channel.</Point>
             <Point title="TWO SPACED MICS ARE NOT ONE OMNI">Summing two spaced mics does not recreate one omni at the middle: the time difference between them stays in the sum.</Point>
           </Card>

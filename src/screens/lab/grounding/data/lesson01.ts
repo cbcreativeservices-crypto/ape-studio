@@ -17,7 +17,7 @@ export const LESSON_01: LessonDef = {
   num: 1,
   title: 'Electricity in professional audio',
   purpose:
-    'Every cable in an audio system carries electricity, from a tiny microphone signal to wall power. Four plain ideas (voltage, current, resistance and power) explain why some connections only carry sound and others can injure people.',
+    'Every cable in an audio system carries electricity, from a tiny microphone signal to wall power. Four plain ideas (voltage, current, resistance and power) explain why some connections carry only a small sound signal and others can injure people.',
   points: [
     'Voltage is the push: the difference in electrical potential between two points, in volts (V). Current is the flow of charge that the push drives, in amperes (A).',
     'Resistance opposes current, in ohms (Ω). In a simple DC resistor model, current I = V ÷ R and power P = V × I. Impedance is the AC version: opposition that can change with frequency.',
@@ -54,7 +54,7 @@ export const LESSON_01: LessonDef = {
         id: 'resistance',
         label: 'RESISTANCE',
         range: '10–1000 Ω',
-        note: 'Log fader: equal finger moves change the value by equal ratios.',
+        note: 'On this slider, equal finger moves multiply or divide the value by the same amount.',
       },
       { id: 'switch', label: 'SWITCH', note: 'Tap key: OPEN or CLOSED.' },
       {
@@ -65,7 +65,7 @@ export const LESSON_01: LessonDef = {
       {
         id: 'short',
         label: 'SHORT (DEMO)',
-        note: 'Plays a warning animation with a current-limited virtual source. It shows a warning, never a number.',
+        note: 'Plays a warning animation of a virtual short circuit. It shows a warning, never a number.',
       },
     ],
     states: [
@@ -85,7 +85,7 @@ export const LESSON_01: LessonDef = {
         id: 'ex_6v_100',
         label: '6 V across 100 Ω',
         caption:
-          '6 V ÷ 100 Ω = 0.06 A (60 mA), and 6 V × 0.06 A = 0.36 W. Virtual component numbers only.',
+          '6 V ÷ 100 Ω = 0.06 A (60 mA), and 6 V × 0.06 A = 0.36 W. These numbers belong to the virtual parts only.',
       },
       {
         id: 'ex_12v_100',
@@ -97,13 +97,13 @@ export const LESSON_01: LessonDef = {
         id: 'more_r',
         label: '12 V across 1000 Ω',
         caption:
-          '12 V ÷ 1000 Ω = 0.012 A (12 mA) and 0.144 W. Compared with 12 V across 100 Ω (0.12 A), the voltage is the same and the resistance is ten times as large. More resistance, less current.',
+          '12 V ÷ 1000 Ω = 0.012 A (12 mA), and 12 V × 0.012 A = 0.144 W. Compared with 12 V across 100 Ω (0.12 A), the voltage is the same and the resistance is ten times as large. More resistance, less current.',
       },
       {
         id: 'short',
         label: 'Short circuit (warning)',
         caption:
-          'A conceptual short: a path with almost no resistance bypasses the load. This virtual source is current-limited, so the display shows a warning instead of a number.',
+          'A conceptual short: a path with almost no resistance bypasses the load. This virtual source limits the current, so a number here would not show how much current a real short can draw. The display shows a warning instead.',
         alert:
           'A short circuit can drive very large current, overheat wires and start a fire, even from a small battery. This is an animation only, never something to try.',
       },
@@ -213,7 +213,7 @@ export const LESSON_01: LessonDef = {
       title: 'Low voltage is not the same as harmless',
       body: [
         'How much current flows through a body depends on the voltage, the path, skin condition and moisture. How much harm it does also depends on how long it flows. That is why this lab never teaches a single voltage as a harmless threshold.',
-        'Batteries and low-voltage supplies can also deliver enough current to heat a wire or a tool until it burns or starts a fire.',
+        'Batteries and low-voltage supplies can also deliver enough current to heat a wire or a tool until it can burn someone or start a fire.',
       ],
     },
   ],

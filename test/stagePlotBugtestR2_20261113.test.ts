@@ -7,6 +7,7 @@
  *
  * Reports: docs/labs/bugtest_2026_11_13_r2/R2_STAGEPLOT_1_*.md and _2_*.md.
  * The fixer's notes: docs/labs/bugtest_2026_11_13_r2/FIX_STAGEPLOT_R2.md.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -227,13 +228,13 @@ describe('R2-SP1-04 (owner 2026-11-13, "Blank stage only"): only a plot started 
     assert.match(screen, /const guidedDone = useMemo\(\(\) => ed\.exported && ed\.project\.startedBlank && spGuidedSteps\(ed\.project, true\)\.every\(\(s\) => s\.done\), \[ed\.exported, ed\.project\]\);/);
     assert.doesNotMatch(screen, /removeTraining|unmarkTraining|clearTraining/);
     const task = src(`${SP}/GuidedTask.tsx`);
-    assert.match(task, /'All five steps on a plot started from a blank stage complete this lab\.'/);
-    assert.match(task, /'This plot started from an example band, so it is for practice\. A plot started from a blank stage completes this lab\.'/);
+    assert.match(task, /'To complete this lab, finish all five steps on a plot started from a blank stage\.'/);
+    assert.match(task, /'This plot started from an example band, so it is for practice\. To complete this lab, finish the five steps on a plot started from a blank stage\.'/);
     assert.match(task, /p\.startedBlank \? SP_GUIDED_EARNS_BLANK : p\.startedFrom \? SP_GUIDED_EARNS_EXAMPLE : SP_GUIDED_EARNS_UNKNOWN/);
     assert.match(task, /hint=\{`Five steps from an empty stage to a packet\. \$\{spGuidedEarns\(ed\.project\)\}/);
-    assert.match(task, /A plot-only page does not complete this step, and marking it Ready or copying the summary does not make a packet\./);
+    assert.match(task, /A plot-only page does not complete this step, and neither does choosing Ready to advance or copying the summary\./);
     assert.doesNotMatch(task, /All five done on one stage plot complete this lab/);
-    assert.match(src(`${SP}/guides/setup.ts`), /All five steps on a plot started from a blank stage complete this lab\. An example band is for practice\./);
+    assert.match(src(`${SP}/guides/setup.ts`), /On a new blank stage, GUIDED TASK is already open\. Finish its five steps to complete this lab\. An example band is for practice\./);
   });
 });
 
@@ -467,7 +468,7 @@ describe('round-1 18 (S3): small things', () => {
   it('a number brought into range is said under the field ("How many" 0 → 1)', () => {
     const form = src(`${SP}/spForm.tsx`);
     assert.match(form, /const \[moved, setMoved\] = useState\(''\);/);
-    assert.match(form, /is not taken here: a number from/);
+    assert.match(form, /`\$\{typed\} is outside the range here \(\$\{min \?\? 0\} to \$\{max\}\), so it was changed to \$\{n\}\.`/);
     assert.match(form, /\{moved \? \(/);
   });
   it('a DI device asked to carry more than it has must be corrected before Ready', () => {

@@ -173,7 +173,7 @@ function LessonRow({ onPress }: { onPress: () => void }) {
       accessibilityRole="button"
       accessibilityLabel="Open the guided lesson"
     >
-      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
     </Pressable>
   );
 }
@@ -293,10 +293,10 @@ const WAVEFORM_HELP: Partial<Record<SignalKey, string>> = {
 };
 
 const WAVEFORM_MISTAKES = [
-  'Reading a tall waveform as a LOUD one — height is peak amplitude; loudness lives in the average (Modules 2–3).',
-  'Missing DC offset because "the take plays fine" — the off-center line the wave rides on steals headroom and thumps on every edit.',
+  'Reading a tall waveform as a LOUD one — height is peak amplitude; loudness depends on the average level (Modules 2–3).',
+  'Missing DC offset because "the take plays fine" — the wave sits off center, which uses up headroom and makes a thump at every edit.',
   'Trying to fix a clipped peak with a fader — the shape above full scale was never stored; gain scales what is left.',
-  'Judging dynamic range from one zoom level — zoom out for the loud/quiet architecture, zoom in for transient truth.',
+  'Judging dynamic range from one zoom level — zoom out to compare the loud and quiet parts, then zoom in to check the transients (the short, sharp hits).',
 ];
 
 const WAVEFORM_CHECKS: CheckSpec[] = [
@@ -305,7 +305,7 @@ const WAVEFORM_CHECKS: CheckSpec[] = [
       'In a take, the silence between phrases is drawn as a flat line sitting ABOVE the center line. What is on the recording?',
     options: [
       'Clipping — the flat line is a sheared-off peak',
-      'DC offset — a constant voltage riding under the whole signal',
+      'DC offset — a constant voltage added to the whole signal',
       'Room tone — normal background noise',
       'Nothing wrong — silence can sit anywhere on the axis',
     ],
@@ -316,15 +316,15 @@ const WAVEFORM_CHECKS: CheckSpec[] = [
       3: 'Digital silence is zeros, and zero is drawn on the center line. Look at where this line sits.',
     },
     reveal:
-      'True digital silence is zeros, drawn AT the center line. A flat line OFF center means a constant (DC) voltage was added to every sample: it steals headroom from one side and clicks or thumps at every edit point. Slide the DC lane in the dock and watch the whole picture ride up without getting any "louder".',
+      'True digital silence is zeros, drawn AT the center line. A flat line OFF center means a constant (DC) voltage was added to every sample: it steals headroom from one side and clicks or thumps at every edit point. Raise the DC slider in the dock and watch the whole picture ride up without getting any "louder".',
     wrongHint: 'Where must true digital silence sit on the vertical axis?',
   },
   {
     question:
-      'You clipped a peak while recording, then pull the file down 6 dB afterwards. The flat-topped peak…',
+      'You clipped a peak while recording, then turned the file down 6 dB. The flat-topped peak…',
     options: [
       'Rounds back into shape — gain works both ways',
-      'Stays flat, just quieter — that shape was never stored',
+      'Stays flat, just quieter — the missing curve was never stored',
       'Repairs itself when you normalize',
       'Comes back if you export at 32-bit float',
     ],
@@ -433,29 +433,26 @@ export function WaveformModule(p: MeterModuleProps) {
     >
       <View style={{ gap: 12 }}>
         <Text style={dstyles.body}>
-          Slide the GAIN lane into the rails, slide DC off center, flip the Ø POL key — the readout
-          numbers are computed from exactly the signal the picture draws.
+          Raise the GAIN slider until the peaks hit the rails (the top and bottom limits), move DC off
+          center, and flip the Ø POL key. The readout numbers are computed from exactly the signal in the picture.
         </Text>
 
         <CollapsibleSection title="READING THE PICTURE — CUE BY CUE">
           <Text style={dstyles.body}>
-            HEIGHT is amplitude — the peak readout, nothing more. SYMMETRY around the center is
-            polarity balance: with DC at 0 %, tap the Ø POL key and the picture flips upside-down
+            HEIGHT is amplitude — the peak readout, nothing more. SYMMETRY around the center
+            shows how evenly the wave swings up and down. With DC at 0 %, tap the Ø POL key and the picture flips upside-down
             while every number but the DC sign stays put — polarity changes nothing about level. An
             offset you added stays where it is: Ø POL flips the sound, not the offset. FLAT TOPS at
-            the rails are clipping — push GAIN up and watch red shear appear the instant the CLIP
-            readout trips. A FLAT LINE at center is silence; a flat line OFF center is DC offset —
-            the ride line the DC lane moves (DC→0 snaps it back). THIN SPIKES (pick KICK in the
-            SIGNAL tray) are transients: huge peak, almost no ink, which is why PEAK and RMS
-            disagree by the CREST readout.
+            the rails are clipping — push GAIN up and watch the wave turn red the moment the CLIP readout says OVER. A FLAT LINE at center is silence; a flat line OFF center is DC offset — the DC slider moves it, and the DC→0 key snaps it back. THIN SPIKES (pick KICK in the
+            SIGNAL tray) are transients: a huge peak that is over almost at once. That is why PEAK and RMS
+            are so far apart, and the CREST readout shows that gap.
           </Text>
-          <Text style={dstyles.eyebrow}>DYNAMIC RANGE IS THE SPACE BETWEEN</Text>
+          <Text style={dstyles.eyebrow}>DYNAMIC RANGE IS THE SPACE BETWEEN LOUD AND QUIET</Text>
           <Text style={dstyles.body}>
-            Compare SPEECH — bursts with real gaps, a picture that breathes — against WHITE NOISE, a
-            solid unchanging band. The distance between the loudest peaks and the quiet detail is the
-            take's dynamic range: an over-compressed master looks like the noise, a brick of ink. One
-            glance at any waveform now tells you level, polarity, damage, and dynamics before you
-            ever press play.
+            Compare SPEECH — bursts with real gaps between them — against WHITE NOISE, a solid, unchanging band. The distance between the loudest peaks and the quiet detail is the
+            take's dynamic range: an over-compressed master looks like the noise, just one solid block. A
+            look at any waveform can now show you its peak level, clipping, DC offset and dynamics
+            before you press play.
           </Text>
         </CollapsibleSection>
 
@@ -482,8 +479,8 @@ const PEAK_HELP: Partial<Record<SignalKey, string>> = {
 const PEAK_MISTAKES = [
   'Mixing "to the peak meter" — peak level is clip safety, not loudness.',
   'Assuming two signals at the same peak are equally loud — the crest factor readout says otherwise.',
-  'Shrugging off the OVER lamp because "it was only a sample or two" — those samples are already sheared.',
-  'Forgetting the hold bar is a recent maximum, not the live level — the live bar is already gone.',
+  'Shrugging off the OVER lamp because "it was only a sample or two" — those samples are already clipped.',
+  'Forgetting that the hold bar shows a recent maximum, not the live level — the live bar has already dropped.',
 ];
 
 const PEAK_CHECK: CheckSpec = {
@@ -499,10 +496,10 @@ const PEAK_CHECK: CheckSpec = {
   why: {
     0: 'Peak shows only the single highest point. Compare the RMS and CREST readouts for the two sounds.',
     2: 'Mono or stereo does not change how much energy each sound carries over time.',
-    3: 'The meter is doing its one job: showing the highest point. Loudness lives in the average.',
+    3: 'The meter is doing its one job: showing the highest point. Loudness depends on the average level.',
   },
   reveal:
-    'A peak meter answers exactly one question: "will it clip?" Loudness lives in the AVERAGE energy. Flip between KICK/SNARE and ORGAN at the same peak and compare the RMS and CREST readouts — more than 10 dB apart. Module 3’s VU needle turns that difference into something you can watch move.',
+    'A peak meter answers exactly one question: "will it clip?" Loudness depends on the AVERAGE energy. Flip between KICK/SNARE and ORGAN at the same peak and compare the RMS and CREST readouts — more than 10 dB apart. Module 3’s VU needle turns that difference into something you can watch move.',
   wrongHint: 'Peak is one sample’s worth of information. What did the other thousand samples do?',
 };
 
@@ -589,25 +586,25 @@ export function PeakModule(p: MeterModuleProps) {
     >
       <View style={{ gap: 12 }}>
         <Text style={dstyles.body}>
-          Slide the GAIN lane and drive the columns into the OVER lamp; tap RESET HOLD to clear
+          Raise the GAIN slider until the columns light the OVER lamp; tap RESET HOLD to clear
           the PK HOLD reading, and switch signals in the SIGNAL tray to compare while the meter reacts.
         </Text>
 
-        <CollapsibleSection title="SAMPLE-BY-SAMPLE, THEN A MEMORY">
+        <CollapsibleSection title="THE LIVE BAR AND PEAK HOLD">
           <Text style={dstyles.body}>
             The live bar tracks the instantaneous maximum — up in microseconds, falling slowly only
             so your eye can follow. The floating segment above it is PEAK HOLD, the highest recent
-            peak kept on screen so you can mix without staring. Push GAIN until the top segment
-            lights: that is the OVER lamp. One trip means full scale was already hit, however
-            briefly, so it stays lit until this short teaching signal starts over, then lights again on the
-            next hit. The OVERS readout tallies each separate excursion.
+            peak kept on screen so you can mix without staring. Push GAIN until the lamp above
+            the bars lights: that is the OVER lamp. One trip means full scale was already hit, however
+            briefly, so the lamp stays lit until this short teaching signal starts over, then lights again on the
+            next hit. The OVERS readout counts each separate time the signal goes over.
           </Text>
           <Text style={dstyles.eyebrow}>WHAT PEAK CANNOT TELL YOU — PREVIEW OF MODULE 3</Text>
           <Text style={dstyles.body}>
             Set KICK and ORGAN to the same peak and look at RMS: the meter face is
             identical, but the average energy differs by the gap between their CREST readouts — more than 10 dB. Peak is
-            the converter's bodyguard, not a loudness meter. The next module puts a 300 ms needle on
-            the same signals and makes that difference physical.
+            a warning about clipping, not a measure of loudness. The next module puts a slow 300 ms needle on
+            the same kinds of sounds, so you can watch that difference.
           </Text>
         </CollapsibleSection>
 
@@ -632,9 +629,9 @@ const VU_HELP: Partial<Record<SignalKey, string>> = {
 
 const VU_MISTAKES = [
   'Calling the VU "broken" or "too slow" on drums — the 300 ms average is BY DESIGN; the peak LED exists for the spikes.',
-  'Chasing 0 VU with transient sources — the needle never saw the peaks that are clipping your converter upstream.',
+  'Chasing 0 VU with drums and other short, sharp sounds — the needle is too slow to show the fast peaks, and they may be clipping your converter.',
   'Reading 0 VU as "about to clip" — it marks NOMINAL operating level, with headroom engineered above it.',
-  'Comparing VU readings between different programs without checking crest factor first.',
+  'Comparing the VU readings of different sounds without checking the crest factor first.',
 ];
 
 const VU_CHECKS: CheckSpec[] = [
@@ -654,7 +651,7 @@ const VU_CHECKS: CheckSpec[] = [
       3: 'Phase needs two signals compared. One meter on one snare has nothing to be out of phase with.',
     },
     reveal:
-      'A needle with ~300 ms of ballistic inertia physically cannot reach a millisecond spike — and that is the design. It reads sustained average energy, which is what loudness feels like. Watch the peak LED: it flashes just as hard on both signals. Only the needle knows they are completely different programs.',
+      'A needle that takes about 300 ms to respond cannot keep up with a spike that lasts a few milliseconds, and that is by design. It reads sustained average energy, which is close to how loud a sound feels. At the same peak level, the PEAK lamp treats both signals the same. Only the needle shows how different they are.',
     wrongHint: 'How long does each signal keep pushing energy at the needle?',
   },
   {
@@ -669,10 +666,10 @@ const VU_CHECKS: CheckSpec[] = [
     why: {
       0: 'A VU scale runs above 0 into the red. Zero is not the ceiling on this meter.',
       2: 'LUFS is a different meter with its own window. A VU needle never reads LUFS.',
-      3: 'Silence drops the needle to the far left, well below 0. Look at where the needle rests at rest.',
+      3: 'Silence drops the needle to the far left, well below 0. A needle on 0 VU is reading a real signal.',
     },
     reveal:
-      '0 VU is a REFERENCE, not a ceiling: the calibrated sweet spot (classically +4 dBu through analog gear) where headroom sits above you and the noise floor sits well below. Clipping lives many dB higher — and the digital 0 dBFS ceiling is a different scale entirely.',
+      '0 VU is a REFERENCE, not a ceiling: the calibrated working level (classically +4 dBu in analog gear), with headroom above it and the noise floor well below it. Clipping starts many dB higher, and the digital 0 dBFS ceiling belongs to a different scale.',
     wrongHint: 'Is VU zero a ceiling or a calibration mark?',
   },
 ];
@@ -732,27 +729,27 @@ export function VuModule(p: MeterModuleProps) {
     >
       <View style={{ gap: 12 }}>
         <Text style={dstyles.body}>
-          Slide the GAIN lane and switch signals in the SIGNAL tray while the needle answers — NDL MAX in the
-          readouts shows how far the ~300 ms ballistics ever get.
+          Move the GAIN slider and switch signals in the SIGNAL tray while you watch the needle. NDL MAX in the
+          readouts shows the highest point the slow (~300 ms) needle reaches.
         </Text>
 
         <CollapsibleSection title="THE LESSON — WATCH THE NEEDLE LOSE TO THE LED">
           <Text style={dstyles.body}>
-            Start with PINK NOISE: lined up, the needle sits steady on 0 VU (−18 dBFS average) and
+            Start with PINK NOISE: this signal is set so that the needle sits steady on 0 VU (−18 dBFS average) and
             the PEAK lamp stays dark — its peaks are still about 9 dB below full scale. Select SNARE:
-            the needle only flicks to about 0 VU, yet its PEAK readout is far higher — by the time
-            300 ms of ballistics get the needle moving, the hit is long over. Raise GAIN about +4 dB
+            the needle only flicks to about 0 VU, yet the PEAK readout is far higher. The needle needs
+            about 300 ms to respond, and by then the hit is over. Raise GAIN about +4 dB
             and the lamp starts flashing on every hit while the needle is barely into the red. Now
             select ORGAN: its peaks are 10 dB lower than the snare’s, yet the needle climbs and SITS,
-            because the energy never stops arriving. Lower peak, higher needle — that is RMS versus
-            peak made physical, and it is the single most important metering lesson in this lab.
+            because the energy never stops arriving. The peak is lower, but the needle stays up:
+            that is the difference between RMS and peak, and it is the most important metering lesson in this lab.
           </Text>
           <Text style={dstyles.eyebrow}>WHY ENGINEERS STILL TRUST IT</Text>
           <Text style={dstyles.body}>
-            The needle's average tracks perceived loudness the way a converter-guarding peak meter
-            never can. PINK NOISE holds it almost perfectly still — the calibration workhorse — and
-            SPEECH swings it in gentle syllable-sized arcs. Read the needle for how loud it feels,
-            the LED for whether it clips: two questions, two instruments on one face.
+            The needle's average follows the loudness you hear much better than a peak meter can.
+            PINK NOISE, a common calibration signal, holds the needle almost perfectly still, and
+            SPEECH swings it gently with each syllable. Read the needle for how loud it feels,
+            and the PEAK lamp for whether it clips.
           </Text>
         </CollapsibleSection>
 
@@ -760,7 +757,7 @@ export function VuModule(p: MeterModuleProps) {
         <CollapsibleSection title="MYTH vs REALITY" startOpen={false}>
           <MythReality
             myth="The VU meter is slow because it's old tech."
-            reality="The 300 ms ballistic is a DESIGNED average — it reads like ears, not like converters."
+            reality="The slow 300 ms response is BY DESIGN — it shows the average level, which is close to how your ears judge loudness."
           />
         </CollapsibleSection>
 
@@ -787,13 +784,13 @@ const LOUDNESS_HELP: Partial<Record<SignalKey, string>> = {
 /** The stages' plain model notes (S3's RackStage.modelNote, phase 3 2026-11-14):
  *  what each picture is and is not, in one sentence. */
 const SIGNAL_NOTE = 'A built-in teaching signal, levels in dBFS, not a measurement of real audio.';
-const VU_NOTE = 'Teaching signal in dBFS, 0 VU = −18 dBFS; the needle takes about 300 ms on purpose.';
+const VU_NOTE = 'Teaching signal in dBFS, 0 VU = −18 dBFS; the needle is slow (about 300 ms) on purpose.';
 const LOUDNESS_MODEL_NOTE = 'A simplified BS.1770-style teaching model, not a compliance loudness meter.';
 
 const LOUDNESS_MISTAKES = [
   'Mastering "as loud as possible" for streaming — most platforms turn it back DOWN to their integrated target; you traded dynamics for nothing.',
-  'Reading momentary jumps as "the mix got louder" — integrated barely moves; different window, different question.',
-  'Trusting sample peak at −0.1 dBFS — the reconstructed waveform can overshoot between samples, which is why delivery specs set a true-peak ceiling (many platforms ask −1 dBTP; broadcast under ATSC A/85, −2).',
+  'Reading momentary jumps as "the mix got louder" — integrated barely moves, because it averages the whole program.',
+  'Trusting sample peak at −0.1 dBFS — the reconstructed waveform can overshoot between samples, which is why delivery specs set a true-peak ceiling (many platforms ask for −1 dBTP; broadcast under ATSC A/85 asks for −2).',
   'Confusing LRA (how DYNAMIC the program is) with loudness (how loud it is).',
 ];
 
@@ -813,26 +810,26 @@ const LOUDNESS_CHECKS: CheckSpec[] = [
       3: 'LRA measures how much the level varies, not how loud the track is.',
     },
     reveal:
-      'Platforms measure ONE gated, K-weighted (weighted roughly like human hearing) average across the entire program — integrated LUFS — and turn the whole track up or down to their target (commonly around −14 LUFS). Peaks matter as a true-peak safety ceiling (−1 dBTP is commonly quoted; lossy delivery often uses −2; check the destination’s current spec). Master louder than the target and the platform simply turns it down — minus the dynamics you crushed.',
+      'Platforms measure ONE gated, K-weighted (weighted roughly like human hearing) average across the entire program — integrated LUFS — and turn the whole track up or down to their target (commonly around −14 LUFS). Peaks matter as a true-peak safety ceiling (−1 dBTP is commonly quoted; lossy delivery often uses −2; check the destination’s current spec). Master louder than the target and the platform simply turns it down, and the dynamics you crushed do not come back.',
     wrongHint: 'Which of these numbers describes the WHOLE program with one value?',
   },
   {
     question:
       'The DAW shows sample peak −0.5 dBFS, but the true-peak meter reads +0.4 dBTP. What happened?',
     options: [
-      'One of the two meters is mis-calibrated',
-      'The analog wave peaks above the samples, between them',
+      'One of the two meters is miscalibrated',
+      'The analog wave rises higher between the samples',
       'The file was quietly normalized during export',
       'dBTP always reads exactly 1 dB above dBFS',
     ],
     correctIdx: 1,
     why: {
-      0: 'Both meters can be right: they measure different things. Look at what TP GAP is in the readouts.',
+      0: 'Both meters can be right: they measure different things. Look at TP GAP in the readouts.',
       2: 'Normalizing would move BOTH numbers together. Here they disagree with each other.',
       3: 'The gap changes with the material. Switch SIGNAL and watch TP GAP move.',
     },
     reveal:
-      'Samples are dots; the DAC draws the smooth curve through them — and between two high samples that curve can swing higher than either. True-peak meters oversample to estimate the reconstructed curve. "No clipped samples" is not "no clipping": the overshoot distorts DACs and lossy codecs, which is exactly why delivery specs set a true-peak ceiling: many platforms ask −1 dBTP; broadcast (ATSC A/85) −2.',
+      'Samples are dots; the DAC draws the smooth curve through them — and between two high samples that curve can swing higher than either. True-peak meters oversample to estimate the reconstructed curve. "No clipped samples" is not "no clipping": the overshoot can make DACs and lossy codecs distort, so delivery specs set a true-peak ceiling. Many platforms ask for −1 dBTP; broadcast (ATSC A/85) asks for −2.',
     wrongHint: 'What does the DAC reconstruct BETWEEN two adjacent samples?',
   },
 ];
@@ -921,22 +918,19 @@ export function LoudnessModule(p: MeterModuleProps) {
         <CollapsibleSection title="WHY EVERYONE NORMALIZES BY INTEGRATED LUFS">
           <Text style={dstyles.body}>
             Momentary (400 ms) answers "what is loud RIGHT NOW"; short-term (3 s) answers "how loud
-            is this section"; integrated gates out the silence and averages the WHOLE program into
-            one perception-weighted number. Streaming services (≈ −14 LUFS) and broadcast
-            (−23/−24 LUFS) match programs by that one number, so listeners never ride the volume
-            knob between tracks. Flip between SPEECH and MUSIC MIX in the SIGNAL tray: momentary
-            dances, integrated barely breathes — different windows answering different questions.
+            is this section"; integrated skips the silence and averages the WHOLE program into one number, weighted roughly like human hearing. Streaming services (≈ −14 LUFS) and broadcast
+            (−23/−24 LUFS) match programs by that one number, so listeners do not have to keep reaching for the volume knob between tracks. Pick SPEECH, then MUSIC MIX, in the SIGNAL tray. While each one plays, the momentary level jumps around and the integrated number holds still.
           </Text>
           <Text style={dstyles.eyebrow}>THE TRUE-PEAK CEILING — MIND THE GAP</Text>
           <Text style={dstyles.body}>
-            Compare SAMPLE PK with TRUE PK in the readouts: the TP GAP readout is the overshoot the
+            Pick a signal in the SIGNAL tray, then compare SAMPLE PK with TRUE PK in the readouts: the TP GAP readout is the overshoot the
             reconstructed waveform makes BETWEEN samples. A file whose samples never touch full scale
             can still clip a DAC or a lossy encoder. Many platforms ask for a true peak of −1 dBTP
-            (broadcast under ATSC A/85: −2) so the reconstruction — and the codec after it — always has room.
+            (broadcast under ATSC A/85: −2) so the lossy codec and the reconstructed waveform both have room.
           </Text>
         </CollapsibleSection>
 
-        <ListeningSoonCard what="Level-matched loudness A/B comparison (same integrated LUFS, different crest and dynamics)" />
+        <ListeningSoonCard what="A level-matched loudness A/B comparison (same integrated LUFS, different crest and dynamics)" />
 
         <MistakesCard items={LOUDNESS_MISTAKES} />
         <GoalCheck spec={LOUDNESS_CHECKS[0]} />

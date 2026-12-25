@@ -42,16 +42,16 @@ function partsFor(kind: CabKind): Part[] {
   const spec = CABINETS[kind];
   const boxSolid = { kind: 'box' as const, min: { x: c.box.x0, y: c.box.y0, z: c.box.z0 }, max: { x: c.box.x1, y: c.box.y1, z: c.box.z1 } };
   const parts: Part[] = [
-    { id: 'spk.cabinet', label: 'cabinet', short: 'cabinet', role: 'The box, most often wood. It holds the speaker and shapes how much of the back of the cone is heard.', solid: boxSolid, clearance: { mm: 5, prov: ill('keep the mic off the cabinet and its cloth: 5 mm is the lab’s margin (no source gives one)') }, prov: spec.w.prov },
+    { id: 'spk.cabinet', label: 'cabinet', short: 'cabinet', role: 'The box, most often wood. It holds the speaker and shapes how much sound you hear from the back of the cone.', solid: boxSolid, clearance: { mm: 5, prov: ill('keep the mic off the cabinet and its cloth: 5 mm is the lab’s margin (no source gives one)') }, prov: spec.w.prov },
     { id: 'spk.grille', label: 'grille cloth', short: 'grille', role: 'Woven cloth stretched in front of the baffle. It protects the speaker and hides it — mark where the speaker is before you place a mic, and never press a mic against the cloth.', prov: GRILLE_X.prov },
     { id: 'spk.baffle', label: 'baffle', short: 'baffle', role: 'The front board the speakers are mounted to, each one behind a round cut-out.', prov: ill('panel thickness is a drawing default') },
     { id: 'spk.cone', label: 'cone', short: 'cone', role: 'The paper cone. The voice coil drives it back and forth, and it pushes the air: this is what the mic hears.', prov: SPEAKER_12.dCut.prov },
     { id: 'spk.dust', label: 'dust cap', short: 'dust cap', role: 'The dome in the middle of the cone, over the voice coil. Its edge is a common first aiming point.', prov: SPEAKER_12.rDust.prov },
     { id: 'spk.surround', label: 'surround', short: 'surround', role: 'The flexible edge that joins the cone to the frame and lets it move.', prov: SPEAKER_12.rSurroundIn.prov },
-    { id: 'spk.frame', label: 'frame (basket)', short: 'frame', role: 'The metal basket that holds the cone, the surround and the magnet; its flange is bolted to the baffle.', prov: SPEAKER_12.dFrame.prov },
+    { id: 'spk.frame', label: 'frame (basket)', short: 'frame', role: 'The metal basket that holds the cone, the surround and the magnet; its outer rim (the flange) is bolted to the baffle.', prov: SPEAKER_12.dFrame.prov },
     { id: 'spk.magnet', label: 'magnet and voice coil', short: 'magnet', role: 'The magnet behind the cone, and the voice coil in its gap: the signal in the coil pushes against the magnet’s field and moves the cone.', prov: SPEAKER_12.magnetD.prov },
     { id: 'spk.back', label: 'closed back', short: 'back', role: 'A closed back panel: the sound from the back of the cone stays inside the box.', variants: ['closed'], prov: spec.backProv },
-    { id: 'spk.openBack', label: 'open back', short: 'open back', role: 'An open back: the back of the cone also sounds out behind the cabinet — opposite in polarity to the front.', variants: ['open'], prov: spec.backProv },
+    { id: 'spk.openBack', label: 'open back', short: 'open back', role: 'An open back: the sound from the back of the cone also comes out behind the cabinet, opposite in polarity to the front.', variants: ['open'], prov: spec.backProv },
   ];
   if (c.horn) parts.push({ id: 'spk.horn', label: 'horn (high frequencies)', short: 'horn', role: 'A small horn for the highest frequencies. A mic on one cone may not hear it — listen for what the horn adds.', prov: c.spec.horn!.prov });
   void s;
@@ -80,7 +80,7 @@ function modelFor(kind: CabKind): InstrumentModel {
     ],
     lines: [{ id: 'axis', label: 'the cone axis', point: { x: 0, y: 0, z: 0 }, dir: { x: 1, y: 0, z: 0 } }],
     envelopes: [],
-    variants: backs.map((b) => ({ id: b, label: b === 'open' ? 'OPEN BACK' : 'CLOSED BACK', blurb: b === 'open' ? 'The back is open: the back of the cone sounds out behind the cabinet too.' : 'The back is closed: the back of the cone sounds into the box.' })),
+    variants: backs.map((b) => ({ id: b, label: b === 'open' ? 'OPEN BACK' : 'CLOSED BACK', blurb: b === 'open' ? 'The back is open: the sound from the back of the cone comes out behind the cabinet too.' : 'The back is closed: the sound from the back of the cone stays in the box.' })),
     defaultVariant: 'closed',
     views: { side, top },
     aimAzLimit: 180,

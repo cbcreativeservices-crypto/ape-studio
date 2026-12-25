@@ -43,7 +43,7 @@ export const SP_BOX_HELP =
 
 /** (round 2) Help for the "Connects to" field of a digital box. */
 export const SP_CONNECTS_HINT =
-  'Type the console this box plugs into, and its network type if you know it (for example, Dante). A digital box works only with a console that uses the same network type. Usually that means a console of the same maker, unless both use Dante or the console has an extra network card.';
+  'Type the console this box plugs into, and its network type if you know it (for example, Dante). A digital box works only with a console that uses the same network type. Usually that means a console from the same maker, unless both use Dante or the console has an extra network card.';
 
 /** (round 2) Help for a sub-snake. */
 export const SP_SUB_HINT =
@@ -71,7 +71,7 @@ export function BoxPanel({ selectedId, onOpen, fold }: { selectedId: SpId | null
     ed.apply((q) => spAutoAssignBoxes(q).p);
     setSaid(
       [
-        `${r.placed === 1 ? '1 input has' : `${r.placed} inputs have`} a socket chosen by AUTO-ASSIGN SOCKETS.${uses.length > 1 ? ' Each input goes to the box nearest it, so the list can move between boxes.' : ''}`,
+        `${r.placed === 1 ? '1 input has' : `${r.placed} inputs have`} a socket chosen by AUTO-ASSIGN SOCKETS.${uses.length > 1 ? ' Each input goes to the box nearest it, so inputs next to each other in the list can be on different boxes.' : ''}`,
         r.left ? `${r.left === 1 ? '1 input still has' : `${r.left} inputs still have`} no socket: every box is full. Add a box, or choose a box with more sockets.` : '',
         r.wireless ? `${r.wireless === 1 ? '1 wireless input was' : `${r.wireless} wireless inputs were`} left for you: a receiver plugs in where its rack is, not where the singer stands. Choose the box by the rack in the input’s editor, or Console direct when the receivers are at front of house (FOH).` : '',
         'UNDO puts every socket back.',
@@ -163,7 +163,7 @@ export function BoxEditor({ boxId, onClose, onLeaveForStage }: { boxId: SpId; on
       <NumberField label="Returns (outputs to the stage), if known" value={b.returns} min={0} max={SP_BOX_MAX} onCommit={(n) => (n === b.returns ? undefined : set({ returns: n }))} hint="Outputs that bring monitor mixes back to the stage, for wedges or amplifiers. Leave it empty if you do not know. Each mix is given its return in MONITORS." width="half" />
       <Choice<SpStageBox['kind']> label="Digital or analog" value={b.kind} options={KIND} onChange={(kind) => (kind === b.kind ? undefined : set({ kind }))} hint="Digital: one network cable to the console. Analog: a multicore cable with one pair of wires for each channel." />
       <FocusMark k="supplier">
-        <Choice<SpSupplier> label="Who brings it" value={b.supplier} options={SUPPLIER} onChange={(supplier) => (supplier === b.supplier ? undefined : set({ supplier }))} hint="Usually the venue (the house snake), or the band when it brings its own console and stage box. A band’s digital box must speak the same format as the console it connects to: say which under Connects to." />
+        <Choice<SpSupplier> label="Who brings it" value={b.supplier} options={SUPPLIER} onChange={(supplier) => (supplier === b.supplier ? undefined : set({ supplier }))} hint="Usually the venue (the house snake), or the band when it brings its own console and stage box. A band’s digital box must use the same network type as the console it connects to. Name the console and the network type under Connects to." />
       </FocusMark>
       {/* (round 2) which console a digital box connects to: it must speak its format */}
       {b.kind === 'digital' || b.connectsTo.trim() || b.connectsTbc ? (
@@ -210,7 +210,7 @@ export function BoxEditor({ boxId, onClose, onLeaveForStage }: { boxId: SpId; on
                 <Small>{`In the input list, socket 1 of ${spBoxName(b)} reads “${spBoxName(b)} · 1, via ${spBoxName(main)} · ${b.feed.first}”.`}</Small>
                 {u?.feedPast.length ? <Note tone="warning">{`${spBoxName(main)} has ${main.inputs} input sockets, so socket${u.feedPast.length === 1 ? '' : 's'} ${u.feedPast[0]}${u.feedPast.length > 1 ? `–${u.feedPast[u.feedPast.length - 1]}` : ''} ${u.feedPast.length === 1 ? 'does' : 'do'} not exist. Choose sockets it has.`}</Note> : null}
                 {u?.feedShort.length ? <Note tone="warning">{`The cable of ${spBoxName(b)} carries its ${carries === 1 ? 'socket 1' : `sockets 1–${carries}`} only, and ${u.feedShort.length === 1 ? 'an input is on socket' : 'inputs are on sockets'} ${u.feedShort.join(', ')}. Plug ${spBoxName(b)} into more sockets of ${spBoxName(main)}, or move ${u.feedShort.length === 1 ? 'that input' : 'those inputs'}.`}</Note> : null}
-                {clash ? <Note tone="warning">{`${spBoxName(main)} socket${clash.sockets.length === 1 ? '' : 's'} ${clash.sockets.join(', ')} ${clash.sockets.length === 1 ? 'is' : 'are'} also given to ${clash.with.join(', ')}. One socket takes one cable: move them, or choose other sockets.`}</Note> : null}
+                {clash ? <Note tone="warning">{`${spBoxName(main)} socket${clash.sockets.length === 1 ? '' : 's'} ${clash.sockets.join(', ')} ${clash.sockets.length === 1 ? 'is' : 'are'} also given to ${clash.with.join(', ')}. One socket takes one cable: move whatever else is plugged in there, or choose other sockets here.`}</Note> : null}
               </>
             ) : null}
           </View>
@@ -252,15 +252,15 @@ export function BoxEditor({ boxId, onClose, onLeaveForStage }: { boxId: SpId; on
                       max={(b.retFeed?.first ?? 1) + Math.max(1, b.returns ?? 1) - 1}
                       width="half"
                       onCommit={(n) => (n == null || !b.retFeed || n === b.retFeed.last ? undefined : ed.apply((q) => spSetBoxReturnFeed(q, boxId, { first: b.retFeed?.first ?? 1, last: n })))}
-                      hint={`${retCarries === 1 ? '1 return' : `${retCarries} returns`} of ${spBoxName(main)} carry ${spBoxName(b)}’s returns.`}
+                      hint={`${retCarries === 1 ? '1 return' : `${retCarries} returns`} of ${spBoxName(main)} ${retCarries === 1 ? 'carries' : 'carry'} ${spBoxName(b)}’s returns.`}
                     />
                     <Small>{`A mix on return 1 of ${spBoxName(b)} reads “${spBoxName(b)} · return 1, via ${spBoxName(main)} · return ${b.retFeed.first}”.`}</Small>
-                    {u?.retFeedPast.length ? <Note tone="warning">{`${spBoxName(main)} has ${main.returns ? `${main.returns} return${main.returns === 1 ? '' : 's'}` : 'no returns given'}, so return${u.retFeedPast.length === 1 ? '' : 's'} ${u.retFeedPast[0]}${u.retFeedPast.length > 1 ? `–${u.retFeedPast[u.retFeedPast.length - 1]}` : ''} ${u.retFeedPast.length === 1 ? 'does' : 'do'} not exist. Choose returns it has.`}</Note> : null}
-                    {u?.retFeedShort.length ? <Note tone="warning">{`${retCarries === 1 ? `Return ${b.retFeed.first} of ${spBoxName(main)} carries return 1` : `Returns ${b.retFeed.first}–${b.retFeed.last} of ${spBoxName(main)} carry returns 1–${retCarries}`} of ${spBoxName(b)} only, and something is on ${spBoxName(b)} · return ${u.retFeedShort.join(', ')}. Use more returns of ${spBoxName(main)}, or give it another return.`}</Note> : null}
+                    {u?.retFeedPast.length ? <Note tone="warning">{`${spBoxName(main)} has ${main.returns ? `${main.returns} return${main.returns === 1 ? '' : 's'}` : 'no returns listed'}, so return${u.retFeedPast.length === 1 ? '' : 's'} ${u.retFeedPast[0]}${u.retFeedPast.length > 1 ? `–${u.retFeedPast[u.retFeedPast.length - 1]}` : ''} ${u.retFeedPast.length === 1 ? 'does' : 'do'} not exist. Choose returns it has, or correct its number of returns.`}</Note> : null}
+                    {u?.retFeedShort.length ? <Note tone="warning">{`${retCarries === 1 ? `Return ${b.retFeed.first} of ${spBoxName(main)} carries return 1` : `Returns ${b.retFeed.first}–${b.retFeed.last} of ${spBoxName(main)} carry returns 1–${retCarries}`} of ${spBoxName(b)} only, and a mix or another box is on ${spBoxName(b)} · return ${u.retFeedShort.join(', ')}. Use more returns of ${spBoxName(main)}, or move that mix or box to another return.`}</Note> : null}
                     {retClash ? <Note tone="warning">{`${spBoxName(main)} return${retClash.rets.length === 1 ? '' : 's'} ${retClash.rets.join(', ')} ${retClash.rets.length === 1 ? 'is' : 'are'} also given to ${retClash.with.join(', ')}. One return carries one thing: give ${retClash.with.length === 1 ? 'it' : 'them'} other returns, or choose other returns here.`}</Note> : null}
                   </>
                 ) : (
-                  <Small>{`Until you choose them, no mix can be given a return of ${spBoxName(b)}.`}</Small>
+                  <Small>{`Until you choose “Returns of ${spBoxName(main)}”, no mix can be given a return of ${spBoxName(b)}.`}</Small>
                 )}
               </>
             ) : (

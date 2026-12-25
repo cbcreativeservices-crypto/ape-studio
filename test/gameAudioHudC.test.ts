@@ -16,6 +16,8 @@
  *            off the same id plays twice
  *   tools    for all four tools and all eight windows the stage shows only
  *            words that pages/data/gaToolMap.ts holds
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -119,7 +121,7 @@ describe('MIX strip — one meter per bus, from the model', () => {
     assert.ok(near(bus(s, 'sfx').db, before.sfx - 5));
     assert.ok(bus(s, 'dialogue').db != null, 'the dialogue bus shows the line');
     assert.equal(bus(s, 'music').faderDb, 0, 'the fader did not move: the duck is not the fader');
-    assert.match(cMixSpoken(s, 'music', settled(s)), /music: computed level −\d+ dB, fader 0 dB, ducked −10 dB, the bus on the BUS key/);
+    assert.match(cMixSpoken(s, 'music', settled(s)), /music: computed level −\d+ dB, fader 0 dB, ducked −10 dB, the bus chosen with the BUS key/);
 
     s = endEvent(s, 'vo_greeting');
     assert.equal(bus(s, 'music').duckDb, 0, 'the last line ended: no reduction');

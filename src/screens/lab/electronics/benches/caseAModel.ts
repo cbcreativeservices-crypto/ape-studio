@@ -126,13 +126,13 @@ const BEZEL_FLEX_LOOK = { probes: 8.5, flex: 5.2, meter: 4.4, should: 6, clamp: 
 /** Why a BEEP reading is not one for the service record (CaseReading.note; the page shows it in place of its general
  *  line). One plain sentence in the case's own words (data/caseA.ts header: the record takes the Ω number). */
 export const BEEP_NOTE =
-  'The service record takes each number from the Ω setting, because BEEP shows only a mark, and the point where a meter starts to beep differs from one meter to another.';
+  'The service record takes each number from the Ω setting. BEEP gives no number, and the point where a meter starts to beep differs from one meter to another.';
 
 /** A readout's value in words for a screen reader. */
 export function spokenA(display: string): string {
   if (display === NO_READING) return 'no reading';
   if (display === 'OL') return 'O L (over limit: no path between the probes)';
-  if (display === 'BEEP') return 'a beep, the continuity mark';
+  if (display === 'BEEP') return 'the continuity mark and beeps';
   if (display === 'OFF') return 'off';
   return display.replace(/ Ω$/, ' ohms');
 }
@@ -220,7 +220,7 @@ export function modelA(v: BenchValues, jobId: string, repaired: boolean): ModelA
       flex: w.should,
     },
   ];
-  if (look) bezel.push({ k: `CLAMP ${look.end}`, v: look.short, vA11y: `end ${look.end}’s clamp: ${look.display.toLowerCase()}`, flex: BEZEL_FLEX_LOOK.clamp });
+  if (look) bezel.push({ k: `CLAMP ${look.end}`, v: look.short, vA11y: `end ${look.end}’s clamp: ${look.grips ? 'it grips the jacket' : 'the jacket slides in it'}`, flex: BEZEL_FLEX_LOOK.clamp });
 
   // The scene.
   const site = repaired && jobFault !== 'none' ? REPAIR_SITE[jobFault] : null;

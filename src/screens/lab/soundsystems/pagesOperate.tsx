@@ -95,7 +95,7 @@ function SequenceCard({ seq, title }: { seq: ReturnType<typeof useSequence>; tit
       {seq.err ? (
         <VerdictLine ok={false}>{seq.errText}</VerdictLine>
       ) : seq.complete ? (
-        <VerdictLine ok>Correct order. Every transient happens into a system that cannot pass it to a loudspeaker.</VerdictLine>
+        <VerdictLine ok>Correct order. Every thump happens while the system cannot pass it to a loudspeaker.</VerdictLine>
       ) : null}
     </Card>
   );
@@ -160,10 +160,10 @@ function PagePowerUp({ ctx }: { ctx: PageCtx }) {
       wellTop={<SequenceCard seq={seq} title="POWER UP" />}
     >
       <ChapterTag n={9}>OPERATE · POWER-UP SEQUENCE</ChapterTag>
-      <Body>The system, everything dark. Each device you switch on lights here — in the order you choose.</Body>
+      <Body>The system starts with everything off. Each device you switch on lights up here, in the order you choose.</Body>
       <Prompt>Tap the steps in the order that keeps every turn-on thump away from a live amplifier.</Prompt>
       <GoalChips goals={goals} latched={latched} />
-      <KeyFact>Every device makes a noise when it wakes: a thump, a click, a burst of digital hash. Sources and console first, amplifiers last, levels raised after — so that noise never reaches an amplifier that is already awake. If a step feels like it could go either way, ask which device would be listening when the other one thumps.</KeyFact>
+      <KeyFact>Every device makes a noise when it turns on: a thump, a click or a burst of digital noise. Switch on the sources and console first and the amplifiers last, and raise the levels after that. Then the noise never reaches an amplifier that is already on. If you are not sure which of two devices comes first, ask which one would pass on the thump from the other. Switch that one on later.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -188,7 +188,7 @@ const LINE_INPUTS: readonly LineItem[] = [
   { id: 'in4', name: 'Ch 4 · Guitar', short: 'GTR', kind: 'instrumentMic', healthy: true, reads: 'LED 4 lights; channel 4 moves. Good.', led: true, meter: true },
   { id: 'in5', name: 'Ch 5 · Keys DI', short: 'KEYS', kind: 'di', healthy: false, reads: 'Stagebox LED 5 lights while the keys play — but channel 5’s meter stays FLAT. The signal reaches the stagebox and not the channel: channel 5 is patched from input 6.', led: true, meter: false },
   { id: 'in6', name: 'Ch 6 · Lead vocal', short: 'VOX', kind: 'vocalMic', healthy: true, reads: 'LED 6 lights; channel 6 moves with the voice. Good.', led: true, meter: true },
-  { id: 'in7', name: 'Ch 7 · Backing vocal', short: 'BVOX', kind: 'vocalMic', healthy: false, reads: 'Stagebox LED 7 stays DARK and the meter is flat: nothing reaches the stagebox. Swap the cable: alive. The original reads open on pin 2.', led: false, meter: false },
+  { id: 'in7', name: 'Ch 7 · Backing vocal', short: 'BVOX', kind: 'vocalMic', healthy: false, reads: 'Stagebox LED 7 stays DARK and the meter is flat: nothing reaches the stagebox. Swap the cable and the channel works. The original cable reads open on pin 2.', led: false, meter: false },
   { id: 'in8', name: 'Ch 8 · Playback', short: 'PB', kind: 'playback', healthy: true, reads: 'LED 8 lights; channel 8 moves. Good.', led: true, meter: true },
 ];
 
@@ -293,7 +293,7 @@ function PageLineCheck({ ctx }: { ctx: PageCtx }) {
         ),
         params,
       }}
-      caption="Slide LINE across the outputs, then the inputs. PROBE each one, read the LED against the meter, and MARK it honestly — three of these are faults."
+      caption="Slide LINE across the outputs, then the inputs. PROBE each one, check its two readings, and MARK it OK or FAULT. Three of these are faults."
       wellTop={
         <Card tone={m ? (right ? 'ok' : 'warn') : probed && !it.healthy ? 'warn' : 'math'}>
           <View style={styles.lineHead}>
@@ -308,15 +308,15 @@ function PageLineCheck({ ctx }: { ctx: PageCtx }) {
       }
     >
       <ChapterTag n={9}>OPERATE · LINE CHECK</ChapterTag>
-      <Body>Outputs first — the PA has to be proven before there is anything to line-check into — then every input. Each probe reveals two readings. On an output: is there signal at the processor output, and does the box play its own feed? On an input: the stagebox LED (did the signal arrive at the stage?) and the console meter (did it arrive at its channel?).</Body>
-      <Prompt>Probe each one, read both readings, and mark it honestly — three of these are faults.</Prompt>
+      <Body>Check the outputs first, because the inputs need a working PA to play through. Then check every input. Each probe reveals two readings. On an output: is there signal at the processor output, and does the box play its own feed? On an input: the stagebox LED (did the signal arrive at the stagebox?) and the console meter (did it arrive at its channel?).</Body>
+      <Prompt>Probe each one, check its two readings, and mark it OK or FAULT. Three of these are faults.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <VerdictLine ok={done} warn={!done}>{done ? 'Line check complete: one mis-patched wedge, one mis-patched input and one dead cable found before the band arrived.' : `${correct} marked correctly.`}</VerdictLine>
       <Eyebrow>OUTPUTS — DOES EACH LOUDSPEAKER PLAY ITS OWN FEED?</Eyebrow>
       <LineCheckList items={LINE_OUTPUTS} marks={marks} checked={checked} onCheck={check} onMark={mark} selectedId={sel} onSelect={setSel} />
       <Eyebrow>INPUTS — DOES EACH SOURCE ARRIVE AT ITS CHANNEL?</Eyebrow>
       <LineCheckList items={LINE_INPUTS} marks={marks} checked={checked} onCheck={check} onMark={mark} selectedId={sel} onSelect={setSel} />
-      <KeyFact>A line check is a test of the SYSTEM, one path at a time, with the routing already verified (amplifiers off) before the first output was powered. LED lit but meter flat = the patch. LED dark = the cable or the source. On an output, signal present but the wrong feed plays = the output patch. It is the cheapest hour of the day.</KeyFact>
+      <KeyFact>A line check is a test of the SYSTEM, one path at a time, after the routing has been verified with the amplifiers off. LED lit but meter flat = the patch. LED dark = the cable or the source. On an output, signal present but the wrong feed plays = the output patch. Faults are quickest to fix now, before the band arrives.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -333,7 +333,7 @@ function PageGainStructure({ ctx }: { ctx: PageCtx }) {
   // The screen reads TIGHT below the headroom line, as in LEARN (D41 #24); credit is unchanged.
   const reading = gainReading(chain, verdict);
   useOperateCredit('gain', done, ctx);
-  const goals = [{ label: 'No stage clipping', hit: !chain.some((n) => n.clipped) }, { label: 'At least 12 dB headroom at every stage', hit: headroomOk }, { label: 'Verdict OK — unity through the middle', hit: reading === 'ok' }];
+  const goals = [{ label: 'No stage clipping', hit: !chain.some((n) => n.clipped) }, { label: 'At least 12 dB headroom at every stage', hit: headroomOk }, { label: 'Verdict OK, with the middle stages near unity', hit: reading === 'ok' }];
   const latched = useVisitGoals(ctx, goals);
   const params: DockParam[] = [gainStageParam(settings, setSettings, stage, setStage)];
   return (
@@ -347,11 +347,11 @@ function PageGainStructure({ ctx }: { ctx: PageCtx }) {
         stage: (w, h) => <ChainMeterStage chain={chain} settings={settings} w={w} h={h} highlight={stage} />,
         params,
       }}
-      caption="The slider is the PREAMP: slide it down until its bracket shows headroom. Then tap the key, pick each later stage, return it to unity (double-tap), and attenuate the AMP so it is the last thing to clip."
+      caption="The slider is the PREAMP: slide it down until its bracket shows headroom. Then tap the PREAMP key to pick each later stage. Return each one to unity (double-tap the slider), and turn down the AMP so it is the last thing to clip."
       wellTop={<VerdictLine ok={reading === 'ok'} warn={reading === 'quiet' || reading === 'noisy' || reading === 'tight'}>{gainReadingCopy(reading, chain)}</VerdictLine>}
     >
       <ChapterTag n={10}>OPERATE · ESTABLISH GAIN STRUCTURE</ChapterTag>
-      <Body>The opposite fault from the LEARN chapter: the preamp is cranked and every later stage is pulling it back down. The first CLIP indicator is lit at the preamp, and every meter after it carries the ↑ — the distortion is inherited.</Body>
+      <Body>This is the opposite fault from the LEARN chapter: the preamp starts far too high, and every later stage is pulling it back down. The first CLIP indicator lights at the preamp. The ↑ on every meter after it means that stage inherits the distortion.</Body>
       <Prompt>Bring the preamp down until its bracket shows headroom, return the faders and trims to unity, and attenuate the amplifier so it is the last thing to clip.</Prompt>
       {/* A met goal that is no longer true NOW says so (lab fix round
           2026-11-14, F2: "✓ No stage clipping" beside VERDICT CLIPPING). */}
@@ -447,7 +447,7 @@ function PageSoundcheck({ ctx }: { ctx: PageCtx }) {
         ),
         params,
       }}
-      caption="Pick a WEDGE, then slide SEND up to what its performer will need. If it rings: POSITION into the null first, NOTCH only the frequency that rings, and only then level. Every wedge to −6 dB or louder."
+      caption="Pick a WEDGE, then slide SEND up to what its performer will need. If it rings, use POSITION to put it in the null first, NOTCH only the frequency that rings, and only then set the level. Bring every wedge to −6 dB or louder."
       wellTop={
         <>
           <Text style={[styles.wedgeState, ring && { color: colors.red }]}>{w.name.toUpperCase()} · {ring ? `RINGING at ~2.5 kHz — ${-margin} dB over` : `${margin} dB of margin`}</Text>
@@ -456,8 +456,8 @@ function PageSoundcheck({ ctx }: { ctx: PageCtx }) {
       }
     >
       <ChapterTag n={13}>OPERATE · RING-OUT, THEN SOUNDCHECK</ChapterTag>
-      <Body>Four wedges, one for each performer. The stage draws the one you pick under WEDGE, with its microphone’s pattern; all four are listed below and on the readout strip. Three start off to the side, inside the live angle. The ring-out comes BEFORE the band plays: bring each send up to what its performer will need, without a ring.</Body>
-      <Prompt>Reposition first, notch only the frequency that rings, and only then level. Every wedge to −6 dB or louder.</Prompt>
+      <Body>Four wedges, one for each performer. The drawing shows the one you pick under WEDGE, with its microphone’s pattern; all four are listed below and on the readout strip. Three start off to the side, inside the live angle. The ring-out comes BEFORE the band plays: bring each send up to what its performer will need, without a ring. A notch is the last remedy, only for a wedge that still rings after you move it. The final level comes after the notch, because a notch changes how high the send can go.</Body>
+      <Prompt>Reposition first, notch only the frequency that rings, and only then set the level. Bring every wedge to −6 dB or louder.</Prompt>
       <GoalChips goals={goals} latched={latched} now={goals.map((g) => g.hit)} />
       <Card tone="math">
         <Eyebrow>THE FOUR WEDGES</Eyebrow>
@@ -533,15 +533,15 @@ function PageShutdown({ ctx }: { ctx: PageCtx }) {
         stage: (w, h) => <PowerRack on={off} direction="down" w={w} h={h} />,
         params,
       }}
-      caption="Power-down is the mirror of power-up, for the same reason. Open STEP and tap the steps in order; then open DOCUMENT and write the show down."
+      caption="Power-down is the mirror of power-up, for the same reason. Open STEP and tap the steps in order; then open DOCUMENT and write down the configuration."
       wellTop={<SequenceCard seq={seq} title="POWER DOWN" />}
     >
       <ChapterTag n={9}>OPERATE · SHUTDOWN AND DOCUMENTATION</ChapterTag>
-      <Body>The system, everything on. Each device you switch off goes dark here — in the order you choose.</Body>
-      <Prompt>Power-down is the mirror of power-up, for the same reason. Tap the steps in order, then write the show down.</Prompt>
+      <Body>This is the system with everything on. Each device you switch off goes dark here, in the order you choose.</Body>
+      <Prompt>Power-down is the mirror of power-up, for the same reason. Tap the steps in order, then write down the configuration.</Prompt>
       <GoalChips goals={goals} latched={latched} />
       {docsCard}
-      <KeyFact>Before the console goes dark, the show is saved and the configuration is written down — so tomorrow starts from tonight. Documentation is not admin. It is what lets the next person — or you, next week — rebuild the system without re-finding every fault you found today.</KeyFact>
+      <KeyFact>Before you switch off the console, save the show and write down the configuration. With those notes, the next person (or you, next week) can rebuild the system without having to find today’s faults all over again.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }

@@ -194,7 +194,7 @@ function sceneItems(lesson: PageProps['lesson'], variant: string): SceneItem[] {
     front,
     it('sp.singer', PLAZA.singerMouth, 'SINGER'),
     it('sp.walker', v3(w.x, w.y, w.z), 'WALKER'),
-    { id: 'sp.path', label: 'the public walkway', short: 'WALKWAY', at: v3(2900, -300, 1500), text: 'A public route across the square. Nothing of the setup stands in it: not a stand, not a cable, not a wide array — people need the way.' },
+    { id: 'sp.path', label: 'the public walkway', short: 'WALKWAY', at: v3(2900, -300, 1500), text: 'A public route across the square. No part of the setup goes on it: no stand, no cable and no wide array. People need to get through.' },
     it('sp.wall', v3(PLAZA.wallX, -2000, 0), 'WALL'),
   ];
 }
@@ -309,7 +309,7 @@ function F10Meet(p: PageProps) {
               <Point title={item.label.toUpperCase()}>{item.text}</Point>
             </Card>
           ) : null}
-          <Body>Switch WHERE for the other scene.</Body>
+          <Body>Use WHERE to switch to the other scene.</Body>
         </>
       ),
     },
@@ -325,7 +325,7 @@ function F10Meet(p: PageProps) {
             h={h}
             view="top"
             box={siteBox(variant, 'whole', 'top')}
-            a11y={isEvent(variant) ? `From above: the performer’s voice arrives at the listener’s point from straight ahead, the two PA loudspeakers from about ${Math.abs(Math.round(paDeg))} degrees on either side.` : `From above: the walker ${Math.abs(Math.round(wDir))} degrees to the listener’s ${wSide.toLowerCase()}, heard first by the ${first.toLowerCase()}, and again off the wall behind about ${late.toFixed(0)} milliseconds later; the singer straight ahead.`}
+            a11y={isEvent(variant) ? `From above: the performer’s voice arrives at the listener’s point from straight ahead, the two PA loudspeakers from about ${Math.abs(Math.round(paDeg))} degrees on either side.` : `From above: the walker ${wSide === 'FRONT' ? 'almost straight ahead' : `${Math.abs(Math.round(wDir))} degrees to the listener’s ${wSide.toLowerCase()}`}, heard ${first === 'BOTH' ? 'by both ears together' : `first by the ${first.toLowerCase()}`}, and again off the wall behind about ${late.toFixed(0)} milliseconds later; the singer straight ahead.`}
             labels={
               isEvent(variant)
                 ? [{ id: 'pa', text: 'THE PA, LEFT AND RIGHT', short: 'PA', u: 3600, v: -2400, align: 'center', tone: 'blue' }]
@@ -398,12 +398,12 @@ function F10Meet(p: PageProps) {
               <Point title="AT AN EVENT">{`The audience mostly hears the PA: two loudspeakers about ${Math.abs(Math.round(paDeg))}° on either side of straight ahead, ${fmtM(dist(EVENT.pa[0], LISTENER))} away. A spatial mic in the audience hears the event as the audience does — PA, crowd and all.`}</Point>
             ) : (
               <>
-                <Point title="DIRECTION">{`The walker is ${wSide === 'FRONT' ? 'almost straight ahead' : `${Math.abs(Math.round(wDir))}° to the listener’s ${wSide.toLowerCase()}`}: the ${first === 'BOTH' ? 'two ears hear it together' : `${first.toLowerCase()} hears it first, and louder, the head shading the other`}. Those time and level differences, and the outer ears’ shaping, are the cues a binaural head keeps.`}</Point>
-                <Point title="THE PLACE">{`The walker’s steps arrive again off the wall behind, about ${late.toFixed(0)} ms after the direct sound (calculated from the drawing); the singer arrives straight ahead, ${fmtM(dDirect)} away. A spatial capture keeps the place: the wall, the traffic, the wind.`}</Point>
+                <Point title="DIRECTION">{`The walker is ${wSide === 'FRONT' ? 'almost straight ahead' : `${Math.abs(Math.round(wDir))}° to the listener’s ${wSide.toLowerCase()}`}: the ${first === 'BOTH' ? 'two ears hear it together' : `${first.toLowerCase()} hears it first and louder, while the head shades the other ear`}. Time and level differences between the ears, and the outer ears’ shaping, are the cues a binaural head keeps.`}</Point>
+                <Point title="THE PLACE">{`The walker’s steps arrive again off the wall behind, about ${late.toFixed(0)} ms after the direct sound (calculated from the drawing); the singer’s voice arrives from straight ahead, ${fmtM(dDirect)} away. A spatial capture keeps the place: the wall, the traffic, the wind.`}</Point>
               </>
             )}
           </Card>
-          {walked.left && walked.right ? <Note tone="ok">{`You walked it across. A spatial capture should carry the walker from one side to the other — and it hears everything else on the square too: no array can later isolate one source. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : null}
+          {walked.left && walked.right ? <Note tone="ok">{`You moved the walker all the way across. A spatial capture should carry the walker from one side to the other — and it hears everything else on the square too: no array can later isolate one source. ${predicted ? `You predicted “${predicted}”.` : ''}`}</Note> : null}
         </>
       ),
     },
@@ -422,7 +422,7 @@ function F10Meet(p: PageProps) {
               </Point>
             ))}
           </Card>
-          <Note>A spatial capture records a perceptual scene — what reaches that place. It does not isolate one source, and it is not a calibrated measurement: a measurement needs its own instrument, calibration and method (the measurement lessons in this lab).</Note>
+          <Note>A spatial capture records a scene as a listener there would hear it: everything that reaches that place. It does not isolate one source, and it is not a calibrated measurement: a measurement needs its own instrument, calibration and method (the measurement lessons in this lab).</Note>
         </>
       ),
     },
@@ -553,7 +553,7 @@ function F10Setups(p: PageProps) {
               <Text style={styles.role}>{sel.role}</Text>
               <Text style={styles.title}>{sel.title}</Text>
               <Text style={styles.line}>
-                <Text style={styles.key}>{'DELIVERS · '}</Text>
+                <Text style={styles.key}>{'FOR · '}</Text>
                 {sel.deliver.replace(/^For: /, '')}
               </Text>
               <Text style={styles.line}>
@@ -561,10 +561,10 @@ function F10Setups(p: PageProps) {
                 {sel.start}
               </Text>
               <Text style={styles.line}>
-                <Text style={styles.key}>{'TENDS TO · '}</Text>
+                <Text style={styles.key}>{'WHAT TO EXPECT · '}</Text>
                 {sel.line}
               </Text>
-              {sel.rigs.some((r) => ARRAYS[r.id].example) ? <Text style={styles.small}>Drawn as an example layout: the spacing is chosen for the place and the taste, so no number is given.</Text> : null}
+              {sel.rigs.some((r) => ARRAYS[r.id].example) ? <Text style={styles.small}>Drawn as an example layout: the spacing is chosen to suit the place and your taste, so no number is given.</Text> : null}
             </Card>
           ) : null}
           <Body>Go through the main setups. ANOTHER START is there to explore.</Body>
@@ -602,14 +602,14 @@ function F10Setups(p: PageProps) {
         <>
           <Card>
             <Point title="PERMISSION AND PRIVACY">Get permission for the place and the use — especially where people’s speech may be heard and recognized. A spatial take can hear conversations nearby.</Point>
-            <Point title="KEEP THE WAY CLEAR">Do not block a public route with a stand or a wide array unless the site has approved it and someone keeps the way safe. Do not leave stands unattended where people walk. Cables run out of the way and are secured.</Point>
-            <Point title="STANDS, WIND AND WATER">Check the ground, weight or guy the stand in wind, strain-relieve the cables, cover every exposed capsule against wind — a windscreen is not waterproofing; follow the maker’s moisture limits.</Point>
+            <Point title="KEEP THE WAY CLEAR">Never block a public route with a stand or a wide array. Do not leave stands unattended where people walk. Run the cables out of the way and secure them.</Point>
+            <Point title="STANDS, WIND AND WATER">Check the ground. In wind, weight the stand or tie it down with guy lines. Secure the cables so nothing pulls on the connectors, and cover every exposed capsule against wind. A windscreen is not waterproofing, so follow the maker’s moisture limits.</Point>
             <Point title="POWER LINES">{SAFETY_WORDS.powerLine}</Point>
             <Point title="LIGHTNING">{SAFETY_WORDS.lightning}</Point>
             <Point title="WILDLIFE AND THE PLACE">Never approach wildlife for a louder sound; your presence affects the animals and the place.</Point>
           </Card>
-          <Note tone="warn">Protect hearing: monitor at a safe level — headphones on a spatial take can be turned up without noticing. An in-ear rig on a person must not cut them off from traffic, the stage or other hazards.</Note>
-          <Body>Then the checks.</Body>
+          <Note tone="warn">Protect your hearing: monitor at a safe level — on headphones it is easy to turn a spatial take up too far without noticing. An in-ear rig on a person must not cut them off from traffic, the stage or other hazards.</Note>
+          <Body>Now answer the checks.</Body>
           <ScenarioList items={lesson.scenarios.filter((q) => q.page === 'setups')} answers={answers} onAnswered={onAnswered} />
         </>
       ),
@@ -622,13 +622,13 @@ function F10Setups(p: PageProps) {
 
 type SystemId = 'binaural' | 'inear' | 'foa' | 'dms' | 'compact' | 's50' | 'addon';
 const SYSTEMS: readonly { id: SystemId; label: string; short: string; rigs: SpatialRig[]; channels: string; where: string; playback: string; limit: string }[] = [
-  { id: 'binaural', label: 'Binaural head', short: 'BINAURAL', rigs: [{ id: 'binaural', c: LISTENER }], channels: '2 (left ear, right ear)', where: 'At the listener’s point, the ears at the listener’s height, the face to the front.', playback: 'Headphones first; speakers depend on the head and the processing.', limit: 'A fixed point of view: a plain two-channel take does not turn when the listener turns.' },
+  { id: 'binaural', label: 'Binaural head', short: 'BINAURAL', rigs: [{ id: 'binaural', c: LISTENER }], channels: '2 (left ear, right ear)', where: 'At the listener’s point, the ears at the listener’s height, facing the scene front.', playback: 'Headphones first; on speakers, the result depends on the head and the processing.', limit: 'A fixed point of view: a plain two-channel take does not turn when the listener turns.' },
   { id: 'inear', label: 'In-ear mics on a person', short: 'IN-EAR', rigs: [{ id: 'binaural', c: LISTENER }], channels: '2 (left ear, right ear)', where: 'In the wearer’s ears — with their informed consent and a hygienic fit.', playback: 'Headphones: the wearer’s own point of view.', limit: 'It records the wearer’s head movements, breath, clothing and steps; the wearer must stay aware of traffic and hazards.' },
-  { id: 'foa', label: 'First-order Ambisonic mic', short: 'AMBISONIC', rigs: [{ id: 'foa', c: LISTENER }], channels: '4 raw A-format tracks', where: 'Upright at the listener’s point, its front mark to the scene front, in a suspension.', playback: 'Converted with the mic’s own converter, then turned and rendered: headphones, a speaker layout, stereo.', limit: 'Limited directional sharpness: an enveloping view, not separable point sources. Raw A-format is not stereo or 5.1.' },
-  { id: 'dms', label: 'Double M/S', short: 'DOUBLE M/S', rigs: [{ id: 'dms', c: LISTENER }], channels: '3 (front Mid, rear Mid, Side)', where: 'At the listener’s point, the front Mid forward, the figure-8’s positive side marked.', playback: 'Decoded on purpose to front and rear, or plain M/S stereo.', limit: 'The raw tracks are not speaker channels; the decode (the matrix) cannot repair a clipped or wind-ruined capsule.' },
-  { id: 'compact', label: 'A compact surround mic', short: 'COMPACT 5.0', rigs: [{ id: 'dms', c: LISTENER }], channels: '5 (plus a low-frequency effects output on some)', where: 'On a stand or a camera, its front to the scene front — quick to set up and to move.', playback: 'A five-speaker layout, through its maker’s processing: read its channel map.', limit: 'Its capsule layout and its low-frequency output are its maker’s — never assume every “5.1” cable carries the same thing.' },
+  { id: 'foa', label: 'First-order Ambisonic mic', short: 'AMBISONIC', rigs: [{ id: 'foa', c: LISTENER }], channels: '4 raw A-format tracks', where: 'Upright at the listener’s point, in a suspension, its front mark toward the scene front.', playback: 'Converted with the mic’s own converter, then turned and rendered: headphones, a speaker layout, stereo.', limit: 'Limited directional sharpness: an enveloping view, not separable point sources. Raw A-format is not stereo or 5.1.' },
+  { id: 'dms', label: 'Double M/S', short: 'DOUBLE M/S', rigs: [{ id: 'dms', c: LISTENER }], channels: '3 (front Mid, rear Mid, Side)', where: 'At the listener’s point, the front Mid forward, the figure-8’s positive side marked.', playback: 'Decoded to front and rear, or to plain M/S stereo.', limit: 'The raw tracks are not speaker channels; decoding (the matrix) cannot repair a track that clipped or was ruined by wind.' },
+  { id: 'compact', label: 'A compact surround mic', short: 'COMPACT 5.0', rigs: [{ id: 'dms', c: LISTENER }], channels: '5 (plus a low-frequency effects output on some)', where: 'On a stand or a camera, facing the scene front — quick to set up and to move.', playback: 'A five-speaker layout, through its maker’s processing: read its channel map.', limit: 'The capsule layout and the low-frequency output differ from maker to maker — never assume every “5.1” cable carries the same thing.' },
   { id: 's50', label: 'A spaced five-channel array', short: '5.0 ARRAY', rigs: [{ id: 'surround50', c: LISTENER }], channels: '5 (L, C, R, Ls, Rs)', where: 'Around the listener’s point, the spacing chosen for the place — an example layout.', playback: 'A five-speaker layout; check the stereo and mono downmix.', limit: 'Needs room, stable stands and time; spaced mics summed can color the sound.' },
-  { id: 'addon', label: 'A rear add-on to a front array', short: 'ADD-ON', rigs: [{ id: 'ortf', c: LISTENER }, { id: 'hamasaki', c: v3(-1500, -EAR_STANDING, 0) }], channels: '2 front + 4 ambience', where: 'A front array at the listener’s point; a small square of cardioids or a wide square of figure-8s behind it — an example layout.', playback: 'A surround layout, the ambience layer under the front.', limit: 'Not a whole five-channel array on its own; check timing, direct-sound leakage and the downmix.' },
+  { id: 'addon', label: 'A rear add-on to a front array', short: 'ADD-ON', rigs: [{ id: 'ortf', c: LISTENER }, { id: 'hamasaki', c: v3(-1500, -EAR_STANDING, 0) }], channels: '2 front + 4 ambience', where: 'A front array at the listener’s point; a small square of cardioids or a wide square of figure-8s behind it — an example layout.', playback: 'A surround layout, with the ambience layer mixed under the front array.', limit: 'Not a whole five-channel array on its own; check timing, direct-sound leakage and the downmix.' },
 ];
 
 /** Close-up boxes that fill the glass with the object (fix pass 2026-10-16:
@@ -661,7 +661,7 @@ function F10Microphone(p: PageProps) {
             h={h}
             view="top"
             box={CLOSE_BOX[sid] ?? box}
-            a11y={`From above, close up: ${sys.label}. ${sys.channels}. ${sys.where}`}
+            a11y={`From above, close up: ${sys.label}. Channels: ${sys.channels}. ${sys.where}`}
             labels={sid === 'inear' ? [{ id: 'l', text: 'LEFT-EAR MIC', short: 'LEFT', u: 80, v: -200, align: 'center', tone: 'amber', at: { u: -2, v: -90 } }, { id: 'r', text: 'RIGHT-EAR MIC', short: 'RIGHT', u: 80, v: 200, align: 'center', tone: 'amber', at: { u: -2, v: 90 } }] : rigCapsules(sys.rigs[0]).length > 1 && !['binaural', 'foa', 'dms'].includes(sys.rigs[0].id) ? rigCapsules(sys.rigs[0]).map((q) => ({ id: q.id, text: q.label, u: q.p.x + q.dir.x * 380, v: q.p.z + q.dir.z * 380, align: 'center' as const, tone: 'muted' as const })) : []}
           >
             {(px) =>
@@ -704,7 +704,7 @@ function F10Microphone(p: PageProps) {
       well: (
         <>
           {lesson.predictions.microphone ? <PredictCard p={lesson.predictions.microphone} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={`Close up · ${sys.label.toLowerCase()}`} prompt="Choose a SYSTEM. Each one is a different answer to the same question: what will the listener hear it on?" />
+          <Landing looking={`Close up · ${sys.label}`} prompt="Choose a SYSTEM. Each one is a different answer to the same question: what will the listener hear it on?" />
           <Card>
             <Point title={sys.label.toUpperCase()}>{sid === 'inear' || sid === 'compact' ? sys.where : `${def[0].what}`}</Point>
             <Point title="CHANNELS">{sys.channels}</Point>
@@ -842,13 +842,13 @@ function CompactUnit({ px }: { px: number }) {
 type PlaceZone = { id: string; label: string; band: string; tendency: string; x: [number, number]; z: [number, number]; h: [number, number] };
 const PLACE_ZONES: Record<'plaza' | 'event', PlaceZone[]> = {
   plaza: [
-    { id: 'listen', label: 'Where a standing listener would be', band: 'At the listener’s point, the ears about 1.5–1.8 m up, the front to the scene front.', tendency: 'The square as a listener hears it: the singer ahead, the walker crossing, the wall behind.', x: [-800, 1200], z: [-1000, 1000], h: [1500, 1800] },
-    { id: 'seated', label: 'A seated listener’s height', band: 'The same place, the ears about 1.1–1.3 m up.', tendency: 'A seated point of view: what is near counts for more.', x: [-800, 1200], z: [-1000, 1000], h: [1100, 1300] },
+    { id: 'listen', label: 'Where a standing listener would be', band: 'At the listener’s point, the ears about 1.5–1.8 m up, facing the scene front.', tendency: 'The square as a listener hears it: the singer ahead, the walker crossing, the wall behind.', x: [-800, 1200], z: [-1000, 1000], h: [1500, 1800] },
+    { id: 'seated', label: 'A seated listener’s height', band: 'At the listener’s point, the ears about 1.1–1.3 m up.', tendency: 'A seated point of view: more of the sounds close by.', x: [-800, 1200], z: [-1000, 1000], h: [1100, 1300] },
     { id: 'closer', label: 'Closer to the singer, past the walkway', band: 'An idea to try: about 1–2 m from the singer, beyond the walkway, ears at standing height.', tendency: 'More of the singer and less of the square — the walker passes behind.', x: [3900, 4900], z: [-900, 900], h: [1500, 1800] },
   ],
   event: [
     { id: 'listen', label: 'In the audience, between the PA loudspeakers', band: 'At the audience’s listening point, about 1.5–1.8 m up, centered between the PAs.', tendency: 'The event as the audience hears it: the PA, the crowd and the place.', x: [-800, 1500], z: [-1200, 1200], h: [1500, 1800] },
-    { id: 'seated', label: 'A seated audience’s height', band: 'The same place, the ears about 1.1–1.3 m up.', tendency: 'A seated point of view: the people around count for more.', x: [-800, 1500], z: [-1200, 1200], h: [1100, 1300] },
+    { id: 'seated', label: 'A seated audience’s height', band: 'At the listener’s point, the ears about 1.1–1.3 m up.', tendency: 'A seated point of view: more sound from the people close by.', x: [-800, 1500], z: [-1200, 1200], h: [1100, 1300] },
     { id: 'back', label: 'Farther back in the audience', band: 'An idea to try: 2–3.5 m farther back, still centered.', tendency: 'More of the crowd and the space, the stage farther away.', x: [-3500, -2000], z: [-1200, 1200], h: [1500, 1800] },
   ],
 };
@@ -895,7 +895,7 @@ function F10Placement(p: PageProps) {
     { title: 'WHERE TO BEGIN', text: 'At the listener’s point: where a listener would be for the experience you are making — in the middle of the square or among the audience, clear of where people walk.', view: 'top' as ViewId },
     { title: 'THE HEIGHT', text: `The ears about ${fmtMFt(EAR_STANDING)} up for a standing listener, about ${fmtMFt(EAR_SEATED)} seated — on a stable stand.`, view: 'side' as ViewId },
     { title: 'THE FRONT', text: 'The face (or the front mark, or the front Mid) toward the scene front: left and right labeled, the front written in the log.', view: 'top' as ViewId },
-    { title: 'CLEARANCE', text: 'Clear of the public walkway and of people, the stand weighted against wind, the cables secured — and nothing within 3.1 m (10 ft) of a power line, more for higher voltages or if unsure.', view: 'top' as ViewId },
+    { title: 'CLEARANCE', text: 'Clear of the public walkway and of people, the stand weighted against wind, the cables secured — and everything at least 3.1 m (10 ft) from a power line, farther for higher voltages or if unsure.', view: 'top' as ViewId },
     { title: 'THE DESTINATION', text: 'For a binaural head: headphones. Check the take on them before moving on — a pleasing headphone image is not proof of accurate direction for every listener.', view: 'top' as ViewId },
   ];
   const pc = pieces[ex];
@@ -962,7 +962,7 @@ function F10Placement(p: PageProps) {
   const axisVal = axis === 'h' ? h : axis === 'x' ? c.x : c.z;
   const withAxis = (q: Vec3, val: number) => (axis === 'h' ? v3(q.x, -val, q.z) : axis === 'x' ? v3(val, q.y, q.z) : v3(q.x, q.y, val));
   const snap = (val: number) => Math.round((A.lo + val * (A.hi - A.lo)) / 50) * 50;
-  const nowWords = `The rig: ${fmtMFt(h)} up, ${c.x >= 0 ? `${fmtM(c.x)} toward the front` : `${fmtM(-c.x)} back`}${Math.abs(c.z) > 50 ? `, ${fmtM(Math.abs(c.z))} to the ${c.z < 0 ? 'left' : 'right'}` : ''}; the front source ${fmtM(dSrc)} away, ${Math.round(frontOff)}° off its front.${zone ? ` At a suggested starting point: ${zone.label}.` : ' Not at a suggested starting point.'}${blocked ? ` Blocked: it would stand in ${blocked}.` : ''}`;
+  const nowWords = `The rig: ${fmtMFt(h)} up, ${c.x >= 0 ? `${fmtM(c.x)} toward the front` : `${fmtM(-c.x)} back`}${Math.abs(c.z) > 50 ? `, ${fmtM(Math.abs(c.z))} to the ${c.z < 0 ? 'left' : 'right'}` : ''}. The front source is ${fmtM(dSrc)} away, ${Math.round(frontOff)}° off the rig’s front.${zone ? ` At a suggested starting point: ${zone.label}.` : ' Not at a suggested starting point.'}${blocked ? ` Blocked: it would stand in ${blocked}.` : ''}`;
   const params: DockParam[] = [
     {
       kind: 'fader',
@@ -1053,11 +1053,11 @@ function F10Placement(p: PageProps) {
       },
       well: (
         <>
-          <Landing looking="Worked example · a binaural head at the listener’s point" prompt="Step through how this starting point is read, piece by piece." />
+          <Landing looking="Worked example · a binaural head at the listener’s point" prompt="Use PIECE to read this starting point one piece at a time." />
           <Card>
             <Point title={`${ex + 1} · ${pc.title}`}>{pc.text}</Point>
           </Card>
-          {ex === pieces.length - 1 ? <Note tone="ok">That is the whole reading. Next, start from a setup and move the rig yourself.</Note> : null}
+          {ex === pieces.length - 1 ? <Note tone="ok">That is how to read a starting point. Next, start from a setup and move the rig yourself.</Note> : null}
         </>
       ),
     },
@@ -1095,7 +1095,7 @@ function F10Placement(p: PageProps) {
       well: (
         <>
           {lesson.predictions.placement ? <PredictCard p={lesson.predictions.placement} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={`${start?.title ?? ''} · ${view === 'top' ? 'from above' : 'from the side'}`} prompt="MOVE the rig (choose FRONT–BACK, ACROSS or HEIGHT) and let go to rest it, or open ZONE to jump into one; turn its FRONT. Rest it in two different blue zones." />
+          <Landing looking={`${start?.title ?? ''} · ${view === 'top' ? 'from above' : 'from the side'}`} prompt="MOVE the rig (choose FRONT–BACK, ACROSS or HEIGHT) and let go to rest it, or open ZONE to jump to a blue zone. Use FRONT to turn the rig. Rest it in two different blue zones." />
           <NowLine text={nowWords} />
           {blocked ? <Note tone="warn">{`It would stand in ${blocked}. Keep the way clear and people safe: move it.`}</Note> : null}
           {zone ? (
@@ -1105,8 +1105,8 @@ function F10Placement(p: PageProps) {
           ) : (
             <Body>{`Not at a suggested starting point. Try: ${zones.map((z) => z.label).join('; ')}.`}</Body>
           )}
-          {frontOff > 20 ? <Note>{`Its front is ${Math.round(frontOff)}° away from the front source. A spatial rig keeps its front to the scene front — turn the rig, not the scene; log the front either way.`}</Note> : null}
-          <Body>{zoneActivityLine([...visited].map((id) => zones.find((z) => z.id === id)?.label ?? id), 'the rig', 'clear of the way')}</Body>
+          {frontOff > 20 ? <Note>{`Its front is ${Math.round(frontOff)}° away from the front source. A spatial rig’s front should point to the scene front. Turn the rig until it does, and log the front.`}</Note> : null}
+          <Body>{zoneActivityLine([...visited].map((id) => zones.find((z) => z.id === id)?.label ?? id), 'the rig', 'out of everyone’s way')}</Body>
           {predicted != null && visited.size >= 2 && lesson.predictions.placement ? <Note tone="ok">{lesson.predictions.placement.after}</Note> : null}
         </>
       ),
@@ -1120,7 +1120,7 @@ function F10Placement(p: PageProps) {
         <>
           <Body>After our research, each blue zone is where we suggest you begin for that point of view — measured from the ground, facing the scene front. They are starting points, not rules: walk and listen at other places, and use your ears and the place. Experimentation is encouraged.</Body>
           <Body>Height, place and facing are separate decisions; change one at a time and log each — the front, the height, the channel map — with the take.</Body>
-          <Note tone="warn">{`Clearance comes first: never in a public route, the stand weighted against wind, nothing within 3.1 m (10 ft) of a power line (more for higher voltages, or if unsure), and ${SAFETY_WORDS.lightning.split(' — ')[0].replace('If', 'if')}.`}</Note>
+          <Note tone="warn">{`Clearance comes first: never in a public route, the stand weighted against wind, everything at least 3.1 m (10 ft) from a power line (farther for higher voltages, or if unsure), and ${SAFETY_WORDS.lightning.split(' — ')[0].replace('If', 'if')}.`}</Note>
         </>
       ),
     },
@@ -1234,8 +1234,8 @@ function useDrillStep(onInteractive: (id: string) => void, done: boolean): Mikin
     return `${side}${Math.abs(e) >= 10 ? `, ${e > 0 ? 'above' : 'below'}` : ''}`;
   };
   const words: Record<string, string> = {
-    order: `Tracks ${wrong.join(' and ')} hold the wrong capsule: the converter reads each track as the capsule its slot expects, so the field is mirrored or turned — the test source (${src.label}) lands ${where(got)}. Put each capsule on its track, in the order the mic’s manual gives.`,
-    gainMatch: `The four gains differ by ${spread.toFixed(1)} dB: an uneven capsule pulls the whole image toward it. Match all four.`,
+    order: `Tracks ${wrong.length > 2 ? `${wrong.slice(0, -1).join(', ')} and ${wrong[wrong.length - 1]}` : wrong.join(' and ')} hold the wrong capsule: the converter reads each track as the capsule its slot expects, so the field is mirrored or turned — the test source (${src.label}) lands ${where(got)}. Put each capsule on its track, in the order the mic’s manual gives.`,
+    gainMatch: `The four gains differ by ${spread.toFixed(1)} dB: a capsule set louder than the others pulls the whole image toward it. Match all four.`,
     unlinked: 'The gains are not linked: one move during a take would unbalance the four. Link them, so every change moves all four together.',
     format: 'No output convention chosen. Choose the one the next device or software expects — FuMa and ambiX order and scale the channels differently — and write it in the log. Never guess it from “four channels” or a file name.',
     lfe: 'A full-range field channel is going to the LFE bus. “.1” is a separate low-frequency effects channel in delivery, not a place for a spatial track: take it off.',
@@ -1259,7 +1259,7 @@ function useDrillStep(onInteractive: (id: string) => void, done: boolean): Mikin
     { kind: 'toggle', id: 'link', label: s.linked ? 'LINKED' : 'UNLINKED', value: s.linked, onToggle: () => setS((q) => ({ ...q, linked: !q.linked })) },
     { kind: 'options', id: 'format', label: 'OUTPUT', valueLabel: s.format ? (s.format === 'fuma' ? 'FuMa' : 'ambiX') : '—', selectedId: s.format, onSelect: (id) => setS((q) => ({ ...q, format: id as 'fuma' | 'ambix' })), options: [{ id: 'ambix', label: 'ambiX', blurb: 'Channels W, Y, Z, X; W not scaled down.' }, { id: 'fuma', label: 'FuMa', blurb: 'Channels W, X, Y, Z; W 3 dB down.' }] },
     { kind: 'toggle', id: 'lfe', label: s.lfe ? 'LFE FED' : 'LFE CLEAR', value: s.lfe, onToggle: () => setS((q) => ({ ...q, lfe: !q.lfe })) },
-    { kind: 'options', id: 'source', label: 'SOURCE', valueLabel: src.label.toUpperCase().slice(0, 8), selectedId: srcId, onSelect: setSrcId, options: TEST_SOURCES.map((q) => ({ id: q.id, label: `A test source ${q.label}`, blurb: 'Where a sound really is; the solid dot shows where it lands after the conversion.' })) },
+    { kind: 'options', id: 'source', label: 'SOURCE', valueLabel: src.label.toUpperCase().slice(0, 8), selectedId: srcId, onSelect: setSrcId, options: TEST_SOURCES.map((q) => ({ id: q.id, label: `Test source: ${q.label}`, blurb: 'Where a sound really is; the solid dot shows where it lands after the conversion.' })) },
   ];
   return {
     key: 'drill',
@@ -1273,7 +1273,7 @@ function useDrillStep(onInteractive: (id: string) => void, done: boolean): Mikin
           h={h}
           view="top"
           box={{ u0: 0, u1: 1000, v0: 0, v1: 560 }}
-          a11y={`Four track strips and a sound field from above. Tracks: ${s.tracks.map((t, k) => `${k + 1} ${t}`).join(', ')}. Gains ${s.linked ? 'linked' : 'not linked'}, ${spread.toFixed(1)} dB apart. Output ${s.format ?? 'not chosen'}. LFE ${s.lfe ? 'fed by track 4' : 'clear'}. A test source ${src.label} lands ${where(got)}.`}
+          a11y={`Four track strips and a sound field from above. Tracks: ${s.tracks.map((t, k) => `${k + 1} ${t}`).join(', ')}. Gains ${s.linked ? 'linked' : 'not linked'}, ${spread.toFixed(1)} dB apart. Output ${s.format ?? 'not chosen'}. LFE ${s.lfe ? 'fed by track 4' : 'clear'}. The test source (${src.label}) lands ${where(got)}.`}
           labels={[
             ...[0, 1, 2, 3].map((k) => ({ id: `t${k}`, text: `TRACK ${k + 1}`, short: `${k + 1}`, u: 97 + k * 135, v: 130, align: 'center' as const, tone: 'muted' as const })),
             ...[0, 1, 2, 3].map((k) => ({ id: `c${k}`, text: s.tracks[k], u: 97 + k * 135, v: 190, align: 'center' as const, tone: s.tracks[k] === A_ORDER[k] ? undefined : ('amber' as const) })),
@@ -1426,12 +1426,12 @@ function F10Channels(p: PageProps) {
       body: (
         <>
           <Card>
-            <Point title="KEEP IT OUT OF THE PA">An open spatial array near a PA hears the PA. Routed back into the same loudspeakers it can make a feedback path: keep it out of local reinforcement unless the routing and the margin before feedback have been worked out.</Point>
+            <Point title="KEEP IT OUT OF THE PA">An open spatial array near a PA hears the PA. Routed back into the same loudspeakers, the array can make a feedback path: keep its signal out of the PA unless the routing and the margin before feedback have been worked out.</Point>
             <Point title="SEPARATE PATHS">The stream, the recorder and the PA are separate paths. Check the stream’s surround, stereo and mono versions, and its timing with the picture, before it goes out.</Point>
-            <Point title="CLOSE MICS FOR WORDS">Use close mics for speech or instruments that must be clear; the spatial mic is the place around them.</Point>
+            <Point title="CLOSE MICS FOR WORDS">Use close mics for speech or instruments that must be clear; the spatial mic captures the place around them.</Point>
             <Point title="KEEP THE ORIGINALS">Keep the raw channels and a record of the channel map, gain, mounting, front, converter and output convention; store any render separately — never overwrite the source with an unlabeled render.</Point>
           </Card>
-          <Body>Then the checks.</Body>
+          <Body>Now answer the checks.</Body>
           <ScenarioList items={lesson.scenarios.filter((q) => q.page === 'context')} answers={answers} onAnswered={onAnswered} />
         </>
       ),

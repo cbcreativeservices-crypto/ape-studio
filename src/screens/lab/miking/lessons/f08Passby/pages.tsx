@@ -51,24 +51,24 @@ const Car = (p: { x: number; z: number; heading: number }) => <SiteCar c={[p.x, 
 const fixed = (p = F08_START.walk) => ({ p, az: 180, el: 0 });
 const WALK_MICS: PathMicOption[] = [
   { id: 'omni', label: 'Fixed omni', short: 'OMNI', typeId: 'arrOmni', pattern: 'omni', pose: fixed(), blurb: 'A broad, steady pickup: the level follows distance alone.' },
-  { id: 'card', label: 'Fixed cardioid, aimed at the crossing', short: 'CARDIOID', typeId: 'arrCard', pattern: 'cardioid', pose: fixed(), blurb: 'It leans toward the crossing: the ends of the pass fall a little farther off its axis.' },
+  { id: 'card', label: 'Fixed cardioid, aimed at the crossing', short: 'CARDIOID', typeId: 'arrCard', pattern: 'cardioid', pose: fixed(), blurb: 'It picks up the crossing best. The ends of the pass are off its axis, so they drop a little more than with an omni.' },
   { id: 'shotgun', label: 'Fixed shotgun, aimed at the crossing', short: 'SHOTGUN', typeId: 'shotgunShort', pattern: 'supercardioid', pose: fixed(), blurb: 'Narrow: the pass can seem to vanish once the walker leaves its axis (drawn here as a supercardioid — a shotgun is narrower still in the highs).' },
   { id: 'track', label: 'Tracked shotgun, swung from a fixed station', short: 'TRACKED', typeId: 'shotgunPole', pattern: 'supercardioid', pose: { p: TRACK_P, az: 180, el: 0 }, tracked: true, blurb: 'The operator swings it to follow the walker: the walker stays on its axis, so the level arc comes from distance alone.' },
 ];
 const VEH_MICS: PathMicOption[] = [
   { id: 'omni', label: 'Fixed omni behind the crew line', short: 'OMNI', typeId: 'arrOmni', pattern: 'omni', pose: fixed(F08_START.veh), blurb: 'A broad pickup from the stationary listener’s place.' },
-  { id: 'card', label: 'Fixed cardioid, aimed at the route', short: 'CARDIOID', typeId: 'arrCard', pattern: 'cardioid', pose: fixed(F08_START.veh), blurb: 'It leans toward the route: the ends of the pass fall off its axis.' },
+  { id: 'card', label: 'Fixed cardioid, aimed at the route', short: 'CARDIOID', typeId: 'arrCard', pattern: 'cardioid', pose: fixed(F08_START.veh), blurb: 'It picks up the closest part of the route best. The ends of the pass are off its axis, so they drop a little more than with an omni.' },
 ];
 
 function F08Sound({ lesson, answers, onAnswered, variant }: PageProps) {
   const walk = usePathStep({
     key: 'passWalk',
     words: {
-      title: 'A pass, scrubbed',
-      badge: 'Straight line, free field, a steady tone at walking pace (1.4 m/s) · level against the closest point · a simplified picture',
+      title: 'A pass, moment by moment',
+      badge: 'Straight line, free field, a steady tone at walking pace (1.4 m/s) · level compared with the closest point · a simplified picture',
       looking: 'The walking route from above',
       prompt: 'Drag SOURCE from the start to the end of the path. Then change MIC and drag again.',
-      after: 'The level rises to the closest point and falls away; a directional mic adds its own change off its axis; a tracked mic keeps the walker on its axis. The pitch shift of a steady tone at walking pace is tiny — about 7 cents either way in this model.',
+      after: 'The level rises to the closest point and falls away; a directional mic adds its own change off its axis; a tracked mic keeps the walker on its axis. The pitch shift of a steady tone at walking pace is tiny — about 7 cents either way in this model (100 cents make one semitone).',
       start: 'APPROACH',
       end: 'DEPARTURE',
     },
@@ -88,7 +88,7 @@ function F08Sound({ lesson, answers, onAnswered, variant }: PageProps) {
       badge: 'A PAPER PLAN · straight line, free field, a steady tone at 20 m/s (about 45 mph) · a simplified picture',
       looking: 'The closed route, planned on paper',
       prompt: 'Drag SOURCE along the planned route and compare the level arc and the pitch with the walking pass.',
-      after: 'At vehicle speed the same formula gives about a semitone (some 100 cents) up on the approach and down after it — but a real engine also changes pitch with its own speed, so a real pass never proves a Doppler number.',
+      after: 'At vehicle speed, this model shifts a steady tone by about a semitone (about 100 cents): up on the approach and down on the departure. But a real engine also changes pitch with its own speed, so a real pass never proves an exact Doppler shift.',
       start: 'APPROACH',
       end: 'DEPARTURE',
     },
@@ -110,7 +110,7 @@ function F08Sound({ lesson, answers, onAnswered, variant }: PageProps) {
       onAnswered,
       <Card>
         <Point title="THREE SEPARATE CUES">The level arc, the movement across a stereo image and a pitch change are three different things: one can happen without the others. Panning a track does not create a Doppler shift.</Point>
-        <Point title="THE WHOLE PASS">A pass-by is not only its loud instant: the lead-in and the tail tell the listener how far and how fast.</Point>
+        <Point title="THE WHOLE PASS">A pass-by is more than its loudest moment: the lead-in and the tail tell the listener how far away the source is and how fast it moves.</Point>
       </Card>,
     ),
   ];
@@ -119,10 +119,10 @@ function F08Sound({ lesson, answers, onAnswered, variant }: PageProps) {
 
 const F08Before = makeFieldBefore({
   points: [
-    { title: 'DRAW THE PATH FIRST', text: 'Approach, closest point, departure: the intended listener or camera position, the safe mic zone, the operator’s station and where the source enters and leaves the picture. Rehearse once without recording if you can.' },
+    { title: 'DRAW THE PATH FIRST', text: 'Draw the approach, the closest point and the departure. Add the intended listener or camera position, the safe mic zone, the operator’s station and where the source enters and leaves the picture. Rehearse once without recording if you can.' },
     { title: 'A WALKING PASS FOR PRACTICE', text: 'Use a consenting walker on a path closed to traffic, with an agreed route and no trip hazards. The walker watches the route, never the mic.' },
     { title: 'A VEHICLE IS A PAPER PLAN HERE', text: 'A real vehicle session needs a permitted, closed route, a driver, a safety lead and a plan that keeps every person and every piece of equipment outside the vehicle’s envelope. In this lesson you plan it on paper only.' },
-    { title: 'NOTHING INSIDE THE ENVELOPE', text: 'Mics, stands, cables and crew stay outside the travel path, its possible deviation and its stopping area. Never move a stand during a live pass to chase the source.' },
+    { title: 'NOTHING INSIDE THE ENVELOPE', text: 'Mics, stands, cables and crew stay outside the travel path and the space the source needs if it strays or has to stop. Never move a stand during a live pass to chase the source.' },
   ],
   safety: ['traffic', 'hearing', 'lightning', 'water'],
   note: 'Never use a boom over a public street, a railway, a track or a moving vehicle without the required permission and qualified production control.',
@@ -155,7 +155,7 @@ function F08Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
   const steps: MikingStep[] = [
     image,
     readStep('live', 'Studio, live and broadcast', [
-      { title: 'FIXED OR TRACKED IS A VIEWPOINT', text: 'A tracked directional mic holds the subject; a fixed pair lets it cross the image. Neither is the one correct pass-by — they are different listeners.' },
+      { title: 'FIXED OR TRACKED IS A VIEWPOINT', text: 'A tracked directional mic holds the subject; a fixed pair lets it cross the image. Neither is the one correct way to record a pass-by. They are different viewpoints.' },
       { title: 'LIVE', text: 'For a live show or a broadcast, a fixed, safe array can cover a predictable route without a moving operator. Route only the channels you need to the PA, the monitors and the stream, check mono and the audience positions, and check the gain before feedback.' },
       { title: 'CUES, NOT STEPS', text: 'If the subject changes path, an operator may track from a safe station — with intercom or visual cues, never by stepping toward the action to rescue a missed sound.' },
     ]),
@@ -185,9 +185,9 @@ function F08TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
     key: 'startEnd',
     words: {
       title: 'Start and end mics',
-      badge: 'Straight line, free field · the time between the two mics from the drawn distances · a simplified picture',
+      badge: 'Straight line, free field · the time difference between the two mics, worked out from the drawn distances · a simplified picture',
       looking: 'Two separate mics along the route',
-      prompt: 'Drag SOURCE along the path and watch Δt between the two mics change. Switch MIC to read each one.',
+      prompt: 'Drag SOURCE along the path and watch how Δt, the time difference between the two mics, changes. Switch MIC to read each one.',
       after: 'Two separate mics are two perspectives: each is loud where the other is far. Their time difference changes all the way along the pass — so no single delay or polarity setting fixes a blend for the whole pass.',
       start: 'APPROACH',
       end: 'DEPARTURE',
@@ -198,7 +198,7 @@ function F08TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
     orient: 'frontUp',
     Background: RouteBg,
     Token: Walker,
-    pair: { a: 'start', b: 'end', note: 'Summed, they comb.' },
+    pair: { a: 'start', b: 'end', note: 'When the two mics are added together, they cause comb filtering.' },
     prediction: lesson.predictions.twoMic,
     onScrubbed: done,
   });
@@ -206,7 +206,7 @@ function F08TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
     pair,
     readStep('sync', 'Two recorders, one event', [
       { title: 'PERSPECTIVES, NOT STEREO', text: 'A start mic and an end mic become a stereo pair only if their spacing, orientation, routing and blend are planned as one. Otherwise keep them as two labeled perspectives.' },
-      { title: 'ONE CLOCK', text: 'With separate recorders, synchronize and log their clocks or timecode, and a common event. Aligning for an editorial choice is fine — aligning every mic into one mono signal can change the passing perspective you recorded.' },
+      { title: 'ONE CLOCK', text: 'With separate recorders, synchronize and log their clocks or timecode, and record a common event that both recorders hear. Lining up the tracks for an editing choice is fine, but aligning every mic into one mono signal can change the passing perspective you recorded.' },
       { title: 'HEADROOM FOR THE CLOSEST MOMENT', text: 'Set the gain for the loudest plausible moment, not the quiet approach; change position, pattern or gain only between passes.' },
     ]),
     fieldCheckStep(lesson, 'twoMic', answers, onAnswered),

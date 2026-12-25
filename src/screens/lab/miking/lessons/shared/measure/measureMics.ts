@@ -47,7 +47,7 @@ export const MEASURE_MIC_TYPES: Record<string, MicType> = {
     mount: 'stand',
     examples: [{ model: 'generic 1/2 in random-incidence measurement microphone on its preamp', fact: 'random incidence: "sound comes from many directions"', src: 'GRAS-FF' }],
     art: 'measMic',
-    blurb: 'For sound arriving from many directions — a reverberant room, as the method assumes. Set up as its data and the method say.',
+    blurb: 'For sound arriving from many directions, which is how a test method treats a reverberant room. Set it up as its data and the method say.',
   },
   measQuarter: {
     id: 'measQuarter',
@@ -61,7 +61,7 @@ export const MEASURE_MIC_TYPES: Record<string, MicType> = {
     mount: 'stand',
     examples: [{ model: 'generic 1/4 in measurement microphone on its preamp', fact: 'a 1/4 in capsule needs the calibrator’s 1/4 in adapter', src: 'NTI-CAL' }],
     art: 'measMic',
-    blurb: 'A smaller capsule for higher levels and higher frequencies. Check its field response in its data; the calibrator needs its adapter.',
+    blurb: 'A smaller capsule for higher levels and higher frequencies. Look up its field response in its data. The calibrator needs a 1/4 in adapter to fit it.',
   },
   slm: {
     id: 'slm',

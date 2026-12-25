@@ -32,6 +32,7 @@
  *   • the six steps are simulated in order through their done rules, from the
  *     opening values and with controls left wrong;
  *   • section 10 re-runs the truth sheet: every number the words quote.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -538,7 +539,7 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
   });
   it('rule 55: the reference point before the change: the graphs, their scales, the copy, IN LEVEL, then the dips read against it; the graph, its range, the count, then the movement', () => {
     for (const [a, b] of [['display', 'scales'], ['scales', 'copy'], ['copy', 'inlevel'], ['inlevel', 'dips'], ['dips', 'graph'], ['graph', 'range'], ['range', 'dipscount'], ['dipscount', 'moves']]) assert.ok(at(a) < at(b), `${a} before ${b}`);
-    assert.equal(tour('display').line, 'On the display, noise (a steady hiss) goes IN, through the PHASER and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.');
+    assert.equal(tour('display').line, 'On the display, noise (a steady hiss) goes IN, through the PHASER, and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.');
     assert.match(tour('graph').line, /the frequency the dips are grouped around, in Hz, from 10 s AGO \(10 seconds ago\) to NOW\. Higher on the graph means a higher frequency\./);
     // The dips card reads the bold line against IN LEVEL: the dotted line is named first.
     assert.ok(walk.tour.slice(0, at('dips')).some((c) => /\bIN LEVEL\b/.test(c.line)));
@@ -560,7 +561,7 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
   it('rule 54: the cards say the sound AND the picture', () => {
     assert.match(tour('copy').line, /The bold line on OUT is the original sound plus that copy\./);
     assert.match(tour('dips').line, /At a few frequencies the shifted copy is exactly opposite the original sound: one pushes as the other pulls\. There the two cancel, and the bold line on OUT dips\./);
-    assert.match(tour('inlevel').line, /Where the bold line is under IN LEVEL, the phaser made that frequency quieter\. Above IN LEVEL, louder\./);
+    assert.match(tour('inlevel').line, /Where the bold line is under IN LEVEL, that frequency is now quieter\. Above IN LEVEL, it is louder\./);
     assert.equal(tour('moves').line, 'As the SWEEP line goes up, all the dips on OUT move together toward the high frequencies, and you hear the sound sweep up. As the SWEEP line comes down, the dips and the sound sweep down.');
   });
   it('each new thing is explained the first time it is seen: the copy and its stages, Hz and dB, IN LEVEL, the notch, the SWEEP graph, DIPS', () => {
@@ -1066,7 +1067,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.match(tour('src').line, /Noise has every frequency, so every dip is heard and shown\.$/);
   });
   it('the effect described accurately: a copy shifted by a row of stages, added to the original; the dips are where the two cancel; never a delay or an echo', () => {
-    assert.equal(walk.walkIntro!.learn, 'How a phaser makes a few frequencies of a sound quieter, and what moving them does.');
+    assert.equal(walk.walkIntro!.learn, 'How a phaser makes a few quiet dips in a sound, and what you hear when they move.');
     assert.equal(tour('copy').line, 'A copy of the sound goes through the phaser’s row of stages. Each stage shifts the copy’s waves by a different amount at each frequency. The bold line on OUT is the original sound plus that copy.');
     assert.equal(tour('dipscount').line, 'DIPS shows how many dips OUT has. A phaser makes only a few: one for every two stages in its row.');
     for (const t of allTexts()) assert.doesNotMatch(t.text, /comes back|\becho|\bdelay(ed|s)?\b/i, `${t.id}: a phaser is not a delay`);
@@ -1174,7 +1175,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
       'On OUT, the bold line has two dips far below the dotted IN LEVEL line. The two dips slowly move toward the low frequencies and back toward the high ones, together, and the sound sweeps down and up.',
       'On STATIC, the dips move only when you drag CENTER. At CENTER 2000 Hz, the two dips sit toward the high frequencies. At CENTER 400 Hz, the dips sit toward the low frequencies, the same distance apart.',
-      'At STAGES 2, OUT shows 1 dip; at STAGES 4, 6 and 8, OUT shows 2, 3 and 4 dips. DIPS reads the same number each time: one more dip, and one more frequency canceled, for every two stages.',
+      'At STAGES 2, OUT shows 1 dip; at STAGES 4, 6 and 8, OUT shows 2, 3 and 4 dips. DIPS reads the same number you count on OUT. Every two stages add one more dip and cancel one more frequency.',
       'On RES 0%, the top (the peak) between the two dips touches the dotted IN LEVEL line, and both dips reach the bottom. On RES 60%, that top is clearly above the line, and neither dip reaches the bottom.',
       'On DEPTH (SWEEP) 50%, SWEEP reads 500 to 2000 Hz. On DEPTH (SWEEP) 100%, SWEEP reads 250 to 4000 Hz: the SWEEP line swings higher and lower, the dips on OUT move farther, and the sound sweeps wider.',
       'At RATE 3 Hz, the swings on the SWEEP graph are close together, and the dips on OUT move too fast to follow: the sound wavers quickly. At RATE 0.3 Hz, one slow swing takes a little over 3 seconds.',

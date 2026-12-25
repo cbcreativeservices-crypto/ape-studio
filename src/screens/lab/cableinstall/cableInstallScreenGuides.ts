@@ -29,13 +29,13 @@ import type { CiModuleId } from './registry';
 /** The intro (step 0). */
 export const CI_HOME_GUIDE: ScreenGuide = {
   intro: {
-    learning: 'Why professional cable installation is a chain of decisions, from route and support to separation, labels and inspection, and that every rule has a named source.',
-    start: 'Watch the drawing install itself, from the stage box to the rack, and follow the power feed. Open WHAT YOU’LL LEARN, then tap START LAB.',
+    learning: 'Why professional cable installation is a chain of decisions, from route and support to separation, labels and inspection, and where each rule in this lab comes from.',
+    start: 'Look along the drawing from the stage box to the rack, and follow the power feed. Open WHAT YOU’LL LEARN, then tap START LAB.',
   },
   seeing: [
-    'Watch the drawing install a whole job: stage box, a floor run under a protector, wall raceway, conduit, ceiling tray and rack.',
+    'The drawing shows a whole job: stage box, a floor run under a protector, wall raceway, conduit, ceiling tray and rack.',
     'Find the power feed. It runs on its own path, kept apart from the signal cables; Stage 10 shows why.',
-    'SOURCES / STANDARDS › opens what professional installation involves and the codes this lab draws on. Local codes always govern the real job.',
+    'SOURCES / STANDARDS › opens a short note on professional installation and lists the codes this lab draws on. Local codes always govern the real job.',
   ],
   control: [
     'Tap the big button to open the first stage you haven’t finished. It reads START LAB while that is Stage 1, otherwise RESUME — STAGE and its number. With every stage done, START LAB reopens Stage 1.',
@@ -45,16 +45,16 @@ export const CI_HOME_GUIDE: ScreenGuide = {
   ],
   changes: [
     'Each stage is one step of the job, tagged above its title: WHY, KNOW, PLAN, PROTECT, SUPPORT, DRESS, WALLS, OVERHEAD, FLOOR, SIGNAL, BUILDING, IDENTIFY, then FINAL · INSPECT.',
-    'Each builds on the ones before: you know the cable, plan its route, protect, carry and dress it, then label it and inspect the whole job.',
+    'Each stage builds on the ones before: you learn the cable, plan its route, protect, support and dress it, then label it and inspect the whole job.',
     'Between stages, a RULE OR MYTH? card may test a common job-site belief.',
   ],
   teaches: [
     'Installation is a chain of decisions — route, support, protection, separation, identity, inspection — not neat-looking wire.',
     'Every rule has a source, and each verdict names it: CODE / REGULATION, INDUSTRY STANDARD, MANUFACTURER REQUIREMENT or PROFESSIONAL PRACTICE.',
-    'What a cable carries, which you met in the two connector labs, decides how it must be routed, protected and kept apart.',
+    'What a cable carries (see the Cable & Connector Fundamentals lab) decides how it must be routed, protected and kept apart.',
   ],
   tryThis: [
-    'Watch the opening drawing to the end: every run follows a real pathway, and the power feed arrives on the far side, away from signal.',
+    'Trace the opening drawing from end to end: every run follows a real pathway, and the power feed comes up the far wall, away from the signal cables.',
     'Open WHAT YOU’LL LEARN and read the six objectives — the FINAL inspection draws on every one.',
     'New to installation? Take the stages in order — each one adds the next step of the job.',
   ],
@@ -68,15 +68,15 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       start: 'Study the four close-ups under WHICH INSTALLATION WOULD YOU APPROVE? and approve the one you would sign off. Then open all six cards under SIX THINGS RIDING ON EVERY RUN.',
     },
     seeing: [
-      'WHICH INSTALLATION WOULD YOU APPROVE? comes first: four close-ups, A to D, each with a plain look at it and no hint of its verdict.',
+      'WHICH INSTALLATION WOULD YOU APPROVE? comes first: four close-ups, A to D, each with a plain description and no hint of its verdict.',
       'SIX THINGS RIDING ON EVERY RUN, below: what every run puts at stake — SAFETY, RELIABILITY, SIGNAL INTEGRITY, SERVICEABILITY, MECHANICAL PROTECTION, PROFESSIONAL WORKMANSHIP.',
       'After a pick, each close-up shows its nickname and verdict, and the NEAT ≠ CORRECT card appears.',
     ],
     control: [
-      'Tap a consequence card to open it; a ✓ marks it read.',
+      'Tap any of the six cards to open it; a ✓ marks it read.',
       'Tap a close-up’s name, drawing or caption to approve it. FULL SCREEN enlarges the drawing, with its APPROVE button underneath.',
       'Under each verdict, ▸ WHY? opens the reason; the colored tag opens the sources behind it.',
-      'After a wrong pick only the approvable close-up stays tappable. Open all six cards and approve it to finish the stage. Approved it first? Open the rest, then tap MARK STAGE COMPLETE ✓.',
+      'After a wrong pick, only the correct close-up can still be tapped. To finish the stage, approve it and open all six cards. If you approve it first, open the remaining cards, then tap MARK STAGE COMPLETE ✓.',
     ],
     changes: [
       'A looks best, but its ties are cinched so hard the cables go oval. Crushing damages a cable inside before the outside shows it.',
@@ -113,9 +113,9 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       'Answer all three runs to finish the stage. Its score comes from your own calls.',
     ],
     changes: [
-      'Each verdict names the right cable and what it carries, so a wrong call still shows the answer.',
-      'After the four calls, THEN THE PAPERWORK shows your score on that run and the records it needs.',
-      'The same signal can need different methods: a one-night snake rides the floor; a permanent line lives in a building pathway.',
+      'The first verdict names the right cable and what it carries. Every verdict gives the right call, so a wrong call still shows the answer.',
+      'After the four calls, NOW THE PAPERWORK shows your score on that run and the records it needs.',
+      'The same signal can need different methods: a one-night stage snake (many mic lines in one cable) runs along the floor; a permanent line goes in a building pathway.',
     ],
     teaches: [
       'Installation method follows cable type and use: what it carries, how long it stays, where it goes, what can hurt it.',
@@ -123,43 +123,43 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       'Every run needs its records as well as its route: the paperwork is part of knowing what you installed.',
     ],
     tryThis: [
-      'Open Microphone cable, then Fiber-optic cable: compare their CHECK BEFORE ROUTING lists — different cables, different worries.',
-      'For the one-night concert run, answer 2 · TEMPORARY OR PERMANENT? and read the verdict: temporary changes the solutions, not the standard of care.',
-      'For the permanent network run, watch THE KEY RISK: pair geometry, spoiled by crushing and over-tension (pulling too hard).',
+      'Open Microphone cable, then Fiber-optic cable: compare their CHECK BEFORE ROUTING lists. Each cable has its own risks.',
+      'For the one-night concert run, answer 2 · TEMPORARY OR PERMANENT? and read the verdict: temporary work changes the solutions, not the standard of care.',
+      'For the permanent network run, answer 4 · THE KEY RISK? and read the verdict: a data cable can be harmed long before anything looks broken.',
     ],
   },
 
   // ── STAGE 3 · PLAN ────────────────────────────────────────────────────────
   route: {
     intro: {
-      learning: 'Why the shortest cable route is often not the best one: safety, protection, pathway quality and future service all count, and length barely does.',
+      learning: 'Why the shortest cable route is often not the best one: safety, protection, pathway quality and future service all count, while length barely matters.',
       start: 'Switch to X-RAY to see the runs hidden in walls and above the ceiling. Then read the three route cards and tap the one you would pull.',
     },
     seeing: [
-      'You’re planning two installations, each drawn to scale as a building section (FULL SCREEN adds the badge Scale: 20 units = 1 m · person 1.75 m). CABLE: names what is pulled.',
+      'You’re planning two installations, each drawn to scale as a building section (a cutaway side view). FULL SCREEN adds a badge with the scale. CABLE: names the cable to run.',
       'Three candidate routes, A, B and C, each in its own color. Each route card gives its path and relative length (×1.0 = shortest).',
       'After a pick: THE VERDICT — ALL THREE ROUTES, SCORED — six score bars and an overall /100 for each route.',
     ],
     control: [
-      'FINISHED shows the space as people see it, hidden runs dashed. X-RAY strips the surfaces: in-wall and above-ceiling runs draw solid.',
+      'FINISHED shows the space as people see it, hidden runs dashed. X-RAY strips the surfaces away and shows in-wall and above-ceiling runs as solid lines.',
       'WHICH ROUTE DO YOU PULL?: tap a route card (or PULL A, B or C in full screen). The pick locks for that installation.',
       'Under the verdict, each flag on your route has ▸ WHY? for the reason and a source tag for where the rule comes from.',
       'Decide both installations to finish the stage; its score averages the two routes you chose.',
     ],
     changes: [
-      'Each route starts at 100 in every area and loses points for its flags: a public walkway, space that belongs to another trade (other building work), sharp edges, motor loads.',
-      'Length barely counts — only past 1.5× the shortest does it cost a little workmanship.',
-      'A serious safety flag earns ✕ REJECTED — SAFETY, whatever the overall number. Your pick installs itself; the others fade back.',
+      'Each route starts at 100 in every area and loses points for its flags: a public walkway, another trade’s space (such as plumbing or heating), sharp edges or nearby motors.',
+      'Length barely counts: only past 1.5× the shortest does a route lose a few Workmanship points.',
+      'A serious safety flag earns ✕ REJECTED — SAFETY, whatever the overall number. The cable is drawn along the route you pick; the others fade back.',
     ],
     teaches: [
       'The shortest route is not always the best route: safety, protection, pathway quality and future service count too.',
-      'Cable belongs in pathways built for it — not another trade’s space, a floor or a ceiling grid.',
+      'Permanent cable belongs in pathways built for it, not in another trade’s space, across a floor or on a ceiling grid.',
       'Plan for the cable’s whole life, not the pull day: the runs hidden in walls and ceilings are the hardest to reach later.',
     ],
     tryThis: [
       'After your stage-to-rack pick, read THE VERDICT: Across the hallway floor (×1.0, the shortest) finishes LAST at 62/100, with ✕ REJECTED — SAFETY.',
-      'Before you pick, switch to X-RAY: the runs inside the wall and above the ceiling draw solid — the parts nobody sees later.',
-      'After your amp-room pick: the shortest, over the ceiling grid, scores 63/100 — and the duct route, at 78/100, is rejected too.',
+      'Before you pick, switch to X-RAY: the runs inside the wall and above the ceiling, the parts nobody sees later, change to solid lines.',
+      'After your amp-room pick, read the verdict: the shortest route, over the ceiling grid, is rejected at 63/100, and the duct route is rejected too, at 78/100.',
     ],
   },
 
@@ -182,10 +182,10 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       'The stage is done when all four bends meet spec, you’ve tried all four pulls and the strap sits at SECURE.',
     ],
     changes: [
-      'Every cable starts too tight on a first run (about 2 diameters): you see the failure.',
-      'Simulated specs: mic ≥ 6×, data ≥ 4×, coax ≥ 10×, fiber ≥ 15×; real limits come from each cable’s documents. Same corner, different spec.',
+      'At first every bend is too tight (about 2 diameters), so you see what goes wrong.',
+      'Simulated specs: mic ≥ 6×, data ≥ 4×, coax ≥ 10×, fiber ≥ 15×; real limits come from each cable’s documents. Each cable has its own limit.',
       'A snag spikes tension to 140; a yank, 120. Pulling by the connector reads 80 but loads the termination (where cable meets connector).',
-      'Over-tight straps crush cables oval, inside first.',
+      'A strap pulled too tight damages cables inside first.',
     ],
     teaches: [
       'Bend, tension and restraint limits belong to each specific cable, so you check its documentation first.',
@@ -193,9 +193,9 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       'Ties are not banned: a restraint must hold the bundle without crushing it.',
     ],
     tryThis: [
-      'From the first-run start, tap ◂ GENTLER five times on the coax card: about 9.5× — under its ≥ 10× spec. One more tap gives about 11×, and CHECK BEND passes.',
+      'When you first open this stage, tap ◂ GENTLER five times on the coax card: the bend reads about 9.5×, still under its ≥ 10× spec. One more tap gives about 11×, and CHECK BEND passes.',
       'Tap Pull it through by the connector: the meter reads 80, under the limit, and the verdict still flags it. The force lands on the termination.',
-      'Tap SET EXCESSIVE: the zone reads EXCESSIVE and the cables ovalize. Ease STRAP TENSION back into SECURE.',
+      'Tap SET EXCESSIVE: the zone reads EXCESSIVE and the cables are squeezed oval. Ease STRAP TENSION back into SECURE.',
     ],
   },
 
@@ -203,12 +203,12 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
   supports: {
     intro: {
       learning: 'Why cable hangs only on purpose-built supports fixed to structure, and why sag grows with the square of the gap between supports.',
-      start: 'Read the four cards in A · FOUR JOBS, then work through B · THE SORT. In C · SUPPORT SPACING, place one J-hook at P3 and watch the sag.',
+      start: 'Read the four cards in A · FOUR JOBS, then work through B · THE SORT. In C · SUPPORT SPACING, place one J-hook (a hook-shaped cable support) at P3 and watch the sag.',
     },
     seeing: [
       'A · FOUR JOBS shows SUPPORT, PATHWAY, PROTECTION and MANAGEMENT, each card with a hardware drawing.',
-      'B · THE SORT shows 17 items, one at a time: would you hang cable on this? A photo of the real thing follows your call.',
-      'C · SUPPORT SPACING is a 12-unit span with five candidate positions. The cable sags live between supports, under a MAX SAG ½ UNIT line.',
+      'B · THE SORT shows 17 items, one at a time: would you use this to hold, route, protect or organize cable? A photo of the real thing follows your call.',
+      'C · SUPPORT SPACING is a 12-unit span with five candidate positions. The cable sags between supports, and the MAX SAG ½ UNIT line marks the limit.',
     ],
     control: [
       'In the sort tap APPROVE or REJECT, then NEXT ITEM › (FINISH SORT › on the last). Approved hardware shows the jobs it does.',
@@ -217,18 +217,18 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       'Pass the sort and meet the spacing spec to finish the stage.',
     ],
     changes: [
-      'Sag grows with the square of the span: double the span, four times the dip. Past the limit the dip glows strained and is drawn compressed, not to scale.',
-      'The spec allows at most 4 units between supports; a longer span draws strained. Extra supports pass, but cost hardware.',
+      'Sag grows with the square of the span: double the span, four times the dip. Past the limit, the dip glows as a warning and is drawn compressed, not to scale.',
+      'The spec allows at most 4 units between supports; a longer span glows as a warning. Extra supports pass, but use more hardware.',
       'Pipes, tiles, grid wires and other systems’ conduit are rejected: they belong to another trade or hold up the ceiling.',
     ],
     teaches: [
       'Hardware is chosen by its job: supports carry weight, pathways set the route, protection blocks damage, management organizes.',
-      'Cable rides only on purpose-built supports anchored to structure, spaced to the support system’s documents.',
+      'Cable rides only on purpose-built supports anchored to structure and spaced as the support system’s documents say.',
       'Because sag grows with the square of the span, a small change in support spacing makes a big change in sag.',
     ],
     tryThis: [
-      'Place one J-hook at P3 (6u) and watch, before any check: both 6-unit spans dip past the MAX SAG ½ UNIT line and glow strained.',
-      'Swap it for P2 and P4 (4u, 8u) and tap CHECK SPACING: each span dips just to the line, and the verdict calls it the documented every-4-unit design.',
+      'Place one J-hook at P3 (6u) and watch, before any check: both 6-unit spans dip past the MAX SAG ½ UNIT line and glow as a warning.',
+      'Swap it for P2 and P4 (4u, 8u) and tap CHECK SPACING: each span dips just to the line, and the verdict says the supports meet the spec.',
       'Then try P1, P3 and P5 (2u, 6u, 10u): it meets the 4-unit maximum too, with more hardware than the design needs.',
     ],
   },
@@ -245,8 +245,8 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       'Phase A: amber rings mark places to inspect. A find shows ⚑, its rule and a FIX line under the drawing. COLOR KEY, at the foot, names the colors.',
     ],
     control: [
-      'A: tap a spot on the rack, or open ▸ SUSPECT LIST and go location by location. 10 finds unlock RACK CONDEMNED — NOW DRESS IT RIGHT ›.',
-      'B: pick a group — AC POWER, ANALOG AUDIO, NETWORK, LOUDSPEAKER OUT, CONTROL, FIBER — then where it dresses: left or right vertical manager, top cable entry or horizontal manager. Reassign until it matches; each off-plan placement costs score.',
+      'A: tap a spot on the rack, or open ▸ SUSPECT LIST and go location by location. 10 finds unlock RACK REJECTED — NOW DRESS IT RIGHT ›.',
+      'B: pick a group — AC POWER, ANALOG AUDIO, NETWORK, LOUDSPEAKER OUT, CONTROL, FIBER — then where it dresses: left or right vertical manager, top cable entry or horizontal manager. Reassign until it matches; each placement that is off the plan costs points.',
       'C: tap DSP INPUT 7 on the rack or in the input list, then REPLACE THIS CABLE ✓.',
       'D: choose an approach — STRIP THE RACK, CUT THE DRESSING, USE THE DRESSING or FORCE IT.',
     ],
@@ -286,26 +286,26 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       '4: pick the fix for the raw edge. You can correct a wrong pick, at a cost to the score. All four right completes the stage.',
     ],
     changes: [
-      'The chosen raceway route installs itself; the rejected ones fade back.',
-      'A threshold protector drops in and the pinched cable relaxes; a bushing straightens the folded cable at the raw edge.',
+      'The cable is drawn along the route you pick; the others fade back.',
+      'The right pick for the two-day event puts a threshold protector over the cable, so the door no longer pinches it. At the raw edge, a bushing (a smooth liner for the opening) keeps the cable from folding over the edge.',
       'A door pinches cable thousands of times; a raw edge rubs with every small movement. The damage adds up, often unseen.',
     ],
     teaches: [
       'Verify a wall before penetrating it — unknown means unknown, never “probably ordinary”.',
-      'A fire-rated wall needs its listed (tested as one system) penetration system; an ordinary one still gets a sleeve or bushing.',
-      'At a doorway, temporary changes the solution, not the standard of care: a two-day run still needs protecting from the door.',
+      'A fire-rated wall needs its listed penetration system (parts tested together as one design); an ordinary wall still gets a sleeve or bushing.',
+      'At a doorway, temporary work changes the solution, not the standard of care: a two-day run still needs protecting from the door.',
     ],
     tryThis: [
       'In scenario 2, turn X-RAY WALL VIEW on at the unknown wall: studs appear, but nothing shows a rating. Decide what you would need to know before you penetrate it.',
       'At 3 · THE DOORWAY, before you pick, weigh “Wedge the door open for the event”: if that door is a fire door, a wedge defeats it.',
-      'At 4 · SHARP EDGE, weigh “Wrap the edge in tape and move on” against “Install a bushing / grommet on the opening”: tape creeps and quits; the edge stays.',
+      'At 4 · SHARP EDGE, weigh “Wrap the edge in tape and move on” against “Install a bushing / grommet on the opening”: tape slips, dries out and fails, but the raw edge is still there.',
     ],
   },
 
   // ── STAGE 8 · OVERHEAD ────────────────────────────────────────────────────
   ceiling: {
     intro: {
-      learning: 'Why cable above a suspended ceiling needs its own supports from structure, never the tiles, grid, pipes or ducts that belong to other systems.',
+      learning: 'Why cable above a suspended ceiling needs its own supports fixed to the building structure, and must never rest on or hang from the tiles, grid, pipes or ducts that belong to other systems.',
       start: 'With ABOVE CEILING · AS FOUND showing, tap the markers or open the SUSPECT LIST to find the problems. Six finds unlock CONTINUE TO THE INSTALL ›.',
     },
     seeing: [
@@ -321,12 +321,12 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
     ],
     changes: [
       'Sag grows with the square of the unsupported span: a span over 4 units glows and dips below the dashed ½-unit sag line.',
-      'With every span 4 units or less the run settles even. Confirming installs the bundle to the bushed wall sleeve.',
+      'With every span at 4 units or less, the run hangs in small, even dips. Confirming installs the bundle as far as the lined wall sleeve.',
       'Tiles, grid, sprinkler pipe, lights and ducts belong to other systems. Loading them puts the cable and the building at risk.',
     ],
     teaches: [
-      'Above the tiles is other people’s infrastructure: a cable gets its own supports from structure.',
-      'Spacing comes from the supplied system spec, every tile must still lift out for access, and service loops stay reachable.',
+      'The space above the tiles is full of other people’s systems, so a cable gets its own supports, fixed to the building structure.',
+      'Spacing comes from the supplied system spec, every tile must still lift out for access, and service loops (planned spare cable) stay reachable.',
       'The space above a ceiling is hidden and shared, so a bad run there stays unseen until something fails or someone needs access.',
     ],
     tryThis: [
@@ -345,16 +345,16 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
     seeing: [
       'STAGE CRAFT — CLEAN UP THE DECK: a top-down STAGE PLAN. It starts messy and redraws itself as you make three calls.',
       'THE FOH RUN (front of house, the mix position) and BACKSTAGE: three route options each. After a pick, all three are judged, each with an OVERALL score.',
-      'STRIKE — COIL THE SNAKE OVER-UNDER draws a coil loop by loop, with a TWIST meter.',
+      'STRIKE — COIL THE CABLE OVER-UNDER draws a coil loop by loop, with a TWIST meter.',
     ],
     control: [
-      'Stage craft: make three calls — mic lines to the vocal stands, the spare mic-cable length, monitor feeds to the wedges. After a wrong call, SHOW THE PROFESSIONAL WAY redraws it.',
+      'Stage craft: make three calls — mic lines to the vocal stands, the spare mic-cable length, monitor feeds to the wedges (floor monitors). After a wrong call, SHOW THE PROFESSIONAL WAY redraws it.',
       'FOH run and backstage: tap a route to pick it; verdict cards then judge every option.',
-      'Coil: six loops with OVER LOOP (natural lay) and UNDER LOOP (reverse), alternating from OVER. A wrong coil offers RESTART THE COIL.',
+      'Coil: make six loops with OVER LOOP (natural lay) and UNDER LOOP (reverse). Start with OVER, then alternate. A wrong coil offers RESTART THE COIL.',
     ],
     changes: [
       'Each over loop adds a turn of twist and each under loop takes one away; alternating cancels it.',
-      'TWIST reads NONE — loops cancel; LOW; BUILDING; or HIGH — will fight deployment.',
+      'TWIST reads “NONE — loops cancel” when the twist is gone, then LOW, BUILDING or “HIGH — will kink” as it adds up.',
       'A route with a serious safety flag carries ✕ REJECTED — SAFETY, even with a passable OVERALL score. Protection must suit the real traffic.',
     ],
     teaches: [
@@ -378,7 +378,7 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
     seeing: [
       'THE CONCEPT FIELD: a cross-section — a noise source at left, its coupling field (where its noise can jump into a cable), your signal cable. It shows the idea, not measured values.',
       'EXPOSURE reads LOW, MODERATE or HIGH, beside the source, BALANCED or UNBALANCED, and CLOSE, MID or FAR.',
-      'THE REAL LEVERS — NOT A MAGIC NUMBER lists seven levers. THE CROSSING — POWER ROUTE MEETS SIGNAL ROUTE gives four choices.',
+      'WHAT CHANGES HOW MUCH NOISE GETS IN lists seven factors. THE CROSSING — POWER ROUTE MEETS SIGNAL ROUTE gives four choices.',
     ],
     control: [
       'Pick a source: AC FEEDER (the start), TRANSFORMER, MOTOR, DIMMER RACK, NETWORK CABLE.',
@@ -397,16 +397,16 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       'That is why power and signal are kept apart in racks and pathways, and cross near a right angle where they must meet.',
     ],
     tryThis: [
-      'At the start (AC FEEDER, MID, UNBALANCED) EXPOSURE reads MODERATE. Tap ◂ CLOSER once: CLOSE, and HIGH.',
+      'At the start (AC FEEDER, MID, UNBALANCED) EXPOSURE reads MODERATE. Tap ◂ CLOSER once: the distance reads CLOSE and EXPOSURE reads HIGH.',
       'Stay CLOSE and tap BALANCED PAIR: EXPOSURE falls to MODERATE — balancing helps; distance still matters.',
-      'Pick DIMMER RACK, UNBALANCED, at MID: HIGH. Tap FARTHER ▸ twice: LOW, even unbalanced.',
+      'Pick DIMMER RACK, UNBALANCED, at MID: EXPOSURE reads HIGH. Tap FARTHER ▸ twice and it falls to LOW, even unbalanced.',
     ],
   },
 
   // ── STAGE 11 · BUILDING (Rack Unit) ───────────────────────────────────────
   fire: {
     intro: {
-      learning: 'Why a ceiling cavity isn’t automatically a plenum, and why a cable through a rated wall needs a tested, listed firestop system, not just sealant.',
+      learning: 'Why a ceiling cavity isn’t automatically a plenum (a space that carries the building’s air), and why a cable through a rated wall needs a tested, listed firestop system, not just sealant.',
       start: 'Tap 1 DUCTED CAVITY in the dock and answer its question. Then tap 2 OPEN-RETURN CAVITY and compare how the air moves in each space.',
     },
     seeing: [
@@ -427,11 +427,11 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
     ],
     teaches: [
       'A ceiling cavity is not automatically a plenum (a space carrying the building’s supply or return air): how air moves is read from the building documents.',
-      'Firestopping is a listed system — a design tested as one unit: assembly, cables and materials together — not red sealant.',
-      'Rated work is checked against the listed system and the authority having jurisdiction (the official or office that approves the work).',
+      'Firestopping is a listed system: wall or floor, cables and materials are tested as one. Red sealant alone is not enough.',
+      'Check rated work against the listed system and with the authority having jurisdiction (the official or office that approves the work).',
     ],
     tryThis: [
-      'At 1 DUCTED CAVITY, spot the trap answer “A plenum — every ceiling cavity is one”: here the return air runs in a duct, so each space must be identified first.',
+      'At 1 DUCTED CAVITY, spot the trap answer “A plenum — every ceiling cavity is one”: here the return air runs in a duct, not through the open cavity. Identify each space first.',
       'Tap 2 OPEN-RETURN CAVITY and compare it with space 1: here the cavity itself carries the return air, so what may run in it is limited.',
       'At question 4, the answer “Yes — the label on the tube says fire rated” is the trap: a label is not a system. Only the listed system matched to this wall and bundle counts.',
     ],
@@ -441,23 +441,23 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
   label: {
     intro: {
       learning: 'Why a cable’s identity is labels at both ends plus records that match reality, and why service slack is planned, not left over.',
-      start: 'In A · SERVICE CALL, tap CABLE 1 to CABLE 4 and try to tell them apart. Then in B · ASSIGN IDENTITY, read each code before you place it.',
+      start: 'In A · SERVICE CALL, tap any three of the four cables and try to tell them apart. Then in B · ASSIGN IDENTITY, read each code before you place it.',
     },
     seeing: [
       'SYSTEM shows one installed run — rack, patch panel, wall sleeve, stage box — with three identical audio cables and one network cable.',
       'You work through four phases: A · SERVICE CALL, B · ASSIGN IDENTITY, C · TRACE TEST, D · SERVICE LOOPS.',
-      'After the trace: THE OTHER HALF OF IDENTITY — THE RECORDS, the cable schedule with A-012’s row lit.',
+      'After the trace: THE OTHER HALF OF LABELING — THE RECORDS, the cable schedule with A-012’s row lit.',
     ],
     control: [
-      'A: tap CABLE 1 to CABLE 4 to inspect them. Every one is unlabeled.',
+      'A: tap any three of the four cables to inspect them. Every one is unlabeled.',
       'B: pick ORIGIN — STAGE END, DESTINATION — RACK END and CABLE ID, then tap APPLY LABELS — BOTH ENDS.',
       'C: find A-012 among the four labeled cables. Slide the schedule sideways to see every column.',
       'D: set the STORED SLACK fader — TOO LITTLE, INTENTIONAL or EXCESSIVE — then tap CONFIRM STORED SLACK. It locks at INTENTIONAL; confirming in another zone counts as a miss.',
     ],
     changes: [
-      'Without labels every cable looks the same, so one fault means tracing by hand.',
+      'Without labels, the audio cables all look the same, so one fault means tracing by hand.',
       'With labels at both ends the same fault is found in seconds, and the schedule says where the run goes.',
-      'Too little slack means a re-pull after one bad termination; too much becomes a pile that blocks the pathway.',
+      'Too little slack means pulling a new cable after one bad termination; too much becomes a pile that blocks the pathway.',
     ],
     teaches: [
       'Identity is labels at both ends plus records that match reality.',
@@ -485,7 +485,7 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
     control: [
       'Tap a numbered marker, or open ▸ FINDINGS LIST.',
       '1 · CLASSIFY: choose Safety, Support, Routing, Mechanical, Signal, Fire / Building, Labeling or Serviceability.',
-      '2 · CORRECT: choose the fix among plausible decoys. If your fix is wrong, you can choose again.',
+      '2 · CORRECT: choose the right fix; the wrong ones can sound right too. If your fix is wrong, you can choose again.',
       'Work through about four in five findings to reach SIGN OFF THE INSPECTION ✓, then solve every KNOWLEDGE CHECK question.',
     ],
     changes: [
@@ -494,7 +494,7 @@ export const CI_SCREEN_GUIDES: Record<CiModuleId, ScreenGuide> = {
       'Each new attempt draws a different set, so a repeat tests judgment, not memory.',
     ],
     teaches: [
-      'Inspection is finding, naming and fixing — the whole loop from plan to label, in one building.',
+      'An inspection finds faults, names them and gets them fixed. It covers the whole job, from plan to label, in one building.',
       'Naming a fault points to the rule behind it, and the rule points to the fix.',
       'Faults are not equal: a critical safety or fire fault outweighs a minor one, however neat the rest of the job looks.',
     ],
@@ -523,7 +523,7 @@ export const CI_MYTH_GUIDE: ScreenGuide = {
     'Your answer is not scored: it changes no stage score.',
   ],
   changes: [
-    'Each statement is a common job-site belief. The reveal shows what really governs: a code, a standard, the cable maker’s spec or good practice.',
+    'Each statement is a common job-site belief. After you answer, the card names the real authority behind it: a code, a standard, the cable maker’s spec or good practice.',
     'When you finish a stage, NEXT › may show a card first; each card appears once per run.',
     'There are fewer cards than gaps between stages, so the last stages may show none. REPEAT LAB brings them back.',
   ],
@@ -542,11 +542,11 @@ export const CI_MYTH_GUIDE: ScreenGuide = {
 export const CI_COMPLETE_GUIDE: ScreenGuide = {
   intro: {
     learning: 'Where your installation judgment is strong and which area to revisit, with every area scored across the stages and Safety weighted most.',
-    start: 'Read KNOWLEDGE PROFILE (NOT SCORED YET until you finish a stage). An area under 80 brings a REVIEW RESULTS button to the stage that trains it; VIEW FIELD CHECK opens the job checklist.',
+    start: 'Read KNOWLEDGE PROFILE (NOT SCORED YET until you finish a stage). If an area is under 80, a REVIEW RESULTS button appears. It opens the stage that trains your weakest area. VIEW FIELD CHECK opens the job checklist.',
   },
   seeing: [
     'The end screen reads CABLE DRESSING & INSTALLATION — COMPLETE, or WHAT IS LEFT with each unfinished stage listed.',
-    'KNOWLEDGE PROFILE · OVERALL, then one row per area scored so far (Safety, Cable Protection and more), five blocks each. Before any score it reads NOT SCORED YET.',
+    'KNOWLEDGE PROFILE · OVERALL shows your score, then a row of five blocks for each area scored (Safety, Cable Protection and more). Until you finish a stage, it reads NOT SCORED YET.',
     'The buttons are VIEW FIELD CHECK, REPEAT LAB and RETURN TO TRAINING, plus REVIEW RESULTS when an area is under 80.',
   ],
   control: [
@@ -555,12 +555,12 @@ export const CI_COMPLETE_GUIDE: ScreenGuide = {
     'REPEAT LAB starts a fresh practice run; stages you’ve completed stay saved. RETURN TO TRAINING leaves the lab.',
   ],
   changes: [
-    'Each area’s score comes from the stages that exercised it; the most recent stage counts most.',
+    'Each area’s score comes from the stages that tested it; the most recent stage counts most.',
     'Each area has five blocks, one for each 20 points, rounded. Safety carries the most weight in OVERALL.',
     'REPEAT LAB clears this run’s area scores and starts again at Stage 1; stages already saved stay saved.',
   ],
   teaches: [
-    'Where your installation judgment is strong, and which area — Safety, Cable Protection, Routing & Support or another — needs another look.',
+    'The profile shows where your installation judgment is strong, and which area — Safety, Cable Protection, Routing & Support or another — needs another look.',
     'Safety outweighs every other area: an unsafe run is rejected however well the rest is done.',
     'A real job runs in four parts: before pulling, during installation, dressing, and the finish.',
   ],
@@ -574,7 +574,7 @@ export const CI_COMPLETE_GUIDE: ScreenGuide = {
 export const CI_FIELD_CHECK_GUIDE: ScreenGuide = {
   intro: {
     learning: 'The order of a real installation job, from checking the cable type before the pull to updating the records at the finish.',
-    start: 'Scroll through the four groups, from BEFORE PULLING to FINISH. For each line, name the stage that taught it.',
+    start: 'Scroll through the four groups, from BEFORE PULLING to FINISH. For each line, see if you can name the stage that taught it.',
   },
   seeing: [
     'CABLE INSTALLATION FIELD CHECK has four groups: BEFORE PULLING, DURING INSTALLATION, DRESSING, FINISH.',
@@ -588,12 +588,12 @@ export const CI_FIELD_CHECK_GUIDE: ScreenGuide = {
   ],
   changes: [
     'Nothing here moves or scores: this screen is a summary, not an exercise.',
-    'Each line condenses one stage’s lesson into a field step: verify, protect, organize, label, document.',
+    'Most lines turn a lesson from the stages into a field step: verify, protect, organize, label, document.',
     'The order follows the job: checks before the pull, care during it, dressing after, records at the finish.',
   ],
   teaches: [
-    'The order of real work, from checking the cable type before pulling to updating the as-built drawings (the record of what was really installed) after.',
-    'Each group guards something: the plan before the pull, the cable during it, order and separation in dressing, traceability at the finish.',
+    'Real work has an order: check the cable type before the pull, and update the as-built drawings (the record of what was really installed) at the end.',
+    'Each group protects something: the plan before the pull, the cable during the pull, neat and separate runs in dressing, and clear records at the finish.',
     'The project documents, the cable maker’s requirements and local codes still govern every real job.',
   ],
   tryThis: [

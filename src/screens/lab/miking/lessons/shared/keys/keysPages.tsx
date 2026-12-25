@@ -93,7 +93,7 @@ const SPOTS_12 = ['centre', 'boundary', 'edge'] as const;
 const SPOTS_OVAL: readonly OvalSpot[] = ['centre', 'off', 'out'];
 const OVAL_WORDS: Record<OvalSpot, { title: string; text: string; short: string; tends: string; r: number }> = {
   centre: { title: 'THE CENTER', short: 'CENTER', tends: 'BRIGHTER', text: 'Over the dust cap in the middle of the oval. Most often the brightest, most direct spot — with the most click.', r: OVAL_SPOTS.centre },
-  off: { title: 'OFF-CENTER', short: 'OFF-CENTER', tends: 'BETWEEN', text: 'About a quarter of the way along the oval’s long side: a common first spot close in, often at a slight angle.', r: OVAL_SPOTS.off },
+  off: { title: 'OFF-CENTER', short: 'OFF-CENTER', tends: 'BETWEEN', text: 'About halfway from the center of the oval to its outer end. This is a common first spot for a close mic, often at a slight angle.', r: OVAL_SPOTS.off },
   out: { title: 'TOWARD THE OUTER END', short: 'OUTWARD', tends: 'ROUNDER', text: 'Over the outer end of the cone, inside its edge. Most often rounder and warmer than the center.', r: OVAL_SPOTS.out },
 };
 
@@ -140,7 +140,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
     const extras = useMemo(() => (rhodes ? ampExtras('combo', sPart) : null), [sPart]);
     const sViews = rhodes
       ? [
-          { id: 'front', label: 'FROM THE FRONT', blurb: 'The combo as you meet it, with its grille cloth — switch the cloth off to find the speaker behind it.' },
+          { id: 'front', label: 'FROM THE FRONT', blurb: 'The combo amp as it looks from the front, with its grille cloth on. Switch the cloth off to see the speaker behind it.' },
           { id: 'side', label: 'CUT, FROM THE SIDE', blurb: 'Cut through the speaker’s middle: the cone, the magnet, the box, the open back and the amplifier above.' },
           { id: 'face', label: 'ONE SPEAKER, FACE-ON', blurb: 'The speaker up close: dust cap, cone, surround and frame.' },
         ]
@@ -161,11 +161,11 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
         rack: {
           render: (w, h) =>
             view === 'inside' ? (
-              <MechanismDisplay w={w} h={h} kind={mechKind} reveal={null} shown={0} swing={0} highlight={shown?.id ?? null} onTapPart={setPartId} accessibilityLabel={`Inside view, one note cut open: ${rhodes ? 'the key, the hammer, the tine with the tonebar above it, and the pickup facing the tine’s tip' : 'the key, the hammer, the steel reed and the charged pickup plate at its tip'}.${shown ? ` Highlighted: the ${shown.title.toLowerCase()}.` : ''}`} />
+              <MechanismDisplay w={w} h={h} kind={mechKind} reveal={null} shown={0} swing={0} highlight={shown?.id ?? null} onTapPart={setPartId} accessibilityLabel={`Inside view, one note cut open: ${rhodes ? 'the key, the hammer, the tine with the tonebar above it, and the pickup facing the tine’s tip' : 'the key, the hammer, the steel reed and the charged pickup plate at its tip'}.${shown ? ` Highlighted: ${shown.title.toLowerCase()}.` : ''}`} />
             ) : (
-              <KeysExplorer w={w} h={h} show={show!} mount={mount} highlight={shown?.id ?? null} onTapPart={setPartId} accessibilityLabel={`${vMeta.label.toLowerCase()}.${shown ? ` Highlighted: the ${shown.title.toLowerCase()}.` : ''}`} />
+              <KeysExplorer w={w} h={h} show={show!} mount={mount} highlight={shown?.id ?? null} onTapPart={setPartId} accessibilityLabel={`${vMeta.label.toLowerCase()}.${shown ? ` Highlighted: ${shown.title.toLowerCase()}.` : ''}`} />
             ),
-          badge: view === 'inside' ? 'INSIDE VIEW — drawn, never opened · one note · tap a part' : 'A simplified drawing with typical proportions · tap a part',
+          badge: view === 'inside' ? 'INSIDE VIEW · one note · tap a part · never open a real piano' : 'A simplified drawing with typical proportions · tap a part',
           bezel: [
             { k: 'PART', v: shown ? shown.title.split(' ')[0] : 'TAP ONE', flex: 1.4 },
             { k: 'VIEW', v: SHORT[view], flex: 1.1 },
@@ -204,7 +204,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
             ) : (
               <Note>{vMeta.blurb}</Note>
             )}
-            {view === 'inside' ? <Note tone="warn">An inside view for understanding only. Mic work never opens the instrument, lifts its lid or adjusts a pickup — inside there can be AC-powered parts{rhodes ? '' : ' and a high-voltage pickup'}.</Note> : null}
+            {view === 'inside' ? <Note tone="warn">This inside view is for understanding only. Never open the instrument, lift its lid or adjust a pickup to place a mic. Inside, there can be AC-powered parts{rhodes ? '' : ' and a high-voltage pickup'}.</Note> : null}
           </>
         ),
       },
@@ -220,7 +220,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
             ) : (
               <KeysExplorer w={w} h={h} show={sView === 'oval' ? 'oval' : sView === 'cut' ? 'wurliSide' : 'wurliLid'} mount={mount} highlight={sPart} onTapPart={setSPart} accessibilityLabel={`The reed piano’s speakers, ${sMeta.label.toLowerCase()}.${sShown ? ` Highlighted: the ${sShown.title.toLowerCase()}.` : ''}`} />
             ),
-          badge: rhodes ? (sView === 'front' ? (cloth ? 'From the front · the miked speaker ringed · its dust cap marked through the cloth' : 'The grille cloth taken away IN THE DRAWING only — never on a real amp') : 'Cut through the speaker’s middle · tap a part') : sView === 'cut' ? (mount === 'lid' ? 'The later model · the speaker screwed to the lid' : 'The earlier model · the speaker on the amp rail, behind the grille') : 'A simplified drawing · the grille positions are typical, not measured',
+          badge: rhodes ? (sView === 'front' ? (cloth ? 'From the front · the miked speaker ringed · its dust cap marked through the cloth' : 'The grille cloth taken away IN THE DRAWING only — never on a real amp') : sView === 'face' ? 'One speaker face-on · tap a part' : 'Cut through the speaker’s middle · tap a part') : sView === 'cut' ? (mount === 'lid' ? 'The later model · the speaker screwed to the lid' : 'The earlier model · the speaker on the amp rail, behind the grille') : sView === 'oval' ? 'A simplified drawing of one speaker · tap a part' : 'A simplified drawing · the grille positions are typical, not measured',
           bezel: [
             { k: 'PART', v: sShown ? sShown.title.split(' ')[0] : 'TAP ONE', flex: 1.4 },
             { k: rhodes ? 'AMP' : 'MOUNT', v: rhodes ? 'COMBO' : mount === 'lid' ? 'LID' : 'RAIL', flex: 1.1 },
@@ -452,7 +452,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
             { k: 'EVENT', v: `${shown}`, flex: 0.8 },
             { k: 'CONE', v: shown >= 2 ? 'FORWARD' : 'AT REST', flex: 1.1 },
             { k: 'FRONT AIR', v: shown >= 3 ? 'PUSHED' : '—', flex: 1.1 },
-            { k: 'BACK AIR', v: shown >= 3 ? (coneBack === 'open' ? 'PULLED · OUT' : rhodes ? 'PULLED · IN BOX' : 'INTO THE CASE') : '—', flex: 1.4 },
+            { k: 'BACK AIR', v: shown >= 3 ? (coneBack === 'open' ? 'PULLED · OPEN' : rhodes ? 'PULLED · IN BOX' : 'INTO THE CASE') : '—', flex: 1.4 },
           ],
           params: [
             tapsWhenFew({ kind: 'fader', id: 'step', label: 'EVENT', value: (shown - 1) / Math.max(1, n - 1), onChange: (v) => goTo(1 + Math.round(v * (n - 1))), format: () => `${stage.title.toLowerCase()}`, formatShort: () => `${shown}` }, n, shown - 1, (i) => `${i + 1} · ${lesson.sound.stages[i].title}`, (i) => goTo(i + 1)),
@@ -467,7 +467,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
                     selectedId: coneBack,
                     onSelect: (id: string) => setConeBack(id as Back),
                     options: [
-                      { id: 'open', label: 'OPEN BACK', blurb: 'As on many combo amps: the back of the cone sounds out behind, opposite in polarity.' },
+                      { id: 'open', label: 'OPEN BACK', blurb: 'As on many combo amps: the sound from the back of the cone comes out behind the cabinet, opposite in polarity.' },
                       { id: 'closed', label: 'CLOSED BACK', blurb: 'The sound from the back of the cone stays in the box.' },
                     ],
                   },
@@ -478,7 +478,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
         },
         well: (
           <>
-            <Landing looking={`Side view · a speaker cut open · ${coneBack} back`} prompt="Go EVENT by EVENT through the four events, or PLAY ONCE — it stops at the end." />
+            <Landing looking={`Side view · a speaker cut open · ${coneBack} back`} prompt="Use EVENT to go through the four events one at a time, or tap PLAY ONCE — it stops at the end." />
             <Card>
               <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stageText(shown - 1)}</Point>
             </Card>
@@ -494,7 +494,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
               kind: 'COMPARE' as const,
               layout: 'rack' as const,
               rack: {
-                render: (w: number, h: number) => <BeamDisplay w={w} h={h} fHz={fHz} micDeg={micDeg} accessibilityLabel={`How a 12 inch speaker spreads its sound at ${fmtHz(fHz)}, a simplified picture. A mic ${micDeg} degrees off the speaker's axis is ${atMic <= -39.5 ? 'in a deep dip' : fmtDb(atMic)} from on-axis.`} />,
+                render: (w: number, h: number) => <BeamDisplay w={w} h={h} fHz={fHz} micDeg={micDeg} accessibilityLabel={`How a 12 inch speaker spreads its sound at ${fmtHz(fHz)}, a simplified picture. A mic ${micDeg} degrees off the speaker's axis is ${atMic <= -39.5 ? 'in a deep dip' : `${fmtDb(atMic)} compared with the level on axis`}.`} />,
                 badge: 'A simplified picture: a rigid disc the size of a 12 in cone, in an endless wall, far away',
                 bezel: [
                   { k: 'PITCH', v: fmtHz(fHz), flex: 1 },
@@ -510,12 +510,12 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
               },
               well: (
                 <>
-                  <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide PITCH from low to high and watch the spread narrow. Then move the MIC off the axis." />
+                  <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide PITCH from low to high and watch the spread narrow. Then use MIC ANGLE to move the mic off the axis." />
                   <Card>
                     <Point title={half == null ? 'LOW FREQUENCIES: IT SPREADS WIDE' : 'HIGHER FREQUENCIES: IT BEAMS'}>{half == null ? 'At low frequencies the cone is small next to the wavelength, so the sound spreads to the sides almost as strongly as straight ahead.' : `Here the cone is large next to the wavelength, so the sound narrows into a beam: half the level (−6 dB) by about ±${Math.round(half)}° off the axis. A mic off to the side hears less of these highs.`}</Point>
                   </Card>
                   {spec.notes.beam ? <Note>{spec.notes.beam}</Note> : null}
-                  <Note>{`This beam is a far-field picture: at ${fmtHz(fHz)} it applies from about ${fmtLen(farFrom)} out. A close mic sits in the speaker’s near field, where the spot it faces on the cone matters more — the next step.`}</Note>
+                  <Note>{`This picture shows how the speaker spreads its sound far away (its far field). At ${fmtHz(fHz)} it applies from ${fmtLen(farFrom)} out. A close mic sits in the speaker’s near field, where the spot it faces on the cone matters more. The next step shows this.`}</Note>
                 </>
               ),
             } as MikingStep,
@@ -553,7 +553,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
             },
         well: (
           <>
-            <Landing looking={rhodes ? 'One speaker, face-on' : 'One oval speaker, face-on'} prompt="Tap SPOT and pick one, from the center outward. Each is a place to aim a close mic." />
+            <Landing looking={rhodes ? 'One speaker, face-on' : 'One oval speaker, face-on'} prompt="Tap SPOT and try each one, from the center outward. Each is a place to aim a close mic." />
             <Card>{rhodes ? <Point title={SPOT_WORDS[spot12].title}>{SPOT_WORDS[spot12].text}</Point> : <Point title={OVAL_WORDS[spotOv].title}>{OVAL_WORDS[spotOv].text}</Point>}</Card>
             <Note>{spec.notes.spots}</Note>
           </>
@@ -571,7 +571,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
               <Point title="THE HELD TONE">{lesson.sound.body}</Point>
             </Card>
             <Note>{spec.notes.air}</Note>
-            {!done ? <Note tone="warn">{`Still to do for this page’s credit: ${[mechShown && !mechDone.current ? 'step the mechanism to the end' : '', mechShown && !swungFar.current ? 'swing the bar at least halfway by hand' : '', !coneDone.current ? 'step the cone through to the end' : ''].filter(Boolean).join(', ')}.`}</Note> : null}
+            {!done ? <Note tone="warn">{`Still to do for this page’s credit: ${[mechShown && !mechDone.current ? 'step the mechanism to the end' : '', mechShown && !swungFar.current ? 'swing the bar at least halfway by hand' : '', !coneDone.current ? 'go through all four events of the speaker cone' : ''].filter(Boolean).join(', ')}.`}</Note> : null}
             <Note>{spec.notes.mechCheck}</Note>
             <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'sound')} answers={answers} onAnswered={onAnswered} />
           </>
@@ -623,14 +623,14 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
               onTap={setCSel}
               shortOf={shortOf}
               badPatch={patch === 'desk'}
-              accessibilityLabel={`The signal path. Top, the air path: ${chainItems.filter((i) => !['dibox', 'ampdi'].includes(i.id)).map((i) => i.label).join(', then ')}. Below, drawn apart: ${spec.chain.diBox ? 'a DI box between the keyboard and the amp, its output to the desk' : spec.chain.ampDirectDi ? 'the instrument’s own auxiliary output, through a DI box to the desk' : 'the instrument’s own auxiliary output to the desk'} — a separate electrical source.${patch === 'desk' ? ' Shown struck out in red: a speaker output patched into the mixer, which is never done.' : ''}${cs ? ` Highlighted: ${cs.label}.` : ''}`}
+              accessibilityLabel={`The signal path. Top, the air path: ${chainItems.filter((i) => !['dibox', 'ampdi'].includes(i.id)).map((i) => i.label).join(', then ')}. Below, drawn apart: ${spec.chain.diBox ? 'a DI box between the keyboard and the amp, its output to the mixer' : spec.chain.ampDirectDi ? 'the instrument’s own auxiliary output, through a DI box to the mixer' : 'the instrument’s own auxiliary output to the mixer'} — a separate electrical source.${patch === 'desk' ? ' Shown struck out in red: a speaker output patched into the mixer. Never do this.' : ''}${cs ? ` Highlighted: ${cs.label}.` : ''}`}
             />
           ),
           badge: 'Blue = the air a mic hears · amber dashes = a separate electrical path · brown = speaker cable',
           bezel: [
             { k: 'ITEM', v: cs ? cs.short : 'TAP ONE', flex: 1.4 },
             { k: 'FOR A MIC', v: cs ? cs.tag : '—', flex: 1.3 },
-            { k: 'SPEAKER OUT →', v: patch === 'cab' ? 'SPEAKER' : 'DESK', sub: verdict === 'ok' ? 'correct' : 'never', tint: verdict === 'ok' ? '#5bff85' : '#ff5a48', flex: 1.3 },
+            { k: 'SPEAKER OUT →', v: patch === 'cab' ? 'SPEAKER' : 'MIXER', sub: verdict === 'ok' ? 'correct' : 'never', tint: verdict === 'ok' ? '#5bff85' : '#ff5a48', flex: 1.3 },
           ],
           params: [
             tapsWhenFew(
@@ -655,12 +655,12 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
               kind: 'options',
               id: 'patch',
               label: 'PATCH',
-              valueLabel: patch === 'cab' ? 'TO SPEAKER' : 'TO DESK',
+              valueLabel: patch === 'cab' ? 'TO SPEAKER' : 'TO MIXER',
               selectedId: patch,
               onSelect: (id) => setPatch(id as 'cab' | 'desk'),
               options: [
-                { id: 'cab', label: 'SPEAKER OUT → THE SPEAKER', blurb: rhodes ? 'By a speaker cable, as the amp’s manual says — the only place a speaker output goes.' : 'Inside the instrument, to its own speakers — the only place a speaker output goes.' },
-                { id: 'desk', label: 'SPEAKER OUT → A DESK INPUT', blurb: 'Shown so you can recognize it — never do it: a speaker output carries high power.' },
+                { id: 'cab', label: 'SPEAKER OUT → THE SPEAKER', blurb: rhodes ? 'Use a speaker cable, as the amp’s manual says. The speaker is the only place a speaker output goes.' : 'Inside the instrument, to its own speakers — the only place a speaker output goes.' },
+                { id: 'desk', label: 'SPEAKER OUT → A MIXER INPUT', blurb: 'Shown so you can recognize it — never do it: a speaker output carries high power.' },
               ],
             },
           ],
@@ -668,15 +668,15 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
         },
         well: (
           <>
-            <Landing looking={rhodes ? 'From the tines to the desk' : 'From the reeds to the desk'} prompt="Tap each link — or step through ITEM. Which path is the air, and which are wires?" />
+            <Landing looking={rhodes ? 'From the tines to the mixer' : 'From the reeds to the mixer'} prompt="Tap each link — or step through ITEM. Which path is the air, and which are wires?" />
             {cs ? (
               <Card>
                 <Point title={cs.label.toUpperCase()}>{cs.note}</Point>
               </Card>
             ) : (
-              <Note>{`The mic hears the air the speaker moves. ${rhodes ? 'A DI' : 'The auxiliary output'} is an electrical copy taken earlier in the chain: its own source, a useful comparison — not miking.`}</Note>
+              <Note>{`The mic hears the air the speaker moves. ${rhodes ? 'A DI' : 'The auxiliary output'} gives you an electrical copy of the signal, taken earlier in the chain. It is a separate source and a useful comparison, but it is not miking.`}</Note>
             )}
-            {patch === 'desk' ? <Note tone="warn">Never patch a speaker output into a mic input, a line input or an ordinary DI: it carries high power and can damage the desk, the amplifier and hearing. Only a device rated for it, fitted by a technician, takes a speaker-level signal. When unsure, stop and ask.</Note> : null}
+            {patch === 'desk' ? <Note tone="warn">Never patch a speaker output into a mic input, a line input or an ordinary DI: it carries high power and can damage the mixer, the amplifier and your hearing. Only a device rated for it, fitted by a technician, takes a speaker-level signal. When unsure, stop and ask.</Note> : null}
           </>
         ),
       },
@@ -751,9 +751,9 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
         body: (
           <>
             <Card>
-              <Point title="ASK THE PLAYER FIRST">{rhodes ? 'Which instrument and amp, the controls and effects, the stereo panning if they use two speakers, and the level they will really play at. Then listen from a safe spot while they play soft chords, hard accents, low and high notes, with the sustain pedal.' : 'Which model, the volume, the vibrato setting and depth, and the level they will really play at. Then listen near the player and from the room while they play soft notes, hard chords, low and high notes, held chords with the vibrato, and the sustain pedal.'}</Point>
+              <Point title="ASK THE PLAYER FIRST">{rhodes ? 'Find out which instrument and amp they use, how the controls and effects are set, how the stereo is panned if they use two speakers, and how loud they will really play. Then listen from a safe spot while they play soft chords, hard accents, low and high notes, with the sustain pedal.' : 'Find out which model it is, where the volume is set, how the vibrato and its depth are set, and how loud they will really play. Then listen near the player and from the room while they play soft notes, hard chords, low and high notes, and held chords with the vibrato, and while they use the sustain pedal.'}</Point>
               <Point title="WORK WITH THE SOUND AS IT IS">{rhodes ? 'The instrument’s and the amp’s settings are the player’s sound. Keep them as set while you compare positions. An uneven or clanking note is not a mic problem: do not move a pickup yourself — ask the owner or a technician.' : 'The player’s settings are their sound. A buzz or rattle from a speaker is not a mic problem: do not loosen or tighten the old hardware yourself — ask the owner or a technician.'}</Point>
-              <Point title="ELECTRICAL SAFETY">{rhodes ? 'Use the approved power, cables and ventilation. Do not open an amp, defeat a safety ground, touch speaker terminals or change speaker wiring for a miking exercise. Stop for hum from a damaged cable, a hot smell, smoke or any shock, and involve a qualified technician.' : 'Keep the case closed: inside there is AC power and a high-voltage pickup, and unplugging alone does not make it safe to open. Do not use a ground-lift adapter to chase hum. Stop for a shock, a hot smell, arcing or a damaged cord, and involve a qualified technician.'}</Point>
+              <Point title="ELECTRICAL SAFETY">{rhodes ? 'Use the approved power, cables and ventilation. Do not open an amp, defeat a safety ground, touch speaker terminals or change speaker wiring for a miking exercise. Stop if a damaged cable hums, if you notice a hot or burning smell or smoke, or if anyone gets a shock of any kind, and involve a qualified technician.' : 'Keep the case closed: inside there is AC power and a high-voltage pickup, and unplugging alone does not make it safe to open. Do not use a ground-lift adapter to chase hum. Stop if anyone gets a shock, or if you notice a hot or burning smell, sparks (arcing) or a damaged cord, and involve a qualified technician.'}</Point>
             </Card>
             <Note tone="warn">Protect your hearing at soundcheck. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Staying below them is not a promise of safety. These are limits for PEOPLE, measured where a person listens, and they have nothing to do with a microphone’s maximum SPL rating. Keep levels and repetitions down, and use hearing protection.</Note>
             <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'setting')} answers={answers} onAnswered={onAnswered} />

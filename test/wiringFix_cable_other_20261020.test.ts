@@ -5,6 +5,7 @@
  * finding id is in each title). Each assertion fails if the wrong wording or
  * logic comes back. Source-reading where the module imports Skia or RN.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -48,7 +49,7 @@ describe('cable labs — remaining text findings', () => {
   it('CB-02 headphone level is about current into a low impedance, not more voltage than line', () => {
     const s = lab('cable/data/lesson01.ts');
     assert.doesNotMatch(s, /More than line level demands/);
-    assert.match(s, /current it can push into low-impedance earcups/);
+    assert.match(s, /it can push more current into low-impedance headphones/);
   });
   it('CB-03 trs_35 is not tagged as a balanced cable build (stereo on a common return)', () => {
     assert.notEqual(getConnector('trs_35' as never)?.construction, 'balanced_shielded');
@@ -66,7 +67,7 @@ describe('cable labs — remaining text findings', () => {
   it('PB-04 a mult and a parallel pair are not the top-jack tap', () => {
     const s = lab('patchbay/pagesB.tsx');
     assert.doesNotMatch(s, /tap · mult · split · monitor · parallel feed/);
-    assert.match(s, /a MULT is a separate group of jacks/);
+    assert.match(s, /A MULT is a separate group of jacks/);
   });
   it('PB-05 a full-normal pair breaks on either jack', () => {
     const s = lab('patchbay/engine/scenariosB.ts');

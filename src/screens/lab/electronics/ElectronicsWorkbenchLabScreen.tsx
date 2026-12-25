@@ -35,7 +35,7 @@ import { CARD_FIGURES, CASE_BENCHES, LESSON_BENCHES, LESSON_SCREEN_GUIDES, LESSO
 export const ELECTRONICS_PAGED_ID = 'electronics-workbench';
 export const ELECTRONICS_LAB_TITLE = 'Electronics Workbench';
 
-const HANDS_ON = 'A lesson counts once its task is done and every one of its quick checks is answered correctly. A case counts once every one of its jobs is passed. NEXT moves on without counting a page.';
+const HANDS_ON = 'A lesson counts once its task is done and every one of its quick checks is answered correctly. A case counts once every one of its jobs is passed. NEXT moves on without counting the page.';
 
 type PageProps = { ctx: PageCtx; walkHost?: boolean };
 

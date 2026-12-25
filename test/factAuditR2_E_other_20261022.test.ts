@@ -1,5 +1,6 @@
 // Fact-audit Round 2 (group E_other, 2026-10-22): pins the corrected wording
 // from Computer B's fact-check return and checks the wrong claims are gone.
+// wording updated 2026-12-24, text audit
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -15,8 +16,8 @@ const CASES: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'F002894', file: 'src/features/lab/understandingChecks.ts', now: 'One mic can be two of them, like a condenser shotgun or a condenser lav.', gone: 'One microphone can be all three.' },
   { id: 'F003359', file: 'src/features/amp/ampContent.ts', now: 'Cannot amplify audio cleanly: it conducts for less than half of each cycle.', gone: 'Cannot pass audio at all.' },
   { id: 'F008701', file: 'src/features/cymatics/membrane.ts', now: 'raises the system resonance above fs', gone: 'A sealed box raises f_s and' },
-  { id: 'F012237', file: 'src/features/ear/modules/defects.ts', now: 'Steady (hum, buzz, hiss) or one-off', gone: 'Tonal (hum, buzz, hiss)' },
-  { id: 'F082963', file: 'src/features/production/postprod/stage6.data.ts', now: 'printed under it and summed without it', gone: 'It is only a problem when the stems are printed underneath it and then recombined through it again.' },
+  { id: 'F012237', file: 'src/features/ear/modules/defects.ts', now: 'steady (hum, buzz, hiss) or one-off', gone: 'Tonal (hum, buzz, hiss)' },
+  { id: 'F082963', file: 'src/features/production/postprod/stage6.data.ts', now: 'printed before it and then added together without it', gone: 'It is only a problem when the stems are printed underneath it and then recombined through it again.' },
   { id: 'F083087', file: 'src/features/production/postprod/stage6.data.ts', now: 'only the routing table shows it', gone: 'all three would have shown up as a residual' },
   { id: 'F085801', file: 'src/features/soundsystems/faults.ts', now: 'even when more than one device is set as preferred', gone: 'two devices forced to preferred master' },
   { id: 'F085807', file: 'src/features/soundsystems/faults.ts', now: 'idles the port between packets', gone: 'drops the link between packets' },

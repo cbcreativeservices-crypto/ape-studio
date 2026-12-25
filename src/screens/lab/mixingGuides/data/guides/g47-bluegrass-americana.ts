@@ -9,18 +9,18 @@ export const GUIDE: MixingGuide = {
   "id": "bluegrass-americana",
   "num": 47,
   "title": "Bluegrass / Americana",
-  "expects": "Its audience includes many pickers who know every lick, so they listen for the instrument breaks, the tight trio harmony and the “high lonesome” tenor above the lead.",
+  "expects": "The audience includes many pickers who know every lick, so they listen for the instrument breaks, the tight trio harmony and the “high lonesome” tenor above the lead.",
   "glance": {
-    "origin": "Bluegrass: Appalachian roots, crystallized by Bill Monroe’s Blue Grass Boys on the Grand Ole Opry, Nashville, December 1945. Americana: U.S. roots umbrella named in the mid-1990s; Americana Music Association founded 1999",
-    "tempo": "Bluegrass breakdowns 120–160 BPM in cut time (fast instrumentals 170+ BPM in cut feel); waltzes and gospel numbers 80–110 BPM; Americana songs 70–130 BPM",
+    "origin": "Bluegrass: Appalachian roots, crystallized by Bill Monroe’s Blue Grass Boys on the Grand Ole Opry, Nashville, December 1945. Americana: an umbrella name for U.S. roots music, in use since the mid-1990s; Americana Music Association founded 1999",
+    "tempo": "Bluegrass breakdowns 120–160 BPM in cut time (fast instrumentals 170+ BPM); waltzes and gospel numbers 80–110 BPM; Americana songs 70–130 BPM",
     "ensemble": "Bluegrass: 4–6 acoustic players (guitar, mandolin, banjo, fiddle, upright bass, often dobro), 2–4 singers. Americana: duo to 6-piece with drums, electric guitar, pedal steel, keys",
-    "priority": "Vocal harmony and lyric intelligibility over a clear, uncluttered acoustic ensemble that still sounds like real wood and strings",
+    "priority": "Vocal harmony, with every word easy to understand, over a clear, uncluttered acoustic ensemble that still sounds like real wood and strings",
     "liveSpl": "Bluegrass/listening rooms 85–92 dBA LAeq,15min, only a few dB higher in dBC; Americana with drums 92–98 dBA; festival main stages 90–96 dBA",
     "studioLoudness": "Bluegrass and acoustic masters commonly −14 to −11 LUFS-I; Americana band records −11 to −9; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Bluegrass is ensemble music for close listening, jamming and community. Its audience includes many pickers who know every lick, so they listen for the instrument breaks, the tight trio harmony and the “high lonesome” tenor above the lead. The band itself is the star, and every instrument gets its turn. Festival parking-lot jams, Sunday gospel sets and seated listening rooms set the tone: people want wood, fingers and breath, not a rock PA. Americana is song-first storytelling with roots instrumentation; audiences expect the lyric to read clearly and the band to feel organic and played together. “Wrong” means a stinging banjo, booming or missing bass, a buried break, smeared harmonies, a tuned-sounding vocal, or a mix that is simply too loud."
+      "text": "Bluegrass is ensemble music for close listening, jamming and community. The audience includes many pickers who know every lick, so they listen for the instrument breaks, the tight trio harmony and the “high lonesome” tenor above the lead. The band itself is the star, and every instrument gets its turn. Festival parking-lot jams, Sunday gospel sets and seated listening rooms set the tone: people want to hear wooden instruments, breath, and fingers on strings, not a rock PA. Americana is song-first storytelling with roots instrumentation; audiences expect the lyric to come through clearly and the band to feel organic and played together. “Wrong” means a stinging banjo, booming or missing bass, a buried break, smeared harmonies, a vocal that sounds pitch-corrected, or a mix that is simply too loud."
     }
   ],
   "instruments": [
@@ -62,17 +62,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Traditional bluegrass works around one or two large-diaphragm condensers: the group stands in an arc, steps in for breaks and vocals, and steps back to accompany. The players mix themselves by distance. Multi-mic bands usually stand in a line with the bass near center or one side, banjo and fiddle split, mandolin and guitar between. A typical song runs: instrumental kick-off (fiddle, banjo or mandolin), verse with lead vocal, chorus with trio harmony (lead, tenor above, baritone below), then rotating solo breaks, with each soloist featured while others drop to rhythm. Rhythm is shared: bass on 1 and 3, mandolin chop on 2 and 4, guitar strums and runs, banjo rolls filling the eighth notes. Americana adds drums and electric textures and builds like roots rock."
+      "text": "Traditional bluegrass works around one or two large-diaphragm condensers: the group stands in an arc, steps in for breaks and vocals, and steps back to accompany. The players mix themselves by distance. Multi-mic bands usually stand in a line, with the bass near the center or off to one side, banjo and fiddle on opposite sides, and mandolin and guitar between them. A typical song runs: instrumental kick-off (fiddle, banjo or mandolin), verse with lead vocal, chorus with trio harmony (lead, tenor above, baritone below), then rotating solo breaks, with each soloist featured while others drop to rhythm. Rhythm is shared: bass on 1 and 3, mandolin chop on 2 and 4, guitar strums and runs, banjo rolls filling the eighth notes. Americana adds drums and electric textures and builds like roots rock."
     }
   ],
   "dynamics": [
     {
-      "text": "Acoustic bluegrass has wide micro-dynamics (picking transients and banjo peaks 15–20 dB above the average) and real macro-dynamics because players move and play softer behind a singer. Preserve both: the “lean in” for a break is the music. Control comes mostly from fader rides on each break, not from heavy compression; ride the soloist up 3–6 dB and back down. With a single mic, the band balances itself; you manage level, tone and feedback. In Americana, let the arrangement build but keep the vocal steady."
+      "text": "Acoustic bluegrass has wide micro-dynamics (picking transients and banjo peaks 15–20 dB above the average) and real macro-dynamics because players move and play softer behind a singer. Preserve both: when a player leans in to the mic for a break, that rise in level is part of the music. Control comes mostly from fader rides on each break, not from heavy compression; ride the soloist up 3–6 dB and back down. With a single mic, the band balances itself; you manage level, tone and feedback. In Americana, let the arrangement build but keep the vocal steady."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal (and harmony stack in choruses); the featured soloist during a break; upright bass; guitar; mandolin chop; banjo rolls (tucked low, they still cut through); fiddle fills; dobro fills; reverb. There is no kick drum in traditional bluegrass, so the upright bass owns the low end alone — roughly 40–250 Hz for fundamentals, 700 Hz–1.5 kHz for the attack that lets it be heard on small speakers. In Americana with drums, keep the kick small and soft (60–80 Hz thump, little click) under the bass. In the studio, pan to mirror the stage line (banjo and fiddle 30–50% opposite, mandolin and guitar inside, bass and vocal center). Live, most engineers run near-mono."
+      "text": "Hierarchy, loudest to quietest: lead vocal (and harmony stack in choruses); the featured soloist during a break; upright bass; guitar; mandolin chop; banjo rolls (tucked low, they still cut through); fiddle fills; dobro fills; reverb. There is no kick drum in traditional bluegrass, so the upright bass owns the low end alone — roughly 40–250 Hz for fundamentals, 700 Hz–1.5 kHz for the attack that lets it be heard on small speakers. In Americana with drums, keep the kick small and soft (60–80 Hz thump, little click) under the bass. In the studio, pan to mirror the stage line (banjo and fiddle 30–50% to opposite sides, mandolin and guitar between them, bass and vocal in the center). Live, most engineers run near-mono."
     }
   ],
   "eq": {
@@ -81,7 +81,7 @@ export const GUIDE: MixingGuide = {
         "source": "Single/ensemble condenser (LDC)",
         "cut": "HPF 60–80 Hz; notch feedback rings (often 250 Hz, 1.2 kHz, 3 kHz)",
         "boost": "+1–3 dB shelf at 100–150 Hz if thin (little proximity effect at 30–45 cm)",
-        "notes": "Start flat; chin height, 30–45 cm from players"
+        "notes": "Start flat; between chin and mouth height, 30–45 cm from players"
       },
       {
         "source": "Banjo",
@@ -97,7 +97,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Fiddle",
-        "cut": "HPF 150–200 Hz; −2–3 dB at 1.2–1.5 kHz (pickup nasal, feedback); dip 3–4 kHz if scratchy",
+        "cut": "HPF 150–200 Hz; −2–3 dB at 1.2–1.5 kHz (nasal pickup sound, feedback); dip 3–4 kHz if scratchy",
         "boost": "+1–2 dB shelf at 8–10 kHz for bow air",
         "notes": "Mic ~20 cm above bridge; aim at f-holes for warmth, toward the neck for a thinner tone"
       },
@@ -148,7 +148,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1",
         "attackRelease": "20–30 ms / auto",
         "gainReduction": "0–2 dB",
-        "notes": "Safety only; the players are the compressor"
+        "notes": "Safety only; the players control the level by moving in and out"
       },
       {
         "source": "Lead vocal",
@@ -188,7 +188,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1",
         "attackRelease": "10–20 ms / auto",
         "gainReduction": "2–3 dB",
-        "notes": "Mainly for break consistency"
+        "notes": "Mainly to keep solo breaks even in level"
       },
       {
         "source": "Mix bus (studio)",
@@ -201,7 +201,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Skip gates on acoustic instruments; bleed is part of the blend. De-ess vocals at 5–8 kHz for 2–3 dB, more on condenser vocals live. In Americana with drums, use light drum-bus compression (2–3 dB) and gentle parallel compression on rooms for a “band in a room” sound."
+        "text": "Skip gates on acoustic instruments; bleed is part of the blend. De-ess vocals at 5–8 kHz for 2–3 dB, more on condenser vocal mics live. In Americana with drums, use light drum-bus compression (2–3 dB) and gentle parallel compression on the room mics for a “band in a room” sound."
       }
     ]
   },
@@ -211,7 +211,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Hall reverb",
         "appliedTo": "Whole ensemble / vocals",
         "setting": "1.8–2.5 s decay, 20–40 ms pre-delay, HPF 200 Hz, LPF 8 kHz",
-        "amount": "Subtle (less or none in live wooden rooms)"
+        "amount": "Subtle (less or none in reverberant wooden rooms)"
       },
       {
         "effect": "Plate reverb",
@@ -252,7 +252,7 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "Vocals lead, and the harmony stack is the emotional peak. The lead should sit 2–4 dB above the instruments, with harmonies tucked 2–4 dB under the lead and blended so the trio sounds like one chord. The tenor part often sits above the lead and can get piercing; ride it or use dynamic EQ instead of pulling it out. Pitch correction, if any, should be inaudible; audible tuning sounds fake to this audience, and many bluegrass records use none. Doubles are rare in bluegrass but common in Americana choruses. Live, multi-mic bands use rugged dynamic mics; single-mic bands and a cappella gospel numbers use an LDC at mouth height, with singers moving in and out to balance."
+      "text": "Vocals lead, and the harmony stack is the emotional peak. The lead should sit 2–4 dB above the instruments, with harmonies tucked 2–4 dB under the lead and blended so the trio sounds like one chord. The tenor part is often sung at a higher pitch than the lead and can get piercing; ride it or use dynamic EQ instead of pulling it out. Pitch correction, if any, should be inaudible; audible tuning sounds fake to this audience, and many bluegrass records use none. Doubles are rare in bluegrass but common in Americana choruses. Live, multi-mic bands use rugged dynamic mics; single-mic bands and a cappella gospel numbers use an LDC between chin and mouth height, with singers moving in and out to balance."
     }
   ],
   "loudness": [
@@ -262,15 +262,15 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Studio / streaming:",
-      "text": "Bluegrass and acoustic records commonly land at −14 to −11 LUFS-I, Americana band records at −11 to −9, with true peak at −1 dBTP (−2 dBTP for masters louder than −14 LUFS). For bluegrass, aim for a PLR of 11–15 dB (at −2 dBTP that means a master at about −13 LUFS-I or quieter) and a loudness range of at least 6 LU; heavy limiting smears picking transients and makes banjos harsh."
+      "text": "Bluegrass and acoustic records commonly land at −14 to −11 LUFS-I, Americana band records at −11 to −9, with true peak at −2 dBTP for masters louder than −14 LUFS (−1 dBTP is enough for quieter masters). For bluegrass, aim for a PLR of 11–15 dB (at −2 dBTP that means a master at about −13 LUFS-I or quieter) and a loudness range of at least 6 LU; heavy limiting smears picking transients and makes banjos harsh."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Mic approach",
-        "live": "One or two LDCs for traditional bands, or clip-ons/pickups for multi-mic bands; gain before feedback rules",
-        "studio": "Close plus room mics, baffles in a circle so players see each other, cut live together"
+        "live": "One or two LDCs for traditional bands, or clip-ons/pickups for multi-mic bands; gain before feedback is the main limit",
+        "studio": "Close mics plus room mics; players and baffles in a circle so everyone can see each other; all recorded live together"
       },
       {
         "area": "Balance",
@@ -295,7 +295,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Monitoring",
         "live": "Low-volume wedges or IEMs; pickups to wedges, mics to house",
-        "studio": "Headphones or live room without phones for single-mic sessions"
+        "studio": "Headphones, or no headphones for single-mic sessions in the live room"
       },
       {
         "area": "Loudness",
@@ -315,11 +315,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Know the song form: the next soloist is usually obvious — be ready to push the break 3–6 dB in time.",
+      "text": "Know the song form: the next soloist is usually obvious — be ready to push the break up 3–6 dB right as it starts.",
       "bullet": true
     },
     {
-      "text": "Don’t let the banjo ice-pick (2.5–3 kHz) or the bass boom (150–250 Hz) dominate.",
+      "text": "Don’t let the banjo’s piercing “ice-pick” edge (2.5–3 kHz) or the bass’s boom (150–250 Hz) dominate.",
       "bullet": true
     },
     {
@@ -327,7 +327,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Delay the pickup about 0.5–2 ms to line it up with the mic, then check polarity: flip it and keep the setting that sounds fuller. Keep levels modest: this audience complains about too loud long before too quiet.",
+      "text": "Delay the pickup about 0.5–2 ms to line it up with the mic when one instrument has both, then check polarity: flip it and keep the setting that sounds fuller. Keep levels modest: this audience complains that a show is too loud long before it complains that it is too quiet.",
       "bullet": true
     }
   ],

@@ -69,19 +69,19 @@ const CARRIER_BLURBS: Record<number, string> = {
 // integer ratios land the sidebands ON the harmonic series (pitched), while
 // irrational ones (✳) land them BETWEEN it (bells, metal).
 const RATIOS = [
-  { v: 0.5, label: '0.5', blurb: 'Modulator at HALF the carrier: sidebands land an octave down — a sub-octave, still perfectly pitched.' },
+  { v: 0.5, label: '0.5', blurb: 'Modulator at HALF the carrier: sidebands land on a harmonic series that starts an octave below the note (a sub-octave), so the tone is still perfectly pitched.' },
   { v: 1, label: '1', blurb: 'Modulator = carrier: sidebands land exactly on the harmonic series. Bright but fully pitched — the vintage FM electric-piano zone.' },
-  { v: 1.41, label: '1.41 ✳', blurb: '√2 — irrational, so the sidebands fall BETWEEN the harmonics. Nothing lines up: instant bell / metallic clang.' },
-  { v: 2, label: '2', blurb: 'One octave up: only the odd harmonics are made — hollow, square-like, still pitched.' },
-  { v: 3.5, label: '3.5', blurb: 'A half-integer ratio: some sidebands land on the carrier’s harmonics and some fall halfway between them, on a thin, gappy series an octave down. Still harmonic, but it can sound hollow and clangy. Compare with 2 or 7.' },
-  { v: 7, label: '7', blurb: 'A high integer: sidebands spray far up the series — thin, glassy, but still harmonic.' },
+  { v: 1.41, label: '1.41 ✳', blurb: 'About √2, an irrational number: no simple fraction equals it, so the sidebands fall BETWEEN the harmonics. Nothing lines up, and you hear a bell or a metallic clang.' },
+  { v: 2, label: '2', blurb: 'Modulator one octave above the carrier: only the odd harmonics are made. The tone is hollow, like a square wave, and still pitched.' },
+  { v: 3.5, label: '3.5', blurb: 'A half-integer ratio: some sidebands land on the carrier’s harmonics and some fall halfway between them. Together they fit a harmonic series that starts an octave lower, with many gaps. The tone is still harmonic, but it can sound hollow and clangy. Compare with 2 or 7.' },
+  { v: 7, label: '7', blurb: 'A high whole number: sidebands spread far up the series. The tone is thin and glassy, but still harmonic.' },
 ] as const;
 // INDEX range for the lane (continuous — J_k(I) is exact to I = 8 and the
 // native index ramps click-free; the old 0/1/2/4/8 chips were samples of it).
 const INDEX_MAX = 8;
 const ENVS = [
   { key: 'sustain', label: 'SUSTAIN', decaySec: 0, blurb: 'The index holds steady — the tone keeps its brightness for as long as it sounds.' },
-  { key: 'pluck', label: 'PLUCK', decaySec: 0.15, blurb: 'The index decays in ~150 ms: bright attack collapsing to plain — how FM fakes a plucked string.' },
+  { key: 'pluck', label: 'PLUCK', decaySec: 0.15, blurb: 'The index falls in about 150 ms, so a bright attack quickly turns into a plain tone. This is how FM imitates a plucked string.' },
   { key: 'bell', label: 'BELL', decaySec: 0.6, blurb: 'A slow ~0.6 s index decay: a bright strike that dulls as it rings — the classic FM bell.' },
 ] as const;
 
@@ -105,8 +105,8 @@ function besselJ(k: number, x: number): number {
 
 const INTRO =
   'FM synthesis makes complex timbres from just two sine waves: a modulator wiggles the ' +
-  'phase of a carrier, spraying energy into sidebands at carrier ± k×modulator. The ratio ' +
-  'decides WHERE they land, the index HOW MANY you hear — and an envelope on the index is ' +
+  'phase of a carrier, which adds new tones called sidebands at carrier ± k×modulator (k = 1, 2, 3…). The ratio ' +
+  'decides WHERE they land, and the index decides HOW MANY you hear. An index that falls after each strike gives ' +
   'the classic FM bell.';
 
 export function FmLabScreen() {
@@ -268,7 +268,7 @@ export function FmLabScreen() {
       // are explained in the ⓘ lesson, not here.
       exploreCaption={
         env.decaySec > 0
-          ? 'Drag INDEX and watch new tones spread out around the note, then strike the voice. The sticks show the strike; PLUCK and BELL then let the sound dull toward the note.'
+          ? 'Drag INDEX and watch new tones spread out around the note, then strike the voice. The sticks show the sound at the strike; PLUCK and BELL then let the new tones fade until only the note is left.'
           : 'Drag INDEX and watch new tones spread out around the note: each stick is one tone. Then strike the voice to hear them.'
       }
       headerAction={
@@ -295,8 +295,8 @@ export function FmLabScreen() {
           // FM-01 (owner 2026-11-15, "build waves 1 thru 3"): the same disclosure, in plain words.
           modelNote:
             env.decaySec > 0
-              ? 'Worked out from the math: each stick is one tone, as tall as it is strong, at the strike.'
-              : 'Worked out from the math: each stick is one tone, as tall as it is strong.',
+              ? 'Worked out from the math: each stick is one tone. Its height shows how strong it is at the strike.'
+              : 'Worked out from the math: each stick is one tone, and its height shows how strong that tone is.',
           onGuide: () => openLesson('display'),
           bezel: [
             // Plain-word captions on the first visit (fix round 2026-11-14, S3 §4).
@@ -394,7 +394,7 @@ export function FmLabScreen() {
         <Text style={pastNyquist ? styles.advisory : styles.caption}>
           Carson bandwidth ≈ 2·fm·(I+1) = {(carson / 1000).toFixed(1)} kHz
           {pastNyquist
-            ? ` — its top (carrier + half the width ≈ ${(bandTop / 1000).toFixed(1)} kHz) passes Nyquist (${NYQUIST / 1000} kHz): those sidebands fold back (audible aliasing — itself a lesson). The BW readout flags it red.`
+            ? ` — its top (carrier + half the width ≈ ${(bandTop / 1000).toFixed(1)} kHz) passes Nyquist (${NYQUIST / 1000} kHz): sidebands above that limit fold back, which is aliasing you can hear. The BW readout turns red.`
             : `; its top (carrier + half the width ≈ ${(bandTop / 1000).toFixed(1)} kHz) stays under the ${NYQUIST / 1000} kHz Nyquist limit.`}
         </Text>
       </View>
@@ -408,8 +408,8 @@ export function FmLabScreen() {
             <>
               <Text style={styles.caption}>
                 {env.decaySec > 0
-                  ? `Each STRIKE restarts the index decay (time constant τ = ${env.decaySec}s): bright attack fading to a pure tone — the FM ${envKey}. The header ▶ strikes once and ■ stops.`
-                  : 'Sustained index — the controls change the running voice live (index and ratio glide smoothly, click-free). The header ▶ starts and ■ stops; STRIKE retriggers.'}{' '}
+                  ? `Each STRIKE restarts the index decay (time constant τ = ${env.decaySec} s): a bright attack that dulls to a pure tone, the FM ${envKey}. The header ▶ strikes once and ■ stops.`
+                  : 'Sustained index: the controls change the voice while it plays, and index and ratio glide smoothly without clicks. The header ▶ starts the voice and ■ stops it; STRIKE starts it again.'}{' '}
                 Output {GEN_LEVEL_DB} dBFS · uncalibrated.
               </Text>
               {genError ? <Text style={styles.error}>{genError}</Text> : null}
@@ -427,7 +427,7 @@ export function FmLabScreen() {
 {/* Retrieval (learning pass 2026-08-31) — NEW COPY, owner review. */}
       <CheckQuestion
         spec={{
-          question: 'You want a bell — metallic, not quite in tune with itself. Which ratio family?',
+          question: 'You want a bell sound: metallic, and not quite in tune with itself. Which ratio should you choose?',
           options: [
             'An irrational ratio like 1.41 (√2)',
             'An integer ratio like 1 or 2',
@@ -436,12 +436,12 @@ export function FmLabScreen() {
           correctIdx: 0,
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
-            1: 'Whole-number ratios put the sidebands on a harmonic series, so the tone keeps a clear pitch. A/B RATIO 1 against 1.41 ✳.',
+            1: 'Whole-number ratios put the sidebands on a harmonic series, so the tone keeps a clear pitch. Compare RATIO 1 with 1.41 ✳.',
             2: 'A high ratio spreads the sticks wide, but a whole number still lands them in tune. Watch where the sticks land.',
           },
           reveal:
-            'Integer ratios — and simple fractions like 0.5 or 3.5 — drop the sidebands ON a harmonic series, so the tone keeps a pitch. An irrational ratio like √2 drops them BETWEEN the harmonics: nothing lines up, and that inharmonic spray is the bell.',
-          wrongHint: 'A/B ratio 1 against 1.41 ✳ and watch where the sticks land.',
+            'Integer ratios — and simple fractions like 0.5 or 3.5 — drop the sidebands ON a harmonic series, so the tone keeps a pitch. An irrational ratio like √2 drops them BETWEEN the harmonics: nothing lines up, and that is what makes the sound bell-like.',
+          wrongHint: 'Compare RATIO 1 with 1.41 ✳ and watch where the sticks land.',
         }}
       />
       <CheckQuestion
@@ -455,7 +455,7 @@ export function FmLabScreen() {
             2: 'The carrier is the center the sidebands sit around, not the gap between them. Change RATIO and watch the gaps.',
           },
           reveal:
-            'Sidebands land at fc ± k·fm — the MODULATOR\u2019s frequency is the step size. The index decides how MANY are audible (how far the energy sprays), not where they sit.',
+            'Sidebands land at fc ± k·fm — the MODULATOR\u2019s frequency is the step size. The index decides how MANY are audible (how far the energy spreads), not where they sit.',
           wrongHint: 'Ride the INDEX fader: the sticks multiply but never move.',
         }}
       />

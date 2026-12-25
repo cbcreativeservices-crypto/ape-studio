@@ -45,35 +45,35 @@ export const CHAIN_SCREEN_GUIDES: Record<ChainScreenId, ScreenGuide> = {
   explore: {
     intro: {
       learning: 'Why order matters in a signal chain: each unit works on what the one before hands it, so one switch changes what every later unit does.',
-      start: 'Sound runs through these boxes left to right, like guitar pedals: each changes what the next receives. Pick SINE 220, turn on LIMIT (a loudness ceiling), tap ▶, then add DIST (distortion): GR jumps. Sound off? ▶ gives the numbers.',
+      start: 'Sound runs through these boxes, like guitar pedals: each changes what the next receives. Pick SINE 220, turn on LIMIT (a loudness ceiling), tap ▶, then add DIST (distortion): LIMIT’s GR (gain reduction) jumps. Sound off? ▶ gives the numbers.',
     },
     seeing: [
       'Ten units in a fixed order: LOW CUT, EQ, COMP, GATE, DIST, MOD, DELAY, REVERB, STEREO, LIMIT. One patch lane (the stereo pair) runs from SRC to OUT.',
-      'Lit units are in and show their setting; dark ones are bypassed and say what they are. Playing, a lit COMP, GATE or LIMIT shows GR (dB turned down).',
+      'Dark units are bypassed and say what they are. Lit units are in and show their setting; during play, COMP, GATE and LIMIT show GR (dB turned down).',
       'Readouts: SRC, CHAIN (units in), SCENE (the scenario, e.g. HOT→LIMIT; else CUSTOM), OUT (LIVE, IDLE, or SILENT).',
     ],
     control: [
       'Tap ▶ in the header to play the chain, ■ to stop. With every unit bypassed you hear the source dry. SOURCE picks CLICK 90, PINK NOISE or SINE 220.',
-      'Tap a unit in the rack or under MODULES to put it in or bypass it, live while it plays.',
-      'SCENARIO: EQ BOOST → COMP, DELAY → REVERB, GATE THE CLICK, HOT INTO LIMITER, FULL CHAIN. Each picks its own source and most light their units. ⟲ CLEAR CHAIN bypasses every unit.',
+      'Tap a unit in the rack or under MODULES to put it in or bypass it, even while the chain plays.',
+      'SCENARIO: EQ BOOST → COMP, DELAY → REVERB, GATE THE CLICK, HOT INTO LIMITER, FULL CHAIN. Each picks its own source and switches its units in. ⟲ CLEAR CHAIN bypasses every unit.',
       'Long-press MODULES, SCENARIO, the display, CHAIN, SCENE or OUT to read about it; long-press a SOURCE choice for that signal’s own note.',
       'LAB NOTES below the rack hold the lesson, three quick questions, MARK AS REVIEWED and FINISH · SEE WHAT’S LEFT; ▴ HIDE DISPLAY makes room.',
     ],
     changes: [
-      'Each unit works on what the one before hands it, so one switch changes all later units.',
-      'COMP (−30 dB · 4:1): each 4 dB over threshold leaves 1 dB over, so a boost before it means more GR.',
-      'LIMIT turns down any peak over −25 dB (low to teach; real ones sit just under full scale). Alone, the −20 dB SINE 220 gives it work; a COMP before it can leave it none.',
+      'Each unit works on what the one before hands it, so one switch affects all later units.',
+      'COMP (−30 dB · 4:1): 4 dB over threshold comes out 1 dB over, so a boost before it means more GR.',
+      'LIMIT turns down any peak over −25 dB (set low to teach; real ones sit just under full scale). Alone, it turns down the −20 dB SINE 220; after COMP, it may do nothing.',
       'GATE (opens −35 dB) turns down what falls below that.',
     ],
     teaches: [
       'Order changes the result: each stage’s output is the next stage’s input. EQ before a compressor changes what it reacts to, and the limiter goes last.',
-      'This rack runs COMP before GATE. Engineers usually gate first, so compression never lifts the noise the gate has to ignore.',
+      'This rack runs COMP before GATE. Engineers usually gate first, so compression never lifts the noise the gate is there to remove.',
       'A compressor’s or limiter’s GR shows what it is reacting to: a hotter signal from the stage before means more gain reduction.',
     ],
     tryThis: [
       'Tap ⟲ CLEAR CHAIN in SCENARIO, pick SINE 220, tap ▶ and put in LIMIT alone. Its GR holds between −4 and −5 dB: the −20 dB tone sits about 5 dB over the −25 dB ceiling.',
-      'Now put DIST in too. LIMIT’s GR jumps to about −16 dB: DIST’s drive +12 dB hands the limiter a signal about 12 dB hotter. The unit before changes the unit after.',
-      'Pick EQ BOOST → COMP, set SOURCE to SINE 220 and play: COMP reads about −8 dB. Bypass EQ: about −7 (−6 on the phone speaker; the app cuts its lows). The 150 Hz shelf lifts a 220 Hz tone under 2 dB.',
+      'Now put DIST in too. LIMIT’s GR jumps to about −16 dB: DIST (drive +12 dB) hands the limiter a signal about 12 dB hotter. The unit before changes the unit after.',
+      'Pick EQ BOOST → COMP, set SOURCE to SINE 220 and play: COMP reads about −8 dB. Bypass EQ: about −7 (−6 on the phone speaker; the app cuts its lows). The 150 Hz shelf lifts a 220 Hz tone by under 2 dB.',
     ],
   },
 
@@ -81,7 +81,7 @@ export const CHAIN_SCREEN_GUIDES: Record<ChainScreenId, ScreenGuide> = {
   learn: {
     intro: {
       learning: 'The words and ideas behind a processing chain: bypass, chain order, gain staging and gain reduction, and the ordering mistakes engineers most often make.',
-      start: 'Scroll from the top and open CONTROLS, then COMMON MISTAKES. Then switch to EXPLORE and try one ordering mistake on the live rack.',
+      start: 'Scroll from the top and open CONTROLS, then COMMON MISTAKES. Then switch to EXPLORE and test one of those ideas on the live rack.',
     },
     seeing: [
       'This is the lab’s guided lesson as one page to read. Nothing plays here.',

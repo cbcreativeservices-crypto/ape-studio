@@ -25,6 +25,8 @@
  * Source is read as text with line endings normalised (Windows checkouts are
  * CRLF). The art files import their neighbours without ".ts", so the pure
  * functions pinned by behaviour are cut out of the source and run here.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -210,9 +212,9 @@ describe('B8: Lesson 3, each tag follows its own card', () => {
 
   it('the guide text says any order, and which card sets the limiter (the step stays inside its 410-character budget)', () => {
     const G = src('safetyScreenGuidesA.ts');
-    assert.ok(G.includes("'In any order: “Starting condition” sets PATH, LISTENER and the meter; “Verifying the signal” sets ROUTING; “Before a test signal on stage” sets TEST and PERFORMER.'"));
+    assert.ok(G.includes("'“Starting condition” sets PATH, LISTENER and the meter; “Verifying the signal” sets ROUTING; “Before a test signal on stage” sets TEST and PERFORMER.'"));
     // "all three" = the three cards named in the bullet just before it; naming them again is 479 characters, over the budget
-    assert.ok(G.includes("'With all three right, LISTENER reads WEARING again and LIMITER reads CONFIGURED; add “Bringing the mix up” and SETTING UP becomes LISTENING.'"));
+    assert.ok(G.includes("'With all three right, in any order, LISTENER reads WEARING again and LIMITER reads CONFIGURED. Get “Bringing the mix up” right too, and STATUS goes from SETTING UP to LISTENING.'"));
     assert.ok(!G.includes('no card sets a limiter'));
     assert.ok(G.includes("'Answer “Verifying the signal” first: only ROUTING turns green. Then answer “Starting condition”: PATH reads MUTED, LISTENER reads NOT WEARING and the meter reads LOW.'"));
     assert.ok(!G.includes('The tags follow your right answers in order'));
@@ -430,7 +432,7 @@ describe('the guide lines that went stale, and one narrowed read', () => {
     const G = src('safetyScreenGuidesD.ts');
     assert.ok(G.includes("'The final inspection needs every critical hazard addressed, every other hazard handled as well, and no unsafe action on a normal item.'"));
     assert.ok(!G.includes('most of the others'));
-    assert.ok(G.includes("'A wrong critical decision stops the attempt and shows your answer’s reason and the lesson that teaches it, under TO REVIEW.'"));
+    assert.ok(G.includes("'If you get a critical decision wrong, the attempt does not pass. TO REVIEW then shows your answer, why it was wrong and the lesson that teaches it.'"));
     assert.ok(!/the rationale/.test(G));
   });
 

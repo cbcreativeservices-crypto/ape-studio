@@ -9,6 +9,8 @@
  *           the tail is the real impulse
  *   music   the play line from the clock; a marker on the boundary it lands on
  *   lines   a bar as long as the file; the cut, the refusal
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -177,7 +179,7 @@ describe('hudB output: what reaches each ear', () => {
     assert.ok(!bEars(fountainOn(0)).levelOnly);
     assert.match(bOutputWords(ahead)[0], /AHEAD$/);
     assert.match(bOutputWords(behind)[0], /BEHIND$/);
-    assert.equal(bOutputWords(ahead)[1], 'ESTIMATED: LEVEL IS NOT ALL');
+    assert.equal(bOutputWords(ahead)[1], 'ESTIMATE OF THE LEVEL ONLY');
   });
 
   it('the level is the model’s: distance, the bus and the lab LEVEL all move the bars', () => {
@@ -290,7 +292,7 @@ describe('hudB wall: the filter, the level, the reverb', () => {
     // a source that is not in the room does not feed it
     const fountain = bTreatment(run(gaInitial(), [[1, { type: 'scene', on: true }]]).s, 'fountain');
     assert.equal(fountain.send, 0);
-    assert.equal(bReverbWord(fountain), 'NOT IN THE ROOM');
+    assert.equal(bReverbWord(fountain), 'SOURCE OUTSIDE');
     assert.equal(bReverbWord(dry), 'DRY: NOTHING SENT');
     assert.equal(bReverbWord(outside), null);
     assert.equal(bReverbWord(bTreatment({ ...run(gaInitial(), [genOn]).s, reverbAvailable: false })), 'REVERB NOT AVAILABLE');

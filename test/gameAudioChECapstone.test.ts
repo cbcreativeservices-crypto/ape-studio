@@ -20,6 +20,8 @@
  *     hints followed in order meet all seven from the clean scene;
  *   - the two sticky trays say the truth about the slider (W2-01), and the
  *     shared FACING lane never reaches 360° (W1 F19, W2-08).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -353,7 +355,7 @@ describe('capstone: the learning summary', () => {
     const text = gaCapstoneSummary('console', 'tv', done);
     assert.match(text, /PLATFORM\n- Game consoles\n {2}One test: Suspend the game/);
     assert.match(text, /LISTENING SETUP\n- TV speakers\n {2}One test: Listen from across a room/);
-    assert.match(text, /- Done: Footsteps on two surfaces, two takes on one\n {2}One footstep event served every surface\./);
+    assert.match(text, /- Done: Footsteps on two surfaces, one with two takes\n {2}One footstep event served every surface\./);
     assert.match(text, /- Done: A guide line that ducked the mix/);
     assert.match(text, /STILL TO CONNECT\n- Generator running/);
     assert.ok(!/Done: One music change/.test(text));
@@ -380,11 +382,11 @@ describe('capstone: the page says the truth about its controls', () => {
     const titles = [...body.matchAll(/export const P22_(MOVE|SOUNDS)_TITLE = '([^']+)'/g)].map((m) => m[2]);
     assert.equal(titles.length, 2);
     for (const t of titles) {
-      assert.match(t, /CLOSE THIS: THE SLIDER /, t);
+      assert.match(t, / · CLOSE TRAY TO .*SLIDER$/, t);
       assert.ok(t.length <= 40, `"${t}" is ${t.length} characters`);
     }
     assert.ok(!/SLIDER = /.test(body), 'the old titles, which said the slider was already bound, are gone');
-    assert.match(body, /The slider changes to their control only when you close the tray\./);
+    assert.match(body, /The slider changes its job only when you close the tray: after MOVE it turns you, and after SOUNDS it sets the generator’s speed\./);
   });
   it('step 2 is a brief: it names the trays, not the keys inside them', () => {
     const step2 = body.slice(body.indexOf('<Step n={2}>'), body.indexOf('<Step n={3}>'));

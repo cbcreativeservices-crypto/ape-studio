@@ -36,7 +36,7 @@ export const F11_ZONES: DocumentedZone[] = [
   {
     id: 'mm.axis',
     label: 'On the axis, at the logged distance',
-    band: 'Start on the loudspeaker’s axis at the distance your method names — this drawing uses 1 m (3.3 ft) — the mic pointed at the reference point, and the distance written down.',
+    band: 'Start on the loudspeaker’s axis at the distance your method names — this drawing uses 1 m (3.3 ft). Point the mic at the reference point, and write the distance down.',
     kind: 'trial',
     src: 'GRAS-FF',
     quote: 'free-field mics "measure the sound pressure as it was before the microphone was introduced"; incidence "often 0° on axis" (F11 L13)',
@@ -54,7 +54,7 @@ export const F11_ZONES: DocumentedZone[] = [
   {
     id: 'mm.far',
     label: 'Farther on the same axis',
-    band: 'Try a second logged distance on the same axis — this drawing uses 2 m (6.6 ft) — same height, same aim, and write the new distance down.',
+    band: 'Try a second logged distance on the same axis — this drawing uses 2 m (6.6 ft). Keep the same height and aim, and write the new distance down.',
     kind: 'trial',
     src: 'F11-LESSON',
     quote: 'Record a reproducible reference point, height, distance from the source and boundaries, orientation (F11 L35)',
@@ -66,8 +66,8 @@ export const F11_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: FF_TYPES },
     aim: ON_AXIS,
     start: pose(F11_START.far),
-    tendency: 'More of the room’s reflections arrive with the direct sound the farther you go; the level drops with distance. One change at a time — then return to the first spot to check it repeats.',
-    checks: ['Only the distance changed', 'Floor and wall reflections now nearer in time to the direct sound', 'A return to the first spot repeats'],
+    tendency: 'More of the room’s reflections arrive with the direct sound the farther you go; the level drops with distance. Make one change at a time, then return to the first spot to check that its reading repeats.',
+    checks: ['Only the distance changed', 'Floor and wall reflections now nearer in time to the direct sound', 'Back at the first spot, the reading is the same'],
   },
   {
     id: 'mm.off',
@@ -86,13 +86,13 @@ export const F11_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: FF_TYPES },
     aim: { maxOffAxis: 5, prov: ill('pointed at the reference point: within 5°') },
     start: pose(F11_START.off),
-    tendency: 'The loudspeaker’s sound off its axis, not the mic’s: keep the mic pointed at the source so the reading changes only because the angle to the loudspeaker did.',
+    tendency: 'This reading shows the loudspeaker’s sound off its axis, not the mic’s own off-axis response. Keep the mic pointed at the loudspeaker, so that only the angle to the loudspeaker changes the reading.',
     checks: ['The angle and distance written down', 'The mic still pointed at the reference point', 'The same height as on the axis'],
   },
   {
     id: 'mm.room',
     label: 'Out in the room, random incidence',
-    band: 'Where the method assumes sound from many directions, try a random-incidence mic out in the room — this drawing places it about 2.5 m (8 ft) out at the same height — set up as its data says.',
+    band: 'Where the method assumes sound from many directions, try a random-incidence mic out in the room — this drawing places it about 2.5 m (8 ft) out at the same height. Set the mic up as its data says.',
     kind: 'sourced',
     src: 'GRAS-FF',
     quote: 'random incidence "sound comes from many directions"',
@@ -105,7 +105,7 @@ export const F11_ZONES: DocumentedZone[] = [
     box: { min: { x: -5000, y: -100, z: -5000 }, max: { x: 5000, y: 100, z: 5000 }, prov: ill('at the reference height: within 10 cm') },
     requires: { micTypeIds: ['measRI'] },
     start: pose(F11_START.room),
-    tendency: 'More of the room than of the loudspeaker: reflections from every side reach the capsule. A real room is diffuse only as far as the method needs, and not at every frequency.',
+    tendency: 'More of the room than of the loudspeaker: reflections from every side reach the capsule. In a fully diffuse field, sound arrives evenly from all directions. No real room does that at every frequency, so check that yours comes close enough for the method.',
     checks: ['The mic’s field response matches the method', 'Its position, height and orientation written down', 'You clear of the capsule'],
   },
 ];

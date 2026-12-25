@@ -101,11 +101,11 @@ const CHECK: CheckSpec = {
   options: ['Lower Q — wider bandwidth', 'Higher Q — narrower bandwidth', 'More gain'],
   correctIdx: 1,
   reveal:
-    'Zoom in = see less of the room = a narrower frequency region = HIGHER Q. Remember: Q works opposite the apparent width.',
+    'Zoom in = see less of the room = a narrower frequency region = HIGHER Q. Remember: Q and width move in opposite directions.',
   // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
   why: {
     0: 'Zooming in shows less of the room, not more. Think about which way the band’s width moves.',
-    2: 'The analogy never maps gain: the camera only aims and zooms.',
+    2: 'Nothing the camera does stands for gain: it only aims and zooms.',
   },
   wrongHint: 'The analogy never maps gain — and zooming IN sees LESS of the room.',
 };
@@ -337,7 +337,7 @@ export function CameraAnalogyModule(p: EqModuleComponentProps) {
         <Text style={styles.bannerText}>ZOOM THE CAMERA = Q / BANDWIDTH</Text>
       </View>
       <Text style={styles.caption}>
-        Remember: Q works opposite the apparent width — zooming IN sees LESS of the room, which is
+        Remember: Q and width move in opposite directions — zooming IN sees LESS of the room, which is
         a NARROWER bandwidth and a HIGHER Q. Gain (boost or cut) is the next lesson.
       </Text>
 

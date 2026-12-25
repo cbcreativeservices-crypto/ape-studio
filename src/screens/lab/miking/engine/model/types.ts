@@ -670,7 +670,7 @@ export type Lesson = {
    *  drum kit). Default: `one`. `person`: the subject is a person (a
    *  commentator, a guest, a wearer) — the journey's words then say
    *  "they / their voice", never "it / its sound" (Lab 7b review 2026-10-08). */
-  noun: { one: string; many: string; subject?: string; person?: boolean };
+  noun: { one: string; many: string; subject?: string; person?: boolean; /** What the lesson is about, after "This lesson is about": for lessons whose noun is not a thing you mic. */ about?: string };
   model: InstrumentModel;
   micTypeIds: string[];
   zones: DocumentedZone[];

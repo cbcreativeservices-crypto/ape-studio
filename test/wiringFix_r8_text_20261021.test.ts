@@ -7,6 +7,7 @@
  *   S2  R7-FX-02, R7-MTR-03
  *   S3  R7-MTR-04..07, R7-DIG-02..04, R7-PROD-02..04, R7-AMP-01..03,
  *       R7-SC-01..03, R7-GN-01..02, R7-CALC-01..05, R7-FX-03..11, R7-MOD-01
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -77,9 +78,9 @@ describe('S1', () => {
     assert.match(MB, /\(t = 0\) stands tall at the BACK/); // the drawing's own axis text
     assert.doesNotMatch(MB, /The front edge is "now"/);
     assert.doesNotMatch(MB, /Z = time receding/);
-    assert.doesNotMatch(MB, /each ridge behind the front/);
+    assert.doesNotMatch(MB, /each (ridge|slice) behind the front/);
     assert.match(MB, /Z = time stepping toward you\. The back edge is the start \(t = 0\)/);
-    assert.match(MB, /'TIME — each ridge nearer the front is the spectrum a moment later'/);
+    assert.match(MB, /'TIME — each slice nearer the front is the spectrum a moment later'/);
   });
 
   it('R7-MTR-02: the Detective waterfall case uses the same orientation', () => {
@@ -185,8 +186,8 @@ describe('S3 — amplifier', () => {
   });
 
   it('R7-AMP-02: switch-mode supplies are OFTEN regulated', () => {
-    assert.doesNotMatch(SUPPLY, /then rectified and regulated\./);
-    assert.match(SUPPLY, /then rectified and often regulated/);
+    assert.doesNotMatch(SUPPLY, /then rectified (again )?and regulated\b/);
+    assert.match(SUPPLY, /then rectified again and often regulated/);
     assert.match(SUPPLY, /blurb: 'Often regulated:/);
   });
 
@@ -285,7 +286,7 @@ describe('S3 — FX', () => {
     assert.doesNotMatch(FX, /Output can NEVER exceed/);
     // D42 r2 2026-11-01: "held at" over-claimed — no lookahead, so a sharp hit slips past first.
     assert.doesNotMatch(FX, /Sample peaks are held at/);
-    assert.match(FX, /Peaks are turned down to about \$\{v\[P\.ceilingDb\]\} dB\. This limiter cannot look ahead, so a sharp click can slip a few dB over first, and peaks between samples can poke above too/); // 2026-12-04: "click", not "hit" (rule 58)
+    assert.match(FX, /Peaks are turned down to about \$\{minusSign\(v\[P\.ceilingDb\]\)\} dB\. This limiter cannot look ahead, so a sharp click can slip a few dB over first, and peaks between samples can poke above too/); // 2026-12-04: "click", not "hit" (rule 58)
   });
 
   it('R7-FX-07: the high-pass is a 12 dB/oct slope (Butterworth biquad), not a cliff', () => {

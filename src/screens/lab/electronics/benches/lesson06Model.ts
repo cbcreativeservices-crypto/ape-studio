@@ -222,8 +222,8 @@ export function model06(v: BenchValues): Model06 {
     // CLIP on OUTPUT (scope.ts clip_not_on_reference): the refusal, nothing on the screen.
     const bezel: BezelItem[] = [
       { k: 'PK-PK', v: NO_READING, vA11y: 'Peak to peak: no reading' },
-      { k: 'RMS', v: NO_READING, vA11y: 'RMS: no reading', flex: RMS_FLEX_06 },
-      { k: 'PERIOD', v: NO_READING, vA11y: 'Period: no reading' },
+      { k: 'RMS', v: NO_READING, vA11y: 'no reading', flex: RMS_FLEX_06 },
+      { k: 'PERIOD', v: NO_READING, vA11y: 'no reading' },
       { k: 'FREQ', v: NO_READING, vA11y: 'Frequency: no reading' },
     ];
     return {
@@ -284,8 +284,8 @@ export function model06(v: BenchValues): Model06 {
   const freq = fmtHertz(GEN_FREQ_06);
   const bezel: BezelItem[] = [
     { k: 'PK-PK', v: pp, vA11y: `Peak to peak ${spoken(pp)}` },
-    { k: 'RMS', v: rms, vA11y: `RMS ${spoken(rms)}`, flex: RMS_FLEX_06 },
-    { k: 'PERIOD', v: per, vA11y: `Period ${spoken(per)}` },
+    { k: 'RMS', v: rms, vA11y: `${spoken(rms)}`, flex: RMS_FLEX_06 },
+    { k: 'PERIOD', v: per, vA11y: `${spoken(per)}` },
     { k: 'FREQ', v: freq, vA11y: `Frequency ${spoken(freq)}` },
   ];
 

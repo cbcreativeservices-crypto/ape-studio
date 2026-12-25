@@ -104,9 +104,9 @@ export function boomSwing(p: Vec3, a: Vec3, b: Vec3): number {
 
 /** The boom's plain-words safety (exact; every boom page uses these). */
 export const SAFETY = {
-  overPeople: 'Keep any mic, clamp or cable above people under full control, so nothing can swing or drop. Check every lock, joint and the cable before moving over anyone.',
+  overPeople: 'Keep any mic, clamp or cable above people under full control, so nothing can swing or drop, and never take any of them over the audience. Check every lock, every joint and the cable before moving over anyone.',
   rigged: 'A fixed boom stand over a talker is set up and secured by trained crew before anyone sits or stands beneath it, with a clear path kept while it goes up.',
-  powerLines: 'Never hold or raise a conductive pole near overhead power lines. If you are unsure, the pole stays down.',
-  weather: 'Windscreens and suspensions are not waterproof: keep a mic or recorder that is not rated for it out of rain, and stop or move when the weather, the access or the rigging is unsafe.',
+  powerLines: 'Never hold or raise any pole near overhead power lines, whatever it is made of. If you are unsure, the pole stays down.',
+  weather: 'Windscreens and suspensions are not waterproof: keep a mic or recorder out of the rain unless it is rated for rain, and stop or move when the weather, the access or the rigging is unsafe.',
   fatigue: 'Plan relief for the operator, and shorten the reach rather than stretch to the limit — a tired arm drifts into the shot.',
 } as const;

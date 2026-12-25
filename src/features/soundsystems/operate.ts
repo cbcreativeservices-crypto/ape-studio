@@ -14,12 +14,12 @@
 export type SetupStep = { n: number; title: string; why: string };
 
 export const SETUP_SEQUENCE: readonly SetupStep[] = [
-  { n: 1, title: 'Assess the venue and production requirements', why: 'Who performs, who listens, where, how loud, and what the room does to sound — every later decision is a consequence of this one.' },
+  { n: 1, title: 'Assess the venue and production requirements', why: 'Who performs, who listens, where, how loud, and what the room does to sound — every later decision depends on these answers.' },
   { n: 2, title: 'Determine audience coverage and required SPL', why: 'Which seats must be covered, and how loud at the furthest of them. This sets the loudspeaker count before any brand is named.' },
   { n: 3, title: 'Select appropriate loudspeakers and subwoofers', why: 'Coverage angle, output and low-frequency extension to match step 2 — and the amplification they need.' },
   { n: 4, title: 'Determine loudspeaker placement and aiming', why: 'Height, position and angle decide coverage, feedback and alignment before a cable is pulled.' },
   { n: 5, title: 'Establish electrical power distribution', why: 'Adequate, properly grounded circuits for audio, separate from lighting where possible — designed and approved by licensed people.' },
-  { n: 6, title: 'Position front-of-house and stage equipment', why: 'The console where the engineer can hear the room; the racks where the cable runs are shortest and safe.' },
+  { n: 6, title: 'Position front-of-house and stage equipment', why: 'The console where the engineer can hear the room; the racks where the cable runs are shortest and safest.' },
   { n: 7, title: 'Run and secure cables', why: 'Signal away from power, strain relief at every connector, nothing where feet or doors can reach it.' },
   { n: 8, title: 'Patch inputs and outputs', why: 'Every source to its channel, every output to its destination — documented as it is done.' },
   { n: 9, title: 'Verify routing before powering loudspeakers', why: 'A wrong output at full level destroys drivers. Check on meters and headphones first, with the amplifiers off.' },
@@ -28,10 +28,10 @@ export const SETUP_SEQUENCE: readonly SetupStep[] = [
   // measurement BEFORE the band's line check — you need a verified PA to
   // line-check into. Festival stages tune the day before; small gigs fold
   // 11–13 into one pass.
-  { n: 11, title: 'PA check and system tune', why: 'Every output plays its loudspeaker on pink noise or playback; crossovers, EQ, delay and polarity measured and listened to, for consistency across the seats.' },
-  { n: 12, title: 'Line check every input', why: 'Each source lands on the RIGHT channel — scratch the mic, tap the head, play the keyboard — and each wedge plays its own mix. Nothing is assumed.' },
-  { n: 13, title: 'Establish gain structure', why: 'Preamps set at soundcheck level, faders near unity, headroom at every stage, the amplifiers the last thing to clip — the quietest, cleanest path.' },
-  { n: 14, title: 'Conduct soundcheck', why: 'The performers, at show level, with monitors — the first time the system meets its real signal.' },
+  { n: 11, title: 'PA check and system tune', why: 'Every output is tested through its loudspeaker with pink noise or playback; crossovers, EQ, delay and polarity measured and listened to, for consistency across the seats.' },
+  { n: 12, title: 'Line check every input', why: 'Each source lands on the CORRECT channel — scratch the mic, tap the drumhead, play the keyboard — and each wedge plays its own mix. Nothing is assumed.' },
+  { n: 13, title: 'Establish gain structure', why: 'Preamps set at soundcheck level, faders near unity, headroom at every stage, and the amplifiers the last thing to clip. That gives the quietest, cleanest path.' },
+  { n: 14, title: 'Conduct soundcheck', why: 'The performers, at show level, with monitors — the first time the system carries its real signal.' },
   { n: 15, title: 'Document the final configuration', why: 'Patch lists, scenes, processor presets — so the next person can rebuild it and the show can be recalled.' },
   { n: 16, title: 'Shut down in the correct sequence', why: 'Amplifiers first, then processing, console and sources — the mirror of power-up, for the same reason.' },
 ];
@@ -46,19 +46,19 @@ export type PowerStep = { id: string; short: string; title: string; why: string 
 
 export const POWER_UP: readonly PowerStep[] = [
   { id: 'verify', short: 'Verify routing — amps OFF', title: 'Loudspeakers and amplifiers OFF — verify routing and mutes', why: 'Nothing can be damaged while nothing can play.' },
-  { id: 'sources', short: 'Stage devices', title: 'Stage devices: wireless, DIs, playback', why: 'Their turn-on noise happens into a console that is not yet passing anything.' },
-  { id: 'console', short: 'Console', title: 'Console', why: 'It boots and settles with every output still dark downstream.' },
-  { id: 'processor', short: 'Processor', title: 'Loudspeaker processor', why: 'Its outputs come up muted or at their last state — with the amplifiers still off, either is safe.' },
-  { id: 'amps', short: 'Amps and powered boxes', title: 'Amplifiers and powered loudspeakers — LAST', why: 'Every upstream transient has already happened. The amplifiers wake into silence.' },
-  { id: 'raise', short: 'Un-mute and bring up', title: 'Un-mute the processor outputs and bring the system up', why: 'Only now is there gain from source to cone — and the console mains stay down until the line check. Touring amplifiers are set once and protected by the processor limiters; they are not ridden per show.' },
+  { id: 'sources', short: 'Stage devices', title: 'Stage devices: wireless, DIs, playback', why: 'Their turn-on noise goes into a console that is not passing any signal yet.' },
+  { id: 'console', short: 'Console', title: 'Console', why: 'It starts up and settles while everything after it in the chain is still off.' },
+  { id: 'processor', short: 'Processor', title: 'Loudspeaker processor', why: 'Its outputs come up muted or in their last state — with the amplifiers still off, either is safe.' },
+  { id: 'amps', short: 'Amps and powered boxes', title: 'Amplifiers and powered loudspeakers — LAST', why: 'Every turn-on thump earlier in the chain has already happened, so the amplifiers come on in silence.' },
+  { id: 'raise', short: 'Un-mute and bring up', title: 'Un-mute the processor outputs and bring the system up', why: 'Only now can a signal reach the loudspeakers, so the console mains stay down until the line check. Touring amplifiers are set once and protected by the processor limiters; they are not readjusted for every show.' },
 ];
 
 export const POWER_DOWN: readonly PowerStep[] = [
-  { id: 'lower', short: 'Mute the outputs', title: 'Mute the processor outputs (or pull the system master)', why: 'Take the gain out of the loudspeakers before anything upstream changes.' },
+  { id: 'lower', short: 'Mute the outputs', title: 'Mute the processor outputs (or pull the system master)', why: 'Cut the signal to the loudspeakers before you switch anything off.' },
   { id: 'amps', short: 'Amps and powered boxes', title: 'Amplifiers and powered loudspeakers — FIRST', why: 'Nothing that is switched off later can send a thump through an amplifier that is already off.' },
-  { id: 'processor', short: 'Processor', title: 'Loudspeaker processor', why: 'Its power-down transient meets a dead amplifier.' },
-  { id: 'console', short: 'Console', title: 'Console', why: 'Save the show first; then it goes dark into a silent system.' },
-  { id: 'sources', short: 'Stage devices', title: 'Stage devices last', why: 'Wireless, DIs and playback are switched off when nothing can hear them.' },
+  { id: 'processor', short: 'Processor', title: 'Loudspeaker processor', why: 'Its switch-off noise reaches an amplifier that is already off.' },
+  { id: 'console', short: 'Console', title: 'Console', why: 'Save the show first. Then switch the console off; the amplifiers after it are already off.' },
+  { id: 'sources', short: 'Stage devices', title: 'Stage devices last', why: 'Wireless, DIs and playback are switched off when no noise they make can reach a loudspeaker.' },
 ];
 
 /** Is `order` a correct ordering of the given sequence? */

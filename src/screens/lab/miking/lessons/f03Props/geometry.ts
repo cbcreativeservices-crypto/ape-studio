@@ -45,7 +45,7 @@ const POSES = Object.fromEntries(Object.entries(BODIES).map(([k, b]) => [k, { si
 export const posesOf = (v: VariantId) => POSES[v] ?? POSES.keys;
 
 const VARIANTS: Variant[] = [
-  { id: 'keys', label: 'KEYS', blurb: 'A key ring handled at hand level: the keys jingle against each other, go into a lock, turn.', phrase: 'with keys' },
+  { id: 'keys', label: 'KEYS', blurb: 'A key ring in the artist’s hand: the keys jingle against each other, go into a lock and turn.', phrase: 'with keys' },
   { id: 'paper', label: 'PAPER', blurb: 'A sheet of paper on a table: lifted, bent, folded, slid and set down.', phrase: 'with paper' },
   { id: 'door', label: 'DOOR', blurb: 'A door on a Foley stand: the handle, the latch, the hinge, the panel and the frame — and its swing.', phrase: 'with a door' },
   { id: 'chair', label: 'CHAIR', blurb: 'A wooden chair lifted, dragged and set down: the legs on the floor, the frame’s rattle.', phrase: 'with a chair' },
@@ -55,17 +55,17 @@ const VARIANTS: Variant[] = [
 function parts(): Part[] {
   const fl = FLOOR;
   return [
-    { id: 'f03.artist', label: 'the Foley artist', short: 'artist', role: 'The performer handles the prop in time with the picture — their hands, breath and clothes are near the mic too, and their whole movement is a keep-out.', moving: true, prov: ill('the shared adult figure (drawing default)') },
+    { id: 'f03.artist', label: 'the Foley artist', short: 'artist', role: 'The performer handles the prop in time with the picture — their hands, breath and clothes are near the mic too, so keep every mic, stand and cable out of the whole area they move through.', moving: true, prov: ill('the shared adult figure (drawing default)') },
     { id: 'f03.keys', label: 'key ring', short: 'keys', role: 'Keys jingle against each other, go into a lock and turn: several small metal events from one hand.', moving: true, prov: ill('a key ring, Ø 30 mm, four keys (drawing default)'), variants: ['keys', 'live'] },
     { id: 'f03.paper', label: 'sheet of paper', short: 'paper', role: 'A sheet lifted, bent, folded, slid and set down: the sound is where it bends or rubs on the table.', moving: true, prov: ill('A4, 210 × 297 mm (drawing default)'), variants: ['paper'] },
-    { id: 'f03.table', label: 'prop table', short: 'table', role: 'A sturdy table: it can resonate under a set-down — part of the sound, or a noise to check.', prov: ill('a table 750 mm high (drawing default)'), variants: ['paper'], solid: { kind: 'box', min: v3(TABLE.x0, 0, TABLE.z0), max: v3(TABLE.x1, fl.paper, TABLE.z1) } },
+    { id: 'f03.table', label: 'prop table', short: 'table', role: 'A sturdy table: it can resonate when a prop is set down on it. That can be part of the sound, or a noise to check.', prov: ill('a table 750 mm high (drawing default)'), variants: ['paper'], solid: { kind: 'box', min: v3(TABLE.x0, 0, TABLE.z0), max: v3(TABLE.x1, fl.paper, TABLE.z1) } },
     { id: 'f03.handle', label: 'handle and latch', short: 'latch', role: 'The lever turns and the latch releases: a small, sharp click — the detail of a door.', moving: true, prov: ill('a lever handle 1000 mm up (drawing default)'), variants: ['door'] },
-    { id: 'f03.leaf', label: 'door leaf (the panel)', short: 'panel', role: 'The panel swings, and it resonates when the hinge, the latch or the frame shakes it: the body of a door. Never a mic on a moving door without an approved mounting plan.', moving: true, prov: ill('a leaf 800 × 2000 mm (drawing default)'), variants: ['door'], solid: { kind: 'box', min: v3(-DOOR.t / 2, fl.door - DOOR.H, 0), max: v3(DOOR.t / 2, fl.door - 25, DOOR.W) } },
-    { id: 'f03.frame', label: 'frame and hinge', short: 'frame', role: 'The hinge creaks and the leaf closes into the frame: the final contact. Hinges and the latch edge are pinch points — hands and hardware clear.', prov: ill('the door’s frame on its stand (drawing default)'), variants: ['door'], solid: { kind: 'box', min: v3(-420, fl.door - 70, -90), max: v3(420, fl.door, DOOR.W + 90) } },
+    { id: 'f03.leaf', label: 'door leaf (the panel)', short: 'panel', role: 'The panel swings, and it resonates when the hinge, the latch or the frame shakes it: the body of a door. Never put a mic on a moving door without an approved mounting plan.', moving: true, prov: ill('a leaf 800 × 2000 mm (drawing default)'), variants: ['door'], solid: { kind: 'box', min: v3(-DOOR.t / 2, fl.door - DOOR.H, 0), max: v3(DOOR.t / 2, fl.door - 25, DOOR.W) } },
+    { id: 'f03.frame', label: 'frame and hinge', short: 'frame', role: 'The hinge creaks and the leaf closes into the frame: the final contact. Hinges and the latch edge are pinch points: keep hands and hardware clear.', prov: ill('the door’s frame on its stand (drawing default)'), variants: ['door'], solid: { kind: 'box', min: v3(-420, fl.door - 70, -90), max: v3(420, fl.door, DOOR.W + 90) } },
     { id: 'f03.chair', label: 'wooden chair', short: 'chair', role: 'Lifted, dragged and set down: the legs scrape and knock on the floor, the frame can rattle. Use an assistant for heavy furniture.', moving: true, prov: ill('a chair 450 × 450 mm, 900 mm high (drawing default)'), variants: ['chair'], solid: { kind: 'box', min: v3(-CHAIR.S - 20, FLOOR.chair - CHAIR.back, -CHAIR.S - 20), max: v3(30, FLOOR.chair, 30) } },
-    { id: 'f03.room', label: 'the stage room', short: 'room', role: 'A farther mic hears the prop with the room — wanted to make the object and its space read as one event, unwanted when the scene is elsewhere.', prov: ill('a generic Foley stage room (drawing default)') },
+    { id: 'f03.room', label: 'the stage room', short: 'room', role: 'A farther mic hears the prop together with the room. That helps when the object and its space should sound like one event, and gets in the way when the scene is set somewhere else.', prov: ill('a generic Foley stage room (drawing default)') },
     { id: 'f03.pa', label: 'PA loudspeaker, beside the stage', short: 'PA', role: 'The PA faces the audience — and every open mic hears it too.', prov: ill('a typical theater layout (drawing default)'), variants: ['live'], solid: boothSolids(FLOOR.live).pa },
-    { id: 'f03.booth', label: 'the prop station’s front rail', short: 'station', role: 'A known object station beside the stage: the prop always in the same place for the mic.', prov: { kind: 'sourced', src: 'ENO-FOLEY', quote: 'A special booth is constructed stage left … so that the foley artist is visible to the audience' }, variants: ['live'], solid: boothSolids(FLOOR.live).rail },
+    { id: 'f03.booth', label: 'the prop station’s front rail', short: 'station', role: 'A fixed prop station beside the stage: the prop is always in the same place for the mic.', prov: { kind: 'sourced', src: 'ENO-FOLEY', quote: 'A special booth is constructed stage left … so that the foley artist is visible to the audience' }, variants: ['live'], solid: boothSolids(FLOOR.live).rail },
   ];
 }
 
@@ -76,7 +76,7 @@ function regions(): RadiatingRegion[] {
     { id: 'r.latch', partId: 'f03.handle', label: 'the latch', anchor: v3(0, 0, 0), prov: ill('the handle and latch'), variants: ['door'], note: 'The latch releases and catches: a small, sharp click at the door’s edge.' },
     { id: 'r.panel', partId: 'f03.leaf', label: 'the panel', anchor: v3(0, -300, 450), prov: ill('the panel’s middle'), variants: ['door'], note: 'The panel resonates when the hinge shakes it and when it closes: the door’s body, spread over its whole face.' },
     { id: 'r.legs', partId: 'f03.chair', label: 'the legs on the floor', anchor: v3(0, 0, 0), prov: ill('the front leg’s floor contact'), variants: ['chair'], note: 'The legs scrape and knock on the floor: the sound starts at the floor and the frame rattles above it.' },
-    { id: 'r.room', partId: 'f03.room', label: 'the room', anchor: v3(-1700, -600, 0), prov: ill('the stage room (drawing default)'), note: 'The prop’s sound reaches the walls and comes back: a farther mic joins the object and its room.' },
+    { id: 'r.room', partId: 'f03.room', label: 'the room', anchor: v3(-1700, -600, 0), prov: ill('the stage room (drawing default)'), note: 'The prop’s sound reaches the walls and comes back: a farther mic hears the object and its room together.' },
   ];
 }
 

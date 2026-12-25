@@ -14,6 +14,7 @@
  *  F1  FFT size/resolution refuse 0 points / 0 Hz Δf (confident "0 ms" / "0 Hz");
  *  V1  70 V "more speakers" refuses a 0 W tap ("— more speakers … fit");
  *  E1  Eyring's SABINE OVER-ESTIMATE is relative to Eyring, as labelled.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -140,10 +141,10 @@ test('V1 — "how many more speakers" refuses a 0 W tap', () => {
   assert.equal(num(f.compute({ taps, prated: 250, hr: 2, tapw: 10 }), 'LOAD IF FILLED'), 150);
 });
 
-test('E1 — Sabine over-estimate is measured against Eyring', () => {
+test('E1 — Sabine overestimate is measured against Eyring', () => {
   const outs = fn('eyring', 'eyring').compute({ vol: 120, surf: 160, aBar: 0.3 });
   const s = num(outs, 'RT60 (SABINE)');
   const e = num(outs, 'RT60 (EYRING)');
-  assert.ok(Math.abs(num(outs, 'SABINE OVER-ESTIMATE') - ((s - e) / e) * 100) < 1e-9);
-  assert.ok(Math.abs(num(outs, 'SABINE OVER-ESTIMATE') - 18.9) < 0.05);
+  assert.ok(Math.abs(num(outs, 'SABINE OVERESTIMATE') - ((s - e) / e) * 100) < 1e-9);
+  assert.ok(Math.abs(num(outs, 'SABINE OVERESTIMATE') - 18.9) < 0.05);
 });

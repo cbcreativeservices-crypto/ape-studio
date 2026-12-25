@@ -123,7 +123,7 @@ export function ConnectorCard({ rec, folded = false }: { rec: ConnectorRecord; f
           style={styles.imageFrame}
           accessible
           accessibilityRole="image"
-          accessibilityLabel={`Photograph of the ${rec.displayName} connector${active.label ? `, ${active.label.toLowerCase()} view` : ''}`}
+          accessibilityLabel={`Photograph: ${rec.displayName}${active.label ? `, ${active.label.toLowerCase()} view` : ''}`}
         >
           {/* The frame is the one element; the image is not a second one
               nested inside it (APE-STUDIO-W/R/S nested-element sweep). */}
@@ -158,7 +158,7 @@ export function ConnectorCard({ rec, folded = false }: { rec: ConnectorRecord; f
       {rec.aliases.length ? <Text style={styles.hint}>{`Also called: ${rec.aliases.join(' · ')}`}</Text> : null}
       {rec.tier !== 'core' ? (
         <Text style={styles.tierBadge}>
-          {rec.tier === 'qualified-person' ? 'RECOGNITION ONLY — QUALIFIED PERSONS HANDLE THIS' : 'RECOGNITION LEVEL'}
+          {rec.tier === 'qualified-person' ? 'RECOGNITION ONLY — QUALIFIED PERSONS HANDLE THIS' : 'LEARN TO RECOGNIZE THIS ONE'}
         </Text>
       ) : null}
 
@@ -191,7 +191,7 @@ export function ConnectorCard({ rec, folded = false }: { rec: ConnectorRecord; f
           {rec.typicalDestinations.join(' · ')}
         </Text>
         <Text style={styles.kv}>
-          <Text style={styles.k}>Balanced: </Text>
+          <Text style={styles.k}>Signal wiring: </Text>
           {rec.balanced === 'either' ? 'balanced or unbalanced — the equipment decides' : rec.balanced}
           <Text style={styles.k}>   Channels: </Text>
           {rec.channels}

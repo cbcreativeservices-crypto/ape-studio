@@ -29,7 +29,7 @@ const CHECK_END_UNITS: LabEndUnit[] = [
   {
     id: UNDERSTANDING_UNIT,
     label: 'Understanding check',
-    detail: 'The CHECK tab at the top of this lab — every answer correct, retry until you are.',
+    detail: 'The CHECK tab at the top of this lab. Get every answer right; you can retry until you do.',
     kind: 'check',
   },
 ];

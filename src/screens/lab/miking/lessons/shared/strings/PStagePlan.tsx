@@ -485,7 +485,7 @@ export function makeStagePage(spec: StagePlanSpec) {
         },
         well: (
           <>
-            <Landing looking={where === 'stage' ? 'Plan · on a stage' : 'Plan · in a studio'} prompt="Switch STAGE / STUDIO, and tap what is new around it." />
+            <Landing looking={where === 'stage' ? 'Plan · on a stage' : 'Plan · in a studio'} prompt="Switch between STAGE and STUDIO, and tap what is new around the instrument." />
             <Body>{where === 'stage' ? lesson.setting.stage : lesson.setting.studio}</Body>
             {card(wideIt, where === 'stage' ? C.setting.stageIdle : C.setting.studioIdle)}
           </>

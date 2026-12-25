@@ -7,6 +7,7 @@
  *
  * Every test here would have failed before its change.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -91,8 +92,8 @@ describe('DL-02 · one tempo: a 120 BPM click, TIME 250 ms, a caption in the cli
     assert.match(phrase(250), /^250 ms = an eighth note at the CLICK’s 120 BPM: the first repeat lands halfway between two clicks\.$/);
     assert.doesNotMatch(phrase(250), /each repeat lands halfway/);
     assert.match(phrase(375), /a dotted eighth at the CLICK’s 120 BPM/);
-    assert.match(phrase(500), /a quarter-note at 120 BPM, the CLICK’s tempo: each repeat lands on the next click\./);
-    assert.match(phrase(300), /a quarter-note at 200 BPM — match the delay/);
+    assert.match(phrase(500), /a quarter note at 120 BPM, the CLICK’s tempo: each repeat lands on the next click\./);
+    assert.match(phrase(300), /a quarter note at 200 BPM — match the delay/);
     assert.doesNotMatch(phrase(375), /160 BPM/);
   });
   it('no CLICK 90 left in the Delay guide or lesson', () => {
@@ -167,7 +168,7 @@ describe('RV-03 · a GAP bracket marks pre-delay on the glass', () => {
     // Moved (2026-12-04, Reverb guide version 2): the GAP is read as a number in THE GAP, ENLARGED, under the
     // sweep (before: "the GAP bracket over OUT stretches …"). The bracket on OUT stays (pinned above).
     // Rule 73 (owner 2026-12-06): the setting is named, "At PRE-DLY 60 ms".
-    assert.match(lesson('reverb', 'chorus'), /At PRE-DLY 60 ms, GAP reads 91 ms: the 60 ms you set plus the 31 ms REFLECTION\./);
+    assert.match(lesson('reverb', 'chorus'), /At PRE-DLY 60 ms, GAP reads 91 ms: the 60 ms you set plus 31 ms for the first reflection \(REFLECTION\)\./);
     assert.match((RG.explore as unknown as { tryThis: string[] }).tryThis[1], /in THE GAP, ENLARGED, GAP reads 91 ms/);
     assert.doesNotMatch(lesson('reverb', 'chorus') + (RG.explore as unknown as { tryThis: string[] }).tryThis[1], /the GAP bracket over OUT/);
   });
@@ -257,7 +258,7 @@ describe('PS-02 · the Phaser notes say what a phaser is first, the flanger seco
 describe('PS-03 · every counting step holds the dips still first', () => {
   it('LEARN WHERE TO START sets STATIC before the count', () => {
     const s = PG.learn.intro.start;
-    assert.ok(s.indexOf('STATIC') > 0 && s.indexOf('STATIC') < s.indexOf('count them'), s);
+    assert.ok(s.indexOf('STATIC') > 0 && s.indexOf('STATIC') < s.indexOf('count the dips'), s);
   });
   it('each "count the dips" line names STATIC (guides, config, check)', () => {
     const lines = [
@@ -273,7 +274,7 @@ describe('PS-03 · every counting step holds the dips still first', () => {
 
 describe('PS-01 · the Phaser card is two sentences', () => {
   it('card', () => {
-    assert.equal(card('PhaserLab'), 'A phaser makes a few dips in the sound and sweeps them up and down, a swirling whoosh. More STAGES means more dips.');
+    assert.equal(card('PhaserLab'), 'A phaser makes a few dips in the sound and sweeps them up and down, which gives a swirling whoosh. More STAGES means more dips.');
   });
 });
 
@@ -329,7 +330,7 @@ describe('PH-01 · the Phase keys and stage label read in words', () => {
 describe('PH-03 · Phase LEARN starts with the flip-and-mono step, the formula last', () => {
   it('WHERE TO START', () => {
     const s = HG.learn.intro.start;
-    assert.match(s, /^Start on EXPLORE: set FLIP R to FLIPPED Ø, then LISTEN to MONO \(L\+R\), and watch OUT go flat\./);
+    assert.match(s, /^Start on EXPLORE: set FLIP R to FLIPPED Ø, then set LISTEN to MONO \(L\+R\), and watch OUT go flat\./);
     assert.match(s, /The formula under FORMULA \/ CONCEPT comes last\.$/);
     assert.doesNotMatch(s, /φ\(f\)/);
   });
@@ -338,7 +339,7 @@ describe('PH-03 · Phase LEARN starts with the flip-and-mono step, the formula l
 describe('PH-05 · the flat line is named on the picture; the first step is silent', () => {
   it('EXPLORE WHERE TO START', () => {
     const s = HG.explore.intro.start;
-    assert.match(s, /^Set FLIP R to FLIPPED Ø, then LISTEN to MONO \(L\+R\): OUT goes flat, silence, as the two sides erase each other\./);
+    assert.match(s, /^Set FLIP R to FLIPPED Ø, then set LISTEN to MONO \(L\+R\): OUT goes flat and silent as the two sides erase each other\./);
     assert.ok(s.indexOf('▶') > s.indexOf('drag DELAY R'));
   });
   it('the glass says SILENCE only at the exact cancel (PhaseFlow, the Phase lab’s own display)', () => {
@@ -384,7 +385,7 @@ describe('PH-04 · the Phase card opens on what the learner sees', () => {
 describe('PH-02 · the note above the scope says what its line means', () => {
   it('curveNote', () => {
     const n = PHASE.match(/^ {2}curveNote: '([^']+)',/m)?.[1] ?? '';
-    assert.match(n, /L against R, upright = same, flat = opposite/);
+    assert.match(n, /^Upright line: L and R match\. Flat line: opposite\./);
     assert.match(n, /not measured/);
     assert.ok(n.length <= 100, String(n.length));
   });

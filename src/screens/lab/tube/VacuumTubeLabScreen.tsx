@@ -65,13 +65,13 @@ type TubePart = 'envelope' | 'heater' | 'cathode' | 'grid' | 'screen' | 'suppres
 // pentode). The live physics readout follows the SAME order, so "what's needed
 // next" is always the leftmost missing chip.
 const PARTS: { key: TubePart; label: string; note: string; pentodeOnly?: boolean }[] = [
-  { key: 'envelope', label: 'GLASS', note: 'Step 1 — the container. The glass envelope seals the vacuum in and the air out. Break the seal and the tube dies — oxygen would burn the hot cathode instantly.' },
-  { key: 'vacuum', label: 'VACUUM', note: 'The nothing that makes it work: with no air molecules in the way, electrons fly freely from cathode to plate. No vacuum, no tube.' },
+  { key: 'envelope', label: 'GLASS', note: 'Step 1 — the container. The glass envelope seals the vacuum in and the air out. Break the seal and the tube dies: air ruins the cathode and burns out the hot heater.' },
+  { key: 'vacuum', label: 'VACUUM', note: 'The empty space inside the glass. With no air molecules in the way, electrons fly freely from cathode to plate. Without a vacuum, the tube can’t work.' },
   { key: 'heater', label: 'HEATER', note: 'Step 2 — the heat. A resistance wire that glows to warm the cathode. It is the reason tubes need warm-up time (and why they glow).' },
   { key: 'cathode', label: 'CATHODE', note: 'Step 3 — the electron source: in most tubes, a coated sleeve around the heater that BOILS OFF electrons when hot (thermionic emission).' },
   { key: 'plate', label: 'PLATE', note: 'Step 4 — the collector. The plate (anode), held at high positive voltage, attracts the electron stream — with just these parts you have a working DIODE.' },
-  { key: 'grid', label: 'CONTROL GRID', note: 'Step 5 — the valve (TRIODE). A sparse spiral of wire whose small negative voltage gates the whole electron stream — the heart of amplification.' },
-  { key: 'screen', label: 'SCREEN GRID', note: 'Step 6 — the accelerator (TETRODE). A second, positive grid that pulls electrons along and shields the control grid from the plate — faster, more stable gain.', pentodeOnly: true },
+  { key: 'grid', label: 'CONTROL GRID', note: 'Step 5 — the valve (TRIODE). A sparse spiral of wire. Its small negative voltage controls the whole electron stream, and that is how a tube amplifies.' },
+  { key: 'screen', label: 'SCREEN GRID', note: 'Step 6 — the accelerator (TETRODE). A second, positive grid that pulls electrons along and shields the control grid from the plate. The stream moves faster, and the gain is higher and more stable.', pentodeOnly: true },
   { key: 'suppressor', label: 'SUPPRESSOR', note: 'Step 7 — the cleanup (PENTODE). A third grid near the plate that pushes secondary electrons (knocked off the plate) back where they belong.', pentodeOnly: true },
 ];
 
@@ -80,14 +80,14 @@ const PARTS: { key: TubePart; label: string; note: string; pentodeOnly?: boolean
 // missing part in BUILD ORDER (= the leftmost dim chip), so the suggested
 // next step always matches the button row, left to right.
 const PHYSICS: Partial<Record<TubePart, string>> = {
-  envelope: 'NO GLASS — the seal is broken and air floods in (gray dots), taking the VACUUM with it. Nothing can cross air: any emitted electron scatters on contact.',
-  vacuum: 'NO VACUUM — the bottle is sealed but still full of air (gray dots). Air blocks the path: any emitted electron scatters on contact. Pump the air out.',
+  envelope: 'NO GLASS — the seal is broken and air floods in (gray dots), so the VACUUM is gone too. Electrons can’t cross the air: they hit gas molecules and scatter.',
+  vacuum: 'NO VACUUM — the bottle is sealed but still full of air (gray dots). Air blocks the path: any electron that leaves the cathode hits gas molecules and scatters. Pump the air out.',
   heater: 'NO HEATER — no heat, and nothing can boil electrons out of the cathode. No emission, no current.',
   cathode: 'NO CATHODE — the heater glows, but there is no coated emitter surface to boil electrons from. No emission.',
   plate: 'NO PLATE — nothing pulls the electrons across. They drift out, stall, and fall back into a cloud around the cathode (the space charge).',
   grid: 'NO CONTROL GRID — the flow runs WIDE OPEN. Full current, but nothing can shape it to follow a signal.',
   screen: 'NO SCREEN GRID — a triode again: the plate still pulls the electrons across, but its pull reaches back to the control grid and limits gain. The screen grid shields the control grid from the plate.',
-  suppressor: 'NO SUPPRESSOR — electrons strike the plate hard enough to knock SECONDARY ELECTRONS loose (shown in red in ⚡ E-VIEW). They escape backward toward the screen grid, robbing plate current.',
+  suppressor: 'NO SUPPRESSOR — electrons strike the plate hard enough to knock SECONDARY ELECTRONS loose (shown in red in ⚡ E-VIEW). They escape backward toward the screen grid, which takes away some of the plate current.',
 };
 
 const FLOW_STAGES: { until: number; text: string }[] = [
@@ -98,7 +98,7 @@ const FLOW_STAGES: { until: number; text: string }[] = [
   // read 0% and the drawn cloud stood still).
   { until: 0.7, text: '3 · The hot cathode starts boiling off electrons — the plate collects a trickle too small to read.' },
   { until: 0.85, text: '4 · Emission climbs steeply — the stream to the positive plate grows big enough to read.' },
-  { until: 1.01, text: '5 · Steady current flows, cathode → plate. The tube is alive and ready to amplify.' },
+  { until: 1.01, text: '5 · Steady current flows from cathode to plate. The tube is warm and ready to amplify.' },
 ];
 
 // The old 8-tube "Classics" teaser was RETIRED 2026-08-09 — replaced by the
@@ -192,17 +192,17 @@ function SectionWell({ title, blurb, help, children }: { title: string; blurb: s
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 /** The well's guided-lesson row (TB-01): a tap here, or the ⓘ in an open tray. */
-export const TUBE_LESSON_ROW = 'ⓘ GUIDED LESSON · tap here, or the ⓘ in an open tray, for each control';
+export const TUBE_LESSON_ROW = 'ⓘ GUIDED LESSON · tap here, or the ⓘ in an open tray, for help with a control';
 
 /** Module 1's one opening line (TB-04): what a tube is, then one instruction. */
 export const TUBE_INSIDE_BLURB =
   'A tube is a valve for electrons: a tiny voltage controls a big flow. Open PARTS and tap a part to take it out and see what stops working.';
 
 /** Removing the control grid, said big (TB-05): the module's payoff. */
-export const NO_GRID_RESULT = 'No grid → the flow can’t be controlled → no amplifier';
+export const NO_GRID_RESULT = 'With no grid, nothing controls the flow, so the tube can’t amplify';
 /** Where the way on is (the rack's own NEXT: ELECTRON FLOW ›), never a second link. */
-export const NO_GRID_NEXT_TRAY = 'Next, warm it up: close ✕, then NEXT: ELECTRON FLOW.';
-export const NO_GRID_NEXT_WELL = 'Next, warm it up: NEXT: ELECTRON FLOW, below.';
+export const NO_GRID_NEXT_TRAY = 'Next, warm the tube up: tap ✕ to close this tray, then tap NEXT: ELECTRON FLOW.';
+export const NO_GRID_NEXT_WELL = 'Next, warm the tube up: tap NEXT: ELECTRON FLOW below.';
 
 // ── 1 · What's inside ───────────────────────────────────────────────────────
 
@@ -350,7 +350,7 @@ function InsideSection(p: SectionProps) {
             ? `${sel.note}${visible.includes(sel.key) ? '' : '  (Hidden — tap its chip again to bring it back.)'}`
             : // TB-04: the second instruction that disagreed with the blurb is gone;
               // what is left adds only what the blurb does not say.
-              'Turn on ⚡ E-VIEW to watch what the electrons do without a part. Each part wears the same color it has on the Tube Reference cards.'}
+              'Turn on ⚡ E-VIEW to watch what the electrons do when a part is hidden. Each part wears the same color it has on the Tube Reference cards.'}
         </Text>
       </SectionWell>
     </RackUnit>
@@ -408,8 +408,9 @@ function FlowSection(p: SectionProps) {
       <SectionWell title={p.title} blurb={p.blurb} help={p.help}>
         <Text style={styles.readout}>{stage.text}</Text>
         <Text style={styles.caption}>
-          This is why the vacuum matters: electrons can only fly freely because there is NOTHING in
-          the way. And it is why tube gear needs warm-up — no heat, no electrons, no sound.
+          The vacuum matters because electrons can only fly freely when there is NOTHING in the way.
+          The heat matters too: without it, the cathode gives off no electrons, so there is no sound.
+          That is why tube gear has to warm up.
         </Text>
       </SectionWell>
     </RackUnit>
@@ -426,16 +427,16 @@ const GRID_CHECK: CheckSpec = {
   question: 'The control grid sits between cathode and plate. How does it control the LARGE plate current?',
   options: [
     'It physically blocks electrons like a shutter',
-    'Its small negative voltage repels the stream back',
+    'Its small negative voltage pushes the stream back',
     'It heats up and emits extra electrons',
   ],
   correctIdx: 1,
   why: {
-    0: 'The grid is an open mesh; electrons could pass straight through. Slide GRID V and watch the field.',
+    0: 'The grid is an open mesh; electrons could pass straight through. Turn on ⚡ E-VIEW, slide GRID V and watch the field arrows.',
     2: 'Only the heated cathode gives off electrons. The grid works by its voltage.',
   },
   reveal:
-    'The grid is a sparse spiral — most electrons could fly right through the gaps. What stops them is its FIELD: a small negative voltage repels the (negative) electrons back toward the cathode. Nudge that voltage slightly and the entire stream swells or starves — a tiny voltage controlling a large current IS amplification.',
+    'The grid is a sparse spiral — most electrons could fly right through the gaps. What stops them is its FIELD: a small negative voltage repels the (negative) electrons back toward the cathode. Change that voltage slightly and the whole stream grows or shrinks. A tiny voltage controlling a large current IS amplification.',
   wrongHint: 'Slide the GRID V fader and watch — do the grid wires move, or does something invisible change?',
 };
 
@@ -444,8 +445,8 @@ export function gridNudges(set: (next: number | ((prev: number) => number)) => v
   // A functional update, so two quick taps move two steps (checker note).
   const step = (d: number) => set((prev) => Math.max(0, Math.min(1, Math.round((prev + d) * 100) / 100)));
   return [
-    { label: '◂ CLOSES', onPress: () => step(-0.05), onLongPress: () => set(0), a11y: 'Grid closes the flow: more negative by 5 percent; hold for fully closed' },
-    { label: 'OPENS ▸', onPress: () => step(0.05), onLongPress: () => set(1), a11y: 'Grid opens the flow: less negative by 5 percent; hold for fully open' },
+    { label: '◂ CLOSES', onPress: () => step(-0.05), onLongPress: () => set(0), a11y: 'Close the grid by 5 percent, which makes it more negative. Hold to close it fully' },
+    { label: 'OPENS ▸', onPress: () => step(0.05), onLongPress: () => set(1), a11y: 'Open the grid by 5 percent, which makes it less negative. Hold to open it fully' },
   ];
 }
 
@@ -487,7 +488,7 @@ function GridSection(p: SectionProps) {
       stage={{
         size: 'L',
         fullScreen: true, // full-screen build 2026-09-30: ⤢ FULL SCREEN with the GRID V lane and E-VIEW docked inside
-        modelNote: 'Electron view adds the grid’s field lines; the conduction shown is illustrative.',
+        modelNote: '⚡ E-VIEW adds the grid’s field lines. The current is drawn to show the idea, not measured.',
         onGuide: () => p.help('grid_voltage'),
         bezel: [
           { k: 'GRID', v: gridState(v), flex: 1.2, helpKey: 'grid_voltage' },
@@ -501,8 +502,8 @@ function GridSection(p: SectionProps) {
       <SectionWell title={p.title} blurb={p.blurb} help={p.help}>
         <Text style={styles.caption}>
           A very small voltage change at the grid controls a much larger current through the tube.
-          That sentence is the entire reason vacuum tubes changed the world — read it again while
-          you slide the GRID V fader.
+          That is why vacuum tubes changed the world. Slide the GRID V fader and watch the
+          current change.
         </Text>
         <GoalCheck spec={GRID_CHECK} />
       </SectionWell>
@@ -523,8 +524,8 @@ const AMPLIFY_CHECK: CheckSpec = {
   options: ['A bigger copy, flipped upside down', 'The same small wiggle, unchanged', 'A smaller copy, the same way up'],
   correctIdx: 0,
   why: {
-    1: 'The grid only gates the big cathode-to-plate stream. Compare the blue wave with the amber one.',
-    2: 'The plate stream is the large one. Look at how tall the amber wave is next to the blue.',
+    1: 'The grid only gates the big cathode-to-plate stream. Compare the wave going in with the wave coming out.',
+    2: 'The plate stream is the large one. Look at how tall the wave on the right is next to the one on the left.',
   },
   reveal:
     'A small grid wiggle opens and chokes the much larger cathode-to-plate current, so the plate carries a bigger copy of your signal, inverted: a more positive grid means more current, and more current pulls the plate voltage down.',
@@ -555,14 +556,14 @@ function AmplifySection(p: SectionProps) {
         <Text style={styles.caption}>
           Follow the color code: the small BLUE wave rides the blue wire INTO THE GRID — watch the
           grid dots swell in time with it. Inside the glass, the much larger electron stream
-          (cathode → plate) breathes with that same rhythm: grid swings up, the stream floods; grid
-          swings down, it chokes. The AMBER wire carries the result out of the PLATE.
+          from cathode to plate follows the same rhythm: when the grid swings up, more electrons flow,
+          and when it swings down, fewer do. The AMBER wire carries the result out of the PLATE.
         </Text>
         <Text style={styles.caption}>
           That plate current, pulled through a resistor, becomes a LARGE copy of the input — flipped
-          upside-down: a MORE POSITIVE grid means MORE current, and more current means the plate voltage DROPS.
-          Most tube mic preamps, guitar amps, compressors and broadcast consoles repeat this one
-          picture, with other stages (like the cathode follower) mixed in.
+          upside down: a MORE POSITIVE grid means MORE current, and more current means the plate voltage DROPS.
+          Most tube mic preamps, guitar amps, compressors and broadcast consoles are built from stages
+          like this one, plus other kinds, such as the cathode follower (a stage that does not flip the signal).
         </Text>
         <GoalCheck spec={AMPLIFY_CHECK} />
       </SectionWell>
@@ -589,8 +590,8 @@ function HighVoltSection(p: SectionProps) {
       label: 'SUPPLY',
       valueLabel: highB ? 'B+' : 'SMALL',
       options: [
-        { id: 'small', label: 'SMALL SUPPLY', blurb: 'A modest plate voltage: the field is weak, few electrons make the crossing — a starved, dim tube.' },
-        { id: 'high', label: 'HIGH-VOLTAGE SUPPLY (B+)', blurb: 'The real thing — hundreds of volts on the plate. A strong field sweeps the electron cloud across: full current, full gain.' },
+        { id: 'small', label: 'SMALL SUPPLY', blurb: 'A modest plate voltage: the field is weak, so few electrons cross and little current flows.' },
+        { id: 'high', label: 'HIGH-VOLTAGE SUPPLY (B+)', blurb: 'Hundreds of volts on the plate, as in real tube gear. A strong field sweeps the electron cloud across, for full current and full gain.' },
       ],
       selectedId: highB ? 'high' : 'small',
       onSelect: (id) => setHighB(id === 'high'),
@@ -621,18 +622,18 @@ function HighVoltSection(p: SectionProps) {
       <SectionWell title={p.title} blurb={p.blurb} help={p.help}>
         <Text style={styles.caption}>
           {highB
-            ? 'A high-voltage plate pulls HARD: a dense, fast electron stream with room to swing. This is why tube circuits run at hundreds of volts — the “B+” supply.'
-            : 'A small supply barely attracts the cloud: few electrons cross, weakly. Not enough current — and no headroom to swing a big signal.'}
+            ? 'A high-voltage plate pulls HARD, so the electron stream is dense and fast, with room for a big signal to swing. This is why tube circuits run at hundreds of volts — the “B+” supply.'
+            : 'With a small supply the plate barely attracts the electrons, so few of them cross, and they cross slowly. There is too little current and no headroom (room for a big signal to swing).'}
         </Text>
         {/* ⛔ "DESERVES RESPECT" IS A EUPHEMISM FOR A CHARGE THAT KILLS.
             The Tube REFERENCE screens say "lethal" plainly; this is the screen
             that actually teaches the high-voltage procedure, and it was the
             softer of the two. Say it the same way in both places. */}
         <Text style={styles.caption}>
-          This is also why a tube chassis is never a casual thing to open. The B+ rail runs at
+          This is also why a tube chassis is dangerous to open. The B+ supply runs at
           hundreds of volts, and the filter capacitors HOLD that charge long after the amplifier
-          is switched off and unplugged — it is enough to kill. Servicing, measuring and biasing
-          inside a tube chassis is qualified-technician work.
+          is switched off and unplugged — it is enough to kill. Only a qualified technician should
+          service, measure or bias anything inside a tube chassis.
         </Text>
       </SectionWell>
     </RackUnit>
@@ -665,8 +666,8 @@ const TYPES: {
     newPart: 'grid',
     newShort: 'G1 CONTROL',
     adds: 'THE CONTROL GRID (blue, glowing) — the valve itself. Three elements total: cathode, grid, plate.',
-    strength: 'Simple, warm, linear — the classic preamp element (both halves of a 12AX7 are triodes).',
-    weakness: 'The plate’s field reaches back through that single grid, limiting gain and speed.',
+    strength: 'Simple, warm, linear — the classic preamp tube (both halves of a 12AX7 are triodes).',
+    weakness: 'The plate’s field reaches back through that single grid, which limits the gain and how well the tube handles high frequencies.',
   },
   {
     kind: 'tetrode',
@@ -675,8 +676,8 @@ const TYPES: {
     newPart: 'screen',
     newShort: 'G2 SCREEN',
     adds: 'THE SCREEN GRID (purple, glowing) — a second, POSITIVE grid between control grid and plate.',
-    strength: 'It shields the control grid from the plate and accelerates the stream — much higher gain and speed.',
-    weakness: 'New problem, drawn in red in ⚡ E-VIEW: electrons hit the plate hard enough to knock SECONDARY electrons loose, and the positive screen steals them — current lost.',
+    strength: 'The screen grid shields the control grid from the plate and speeds up the stream, for much higher gain and better handling of high frequencies.',
+    weakness: 'This brings a new problem, drawn in red in ⚡ E-VIEW: electrons hit the plate hard enough to knock SECONDARY electrons loose, and the positive screen steals them, so some plate current is lost.',
   },
   {
     kind: 'pentode',
@@ -685,8 +686,8 @@ const TYPES: {
     newPart: 'suppressor',
     newShort: 'G3 SUPPR',
     adds: 'THE SUPPRESSOR GRID (gold, glowing) — a third grid right beside the plate.',
-    strength: 'It turns the secondary electrons around (turn on ⚡ E-VIEW and watch the red dots die at it). High gain, high power, well-behaved — the classic output tube (EL34, EL84).',
-    weakness: 'Cost and complexity — five elements in the bottle. For clean low-level warmth, the simple triode still rules the preamp.',
+    strength: 'The suppressor grid turns the secondary electrons around (turn on ⚡ E-VIEW and watch the red dots go back to the plate). High gain, high power, well-behaved — the classic output tube (EL34, EL84).',
+    weakness: 'It costs more and is more complex, with five elements in the bottle. For a clean, warm sound from a small signal, the simple triode is still the classic preamp choice.',
   },
 ];
 
@@ -728,7 +729,7 @@ function TypesSection(p: SectionProps) {
       stage={{
         size: 'L',
         fullScreen: true, // full-screen build 2026-09-30: ⤢ FULL SCREEN with the TYPE tray and E-VIEW inside
-        modelNote: 'The newest grid glows; in ⚡ E-VIEW, red dots are secondary emission.',
+        modelNote: 'The newest grid glows; in ⚡ E-VIEW, red dots are secondary electrons.',
         onGuide: () => p.help('tube_types'),
         bezel: [
           { k: 'TYPE', v: t.label, helpKey: 'tube_types' },
@@ -760,11 +761,11 @@ const BIAS_CHECK: CheckSpec = {
   ],
   correctIdx: 1,
   why: {
-    0: 'Slide BIAS far left and look at the output wave: part of it is missing.',
+    0: 'Slide BIAS far left and look at the output wave: almost all of it is gone.',
     2: 'In cutoff the tube passes less, not more. Watch ZONE as you slide BIAS.',
   },
   reveal:
-    'Bias sets WHERE on the transfer curve the tube idles. Too negative and the stream is shut off for much of the swing — the input wiggles a closed valve, so part of the wave (or all of it) is lost. Correct bias parks the idle point mid-curve so the whole swing stays on the straight part. Too positive and it slams into saturation instead.',
+    'Bias sets WHERE on the transfer curve the tube idles. If it is too negative, the stream is shut off for much of the swing, so part of the wave (or all of it) is lost. Correct bias parks the idle point mid-curve so the whole swing stays on the straight part. If the bias is too positive, the top of the swing flattens in saturation instead.',
   wrongHint: 'Slide the BIAS fader to the far left and watch the output wave on the right of the display.',
 };
 
@@ -800,7 +801,7 @@ function BiasSection(p: SectionProps) {
       stage={{
         size: 'L',
         fullScreen: true, // full-screen build 2026-09-30: ⤢ FULL SCREEN with the BIAS lane docked inside
-        modelNote: 'A normalized transfer curve: the operating point (left) and the output (right).',
+        modelNote: 'A simplified transfer curve: the idle point (left) and the output (right).',
         onGuide: () => p.help('bias'),
         bezel: [
           { k: 'BIAS', v: pct(b), helpKey: 'bias' },
@@ -813,7 +814,7 @@ function BiasSection(p: SectionProps) {
         <Text style={[styles.readout, bad ? styles.readoutBad : null]}>{zone}</Text>
         <Text style={styles.caption}>
           Bias is the idle point — where the tube rests with no signal. Set it mid-curve and the
-          whole wave amplifies cleanly; mis-set it and one side of the wave dies first. This is
+          whole wave is amplified cleanly; set it wrong and one side of the wave flattens first. This is
           what “biasing an amp” after a tube change means — and on a real amplifier it is done
           inside an energized chassis at lethal voltage, by a qualified technician. Learn what
           bias IS here; have the work done by someone trained to do it.
@@ -832,7 +833,7 @@ function BiasViz({ viz, width, height, bias, running }: { viz: TubeVizModule; wi
 
 function SaturationSection(p: SectionProps) {
   const [drive, setDrive] = useState(0.2);
-  const state = drive < 0.3 ? 'CLEAN' : drive < 0.7 ? 'WARMING' : 'SATURATED';
+  const state = drive < 0.3 ? 'CLEAN' : drive < 0.7 ? 'ROUNDING' : 'SATURATED';
   // The section counts once the tube has been driven into saturation.
   useMetWhen(state === 'SATURATED');
   const glass = useGlassSize();
@@ -862,7 +863,7 @@ function SaturationSection(p: SectionProps) {
       stage={{
         size: 'L',
         fullScreen: true, // full-screen build 2026-09-30: ⤢ FULL SCREEN with the DRIVE lane docked inside
-        modelNote: 'A normalized soft-clipping curve (left) and the input and output waves (right).',
+        modelNote: 'A simplified soft-clipping curve (left) and the input and output waves (right).',
         onGuide: () => p.help('saturation'),
         bezel: [
           { k: 'DRIVE', v: pct(drive), helpKey: 'saturation' },
@@ -873,13 +874,13 @@ function SaturationSection(p: SectionProps) {
     >
       <SectionWell title={p.title} blurb={p.blurb} help={p.help}>
         <Text style={styles.caption}>
-          WHY it rounds: the tube can only open so far. Near full swing the plate voltage cannot fall much lower and the grid starts to draw current (and at the other extreme the stream pinches off), so each extra dB of input buys less and less output — the straight line bends over. Watch the left plot: at low DRIVE the wave rides the straight middle of the curve; push harder and the peaks reach into the bend.
+          WHY it rounds: the tube can only open so far. Near full swing the plate voltage cannot fall much lower, and the grid starts to draw current. At the other extreme the stream pinches off. So each extra dB of input adds less and less output, and the straight line bends over. Compare the two sides: at low DRIVE the wave uses only the straight middle of the curve on the left; push harder and the peaks reach the bend, so the output wave on the right rounds over.
         </Text>
         <Text style={styles.caption}>
-          WHY it sounds good: rounding COMPRESSES the loudest moments (the “give” engineers love)
-          and adds mostly low, gentle harmonics of the note — the ear reads warmth and grit. A circuit that
-          hits a hard wall instead shears the peaks off flat, adding strong high harmonics that sound harsh and fizzy. Same
-          overload, opposite character — that difference is the sound of tube gear.
+          WHY it sounds good: rounding COMPRESSES (squeezes) the loudest moments
+          and adds mostly low, gentle harmonics of the note, which the ear hears as warmth and grit. When a circuit
+          clips hard, it shears the peaks off flat, adding strong high harmonics that sound harsh and fizzy. That
+          difference is most of what people call “tube sound”.
         </Text>
       </SectionWell>
     </RackUnit>
@@ -929,11 +930,11 @@ function VersusSection(p: SectionProps) {
         <View style={styles.vsRow}>
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={styles.vsHead}>TUBE</Text>
-            <Text style={styles.caption}>Electron cloud · vacuum flight · a GRID’s field gates the stream · hundreds of volts · glows, warms up, wears out</Text>
+            <Text style={styles.caption}>An electron cloud crosses a vacuum · a GRID’s field gates the stream · hundreds of volts · glows, warms up, wears out</Text>
           </View>
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={styles.vsHead}>TRANSISTOR</Text>
-            <Text style={styles.caption}>Charge carriers · semiconductor junctions · a tiny BASE current (the blue pulses climbing the middle leg) gates the flow at the thin blue base layer · a few volts · instant-on, tiny, lasts</Text>
+            <Text style={styles.caption}>Charge carriers (moving charges) cross semiconductor junctions · a tiny BASE current (the blue pulses climbing the middle leg) gates the flow at the thin blue base layer · a few volts · instant-on, tiny, long-lasting</Text>
           </View>
         </View>
         <Text style={styles.caption}>
@@ -972,27 +973,27 @@ export const TUBE_SECTION_CHECKS: Record<TubeSectionId, number> = {
 export const TUBE_SECTION_GOALS: Record<TubeSectionId, string> = {
   inside: 'Tap every part chip once.',
   flow: 'Warm the tube up to steady current (stage 5).',
-  grid: 'Answer its CHECK YOURSELF right.',
-  amplify: 'Answer its CHECK YOURSELF right.',
-  highv: 'Switch in the high-voltage supply (B+).',
+  grid: 'Answer the CHECK YOURSELF question correctly.',
+  amplify: 'Answer the CHECK YOURSELF question correctly.',
+  highv: 'Switch to the high-voltage supply (B+).',
   types: 'Look at all three types.',
-  bias: 'Answer its CHECK YOURSELF right.',
+  bias: 'Answer the CHECK YOURSELF question correctly.',
   sat: 'Drive the tube into saturation.',
-  versus: 'Answer its CHECK YOURSELF right.',
+  versus: 'Answer the CHECK YOURSELF question correctly.',
 };
 export const TUBE_HOW_IT_COUNTS =
-  'A module counts once its own task is done: a CHECK YOURSELF answered right, or its goal reached. Opening it again, or practicing, never removes it.';
+  'A module counts once its own task is done: a CHECK YOURSELF answered right, or its goal reached. Once a module counts, opening it again or practicing never undoes that.';
 
 const SECTIONS: { key: TubeSectionId; label: string; title: string; blurb: string; Comp: (p: SectionProps) => React.JSX.Element }[] = [
   { key: 'inside', label: 'INSIDE', title: 'WHAT’S INSIDE A VACUUM TUBE?', blurb: TUBE_INSIDE_BLURB, Comp: InsideSection },
-  { key: 'flow', label: 'FLOW', title: 'ELECTRON FLOW', blurb: 'Slide the WARM-UP fader and watch heat become electrons, and electrons become current.', Comp: FlowSection },
-  { key: 'grid', label: 'GRID', title: 'THE CONTROL GRID', blurb: 'The heart of amplification: a whisper of voltage gating a river of current.', Comp: GridSection },
-  { key: 'amplify', label: 'AMPLIFY', title: 'SIGNAL AMPLIFICATION', blurb: 'Your signal never touches the big current — it drives the GRID (blue). The grid is a valve: its tiny wiggle opens and chokes the tube’s much larger cathode→plate stream, and that gated stream leaves the PLATE (amber) as a big, flipped copy of the input.', Comp: AmplifySection },
-  { key: 'highv', label: 'HIGH V', title: 'WHY TUBES NEED HIGH VOLTAGE', blurb: 'Weak attraction, weak current — why tube circuits live at hundreds of volts.', Comp: HighVoltSection },
-  { key: 'types', label: 'TYPES', title: 'TRIODE · TETRODE · PENTODE', blurb: 'Three tubes, one story: each type adds ONE more grid to fix the previous type’s weakness. Switch between them — the newest grid glows in its own color, and the drawing shows what it fixes (and what it costs).', Comp: TypesSection },
-  { key: 'bias', label: 'BIAS', title: 'TUBE BIAS', blurb: 'Cutoff · linear · saturation — the BIAS fader sets where the tube sits on the transfer curve.', Comp: BiasSection },
-  { key: 'sat', label: 'SATURATE', title: 'TUBE SATURATION', blurb: 'Every amplifier has a limit. Drive a tube toward its limit and it doesn’t slam into a wall — its transfer curve bends, ROUNDING the loudest peaks instead of chopping them off. That gentle bend is soft clipping, and it is most of what “tube sound” means.', Comp: SaturationSection },
-  { key: 'versus', label: 'VS', title: 'TUBE vs TRANSISTOR', blurb: 'Two completely different physics doing the same job.', Comp: VersusSection },
+  { key: 'flow', label: 'FLOW', title: 'ELECTRON FLOW', blurb: 'Slide the WARM-UP fader. Watch heat boil electrons off the cathode, and watch them flow to the plate as current.', Comp: FlowSection },
+  { key: 'grid', label: 'GRID', title: 'THE CONTROL GRID', blurb: 'This is where a tube amplifies: a tiny voltage on the grid controls a large current.', Comp: GridSection },
+  { key: 'amplify', label: 'AMPLIFY', title: 'SIGNAL AMPLIFICATION', blurb: 'Your signal never touches the big current — it drives the GRID (blue). The grid is a valve: its tiny wiggle opens and chokes the tube’s much larger cathode-to-plate stream, and that gated stream leaves the PLATE (amber) as a big, flipped copy of the input.', Comp: AmplifySection },
+  { key: 'highv', label: 'HIGH V', title: 'WHY TUBES NEED HIGH VOLTAGE', blurb: 'If the plate’s pull is weak, the current is weak. That is why tube circuits run at hundreds of volts.', Comp: HighVoltSection },
+  { key: 'types', label: 'TYPES', title: 'TRIODE · TETRODE · PENTODE', blurb: 'Each type adds ONE more grid to fix the previous type’s weakness. Switch between them — the newest grid glows in its own color, and the text below says what it fixes (and what it costs).', Comp: TypesSection },
+  { key: 'bias', label: 'BIAS', title: 'TUBE BIAS', blurb: 'The BIAS fader sets where the tube rests on its transfer curve (grid voltage in, plate current out): in cutoff, in the linear part or in saturation.', Comp: BiasSection },
+  { key: 'sat', label: 'SATURATE', title: 'TUBE SATURATION', blurb: 'Every amplifier has a limit. When you drive a tube toward its limit, its transfer curve bends, ROUNDING the loudest peaks instead of chopping them off. That gentle bend is soft clipping, and it is most of what “tube sound” means.', Comp: SaturationSection },
+  { key: 'versus', label: 'VS', title: 'TUBE vs TRANSISTOR', blurb: 'Tubes and transistors do the same job with completely different physics.', Comp: VersusSection },
 ];
 
 export function VacuumTubeLabScreen() {
@@ -1152,7 +1153,7 @@ export function VacuumTubeLabScreen() {
 export function tubeEndUnits(hasCheck: boolean): LabEndUnit[] {
   // Each row says what is still to do on it (phase 3: done = work done).
   const units: LabEndUnit[] = SECTIONS.map((sec) => ({ id: sec.key, label: sec.title, detail: `Still to do: ${TUBE_SECTION_GOALS[sec.key].replace(/^./, (c) => c.toLowerCase())}` }));
-  if (hasCheck) units.push({ id: UNDERSTANDING_UNIT, label: 'Check your understanding', kind: 'check', detail: 'Every answer correct — retry until you are.' });
+  if (hasCheck) units.push({ id: UNDERSTANDING_UNIT, label: 'Check your understanding', kind: 'check', detail: 'Get every answer right — retry as often as you need.' });
   return units;
 }
 

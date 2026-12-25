@@ -37,14 +37,14 @@ export const LESSON_01: ElectronicsLessonDef = {
   points: [
     'Every job follows one routine: inspect, predict, assemble with the supply off, inspect again, power on, measure, compare, find the fault, verify. A prediction made before power-on turns each reading into a test.',
     'A schematic shows every part and every connection with symbols. A block diagram shows only the main stages as boxes and how the signal moves between them. The physical board is the real thing: parts and copper traces (the thin copper paths on a circuit board) that make the connections the schematic shows. In Lesson 2, VIEW switches the drawing between a schematic and the board it describes.',
-    'Solder smoke comes mostly from the flux (a cleaning chemical inside the solder wire that helps the solder flow), lead-free solder included. The fume extractor draws the smoke away from your face, food and drink stay off the solder bench, hands are washed after handling solder, and the hot iron goes back in its stand every time. The solder’s safety data sheet (a sheet from its maker) lists its hazards.',
-    'A static spark from your body, too small to feel, can still damage chips and transistors: electrostatic discharge (ESD). Sensitive parts stay in their static-shielding bags until needed. They are handled on the static-control mat, which drains charge only when its cord connects it to ground. You also wear a wrist strap (a band around the wrist, also connected to ground) that drains the charge from your body.',
-    'Bench instruments that plug into wall power keep their protective earth (the ground pin that gives fault current a path, so a breaker or fuse can switch the power off) connected at all times. Grounding & Electrical Fundamentals teaches how protective earth works.',
+    'Solder smoke comes mostly from the flux (a cleaning chemical inside the solder wire that helps the solder flow), and lead-free solder has flux too. The fume extractor draws the smoke away from your face, food and drink stay off the solder bench, hands are washed after handling solder, and the hot iron goes back in its stand every time. The solder’s safety data sheet (a sheet from its maker) lists its hazards.',
+    'A static spark from your body can damage chips and transistors even when it is too small to feel. This is called electrostatic discharge (ESD). Sensitive parts stay in their static-shielding bags until needed. They are handled on the static-control mat, which drains charge only when its cord connects it to ground. You also wear a wrist strap (a band around the wrist, also connected to ground) that drains the charge from your body.',
+    'Bench instruments that plug into wall power keep their protective earth connected at all times. Protective earth is the connection through the plug’s ground pin that gives fault current a path, so a breaker or fuse can switch the power off. Grounding & Electrical Fundamentals teaches how protective earth works.',
     'Every circuit in this lab is a low-voltage model on a screen. Wall-power sections, tube amplifiers and stored charge in real equipment are work for a qualified technician: on this bench the answer to any of them is stop and report.',
   ],
   figure: {
     caption:
-      'A drawn electronics bench with no one at it. The instruments: a multimeter, an oscilloscope, a signal generator and a current-limited bench supply. The soldering area: a soldering iron resting in its stand, a fume extractor and a magnifier. In front is a static-control mat, the place where sensitive parts are handled.',
+      'This is a drawing of an electronics bench. The instruments: a multimeter, an oscilloscope, a signal generator and a current-limited bench supply. The soldering area: a soldering iron resting in its stand, a fume extractor and a magnifier. In front is a static-control mat, the place where sensitive parts are handled.',
     key: [
       'MULTIMETER: measures one value at a time and shows it as a number: volts, amps or ohms',
       'OSCILLOSCOPE: shows a voltage over time as a line on its screen',
@@ -189,7 +189,7 @@ export const LESSON_01: ElectronicsLessonDef = {
           {
             id: 'a_no_fumes',
             text: 'Leave the extractor off and eat while you work: lead-free solder gives off no fumes, so there is nothing to draw away.',
-            why: 'Lead-free does not mean fume-free: the flux inside the solder makes smoke when heated, lead-free solder included. Food on the solder bench can pick up solder residue.',
+            why: 'Lead-free does not mean fume-free: the flux inside the solder makes smoke when it is heated, and lead-free solder has flux too. Food on the solder bench can pick up solder residue.',
             dangerous: true,
           },
           {
@@ -253,7 +253,7 @@ export const LESSON_01: ElectronicsLessonDef = {
           {
             id: 'b_stop_report',
             text: 'Stop. Leave it unplugged, keep your hands out of it, label it and report it to a qualified technician.',
-            why: 'Right. An exposed wall-power section is a hazard, and a hazard comes before any troubleshooting. A qualified technician takes the job from here.',
+            why: 'Right. An exposed wall-power section is a hazard, and safety comes before any troubleshooting. A qualified technician takes the job from here.',
           },
           {
             id: 'c_meter_unplugged',
@@ -318,7 +318,7 @@ export const LESSON_01: ElectronicsLessonDef = {
           {
             id: 'c_open_playing',
             text: 'Take the chassis out while the amplifier plays quietly, so you can find the crackle by ear.',
-            why: 'Opening a powered tube amplifier exposes high voltages. A hazard always comes before troubleshooting: stop and report.',
+            why: 'Opening a powered tube amplifier exposes high voltages. Safety always comes before troubleshooting: stop and report.',
             dangerous: true,
           },
         ],
@@ -336,12 +336,12 @@ export const LESSON_01: ElectronicsLessonDef = {
         {
           id: 'a_block',
           text: 'The block diagram',
-          why: 'A block diagram shows the main stages as boxes and how the signal moves between them. It leaves out the single parts and their values.',
+          why: 'A block diagram shows the main stages as boxes and how the signal moves between them. It leaves out the individual parts and their values.',
         },
         {
           id: 'b_schematic',
           text: 'The schematic',
-          why: 'Right. A schematic uses a symbol for every part, a line for every connection, and prints each part’s value beside its symbol.',
+          why: 'Right. A schematic uses a symbol for every part and a line for every connection, and it prints each part’s value beside its symbol.',
         },
         {
           id: 'c_board_photo',
@@ -381,7 +381,7 @@ export const LESSON_01: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_lift_hum',
-          text: 'The protective earth is lifted with an adapter whenever the scope picks up hum (a low, steady sound that comes from wall power).',
+          text: 'The protective earth is lifted (disconnected) with an adapter whenever the scope picks up hum (a low, steady sound that comes from wall power).',
           why: 'Protective earth is never lifted, for hum or any other reason. Without it, a fault inside the instrument has no path that lets a breaker or fuse switch the power off.',
           dangerous: true,
         },
@@ -409,7 +409,7 @@ export const LESSON_01: ElectronicsLessonDef = {
       title: 'Why lead-free solder still needs the extractor',
       body: [
         'Most of the smoke from a solder joint comes from the flux, the cleaning chemical inside the solder wire. Lead-free solder has flux too, so lead-free solder smokes like any other kind.',
-        'Solder also leaves residue on your fingers. Washing your hands after handling solder, and keeping food and drink away from the solder bench, keeps that residue out of your mouth.',
+        'Solder also leaves residue on your fingers. Wash your hands after handling solder, and keep food and drink away from the solder bench, so the residue stays out of your mouth.',
       ],
     },
   ],
@@ -432,7 +432,7 @@ export const LESSON_01: ElectronicsLessonDef = {
     {
       id: 't_stop',
       anchor: ['ew.01.e01_card_exposed_supply', 'ew.01.e01_card_tube_amp'],
-      says: 'Cards marked STOP-WORK DECISION are about hazards. On those cards the right answer always stops the work and hands it to a qualified technician, never a repair.',
+      says: 'Cards marked STOP-WORK DECISION are about hazards. On those cards the right answer is always to stop the work and hand it to a qualified technician, never to try a repair.',
     },
   ],
   introduces: ['drawing', 'key', 'cards'],
@@ -462,7 +462,7 @@ export const LESSON_01: ElectronicsLessonDef = {
       anchor: 'ew.01.e01_card_routine',
       do: 'On the card “The bench routine”, pick the order that fits.',
       notice:
-        'The routine starts with inspecting and predicting and ends with verifying. Power goes on only after the finished build is inspected a second time.',
+        'The routine starts with inspecting and predicting and ends with verifying. Once the build is finished, you inspect again, and only then does power go on.',
       why: 'A prediction made before power-on turns every reading into a test: a reading that disagrees with the prediction points to a fault.',
       target: { control: 'e01_card_routine', value: 'c_routine' },
       showMe: false,
@@ -483,7 +483,7 @@ export const LESSON_01: ElectronicsLessonDef = {
       do: 'On the card “Before you solder”, pick the answer that fits.',
       notice:
         'The lunch leaves the solder bench, the fume extractor is switched on and aimed at the joint, and hands are washed after handling solder.',
-      why: 'Solder smoke comes mostly from the flux, lead-free solder included. The extractor draws the smoke away where it starts, and food kept off the bench stays clear of solder residue.',
+      why: 'Solder smoke comes mostly from the flux, and lead-free solder has flux too. The extractor draws the smoke away where it starts, and food kept off the bench stays clear of solder residue.',
       target: { control: 'e01_card_solder_bench', value: 'b_extract_clean' },
       showMe: false,
     },
@@ -521,7 +521,7 @@ export const LESSON_01: ElectronicsLessonDef = {
       anchor: 'ew.01.e01_card_tube_amp',
       do: 'On the card “Tube amplifier with a crackle”, pick the answer that fits.',
       notice: 'The answer is STOP: the chassis stays closed, and the crackle is reported to a qualified technician.',
-      why: 'Tube amplifiers use high internal voltages and can hold stored charge after they are unplugged. A hazard always comes before troubleshooting.',
+      why: 'Tube amplifiers use high internal voltages and can hold stored charge after they are unplugged. Safety always comes before troubleshooting.',
       target: { control: 'e01_card_tube_amp', value: 'a_stop_closed' },
       showMe: false,
     },

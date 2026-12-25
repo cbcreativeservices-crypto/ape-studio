@@ -63,7 +63,7 @@ function F15Sound({ lesson, answers, onAnswered }: PageProps) {
       badge: 'Straight paths at 20 °C · dashed rings = one bounce off the table, the floor and the wall behind · simplified',
       prompt: 'Drag TIME and watch the direct sound reach the point, then each bounce; change POINT between A, B and C.',
       looking: 'The fan in its room',
-      note: 'As if the fan made one click. A, B and C sit at the same radius, and at the same height, so the direct sound and the table and floor bounces reach each at the same moment. The wall’s bounce does not: the wall behind is close to C and far from A. The picture shows the paths and the times, not the levels or the direction the fan favors.',
+      note: 'Imagine that the fan made one click. A, B and C sit at the same radius, and at the same height, so the direct sound and the table and floor bounces reach each at the same moment. The wall’s bounce does not: the wall behind is close to C and far from A. The picture shows the paths and the times, not the levels or the directions where the fan is louder.',
       arrived: 'arrived after',
       pending: 'arrives after',
       subject: 'the fan and its room',
@@ -85,8 +85,8 @@ function F15Sound({ lesson, answers, onAnswered }: PageProps) {
       onAnswered,
       <>
         <Card>
-          <Point title="PRESSURE AT ONE POINT">A mic measures the airborne pressure where its capsule sits: what a user hears at that point, at that load. It cannot alone give the fan’s sound power, the source of a rattle, or a worker’s daily dose.</Point>
-          <Point title="AIR AND STRUCTURE">The housing also vibrates. A contact sensor reads that vibration, in its own units, on its own channel — never an airborne level. Vibration can radiate from a panel; sound in the air can shake a panel too.</Point>
+          <Point title="PRESSURE AT ONE POINT">A mic measures the airborne pressure where its capsule sits: what a user hears at that point, at that load. On its own, it cannot tell you the fan’s sound power, the source of a rattle, or a worker’s daily dose.</Point>
+          <Point title="AIR AND STRUCTURE">The housing also vibrates. A contact sensor reads that vibration, in its own units, on its own channel — never an airborne level. A vibrating panel can send sound into the air, and sound in the air can shake a panel too.</Point>
           <Point title="THE QUESTION FIRST">A creative product sound, a repeatable comparison, a fault hunt, a work-position level or a formal sound-power figure: each asks for different positions and controls.</Point>
         </Card>
         <Note>This lab never plays a sound: the pictures show where the sound goes and when it arrives; any level strip is a made-up example, never a measurement.</Note>
@@ -102,7 +102,7 @@ const LOCKOUT = 'Access that counts as servicing falls under the employer’s ha
 
 const F15Before = makeBeforePage({
   points: [
-    { title: 'THE DEVICE', text: 'A low-risk, intact, guarded device — here a desk fan — under its own instructions, with the owner’s permission and safe access agreed. Write down the purpose and the operating state: speed, load, warm-up, mounting.' },
+    { title: 'THE DEVICE', text: 'Use a low-risk, intact, guarded device (here, a desk fan) as its own instructions say, with the owner’s permission and safe access agreed. Write down the purpose and the operating state: speed, load, warm-up, mounting.' },
     { title: 'THE ZONE', text: 'Survey the area with the owner or operator; sketch the device, its guard and the exclusion zone. Keep hair, clothing, cables, stands and people clear of intakes, blades, pinch points, hot surfaces and traffic. A position you cannot reach from outside the zone is left out.' },
     { title: 'THE BACKGROUND', text: 'With the device off, where that is safe, record the background: other machines, air handling, the room’s surfaces. If the operating state cannot be repeated, a change in sound is not proof of an improvement.' },
     { title: 'THE CHAIN', text: 'Mark the stand’s feet or measure the coordinates; log the mic’s orientation; lock the gain and processing with headroom for the start, the stop and any impact.' },
@@ -135,8 +135,8 @@ function F15Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       answers,
       onAnswered,
       <Card>
-        <Point title="CLUES, NOT A PATH">With a mic and a contact sensor side by side, compare the timing and the frequencies as clues. A peak in both is suggestive — proving where a sound travels needs more sensors and a transfer study.</Point>
-        <Point title="FITTING A SENSOR">Fit it only after the device is isolated and checked by someone authorized. Never fit, move or take off a sensor by hand on a running or live device, or reach past a guard to do it.</Point>
+        <Point title="CLUES, NOT A PATH">With a mic and a contact sensor side by side, compare the timing and the frequencies as clues. A peak in both is only a hint. Proving where a sound travels needs more sensors and a transfer study (a test of how vibration passes from part to part).</Point>
+        <Point title="FITTING A SENSOR">Fit a sensor only after the device is isolated (cut off from every power source) and checked by someone authorized. Never fit, move or take off a sensor by hand on a running or live device, or reach past a guard to do it.</Point>
       </Card>,
     ),
   ];
@@ -152,7 +152,7 @@ function F15Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
       title: 'Keep out',
       badge: 'From above · red dashes = the exclusion zone · the pale cone = the airflow · sizes are for the drawing only',
       looking: 'The keep-outs',
-      prompt: 'Move the mic with DISTANCE and ANGLE: into the zone, into the airflow, then somewhere clear. Then look at the DEVICE that is a no-go.',
+      prompt: 'Move the mic with DISTANCE and ANGLE: into the zone, into the airflow, then somewhere clear. Then set DEVICE to the industrial machine, the no-go example.',
     },
     onDone: done,
   });
@@ -164,9 +164,9 @@ function F15Context({ lesson, answers, onAnswered, onInteractive, interactiveDon
       answers,
       onAnswered,
       <Card>
-        <Point title="FOLEY AND STORYTELLING">A listener-like position and safe exterior details, the load and the surface logged. A designed or layered effect is useful — just never presented as an unaltered measurement.</Point>
-        <Point title="A LIVE DEMONSTRATION">Stand, cable and mic out of moving paths; a perspective that shows the product without getting close — and no feed into the local PA. A broadcast mix is for clarity, not for a noise claim.</Point>
-        <Point title="A QUALITY CHECK ON A LINE">A fixed jig (a holder that puts each unit in the same spot), a fixed mic coordinate, the product’s mode and the acceptance method; the background and the run-to-run spread tracked. A pass/fail limit is proven on good and faulty units in the real plant.</Point>
+        <Point title="FOLEY AND STORYTELLING">Record from a listener’s position, add details from safe spots outside the device, and log the load and the surface the device stands on. A designed or layered effect is useful, but never present it as an unaltered measurement.</Point>
+        <Point title="A LIVE DEMONSTRATION">Keep the stand, cable and mic clear of moving parts and people. Pick a perspective that shows the product without getting close, and never feed the mic into the local PA. A broadcast mix is for clarity, not for a noise claim.</Point>
+        <Point title="A QUALITY CHECK ON A LINE">Use a fixed jig (a holder that puts each unit in the same spot) and a fixed mic position. Write down the product’s mode and the acceptance method (how a unit passes), and track the background and the run-to-run spread. A pass/fail limit is proven on good and faulty units in the real plant.</Point>
       </Card>,
     ),
   ];
@@ -209,7 +209,7 @@ function F15TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
       answers,
       onAnswered,
       <Card>
-        <Point title="A FORMAL SURVEY IS ANOTHER JOB">A sound-power figure needs a defined surface, the positions, a qualifying room, the operating conditions and the corrections of the current method and any product test code — and a qualified team. An informal walk around the fan is not that method; design the survey on paper and leave the test to them.</Point>
+        <Point title="A FORMAL SURVEY IS ANOTHER JOB">A sound-power figure needs a defined surface, the positions, a qualifying room, the operating conditions and the corrections of the current method and any product test code — and a qualified team. An informal walk around the fan is not that method; design the survey on paper and leave the test to the qualified team.</Point>
       </Card>,
     ),
   ];

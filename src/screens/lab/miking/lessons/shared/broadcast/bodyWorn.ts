@@ -295,8 +295,8 @@ export function lavLead(grip: Vec3, seated = false): Vec3[] {
 /* ── safety, exact, in plain words (every body-worn page uses these) ── */
 
 export const SAFETY = {
-  consent: 'Ask the wearer first, every time: what goes where, and that they can take it off or ask to adjust it at any moment.',
-  wardrobe: 'Wardrobe approves any change to a garment — no cutting, piercing or taping into clothes without them.',
+  consent: 'Ask the wearer first, every time. Tell them what goes where, and that they can take the mic off or ask you to adjust it at any moment.',
+  wardrobe: 'Wardrobe approves any change to a garment — never cut, pierce or tape clothes without their approval.',
   skin: 'On skin, use only an adhesive made for skin, after asking about sensitivities. Tape made for fabric or cameras is not skin-safe.',
   phantom: 'Never plug a bodypack lavalier straight into a 48 V phantom-powered input — only through its own specified adapter or power module.',
   remove: 'Keep cables and the pack off pressure points, and let the wearer remove the whole thing themselves.',

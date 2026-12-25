@@ -37,12 +37,12 @@ const CONTROL = stageControl('Production Packet');
 export const PREPROD_START_GUIDE: ScreenGuide = {
   intro: {
     learning: 'What pre-production is: deciding what is made, for whom, by whom, when, for how much and how it is captured, before anyone records.',
-    start: 'Tap Music recording and read the readiness score it opens with. Then tap + NEW PROJECT, pick Live performance or event, and compare the two Stage 1 questions.',
+    start: 'Tap Music recording and read the readiness score it opens with. Then tap + NEW PROJECT, pick Live performance or event, and see which Stage 1 questions change.',
   },
   seeing: [
     'This is the Audio Pre-Production home: you plan a recording or a show before anyone presses record, one stage of a producer’s questions at a time.',
     'Under START A PROJECT you choose one of three types: Music recording, Podcast or spoken word, or Live performance or event.',
-    'Read the note: what you make changes the questions, the documents and the problems; the planning process underneath stays the same.',
+    'Read the note: your choice changes the questions, the documents and the problems. The planning process underneath stays the same.',
   ],
   control: [
     'Tap a project type to start that kind of project. It opens at once, saved on this device and named after its type.',
@@ -57,7 +57,7 @@ export const PREPROD_START_GUIDE: ScreenGuide = {
   teaches: [
     'Pre-production is the planning stage: what is being made, for whom, by whom, when, for how much, and how it will be captured.',
     'A music session, a podcast and a live show go through the same planning steps; only the questions and documents differ.',
-    'A plan names the questions; rights, safety and power decisions belong to qualified people.',
+    'A plan raises the questions, but decisions about rights, safety and power belong to qualified people.',
   ],
   tryThis: [
     'Tap Music recording. The project opens at a readiness score of 0 / 100, Not Ready for Production, and NEXT OUTSTANDING points at Project name in Stage 1 · Define the Project.',
@@ -73,7 +73,7 @@ export const PREPROD_HOME_GUIDE: ScreenGuide = {
   seeing: [
     'Your open project: its name and type, with DUPLICATE and DELETE. The chips above switch projects; the last one, + NEW PROJECT, starts another.',
     'PICK UP WHERE YOU LEFT OFF names the stage you last answered in. NEXT OUTSTANDING names the most pressing open item.',
-    'PRODUCTION READINESS shows the verdict, a score out of 100 and a bar of required decisions. THE SIX STAGES each show a dot, a % and a state.',
+    'PRODUCTION READINESS shows the verdict, a score out of 100 and a bar that tracks required decisions. THE SIX STAGES each show a dot, a % and a state.',
   ],
   control: [
     'Tap the name to rename it. DUPLICATE copies the answers but not accepted conditions. DELETE asks first, then removes the project from this device. + NEW PROJECT, then a type, starts another.',
@@ -84,7 +84,7 @@ export const PREPROD_HOME_GUIDE: ScreenGuide = {
   ],
   changes: [
     'The score counts decisions made, not screens opened.',
-    'Flagged findings cost up to 2 points each, 20 max. An open blocker keeps the score under 100 and Not Ready for Production.',
+    'Flagged findings cost up to 2 points each, 20 max. An open blocker means Not Ready for Production and a score under 100.',
     'A fixed or accepted blocker clears; accepted ones go to PROCEEDING WITH ACCEPTED CONDITIONS and print in the packet.',
     'Ready With Approved Conditions: all required decisions made, no blocker, but a condition accepted or a flag raised.',
   ],
@@ -112,7 +112,7 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'Every answer re-runs the checks at once: the dots, the badge and OPEN QUESTIONS IN THIS PLAN update as you go.',
       'Flagged: a purpose with nothing checkable, two names as the approver, no audience, or success not defined.',
-      'A completion date already passed is a blocker. A scope larger than the time, money, people or equipment behind it is flagged.',
+      'A completion date that has already passed is a blocker. A scope larger than the time, money, people or equipment behind it is flagged.',
     ],
     teaches: [
       'A production is defined by its purpose, audience, scope, approver and what “finished” means — before any gear is chosen.',
@@ -120,7 +120,7 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
       'Every later part of a plan is measured against this brief: deliverables, people, schedule, technical plan and readiness.',
     ],
     tryThis: [
-      'Type one name in “Who approves the finished work?”: “Nobody can end this project. Is that intended?” leaves. Make it “Sam Lee and Alex Ray”: “More than one person has the final yes” appears.',
+      'Type one name in “Who approves the finished work?”: “Nobody can end this project. Is that intended?” clears. Make it “Sam Lee and Alex Ray”: “More than one person has the final yes” appears.',
       'Set “When must it be finished?” to a date before today. The badge reads BLOCKED and “The completion date has already passed” appears.',
       'Check Livestream under “Where will it be presented?”. A livestream finding appears until you check Livestream or broadcast feed under “Which services are included?”.',
     ],
@@ -129,7 +129,7 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
   // ── 2 ─────────────────────────────────────────────────────────────────────
   deliver: {
     intro: {
-      learning: 'Why every deliverable needs a format, a destination and a specification set by that destination, and why most delivery failures are knowable before the first session.',
+      learning: 'Why every deliverable needs a format, a destination and a specification set by that destination, and why most delivery failures can be spotted before the first session.',
       start: 'In “What must be delivered?”, tap + ADD ROW and choose a Type. Then tap SEE THEM ↓ and read which delivery gaps are still flagged.',
     },
     seeing: stageSeeing(kicker(2), 'Deliverables, Technical Specification, Destination and Platform, and Approval Chain'),
@@ -141,12 +141,12 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Every deliverable needs a format, a destination, and a specification that comes from that destination.',
-      'Most delivery failures are knowable before the first session: wrong format, wrong loudness, a missing clean version, the wrong approver.',
+      'Most delivery failures can be spotted before the first session: wrong format, wrong loudness, a missing clean version, the wrong approver.',
       'Delivery rests on the brief: the review rounds and the approver were set when the project was defined.',
     ],
     tryThis: [
-      'Add a row to “What must be delivered?” of Type Mastered program or master. “No deliverables are defined. Is that intended?” clears; “There is no archival master anywhere in the plan” stays.',
-      'Add a second row of Type Archival package. “There is no archival master anywhere in the plan” clears.',
+      'Add a “What must be delivered?” row. Set Type to Master (finished song or program): “No deliverables are defined. Is that intended?” clears; “There is no archival master anywhere in the plan” stays.',
+      'Add a second row with Type set to Archival package. “There is no archival master anywhere in the plan” clears.',
       'Set “If a reviewer misses their deadline, what happens?” to Not decided. It counts as answered, but the late-approval finding stays. Any real outcome clears it.',
     ],
   },
@@ -154,18 +154,18 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
   // ── 3 ─────────────────────────────────────────────────────────────────────
   people: {
     intro: {
-      learning: 'How naming people turns a plan into something a crew can run: one owner per task, one person per authority, and qualified people for regulated work.',
+      learning: 'How naming people turns a plan into something a crew can run: one owner per task, one person for each final decision, and qualified people for regulated work.',
       start: 'Enter 8 in “How many wireless channels?” and read what OPEN QUESTIONS IN THIS PLAN asks. Then set “How is the audio system powered?” to Temporary distribution and watch the badge.',
     },
     seeing: stageSeeing(kicker(3), 'Team, Responsibility Assignment, Communication Plan, and Talent and Participants'),
     control: CONTROL,
     changes: [
-      'Every task needs exactly one responsible person. Two people with the same authority, or one person carrying too much, is flagged.',
+      'Every task needs exactly one responsible person. Two people with the final say on the same thing, or one person with too many jobs, is flagged.',
       'Work that needs a qualified person is a blocker until one is named: a licensed electrician for temporary power and, on a live show, a qualified rigger for anything flown.',
       'A participant who is a minor, with no consent or supervision recorded, is a blocker too.',
     ],
     teaches: [
-      'Naming people is how a plan becomes something a crew can carry out: one owner per task, one person per authority.',
+      'Naming people is how a plan becomes something a crew can carry out: one owner per task, one person for each final decision.',
       'Some jobs need qualified, licensed people, such as an electrician or a rigger. The plan records who; it never replaces them.',
       'Several wireless channels need an RF coordinator: one person who plans the radio frequencies so they don’t interfere.',
     ],
@@ -178,18 +178,18 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
   // ── 4 ─────────────────────────────────────────────────────────────────────
   schedule: {
     intro: {
-      learning: 'Why schedules fail by omission, and how the calendar, the clock, the budget and the channel count test every earlier decision in the plan.',
+      learning: 'How schedules fail by leaving things out, and how the calendar, the clock, the budget and the channel count test every earlier decision in the plan.',
       start: 'In “Blocks of the day”, tap + ADD ROW and add a Soundcheck block. Then tap SEE THEM ↓ and read what the day is still missing.',
     },
     seeing: stageSeeing(kicker(4), 'Milestones, Production-Day Schedule, Budget and Resource Check'),
     control: CONTROL,
     changes: [
-      'The day is checked for what plans forget: a line check as well as a soundcheck, setup, breaks, changeovers, file verification and a backup.',
+      'The day is checked for things that often get left out: a line check as well as a soundcheck, setup, breaks, changeovers, file verification and a backup.',
       'Budget lines are added up against the total, and a budget with no contingency is flagged.',
       'On music and live projects, Stage 1’s source count is compared with the channels you have. More sources than channels is a blocker.',
     ],
     teaches: [
-      'A schedule fails by omission: the line check, the break and the backup are simply not on the sheet. A line check proves each input arrives before soundcheck.',
+      'A schedule usually fails because of what it leaves out, such as the line check, the break or the backup. A line check proves each input arrives before soundcheck.',
       'Time, money and equipment are where earlier decisions are tested: a plan can promise more than its hours, budget or channels allow.',
       'A contingency line is money held back for what goes wrong.',
     ],
@@ -210,11 +210,11 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
     control: CONTROL,
     changes: [
       'The input list is checked row by row: phantom power against the capture type, two channels for a stereo source, and the total against Stage 4’s channels.',
-      'A click or playback nobody can hear, more cue mixes than outputs, or an unsettled clock is flagged.',
+      'A click or playback nobody can hear, more cue mixes than outputs, or a digital audio clock or sample rate that isn’t settled is flagged.',
       'If nobody has stood in the room, that is flagged: problems with acoustics and power show up on a site visit.',
     ],
     teaches: [
-      'The input list is the document everything on the day is patched from: each source, how it is captured, and its channel.',
+      'On production day, everything is patched from the input list: each source, how it is captured, and its channel.',
       'Most condensers and active ribbons need phantom power (a tube condenser has its own supply). Leave it off for a line, playback or passive ribbon source.',
       'A stereo source needs two channels, and a click only helps if it reaches the players’ cue mix.',
     ],
@@ -229,23 +229,23 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
   readiness: {
     intro: {
       learning: 'How a production is declared ready, ready with approved conditions, or not ready, and why every hazard, permission and backup needs a named owner.',
-      start: 'In “Hazard register”, tap + ADD ROW and set Severity if it happens to Life-threatening. Watch the badge, then fill Preventive action and Owner.',
+      start: 'In “Hazard register”, tap + ADD ROW and set “Severity if it happens” to Life-threatening. Watch the badge, then fill Preventive action and Owner.',
     },
     seeing: stageSeeing(kicker(6), 'Rights and Permissions, Safety and Risk, Equipment and Logistics, Testing and Rehearsal, Contingency, Production-Day Documentation, and Final Readiness Review'),
     control: CONTROL,
     changes: [
-      'Blockers: a life-threatening hazard with no preventive action or owner, a missing rights item, and unsigned rigging or temporary power.',
+      'Blockers: a life-threatening hazard with no preventive action or owner, a missing rights item, and rigging or temporary power that nobody has signed off.',
       'Each backup is checked for how you switch to it, how long that takes and who does it. One with any of these missing, or never tested, is flagged.',
       'If nobody is named to decide whether the production continues, that is flagged.',
     ],
     teaches: [
-      'A production is declared ready, ready with approved conditions, or not ready, by someone who has actually looked.',
-      'Productions fail on the pending permission, the untested backup and the hazard nobody owned.',
-      'A hazard is only managed when it has a preventive action and an owner; writing it down alone changes nothing.',
+      'A production is declared ready, ready with approved conditions, or not ready, by someone who has actually looked at the plan.',
+      'Productions fail because of a pending permission, an untested backup or a hazard nobody owned.',
+      'A hazard is only managed when it has a preventive action and an owner; just writing it down changes nothing.',
     ],
     tryThis: [
-      'In “Hazard register” add a hazard with Severity if it happens set to Life-threatening and no preventive action: BLOCKED. Fill Preventive action and Owner and it clears.',
-      'Type a name in “Who decides to continue, pause, simplify, relocate, reschedule or cancel?”. “Nobody is named to decide whether the production continues. Is that intended?” leaves.',
+      'In “Hazard register” add a hazard with “Severity if it happens” set to Life-threatening and no preventive action: BLOCKED. Fill Preventive action and Owner and it clears.',
+      'Type a name in “Who decides to continue, pause, simplify, relocate, reschedule or cancel?”. “Nobody is named to decide whether the production continues. Is that intended?” clears.',
     ],
   },
 };
@@ -260,8 +260,8 @@ export const PREPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
     control: ACTIVITY_CONTROL,
     changes: ACTIVITY_CHANGES,
     teaches: [
-      'A one-sentence brief becomes a plan when it has a real purpose, an audience and platform, one approver, a priced scope and checkable success.',
-      'The first questions are mostly not technical; the gear list follows from the answers.',
+      'A one-sentence brief becomes a plan when it has a real purpose, an audience and platform, one approver, a priced scope and success you can check.',
+      'Most of the first questions are not technical; the gear list follows from the answers.',
       'A scope can only be priced once it says which services are included and how many revision rounds they cover.',
     ],
     tryThis: [
@@ -279,7 +279,7 @@ export const PREPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
     changes: ACTIVITY_CHANGES,
     teaches: [
       'Requests hide contradictions in ordinary words: a stereo file for an immersive room, a clean edit with no standard, approval from a group.',
-      'The specification belongs to the destination; “done” belongs to one named person.',
+      'The destination sets the specification, and one named person decides when the work is done.',
       'A late-approval rule decides in advance what happens when a reviewer misses a deadline, so delivery doesn’t stall.',
     ],
     tryThis: [
@@ -296,7 +296,7 @@ export const PREPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
     control: ACTIVITY_CONTROL,
     changes: ACTIVITY_CHANGES,
     teaches: [
-      'One responsible person per task, one person per authority, and nobody holding two jobs that happen at once.',
+      'Each task needs one responsible person, each final decision needs one person, and nobody should hold two jobs that happen at once.',
       'A list can name every task and still leave the media, the releases and the power unowned.',
       'Monitor engineering and a livestream run during the same show, so each needs its own person.',
     ],
@@ -314,9 +314,9 @@ export const PREPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
     control: ACTIVITY_CONTROL,
     changes: ACTIVITY_CHANGES,
     teaches: [
-      'The blocks every crew writes in: line check, changeovers, a break, verification and a backup.',
+      'A production day needs a block for each of these: line check, changeovers, a break, file verification and a backup.',
       'Channels and contingency are settled first: a day can’t run on channels or money it doesn’t have.',
-      'Omissions are cheap to fix on paper and ruinous on the day.',
+      'A missing block is cheap to fix on paper and very costly on the day.',
     ],
     tryThis: [
       'Two checks already pass: the day fits, and the recording is still in scope. Describe the backup in “How is the backup made and where does it go?”: a third turns ✓.',
@@ -326,14 +326,14 @@ export const PREPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
   'build-the-input-list': {
     intro: {
       learning: 'How an input list is made to fit the channels you have: stereo pairs, phantom matched to each source, DIs, and the click in a cue mix.',
-      start: 'Tap OPEN THE PLAN AND FIX IT and count the “Input list” channels against the system. Then add a cue mix that carries the click in “Performer cue mixes”.',
+      start: 'Tap OPEN THE PLAN AND FIX IT and compare the “Input list” channel count with the channels the system has. Then add a cue mix that carries the click in “Performer cue mixes”.',
     },
     seeing: activitySeeing(5, 'Build the input list', 'Music recording and Live performance or event projects'),
     control: ACTIVITY_CONTROL,
     changes: ACTIVITY_CHANGES,
     teaches: [
       'An input list fits when each stereo source has two channels, phantom matches the source, bass and acoustic pickups go through a DI, and the click is in a cue mix.',
-      'Every fix is a decision — what to sum, drop or route — not a purchase.',
+      'You fix the list by deciding what to sum (combine into one channel), drop or route. You don’t need to buy anything.',
       'A DI (direct box) turns an instrument’s output into a balanced, mic-level signal a console input can take.',
     ],
     tryThis: [
@@ -343,16 +343,16 @@ export const PREPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
   },
   'production-emergency': {
     intro: {
-      learning: 'Why a backup is the switch, the time and the person, not just spare equipment, and how a risk becomes an approved condition only when someone accepts it in writing.',
-      start: 'Read the brief and decide who should call continue or stop. Tap OPEN THE PLAN AND FIX IT, name that person and fill “What triggers each response?”.',
+      learning: 'Why spare equipment is not a backup until someone can switch to it in time, and how a risk becomes an approved condition only when someone accepts it in writing.',
+      start: 'Read the brief and choose who should decide whether to continue or stop. Tap OPEN THE PLAN AND FIX IT, name that person and fill “What triggers each response?”.',
     },
     seeing: activitySeeing(6, 'Production emergency', 'Live performance or event projects'),
     control: ACTIVITY_CONTROL,
     changes: ACTIVITY_CHANGES,
     teaches: [
-      'A backup is how you switch to it, how long that takes and who does it — not just spare equipment.',
+      'A backup needs more than spare equipment. The plan must say how you switch to it, how long that takes and who does it.',
       'An unresolved risk becomes an approved condition only when a named person accepts it in writing.',
-      'A contingency plan names the simplest version that still keeps the promise, such as the live recording.',
+      'A contingency plan names the simplest version of the production that still delivers what was promised, such as the live recording.',
     ],
     tryThis: [
       'Name who decides to continue or stop, and fill “What triggers each response?”: “A decision authority is named, with the triggers written down” turns ✓.',
@@ -364,15 +364,15 @@ export const PREPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
 export const PREPROD_PACKET_GUIDE: ScreenGuide = {
   intro: {
     learning: 'Why a planning document prints its own gaps and accepted conditions, and why a revision number tells everyone which copy is current.',
-    start: 'Read WHAT’S LEFT from the top and tap its first row to jump to that question. Then come back and check Revision, Prepared by and Status before you tap SHARE AS PDF.',
+    start: 'Read WHAT’S LEFT from the top and tap the first question or blocker to jump to it. Then come back and check Revision, Prepared by and Status before you tap SHARE AS PDF.',
   },
   seeing: [
     'The Production Packet: your whole plan as one document, headed by project, type and verdict.',
-    'WHAT’S LEFT lists open items by stage, blocked stages and blockers first. The PDF holds the title, verdict and all below SHARE AS PDF; the type and WHAT’S LEFT stay off it.',
-    'Then: Revision, Revision date, Prepared by, Status, any MUST BE RESOLVED BEFORE PROCEEDING and ACCEPTED CONDITIONS, and every stage’s answers.',
+    'WHAT’S LEFT lists open items by stage, blocked stages and blockers first. The PDF has the title, verdict and everything below SHARE AS PDF, not the type or WHAT’S LEFT.',
+    'Then come Revision, Revision date, Prepared by, Status, any MUST BE RESOLVED BEFORE PROCEEDING and ACCEPTED CONDITIONS, and every stage’s answers.',
   ],
   control: [
-    'Tap a WHAT’S LEFT row (BLOCKER, REQUIRED QUESTION or TO LOOK AT) to open that stage at that question, marked with an amber edge, or at its findings. NOT STARTED YET shows a stage’s rows.',
+    'Tap a WHAT’S LEFT row (BLOCKER, REQUIRED QUESTION or TO LOOK AT) to open its stage at that question, marked with an amber edge, or at the stage’s findings. Tap NOT STARTED YET to show that stage’s rows.',
     'Tap SHARE AS PDF to make the PDF and record the next revision number. Where printing isn’t available, the screen says so, and this page is then the whole packet.',
     `‹ goes back. ${CHIPS_LINE}`,
   ],

@@ -74,7 +74,7 @@ export const LESSON_08: ElectronicsLessonDef = {
     'Used as a volume control, a potentiometer is a voltage divider (two resistances that split a voltage between them). On a linear taper the resistance changes evenly as the knob turns. On a log taper, also called an audio taper, it changes slowly at first and quickly near the top. Tapers differ between parts; no one curve is standard.',
     'Every source has its own output resistance, and every input it feeds is a load. The two form a divider. A load equal to the source resistance gets half the voltage, 6.02 decibels down (−6.02 dB). A load ten times larger gets 0.9091 of it (−0.83 dB).',
     'Resistance is one number in ohms that does not change with frequency. Impedance is the total opposition a circuit gives to alternating current (AC), also in ohms: its resistance together with any opposition from capacitors and coils, which changes with frequency. Audio inputs and outputs are described by their impedance.',
-    'A dirty or worn wiper loses contact at some positions: the sound cuts out or crackles as the knob turns. The symptom alone does not say which repair is right.',
+    'A dirty or worn track makes the wiper lose contact at some positions: the sound cuts out or crackles as the knob turns. The symptom alone does not say which repair is right.',
   ],
   figure: {
     caption:
@@ -99,7 +99,7 @@ export const LESSON_08: ElectronicsLessonDef = {
     kind: 'simulator',
     unit: 'e08_loading',
     intro:
-      'This bench is a passive volume control: a test signal source, a potentiometer and a load. Turn the knob, change the taper, put in a fault, then take the potentiometer out and watch what the load alone does to the voltage. This bench has no POWER key: the test signal always runs, as a signal keeps running while you move a patch cable (a short cable that joins two pieces of equipment), so you change LOAD and SOURCE while it runs. On a bench with POWER, as in Lessons 2 to 5, parts change only with POWER OFF.',
+      'This bench is a passive volume control: a test signal source, a potentiometer and a load. Turn the knob, change the taper, put in a fault, then take the potentiometer out and watch what the load alone does to the voltage. This bench has no POWER key, so the test signal always runs and you change LOAD and SOURCE while it runs. It is like moving a patch cable (a short cable that joins two pieces of equipment) while a signal is playing. On a bench with POWER, as in Lessons 2 to 5, parts change only with POWER OFF.',
     controls: [
       {
         id: 'view',
@@ -123,19 +123,19 @@ export const LESSON_08: ElectronicsLessonDef = {
         id: 'wiper',
         label: 'WIPER',
         range: '0 to 100 % in 1 % steps',
-        note: 'Turns the volume control: where the wiper sits along the track. It acts only WITH POT.',
+        note: 'Turns the volume control: where the wiper sits along the track. It works only WITH POT.',
       },
       {
         id: 'taper',
         label: 'TAPER',
         range: 'LINEAR / LOG',
-        note: 'How the track’s resistance is spread over the turn of the knob. It acts only WITH POT.',
+        note: 'How the track’s resistance is spread over the turn of the knob. It works only WITH POT.',
       },
       {
         id: 'fault',
         label: 'FAULT',
         range: 'NONE / OPEN WIPER / DIRTY WIPER',
-        note: 'Puts a fault in the volume control. It acts only WITH POT.',
+        note: 'Puts a fault in the volume control. It works only WITH POT.',
       },
     ],
     states: [
@@ -167,7 +167,7 @@ export const LESSON_08: ElectronicsLessonDef = {
         id: 'e08_open_wiper_unloaded',
         label: 'Open wiper, no load',
         caption:
-          'The wiper no longer touches the track, so the output is connected to nothing. A point connected to nothing has no defined voltage, so OUT shows no reading at all, not 0 V. A real meter touched there reads about 0 V or a wandering hum, because the meter itself becomes the load.',
+          'The wiper no longer touches the track, so the output is connected to nothing. A point connected to nothing has no defined voltage, so OUT shows no reading at all, not 0 V. A real meter touched there becomes the load itself, so it shows about 0 V, or a small voltage that wanders because of hum.',
       },
       {
         id: 'e08_open_wiper_loaded',
@@ -179,7 +179,7 @@ export const LESSON_08: ElectronicsLessonDef = {
         id: 'e08_dirty_wiper',
         label: 'Dirty wiper',
         caption:
-          'The shaded bands on the taper graph are the dirty spots on the track. Here the wiper is outside them and OUT reads normally. Drag WIPER into a band and OUT drops out: as sound, that is the crackle or cut you hear as the knob turns.',
+          'The shaded bands on the taper graph are the dirty spots on the track. Here the wiper is outside them and OUT reads normally. Drag WIPER into a band and OUT drops out. In a real volume control, you hear that as a crackle or a cut as the knob turns.',
       },
       {
         id: 'e08_dirty_dropout',
@@ -197,7 +197,7 @@ export const LESSON_08: ElectronicsLessonDef = {
         id: 'e08_direct_low_source',
         label: 'Direct, SOURCE LOW with a load',
         caption:
-          'SOURCE LOW has 0 Ω of its own, so nothing is lost inside the source: OUT reads the full 1 V with any LOAD, RATIO 1, LEVEL 0.00 dB.',
+          'SOURCE LOW has 0 Ω of its own, so nothing is lost inside the source. With any LOAD, OUT reads the full 1 V: RATIO 1, LEVEL 0.00 dB.',
       },
       {
         id: 'e08_matching',
@@ -209,7 +209,7 @@ export const LESSON_08: ElectronicsLessonDef = {
         id: 'e08_bridging',
         label: '10 kΩ source into a 100 kΩ load',
         caption:
-          'OUT reads 909.1 mV: RATIO 0.9091, LEVEL −0.83 dB. A load ten times the source resistance loses little. A load much larger than the source resistance is called bridging.',
+          'OUT reads 909.1 mV: RATIO 0.9091, LEVEL −0.83 dB. With a load ten times the source resistance, little voltage is lost. Using a load much larger than the source resistance is called bridging.',
       },
     ],
   },
@@ -244,17 +244,17 @@ export const LESSON_08: ElectronicsLessonDef = {
         {
           id: 'a_replace',
           text: 'The track is worn through, so the whole potentiometer must be replaced.',
-          why: 'A worn track is one possible cause, but a dirty track or a cracked joint at a terminal makes the same sound. The symptom alone does not pick the repair.',
+          why: 'A worn track is one possible cause, but a dirty track or a cracked solder joint at a terminal makes the same sound. The symptom alone does not pick the repair.',
         },
         {
           id: 'b_clean',
           text: 'The track is dirty, so cleaning it is the only repair it needs.',
-          why: 'Dirt is one possible cause, but a worn track or a cracked joint at a terminal makes the same sound. The symptom alone does not pick the repair.',
+          why: 'Dirt is one possible cause, but a worn track or a cracked solder joint at a terminal makes the same sound. The symptom alone does not pick the repair.',
         },
         {
           id: 'c_contact',
           text: 'Contact is lost somewhere; find the cause before picking a repair.',
-          why: 'Right. The sound tells you contact comes and goes. A dirty track, a worn track and a cracked joint can all sound like this, so the cause has to be found before a repair is chosen.',
+          why: 'Right. The sound tells you contact comes and goes. A dirty track, a worn track and a cracked solder joint can all sound like this, so the cause has to be found before a repair is chosen.',
         },
       ],
       correctId: 'c_contact',
@@ -284,7 +284,7 @@ export const LESSON_08: ElectronicsLessonDef = {
   ],
   checkUnit: 'e08_check',
   takeaway:
-    'A source and the input it feeds always form a divider, so an input much larger than the source’s own resistance loses little voltage. A potentiometer is a divider you can turn, and a load across it changes how it behaves.',
+    'A source and the input it feeds always form a divider, so little voltage is lost when the input’s resistance is much larger than the source’s own. A potentiometer is a divider you can turn, and a load across it changes how it behaves.',
   glossary: ['Resistance', 'Impedance', 'Voltage divider', 'Voltage', 'Attenuation', 'Decibel'],
   details: [
     {
@@ -297,8 +297,8 @@ export const LESSON_08: ElectronicsLessonDef = {
     {
       title: 'A load changes the taper',
       body: [
-        'With WIPER at 50 % on the 10 kΩ linear track, the lower half of the track is 5 kΩ. A 10 kΩ load across it makes 3.333 kΩ together, so the output falls from 0.5 to 0.4 of the input (−7.96 dB).',
-        'So a volume control is drawn with the load it feeds: the same knob turns differently into a different input.',
+        'With WIPER at 50 % on the 10 kΩ linear track, the lower half of the track is 5 kΩ. With a 10 kΩ load across it, the two together make 3.333 kΩ, so the output falls from 0.5 to 0.4 of the input (−7.96 dB).',
+        'That is why a volume control is drawn with the load it feeds: the same knob changes the level differently when it feeds a different input.',
       ],
     },
     {
@@ -340,7 +340,7 @@ export const LESSON_08: ElectronicsLessonDef = {
     {
       id: 't_circuit_keys',
       anchor: ['ew.08.view', 'ew.08.source', 'ew.08.load'],
-      says: 'VIEW shows the circuit WITH POT or DIRECT, the source wired straight to the load. SOURCE sets the source’s own resistance, LOW or 10 kΩ (kilohms). LOAD picks the input it feeds.',
+      says: 'VIEW shows the circuit WITH POT or DIRECT, the source wired straight to the load. SOURCE sets the source’s own resistance, LOW or 10 kΩ (kilohms). LOAD picks the input the signal feeds.',
     },
   ],
   introduces: ['drawing', 'key', 'readouts', 'view', 'source', 'load', 'wiper', 'taper', 'fault'],
@@ -357,8 +357,8 @@ export const LESSON_08: ElectronicsLessonDef = {
       id: 'taper_log',
       anchor: ['ew.08.taper', 'ew.08.drawing', 'ew.08.readouts'],
       do: 'Tap TAPER and pick LOG.',
-      notice: 'At WIPER 50 %, OUT drops from 500 mV on LINEAR to 100 mV on LOG, about one tenth of the 1 V source. The LOG curve is an illustration: real parts follow different curves.',
-      why: 'Hearing judges loudness by ratios. A log taper keeps the level low through the first part of the turn, so the change in loudness is spread more evenly across the knob.',
+      notice: 'At WIPER 50 %, OUT drops from 500 mV on LINEAR to 100 mV on LOG, one tenth of the 1 V source. The LOG curve is an illustration: real parts follow different curves.',
+      why: 'Hearing judges loudness by ratios. A log taper keeps the level low through the first part of the turn, so the change in loudness is spread more evenly across the turn of the knob.',
       target: { control: 'taper', value: 'log' },
     },
     {
@@ -373,8 +373,8 @@ export const LESSON_08: ElectronicsLessonDef = {
       id: 'dirty_spot',
       anchor: ['ew.08.wiper', 'ew.08.drawing', 'ew.08.readouts'],
       do: 'Drag the WIPER slider to 47 %.',
-      notice: 'OUT shows no reading: at WIPER 47 % the wiper sits on a dirty spot, a shaded band on the graph, and loses contact. As sound, that is the crackle or cut you hear as the knob turns.',
-      why: 'A dirty track, a worn track or a cracked joint at a terminal can all make this same sound. The sound alone does not tell which one it is, or which repair is right.',
+      notice: 'OUT shows no reading: at WIPER 47 % the wiper sits on a dirty spot, a shaded band on the graph, and loses contact. In a real volume control, you hear that as a crackle or a cut as the knob turns.',
+      why: 'A dirty track, a worn track or a cracked solder joint at a terminal can all make this same sound. The sound alone does not tell which one it is, or which repair is right.',
       target: { control: 'wiper', value: '47' },
     },
     {
@@ -398,22 +398,22 @@ export const LESSON_08: ElectronicsLessonDef = {
       anchor: ['ew.08.load', 'ew.08.readouts'],
       do: 'Tap LOAD and pick 10 kΩ.',
       notice: 'OUT reads 500 mV: RATIO 0.5, LEVEL −6.02 dB. The source’s 10 kΩ and the 10 kΩ load split the 1 V equally.',
-      why: 'The source resistance and the load form a voltage divider. Equal values, called matching, leave the load only half the voltage.',
+      why: 'The source resistance and the load form a voltage divider. Making the two values equal is called matching, and it leaves the load only half the voltage.',
       target: { control: 'load', value: 'r10k' },
     },
     {
       id: 'load_100k',
       anchor: ['ew.08.load', 'ew.08.readouts'],
       do: 'Tap LOAD and pick 100 kΩ.',
-      notice: 'OUT reads 909.1 mV: RATIO 0.9091, LEVEL −0.83 dB, against 500 mV with LOAD 10 kΩ. A load ten times the source resistance loses little.',
-      why: 'Audio line inputs are built this way, called bridging: their input impedance (the opposition to an alternating signal, in ohms) is many times the output impedance of the source feeding them, so very little voltage is lost.',
+      notice: 'OUT reads 909.1 mV: RATIO 0.9091, LEVEL −0.83 dB, against 500 mV with LOAD 10 kΩ. With a load ten times the source resistance, little voltage is lost.',
+      why: 'Audio line inputs are built this way, which is called bridging: their input impedance (the opposition to an alternating signal, in ohms) is many times the output impedance of the source feeding them, so very little voltage is lost.',
       target: { control: 'load', value: 'r100k' },
     },
   ],
   task: [
     {
       id: 'e08_t1',
-      text: 'With VIEW WITH POT, SOURCE LOW, LOAD OPEN and FAULT NONE, set WIPER to 50 % on TAPER LINEAR and on TAPER LOG. OUT reads 500 mV on LINEAR and about one tenth of the 1 V source on LOG.',
+      text: 'With VIEW set to WITH POT, SOURCE LOW, LOAD OPEN and FAULT NONE, set WIPER to 50 % on TAPER LINEAR and on TAPER LOG. OUT reads 500 mV on LINEAR and 100 mV on LOG, one tenth of the 1 V source.',
       proof: ['e08_pot_linear_half', 'e08_pot_log_half'],
     },
     {
@@ -423,12 +423,12 @@ export const LESSON_08: ElectronicsLessonDef = {
     },
     {
       id: 'e08_t3',
-      text: 'With VIEW WITH POT, tap FAULT and pick DIRTY WIPER. Drag WIPER into a shaded band on the graph, for example 47 %: OUT shows no reading.',
+      text: 'With VIEW set to WITH POT, tap FAULT and pick DIRTY WIPER. Drag WIPER into a shaded band on the graph, for example 47 %: OUT shows no reading.',
       proof: ['e08_dirty_dropout'],
     },
     {
       id: 'e08_t4',
-      text: 'With VIEW WITH POT, SOURCE LOW, TAPER LINEAR, WIPER 50 % and FAULT NONE, set LOAD to 10 kΩ: OUT falls from 500 mV with LOAD OPEN to 400 mV.',
+      text: 'With VIEW set to WITH POT, SOURCE LOW, TAPER LINEAR, WIPER 50 % and FAULT NONE, set LOAD to 10 kΩ: OUT falls from 500 mV with LOAD OPEN to 400 mV.',
       proof: ['e08_pot_loaded'],
     },
   ],

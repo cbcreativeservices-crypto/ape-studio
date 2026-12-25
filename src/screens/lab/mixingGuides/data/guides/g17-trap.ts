@@ -9,18 +9,18 @@ export const GUIDE: MixingGuide = {
   "id": "trap",
   "num": 17,
   "title": "Trap",
-  "expects": "Its job is physical: to shake a car, a club or an arena with sub-bass while the rapper’s cadence and persona sit on top.",
+  "expects": "Trap’s job is physical: to shake a car, a club or an arena with sub-bass while the rapper’s cadence and persona sit on top.",
   "glance": {
     "origin": "Atlanta, Georgia, late 1990s–early 2000s (Shawty Redd, DJ Toomp, Zaytoven; T.I., Young Jeezy, Gucci Mane); global mainstream from the 2010s, with melodic trap (late 2010s) and rage (c. 2018–2021) as major offshoots",
     "tempo": "130–160 BPM felt in half time (65–80 BPM); rage often 150–170",
     "ensemble": "Solo rapper or duo/trio + hype man/backup vocalist, DJ or playback rig; occasionally a live drummer or keys player",
     "priority": "The 808–kick relationship: a pitched, sustained sub that rattles car trunks without swallowing the kick or the vocal",
-    "liveSpl": "100–104 dBA LAeq,15min; 120–130 dBC at arena scale; C-minus-A often 20–25 dB",
+    "liveSpl": "100–104 dBA LAeq,15min; 120–130 dBC at arena scale; dBC often 20–25 dB above dBA",
     "studioLoudness": "Masters commonly −8 to −5 LUFS-I (rage and club cuts the loudest); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Trap began as street reportage from Atlanta’s “trap houses” and became the dominant sound of global rap. Its job is physical: to shake a car, a club or an arena with sub-bass while the rapper’s cadence and persona sit on top. Melodic trap (Future, Young Thug, Lil Baby, Gunna, Juice WRLD) shifts the emphasis to sung, pitch-processed hooks and mood; rage (Playboi Carti, Lil Uzi Vert, Trippie Redd, Ken Carson, Yeat) turns the show into a mosh pit, with distorted, stereo-wide synth leads and crowd chants. Audiences know the records intimately, usually from phones, earbuds and car systems. Listeners notice at once when the 808 is weak or missing on small speakers, its notes do not read as pitches, the hi-hat rolls are dull, the vocal sounds dry and untuned when the record is tuned, or the hook drop does not hit harder than the verse."
+      "text": "Trap began as street reportage from Atlanta’s “trap houses” and became the dominant sound of global rap. Trap’s job is physical: to shake a car, a club or an arena with sub-bass while the rapper’s cadence and persona sit on top. Melodic trap (Future, Young Thug, Lil Baby, Gunna, Juice WRLD) shifts the emphasis to sung, pitch-processed hooks and mood; rage (Playboi Carti, Lil Uzi Vert, Trippie Redd, Ken Carson, Yeat) turns the show into a mosh pit, with distorted, stereo-wide synth leads and crowd chants. Audiences know the records intimately, usually from phones, earbuds and car systems. Listeners notice at once when the 808 is weak or missing on small speakers, its notes have no clear pitch, the hi-hat rolls are dull, the vocal sounds dry and untuned when the record is tuned, or the hook drop does not hit harder than the verse."
     }
   ],
   "instruments": [
@@ -41,7 +41,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Hi-hats:",
-      "text": "1/16 patterns with rolls at 1/32, 1/64 and triplet (1/16T, 1/8T) values, pitch-shifted rolls and open-hat accents. They carry the felt speed.",
+      "text": "1/16 patterns with rolls at 1/32, 1/64 and triplet (1/16T, 1/8T) values, pitch-shifted rolls and open-hat accents. They set how fast the beat feels.",
       "bullet": true
     },
     {
@@ -56,12 +56,12 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "On stage: lead rapper, often a hype man or second vocalist, and a DJ who runs stems or instrumentals (sometimes with the lead vocal track ducked or muted). Large tours add a live drummer triggering samples or a keyboardist. Arrangements are sparse by design: 808 and kick own the bottom, hats and snare the rhythm, one or two melodic loops the harmony, and the vocal the midrange. A typical record is intro (filtered loop, producer tag) → hook → verse → hook. Drops come from muting the 808 or drums for half a bar and slamming them back in. Rage tracks loop a single synth lead across the whole song and lean on beat switches."
+      "text": "On stage: lead rapper, often a hype man or second vocalist, and a DJ who runs stems or instrumentals (sometimes with the lead vocal track ducked or muted). Large tours add a live drummer triggering samples or a keyboardist. Arrangements are sparse by design: the 808 and kick fill the low end, the hats and snare carry the rhythm, one or two melodic loops give the harmony, and the vocal takes the midrange. A typical record runs from an intro (filtered loop, producer tag) to a hook, then a verse, then the hook again. Drops come from muting the 808 or drums for half a bar and slamming them back in. Rage tracks loop a single synth lead across the whole song and lean on beat switches."
     }
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics are small and arrangement-driven: mutes, filter sweeps and 808 drop-outs rather than performance swells. Masters are dense, with crest factors often 6–8 dB. Micro-dynamics matter more: the kick transient must survive the 808, and the hats must stay crisp. Bring incoming track levels well down to leave headroom, and don’t trade the song’s dynamics for a louder 808. Live, keep 6–10 dB of headroom so drops can hit; the DJ often supplies the dynamics by cutting the music for crowd sing-alongs."
+      "text": "Macro-dynamics (level changes between sections) are small and come from the arrangement: mutes, filter sweeps and 808 drop-outs rather than performance swells. Masters are dense, with crest factors (the gap between peak and average level) often 6–8 dB. Micro-dynamics (the quick changes inside each hit) matter more: the kick transient must survive the 808, and the hats must stay crisp. Bring incoming track levels well down to leave headroom, and don’t trade the song’s dynamics for a louder 808. Live, keep 6–10 dB of headroom so drops can hit; the DJ often supplies the dynamics by cutting the music for crowd sing-alongs."
     }
   ],
   "balance": [
@@ -136,7 +136,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–30 ms / 50–100 ms",
         "gainReduction": "2–4 dB",
-        "notes": "Evens notes across pitches; slow attack keeps the knock"
+        "notes": "Evens out the level from note to note; slow attack keeps the knock"
       },
       {
         "source": "808 (sidechain from kick)",
@@ -236,7 +236,7 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Short reverb / sample delay",
         "appliedTo": "Hats, snare",
-        "setting": "0.3–0.6 s; 5–15 ms one side for width",
+        "setting": "0.3–0.6 s decay, or 5–15 ms delay on one side for width",
         "amount": "Subtle"
       },
       {
@@ -256,17 +256,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The vocal is as loud as the 808 and dead center, dense and bright, with consonants cutting through the hats. Pitch correction is an instrument, not a fix: artists usually track while hearing real-time pitch correction, so the mix must match what they performed to. Find out the key and the settings used in the session. Leads are often stacked with a tight double (6–10 dB under) and ad-libs panned wide, more compressed and sometimes pitched or filtered. Melodic trap wants smoother, warmer tone and longer ambience; rage tolerates grit, distortion and screamed lines. Line-by-line punch-ins are common; check for level jumps between takes. Live, rappers cup mics and move constantly: use a robust wireless dynamic, a high-pass at 100–150 Hz, a dynamic EQ to tame 150–300 Hz when cupped, a gate or expander against PA and crowd bleed, and run a live pitch-correction insert when the artist relies on it. Many acts perform over a vocal-guide stem; agree with the DJ on how much guide vocal stays in."
+      "text": "The vocal is as loud as the 808 and dead center, dense and bright, with consonants cutting through the hats. Pitch correction is part of the sound here. Artists usually record while hearing it in real time, so the mix must match what they performed to. Find out the key and the settings used in the session. Leads are often stacked with a tight double (6–10 dB under). Ad-libs are panned wide, more compressed and sometimes pitched or filtered. Melodic trap wants a smoother, warmer tone and longer ambience; rage tolerates grit, distortion and screamed lines. Line-by-line punch-ins are common; check for level jumps between takes. Live, rappers cup mics and move constantly: use a robust wireless dynamic mic, a high-pass at 100–150 Hz, a dynamic EQ to tame 150–300 Hz when the mic is cupped, and a gate or expander against PA and crowd bleed. Run a live pitch-correction insert when the artist relies on it. Many acts perform over a vocal-guide stem; agree with the DJ on how much guide vocal stays in."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Trap shows are among the loudest in the low end. Club shows run around 100–103 dBA LAeq,15min with 118–125 dBC; arena shows can reach around 130 dBC at FOH, with huge sub arrays (from about 20 double-18 subs to more than 60 in two rows). A C-minus-A gap of 20–25 dB is common and signals heavy sub energy that the A-weighted reading does not show. NIOSH advises no more than about 15 minutes a day at 100 dBA; mosh-pit crowds stand near subs, so manage sub levels near the barricade and offer earplugs. Cardioid or end-fired sub arrays keep the stage and vocal mics clear."
+      "text": "Trap shows are among the loudest in the low end. Club shows run around 100–103 dBA LAeq,15min with 118–125 dBC; arena shows can reach around 130 dBC at FOH, with huge sub arrays (from about 20 double-18 subs to more than 60 in two rows). The dBC reading is often 20–25 dB above the dBA reading, a sign of heavy sub energy that the A-weighted reading does not show. NIOSH advises no more than about 15 minutes a day at 100 dBA; mosh-pit crowds stand near subs, so manage sub levels near the barricade and offer earplugs. Cardioid or end-fired sub arrays help keep low end off the stage and out of the vocal mics."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Trap masters are among the loudest in pop: −8 to −6 LUFS-I is typical, with rage cuts sometimes near −5. Most streaming services normalize to about −14 LUFS, some to −16; keep true peak below −2 dBTP for masters louder than −14. Because loudness costs punch after normalization, many engineers favor clipping over heavy limiting and keep enough crest factor that the kick still snaps. Check the 808 on phone speakers, earbuds and a car system."
+      "text": "Trap masters are among the loudest in pop: −8 to −6 LUFS-I is typical, with rage cuts sometimes near −5. Most streaming services normalize to about −14 LUFS, some to −16; keep true peak below −2 dBTP for masters louder than −14. Because a very loud master has less punch once it is turned down, many engineers favor clipping over heavy limiting and keep enough crest factor that the kick still snaps. Check the 808 on phone speakers, earbuds and a car system."
     }
   ],
   "liveStudio": {
@@ -293,7 +293,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Space",
-        "live": "Carve 2–4 kHz in the playback keyed from the vocal",
+        "live": "Carve 2–4 kHz in the playback, keyed from the vocal",
         "studio": "Dark ducked reverbs, tempo throws automated per line"
       },
       {
@@ -319,7 +319,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t let the kick and 808 fundamental sit on the same frequency; tune, shorten or duck one.",
+      "text": "Don’t let the kick and 808 fundamentals sit on the same frequency; tune, shorten or duck one.",
       "bullet": true
     },
     {
@@ -331,7 +331,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Live, ask for stems rather than a stereo two-track, so you can control 808 and vocal guide separately.",
+      "text": "Live, ask for stems rather than a stereo two-track, so you can control the 808 and the vocal guide separately.",
       "bullet": true
     }
   ],

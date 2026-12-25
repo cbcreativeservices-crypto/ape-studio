@@ -45,7 +45,7 @@ function m1NameTheBand(level: number, rng: Rng, subBassOk: boolean): EarTrial {
     reveal:
       `${hzLabel(freq)} sine, 1.5 s.` +
       (makeup > 0
-        ? ` Low tones get +${makeup.toFixed(1)} dB makeup here — an equal-loudness approximation, not a calibration.`
+        ? ` This low tone gets +${makeup.toFixed(1)} dB makeup so that it sounds about as loud as higher tones — a rough match, not a calibrated level.`
         : ''),
     seeIt: {
       kind: 'spectrum',
@@ -110,11 +110,11 @@ export const M1_FREQUENCY: EarModule = {
   id: 'frequency',
   num: '1',
   title: 'Frequency Recognition',
-  blurb: 'Name pure tones on the ISO third-octave grid — the ear-training bedrock.',
+  blurb: 'Name the frequency of pure tones on the third-octave grid that EQs and analyzers use. This is the base skill of ear training.',
   phones: 'recommended',
   playbackNote: 'Phone speakers lose most of the low end: 63–80 Hz is absent, and tones up to about 200 Hz are weak. Use headphones, volume turned down first, for the low trials.',
   // NEW COPY
-  listenFor: 'Anchor 1 kHz in your head first. Below it tones gain weight, then boom; above it, edge, then sizzle.',
+  listenFor: 'Fix 1 kHz in your head first. Below it, tones sound heavier, then boomy. Above it, they sound edgy, then sizzly.',
   levels: 4,
   levelNames: ['Octave centers', 'Every other third-octave', 'Third-octave, neighbor = half credit', 'Third-octave, exact'], // NEW COPY (L3)
   hasSubBassTrials: true,
@@ -186,9 +186,9 @@ export const M2_EQ: EarModule = {
   id: 'eq',
   num: '2',
   title: 'EQ Recognition',
-  blurb: 'A/B one EQ move on the same source — name the frequency, direction, and amount.',
+  blurb: 'Compare A and B: the same source, with one EQ move on B. Name the frequency, direction, and amount.',
   phones: 'recommended',
-  playbackNote: 'Low-shelf trials need real low-frequency extension.',
+  playbackNote: 'Low-shelf trials need speakers or headphones with real bass.',
   // NEW COPY
   listenFor: 'Play A, then B, then A again. Ask what B has MORE of (boost) or LESS of (cut) — never which is louder; they are level-matched.',
   levels: 4,
@@ -296,7 +296,7 @@ export const M3_BAND: EarModule = {
   id: 'band',
   num: '3',
   title: 'Band Identification',
-  blurb: 'Hear which of the 8 named bands an EQ move landed in — mixing vocabulary.',
+  blurb: 'Hear which of the 8 named bands an EQ move landed in, and learn the band names engineers use.',
   phones: 'recommended',
   // The trials were never marked (owner ruling 2026-12-02, labsSound): the note says only what is true.
   playbackNote: 'Phone speakers can’t play Sub Bass, and Air is hard to hear on them. You can choose to skip sub-bass trials.',
@@ -381,7 +381,7 @@ const M4_TRUTH: Record<M4Kind, string> = {
   white: 'White noise — flat energy per Hz.',
   pink: 'Pink noise — −3 dB per octave, equal energy per octave.',
   brown: 'Brown noise — about −6 dB per octave, all rumble.',
-  sine: 'Sine — one partial, nothing else.',
+  sine: 'Sine — one frequency and nothing else.',
   square: 'Square — odd harmonics, hollow and buzzy.',
   saw: 'Sawtooth — every harmonic, bright and brassy.',
   triangle: 'Triangle — odd harmonics falling fast, soft and flute-like.',
@@ -402,13 +402,13 @@ export const M4_NOISE: EarModule = {
   id: 'noise',
   num: '4',
   title: 'Noise & Waveform ID',
-  blurb: 'White, pink, brown — sine, square, saw, triangle. Learn the seven basic colors of sound.',
+  blurb: 'White, pink and brown noise; sine, square, saw and triangle waves. Learn to tell all seven apart.',
   phones: 'any',
-  playbackNote: 'Spectral slopes mostly survive small speakers, but brown noise loses its rumble there. Headphones at a low volume help.',
+  playbackNote: 'You can still tell most of these sounds apart on small speakers, but brown noise loses its rumble there. Headphones at a low volume help.',
   // NEW COPY
-  listenFor: 'Noise: how much rumble versus hiss — flat, tilted, or all rumble. Tones: hollow (square), buzzy (saw), or soft (triangle)?',
+  listenFor: 'Noise: is it mostly hiss (white), balanced (pink), or all rumble (brown)? Tones: is it pure (sine), hollow (square), buzzy (saw), or soft (triangle)?',
   levels: 3,
-  levelNames: ['Noises vs tones, separated', 'All 7 mixed', 'Short clips + which-is-pink pairs'],
+  levelNames: ['Noises vs tones, separated', 'All 7 mixed', 'Short clips + “which is pink?” pairs'],
   makeTrial: (level, seed) => {
     const rng = rngFor(seed);
     const seconds = level >= 3 ? 0.8 : 1.2;
@@ -451,8 +451,8 @@ export const M4_NOISE: EarModule = {
         slopeGuides: kind === 'white' || kind === 'pink' || kind === 'brown',
         caption:
           kind === 'white' || kind === 'pink' || kind === 'brown'
-            ? 'Noise is a slope: flat / −3 / −6 dB per octave — the dashed guides show all three, the trace follows one.' // NEW COPY
-            : 'Tones are harmonic stacks — the pattern of partials is the timbre.',
+            ? 'Each noise color has its own slope: flat, −3 or −6 dB per octave. The dashed guides show all three, and the trace follows one of them.' // NEW COPY
+            : 'Each peak is a harmonic. The number and strength of the harmonics give the wave its timbre (tone color).',
       },
     };
   },

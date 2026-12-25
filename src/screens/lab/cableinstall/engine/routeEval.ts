@@ -69,7 +69,7 @@ export function evaluateRoute(option: CiRouteOption): CiRouteVerdict {
   const over = Math.max(0, option.relLength - 1.5);
   if (over > 0) {
     dims.workmanship = clamp100((dims.workmanship ?? 100) - over * 20);
-    notes.push('Longer than needed — extra cable is cost and congestion, though not a defect by itself.');
+    notes.push('Longer than needed — extra cable adds cost and congestion, though it is not a defect by itself.');
   }
 
   return { dims, overallNotes: notes, ruleIds };

@@ -214,23 +214,22 @@ export function Mod5ClassD() {
                 Think of a light switch flicked on and off so fast the lamp only looks dimmed: how long it stays ON sets the
                 brightness. Class D does that to audio: a fast on/off pattern whose{' '}
                 <Text style={{ color: colors.gold }}>average</Text> follows the waveform; a filter keeps the average and
-                throws the switching away. It is not digital, and not a bigger Class C.
+                throws the switching away. Class D is not digital, and it is not a larger version of Class C.
               </Body>
 
               <SectionTitle>1 · MODULATION (PWM)</SectionTitle>
               <Body>
-                The comparator holds the audio against a much faster triangle carrier: audio above carrier → switch high;
-                below → switch low. As the audio rises the pulses widen, and as it falls they narrow; louder audio swings the widths further. Pulse-width modulation is the classic example, not the
+                A comparator (a circuit that checks which of two signals is higher) compares the audio with a much faster triangle wave, the carrier. When the audio is above the carrier, the switch goes high. When it is below, the switch goes low. As the audio rises the pulses widen, and as it falls they narrow; louder audio makes the widths change more. Pulse-width modulation is the classic example, not the
                 only Class D method.
               </Body>
-              <Text style={styles.note}>Switching rate reduced for visual demonstration — real carriers run at hundreds of kilohertz. Input panel: audio (cyan) against the carrier (amber dashed).</Text>
+              <Text style={styles.note}>The switching is slowed down here so you can see it. Real carriers run at hundreds of kilohertz. The input panel shows the audio (cyan) against the carrier (dashed amber).</Text>
               <Card tone="accent">
                 <Body>
                   {view === 'raw'
-                    ? `Only two levels exist here: +rail and −rail. The audio is hidden in the WIDTHS: the high side is on ≈${Math.round(dutyAtTrough * 100)}% of each period at the trough and ≈${Math.round(dutyAtPeak * 100)}% at the peak. Averaged over a whole audio cycle the duty is 50% at any level — the same as silence — so that long average carries no audio; the short-term average, swinging with the widths, is the audio.`
+                    ? `Only two levels exist here: +rail and −rail. The audio is hidden in the WIDTHS: the high side is on ≈${Math.round(dutyAtTrough * 100)}% of each period at the trough and ≈${Math.round(dutyAtPeak * 100)}% at the peak. Averaged over a whole audio cycle, the high side is on 50% of the time at any level, the same as with silence, so that long average carries no audio. The audio is in the short-term average, which rises and falls with the widths.`
                     : view === 'filter'
-                      ? 'The low-pass filter averages the pulses. Where pulses are wide the average is high; where narrow, low. The bright trace is what the loudspeaker gets.'
-                      : 'What remains after the filter: the audio waveform, following the input. This — never the raw switching — is what reaches the loudspeaker.'}
+                      ? 'The low-pass filter averages the pulses. Where the pulses are wide, the average is high; where they are narrow, it is low. The bright trace is what the loudspeaker gets.'
+                      : 'What remains after the filter is the audio waveform, following the input. This is what reaches the loudspeaker, never the raw switching.'}
                 </Body>
               </Card>
               <Card>
@@ -259,7 +258,7 @@ export function Mod5ClassD() {
             <>
               <SectionTitle>2 · THE SWITCHING STAGE</SectionTitle>
               <Body>
-                The high-side device connects the node to +rail, the low-side to −rail. They must never conduct at the same
+                The high-side device connects the node (the point between the two devices) to +rail, and the low-side device connects it to −rail. They must never conduct at the same
                 time — that would short the rails through both devices.
               </Body>
               <LearnMore title="DEAD TIME">
@@ -276,7 +275,7 @@ export function Mod5ClassD() {
               <Card>
                 <HonestyBadge label="Illustrative loss breakdown at this level — not measured" />
                 <Text style={styles.effBig}>{Math.round(sim.efficiencyPct)}% to the load · {Math.round(lossW)}% lost as heat</Text>
-                <Text style={styles.note}>Drag the input level down and watch the split move: at low output the fixed losses are most of what the supply pays for.</Text>
+                <Text style={styles.note}>Drag the input level down and watch the split move: at a low level, the fixed losses take a bigger share of the supply’s power.</Text>
                 {LOSSES.map((l) => (
                   <View key={l.label} style={styles.lossRow}>
                     <Text style={styles.lossLabel}>{l.label}</Text>

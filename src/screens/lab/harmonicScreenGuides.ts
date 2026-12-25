@@ -45,32 +45,32 @@ export const HARMONIC_SCREEN_GUIDES: Record<HarmonicScreenId, ScreenGuide> = {
   // ── EXPLORE · ANALYTIC MODEL ──────────────────────────────────────────────
   explore: {
     intro: {
-      learning: 'Why timbre is a harmonic recipe: which whole-number multiples of the fundamental are present and how strong, and why the ear follows levels far more than phase.',
+      learning: 'Why timbre (tone color) is a harmonic recipe: which whole-number multiples of the fundamental are present, how strong each is, and why the ear notices levels far more than phase.',
       // A first step that needs no sound (novice audit 2026-11-14), then the sound.
       // HAR-04 (owner 2026-11-15, "build waves 1 thru 3"): the lab opens on SINE; build a sound by hand first.
-      start: 'Drag stem H3 up: a second band lights and the wave changes shape. Then tap ▶ to hear it, and tap MEASURE to read THD rise from 0 %.',
+      start: 'Drag stem H3 up: a second band lights and the wave changes shape. Then tap ▶ to hear it, and tap MEASURE to see how far THD has risen from 0 %.',
     },
     seeing: [
-      'Frequency runs up. Each harmonic is a band, brighter and wider when louder. Left labels: harmonic, Hz, note, cents (1: 100 G2 +35¢).',
-      'On LOG ♪ a piano runs up the right; keys under a harmonic glow amber. Below: the summed wave, three cycles.',
+      'Frequency rises upward. Each harmonic is a band, brighter and wider when louder. The left labels show number, Hz, note and cents.',
+      'On LOG ♪ a piano keyboard is on the right; keys under a harmonic glow amber. Below: the summed wave, three cycles.',
       'Readouts: F0; MEASURE adds THD (overtones against the fundamental, %), CREST (peak against RMS level, dB), SLOPE (dB per octave). Drawn from the math, not measured.',
     ],
     control: [
       'Tap ▶ in the header to hear the harmonics as drawn; ■ stops. Slide F0 to move the fundamental from 60 to 300 Hz.',
-      'PRESET: SINE, SQUARE, TRIANGLE, SAW, PULSE and four distortion recipes, SYM CLIP, ASYM CLIP, SOFT SAT and HARD CLIP. RESTORE PRESET undoes edits; MEASURE adds THD, CREST and SLOPE; THD CALC shows the math.',
-      'AXIS: LOG ♪ (equal height per octave) or LIN (equal Hz). MODE: ANALYTIC MODEL or REAL SIGNAL (your mic, live).',
+      'PRESET: SINE, SQUARE, TRIANGLE, SAW, PULSE and four distortion recipes (SYM CLIP, ASYM CLIP, SOFT SAT and HARD CLIP). RESTORE PRESET undoes edits; MEASURE adds THD, CREST and SLOPE; THD CALC shows the math.',
+      'AXIS: equal height per octave (LOG ♪) or per Hz (LIN). MODE: ANALYTIC MODEL or REAL SIGNAL (your mic, live).',
       'Under the display each stem H1–H12 is one harmonic’s level: drag it up or down, tap for its card and ▶ SOLO; double-tap to reset; long-press for phase, POLARITY +180° and MUTE. In LAB NOTES: GROUPS & OVERLAYS, SOLO or MUTE ODD and EVEN, NORMALIZE, SNAPSHOT A, A/B GHOST.',
     ],
     changes: [
       'Harmonics are whole-number multiples of F0. The display rescales with F0, so bands stay put while their labels and lit keys change.',
-      'A preset or stem drag changes the balance, the timbre; THD, CREST, SLOPE and the wave follow.',
+      'A new preset or stem level changes the harmonics, and so the timbre; THD, CREST, SLOPE and the wave follow.',
       'Phase shifts a harmonic in time: the wave and CREST change; levels and THD don’t.',
-      'LIN spaces harmonics evenly; LOG ♪ crowds them upward, since intervals shrink up the series.',
+      'LIN spaces harmonics evenly; LOG ♪ crowds the high ones, since they are closer in pitch.',
     ],
     teaches: [
-      'Timbre is a harmonic recipe: which harmonics, how strong. Square and triangle: odd only. Saw: all.',
+      'Timbre is a recipe: which harmonics, and how strong. Square and triangle use only odd ones; a saw uses all.',
       'THD: overtone strength next to the fundamental. CREST: how peaky the wave is. SLOPE: how fast overtones fade (steeper is darker).',
-      'In a steady tone the ear follows levels far more than phases: the spectrum shows timbre better than shape.',
+      'In a steady tone the ear notices levels far more than phase, so the spectrum shows timbre best.',
       'Distortion is a harmonic recipe too, as the four distortion presets show.',
     ],
     tryThis: [
@@ -83,7 +83,7 @@ export const HARMONIC_SCREEN_GUIDES: Record<HarmonicScreenId, ScreenGuide> = {
   // ── EXPLORE · REAL SIGNAL ─────────────────────────────────────────────────
   live: {
     intro: {
-      learning: 'How a real speaker and microphone add harmonics that a pure sine doesn’t have, which is harmonic distortion, and how to read a live spectrogram.',
+      learning: 'How a real speaker and microphone add harmonics that a pure sine doesn’t have (this is harmonic distortion), and how to read a live spectrogram.',
       start: 'Push F0 to the top, check ⚠ ALLOW SPEAKER WHILE MIC IS ON in LAB NOTES, keep the volume low and tap ▶. Watch marker 1, then markers 2 and 3.',
     },
     seeing: [
@@ -118,7 +118,7 @@ export const HARMONIC_SCREEN_GUIDES: Record<HarmonicScreenId, ScreenGuide> = {
   learn: {
     intro: {
       learning: 'The words and formulas of additive synthesis: fundamental, harmonic, partial, odd and even, duty cycle and phase, and the Fourier series behind each classic wave.',
-      start: 'Open PRO TIPS and read the line on building a square. Then on EXPLORE pick SINE and drag H3, H5 and H7 down to 1/3, 1/5 and 1/7 of H1.',
+      start: 'Open PRO TIPS and read the line on building a square wave. Then on EXPLORE pick SINE and drag H3, H5 and H7 up to 1/3, 1/5 and 1/7 of H1.',
     },
     seeing: [
       'This is the guided lesson as one page. ▶ in the header still plays what you set on EXPLORE.',
@@ -137,11 +137,11 @@ export const HARMONIC_SCREEN_GUIDES: Record<HarmonicScreenId, ScreenGuide> = {
     ],
     teaches: [
       'The words of additive synthesis: fundamental, harmonic, partial, odd and even, duty cycle, phase.',
-      'Which classic wave holds which harmonics, as one formula each.',
+      'Which harmonics each classic wave holds, with one formula for each wave.',
       'Why a wave’s shape can mislead where its spectrum does not.',
     ],
     tryThis: [
-      'Open PRO TIPS and read the line on building a square. Then on EXPLORE pick SINE and drag H3 to about −9.5 dB, H5 to −14 and H7 to −17 (1/3, 1/5, 1/7 of H1): the wave squares off.',
+      'Open PRO TIPS and read the line on building a square wave. Then on EXPLORE pick SINE and drag H3 to about −9.5 dB, H5 to −14 and H7 to −17 (1/3, 1/5, 1/7 of H1): the wave squares off.',
       'Open CONTROLS and read the Harmonic phase entry, then on EXPLORE long-press a stem, tap POLARITY +180°, then DONE: the wave changes, THD does not.',
     ],
   },
@@ -159,7 +159,7 @@ export const HARMONIC_SCREEN_GUIDES: Record<HarmonicScreenId, ScreenGuide> = {
     control: [
       'Tap an answer. Right: it turns green, its number turns to ✓ and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
       'Use the tabs under the title to go to LEARN or EXPLORE.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: the check’s status and the way back to labs.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows the check’s status and the way back to labs.',
     ],
     changes: [
       'Answers already right stay right if you switch to LEARN or EXPLORE and come back. Leave the lab before the last one and the check starts over.',

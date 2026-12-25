@@ -155,7 +155,7 @@ export const COPY = {
    */
   glossaryDeviceKeyTitle: 'Opening the glossary',
   glossaryDeviceKeyBody:
-    'To access the glossary we need to give this device a temporary ID — deleted ' +
+    'To open the glossary, we need to give this device a temporary ID — deleted ' +
     'automatically after 7 days, along with your definition count. No name, no email, ' +
     'no password, and none of your progress is stored with it.',
   glossaryDeviceKeyAgree: 'AGREE',

@@ -18,6 +18,7 @@
  *   5. the chip decision: a CONCEPT / decision lab — no live mic and no
  *      real-world measurement readouts (its numbers are scenario-supplied
  *      specs) — so the AccuracyNote is gone from every file of the lab.
+ * wording updated 2026-12-24, text audit.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -157,19 +158,19 @@ describe('2. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, string[]> = {
     home: ['START LAB', 'RESUME — STAGE', 'WHAT YOU’LL LEARN', 'SOURCES / STANDARDS ›', '‹ PREV', 'NEXT ›', "WHAT'S LEFT", 'RULE OR MYTH?', 'CODE / REGULATION', 'INDUSTRY STANDARD', 'MANUFACTURER REQUIREMENT', 'PROFESSIONAL PRACTICE'],
     why: ['MARK STAGE COMPLETE ✓', 'SIX THINGS RIDING ON EVERY RUN', 'SAFETY', 'RELIABILITY', 'SIGNAL INTEGRITY', 'SERVICEABILITY', 'MECHANICAL PROTECTION', 'PROFESSIONAL WORKMANSHIP', 'WHICH INSTALLATION WOULD YOU APPROVE?', 'NEAT ≠ CORRECT', '▸ WHY?', 'FULL SCREEN', 'APPROVE'],
-    know: ['THE CABLE WORKBENCH', 'PERMANENT', 'TEMPORARY', 'PERM · TEMP', 'SECTION', 'CHECK BEFORE ROUTING', 'SCENARIO DRILL — WHAT ARE YOU INSTALLING?', '1 · WHAT CABLE IS THIS?', '2 · TEMPORARY OR PERMANENT?', '3 · THE LIKELY PATHWAY?', '4 · THE KEY RISK?', 'THEN THE PAPERWORK', 'Microphone cable', 'Fiber-optic cable'],
-    route: ['Scale: 20 units = 1 m · person 1.75 m', 'CABLE: ', 'FINISHED', 'X-RAY', 'WHICH ROUTE DO YOU PULL?', 'PULL ', 'THE VERDICT — ALL THREE ROUTES, SCORED', '✕ REJECTED — SAFETY', 'Across the hallway floor', '×1.0', '/100', '▸ WHY?'],
+    know: ['THE CABLE WORKBENCH', 'PERMANENT', 'TEMPORARY', 'PERM · TEMP', 'SECTION', 'CHECK BEFORE ROUTING', 'SCENARIO DRILL — WHAT ARE YOU INSTALLING?', '1 · WHAT CABLE IS THIS?', '2 · TEMPORARY OR PERMANENT?', '3 · THE LIKELY PATHWAY?', '4 · THE KEY RISK?', 'NOW THE PAPERWORK', 'Microphone cable', 'Fiber-optic cable'],
+    route: ['FULL SCREEN', 'CABLE: ', 'FINISHED', 'X-RAY', 'WHICH ROUTE DO YOU PULL?', 'PULL ', 'THE VERDICT — ALL THREE ROUTES, SCORED', '✕ REJECTED — SAFETY', 'Across the hallway floor', '×1.0', '/100', '▸ WHY?'],
     mech: ['A · BEND RADIUS', 'SIMULATED SPEC', 'B · PULLING', 'C · RESTRAINT', 'LOOSE', 'SECURE', 'EXCESSIVE', 'BEND TIGHTNESS', '◂ GENTLER', 'TIGHTER ▸', 'CHECK BEND', 'MEETS SPEC ✓', 'Steady smooth pull', 'Pull harder through the snag', 'Hard yank around the corner', 'Pull it through by the connector', 'STRAP TENSION', 'SET LOOSE', 'SET SECURE', 'SET EXCESSIVE'],
     supports: ['A · FOUR JOBS', 'SUPPORT', 'PATHWAY', 'PROTECTION', 'MANAGEMENT', 'B · THE SORT', 'C · SUPPORT SPACING', 'MAX SAG', '½ UNIT', 'APPROVE', 'REJECT', 'NEXT ITEM ›', 'FINISH SORT ›', 'RETRY THE SORT', 'RUN THE SORT AGAIN', 'CHECK SPACING'],
-    rack: ['RACK', 'PHASE A — INSPECT', 'PHASE B — DRESS', 'PHASE C — SERVICE', 'PHASE D — MAINTAIN', 'FIX', '▸ SUSPECT LIST', 'RACK CONDEMNED — NOW DRESS IT RIGHT ›', 'DSP INPUT 7', 'REPLACE THIS CABLE ✓', 'STRIP THE RACK', 'CUT THE DRESSING', 'USE THE DRESSING', 'FORCE IT', 'A-007', 'THE SAME JOB, BEFORE'],
+    rack: ['RACK', 'PHASE A — INSPECT', 'PHASE B — DRESS', 'PHASE C — SERVICE', 'PHASE D — MAINTAIN', 'FIX', '▸ SUSPECT LIST', 'RACK REJECTED — NOW DRESS IT RIGHT ›', 'DSP INPUT 7', 'REPLACE THIS CABLE ✓', 'STRIP THE RACK', 'CUT THE DRESSING', 'USE THE DRESSING', 'FORCE IT', 'A-007', 'THE SAME JOB, BEFORE'],
     walls: ['ROOM', 'X-RAY WALL VIEW', '1 · SURFACE RACEWAY', '2 · WALL PENETRATION', '3 · THE DOORWAY', '4 · SHARP EDGE', 'NEXT WALL ›', 'TEMPORARY', 'PERMANENT', 'Wedge the door open for the event', 'Wrap the edge in tape and move on', 'Install a bushing / grommet on the opening'],
     ceiling: ['CEILING', 'ABOVE CEILING · AS FOUND', 'FINISHED VIEW', 'EXERCISE 1 · FIND THE PROBLEMS', 'EXERCISE 2 · INSTALL THE ROUTE', 'SUSPECT LIST', 'CONTINUE TO THE INSTALL ›', '1 · PICK THE PATHWAY / SUPPORT', '2 · PLACE J-HOOKS ON THE 12-UNIT SPAN', 'CHECK SPACING', 'CONFIRM THE ROUTE ✓'],
-    floor: ['STAGE CRAFT — CLEAN UP THE DECK', 'STAGE PLAN', 'THE FOH RUN', 'BACKSTAGE', 'OVERALL', 'STRIKE — COIL THE SNAKE OVER-UNDER', 'TWIST', 'SHOW THE PROFESSIONAL WAY', 'OVER LOOP', 'UNDER LOOP', 'RESTART THE COIL', 'NONE — loops cancel', 'LOW', 'BUILDING', 'HIGH — will fight deployment', '✕ REJECTED — SAFETY'],
-    emi: ['THE CONCEPT FIELD', 'EXPOSURE', 'LOW', 'MODERATE', 'HIGH', 'BALANCED', 'UNBALANCED', 'CLOSE', 'MID', 'FAR', 'THE REAL LEVERS — NOT A MAGIC NUMBER', 'THE CROSSING — POWER ROUTE MEETS SIGNAL ROUTE', 'AC FEEDER', 'TRANSFORMER', 'MOTOR', 'DIMMER RACK', 'NETWORK CABLE', 'DISTANCE', '◂ CLOSER', 'FARTHER ▸', 'BALANCED PAIR', 'LEVEL', 'SHIELDING', 'CURRENT', 'GEOMETRY', 'GROUNDING'],
+    floor: ['STAGE CRAFT — CLEAN UP THE DECK', 'STAGE PLAN', 'THE FOH RUN', 'BACKSTAGE', 'OVERALL', 'STRIKE — COIL THE CABLE OVER-UNDER', 'TWIST', 'SHOW THE PROFESSIONAL WAY', 'OVER LOOP', 'UNDER LOOP', 'RESTART THE COIL', 'NONE — loops cancel', 'LOW', 'BUILDING', 'HIGH — will kink', '✕ REJECTED — SAFETY'],
+    emi: ['THE CONCEPT FIELD', 'EXPOSURE', 'LOW', 'MODERATE', 'HIGH', 'BALANCED', 'UNBALANCED', 'CLOSE', 'MID', 'FAR', 'WHAT CHANGES HOW MUCH NOISE GETS IN', 'THE CROSSING — POWER ROUTE MEETS SIGNAL ROUTE', 'AC FEEDER', 'TRANSFORMER', 'MOTOR', 'DIMMER RACK', 'NETWORK CABLE', 'DISTANCE', '◂ CLOSER', 'FARTHER ▸', 'BALANCED PAIR', 'LEVEL', 'SHIELDING', 'CURRENT', 'GEOMETRY', 'GROUNDING'],
     // fire option text balanced on purpose (lab fix round 1, phase 2, owner 2026-11-14: "Begin fixing all bugs found and do
     // obvious (my decision is not required) fixes as you suggestted in the report."; report row 4, pattern 4).
     fire: ['1 · IDENTIFY EACH SPACE', '2 · ONE RATED-WALL PENETRATION', 'READING THE SECTION', 'DUCTED CAVITY', 'OPEN-RETURN CAVITY', 'RISER', 'A plenum — every ceiling cavity is one', 'Yes — the label on the tube says fire rated', 'FULL SCREEN', '▸ WHY?'],
-    label: ['SYSTEM', 'A · SERVICE CALL', 'B · ASSIGN IDENTITY', 'C · TRACE TEST', 'D · SERVICE LOOPS', 'THE OTHER HALF OF IDENTITY — THE RECORDS', 'A-012', 'CABLE ', 'ORIGIN — STAGE END', 'DESTINATION — RACK END', 'CABLE ID', 'APPLY LABELS — BOTH ENDS', 'STORED SLACK', 'TOO LITTLE', 'INTENTIONAL', 'EXCESSIVE', 'CONFIRM STORED SLACK', 'R1-PP2-12', 'PB-3'],
+    label: ['SYSTEM', 'A · SERVICE CALL', 'B · ASSIGN IDENTITY', 'C · TRACE TEST', 'D · SERVICE LOOPS', 'THE OTHER HALF OF LABELING — THE RECORDS', 'A-012', 'CABLE ', 'ORIGIN — STAGE END', 'DESTINATION — RACK END', 'CABLE ID', 'APPLY LABELS — BOTH ENDS', 'STORED SLACK', 'TOO LITTLE', 'INTENTIONAL', 'EXCESSIVE', 'CONFIRM STORED SLACK', 'R1-PP2-12', 'PB-3'],
     inspect: ['FACILITY WALK', 'STAGE', 'FLOOR', 'WALL / DOOR', 'RACK', 'CEILING / TRAY', 'EQUIP ROOM', 'KNOWLEDGE CHECK', '1 · CLASSIFY', '2 · CORRECT', '▸ FINDINGS LIST', 'Fire / Building', 'Serviceability', 'SIGN OFF THE INSPECTION ✓', 'FINAL INSPECTION COMPLETE', 'AS FOUND ON THE WALK', 'NEW INSPECTION ATTEMPT ↻'],
     myth: ['RULE OR MYTH?', 'TRUE', 'FALSE', '✓ Right', '✕ It’s', 'CONTINUE ›', 'NEXT ›'],
     complete: ['KNOWLEDGE PROFILE · OVERALL', 'CABLE DRESSING & INSTALLATION — ', 'COMPLETE', 'WHAT IS LEFT', 'OVERALL', 'Safety', 'Cable Protection', 'Routing & Support', 'VIEW FIELD CHECK', 'REVIEW RESULTS', 'REPEAT LAB', 'RETURN TO TRAINING', 'STAGE', 'CREDITED'],
@@ -187,6 +188,10 @@ describe('2. each guide quotes its screen’s real names', () => {
       }
     });
   }
+  it('route: FULL SCREEN carries the scale badge, and the guide says so', () => {
+    assert.ok(code(`${DIR}/scenes/RouteScene.tsx`).includes('badge="Drawn to scale · bar = 2 m · person 1.75 m"'));
+    assert.match(textOf(guideOf('route')), /each drawn to scale[\s\S]*FULL SCREEN adds a badge with the scale\./);
+  });
 });
 
 describe('3. every TRY THIS number is one the screen prints', () => {
@@ -289,7 +294,7 @@ describe('3. every TRY THIS number is one the screen prints', () => {
     const f = code(`${DIR}/scenes/FloorScene.tsx`);
     assert.match(f, /const twist = Math\.abs\(signs\.reduce\(\(a, b\) => a \+ b, 0\)\);/);
     assert.match(f, /onPress=\{\(\) => addLoop\(1\)\}[\s\S]*?OVER LOOP/);
-    assert.match(f, /: \{ label: 'HIGH — will fight deployment'/);
+    assert.match(f, /: \{ label: 'HIGH — will kink'/);
     assert.equal(Math.abs(1 + 1 + 1), 3, 'twist ≥ 3 is the HIGH band');
   });
   it('Stage 10 exposure: the bands the guide quotes, from the scene’s own formula', () => {
@@ -353,7 +358,7 @@ describe('5. the chip decision: a concept / decision lab drops the AccuracyNote'
     assert.match(S.CI_PULL_SPEC.specText, /^SIMULATED SPEC/);
     for (const e of S.CI_BEND_EXERCISES) assert.match(e.specText, /^SIMULATED SPEC/);
     assert.match(S.CI_SUPPORT_SPACING_SPEC, /^SIMULATED SUPPORT SYSTEM SPEC/);
-    assert.match(code(`${DIR}/scenes/MechScene.tsx`), /Conceptual meter for judgment training — not an engineering pull calculation\./);
+    assert.match(code(`${DIR}/scenes/MechScene.tsx`), /This meter is only for practice — it is not an engineering pull calculation\./);
     assert.match(code(`${DIR}/scenes/EmiScene.tsx`), /Not measured values\./);
   });
   // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item CI-04): the code note

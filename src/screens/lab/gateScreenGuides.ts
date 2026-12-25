@@ -122,7 +122,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     },
     seeing: [
       'This is CHECK YOUR UNDERSTANDING: four questions on gating — which side of the threshold a gate works on, a partial range, chatter, and hold.',
-      'A ✓ replaces a question’s number once you get it right. The line under the title says how many are still to get right.',
+      'A ✓ replaces a question’s number once you get it right. The line under the title says how many questions you still need to get right.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says why that pick is not right; a second wrong pick also shows the explanation.',
@@ -130,7 +130,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     ],
     changes: [
       'A first wrong pick gets a hint about why it is wrong, not the answer, so you can still work it out.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
       'Get all four right and the check is passed. A pass is kept: you never need to take the check twice.',
     ],
     teaches: [

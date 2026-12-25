@@ -20,6 +20,8 @@
  * failure" sentence), -029 (A3), -030 (A4), -031 (T6), -032 (T4).
  * Not in this set: S-TXT2-001 and -027 (art), -026 (pages), the figure half of
  * -004 (art), the Lesson 11 KEY line of -016 (needs a key swatch in art).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -61,14 +63,14 @@ const LINES: readonly [string, number, string, string][] = [
   // 003: a damaged cord that is plugged in and on (Grounding Lesson 5's rule)
   ['S-TXT2-003', 10, 'A powered speaker is plugged in and switched on. Its cord has been crushed under a case wheel.', "A powered speaker\\'s cord has been crushed"],
   ['S-TXT2-003', 10, "text: 'Keep everyone clear of the cord, have the responsible person isolate the power, then have it taken out of use'", 'Keep hands off the damaged section'],
-  ['S-TXT2-003', 10, 'Nobody handles it while it is energized. Once the power is isolated, it leaves service and is replaced.', 'fire hazard. It leaves service and is replaced.'],
+  ['S-TXT2-003', 10, 'Nobody handles it while it is energized. Once the power is isolated, the cord is taken out of service and replaced.', 'fire hazard. It leaves service and is replaced.'],
   // 004: the card and the step say what the drawing's clock shows (pass 2 again, S2-C-001: 20 MIN until the card is answered correctly, then BACK TO 0)
   ['S-TXT2-004', 12, "'Everyone is sheltered. It has been twenty minutes since the last thunder.'", 'The thunder clock reads 20 minutes'],
   ['S-TXT2-004', 12, "notice: 'The THUNDER CLOCK reads 20 MIN until this card is answered correctly. Then it reads BACK TO 0.'", 'The thunder clock read 20 minutes'],
   // 005: one wording for a person in contact with live gear
   ['S-TXT2-005', 10, 'Call for help and have the power cut at once; nobody touches the person until the power is confirmed off.', 'help follows once responders confirm it'],
   // 006: the smoke answer's reason names the call
-  ['S-TXT2-006', 14, "why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire department says it is clear.'", "why: 'Right. Alarm, evacuate, and stay out"],
+  ['S-TXT2-006', 14, "why: 'Right. Raise the alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire department says it is clear.'", "why: 'Right. Alarm, evacuate, and stay out"],
   // 007: the wrong answers on the new stop-work card name the harm
   ['S-TXT2-007', 12, 'Going back out early puts people in the open while lightning can still strike them.', "why: 'The new thunder resets the wait. The 30 minutes start again"],
   ['S-TXT2-007', 12, 'Thunder you can hear, even far away, means lightning can still strike people in the open.', 'Distant thunder still means lightning can reach you.'],
@@ -77,7 +79,7 @@ const LINES: readonly [string, number, string, string][] = [
   ['S-TXT2-008', 10, 'The person who placed the lock may be working on that equipment, and powering it another way could shock them.', 'defeats its purpose. Ask the responsible person.'],
   ['S-TXT2-008', 12, 'Water on energized gear can shock anyone who touches it or stands in the water around it, now and when work restarts.', 'Water on energized gear is a hazard now'],
   ['S-TXT2-008', 12, 'Powering up wet gear before it is checked can give someone an electric shock.', 'before it is checked puts people at risk'],
-  ['S-TXT2-008', 14, 'A person hurt in a fall can get worse fast when left without help, and the open edge can drop someone else.', "why: 'A serious fall needs a call"],
+  ['S-TXT2-008', 14, 'A person hurt in a fall can get worse fast when left without help, and someone else could fall from the open edge.', "why: 'A serious fall needs a call"],
   ['S-TXT2-008', 14, 'An improvised announcement can set off a panic and get more people hurt', 'Improvised announcements can cause panic'],
   ['S-TXT2-008', 14, "why: 'This choice is a safety-critical failure. Moving them can cause harm and delays trained help. Call emergency services.'", "why: 'Moving them can cause harm"],
   ['S-TXT2-008', 15, 'The cable stays across the aisle during the show, when the most people can trip on it.', 'The hazard is there during the show'],
@@ -88,7 +90,7 @@ const LINES: readonly [string, number, string, string][] = [
   ['S-TXT2-009', 10, 'For each item, choose what to do. The drawing then tags the item: routine use within the maker', 'For each item, choose the response:'],
   ['S-TXT2-009', 10, 'The drawing tags each item with one of three responses once its card is answered correctly: routine use within the maker’s guidance, no use and notify, or emergency response.', 'There are three responses: routine use as the maker intends'],
   // 010: what a stop-work card does differently
-  ['S-TXT2-010', 9, 'On those scenes a wrong answer is shown in a STOP WORK box.', 'On those scenes every choice is explained in full.'],
+  ['S-TXT2-010', 9, 'In those scenes, a wrong answer is shown in a STOP WORK box.', 'On those scenes every choice is explained in full.'],
   ['S-TXT2-010', 10, 'On those items a wrong answer is shown in a STOP WORK box.', 'On those items every choice is explained in full.'],
   // 011: the timeline before the shift cards are answered
   ['S-TXT2-011', 11, 'with places for breaks, role swaps and the transport plan. They fill in as you answer the shift cards correctly.', "the drive home, with breaks, role swaps and the transport plan.',"],
@@ -107,7 +109,7 @@ const LINES: readonly [string, number, string, string][] = [
   ['S-TXT2-018', 10, "Each item gets one of three response tags.',", 'No person is drawn touching any item'],
   // T6 (owner answers 2026-12-15, pinned in test/answers1215_SA_20261215.test.ts): Lessons 11, 12 and 14 gained one "what it means for people" sentence after these words.
   ['S-TXT2-018', 11, "with places for breaks, role swaps and the transport plan. A setup that fits the person, and a shift with planned breaks, mean less strain and fewer tired mistakes.',", 'No body measurements are shown'],
-  ['S-TXT2-018', 12, "and the thunder clock. When the wind reaches the plan’s action threshold, work stops or changes as the plan says, and while the thunder clock is running people stay in substantial shelter.',", 'No live weather is used'],
+  ['S-TXT2-018', 12, "and the thunder clock. When the wind reaches the plan’s action threshold, work stops or changes as the plan says, and while the thunder clock is running, people stay in substantial shelter.',", 'No live weather is used'],
   ['S-TXT2-018', 13, "A small loop diagram shows say, repeat back, confirm.',", 'never as a figure'],
   ['S-TXT2-018', 14, "where the emergency lead is based. Finding these places before work starts means no time is lost looking for them in an emergency.',", 'No injuries are drawn'],
   // 019: a caption says what is drawn
@@ -118,7 +120,7 @@ const LINES: readonly [string, number, string, string][] = [
   // 020 · 021 · 023
   ['S-TXT2-020', 15, 'In the final inspection, nothing is marked and there is no count of hazards to find.', 'nothing is numbered'],
   // pass 2 again (S2-D-006): the DO is true whether or not the site already holds a finished debrief
-  ['S-TXT2-021', 15, "do: 'Look at the foot of the site: the debrief appears there.'", 'When an inspection is finished, read its debrief.'],
+  ['S-TXT2-021', 15, "do: 'Look below the site’s list of objects: the debrief appears there.'", 'When an inspection is finished, read its debrief.'],
   ['S-TXT2-021', 15, "notice: 'The debrief appears here when the inspection is finished: what was addressed, anything missed and why, and a retry.'", 'The debrief goes through anything that was missed'],
   ['S-TXT2-023', 11, 'The same two people are scheduled to do all the heavy handling.', 'are down to do'],
   // 024: the wait is the event plan's; 30 minutes is the common figure

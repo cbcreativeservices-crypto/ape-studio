@@ -42,7 +42,7 @@ const STEP_MS = 1300;
 /** Step 3's words for a two-headed drum (the default; a lesson with one head
  *  over a kettle, or a frame with jingles, brings its own: copy.sound.pair). */
 const TWO_HEADS: PairCopy = {
-  title: 'Two heads, one air',
+  title: 'The air between the two heads',
   badge: 'A simplified picture: two equal heads and the air between them · motion drawn larger · no levels or pitches implied',
   looking: 'Side view · both heads in their lowest shape',
   prompt: 'Drag SWING, then switch PAIR. Watch the air between the heads.',
@@ -51,7 +51,7 @@ const TWO_HEADS: PairCopy = {
   cells: ['PAIR', 'HEADS', 'AIR'],
   together: {
     option: 'HEADS TOGETHER (the lower one)',
-    blurb: 'Both heads move the same way at the same moment; the air inside is carried along rather than squeezed. The lower-pitched of the pair.',
+    blurb: 'Both heads move the same way at the same moment; the air inside is carried along rather than squeezed. This is the lower-pitched of the pair.',
     short: 'TOGETHER',
     title: 'HEADS TOGETHER',
     card: 'Both heads move the same way at the same moment. The air between them is carried along more than squeezed, so it pushes back gently: this is the LOWER-pitched of the pair. It moves little air in the room overall, so it radiates weakly and rings on longer.',
@@ -65,7 +65,7 @@ const TWO_HEADS: PairCopy = {
     blurb: 'The heads move toward each other, then apart, squeezing and easing the air between them; the air’s springiness makes this the higher-pitched of the pair.',
     short: 'OPPOSED',
     title: 'HEADS OPPOSED',
-    card: 'The heads move toward each other, then apart. The air between them is squeezed and eased, and its springiness pushes back hard: this is the HIGHER-pitched of the pair. It changes the drum’s whole volume, so it radiates strongly — and spends its energy sooner.',
+    card: 'The heads move toward each other, then apart. The air between them is squeezed and eased, and its springiness pushes back hard: this is the HIGHER-pitched of the pair. It changes how much space there is inside the drum, so it radiates strongly — and spends its energy sooner.',
     v0: 'HIGHER',
     sub0: 'of the two',
     v1: 'OPPOSITE',
@@ -218,7 +218,7 @@ export function PSound({ lesson, art, answers, onAnswered, onInteractive, intera
       value: (swing + 1) / 2,
       home: 1,
       onChange: (v) => setSwing(Math.round((v * 2 - 1) * 20) / 20),
-      format: () => (Math.abs(swing) < 0.05 ? 'passing through flat' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
+      format: () => (Math.abs(swing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
       formatShort: () => `${Math.round(swing * 100)} %`,
     },
     {
@@ -322,7 +322,7 @@ export function PSound({ lesson, art, answers, onAnswered, onInteractive, intera
             swing={swing}
             striker={C.sound.striker}
             hoop={S.head.hoop}
-            accessibilityLabel={`The ${S.head.label}, in the shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through flat.' : 'Blue regions move toward you, amber away.'} Under ${C.sound.strikerPhrase}, ${strike.label.toLowerCase()}, the head moves ${sharePct} percent of this shape's peak.`}
+            accessibilityLabel={`The ${S.head.label}, in the shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through rest.' : 'Blue regions move toward you, amber away.'} Under ${C.sound.strikerPhrase}, ${strike.label.toLowerCase()}, the head moves ${sharePct} percent as far as the spot that moves most in this shape.`}
           />
         ),
         badge: C.sound.shapeWords?.badge ?? 'A simplified picture: one head on its own, no air, no second head · blue + toward you, amber − away',
@@ -335,7 +335,7 @@ export function PSound({ lesson, art, answers, onAnswered, onInteractive, intera
           <Landing looking={`${S.head.label} · shape ${shape.label}`} prompt="Step through SHAPE, then try each STRIKE point. Which shapes does a center strike leave still?" />
           <Card>
             <Point title={`SHAPE ${shape.label} · ${shape.still.toUpperCase()}`}>
-              {`A struck head vibrates in several shapes at once; this is one of them. ${C.sound.shapeWords ? fillRatio(Math.abs(shape.ratio - 1) < 1e-9 ? C.sound.shapeWords.lowest : C.sound.shapeWords.other, shape.ratio) : shapeIdx === 0 ? 'It is the lowest shape — the others are measured against it, and none of them is a whole-number multiple, which is part of why a drum sounds less “pitched” than a string.' : `Its pitch is ${shape.ratio.toFixed(2)} times the lowest shape’s on a simplified head — not a whole number, which is part of why a drum sounds less “pitched” than a string.`} Under ${C.sound.strikerPhrase} (${strike.label.toLowerCase()}) the head moves ${sharePct} % of this shape’s peak, so the strike ${share < 0.05 ? `does not drive this shape at all: ${C.sound.strikerPhrase} is on a still line` : share < 0.4 ? 'drives it only a little' : 'drives it strongly'}.`}
+              {`A struck head vibrates in several shapes at once; this is one of them. ${C.sound.shapeWords ? fillRatio(Math.abs(shape.ratio - 1) < 1e-9 ? C.sound.shapeWords.lowest : C.sound.shapeWords.other, shape.ratio) : shapeIdx === 0 ? 'It is the lowest shape, and the others are measured against it. None of their pitches is a whole-number multiple of its pitch, which is part of why a drum sounds less “pitched” than a string.' : `Its pitch is ${shape.ratio.toFixed(2)} times the lowest shape’s on a simplified head — not a whole number, which is part of why a drum sounds less “pitched” than a string.`} Under ${C.sound.strikerPhrase} (${strike.label.toLowerCase()}) the head moves ${sharePct} % as far as the spot that moves most in this shape, so the strike ${share < 0.05 ? `does not drive this shape at all: ${C.sound.strikerPhrase} is on a still line` : share < 0.4 ? 'drives it only a little' : 'drives it strongly'}.`}
             </Point>
           </Card>
           {C.sound.shapesNotes.map((t) => (

@@ -52,8 +52,8 @@ export const SOUND_SAFETY_PROTECTIONS_TITLE = 'WHAT THIS APP DOES TO HELP:';
 
 export const SOUND_SAFETY_PROTECTIONS = [
   'Sound is off every time you open the app. Nothing plays until you turn it on deliberately.',
-  'Tap the red AUDIO OUTPUT · ON row at any time to mute. On a phone with a motion sensor, shaking the device mutes instantly too.',
-  'The signal generator starts well below full scale and will not exceed its own ceiling.',
+  'Tap the red AUDIO OUTPUT · ON row on the Profile screen at any time to mute. On a phone with a motion sensor, shaking the device mutes instantly too.',
+  'The signal generator starts well below full scale (the highest level digital audio can hold) and will not go above its safety limit unless you choose to unlock it.',
   'A listening-exposure monitor tracks how long you listen and estimates your daily dose, and checks in with you as you go — except in Low-Light Production Mode, where nothing appears on its own.',
   'Pro Audio Safety, a topic open to everyone in the app, covers hearing protection in full.',
 ] as const;

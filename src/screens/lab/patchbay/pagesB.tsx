@@ -24,7 +24,7 @@ import { PatchbayRack, jackKeys, pairBezel } from './rackLayout';
 function PageWhyHalf({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
-      <Lead>The name is a scoreboard of breaking behavior. Count the sides that break:</Lead>
+      <Lead>The name tells you how many sides break the normal. Count them:</Lead>
       <Card tone="math">
         <Eyebrow>FULL-NORMAL</Eyebrow>
         <Text style={local.rule}>TOP INSERT — BREAKS · BOTTOM INSERT — BREAKS</Text>
@@ -32,19 +32,18 @@ function PageWhyHalf({ ctx }: { ctx: PageCtx }) {
         <Text style={local.rule}>TOP INSERT — DOES NOT BREAK · BOTTOM INSERT — BREAKS</Text>
       </Card>
       <Body>
-        Only ONE side of the pair carries the breaking behavior — half of it. That is the whole name. The non-breaking top is
-        what turns the top jack into a tap; the breaking bottom is what still lets you replace a destination’s source.
+        Only ONE of the two jacks breaks the normal — half of the pair. That is where the name comes from. The top jack does not break it, so it works as a tap. The bottom jack does, so you can still replace a destination’s source.
       </Body>
       <UnderstandingCheck
         question="On the common half-normal bay, which insertion breaks the normal?"
         options={['The top front jack', 'The bottom front jack', 'Both', 'Neither']}
         correct={1}
-        explain="Bottom breaks; top taps. (Half-normal is directional — a later page returns to the rarer top-breaking variant, so always verify a bay rather than assume.)"
+        explain="The bottom breaks the normal; the top is a tap. (Some rarer half-normal bays break on the top instead, and a later page shows one. Always verify a bay rather than assume.)"
         wrong={[
           'Think back to the last page — you patched the TOP mid-flow. Did the destination lose its signal?',
           undefined,
           'Both breaking is full-normal. On half-normal, one side does not break.',
-          'Neither breaking would leave no way to replace a destination’s source — one side still breaks.',
+          'If neither side broke the normal, you could not replace a destination’s source. One side still breaks it.',
         ]}
         onCorrect={() => {
           if (!ctx.isDone) ctx.markDone();
@@ -86,7 +85,7 @@ function PageTap({ ctx }: { ctx: PageCtx }) {
       {chips}
       <Card>
         <Eyebrow>WORDS YOU WILL HEAR FOR THE TOP-JACK TRICK</Eyebrow>
-        <Body>tap · split · monitor feed — all describing the same move: a copy of the source taken without interrupting its normal destination. Two nearby words mean something else: a MULT is a separate group of jacks wired together on the bay, used to copy one signal to several places; and some bays offer a PARALLEL pair, where top and bottom are wired straight across with no switch to break, so both jacks are taps: a cord in either one takes a copy and cuts nothing off.</Body>
+        <Body>tap · split · monitor feed — all three mean the same move: taking a copy of the source without interrupting its normal destination. Two similar words mean something else. A MULT is a separate group of jacks wired together on the bay, used to copy one signal to several places. A PARALLEL pair, found on some bays, has top and bottom wired straight across with no switch to break. Both of its jacks are taps, so a cord in either one takes a copy and cuts nothing off.</Body>
       </Card>
       <Prompt>
         Now pull the top cord and instead patch the DRUM MACHINE into the BOTTOM. Before you look at the readout, answer for
@@ -101,7 +100,7 @@ function PageTap({ ctx }: { ctx: PageCtx }) {
 const TABLE_ROWS: { action: string; full: string; half: string; thru: string }[] = [
   { action: 'No front cables', full: 'Top → Bottom', half: 'Top → Bottom', thru: 'No vertical connection' },
   { action: 'Plug into TOP', full: 'Breaks normal', half: 'Normal remains (tap)', thru: 'Source out to your cable only' },
-  { action: 'Plug into BOTTOM', full: 'Breaks normal', half: 'Breaks normal', thru: 'Bottom receives patch' },
+  { action: 'Plug into BOTTOM', full: 'Breaks normal', half: 'Breaks normal', thru: 'Your cable feeds the destination' },
   { action: 'Tap source without interrupting?', full: 'No', half: 'Yes', thru: 'No automatic path' },
   { action: 'Default connection exists?', full: 'Yes', half: 'Yes', thru: 'No' },
 ];
@@ -134,7 +133,7 @@ function PageCompare({ ctx }: { ctx: PageCtx }) {
         question="You need to feed a tuner a copy of a source WITHOUT interrupting where that source already goes. Which configuration does this without rewiring anything else?"
         options={['Full-normal', 'Half-normal', 'Thru']}
         correct={1}
-        explain="Half-normal’s non-breaking top is the tap. Full-normal would cut the destination; thru had no default route to preserve in the first place."
+        explain="On half-normal, the top jack does not break the normal, so it is a tap. Full-normal would cut the destination; thru had no default route to preserve in the first place."
         wrong={[
           'Patch a full-normal top and the destination goes silent — the opposite of “without interrupting”.',
           undefined,
@@ -160,8 +159,7 @@ function PagePredict({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 14 }}>
       <Lead>
-        Working engineers predict, then patch. Four situations — commit to an answer first; the pair animates the truth after
-        you get it right.
+        Working engineers predict, then patch. Here are four situations. Commit to an answer first; once you get it right, a drawing of the pair shows you why.
       </Lead>
       {PREDICT_SCENARIOS.map((s, i) => (
         <View key={s.id} style={{ gap: 8 }}>
@@ -209,8 +207,7 @@ function PageDetective({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 14 }}>
       <Lead>
-        Now diagnose bays nobody labeled for you — this is real studio detective work. Read each test result, then accuse a
-        configuration.
+        Now diagnose bays nobody labeled for you — this is real studio detective work. Read each test result, then name the configuration.
       </Lead>
       {DETECTIVE_CASES.map((c, i) => (
         <View key={c.id} style={{ gap: 8 }}>
@@ -267,7 +264,7 @@ function PageWrap(_: { ctx: PageCtx }) {
           D98 15-7 (owner 2026-12-16): the SOURCES card is gone: no citations in learner text. */}
       <Card>
         <Eyebrow>GOOD PLACE TO STOP</Eyebrow>
-        <Body>Part one ends here. Stop if you like, and start part two on the next page another time.</Body>
+        <Body>Part one ends here. Stop here if you like, and start part two another time.</Body>
         <Pressable accessibilityRole="button" onPress={() => safeGoBack(navigation)} hitSlop={BACK_HIT_SLOP} style={local.stopLink}>
           <Text style={local.stopText}>STOP HERE · BACK TO THE LABS ›</Text>
         </Pressable>

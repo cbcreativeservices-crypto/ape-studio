@@ -99,7 +99,7 @@ export function evaluateRouting(r: Route): RoutingResult {
     receiver += 2;
     reasons.push('An unbalanced line has no matching leg, so pickup reaches the input.');
   } else {
-    reasons.push('A balanced line rejects much of the pickup, but its rejection is finite, so separation still helps.');
+    reasons.push('A balanced line rejects much of the pickup, but not all of it, so separation still helps.');
   }
   if (r.sourceStrength !== 'low' && r.parallelLength !== 'crossing' && r.separation !== 'far') {
     reasons.push('A shield alone does little against low-frequency magnetic fields.');

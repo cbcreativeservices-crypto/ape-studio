@@ -52,7 +52,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     ],
     construction: 'speaker_2c',
     constructionNote:
-      'Loudspeaker cable is two heavier unshielded conductors, sized for the current, the run length, and the load — not shielded small-conductor instrument or microphone cable. The connector does not enforce this: a speakON-style shell can be fitted to the wrong cable, so the cable itself must be verified, not assumed from the plug.',
+      'Loudspeaker cable is two heavier unshielded conductors, sized for the current, the run length, and the load — not shielded small-conductor instrument or microphone cable. The connector cannot stop a mistake: a speakON-style shell can be fitted to the wrong cable, so always check the cable itself and never judge it by the plug.',
     pinouts: [
       {
         id: 'speaker_1ch',
@@ -65,11 +65,11 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
             ink: 'speakerPos',
             note: 'The contact designations 1+ / 1− are molded into the connector itself.',
           },
-          { label: '1−', role: 'Loudspeaker − (amplifier output − — on bridged or floating outputs this terminal is also driven)', ink: 'speakerNeg' },
+          { label: '1−', role: 'Loudspeaker − (amplifier output −; on bridged or floating outputs this terminal is also driven)', ink: 'speakerNeg' },
         ],
         confidence: 'convention',
         verifyAgainst:
-          'Amplifier and loudspeaker documentation. The 1+/1− contact designations are the connector manufacturer’s specification; wiring amplifier + to 1+ is the universal practice those documents state.',
+          'Amplifier and loudspeaker documentation. The 1+/1− contact designations are the connector manufacturer’s specification; those documents all say the same thing: wire amplifier + to 1+.',
       },
     ],
     balanced: 'n/a',
@@ -77,12 +77,12 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     locking: {
       method: 'twist_lock',
       howToConfirm:
-        'Insert fully, then twist the body clockwise until it stops with a positive click. Confirm the lock: a firm tug should not pull it straight out, and a gentle counter-twist should not rotate it back without operating the release. Make this check with the line muted or powered down — the same state you connected it in. If the latch never engaged, the tug becomes a live disconnection.',
+        'Insert fully, then twist the body clockwise until it stops with a positive click. Confirm the lock: a firm tug should not pull it straight out, and a gentle twist back should not turn it unless you work the release. Make this check with the line muted or powered down, the same way you connected it. On a live line, if the latch never engaged, the tug would disconnect the loudspeaker while it is being driven.',
     },
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Stop the signal — mute or power down the amplifier — before connecting or disconnecting. Breaking a driven loudspeaker line can arc across the contacts as they separate. The maker’s own speakON instructions carry the safety caution “NOT FOR INTERRUPTING CURRENT” — treat no speakON-style connector as rated to break a driven load.',
+        'Stop the signal — mute or power down the amplifier — before connecting or disconnecting. Breaking a driven loudspeaker line can arc across the contacts as they separate. The maker’s own speakON instructions carry the safety caution “NOT FOR INTERRUPTING CURRENT.” Never treat any speakON-style connector as rated to disconnect a loudspeaker that is being driven.',
     },
     advantages: [
       'Positive twist-lock — will not pull out by accident',
@@ -96,7 +96,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
       'Carries amplifier output only — it is not how a line-level feed reaches a powered loudspeaker',
     ],
     commonMistakes: [
-      'Treating any twist-lock connector as the same thing — loudspeaker twist-locks and AC power twist-locks are unrelated jobs',
+      'Treating all twist-lock connectors as the same thing — loudspeaker twist-locks and AC power twist-locks do completely different jobs',
       'Confusing the two kinds of “speaker connection”: a line-level feed to a POWERED loudspeaker (typically XLR) and an amplifier output to a PASSIVE loudspeaker are different connections. An amplifier output driven into a line-level input risks damaging that input; a line-level signal into a passive loudspeaker produces almost nothing.',
       'Building a loudspeaker cable from shielded instrument cable because the connector fits over it',
       'Inserting without completing the twist — an unlatched connector can work loose under vibration',
@@ -114,7 +114,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
         otherName: '4-pole speakON-style connector',
         why: '2-pole cable connectors can mate with 4-pole chassis connectors, engaging circuit 1 only.',
         consequence:
-          'On a line that uses circuit 2 (bi-amp or dual-channel), everything wired to 2+/2− is simply absent — missing output. And if the cabinet is switched to bi-amp mode, circuit 1 feeds one driver section directly with no crossover in the way: if that section is the high-frequency one, a full-range feed can damage it. Fitting is not proof the whole connection is made — or that the right band reaches the right section. Verify the cabinet’s mode and circuit assignments.',
+          'On a line that uses circuit 2 (bi-amp or dual-channel), nothing wired to 2+/2− gets a signal, so part of the sound is missing. And if the cabinet is switched to bi-amp mode, circuit 1 feeds one driver section directly with no crossover in the way: if that section is the high-frequency one, a full-range feed can damage it. A plug that fits does not prove that the whole connection is made, or that the right band reaches the right section. Verify the cabinet’s mode and circuit assignments.',
       },
     ],
     inspectionPoints: [
@@ -124,11 +124,11 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
       'Strain relief that lets the jacket slip or twist at the boot',
     ],
     basicTest:
-      'With the lead disconnected at both ends, a continuity tester shows 1+→1+ and 1−→1− straight through with no bridge between the two contacts. A cable that passes with + and − swapped still makes sound but inverts polarity — combined with correctly wired loudspeakers, the result is thin, weakened low end. Flag and correct it.',
+      'With the lead disconnected at both ends, a continuity tester shows 1+ connected to 1+ and 1− connected to 1−, with no bridge between the two contacts. A cable with + and − swapped still makes sound but inverts polarity — combined with correctly wired loudspeakers, the result is thin, weakened low end. Flag and correct it.',
     safety: {
       level: 'speaker',
       cautions: [
-        'speakON-style connectors carry loudspeaker output only. Never present, adapt, or wire one as an AC power connector — the resemblance to twist-lock power connectors is a look-alike, not an equivalence.',
+        'speakON-style connectors carry loudspeaker output only. Never present, adapt, or wire one as an AC power connector — it may look like a twist-lock power connector, but it is not one.',
         'High-power amplifier outputs can exceed voltage levels generally considered safe to touch. The enclosed contact design keeps them covered — one reason locking loudspeaker connectors displaced exposed terminals in high-power systems.',
         'Power down or mute before making or breaking the connection; separating a driven loudspeaker line can arc across the contacts.',
       ],
@@ -175,7 +175,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
         carried: ['speaker_level'],
         contacts: [
           { label: '1+', role: 'Loudspeaker + (amplifier output +)', ink: 'speakerPos' },
-          { label: '1−', role: 'Loudspeaker − (amplifier output − — on bridged or floating outputs this terminal is also driven)', ink: 'speakerNeg' },
+          { label: '1−', role: 'Loudspeaker − (amplifier output −; on bridged or floating outputs this terminal is also driven)', ink: 'speakerNeg' },
           {
             label: '2+',
             role: 'Unused in this application',
@@ -221,14 +221,14 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     locking: {
       method: 'twist_lock',
       howToConfirm:
-        'Insert fully, then twist the body clockwise until it stops with a positive click. Confirm the lock: a firm tug should not pull it straight out, and a gentle counter-twist should not rotate it back without operating the release. Make this check with the line muted or powered down — the same state you connected it in. If the latch never engaged, the tug becomes a live disconnection.',
+        'Insert fully, then twist the body clockwise until it stops with a positive click. Confirm the lock: a firm tug should not pull it straight out, and a gentle twist back should not turn it unless you work the release. Make this check with the line muted or powered down, the same way you connected it. On a live line, if the latch never engaged, the tug would disconnect the loudspeaker while it is being driven.',
     },
     directionality:
       'Cable-end connectors mate with chassis sockets, not with each other — extending a run takes a coupler made for the purpose. The amplifier end and the loudspeaker end of a lead use the same cable connector, so labeling the lead is what tells you what it was built for.',
     hotPlug: {
       policy: 'mute_first',
       rationale:
-        'Stop the signal — mute or power down the amplifier — before connecting or disconnecting. Breaking a driven loudspeaker line can arc across the contacts as they separate. The maker’s own speakON instructions carry the safety caution “NOT FOR INTERRUPTING CURRENT” — treat no speakON-style connector as rated to break a driven load.',
+        'Stop the signal — mute or power down the amplifier — before connecting or disconnecting. Breaking a driven loudspeaker line can arc across the contacts as they separate. The maker’s own speakON instructions carry the safety caution “NOT FOR INTERRUPTING CURRENT.” Never treat any speakON-style connector as rated to disconnect a loudspeaker that is being driven.',
     },
     advantages: [
       'Positive twist-lock with enclosed, touch-protected contacts',
@@ -260,7 +260,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
         otherName: '8-pole speakON-style connector',
         why: 'Same connector family, but a larger shell carrying eight contacts for multi-way systems.',
         consequence:
-          'The shells do not mate, so the risk is stocking or patching the wrong lead — a show-stopping inconvenience, not equipment damage.',
+          'The shells do not mate, so the risk is arriving with the wrong lead. That can hold up a show, but it does not damage equipment.',
       },
     ],
     inspectionPoints: [
@@ -270,11 +270,11 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
       'Strain relief that lets the jacket slip or twist at the boot',
     ],
     basicTest:
-      'With the lead disconnected at both ends, a continuity tester shows 1+→1+, 1−→1−, 2+→2+, 2−→2− with no bridging between any contacts. Test all four even on a lead used full-range — a fault on circuit 2 hides until the lead meets a bi-amplified cabinet. A swap between + and − on a circuit inverts polarity: audible as thin, weakened low end alongside correctly wired boxes.',
+      'With the lead disconnected at both ends, a continuity tester shows each contact connected to the same contact at the other end (1+, 1−, 2+, and 2−), with no bridging between any contacts. Test all four even on a lead used full-range — a fault on circuit 2 hides until the lead meets a bi-amplified cabinet. A swap between + and − on a circuit inverts polarity: audible as thin, weakened low end alongside correctly wired loudspeakers.',
     safety: {
       level: 'speaker',
       cautions: [
-        'speakON-style connectors carry loudspeaker output only. Never present, adapt, or wire one as an AC power connector — the twist-lock resemblance to power connectors is a look-alike, not an equivalence.',
+        'speakON-style connectors carry loudspeaker output only. Never present, adapt, or wire one as an AC power connector — it may look like a twist-lock power connector, but it is not one.',
         'High-power amplifier outputs can exceed voltage levels generally considered safe to touch; the enclosed contact design is part of why this connector family exists.',
         'Power down or mute before making or breaking the connection; separating a driven loudspeaker line can arc across the contacts.',
       ],
@@ -304,7 +304,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     typicalSources: [
       'Hi-fi and studio power amplifier outputs',
       'AV receiver loudspeaker outputs',
-      'Amplifier zones in fixed installations',
+      'Amplifier zone outputs in fixed installations',
     ],
     typicalDestinations: [
       'Passive hi-fi and monitor loudspeaker inputs',
@@ -313,7 +313,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     ],
     construction: 'speaker_2c',
     constructionNote:
-      'Fed by two heavier unshielded conductors sized for current, length, and load. Binding posts accept bare wire, spade lugs, and banana plugs — that versatility is exactly why the cable and the equipment behind the posts must be verified rather than assumed from the terminal.',
+      'Fed by two heavier unshielded conductors sized for current, length, and load. Binding posts accept bare wire, spade lugs, and banana plugs, so the terminal alone does not tell you what is connected. Always verify the cable and the equipment behind the posts.',
     pinouts: [
       {
         id: 'speaker_pair',
@@ -326,7 +326,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
             ink: 'speakerPos',
             note: 'Red = + is a widespread convention, not a law — confirm against the equipment marking.',
           },
-          { label: 'Black (−)', role: 'Loudspeaker − (amplifier output − — on bridged or floating outputs this terminal is also driven)', ink: 'speakerNeg' },
+          { label: 'Black (−)', role: 'Loudspeaker − (amplifier output −; on bridged or floating outputs this terminal is also driven)', ink: 'speakerNeg' },
         ],
         confidence: 'convention',
         verifyAgainst: 'The terminal markings on the amplifier and the loudspeaker at both ends of the run.',
@@ -342,7 +342,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
-        'Binding posts expose live conductor while being handled. Power the amplifier down and wait for the output to fall silent before connecting, disconnecting, or dressing wires: a high-power output can be hazardous to touch, and one slipped strand across the posts short-circuits the output.',
+        'Binding posts expose live conductor while being handled. Power the amplifier down and wait for the output to fall silent before connecting, disconnecting, or dressing (neatly arranging) wires: a high-power output can be hazardous to touch, and one slipped strand across the posts short-circuits the output.',
     },
     advantages: [
       'Accepts multiple terminations — bare wire, spade lugs, banana plugs',
@@ -367,7 +367,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
         otherName: 'Binding posts on test equipment and bench power supplies',
         why: 'The identical terminal appears on equipment carrying DC power or measurement signals.',
         consequence:
-          'A loudspeaker cable fits either. Landing a loudspeaker on a bench supply output, or an amplifier output on measurement inputs, risks equipment damage — the terminal tells you nothing about what is behind it.',
+          'A loudspeaker cable fits either one. Connecting a loudspeaker to a bench supply output, or an amplifier output to measurement inputs, risks equipment damage — the terminal tells you nothing about what is behind it.',
       },
     ],
     inspectionPoints: [
@@ -382,7 +382,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
       level: 'speaker',
       cautions: [
         'The output of a high-power amplifier can exceed voltage levels generally considered safe to touch. Treat exposed loudspeaker terminations on an energized system as live conductors — power down, and confirm the system has actually gone silent, before handling.',
-        'A single stray strand bridging + and − short-circuits the amplifier output; the honest outcome ranges from protective shutdown to amplifier damage, depending on the design. Trim and secure strands so none escape the clamp.',
+        'A single stray strand bridging + and − short-circuits the amplifier output; the result ranges from protective shutdown to amplifier damage, depending on the design. Trim and secure strands so none escape the clamp.',
         'Do not assume the black (−) terminal is ground. On bridged and many floating-output amplifiers both terminals are driven — treat both as live, and never connect either speaker output terminal to ground.',
       ],
     },
@@ -428,12 +428,12 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
             label: '− plug',
             role: 'Loudspeaker −',
             ink: 'speakerNeg',
-            note: 'On molded dual-banana bodies, a tab or ridge marks one leg. The marking only helps if the lead was wired to it — check, do not trust the molding alone.',
+            note: 'On molded dual-banana bodies, a tab or ridge marks one leg. The marking only helps if the lead was wired to match it, so check the wiring. Do not trust the molding alone.',
           },
         ],
         confidence: 'convention',
         verifyAgainst:
-          'The wiring at both ends of the lead and the terminal markings. A single banana plug carries no polarity identity of its own.',
+          'The wiring at both ends of the lead and the terminal markings. A single banana plug does not show polarity on its own.',
       },
     ],
     balanced: 'n/a',
@@ -448,7 +448,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     },
     advantages: [
       'Fast, tool-free insertion into binding posts',
-      'Neater and more repeatable than dressing bare wire under a post',
+      'Neater and more repeatable than fitting bare wire under a post',
       'Dual-plug molded bodies keep the pair together at a standard spacing',
       'Spring-leaf contact gives good contact area when the plug is in good condition',
     ],
@@ -459,7 +459,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
       'The same plug family serves test equipment at other voltages — the plug identifies nothing',
     ],
     commonMistakes: [
-      'Trusting the molded ridge or tab on a dual banana as polarity truth without checking how the lead was actually wired',
+      'Trusting the molded ridge or tab on a dual banana as proof of polarity without checking how the lead was actually wired',
       'Leaving a live, unplugged banana lead dangling where its bare pins can touch chassis or bridge terminals',
       'Assuming a plug that fits a socket belongs in it — banana pins physically enter openings they were never meant for',
       'Relying on a worn, loose plug — spread or collapsed spring leaves make an intermittent joint',
@@ -467,9 +467,9 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     notInterchangeableWith: [
       {
         otherName: 'AC receptacle openings a banana pin can physically enter',
-        why: 'A bare 4 mm-class pin fits round openings it was never designed for; in some regions that includes AC receptacles.',
+        why: 'A bare pin about 4 mm wide fits round openings it was never designed for; in some regions that includes AC receptacles.',
         consequence:
-          'Contact with an energized AC receptacle is an electrical danger. Never insert a banana plug into anything except the terminal its cable was wired for — fitting is not permission.',
+          'Contact with an energized AC receptacle is an electrical danger. Never insert a banana plug into anything except the terminal its cable was wired for, even if it fits somewhere else.',
       },
       {
         otherName: 'Banana test leads on measurement equipment',
@@ -490,7 +490,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
       level: 'speaker',
       cautions: [
         'The output of a high-power amplifier can exceed voltage levels generally considered safe to touch. Treat exposed loudspeaker terminations on an energized system as live conductors — power down, and confirm the system has actually gone silent, before handling.',
-        'A banana pin can physically enter openings it was never meant for, including some AC receptacles depending on region. Physical fit is never proof of electrical correctness — this is the sharpest example in the lab.',
+        'A banana pin can physically enter openings it was never meant for, including some AC receptacles depending on region. A plug that fits is never proof that the connection is electrically correct.',
       ],
     },
     glossary: ['Banana Plug'],
@@ -522,7 +522,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     ],
     construction: 'speaker_2c',
     constructionNote:
-      'This is the loudspeaker cable itself with no connector at all: two heavier unshielded conductors sized for current, run length, and load. With no connector to (mis)read, every scrap of identity comes from the cable marking and the terminal labels — the lab’s central principle in its purest form.',
+      'This is the loudspeaker cable itself with no connector at all: two heavier unshielded conductors sized for current, run length, and load. With no connector to go by, only the cable marking and the terminal labels tell you what this wire is for.',
     pinouts: [
       {
         id: 'speaker_pair',
@@ -547,12 +547,12 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     locking: {
       method: 'none',
       howToConfirm:
-        'Retention comes entirely from the terminal clamping the wire. Confirm with a gentle tug, and check that no strands escaped the clamp and no insulation is trapped under it.',
+        'Only the clamp in the terminal holds the wire. Confirm with a gentle tug, and check that no strands escaped the clamp and no insulation is trapped under it.',
     },
     hotPlug: {
       policy: 'de_energize_first',
       rationale:
-        'Bare conductors are live the moment the amplifier drives them. Power the system down and wait for the output to fall silent before stripping, landing, or dressing wires — a high-power output can be hazardous to touch, and loose strands invite short circuits as they are handled.',
+        'Bare conductors are live the moment the amplifier drives them. Power the system down and wait for the output to fall silent before stripping, connecting, or arranging wires — a high-power output can be hazardous to touch, and loose strands invite short circuits as they are handled.',
     },
     advantages: [
       'No connector cost and no connector to fail',
@@ -560,39 +560,39 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
       'The default in fixed installations where connections are made once and documented',
     ],
     limitations: [
-      'No strain relief and no locking — the joint is only as good as the clamp and the dressing',
-      'Strands fray and oxidize over time; joints need periodic inspection and re-torque',
+      'No strain relief and no locking — the joint is only as good as the clamp and the way the wire was prepared',
+      'Strands fray and oxidize over time; joints need regular inspection and re-tightening',
       'Polarity exists only as a marking to be read — nothing enforces it',
       'Slowest possible connection; unsuited to portable and stage use',
     ],
     commonMistakes: [
       'Stripping too much insulation, leaving exposed copper outside the terminal',
-      'Letting one whiskered strand touch the neighboring terminal — a short circuit invisible from a step away',
+      'Letting one stray strand touch the neighboring terminal — a short circuit invisible from a step away',
       'Clamping insulation instead of copper, making a joint that looks finished but barely conducts',
       'Swapping + and − at one end because the cable marking was never checked',
-      'Leaving frayed strands untwisted instead of twisting them neatly or fitting a crimped ferrule where the terminal type calls for one',
+      'Leaving frayed strands untwisted instead of twisting them neatly or fitting a crimped ferrule (a small metal sleeve) where the terminal type calls for one',
     ],
     notInterchangeableWith: [
       {
         otherName: 'Any other bare-wire circuit (power, control, distributed audio)',
         why: 'Stripped wire has no connector identity at all — nothing about it indicates level, polarity, or purpose.',
         consequence:
-          'Landing a conductor on the wrong terminal ranges from no signal to equipment damage, and on AC power or distributed-line terminals it is an electrical danger. The terminal labels and system documentation are the connection’s only identity.',
+          'Connecting a conductor to the wrong terminal can cause anything from no signal to equipment damage, and on AC power or distributed-line terminals it is an electrical danger. Only the terminal labels and system documentation tell you what the connection is.',
       },
     ],
     inspectionPoints: [
-      'Frayed, broken, or whiskering strands at the termination',
+      'Frayed, broken, or stray strands where the wire meets the terminal',
       'Oxidized (dull, darkened) copper — cut back to bright metal when re-terminating',
       'Nicked conductors from over-aggressive stripping — a future breakage point',
       'Clamps that have loosened with time, heat cycles, or vibration',
     ],
     basicTest:
-      'With the run disconnected at both ends, a continuity tester shows each conductor straight through, no continuity between conductors, and the marked conductor landing on + at both ends. Test after dressing the strands — a whisker short created during termination is exactly what this check catches.',
+      'With the run disconnected at both ends, a continuity tester shows each conductor straight through, no continuity between conductors, and the marked conductor landing on + at both ends. Test after the strands are clamped: this check catches a short circuit made by one stray strand.',
     safety: {
       level: 'speaker',
       cautions: [
         'The output of a high-power amplifier can exceed voltage levels generally considered safe to touch. Treat bare loudspeaker conductors on an energized system as live — power down, and confirm the system has actually gone silent, before handling.',
-        'Distributed “constant-voltage” loudspeaker lines (70 V / 100 V systems) operate above commonly accepted touch-voltage limits by design — hazardous to touch in their own right, not merely “higher” than low-impedance runs. Work on those terminations per the installation documentation and local requirements — do not treat them as interchangeable with low-impedance speaker wiring.',
+        'Distributed “constant-voltage” loudspeaker lines (70 V / 100 V systems) are designed to run at voltages above the limits commonly accepted as safe to touch. They are hazardous to touch. Work on those terminations per the installation documentation and local requirements — do not treat them as interchangeable with low-impedance speaker wiring.',
         'A single stray strand bridging terminals short-circuits the amplifier output; outcomes range from protective shutdown to amplifier damage depending on the design.',
       ],
     },
@@ -626,7 +626,7 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     ],
     construction: 'speaker_2c',
     constructionNote:
-      'The correct cable behind a loudspeaker TS plug is two heavier unshielded conductors sized for current, length, and load. The plug is physically identical to an instrument plug, whose cable is a small shielded conductor for instrument-level signal — this connector is the lab’s clearest case of the plug not defining the cable.',
+      'The correct cable behind a loudspeaker TS plug is two heavier unshielded conductors sized for current, length, and load. The plug is physically identical to an instrument plug, whose cable is a small shielded conductor for instrument-level signal — this connector is the lab’s clearest example of why you cannot judge a cable by its plug.',
     pinouts: [
       {
         id: 'speaker_ts',
@@ -652,19 +652,19 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
     },
     advantages: [
       'The jack is ubiquitous and the lead is simple to build',
-      'Historically fitted across decades of instrument amplifiers and cabinets, so it remains in wide service',
+      'Fitted to instrument amplifiers and cabinets for decades, so it is still in wide use',
     ],
     limitations: [
-      'No locking — a foot through the lead disconnects the loudspeaker mid-performance',
+      'No locking — a foot that catches the lead can disconnect the loudspeaker mid-performance',
       'Insertion and removal can momentarily short the line as the tip passes the sleeve contact',
       'Small contact area for loudspeaker current compared with connectors designed for the job',
-      'Physically identical to the instrument plug — the single most common wrong-cable trap in this lab; current professional practice favors locking loudspeaker connectors for new high-power work',
+      'Physically identical to the instrument plug, so it is easy to pick up the wrong cable; professional practice today favors locking loudspeaker connectors for new high-power work',
     ],
     commonMistakes: [
       'Using an instrument cable as a loudspeaker cable because the plugs are identical — the classic error this connector invites',
       'Using a loudspeaker TS lead as an instrument cable — it has no shield, so it collects hum and noise',
-      'Unplugging or plugging the cabinet while the amplifier is driven',
-      'Assuming any 1/4-inch jack on an amplifier is safe for any 1/4-inch lead — output jacks and input jacks are different jobs on the same shell',
+      'Plugging in or unplugging the cabinet while the amplifier is playing',
+      'Assuming any 1/4-inch jack on an amplifier is safe for any 1/4-inch lead — output jacks and input jacks do different jobs even though they look the same',
     ],
     notInterchangeableWith: [
       {
@@ -672,14 +672,14 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
         otherName: '1/4-inch TS instrument cable',
         why: 'The plugs are identical; the cables are not. Instrument cable is one small shielded conductor for instrument-level signal; loudspeaker cable is two heavier unshielded conductors for amplifier current.',
         consequence:
-          'An instrument cable carrying loudspeaker current can heat, lose level, and fail — reduced reliability, and with some amplifier designs a failed loudspeaker line risks equipment damage. A loudspeaker cable used for an instrument picks up hum and noise because it has no shield.',
+          'An instrument cable carrying loudspeaker current can heat up, lose level, and fail. With some amplifier designs, a failed loudspeaker line can also damage equipment. A loudspeaker cable used for an instrument picks up hum and noise because it has no shield.',
       },
       {
         otherId: 'trs_quarter',
         otherName: '1/4-inch TRS (balanced line or headphone) connection',
         why: 'Same barrel diameter — a TRS plug seats in a TS loudspeaker jack and vice versa.',
         consequence:
-          'Mis-termination: the connection may pass partial signal or none, and it invites line-level or headphone cabling onto an amplifier output where it does not belong.',
+          'The contacts do not line up correctly: the connection may pass part of the signal or none. It also makes it easy to plug a line-level or headphone cable into an amplifier output, where it does not belong.',
       },
     ],
     inspectionPoints: [
@@ -689,12 +689,12 @@ export const CONNECTORS_SPEAKER: ConnectorRecord[] = [
       'Crackle or dropout when the lead is flexed near the plug',
     ],
     basicTest:
-      'With the lead disconnected at both ends, a continuity tester shows tip→tip and sleeve→sleeve with no tip-to-sleeve short. Also confirm what the cable IS: unshielded two-conductor loudspeaker cable, not shielded instrument cable — continuity alone cannot tell them apart, so read the jacket printing or inspect the construction at a connector.',
+      'With the lead disconnected at both ends, a continuity tester shows tip connected to tip and sleeve connected to sleeve, with no tip-to-sleeve short. Also confirm what the cable IS: unshielded two-conductor loudspeaker cable, not shielded instrument cable — continuity alone cannot tell them apart, so read the jacket printing or inspect the construction at a connector.',
     safety: {
       level: 'speaker',
       cautions: [
         'Power down before connecting or disconnecting: the plug geometry can momentarily short the amplifier output during insertion and removal, and some amplifier designs are damaged by operating without a proper load — check the amplifier documentation.',
-        'Never substitute an instrument cable on a loudspeaker output. It can heat and fail under loudspeaker current — this is a cable-construction limit, not a plug problem, which is exactly why the identical plug is a trap.',
+        'Never substitute an instrument cable on a loudspeaker output. It can heat and fail under loudspeaker current. The limit is in how the cable is built, and the identical plug gives you no warning.',
       ],
     },
     glossary: ['TS Connector (Tip-Sleeve)', 'Speakon'],

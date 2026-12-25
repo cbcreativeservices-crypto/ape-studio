@@ -67,12 +67,12 @@ const K = {
 const VIEW_BLOCKS: Requirement = { rule: { param: 'view', eq: 'blocks' }, restore: 'Tap VIEW and pick BLOCKS.', tap: ['key:view'] };
 const behind = (n: number, name: string): Requirement => ({
   rule: { param: 'card', min: 2 * n - 1 },
-  restore: `Bring the symptom card to ${name}: tap BLOCK and pick the block to test first for each symptom the card shows before that.`,
+  restore: `To reach the symptom card for ${name}, tap BLOCK and pick the block to test first for each symptom the card shows before that one.`,
   tap: ['key:block'],
 });
 const ahead = (n: number, name: string): Requirement => ({
   rule: { param: 'card', max: 2 * n + 1 },
-  restore: `Bring the symptom card back to ${name}: tap BLOCK and pick the block to test first for each symptom the card shows. Once all four are traced, pick NONE to start the card again.`,
+  restore: `To go back to the symptom card for ${name}, tap BLOCK and pick the block to test first for each symptom shown. Once all four symptoms are traced, pick NONE to start the card again.`,
   tap: ['key:block'],
 });
 
@@ -81,12 +81,12 @@ const picked = (block: string, right: string) => ({ all: [{ param: 'block', eq: 
 
 const FINISH: GuideFinish = {
   walkIntro: {
-    learn: 'How sampling works, why too-high frequencies come out false, and how to trace a fault.',
+    learn: 'How sampling works, why too high a frequency comes out false, and how to trace a fault.',
     next: 'You’ll make a false frequency appear, then trace four symptoms to the block to test first.',
   },
   abbreviations: { kHz: 'kilohertz' },
   endNext: 'Next: the QUICK CHECKS have three questions on what you learned.',
-  freePlay: 'You’ve done every guided step. Try anything on this page freely.',
+  freePlay: 'You’ve done every guided step. Now try anything you like on this page.',
   steps: {
     freq_5k: { doneLine: 'You set FREQ to 5 kHz.', keep: [K.sampling, K.filterIn, K.normal] },
     filter_out: { doneLine: 'You set FILTER to OUT.', keep: [K.sampling, K.freq5, K.normal] },
@@ -94,7 +94,7 @@ const FINISH: GuideFinish = {
     pick_filter: { doneLine: 'You picked the anti-alias filter for the false pitch.', done: picked('filter', 'e17_sym_alias_right'), requires: [VIEW_BLOCKS, ahead(1, 'a false pitch')] },
     pick_converter: { doneLine: 'You picked the converter for the flat tops.', done: picked('converter', 'e17_sym_overload_right'), requires: [VIEW_BLOCKS, behind(2, 'flat-topped recordings'), ahead(2, 'flat-topped recordings')] },
     pick_clock: { doneLine: 'You picked the clock for clicks on every channel.', done: picked('clock', 'e17_sym_clicks_right'), requires: [VIEW_BLOCKS, behind(3, 'clicks on every channel'), ahead(3, 'clicks on every channel')] },
-    pick_output: { doneLine: 'You picked the output stage: all four are traced.', done: picked('output', 'e17_sym_output_right'), requires: [VIEW_BLOCKS, behind(4, 'distortion on playback only'), ahead(4, 'distortion on playback only')] },
+    pick_output: { doneLine: 'You picked the output stage. All four symptoms are traced.', done: picked('output', 'e17_sym_output_right'), requires: [VIEW_BLOCKS, behind(4, 'distortion on playback only'), ahead(4, 'distortion on playback only')] },
   },
 };
 
@@ -105,14 +105,14 @@ const SCREEN: ScreenGuide = {
   },
   seeing: [
     'SAMPLING view: the test signal going in (dashed line), the sample dots, the wave rebuilt from them (solid line), and the FS lines at the converter’s full scale, top and bottom.',
-    'With LEVEL TOO HOT a lower graph, TURNED DOWN −6.02 dB, shows the same samples at half their level.',
+    'With LEVEL on TOO HOT, a lower graph, TURNED DOWN −6.02 dB, shows the same samples at half their level.',
     'BLOCKS view: the chain from IN to OUT with its test points, and below it the CLK block that times both converters, with TP3.',
     'The symptom card at the bottom describes a fault to trace. It is dimmed in the SAMPLING view.',
   ],
   control: [
     'VIEW switches between SAMPLING and BLOCKS.',
-    'In SAMPLING, FREQ sets the test signal to 1, 3 or 5 kHz, FILTER puts the anti-alias filter IN or takes it OUT, and LEVEL sends NORMAL or TOO HOT.',
-    'In BLOCKS, BLOCK picks the block to test first for the symptom on the card. NONE clears the pick, and once all four are traced it starts the card again.',
+    'In SAMPLING, FREQ sets the test signal to 1, 3 or 5 kHz, FILTER puts the anti-alias filter IN or takes it OUT, and LEVEL sets the signal’s level to NORMAL or TOO HOT.',
+    'In BLOCKS, BLOCK picks the block to test first for the symptom on the card. NONE clears the pick, and once all four symptoms are traced, it starts the card again.',
   ],
   changes: [
     'FREQ at 5 kHz with FILTER IN: the filter removes it, and the rebuilt wave is a flat line.',

@@ -425,12 +425,12 @@ export function model19(v: BenchValues): Model19 {
   const stripWords = tool === 'off' ? 'TOOL OFF' : `${TOOL_KEY[tool]} · ${spotLabel}`;
   const spotSaid = tool === 'off' ? 'no probes on the board' : tool === 'ohms' ? `probes ${SPOT_SAID[spot]}` : tool === 'vdc' ? 'probes on TP3 and TP4' : 'scope probe on TP1, its clip on TP4';
   const scopeSub = (sp: boolean, txt: string) => (tool === 'scope' && txt !== NO_READING ? { sub: sp ? 'SPIKES' : 'CLEAN LINE' } : {});
-  const scopeSaid = (sp: boolean, txt: string) => (tool === 'scope' && txt !== NO_READING ? `a ${sp ? '' : 'clean '}${said(txt)} line${sp ? ' with small fast spikes' : ''}` : said(txt));
+  const scopeSaid = (sp: boolean, txt: string) => (tool === 'scope' && txt !== NO_READING ? `a ${sp ? '' : 'clean '}line at ${said(txt)}${sp ? ' with small fast spikes' : ''}` : said(txt));
   // Three cells (EW width ruling 2026-12-15): at 338 wide four cells left SPOT's "PIN 6 TO TP3" no room. Where the
   // probes are is the strip's first line ("Ω · PIN 6 TO TP3") and the spoken summary.
   const bezel: BezelItem[] = [
     { k: 'BOARD', v: def.letter, vA11y: `board ${def.letter}`, flex: BEZEL_FLEX_19.BOARD },
-    { k: TOOL_KEY[tool], v: tool === 'off' ? 'OFF' : shown, vA11y: tool === 'off' ? 'tool off' : refused ? 'no reading: refused while POWER is ON' : `${scopeSaid(spikes, shown)}, ${spotSaid}`, flex: BEZEL_FLEX_19.TOOL, ...scopeSub(spikes, shown) },
+    { k: TOOL_KEY[tool], v: tool === 'off' ? 'OFF' : shown, vA11y: tool === 'off' ? 'tool off' : refused ? 'no reading, because POWER is ON' : `${scopeSaid(spikes, shown)}, ${spotSaid}`, flex: BEZEL_FLEX_19.TOOL, ...scopeSub(spikes, shown) },
     {
       k: 'BOARD C',
       kNarrow: 'C',
@@ -556,16 +556,16 @@ export function model19(v: BenchValues): Model19 {
   ];
 
   /* spoken summary */
-  const viewSaid = view === 'schematic' ? 'the schematic' : `the ${layer} layer of board ${def.letter}${show === 'return_path' ? ', with the return path lit' : ''}`;
+  const viewSaid = view === 'schematic' ? 'the schematic' : `the ${layer} layer of board ${def.letter}${show === 'return_path' ? ', with SHOW on RETURN PATH' : ''}`;
   const c = scene.selected.callout;
-  const litSaid = `${c.title} is selected; it joins ${c.joins.join('; ')}.${stopNode && view === 'board' ? ' Its light stops at a crack in the bottom track.' : ''}`;
+  const litSaid = `${c.title} is selected. Its connections and markings: ${c.joins.join('; ')}.${stopNode && view === 'board' ? ' The lit track stops at a crack on the bottom layer.' : ''}`;
   const rp = scene.returnPath;
   const rpSaid = rp
     ? ` The return loop runs ${rp.words}.`
     : loop
-      ? ' The crack leaves this part’s return loop open: no current can flow round it, so no return path is lit.'
+      ? ' The crack leaves this part’s return loop open: no current can flow around it, so no return path is lit.'
       : '';
-  const faultSaid = faults.length ? ` On this ${layer} layer you can see ${faults[0]!.where}.` : '';
+  const faultSaid = faults.length ? ` On the ${layer} layer you can see ${faults[0]!.where}.` : '';
   const toolSaid =
     tool === 'off'
       ? 'TOOL is OFF.'

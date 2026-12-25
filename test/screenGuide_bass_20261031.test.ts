@@ -13,6 +13,8 @@
  *   4. every TRY THIS number is what the screen prints, recomputed here from
  *      the screen's own formulas (pinned verbatim);
  *   5. wiring + the accuracy-chip decision: a CONCEPT lab → `accuracy={false}`.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -198,7 +200,7 @@ describe('4. every TRY THIS number is what the screen prints', () => {
     assert.deepEqual([openA.note, openA.freq], ['A1', '55.0']);
     assert.equal((Number(f7.freq) / Number(open.freq)).toFixed(2), '1.50');
     const t = G.fretted.tryThis;
-    assert.match(t[0], /FREQ goes 41\.2 → 82\.4 Hz, NOTE E1 → E2, LENGTH 50%/);
+    assert.match(t[0], /FREQ goes from 41\.2 to 82\.4 Hz, NOTE from E1 to E2, and LENGTH reads 50%/);
     assert.match(t[1], /B1, 61\.7 Hz, PERFECT 5TH, LENGTH 67%/);
     assert.match(t[1], /61\.7 ÷ 41\.2 ≈ 1\.50/);
     assert.match(t[2], /A1, 55\.0 Hz, the same as STRING A, OPEN/);
@@ -226,13 +228,13 @@ describe('4. every TRY THIS number is what the screen prints', () => {
     const t = G.harmonics.tryThis;
     assert.match(t[0], /NODE ½: E2, 82\.4 Hz, the same as fret 12/);
     assert.equal(fretted('E', 12).freq, h[0].freq);
-    assert.match(t[1], /82\.4, 123\.6, 164\.8, 206\.0 Hz/);
+    assert.match(t[1], /FREQ reads 82\.4, 123\.6, 164\.8 and 206\.0 Hz/);
     // ⅓ of the way from the nut sits on fret 7 (33.3 %), where fretting gives B1.
     const fp7 = 1 - 2 ** (-7 / 12);
     assert.equal((fp7 * 100).toFixed(1), '33.3');
     assert.equal(((1 / 3) * 100).toFixed(1), '33.3');
     assert.match(t[2], /33\.3% from the nut/);
-    assert.match(t[2], /B1 61\.7 Hz; the harmonic is B2 123\.6 Hz, an octave higher/);
+    assert.match(t[2], /fretted, it’s B1 at 61\.7 Hz; the harmonic is B2 at 123\.6 Hz, an octave higher/);
     // "an octave higher": within 3 cents of 2:1
     assert.ok(Math.abs(1200 * Math.log2(Number(h[1].freq) / Number(fretted('E', 7).freq)) - 1200) < 3);
   });
@@ -286,7 +288,7 @@ describe('6. guide fixes vetted against the screen (2026-10-31 review round)', (
   it('▶ falls back to the string model and says so; ■ stays lit and later picks play', () => {
     assert.match(s, /playing the string model instead\./);
     for (const id of ['fretted', 'harmonics']) {
-      assert.match(G[id].control.join(' '), /While ■ shows, every new pick plays; ■ stops\. If the screen says the string model is playing, you hear a modeled string\./);
+      assert.match(G[id].control.join(' '), /While ■ shows, every new pick plays; tap ■ to stop\. If the screen says the string model is playing, you hear a computer-made sound\./);
     }
   });
   it('the swing speed follows the sounding note — the guide\'s "on one string" line stays true', () => {
@@ -347,8 +349,8 @@ describe('D41 #10: a FRETTED tap picks the fret SPACE, not the nearest wire', ()
     assert.equal(fretForTap(1, NUT), 12);
   });
   it('the guide and caption describe the fret space, not the nearest fret', () => {
-    assert.match(G.fretted.control[0], /A fret is the space up to its wire, so an inlay dot picks that fret\. The nut or headstock gives OPEN; past fret 12 gives 12/);
+    assert.match(G.fretted.control[0], /Each fret is the space just behind its wire, where inlay dots sit\. The nut or headstock gives OPEN; a tap past fret 12 picks 12\./);
     assert.doesNotMatch(G.fretted.control[0], /nearest string and fret/);
-    assert.match(src, /exploreCaption="Tap the fretboard — between two frets or at a node/);
+    assert.match(src, /exploreCaption="To choose a note, tap the fretboard between two frets or at a node, or use the FRET fader or NODE choices\./);
   });
 });

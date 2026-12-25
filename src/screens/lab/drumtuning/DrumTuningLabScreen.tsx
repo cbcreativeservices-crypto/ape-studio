@@ -415,7 +415,7 @@ export function DrumTuningLabScreen() {
       openModule('sound', 0);
     });
   const confirmReset = () => {
-    const message = `Starts ${DRUM_LAB_TITLE} again from Chapter 1. Credit you have already earned stays, and so do your tuning notes.`;
+    const message = `This starts the ${DRUM_LAB_TITLE} again from Chapter 1. Credit you have already earned stays, and so do your tuning notes.`;
     if (Platform.OS === 'web') {
       const confirm = (globalThis as unknown as { confirm?: (m: string) => boolean }).confirm;
       if (typeof confirm !== 'function' || confirm(`Start a fresh practice run? ${message}`)) doReset();
@@ -443,9 +443,9 @@ export function DrumTuningLabScreen() {
   // Phase 3 (owner 2026-11-14): no "N of total" progress; the line counts what is LEFT.
   const decisionsLeft = scenarios.length - answeredCount;
   const standing = scenarios.length
-    ? `${decisionsLeft > 0 ? `${decisionsLeft} decision${decisionsLeft === 1 ? '' : 's'} still to get right` : 'every decision right'}${needsInteractive ? `, hands-on step ${interactive.has(mod.id) ? 'done' : 'not yet'}` : ''}`
+    ? `${decisionsLeft > 0 ? `${decisionsLeft} decision${decisionsLeft === 1 ? '' : 's'} still to get right` : 'every decision right'}${needsInteractive ? `, hands-on step ${interactive.has(mod.id) ? 'done' : 'not done yet'}` : ''}`
     : needsInteractive
-      ? interactive.has(mod.id) ? 'done' : 'not yet'
+      ? interactive.has(mod.id) ? 'done' : 'not done yet'
       : '';
   const tail = (
     <>
@@ -454,8 +454,8 @@ export function DrumTuningLabScreen() {
         <Text style={styles.requirement}>This chapter is credited. Review it any time — practicing never removes credit.</Text>
       ) : (
         <>
-          <Text style={styles.requirement}>{`TO EARN CREDIT · ${mod.credit}${standing ? ` — ${standing}.` : ''}`}</Text>
-          <Text style={styles.requirement}>Credit lands the moment it is met. You can move on and come back any time.</Text>
+          <Text style={styles.requirement}>{`TO EARN CREDIT · ${mod.credit}${standing ? ` Right now: ${standing}.` : ''}`}</Text>
+          <Text style={styles.requirement}>You earn the credit as soon as you meet this requirement. You can move on and come back any time.</Text>
         </>
       )}
     </>

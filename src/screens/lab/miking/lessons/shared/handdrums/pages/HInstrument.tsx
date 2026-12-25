@@ -108,7 +108,7 @@ export function HInstrument({ lesson, art, variant, setVariant, hidden, journey 
           <JourneyMap met={journey.met} here="meet" titleOf={journey.titleOf} />
           <PathChooser journey={journey} />
           {journey.path === 'experienced' ? <QuickCheckCard items={lesson.diagnostic} journey={journey} /> : null}
-          {journey.path === 'new' ? <Note tone="ok">Good — NEXT takes you through the drums first. You can change how you started here at any time.</Note> : null}
+          {journey.path === 'new' ? <Note tone="ok">Good — NEXT takes you through the drums first. You can change this choice here at any time.</Note> : null}
         </>
       ),
     },

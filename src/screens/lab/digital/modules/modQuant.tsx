@@ -85,7 +85,7 @@ function SectionHead({ title, onHelp }: { title: string; onHelp: () => void }) {
 function LessonRow({ onPress }: { onPress: () => void }) {
   return (
     <Pressable style={styles.lessonRow} onPress={onPress} accessibilityRole="button" accessibilityLabel="Open the guided lesson">
-      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
     </Pressable>
   );
 }
@@ -96,13 +96,13 @@ function LessonRow({ onPress }: { onPress: () => void }) {
 const BIT_CHOICES = [1, 2, 3, 4, 6, 8, 12, 16, 24];
 /** Tray blurbs: each depth's real-world identity (owner 2026-08-28). */
 const BIT_BLURBS: Record<number, string> = {
-  1: 'Two levels: on or off. The wave becomes a square — the most brutal quantization possible.',
-  2: 'Four levels — the staircase is unmissable and the error is louder than the music.',
-  3: 'Eight levels — still toy-grade; listen to the gritty error riding the tone.',
-  4: 'Sixteen levels — early-videogame territory. The crunch IS quantization error.',
-  6: 'Sixty-four levels — recognizable audio with an obvious hiss-crunch floor.',
+  1: 'Two levels: on or off — the coarsest quantization possible. With LEVEL above about −6 dB the sine becomes a blocky on/off wave; below that it is a flat line.',
+  2: 'Four levels — the staircase is unmissable, and the error can be as loud as the signal.',
+  3: 'Eight levels — still very coarse: the rounding error adds a gritty edge to the tone.',
+  4: 'Sixteen levels — used in early video games. Their crunchy sound IS quantization error.',
+  6: 'Sixty-four levels — recognizable audio with obvious hiss and crunch under it.',
   8: 'Two hundred fifty-six levels — old samplers and telephone-grade audio. ~48 dB between signal and error (6 dB/bit rule of thumb).',
-  12: 'Four thousand levels — clean until things get quiet; early digital drum machines lived here.',
+  12: 'Four thousand levels — clean until the sound gets quiet; some early digital drum machines used 12 bits.',
   16: 'Sixty-five thousand levels — the CD standard: ~96 dB of range (6 dB/bit rule of thumb), error below audibility in normal listening.',
   24: 'Sixteen million levels — the studio standard: ~144 dB of theoretical range (6 dB/bit rule of thumb; 6.02·24 + 1.76 ≈ 146 dB), far below any room’s noise floor.',
 };
@@ -111,33 +111,33 @@ const DITHER_BADGE = 'Real dither math (RPDF, TPDF, first-order shaping); the sp
 
 const CHECK_BITDEPTH: CheckSpec = {
   question: 'A converter stores 8 bits per sample. How many amplitude levels does it have, and what is its THEORETICAL SNR (6.02·N + 1.76 dB, undithered)?',
-  options: ['256 levels · ≈ 49.9 dB', '65,536 levels · ≈ 96 dB', '8 levels · ≈ 8 dB', '256 levels · ≈ 96 dB'],
+  options: ['256 levels · ≈ 49.9 dB', '65,536 levels · ≈ 98 dB', '8 levels · ≈ 8 dB', '256 levels · ≈ 98 dB'],
   correctIdx: 0,
   why: {
     1: 'That is 16-bit. Count the levels for 8 bits: 2 to the 8th power.',
     2: 'Levels double with each bit; 8 bits gives far more than 8.',
     3: 'The level count fits 8 bits, but the SNR belongs to 16 bits. Use 6.02 × 8 + 1.76.',
   },
-  reveal: 'Levels = 2⁸ = 256, and 6.02×8 + 1.76 ≈ 49.9 dB — theoretical. Real converters land below their formula number (analog noise, linearity), and remember: bits set AMPLITUDE resolution, never frequency response.',
+  reveal: 'Levels = 2⁸ = 256, and the theoretical SNR is 6.02×8 + 1.76 ≈ 49.9 dB. Real converters fall short of the formula because of analog noise and linearity errors. Remember: bits set AMPLITUDE resolution, never frequency response.',
   wrongHint: 'Levels = 2ᴺ, and each bit is worth ≈ 6 dB of theoretical SNR.',
 };
 
 const CHECK_DITHER: CheckSpec = {
   question: 'What does dither actually do when you reduce bit depth?',
   options: [
-    'Keeps low-level detail linear, for a little steady added noise',
+    'Keeps quiet detail undistorted, but adds a little steady noise',
     'Adds resolution, recovering detail below the last bit for free',
     'Removes quantization noise entirely',
     'Boosts high frequencies to mask the distortion',
   ],
   correctIdx: 0,
   why: {
-    1: 'Dither adds no information. Look at the histogram: the error changes shape, not size.',
-    2: 'There is still noise after dither; it is just steady instead of distorted.',
-    3: 'Dither is a tiny noise added before rounding, not an EQ.',
+    1: 'Dither adds no resolution, and it is not free. Look at the histogram: the error spreads out instead of shrinking.',
+    2: 'There is still noise after dither. The error is now steady noise instead of distortion.',
+    3: 'Dither is a tiny amount of noise added before rounding, not an EQ.',
   },
-  reveal: 'Dither does not add resolution — it linearizes quantization and preserves low-level behavior at the cost of a controlled noise increase: the correlated distortion becomes benign, steady noise, and fades stay smooth.',
-  wrongHint: 'Think trade: what does dither buy, and what does it cost?',
+  reveal: 'Dither does not add resolution. It adds a little noise before rounding, so the error no longer follows the signal. The gritty distortion becomes low, steady noise, and fades stay smooth. The cost is that small rise in noise.',
+  wrongHint: 'Think of dither as a trade: what do you gain, and what does it cost?',
 };
 
 export function QuantModule(p: DigitalModuleProps) {
@@ -214,9 +214,9 @@ export function QuantModule(p: DigitalModuleProps) {
       label: 'DITHER',
       valueLabel: dither === 'none' ? 'NONE' : dither === 'shaped' ? 'SHAPED' : dither.toUpperCase(),
       options: [
-        { id: 'none', label: 'NO DITHER', blurb: 'The rounding error locks to the signal — correlated spikes.' },
-        { id: 'rpdf', label: 'RPDF', blurb: 'Flat ±½-step noise: decorrelates the error values; its power still tracks the signal.' },
-        { id: 'tpdf', label: 'TPDF', blurb: 'Triangular ±1-step noise: error value AND power independent of the signal — the standard.' },
+        { id: 'none', label: 'NO DITHER', blurb: 'The rounding error locks to the signal, so the histogram shows spikes.' },
+        { id: 'rpdf', label: 'RPDF', blurb: 'Flat ±½-step noise: the error’s values no longer follow the signal, but the error’s power still does.' },
+        { id: 'tpdf', label: 'TPDF', blurb: 'Triangular ±1-step noise, the standard: neither the error’s values nor its power follows the signal.' },
         { id: 'shaped', label: 'NOISE-SHAPED', blurb: 'TPDF with the noise pushed up the spectrum, where hearing is least sensitive.' },
       ],
       selectedId: dither,
@@ -244,7 +244,7 @@ export function QuantModule(p: DigitalModuleProps) {
             : errorOnly
               ? `Error view, zoomed ×${fmtGroup(levels)} so half a step fills the panel.`
               : gridMode === 'band'
-                ? `At ${bits}-bit the ${fmtGroup(levels)} levels are too close to draw apart: a shaded band.`
+                ? `At ${bits}-bit the ${fmtGroup(levels)} levels are too close to draw apart, so they show as a shaded band.`
                 : 'Amber is the original, blue sampled, green stored, red the rounding error.',
         onGuide: () => p.help(stageView === 'dither' ? 'dither' : 'bit_depth'),
         bezel:
@@ -264,7 +264,7 @@ export function QuantModule(p: DigitalModuleProps) {
         render: (w, h) =>
           viz && stageView === 'dither' ? (
             <View style={[styles.stageSwap, { width: w, height: h }]}>
-              <Text style={styles.stageSwapHead}>DITHER · LEVEL, BITS or ERROR returns to the steps</Text>
+              <Text style={styles.stageSwapHead}>DITHER · LEVEL, BITS or ERROR returns you to the steps</Text>
               <View style={styles.stageSwapChart}>
                 <viz.DitherView width={w - 16} height={Math.max(120, h - 18)} mode={dither} />
               </View>
@@ -280,10 +280,7 @@ export function QuantModule(p: DigitalModuleProps) {
     >
       <View style={styles.stack}>
         <Text style={dstyles.body}>
-          Sampling measured WHEN; quantization measures HOW LOUD. The level lines span full scale and never move: BITS sets how
-          many there are (2ᴺ), LEVEL only sets how tall the wave is against them. Green is the wave rounded to the nearest level,
-          one level per step; each sample stores the green value at its instant — the red whiskers are what rounding throws
-          away. Quantization bites hardest on quiet signals: slide the LEVEL fader down and watch LEVELS USED fall.
+          Sampling measured WHEN; quantization measures HOW LOUD. The level lines always span full scale. BITS sets how many there are (2ᴺ, where N is the number of bits), and LEVEL only sets how tall the wave is against them. Green is the wave rounded to the nearest level. Each sample stores the green value at that moment, and the red whiskers show what rounding throws away. Quantization bites hardest on quiet signals: slide the LEVEL fader down and watch LEVELS USED fall.
         </Text>
         <ReadoutGrid
           help={p.help}
@@ -305,7 +302,7 @@ export function QuantModule(p: DigitalModuleProps) {
         {errorOnly ? (
           <Text style={dstyles.caption}>
             {correlated
-              ? 'This error is NOT noise — at this quiet level it is CORRELATED distortion, locked to the signal: harmonics, buzz, even total gating (the tone cuts out) when the sine falls inside one step.'
+              ? 'This error is NOT noise. The wave spans only a few steps here, so the error is CORRELATED distortion, locked to the signal: harmonics, buzz, even total gating (the tone cuts out) when the sine falls inside one step.'
               : 'At this healthy level the error is small and noise-like — a benign hiss floor far below the signal.'}
           </Text>
         ) : null}
@@ -313,13 +310,13 @@ export function QuantModule(p: DigitalModuleProps) {
         {/* Starts CLOSED (owner 2026-11-21: "Build all 40", collapsed-sections proposal): extra reading, one tap away. */}
         <CollapsibleSection title="REAL CONVERTERS — THEORY VS PRACTICE" startOpen={false}>
           <Text style={dstyles.body}>
-            6.02·N + 1.76 dB is the FORMULA, not the product. Analog input noise, clock jitter and converter linearity set the
+            6.02·N + 1.76 dB is the FORMULA, not what a real converter delivers. Analog input noise, clock jitter and converter linearity set the
             real limit: the industry measure is ENOB (effective number of bits), and even excellent 24-bit converters deliver
-            roughly 20 effective bits (~120 dB). A nominal 24-bit converter does NOT deliver 144 dB usable.
+            roughly 20 effective bits (~120 dB). A nominal 24-bit converter does NOT deliver 144 dB of usable range.
           </Text>
           <MythReality
             myth="Higher bit depth means better frequency response — 24-bit sounds brighter and more detailed on top."
-            reality="Bit depth sets AMPLITUDE resolution and dynamic range only: more bits = a lower quantization-noise floor. Frequency response is set by sample rate. Nothing about bit depth touches treble."
+            reality="Bit depth sets AMPLITUDE resolution and dynamic range only: more bits = a lower quantization-noise floor. Frequency response is set by sample rate. Changing the bit depth does not change the treble."
           />
         </CollapsibleSection>
 
@@ -329,9 +326,7 @@ export function QuantModule(p: DigitalModuleProps) {
           <PanelCard>
             <SectionHead title="DITHER — THE FIX FOR CORRELATED ERROR" onHelp={() => p.help('dither')} />
             <Text style={dstyles.body}>
-              A tiny sine reduced to 8 bits, zoomed in to the last few steps. Undithered, the rounding error locks to the signal —
-              the histogram shows discrete spikes. Adding the right noise BEFORE rounding decorrelates it: dither linearizes
-              quantization and preserves low-level behavior at the cost of a controlled noise increase.
+              A tiny sine reduced to 8 bits, zoomed in to the last few steps. Without dither, the rounding error locks to the signal, and the histogram shows separate spikes. Adding the right noise BEFORE rounding breaks that lock. Engineers say dither linearizes quantization: quiet detail and fades stay smooth, at the cost of a small, steady added noise.
             </Text>
             {/* The dither choice is the DITHER dock key now (owner rule
                 2026-10-10: every lab control lives in the bottom dock). */}
@@ -339,12 +334,12 @@ export function QuantModule(p: DigitalModuleProps) {
             <Badge text={DITHER_BADGE} />
             <Text style={dstyles.caption}>
               {dither === 'none'
-                ? 'NO DITHER: the error repeats with the signal — correlated spikes in the histogram. Audible as gritty distortion and fades that cut out (gating), not hiss.'
+                ? 'NO DITHER: the error repeats with the signal, so the histogram shows spikes. You would hear gritty distortion and fades that cut out (gating), not hiss.'
                 : dither === 'rpdf'
-                  ? 'RPDF (flat, ±½ step): decorrelates the error VALUES, but the error POWER still tracks the signal — in quiet passages the hiss rises and falls.'
+                  ? 'RPDF (flat, ±½ step): the error’s VALUES no longer follow the signal, but its POWER still does, so in quiet passages the hiss rises and falls.'
                   : dither === 'tpdf'
-                    ? 'TPDF (two flat noises added together, ±1 step): the standard. Error value AND power decorrelate — a steady, benign noise floor.'
-                    : 'NOISE-SHAPED: TPDF plus first-order error feedback pushes the noise toward the top of the band, where hearing is least sensitive. Same honest trade, spent more cleverly.'}
+                    ? 'TPDF (two flat noises added together, ±1 step): the standard. Neither the error’s VALUES nor its POWER follows the signal, so the noise floor stays steady and gentle.'
+                    : 'NOISE-SHAPED: TPDF plus first-order error feedback pushes the noise toward the top of the band, where hearing is least sensitive. You still trade distortion for noise, but this noise is harder to hear.'}
             </Text>
           </PanelCard>
           <GoalCheck spec={CHECK_DITHER} />
@@ -386,7 +381,7 @@ const BIT_WEIGHTS: number[] = (() => {
 })();
 
 const CHECK_MSB: CheckSpec = {
-  question: 'The register reads 0000 0000 0000 0001 (+1). Under two’s complement, what happens when you flip the MSB?',
+  question: 'Suppose the register reads 0000 0000 0000 0001 (+1). Under two’s complement, what happens when you flip the MSB?',
   options: [
     'It becomes −32,767 — the MSB is worth −32,768',
     'It becomes +32,769 — the MSB is worth +32,768',
@@ -396,7 +391,7 @@ const CHECK_MSB: CheckSpec = {
   correctIdx: 0,
   why: {
     1: 'In two’s complement the top bit counts as negative. Flip SIGN and read DECIMAL.',
-    2: 'Flipping one bit is not a sign change. Look at the weight printed under the MSB.',
+    2: 'Flipping the MSB does more than swap + for −. It adds the MSB’s weight. Find that weight in the text above the switches.',
     3: 'MSB means most significant bit: the biggest weight of all.',
   },
   reveal: 'The MSB carries the only NEGATIVE weight: −32,768. So +1 becomes −32,768 + 1 = −32,767 — a full-scale jump from one bit. The MSB is the most valuable bit; the LSB (worth 1) is the least.',
@@ -505,7 +500,7 @@ export function BinaryModule(p: DigitalModuleProps) {
     >
       <View style={styles.stack}>
         <Text style={dstyles.body}>
-          A digital recording is nothing but a list of integers. Slide the SAMPLE fader — or tap and
+          A digital recording is nothing but a list of whole numbers (integers). Slide the SAMPLE fader — or tap and
           drag across the strip itself (16-bit · 48 kHz) — and read the SAME stored number every way
           at once: every readout derives from one signed 16-bit integer.
         </Text>
@@ -549,7 +544,7 @@ export function BinaryModule(p: DigitalModuleProps) {
         <PanelCard>
           <SectionHead title="BIT TOGGLING — FLIP THE REGISTER YOURSELF" onHelp={() => p.help('bit_toggle')} />
           <Text style={dstyles.body}>
-            Sixteen switches, one sample. Each bit's weight is printed under it — the MSB (most significant bit) carries the only negative weight
+            Sixteen switches, one sample. Each bit's weight is printed under it, except the top bit, which reads SIGN. The MSB (most significant bit) carries the only negative weight
             (−32,768: the sign bit). Flip bits and watch the value, the level and the sample dot move.
           </Text>
           <View style={styles.byteHead}>

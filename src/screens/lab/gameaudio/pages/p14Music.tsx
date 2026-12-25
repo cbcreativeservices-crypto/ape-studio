@@ -194,8 +194,8 @@ function Page({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Step n={1}>
-        <Look>The strip under the picture is the music’s clock, with a mark where a waiting change lands.</Look>
-        <P>This piece is one four-bar phrase (a bar is four beats) at 96 BPM (beats per minute) in three layers: CALM, PULSE and DRIVE. They start together on one clock. A layer that is off still plays, at zero level, so the layers stay in time.</P>
+        <Look>The strip under the picture is the music’s clock. A mark shows where your change will land.</Look>
+        <P>This piece is one phrase: four bars of four beats. It has three layers at 96 BPM (beats per minute): CALM, PULSE and DRIVE. They start together on one clock. A layer that is off still plays, at zero level, so the layers stay in time.</P>
         <LayerCard state={s} t={t} />
         <P>Switching layers is vertical layering. Choosing which section plays next is horizontal resequencing. Both use music a composer wrote.</P>
         <Terms items={TERMS} />
@@ -203,13 +203,13 @@ function Page({ ctx }: { ctx: PageCtx }) {
       <Step n={2}>
         <Do parts={['Open MUSIC and press START.', 'Switch PULSE on and watch PENDING in the tray until it reads “Nothing is waiting.”', 'Switch PULSE off and wait again.', 'Press MOOD ALERT.']} />
         <P>Each change waits as PENDING for the next bar: the log says QUEUED, then APPLIED. MOOD is a game state. ALERT asks for PULSE and DRIVE.</P>
-        <P>PLAYING counts a stinger while it sounds. VOICES leaves the music out: this scene simplifies. A real engine counts each music layer as a voice.</P>
-        <ActivityLog state={p14Log(s)} lines={6} empty="No music line yet. This log shows the music, MOOD and CHANGE AT." />
+        <P>PLAYING counts a stinger while it sounds. VOICES leaves the music out for simplicity. A real engine counts each music layer as a voice.</P>
+        <ActivityLog state={p14Log(s)} lines={6} empty="No music change yet. This log shows the music, MOOD and CHANGE AT." />
       </Step>
       <Step n={3}>
         <Do parts={['Set CHANGE AT to NEXT PHRASE.', 'Press MOOD CALM, then MOOD ALERT again before the phrase ends.', 'Press STINGER.']} />
-        <P>The log says the first request is WITHDRAWN. The newest request wins, so a transition rule must cover a change of mind.</P>
-        <P>A stinger is a short phrase played once over the music. Here a half-beat swell leads to a hit on the boundary.</P>
+        <P>The log says the first request is WITHDRAWN. The newest request wins, so plan for a change of mind.</P>
+        <P>A stinger is a short phrase played once over the music. Here a half-beat swell leads to a hit on the boundary set by CHANGE AT.</P>
         <Note tone="mistake">Starting music files from separate timers and expecting them to stay in time. Timers are not exact, so the files start slightly apart.</Note>
       </Step>
       <Step n={4}>
@@ -218,8 +218,8 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
-          question="The music waits for the next bar. The game asks for ALERT, then asks for CALM before the bar arrives. What plays at the bar in this scene?"
+          eyebrow="QUESTION"
+          question="The mood is CALM, and a music change waits for the next bar. The game asks for ALERT, then asks for CALM again before the bar arrives. What plays at the bar in this scene?"
           options={['CALM only: the ALERT request was withdrawn', 'ALERT for one bar, then CALM at the bar after it', 'Both requests, one after the other', 'Nothing: withdrawing a request stops the music']}
           correct={0}
           explain="The newest request wins. The waiting ALERT change is withdrawn, so PULSE and DRIVE stay at zero level and the music goes on in time."

@@ -72,58 +72,58 @@ const LESSON_WHY: Record<string, string> = {
   mk_M03: 'Toms ring under the cymbals, and their microphones have to catch the drum without filling up with crash.',
   mk_M09: 'In many mixes, the overheads are the picture of the whole kit that the close microphones are added to.',
   mk_M10: 'Room microphones decide how big the kit sounds, and how much of the room comes with it.',
-  mk_M11: 'A full kit is a plan — how many microphones, where the bleed goes, and whether it all holds up in mono.',
+  mk_M11: 'Miking a full kit takes a plan: how many microphones, where the bleed goes, and whether it all holds up in mono.',
   // Cymbals
   mk_I01a: 'The hi-hat leaks into the snare microphone, so its own microphone is placed with that in mind.',
-  mk_I01b: 'The ride carries the time on many songs and can vanish or swamp the overheads depending on placement.',
+  mk_I01b: 'The ride carries the time on many songs. Depending on where the microphones are placed, it can vanish or it can swamp the overheads.',
   mk_I01c: 'Crashes are caught first by the overheads; knowing when one needs its own microphone keeps a kit from getting crowded.',
   mk_I01d: 'A splash is a short accent among loud neighbors, and it is easy either to lose or to over-mic.',
   mk_I01e: 'A china is harsh and loud, and where its microphone sits decides whether it cuts through or hurts.',
   // Guitars, bass, keys, strings
   mk_C01: 'Acoustic guitar is one of the most-recorded sources there is, and small moves along the body change it completely.',
-  mk_C02: 'Most electric guitar on a record is the amplifier’s speaker as the microphone hears it.',
-  mk_C08: 'Electric bass is usually captured with a microphone and a direct signal together, and the two have to agree.',
+  mk_C02: 'On most records, the electric guitar you hear is the sound of the amplifier’s speaker, picked up by a microphone.',
+  mk_C08: 'Electric bass is usually captured with a microphone and a direct signal together, and the two have to line up with each other.',
   mk_SPK: 'Guitar and bass cabinets and the rotating speaker cabinet are miked from outside, with rules of their own.',
-  mk_C11: 'Piano is a large source with many workable answers, and the lid, the strings and the soundboard all change what you get.',
+  mk_C11: 'Piano is a large source with many workable microphone positions, and the lid, the strings and the soundboard all change what you get.',
   mk_C06a: 'Upright bass is quiet, low and easily swamped by bleed, so its microphone position matters more than most.',
   mk_C09a: 'Violin radiates upward and changes sharply with distance, so close and far placements sound like different instruments.',
   mk_C09c: 'Cello needs enough distance to hear the whole body without losing the bow’s detail.',
   // Winds and brass
-  mk_A01: 'Trumpet is loud and directional, so a little off the bell’s axis is the difference between bright and painful.',
+  mk_A01: 'Trumpet is loud and directional. A microphone straight in front of the bell can sound painfully bright, and moving it a little off the bell’s axis softens that.',
   mk_A02: 'Trombone has a moving slide in front of it, and the microphone has to stay out of its path.',
   mk_A05b: 'Alto saxophone sounds from its keys as well as its bell, so aiming only at the bell misses half the instrument.',
-  mk_A05c: 'Tenor saxophone needs the same balance between bell and keys over a lower, bigger body.',
+  mk_A05c: 'Tenor saxophone is bigger and sounds lower than the alto, and its microphone also needs a balance between the bell and the keys.',
   mk_A06: 'Flute sounds mostly from the hole the player blows across and the open finger holes, and from the far end only on its lowest notes; breath noise comes with a close microphone.',
   mk_A08a: 'Clarinet sounds mostly from its finger holes, not its bell. Aiming only at the bell is the most common miking mistake on it.',
   // Voice and ensembles
-  mk_E01: 'The lead vocal is the most important microphone in most sessions and shows, and distance from the lips decides its sound.',
+  mk_E01: 'The lead vocal microphone is the most important one in most sessions and shows, and its distance from the lips decides its sound.',
   mk_E02: 'Background and harmony vocals are balanced by distance and spacing, and the wrong spacing turns them into phase trouble.',
   mk_E03: 'Rap and rhythmic vocals have fast consonants and sudden peaks that need a steady, close distance.',
-  mk_E05: 'A choir is miked as areas, not people — the fewest microphones, spaced so they do not fight each other.',
+  mk_E05: 'A choir is miked by area, not singer by singer, with the fewest microphones that cover it, spaced so they do not interfere with each other.',
   mk_E08: 'Acoustic duos and small groups are best served by one well-placed pair, with spot microphones only for a reason.',
-  mk_E09: 'A band starts as a stage plot — the fewest microphones that do the job, with every open microphone counted.',
-  mk_E11: 'String quartets and sections are captured by a pair in front first, and close support only where something is missing.',
-  mk_E13: 'Mixed classical ensembles are built on one main array, with support microphones only for a named need.',
-  mk_E14: 'A full orchestra is a main pair or tree over the podium first — everything else is added to that picture.',
+  mk_E09: 'Miking a band starts with a stage plot. Use the fewest microphones that do the job, and count every open microphone.',
+  mk_E11: 'String quartets and sections are captured first by a pair in front, with close support microphones only where something is missing.',
+  mk_E13: 'Mixed classical ensembles are built on one main array, with support microphones added only for a clear need.',
+  mk_E14: 'A full orchestra is recorded with a main pair or tree over the podium first, and everything else is added to that picture.',
   // Foley, field and measurement
   mk_F01: 'Footsteps are the backbone of a Foley track, and their microphone distance sets the perspective for everything else.',
   mk_F02: 'Clothing and movement passes are quiet and constant, and the microphone has to stay outside the whole gesture.',
-  mk_F03: 'Props and object handling are recorded from outside the travel first, then closer on the part that sounds.',
+  mk_F03: 'Props and object handling are recorded first from outside the path of the movement, then closer to the part that makes the sound.',
   mk_F04: 'Impacts, liquids and textures need the attack captured cleanly without the microphone in the splash or the swing.',
   mk_F05: 'Foley perspective — near and far, one microphone or several — is what makes a sound sit in the picture.',
-  mk_F06: 'Ambience is chosen by ear at a listening point off every path, protected from wind and checked in mono.',
+  mk_F06: 'Ambience is recorded from a listening point you choose by ear, away from every walking path, with the microphone protected from wind and the result checked in mono.',
   mk_F07: 'Wildlife and distant sources are recorded from a permitted point, with the microphone aimed at the call rather than the noise.',
   mk_F08: 'A moving source has to be captured across its whole pass, with the microphone outside the path and headroom for the closest moment.',
-  mk_F09: 'Location speech is a boom just outside the frame and a body microphone, each on its own channel — the material everyone after you works from.',
+  mk_F09: 'Location speech is recorded with a boom just outside the frame and a body microphone, each on its own channel. Everyone who works on the sound after you depends on those recordings.',
   mk_F10: 'Binaural heads, Ambisonic microphones and multi-channel arrays capture space, and the channel map is what keeps them right.',
   mk_F11: 'A measurement is only as good as its microphone and its calibration, checked before and after.',
-  mk_F12: 'Sound level and environmental noise are measured at set heights and positions, and the conclusion must be no bigger than the evidence.',
+  mk_F12: 'Sound level and environmental noise are measured at set heights and positions, and the conclusion must not claim more than the evidence shows.',
   mk_F13: "Room acoustics are measured from several seats, and each seat's reverb figure is kept on its own rather than averaged away.",
   mk_F14: 'Loudspeaker and system measurement depends on naming the measurement point and the delay before trusting any reading.',
-  mk_F15: 'Machinery and product sound is measured over whole operating cycles from repeatable positions, from a safe boundary.',
+  mk_F15: 'Machinery and product sound is measured over whole operating cycles, at repeatable positions, and always from behind a safe boundary.',
   mk_F16: 'Scientific arrays depend on a marked origin, one shared clock and the right spacing, or they report positions that are not real.',
   // Broadcast and speech
-  mk_B01: 'Hosts on a desk microphone, each on their own channel, are the heart of most radio and podcast studios.',
+  mk_B01: 'Hosts at desk microphones, each on their own channel, are the heart of most radio and podcast studios.',
   mk_B05: 'Lavaliers and headsets are fitted, hidden and positioned on the wearer, and a few centimeters change the voice completely.',
   mk_B06: 'Panels, lecterns and press conferences need every voice heard with the fewest open microphones.',
   mk_B07: 'Voiceover and narration are recorded close and controlled, and a guest’s return feed must never contain their own voice.',
@@ -151,19 +151,19 @@ const BEGINNING_MIXING_ALL: LabRequirement[] = [
   { key: 'mxb_subtract', why: 'Most mixes improve by taking away, and knowing what to cut is a skill of its own.' },
   { key: 'mxb_pan', why: 'Panning is where each part lives left to right, and it decides how crowded the center gets.' },
   { key: 'mxb_eq', why: 'EQ in context — on the track while the band plays — is how parts are fitted together.' },
-  { key: 'mxb_comp', why: 'Compression holds a part steady in the mix without draining its life.' },
+  { key: 'mxb_comp', why: 'Compression holds a part steady in the mix without squeezing the life out of it.' },
   { key: 'mxb_space', why: 'Reverb and delay give the mix its depth, and too much drowns it.' },
-  { key: 'mxb_terms', why: 'Inserts, sends, returns, buses, groups and auxes are the six words every routing conversation uses.' },
+  { key: 'mxb_terms', why: 'Buses, subgroups, aux sends and returns, control groups, VCAs and stems are the six terms every routing conversation uses.' },
   { key: 'mxb_sends', why: 'Pre- and post-fader sends decide whether an effect follows the fader — and whether a route sends the same sound twice by mistake.' },
   { key: 'mxb_auto', why: 'Automation is how a mix changes with the song instead of sitting still.' },
-  { key: 'mxb_finish', why: 'Checking on other speakers and at matched level is how a mix is known to be finished.' },
+  { key: 'mxb_finish', why: 'Checking on other speakers and at matched level is how you know a mix is finished.' },
   { key: 'mxb_export', why: 'A mix that is exported wrongly has not been delivered.' },
   { key: 'mxb_final', why: 'The final mix puts every step together on one song, start to finish.' },
 ];
 
 /** Every Advanced Mixing page, in lab order. */
 const ADVANCED_MIXING_ALL: LabRequirement[] = [
-  { key: 'mxa_gate', why: 'The advanced lab starts by checking the beginning process is solid.' },
+  { key: 'mxa_gate', why: 'The advanced lab starts by checking that you are solid on the steps from Beginning Mixing.' },
   { key: 'mxa_plan', why: 'A complex mix is planned before it is touched — what matters, what is broken, what is delivered.' },
   { key: 'mxa_session', why: 'Large sessions stay workable only with deliberate organization.' },
   { key: 'mxa_groups', why: 'Groups, subgroups and VCAs are how a large mix is controlled with a few faders.' },
@@ -175,7 +175,7 @@ const ADVANCED_MIXING_ALL: LabRequirement[] = [
   { key: 'mxa_depth', why: 'Front-to-back depth is built with level, tone and space together.' },
   { key: 'mxa_drive', why: 'Harmonic processing adds density and presence, and too much is easy to miss until it is too late.' },
   { key: 'mxa_width', why: 'Stereo width has to be built so the mix still holds up in mono.' },
-  { key: 'mxa_motion', why: 'Advanced automation shapes a whole arrangement, not just a level ride.' },
+  { key: 'mxa_motion', why: 'Advanced automation can do more than ride one level: it can shape a whole arrangement.' },
   { key: 'mxa_bus', why: 'Mix-bus processing changes everything at once, so it has to be done on purpose.' },
   { key: 'mxa_qc', why: 'Translation and quality control are how a mix is proven to work away from your own speakers.' },
   { key: 'mxa_stems', why: 'Stems and alternate mixes are routine deliverables that have to match the main mix.' },
@@ -201,7 +201,7 @@ const adv = (...keys: string[]) => pages(ADVANCED_MIXING_ALL, ...keys);
 export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]> = {
   // ── Certificates ────────────────────────────────────────────────────────
   'cert-adr-and-voice-recording-v3': [
-    { key: 'tr_speech', why: 'ADR is judged on whether the replaced line still sounds like speech, so you need to know how the voice makes its sounds.' },
+    { key: 'tr_speech', why: 'ADR is judged on whether the replaced line still sounds like natural speech, so you need to know how the voice makes its sounds.' },
     { key: 'tr_smart_processors', why: 'Close-miked replacement dialogue often needs de-essing before anyone will accept it.' },
     ...mk('B07', 'F09'),
   ],
@@ -217,11 +217,11 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'af_patchbay', why: 'In an analog room the outboard gear is reached through the patchbay, so every insert and every overpatch goes through it.' },
   ],
   'cert-analog-electronics-for-audio-v3': [
-    { key: 'tr_amp', why: 'Transistors, transformers and amplifier topologies are where these components actually get used.' },
+    { key: 'tr_amp', why: 'An amplifier is where transistors, transformers and circuit topologies actually get used.' },
   ],
   'cert-archaeoacoustics-and-heritage-v3': [
     // Added 2026-11-19 [MD:D70] (owner: Comp B Wave 0, "Add the 3 + wire Room Design").
-    { key: 'tr_reverb', why: 'Heritage sites are studied by how sound decays in them, and that decay is what reverb is.' },
+    { key: 'tr_reverb', why: 'Heritage sites are studied by how sound decays in them, and that decay is reverb.' },
   ],
   'cert-assisted-listening-and-accessibility-v3': [
     { key: 'tr_speech', why: 'Assisted listening is measured in speech intelligibility, which starts with how speech is produced and heard.' },
@@ -238,7 +238,7 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'cert-audio-troubleshooting-specialist-v3': [
     { key: 'tr_amp', why: 'Fault-finding inside analog gear means knowing what the circuit was supposed to be doing.' },
-    { key: 'ear_defect', why: 'Troubleshooting starts by naming the symptom by ear — hum, buzz, crackle or dropout each point somewhere different.' },
+    { key: 'ear_defect', why: 'Troubleshooting starts by naming the symptom by ear — hum, buzz, crackle and dropouts each point to a different cause.' },
   ],
   'cert-av-over-ip-systems-v3': [
     // Added 2026-11-21 (owner: borderline rows approved with the moved-labs list [MD:D74]).
@@ -246,7 +246,7 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'af_cable_install', why: 'Network and speaker cable in an install runs through walls, ceilings and racks, and has to be routed, separated and labeled.' },
   ],
   'cert-band-tracking-specialist-v3': [
-    { key: 'tr_mic_select', why: 'Tracking a band is a run of microphone choices, each one defensible for its source.' },
+    { key: 'tr_mic_select', why: 'Tracking a band means choosing many microphones, each one with a good reason behind it.' },
     { key: 'tr_phase', why: 'A band in one room means many microphones hearing the same sources, and phase decides whether they add up.' },
     { key: 'tr_drum_tuning', why: 'The kit sound is decided at the drums before any microphone goes up.' },
     ...KIT_AND_CYMBALS,
@@ -269,34 +269,34 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'af_cable_install', why: 'A vehicle install depends on routing power cable away from signal cable and protecting every run where it passes bare metal.' },
   ],
   'cert-compression-and-dynamics-v3': [
-    { key: 'tr_compression', why: 'This certificate is compression — threshold, ratio, attack, release and the envelope they produce.' },
+    { key: 'tr_compression', why: 'This certificate is about compression: threshold, ratio, attack, release and the envelope they produce.' },
     { key: 'tr_gate', why: 'Gating and downward expansion are the other half of dynamics control.' },
-    { key: 'tr_limiter', why: 'Limiting, true-peak and loudness are where a dynamics chain ends up.' },
+    { key: 'tr_limiter', why: 'A dynamics chain usually ends with limiting, a true-peak ceiling and a loudness target.' },
     { key: 'ear_compression', why: 'You have to hear compression — the envelope changing, not just the level — to set it well.' },
     ...adv('mxa_parallel', 'mxa_adv_dyn', 'mxa_bus'),
   ],
   'cert-consumer-and-home-audio-v3': [
     // Added 2026-11-19 [MD:D70] (owner: Comp B Wave 0, "Add the 3 + wire Room Design").
-    { key: 'tr_room_design', why: 'Speakers in a living room are heard through the room, so where they sit matters as much as which they are.' },
+    { key: 'tr_room_design', why: 'Speakers in a living room are heard through the room, so where they sit matters as much as which ones you choose.' },
   ],
   'cert-corporate-and-event-production-v3': [
     { key: 'tr_preprod', why: 'An event lives or dies on the scope, crew and schedule agreed before load-in.' },
-    { key: 'tr_sound_systems', why: 'Designing, wiring and tuning the event’s system is one of this certificate’s named topics.' },
+    { key: 'tr_sound_systems', why: 'Designing, wiring and tuning the event’s system is one of this certificate’s topics.' },
     ...mk('B05', 'B06'),
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
     { key: 'af_speaker_coverage', why: 'An event system has to reach every seat in the room, and that is decided by where each speaker sits and points.' },
-    { key: 'af_cable_install', why: 'Event cable crosses floors the public walks on, so it has to be routed and covered so that nobody trips.' },
+    { key: 'af_cable_install', why: 'Event cable crosses floors the public walks on, and it has to be routed and covered so that nobody trips.' },
   ],
   'cert-critical-listening-and-ear-training-v3': [
-    { key: 'ear_frequency', why: 'Naming a frequency by ear is the bedrock of every tonal descriptor.' },
-    { key: 'ear_eq', why: 'Hearing one EQ move — where, which way and how much — is what tonal description is for.' },
-    { key: 'ear_band', why: 'The named bands are the vocabulary this certificate is tested in.' },
+    { key: 'ear_frequency', why: 'Naming a frequency by ear is the first step in describing any sound.' },
+    { key: 'ear_eq', why: 'To describe tone well, you have to hear an EQ move: where it is, which way it goes and how big it is.' },
+    { key: 'ear_band', why: 'The names of the frequency bands are the words you will be tested on for this certificate.' },
     { key: 'ear_noise', why: 'Noise colors and basic waveforms are the reference timbres everything else is described against.' },
-    { key: 'ear_defect', why: 'Artifact identification is one of this certificate’s named topics.' },
+    { key: 'ear_defect', why: 'Identifying artifacts is one of this certificate’s topics.' },
     { key: 'ear_clipping', why: 'Clipping is the artifact most often missed until it is too late.' },
     { key: 'ear_comb', why: 'Comb filtering is the hollow, phasey artifact you will be asked to name and explain.' },
-    { key: 'ear_compression', why: 'Over-compression is an artifact of the envelope, and you have to hear it to call it.' },
-    { key: 'tr_envelope', why: 'Attack, decay and resonance are the descriptors this certificate is tested on.' },
+    { key: 'ear_compression', why: 'Over-compression changes the envelope of a sound, and you have to hear that change to name it.' },
+    { key: 'tr_envelope', why: 'Attack, decay and resonance are words you will be tested on for this certificate.' },
     { key: 'tr_speech', why: 'Voice is the source you will be asked to describe most often.' },
   ],
   'cert-daw-power-user-v3': [
@@ -305,10 +305,10 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'cert-dialogue-editor-v3': [
     { key: 'tr_speech', why: 'Dialogue editing is cutting around plosives, sibilance and breaths — you need to know what makes them.' },
-    { key: 'tr_postprod', why: 'Dialogue is edited inside a post workflow with a spotting session and a delivery at the end.' },
+    { key: 'tr_postprod', why: 'Dialogue is edited inside a post workflow that has a spotting session near the start and a delivery at the end.' },
   ],
   'cert-distributed-and-paging-systems-v3': [
-    { key: 'tr_amp', why: 'A distributed system is an amplifier loading problem before it is anything else.' },
+    { key: 'tr_amp', why: 'The first job in a distributed system is matching the amplifier to the load of all its speakers.' },
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
     { key: 'af_speaker_coverage', why: 'A paging system is many speakers spaced so every part of the building is covered, with no dead spots between them.' },
   ],
@@ -316,21 +316,21 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     // DJ Systems Lab (owner 2026-10-18, built 2026-10-27 [MD:R3]): required by
     // both DJ credentials once all 24 screens exist. Server rows: Comp A, in
     // the safe order of Downloads6-10-27_R3_DJ_LAB_SQL_DRAFT.sql.
-    { key: 'tr_dj', why: 'Connecting, gain-staging, cueing, mixing and fault-finding a DJ booth is the job this certificate names.' },
-    { key: 'ear_band', why: 'DJ mixing moves whole bands in and out, and you have to hear which one you just moved.' },
+    { key: 'tr_dj', why: 'Connecting and gain-staging a DJ booth, cueing, mixing and finding faults are the skills this certificate covers.' },
+    { key: 'ear_band', why: 'DJ mixing moves whole frequency bands in and out, and you have to hear which one you just moved.' },
   ],
   'cert-drum-mixing-v3': [
-    { key: 'tr_eq', why: 'Separating a kit is frequency work before it is anything else.' },
-    { key: 'tr_compression', why: 'Drum dynamics are controlled with compression without losing the groove.' },
-    { key: 'tr_gate', why: 'Gating toms and snare is a standard drum-mix tool, and set badly it chops the performance.' },
+    { key: 'tr_eq', why: 'Separating the drums of a kit in a mix starts with the frequencies of each drum.' },
+    { key: 'tr_compression', why: 'Compression lets you control drum dynamics without losing the groove.' },
+    { key: 'tr_gate', why: 'Gating the toms and snare is a standard step in a drum mix, but a badly set gate chops up the performance.' },
     { key: 'tr_envelope', why: 'Transient shaping only makes sense once you can see attack and decay.' },
     ...adv('mxa_parallel', 'mxa_phase'),
   ],
   'cert-drum-recording-and-mixing-v3': [
     { key: 'tr_drum_tuning', why: 'A kit that is not tuned cannot be fixed with microphones or plugins.' },
-    { key: 'tr_mic_select', why: 'A kit is a set of microphone choices, one per source.' },
-    { key: 'tr_phase', why: 'Several microphones on one kit is the classic phase problem — get it wrong and nothing else helps.' },
-    { key: 'ear_polarity', why: 'Hearing a flipped snare-bottom or overhead pair is the drum engineer’s survival skill.' },
+    { key: 'tr_mic_select', why: 'Recording a kit means making a set of microphone choices, one for each source.' },
+    { key: 'tr_phase', why: 'Using several microphones on one kit is the classic phase problem. If you get the phase wrong, nothing else helps.' },
+    { key: 'ear_polarity', why: 'A drum engineer has to hear when the polarity of a snare-bottom microphone or an overhead pair is flipped.' },
     { key: 'tr_compression', why: 'Kit balance is held together with compression.' },
     ...KIT_AND_CYMBALS,
   ],
@@ -347,10 +347,10 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'ear_defect', why: 'A repair starts with naming the fault by ear — hum, buzz, crackle and dropout point to different causes.' },
   ],
   'cert-eq-and-tonal-shaping-v3': [
-    { key: 'tr_eq', why: 'This certificate is equalization — see it, hear it, and diagnose it.' },
+    { key: 'tr_eq', why: 'This certificate is about equalization: seeing it, hearing it and diagnosing it.' },
     { key: 'ear_frequency', why: 'Tonal shaping starts with knowing a frequency by ear.' },
     { key: 'ear_eq', why: 'Tonal shaping is worthless if you cannot hear which frequency moved, which way, and by how much.' },
-    { key: 'ear_band', why: 'The named bands are how tonal shaping is talked about and asked for.' },
+    { key: 'ear_band', why: 'People use the names of the frequency bands to talk about tone and to ask for changes.' },
     ...adv('mxa_adv_eq'),
   ],
   'cert-field-and-location-recording-v3': [
@@ -358,8 +358,8 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F06', 'F08', 'F09'),
   ],
   'cert-foh-engineering-v3': [
-    { key: 'tr_eq', why: 'Front of house is frequency decisions made fast, on a live console.' },
-    { key: 'tr_compression', why: 'Holding a live vocal and a live kit in place is compression work.' },
+    { key: 'tr_eq', why: 'Front-of-house mixing means making EQ decisions fast, on a live console.' },
+    { key: 'tr_compression', why: 'Compression helps you hold a live vocal and a live kit in place.' },
     ...beg('mxb_terms', 'mxb_sends'),
     // Stage Plot and Channel Designer (owner 2026-11-13 [MD:D60]): required by
     // the four live-show certificates and two programs below. Server rows:
@@ -371,8 +371,8 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F01', 'F02', 'F03', 'F04', 'F05'),
   ],
   'cert-forensic-audio-v3': [
-    { key: 'tr_speech', why: 'Forensic work is almost always about recovering speech, so speech production is the subject.' },
-    { key: 'tr_eq', why: 'Enhancement is filtering. The skill is knowing when a filter takes out evidence along with the noise.' },
+    { key: 'tr_speech', why: 'Forensic work is almost always about recovering speech, so you need to know how speech is made.' },
+    { key: 'tr_eq', why: 'Enhancing a recording is mostly filtering. The skill is knowing when a filter takes out evidence along with the noise.' },
     { key: 'ear_defect', why: 'Dropouts, clicks and discontinuities can be signs of an edit, though they have other causes too, and you have to hear them.' },
   ],
   'cert-gain-staging-and-signal-flow-v3': [
@@ -384,16 +384,16 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     // Game Audio Lab (owner 2026-11-13 [MD:D60] (e)/(f)): required by the two
     // game credentials and the interactive music certificate. Server rows:
     // Comp A, only after the update that reports tr_game_audio is on phones.
-    { key: 'tr_game_audio', why: 'Game audio work is events, game information, variation, voice budgets and adaptive music, set up inside the real tools.' },
+    { key: 'tr_game_audio', why: 'Game audio work means setting up events, game information, variation, voice budgets and adaptive music inside the real tools.' },
   ],
   'cert-guitar-tone-and-recording-v3': [
-    { key: 'tr_mic_select', why: 'Guitar tone on a record is largely the microphone in front of the cabinet.' },
-    { key: 'tr_distortion', why: 'The tone itself is harmonic distortion — you should be able to hear which kind.' },
+    { key: 'tr_mic_select', why: 'Guitar tone on a record depends largely on the microphone in front of the cabinet.' },
+    { key: 'tr_distortion', why: 'Much of electric guitar tone is harmonic distortion, and you should be able to hear which kind.' },
     ...mk('C01', 'C02', 'C08', 'SPK'),
   ],
   'cert-hearing-health-and-conservation-v3': [
     // Added 2026-11-19 [MD:D70] (owner: Comp B Wave 0, "Add the 3 + wire Room Design").
-    { key: 'ear_loudness', why: 'Noticing a small change in level by ear is where protecting your hearing starts.' },
+    { key: 'ear_loudness', why: 'The risk to your hearing depends on how loud a sound is and how long you listen, so it helps to notice when the level goes up.' },
   ],
   'cert-home-studio-starter-v3': [
     // Added 2026-11-19 [MD:D70] (owner: Comp B Wave 0, "Add the 3 + wire Room Design").
@@ -407,17 +407,17 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'cert-how-sound-behaves-in-a-room-v3': [
     // Added 2026-11-19 [MD:D70] (owner: Comp B Wave 0, "Add the 3 + wire Room Design").
-    { key: 'tr_room_design', why: 'This lab shows a room’s modes and reflections change as you move the speakers and the listener.' },
+    { key: 'tr_room_design', why: 'This lab shows how the effect of a room’s modes and reflections changes as you move the speakers and the listener.' },
   ],
   'cert-immersive-audio-production-v3': [
-    { key: 'tr_stereo', why: 'An immersive mix still has to hold up folded down to stereo and mono.' },
+    { key: 'tr_stereo', why: 'An immersive mix still has to hold up when it is folded down to stereo and mono.' },
     { key: 'tr_binaural', why: 'For streamed music, most listeners will hear your immersive mix binaurally, on headphones.' },
   ],
   'cert-instrument-recognition-percussion-v3': [
     { key: 'tr_envelope', why: 'Percussion is identified by its attack and decay far more than by its pitch.' },
   ],
   'cert-instrument-recognition-winds-and-brass-v3': [
-    { key: 'tr_envelope', why: 'Wind and brass articulation lives in the attack and in how the note is released.' },
+    { key: 'tr_envelope', why: 'You hear wind and brass articulation in the attack and in how the note is released.' },
     { key: 'tr_harmonic', why: 'Much of what separates an oboe from a trumpet is its harmonic spectrum.' },
   ],
   'cert-instrument-sound-identification-v3': [
@@ -428,17 +428,17 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'tr_game_audio', why: 'Interactive music is delivered into middleware as states, layers and changes timed to the bar.' },
   ],
   'cert-live-mixing-specialist-v3': [
-    { key: 'tr_eq', why: 'Live mixing is frequency decisions made in real time.' },
+    { key: 'tr_eq', why: 'Live mixing means making EQ decisions in real time.' },
     { key: 'tr_compression', why: 'Live sources are held in place with compression, not with the fader alone.' },
     { key: 'ear_frequency', why: 'Finding a feeding-back or ringing frequency by ear, fast, is a live mixer’s daily job.' },
     ...beg('mxb_sends'),
   ],
   'cert-live-sound-system-engineer-v3': [
-    { key: 'tr_sound_systems', why: 'Designing, wiring, testing, tuning and fault-finding a live system is this certificate.' },
-    { key: 'tr_phase', why: 'Aligning subs to tops and the main speakers to the delay speakers is phase work.' },
-    { key: 'tr_eq', why: 'Tuning a deployed system is filtering it to the room.' },
+    { key: 'tr_sound_systems', why: 'This certificate is about designing, wiring, testing, tuning and fault-finding a live system.' },
+    { key: 'tr_phase', why: 'To align subs with tops, and delay speakers with the main speakers, you have to understand phase.' },
+    { key: 'tr_eq', why: 'Once aim and delay are set, tuning a system is mostly a matter of using EQ to suit the room.' },
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
-    { key: 'af_speaker_coverage', why: 'Deciding where the speakers hang, how high and how far they tilt is how the whole audience hears the same show.' },
+    { key: 'af_speaker_coverage', why: 'Where the speakers hang, how high they are and how far they tilt decide whether the whole audience hears the same show.' },
     { key: 'af_cable_install', why: 'Snakes, splits and speaker runs have to be laid so they are safe to walk past and quick to pack away.' },
   ],
   'cert-live-wireless-mic-systems-v3': [
@@ -446,7 +446,7 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'cert-localization-and-dubbing-v3': [
     { key: 'tr_speech', why: 'Sync and adaptation are judged against how speech is actually articulated.' },
-    { key: 'tr_postprod', why: 'A dub is a delivery to a specification, assembled in a post workflow.' },
+    { key: 'tr_postprod', why: 'A dub is assembled in a post workflow and delivered to a specification.' },
     ...mk('B07'),
   ],
   'cert-loudness-and-delivery-specialist-v3': [
@@ -461,10 +461,10 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F11', 'F14'),
   ],
   'cert-mastering-engineer-v3': [
-    { key: 'tr_mastering', why: 'The whole mastering stage — listening, deciding and delivering to the destination’s spec — is this certificate.' },
+    { key: 'tr_mastering', why: 'This certificate covers the whole mastering stage: listening, deciding and delivering to the destination’s spec.' },
     { key: 'tr_eq', why: 'Mastering EQ moves are small and have to be heard exactly.' },
     { key: 'tr_compression', why: 'Mastering dynamics work starts with knowing what a compressor does to the envelope.' },
-    { key: 'tr_limiter', why: 'The last stage of a master is a ceiling and a loudness target.' },
+    { key: 'tr_limiter', why: 'The last stage of mastering is setting a ceiling and meeting a loudness target.' },
     { key: 'ear_eq', why: 'A mastering engineer has to hear a one- or two-decibel EQ move and name it.' },
     { key: 'ear_clipping', why: 'Clipping has to be caught before the client — or the listener — hears it.' },
   ],
@@ -472,11 +472,11 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'tr_mic_select', why: 'Building a microphone means designing to the specifications and patterns this lab teaches you to read.' },
   ],
   'cert-microphone-technology-specialist-v3': [
-    { key: 'tr_mic_select', why: 'Reading the specification sheet and choosing on it is the whole certificate.' },
+    { key: 'tr_mic_select', why: 'This certificate is about reading specification sheets and using them to choose the right microphone.' },
   ],
   'cert-mix-bus-and-automation-v3': [
     { key: 'tr_compression', why: 'Bus processing is most often compression applied to a whole group at once.' },
-    { key: 'tr_limiter', why: 'Mix-bus loudness decisions need the ceiling understood.' },
+    { key: 'tr_limiter', why: 'To make loudness decisions on the mix bus, you need to understand the ceiling.' },
     ...beg('mxb_auto'),
     ...adv('mxa_groups', 'mxa_aux', 'mxa_parallel', 'mxa_bus', 'mxa_motion'),
   ],
@@ -487,10 +487,10 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   'cert-mixing-engineer-v3': [
     ...BEGINNING_MIXING_ALL,
     ...adv('mxa_groups', 'mxa_parallel', 'mxa_adv_eq', 'mxa_adv_dyn', 'mxa_phase', 'mxa_depth', 'mxa_qc'),
-    { key: 'tr_eq', why: 'Fitting instruments together is frequency work.' },
+    { key: 'tr_eq', why: 'Fitting instruments together is mostly about which frequencies each one gets.' },
   ],
   'cert-monitor-engineering-iem-and-wedges-v3': [
-    { key: 'tr_eq', why: 'Ringing out a wedge is narrow, fast, deliberate filtering.' },
+    { key: 'tr_eq', why: 'Ringing out a wedge means finding the frequencies that feed back and quickly cutting them with narrow filters.' },
     { key: 'ear_frequency', why: 'Ringing out means naming the feeding-back frequency by ear before the band hears it.' },
     ...beg('mxb_sends'),
     { key: 'tr_stage_plot', why: 'Planning each performer’s mix, wedges and in-ears is the monitor engineer’s job.' },
@@ -506,15 +506,15 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F11', 'F12'),
   ],
   'cert-orchestral-recording-and-mixing-v3': [
-    { key: 'tr_mic_select', why: 'An ensemble session is decided by which microphones go up.' },
-    { key: 'tr_stereo', why: 'Ensemble recording is a stereo image you have to build and then check.' },
+    { key: 'tr_mic_select', why: 'The sound of an ensemble session depends on which microphones go up.' },
+    { key: 'tr_stereo', why: 'An ensemble recording has a stereo image that you have to build and then check.' },
     { key: 'tr_reverb', why: 'The hall is part of the sound, whether it is real or added.' },
     ...mk('E11', 'E13', 'E14', 'E05'),
   ],
   'cert-pa-loudspeaker-systems-v3': [
-    { key: 'tr_sound_systems', why: 'Deploying, wiring and tuning a PA in a real venue is two of this certificate’s three topics.' },
-    { key: 'tr_phase', why: 'Boxes that overlap in coverage combine by phase, not by wishful thinking.' },
-    { key: 'tr_eq', why: 'System tuning is largely filtering the rig to the room, once aim and delay are set.' },
+    { key: 'tr_sound_systems', why: 'Deploying, wiring and tuning a PA in a real venue covers two of this certificate’s three topics.' },
+    { key: 'tr_phase', why: 'Where the coverage of two speakers overlaps, phase decides how their sound combines.' },
+    { key: 'tr_eq', why: 'Once aim and delay are set, system tuning is mostly a matter of using EQ to suit the room.' },
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
     { key: 'af_speaker_coverage', why: 'A PA is aimed so every seat sits in a speaker’s beam, and this lab shows who it reaches and who it misses.' },
   ],
@@ -522,13 +522,13 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...adv('mxa_parallel', 'mxa_bus'),
   ],
   'cert-podcast-production-v3': [
-    { key: 'tr_speech', why: 'A podcast is speech, and intelligibility is the product.' },
+    { key: 'tr_speech', why: 'A podcast is speech, so listeners have to be able to understand every word.' },
     { key: 'tr_compression', why: 'Spoken word is held at a consistent level with compression.' },
     { key: 'tr_limiter', why: 'Podcasts are delivered to a platform loudness target.' },
     ...mk('B01', 'B07'),
   ],
   'cert-preamp-and-converter-design-v3': [
-    { key: 'tr_amp', why: 'A preamp is a gain stage — the same devices, topologies and loading.' },
+    { key: 'tr_amp', why: 'A preamp is a gain stage, so the devices, topologies and loading this lab teaches apply to it too.' },
   ],
   'cert-psychoacoustics-and-listening-v3': [
     { key: 'tr_speech', why: 'Speech perception is one of the three topics this certificate is built on.' },
@@ -547,12 +547,12 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F16'),
   ],
   'cert-session-editing-and-comping-v3': [
-    { key: 'tr_postprod', why: 'Editing and comping sit inside a session workflow that has to survive handoff.' },
+    { key: 'tr_postprod', why: 'Editing and comping are part of a session that the next person has to be able to open and use.' },
     ...adv('mxa_session'),
   ],
   'cert-sound-design-and-sfx-v3': [
     { key: 'tr_reverb', why: 'Placing an effect in a space is most of what makes it believable.' },
-    { key: 'tr_delay', why: 'Time-based manipulation is the sound designer’s first tool.' },
+    { key: 'tr_delay', why: 'Delay and other time-based effects are among the first tools a sound designer uses.' },
     { key: 'tr_postprod', why: 'Effects are cut to picture and delivered into a post session.' },
     ...mk('F03', 'F04', 'F06'),
   ],
@@ -578,16 +578,16 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   'cert-stage-patch-and-signal-distribution-v3': [
     { key: 'tr_stage_plot', why: 'The input list, the channel order, the DI boxes and the splits are the patch.' },
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
-    { key: 'af_cable_install', why: 'Looms on a stage have to be run, protected and labeled so a fault can be traced in minutes during a show.' },
+    { key: 'af_cable_install', why: 'Cable looms (bundled cables) on a stage have to be run, protected and labeled so a fault can be traced in minutes during a show.' },
     { key: 'af_patchbay', why: 'A normalled patch point changes what is connected the moment a cable goes in, so you have to know what a patch will break.' },
   ],
   'cert-streaming-mastering-and-loudness-v3': [
-    { key: 'tr_mastering', why: 'Mastering for a streaming destination — loudness at matched level and its current spec — is this certificate.' },
-    { key: 'tr_limiter', why: 'Streaming delivery is a true-peak ceiling and a loudness target.' },
-    { key: 'tr_compression', why: 'Hitting that target without crushing the music is a compression decision.' },
+    { key: 'tr_mastering', why: 'This certificate is about mastering for a streaming destination: judging at matched loudness and meeting the destination’s current spec.' },
+    { key: 'tr_limiter', why: 'Streaming delivery means staying under a true-peak ceiling and meeting a loudness target.' },
+    { key: 'tr_compression', why: 'Hitting a loudness target without crushing the music depends on how you compress.' },
   ],
   'cert-studio-miking-specialist-v3': [
-    { key: 'tr_mic_select', why: 'Choosing the microphone for the source is the certificate.' },
+    { key: 'tr_mic_select', why: 'This certificate is about choosing the right microphone for the source.' },
     { key: 'tr_phase', why: 'Close-miking several sources at once is a phase problem you have to be able to hear.' },
     ...KIT_AND_CYMBALS,
     ...mk('C01', 'C02', 'C08', 'SPK', 'C06a', 'C09a', 'C09c', 'C11'),
@@ -596,10 +596,10 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'cert-studio-recording-engineer-v3': [
     { key: 'tr_mic_select', why: 'The recording is decided at the microphone, before any processing.' },
-    { key: 'tr_phase', why: 'Several microphones in one room is the recurring problem of studio recording.' },
+    { key: 'tr_phase', why: 'Using several microphones in one room can cause phase trouble, a problem that keeps coming back in studio recording.' },
     ...mk('M01', 'M02', 'M09', 'M11', 'C01', 'C02', 'C08', 'C11', 'E01'),
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
-    { key: 'af_patchbay', why: 'Most studios route their gear through a patchbay, and a patch you did not predict can cut a signal in the middle of a take.' },
+    { key: 'af_patchbay', why: 'Most studios route their gear through a patchbay, and a patch that does something you did not expect can cut a signal in the middle of a take.' },
   ],
   'cert-studio-wiring-and-infrastructure-v3': [
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
@@ -607,8 +607,8 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'af_patchbay', why: 'Wiring a patchbay means choosing which points are normalled, half-normalled or thru, and that choice decides how the studio works.' },
   ],
   'cert-system-tuning-and-alignment-v3': [
-    { key: 'tr_phase', why: 'Alignment is phase — this is where you see what happens when two sources combine.' },
-    { key: 'tr_eq', why: 'Tuning a system is filtering it, with a measurement to justify each move.' },
+    { key: 'tr_phase', why: 'Alignment depends on phase, and this lab shows what happens when two sources combine.' },
+    { key: 'tr_eq', why: 'Much of system tuning is filtering, and you need a measurement to justify each move.' },
     ...mk('F11', 'F14'),
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
     { key: 'af_speaker_coverage', why: 'Tuning cannot fix a seat that no speaker reaches, so coverage, fills and delays come before any EQ.' },
@@ -623,30 +623,30 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('B05'),
   ],
   'cert-time-based-and-creative-fx-v3': [
-    { key: 'tr_reverb', why: 'Reverb is one of the two named topics of this certificate.' },
-    { key: 'tr_delay', why: 'Delay is the other, and chorus and flanging below are built from it.' },
-    { key: 'tr_chorus', why: 'Chorus is a modulated delay — the first of the three sweeping effects, heard as shimmer more than a sweeping notch.' },
-    { key: 'tr_flanger', why: 'Flanging is the same idea at a shorter delay, and it sounds clearly different from chorus.' },
+    { key: 'tr_reverb', why: 'Reverb is one of the two topics of this certificate.' },
+    { key: 'tr_delay', why: 'Delay is one of the two topics of this certificate, and chorus and flanging are built from it.' },
+    { key: 'tr_chorus', why: 'Chorus is a modulated delay, which means the delay time keeps changing. You hear it as a shimmer more than as a sweeping notch.' },
+    { key: 'tr_flanger', why: 'Like chorus, flanging uses a delay that keeps changing, but the delay is shorter and the sound is clearly different.' },
     { key: 'tr_phaser', why: 'Phasing uses all-pass stages instead of delay, and the difference matters in a mix.' },
     { key: 'ear_delay', why: 'Setting a delay to the song means hearing its time, not reading it.' },
-    { key: 'ear_reverb', why: 'Telling a room from a plate from a hall by ear is what choosing a reverb depends on.' },
+    { key: 'ear_reverb', why: 'Choosing a reverb depends on telling a room, a plate and a hall apart by ear.' },
   ],
   'cert-touring-and-road-crew-v3': [
     { key: 'tr_stage_plot', why: 'Sending each venue the advance packet, and setting the stage from it, is touring work.' },
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
-    { key: 'af_cable_install', why: 'Running, covering and coiling cable at every load-in is daily crew work, and a badly coiled cable costs the next show time.' },
+    { key: 'af_cable_install', why: 'Running, covering and coiling cable at every load-in is daily crew work, and a badly coiled cable costs you time at the next show.' },
   ],
   'cert-tube-amp-building-v3': [
-    { key: 'tr_tube', why: 'How a tube amplifies by controlling electron flow is the thing you are building.' },
+    { key: 'tr_tube', why: 'A tube amplifies by controlling electron flow, and the amp you are building depends on it.' },
     { key: 'tr_amp', why: 'The amplifier around the tube — classes, loading, transformers — has to be understood too.' },
   ],
   'cert-tube-audio-equipment-specialist-v3': [
-    { key: 'tr_tube', why: 'Tube behavior is the specialism.' },
+    { key: 'tr_tube', why: 'This certificate is about tube gear, so you need to know how a tube behaves.' },
     { key: 'tr_amp', why: 'Servicing tube gear means knowing the amplifier stage the tube sits in.' },
   ],
   'cert-vinyl-and-disc-mastering-v3': [
     { key: 'tr_mastering', why: 'Disc mastering starts from the mastering chain this lab teaches.' },
-    { key: 'tr_eq', why: 'Cutting a lacquer is a set of frequency constraints applied with filters.' },
+    { key: 'tr_eq', why: 'A lacquer can only take so much level at some frequencies, and filters keep the cut within those limits.' },
     { key: 'tr_phase', why: 'Out-of-phase bass makes the groove depth swing too far to cut or play safely — mono compatibility is a physical limit here, not a preference.' },
   ],
   'cert-vocal-mixing-specialist-v3': [
@@ -656,8 +656,8 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'cert-vocal-recording-and-production-v3': [
     { key: 'tr_mic_select', why: 'The vocal microphone choice shapes everything downstream.' },
-    { key: 'tr_smart_processors', why: 'Sibilance starts in the mouth, the microphone can make it worse, and it is dealt with here.' },
-    { key: 'tr_autotune', why: 'In most pop work, tuning a vocal is an expected deliverable, and it has to be done on purpose.' },
+    { key: 'tr_smart_processors', why: 'Sibilance starts in the mouth, the microphone can make it worse, and this lab shows how to control it.' },
+    { key: 'tr_autotune', why: 'In most pop work, tuning the vocal is an expected part of the job, and each correction should be a deliberate choice.' },
     ...mk('E01', 'E02', 'E03'),
   ],
   'cert-vr-ar-spatial-sound-v3': [
@@ -665,17 +665,17 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F10'),
   ],
   'cert-worship-audio-v3': [
-    { key: 'tr_eq', why: 'A worship room is mixed with frequency decisions made live.' },
+    { key: 'tr_eq', why: 'Mixing a worship service means making EQ decisions live.' },
     { key: 'tr_compression', why: 'Speech and band in the same service need dynamics control.' },
     ...mk('E01', 'E05', 'B06'),
   ],
 
   // ── Programs ────────────────────────────────────────────────────────────
   'prog-acoustics-and-psychoacoustics-research-v3': [
-    { key: 'tr_speech', why: 'Speech perception is one of this program’s named topics and needs the production side first.' },
+    { key: 'tr_speech', why: 'Speech perception is one of this program’s topics, and you first need to know how speech is made.' },
     ...mk('F11', 'F13'),
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
-    { key: 'tr_room_design', why: 'Room treatment and studio design are named topics here, and this lab maps where the modes and reflections fall in a room you draw.' },
+    { key: 'tr_room_design', why: 'Room treatment and studio design are topics in this program, and this lab maps where the modes and reflections fall in a room you draw.' },
   ],
   'prog-ai-audio-production-v3': [
     { key: 'tr_oscillator', why: 'Synthesis is one of this program’s topics, and generated audio is judged against what an oscillator really produces.' },
@@ -683,7 +683,7 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'prog-analog-and-vintage-audio-engineering-v3': [
     { key: 'tr_tube', why: 'Much vintage audio is tube audio — start with how the tube amplifies.' },
-    { key: 'tr_amp', why: 'Classes, loading and transformers are the rest of the analog signal path.' },
+    { key: 'tr_amp', why: 'Amplifier classes, loading and transformers explain the rest of the analog signal path.' },
   ],
   'prog-applied-and-physical-acoustics-science-v3': [
     ...mk('F11', 'F16'),
@@ -691,10 +691,10 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   'prog-audio-acoustics-and-system-optimization-v3': [
     { key: 'tr_sound_systems', why: 'Deploying and tuning a real system is where this program’s measurements are put to work.' },
     { key: 'tr_phase', why: 'Optimization is combining sources correctly, which is a phase question.' },
-    { key: 'tr_eq', why: 'System EQ is the tool the measurement is feeding.' },
+    { key: 'tr_eq', why: 'A measurement of the system tells you how to set its EQ.' },
     ...mk('F11', 'F13', 'F14'),
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
-    { key: 'af_speaker_coverage', why: 'Even coverage starts with where the speakers sit and aim, before any measurement or tuning.' },
+    { key: 'af_speaker_coverage', why: 'Even coverage starts with where the speakers sit and point, before any measurement or tuning.' },
     { key: 'tr_room_design', why: 'Treating a room starts with knowing where its modes and first reflections land at the listening seat.' },
   ],
   'prog-audio-dsp-and-machine-learning-v3': [
@@ -703,7 +703,7 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'prog-audio-electronics-service-and-repair-v3': [
     { key: 'tr_amp', why: 'Most of the gear on the bench is an amplifier of some kind.' },
-    { key: 'tr_tube', why: 'Tube equipment is a routine part of a repair bench and behaves differently.' },
+    { key: 'tr_tube', why: 'Tube equipment is routine work on a repair bench, and it behaves differently from solid-state gear.' },
     { key: 'ear_defect', why: 'A repair starts with naming the fault by ear — hum, buzz, crackle and dropout point to different causes.' },
   ],
   'prog-audio-networking-and-infrastructure-v3': [
@@ -712,7 +712,7 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'af_patchbay', why: 'Patchbays are still where racks and rooms meet, and how each point is normalled has to be designed and written down.' },
   ],
   'prog-audio-preservation-restoration-and-archival-science-v3': [
-    { key: 'tr_eq', why: 'Restoration is filtering. The skill is knowing when a filter is harming the record.' },
+    { key: 'tr_eq', why: 'Much of restoration is filtering. The skill is knowing when a filter is harming the recording.' },
     { key: 'ear_defect', why: 'Hum, hiss, crackle, clicks and dropouts have to be named by ear before they can be removed.' },
   ],
   'prog-audio-standards-and-technical-compliance-v3': [
@@ -720,8 +720,8 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
   ],
   'prog-audio-systems-engineering-v3': [
     { key: 'tr_sound_systems', why: 'Designing, wiring, testing and tuning a complete system is the core of this program.' },
-    { key: 'tr_amp', why: 'Specifying amplification to a loudspeaker load is core to system design.' },
-    { key: 'tr_phase', why: 'Systems that overlap in coverage combine by phase.' },
+    { key: 'tr_amp', why: 'Choosing amplifiers to match the loudspeaker load is a core part of system design.' },
+    { key: 'tr_phase', why: 'Where two systems overlap in coverage, phase decides how their sound combines.' },
     ...mk('F14'),
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
     { key: 'af_speaker_coverage', why: 'Designing a system means choosing where each speaker goes so its pattern covers the listeners and not the walls.' },
@@ -730,37 +730,37 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F06', 'F07', 'F16'),
   ],
   'prog-broadcast-podcast-and-streaming-audio-v3': [
-    { key: 'tr_speech', why: 'Everything in this program is carried by the voice.' },
-    { key: 'tr_eq', why: 'Broadcast tonal shaping is filtering with a house sound to hit.' },
+    { key: 'tr_speech', why: 'Most of the work in this program depends on a clear voice.' },
+    { key: 'tr_eq', why: 'In broadcast, you shape the tone with filters to match the station’s house sound.' },
     { key: 'tr_compression', why: 'The air chain is built around compression and limiting.' },
-    { key: 'tr_limiter', why: 'Every one of these outputs is delivered to a loudness target.' },
+    { key: 'tr_limiter', why: 'Broadcasts, podcasts and streams are all delivered to a loudness target.' },
     ...mk('B01', 'B07'),
   ],
   'prog-commercial-audio-and-av-systems-v3': [
-    { key: 'tr_sound_systems', why: 'Designing, wiring and tuning a system end to end is what an install is.' },
-    { key: 'tr_amp', why: 'Install work is an amplifier and loading problem before it is anything else.' },
-    { key: 'tr_phase', why: 'Distributed loudspeakers overlap, and overlap is phase.' },
+    { key: 'tr_sound_systems', why: 'An install means designing, wiring and tuning a system from end to end.' },
+    { key: 'tr_amp', why: 'Most installs start with matching the amplifiers to the speaker load.' },
+    { key: 'tr_phase', why: 'The areas covered by distributed loudspeakers overlap, and phase decides how the sound adds up there.' },
     ...mk('B06'),
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
     { key: 'af_speaker_coverage', why: 'An install is laid out so every listener sits inside a speaker’s coverage, with fills where the main speakers cannot reach.' },
-    { key: 'af_cable_install', why: 'An install puts cable in walls, ceilings and racks that has to pass inspection and stay serviceable for years.' },
+    { key: 'af_cable_install', why: 'The cable in an install runs through walls, ceilings and racks, and it has to pass inspection and stay serviceable for years.' },
   ],
   'prog-concert-and-festival-production-v3': [
-    { key: 'tr_sound_systems', why: 'A concert rig is designed, wired, tuned and fault-found on a deadline.' },
-    { key: 'tr_eq', why: 'Tuning a rig to a venue is largely filtering it, once aim and delay are set.' },
-    { key: 'tr_phase', why: 'Sub-to-top alignment decides whether the low end works at all.' },
-    { key: 'ear_frequency', why: 'Finding a feeding-back frequency by ear, fast, is daily work on a show.' },
+    { key: 'tr_sound_systems', why: 'A concert rig has to be designed, wired, tuned and troubleshot on a deadline.' },
+    { key: 'tr_eq', why: 'Once the speakers are aimed and their delays are set, tuning a rig to a venue is mostly EQ work.' },
+    { key: 'tr_phase', why: 'The subwoofers and the main speakers have to be aligned, or they can cancel each other in the low end.' },
+    { key: 'ear_frequency', why: 'Finding the frequency that is feeding back, quickly and by ear, is daily work on a show.' },
     ...beg('mxb_sends'),
     ...mk('E09'),
-    { key: 'tr_stage_plot', why: 'Every act on a festival bill arrives as a stage plot and an input list, and the changeovers are planned from them.' },
+    { key: 'tr_stage_plot', why: 'Every act on a festival bill sends a stage plot and an input list, and the changeovers are planned from them.' },
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
     { key: 'af_speaker_coverage', why: 'A festival crowd is covered by aiming, hanging and tilting the PA, with delay speakers for the people far back.' },
-    { key: 'af_cable_install', why: 'A festival site is cable across stages and crowds, run to be safe, protected from traffic and quick to change over.' },
+    { key: 'af_cable_install', why: 'A festival site has cable running across stages and crowd areas, and it has to be safe, protected from traffic and quick to change over.' },
   ],
   'prog-dj-and-club-audio-v3': [
     { key: 'tr_dj', why: 'Building, running and troubleshooting the DJ booth and its feed to the venue is the core of this program.' },
-    { key: 'tr_eq', why: 'Club mixing and club system tuning are both frequency work.' },
-    { key: 'ear_band', why: 'DJ mixing moves whole bands in and out, and you have to hear which one you just moved.' },
+    { key: 'tr_eq', why: 'Club mixing and club system tuning both depend on using EQ well.' },
+    { key: 'ear_band', why: 'DJ mixing moves whole frequency bands in and out, and you have to hear which one you just moved.' },
     // Added 2026-11-21 (owner: moved out of Audio Fundamentals into the Training Lab; required only where the job uses it).
     { key: 'af_speaker_coverage', why: 'Even sound across the dance floor comes from where the club’s speakers sit and point, not from the DJ’s EQ.' },
   ],
@@ -768,51 +768,51 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F16'),
   ],
   'prog-electronic-music-production-and-synthesis-v3': [
-    { key: 'tr_oscillator', why: 'Every sound in this program starts at an oscillator.' },
-    { key: 'tr_modular', why: 'Oscillator, filter, amplifier, LFO and envelope is the patch behind most synthesizers you will use.' },
-    { key: 'tr_eq', why: 'Synthesized parts are fitted together with frequency decisions.' },
-    { key: 'tr_compression', why: 'Electronic music is built on deliberate dynamics control.' },
+    { key: 'tr_oscillator', why: 'Most synthesized sounds in this program start with an oscillator.' },
+    { key: 'tr_modular', why: 'An oscillator, filter, amplifier, LFO and envelope make up the patch behind most synthesizers you will use.' },
+    { key: 'tr_eq', why: 'EQ is how you fit synthesized parts together so they do not cover each other.' },
+    { key: 'tr_compression', why: 'Electronic music often uses compression on purpose, as part of the sound.' },
     ...beg('mxb_static', 'mxb_pan', 'mxb_eq', 'mxb_comp', 'mxb_space', 'mxb_auto', 'mxb_export'),
   ],
   'prog-environmental-noise-and-regulatory-acoustics-v3': [
     ...mk('F11', 'F12'),
   ],
   'prog-film-scoring-and-music-production-v3': [
-    { key: 'tr_stereo', why: 'Orchestral and ensemble work is a stereo image you build on purpose.' },
-    { key: 'tr_reverb', why: 'A score lives in a space, real or added.' },
-    { key: 'tr_postprod', why: 'The score is delivered into a picture workflow to a specification.' },
+    { key: 'tr_stereo', why: 'In orchestral and ensemble recordings, you build the stereo image on purpose.' },
+    { key: 'tr_reverb', why: 'A score needs a sense of space, either from a real room or from added reverb.' },
+    { key: 'tr_postprod', why: 'The finished score goes to the film or video team, and it has to meet their delivery specification.' },
     ...mk('E13', 'E14'),
   ],
   'prog-forensic-and-investigative-audio-v3': [
     { key: 'tr_speech', why: 'The evidence is nearly always speech.' },
-    { key: 'tr_eq', why: 'Enhancement is filtering, and it has to be justifiable.' },
+    { key: 'tr_eq', why: 'Enhancing a recording is mostly filtering, and you have to be able to justify every change.' },
     { key: 'ear_defect', why: 'Dropouts, clicks and discontinuities can be signs of an edit, though they have other causes too, and you have to hear them.' },
   ],
   'prog-game-and-interactive-audio-v3': [
-    { key: 'tr_binaural', why: 'Interactive audio places objects around the player’s head.' },
-    { key: 'tr_reverb', why: 'Game spaces are sold to the player with reverb.' },
-    { key: 'tr_postprod', why: 'Assets are still delivered to a specification with an archive behind them.' },
-    { key: 'tr_game_audio', why: 'This program is how a game asks for sound and how the audio side answers, from events and game information to the mix and the real tools.' },
+    { key: 'tr_binaural', why: 'Interactive audio places sounds around the player’s head.' },
+    { key: 'tr_reverb', why: 'Reverb helps make a game space feel real to the player.' },
+    { key: 'tr_postprod', why: 'Game sound files, called assets, have to meet a delivery specification, and an archive of them has to be kept.' },
+    { key: 'tr_game_audio', why: 'This program covers how a game asks for sound and how the audio side answers, from events and game information to the mix and the real tools.' },
   ],
   'prog-hearing-science-and-psychoacoustics-v3': [
     { key: 'tr_speech', why: 'Speech perception is central to this program.' },
-    { key: 'tr_envelope', why: 'Attack, decay and resonance identification is one of its named topics.' },
-    { key: 'tr_harmonic', why: 'Instrument recognition is one of its topics, and timbre is largely harmonic content.' },
+    { key: 'tr_envelope', why: 'Identifying attack, decay and resonance is one of this program’s topics.' },
+    { key: 'tr_harmonic', why: 'Recognizing instruments is one of this program’s topics, and an instrument’s timbre comes largely from its harmonics.' },
     { key: 'ear_frequency', why: 'Pitch and frequency perception are easier to reason about once you have tested your own ears on them.' },
     { key: 'ear_loudness', why: 'Loudness perception is easier to trust once you have measured how small a level change you can actually hear.' },
   ],
   'prog-immersive-and-spatial-audio-v3': [
     { key: 'tr_binaural', why: 'Most immersive listening happens on headphones, binaurally.' },
-    { key: 'tr_stereo', why: 'Immersive mixes are still checked folded to stereo and mono.' },
+    { key: 'tr_stereo', why: 'Immersive mixes are still folded down to stereo and mono to check them.' },
     { key: 'tr_reverb', why: 'Spatial audio starts with direction cues; reverb and early reflections add the distance and the room.' },
     ...mk('F10'),
   ],
   'prog-live-sound-engineering-v3': [
-    { key: 'tr_sound_systems', why: 'Designing, wiring, tuning and fault-finding the system is half of live sound.' },
-    { key: 'tr_eq', why: 'Live sound is frequency decisions made under time pressure.' },
-    { key: 'tr_compression', why: 'Live sources are held in place with dynamics control.' },
-    { key: 'tr_phase', why: 'System alignment and multi-microphone sources are both phase problems.' },
-    { key: 'ear_frequency', why: 'Finding a feeding-back frequency by ear, fast, is daily work on a show.' },
+    { key: 'tr_sound_systems', why: 'Designing, wiring, tuning and troubleshooting the system is half of live sound.' },
+    { key: 'tr_eq', why: 'In live sound, you make EQ choices under time pressure.' },
+    { key: 'tr_compression', why: 'Compression helps keep live voices and instruments at a steady level.' },
+    { key: 'tr_phase', why: 'Aligning a system and using several microphones on one source are both phase problems.' },
+    { key: 'ear_frequency', why: 'Finding the frequency that is feeding back, quickly and by ear, is daily work on a show.' },
     ...beg('mxb_terms', 'mxb_sends'),
     ...mk('E01', 'E09', 'B05'),
     { key: 'tr_stage_plot', why: 'A live show starts with the stage plot, the input list and the monitor plan the engineer works from.' },
@@ -827,22 +827,22 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...BEGINNING_MIXING_ALL,
     ...ADVANCED_MIXING_ALL,
     { key: 'tr_mastering', why: 'Mastering is half of this program — listening, deciding and delivering to spec.' },
-    { key: 'tr_eq', why: 'Both mixing and mastering are carried by frequency decisions.' },
+    { key: 'tr_eq', why: 'EQ is one of the main tools in both mixing and mastering.' },
     { key: 'tr_compression', why: 'Dynamics control runs from the first channel to the master bus.' },
-    { key: 'tr_limiter', why: 'Mastering ends at a ceiling and a loudness target.' },
+    { key: 'tr_limiter', why: 'The last steps of mastering are setting a peak ceiling and reaching a loudness target.' },
     { key: 'ear_eq', why: 'Both jobs depend on hearing one EQ move exactly — where, which way, how much.' },
-    { key: 'ear_compression', why: 'You have to hear compression on the envelope to set it, and to catch it overdone.' },
+    { key: 'ear_compression', why: 'You have to hear how compression changes a sound’s envelope to set it well, and to notice when there is too much.' },
     { key: 'ear_clipping', why: 'Clipping has to be caught before the client — or the listener — hears it.' },
   ],
   'prog-music-production-v3': [
     ...BEGINNING_MIXING_ALL,
-    { key: 'tr_eq', why: 'Arranging parts so they coexist is frequency work.' },
+    { key: 'tr_eq', why: 'EQ helps the parts of an arrangement fit together without covering each other.' },
     { key: 'tr_compression', why: 'Dynamics control is used on nearly every element.' },
     { key: 'tr_oscillator', why: 'Synthesis is one of this program’s named topics and starts at the oscillator.' },
     ...mk('E01'),
   ],
   'prog-post-production-audio-v3': [
-    { key: 'tr_postprod', why: 'This program is the post workflow, from ingest to an accepted delivery.' },
+    { key: 'tr_postprod', why: 'This program covers the whole post-production workflow, from bringing in the files (ingest) to an accepted delivery.' },
     { key: 'tr_speech', why: 'Dialogue, ADR and dubbing all rest on how speech is produced.' },
     ...adv('mxa_groups', 'mxa_stems', 'mxa_null', 'mxa_deliver'),
     ...mk('F09', 'B07'),
@@ -854,8 +854,8 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     ...mk('F11', 'F16'),
   ],
   'prog-studio-recording-engineering-v3': [
-    { key: 'tr_mic_select', why: 'The record is decided at the microphone.' },
-    { key: 'tr_phase', why: 'Multiple microphones on one source is the recurring problem of studio recording.' },
+    { key: 'tr_mic_select', why: 'Much of how a record sounds is decided at the microphone.' },
+    { key: 'tr_phase', why: 'Using several microphones on one source can cause phase problems, which come up again and again in studio recording.' },
     { key: 'tr_preprod', why: 'Sessions that were not planned run over and lose the client.' },
     { key: 'tr_drum_tuning', why: 'The kit sound is decided at the drums before any microphone goes up.' },
     ...KIT_AND_CYMBALS,
@@ -872,7 +872,7 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'af_speaker_coverage', why: 'A venue system has to reach every seat, from the front row to the balcony, and that starts with where the speakers point.' },
   ],
   'prog-transducer-and-audio-hardware-engineering-v3': [
-    { key: 'tr_amp', why: 'Driving a transducer is an amplifier and loading problem.' },
+    { key: 'tr_amp', why: 'Driving a transducer, such as a speaker, means matching the amplifier to the load.' },
     { key: 'tr_phase', why: 'A crossover only works if the drivers add up in phase where they overlap.' },
     ...mk('F14'),
   ],
@@ -886,7 +886,7 @@ export const LAB_REQUIREMENTS_BY_SLUG: Record<string, readonly LabRequirement[]>
     { key: 'tr_room_design', why: 'Home hi-fi is heard through the room, so where the speakers and the listener sit decides what the system can do.' },
   ],
   'prog-worship-audio-production-v3': [
-    { key: 'tr_eq', why: 'A worship room is tuned and mixed with frequency decisions.' },
+    { key: 'tr_eq', why: 'In a worship room, you use EQ both to tune the system and to mix.' },
     { key: 'tr_compression', why: 'Speech and music in the same service need dynamics control.' },
     { key: 'tr_mic_select', why: 'Choosing microphones for speakers, singers and an ensemble is a weekly decision here.' },
     ...beg('mxb_sends'),

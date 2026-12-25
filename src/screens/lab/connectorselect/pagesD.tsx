@@ -28,7 +28,7 @@ function PageFaultFinder({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 10 }}>
       <StationTag>STATION 6 · FAULT FINDER</StationTag>
-      <Lead>Five more cables from the gig bag — including the two that PASS a resting continuity test and are still wrong. The tester is honest about what it cannot see; you have to be too.</Lead>
+      <Lead>Here are five more cables from the gig bag. Two of them PASS a continuity test while the cable lies still, but both have a problem. The tester cannot find every fault, so flex and inspect each cable too.</Lead>
       {queue.map((f) => (
         <TesterRig key={f.id} fault={f} onSolved={() => setSolved((prev) => new Set(prev).add(f.id))} reduceMotion={ctx.reduceMotion} />
       ))}
@@ -46,7 +46,7 @@ function PageSafety({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 10 }}>
       <StationTag>STATION 7 · SAFETY & PROFESSIONAL PRACTICE</StationTag>
-      <Lead>Nine rules that professionals keep without thinking — because each one was learned the hard way by somebody else. Read each and acknowledge it.</Lead>
+      <Lead>Here are nine rules that professionals follow every time. Somebody learned each one the hard way. Read each rule and acknowledge it.</Lead>
       {SAFETY_RULES.map((r, i) => {
         const on = acked.has(r.id);
         return (
@@ -65,7 +65,7 @@ function PageSafety({ ctx }: { ctx: PageCtx }) {
         );
       })}
       <Card tone="note">
-        <Eyebrow>COILING & ROUTING LIVE NEXT DOOR</Eyebrow>
+        <Eyebrow>COILING & ROUTING HAVE THEIR OWN LAB</Eyebrow>
         <Body>Wrapping, dressing and routing cables professionally is its own discipline — the Cable Dressing & Installation lab covers it end to end.</Body>
         <OpenLabLink route="CableInstallLab" label="OPEN CABLE DRESSING & INSTALLATION" />
       </Card>
@@ -114,7 +114,7 @@ function PageMisconceptions({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 10 }}>
       <StationTag>THE MISCONCEPTIONS CHALLENGE</StationTag>
-      <Lead>Nine claims you will hear on real gigs. Every one of them costs somebody a show eventually. True or false?</Lead>
+      <Lead>Here are nine claims you will hear on real gigs. Decide whether each one is true or false.</Lead>
       {shuffled.map((m) => (
         <MythCard key={m.id} m={m} onResolved={() => setResolved((prev) => new Set(prev).add(m.id))} />
       ))}
@@ -185,7 +185,7 @@ function PageFinal({ ctx }: { ctx: PageCtx }) {
   const [answers, setAnswers] = useState<ReadonlyMap<string, number>>(new Map());
   const [result, setResult] = useState<AsmtResult | null>(null);
   const [passedOnce, setPassedOnce] = useState(false);
-  const goals = [{ label: `Pass the job: ${PASS_PCT}% + every safety call right`, hit: passedOnce }];
+  const goals = [{ label: `Pass the final: ${PASS_PCT}% + every safety call right`, hit: passedOnce }];
   const latched = useVisitGoals(ctx, goals);
   const start = () => {
     setPaper(drawAssessment(Math.random));
@@ -204,15 +204,15 @@ function PageFinal({ ctx }: { ctx: PageCtx }) {
         ? `Passed. ${r.right} of ${r.total}, ${r.pct} percent.`
         : r.criticalMisses.length
           ? `Not yet: a safety-critical question was missed. Score ${r.pct} percent.`
-          : `Not yet: ${r.pct} percent — the job needs ${PASS_PCT}.`,
+          : `Not yet: ${r.pct} percent. You need ${PASS_PCT} percent to pass.`,
     );
   };
   return (
     <View style={{ gap: 10 }}>
       <StationTag>FINAL · YOU’RE ON THE JOB</StationTag>
-      <Lead>Twelve calls, drawn fresh every attempt: identification, cable selection, same-connector traps, faults and safety. The pass bar is {PASS_PCT}% — and EVERY safety-critical call must be right, whatever the score.</Lead>
+      <Lead>You get twelve questions, drawn fresh every attempt: identification, cable selection, same-connector traps, faults and safety. You need {PASS_PCT}% to pass, and you must get EVERY safety-critical question right, whatever your score.</Lead>
       {!paper ? (
-        <Btn label="CLOCK IN — DRAW MY 12" tone="primary" onPress={start} a11y="Start the final assessment" />
+        <Btn label="CLOCK IN — GET 12 QUESTIONS" tone="primary" onPress={start} a11y="Start the final assessment" />
       ) : (
         <View style={{ gap: 10 }} key={attempt}>
           {paper.map((q, i) => (
@@ -236,11 +236,11 @@ function PageFinal({ ctx }: { ctx: PageCtx }) {
               <Eyebrow>{result.passed ? 'PASSED — HIRED BACK TOMORROW' : 'NOT YET'}</Eyebrow>
               <Prompt>{`${result.right} of ${result.total} · ${result.pct}%`}</Prompt>
               {result.criticalMisses.length ? (
-                <Body>A SAFETY-CRITICAL call was missed — on the job that outweighs any score. The final passes only with every safety call correct.</Body>
+                <Body>You missed a SAFETY-CRITICAL question. On the job, a safety mistake outweighs any score. You pass the final only with every safety question right.</Body>
               ) : result.passed ? (
-                <Body>Identification, selection, the same-connector traps, faults and safety — all held up under a random draw. That is the whole lab, working.</Body>
+                <Body>You passed a random set of questions on identification, selection, the same-connector traps, faults and safety. That covers the whole lab.</Body>
               ) : (
-                <Body>The job needs {PASS_PCT}%. Every retry draws a fresh set — the explanations above are the study sheet.</Body>
+                <Body>You need {PASS_PCT}% to pass. Every retry draws a fresh set, so study the explanations above before you try again.</Body>
               )}
               <Btn label={result.passed ? 'RUN IT AGAIN ANYWAY' : 'NEW ATTEMPT — FRESH DRAW'} tone={result.passed ? 'plain' : 'primary'} onPress={start} a11y="Draw a new assessment" />
             </Card>

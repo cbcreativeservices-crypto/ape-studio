@@ -36,7 +36,7 @@ const onPageDone = (index: number) => reportTrainingComplete(mixingPageKeyAt('ad
 // OVER (PRACTICE) — credit is never shown as missing (toddler pass 2026-10-13).
 const PAGE_KEYS = PAGES.map((_, i) => mixingPageKeyAt('adv', i));
 const ADV_ACCURACY_DETAIL =
-  'In this lab: LUFS and true-peak readings are BS.1770-style ESTIMATES, and the peak, RMS, crest, null-test and decay numbers measure the lab’s own rendered mixes, played through this device’s uncalibrated output. Learn the decisions here; deliver with calibrated monitors and certified meters.';
+  'In this lab: LUFS and true-peak readings are BS.1770-style ESTIMATES, and the peak, RMS, crest, null-test and decay numbers measure the lab’s own rendered mixes. You hear those mixes through this device’s uncalibrated output. Learn the decisions here; deliver with calibrated monitors and a loudness meter that follows the BS.1770 standard.';
 
 /**
  * WHAT'S LEFT, row by row (phase 2, 2026-11-14): each unfinished page names
@@ -56,7 +56,7 @@ export const ADV_PAGE_DETAIL: readonly string[] = [
   'Goals: explore two comb delays · pass the check.',
   'Goals: play room vs hall · open all four tools · pass the check.',
   'Goals: play clean, gentle and hard drive · open all four cards · pass the check.',
-  'Goals: play mixed, widened and the mono price · pass the check.',
+  'Goals: play mixed, widened and folded to mono · pass the check.',
   'Goals: play static vs section-designed · open all four moves · pass the check.',
   'Goals: play clean, conservative and overcooked · pass the check.',
   'Goals: measure the mix · run the mono fold · pass the check.',

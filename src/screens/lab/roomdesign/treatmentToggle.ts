@@ -48,4 +48,4 @@ export const RESET_TREATMENT = {
 } as const;
 
 /** The ADD tray's line that says how the buttons work. */
-export const TOGGLE_HINT = 'A lit ● button is in the room: tap it again to take it out. ○ means it is not in the room yet. RESET TREATMENT takes every item out.';
+export const TOGGLE_HINT = 'A lit ● means the item is in the room: tap its button again to take it out. ○ means the item is not in the room yet. RESET TREATMENT takes every item out.';

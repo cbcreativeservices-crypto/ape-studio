@@ -23,7 +23,7 @@ export const G01: ScreenGuide = {
   changes: [
     'Switching SCENE on adds three GAME lines and three START lines to the log. PLAYING shows 3, and 4 for a moment when a bird calls.',
     'The room tone runs at zero level while the listener is outside. This scene still counts it. A real engine usually does not.',
-    'Switching SOUND off stops everything, like ■ STOP. A scene started with SOUND off still runs, and each START line says so.',
+    'Switching SOUND off stops everything, like ■ STOP. A scene started with SOUND off still runs, and each START line says that the sound is not heard.',
   ],
   teaches: [
     'Game audio is every sound a game makes, and it is interactive: it reacts to what the player does.',

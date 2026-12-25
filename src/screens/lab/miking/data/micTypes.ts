@@ -37,7 +37,7 @@ export const MIC_TYPES: Record<string, MicType> = {
       { model: 'Shure Beta 52A', fact: 'Spec field: "Supercardioid"; description: "modified supercardioid". 94.0 × 162.0 × 113.0 mm product data. Max SPL 174 dB (1 kHz, 1% THD, 1 kΩ load).', src: 'S-B52-UG' },
     ],
     art: 'kickDynamic',
-    blurb: 'A purpose-built kick dynamic with a large head and a supercardioid pattern. Needs no power. Keep it off the head and the damping.',
+    blurb: 'A purpose-built kick dynamic with a large head and a supercardioid pattern. Needs no power. Keep it off the drumhead and the damping.',
   },
   kickDynCard: {
     id: 'kickDynCard',
@@ -57,7 +57,7 @@ export const MIC_TYPES: Record<string, MicType> = {
       { model: 'AKG D112 MkII', fact: '"Polar pattern Cardioid"; length 115 mm, diameter 70 mm; max SPL "> 160 dB (calculated)" for 0.5 % THD.', src: 'AKG-CUT' },
     ],
     art: 'kickDynamic',
-    blurb: 'A large end-address dynamic with a cardioid pattern, built for loud, low sources such as a kick drum or a bass cabinet. Needs no power. Models differ in tone, so two are not interchangeable.',
+    blurb: 'A large end-address dynamic with a cardioid pattern, built for loud, low sources such as a kick drum or a bass cabinet. Needs no power. Models differ in tone, so you cannot simply swap one for another.',
   },
   boundaryHalf: {
     id: 'boundaryHalf',
@@ -71,7 +71,7 @@ export const MIC_TYPES: Record<string, MicType> = {
       radius: { mm: 10.15, prov: { kind: 'sourced', src: 'S-B91-UG', quote: '20,3 mm (height; half of it)' } },
       width: { mm: 95.11, prov: { kind: 'sourced', src: 'S-B91-UG', quote: '95,11 mm' } },
     },
-    power: 'phantom power: 11–52 V DC, 5.4 mA (best at 48 V)',
+    power: 'phantom power (11–52 V DC, 5.4 mA; best at 48 V)',
     mount: 'surface',
     surfacePartId: 'kick.pillow',
     examples: [
@@ -101,7 +101,7 @@ export const MIC_TYPES: Record<string, MicType> = {
       { model: 'DPA 4055 (named in the DPA article the lesson cites)', fact: '"Open Cardioid"; Ø 57 × 132 mm; "P48 (Phantom Power)"; THD < 1% at "156dB SPL RMS".', src: 'DPA-4055' },
     ],
     art: 'sdc',
-    blurb: 'A high-SPL condenser — a flatter-response approach some engineers like on kick. One tonal aim, not proof that condensers are better. Needs phantom power.',
+    blurb: 'A condenser made for very loud sources. Some engineers like its flatter response on kick. That is a choice of tone, not proof that condensers are better. Needs phantom power.',
   },
   // Added 2026-10-05 for the speaker-cabinet / Leslie module, tonbak and tabla
   // (speaker_leslie/, tonbak/, tabla/ SOURCES; the size facts are snare/SOURCES).
@@ -165,7 +165,7 @@ Object.assign(MIC_TYPES, {
     mount: 'stand',
     examples: [{ model: 'Shure SM57', fact: '"Dynamic (moving coil)"; "Cardioid"; 157 mm long, Ø 32 mm front, Ø 23 mm tail; 284 g; no maximum SPL is printed.', src: 'S-SM57-UG' }],
     art: 'smallDynamic',
-    blurb: 'The common small instrument dynamic, on a stand. Needs no power. Its grille is not made to be struck: keep it out of the sticks’ path.',
+    blurb: 'The common small instrument dynamic, on a stand. Needs no power. Its grille is not made to be struck: keep it clear of sticks and anything else that moves.',
   },
   tomDynSuper: {
     id: 'tomDynSuper',
@@ -199,7 +199,7 @@ Object.assign(MIC_TYPES, {
     clip: { reach: placeholder(120, 'the rim clamp’s reach from the hoop to the mic') },
     examples: [{ model: 'Sennheiser e 904', fact: '"cardioid"; Ø 41 × 63 mm; 125 g; delivered with its MZH 604 rim clamp (clamp size not published).', src: 'SN-904-2019' }],
     art: 'clipDynamic',
-    blurb: 'A compact dynamic that rides a clamp on the drum’s hoop. Needs no power. Low profile and out of the stand forest — check the clamp suits the hoop and the player agrees.',
+    blurb: 'A compact dynamic that rides a clamp on the drum’s hoop. Needs no power. It sits low and needs no floor stand. Check that the clamp suits the hoop and that the player agrees.',
   },
   rimCondenser: {
     id: 'rimCondenser',
@@ -265,7 +265,7 @@ Object.assign(MIC_TYPES, {
     clip: { reach: placeholder(110, 'the holder’s reach from the opening’s edge to the capsule') },
     examples: [{ model: 'DPA 4060 class (named in the DPA harp article)', fact: 'an omnidirectional miniature placed at a harp sound hole; sizes not read — drawn as a drawing default.', src: 'DPA-HARP' }],
     art: 'gooseneck',
-    blurb: 'A tiny omni condenser on a small holder: it can sit at an opening without touching the finish. Needs phantom power (often through an adapter). Only with the owner’s agreement.',
+    blurb: 'A tiny omni condenser on a small holder: it can sit at an opening without touching the finish. Needs phantom power (often through an adapter). Use it only with the owner’s agreement.',
   },
 } satisfies Record<string, MicType>);
 

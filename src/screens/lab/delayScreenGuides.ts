@@ -53,30 +53,30 @@ export const DELAY_SCREEN_GUIDES: Record<DelayScreenId, ScreenGuide> = {
       start: 'Watch ▸ OUT: each gray click comes back once, as a blue echo. Then GUIDE ME takes you through each control, starting with SOURCE on CLICK 120 and ▶ to hear it.',
     },
     seeing: [
-      'Your source comes in on IN ▸ in gray, passes the green DELAY stage and leaves on ▸ OUT with its repeats in color. OUT’s ruler: seconds since a sound passed the stage.',
+      'Your source comes in on IN ▸ in gray, passes the green DELAY stage and leaves on ▸ OUT with its repeats in color. OUT’s ruler counts seconds since a sound passed the stage.',
       'TIME, FDBK and MIX show your settings. The line under them says the picture is a model, drawn from the same math as the sound you hear.',
       'A steady SINE or PINK source draws a band and says TRY CLICK: repeats of a steady sound blur into it.',
     ],
     control: [
-      'Tap ▶ in the header, or tap the glass, to play the source through the delay; ■ stops it. Every control works while it plays.',
+      'Tap ▶ in the header, or tap the display, to play the source through the delay; ■ stops it. Every control works while it plays.',
       'Drag the TIME fader, 80 to 500 ms. Tap a key for its choices: FDBK (FEEDBACK: 0%, 25%, 50% or 75%), MIX (25%, 50%, 100% WET), COLOR (PING-PONG, and REPEAT DAMPING: DARK 2k, TAPE 6k, OFF 20k), SOURCE (CLICK, PINK NOISE, SINE 220 Hz).',
       'Long-press a key or a readout for its lesson entry. The ⓘ at the end of the readouts explains the display.',
-      '▴ HIDE DISPLAY and ⤢ FULL SCREEN sit under the glass. Scroll to LAB NOTES for DESIGNED RESPONSE (each repeat drawn as a stem, a line whose height is its level), THE AUDIO PATH, two CHECK YOURSELF questions and ⓘ GUIDED LESSON.',
+      '▴ HIDE DISPLAY and ⤢ FULL SCREEN sit under the display. Scroll to LAB NOTES for DESIGNED RESPONSE (each repeat drawn as a stem, a line whose height is its level), THE AUDIO PATH, two CHECK YOURSELF questions and ⓘ GUIDED LESSON.',
     ],
     changes: [
       'TIME is the gap from a sound to its first repeat, and between repeats: more TIME, wider spacing.',
       'FDBK feeds each repeat back in; at 50% each is half the one before (6 dB down). It sets how long the trail lasts, never the spacing.',
       'MIX blends dry sound and repeats: at 100% WET the gray dry click drops out of OUT.',
-      'REPEAT DAMPING darkens each pass after the first. PING-PONG sends repeats left, right, left.',
+      'REPEAT DAMPING darkens each repeat after the first. PING-PONG sends repeats left, right, left.',
     ],
     teaches: [
-      'A delay hands back separate copies of a sound in time. Reverb, the next lab, blurs thousands of them into a wash.',
+      'A delay plays separate copies of a sound, one after another. Reverb, the next lab, blurs thousands of them into a wash.',
       'A delay time can match the song: a quarter note lasts 60,000 ÷ BPM ms. Slapback is one quick repeat, about 60–150 ms.',
       'A delay repeat is an echo you place on purpose, like those in the Echo Laboratory in Wave Physics. Chorus and flanger, later in Modulation, use very short delays that move.',
     ],
     tryThis: [
-      'With FDBK under 75% (at 75% the caption warns of a long trail), slide TIME to the top: 500 ms. In LAB NOTES, the caption under DESIGNED RESPONSE names a quarter-note at 120 BPM (60,000 ÷ 500).',
-      'Keep TIME at 500 ms and MIX at 50%. Set FDBK to 25%: DESIGNED RESPONSE shows 3 stems after the gray dry one. At 75%: 6, and the trail runs past the 3250 ms edge.',
+      'With FDBK under 75% (at 75% the caption warns of a long trail), slide TIME to the top: 500 ms. In LAB NOTES, the caption under DESIGNED RESPONSE names a quarter note at 120 BPM (60,000 ÷ 500).',
+      'Keep TIME at 500 ms and MIX at 50%. Set FDBK to 25%: DESIGNED RESPONSE shows 3 stems after the gray dry one. At 75% it shows 6, and the trail runs past the 3250 ms edge.',
       'Slide TIME to 250 ms, FDBK to 75% and MIX to 100% WET, then turn PING-PONG on in COLOR: OUT splits into an L lane over an R lane, and in headphones the echoes bounce left, right, left.',
     ],
   },
@@ -98,14 +98,14 @@ export const DELAY_SCREEN_GUIDES: Record<DelayScreenId, ScreenGuide> = {
       'On EXPLORE, long-press a key or a readout to open just its entry. A SOURCE choice opens that test signal’s own note.',
     ],
     changes: [
-      'Open CONTROLS and read it beside EXPLORE: each entry names a part of the rack and says what it does to the repeats.',
+      'Read an entry in CONTROLS, then switch to EXPLORE: each entry names a part of the rack and says what it does to the repeats.',
       'Most COMMON MISTAKES lines pair a setting with what goes wrong: too much feedback runs away, a delay off the tempo smears the groove, full-range repeats pile up.',
       'FORMULA / CONCEPT turns BPM into milliseconds. On EXPLORE, the caption under DESIGNED RESPONSE names the BPM for your TIME.',
     ],
     teaches: [
       'The words for a delay: delay time, feedback, wet / dry, slapback (one quick repeat), ping-pong (repeats alternating left and right), damping (darker repeats).',
       'How to turn a tempo into a delay time, for a quarter, an eighth or a dotted eighth note.',
-      'Why repeats are usually kept quieter than the dry sound, and darker than it.',
+      'Why repeats are usually kept quieter and darker than the dry sound.',
       'Why too much feedback runs away, and why a delay off the tempo smears the groove.',
     ],
     tryThis: [
@@ -128,12 +128,12 @@ export const DELAY_SCREEN_GUIDES: Record<DelayScreenId, ScreenGuide> = {
     control: [
       'Tap an option to answer. Scroll down for every card.',
       'A wrong answer costs nothing: pick again right away.',
-      'Use the tabs under the title to go to EXPLORE or LEARN; cards already right stay right. If you leave the lab before the last right answer, they clear.',
+      'Use the tabs under the title to go to EXPLORE or LEARN; cards already right stay right. If you leave the lab before every card is right, the check starts over.',
     ],
     changes: [
       'A right answer turns its card green with ✓, shows CORRECT and the reason, and stays right.',
-      'A wrong one shows NOT QUITE — TRY ANOTHER and a pointer; a second wrong pick adds the explanation.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
+      'A wrong one shows NOT QUITE — TRY ANOTHER and a hint; a second wrong pick adds the explanation.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
       'Get all four right and the check is passed: a green card says so.',
     ],
     teaches: [

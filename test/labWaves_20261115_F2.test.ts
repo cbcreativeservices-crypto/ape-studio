@@ -4,6 +4,8 @@
  * The owner, 2026-11-15: "build waves 1 thru 3" (D62 adoption plan). Every
  * block pins one item of docs/labs/beginner_waves_2026_11_15/F2_ITEMS.md and
  * would have failed before its change.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -192,7 +194,7 @@ describe('SH-11 · DJ WHERE TO START lines open with a step that can be seen wit
   const { DJ_SCREEN_GUIDES } = await import('../src/screens/lab/dj/djScreenGuides.ts');
   it('no WHERE TO START ends its first move on a listening-only instruction', () => {
     const all = Object.values(DJ_SCREEN_GUIDES).map((g) => g.intro?.start ?? '');
-    assert.match(all.find((s) => s.startsWith('In CUE press')) ?? '', /Watch CUE BUS and PHONES L/);
+    assert.match(all.find((s) => s.startsWith('In CUE press')) ?? '', /Watch CUE BUS, PHONES L and PHONES R show a level/);
     assert.ok(!all.some((s) => /listen for what is left/.test(s)));
     assert.ok(all.some((s) => /read MELODY LEFT/.test(s)));
     assert.ok(all.some((s) => /press SYNC B: REAL BEATS shows/.test(s)));
@@ -259,7 +261,7 @@ describe('SS-01 · plain idea first, formula under GO DEEPER', () => {
   });
   it('comb-filter is said in plain words where it first appears', () => {
     assert.doesNotMatch(A, /overlap and comb-filter\./);
-    assert.match(A, /they add at some pitches and cancel at others \(comb filtering\)/);
+    assert.match(A, /they add at some frequencies and cancel at others \(comb filtering\)/);
   });
 });
 
@@ -352,7 +354,7 @@ describe('DJ-11 · screen 4 opens on its one idea', () => {
   it('the layout moved to the screen guide; the balanced-line fact is one tap away', () => {
     const g = read(`${DJ}/djScreenGuides.ts`);
     assert.match(g, /the room at 1:5 scale: the PA speakers \(PA L on your left\)/);
-    assert.match(p04, /\{ term: 'Balanced line', def: '[^']*on this lab’s mixer both are balanced lines, whose inputs reject hum picked up equally on both wires, which matters on long runs\.' \}/);
+    assert.match(p04, /\{ term: 'Balanced line', def: '[^']*so the input can reject hum picked up equally on both wires\. That matters on long runs\. On this lab’s mixer, MASTER OUT \(to the PA, for the crowd\) and BOOTH OUT \(to the booth monitors, for you\) are both balanced lines\.' \}/);
   });
 });
 

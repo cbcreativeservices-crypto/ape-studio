@@ -48,7 +48,7 @@ function PageWhatMixingDoes({ ctx }: { ctx: PageCtx }) {
           where it lives now (it was PagedLab's `proNote` link). */}
       <ProNoteButton />
       <MixMantra />
-      <Lead>A mix is not a stack of plugins. It is a SEQUENCE OF DECISIONS about what the listener should notice — made by listening, checked by listening.</Lead>
+      <Lead>A mix is a SEQUENCE OF DECISIONS about what the listener should notice, not a stack of plugins. You make each decision by listening, and you check it by listening.</Lead>
       <Card>
         <Eyebrow>THE FIVE DIMENSIONS</Eyebrow>
         <Body>Every mixing decision you will ever make changes one of five things. Tap each dimension to open its question.</Body>
@@ -71,11 +71,11 @@ function PageWhatMixingDoes({ ctx }: { ctx: PageCtx }) {
         {/* SH-26 (owner 2026-11-15: "build waves 1 thru 3", D62): the three
             short track names a beginner cannot guess are spelled out where
             they first appear, in the sentence that already explains the picture. */}
-        <Body>Every track of this lab’s session (PERC = percussion, GTR = guitar, BGV = backing vocals), drawn where the mix puts it: up the page by the range it plays in, across by its pan, wide by its level, glowing by its reverb. Open MOVEMENT to see the chorus.</Body>
+        <Body>The picture shows every track of this lab’s session (PERC = percussion, GTR = guitar, BGV = backing vocals). Higher in the picture means a higher range, left or right shows the pan, wider means louder, and more glow means more reverb. Open MOVEMENT to see the chorus.</Body>
       </Card>
       <Card>
         <Eyebrow>YOUR FIRST DECISION</Eyebrow>
-        <Prompt>Before one fader moves: what is this song ABOUT? Choose the focal point your whole mix will serve.</Prompt>
+        <Prompt>Before you move a fader, decide: what should the listener notice most? Make that the focal point your whole mix will support.</Prompt>
         {FOCAL_CHOICES.map((f) => (
           <Btn
             key={f.id}
@@ -86,18 +86,18 @@ function PageWhatMixingDoes({ ctx }: { ctx: PageCtx }) {
             a11y={`${f.name}. ${f.note}`}
           />
         ))}
-        {focal ? <Body>{FOCAL_CHOICES.find((f) => f.id === focal)!.note} There is no single correct choice — a mix fails only when nobody made one.</Body> : null}
+        {focal ? <Body>{FOCAL_CHOICES.find((f) => f.id === focal)!.note} There is no single correct choice, but your mix does need a focal point.</Body> : null}
       </Card>
       <UnderstandingCheck
         question="A guitar and a vocal blur into each other in the chorus. Which dimension is that?"
         options={['Balance — one of them is too loud', 'Frequency — they occupy the same range', 'Movement — the chorus changes too little', 'Depth — the reverb tail is too long']}
         correct={1}
-        explain="When two sounds occupy the same frequency range they mask each other — a FREQUENCY problem. It might also be treatable with balance or panning, but the collision itself lives in frequency."
+        explain="When two sounds occupy the same frequency range they mask each other — a FREQUENCY problem. Balance or panning might also help, but the cause is that both sounds share the same range."
         wrong={[
-          'Turning one down can paper over it, but the blur is still there at equal, modest levels — the cause is not level.',
+          'Turning one down can hide the blur, but it is still there when neither one is too loud. Level is not the cause.',
           undefined,
           'Movement is about change across sections. This collision happens inside one section.',
-          'This blur exists even bone dry, so the tail is not the culprit.',
+          'This blur is there even with no reverb at all, so the reverb tail is not the cause.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />
@@ -110,12 +110,12 @@ function PageWhatMixingDoes({ ctx }: { ctx: PageCtx }) {
 
 const PREP_ITEMS = [
   { id: 'names', name: 'Name, order, color', why: 'KICK, SNARE, LEAD — not Audio_07. You cannot mix what you cannot find.' },
-  { id: 'cleanup', name: 'Remove the junk', why: 'Unused tracks, count-ins, coughs, hum between phrases: gone now, not fought with plugins later.' },
-  { id: 'clipgain', name: 'Clip gain first', why: 'Even out wild clip levels BEFORE the fader, so the fader has one job.' },
-  { id: 'phase', name: 'Polarity, phase, timing', why: 'Check multi-mic pairs and stereo files now. No EQ fixes a phase fight.' },
-  { id: 'headroom', name: 'Leave headroom', why: 'Peaks comfortably below zero. A mix that starts hot has nowhere to go.' },
+  { id: 'cleanup', name: 'Remove the junk', why: 'Remove unused tracks, count-ins, coughs and hum between phrases now, so you don’t have to fight them with plugins later.' },
+  { id: 'clipgain', name: 'Clip gain first', why: 'Even out wild clip levels BEFORE the fader, so the fader only has to set the balance.' },
+  { id: 'phase', name: 'Polarity, phase, timing', why: 'Check stereo files and anything recorded with two or more mics now. EQ cannot fix a phase problem.' },
+  { id: 'headroom', name: 'Leave headroom', why: 'Keep peaks comfortably below zero. A mix that starts too loud leaves no room to turn anything up.' },
   { id: 'refs', name: 'Pick 1–2 references', why: 'Professional mixes you trust, ready to compare against at matched loudness.' },
-  { id: 'version', name: 'Save the untouched version', why: 'One saved copy of the starting point. Every brave decision needs a way back.' },
+  { id: 'version', name: 'Save the untouched version', why: 'Save one copy of the starting point, so you can always go back if a change doesn’t work.' },
 ] as const;
 
 function PagePrepare({ ctx }: { ctx: PageCtx }) {
@@ -128,14 +128,14 @@ function PagePrepare({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Mixing starts before mixing. Ten minutes of preparation prevents an hour of trying to solve ORGANIZATIONAL problems with plugins.</Lead>
+      <Lead>Good mixing starts with preparing the session. Ten minutes of preparation can save you an hour of trying to solve ORGANIZATIONAL problems with plugins.</Lead>
       <Card>
         <Eyebrow>THE PREP CHECKLIST</Eyebrow>
         {/* BM-02 (owner 2026-11-15: "build waves 1 thru 3", D62): the session
             window sits ABOVE the seven steps, so each tap tidies it in sight on
             a phone (it was drawn under all seven opened steps, off screen). */}
         <PrepArt opened={seen} />
-        <Body>The session updates as you open each step: names and colors, the junk gone, the quiet clip leveled, headroom on the master meter, references parked, an untouched copy saved.</Body>
+        <Body>The session updates as you open each step: names and colors, the junk gone, the quiet clip leveled, headroom on the master meter, reference tracks added and muted, and an untouched copy saved.</Body>
         <ConceptList
           items={PREP_ITEMS.map((p) => ({ id: p.id, name: p.name, blurb: p.why }))}
           opened={seen}
@@ -144,17 +144,17 @@ function PagePrepare({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card tone="note">
         <Eyebrow>SEPARATE THE JOBS</Eyebrow>
-        <Body>Recording captures. Editing repairs and arranges. Producing decides what exists. Mixing balances what exists. Mastering finishes the finished mix. When you catch yourself re-recording, re-arranging or mastering mid-mix — stop, name the job, and do it on purpose.</Body>
+        <Body>Recording captures the performance. Editing repairs and arranges it. Producing decides which parts the song has, and mixing balances those parts. Mastering polishes the finished mix. If you catch yourself re-recording, re-arranging or mastering while you mix, stop, name the job, and do it on purpose.</Body>
       </Card>
       <UnderstandingCheck
         question="A verse vocal was recorded much quieter than the chorus. Where does that get fixed FIRST?"
         options={['Compression — even it out with a compressor', 'Clip gain — level the clips before anything else', 'The fader — ride it up in the verse', 'Mastering will take care of it']}
         correct={1}
-        explain="Clip gain evens out the RECORDING so every later stage — compressor included — sees a consistent signal. Compression and rides then do musical work instead of rescue work."
+        explain="Clip gain evens out the RECORDING so every later stage — compressor included — sees a consistent signal. Compression and fader moves can then shape the music instead of repairing uneven levels."
         wrong={[
-          'A compressor CAN even it out — but then it works hard all mix long on a problem an earlier, simpler stage removes in one move.',
+          'A compressor CAN even it out, but then it has to work hard through the whole song. An earlier, simpler stage removes the problem in one move.',
           undefined,
-          'A fader ride fixes one pass, and nothing upstream sees the fix — your inserts and any pre-fader sends still get the lopsided signal.',
+          'Riding the fader only fixes the level from the fader onward. Your inserts (the processors on the channel) and any sends taken before the fader still get the uneven signal.',
           'Mastering polishes a finished stereo mix. It cannot reach one vocal clip inside your session.',
         ]}
         onCorrect={() => setCheckDone(true)}
@@ -190,12 +190,12 @@ function PageSignalFlow({ ctx }: { ctx: PageCtx }) {
     if (next.length === STATION_ORDER.length) {
       if (isChannelOrderCorrect(next)) {
         setSolved(true);
-        setFeedback('✓ That is the path most DAWs and consoles share. Some let you reorder it. Say it until it is boring.');
+        setFeedback('✓ That is the path most DAWs and consoles share. Some let you reorder it. Repeat it until you know it by heart.');
       } else {
         const m = firstOrderMistake(next);
         const s = CHANNEL_PATH.find((x) => x.id === m!.station)!;
         const f = CHANNEL_PATH.find((x) => x.id === m!.mustFollow)!;
-        setFeedback(`Not yet — ${s.name} comes AFTER ${f.name}. (${f.blurb}) Reset and walk the signal again.`);
+        setFeedback(`Not yet — ${s.name} must go AFTER ${f.name}. (${f.blurb}) Tap RESET and follow the signal again.`);
       }
     }
   };
@@ -203,7 +203,7 @@ function PageSignalFlow({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={styles.page}>
 {/* BM-01 (owner 2026-11-15: "build waves 1 thru 3", D62): one plain first line; the lede is trimmed so the page reads no longer. */}
-      <Lead>A channel is the path one sound takes through the mixer, from input to output. Audio flows through it in a set order — some digital desks and DAWs let you change it, so check the one you use — and every later lesson in this lab hangs on knowing it cold.</Lead>
+      <Lead>A channel is the path one sound takes through the mixer, from input to output. Audio flows through it in a set order. Some digital mixers and DAWs let you change that order, so check the one you use. Every later lesson in this lab builds on this path, so learn it well.</Lead>
       <Card>
         <Eyebrow>THE EIGHT STATIONS — STUDY THEM (ORDER HIDDEN)</Eyebrow>
         {shuffled.map((s) => (
@@ -217,7 +217,7 @@ function PageSignalFlow({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card tone={solved ? 'ok' : 'plain'}>
         <Eyebrow>NOW BUILD THE PATH</Eyebrow>
-        <Prompt>Tap the stations in signal order, source to output — from what each one DOES, not from a printed answer.</Prompt>
+        <Prompt>Tap the stations in signal order, from source to output. Work it out from what each one DOES.</Prompt>
         <FlowArt shuffled={shuffled.map((s) => s.id)} placed={placed} solved={solved} />
         <Text style={styles.builtLine} accessibilityLiveRegion="polite">
           {placed.length === 0 ? '—' : placed.map((id) => CHANNEL_PATH.find((s) => s.id === id)!.name).join(' → ')}
@@ -291,10 +291,10 @@ function PageGainStaging({ ctx }: { ctx: PageCtx }) {
   const rightSide = fromStore ? 'Right: the two mixes below, measured in advance (sound is off, so NOT HEARD)' : 'Right: the two mixes below, measured as they play';
   return (
     <View style={styles.page}>
-      <Lead>Healthy levels are not about one magic number. They are about HEADROOM — space between your peaks and the ceiling — and about not letting loudness lie to you.</Lead>
+      <Lead>Healthy levels depend on HEADROOM, the space between your peaks and the ceiling, not on one magic number. You also need to know how loudness can fool your ears.</Lead>
       <Card tone="math">
         <Eyebrow>WHY HEADROOM</Eyebrow>
-        <Body>Digital zero is a hard ceiling at the output and in a fixed-point file: anything past it there is clipped, permanently. And peaks GANG UP — two identical −6 dB peaks landing together can reach {sum.toFixed(1)} dB. Eight tracks each “safely” hot leave a mix bus with nowhere to live. Peaks comfortably below zero on every track is the whole rule.</Body>
+        <Body>Digital zero is a hard ceiling at the output and in a fixed-point file: anything that goes past it is clipped for good. Peaks also ADD UP: two identical −6 dB peaks landing together can reach {sum.toFixed(1)} dB. Eight tracks that each look “safe” can still overload the mix bus. So keep the peaks on every track comfortably below zero.</Body>
         <HeadroomArt measured={pb.measured} stored={stored} />
         {/* The answer waits for the blind vote (novice audit G4, 2026-11-14:
             the caption gave the vote away before it was cast). */}
@@ -321,25 +321,25 @@ function PageGainStaging({ ctx }: { ctx: PageCtx }) {
               {verdict === 'b'
                 ? 'Most people vote B. Here is the trap: B is the SAME mix, 3 dB louder — nothing else changed.'
                 : verdict === 'a'
-                  ? 'Interesting — most vote B. B is the SAME mix, 3 dB louder; louder usually FEELS better even when nothing else changed.'
+                  ? 'Interesting! Most people vote B. B is the SAME mix, 3 dB louder; louder usually FEELS better even when nothing else changed.'
                   : 'Good listening! They are the same mix — B is simply 3 dB louder, and louder usually FEELS better.'}{' '}
               Now play B, MATCHED — B pulled back to A’s measured loudness:
             </Body>
-            <AbPlayer pb={pb} variants={[variants[0], variants[2]]} note="Every comparison in this lab that changes loudness is level-matched by measured RMS before you judge it. Hold this rule for life." />
-            {pb.heard.includes('c') ? <Body>✓ Matched, B IS A. That bias never goes away — level-matching is how professionals outvote it.</Body> : null}
+            <AbPlayer pb={pb} variants={[variants[0], variants[2]]} note="From here on, every comparison in this lab that changes loudness is level-matched by measured RMS (average level) before you judge it. Do the same in your own mixes." />
+            {pb.heard.includes('c') ? <Body>✓ With the levels matched, B and A are the same. The pull toward the louder version never goes away, so professionals match levels before they judge.</Body> : null}
           </>
         ) : null}
       </Card>
       <UnderstandingCheck
-        question="Your mix bus peaks at −0.2 dBFS and “feels powerful”. What is the honest reading?"
-        options={['Great — close to zero means professional level', 'Almost no headroom — one hot chorus from clipping', 'Fine, because the master fader can fix it later', 'Loud playback proves the mix is good']}
+        question="Your mix bus peaks at −0.2 dBFS and “feels powerful”. What does that peak level tell you?"
+        options={['Great — close to zero means professional level', 'Almost no headroom — a louder chorus would clip', 'Fine, because the master fader can fix it later', 'Loud playback proves the mix is good']}
         correct={1}
-        explain="−0.2 dBFS leaves 0.2 dB of headroom. Any hotter moment clips. Pull the whole mix down and keep working — loudness for delivery comes later, measured, not by crowding the ceiling."
+        explain="−0.2 dBFS leaves 0.2 dB of headroom. Any louder moment will clip. Pull the whole mix down and keep working. The final loudness is set later with a meter, when you prepare the mix for delivery."
         wrong={[
-          'Close to zero is not professional — it is out of room. Headroom is space to work.',
+          'A peak this close to zero is not a professional level. You have almost no headroom left to work with.',
           undefined,
-          'Pulling the master down later hides that individual stages are already slamming. Fix levels where they are made.',
-          'Louder usually FEELS better — that is the bias this page exists to disarm.',
+          'Pulling the master down later hides the fact that earlier stages are already overloaded. Fix each level where it is set.',
+          'Louder usually FEELS better. That is the trap this page warns you about.',
         ]}
         onCorrect={() => setCheckDone(true)}
       />

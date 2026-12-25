@@ -188,13 +188,13 @@ function Cell({ col, ch, cs, set, readonly }: { col: ConsoleColumn; ch: Channel;
   if (col === 'fader') {
     return (
       <View style={styles.cell}>
-        <Pressable style={styles.nudge} disabled={readonly} onPress={() => set((s) => setChannel(s, ch.id, { faderDb: stepUp(ch.faderDb, FADER_STEP, 10) }))} accessibilityRole="button" accessibilityLabel={`${ch.name} fader up ${FADER_STEP} dB, now ${fmtDb(ch.faderDb)} dB`}>
+        <Pressable style={styles.nudge} disabled={readonly} onPress={() => set((s) => setChannel(s, ch.id, { faderDb: stepUp(ch.faderDb, FADER_STEP, 10) }))} accessibilityRole="button" accessibilityLabel={`${ch.name} fader up ${FADER_STEP} dB, now ${fmtDb(ch.faderDb)}${ch.faderDb <= -60 ? '' : ' dB'}`}>
           <Text style={styles.nudgeGlyph}>▲</Text>
         </Pressable>
-        <View accessible accessibilityRole="adjustable" accessibilityLabel={`${ch.name} fader`} accessibilityValue={{ text: `${fmtDb(ch.faderDb)} dB` }} aria-valuenow={ch.faderDb} aria-valuemin={-60} aria-valuemax={10}>
+        <View accessible accessibilityRole="adjustable" accessibilityLabel={`${ch.name} fader`} accessibilityValue={{ text: `${fmtDb(ch.faderDb)}${ch.faderDb <= -60 ? '' : ' dB'}` }} aria-valuenow={ch.faderDb} aria-valuemin={-60} aria-valuemax={10}>
           <MiniFader db={ch.faderDb} />
         </View>
-        <Pressable style={styles.nudge} disabled={readonly} onPress={() => set((s) => setChannel(s, ch.id, { faderDb: stepDown(ch.faderDb, FADER_STEP) }))} accessibilityRole="button" accessibilityLabel={`${ch.name} fader down ${FADER_STEP} dB, now ${fmtDb(ch.faderDb)} dB`}>
+        <Pressable style={styles.nudge} disabled={readonly} onPress={() => set((s) => setChannel(s, ch.id, { faderDb: stepDown(ch.faderDb, FADER_STEP) }))} accessibilityRole="button" accessibilityLabel={`${ch.name} fader down ${FADER_STEP} dB, now ${fmtDb(ch.faderDb)}${ch.faderDb <= -60 ? '' : ' dB'}`}>
           <Text style={styles.nudgeGlyph}>▼</Text>
         </Pressable>
         <Text style={styles.mono}>{fmtDb(ch.faderDb)}</Text>
@@ -276,13 +276,13 @@ function Cell({ col, ch, cs, set, readonly }: { col: ConsoleColumn; ch: Channel;
   const tap = send?.tap ?? 'post';
   return (
     <View style={styles.cell}>
-      <Pressable style={styles.nudge} disabled={readonly} onPress={() => set((s) => setSend(s, ch.id, auxId, { db: stepUp(db, SEND_STEP, 6), tap }))} accessibilityRole="button" accessibilityLabel={`${ch.name} send to ${auxId} up ${SEND_STEP} dB, now ${fmtDb(db)} dB`}>
+      <Pressable style={styles.nudge} disabled={readonly} onPress={() => set((s) => setSend(s, ch.id, auxId, { db: stepUp(db, SEND_STEP, 6), tap }))} accessibilityRole="button" accessibilityLabel={`${ch.name} send to ${cs.auxes.find((a) => a.id === auxId)?.name ?? auxId} up ${SEND_STEP} dB, now ${fmtDb(db)}${db <= -60 ? '' : ' dB'}`}>
         <Text style={styles.nudgeGlyph}>▲</Text>
       </Pressable>
-      <View accessible accessibilityRole="adjustable" accessibilityLabel={`${ch.name} send to ${auxId}`} accessibilityValue={{ text: `${fmtDb(db)} dB, ${tap}-fader` }} aria-valuenow={db <= -60 ? -60 : db} aria-valuemin={-60} aria-valuemax={6}>
+      <View accessible accessibilityRole="adjustable" accessibilityLabel={`${ch.name} send to ${cs.auxes.find((a) => a.id === auxId)?.name ?? auxId}`} accessibilityValue={{ text: `${fmtDb(db)}${db <= -60 ? '' : ' dB'}, ${tap}-fader` }} aria-valuenow={db <= -60 ? -60 : db} aria-valuemin={-60} aria-valuemax={6}>
         <MiniPot db={db} />
       </View>
-      <Pressable style={styles.nudge} disabled={readonly} onPress={() => set((s) => setSend(s, ch.id, auxId, { db: stepDown(db, SEND_STEP), tap }))} accessibilityRole="button" accessibilityLabel={`${ch.name} send to ${auxId} down ${SEND_STEP} dB, now ${fmtDb(db)} dB`}>
+      <Pressable style={styles.nudge} disabled={readonly} onPress={() => set((s) => setSend(s, ch.id, auxId, { db: stepDown(db, SEND_STEP), tap }))} accessibilityRole="button" accessibilityLabel={`${ch.name} send to ${cs.auxes.find((a) => a.id === auxId)?.name ?? auxId} down ${SEND_STEP} dB, now ${fmtDb(db)}${db <= -60 ? '' : ' dB'}`}>
         <Text style={styles.nudgeGlyph}>▼</Text>
       </Pressable>
       <Text style={[styles.mono, db > -60 && { color: levelColorForDb(db, -30, 6) }]}>{fmtDb(db)}</Text>
@@ -293,7 +293,7 @@ function Cell({ col, ch, cs, set, readonly }: { col: ConsoleColumn; ch: Channel;
         accessibilityRole="button"
         aria-pressed={tap === 'pre'}
         accessibilityState={{ selected: tap === 'pre' }}
-        accessibilityLabel={`${ch.name} send to ${auxId} tapped ${tap}-fader`}
+        accessibilityLabel={`${ch.name} send to ${cs.auxes.find((a) => a.id === auxId)?.name ?? auxId} tapped ${tap}-fader`}
         accessibilityHint="Tap to switch between pre-fader and post-fader"
       >
         <View style={[styles.ledSm, tap === 'pre' && styles.ledGreen]} />
@@ -481,13 +481,13 @@ export function SubgroupStrip({ cs, onChange, ids }: { cs: ConsoleState; onChang
               <Text style={[styles.swText, s.toMain && { color: colors.amber }]}>TO L/R</Text>
             </Pressable>
             <View style={styles.cell}>
-              <Pressable style={styles.nudge} onPress={() => onChange(setSubgroup(cs, s.id, { faderDb: stepUp(s.faderDb, FADER_STEP, 10) }))} accessibilityRole="button" accessibilityLabel={`${s.name} subgroup fader up, now ${fmtDb(s.faderDb)} dB`}>
+              <Pressable style={styles.nudge} onPress={() => onChange(setSubgroup(cs, s.id, { faderDb: stepUp(s.faderDb, FADER_STEP, 10) }))} accessibilityRole="button" accessibilityLabel={`${s.name} subgroup fader up, now ${fmtDb(s.faderDb)}${s.faderDb <= -60 ? '' : ' dB'}`}>
                 <Text style={styles.nudgeGlyph}>▲</Text>
               </Pressable>
-              <View accessible accessibilityRole="adjustable" accessibilityLabel={`${s.name} subgroup fader`} accessibilityValue={{ text: `${fmtDb(s.faderDb)} dB` }}>
+              <View accessible accessibilityRole="adjustable" accessibilityLabel={`${s.name} subgroup fader`} accessibilityValue={{ text: `${fmtDb(s.faderDb)}${s.faderDb <= -60 ? '' : ' dB'}` }}>
                 <MiniFader db={s.faderDb} />
               </View>
-              <Pressable style={styles.nudge} onPress={() => onChange(setSubgroup(cs, s.id, { faderDb: stepDown(s.faderDb, FADER_STEP) }))} accessibilityRole="button" accessibilityLabel={`${s.name} subgroup fader down, now ${fmtDb(s.faderDb)} dB`}>
+              <Pressable style={styles.nudge} onPress={() => onChange(setSubgroup(cs, s.id, { faderDb: stepDown(s.faderDb, FADER_STEP) }))} accessibilityRole="button" accessibilityLabel={`${s.name} subgroup fader down, now ${fmtDb(s.faderDb)}${s.faderDb <= -60 ? '' : ' dB'}`}>
                 <Text style={styles.nudgeGlyph}>▼</Text>
               </Pressable>
               <Text style={styles.mono}>{fmtDb(s.faderDb)}</Text>
@@ -507,13 +507,13 @@ export function DcaStrip({ cs, onChange }: { cs: ConsoleState; onChange: (s: Con
           <Text style={styles.stripTitle}>{d.name} · DCA</Text>
           <View style={styles.stripCtl}>
             <View style={styles.cell}>
-              <Pressable style={styles.nudge} onPress={() => onChange(setDca(cs, d.id, { levelDb: stepUp(d.levelDb, FADER_STEP, 10) }))} accessibilityRole="button" accessibilityLabel={`${d.name} DCA up, now ${fmtDb(d.levelDb)} dB`}>
+              <Pressable style={styles.nudge} onPress={() => onChange(setDca(cs, d.id, { levelDb: stepUp(d.levelDb, FADER_STEP, 10) }))} accessibilityRole="button" accessibilityLabel={`${d.name} DCA up, now ${fmtDb(d.levelDb)}${d.levelDb <= -60 ? '' : ' dB'}`}>
                 <Text style={styles.nudgeGlyph}>▲</Text>
               </Pressable>
-              <View accessible accessibilityRole="adjustable" accessibilityLabel={`${d.name} DCA level`} accessibilityValue={{ text: `${fmtDb(d.levelDb)} dB` }}>
+              <View accessible accessibilityRole="adjustable" accessibilityLabel={`${d.name} DCA level`} accessibilityValue={{ text: `${fmtDb(d.levelDb)}${d.levelDb <= -60 ? '' : ' dB'}` }}>
                 <MiniFader db={d.levelDb} />
               </View>
-              <Pressable style={styles.nudge} onPress={() => onChange(setDca(cs, d.id, { levelDb: stepDown(d.levelDb, FADER_STEP) }))} accessibilityRole="button" accessibilityLabel={`${d.name} DCA down, now ${fmtDb(d.levelDb)} dB`}>
+              <Pressable style={styles.nudge} onPress={() => onChange(setDca(cs, d.id, { levelDb: stepDown(d.levelDb, FADER_STEP) }))} accessibilityRole="button" accessibilityLabel={`${d.name} DCA down, now ${fmtDb(d.levelDb)}${d.levelDb <= -60 ? '' : ' dB'}`}>
                 <Text style={styles.nudgeGlyph}>▼</Text>
               </Pressable>
               <Text style={styles.mono}>{fmtDb(d.levelDb)}</Text>

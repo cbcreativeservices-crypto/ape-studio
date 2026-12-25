@@ -3,7 +3,7 @@
  * progress shows what the learner HAS done, never "n of N").
  *
  *   C1  Patchbay page 22 (Design your own bay): "n pairs settled", no total.
- *   C2  Cable Install intro: "n units complete", no total. Cable lab tag row
+ *   C2  Cable Install intro: "n stages complete", no total. Cable lab tag row
  *       and its lesson-12 what's-left eyebrow: "n UNITS CLEARED", no total.
  *   C3  Mixing Guides end screen in a members-only PREVIEW: a signed-in
  *       non-member is never told "saved on this device" (markGuideRead drops a
@@ -11,6 +11,7 @@
  *
  * Position labels ("3 OF 12", "Mixing guide 4 of 50") are NOT progress and stay.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,10 +29,10 @@ describe('C1 Patchbay page 22: settled pairs counted without a total', () => {
 });
 
 describe('C2 Cable Install + Cable lab: units counted without a total', () => {
-  it('Cable Install intro progress line is "n unit(s) complete"', () => {
+  it('Cable Install intro progress line is "n stage(s) complete"', () => {
     const src = read('src/screens/lab/cableinstall/CableInstallLabScreen.tsx');
-    assert.match(src, /progressLine=\{`\$\{cleared\} \$\{cleared === 1 \? 'unit' : 'units'\} complete`\}/);
-    assert.doesNotMatch(src, /of \$\{total\} units complete/);
+    assert.match(src, /progressLine=\{`\$\{cleared\} \$\{cleared === 1 \? 'stage' : 'stages'\} complete`\}/);
+    assert.doesNotMatch(src, /of \$\{total\} (units|stages) complete/);
   });
   it('Cable lab tag row reads "n LESSON(S) DONE" (the lab\'s one word since phase 3, K3 F-5), label and a11y alike', () => {
     const src = read('src/screens/lab/cable/CableLabScreen.tsx');
@@ -69,9 +70,9 @@ describe('C3 Mixing Guides: a preview is never told its reading is saved', () =>
       assert.doesNotMatch(lead, /\b(join|upgrade|subscribe|free)\b/i);
     }
   });
-  it('the end guide says a preview records nothing and says so', () => {
+  it('the end guide says a preview saves nothing and that a note says so', () => {
     const g = read('src/screens/lab/mixingGuides/mixingGuidesScreenGuides.ts');
-    assert.match(g, /A preview records nothing and says so\./);
+    assert.match(g, /A members-only preview saves nothing, and a note says so\./);
   });
 });
 

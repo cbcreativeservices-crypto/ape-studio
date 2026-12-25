@@ -139,7 +139,7 @@ export function ExperimentWell({ experiment }: { experiment: Experiment }) {
     setOpen(true);
     navigation.dispatch(StackActions.replace(r.route, r.params));
   };
-  const where = (e: Experiment) => (e.studio === 'liquid' ? 'dish' : e.studio === 'membrane' ? 'drum' : 'plate');
+  const where = (e: Experiment) => (e.studio === 'liquid' ? 'dish' : e.studio === 'membrane' ? (e.id === 'speaker-breakup' ? 'loudspeaker' : 'drum') : 'plate');
 
   /**
    * REVEAL has to be EARNED (2026-09-18, design review #2).
@@ -225,7 +225,7 @@ export function ExperimentWell({ experiment }: { experiment: Experiment }) {
                 Here is what you found. Sound does not have one universal shape. The figure depends on the
                 object — its geometry, size, material, thickness, how it is held, where it is driven and how
                 much it is damped. The same tone makes a strong pattern on one plate, nothing on another, and
-                a different pattern on a third. That was the question the very first module asked you.
+                a different pattern on a third. That answers the question the very first module asked you.
               </Text>
               <Pressable
                 style={styles.finaleBtn}
@@ -252,7 +252,7 @@ export function ExperimentWell({ experiment }: { experiment: Experiment }) {
               accessibilityLabel={earned ? 'Reveal what to look for' : lockedWhy}
             >
               <Text style={[styles.revealText, !earned && styles.revealTextLocked]}>
-                {earned ? 'REVEAL LOOK FOR ›' : lockedWhy}
+                {earned ? 'REVEAL WHAT TO LOOK FOR ›' : lockedWhy}
               </Text>
             </Pressable>
           )}

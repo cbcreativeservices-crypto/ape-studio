@@ -150,7 +150,7 @@ function LessonRow({ onPress }: { onPress: () => void }) {
       accessibilityRole="button"
       accessibilityLabel="Open the guided lesson"
     >
-      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
     </Pressable>
   );
 }
@@ -207,7 +207,7 @@ const SPECTRUM_BLURBS: Record<SpectrumKey, string> = {
   kick: 'A tall low bump near 60 Hz plus a small beater click around 3 kHz — weight below, definition above.',
   guitar: 'A comb of evenly spaced spikes: the harmonics of one played note, each a multiple of the fundamental.',
   hum: 'Thin spikes at the power-line frequency (60 Hz in North America, 50 Hz in most other countries) and its multiples — the electrical signature. If you see this, chase grounding and cables, not EQ.',
-  feedback: 'One violently tall, narrow spike: a single frequency running away. Find it here, then pull that frequency down.',
+  feedback: 'One very tall, narrow spike: a single frequency running away. Find it here, then pull that frequency down.',
   pinknoise: 'Equal energy per octave. This lab’s analyzer is FFT-style (equal-width bands), so pink noise reads as a straight downward slope; a 1/3-octave RTA shows it flat. The calibration reference.',
 };
 
@@ -215,9 +215,9 @@ const SPECTRUM_CAPTIONS: Record<SpectrumKey, string> = {
   speech:
     'Speech: two or three FORMANT HUMPS between ~200 Hz and 3 kHz — the vowel resonances of the vocal tract — with a fast rolloff above. Energy centered low-mid; almost nothing up top.',
   cymbal:
-    'Cymbal: a dense HIGH-FREQUENCY WASH — energy piled from ~3 kHz upward, ragged on top, very little below 800 Hz. When the right side of the display lights up, think metal.',
+    'Cymbal: a dense HIGH-FREQUENCY WASH — energy piled from ~3 kHz upward, ragged on top, very little below 800 Hz. When the right side of the display lights up, think of cymbals.',
   kick:
-    'Kick drum: an LF MOUND around 50–80 Hz plus a small CLICK bump near 3 kHz (the beater). Two energy centers with a valley between — thump and attack are different frequencies.',
+    'Kick drum: a LOW-FREQUENCY MOUND around 50–80 Hz plus a small CLICK bump near 3 kHz (the beater). Two energy centers with a valley between — thump and attack are different frequencies.',
   guitar:
     'Guitar: a HARMONIC COMB — evenly spaced spikes at multiples of the ~196 Hz fundamental, mostly getting lower as they go up. Spiky but ORDERLY = a pitched instrument.',
   hum: 'AC hum: NEEDLE spikes at exact multiples of the power-line frequency (60, 120, 180, 240 Hz… here; 50, 100, 150 Hz… in most other countries). A steady FAMILY of thin spikes locked to the power grid — rarely just one.',
@@ -228,9 +228,9 @@ const SPECTRUM_CAPTIONS: Record<SpectrumKey, string> = {
 };
 
 const LOOK_FOR = [
-  'WHERE is the energy centered? Left = lows (kick, rumble, hum), middle = voices and instruments, right = air and metal.',
+  'WHERE is the energy centered? Left = lows (kick, rumble, hum), middle = voices and instruments, right = highs (cymbals, S sounds).',
   'Is the shape SMOOTH or SPIKY? Smooth = noise-like (pink noise, cymbal wash); orderly spikes = pitched harmonics; lone needles = tones.',
-  'What STICKS UP that shouldn’t? A spike family at power-line multiples = hum. ONE towering spike — especially one that grows — = feedback.',
+  'What STICKS UP that shouldn’t? A spike family at power-line multiples = hum. ONE towering spike = feedback, especially if it grows.',
 ];
 
 const CHECK_SPECTRUM_ID: CheckSpec = {
@@ -249,22 +249,22 @@ const CHECK_SPECTRUM_ID: CheckSpec = {
     3: 'Pink noise is a smooth, sloped curve across the whole band, with no single spike.',
   },
   reveal:
-    'ONE towering narrow spike that grows over time is the feedback signature. Hum would be a FAMILY of spikes locked to the power-line frequency and its multiples (60/120/180 Hz here); a kick click is broad and rhythm-locked; pink noise is a smooth ramp. Notch 1.75 kHz or change the mic/speaker geometry NOW.',
+    'ONE towering narrow spike that grows over time is the feedback signature. Hum would be a FAMILY of spikes locked to the power-line frequency and its multiples (60/120/180 Hz here); a kick click is broad and rhythm-locked; pink noise is a smooth ramp. Notch 1.75 kHz or move the mic or the speaker NOW.',
   wrongHint: 'Count the spikes and watch the clock: how many are there, and is it growing?',
 };
 
 const CHECK_HUM_VS_FEEDBACK: CheckSpec = {
-  question: 'AC hum and feedback both draw thin spikes. Which pair of tells separates them?',
+  question: 'AC hum and feedback both draw thin spikes. Which pair of clues tells them apart?',
   options: [
     'Hum: several steady spikes at power-line multiples; feedback: one spike, growing',
-    'Hum = one spike high in the band; feedback = many spikes down low',
+    'Hum: one spike high in the band; feedback: many spikes down low',
     'Hum grows over time; feedback holds perfectly steady',
     'They look identical — only listening can separate them',
   ],
   correctIdx: 0,
   why: {
     1: 'Pick AC HUM in PATTERN: count the spikes and see where they sit.',
-    2: 'Watch the two patterns over time: which one holds still, and which one climbs?',
+    2: 'Hum follows the steady power line. Think about what happens to a sound each time it goes around the mic-to-speaker loop.',
     3: 'The picture alone separates them: count the spikes and check whether they grow.',
   },
   reveal:
@@ -274,9 +274,9 @@ const CHECK_HUM_VS_FEEDBACK: CheckSpec = {
 
 const SPECTRUM_MISTAKES = [
   'Calling a single towering spike "hum" — hum is a FAMILY of spikes at exact power-line multiples; feedback is ONE spike, usually growing.',
-  'Expecting a good mix to read FLAT — program material naturally tilts down toward pink (≈ −3 dB/oct on this FFT display); flat-to-the-right energy sounds harsh.',
+  'Expecting a good mix to read FLAT — program material naturally tilts down toward pink (≈ −3 dB/oct on this FFT display); a mix that stays flat all the way up to the highs sounds harsh.',
   'Chasing every wiggle — an analyzer dances constantly; read the SHAPE (where the energy centers, smooth vs spiky), not each thin frequency slice (bin).',
-  'Forgetting the frequency axis is LOGARITHMIC — each equal step is an octave, not a fixed number of Hz.',
+  'Forgetting the frequency axis is LOGARITHMIC — every octave takes up the same width, no matter how many Hz it covers.',
 ];
 
 export function SpectrumModule(p: MeterModuleProps) {
@@ -330,9 +330,8 @@ export function SpectrumModule(p: MeterModuleProps) {
     >
       <View style={styles.stack}>
         <Text style={dstyles.body}>
-          A spectrum analyzer answers one question: what does this SHAPE mean? Left = lows, right = highs, height = energy.
-          Seven shapes cover most of what you will ever see on a stage or in a mix — open PATTERN and tap through them
-          until each tell is instant.
+          A spectrum analyzer draws a sound as a SHAPE, and your job is to read what that shape means. Left = lows, right = highs, height = energy.
+          Seven shapes cover most of what you will ever see on a stage or in a mix — open PATTERN and tap through them until you know each one at a glance.
         </Text>
         <Text style={dstyles.caption}>{SPECTRUM_CAPTIONS[pattern]}</Text>
 
@@ -360,21 +359,21 @@ export function SpectrumModule(p: MeterModuleProps) {
 
 const SPECTROGRAM_KEYS = Object.keys(SPECTROGRAM_LABELS) as SpectrogramKey[];
 const SPECTROGRAM_BLURBS: Record<SpectrogramKey, string> = {
-  speech: 'Syllable bursts painted as striped bands — the formants — with thin pitch lines (the harmonics) running through them. The visual fingerprint of talking.',
+  speech: 'Syllable bursts painted as striped bands — the formants — with thin pitch lines (the harmonics) running through them. This is what talking looks like.',
   birdsong: 'Short rising chirps: thin lines that sweep upward, high in the band, with silence between them.',
   cymbal: 'A bright splash lighting the whole top of the band, then fading — decay drawn over time.',
   feedback: 'A single horizontal line that grows hotter and hotter: one frequency building second by second. Kill it before it howls.',
   whistle: 'One thin wavering line — a pure tone with a little vibrato. The simplest picture a spectrogram can draw.',
-  whitenoise: 'The entire band lit at once, flat and constant — energy everywhere, structure nowhere.',
+  whitenoise: 'The entire band lit at once, flat and constant — energy at every frequency, with no pattern.',
 };
 
 const SPECTROGRAM_CAPTIONS: Record<SpectrogramKey, string> = {
   speech:
-    'Speech: stacked horizontal FORMANT BANDS that jump with each syllable, with fine PITCH LINES (the harmonics) running through them. Syllables read as bursts marching left → right.',
+    'Speech: stacked horizontal FORMANT BANDS that jump with each syllable, with fine PITCH LINES (the harmonics) running through them. Each syllable is a separate burst.',
   birdsong:
-    'Birdsong: thin CHIRP SWEEPS — lines that rise and fall quickly. A line with SLOPE means the pitch itself is moving.',
+    'Birdsong: thin CHIRP SWEEPS — lines that sweep upward quickly. A line with SLOPE means the pitch itself is moving.',
   cymbal:
-    'Cymbal decay: a bright high-frequency WASH at the hit that FADES toward the right — decay reads as brightness dying along the time axis.',
+    'Cymbal decay: a bright high-frequency WASH at the hit that FADES toward the right. The fading brightness is the sound dying away.',
   feedback:
     'Feedback: ONE horizontal line getting BRIGHTER as it runs right — same pitch, growing level. The growth is the danger sign.',
   whistle: 'Whistle: one THIN line at constant brightness, wavering only slightly with vibrato. Pure tone, stable level — nothing to fix.',
@@ -396,7 +395,7 @@ const CHECK_SGRAM_AXES: CheckSpec = {
     3: 'Read the axes: FREQUENCY ↑ is printed on the left edge.',
   },
   reveal:
-    'Time →, frequency ↑, level = color. A spectrogram is a spectrum FILMED over time — not a waveform, so height means PITCH, never loudness. Loudness is the brightness.',
+    'Time runs across, frequency runs up, and color shows the level. A spectrogram is a spectrum FILMED over time — not a waveform, so height means PITCH, never loudness. Brightness shows the loudness.',
   wrongHint: 'It is a spectrum filmed over time — which way does the film run?',
 };
 
@@ -417,14 +416,14 @@ const CHECK_WHISTLE_VS_FEEDBACK: CheckSpec = {
   },
   reveal:
     'A steady thin line is usually a stable tone — a whistle, a synth, a flute: part of the sound. A line that GROWS is a loop feeding itself: feedback. The display tells you the frequency to notch and the trend tells you how long you have.',
-  wrongHint: 'Stable level = source. Growing level = a loop feeding itself.',
+  wrongHint: 'A steady level comes from an ordinary sound. A growing level comes from a loop feeding itself.',
 };
 
 const SPECTROGRAM_MISTAKES = [
-  'Reading it like a waveform — on a spectrogram UP means HIGH-PITCHED, not loud; loudness is the COLOR. This is the #1 error.',
+  'Reading it like a waveform — on a spectrogram UP means HIGH-PITCHED, not loud; loudness is the COLOR. This is the most common mistake.',
   'Calling every bright thin line "feedback" — check whether it GROWS. A steady line is usually just a tone (whistle, synth, power-line whine).',
   'Expecting a drum hit to be tall — a transient is a thin VERTICAL stripe (all frequencies at one instant), not a peak.',
-  'Comparing colors across different apps — the level→color mapping is relative to each display’s own scale.',
+  'Comparing colors across different apps — each display matches its colors to levels on its own scale.',
 ];
 
 export function SpectrogramModule(p: MeterModuleProps) {
@@ -452,7 +451,7 @@ export function SpectrogramModule(p: MeterModuleProps) {
       label: 'VIEW',
       valueLabel: snapshot ? 'SNAP 5s' : 'ELAPSED',
       options: [
-        { id: 'scroll', label: 'ELAPSED TIME', blurb: 'The picture slides left as new sound arrives at the right edge — a chart recorder. NOW is always the right edge.' },
+        { id: 'scroll', label: 'ELAPSED TIME', blurb: 'The picture slides left as new sound arrives at the right edge, like the paper in a chart recorder. NOW is always the right edge.' },
         { id: 'snapshot', label: 'SNAPSHOT — FULL 5 s', blurb: 'The whole 5 seconds laid out at once, frozen — read it left to right like a page.' },
       ],
       selectedId: snapshot ? 'snapshot' : 'scroll',
@@ -501,15 +500,14 @@ export function SpectrogramModule(p: MeterModuleProps) {
         {/* AXES FIRST — before any pattern. The whole module hinges on this. */}
         <CollapsibleSection title="READ THE AXES FIRST" onHelp={() => p.help('spectrogram_axes')}>
           <Text style={dstyles.body}>
-            Time runs HORIZONTAL — the newest moment is at the RIGHT edge and older sound scrolls off to
-            the LEFT. Frequency runs VERTICAL (low at the bottom, high at the top). Loudness is the
-            COLOR — brighter = louder. The #1 error in all of metering is reading a spectrogram like a
-            waveform, where up means loud. Here, up means HIGH-PITCHED.
+            Time runs HORIZONTALLY — the newest moment is at the RIGHT edge and older sound scrolls off to
+            the LEFT. Frequency runs VERTICALLY (low at the bottom, high at the top). Loudness is the
+            COLOR — brighter = louder. The most common mistake is reading a spectrogram like a waveform, where up means loud. Here, up means HIGH-PITCHED.
           </Text>
         </CollapsibleSection>
 
         <Text style={dstyles.body}>
-          Six sounds, filmed over time. Open PATTERN and learn how each one PAINTS — then you can identify a sound from
+          Six sounds, filmed over time. Open PATTERN and learn what each one LOOKS like. Then you can identify a sound from
           the picture alone. VIEW switches between the rolling real-time film and the full 5-second snapshot.
         </Text>
         <Text style={dstyles.caption}>{SPECTROGRAM_CAPTIONS[pattern]}</Text>
@@ -531,11 +529,11 @@ const ROOM_KEYS = Object.keys(ROOM_LABELS) as RoomKey[];
  *  and the DAMPING fader is everything soft in it (CONCRETE → PANELS). Each
  *  blurb names the bare number AND where full treatment lands. */
 const ROOM_BLURBS: Record<RoomKey, string> = {
-  cathedral: 'A 12,000 m³ stone shell: RT60 near 7 s bare, lows near 9 s. Even full treatment leaves it over a second — you cannot kill a cathedral with panels.',
+  cathedral: 'A 12,000 m³ stone shell: RT60 near 7 s bare, lows near 9 s. Even full treatment leaves it over a second — panels alone cannot make a cathedral sound dry.',
   classroom: 'A hard-walled medium room, ~2 s bare — with a 250 Hz mode that rings ~4 s until DAMPING tames it. Watch the marked ridge come and go.',
-  studio: 'A small concrete box. BARE it rings ~1.5 s; ride DAMPING to PANELS and it becomes the dead control room (~0.15 s) — with the bass still hanging on. That gap is why bass traps exist.',
-  theater: 'A large hall shell: as bare concrete it booms 5–6 s like an empty gymnasium. Around 50% DAMPING (seats + curtains) it becomes the ~1 s seated theater; 100% is cinema-dead.',
-  living: 'A domestic room, EMPTY (~1 s). DAMPING furnishes it — sofa, rugs, curtains — down to ~0.3 s. Its low mode near 110 Hz outlasts the rest, so RIDGE names it, until DAMPING passes about 20 %; after that it still lingers a little longer than its neighbors, because thin soft goods barely reach it.',
+  studio: 'A small concrete box. BARE, it rings ~1.5 s. Raise DAMPING to PANELS and it becomes a very dry control room (~0.15 s), with the bass still hanging on. That gap is why bass traps exist.',
+  theater: 'A large hall shell: as bare concrete it booms 5–6 s like an empty gymnasium. Around 50% DAMPING (seats and curtains) it decays in about 1 s, like a finished theater. At 100% it is as dry as a movie theater.',
+  living: 'A domestic room, EMPTY (~1 s). DAMPING furnishes it with a sofa, rugs and curtains: at 50% it is down to ~0.3 s. Its low mode near 110 Hz outlasts the rest, so RIDGE names it until DAMPING passes about 20 %. Above that, it still lingers a little longer than its neighbors, because thin soft goods barely absorb it.',
 };
 const REVERB_KEYS: ReverbKey[] = ['none', 'room', 'plate', 'hall', 'spring'];
 const REVERB_LABELS: Record<ReverbKey, string> = {
@@ -566,25 +564,25 @@ const FIELD_GUIDE: { title: string; helpKey: string; caption: string }[] = [
     title: 'SPEAKER PROBLEMS',
     helpKey: 'waterfall_decay',
     caption:
-      'A resonant driver or cabinet draws the same signature: ONE slow-decay ridge among fast neighbors. Healthy gear collapses evenly; anything still standing while its neighbors are gone is ringing.',
+      'A resonant driver or cabinet draws the same signature: ONE slow-decay ridge among fast neighbors. On healthy gear the whole range dies away evenly; any ridge still standing while its neighbors are gone is ringing.',
   },
   {
     title: 'DAMPING',
     helpKey: 'damping',
     caption:
-      'Slide the DAMPING lane from CONCRETE toward PANELS and watch the mountain’s tail shorten — HIGHS first (porous absorbers eat them easily), LOWS last (they need thickness). Watch RT·4k collapse in the readouts long before RT·125 follows. This is why bass traps are thick.',
+      'Move the DAMPING slider from CONCRETE toward PANELS and watch the mountain’s tail shorten — HIGHS first (porous absorbers eat them easily), LOWS last (they need thickness). Watch RT·4k collapse in the readouts long before RT·125 follows. This is why bass traps are thick.',
   },
   {
     title: 'COMPARE ROOMS',
     helpKey: 'room_ring',
     caption:
-      'CATHEDRAL: the whole range rings for seconds, lows longest. STUDIO: everything collapses almost immediately. THEATER sits between; LIVING ROOM adds a low ring near 110 Hz, which RIDGE names until DAMPING passes about 20 %. Same axes, wildly different mountains.',
+      'CATHEDRAL: the whole range rings for seconds, lows longest. STUDIO: with DAMPING at PANELS, everything but the bass dies away almost at once. THEATER sits between; LIVING ROOM adds a low ring near 110 Hz, which RIDGE names until DAMPING passes about 20 %. Same axes, wildly different mountains.',
   },
   {
     title: 'EQ EFFECTS',
     helpKey: 'eq_ridge',
     caption:
-      'Boost the 220 Hz bell +12 dB: that region grows TALLER — but not LONGER. Taller ≠ longer: level (Y) and decay (Z) are different axes. Now cut −12 and watch it sink while the 250 Hz ridge keeps its length.',
+      'Boost the 220 Hz bell +12 dB: that region grows TALLER but not LONGER, because level (Y) and decay (Z) are different axes. Now cut it to −12 dB and watch it sink while the 250 Hz ridge keeps its length.',
   },
   {
     title: 'RINGING FILTERS',
@@ -596,14 +594,14 @@ const FIELD_GUIDE: { title: string; helpKey: string; caption: string }[] = [
     title: 'REVERB TAILS',
     helpKey: 'reverb_tails',
     caption:
-      'Flip through the reverbs and read the tails: ROOM = short warm slope · PLATE = long bright even sheet · HALL = long with lows outlasting highs · SPRING = narrow bouncy ridges. You can name the reverb from the mountain alone.',
+      'Flip through the reverbs and read the tails: ROOM = short warm slope · PLATE = long bright even sheet · HALL = long with lows outlasting highs · SPRING = mids last longest, with shorter lows and highs. You can name the reverb from the mountain alone.',
   },
 ];
 
 const CHECK_Z_AXIS: CheckSpec = {
-  question: 'In the waterfall (CSD), what is the Z axis — the direction the ridges step through the picture?',
+  question: 'In the waterfall (CSD), what is the Z axis — the direction the slices step through the picture?',
   options: [
-    'TIME — each ridge nearer the front is the spectrum a moment later',
+    'TIME — each slice nearer the front is the spectrum a moment later',
     'Phase — how far each frequency is shifted in time',
     'A second frequency axis, for the harmonics above it',
     'Stereo width — how far the sound spreads left to right',
@@ -623,7 +621,7 @@ const CHECK_RIDGE_FIX: CheckSpec = {
   question:
     'The classroom’s 250 Hz ridge stretches far toward the front while its neighbors die fast. What actually SHORTENS that ring?',
   options: [
-    'Acoustic treatment that absorbs the stored energy (EQ only lowers it)',
+    'Acoustic treatment that absorbs the stored energy',
     'An EQ cut at 250 Hz — less level means less ring time',
     'Boosting the rest of the range so the ridge stands out less',
     'A shorter reverb preset on the vocal',
@@ -635,12 +633,12 @@ const CHECK_RIDGE_FIX: CheckSpec = {
     3: 'The ring is in the room, not in the vocal effect. A reverb preset never reaches it.',
   },
   reveal:
-    'EQ mostly moves the ridge up and down (level); across the room it keeps storing and releasing energy at 250 Hz. Only absorption — damping, treatment, bass trapping — shortens the DECAY for every seat. The waterfall shows both axes separately, which is exactly why it exists.',
-  wrongHint: 'Try the EQ lane in this module: the mountain gets taller or shorter — does it reach FARTHER toward the front, or not?',
+    'EQ mostly moves the ridge up and down (level); the room still stores and releases energy at 250 Hz. Only absorption — damping, treatment, bass trapping — shortens the DECAY for every seat. The waterfall shows level and decay on separate axes, so you can tell the two apart.',
+  wrongHint: 'Try the EQ slider in this module: the mountain gets taller or lower. Does it reach FARTHER toward the front, or not?',
 };
 
 const WATERFALL_MISTAKES = [
-  'EQ-cutting a ringing frequency and calling it fixed — across the room, the mountain gets SHORTER (level), not SHORTER-LIVED (decay).',
+  'EQ-cutting a ringing frequency and calling it fixed — across the room, the mountain gets LOWER (level), but it lasts just as long (decay).',
   'Reading a TALLER ridge as a LONGER ring — height is level at time zero; how far it reaches toward the front is decay time. Different axes.',
   'Quoting one RT60 number for a room — decay is frequency-dependent: the classroom is fine at 1 kHz and ringing at 250 Hz.',
   'Blaming the room for a ridge that follows the SPEAKER around — a resonant driver or cabinet rings the same way: one slow ridge among fast neighbors.',
@@ -813,7 +811,7 @@ export function WaterfallModule(p: MeterModuleProps) {
         id: k,
         label: REVERB_LABELS[k].toUpperCase(),
         blurb: reverbHidden[k]
-          ? `${REVERB_BLURBS[k]} HIDDEN HERE: this room already decays slower than this reverb, and the slower decay wins — so the mountains do not change. Pick STUDIO and raise DAMPING to see it.`
+          ? `${REVERB_BLURBS[k]} HIDDEN HERE: this room already decays slower than this reverb, and the slower decay wins — so the mountains do not change. To see it, use STUDIO and raise DAMPING.`
           : REVERB_BLURBS[k],
       })),
       selectedId: reverb,
@@ -889,8 +887,7 @@ export function WaterfallModule(p: MeterModuleProps) {
             X = frequency across. Y = amplitude up. Z = TIME stepping TOWARD you: the loud start
             (t = 0) stands tall at the BACK, and each later instant steps down toward the front —
             the decay cascades toward you, and the white floor bands mark each second going
-            by. The mountain range collapsing toward you IS decay — watch it once and RT60 stops
-            being an abstract number.
+            by. The mountain range collapsing toward you IS decay. RT60 is the time a sound takes to fall by 60 dB, and here you can watch it happen.
           </Text>
           <ReadoutGrid
             help={p.help}
@@ -904,8 +901,8 @@ export function WaterfallModule(p: MeterModuleProps) {
         </CollapsibleSection>
 
         <Text style={dstyles.body}>
-          Build a scene, then watch it collapse: ROOM and REVERB pick the scene, the DAMPING and EQ
-          lanes reshape it live, Q RING plants a ringing filter. The readouts keep score.
+          Tap REPLAY, then build a scene and watch it collapse. ROOM and REVERB pick the scene, the DAMPING and EQ
+          sliders reshape it live, and Q RING adds a ringing filter. The readouts show the decay times.
         </Text>
         <ReadoutGrid
           help={p.help}
@@ -923,8 +920,8 @@ export function WaterfallModule(p: MeterModuleProps) {
           {ringing
             ? `${fmtHz(rt.f)} decays ${rt.ratio.toFixed(1)}× slower than its neighbors — that narrow ridge is RINGING. (A broad bass rise is normal room physics; a ridge is a resonance.)`
             : room === 'classroom'
-              ? 'No ridge is marked yet: this room’s 250 Hz mode stays under the mark here. Slide DAMPING toward 0 % to see it ring, or flip Q RING to plant one. A slower reverb can MASK a ring.'
-              : 'No narrow resonance stands out of the decay. Pick CLASSROOM or flip Q RING to plant one — or dry the room out: a live room can MASK a ring that decays faster than the room does.'}
+              ? 'No ridge is marked yet: at this setting this room’s 250 Hz ring does not stand out enough to be marked. Slide DAMPING toward 0 % to see it ring, or turn Q RING on to add a ridge. A slower reverb can MASK (hide) a ring.'
+              : 'No narrow resonance stands out in the decay. Pick CLASSROOM or turn Q RING on to add one, or raise DAMPING: a slow-decaying room can MASK (hide) a ring that decays faster than the room does.'}
         </Text>
         {(reverb !== 'none' && reverbHidden[reverb]) || (qRing && qRingHidden) ? (
           <Text style={dstyles.caption}>
@@ -938,7 +935,7 @@ export function WaterfallModule(p: MeterModuleProps) {
             ]
               .filter(Boolean)
               .join(' ')}{' '}
-            Pick STUDIO and raise DAMPING to see it.
+            To see it, use STUDIO and raise DAMPING.
           </Text>
         ) : null}
 
@@ -956,7 +953,7 @@ export function WaterfallModule(p: MeterModuleProps) {
         <CollapsibleSection title="MYTH vs REALITY" startOpen={false}>
           <MythReality
             myth="EQ-cutting a ringing frequency shortens its decay."
-            reality="EQ mostly changes LEVEL; only damping/treatment shortens RING TIME room-wide — the waterfall shows both axes separately."
+            reality="EQ mostly changes LEVEL; only damping/treatment shortens RING TIME room-wide — the waterfall shows level and ring time on separate axes."
           />
         </CollapsibleSection>
 

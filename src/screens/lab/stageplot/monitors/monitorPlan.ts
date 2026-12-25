@@ -91,7 +91,7 @@ export const SPM_NEEDS_NOTE = 'A preference you give before the show, not a fade
 /* ── explanations of the words the choices use ──────────────────────────── */
 
 /** Said once where the band monitor rig is first chosen. */
-export const SPM_BAND_RIG_MEANS = 'The band monitor rig is the monitor equipment your band brings and mixes itself, on its band monitor console.';
+export const SPM_BAND_RIG_MEANS = 'The band monitor rig is the monitor equipment your band brings and runs itself. Its mixes are made on the band monitor console.';
 
 /** Under "Who creates this mix". */
 export const SPM_PROVIDER_HINT = 'House console: the venue’s mixer. Band monitor console: a mixer your band brings for its monitors. Personal mixer system: a small mixer for each performer.';
@@ -102,16 +102,16 @@ export const SPM_DELIVERY_HINT = 'Wedge: a loudspeaker on the floor, aimed at th
 /** Under "What is requested from the venue": one line for each choice. */
 export const SPM_FEED_HINT =
   'An input split: a copy of every stage input for the mixer that makes this mix.\n' +
-  'An input split and return lines: both, as when your band’s monitor console stands at the monitor position and its mixes go back to the stage through the venue’s snake.\n' +
+  'An input split and return lines: both, as when your band’s monitor console stands at the monitor position and its mixes go back to the stage through the venue’s snake (its multi-channel stage cable).\n' +
   'Feeds from the house console: mixes or groups sent from the house console to the mixer that makes this mix.\n' +
-  'Return lines: cables in the venue’s snake (its multi-channel stage cable). They carry signals from the mixing position back to the stage: from FOH (the desk in the audience) or a monitor position.\n' +
+  'Return lines: cables in the venue’s snake. They carry signals back to the stage from FOH (front of house, the mixing position in the audience) or from a monitor position.\n' +
   'No monitor feeds: nothing is needed from the house console for this mix.';
 
 /** Why the question is asked, by who creates the mix. */
 export const spmFeedWhy = (provider: SpMixProvider): string =>
   provider === 'personal-mixer'
-    ? 'This mix is made on a personal mixer system, so it is not requested from the house console. Say what is requested from the venue for it.'
-    : `Your band creates this mix on its band monitor console, so it is not requested from the house console. Say what is requested from the venue for it. ${SPM_BAND_RIG_MEANS}`;
+    ? 'This mix is made on a personal mixer system, so it is not requested from the house console. Choose what you still need from the venue for this mix.'
+    : `Your band creates this mix on its band monitor console, so it is not requested from the house console. Choose what you still need from the venue for this mix. ${SPM_BAND_RIG_MEANS}`;
 
 /** Above the click, cue and talkback inputs. */
 export const SPM_CUE_MEANS = 'A click is a metronome sound for the performers. A cue or talkback is a voice that only the performers hear.';
@@ -196,9 +196,9 @@ export function spmCounts(t: SpMonitorTotals): SpmCounts {
   const own = t.byProvider['band-console'];
   const personal = t.byProvider['personal-mixer'];
   const tbc = t.byProvider.tbc;
-  if (own.mixes) apartLines.push(`Apart, and not added to that number: ${channelsIn(own)} that your band creates in the band monitor rig.`);
-  if (personal.mixes) apartLines.push(`Apart, and not added to that number: ${channelsIn(personal)} on a personal mixer system (not mixed on the house console).`);
-  if (tbc.mixes) apartLines.push(`Apart, and not added to that number: ${channelsIn(tbc)}, with who creates ${tbc.mixes === 1 ? 'it' : 'them'} still to be confirmed.`);
+  if (own.mixes) apartLines.push(`Not included in the number above: ${channelsIn(own)} that your band creates in the band monitor rig.`);
+  if (personal.mixes) apartLines.push(`Not included in the number above: ${channelsIn(personal)} on a personal mixer system (not mixed on the house console).`);
+  if (tbc.mixes) apartLines.push(`Not included in the number above: ${channelsIn(tbc)}. Who creates ${tbc.mixes === 1 ? 'it' : 'them'} is still to be confirmed.`);
   return {
     mixes,
     houseFeedChannels: house,
@@ -229,7 +229,7 @@ export function spmHouseSentence(t: SpMonitorTotals): string {
 export function spmHouseOutputNote(t: SpMonitorTotals): string {
   const n = t.house.channels;
   if (!n) return '';
-  return `If each audio channel is carried on its own analog console output, that is ${count(n, 'output', 'outputs')}. The real number depends on how the venue sends the feeds to the stage: to be confirmed with the venue.`;
+  return `If each audio channel is carried on its own analog console output, that is ${count(n, 'output', 'outputs')}. The real number depends on how the venue sends the feeds to the stage. It is still to be confirmed with the venue.`;
 }
 
 /** What the band creates in the band monitor rig. '' when it creates none. */
@@ -247,15 +247,15 @@ export function spmPersonalSentence(t: SpMonitorTotals): string {
 }
 
 /** Said when a personal mixer system is on the list (handoff §5). */
-export const SPM_PERSONAL_MIXER_NOTE = 'A personal mixer system is fed as one system. It is not one house console output for each performer.';
+export const SPM_PERSONAL_MIXER_NOTE = 'A personal mixer system is fed as one system. It does not need a separate house console output for each performer.';
 
 /** Mixes nobody is named to create yet: counted in no place until answered. */
 export function spmTbcSentence(t: SpMonitorTotals): string {
   const n = t.byProvider.tbc.mixes;
   if (!n) return '';
   return n === 1
-    ? 'For 1 mix, who creates it is to be confirmed. It is not counted for the house console or for the band monitor rig.'
-    : `For ${n} mixes, who creates them is to be confirmed. They are not counted for the house console or for the band monitor rig.`;
+    ? '1 mix still needs an answer about who creates it. It is not counted for the house console or for the band monitor rig.'
+    : `${n} mixes still need an answer about who creates them. They are not counted for the house console or for the band monitor rig.`;
 }
 
 const FEED_ORDER: readonly SpVenueFeed[] = ['split', 'split-returns', 'feeds', 'returns', 'none', 'tbc'];
@@ -270,7 +270,7 @@ export function spmVenueFeedLines(p: SpProject, only: (m: SpMix) => boolean = sp
     const codes = mixes.filter((m) => m.venueFeed === feed).map((m) => m.code);
     if (!codes.length) continue;
     // a request to the venue, never a statement of what it has agreed to
-    out.push(feed === 'tbc' ? `For ${spmList(codes)}, what is requested from the venue is to be confirmed.` : feed === 'none' ? `For ${spmList(codes)}, nothing is requested from the venue: no monitor feeds.` : `For ${spmList(codes)}, requested from the venue: ${lowerFirst(SP_VENUE_FEED_WORD[feed])}.`);
+    out.push(feed === 'tbc' ? `For ${spmList(codes)}, the request to the venue is still to be confirmed.` : feed === 'none' ? `For ${spmList(codes)}, nothing is requested from the venue: no monitor feeds.` : `For ${spmList(codes)}, requested from the venue: ${lowerFirst(SP_VENUE_FEED_WORD[feed])}.`);
   }
   return out;
 }
@@ -566,7 +566,7 @@ export const SPM_WIRELESS_TAG = 'Wireless: agree radio frequencies with the venu
 
 /** Said for every wireless device. The plan records the need; it never
  *  chooses a frequency. */
-export const SPM_WIRELESS_NOTE = 'Wireless: radio frequency coordination is needed. The venue must check that its radio equipment and yours do not disturb each other. This tool records that. It does not choose radio frequencies.';
+export const SPM_WIRELESS_NOTE = 'Wireless: radio frequency coordination is needed. The venue must check that its radio equipment and yours do not interfere with each other. This tool records that the check is needed. It does not choose radio frequencies.';
 
 /** Said on a receiver pack that is not marked wireless. */
 export const SPM_PACK_NOTE = 'A receiver pack is covered by its transmitter: the radio frequency coordination is recorded once, on the transmitter. Turn this on only when no transmitter is listed for this pack.';
@@ -674,7 +674,7 @@ export function spmCueLines(p: SpProject): SpmCueLine[] {
     const codes = (need: SpMixNeed | null) => p.mixes.filter((m) => (m.needs[i.id] ?? null) === need).map((m) => m.code);
     const parts: string[] = [];
     if (!p.mixes.length) parts.push('There are no mixes yet.');
-    else parts.push(heardIn.length ? `Heard in ${spmList(heardIn)}.` : 'No mix asks to hear it.');
+    else parts.push(heardIn.length ? `Heard in ${spmList(heardIn)}.` : 'No mix has it marked Primary or Supporting.');
     if (codes('exclude').length) parts.push(`Must exclude: ${spmList(codes('exclude'))}.`);
     if (codes('not-needed').length) parts.push(`Not needed: ${spmList(codes('not-needed'))}.`);
     if (codes(null).length) parts.push(`No preference yet: ${spmList(codes(null))}.`);
@@ -713,14 +713,14 @@ export function spmClickNotes(p: SpProject, m: SpMix): string[] {
   const out: string[] = [];
   if (m.instructions.includes(CLICK_YES)) {
     if (!cues.length) out.push('This mix says “Click required”, and there is no click or cue input in the input list yet.');
-    else if (cues.every((i) => m.needs[i.id] === 'exclude' || m.needs[i.id] === 'not-needed')) out.push(`This mix says “Click required”, and ${spmList(cues.map((i) => i.label))} is kept out of what it hears. Change one of the two so they agree.`);
+    else if (cues.every((i) => m.needs[i.id] === 'exclude' || m.needs[i.id] === 'not-needed')) out.push(`This mix says “Click required”, but it leaves out ${spmList(cues.map((i) => i.label))}. Change one of the two so they agree.`);
   }
   if (m.instructions.includes(CLICK_NO)) {
     const heard = cues.filter((i) => m.needs[i.id] === 'primary' || m.needs[i.id] === 'supporting');
-    if (heard.length) out.push(`This mix says “No click”, and ${spmList(heard.map((i) => i.label))} is set to be heard in it. Change one of the two so they agree.`);
+    if (heard.length) out.push(`This mix says “No click”, but it is set to include ${spmList(heard.map((i) => i.label))}. Change one of the two so they agree.`);
   }
   // the same kind of disagreement about the performer's own vocal or instrument
-  for (const c of spOwnClashes(p, m)) out.push(`This mix says “${c.instruction}”, and ${spmList(c.labels)} is kept out of what it hears. Change one of the two so they agree.`);
+  for (const c of spOwnClashes(p, m)) out.push(`This mix says “${c.instruction}”, but it leaves out ${spmList(c.labels)}. Change one of the two so they agree.`);
   return out;
 }
 
@@ -753,7 +753,7 @@ export const SPM_RETURN_HINT = 'The stage box return that brings this mix back t
 
 /** (round 3) The hint under a stereo mix's R (right) return. */
 export const SPM_RETURN_R_HINT =
-  'Usually R takes the return right after L. Choose another box only when the two speakers stand far apart, as a stereo sidefill’s can: L (the stage-left speaker, the performers’ left) from the box near it, R from the box near the stage-right one.';
+  'Usually R takes the return right after L. Choose another box only when the two speakers stand far apart, as the two sides of a stereo sidefill can. Then L (the stage-left speaker, on the performers’ left) comes from the box near it, and R comes from the box near the stage-right speaker.';
 
 /** True when the Monitors area shows returns: a stage box has returns. */
 export const spmShowsReturns = (p: SpProject): boolean => spReturnBoxes(p).length > 0;
@@ -842,7 +842,7 @@ export function spmBoxReturnLines(p: SpProject, boxId: SpId): string[] {
     const otherRet = side === 'L' ? m.retR?.ret : m.ret?.ret;
     const stereo = r.length === 2 ? ' (stereo)' : side && other ? ` (stereo ${side}, stage ${side === 'L' ? 'left' : 'right'}; ${side === 'L' ? 'R' : 'L'} on ${spBoxName(other)} · return ${otherRet})` : '';
     const viaWords = b.feed ? spReturnViaWords(p, boxId, r) : '';
-    rows.push({ first: r[0], text: `${r.length === 2 ? `${r[0]}–${r[1]}` : r[0]} · ${spmMixTitle(m)}${stereo}${viaWords}${past ? ` (${spBoxName(b)} has ${n ? `${n} returns` : 'no returns given'})` : ''}${shared ? ' (shares a return with another mix: give each its own)' : ''}` });
+    rows.push({ first: r[0], text: `${r.length === 2 ? `${r[0]}–${r[1]}` : r[0]} · ${spmMixTitle(m)}${stereo}${viaWords}${past ? ` (${spBoxName(b)} has ${n ? `${n} return${n === 1 ? '' : 's'}` : 'no returns listed'})` : ''}${shared ? ' (shares a return with another mix: give each its own)' : ''}` });
   }
   // (round 3) the returns that carry a sub-snake's returns
   for (const s of spBoxes(p)) {
@@ -868,7 +868,7 @@ const RACK_WHY: Record<SpRackFallback['why'], string> = {
   named: 'its name says in-ears or radio',
   performer: 'the rack nearest its performer',
   devices: 'the rack nearest its other devices',
-  first: 'the first rack: its performer is not drawn',
+  first: 'the first rack, because the mix’s performer is not drawn',
 };
 
 export function spmAutoReturnSaid(r: { placed: number; left: number; iem: number; viaRack?: SpRackFallback[]; split?: string[] }): string {
@@ -878,11 +878,11 @@ export function spmAutoReturnSaid(r: { placed: number; left: number; iem: number
     ...(r.viaRack ?? []).map((v) => `${v.code}: its transmitter is not on the plot, so AUTO-ASSIGN RETURNS used ${v.rack} at ${v.at} (${RACK_WHY[v.why]}) and gave ${v.code} a return on ${v.box}, the box nearest that rack. If the transmitter stands somewhere else, draw it, or choose ${v.code}’s return yourself.`),
     // (round 3) a stereo sidefill placed at two boxes
     ...(r.split ?? []).map((c) => `${c} (a stereo sidefill) has its L return on the box nearest its stage-left speaker and its R return on the box nearest its stage-right speaker. L and R are named as the performers see the stage.`),
-    r.left ? `${r.left === 1 ? '1 mix still has' : `${r.left} mixes still have`} no return: the boxes do not have enough returns. Set a mix to come from the console, or, if a box has more returns than you typed, correct its number.` : '',
+    r.left ? `${r.left === 1 ? '1 mix still has' : `${r.left} mixes still have`} no return: the boxes do not have enough returns. Set a mix to come from the console, or, if a box has more returns than you typed, correct its number of returns.` : '',
     r.iem
-      ? `${r.iem === 1 ? '1 in-ear mix was' : `${r.iem} in-ear mixes were`} left for you: ${r.iem === 1 ? 'its transmitter is' : 'their transmitters are'} not drawn on the stage, and no rack is drawn either. A transmitter usually sits with a monitor console or in a rack at the side of the stage. Choose “From the console”, or the return of the box nearest the transmitter.`
+      ? `${r.iem === 1 ? '1 in-ear mix was' : `${r.iem} in-ear mixes were`} left for you: ${r.iem === 1 ? 'its transmitter is' : 'their transmitters are'} not drawn on the stage, and no rack is drawn either. A transmitter usually sits with a monitor console or in a rack at the side of the stage. Choose “From the console”, or a return on the box nearest the transmitter.`
       : '',
-    'UNDO puts every return back.',
+    'UNDO puts every return back the way it was.',
   ]
     .filter(Boolean)
     .join(' ');

@@ -146,7 +146,7 @@ export function End({
           <CheckCard key={q.id} n={i + 1} q={q} tried={answers[q.id] ?? []} onPick={(id) => onPick(q.id, id)} />
         ))}
         {allRight ? <Text style={partStyles.allRight}>✓ Every quick check is answered correctly.</Text> : null}
-        {allRight && !workDone ? <Text style={styles.stillOpen}>{workName === 'cards' ? 'The lesson counts once every card above is answered correctly too.' : workName === 'jobs' ? 'The lesson counts once every job above is passed too.' : 'The lesson counts once YOUR TASK above is done too.'}</Text> : null}
+        {allRight && !workDone ? <Text style={styles.stillOpen}>{workName === 'cards' ? 'The lesson counts as complete once every card above is answered correctly too.' : workName === 'jobs' ? 'The lesson counts as complete once every job above is passed too.' : 'The lesson counts as complete once YOUR TASK above is done too.'}</Text> : null}
       </WalkAnchor>
 
       <View style={partStyles.takeaway}>

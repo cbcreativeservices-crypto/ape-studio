@@ -33,7 +33,7 @@ import { CymbalPlan, DrumPlan, KickFromAbove, topTransform } from '../miking/les
 import { KICK_22x18 } from '../miking/lessons/shared/drums/drumSpec';
 import { KIT, KIT_CYMBALS, KIT_DRUMS } from '../miking/lessons/shared/kitPlanModel';
 import { colors, fonts } from '../../../theme/tokens';
-import { polarR, STAGE_SOURCES, type PatternKey } from './micSelectData';
+import { PATTERNS, polarR, STAGE_SOURCES, type PatternKey } from './micSelectData';
 
 /** The px-per-mm every neighbour is drawn at (one scale for all of them). */
 const K = 0.046;
@@ -231,7 +231,7 @@ export function PolarStage({ w, h, pattern, verdictFor }: { w: number; h: number
 
   return (
     <View style={{ width: w, height: h }}>
-      <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={`Top view of a stage vocal microphone aimed at the singer, with the ${pattern} pickup pattern drawn around it and the drum kit, wedge monitor, audience, side wall and HVAC vent at their directions.`}>
+      <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={`Top view of a stage vocal microphone aimed at the singer, with the ${PATTERNS.find((p) => p.key === pattern)?.name ?? pattern} pickup pattern drawn around it and the drum kit, wedge monitor, audience, side wall and HVAC vent at their directions.`}>
         {/* the full-pickup ring (dotted) and the mic's axes */}
         <Circle cx={cx} cy={cy} r={R} style="stroke" strokeWidth={1} color="#3a3b44">
           <DashPathEffect intervals={[2, 4]} />

@@ -56,7 +56,7 @@ type PageFn = (p: PageProps) => ReactNode;
 
 function B13Meet(p: PageProps) {
   const { lesson, journey } = p;
-  const tour = usePlanTourStep({ sports: FIELD_SPORTS, title: 'The sports', prompt: 'Step through LAYER on each SPORT: where the play is, what stays clear, the routes people need, the places a mic may be approved, and what nothing may be attached to.', a11yLead: 'A plan of' });
+  const tour = usePlanTourStep({ sports: FIELD_SPORTS, title: 'The sports', prompt: 'Step through LAYER on each SPORT: where the play is, what stays clear, the routes people need, the places a mic may be approved, and the parts where nothing may be attached.', a11yLead: 'A plan of the venue:' });
   const range = useRangeStep({ scene: PRACTICE_FIELD, from: PF.M, fromH: PF.hHigh, fromLabel: 'M', prediction: lesson.predictions.meet, prompt: 'Step through TARGET: the same approved mark, three targets — each a different range and angle.' });
   const box = PRACTICE_FIELD.frame;
   const steps: MikingStep[] = [
@@ -85,7 +85,7 @@ function B13Meet(p: PageProps) {
 
 function B13Setups(p: PageProps) {
   const setups = useSetupsStep({ p, scene: PRACTICE_FIELD, setups: B13_SETUPS, prompt: 'Step through SETUP. Each mic is drawn at its approved place with its aim and the range to its target; the corner box shows the mic itself at its height.' });
-  const steps: MikingStep[] = [setups, hearsStep(p.lesson, 'An action mic hears whatever sits on its axis and whatever reaches it. These decide where it goes and what covers the rest:'), beforeStep(p, OUTDOOR_ROWS)];
+  const steps: MikingStep[] = [setups, hearsStep(p.lesson, 'An action mic hears whatever sits on its axis and whatever else reaches it. The points below decide where it goes and which other mics cover the rest:'), beforeStep(p, OUTDOOR_ROWS)];
   return <PageSteps steps={steps} />;
 }
 
@@ -93,14 +93,14 @@ function B13Setups(p: PageProps) {
 
 const BASE = sportPlan('baseball');
 const METHODS: Method[] = [
-  { id: 'shotgun', label: 'A perimeter shotgun', short: 'SHOTGUN', gives: 'Aimed detail from a closer permitted zone — fixed on a stand, or safely operated.', limit: 'Its rejection depends on frequency: through the lows and mids it hears like its capsule, narrower only higher up. Aim and distance change the tone. It has no acoustic zoom.', mics: [SG_A], note: 'Read your mic model’s own pattern drawings: a shotgun can have side and rear pickup.' },
-  { id: 'dish', label: 'A parabolic dish', short: 'DISH', gives: 'Selected distant transients or calls, from a permitted viewing position, turned within an approved arc.', limit: 'Focus and aim are critical; a portable dish helps the high frequencies most. A crowd or PA on its axis is favored along with the play.', mics: [DISH_A], note: 'Assembled with the maker’s capsule, focal reference and mount — never a shotgun at the focus by assumption.' },
-  { id: 'ambience', label: 'Fixed ambience', short: 'AMBIENCE', gives: 'A stable mono or stereo sense of the venue and its audience, through every play.', limit: 'Less action isolation; a nearby spectator or the PA can dominate it.', mics: [AMB_E], note: 'An XY pair of cardioids is a useful starting comparison; a single broad mic a simpler mono fallback.' },
-  { id: 'structure', label: 'An approved structure or boundary mic', short: 'STRUCTURE', gives: 'A repeatable local effect where a specific mount is allowed — the backstop side of the plate, an approved surface.', limit: 'Impact, vibration, the ball and the structure’s own rules can rule it out. Nothing goes on goals, nets or flagposts without the competition’s approval.', mics: [{ ...B13_SETUPS[2].mics[0], id: 'st' }], scene: BASE, box: { x0: -30, y0: -26, x1: 30, y1: 34 }, note: 'Mounting approval first; never through screening into live-ball space.' },
+  { id: 'shotgun', label: 'A perimeter shotgun', short: 'SHOTGUN', gives: 'Aimed detail from a closer permitted zone — fixed on a stand, or safely operated.', limit: 'Its rejection depends on frequency: at low and mid frequencies it picks up sound the way its capsule would alone, and it gets narrower only at higher frequencies. Aim and distance change the tone. It has no acoustic zoom.', mics: [SG_A], note: 'Read your mic model’s own pattern drawings: a shotgun can have side and rear pickup.' },
+  { id: 'dish', label: 'A parabolic dish', short: 'DISH', gives: 'Short distant sounds or calls that you choose, picked up from a permitted viewing position. The operator turns the dish only within an approved arc.', limit: 'Focus and aim are critical; a portable dish helps the high frequencies most. A crowd or PA on its axis is favored along with the play.', mics: [DISH_A], note: 'Assemble it with the maker’s capsule, focus setting and mount. Never assume that a shotgun works at the focus.' },
+  { id: 'ambience', label: 'Fixed ambience', short: 'AMBIENCE', gives: 'A stable mono or stereo sense of the venue and its audience, through every play.', limit: 'The action stands out less; a nearby spectator or the PA can dominate the ambience.', mics: [AMB_E], note: 'An XY pair of cardioids is a useful setup to try first and compare with others; a single mic with a broad pattern is a simpler mono fallback.' },
+  { id: 'structure', label: 'An approved structure or boundary mic', short: 'STRUCTURE', gives: 'A repeatable close-up sound where a specific mount is allowed, such as the backstop side of the plate or an approved surface.', limit: 'Impact, vibration, the ball and the structure’s own rules can rule it out. Nothing goes on goals, nets or flagposts without the competition’s approval.', mics: [{ ...B13_SETUPS[2].mics[0], id: 'st' }], scene: BASE, box: { x0: -30, y0: -26, x1: 30, y1: 34 }, note: 'Get mounting approval first, and never put a mic or its mount through the screening into live-ball space.' },
 ];
 
 function B13Microphone(p: PageProps) {
-  const methods = useMethodsStep({ scene: PRACTICE_FIELD, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD: what it gives, and what limits it.', done: 'Shotguns and dishes favor selected action; fixed pickup favors continuity. No one method covers a field — the plan names who covers what.' });
+  const methods = useMethodsStep({ scene: PRACTICE_FIELD, methods: METHODS, prediction: p.lesson.predictions.microphone, prompt: 'Choose each METHOD to see what it gives and what limits it.', done: 'Shotguns and dishes give detail from the action you choose; fixed pickup keeps the sound steady. No one method covers a field — the plan says which mic covers which zone.' });
   return <PageSteps steps={[methods, checkStep(p, 'microphone')]} />;
 }
 
@@ -110,13 +110,13 @@ function B13Placement(p: PageProps) {
   const worked = useWorkedStep({
     scene: PRACTICE_FIELD,
     mic: SG_A,
-    title: 'a perimeter shotgun at M on A',
+    title: 'a perimeter shotgun at M, aimed at A',
     pieces: [
-      { key: 'WHERE', value: 'MARK M', title: 'WHERE TO BEGIN', text: 'At the approved mark M on the crew strip — outside the 6 m offset, out of every route, the way out behind it clear.' },
+      { key: 'WHERE', value: 'MARK M', title: 'WHERE TO BEGIN', text: 'At the approved mark M on the crew strip — outside the practice offset, out of every route, with the way out behind it clear.' },
       { key: 'HEIGHT', value: '≈ 1.2 m', title: 'THE HEIGHT', text: 'The capsule about 1.2 m up — only if that mount is approved. Log the capsule height; the range is measured to the source’s own height.' },
-      { key: 'AIM', value: 'ON A · 0°', title: 'THE AIM', text: 'The axis on A, straight ahead. Where an approved angle allows, the loudest crowd or PA sector farther off the axis.' },
-      { key: 'RANGE', value: '10.0 m', title: 'THE RANGE', text: 'About 10 m from M to A in plan — the lesson’s own layout. Keep the gain fixed for the whole A–B–C sequence.' },
-      { key: 'CLEAR', value: 'APPROVED', title: 'CLEARANCE', text: 'Nothing protrudes into the offset, a route or a camera’s frame; the suspension and the windshield fitted, the cable clear of them.' },
+      { key: 'AIM', value: 'ON A · 0°', title: 'THE AIM', text: 'The axis on A, straight ahead. Where an approved angle allows, keep the loudest crowd or PA sector farther off the axis.' },
+      { key: 'RANGE', value: '10.0 m', title: 'THE RANGE', text: 'About 10 m from M to A, measured on the drawing from above — the lesson’s own layout. Keep the gain fixed for the whole A–B–C sequence.' },
+      { key: 'CLEAR', value: 'APPROVED', title: 'CLEARANCE', text: 'Nothing protrudes into the offset, a route or a camera’s frame; the suspension and the windshield are fitted, and the cable is clear of them.' },
     ],
   });
   const place = usePlacementStep({
@@ -135,7 +135,7 @@ function B13Placement(p: PageProps) {
     ...placementLearnStep(
       p,
       `After our research, each blue starting point is where we suggest you begin — from the approved mark, the axis on a named target, at a height you log. They are starting points, not rules: compare one change at a time, and use your ears. Experimentation is encouraged. The dish is hand-held here: its axis about ${DISH_H.toFixed(1)} m up is just the drawing’s example height.`,
-      'Approval comes first: never into the offset, the play or a route to get closer. The plan solves distance; the operator never walks closer.',
+      'Approval comes first: never go into the offset, the play or a route to get closer. If the sound is too far away, change the plan; the operator never walks closer.',
     ),
   ];
   return <PageSteps steps={steps} />;

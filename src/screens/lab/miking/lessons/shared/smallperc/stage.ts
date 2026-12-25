@@ -20,7 +20,7 @@ export function standingWedges(the: string): Wedge[] {
       p: { x: 1400, y: 0, z: -600 },
       lift: 150,
       faces: { x: -1, y: 0, z: 0.3 },
-      note: 'It sits on the audience side, behind the mic and off to one side — the case a pattern’s null can help with.',
+      note: 'It sits on the audience side, behind the mic and off to one side, so a pattern’s null can help here.',
       prov: ILL('a typical stage layout; no source gives the position'),
     },
     {
@@ -32,7 +32,7 @@ export function standingWedges(the: string): Wedge[] {
       p: { x: 1300, y: 0, z: 520 },
       lift: 150,
       faces: { x: -0.93, y: 0, z: -0.37 },
-      note: `In front of the player, angled up at them — the usual wedge spot: behind a mic facing ${the}, near a cardioid’s rear null. Behind the player it would sit in FRONT of that mic, where no pattern null reaches it.`,
+      note: `This wedge sits in front of the player, angled up at them. That is the usual wedge spot: behind a mic facing ${the}, near a cardioid’s rear null. If it stood behind the player, it would sit in FRONT of that mic, where no pattern has a null.`,
       prov: ILL('a typical stage layout; no source gives the position'),
     },
   ];
@@ -68,10 +68,10 @@ export function stationCue(main: string): PlanCueSpec {
 
 export function stageItems(the: string, areaNote: string): SettingItem[] {
   return [
-    { id: 'downstage', label: 'a floor wedge downstage of the player', short: 'WEDGE', note: `On the audience side, behind a mic facing ${the} and off to one side — a case a pattern’s null can help with.`, prov: ILL('a typical stage layout; no source gives the position'), tag: 'MONITOR', scene: 'stage' },
-    { id: 'fill', label: 'the player’s own monitor', short: 'OWN MON.', note: `In front of the player, angled up at them — the usual wedge spot, behind a mic facing ${the} and near a cardioid’s rear null. Behind the player it would face the mic’s front, where no pattern rejects it.`, prov: ILL('a typical stage layout; no source gives the position'), tag: 'MONITOR', scene: 'stage' },
+    { id: 'downstage', label: 'a floor wedge downstage of the player', short: 'WEDGE', note: `It sits on the audience side, behind a mic facing ${the} and off to one side, so a pattern’s null can help here.`, prov: ILL('a typical stage layout; no source gives the position'), tag: 'MONITOR', scene: 'stage' },
+    { id: 'fill', label: 'the player’s own monitor', short: 'OWN MON.', note: `In front of the player, angled up at them — the usual wedge spot, behind a mic facing ${the} and near a cardioid’s rear null. If the monitor stood behind the player, it would face the mic’s front, where no pattern rejects it.`, prov: ILL('a typical stage layout; no source gives the position'), tag: 'MONITOR', scene: 'stage' },
     { id: 'audience', label: 'the audience and the PA', short: 'AUDIENCE · PA', note: 'The PA faces the audience; every extra open mic hears it — one reason to keep the mic count down.', prov: ILL('a typical stage layout'), tag: 'FEEDBACK PATH', scene: 'stage' },
     { id: 'area', label: 'an area or overhead mic', short: 'AREA MIC', note: areaNote, prov: ILL('a typical recording layout'), tag: 'MAIN PICKUP', scene: 'studio' },
-    { id: 'room', label: 'the room', short: 'THE ROOM', note: 'In a quiet, pleasant room a mic a little farther back adds air and smooths the motion; fans and reflections come in with it.', prov: ILL('a generic studio room'), tag: 'ROOM SOUND', scene: 'studio' },
+    { id: 'room', label: 'the room', short: 'THE ROOM', note: 'In a quiet, pleasant room a mic a little farther back adds air and evens out the level changes from the motion, but fan noise and reflections come in too.', prov: ILL('a generic studio room'), tag: 'ROOM SOUND', scene: 'studio' },
   ];
 }

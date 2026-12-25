@@ -61,9 +61,9 @@ function KeyTray({ onShift }: { onShift: () => void }) {
         <LabChip label="MATCH TEMPO TO A" selected={false} onPress={() => setB(() => ({ pitch: pitchFor(TRACKS.glassHarbour.bpm, bpmOf(getBooth(), 'A')) }))} />
         <LabChip label="TEMPO 0 %" selected={Math.abs(B.pitch) < 0.01} onPress={() => setB(() => ({ pitch: 0 }))} />
       </View>
-      <TrayNote>MATCH sets deck B’s tempo fader so its BPM reads like deck A’s (Screen 10 shows doing it by hand).</TrayNote>
+      <TrayNote>MATCH sets deck B’s tempo fader so its BPM reads the same as deck A’s (Screen 10 shows doing it by hand).</TrayNote>
       <Choices head="KEY SHIFT (semitones)" value={shift} items={Array.from({ length: KEY_SHIFT_MAX * 2 + 1 }, (_, i) => i - KEY_SHIFT_MAX).map((v) => ({ id: v, label: v > 0 ? `+${v}` : String(v) }))} onPick={(v) => { onShift(); setB(() => ({ keyShift: v as number })); }} note="A shift moves the pitch only; the tempo stays where the fader is." />
-      <Choices head="TEMPO RANGE" value={range} items={[{ id: 8, label: '±8 %' }, { id: 16, label: '±16 %' }]} onPick={(v) => setB((d) => ({ tempoRange: v as number, pitch: Math.max(-(v as number), Math.min(v as number, d.pitch)) }))} note="A wider range moves further, but every millimeter of the fader is a bigger change." />
+      <Choices head="TEMPO RANGE" value={range} items={[{ id: 8, label: '±8 %' }, { id: 16, label: '±16 %' }]} onPick={(v) => setB((d) => ({ tempoRange: v as number, pitch: Math.max(-(v as number), Math.min(v as number, d.pitch)) }))} note="A wider range lets the tempo move further, but every millimeter of the fader makes a bigger change." />
     </View>
   );
 }
@@ -251,7 +251,7 @@ function PageKey({ ctx }: { ctx: PageCtx }) {
             );
           }}
           fixed={both && matched && !!B.keyLock && (B.keyShift ?? 0) === 0 && rel != null && rel !== 'OUT OF TUNE'}
-          hints={['Read B KEY and STRETCH on the readout strip: the key moved, but the tempo did not.', 'Key lock is on — something is shifting the key on purpose.', 'Open KEY and set KEY SHIFT to 0.']}
+          hints={['Read B BPM and B KEY on the readout strip: the tempos match, but deck B’s key has moved.', 'Key lock is on — something is shifting the key on purpose.', 'Open KEY and set KEY SHIFT to 0.']}
           why="A KEY SHIFT of +1 semitone was left on deck B from the last blend, so with key lock on it played a semitone sharp — E♭ minor against A minor, about as far apart as two keys get. Check the key shift as well as key lock whenever a blend sounds wrong."
           onFixed={() => setFaultFixed(true)}
         />

@@ -29,10 +29,10 @@ const F_MAX = 3000;
 const N = 48;
 const VIEWS: { id: PlateViewMode; label: string; short: string; blurb: string }[] = [
   { id: 'nodes', label: 'Node lines', short: 'Nodes', blurb: 'The still lines of the nearest mode — the Chladni figure that would form. Fades between resonances.' },
-  { id: 'phase', label: 'Phase', short: 'Phase', blurb: 'Amber rises while violet falls — neighbors across a nodal line move in opposite directions. Neither color is on the amplitude ramp: this is direction, not level.' },
-  { id: 'heat', label: 'Heat map', short: 'Heat', blurb: 'How far each point moves, on the amplitude ramp: black = still, red = the most. Dark between resonances.' },
+  { id: 'phase', label: 'Phase', short: 'Phase', blurb: 'Amber rises while violet falls — neighbors across a nodal line move in opposite directions. These two colors show direction, not how much the surface moves.' },
+  { id: 'heat', label: 'Heat map', short: 'Heat', blurb: 'How far each point moves, shown in color: black = still, red = the most. Dark between resonances.' },
   { id: 'particles', label: 'Sand', short: 'Sand', blurb: 'Sand walks off the moving regions and settles on the still lines.' },
-  { id: 'plate3d', label: '3D plate', short: '3D', blurb: 'Exaggerated motion, strobed to a few hertz so you can see it.' },
+  { id: 'plate3d', label: '3D plate', short: '3D', blurb: 'The motion is exaggerated and slowed to a few hertz so you can see it.' },
 ];
 
 
@@ -78,7 +78,7 @@ export function NodesModule({ width, focused, help }: CymaticsModuleProps) {
       chooser: {
         title: 'JUMP TO A MODE',
         sticky: true,
-        options: modes.map((m, k) => ({ id: m.id, label: `${k + 1} · ${formatHz(m.hz)} · ${m.label}`, blurb: `${m.nodalLines} nodal line${m.nodalLines === 1 ? '' : 's'}. Tap to land on it; ride the lane away from it to watch the figure dissolve.` })),
+        options: modes.map((m, k) => ({ id: m.id, label: `${k + 1} · ${formatHz(m.hz)} · ${m.label}`, blurb: `${m.nodalLines} nodal line${m.nodalLines === 1 ? '' : 's'}. Tap to land on it, then move FREQ away from it and watch the figure dissolve.` })),
         selectedId: res.state === 'at' && res.dominant ? res.dominant.id : null,
         onSelect: (id) => {
           const m = modes.find((x) => x.id === id);
@@ -95,8 +95,8 @@ export function NodesModule({ width, focused, help }: CymaticsModuleProps) {
       label: 'SHAPE',
       valueLabel: shape === 'circle' ? 'Disc' : 'Sq',
       options: [
-        { id: 'square', label: 'Square plate', blurb: 'The classic crossed and diagonal figures — degenerate pairs (same-frequency modes) combine into ± Chladni figures.' },
-        { id: 'circle', label: 'Circular plate', blurb: 'Nodal circles and diameters — Bessel modes, edge-driven so the diameter modes wake.' },
+        { id: 'square', label: 'Square plate', blurb: 'The classic crossed and diagonal figures. Two modes that share one frequency (a degenerate pair) add or subtract to make some of them.' },
+        { id: 'circle', label: 'Circular plate', blurb: 'The still lines are circles and diameters (Bessel modes). The plate is driven near its edge so that the diameter modes respond too.' },
       ],
       selectedId: shape,
       onSelect: (id) => pickShape(id as PlateSpec['shape']),
@@ -178,9 +178,9 @@ export function NodesModule({ width, focused, help }: CymaticsModuleProps) {
         Each stable Chladni figure is one <Text style={P.strong}>normal mode</Text> of the plate. Nodal lines are where the plate does not move; the regions between them move — and neighbors across a line move in opposite directions.
       </Text>
       <Text style={P.h}>WHAT TO NOTICE</Text>
-      <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>Higher modes generally carry more nodal lines — more still lines, more lobes, finer figures.</Text></View>
+      <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>Higher modes generally have more nodal lines, so the figure has more lobes and finer detail.</Text></View>
       <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>Change the shape and the whole family changes: a disc’s modes are nodal circles and diameters; a square’s are the classic crossed and diagonal figures.</Text></View>
-      <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>Between two modes nothing organizes — the RES cell reads BETWEEN and the heat map goes dark. A pattern belongs to a resonance, not to a frequency.</Text></View>
+      <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>Between two modes no clear figure forms: the RES readout says BETWEEN and the heat map goes dark. A pattern belongs to a resonance, not to a frequency.</Text></View>
       <View style={P.bullet}><Text style={P.dot}>•</Text><Text style={[P.body, { flex: 1 }]}>The same ideas are used to study violin and guitar plates, bells, gongs, cymbals, and engineering structures.</Text></View>
       <Text style={P.caption}>
         {tone.engineReady ? 'PLAY drives the plate with the tone you hear; SILENT drives it without sound.' : 'The tone can’t play on this device; SILENT still drives the plate.'} Nothing moves without a drive.

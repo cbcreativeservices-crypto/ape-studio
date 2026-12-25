@@ -85,7 +85,7 @@ const VIEWS: readonly { value: 'pages' | 'text'; label: string }[] = [
   { value: 'text', label: 'Text only' },
 ];
 
-const BROKEN = 'A link in this stage plot points at something that is missing, so a complete packet cannot be made. Open the first item of the REVIEW list and choose again what that row belongs to.';
+const BROKEN = 'A link in this stage plot points at something that is missing, so a complete packet cannot be made. Open the first item in the REVIEW list. It names the row with the missing link: choose again what that row belongs to.';
 const NOT_MADE = 'The packet could not be made from this stage plot. Nothing in your stage plot was changed. Try again.';
 const NO_PDF = 'This version of the app cannot print or make a PDF on this device. COPY TECHNICAL SUMMARY and the text view still work.';
 const NO_PRINT = 'This version of the app cannot open the print dialog on this device. SHARE PDF still makes the file.';
@@ -277,7 +277,7 @@ export function ExportArea() {
     const s = shownRef.current;
     if (outcome === 'opened' && s) {
       finish(s.snap, true);
-      say('print', 'plain', 'The browser’s print dialog was asked for. This app cannot tell whether a page was printed. To keep a file, choose “Save as PDF” there, or press DOWNLOAD PDF.', { revision: s.snap.project.revision });
+      say('print', 'plain', 'This app asked the browser to open its print dialog. It cannot tell whether a page was printed. To keep a file, choose “Save as PDF” in that dialog, or press DOWNLOAD PDF.', { revision: s.snap.project.revision });
     } else say('print', 'warning', 'The browser did not open its print dialog. Press DOWNLOAD PDF and print that file.');
   };
 
@@ -382,7 +382,7 @@ export function ExportArea() {
     <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <View style={[cardColumn, styles.column]}>
         <Section title="WHAT TO MAKE" hint="These two choices are for the packet you make now. They are not saved in your stage plot.">
-          <Choice label="Packet" value={packet} options={PACKETS} onChange={(v) => patch({ packet: v })} hint="The compact packet leaves out what the plot and the other tables already say, and forces no page break. The text is never made smaller." />
+          <Choice label="Packet" value={packet} options={PACKETS} onChange={(v) => patch({ packet: v })} hint="The compact packet leaves out what the plot and the other tables already say, and it adds no extra page breaks. For one or two performers, the text may be slightly smaller so that everything fits on one page." />
           {/* the plot-only page still works; it is not the packet (owner 2026-11-13) */}
           {packet === 'plot' ? <Note>{SP_PLOT_ONLY_WORDS}</Note> : null}
           <Choice label="Paper" value={paper} options={PAPERS} onChange={(v) => patch({ paper: v })} />
@@ -406,7 +406,7 @@ export function ExportArea() {
               {h.channels ? <Text style={styles.noteText}>{`Inputs to the house system: ${routingWords(h)}.${summary.band ? ` The band monitor rig takes ${plural(summary.band.channels, 'input channel')}.` : ''}`}</Text> : null}
               <Text style={styles.noteText}>{summary.di.summary}</Text>
               {m.all.mixes ? (
-                <Text style={styles.noteText}>{`${m.house.mixes ? `Requested from the house console: ${plural(m.house.mixes, 'mix', 'mixes')}, ${plural(m.house.channels, 'audio channel')}.` : 'Nothing is requested from the house console.'}${m.byProvider['band-console'].mixes ? ` Your band creates ${plural(m.byProvider['band-console'].mixes, 'mix', 'mixes')} in the band monitor rig.` : ''}${m.byProvider['personal-mixer'].mixes ? ` ${plural(m.byProvider['personal-mixer'].mixes, 'mix is', 'mixes are')} made on a personal mixer system, not on the house console.` : ''}${m.byProvider.tbc.mixes ? ` For ${plural(m.byProvider.tbc.mixes, 'mix', 'mixes')}, who creates the mix is to be confirmed.` : ''}`}</Text>
+                <Text style={styles.noteText}>{`${m.house.mixes ? `Requested from the house console: ${plural(m.house.mixes, 'mix', 'mixes')}, ${plural(m.house.channels, 'audio channel')}.` : 'Nothing is requested from the house console.'}${m.byProvider['band-console'].mixes ? ` Your band creates ${plural(m.byProvider['band-console'].mixes, 'mix', 'mixes')} in the band monitor rig.` : ''}${m.byProvider['personal-mixer'].mixes ? ` ${plural(m.byProvider['personal-mixer'].mixes, 'mix is', 'mixes are')} made on a personal mixer system, not on the house console.` : ''}${m.byProvider.tbc.mixes ? ` You have not yet confirmed who creates ${plural(m.byProvider.tbc.mixes, 'mix', 'mixes')}.` : ''}`}</Text>
               ) : null}
               {devices.length ? <Text style={styles.noteText}>{`Monitor devices: ${devices.join(', ')}.`}</Text> : null}
               <Text style={styles.noteText}>{equipment.length ? equipment.join(' ') : 'No equipment is listed yet.'}</Text>
@@ -416,12 +416,12 @@ export function ExportArea() {
         </Section>
 
         <Section title="REVIEW" hint="Answer what you can. What you leave is printed in the packet as unresolved. Review prepares your document; it does not mean the venue has agreed.">
-          <IssueList issues={ed.issues} onGoTo={(i) => goToIssue(ed, i)} onAction={(i, a) => runIssueAction(ed, i, a)} empty="Nothing to review. The packet lists no open question." />
+          <IssueList issues={ed.issues} onGoTo={(i) => goToIssue(ed, i)} onAction={(i, a) => runIssueAction(ed, i, a)} empty="Nothing to review. The packet lists no open questions." />
           {stampWhy ? <Note tone="warning">{stampWhy}</Note> : shown ? <Note tone="good">This revision is “Ready to advance”: your document is prepared for discussion with the venue. It is not stamped DRAFT.</Note> : null}
         </Section>
 
         <Section title="PREVIEW"
-          hint="Every row and every note of the packet, from the same document the PDF is made from. On a phone a table row is set as a small block so it can be read."
+          hint="Every row and every note of the packet, from the same document the PDF is made from. On a phone, each table row is shown as a small block so you can read it."
           fold={{ summary: 'The whole packet, as the PDF will show it.', open: previewOpen, onToggle: () => setPreviewOpen((o) => !o) }}
         >
           <Choice label="Show the packet as" value={view} options={VIEWS} onChange={setView} hint="“Text only” is the whole packet as plain text, for a screen reader or for copying it yourself." />
@@ -436,12 +436,12 @@ export function ExportArea() {
           )}
         </Section>
 
-        <Section title="PRINT, SHARE AND SAVE" hint={`Each button makes the packet you chose above (${what}) from your stage plot as it is at that moment. A line under the button says what happened.`}>
+        <Section title="PRINT, SHARE AND SAVE" hint={`Printing or making a PDF uses the packet you chose above (${what}) and your stage plot as it is at that moment. A line under the button says what happened.`}>
           {off ? <Note tone="warning">{canExport ? NOT_MADE : BROKEN}</Note> : null}
           {!SP_IS_WEB && !spCanMakePdf() ? <Note tone="warning">{NO_PDF}</Note> : null}
 
           <Button label="PRINT" tone="primary" onPress={onPrint} disabled={off || (!SP_IS_WEB && !spCanPrintNative())} disabledReason={off ? offWhy : NO_PRINT} a11yLabel={SP_IS_WEB ? 'Open the print view of the packet' : 'Open the print dialog with the packet'} />
-          {SP_IS_WEB ? <Text style={styles.caption}>PRINT opens the print view here. You print from it with a second press; the browser’s own dialog opens then, and “Save as PDF” there makes a file.</Text> : null}
+          {SP_IS_WEB ? <Text style={styles.caption}>PRINT opens the print view here. Press PRINT THIS VIEW in it to open the browser’s own print dialog. To keep a file, choose “Save as PDF” there.</Text> : null}
           {line('print')}
           {SP_IS_WEB && printHtml ? <WebPrintView html={printHtml} pageWidthPt={SP_PAGES[paper].w} onPrinted={onFramePrinted} onClose={() => setPrintView(false)} /> : null}
 
@@ -482,7 +482,7 @@ export function ExportArea() {
           }
         >
           <MailField label="Subject" value={message.subject} minHeight={66} oneParagraph onChange={(subject) => patch({ mail: { ...message, subject } })} />
-          <MailField label="Message" value={message.body} minHeight={150} onChange={(body) => patch({ mail: { ...message, body } })} hint="A suggestion. Change any of it. It names only the contact details you chose to show in SETUP." />
+          <MailField label="Message" value={message.body} minHeight={150} onChange={(body) => patch({ mail: { ...message, body } })} hint="This is a suggestion, and you can change any of it. It names only the contact details you chose to show in SETUP." />
           {session.mail ? <Button label="USE THE SUGGESTED TEXT AGAIN" onPress={() => patch({ mail: null })} a11yLabel="Replace your message with the suggested subject and message" /> : null}
           <Button label="COPY THE MESSAGE" onPress={onCopyMessage} disabled={!spCanCopy()} disabledReason={NO_COPY} a11yLabel="Copy the subject and the message" />
           <Button

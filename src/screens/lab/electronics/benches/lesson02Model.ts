@@ -547,7 +547,7 @@ export function model02(v: BenchValues): Model02 {
   const parts = `a ${scene.sourceLabel} source, a switch and a ${scene.resistorLabel} resistor`;
   const summary =
     (sch && differs
-      ? `Schematic view: the circuit as designed, ${parts} in one complete loop. The board as built does not match it: it is wired ${FAULT_CLAUSE[wiring]}. `
+      ? `Schematic view: the circuit as designed, ${parts} in one complete loop. The board as built does not match this design: it is wired ${FAULT_CLAUSE[wiring]}. `
       : `${sch ? 'Schematic view' : 'Breadboard view'}: ${parts}, ${FAULT_CLAUSE[wiring]}. `) +
     `POWER is ${powered ? 'ON' : 'OFF'} and the switch is ${closed ? 'closed' : 'open'}. ` +
     `${sch && differs ? 'On the board, the loop is open' : `Loop ${complete ? 'complete' : 'open'}`}: ${iTxt} through the resistor, ${valueWord(vRTxt)} across the resistor, ${valueWord(vSTxt)} across the switch.`;

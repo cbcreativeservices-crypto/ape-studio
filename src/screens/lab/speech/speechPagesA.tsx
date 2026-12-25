@@ -72,7 +72,7 @@ export function PageAnatomy({ ctx }: { ctx: PageCtx }) {
             <Body>{part.role}</Body>
           </>
         ) : (
-          <Body>Numbered in the order the air meets them, lungs (1) to lips (10); the jaw (11) frames the mouth. Dark blue-gray is air space; red is muscle; cream is bone; pale blue is cartilage; pink is the lining. Head and neck in side view, the chest below from the front — not to scale.</Body> // NEW COPY (was "numbered from the lips back and down to the lungs" — the reverse of the actual order)
+          <Body>The parts are numbered in the order the air meets them, from lungs (1) to lips (10); the jaw (11) frames the mouth. Dark blue-gray is air space; red is muscle; cream is bone; pale blue is cartilage; pink is the lining. Head and neck in side view, the chest below from the front — not to scale.</Body> // NEW COPY (was "numbered from the lips back and down to the lungs" — the reverse of the actual order)
         )}
       </Card>
       {picker}
@@ -150,7 +150,7 @@ export function PageProduction({ ctx }: { ctx: PageCtx }) {
   );
   return (
     <View style={{ gap: 12 }}>
-      <Lead>Five stages, always in this order. Air becomes a buzz, the buzz becomes a vowel, movement turns vowels into words.</Lead>
+      <Lead>Five stages, always in this order. Air becomes a buzz, the buzz becomes a vowel, and movement turns vowels into words.</Lead>
       {/* ONE full screen on this page (owner 2026-10-14): the strip is a plain
           picker row here; full screen belongs to the head drawing, whose dock
           already carries the strip, the readout and the stage keys. */}
@@ -188,7 +188,7 @@ export function PageVoicing({ ctx }: { ctx: PageCtx }) {
       <VocalFolds voiced={voiced} reduceMotion={ctx.reduceMotion} controls={toggle} />
       <Card>
         <Eyebrow>{voiced ? 'FOLDS TOGETHER, VIBRATING' : 'FOLDS APART, AIR ONLY'}</Eyebrow>
-        <Body>{voiced ? `The folds are brought together; air pressure blows them open and they snap shut again, over and over — that is the pitch of the voice. "${p.voiced}" as in "${p.example[1]}".` : `The folds are held open; the only sound is the noise made farther up — a burst or a hiss at the ${p.place}. "${p.unvoiced}" as in "${p.example[0]}".`}</Body>
+        <Body>{voiced ? `The folds are brought together; air pressure blows them open and they snap shut again, over and over. The number of times this happens each second sets the pitch of the voice. "${p.voiced}" as in "${p.example[1]}".` : `The folds are held open; the only sound is the noise made farther up, a burst or a hiss. Mouth position: ${p.place}. "${p.unvoiced}" as in "${p.example[0]}".`}</Body>
         {ctx.reduceMotion && voiced ? <Text style={styles.see}>Reduced motion: the folds are shown mid-cycle instead of animating.</Text> : null}
       </Card>
       <Notice>Look at the right-hand trace: voiced is a regular train of pulses (a pitch); unvoiced is ragged noise with no repeating pattern.</Notice>
@@ -225,7 +225,7 @@ export function PageVowels({ ctx }: { ctx: PageCtx }) {
       <FormantChart v={v} title={`${v.letter} · ${v.sound.toUpperCase()} · HARMONICS SHAPED BY THE MOUTH`} controls={<View style={{ gap: 8 }}>{formantRead}{picker}</View>} />
       <Card>
         {formantRead}
-        <Body>{`Tongue ${tongue}, jaw ${jaw} → a ${tongue === 'high' ? 'low' : tongue === 'mid' ? 'middle' : 'high'} first formant.`} {v.back > 0.6 ? 'Tongue back → a low second formant.' : 'Tongue forward → a high second formant.'} {v.rounded ? 'Rounded lips lengthen the tract and pull every formant down a little.' : v.id === 'i' ? 'Spread lips shorten the tract a little, nudging the formants up.' : 'Unrounded lips leave the tract at its natural length.'}</Body>
+        <Body>{`A ${tongue} tongue position and a jaw that is ${jaw} give a ${tongue === 'high' ? 'low' : tongue === 'mid' ? 'middle' : 'high'} first formant.`} {v.back > 0.6 ? 'With the tongue back, the second formant is low.' : 'With the tongue forward, the second formant is high.'} {v.rounded ? 'Rounded lips lengthen the tract and pull every formant down a little.' : v.id === 'i' ? 'Spread lips shorten the tract a little, nudging the formants up.' : 'Unrounded lips leave the tract at its natural length.'}</Body>
       </Card>
       <Notice>Step from I (EE) to A (AH): the tongue drops, F1 climbs and F2 falls — the two gold peaks move toward each other.</Notice>
     </View>
@@ -256,7 +256,7 @@ export function PageConsonants({ ctx }: { ctx: PageCtx }) {
         a11y={`Spectrogram of the syllable ${SYLLABLE_TEXT[c.id] ?? ''}, 400 milliseconds, 0 to 8 kilohertz. ${c.name}: ${c.energy}.`}
         controls={<View style={{ gap: 8 }}><Text style={styles.readout} numberOfLines={2}>{c.name.toUpperCase()} · {c.examples} — energy: {c.energy}</Text>{picker}</View>}
       />
-      <Notice>Watch where the color sits as you change family: an S-type hiss fills the top of the picture, a nasal hums only at the bottom, a plosive is silence then a sharp vertical burst. The hiss is a de-esser problem; the plosive's air is a pop-filter problem.</Notice>
+      <Notice>Watch where the color sits as you change family: an S-type hiss fills the top of the picture, a nasal hums only at the bottom, a plosive is silence then a sharp vertical burst. The hiss is a job for a de-esser; the plosive's air is a job for a pop filter.</Notice>
       <Card><Body>At the microphone: {c.micNote}</Body></Card>
       <SpeechCheckCard id="nasal-family" />
     </View>

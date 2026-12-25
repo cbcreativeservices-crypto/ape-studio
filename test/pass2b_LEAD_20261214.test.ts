@@ -1,4 +1,5 @@
 // Pass 2 again, on Fable (night of 2026-12-14 / 15): the lead's own small fixes.
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -13,8 +14,9 @@ describe('Grounding Lesson 10: on A the clean program is described, never the pi
   });
   it('the SOUND control note says where the symptom and peak list show', () => {
     const l10 = src('src/screens/lab/grounding/data/lesson10.ts');
-    assert.ok(l10.includes("note: 'Tap keys, one per sound. On B, each shows its written symptom and peak list.'"));
-    assert.ok(!l10.includes('one per sound. Each shows its written symptom'));
+    assert.ok(l10.includes("note: 'Tap to pick one of the nine sounds. On B, each sound shows its written symptom and peak list.'"));
+    // never said of A, in the first wording or in today's
+    assert.doesNotMatch(l10, /(one per sound|nine sounds)\. Each (sound )?shows its written symptom/);
   });
 });
 
@@ -47,7 +49,7 @@ describe('Recording Studio plan: the words put the cable channel where the plan 
 describe('Safety Lesson 2, THE DAY IN WORDS: curly quote marks in the below-range line', () => {
   it('the line a QUIET BREAK prints uses “ ”, never straight marks', () => {
     const page = src('src/screens/lab/safety/pages/SafetyLesson02Page.tsx');
-    assert.ok(page.includes('Below the model’s range: no modeled dose, not “no risk”.`'));
-    assert.ok(!page.includes('not "no risk"'));
+    assert.ok(page.includes('That is below the model’s range, so the model counts no dose. It does not mean “no risk”.`'));
+    assert.ok(!page.includes('"no risk"'));
   });
 });

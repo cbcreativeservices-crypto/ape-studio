@@ -372,8 +372,8 @@ export function PathDiagram({ active, onSelect, mode, freqHz, width, height }: B
   const name = (id: string) => [...PATH_MAIN, ...PATH_SPLIT, ...PATH_SIDECHAIN].find((b) => b.id === id)?.name ?? id;
   const sc = PATH_SIDECHAIN.map((b) => b.name).join(', then ');
   const a11y = mode === 'split'
-    ? `Signal-flow diagram, split-band mode. Main path: ${name('in')}, then ${name('split')} into two bands. The rest of the voice goes straight to the ${name('sum')}; the hiss band, ${bandLabel(freqHz)}, goes through the ${name('gain')}, then to the ${name('sum')}, then ${name('out')}. A copy of the input feeds the side chain: ${sc}; the gain computer's control line sets the gain element on the hiss band only. Use the Next Block button to read each block.`
-    : `Signal-flow diagram, broadband mode. Main path: ${PATH_MAIN.map((b) => b.name).join(', then ')}; the gain element carries the whole voice. A copy of the input feeds the side chain: ${sc}; the gain computer's control line sets the gain element. Use the Next Block button to read each block.`;
+    ? `Signal-flow diagram, split-band mode. Main path: ${name('in')}, then ${name('split')} into two bands. The rest of the voice goes straight to the ${name('sum')}; the hiss band, ${bandLabel(freqHz)}, goes through the ${name('gain')}, then to the ${name('sum')}, then ${name('out')}. A copy of the input feeds the side chain: ${sc}; the control line from that last block sets the gain element on the hiss band only. Use the Next Block button to read each block.`
+    : `Signal-flow diagram, broadband mode. Main path: ${PATH_MAIN.map((b) => b.name).join(', then ')}; the gain element carries the whole voice. A copy of the input feeds the side chain: ${sc}; the control line from that last block sets the gain element. Use the Next Block button to read each block.`;
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={a11y}>
       <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={width} height={height} viewBox={`0 0 ${W} ${H}`}>

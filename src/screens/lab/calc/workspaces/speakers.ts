@@ -10,9 +10,9 @@ import { CALC_LIMITS, CV_HEADROOM_OUTSIDE_LIMIT, copperOhmPerM, fmt, fmtInt, fmt
  *  amplifier can do it — words, never a number like "1.259e13 W". */
 export const AMP_MAX_POWER_W = 100_000;
 export const NO_AMP_THAT_BIG =
-  'No amplifier can do this — use a more sensitive speaker, more speakers, or move them closer.';
+  'No amplifier can do this — use a more sensitive speaker, add more speakers, or move them closer.';
 /** Same limit when several speakers share the load and each share is real. */
-const ONE_AMP_CANNOT = 'No amplifier could drive one speaker this hard — the speakers have to share it, as shown below.';
+const ONE_AMP_CANNOT = 'No amplifier could drive one speaker this hard, so the speakers have to share the power, as shown below.';
 
 const n = (v: number | number[]) => (typeof v === 'number' ? v : v[0] ?? NaN);
 const arr = (v: number | number[]) => (typeof v === 'number' ? [v] : v);
@@ -49,29 +49,29 @@ const WS_SPEAKERPOWER: Workspace = {
   section: 'speakers',
   reportPrefix: 'SPL',
   intro:
-    'The feasibility math of loudness: a speaker’s sensitivity rating, the power you feed it, ' +
+    'This is the math of loudness: a speaker’s sensitivity rating, the power you feed it, ' +
     'and the distance to the listener predict SPL — or, run backwards, tell you how much ' +
     'amplifier a target level actually demands. Pick the direction you need.',
   whyItMatters:
     'Every doubling of amplifier power buys only +3 dB, and every doubling of distance costs ' +
     '−6 dB. Doing this arithmetic BEFORE the gig tells you whether a rig can hit the target ' +
-    'level with headroom to spare — or whether no amplifier on earth will save an insensitive ' +
-    'box at the back of the room.',
+    'level with headroom to spare — or whether no amplifier on earth can make an insensitive ' +
+    'box loud enough at the back of the room.',
   example:
     'A 97 dB (1W/1m) box, target 105 dB SPL at 10 m with 6 dB of headroom. Distance costs ' +
     '20·log10(10) = 20 dB, so the speaker must produce 105 + 20 + 6 = 131 dB referenced to 1 m. ' +
     'That is 131 − 97 = 34 dB above 1 W: P = 10^(34/10) ≈ 2500 W. One box cannot do that — ' +
-    'which is exactly the answer this workspace exists to give you before load-in, not after.',
+    'and it is better to find that out before load-in than after.',
   mistakes: [
     'Buying double the amplifier power expecting double the loudness — 2× power is +3 dB, a small but clearly audible step; "twice as loud" needs roughly +10 dB (10× power).',
-    'Ignoring power compression: voice coils heat up, and at full tilt real boxes deliver 2–4 dB less than the cold-spec math predicts.',
+    'Ignoring power compression: voice coils heat up, and at full power real boxes deliver 2–4 dB less than the math predicts for a cold speaker.',
     'Quoting the 1 m sensitivity spec at FOH distance — a 97 dB/W/m box is doing 71 dB at 20 m on 1 watt.',
     'Treating the multi-speaker +10·log10(N) bonus as guaranteed — it assumes uncorrelated sources; coupled/arrayed boxes behave differently.',
   ],
   warnings:
     'Sensitivity specs vary in method — 2.83 V vs 1 W (identical only into 8 Ω), half-space vs ' +
     'free-field — so two "97 dB" boxes may not match. Power compression eats 2–4 dB at full ' +
-    'output and is not modeled. This is inverse-square feasibility math (IEC 60268-5 governs the ' +
+    'output and is not modeled. This is an inverse-square estimate (IEC 60268-5 governs the ' +
     'formal measurements), not an array or room prediction.',
   glossary: ['Sensitivity', 'Headroom', 'Inverse square law', 'Power', 'Sound pressure level'],
   fields: [
@@ -135,7 +135,7 @@ const WS_SPEAKERPOWER: Workspace = {
       // a confident SPL / required power for no speaker at all.
       positive: true,
       placeholder: '1',
-      help: 'Identical boxes covering the same listener. The extra level is an average power sum, as if the boxes were uncorrelated. Boxes playing the same signal can add more where they couple, and they comb filter in other places.',
+      help: 'Identical boxes covering the same listener. The extra level is an average power sum, as if the boxes were uncorrelated (not playing the same signal). Boxes playing the same signal can add more where they couple, and they comb filter in other places.',
       warn: { test: (x) => x < 1 || !Number.isInteger(x), msg: 'Enter a whole number of speakers, 1 or more.' },
     },
   ],
@@ -148,9 +148,9 @@ const WS_SPEAKERPOWER: Workspace = {
       plainFormula:
         'The predicted SPL equals the speaker’s sensitivity, plus ten times the base-ten log of the power, minus twenty times the base-ten log of the distance, minus the headroom.',
       explain:
-        'The feasibility math of loudness: this calculator predicts the level at the listener from a speaker’s 1 W / 1 m sensitivity, the power fed to it, and the listening distance. Every doubling of power adds only 3 dB; every doubling of distance costs 6 dB. Extra boxes add 10·log of their count, assuming uncorrelated sources.',
+        'This calculator predicts the level at the listener from a speaker’s 1 W / 1 m sensitivity, the power fed to it, and the listening distance. Every doubling of power adds only 3 dB; every doubling of distance costs 6 dB. Extra boxes add 10·log of their count, assuming uncorrelated sources.',
       keySymbols: ['·', 'log₁₀', '−'],
-      note: 'Free-field inverse-square model; rooms add reverberant support this does not count.',
+      note: 'Free-field inverse-square model; a real room adds reflected sound that this model does not count.',
       primaryResultLabel: 'PREDICTED SPL (one speaker, after headroom)',
       refuse: (v) => {
         const N = Math.max(1, Math.floor(snapWhole(n(v.nspk))));
@@ -283,9 +283,9 @@ const WS_SPEAKERPOWER: Workspace = {
       plainFormula:
         'The maximum SPL equals the sensitivity, plus ten times the log of the power, minus twenty times the log of the distance.',
       explain:
-        'The loudest a given amplifier and speaker can reach at a distance — the same prediction with no headroom reserve. It is a cold-spec ceiling: real drivers give back 2–4 dB to power compression as the voice coils heat at full output.',
+        'The loudest a given amplifier and speaker can reach at a distance — the same prediction with no headroom reserve. This ceiling assumes cold voice coils: real drivers lose 2–4 dB to power compression as the coils heat up at full output.',
       keySymbols: ['·', 'log₁₀', '−'],
-      note: 'Cold-spec ceiling — real drivers lose 2–4 dB to power compression before reaching it.',
+      note: 'This is the ceiling with cold voice coils — real drivers lose 2–4 dB to power compression at full output.',
       refuse: (v) => {
         const at1m = n(v.sens) + 10 * Math.log10(n(v.power));
         return overAirCeiling(at1m) || overAirCeiling(at1m - 20 * Math.log10(n(v.dist))) ? SPL_PAST_AIR : null;
@@ -332,7 +332,7 @@ const WS_IMPEDANCE: Workspace = {
   intro:
     'Wire speakers together and the amplifier sees ONE combined load. Parallel wiring lowers ' +
     'impedance (more current demanded), series raises it (less power delivered). This workspace ' +
-    'combines the NOMINAL values and flags loads an amplifier will not like.',
+    'combines the NOMINAL values and flags loads that are too low for most amplifiers.',
   whyItMatters:
     'An amplifier rated down to 4 Ω that is asked to drive 2.7 Ω of paralleled boxes will run hot, ' +
     'current-limit, or shut down mid-show. And when mismatched boxes share an amp, the LOWER ' +
@@ -349,9 +349,9 @@ const WS_IMPEDANCE: Workspace = {
     'Wiring speakers in series "for safety" — series wiring raises the impedance and also puts the other speakers’ impedance between the amp and each driver, degrading damping and letting one failed voice coil silence the whole string.',
   ],
   warnings:
-    'Nominal impedance is a label, not a measurement — a real "8 Ω" box swings with frequency ' +
+    'Nominal impedance is a label, not a measurement — the impedance of a real "8 Ω" box swings with frequency ' +
     'and may dip near 5 Ω at some frequencies. These results combine NOMINAL values; the ' +
-    'amplifier lives with the dips.',
+    'amplifier still has to drive the dips.',
   glossary: ['Impedance', 'Parallel circuit', 'Series circuit', 'Damping Factor', 'Nominal impedance'],
   fields: [
     {
@@ -456,7 +456,7 @@ const WS_IMPEDANCE: Workspace = {
       plainFormula:
         'The total impedance equals speaker one in parallel with speaker two, plus speaker three in parallel with speaker four.',
       explain:
-        'The classic four-speaker wiring: two parallel pairs placed in series. Four 8-ohm boxes land back at 8 ohms — a load-friendly way to run four speakers off one amplifier. Each parallel pair halves the impedance, and the two pairs in series add it back up.',
+        'The classic four-speaker wiring: two parallel pairs placed in series. Four 8-ohm boxes land back at 8 ohms — an easy load for one amplifier running four speakers. Each parallel pair halves the impedance, and the two pairs in series add it back up.',
       keySymbols: ['∥', 'Z', 'x₁'],
       note: 'The classic four-speaker wiring: two parallel pairs placed in series — four 8 Ω boxes land back at 8 Ω.',
       // The count first, then the zeros, each in its own words (audit R2,
@@ -539,17 +539,17 @@ const WS_CABLE: Workspace = {
   whyItMatters:
     'The loss is invisible until you do the math: a long thin run can quietly burn 10% of the ' +
     'amplifier’s power warming copper, shave nearly a dB off the level, and cap the system ' +
-    'damping factor — the amp’s grip on the woofer — at a number the amplifier spec never ' +
-    'promised you.',
+    'damping factor — the amp’s grip on the woofer — far below the number on the amplifier’s ' +
+    'spec sheet.',
   example:
     '30 m of 16 AWG into an 8 Ω box: loop resistance = 2 × 30 × 0.01317 = 0.79 Ω. Level loss = ' +
     '20·log10(8 / 8.79) ≈ −0.82 dB, and about 9% of the amplifier’s power is dissipated in ' +
     'the cable. The cable alone limits system damping factor to about 8/0.79 ≈ 10 — no matter ' +
-    'how stiff the amplifier is.',
+    'how high the amplifier’s own damping factor is.',
   mistakes: [
     'Judging a cable by the thickness of its insulation — only the copper cross-section (gauge) sets the resistance.',
     'Using instrument (guitar) cable for speakers — its thin conductor wastes power and its shield adds nothing; speaker runs need heavy unshielded pairs.',
-    'Thinking a gauge number halved means resistance halved — AWG is logarithmic: every 3 gauge numbers lower ≈ half the resistance (12 AWG has ~half the resistance of 15 AWG, not of 24 AWG).',
+    'Thinking a gauge number halved means resistance halved — AWG is logarithmic: going down 3 gauge numbers cuts the resistance about in half (12 AWG has about half the resistance of 15 AWG, not of 24 AWG).',
   ],
   warnings:
     'Solid annealed copper at 20 °C (IACS, ρ = 1.7241×10⁻⁸ Ω·m — the same copper model as Voltage ' +
@@ -704,7 +704,7 @@ const WS_CABLE: Workspace = {
       plainFormula:
         'The suggested gauge is the thinnest listed wire whose level loss — twenty times the log of the load over the load plus the loop resistance — stays within the budget.',
       explain:
-        'Scans the standard cable gauges and suggests the thinnest (highest AWG number) that keeps the run within your loss budget. Thicker always works; it just costs more copper. If even the heaviest listed gauge fails, the run is too long — shorten it, relax the budget, or move the amplifier nearer the speaker (or use powered speakers); for distributed paging or background music, use a 70 V line.',
+        'Scans the standard cable gauges and suggests the thinnest (highest AWG number) that keeps the run within your loss budget. Any thicker gauge also works; it just uses more copper. If even the heaviest listed gauge fails, the run is too long — shorten it, relax the budget, or move the amplifier nearer the speaker (or use powered speakers); for distributed paging or background music, use a 70 V line.',
       keySymbols: ['·', 'log₁₀', 'Z', '/', 'R'],
       compute: (v) => {
         const L = n(v.len);
@@ -764,7 +764,7 @@ const WS_CABLE: Workspace = {
         const z = n(v.z);
         return [
           `For each listed gauge: Rloop = 2 × ${fmt(L)} m × (Ω/m), then loss = 20·log10(${fmt(z)}/(${fmt(z)}+Rloop)).`,
-          'The table marks each gauge PASS or FAIL against your budget; the suggestion is the thinnest (highest AWG number) that passes — thicker always works, it just costs more copper.',
+          'The table marks each gauge PASS or FAIL against your budget; the suggestion is the thinnest (highest AWG number) that passes. Any thicker gauge also works; it just uses more copper.',
         ];
       },
     },
@@ -783,10 +783,10 @@ const WS_CV70: Workspace = {
   intro:
     'Distributed systems (ceiling speakers, paging, background music) run a high-voltage line ' +
     'and give each speaker a transformer with TAP settings in watts. Budgeting is simple ' +
-    'addition: sum the taps, keep headroom, and never exceed the amplifier.',
+    'addition: sum the taps, keep headroom, and never exceed the amplifier’s rating.',
   whyItMatters:
     'Constant-voltage lines exist to make long multi-speaker runs practical. High voltage means ' +
-    'low current, so the line can use lighter cable than an 8 Ω run and still feed dozens of speakers. Line loss still applies on long runs. But the amplifier’s ' +
+    'low current, so the line can use lighter cable than an 8 Ω run and still feed dozens of speakers. Line loss still applies on long runs. The amplifier’s ' +
     'wattage is a hard budget: overload the line and the whole zone distorts or trips, not just ' +
     'one speaker.',
   example:
@@ -876,7 +876,7 @@ const WS_CV70: Workspace = {
       plainFormula:
         'The line load equals the sum of the tap settings; the suggested amplifier is at least that sum times ten raised to the headroom over ten; the line current is the load divided by the line voltage.',
       explain:
-        'Budgeting a constant-voltage (70 V / 100 V) distributed line is simple addition: sum every speaker’s tap wattage. The amplifier’s rating is a hard ceiling — keep about 20% of it in reserve (≈ 1 dB). High line voltage means low current, which is exactly why these lines can feed dozens of speakers on lighter cable than an 8 Ω run — line loss still applies on long runs.',
+        'Budgeting a constant-voltage (70 V / 100 V) distributed line is simple addition: sum every speaker’s tap wattage. The amplifier’s rating is a hard ceiling — keep about 20% of it in reserve (≈ 1 dB). High line voltage means low current, so these lines can feed dozens of speakers on lighter cable than an 8 Ω run. Line loss still applies on long runs.',
       keySymbols: ['Σ', '≥', '×', 'x²', '/'],
       compute: (v) => {
         const taps = arr(v.taps).filter((t) => t > 0);
@@ -920,7 +920,7 @@ const WS_CV70: Workspace = {
         return [
           `Sum the taps: ${taps.map((t) => fmt(t)).join(' + ')} = ${fmt(load)} W on the line.`,
           `Headroom factor 10^(${fmt(hr)}/10) = ${fmt(Math.pow(10, hr / 10))} → suggested amp ≥ ${fmt(load * Math.pow(10, hr / 10))} W.`,
-          `Line current at full allocation: ${fmt(load)} W ÷ ${fmt(vline)} V = ${fmt(load / vline)} A — the low current is exactly why constant-voltage lines can run lighter cable than an 8 Ω run (line loss still applies on long runs).`,
+          `Line current with every speaker at full tap power: ${fmt(load)} W ÷ ${fmt(vline)} V = ${fmt(load / vline)} A — the low current is why constant-voltage lines can run lighter cable than an 8 Ω run (line loss still applies on long runs).`,
         ];
       },
     },
@@ -952,8 +952,8 @@ const WS_CV70: Workspace = {
             label: 'MORE SPEAKERS THAT FIT',
             text:
               more > 0
-                ? `${fmtInt(more)} more speaker${more === 1 ? '' : 's'} at ${fmt(tapw)} W taps fit while keeping ${fmt(hr)} dB headroom (usable budget ${fmt(usable)} W, current load ${fmt(load)} W).`
-                : `None — the ${fmt(load)} W already tapped leaves no room under the ${fmt(usable)} W usable budget (rated ${fmt(prated)} W minus ${fmt(hr)} dB headroom). Re-tap lower or add an amplifier.`,
+                ? `${fmtInt(more)} more speaker${more === 1 ? '' : 's'} tapped at ${fmt(tapw)} W will fit while keeping ${fmt(hr)} dB headroom (usable budget ${fmt(usable)} W, current load ${fmt(load)} W).`
+                : `None — the ${fmt(load)} W already tapped leaves no room for another ${fmt(tapw)} W speaker under the ${fmt(usable)} W usable budget (rated ${fmt(prated)} W minus ${fmt(hr)} dB headroom). Re-tap lower or add an amplifier.`,
           },
           { label: 'USABLE BUDGET AFTER HEADROOM', value: usable, quantity: 'power', chainable: false },
           { label: 'LOAD IF FILLED', value: load + more * tapw, quantity: 'power', chainable: false },
@@ -978,7 +978,7 @@ const WS_CV70: Workspace = {
         return [
           `Usable budget = ${fmt(prated)} W ÷ 10^(${fmt(hr)}/10) = ${fmt(usable)} W after reserving headroom.`,
           `Room left = ${fmt(usable)} − ${fmt(load)} = ${fmt(usable - load)} W.`,
-          `At ${fmt(tapw)} W per speaker: ${fmt(usable - load)} ÷ ${fmt(tapw)}, rounded down = ${fmtInt(Math.max(0, Math.floor(snapWhole((usable - load) / tapw))))} more speakers.`,
+          `Extra speakers at ${fmt(tapw)} W each: ${fmt(usable - load)} ÷ ${fmt(tapw)}, rounded down = ${fmtInt(Math.max(0, Math.floor(snapWhole((usable - load) / tapw))))}.`,
         ];
       },
     },

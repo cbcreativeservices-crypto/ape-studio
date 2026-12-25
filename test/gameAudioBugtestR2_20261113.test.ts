@@ -6,6 +6,7 @@
  * pure helpers; a page's wiring is pinned by reading its source (CRLF
  * normalized), the house's way for TSX that node cannot render.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -123,8 +124,8 @@ describe('page 4', () => {
     const gen = s.inst.find((i) => i.event === 'generator')!;
     assert.ok(s.voices.filter((v) => v.inst === gen.id).every((v) => v.state === 'virtual'), 'the case the "—" is for');
   });
-  it('R2-GA1-12 / -13: RHYTHM says VOICES leaves music out; RACING promises no "then … faster"', () => {
-    assert.match(gaGenre('rhythm')!.demo.line, /VOICES leaves music out\./);
+  it('R2-GA1-12 / -13: RHYTHM says VOICES does not count music; RACING promises no "then … faster"', () => {
+    assert.match(gaGenre('rhythm')!.demo.line, /VOICES does not count music\./);
     assert.doesNotMatch(gaGenre('racing')!.demo.line, /\bthen\b|faster|closer/);
     for (const id of ['rhythm', 'racing'] as const) assert.ok(gaGenre(id)!.demo.line.length <= GA_DEMO_LINE_MAX, id);
   });
@@ -252,7 +253,7 @@ describe('page 14', () => {
     let s = run(fresh(), { type: 'musicStart' }, { type: 'option', patch: { musicBoundary: 'phrase' } }, { type: 'stinger' });
     const said = bMusicSummary(s, s.t);
     assert.doesNotMatch(said, /Nothing is waiting/);
-    assert.match(said, /No layer or mood change is waiting\..*A stinger waits for its line\./);
+    assert.match(said, /No layer or mood change is waiting\..*A stinger waits for its boundary\./);
     s = run(s, { type: 'stopAll' });
   });
 });
@@ -330,7 +331,7 @@ describe('readout keys keep a short form for the frame (lead, after the shared-f
     const c = code('GaLab.tsx');
     // checker C-5: not a verb on a key that reads like a button
     assert.match(c, /\{ k: 'PLAYING', kNarrow: 'PLAYS',/);
-    assert.match(read('pages/p01Welcome.tsx'), /On a narrow phone they read PLAYS and SND\./, 'the lesson names what is on screen');
+    assert.match(read('pages/p01Welcome.tsx'), /On a narrow phone, PLAYING reads PLAYS and SOUND reads SND\./, 'the lesson names what is on screen');
     assert.match(c, /\{ k: 'SOUND', kNarrow: 'SND',/);
   });
 });
@@ -432,10 +433,10 @@ describe('checker C-3: a refused ADD GENERATOR 2 says why in the tray', () => {
   it('pages 7 and 19 show the note while a stray loop holds generator 2', () => {
     const p7 = code('pages/p07Instances.tsx');
     assert.match(p7, /const strayHolds2 = !m2 && s\.inst\.some\(\(i\) => i\.event === 'generator' && i\.owner === G2\);/);
-    assert.match(p7, /\{strayHolds2 \? <TrayNote>■ STOP first: a stray loop still holds generator 2\.<\/TrayNote> : null\}/);
+    assert.match(p7, /\{strayHolds2 \? <TrayNote>Press ■ STOP first: generator 2’s old loop is still playing\.<\/TrayNote> : null\}/);
     const p19 = code('pages/p19Testing.tsx');
     assert.match(p19, /const strayHolds2 = !m2 && s\.inst\.some\(\(i\) => i\.event === 'generator' && i\.owner === 'generator-2'\);/);
-    assert.match(p19, /\{strayHolds2 \? '■ STOP first: a stray loop still holds generator 2\.' : 'No second generator yet\.'\}/);
+    assert.match(p19, /\{strayHolds2 \? 'Press ■ STOP first: generator 2’s old loop is still playing\.' : 'No second generator yet\.'\}/);
   });
   it('the model case the note is for: ADD is refused and an orphan owns generator 2', () => {
     const s = run(fresh(), { type: 'fault', patch: { orphanLoop: true } }, ...ORPHAN, { type: 'addMachine' });
@@ -456,7 +457,7 @@ describe('checker C-4: a concealed value says where it is true', () => {
     assert.match(c, /k: where === 'project' \? 'IN PROJECT' : 'IN BUILD'/);
     assert.match(c, /in the project, the door event asks for \$\{OPEN_FILE\} and \$\{CLOSE_FILE\}, which are in the project/);
     assert.doesNotMatch(G06.seeing.join(' '), /whether the build holds/);
-    assert.match(G06.seeing.join(' '), /IN PROJECT: does the project hold the file the door layer asks for\? Once a FAULT line names a missing file, it reads IN BUILD\./);
+    assert.match(G06.seeing.join(' '), /IN PROJECT shows whether the project holds the door layer’s file\. Once a FAULT line names a missing file, this readout becomes IN BUILD\./);
   });
   it('pages 7, 8 and 10 name the place on the rule row or in SCOPE’s words', () => {
     assert.match(code('pages/p07Instances.tsx'), /WHEN A GENERATOR IS REMOVED · \$\{where === 'project' \? 'IN PROJECT' : 'IN BUILD'\}/);
@@ -465,6 +466,6 @@ describe('checker C-4: a concealed value says where it is true', () => {
     assert.match(p8, /const inWhere = where === 'project' \? 'In the project' : 'In the build';/);
     assert.match(p8, /blurb: `\$\{inWhere\}, the surface switch is local\./);
     assert.match(p8, /valueA11y: `\$\{inWhere\.toLowerCase\(\)\}, /);
-    for (const g of [G07, G10]) assert.match(g.control.join(' '), /A ✓ marks the rule in use: IN PROJECT, or IN BUILD once a fault has shown itself\./);
+    for (const g of [G07, G10]) assert.match(g.control.join(' '), /A ✓ marks the rule in use\. The heading above the choices also says IN PROJECT, or IN BUILD once a fault has shown itself\./);
   });
 });

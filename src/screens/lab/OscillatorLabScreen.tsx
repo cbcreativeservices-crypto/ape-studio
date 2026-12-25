@@ -83,11 +83,11 @@ const ACTIVITY_MS = 500; // 2 Hz keepalive (SignalGen idiom)
 /** The classic waves this lab generates (each = a canonical additive recipe). */
 /** Tray blurbs (owner 2026-08-28) — sound-first, since this lab PLAYS them. */
 const WAVE_BLURBS: Record<string, string> = {
-  sine: 'One pure frequency — no harmonics, nothing to filter. The reference tone.',
+  sine: 'One pure frequency, with no harmonics above it for a filter to remove. The reference tone.',
   square: 'Odd harmonics at 1/n: hollow, reedy, strong. Watch the recipe bars — every even slot is empty.',
   triangle: 'Odd harmonics fading fast (1/n²): the softest of the classic shapes, barely more than a sine.',
   saw: 'Every harmonic at 1/n — the brightest, fullest classic wave. The go-to raw material for filtering.',
-  pulse: 'A 25% pulse: the duty cycle CANCELS every 4th harmonic. Compare it to saw and see which bars go missing.',
+  pulse: 'High for 25% of each cycle: this duty cycle CANCELS every 4th harmonic. Compare it to SAW and see which bars go missing.',
 };
 
 const WAVES: { key: PresetKey; label: string; lessonKey: string }[] = [
@@ -110,7 +110,7 @@ const F0_BLURBS: Record<number, string> = {
 const INTRO =
   'Generate the classic waveforms, watch their shape and harmonic content, and ' +
   'hear each one as real band-limited audio. The waveform you see and the ' +
-  'harmonics you hear are the same Fourier recipe.';
+  'harmonics you hear come from the same recipe of sine waves.';
 
 export function OscillatorLabScreen() {
   const { requestAudioOutput } = useAudioOutputGate();
@@ -376,12 +376,12 @@ export function OscillatorLabScreen() {
           correctIdx: 0,
           // Checker C2 (2026-11-14): a reason per wrong option, by authored index; never the answer.
           why: {
-            1: 'The square is odd-only too, but its bars fall slowly (1/n). Compare the bar heights in the WAVE tray.',
+            1: 'The square is odd-only too, but its bars fall slowly (1/n). Pick each wave in the WAVE tray and compare the bar heights on the display.',
             2: 'The sawtooth has every harmonic, the even ones included. Look for the empty even bars.',
           },
           reveal:
             'Odd harmonics + a steep 1/n² rolloff = TRIANGLE — smooth and flute-like. The square also skips the evens but its harmonics fall slowly (1/n), which is why it buzzes.',
-          wrongHint: 'A/B TRIANGLE and SQUARE in the WAVE tray and compare how fast the bars shrink.',
+          wrongHint: 'Switch between TRIANGLE and SQUARE in the WAVE tray and compare how fast the bars shrink.',
         }}
       />
       <CheckQuestion
@@ -395,7 +395,7 @@ export function OscillatorLabScreen() {
             2: 'The triangle skips the even harmonics. Look for gaps among the bars.',
           },
           reveal:
-            'The full harmonic series falling 1/n is the SAWTOOTH — the buzziest and brightest of the classics, and the favorite raw material for filters. A sine has exactly one bar.',
+            'The wave with every harmonic, each at 1/n, is the SAWTOOTH — the buzziest and brightest of the classics, and the favorite raw material for filters. A sine has exactly one bar.',
           wrongHint: 'Tap SAW and count the bars.',
         }}
       />
@@ -404,13 +404,13 @@ export function OscillatorLabScreen() {
         <Text style={styles.sectionHead}>WHAT YOU’RE SEEING</Text>
         <Text style={styles.caption}>
           {speakerView
-            ? 'Top: the waveform after the speaker high-pass, traveling as a wave does — low partials removed, so the shape flattens toward its upper harmonics.'
+            ? 'Top: the waveform after the speaker high-pass, traveling left to right. The filter weakens the lowest harmonics, so the shape changes.'
             : 'Top: the ideal 12-harmonic recipe traveling as a wave — the same series you hear.'}
         </Text>
         <Text style={styles.caption}>
           {speakerView
             ? `Below: H1–H12 after the high-pass (amber line = the filter's gain at each harmonic's frequency, n × ${f0} Hz).`
-            : 'Below: H1–H12 relative amplitudes. Square/triangle = odd only; saw = all; pulse nulls follow its duty cycle.'}
+            : 'Below: H1–H12 relative amplitudes. Square and triangle have odd harmonics only, saw has them all, and PULSE 25% is missing every 4th one.'}
         </Text>
       </View>
 
@@ -427,13 +427,13 @@ export function OscillatorLabScreen() {
         {engineReady && genError ? <Text style={styles.error}>{genError}</Text> : null}
       </View>
 
-      <GoDeeper hint="How the sound is made, and why FM and AM are not here.">
+      <GoDeeper hint="How the sound is made, and a note on FM and AM.">
         <View style={{ gap: 6 }}>
           <Text style={styles.sectionHead}>THE SOUND</Text>
           {engineReady ? (
             <Text style={styles.caption}>
               {additiveReady
-                ? `PLAY (header ▶) outputs ${GEN_LEVEL_DB} dBFS · uncalibrated. Band-limited by construction: any harmonic at or above Nyquist would be left out, never aliased. Here every harmonic stays well below it — the highest is 12 × 880 Hz = 10,560 Hz, and Nyquist is at least 22,050 Hz.`
+                ? `PLAY (header ▶) outputs ${GEN_LEVEL_DB} dBFS · uncalibrated. The sound is band-limited: any harmonic at or above Nyquist (half the sample rate) would be left out, so it cannot fold back as a false tone (aliasing). Here every harmonic stays well below Nyquist — the highest is 12 × 880 Hz = 10,560 Hz, and Nyquist is at least 22,050 Hz.`
                 : __DEV__
                   ? `This engine build predates the additive generator — audio is the fundamental SINE only; square/saw/triangle/pulse stay visual until the v3 dev build is installed.`
                   : `This version of the app plays the fundamental SINE only; square, saw, triangle and pulse stay visual.`}
@@ -448,8 +448,8 @@ export function OscillatorLabScreen() {
             {__DEV__
               ? 'Frequency and amplitude modulation are not in the current ape-dsp engine, so they have no controls here yet. '
               : 'Frequency and amplitude modulation have no controls in this lab. '}
-            The theory is in this lab’s lesson (ⓘ) — sidebands at fc ± n·fm (FM, Bessel amplitudes) vs
-            one pair at fc ± fm (AM).
+            The theory is in this lab’s lesson (ⓘ): FM makes many pairs of sidebands, at fc ± n·fm, while AM makes only
+            one pair, at fc ± fm (fc is the carrier, fm the modulator).
           </Text>
         </View>
       </GoDeeper>

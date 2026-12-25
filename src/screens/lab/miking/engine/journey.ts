@@ -27,11 +27,11 @@ export type Stage = { id: StageId; title: string; line: string; pages: readonly 
 
 export const STAGES: readonly Stage[] = [
   { id: 'meet', title: 'Meet it — where the sound comes from', line: 'What you are miking, in brief, and where the sound leaves.', pages: ['meet'] },
-  { id: 'setups', title: 'Mic it — where the mics go', line: 'Real mic setups, drawn where the mic goes: one mic, two mics, close and farther back.', pages: ['setups'] },
-  { id: 'mics', title: 'Microphones', line: 'Choose by pattern, power, size and mount — seen where the mic goes.', pages: ['microphone'] },
+  { id: 'setups', title: 'Mic it — where the mics go', line: 'Real mic setups with every mic drawn in its place: one mic, two mics, close and farther back.', pages: ['setups'] },
+  { id: 'mics', title: 'Microphones', line: 'Choose a mic by its pattern, power, size and mount, and see it in place.', pages: ['microphone'] },
   { id: 'placement', title: 'Placement Studio', line: 'Start from a setup, then move the mic and see what changes.', pages: ['placement'] },
   { id: 'advanced', title: 'Advanced', line: 'Studio or live, two microphones, troubleshooting. Fine to skim on a first pass.', pages: ['context', 'twoMic', 'troubleshoot'] },
-  { id: 'practice', title: 'Practice', line: 'Set up in order, choose and justify a setup, a mixed review.', pages: ['practice'] },
+  { id: 'practice', title: 'Practice', line: 'Put the setup steps in order, choose a setup and say why, then do a mixed review.', pages: ['practice'] },
 ];
 
 export const FOUNDATION_PAGES: readonly PageId[] = ['meet', 'setups'];
@@ -123,20 +123,21 @@ export function articleFor(word: string): 'a' | 'an' {
   return /^[aeiou]/.test(w) ? 'an' : 'a';
 }
 
-export function journeyIntro(noun: { one: string; many: string; person?: boolean }, thing?: string, plural = false): string {
+export function journeyIntro(noun: { one: string; many: string; person?: boolean; about?: string }, thing?: string, plural = false): string {
   const a = articleFor(noun.one);
   if (noun.person) {
     // A person is never "it" (Lab 7b review 2026-10-08): their voice, them.
     const who = `the ${thing ?? noun.one}`;
     // MK-05 (2026-11-15): the journey sentence (the map below lists it) gives
     // way to the lesson's size and where a beginner may stop.
-    return `This lesson is about putting a microphone on ${a} ${noun.one}. First, in brief, ${who} and where their voice leaves — the places a mic can hear them best. ${JOURNEY_LENGTH_LINE} Nothing here makes a sound: the lab is silent and shows the physics instead.`;
+    return `This lesson is about ${noun.about ?? `putting a microphone on ${a} ${noun.one}`}. First, you briefly meet ${who} and see where their voice leaves — the places a mic can hear them best. ${JOURNEY_LENGTH_LINE} Nothing here makes a sound: the lab is silent and shows the physics instead.`;
   }
   const what = plural ? `microphones on ${noun.many}` : `a microphone on ${a} ${noun.one}`;
-  const itself = plural ? `the ${thing ?? noun.many} themselves` : `the ${thing ?? noun.one} itself`;
+  const itself = plural ? `the ${thing ?? noun.many} themselves` : `the ${thing ?? noun.one}`;
   const its = plural ? 'their' : 'its';
   const it = plural ? 'them' : 'it';
-  return `This lesson is about putting ${what}. First, in brief, ${itself} and where ${its} sound leaves — the places a mic can hear ${it} best. ${JOURNEY_LENGTH_LINE} Nothing here makes a sound: the lab is silent and shows the physics instead.`;
+  if (noun.about) return `This lesson is about ${noun.about}. ${JOURNEY_LENGTH_LINE} Nothing here makes a sound: the lab is silent and shows the physics instead.`;
+  return `This lesson is about putting ${what}. First, you briefly meet ${itself} and see where ${its} sound leaves — the places a mic can hear ${it} best. ${JOURNEY_LENGTH_LINE} Nothing here makes a sound: the lab is silent and shows the physics instead.`;
 }
 
 /** Pages that print the standard line under their goal. */

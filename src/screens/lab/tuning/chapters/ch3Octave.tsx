@@ -124,7 +124,7 @@ export function Ch3Octave({ ctx }: ChapterProps) {
       }}
       caption={turn
         ? `Your turn: press ×2 or ÷2 until ${fracLabel(CHALLENGES[ci])} sits in the comparison octave. SHOW ME does one step for you.`
-        : `Demo ${demo}: press SHOW OP to see the operation, then MOVE to watch the tile change floor. VIEW switches to Demo B and to your turn.`}
+        : `Demo ${demo}: press SHOW OP to see the operation, then MOVE to send the tile into the comparison octave. VIEW switches to Demo B and to your turn.`}
       wellTop={<ElevatorHistory history={shownHist} />}
     >
       <Lead>Before building a scale from fifths, learn to fold any ratio into one comparison octave — from 1 up to, but not including, 2.</Lead>
@@ -150,7 +150,7 @@ export function Ch3Octave({ ctx }: ChapterProps) {
           <Body>
             {demo === 'A'
               ? 'Dividing by 2 moves the pitch down one octave while keeping its pitch class (the same note name).'
-              : 'Multiplying by 2 moves the pitch up one octave — the same pitch class, one octave higher.'}
+              : 'Multiplying by 2 moves the pitch up one octave while keeping its pitch class (the same note name).'}
           </Body>
         </>
       ) : (
@@ -158,8 +158,8 @@ export function Ch3Octave({ ctx }: ChapterProps) {
           <Prompt>Your turn: fold {fracLabel(CHALLENGES[ci])} into the comparison octave, one operation at a time.</Prompt>
           {inRange ? (
             <Card tone="ok">
-              <Text style={styles.ok}>✓ {fracLabel(value)} lies between 1 and 2 — normalization complete{hist.length ? ` in ${hist.length} step${hist.length > 1 ? 's' : ''}` : ''}.</Text>
-              {!solvedAll ? <Btn label={ci + 1 < CHALLENGES.length ? `NEXT: ${fracLabel(CHALLENGES[ci + 1])} ›` : 'FINISH ›'} tone="primary" onPress={next} /> : <Body>All three folded. Octave normalization does not make two ratios mathematically identical — it places octave-equivalent pitches inside the same comparison range.</Body>}
+              <Text style={styles.ok}>✓ {fracLabel(value)} lies between 1 and 2 — folding complete{hist.length ? ` in ${hist.length} step${hist.length > 1 ? 's' : ''}` : ''}.</Text>
+              {!solvedAll ? <Btn label={ci + 1 < CHALLENGES.length ? `NEXT: ${fracLabel(CHALLENGES[ci + 1])} ›` : 'FINISH ›'} tone="primary" onPress={next} /> : <Body>All three are folded. This is called octave normalization. The new ratio is not equal to the one you started with: the pitch has moved by whole octaves until it sits inside the comparison octave.</Body>}
             </Card>
           ) : (
             <Body>{fracValue(value) >= 2 ? `${fracLabel(value)} is 2 or greater — it needs ÷2.` : `${fracLabel(value)} is less than 1 — it needs ×2.`}</Body>
@@ -173,7 +173,7 @@ export function Ch3Octave({ ctx }: ChapterProps) {
           <MathLine>If ratio ≥ 2 → divide by 2</MathLine>
           <MathLine>If ratio &lt; 1 → multiply by 2</MathLine>
           <MathLine>Repeat until 1 ≤ ratio &lt; 2</MathLine>
-          <Body>Each step changes the ratio by exactly one octave, so the result is octave-equivalent to where you started — never “the same number,” just the same pitch class in one agreed range.</Body>
+          <Body>Each step changes the ratio by exactly one octave, so the result is octave-equivalent to where you started: the number changes, but it is the same pitch class, now inside one agreed range.</Body>
         </Card>
       ) : null}
 

@@ -72,9 +72,9 @@ export const LESSON_09: ElectronicsLessonDef = {
     'A capacitor stores electric charge. You’ll see why it fills and empties along a curve instead of a straight line, why it blocks steady direct current (DC) but passes a changing signal, and why it can keep its charge after the power is off.',
   points: [
     'A capacitor is two conductive plates kept apart by an insulator called the dielectric. A voltage across it stores charge, and with it energy: E = ½ × C × V². Capacitance (C) is measured in farads; audio circuits use microfarads (µF), nanofarads (nF) and picofarads (pF).',
-    'Charged through a resistor, a capacitor fills along a curve. The time constant (τ, “tau”) is R × C: 10 kΩ × 10 µF = 100 ms (10,000 Ω × 0.00001 F = 0.1 s). In each time constant the voltage closes about 63 % of the gap that is left.',
-    'Once charged, a capacitor blocks steady DC. A changing signal passes more easily as its frequency rises, because the capacitor’s reactance falls. Reactance is the opposition a capacitor or a coil gives to alternating current, and it changes with frequency; for a capacitor it is 1 ÷ (2π × frequency × C). Impedance, from Lesson 8, is the total: resistance and reactance together. A coupling capacitor uses this to pass audio from one stage of a circuit to the next while blocking DC.',
-    'A polarized capacitor has a + lead and a − lead and works only one way round. Every capacitor has a voltage rating: the most voltage it is built to hold. The circuit must keep the voltage across it below that rating.',
+    'Charged through a resistor, a capacitor fills along a curve. The time constant (τ, “tau”) is R × C: 10 kΩ × 10 µF = 100 ms (10,000 Ω × 0.00001 F = 0.1 s). In each time constant the voltage closes about 63 % of the gap still left between it and the supply voltage.',
+    'Once charged, a capacitor blocks steady DC. A changing signal passes more easily as its frequency rises, because the capacitor’s reactance falls. Reactance is the opposition a capacitor or a coil gives to alternating current, and it changes with frequency; for a capacitor it is 1 ÷ (2π × frequency × C). Impedance, from Lesson 8, is the total: resistance and reactance together. A coupling capacitor joins one stage of a circuit to the next: it passes the audio and blocks the DC.',
+    'A polarized capacitor has a + lead and a − lead and works only when it is connected the right way around. Every capacitor has a voltage rating: the most voltage it is built to hold. The circuit must keep the voltage across it below that rating.',
     'A capacitor can keep its charge after the power is turned off. In real equipment some capacitors hold enough energy to injure people, and dealing with them is a job for a qualified technician.',
   ],
   figure: {
@@ -131,7 +131,7 @@ export const LESSON_09: ElectronicsLessonDef = {
         id: 'coupling',
         label: 'COUPLING CAP',
         range: 'GOOD / OPEN / SHORT',
-        note: 'The condition of the coupling capacitor between two stages of a signal path; picking it shows the small scope in the graph’s place. Going back to GOOD is a repair, refused while POWER is ON.',
+        note: 'The condition of the coupling capacitor between two stages of a signal path. Using this control shows the small scope in the graph’s place. Going back to GOOD is a repair, so you can do it only with POWER OFF.',
       },
     ],
     states: [
@@ -261,12 +261,12 @@ export const LESSON_09: ElectronicsLessonDef = {
     },
     {
       id: 'e09_q2',
-      prompt: 'A circuit puts 5 V across a polarized capacitor. The only part at hand has the right capacitance but a 4 V rating. What is right?',
+      prompt: 'A circuit puts 5 V across a polarized capacitor. The only part at hand has the right capacitance but a 4 V rating. What should you do?',
       choices: [
         {
           id: 'a_fit',
           text: 'Fit it: 1 V over a 4 V rating is a small difference the part can take.',
-          why: 'A rating is a limit, not a target. A capacitor run above its voltage rating can fail. The part must be rated above the highest voltage it will see.',
+          why: 'A voltage rating is a limit, and 5 V is over it. A capacitor run above its voltage rating can fail. The part must be rated above the highest voltage it will see.',
         },
         {
           id: 'b_refuse',
@@ -276,7 +276,7 @@ export const LESSON_09: ElectronicsLessonDef = {
         {
           id: 'c_capacitance',
           text: 'Fit it: the right capacitance is what matters; the rating is only a guide.',
-          why: 'Capacitance and voltage rating are two separate limits. The right capacitance does not make up for a rating below the circuit’s 5 V.',
+          why: 'Capacitance and voltage rating are two separate things, and both have to be right. The right capacitance does not make up for a rating below the circuit’s 5 V.',
         },
       ],
       correctId: 'b_refuse',
@@ -353,12 +353,12 @@ export const LESSON_09: ElectronicsLessonDef = {
     {
       id: 't_readouts',
       anchor: 'ew.09.readouts',
-      says: 'VC is the voltage across the capacitor. I is the current through the resistor. DC (direct current) is the steady voltage at the next stage’s input; SIGNAL is the peak (highest point) of its wave.',
+      says: 'VC is the voltage across the capacitor. I is the current through the resistor. DC (direct current) shows the steady voltage at the next stage’s input; SIGNAL shows its wave’s peak (highest point).',
     },
     {
       id: 't_part',
       anchor: ['ew.09.part', 'ew.09.coupling'],
-      says: 'PART picks which capacitor is fitted. COUPLING CAP sets the capacitor that joins two stages of a signal path, GOOD, OPEN (broken inside) or SHORT (joined inside), and shows the path on a small scope.',
+      says: 'PART picks which capacitor is fitted. COUPLING CAP makes the capacitor that joins two stages of a signal path GOOD, OPEN (broken inside) or SHORT (joined inside). It also shows the signal on a scope.',
     },
   ],
   introduces: ['drawing', 'key', 'readouts', 'power', 'mode', 'time', 'part', 'coupling'],
@@ -368,7 +368,7 @@ export const LESSON_09: ElectronicsLessonDef = {
       anchor: ['ew.09.part', 'ew.09.drawing'],
       do: 'Tap PART and pick 16 V REVERSED.',
       notice: 'The bench refuses to fit it: the capacitor’s + lead would face the 0 V side. The readouts show no reading until PART is back on 16 V RIGHT WAY.',
-      why: 'A polarized capacitor works only one way round. Fitted backwards it can heat up, swell and fail.',
+      why: 'A polarized capacitor works only when it is connected the right way around. Fitted backwards, it can heat up, swell and fail.',
       target: { control: 'state', value: 'e09_refused_reversed' },
     },
     {
@@ -408,7 +408,7 @@ export const LESSON_09: ElectronicsLessonDef = {
       anchor: ['ew.09.time', 'ew.09.readouts'],
       do: 'Drag the TIME slider back to 100 ms.',
       notice: 'At 100 ms the capacitor has fallen from 5 V to 1.839 V. The current reads −183.9 µA: the minus sign means it flows the opposite way to charging.',
-      why: 'Discharging, the voltage falls by about 63 % of what is left in each time constant. The stored charge leaves only through a path like this resistor.',
+      why: 'As the capacitor discharges, its voltage falls in each time constant by about 63 % of what is left. The stored charge leaves only through a path like this resistor.',
       target: { control: 'time', value: '100' },
     },
     {

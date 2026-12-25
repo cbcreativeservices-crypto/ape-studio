@@ -7,6 +7,7 @@
  *
  * Run alone: node --test --test-timeout=120000 test/electronicsReviewLead_20261215.test.ts
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -333,7 +334,7 @@ describe('Comp B accuracy audit (2026-12-16): F-0013 to F-0016', () => {
   it('F-0016: Lesson 15 says the signal shows up as a difference between the two wires, never that being opposite is what makes it survive', () => {
     const t = JSON.stringify(LESSONS.find((l: { num: number }) => l.num === 15));
     assert.doesNotMatch(t, /The signal is opposite on the two wires|A signal that is opposite on the two wires/);
-    assert.equal((t.match(/shows up as a difference between the two wires \(here it is opposite on the two\)/g) ?? []).length, 3);
+    assert.equal((t.match(/shows up as a difference between the two wires \(here one wire carries it upside down\)/g) ?? []).length, 3);
   });
   it('F-0014: Case A never judges a joint by brightness (Lesson 18: dull lead-free joints can be sound)', () => {
     const t = read(`${EW}data/caseA.ts`);

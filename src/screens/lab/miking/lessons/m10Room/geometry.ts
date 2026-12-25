@@ -89,7 +89,7 @@ export const M10_WEDGES: Wedge[] = [
   },
   {
     id: 'fill',
-    label: 'the drummer’s own fill, on the floor beside the throne',
+    label: 'the drummer’s own fill monitor, on the floor beside the throne',
     short: 'DRUM FILL',
     p: { x: KIT_FILL.x, y: KIT_FLOOR_Y, z: KIT_FILL.z },
     lift: 150,

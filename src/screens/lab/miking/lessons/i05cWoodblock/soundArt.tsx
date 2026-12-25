@@ -116,7 +116,7 @@ export function WoodblockStrike({ w, h, shown, accessibilityLabel }: { w: number
   const labels: StaticLabel[] = [];
   if (shown >= 1) labels.push({ id: 's1', text: '① THE MALLET STRIKES THE TOP', short: '① STRIKE', u: -104, v: -90, align: 'left', tone: 'amber' });
   if (shown >= 2) labels.push({ id: 's2', text: '② THE WALL OVER THE SLOT FLEXES', short: '② FLEX', u: -104, v: -72, align: 'left', tone: 'blue' });
-  if (shown >= 3) labels.push({ id: 's3', text: '③ WALL AND SLOT AIR RING', short: '③ RING', u: -104, v: 88, align: 'left', tone: 'blue' });
+  if (shown >= 3) labels.push({ id: 's3', text: '③ THE WALL AND THE AIR RING', short: '③ RING', u: -104, v: 88, align: 'left', tone: 'blue' });
   if (shown >= 4) labels.push({ id: 's4', text: '④ OUT OF THE OPENING →', short: '④ OUT →', u: 114, v: 88, align: 'right', tone: 'blue' });
   return (
     <SoundCanvas w={w} h={h} box={SOUND_BOX} label={accessibilityLabel} labels={labels}>

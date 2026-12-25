@@ -83,7 +83,7 @@ export function StudioBayDrawing({ pairs, selected, onSelect, showNormals, plugs
     pairs
       .map((p) => `Pair ${p.n}: ${p.sourceLabel} over ${p.destLabel}, ${p.config === 'thru' ? 'thru' : 'half-normal'}.`)
       .join(' ') +
-    (showNormals ? ' Internal normals shown flowing on pairs one to six; the processor pairs are thru — no internal connection.' : '');
+    (showNormals ? ' Signal is shown flowing through the internal normals on pairs one to six. The processor pairs are thru, with no internal connection.' : '');
   return (
       <View style={{ width: w, height: h }}>
         <Svg accessible accessibilityRole="image" accessibilityLabel={a11y} width={w} height={h} viewBox={`0 0 ${W} ${H}`}>

@@ -14,6 +14,7 @@
  *   5. wiring: LabShell gets the per-tab guide function, and the chip
  *      decision is pinned — a CONCEPT lab, so `accuracy={false}`.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -102,7 +103,7 @@ describe('3. each guide quotes the screen’s real names', () => {
         'FRONT 0°', 'BEHIND ±180°', '+90°', '−90°', '4 m',
         'OBJ', 'AZ', 'DIST', 'ITD', 'µs',
         'SOUND OBJECTS', 'SOURCE TYPE', 'TONE FREQUENCY (Hz)', 'TONE', 'PINK', 'WHITE', 'SRC',
-        '🎧 HEADPHONES REQUIRED', 'THE TWO CUES', 'THE MIX, HONESTLY', 'Bus norm', 'CHECK YOURSELF', 'LAB NOTES', '⤢  FULL SCREEN',
+        '🎧 HEADPHONES REQUIRED', 'THE TWO CUES', 'THE MIX LEVEL', 'Bus norm', 'CHECK YOURSELF', 'LAB NOTES', '⤢  FULL SCREEN',
       ],
     },
     learn: {
@@ -180,7 +181,7 @@ describe('3. each guide quotes the screen’s real names', () => {
     assert.match(code('src/screens/lab/LabShell.tsx'), /\{hasCheck \? \(\s*<View style=\{mode === 'check' \? styles\.rackFill : styles\.rackHidden\}>\s*<ScrollView[\s\S]*?<LabUnderstandingCheck/);
     assert.match(GUIDES.check.control.join(' '), /Answers already right stay right if you switch to LEARN or EXPLORE and come back/);
     assert.doesNotMatch(textOf(GUIDES.check), /clears the answers/);
-    assert.match(GUIDES.check.control.join(' '), /FINISH · SEE WHAT’S LEFT › opens Where you are/);
+    assert.match(GUIDES.check.control.join(' '), /FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen/);
   });
 });
 
@@ -234,7 +235,7 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     const hpp = readFileSync('modules/ape-dsp/ios/core/Binaural.hpp', 'utf8').replace(/\r\n/g, '\n');
     assert.match(hpp, /const double ild = std::pow\(10\.0, -binaural::kMaxIldDb \* std::sin\(theta\) \/ 20\.0\);/);
     assert.match(hpp, /const double shadowHz = binaural::kShadowMaxHz \*/);
-    assert.match(GUIDES.explore.changes.join(' '), /quieter \(the same at all frequencies, to −8 dB at the side\) and darker: the head blocks highs/);
+    assert.match(GUIDES.explore.changes.join(' '), /quieter \(down to −8 dB at the side, at all frequencies\) and darker: the head blocks highs/);
     // Decision 6 (2026-11-08): the head-shadow answer (quieter and darker) is the principle itself, so
     // CHECK points to where LEARN teaches it instead of walking to THE TWO CUES.
     assert.doesNotMatch(GUIDES.check.tryThis.join(' '), /−6\.9|THE TWO CUES|quieter|darker/);
@@ -272,7 +273,7 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     const norm = (dists: number[]) => 1 / Math.max(1, dists.reduce((a, d) => a + lvl / d, 0) / cap);
     assert.equal(norm([0.5]).toFixed(2), '0.79');
     assert.ok(norm([1.5]) >= 0.999, 'no Bus norm line at the default distance');
-    assert.match(GUIDES.explore.tryThis.join(' '), /only object 1 on and ▶ playing, slide DIST to 0\.5 m: THE MIX, HONESTLY shows Bus norm 0\.79/);
+    assert.match(GUIDES.explore.tryThis.join(' '), /only object 1 on and ▶ playing, slide DIST to 0\.5 m: THE MIX LEVEL shows Bus norm 0\.79/);
     // The DIST fader reaches exactly 0.5 m (snapped to 0.1 m).
     assert.match(S, /dist: Math\.round\(\(MIN_DIST \+ v \* \(MAX_DIST - MIN_DIST\)\) \* 10\) \/ 10,/);
   });
@@ -316,11 +317,11 @@ describe('2026-10-31 verified fix: the low-tone caption matches what the model p
     assert.ok(Math.abs(20 * Math.log10(10 ** (-8 / 20)) + 8) < 1e-9);
     assert.ok(shadowDb > -0.25 && shadowDb < -0.1, `shadow at 250 Hz ${shadowDb.toFixed(3)} dB`);
     // Screen caption and lesson COMMON MISTAKES say so honestly.
-    assert.match(S, /In real hearing, below ~1\.5 kHz the head casts almost no shadow, so timing \(ITD\) does most of the work, and it does it well\. This lab’s simplified model still applies its level drop \(to −8 dB at the side\) at every frequency, so here a low tone carries a level cue too\./);
+    assert.match(S, /In real hearing, a tone this low bends around the head and leaves almost no shadow, so timing \(ITD\) does most of the work, and it does it well\. This lab’s simplified model still applies its level drop \(to −8 dB at the side\) at every frequency, so here a low tone carries a level cue too\./);
     assert.doesNotMatch(S, /so ITD does the work/);
     const lesson = read('src/features/lab/guidedLessons/content.ts');
     // 2026-11-08 Comp B rewrite: real hearing (COMMON MISTAKES) and this model's frequency-free level drop (FORMULA) are stated apart.
-    assert.match(lesson, /in real hearing, almost no level difference between the ears, so it places vaguely/);
+    assert.match(lesson, /in real hearing, almost no level difference between the ears, so its direction is vague/);
     assert.match(lesson, /far-ear level = −8·sin θ dB, plus a head-shadow low-pass on the far ear/);
     assert.doesNotMatch(lesson, /so it leans on timing alone/);
   });

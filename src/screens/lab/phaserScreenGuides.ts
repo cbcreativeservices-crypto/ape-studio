@@ -45,13 +45,13 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
   // ── EXPLORE — the rack ────────────────────────────────────────────────────
   explore: {
     intro: {
-      learning: 'How a phaser makes its swirl: all-pass stages shift phase without any delay, and mixing that with the dry sound cancels a few unevenly spaced dips.',
+      learning: 'How a phaser makes its swirl: all-pass stages shift phase without any delay, and mixing that with the dry sound cancels a few frequencies and leaves unevenly spaced dips.',
       start: 'Open SWEEP, set DEPTH (SWEEP) to STATIC, and drag CENTER to move the dips on OUT by hand. Then set DEPTH (SWEEP) to 50% and tap ▶ to hear them sweep.',
     },
     seeing: [
       'Left of the green PHASER bar (IN ▸) is the noise going in, as a frequency graph: low frequencies left, high right. On ▸ OUT (DIPS = CANCELED HERE) the bold line is the noise coming out.',
-      'The dotted line is IN LEVEL. The SWEEP graph draws the frequency the dips are grouped around over the last 10 seconds; DIPS counts them.',
-      'STAGES, CENTER and RES on the frame show the settings. It is a model, not measured.',
+      'The dotted line is IN LEVEL. The SWEEP graph draws the frequency the dips are grouped around over the last 10 seconds. DIPS counts the dips.',
+      'STAGES, CENTER and RES on the frame show the settings. The picture is a model.',
     ],
     control: [
       'Tap ▶ at the top right, or tap the display, to play the noise through the phaser; ■ stops it.',
@@ -62,18 +62,18 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
     ],
     changes: [
       'Each all-pass stage keeps every frequency’s level but shifts its phase, more for higher ones. Where the shifted and dry sounds are half a cycle apart, they cancel: a dip.',
-      'Every two stages add one dip, placed by phase, so the dips sit unevenly, unlike a flanger’s comb.',
-      'At DEPTH (SWEEP) 100% the LFO (a slow wobble) slides the corner frequency two octaves each way; the dips follow. RES lifts the peaks between.',
+      'Every two stages add one dip. The dips are unevenly spaced, unlike a flanger’s, which are even.',
+      'At DEPTH (SWEEP) 100% the LFO (a slow wobble) slides the dips up and down, by up to two octaves each way. RES lifts the peaks between the dips.',
     ],
     teaches: [
       'A phaser shifts phase, not time: no delay, no echo, and only a few unevenly spaced dips.',
-      'More stages, more dips: about stages ÷ 2.',
+      'More stages make more dips: one for every two stages.',
       'Feedback (RES) raises peaks between the dips, so the sweep starts to ring rather than just whoosh.',
     ],
     tryThis: [
       'Open SWEEP and set DEPTH (SWEEP) to STATIC. With STAGES on 4, drag CENTER from 400 Hz to 2000 Hz: the two dips on OUT move together toward the high frequencies.',
       'With DEPTH (SWEEP) still on STATIC, tap STAGES through 2, 4, 6 and 8: the caption under DESIGNED RESPONSE says 1, 2, 3, then 4 notches, and OUT shows that many dips.',
-      'Step RES from 0% to 60%: the peaks between the dips rise above the dotted IN LEVEL line. Listen for the sweep starting to ring.',
+      'Step RES from 0% to 60%: the peaks between the dips rise above the dotted IN LEVEL line. Then set DEPTH (SWEEP) to 50%, tap ▶ and listen for the sweep starting to ring.',
     ],
   },
 
@@ -81,7 +81,7 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
   learn: {
     intro: {
       learning: 'The vocabulary of the phaser (all-pass filter, stage, notch, resonance, LFO) and why two stages make one notch without any delay.',
-      start: 'Open CONTROLS: the STAGES entry says how many dips each stage count gives. Then on EXPLORE, open SWEEP and set DEPTH (SWEEP) to STATIC so the dips hold still, step STAGES to 8 and count them on OUT.',
+      start: 'Open CONTROLS: the STAGES entry says how many dips each stage count gives. Then on EXPLORE, open SWEEP and set DEPTH (SWEEP) to STATIC so the dips hold still. Step STAGES to 8 and count the dips on OUT.',
     },
     seeing: [
       'This is the Phaser guided lesson as one page to read. Nothing on it moves, but ▶ in the header still plays or stops the sound.',
@@ -93,9 +93,9 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
       'On EXPLORE, ⓘ GUIDED LESSON at the end of LAB NOTES opens this same lesson as a sheet. Long-press a key or readout there to open just its entry.',
     ],
     changes: [
-      'Open CONTROLS and read it beside EXPLORE: each entry is something you can hear or see on OUT.',
-      'On EXPLORE, CENTER is the CENTER fader, STAGES and RES are keys of their own, and RATE and DEPTH share the SWEEP key.',
-      'Mix, LFO Waveform and Stereo spread are on many phasers but not in this dock. The lab holds the mix at 50%, near where the notches are deepest. Their entries give the ranges found on many phasers.',
+      'Open CONTROLS and read an entry, then try that control on EXPLORE: listen, and watch OUT.',
+      'On EXPLORE, CENTER is a slider, STAGES and RES have their own keys, and RATE and DEPTH share the SWEEP key.',
+      'Mix, LFO Waveform and Stereo spread are on many phasers but not in this dock. The lab holds the mix at 50%, near where the notches are deepest. The entries for all three give the ranges found on other phasers.',
     ],
     teaches: [
       'The words for a phaser: all-pass filter, stage (pole), notch, resonance, LFO.',
@@ -103,7 +103,7 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
       'Why too many stages or too much resonance can smear or whistle on a busy mix.',
     ],
     tryThis: [
-      'Read the PRO TIP on setting DEPTH (SWEEP) to STATIC first. Then on EXPLORE set DEPTH (SWEEP) to STATIC and drag CENTER: the dips hold still until you move them.',
+      'First, read the PRO TIP about setting DEPTH (SWEEP) to STATIC. Then on EXPLORE set DEPTH (SWEEP) to STATIC and drag CENTER: the dips hold still until you move them.',
       'Open CONTROLS and read the STAGES entry (one notch for every two stages), then on EXPLORE, with DEPTH (SWEEP) on STATIC, step STAGES to 8 and count the dips on OUT: four.',
     ],
   },
@@ -112,16 +112,16 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
   check: {
     intro: {
       learning: 'A review of what makes a phaser: what its all-pass stages change, how the stage count sets the notches, whether it is a kind of delay, and what resonance adds.',
-      start: 'Read each question and tap an answer. If one stumps you, switch to EXPLORE, try the setting it describes, then come back. Right answers stay right.',
+      start: 'Read each question and tap an answer. If one stumps you, switch to EXPLORE, try the setting it describes, then come back. Questions you get right stay marked right.',
     },
     seeing: [
       'This is CHECK YOUR UNDERSTANDING for the Phaser lab: four questions, four answers each.',
-      'A line under the heading says how many are still to get right. A ✓ replaces a question’s number once you answer it right.',
+      'A line under the heading says how many questions are still to get right. A ✓ replaces a question’s number once you answer it right.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
-      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
-      'A right answer stays right.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens the “Where you are” screen, which shows what is left in this lab.',
+      'Once you answer a question right, it stays marked right.',
       'Use the tabs under the title to go to LEARN or EXPLORE at any time; answers already right stay right. If you leave the lab before the last one is right, the check starts over.',
     ],
     changes: [
@@ -129,7 +129,7 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
       'Get all four right and the card reads Check passed. A pass is kept: the tab opens already complete next time.',
     ],
     teaches: [
-      'How a phaser’s stages treat each frequency sets how many dips there are and where they fall.',
+      'The number of stages sets how many dips there are. The phase shift at each frequency sets where they fall.',
       'Feeding a phaser’s output back into it (RES) changes the character of the sweep.',
     ],
     tryThis: [

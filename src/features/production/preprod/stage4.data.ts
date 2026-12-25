@@ -16,7 +16,7 @@ export const STAGE4_SCHEDULE: StageDef = {
   num: 4,
   title: "Schedule and Resources",
   intro: "Put the plan on a calendar and a clock, price it, and check what it needs against what you actually have. This is where the earlier stages are tested against time, money and equipment.",
-  whyItMatters: "A schedule fails by omission. Nobody plans to skip the line check, the break, the changeover or the backup. They simply are not on the sheet, so the time goes to something else. Then a fault is found with the audience already in, or the only copy of the recording goes home in one bag. Everything on this screen is obvious afterwards, and the point of this stage is to make it obvious now.",
+  whyItMatters: "A schedule fails because of what is left off it. Nobody plans to skip the line check, the break, the changeover or the backup. They simply are not on the sheet, so the time goes to something else. Then a fault is found with the audience already in, or the only copy of the recording goes home in one bag. Everything on this screen is obvious afterwards, and the point of this stage is to make it obvious now.",
   notices: [
     {
       kind: "safety",
@@ -51,7 +51,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "backup_date",
           label: "Backup date",
           kind: "date",
-          help: "A held date in case the production date is lost to weather, illness or a venue problem. If there is none, say so knowingly, and know what the loss of the date costs.",
+          help: "A held date in case the production date is lost to weather, illness or a venue problem. If there is none, write that down, and know what losing the date would cost.",
           required: false
         },
         {
@@ -65,7 +65,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "milestone_list",
           label: "Milestones",
           kind: "table",
-          help: "Every dated step, who owns it, and what it depends on. A milestone with no owner and no dependency is a wish.",
+          help: "Every dated step, who owns it, and what it depends on. A milestone with no owner and no dependency is easy to miss.",
           required: true,
           columns: [
             {
@@ -185,7 +185,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       notices: [
         {
           kind: "safety",
-          text: "Crowd movement, working at height during load-in and strike, weather on outdoor sites and emergency access are safety matters decided with the venue and the responsible person, under the rules that apply where you are. Schedule them; do not leave them to the day."
+          text: "Crowd movement, working at height during load-in and strike (taking everything down), weather on outdoor sites and emergency access are safety matters decided with the venue and the responsible person, under the rules that apply where you are. Plan for all of them in the schedule; do not leave them to the day."
         }
       ],
       fields: [
@@ -200,7 +200,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "hard_out",
           label: "Hard out or curfew",
           kind: "time",
-          help: "The time the venue, the room or the crew must be finished, as a clock time. Everything below has to fit between the call and this.",
+          help: "The time by which the venue or room must be empty, or the crew must stop work. Write it as a clock time. Everything below has to fit between the crew call time and this time.",
           required: true
         },
         {
@@ -323,7 +323,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "setup_contingency",
           label: "What happens if setup runs long?",
           kind: "longText",
-          help: "Which later block is shortened, who decides, and at what time the decision is made. A setup that assumes nothing goes wrong is a plan with no answer to this question.",
+          help: "Which later block is shortened, who decides, and at what time the decision is made. If your plan assumes nothing goes wrong in setup, it has no answer to this question.",
           required: false
         }
       ]
@@ -357,7 +357,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "budget_lines",
           label: "Budget lines",
           kind: "table",
-          help: "One row per cost. Include a contingency line and mark each line as estimated, quoted or confirmed.",
+          help: "One row per cost. Include a contingency line (money held back for surprises) and mark each line as estimated, quoted or confirmed.",
           required: true,
           columns: [
             {
@@ -458,7 +458,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "insurance_status",
           label: "Insurance for this production",
           kind: "status",
-          help: "Liability, equipment and event coverage as the venue, client or law requires where you are. Record whether it is in place, not whether you assume it is.",
+          help: "Liability, equipment and event coverage as the venue, client or law requires where you are. Record what is actually in place, not what you assume is in place.",
           required: {
             music: false,
             podcast: false,
@@ -509,7 +509,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "available_inputs",
           label: "Console or preamp inputs available",
           kind: "number",
-          help: "Microphone and line inputs you can actually patch, including any stage box. Not the same number as recording channels.",
+          help: "Microphone and line inputs you can actually patch, including any stage box. This can differ from the number of recording channels.",
           required: false,
           unit: "inputs"
         },
@@ -517,7 +517,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "monitor_mixes_needed",
           label: "Separate monitor mixes needed",
           kind: "number",
-          help: "Count the distinct mixes performers have asked for in stage 3, not the number of wedges.",
+          help: "Count the distinct mixes performers have asked for in stage 3, not the number of wedges (floor monitors).",
           required: false,
           onlyFor: [
             "live",
@@ -529,7 +529,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "monitor_mixes_available",
           label: "Separate monitor mixes available",
           kind: "number",
-          help: "How many independent mixes the console and outputs can provide. If it is fewer than needed, someone shares, and they should know before the day.",
+          help: "How many independent mixes the console and outputs can provide. If there are fewer than you need, some performers will share a mix, and they should know that before the day.",
           required: false,
           onlyFor: [
             "live",
@@ -549,7 +549,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "storage_available",
           label: "Recording storage available",
           kind: "number",
-          help: "Free space on the recording drive, and separately on the backup drive. Enter the smaller of the two.",
+          help: "Check the free space on the recording drive and on the backup drive. Enter the smaller of the two.",
           required: false,
           unit: "GB"
         },
@@ -565,7 +565,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "backup_media",
           label: "How is the backup made and where does it go?",
           kind: "longText",
-          help: "Second recorder, mirrored drive, or copy at the end of the night. Name the device, the owner and the second location. One copy is no copy.",
+          help: "Second recorder, mirrored drive, or copy at the end of the night. Name the device, the owner and the second location. With only one copy, you have no backup.",
           required: true
         },
         {
@@ -579,7 +579,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "power_confirmation",
           label: "What has the venue or electrician confirmed about power?",
           kind: "longText",
-          help: "What supply is available, where, and who confirmed it. Write what you were told and by whom; the qualified person owns the answer.",
+          help: "What supply is available, where, and who confirmed it. Write what you were told and by whom; the qualified person is responsible for the answer.",
           required: false
         },
         {
@@ -670,7 +670,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "There is no setup time, or setup assumes nothing goes wrong",
-      detail: "Setup always takes longer than the sheet says, because the sheet was written without the missing adapter, the locked loading door and the stage that is not where the plot said. When nothing is planned for that, the time comes out of soundcheck.",
+      detail: "Setup always takes longer than the sheet says, because whoever wrote the sheet did not expect the missing adapter, the locked loading door or the stage that does not match the plot. When nothing is planned for that, the time comes out of soundcheck.",
       fixHint: "Add load-in, setup and patching blocks with honest durations, and write down which later block shrinks if setup overruns and who makes that call.",
       needsLogic: true,
       logicIntent: "Fire when day_schedule has a performance block but no setup or load_in block, or when setup blocks exist and setup_contingency is empty. ccode may additionally compare total setup duration against the stage 1 source count and fire when it is implausibly short; ccode picks that relationship."
@@ -684,8 +684,8 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "unsafe",
       title: "A long day with no breaks. Is that intended?",
-      detail: "People stop working well long before they stop working. Mistakes late in a day without breaks are the expensive ones: the unlabeled take, the un-backed-up drive, the cable pulled under load. Working-hours rules where you are may also require them.",
-      fixHint: "Add break blocks, and put them where the work allows rather than where the day ends up leaving space.",
+      detail: "People stop doing good work long before they stop working. Mistakes late in a day without breaks are the expensive ones: the unlabeled take, the drive nobody backed up, the cable pulled under load. Working-hours rules where you are may also require breaks.",
+      fixHint: "Add break blocks now, at points where the work can stop, instead of hoping the day leaves space for them.",
       needsLogic: true,
       logicIntent: "Fire when hours_per_day or the sum of block durations exceeds a working span that ccode chooses, and day_schedule contains no break block."
     },
@@ -712,7 +712,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "No time to verify the files before everyone leaves. Is that intended?",
-      detail: "The moment to discover that a track did not record is while the performers and the equipment are still in the room. Once the strike starts, the missing file is a missing performance.",
+      detail: "The moment to discover that a track did not record is while the performers and the equipment are still in the room. Once strike starts, a missing file means the performance is lost.",
       fixHint: "Add a file verification block after the last recording and before strike, owned by the media manager, long enough to open and check every file.",
       needsLogic: true,
       logicIntent: "Fire when day_schedule has a performance block and no file_verification block, or when the file_verification block comes after the strike or load_out block. Only on plans where recording is in scope: recording, live_recording or livestream_feed among the stage 1 services, or any pathway other than live."
@@ -740,7 +740,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       kind: "missing",
       title: "No contingency in the budget. Is that intended?",
       detail: "Something will cost more than quoted, or something unquoted will be needed on the day. Without a contingency line, the first surprise comes out of someone's fee, and it is usually the fee of whoever is closest to the problem.",
-      fixHint: "Add a contingency line. The size is a judgment for you and the client; the existence of it is not.",
+      fixHint: "Add a contingency line. You and the client decide how large it is, but do not leave it out.",
       needsLogic: true,
       logicIntent: "Fire when budget_lines has at least one row and no row has bl_category contingency, or the contingency row's amount is zero or empty. Do not suggest a percentage."
     },
@@ -753,7 +753,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "conflict",
       title: "The lines add up to more than the budget",
-      detail: "A plan that costs more than is available is a plan in which something will be cut, and if it is not cut now on purpose, it is cut on the day by whoever runs out of money first.",
+      detail: "If the plan costs more than is available, something will be cut. If you do not cut it now on purpose, it will be cut on the day by whoever runs out of money first.",
       fixHint: "Reduce a line, drop something from the scope with the client's agreement, or have the cost approver from stage 3 raise the total in writing.",
       needsLogic: true,
       logicIntent: "Sum bl_amount across budget_lines and fire when the sum exceeds budget_total."
@@ -768,7 +768,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "blocker",
       kind: "unrealistic",
       title: "More sources than the equipment can capture",
-      detail: "More sources than recording channels, or than console inputs, is a recording that cannot be captured as planned. Something on the input list will not be recorded, and it will be chosen at load-in by whoever notices first.",
+      detail: "If there are more sources than recording channels or console inputs, the recording cannot be captured as planned. Something on the input list will not be recorded, and whoever notices first at load-in will choose what gets left out.",
       fixHint: "Rent more channels or inputs, or reduce the source count with the artist's agreement, and update the input list to match.",
       needsLogic: true,
       logicIntent: "Fire when the stage 1 source_count exceeds available_channels, or exceeds available_inputs where that is set. Do not fire when source_count or available_channels is empty.",
@@ -808,7 +808,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "The recording may not fit on the drive",
-      detail: "Storage runs out in the last hour, because that is when the drive is fullest. Multitrack recording at high sample rates fills drives faster than people expect, and the backup needs the same space again.",
+      detail: "If the drive is too small, it fills up in the last hour, while you are still recording. Multitrack recording at high sample rates fills drives faster than people expect, and the backup needs the same space again.",
       fixHint: "Work out the space the session needs from the channel count, sample rate, bit depth and hours. The backup needs the same space again, so check that each drive you actually have can hold one full copy.",
       needsLogic: true,
       logicIntent: "Estimate the uncompressed PCM storage required as channels multiplied by sample rate multiplied by bit depth in bytes multiplied by recording seconds, using the stage 1 source_count, the stage 2 session sample rate and bit depth, and recording_hours. Treat 32-bit float as four bytes per sample. Compare with storage_available, allowing for a full second copy and for a margin that ccode chooses. Fire when the available space is insufficient. Do not fire when any input is missing."
@@ -824,7 +824,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "The blocks do not fit between call and hard out",
-      detail: "A day whose blocks add up to more than the time available is not a schedule; it is a list of things that will be cut, in an order decided at the moment each one is reached.",
+      detail: "If the blocks add up to more than the time available, some of them will be cut. Decide now which ones, or the choice will be made in a hurry on the day.",
       fixHint: "Shorten or remove blocks with the schedule approver's agreement, move the call earlier if the venue allows it, or add a day.",
       needsLogic: true,
       logicIntent: "Sum blk_duration across day_schedule and compare with the span from call_time to hard_out, and with hours_per_day. Fire when the blocks exceed either. Parse clock times leniently, and do not fire when either time is unparseable."
@@ -843,7 +843,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "conflict",
       title: "The dates do not fit, or are out of order",
-      detail: "A production or delivery date after the completion date in the brief, a gap too short for the agreed review rounds, or a milestone dated before the thing it depends on, is a plan that can only be met by skipping something that was promised. When a prerequisite moves, everything after it moves too.",
+      detail: "A production or delivery date may be after the completion date in the brief, a gap may be too short for the agreed review rounds, or a milestone may be dated before the thing it depends on. Any of these means the plan can only be met by skipping something that was promised. When a prerequisite moves, everything after it moves too.",
       fixHint: "Re-order the dates so every milestone follows what it depends on, move a date with the schedule approver's agreement, reduce the review rounds with the client's agreement, or remove a service from the scope.",
       needsLogic: true,
       logicIntent: "Fire when production_date or final_delivery_date is later than the stage 1 target date; when final_delivery_date is earlier than production_date; when the days between production_date and final_delivery_date are fewer than review_rounds multiplied by review_period from stage 2, with an allowance for editing, mixing and mastering when those services are in scope, which ccode picks; when a milestone_list row with ms_depends_on set is dated earlier than the milestone it names, matched loosely on type or notes; or when a location_access, equipment_prep, rehearsal or tech_rehearsal milestone is dated after production_date, or a media_transfer, review_period or final_delivery milestone is dated before it. Compare only dates that have been entered, and report which comparison failed."
@@ -857,7 +857,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "An outdoor production with no backup date. Is that intended?",
-      detail: "Weather cancels outdoor productions, and the cost of a canceled day is the whole day: crew, equipment rental, transport and talent. If no date is held, the choice on the morning is between losing the production and working in conditions that are unsafe for people and equipment.",
+      detail: "Weather cancels outdoor productions, and the cost of a canceled day is the whole day: crew, equipment rental, transport and talent. If no date is held, the choice that morning is between losing the production and working in conditions that are unsafe for people and equipment.",
       fixHint: "Hold a backup date with the venue, the crew and the talent, or record in writing that there is none and what a cancellation costs.",
       needsLogic: true,
       logicIntent: "Fire when outdoor is among the stage 1 location types and backup_date is empty."
@@ -880,7 +880,7 @@ export const STAGE4_SCHEDULE: StageDef = {
   activity: {
     activityId: "save-the-production",
     title: "Save the production",
-    prompt: "A three-act recorded show has been planned by someone who has never done one. There is one short day with a hard out (a fixed finish time). The schedule has no line check, no changeovers, no breaks and no backup. There are more inputs than the recorder has channels, and the budget has no contingency and already exceeds the total. Revise the schedule, the resources or the scope so the show can be recorded and delivered, without dropping the recording or any other required deliverable.",
+    prompt: "A three-act recorded show has been planned by someone who has never done one. There is one short day with a hard out (a fixed finish time). The schedule has no line check, no changeovers, no breaks and no backup. There are more inputs than the recorder has channels, and the budget lines have no contingency and already add up to more than the total available. Revise the schedule, the resources or the scope so the show can be recorded and delivered, without dropping the recording or any other required deliverable.",
     seed: {
       "define.size_estimate": 3,
       "define.source_count": 24,

@@ -100,26 +100,26 @@ const ctr = (id: string): P2 => {
 };
 
 export const B17_SETUPS: SportSetup[] = [
-  { id: 'su.one', role: 'ONE MIC', core: true, title: 'A mono audience mic at S', type: 'a small cardioid condenser on a stand', start: 'At S, about 2 m behind U2, the capsule about 1.5 m up, aimed across the audience at U2 — the simpler mono production.', line: 'A stable sense of the audience and the venue, with less spatial information; it carries the event when the action is lost.', mics: [MONO_S] },
+  { id: 'su.one', role: 'ONE MIC', core: true, title: 'A mono audience mic at S', type: 'a small cardioid condenser on a stand', start: 'At S, about 2 m behind U2, the capsule about 1.5 m up, aimed across the audience at U2. This suits a simpler mono production.', line: 'A stable sense of the audience and the venue, with less spatial information; it carries the event when the action is lost.', mics: [MONO_S] },
   { id: 'su.two', role: 'TWO MICS', core: true, title: 'An XY pair at S', type: 'two small cardioids, coincident, about 90° apart, on one stand', start: 'The pair’s center at S, 1.5 m up, its middle aimed at U2; left and right named from that viewpoint.', line: 'Width from level differences alone, so the mono sum stays solid — check the tone off the axis.', mics: [XY_S] },
-  { id: 'su.close', role: 'CLOSE · LIVE', core: true, title: 'A local crowd spot at S′, 1 m closer', type: 'the same XY pair, moved to the closer viewpoint', start: 'Only the pair’s center moves, 1 m closer to U2 — if the footprint is clear; the source action unchanged.', line: 'A specific audience sector: nearby voices and movement come forward. A spot adds to the main bed; it does not replace it.', mics: [XY_SC] },
+  { id: 'su.close', role: 'CLOSE · LIVE', core: true, title: 'A local crowd spot at S′, 1 m closer', type: 'the same XY pair, moved to the closer viewpoint', start: 'Move only the pair’s center, 1 m closer to U2, and only if the footprint is clear. Keep the test sounds the same.', line: 'A specific audience sector: nearby voices and movement come forward. A spot adds to the main bed; it does not replace it.', mics: [XY_SC] },
   {
     id: 'su.far',
-    role: 'FARTHER BACK · STUDIO',
+    role: 'FARTHER BACK · VENUE',
     core: true,
     title: 'Arena: a main ambience plus two audience spots',
     type: 'a spaced main ambience pair on an approved platform, and two coincident spots at approved places',
-    start: 'The main ambience from a useful permitted viewpoint over the bowl; the spots only where the main ambience leaves a real gap — each aimed across a region, not at one person.',
-    line: 'The complete, stable audience picture: the main bed carries the event, the spots fill named gaps. More inputs, more overlap to manage.',
+    start: 'Put the main ambience pair at an approved viewpoint that covers the bowl well. Add spots only where that pair leaves a real gap, each aimed across a region, not at one person.',
+    line: 'The complete, stable audience picture: the main bed carries the event, and the spots fill the gaps. More inputs also mean more overlap to manage.',
     mics: [m('main', 'ab', 'main ambience', ctr('main'), 2.4, p2(4, -9.7), 1.2), m('spL', 'xy', 'audience spot', ctr('spotL'), 1.6, p2(-2, -10), 1.2, 'cardioid'), m('spR', 'xy', 'audience spot', ctr('spotR'), 1.6, p2(30, -10), 1.2, 'cardioid')],
     scene: AR,
     box: { ...AR.frame, y1: AR.frame.y1 + 3.5 },
     noRange: true,
     noCloseUp: true,
   },
-  { id: 'su.ms', role: 'ANOTHER START', core: false, title: 'Mid-Side at S', type: 'a forward cardioid over a side-facing figure-8', start: 'At S, the Mid aimed at U2, the Side’s positive lobe facing the side called left — decoded once, with a modest width.', line: 'The width set after the capture; the mono sum is the Mid alone, whatever the width.', mics: [MS_S] },
-  { id: 'su.ortf', role: 'ANOTHER START', core: false, title: 'A near-coincident pair at S', type: 'two small cardioids, 17 cm apart, 110° between their axes', start: 'The same center and aim as the XY pair; the source sequence unchanged.', line: 'Level and arrival differences together: a wider image — compare the center and the mono color.', mics: [ORTF_S] },
-  { id: 'su.ab', role: 'ANOTHER START', core: false, title: 'Spaced omnis at S', type: 'two comparable omnis about 0.5 m apart', start: 'Centered on S, oriented as their design wants; the separation logged.', line: 'Spacious, with larger arrival differences — a shared announcement or action transient can color in mono.', mics: [AB_S] },
+  { id: 'su.ms', role: 'ANOTHER START', core: false, title: 'Mid-Side at S', type: 'a forward cardioid over a side-facing figure-8', start: 'At S, the Mid aimed at U2, the Side’s positive lobe facing the side called left — decoded once, with a modest width.', line: 'You set the width after the capture; the mono sum is the Mid alone, whatever the width.', mics: [MS_S] },
+  { id: 'su.ortf', role: 'ANOTHER START', core: false, title: 'A near-coincident pair at S', type: 'two small cardioids, 17 cm apart, 110° between their axes', start: 'Use the same center and aim as the XY pair, and the same test sounds in the same order.', line: 'Level and arrival differences together: a wider image. Compare how solid the center is and how the tone changes in mono.', mics: [ORTF_S] },
+  { id: 'su.ab', role: 'ANOTHER START', core: false, title: 'Spaced omnis at S', type: 'two comparable omnis about 0.5 m apart', start: 'Center them on S and point them the way their maker suggests. Write down the spacing.', line: 'Spacious, with larger arrival differences — an announcement or a sharp action sound that both mics hear can change tone in mono.', mics: [AB_S] },
   { id: 'su.act', role: 'ANOTHER START', core: false, title: 'The action mic at D', type: 'a short shotgun on a stand in its footprint', start: 'At D, about 1 m up, aimed at A, 2 m away — the action’s detail, on its own fader.', line: 'Detail of the selected action; the same clap reaches the audience pair later — listen to the pair and D together.', mics: [ACT_D] },
 ];
 
@@ -129,7 +129,7 @@ const K = ['compact', 'xy', 'ms', 'ortf', 'ab'] as const;
 export const B17_PLACE: PlanZone[] = [
   { id: 'pz.S', label: 'At S, on U2', band: 'The pair’s center at S, about 1.5 m up, aimed at U2.', tendency: 'The broad viewpoint: the audience’s scale and the venue’s tone.', rect: { x0: -0.5, y0: -4.45, x1: 0.5, y1: -3.55 }, h: [1.3, 1.7], target: 'U2', tol: 8, kinds: K },
   { id: 'pz.Sc', label: 'At S′, 1 m closer', band: 'The pair moved 1 m closer to U2.', tendency: 'A local sector: nearer voices, more seat and movement noise.', rect: { x0: -0.5, y0: -3.25, x1: 0.5, y1: -2.85 }, h: [1.3, 1.7], target: 'U2', tol: 8, kinds: K },
-  { id: 'pz.low', label: 'Lower at S', band: 'The pair at S, about 1 m up, still aimed at U2.', tendency: 'Lower tends to bring the nearest voices forward and lets heads block the far ones.', rect: { x0: -0.5, y0: -4.45, x1: 0.5, y1: -3.55 }, h: [0.8, 1.2], target: 'U2', tol: 8, kinds: K },
+  { id: 'pz.low', label: 'Lower at S', band: 'The pair at S, about 1 m up, still aimed at U2.', tendency: 'A lower position tends to bring the nearest voices forward and lets heads block the far ones.', rect: { x0: -0.5, y0: -4.45, x1: 0.5, y1: -3.55 }, h: [0.8, 1.2], target: 'U2', tol: 8, kinds: K },
 ];
 
 /* ═════════ the coverage map ═════════ */
@@ -137,7 +137,7 @@ export const B17_PLACE: PlanZone[] = [
 const zoneOf = (id: string, label: string, short: string, c: P2, r: number, ok: CoverageTask['ok'], handoff: string, why: string, tag: CoverageTask['tag'] = 'detail'): CoverageTask => ({ id, label, short, c, r, tag, ok, handoff, why });
 export const B17_COVERAGE: CoverageTask[] = [
   zoneOf('cA', 'The action at A', 'ACTION', PC.A, 0.45, ['detail'], 'the audience pair, if D is lost', 'Two meters in front of D, on its axis: the selected action in detail.', 'ambience'),
-  zoneOf('cAud', 'The audience, U1 to U3', 'AUDIENCE', PC.U2, 1.2, ['ambience'], 'a second spot only for a named gap', 'The pair at S carries the audience as a bed; no action mic is meant to pick out one spectator.', 'detail'),
+  zoneOf('cAud', 'The audience, U1 to U3', 'AUDIENCE', PC.U2, 1.2, ['ambience'], 'a second spot only for a gap you can name', 'The pair at S carries the audience as a bed; no action mic is meant to pick out one spectator.', 'detail'),
   zoneOf('cFar', 'Past A, the far end of the action area', 'FAR END', crowdP(-1.2, 0), 0.4, ['detail', 'ambience'], 'the audience pair', 'Farther from D but still near its axis: detail if listening says so, otherwise the pair.'),
 ];
 

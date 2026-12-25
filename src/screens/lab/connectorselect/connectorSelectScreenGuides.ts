@@ -51,22 +51,22 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
   threeThings: {
     intro: {
       learning: 'Why connector, cable construction and signal are three separate things, and the four questions that judge any connection: fit, signal, construction, safety.',
-      start: 'Open each question under ASK THESE FOUR QUESTIONS — EVERY TIME, FOREVER, under the photo. Then tap each part on THE EXPLODED CABLE, starting with Strain relief and Outer jacket.',
+      start: 'Open each question under ASK THESE FOUR QUESTIONS EVERY TIME, under the photo. Then tap each part on THE EXPLODED CABLE, starting with Strain relief and Outer jacket.',
     },
     seeing: [
-      'STATION 1 · CONNECTOR, CABLE AND SIGNAL: the top line names a cable’s three things and the four questions. The photo shows a mic cable stripped back.',
-      'Under it: ASK THESE FOUR QUESTIONS — EVERY TIME, FOREVER, then THE CENTRAL LESSON.',
-      'THE EXPLODED CABLE pulls it apart into zones; eight part buttons, Cable connector (plug) to Strain relief, and your goal chips follow.',
+      'STATION 1 · CONNECTOR, CABLE AND SIGNAL: the top line names three things (connector, cable and signal) and the four questions to ask. The photo shows a mic cable stripped back.',
+      'Under it: ASK THESE FOUR QUESTIONS EVERY TIME, then THE CENTRAL LESSON.',
+      'THE EXPLODED CABLE pulls the cable apart into zones. Below it are eight part buttons, from Cable connector (plug) to Strain relief, and then your goal chips.',
     ],
     control: [
       'Tap a zone on the drawing, or a part button below it, to see that part’s name and its job.',
-      'Tap each of the four questions to open why it matters.',
-      'Both goal chips check once you’ve tapped all 8 parts and opened all 4 questions.',
+      'Tap each of the four questions to read why it matters.',
+      'Both goal chips show a ✓ once you’ve tapped all 8 parts and opened all 4 questions.',
       'NEXT at the bottom moves on. The strip under the title jumps to any page.',
     ],
     changes: [
       'Each tap names one part and its job. People usually look only at the plug, but the parts inside decide whether the cable suits the job.',
-      'The signal is in neither the connector nor the cable. The equipment at each end puts it there.',
+      'Neither the connector nor the cable decides the signal. The equipment at each end does.',
       'The four questions run in order: fit, signal, construction, safety. Fit is only the first test.',
     ],
     teaches: [
@@ -75,8 +75,8 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     ],
     tryThis: [
       'Tap Strain relief. It’s the most common failure point on any cable, so it’s the first place to look when one acts up.',
-      'Open 1 · Does it physically fit? Passing it proves the geometry, nothing else.',
-      'Tap Outer jacket. Its printing declares how the cable is built, so read it instead of guessing from the plug.',
+      'Open 1 · Does it physically fit? A yes proves only that the shapes match.',
+      'Tap Outer jacket. The printing on it says how the cable is built, so read it instead of guessing from the plug.',
     ],
   },
 
@@ -88,17 +88,17 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     },
     seeing: [
       'You’re at STATION 1 · THE SAME PLUG, TWO JOBS. The photo shows one 1/4-inch TRS plug, and this whole page is about that one plug.',
-      'Two job buttons, BALANCED MONO and STEREO PHONES, show what each job is used for and what TIP, RING and SLEEVE carry in it. BALANCED MONO adds one line on what balanced buys you.',
+      'Two job buttons, BALANCED MONO and STEREO PHONES, show what each job is used for and what TIP, RING and SLEEVE carry in it. BALANCED MONO adds one line on how a balanced connection helps.',
       'Below them are a one-question check and two goal chips.',
     ],
     control: [
       'Tap BALANCED MONO (shown first) or STEREO PHONES to switch what each contact carries.',
-      'Answer the check. A wrong answer explains why and stays open so you can try again.',
+      'Answer the check. A wrong answer shows why it is wrong, and you can try again.',
       'The goals: view both jobs and pass the check.',
     ],
     changes: [
       'The tip, ring and sleeve never move. Only their ASSIGNMENT changes.',
-      'In BALANCED MONO, tip and ring carry one signal on two legs and the sleeve is the shield. In STEREO PHONES, tip is left, ring is right and the sleeve is the shared return.',
+      'In BALANCED MONO, tip and ring carry one signal on two wires and the sleeve is the shield. In STEREO PHONES, tip is left, ring is right and the sleeve is the shared return.',
       'Nothing on the plug says which job a jack does. Only the panel label and the documentation tell you.',
     ],
     teaches: [
@@ -125,7 +125,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     control: [
       'Tap a connector’s name to open its card. Tap it again to close it.',
       'Type at least two letters of a name or nickname to search every family. An analog card you open from search counts toward the goal too.',
-      'The goal: open 4 connector cards.',
+      'The goal: have 4 connector cards open at the same time.',
     ],
     changes: [
       'MAY CARRY often lists more than one signal. The shape alone never tells you which one is on it.',
@@ -153,11 +153,11 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     seeing: [
       'You’re at STATION 2 · IDENTIFICATION BENCH — LOUDSPEAKER: six connections that carry amplifier power.',
       'Read THE FAMILY RULE: speaker level is tens of volts (over 100 V from a big amplifier) and real current, not line level.',
-      'Each card has the bench rows you know: CONTACTS, MAY CARRY, RETENTION, MOST COMMON MISTAKE and SAFETY.',
+      'Each card has the same rows as the analog bench, such as CONTACTS, MAY CARRY, RETENTION, MOST COMMON MISTAKE and SAFETY.',
     ],
     control: [
       'Tap a connector’s name to open its card. Tap it again to close it.',
-      'The goal: open 3 connector cards.',
+      'The goal: have 3 connector cards open at the same time.',
     ],
     changes: [
       'Everything here carries speaker-level signal on heavy unshielded conductors, and you connect it with the amplifier OFF.',
@@ -178,17 +178,17 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
   // ── Page 5 · Station 2 ────────────────────────────────────────────────────
   benchDigital: {
     intro: {
-      learning: 'Why digital, data and MIDI connections are judged by protocol: a plug that fits proves nothing about what the two devices can say to each other.',
+      learning: 'Why digital, data and MIDI connections are judged by protocol, the agreed language two devices use: a plug that fits doesn’t prove the devices can understand each other.',
       start: 'Open the MIDI card and read its flag and MAY CARRY. Then open USB-C and HDMI and compare their flags: each says what varies by port and by cable.',
     },
     seeing: [
       'You’re at STATION 2 · IDENTIFICATION BENCH — DIGITAL, DATA & MIDI: nine connectors, from USB to MIDI.',
-      'Each card has the bench rows you know: CONTACTS, MAY CARRY, TYPICALLY FROM / INTO, RETENTION and MOST COMMON MISTAKE.',
+      'Each card has the same rows as the analog bench, such as CONTACTS, MAY CARRY, TYPICALLY FROM / INTO, RETENTION and MOST COMMON MISTAKE.',
       'Some cards open with a flag, a short warning such as MIDI DATA — NOT AUDIO. Two goal chips sit at the bottom.',
     ],
     control: [
-      'Tap a connector’s name to open its card. Tap it again to close it.',
-      'The two goals: Open four cards, and Open the MIDI card.',
+      'Tap a connector’s name to open its card. Tap it again to close it. “Open four cards” counts only cards that are open at the same time.',
+      'The two goals: “Open four cards” and “Open the MIDI card”.',
     ],
     changes: [
       'These are protocol connections. A plug that fits proves nothing about what the two devices can say to each other.',
@@ -208,7 +208,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
   // ── Page 6 · Station 3 ────────────────────────────────────────────────────
   jobsMatrix: {
     intro: {
-      learning: 'What each common connector family genuinely carries and which jobs only look right: one shell can do several real jobs and still not the one you assume.',
+      learning: 'What each common connector family genuinely carries and which jobs only look right: one shell can do several real jobs and still not do the one you assume.',
       start: '3-pin XLR is open first. Tap each job you think is real to mark it ☑, then tap CHECK MY MARKS. Then swipe the row and try 1/4-inch TRS.',
     },
     seeing: [
@@ -228,7 +228,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
       'One shell can do several real jobs and still not do the one that only looks right.',
     ],
     teaches: [
-      'What each common connector family genuinely carries, and what it only seems to.',
+      'What each common connector family genuinely carries, and what it only seems to carry.',
       'Why the connector never identifies the signal: the equipment and its panel label do.',
       'How to judge each job on its own, instead of by what the plug suggests.',
     ],
@@ -256,7 +256,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
       'The goal: declare and solve all 3 connections.',
     ],
     changes: [
-      'Until you declare the signal, the page won’t judge compatibility. That’s the point: the signal comes first.',
+      'Until you declare the signal, the page won’t judge compatibility. The signal always comes first.',
       'A wrong signal sends you back to the panel LABEL. A wrong cable reminds you that the construction must match the signal.',
       'A right pair shows ✓ COMPATIBLE, and tells you what a cable that fits but is wrong would do.',
     ],
@@ -276,20 +276,20 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
   inside: {
     intro: {
       learning: 'What is inside the eight common cable builds and the job each is built for, and why the construction, not the plug, decides whether a connection works.',
-      start: 'Swipe the 8 CONSTRUCTIONS row and tap Balanced shielded twisted pair, then Heavy-gauge speaker cable. Compare the shield and conductor size, then read THE REQUIRED COMPARISON.',
+      start: 'Swipe the 8 CONSTRUCTIONS row and tap Balanced shielded twisted pair, then Heavy-gauge speaker cable. Compare the shield and conductor size, then read INSTRUMENT CABLE VS. SPEAKER CABLE.',
     },
     seeing: [
       'You’re at STATION 4 · WHAT IS INSIDE THE CABLE: eight cable builds in a row marked 8 CONSTRUCTIONS — SWIPE →.',
       'Each build has a labeled cross-section drawing beside a photo of THE CUT END, ON THE BENCH. Below them, the layers are numbered from the outside in, and BUILT FOR names the job.',
-      'THE REQUIRED COMPARISON sets instrument cable against speaker cable. A note and a check follow.',
+      'INSTRUMENT CABLE VS. SPEAKER CABLE shows how the two differ. A note and a check follow.',
     ],
     control: [
       'Swipe the row and tap a construction. A ✓ marks each one you’ve viewed.',
-      'Answer the check. A wrong answer explains why and stays open.',
+      'Answer the check. A wrong answer shows why it is wrong, and you can try again.',
       'The goals: view all 8 constructions and pass the check.',
     ],
     changes: [
-      'Each build matches one job: shielded pair for mic and balanced line, heavy conductors for speaker current, 75-ohm coax for S/PDIF, word clock and video, category pairs for networks.',
+      'Each build matches one job: shielded pair for mic and balanced line, heavy conductors for speaker current, 75-ohm coax for S/PDIF, word clock and video, category cable for networks.',
       'The jacket hides all of this, yet what is inside decides whether the connection works.',
       'A continuity tester can’t tell instrument cable from speaker cable. Both pass.',
     ],
@@ -339,7 +339,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
 
   buildMonitors: {
     intro: {
-      learning: 'How powered and passive loudspeakers are fed, line level versus amplifier power, and why a speaker output must never go into an input.',
+      learning: 'How powered and passive loudspeakers are fed (line level or amplifier power), and why a speaker output must never go into an input.',
       start: 'On the Power amplifier → passive loudspeaker card, tap each cable in the tray and read the verdict rows. Then compare the headphones and the headset on their card.',
     },
     seeing: [
@@ -375,9 +375,9 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
       start: 'On the turntable card, tap the RCA pair into the CD/LINE input and read the verdict. Then find the cable into the PHONO input and compare.',
     },
     seeing: [
-      'You’re at STATION 5 · BUILD THE SYSTEM — SOURCES & DATA: four modern connections.',
+      'You’re at STATION 5 · BUILD THE SYSTEM — SOURCES & DATA: four more connections.',
       'The sources are a turntable, a television, a computer and a networked stagebox.',
-      'Each card has the same FROM → TO pair, cable tray, cable ends and four verdict rows.',
+      'Each card has the same FROM → TO pair, cable tray, cable ends and four verdict rows as the stage basics page.',
     ],
     control: [
       'Tap a cable in the tray. Try as many as you like.',
@@ -405,7 +405,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
   tester: {
     intro: {
       learning: 'How a continuity tester reads a cable: the lamp patterns of an open, a short, a missing shield and reversed pins, and why you test every pair.',
-      start: 'Pick the XLR from the dead-vocal channel. Tap 1 under END A and 1 under END B and read the lamp. Then test 2 to 2 and 3 to 3.',
+      start: 'Pick the XLR from the dead vocal channel. Tap 1 under END A and 1 under END B and read the lamp. Then test 2 to 2 and 3 to 3.',
     },
     seeing: [
       'You’re at STATION 6 · THE CABLE TESTER: four cables, each ON THE BENCH with a note on where it came from.',
@@ -415,13 +415,13 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     control: [
       'Tap one contact under END A and one under END B. The lamp reads LIT, DARK or FLICKERING.',
       'FLEX THE CABLE bends the cable while you test. INSPECT shows what the connector looks like. RESEAT PLUG pushes it fully home.',
-      'Test two different pairs and tap INSPECT to unlock the diagnosis. Tap an answer; a wrong one stays open so you can try again.',
+      'Test two different pairs and tap INSPECT to unlock the diagnosis. Tap an answer; if it is wrong, you can try again.',
       'The goal: diagnose all 4 cables.',
     ],
     changes: [
       'The lamp lights only when a path joins the two contacts you picked.',
       'A healthy cable lights every straight pair — 1→1, 2→2, 3→3 — and nothing else.',
-      'DARK on a straight pair means no path: a break, or a wire landed somewhere else. LIT on a cross pair (like 2→3) means two contacts are joined: a short, or a swap. Test the cross pairs before you decide.',
+      'DARK on a straight pair means no path: a break, or a wire that landed somewhere else. LIT on a cross pair (like 2→3) means two contacts are joined: a short, or a swap. Test the cross pairs before you decide.',
     ],
     teaches: [
       'A continuity test proves a path: straight pairs should light, cross pairs should stay dark.',
@@ -429,7 +429,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
       'Good testing habits: test every pair, cross pairs too, then flex the cable and inspect the plug.',
     ],
     tryThis: [
-      'XLR from the dead-vocal channel: test 1 to 1 — LIT, 2 to 2 — DARK, 3 to 3 — LIT. Which conductor never arrives?',
+      'XLR from the dead vocal channel: test 1 to 1 — LIT, 2 to 2 — DARK, 3 to 3 — LIT. Which conductor doesn’t reach the other end?',
       'XLR from the borrowed-gear bin: 2 to 2 is DARK, but 2 to 3 is LIT. Test 3 to 2 as well — what does that pattern mean?',
       'TRS from the crackling monitor send: T to T is LIT — and T to R is LIT too. Which two contacts are joined that should never touch?',
     ],
@@ -443,8 +443,8 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     },
     seeing: [
       'You’re at STATION 6 · FAULT FINDER: five more cables on the same tester.',
-      'Two of them PASS a resting continuity test and are still wrong.',
-      'Each rig has the lamp, END A / END B, FLEX THE CABLE, INSPECT, RESEAT PLUG and the diagnosis.',
+      'Two of them PASS a continuity test while the cable lies still, but both have a problem.',
+      'Each cable’s card has the lamp, END A / END B, FLEX THE CABLE, INSPECT, RESEAT PLUG and the diagnosis.',
       'The RCA pair has four test points: L·C, L·S, R·C, R·S, for left and right, center and shell.',
     ],
     control: [
@@ -464,7 +464,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     ],
     tryThis: [
       'Headphone extension: every straight path is LIT at rest. Turn on FLEX THE CABLE and test tip to tip: FLICKERING.',
-      'Cable from the dead stage drop: everything reads DARK. Tap RESEAT PLUG, then test 1 to 1 again: LIT.',
+      'XLR from the mic line that went dead on stage: everything reads DARK. Tap RESEAT PLUG, then test 1 to 1 again: LIT.',
       'The 1/4-inch cable for the amp-to-cabinet run: every straight path lights, yet INSPECT shows the jacket reads INSTRUMENT CABLE.',
     ],
   },
@@ -476,8 +476,8 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
       start: 'Read the first rule and why it matters, then tap I WILL WORK THIS WAY. Find the AC safety ground rule and read its reason before you acknowledge it.',
     },
     seeing: [
-      'You’re at STATION 7 · SAFETY & PROFESSIONAL PRACTICE: nine rules, one card each, with why each one matters.',
-      'COILING & ROUTING LIVE NEXT DOOR points to the Cable Dressing & Installation lab, where coiling and routing are covered.',
+      'You’re at STATION 7 · SAFETY & PROFESSIONAL PRACTICE: nine rules, one card each, with the reason each one matters.',
+      'COILING & ROUTING HAVE THEIR OWN LAB points to the Cable Dressing & Installation lab, where coiling and routing are covered.',
       'One goal chip sits below the rules.',
     ],
     control: [
@@ -488,16 +488,16 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     changes: [
       'Each rule closes off a common way to damage equipment, lose a show or hurt someone.',
       'Amplifiers come on LAST and go off FIRST. Upstream gear thumps as it powers up or down, and with the amplifiers off, nobody hears it.',
-      'A plain wired adapter changes only the shape. It never changes level, impedance, balance or protocol.',
+      'A plain wired adapter changes only the shape. It never converts level, impedance or protocol, and it can’t make an unbalanced signal balanced.',
     ],
     teaches: [
       'Why the AC safety ground is never defeated to cure hum: it makes a fault trip the breaker instead of leaving the chassis live.',
       'Why power order matters: amplifiers last on and first off keep thumps from upstream gear out of the speakers.',
-      'Why a passive part can’t do an active job: combining signals takes a mixer; converting level, impedance or balance takes a pad, transformer or DI.',
+      'Why a plain cable or adapter can’t mix or convert signals: combining takes a mixer; converting level, impedance or balance takes a pad, transformer or DI.',
     ],
     tryThis: [
       'Tap I WILL WORK THIS WAY on the AC safety ground rule: it turns to ✓ ACKNOWLEDGED. Its reason: the ground makes a fault trip the breaker instead of leaving the chassis live.',
-      'Compare the Y-cable rule with the adapter rule. Both say a plain passive part can’t do an active job: combining is a mixer’s job; converting level, impedance or balance takes a pad, transformer or DI.',
+      'Compare the Y-cable rule with the adapter rule. Neither part can mix or convert signals: combining takes a mixer; converting level, impedance or balance takes a pad, transformer or DI.',
     ],
   },
 
@@ -505,7 +505,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
   myths: {
     intro: {
       learning: 'The facts behind nine connector claims heard on real gigs, about TRS, XLR, balanced lines, MIDI and fit, and why each one sounds reasonable.',
-      start: 'Read the first claim and decide before you tap TRUE or FALSE. If you tap TRUE, read the correction, then settle it on FALSE.',
+      start: 'Read the first claim and decide before you tap TRUE or FALSE. If you tap TRUE, read the correction, then tap FALSE.',
     },
     seeing: [
       'This is THE MISCONCEPTIONS CHALLENGE: nine claims heard on real gigs, in shuffled order.',
@@ -514,12 +514,12 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     ],
     control: [
       'Read each claim, then tap TRUE or FALSE.',
-      'A TRUE pick shows the correction and stays open until you settle it on FALSE.',
+      'A TRUE pick shows the correction and stays open until you tap FALSE.',
       'The goal: Bust all 9 myths.',
     ],
     changes: [
       'Each answer shows the correction: the fact behind the myth.',
-      'Every claim sounds reasonable because the connector fits. That’s the trap.',
+      'Many of these claims sound reasonable because the plug fits. That’s the trap.',
     ],
     teaches: [
       'What the letters TRS and XLR really tell you about a connector, and what they don’t.',
@@ -535,8 +535,8 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
   // ── Page 16 · Final ───────────────────────────────────────────────────────
   final: {
     intro: {
-      learning: 'How the four questions — fit, signal, construction, safety — apply to twelve mixed calls, and why one missed safety call outweighs any score.',
-      start: 'Tap CLOCK IN — DRAW MY 12. Answer each question and read its explanation, then tap TURN IN THE JOB SHEET once all twelve are answered.',
+      learning: 'How the four questions — fit, signal, construction, safety — apply to twelve mixed job questions, and why one missed safety call outweighs any score.',
+      start: 'Tap CLOCK IN — GET 12 QUESTIONS. Answer each question and read its explanation, then tap TURN IN THE JOB SHEET once all twelve are answered.',
     },
     seeing: [
       'This is FINAL · YOU’RE ON THE JOB: twelve questions, drawn fresh every attempt.',
@@ -544,7 +544,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
       'To pass, you need 80% and every safety-critical call right.',
     ],
     control: [
-      'Tap CLOCK IN — DRAW MY 12 to start. Tap one answer per question; it locks and shows the explanation.',
+      'Tap CLOCK IN — GET 12 QUESTIONS to start. Tap one answer per question; it locks and shows the explanation.',
       'TURN IN THE JOB SHEET grades the set once all twelve are answered.',
       'NEW ATTEMPT — FRESH DRAW gives you a new set. After a pass, RUN IT AGAIN ANYWAY lets you practice on a fresh draw.',
     ],
@@ -554,7 +554,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
       'Every retry draws a new set, so read each explanation: together they’re your study sheet.',
     ],
     teaches: [
-      'Every real cable call runs through the same four questions in order: does it fit, what signal is expected, is the cable built for it, and is it safe?',
+      'Every real cable choice comes down to the same four questions, in order: does it fit, what signal is expected, is the cable built for it, and is it safe?',
       'Why one unsafe connection outweighs any number of right answers: a single safety miss can damage equipment or hurt someone.',
     ],
     tryThis: [
@@ -571,12 +571,12 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
 export const CONNECTOR_SELECT_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A review of how every connection is judged — fit, signal, construction, safety — and which pages of this lab you still have to work through.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'WHAT\'S LEFT lists, by name, every page you haven’t finished yet. When none are left, the title reads LAB COMPLETE.',
     'Finished pages fold into one ✓ CREDITED row (✓ DONE if you’re signed out or in a preview). REVIEW ▾ lists them.',
-    'The line under the title says how much is left and if your work is saved.',
+    'The line under the title says what’s left and whether your work is saved.',
     'If your progress can’t be loaded, the title reads YOUR PROGRESS, a note says why, and every page still opens.',
   ],
   control: [
@@ -588,7 +588,7 @@ export const CONNECTOR_SELECT_END_GUIDE: ScreenGuide = {
   changes: [
     'A page is finished once all its goal chips read ✓ in one visit. Leave early and they reset to ○. NEXT or FINISH alone doesn’t finish it.',
     'The Final counts only after a pass: 80% and every safety call right.',
-    'Finished pages save to your account. Signed out, the line under the title says if signing in can still keep them. A preview saves nothing. START OVER (PRACTICE) in the page list resets goal chips only.',
+    'Finished pages save to your account. Signed out? The line under the title says whether signing in can keep them. A preview saves nothing. START OVER (PRACTICE) in the page list resets goal chips only.',
   ],
   teaches: [
     'Every connection in this lab is judged by four questions, in order: does it fit, what signal does the equipment expect, is the cable built for it, and is it safe?',

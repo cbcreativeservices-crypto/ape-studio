@@ -36,7 +36,7 @@ function frameParts(v: string): Part[] {
   const r = GONG.post.mm / 2;
   const prov = ill('a frame stand of the rated type: its sizes are drawing defaults');
   return [
-    { id: `gg.frame${s}`, label: 'frame stand', short: 'frame', role: 'A square frame stand the gong hangs in, swinging freely. It must be stable and rated for the gong — check its locks and feet with the owner or the venue’s crew. Nothing is clamped to it for a mic without their approval.', solid: { kind: 'capsule', a: v3(0, top, -W), b: v3(0, top, W), r }, variants: [v], prov },
+    { id: `gg.frame${s}`, label: 'frame stand', short: 'frame', role: 'A square frame stand that holds the gong so it can hang and swing freely. The stand must be stable and rated for the gong — check its locks and feet with the owner or the venue’s crew. Never clamp a mic or a mic mount to it without their approval.', solid: { kind: 'capsule', a: v3(0, top, -W), b: v3(0, top, W), r }, variants: [v], prov },
     { id: `gg.postL${s}`, label: 'frame post', short: 'post', role: 'One of the frame’s uprights.', solid: { kind: 'capsule', a: v3(0, -20, -W), b: v3(0, top, -W), r }, variants: [v], listIn: [], prov },
     { id: `gg.postR${s}`, label: 'frame post', short: 'post', role: 'One of the frame’s uprights.', solid: { kind: 'capsule', a: v3(0, -20, W), b: v3(0, top, W), r }, variants: [v], listIn: [], prov },
     { id: `gg.footL${s}`, label: 'frame foot', short: 'foot', role: 'A foot of the frame.', solid: { kind: 'capsule', a: v3(-F, -20, -W), b: v3(F, -20, -W), r }, variants: [v], listIn: [], prov },
@@ -45,13 +45,13 @@ function frameParts(v: string): Part[] {
 }
 
 const parts: Part[] = [
-  { id: 'gg.face', label: 'face (tam-tam)', short: 'face', role: 'The broad face of a large orchestral tam-tam — no boss. Struck a little off center with a soft mallet, it swells after the stroke into a broad, complex bloom rather than one clear note.', solid: { kind: 'cyl', a: v3(-RIM, CY, 0), b: v3(DOME, CY, 0), r: radiusOf('tamtam') }, variants: ['tamtam'], moving: true, prov: GONG.tamtamD.prov },
-  { id: 'gg.faceB', label: 'face (bossed gong)', short: 'face', role: 'The face around the raised boss. Struck near the boss, it brings out a thicker mix of tones.', solid: { kind: 'cyl', a: v3(-RIM, CY, 0), b: v3(DOME, CY, 0), r: radiusOf('bossed') }, variants: ['bossed'], moving: true, prov: GONG.bossedD.prov },
-  { id: 'gg.boss', label: 'boss', short: 'boss', role: 'The raised center of a bossed gong — the part meant to be struck, for a more pitch-centered sound.', solid: { kind: 'cyl', a: v3(DOME, CY, 0), b: v3(BOSS_H, CY, 0), r: GONG.bossD.mm / 2 }, variants: ['bossed'], moving: true, prov: { kind: 'sourced', src: 'SONVO', quote: 'They have a rather large protrusion in the middle that is meant to be struck' } },
-  { id: 'gg.rim', label: 'turned rim', short: 'rim', role: 'The edge, turned back into a flange. The cords pass through holes in it, so the gong hangs freely.', prov: ill('the rim’s depth is a drawing default') },
-  { id: 'gg.cords', label: 'suspension cords', short: 'cords', role: 'Cords — gut is common — from the frame to holes in the rim. The gong should swing freely forward, back and to the sides without touching the stand. Inspect them before playing; the gong and its suspension are the owner’s.', prov: { kind: 'sourced', src: 'PAI-SUP', quote: 'Each Gong should be suspended so that it may swing freely forward, back, and to the sides without touching the stand.' } },
+  { id: 'gg.face', label: 'face (tam-tam)', short: 'face', role: 'The broad face of a large orchestral tam-tam — no boss. When a soft mallet strikes it a little off center, the sound swells after the stroke. This swell is the bloom: broad and complex, not one clear note.', solid: { kind: 'cyl', a: v3(-RIM, CY, 0), b: v3(DOME, CY, 0), r: radiusOf('tamtam') }, variants: ['tamtam'], moving: true, prov: GONG.tamtamD.prov },
+  { id: 'gg.faceB', label: 'face (bossed gong)', short: 'face', role: 'The face around the raised boss. A stroke near the boss brings out a thicker mix of frequencies.', solid: { kind: 'cyl', a: v3(-RIM, CY, 0), b: v3(DOME, CY, 0), r: radiusOf('bossed') }, variants: ['bossed'], moving: true, prov: GONG.bossedD.prov },
+  { id: 'gg.boss', label: 'boss', short: 'boss', role: 'The raised center of a bossed gong — the part meant to be struck, for a more pitch-centered sound: one with a clear main note.', solid: { kind: 'cyl', a: v3(DOME, CY, 0), b: v3(BOSS_H, CY, 0), r: GONG.bossD.mm / 2 }, variants: ['bossed'], moving: true, prov: { kind: 'sourced', src: 'SONVO', quote: 'They have a rather large protrusion in the middle that is meant to be struck' } },
+  { id: 'gg.rim', label: 'turned rim', short: 'rim', role: 'The edge, bent back to form a lip called a flange. The cords pass through holes in it, so the gong hangs freely.', prov: ill('the rim’s depth is a drawing default') },
+  { id: 'gg.cords', label: 'suspension cords', short: 'cords', role: 'Cords, often made of gut, that run from the frame to holes in the rim. The gong should swing freely forward, back and to the sides without touching the stand. Inspect the cords before playing. The gong and its suspension belong to the owner, so do not change anything without asking.', prov: { kind: 'sourced', src: 'PAI-SUP', quote: 'Each Gong should be suspended so that it may swing freely forward, back, and to the sides without touching the stand.' } },
   ...VARIANTS.flatMap(frameParts),
-  { id: 'gg.mallet', label: 'mallet', short: 'mallet', role: 'A soft, heavy mallet. Its size, weight and covering — and where it lands — change the sound; the whole arc, with the follow-through, is the player’s space.', prov: { kind: 'sourced', src: 'PAI-GONG', quote: 'The sound of these gongs can be influenced and varied through the nature of the stroke, as well as the size, weight, and composition of the mallets.' } },
+  { id: 'gg.mallet', label: 'mallet', short: 'mallet', role: 'A soft, heavy mallet. Its size, weight and covering — and where it lands — change the sound. The mallet’s whole arc, including the follow-through, is the player’s space.', prov: { kind: 'sourced', src: 'PAI-GONG', quote: 'The sound of these gongs can be influenced and varied through the nature of the stroke, as well as the size, weight, and composition of the mallets.' } },
 ];
 
 /** The face's swept volume as it swings, + 100 mm (a solid cylinder along x). */
@@ -92,8 +92,8 @@ function zoneB(v: 'tamtam' | 'bossed'): DocumentedZone {
   const p = v3(450, CY - 0.1 * R, 0.75 * R);
   return {
     id: `gg.B.${v}`,
-    label: 'Closer, off to a clear outer part',
-    band: 'Try about 30–60 cm (1–2 ft) from the face, offset to a clear outer part of it — away from the player — aimed toward where it is played. Never against the gong.',
+    label: 'Closer, at a clear outer part of the face',
+    band: 'Try about 30–60 cm (1–2 ft) from the face, in front of a clear outer part of it on the side away from the player. Aim toward the spot where the mallet strikes. Never put the mic against the gong.',
     kind: 'trial',
     src: 'LESSON-GONG',
     quote: 'Try 30–60 cm (1–2 ft) from the face, offset to a clear outer portion of the face and aimed toward the played region. Do not put the capsule against the gong.',
@@ -106,8 +106,8 @@ function zoneB(v: 'tamtam' | 'bossed'): DocumentedZone {
     aimAt: { surface: 'face', r: 0.6 * R, prov: ill('"aimed toward the played region": the axis meets the face within 0.6 R of its center') },
     requires: { variant: v, micTypeIds: BOTH },
     start: pose(p, strikePoint(v)),
-    tendency: 'More direct sound and more level before feedback — and more of the local attack, the swing’s variation and an uneven mix of tones. Compare it with the front view at a similar level.',
-    checks: ['Well outside the swing and the mallet', 'The same passage at a similar level', 'One local area dominating'],
+    tendency: 'More direct sound and more level before feedback. You also hear more of the attack from that one area, more change as the gong swings, and an uneven mix of frequencies. Compare it with the front view at a similar level.',
+    checks: ['Well outside the swing and the mallet', 'The same passage at a similar level', 'One local area of the face taking over'],
   };
 }
 
@@ -115,7 +115,7 @@ export const GONG_ZONES: DocumentedZone[] = [
   {
     id: 'gg.A',
     label: 'In front, facing the broad face',
-    band: 'Start about 60–120 cm (2–4 ft) in front of the face, facing it, at about the height where it is played — the stand outside the mallet’s path.',
+    band: 'Start about 60–120 cm (2–4 ft) in front of the face, facing it, at about the height where the mallet strikes. Keep the stand outside the mallet’s path.',
     kind: 'trial',
     src: 'LESSON-GONG',
     quote: 'Try 60–120 cm (2–4 ft) in front, facing the broad radiating surface at a height around the area being played. Place the stand outside the mallet path.',
@@ -134,7 +134,7 @@ export const GONG_ZONES: DocumentedZone[] = [
   zoneB('bossed'),
   {
     id: 'gg.boss',
-    label: 'Toward the boss, from a safe offset',
+    label: 'Toward the boss, from a safe spot to one side',
     band: 'For a bossed gong, try about 30–60 cm (1–2 ft) from the boss, off to one side of it, aimed at it — and compare with the broader front view.',
     kind: 'trial',
     src: 'LESSON-GONG',
@@ -147,13 +147,13 @@ export const GONG_ZONES: DocumentedZone[] = [
     requires: { variant: 'bossed', micTypeIds: BOTH },
     start: approachPose(v3(BOSS_H, CY, 0), N, AWAY, 420, 32),
     draw: conePolys(v3(BOSS_H, CY, 0), N, AWAY, 300, 600, 20, 50),
-    tendency: 'More of the boss’s main tone — and, very close, more mallet impact; that is not automatically the most faithful pitch. Compare with the broader front view.',
-    checks: ['The player’s chosen stroke, heard acoustically first', 'Mallet impact against the tone', 'The broad front view, compared'],
+    tendency: 'More of the boss’s main tone. Very close, the mic also hears more mallet impact, so the closest spot does not always give the truest pitch. Compare with the broader front view.',
+    checks: ['The player’s chosen stroke, heard acoustically first', 'Mallet impact against the tone', 'A comparison with the broad front view'],
   },
   {
     id: 'gg.D',
     label: 'A room mic, farther out',
-    band: 'With a front mic working first, try a second mic farther into a good-sounding room, secure and clear of traffic — in this drawing about 1.8–2.6 m (6–8½ ft) out.',
+    band: 'Once a front mic works on its own, try a second mic farther out in a good-sounding room, with its stand secure and clear of foot traffic. In this drawing, that is about 1.8–2.6 m (6–8½ ft) out.',
     kind: 'trial',
     src: 'LESSON-GONG',
     quote: 'Establish A or B first, then place a second mic or pair farther into a good-sounding room, securely and clear of traffic.',
@@ -165,8 +165,8 @@ export const GONG_ZONES: DocumentedZone[] = [
     aim: { maxOffAxis: 30, prov: ill('aimed back at the gong: within 30° is the lab’s tolerance') },
     requires: { micTypeIds: BOTH },
     start: pose(v3(2200, CY - 150, 250), C0),
-    tendency: 'The bloom and the decay in the room, under independent control. Combined with the front mic, the arrival times change the tone — check the pair in mono; live, spill and feedback limit it.',
-    checks: ['The front mic working on its own first', 'The pair in mono through the whole decay', 'Secure, and clear of traffic'],
+    tendency: 'This mic adds the bloom and the decay in the room, with its own level control. When you blend it with the front mic, the different arrival times change the tone, so check the pair in mono. On a live stage, spill and feedback limit how much of it you can use.',
+    checks: ['The front mic working on its own first', 'The pair in mono through the whole decay', 'Secure, and clear of foot traffic'],
   },
 ];
 
@@ -175,8 +175,8 @@ export const GONG_MODEL: InstrumentModel = {
   name: 'gong in its frame (32 in tam-tam or 18 in bossed gong)',
   parts,
   regions: [
-    { id: 'r.face', partId: 'gg.cords', label: 'the face’s center', anchor: C0, prov: GONG.tamtamD.prov, note: 'The face radiates from front and back as it rings.' },
-    { id: 'r.upper', partId: 'gg.cords', label: 'the upper face', anchor: v3(0, CY - 150, 0), prov: GONG.tamtamD.prov, note: 'Another part of the face: every part of the gong reaches two mics at its own times.' },
+    { id: 'r.face', partId: 'gg.face', label: 'the face’s center', anchor: C0, prov: GONG.tamtamD.prov, note: 'The face sends out sound from both its front and its back as it rings.' },
+    { id: 'r.upper', partId: 'gg.face', label: 'the upper face', anchor: v3(0, CY - 150, 0), prov: GONG.tamtamD.prov, note: 'Another part of the face. Each part of the gong is at its own distance from each mic, so its sound reaches the two mics at different times.' },
   ],
   surfaces: [
     { id: 'face', partId: 'gg.cords', label: 'the face', point: FACE, normal: N },
@@ -186,7 +186,7 @@ export const GONG_MODEL: InstrumentModel = {
   envelopes,
   variants: [
     { id: 'tamtam', label: 'TAM-TAM', blurb: 'A large orchestral tam-tam: no boss, a broad face. It swells after the stroke into a complex bloom rather than one clear note.' },
-    { id: 'bossed', label: 'BOSSED GONG', blurb: 'A gong with a raised central boss, struck on or near it for a more pitch-centered sound. Identify which gong you have before choosing a mic approach.' },
+    { id: 'bossed', label: 'BOSSED GONG', blurb: 'A gong with a raised central boss, struck on the boss for a more pitch-centered sound. Identify which gong you have before choosing a mic approach.' },
   ],
   defaultVariant: 'tamtam',
   views: {

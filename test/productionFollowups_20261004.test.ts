@@ -18,6 +18,7 @@
  *   the unused Alert import gone.
  *
  * Every block fails on HEAD (13941277).
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -93,18 +94,18 @@ describe('ruling 1 — the power sign-off is shown, optional, and teaches', () =
     assert.match(help, /BS 7909/);
     assert.match(help, /NEC Articles 520, 525 and 590/);
     assert.match(help, /ANSI E1\.19/);
-    assert.match(help, /inspected, tested and certified whoever connects it/);
+    assert.match(help, /inspected, tested and certified no matter who connects it/);
     assert.match(help, /GFCI or RCD/);
   });
 });
 
 describe('ruling 1 — the other gates the audit changed', () => {
-  it('the freeze date is asked when NOT frozen yet (set the date it will be); hidden only with no software', () => {
+  it('the freeze date is asked when NOT frozen yet (enter the date you plan to freeze); hidden only with no software', () => {
     const shows = (v: string) => visibleKeys(PRE, 'music', { 'readiness.change_freeze': v }).includes('readiness.freeze_date');
     assert.equal(shows('not_frozen'), true);
     assert.equal(shows('frozen'), true);
     assert.equal(shows('not_applicable'), false);
-    assert.match(fieldDef(PRE, 'readiness.freeze_date').help, /Not frozen yet\? Set the date it will be/);
+    assert.match(fieldDef(PRE, 'readiness.freeze_date').help, /Not frozen yet\? Enter the date you plan to freeze/);
   });
 
   it('"Automation checked for" stays in view when nothing was automated — stray written data is the lesson — and never nags', () => {
@@ -182,7 +183,7 @@ describe('ruling 1 — the hidden note names the question and the answer', () =>
     // A multi-choice answer reads as its labels.
     const post = schema.resolveLab(POST, 'music', { 'build.correction_decision': 'prohibited' });
     const build = post.find((s: Any) => s.stageId === 'build').sections.flatMap((s: Any) => s.hiddenBecause ?? []);
-    assert.ok(build.some((r: Any) => r.count === 4 && r.answer === 'Ruled out' && r.question === 'Has correction been agreed'));
+    assert.ok(build.some((r: Any) => r.count === 4 && r.answer === 'Ruled out' && r.question === 'Has correction been agreed to?'));
   });
 
   it('the stage screen prints those words', () => {
@@ -216,7 +217,7 @@ describe('ruling 1 — access services, power load and ground-supported structur
   });
 
   it('rigging help names ground-supported structures (ANSI E1.21)', () => {
-    assert.match(fieldDef(PRE, 'people.rigging_required').help, /Ground-supported structures count too: a truss tower, goalpost or ground-supported roof/);
+    assert.match(fieldDef(PRE, 'people.rigging_required').help, /Ground-supported structures count too: a truss tower, a goalpost \(a beam across two towers\) or a ground-supported roof/);
     assert.match(fieldDef(PRE, 'people.rigging_required').help, /ANSI E1\.21/);
     assert.match(fieldDef(PRE, 'people.rigger').help, /ground-supported towers and roofs \(ANSI E1\.21 in the US\)/);
   });
@@ -281,7 +282,7 @@ describe('ruling 2 — WHAT\'S LEFT lists the actual open items', () => {
     assert.match(s, /focus: it\.fieldId \?\? 'findings',/);
     assert.match(s, /blocker: 'Blocker',\n  required: 'Required question',\n  finding: 'To look at',/);
     assert.match(s, /\{`STAGE \$\{g\.num\} · \$\{g\.title\.toUpperCase\(\)\}`\}/);
-    assert.match(s, /Nothing is left that this plan requires/);
+    assert.match(s, /Nothing required is left: every required decision is made, nothing blocks the project, and nothing is flagged for you to look at/);
     assert.doesNotMatch(s, /stageLeftLine/);
   });
 
@@ -365,7 +366,7 @@ describe('ruling 4 — a duplicate never inherits accepted conditions', () => {
   it('the lab home says so in one line, only when there were any', () => {
     const home = read('src/screens/lab/production/ProductionLabScreen.tsx');
     assert.match(home, /const hadConditions = project\.acceptedConditions\.length > 0;/);
-    assert.match(home, /setDupNote\(hadConditions \? \{ id: copy\.id, text: 'Accepted conditions were not copied — review them on this project\.' \} : null\);/);
+    assert.match(home, /setDupNote\(hadConditions \? \{ id: copy\.id, text: 'Accepted conditions were not copied\. In this project, fix each one or accept it again\.' \} : null\);/);
     assert.match(home, /\{dupNote && dupNote\.id === project\.id \? <Text style=\{styles\.sectionIntro\}>\{dupNote\.text\}<\/Text> : null\}/);
   });
 });

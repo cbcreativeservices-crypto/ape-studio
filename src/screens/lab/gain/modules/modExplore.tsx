@@ -193,13 +193,13 @@ export function MultiStageModule(_p: GainModuleComponentProps) {
     >
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
-          A real channel strip is a chain of separate stages — and from the outside, all a stage shows
-          you is a SIG and a CLIP light. SIGNAL X-RAY sees through every stage at once: the level at
-          every point in the chain, gain staging as a system instead of isolated knobs.
+          A real channel strip is a chain of separate stages. From the outside, a stage often shows you
+          only two lights: SIG (a signal is there) and CLIP. SIGNAL X-RAY shows the level inside every
+          stage at once, so you can see how each stage affects the ones after it.
         </GlossaryText>
         <ZoneLegend />
         <Text style={styles.caption}>
-          The source is a quiet mic — fixed — cabled into the preamp’s XLR input. Set the preamp with the PREAMP fader below, and the rest of the chain in the PROCESS and LEVELS trays. The MASTER feeds a powered nearfield monitor over a line cable.
+          The source is a quiet mic at a FIXED level, cabled into the preamp’s XLR input. Set the preamp with the PREAMP fader below, and the rest of the chain in the PROCESS and LEVELS trays. The MASTER feeds a powered nearfield monitor over a line cable.
         </Text>
         <View style={[styles.note, healthy && styles.noteGood]}>
           <Text style={[styles.noteText, healthy && styles.noteTextGood]}>
@@ -337,9 +337,9 @@ export function FreePlayModule(_p: GainModuleComponentProps) {
     >
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
-          Free practice — here even the SOURCE is yours, the one control Multiple Gain Stages never hands over.
-          Feed the rig a whisper or a scream, make deliberate mistakes, recover cleanly. Nothing is
-          graded; the chain just tells the truth.
+          Here you also control the SOURCE, which was FIXED in Multiple Gain Stages.
+          Feed the chain a whisper or a scream, make mistakes on purpose, and practice fixing them.
+          Nothing is graded; the meters simply show what the chain is doing.
         </GlossaryText>
         <ZoneLegend />
       </View>
@@ -352,14 +352,14 @@ const FAULT_KEYS = ['pre', 'eq', 'comp', 'fad', 'bus'] as const;
 type FaultKey = (typeof FAULT_KEYS)[number];
 
 const FAULT_EXPLAIN: Record<FaultKey, string> = {
-  pre: 'PREAMP TOO HOT — the very first gain decision clips, and everything after inherits the damage.',
+  pre: 'PREAMP TOO HOT — the very first gain stage clips, and every stage after it carries the distortion.',
   eq: 'EQ SET TOO HOT — a healthy preamp level gets boosted straight into the ceiling at the EQ.',
-  comp: 'COMPRESSOR OUTPUT TOO HOT — its make-up gain slams the signal over the top.',
+  comp: 'COMPRESSOR OUTPUT TOO HOT — its make-up gain (the gain added after compressing) pushes the signal over the ceiling.',
   // GN-01/GN-02 (2026-10-20): this lab models an analog-style channel where
   // the fader and bus each feed an amplifier with its own ceiling — say so;
   // and the model runs ONE channel, so there is no sum to blame at the bus.
-  fad: 'CHANNEL FADER TOO HOT — pushed so far up that the FADER stage itself goes over its ceiling. In this lab every stage is an active stage with its own ceiling; on a real desk a passive fader cannot clip by itself (the amplifier after it would), and on a floating-point digital desk the overload shows up later, at the output.',
-  bus: 'BUS GAIN TOO HOT — the bus stage lifts the signal over its ceiling. This lab runs one channel; on a real desk it is usually many channels summing together that push a bus over.',
+  fad: 'CHANNEL FADER TOO HOT — pushed so far up that the FADER stage itself goes over its ceiling. In this lab every stage has its own amplifier, so every stage has its own ceiling. On a real mixer, a passive fader cannot clip by itself; the amplifier after it would. On a digital mixer that uses floating-point math, the overload shows up later, at the output.',
+  bus: 'BUS GAIN TOO HOT — the bus stage lifts the signal over its ceiling. This lab runs one channel; on a real mixer it is usually many channels added together that push a bus over its ceiling.',
 };
 
 const INSPECT_NAMES: Record<string, string> = {
@@ -532,10 +532,10 @@ export function TroubleshootModule(_p: GainModuleComponentProps) {
     >
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
-          Real life: you do NOT get a meter at every stage. The master output is clipping — that’s
-          all you know. Inspect ONE device at a time and find the FIRST stage that clips (clipping
-          cascades downstream, so the culprit is the clipping stage nearest the source; search
-          from either end). Find it, then fix it the same way — one device at a time.
+          In real life you usually do NOT get a meter at every stage. Here the master output is clipping, and
+          that’s all you know. Inspect ONE device at a time, from either end, and find the FIRST stage
+          that clips. Clipping carries on downstream, so the faulty stage is the clipping stage nearest
+          the source. Once you find it, lower that stage until the whole chain is healthy.
         </GlossaryText>
         <ZoneLegend />
 
@@ -544,7 +544,7 @@ export function TroubleshootModule(_p: GainModuleComponentProps) {
             <Text style={styles.noteText}>
               {revealedNode.stageClipped
                 ? 'Clipping here too — but is this the FIRST place? The damage may start upstream.'
-                : 'Healthy here — the problem is elsewhere.'}
+                : 'No clipping here — the problem is elsewhere.'}
             </Text>
           </View>
         ) : null}
@@ -554,7 +554,7 @@ export function TroubleshootModule(_p: GainModuleComponentProps) {
             <Text style={[styles.noteText, healthy && styles.noteTextGood]}>
               {healthy
                 ? '✓ FIXED — healthy at every stage, master included. Take the green frame as your trophy.'
-                : `✓ FOUND — ${FAULT_EXPLAIN[round.faultKey]} Tap a device to open its control and bring the chain back to healthy.`}
+                : `✓ FOUND — ${FAULT_EXPLAIN[round.faultKey]} Lower that stage’s fader until every stage is healthy again.`}
             </Text>
           </View>
         ) : null}

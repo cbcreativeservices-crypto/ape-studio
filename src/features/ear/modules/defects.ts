@@ -119,19 +119,19 @@ const DEFECTS: Defect[] = [
   },
   {
     key: 'ground', label: 'Ground loop (emulation)', confusableWith: ['hum'],
-    truth: 'Ground-loop buzz (emulation) — this drill uses supply buzz at twice the line frequency (100/120 Hz) with even harmonics, so you can tell it from hum. Real loops vary; many hum at the power-line frequency (50/60 Hz) itself.',
+    truth: 'Ground-loop buzz (emulation) — this drill uses power-supply buzz at twice the line frequency (100/120 Hz) with even harmonics, so you can tell it from hum. Real loops vary; many hum at the power-line frequency (50/60 Hz) itself.',
     solo: (rng) => groundLoop(1.6, mains(rng)),
     onBed: (b, rng, mix) => addUnder(b, groundLoop(b.length / SR, mains(rng)), mix),
   },
   {
     key: 'buzz', label: 'Buzz',
-    truth: 'Buzz — line-rate like hum, but sixty harmonics deep: energy right up to 3 kHz (50 Hz power) or 3.6 kHz (60 Hz). Edgy where hum is smooth.',
+    truth: 'Buzz — the same power-line frequency as hum, but with sixty harmonics, so its energy reaches up to 3 kHz (50 Hz power) or 3.6 kHz (60 Hz power). It sounds edgy where hum is smooth.',
     solo: (rng) => buzz(1.6, mains(rng)),
     onBed: (b, rng, mix) => addUnder(b, buzz(b.length / SR, mains(rng)), mix),
   },
   {
     key: 'hiss', label: 'Hiss', core: true,
-    truth: 'Broadband hiss with a gentle presence tilt — the classic noise floor.',
+    truth: 'Hiss — noise across all frequencies with a gentle lift in the highs. A noise floor often sounds like this.',
     solo: (rng) => hissSig(rng),
     onBed: (b, rng, mix) => addUnder(b, hissSig(rng, b.length / SR), mix),
   },
@@ -143,37 +143,37 @@ const DEFECTS: Defect[] = [
   },
   {
     key: 'pop', label: 'Pop',
-    truth: 'One low thump — a 30 ms half-cosine pulse at 40–60 Hz. Think plosive, or plugging in a cable with the system live.',
+    truth: 'Pop — one low thump, about 30 ms long, at 40–60 Hz. Think of a plosive (a puff of breath on the mic), or a cable plugged in while the system is live.',
     solo: pop,
     onBed: (b, rng, mix) => addUnder(b, pop(rng), mix + 10),
   },
   {
     key: 'click', label: 'Click', core: true, confusableWith: ['crackle'],
-    truth: 'A single full-band click, a couple of samples long — an edit point or timing glitch.',
+    truth: 'Click — a single click across all frequencies, a couple of samples long, like a bad edit or a timing glitch.',
     solo: click,
     onBed: (b, rng, mix) => addUnder(b, click(rng), mix + 10),
   },
   {
     key: 'distortion', label: 'Distortion', core: true, confusableWith: ['clipping'],
-    truth: 'Soft-saturation distortion of the program itself — harmonics thicken everything.',
+    truth: 'Soft-saturation distortion of the music itself — the added harmonics thicken everything.',
     solo: (rng) => clip(normalizePeak(bed(rng)), 'soft', 6 + rng() * 12),
     onBed: (b, rng) => clip(normalizePeak(b), 'soft', 6 + rng() * 12),
   },
   {
     key: 'clipping', label: 'Clipping', core: true, confusableWith: ['distortion'],
-    truth: 'Hard clipping — the peaks slam a ceiling and shear off. Harsher than saturation.',
+    truth: 'Hard clipping — the peaks hit a ceiling and are cut off flat. It sounds harsher than saturation.',
     solo: (rng) => clip(normalizePeak(bed(rng)), 'hard', 5),
     onBed: (b) => clip(normalizePeak(b), 'hard', 5),
   },
   {
     key: 'dropout', label: 'Dropout', core: true,
-    truth: 'A moment of program simply missing — 80–300 ms of silence with fast fades.',
+    truth: 'A moment of the music is missing — 80–300 ms of silence with fast fades.',
     solo: (rng) => dropout(bed(rng), 0.6 + rng() * 0.8, 80 + rng() * 220),
     onBed: (b, rng) => dropout(b, 0.6 + rng() * 0.8, 80 + rng() * 220),
   },
   {
     key: 'glitch', label: 'Digital glitch',
-    truth: 'Buffer stutter — a slice of audio repeats itself for a few blocks.',
+    truth: 'Buffer stutter — short slices of the audio get stuck and repeat.',
     solo: (rng) => digitalGlitch(bed(rng), rng, 3),
     onBed: (b, rng) => digitalGlitch(b, rng, 3),
   },
@@ -191,11 +191,11 @@ export const M5_DEFECTS: EarModule = {
   title: 'Audio Defect Recognition',
   blurb: 'Hum, buzz, hiss, crackle, clicks, clipping, dropouts — name the problem on the first listen.',
   phones: 'any',
-  playbackNote: 'Hum fundamentals are weak on phone speakers — the harmonics carry it.',
+  playbackNote: 'The low fundamental of hum is weak on phone speakers. You hear the hum mostly through its harmonics.',
   // NEW COPY
-  listenFor: 'Steady or one-off? Steady (hum, buzz, hiss) or one-off (click, pop, dropout)? Then how rough — smooth hum versus edgy buzz.',
+  listenFor: 'First, is it steady (hum, buzz, hiss) or one-off (click, pop, dropout)? Then judge how rough it is: smooth like hum, or edgy like buzz.',
   levels: 4,
-  levelNames: ['Six common defects, solo', 'All twelve, solo', 'Under a program bed', 'Buried in the program'],
+  levelNames: ['Six common defects, solo', 'All twelve, solo', 'Under a music bed', 'Buried in the music'],
   makeTrial: (level, seed) => {
     const rng = rngFor(seed);
     const deck = level <= 1 ? DEFECTS.filter((d) => d.core) : DEFECTS;
@@ -216,7 +216,7 @@ export const M5_DEFECTS: EarModule = {
     const tonal = ['hum', 'ground', 'buzz', 'hiss', 'rf', 'distortion', 'clipping'].includes(d.key);
     return {
       clips: [{ label: '▶', buf }],
-      question: level <= 2 ? 'What problem do you hear?' : 'What problem is hiding in the program?',
+      question: level <= 2 ? 'What problem do you hear?' : 'What problem is hiding in the music?',
       answers: deck.map((x) => ({ label: x.label })),
       correct: idx,
       near: near && near.length ? near : undefined,
@@ -225,12 +225,12 @@ export const M5_DEFECTS: EarModule = {
         ? {
             kind: 'spectrum',
             clips: [0],
-            caption: 'Steady defects leave fingerprints — power-line harmonics, tilted noise floors, harmonic spray.',
+            caption: 'Steady defects leave a pattern you can see: power-line harmonics, a tilted noise floor, or extra harmonics from distortion.',
           }
         : {
             kind: 'wave',
             clips: [0],
-            caption: 'Impulsive and time-domain defects show in the envelope — spikes, stutters, holes.',
+            caption: 'Defects like this one show in the shape of the wave over time: look for spikes, stutters or holes.',
           },
     };
   },

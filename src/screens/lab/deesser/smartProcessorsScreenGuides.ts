@@ -47,7 +47,7 @@ export const SMART_PROCESSORS_HOME_GUIDE: ScreenGuide = {
     'Inside the de-esser lab, tap ⓘ beside any page title to have that page explained.',
   ],
   changes: [
-    'Nothing on this page moves. In the de-esser lab nothing plays either: you read a drawn spoken phrase, so its dB numbers are relative, not measured sound levels.',
+    'Nothing on this page moves. In the de-esser lab nothing plays either: you read a drawing of a spoken phrase, so its dB numbers are relative, not measured sound levels.',
     'Each right answer shows a ✓ and its explanation. Get all five right and the check is passed.',
   ],
   teaches: [
@@ -81,7 +81,7 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
   // ── 1 ─────────────────────────────────────────────────────────────────────
   what: {
     intro: {
-      learning: 'Sibilance is the hiss of S, SH and CH: air forced past the teeth. An S sits mostly at 4–10 kHz; SH and CH sit lower, nearer 2–5 kHz.',
+      learning: 'Sibilance is the hiss of S, Z, SH and CH: air forced past the teeth. An S sits mostly at 4–10 kHz; SH and CH sit lower, nearer 2–5 kHz.',
       start: 'Tap the “i” after “th”, then the “s” after it, and watch the SPECTRUM change. Then tap JUMP TO AN S until you reach “sh”.',
     },
     seeing: [
@@ -99,7 +99,7 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
       'The hiss is air forced through the narrow gap at the teeth. The small space in front of them tunes it high, into the 2–10 kHz region, where your ears are very sensitive.',
     ],
     teaches: [
-      'Sibilance is the hiss of S, SH and CH. An S sits mostly at 4–10 kHz; SH and CH sit nearer 2–5 kHz.',
+      'Sibilance is the hiss of S, Z, SH and CH. An S sits mostly at 4–10 kHz; SH and CH sit nearer 2–5 kHz.',
       'Close mic placement, bright mics, a presence boost in the EQ and heavy compression all push the S’s out of proportion to the rest of the voice.',
       'A de-esser’s first job is to tell these frames apart: sibilant, voiced, or a gap.',
     ],
@@ -123,7 +123,7 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
     ],
     control: [
       'Tap STATIC EQ CUT · −8 dB or DE-ESSER to switch between the two fixes. ⤢ FULL SCREEN enlarges the drawing with both buttons docked.',
-      'In the UNDERSTANDING CHECK below, tap an answer: a right one shows its explanation, a wrong one a hint.',
+      'In the UNDERSTANDING CHECK below, tap an answer. A right one shows its explanation. The first wrong one asks you to try again, and the second shows a hint.',
     ],
     changes: [
       'The EQ cut never switches off, so every frame loses 8 dB of hiss: vowels, breaths and gaps too.',
@@ -135,7 +135,7 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
       'Both tools reach the same frequencies. The difference is when they act.',
     ],
     tryThis: [
-      'Tap STATIC EQ CUT · −8 dB: the readout takes 8.0 dB from everything that is not an S. Tap DE-ESSER: 0.0 dB.',
+      'Tap STATIC EQ CUT · −8 dB: the readout shows 8.0 dB taken from everything that is not an S. Tap DE-ESSER and it shows 0.0 dB.',
       'With DE-ESSER on, read the second number: the S’s drop by about 6.0 dB while the vowels keep their brightness.',
       'Look at a vowel in HISS BAND ALONE. With the EQ cut, the output sits below its ghost; with DE-ESSER, the two line up.',
     ],
@@ -148,19 +148,19 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
       start: 'Tap NEXT BLOCK › to step through the diagram, reading the card for each block. Then tap WALK THE SIGNAL and follow the lit block from INPUT to OUTPUT.',
     },
     seeing: [
-      'SIGNAL PATH shows two routes. The MAIN PATH carries the voice to a gain element. The SIDE CHAIN listens to a copy: BAND-PASS, DETECTOR, THRESHOLD, HOW MUCH.',
-      'Until you reach Broadband vs Split-Band it shows the plain BROADBAND wiring. After that page it follows your choice there: SPLIT-BAND adds a BAND SPLIT and a SUM.',
+      'SIGNAL PATH shows two routes. The MAIN PATH carries the voice to a gain element. The SIDE CHAIN runs a copy through BAND-PASS, DETECTOR, THRESHOLD and HOW MUCH.',
+      'Until you reach the Broadband vs Split-Band page, the diagram shows plain BROADBAND wiring. Then it follows the mode you chose there: SPLIT-BAND adds a BAND SPLIT and a SUM.',
       'The card under the diagram names the lit block and tells you what it does.',
     ],
     control: [
       'Tap a block, or tap NEXT BLOCK › to step through them. WALK THE SIGNAL steps on its own; STOP halts it.',
       '⤢ FULL SCREEN enlarges the diagram with the card docked.',
-      'In the UNDERSTANDING CHECK at the end, tap an answer: a right one shows its explanation, a wrong one a hint.',
+      'In the UNDERSTANDING CHECK at the end, tap an answer. A right one shows its explanation. The first wrong one asks you to try again, and the second shows a hint.',
     ],
     changes: [
       'The band-pass filter sits in the side chain, not the main path. It only shapes what the detector hears.',
       'So the decision is made on the hiss alone, and the voice passes untouched until the gain moves.',
-      'Broadband vs Split-Band adds a second wiring, where only the hiss band meets the gain element. With no reduction, the two bands add back up to the voice as it came in.',
+      'The Broadband vs Split-Band page adds a second wiring, where only the hiss band goes through the gain element. With no reduction, the two bands add back up to the voice as it came in.',
     ],
     teaches: [
       'A de-esser is a compressor with a filtered ear. It uses the detector and threshold you met in Compression, then works out how much to turn down.',
@@ -168,8 +168,8 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
     ],
     tryThis: [
       'Tap BAND-PASS, then GAIN. The filter sits in the side chain; the voice itself never passes through it.',
-      'Tap WALK THE SIGNAL. The lit block runs INPUT, around the side chain (BAND-PASS, DETECTOR, THRESHOLD, HOW MUCH), then GAIN, OUTPUT.',
-      'After Broadband vs Split-Band, with SPLIT-BAND chosen there, walk the signal here again: a BAND SPLIT before the gain and a SUM after it join the main path.',
+      'Tap WALK THE SIGNAL. The lit block goes from INPUT around the side chain (BAND-PASS, DETECTOR, THRESHOLD, HOW MUCH), then on to GAIN and OUTPUT.',
+      'After the Broadband vs Split-Band page, with SPLIT-BAND chosen there, walk the signal here again: a BAND SPLIT before the gain and a SUM after it join the main path.',
     ],
   },
 
@@ -185,18 +185,18 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
       'The readout counts the sibilants above the line and any other sounds that cross it.',
     ],
     control: [
-      'Drag the Threshold slider from −40 to 0 dB. ⤢ FULL SCREEN docks the readout and slider under the enlarged trace.',
+      'The Threshold slider runs from −40 to 0 dB. ⤢ FULL SCREEN docks the readout and slider under the enlarged trace.',
       'The lab keeps one set of de-esser settings while it’s open, so the threshold you set here carries to the other pages.',
-      'In the UNDERSTANDING CHECK at the end, tap an answer: a right one shows its explanation, a wrong one a hint.',
+      'In the UNDERSTANDING CHECK at the end, tap an answer. A right one shows its explanation. The first wrong one asks you to try again, and the second shows a hint.',
     ],
     changes: [
-      'Above the line the de-esser turns down; below it, nothing happens at all. This de-esser has a hard knee: no gentle in-between zone.',
+      'Above the line, the de-esser turns the sound down; below it, nothing happens at all. This de-esser has a hard knee: no gentle in-between zone.',
       'Set it too high and no S crosses. Too low, and TH and P cross first, then vowels, then even the gaps between words.',
     ],
     teaches: [
       'Threshold is the level the hiss must reach before anything happens, the same idea as a compressor’s threshold.',
       'Gain reduction under a sound that isn’t an S tells you the threshold is too low.',
-      'The right threshold sits in the gap between the quietest S and the hissiest other sound.',
+      'The right threshold sits between the quietest S and the hissiest other sound.',
     ],
     tryThis: [
       'With the detector where the lab starts (6.5 kHz, Q 1.4), set Threshold to −10 dB: every sibilant crosses, nothing else does, and the card reads About right.',
@@ -208,7 +208,7 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
   // ── 5 ─────────────────────────────────────────────────────────────────────
   frequency: {
     intro: {
-      learning: 'Why the detector must be tuned to where this voice hisses, and how a narrow band trades coverage for focus. SH hisses lower than S.',
+      learning: 'Why the detector must be tuned to where this voice hisses, and why a narrow band can miss an S that sits off its center. SH hisses lower than S.',
       start: 'Pick the “s” · 7.0k button and read how much of its hiss the detector hears. Then slide Band width to Q 4.0 and watch that share drop.',
     },
     seeing: [
@@ -218,21 +218,21 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
     control: [
       'Detector frequency slider: 2.0–10.0 kHz. Band width: Q 0.7 (wide) to Q 4.0 (narrow). The higher the Q, the narrower the band.',
       'The sibilant buttons pick the sound to look at: “s” · 6.5k, “z” · 6.0k, “sh” · 4.0k, “s” · 7.0k, “s” · 6.8k.',
-      'A STARTING POINTS button moves the detector to a suggested place and shows a short note. ⤢ FULL SCREEN docks the controls under the spectrum.',
-      'In the UNDERSTANDING CHECK at the end, tap an answer: a right one shows its explanation, a wrong one a hint.',
+      'A STARTING POINTS button moves the detector to a suggested frequency and shows a short note. ⤢ FULL SCREEN docks the controls under the spectrum.',
+      'In the UNDERSTANDING CHECK at the end, tap an answer. A right one shows its explanation. The first wrong one asks you to try again, and the second shows a hint.',
     ],
     changes: [
       'The band hears most at its center and less on either side. Aim it too low and it hears the voice; too high and it misses the S.',
       'A narrower band (higher Q) is pickier, so it can miss an S that sits off its center.',
-      'Every voice hisses in its own place, and SH sits lower than S.',
+      'Every voice hisses at its own frequency, and SH sits lower than S.',
     ],
     teaches: [
-      'The detector frequency must match where this voice hisses. Band width trades focus for coverage: a narrow band is precise, a wide one still catches an S that sits off-center.',
-      'Starting points are where you begin, not where you finish.',
+      'The detector frequency must match where this voice hisses. Band width is a trade-off: a narrow band is precise, but a wide one still catches an S that sits off-center.',
+      'A starting point only gets you close. From there, move the detector until it sits on this voice’s hiss.',
     ],
     tryThis: [
-      'At 6.5 kHz and Q 1.4, “s” · 7.0k is heard 98%. Slide Band width to Q 4.0 · narrow: 86%. A narrow band misses an off-center S.',
-      'Still at 6.5 kHz and Q 4.0, pick “sh” · 4.0k: 24%, Missing it. Under STARTING POINTS, tap the "SH" rather than "S" · 4.0k button: the detector moves to 4.0 kHz and hears 100%.',
+      'At 6.5 kHz and Q 1.4, the detector hears 98% of the “s” · 7.0k hiss. Slide Band width to Q 4.0 · narrow and it hears 86%. A narrow band hears less of an off-center S.',
+      'Still at 6.5 kHz and Q 4.0, pick “sh” · 4.0k: the card reads 24% and Missing it. Under STARTING POINTS, tap the "SH" rather than "S" · 4.0k button: the detector moves to 4.0 kHz and hears 100%.',
       'Before the next page, set the detector back to 6.5 kHz and Q 1.4, where the lab starts. The next pages’ numbers assume it.',
     ],
   },
@@ -240,12 +240,12 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
   // ── 6 ─────────────────────────────────────────────────────────────────────
   gr: {
     intro: {
-      learning: 'How to read a gain-reduction meter as a question: is it working on the S’s only, and by a sensible amount? And how Range caps the cut.',
-      start: 'With Threshold at −10 dB and Range at 8.0 dB, read the peak and the average. Then pull Range down to 4.0 dB and watch the range line cap every S.',
+      learning: 'How a gain-reduction meter answers two questions: is the de-esser working on the S’s only, and by a sensible amount? You also see how Range caps the cut.',
+      start: 'With Threshold at −10 dB and Range at 8.0 dB, read the peak and the average. Then pull Range down to 4.0 dB and watch the range line cap the loudest S’s.',
     },
     seeing: [
       'GAIN REDUCTION shows the detector trace on top. Below it, the reduction on each frame is drawn downward, capped at the range line.',
-      'The readout gives the peak reduction, the average on the S’s, and the stage that average falls in, such as Transparent or Controlled.',
+      'The readout gives the peak reduction, the average on the S’s, and the stage that average falls in, such as Transparent or Controlled. The Over-De-Essing page explains the stages.',
       'Orange labels mark the sibilants, so you can see whether each bar sits under an S.',
     ],
     control: [
@@ -264,7 +264,7 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
     ],
     tryThis: [
       'With the detector at 6.5 kHz and Q 1.4 (where the lab starts), Threshold −10 dB and Range 8.0 dB: peak 7.4 dB, average 5.8 dB — Controlled.',
-      'Pull Range down to 4.0 dB: peak 4.0 dB, average 3.7 dB — Transparent. The rail now caps every S.',
+      'Pull Range down to 4.0 dB: peak 4.0 dB, average 3.7 dB — Transparent. The range now caps every S and the Z; only the SH stays under it.',
       'Drag Threshold down to −21 dB and look for bars under the TH and the P: the sign of a threshold set too low.',
     ],
   },
@@ -284,10 +284,10 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
       'BROADBAND or SPLIT-BAND sets what gets turned down. Step frames with ‹ and ›; AUTO-STEP runs through them; JUMP TO AN S skips to the next sibilant.',
       '⤢ FULL SCREEN under either drawing docks the same buttons.',
       'The mode you choose here carries to The Detection Path and Over-De-Essing.',
-      'In the UNDERSTANDING CHECK at the end, tap an answer: a right one shows its explanation, a wrong one a hint.',
+      'In the UNDERSTANDING CHECK at the end, tap an answer. A right one shows its explanation. The first wrong one asks you to try again, and the second shows a hint.',
     ],
     changes: [
-      'Same decision, different action: broadband turns the whole frame down, split-band only the hiss band.',
+      'Both modes make the same decision. Broadband then turns the whole frame down, and split-band turns down only the hiss band.',
       'So on an S, the cyan body bar drops in broadband and stays put in split-band.',
       'On a frame with no reduction, the mode makes no difference: both pass it untouched.',
     ],
@@ -297,16 +297,16 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
       'The mode never changes when the de-esser acts, only what it turns down.',
     ],
     tryThis: [
-      'Set detector 6.5 kHz, Q 1.4, Threshold −10 dB, Range 8.0 dB. The page opens on frame 3, “s”, at −7.2 dB reduction. In BROADBAND its body bar drops too; in SPLIT-BAND it stays.',
+      'At the lab’s starting settings (6.5 kHz, Q 1.4, Threshold −10 dB, Range 8.0 dB), the page opens on frame 3, “s”, with 7.2 dB of reduction. In BROADBAND its body bar drops too; in SPLIT-BAND it stays.',
       'Step to frame 8, “a”: no reduction, so both modes pass it untouched.',
-      'In BROADBAND, tap AUTO-STEP and watch the body bars dip on each S. That dip is the duck you’d hear on the whole voice.',
+      'In BROADBAND, tap AUTO-STEP and watch the body bars dip on each S. That dip is the ducking you’d hear on the whole voice.',
     ],
   },
 
   // ── 8 ─────────────────────────────────────────────────────────────────────
   over: {
     intro: {
-      learning: 'More de-essing is not better. Push harder and each S goes from tamed to softened, then blurred, then gone, and the voice starts to lisp.',
+      learning: 'More de-essing is not better. Push harder and each S is softened, then blurred. Next the voice starts to lisp, and in the end the S’s are almost gone.',
       start: 'Slide How hard to 25% and read the stage name. Then try 45% and 75%, and read what the card says you would hear at each.',
     },
     seeing: [
@@ -316,10 +316,10 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
     control: [
       'The How hard slider runs 0–100%. It lowers the threshold from 0 to −24 dB with the range wide open.',
       'RESET RACK TO DEFAULTS puts every de-esser setting back where the lab started. ⤢ FULL SCREEN docks the slider.',
-      'In the UNDERSTANDING CHECK at the end, tap an answer: a right one shows its explanation, a wrong one a hint.',
+      'In the UNDERSTANDING CHECK at the end, tap an answer. A right one shows its explanation. The first wrong one asks you to try again, and the second shows a hint.',
     ],
     changes: [
-      'Pushing harder takes more off each S: first tamed, then softened, then blurred, then gone.',
+      'Pushing harder takes more off each S. First the S is softened, then blurred, and in the end it is almost gone.',
       'With the range wide open, nothing caps the cut. The lower the threshold, the deeper it goes, and that’s how a de-esser ends up making a voice lisp.',
     ],
     teaches: [
@@ -329,7 +329,7 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
     ],
     tryThis: [
       'Slide How hard to 25% (threshold −6 dB): Transparent. Then 45%: Controlled. Then 75%: Lisping.',
-      'At 100% (threshold −24 dB) the card reads Dull and lifeless: about 16 dB of gain reduction, with the S’s down about 12 dB. Tap RESET RACK TO DEFAULTS when you’re done.',
+      'With SPLIT-BAND chosen on the page before, 100% (threshold −24 dB) reads Dull and lifeless: about 16 dB of gain reduction, with the S’s down about 12 dB. Tap RESET RACK TO DEFAULTS when you’re done.',
     ],
   },
 
@@ -340,12 +340,12 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
       start: 'Answer the closing question about what a de-esser is. Then tap OPEN › on Compression and compare its parts with the de-esser’s.',
     },
     seeing: [
-      'Five links open labs whose parts the de-esser borrows: EQ Lab, Compression, Gate / Expander, Visual Audio Analysis and Speech & Voice Lab. Each says what to do there.',
+      'Five links open labs that share ideas with the de-esser: EQ Lab, Compression, Gate / Expander, Visual Audio Analysis and Speech & Voice Lab. Each says what to look for there.',
       'Below them is the closing question: which description of a de-esser is right?',
     ],
     control: [
       'Tap OPEN › on a row to open that lab. Going back returns you here.',
-      'Tap an answer to the closing question: a right one shows its explanation, a wrong one a hint. FINISH · SEE WHAT’S LEFT lists any page you haven’t done yet.',
+      'Tap an answer to the closing question. A right one shows its explanation. The first wrong one asks you to try again, and the second shows a hint. FINISH · SEE WHAT’S LEFT lists any page you haven’t done yet.',
     ],
     changes: [
       'Each link shows the same idea from another side. Compression has the same detector, threshold and how-much step; Gate / Expander uses the threshold the other way around.',
@@ -370,7 +370,7 @@ export const DEESSER_SCREEN_GUIDES: Record<DeEsserPageId, ScreenGuide> = {
 export const DEESSER_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'A review of the de-esser: where sibilance sits, how the detector hears it, and how threshold, frequency, range and mode decide what gets turned down.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'WHAT\'S LEFT lists each page you haven’t done, then a CHECK row: the five Smart Processors questions. LAB COMPLETE shows once every page is done and the check is passed.',

@@ -90,8 +90,8 @@ function cabLessons(lesson: Lesson): Record<CabKind, Lesson> {
 }
 
 const CAB_CHOICES: { id: string; kind: CabKind; back: Back; label: string; blurb: string }[] = [
-  { id: '1x12:closed', kind: '1x12', back: 'closed', label: '1 × 12, CLOSED BACK', blurb: 'One 12 in speaker in a closed box: the back of the cone sounds into the box.' },
-  { id: '1x12:open', kind: '1x12', back: 'open', label: '1 × 12, OPEN BACK', blurb: 'The same speaker with the back open: the back of the cone sounds out behind, opposite in polarity.' },
+  { id: '1x12:closed', kind: '1x12', back: 'closed', label: '1 × 12, CLOSED BACK', blurb: 'One 12 in speaker in a closed box: the sound from the back of the cone stays in the box.' },
+  { id: '1x12:open', kind: '1x12', back: 'open', label: '1 × 12, OPEN BACK', blurb: 'The same speaker with the back open: the sound from the back of the cone comes out behind the cabinet, opposite in polarity.' },
   { id: '4x12:closed', kind: '4x12', back: 'closed', label: '4 × 12', blurb: 'Four 12 in speakers, the upper pair on an angled front. They may not all sound alike — find the active one.' },
   { id: 'bass410:closed', kind: 'bass410', back: 'closed', label: 'BASS 4 × 10 + HORN', blurb: 'Four 10 in speakers and a small horn for the highest frequencies: one cone may not represent the whole cabinet.' },
 ];
@@ -104,10 +104,10 @@ const LESLIE_PARTS: { id: string; title: string; text: string; view: 'inside' | 
   { id: 'les.lower', title: 'LOWER OPENINGS', text: 'Openings around the bottom, where the low rotor’s sound leaves. The lower mic goes outside one of them.', view: 'front' },
   { id: 'les.cabinet', title: 'THE CABINET', text: 'A closed wooden cabinet with turning parts, hot parts and dangerous voltages inside. It stays closed: only a qualified technician opens it.', view: 'front' },
   { id: 'les.horn', title: 'HORN ROTOR', text: `Two horn bells turning on one axis at the top — on the classic cabinet only one sounds; the other is blocked and balances it. The highs, above about ${CROSSOVER_HZ} Hz, sweep past a mic once per turn.`, view: 'inside' },
-  { id: 'les.driver', title: 'HORN DRIVER', text: 'The speaker under the horn rotor that feeds it; the bells turn above it.', view: 'inside' },
-  { id: 'les.xo', title: 'CROSSOVER AND AMPLIFIER', text: `The crossover splits the sound at about ${CROSSOVER_HZ} Hz: highs up to the horn, lows down to the woofer. The amplifier inside is installed equipment, not a mic input.`, view: 'inside' },
+  { id: 'les.driver', title: 'HORN DRIVER', text: 'The speaker that feeds the horn rotor. It sits under the rotor, and the bells turn above it.', view: 'inside' },
+  { id: 'les.xo', title: 'CROSSOVER AND AMPLIFIER', text: `The crossover splits the sound at about ${CROSSOVER_HZ} Hz: highs up to the horn, lows down to the woofer. The amplifier inside is part of the cabinet: leave it alone, and never connect a mic or a mic input to it.`, view: 'inside' },
   { id: 'les.woofer', title: 'WOOFER', text: 'A 15 in speaker facing DOWN into the low rotor. It does not turn.', view: 'inside' },
-  { id: 'les.drum', title: 'LOW ROTOR', text: 'A turning drum under the woofer with one opening that throws the low sound around the cabinet. Drawn here with one scoop, for illustration only.', view: 'inside' },
+  { id: 'les.drum', title: 'LOW ROTOR', text: 'A turning drum under the woofer with one opening that throws the low sound around the cabinet. The shape of the opening drawn here is for illustration only.', view: 'inside' },
 ];
 
 /* ═══════════════ 1 · MEET THE SPEAKERS ═══════════════ */
@@ -169,7 +169,7 @@ export function SpkInstrument({ lesson, journey, hidden }: PageProps) {
             frontMode={cloth ? 'cloth' : 'baffle'}
             highlight={livePart}
             onTapPart={pick}
-            accessibilityLabel={`The ${cab.label.toLowerCase()}, ${viewOpts.find((v) => v.id === view)!.label.toLowerCase()}.${shown ? ` Highlighted: the ${shown.label}.${partMark?.note ? ` ${partMark.note.text.toLowerCase()}.` : ''}` : ''} The miked speaker is ringed.`}
+            accessibilityLabel={`The ${cab.label.toLowerCase()}, ${viewOpts.find((v) => v.id === view)!.label.toLowerCase()}.${shown ? ` Highlighted: the ${shown.label}.${partMark?.note ? ` ${partMark.note.text.toLowerCase()}.` : ''}` : ''}${view === 'front' ? ' The miked speaker is ringed.' : ''}`}
           />
         ),
         badge: `${view === 'front' ? (cloth ? `From the front · the miked speaker ringed in amber${shown ? '' : ' · its dust cap marked through the cloth'}` : 'The grille cloth taken away IN THE DRAWING only — never on a real cabinet') : view === 'face' ? 'One 12 in speaker face-on · tap a part' : 'Cut through the speaker’s middle · tap a part'}${shown ? ` · green: the ${shown.short}${partMark?.hidden ? ' (not drawn in this view)' : ''}` : ''}`,
@@ -213,7 +213,7 @@ export function SpkInstrument({ lesson, journey, hidden }: PageProps) {
             <Note>The amplifier drives the cone; the cone pushes the air; the mic hears the air. The grille cloth hides the speaker — find it before you place a mic.</Note>
           )}
           {cab.kind !== '1x12' ? <Note>{`In a cabinet with several speakers, a close mic hears mostly the one it faces. They may not sound alike, or one may not work: ask which is active, and mark it from outside the grille with the amp off or muted.`}</Note> : null}
-          {cab.back === 'open' ? <Note>An open back lets the back of the cone sound out behind the cabinet — the next page shows why it is opposite in polarity.</Note> : null}
+          {cab.back === 'open' ? <Note>An open back lets the sound from the back of the cone come out behind the cabinet — the next page shows why it is opposite in polarity.</Note> : null}
         </>
       ),
     },
@@ -232,7 +232,7 @@ export function SpkInstrument({ lesson, journey, hidden }: PageProps) {
             showStrip={false}
             highlight={lPart}
             onTapPart={setLPart}
-            accessibilityLabel={`The rotary cabinet, ${lView === 'inside' ? 'an inside view drawn as a diagram: the horn rotor at the top, one sounding bell and one capped balance bell, over its driver, the woofer facing down, the crossover and amplifier, and the low rotor drum at the bottom' : 'from the front: the upper louvers and the lower openings'}.${lp ? ` Highlighted: ${lp.title.toLowerCase()}.` : ''}`}
+            accessibilityLabel={`The rotary cabinet, ${lView === 'inside' ? 'an inside view drawn as a diagram: the horn rotor at the top, with one sounding bell and one capped balance bell, its driver below it, the woofer facing down, the crossover and amplifier, and the low rotor drum at the bottom' : 'from the front: the upper louvers and the lower openings'}.${lp ? ` Highlighted: ${lp.title.toLowerCase()}.` : ''}`}
           />
         ),
         badge: lView === 'inside' ? 'An inside view as a diagram — only a technician opens the cabinet · sizes and openings for illustration only' : 'From the front · the openings’ layout is for illustration only',
@@ -273,7 +273,7 @@ export function SpkInstrument({ lesson, journey, hidden }: PageProps) {
       },
       well: (
         <>
-          <Landing looking={`The rotary cabinet · ${lView === 'inside' ? 'inside view (a diagram)' : 'from the front'}`} prompt="Tap a part — or step through PART. Next page you will set it turning." />
+          <Landing looking={`The rotary cabinet · ${lView === 'inside' ? 'inside view (a diagram)' : 'from the front'}`} prompt="Tap a part — or step through PART. On the next page you will set it turning." />
           {lp ? (
             <Card>
               <Point title={lp.title}>{lp.text}</Point>
@@ -281,7 +281,7 @@ export function SpkInstrument({ lesson, journey, hidden }: PageProps) {
           ) : (
             <Note>A rotary cabinet has two turning parts in one box: a horn at the top for the highs and a drum at the bottom for the lows. The motion is part of the sound.</Note>
           )}
-          <Note tone="warn">Never open a rotary cabinet, and never push a mic, cable, finger or tool through a louver: there are turning parts, hot parts and dangerous voltages inside. Its connection to the organ is installed equipment — never a mic input.</Note>
+          <Note tone="warn">Never open a rotary cabinet, and never push a mic, cable, finger or tool through a louver: there are turning parts, hot parts and dangerous voltages inside. Its cable to the organ is part of the installed equipment: leave it alone, and never connect a mic or a mic input to it.</Note>
         </>
       ),
     },
@@ -381,7 +381,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
           { k: 'EVENT', v: `${shown}`, flex: 0.8 },
           { k: 'CONE', v: shown >= 2 ? 'FORWARD' : 'AT REST', flex: 1.1 },
           { k: 'FRONT AIR', v: shown >= 3 ? 'PUSHED' : '—', flex: 1.1 },
-          { k: 'BACK AIR', v: shown >= 3 ? (back === 'open' ? 'PULLED · OUT' : 'PULLED · IN BOX') : '—', flex: 1.4 },
+          { k: 'BACK AIR', v: shown >= 3 ? (back === 'open' ? 'PULLED · OPEN' : 'PULLED · IN BOX') : '—', flex: 1.4 },
         ],
         params: [
           tapsWhenFew(
@@ -409,7 +409,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
             onSelect: (id) => setBack(id as Back),
             options: [
               { id: 'closed', label: 'CLOSED BACK', blurb: 'The sound from the back of the cone stays in the box.' },
-              { id: 'open', label: 'OPEN BACK', blurb: 'The back of the cone sounds out behind the cabinet — opposite in polarity.' },
+              { id: 'open', label: 'OPEN BACK', blurb: 'The sound from the back of the cone comes out behind the cabinet, opposite in polarity.' },
             ],
           },
         ],
@@ -418,7 +418,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
       well: (
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={`Side view · the 1 × 12 cut open · ${back} back`} prompt="Go EVENT by EVENT through the four events, or PLAY ONCE — it stops at the end. Nothing here makes a sound." />
+          <Landing looking={`Side view · the 1 × 12 cut open · ${back} back`} prompt="Use EVENT to go through the four events one at a time, or tap PLAY ONCE — it stops at the end. Nothing here makes a sound." />
           <Card>
             <Point title={`${shown} · ${stage.title.toUpperCase()}`}>{stageText(shown - 1)}</Point>
           </Card>
@@ -433,7 +433,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
       kind: 'COMPARE',
       layout: 'rack',
       rack: {
-        render: (w, h) => <BeamDisplay w={w} h={h} fHz={fHz} micDeg={micDeg} accessibilityLabel={`How a 12 inch speaker spreads its sound at ${fmtHz(fHz)}, a simplified picture. A mic ${micDeg} degrees off the speaker's axis is ${atMic <= -39.5 ? 'in a deep dip' : fmtDb(atMic)} from on-axis.`} />,
+        render: (w, h) => <BeamDisplay w={w} h={h} fHz={fHz} micDeg={micDeg} accessibilityLabel={`How a 12 inch speaker spreads its sound at ${fmtHz(fHz)}, a simplified picture. A mic ${micDeg} degrees off the speaker's axis is ${atMic <= -39.5 ? 'in a deep dip' : `${fmtDb(atMic)} compared with the level on axis`}.`} />,
         badge: 'A simplified picture: the cone as a stiff disc set in an endless flat wall, heard from far away · blue = how loud, by direction',
         bezel: [
           { k: 'PITCH', v: fmtHz(fHz), flex: 1 },
@@ -449,7 +449,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
       },
       well: (
         <>
-          <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide FREQUENCY from low to high and watch the spread narrow. Then move the MIC off the axis." />
+          <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide PITCH from low to high and watch the spread narrow. Then use MIC ANGLE to move the mic off the axis." />
           <Card>
             <Point title={half == null ? 'LOW FREQUENCIES: IT SPREADS WIDE' : 'HIGHER FREQUENCIES: IT BEAMS'}>
               {half == null
@@ -457,7 +457,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
                 : `Here the cone is large next to the wavelength, so the sound narrows into a beam: half the level (−6 dB) by about ±${Math.round(half)}° off the axis. A mic off to the side hears less of these highs.`}
             </Point>
           </Card>
-          <Note>{`This beam is how the speaker spreads far away (its far field). At ${fmtHz(fHz)} it only holds from ${fmtLen(farFrom)} out. A mic a few centimeters from the grille sits in the near field, where the spot it faces on the cone matters more — the next step.`}</Note>
+          <Note>{`This picture shows how the speaker spreads its sound far away (its far field). At ${fmtHz(fHz)} it only holds from ${fmtLen(farFrom)} out. A mic a few centimeters from the grille sits in the near field, where the spot it faces on the cone matters more. The next step shows this.`}</Note>
           {inNearField(50, fHz) ? null : <Note>At this low frequency the wide pattern already holds a few centimeters from the cone, so even a close mic hears it spread wide.</Note>}
         </>
       ),
@@ -493,11 +493,11 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
       },
       well: (
         <>
-          <Landing looking="One speaker, face-on" prompt="Tap SPOT and pick one: the center, the dust-cap edge or toward the edge. Each is a place to aim a close mic." />
+          <Landing looking="One speaker, face-on" prompt="Tap SPOT and pick one: the center, the dust-cap edge or a spot toward the edge. Each is a place to aim a close mic." />
           <Card>
             <Point title={SPOT_WORDS[spot].title}>{SPOT_WORDS[spot].text}</Point>
           </Card>
-          <Note>Why: at low frequencies the whole cone moves as one. Higher up the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot a mic faces tilts the balance — the center most often brighter, the edge mellower. A tendency, and speakers vary: check by ear.</Note>
+          <Note>Why: at low frequencies the whole cone moves as one. At higher frequencies the cone flexes, and more of the sound comes from the middle, near the voice coil. Close in, the spot a mic faces tilts the balance — the center most often brighter, the edge mellower. This is a tendency, and speakers vary: check by ear.</Note>
         </>
       ),
     },
@@ -508,7 +508,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
       layout: 'rack',
       rack: {
         render: (w, h) => <LeslieDisplay w={w} h={h} rig={les} view={lView} accessibilityLabel={`The rotary cabinet, ${lView === 'plan' ? 'both rotors from above' : lView === 'inside' ? 'an inside view drawn as a diagram' : 'from the front'}. Speed: ${les.mode === 'fast' ? 'fast' : les.mode === 'slow' ? 'slow' : 'stopped'}. ${rampWords()}`} />,
-        badge: `${les.motion ? TIME_BASES.find((b) => b.id === les.timeBase)!.label : 'Stepped'} · real speeds shown · speed changes drawn as steady ramps · turn direction for illustration only`,
+        badge: `${les.motion ? TIME_BASES.find((b) => b.id === les.timeBase)!.label : 'Stepped'} · the rpm numbers are the real speeds · speed changes drawn as steady ramps · turn direction for illustration only`,
         bezel: [
           { k: 'SPEED', v: les.mode === 'fast' ? 'FAST' : les.mode === 'slow' ? 'SLOW' : 'STOP', sub: les.mode === 'fast' ? 'tremolo' : les.mode === 'slow' ? 'chorale' : 'off', flex: 1 },
           { k: 'HORN', v: `${les.hornRamp.rpm1} rpm`, sub: 'target', flex: 1.1 },
@@ -531,7 +531,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
             ],
           },
           les.motion ? { kind: 'action', id: 'run', label: les.running ? 'PAUSE' : 'RUN', onPress: les.running ? les.pause : les.run, tint: colors.green } : { kind: 'action', id: 'step', label: 'STEP', onPress: les.step, tint: colors.green },
-          { kind: 'options', id: 'time', label: 'TIME', valueLabel: TIME_BASES.find((b) => b.id === les.timeBase)!.label.replace('SLOWED ', '').replace('REAL SPEED', '×1'), selectedId: les.timeBase, onSelect: (id) => les.setTimeBase(id as TimeBaseId), options: TIME_BASES.map((b) => ({ id: b.id, label: b.label, blurb: b.id === 'x1' ? 'The true speed. At fast, the eye cannot follow the horn — the drawing may seem to jump.' : 'Everything slowed together — the turning AND the speed change — so the eye can follow. The numbers stay the true ones.' })) },
+          { kind: 'options', id: 'time', label: 'TIME', valueLabel: TIME_BASES.find((b) => b.id === les.timeBase)!.label.replace('SLOWED ', '').replace('REAL SPEED', '×1'), selectedId: les.timeBase, onSelect: (id) => les.setTimeBase(id as TimeBaseId), options: TIME_BASES.map((b) => ({ id: b.id, label: b.label, blurb: b.id === 'x1' ? 'The true speed. With SPEED on FAST, the eye cannot follow the horn, so the drawing may seem to jump.' : 'Everything is slowed together — the turning AND the speed change — so the eye can follow. The numbers still show the true speeds.' })) },
           {
             kind: 'options',
             id: 'view',
@@ -555,9 +555,9 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
           <Card>
             <Point title="TWO ROTORS, TWO RATES">{rampWords()}</Point>
           </Card>
-          <Note>The horn is light and changes speed in a couple of seconds; the heavier drum takes several. A speed change is part of the performance — when you mic one, listen through slow, fast AND the change between them.</Note>
+          <Note>The horn is light and changes speed in a couple of seconds; the heavier drum takes several. A speed change is part of the performance: when you mic a rotary cabinet, listen through slow, fast AND the change between them.</Note>
           <Note>{`In this cabinet the sound is split at about ${CROSSOVER_HZ} Hz: the highs go up to the horn, the lows down to the woofer and the drum. That is why the upper and lower openings sound different.`}</Note>
-          {les.reachedFast ? <Note tone="ok">The horn reached its fast speed — and the drum followed, more slowly.</Note> : null}
+          {les.reachedFast ? <Note tone="ok">The horn has reached its fast speed. The heavier drum follows more slowly.</Note> : null}
         </>
       ),
     },
@@ -574,7 +574,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
           </Card>
           <Note>A mic on a speaker hears AIR — the speaker, the cabinet and the room. A direct output is a separate electrical signal: it does not carry the speaker, the box or the room, and on some instruments it carries a simulated cabinet instead. Label each as its own source.</Note>
           <Note>This lab never plays a sound and draws no frequency curve for any speaker: how a real cabinet sounds depends on the speaker, the box, the amp and the player.</Note>
-          {!reached || !les.reachedFast ? <Note tone="warn">{`Still to do for this page’s credit: ${!reached ? 'step the cone through to the end' : ''}${!reached && !les.reachedFast ? ', and ' : ''}${!les.reachedFast ? 'take the rotary cabinet to FAST once' : ''}.`}</Note> : null}
+          {!reached || !les.reachedFast ? <Note tone="warn">{`Still to do for this page’s credit: ${!reached ? 'go through all four events of the speaker cone' : ''}${!reached && !les.reachedFast ? ', and ' : ''}${!les.reachedFast ? 'take the rotary cabinet to FAST once' : ''}.`}</Note> : null}
           <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'sound')} answers={answers} onAnswered={onAnswered} />
         </>
       ),
@@ -606,7 +606,7 @@ export function SpkSetting({ lesson, answers, onAnswered }: PageProps) {
       kind: 'LEARN',
       layout: 'rack',
       rack: {
-        render: (w, h) => <SignalChain w={w} h={h} highlight={chainSel} onTap={pickChain} accessibilityLabel={`The signal path: the player, the amplifier, the speaker, the air, the mic and the desk — the air path. Below it, a direct output going straight to the desk: a separate electrical path.${cs ? ` Highlighted: ${cs.label}.` : ''}`} />,
+        render: (w, h) => <SignalChain w={w} h={h} highlight={chainSel} onTap={pickChain} accessibilityLabel={`The signal path: the player, the amplifier, the speaker, the air, the mic and the mixer — the air path. Below it, a direct output going straight to the mixer: a separate electrical path.${cs ? ` Highlighted: ${cs.label}.` : ''}`} />,
         badge: 'Blue = the air a mic hears · amber dashes = a separate electrical path',
         bezel: [
           { k: 'ITEM', v: cs ? cs.short : 'TAP ONE', flex: 1.4 },
@@ -636,7 +636,7 @@ export function SpkSetting({ lesson, answers, onAnswered }: PageProps) {
       },
       well: (
         <>
-          <Landing looking="From the player to the desk" prompt="Tap each link — or step through ITEM. Which path is the air?" />
+          <Landing looking="From the player to the mixer" prompt="Tap each link — or step through ITEM. Which path goes through the air?" />
           {cs ? (
             <Card>
               <Point title={cs.label.toUpperCase()}>{cs.note}</Point>
@@ -662,7 +662,7 @@ export function SpkSetting({ lesson, answers, onAnswered }: PageProps) {
             highlight={sel}
             onTap={(id) => setSel(id)}
             shortOf={(id) => (id === 'sideFill' ? 'SIDE FILL' : shortOf(id))}
-            accessibilityLabel={scene === 'stage' ? `A stage from above: a guitar combo on the backline with its player in front and the guitarist's wedge downstage, a side fill, a drum kit, an organ with its bench and pedals and the rotary cabinet beside it, and the audience and PA.${ps ? ` Highlighted: ${ps.label}.` : ''}` : `A studio room from above: the guitar combo, the organ and the rotary cabinet, no monitors on the floor — each player's headphone mixer, fed from the control room.${ps ? ` Highlighted: ${ps.label}.` : ''}`}
+            accessibilityLabel={scene === 'stage' ? `A stage from above: a guitar combo on the backline with its player in front and the guitarist's wedge downstage, a side fill, a drum kit, an organ with its bench and pedals and the rotary cabinet beside it, and the audience and PA.${ps ? ` Highlighted: ${ps.label}.` : ''}` : `A studio room from above: the guitar combo, the organ and the rotary cabinet. There are no monitors on the floor: each player has a headphone mixer, fed from the control room.${ps ? ` Highlighted: ${ps.label}.` : ''}`}
           />
         ),
         badge: scene === 'stage' ? 'From above · a typical layout · gray dashes = the players’ space, keep clear' : 'From above · a typical studio room',
@@ -731,7 +731,7 @@ export function SpkSetting({ lesson, answers, onAnswered }: PageProps) {
           <Card>
             <Point title="ASK THE PLAYER FIRST">What feeds the cabinet? Which speaker or opening is active? Is there a crossover, a separate sub, or a direct output? How should it sound? Then listen from a safe spot while they play the real passage at its real level.</Point>
             <Point title="WORK WITH THE AMP AS IT IS">The amp’s settings and the speaker are the player’s sound. Mic the cabinet they bring; leave the tone controls to them.</Point>
-            <Point title="A ROTARY CABINET STAYS CLOSED">Plan the stands while it is off. Keep every mic, stand and cable outside, clear of the openings, the vents, the power cord, the organ pedals and the walkways. Never push anything through a louver; never touch connector pins; leave the organ’s cable and any switch on the cabinet alone. Make sure the cabinet stands steady.</Point>
+            <Point title="A ROTARY CABINET STAYS CLOSED">Plan the stands while the cabinet is off. Keep every mic, stand and cable outside, clear of the openings, the vents, the power cord, the organ pedals and the walkways. Never push anything through a louver; never touch connector pins; leave the organ’s cable and any switch on the cabinet alone. Make sure the cabinet stands steady.</Point>
           </Card>
           <Note tone="warn">Protect your hearing at soundcheck. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens. They have nothing to do with a microphone’s maximum SPL rating. Keep levels and repetitions down, and use hearing protection.</Note>
           <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'setting')} answers={answers} onAnswered={onAnswered} />
@@ -745,16 +745,16 @@ export function SpkSetting({ lesson, answers, onAnswered }: PageProps) {
 /* ═══════════════ 4 · MICROPHONES ═══════════════ */
 export function SpkMicrophone(p: PageProps) {
   return GMicrophone(p, {
-    intro: 'No brand is required. Choose by what the job needs: the pattern, the power it needs, its size and how it mounts, and the level it is rated for. Dynamics and condensers are both used on speakers — compare them by ear on the cabinet in front of you.',
+    intro: 'No brand is required. Choose a mic by what the job needs: its pattern, the power it needs, its size, how it mounts, and the level it is rated for. Dynamics and condensers are both used on speakers — compare them by ear on the cabinet in front of you.',
     mountLine: () => 'Mount: a stand in front of the speaker, kept off the grille cloth',
   });
 }
 
 /* ═══════════════ 5 · PLACEMENT ═══════════════ */
 const CAB_AXES: AxisWords = {
-  x: { label: 'OUT FROM THE GRILLE', short: 'OUT', blurb: 'Toward or away from the cabinet (x). Distances are read from the grille.', fmt: (v) => `${fmtLen(Math.abs(v - G))} ${v >= G ? 'in front of' : 'behind'} the grille` },
-  y: { label: 'UP–DOWN', short: 'HEIGHT', blurb: 'Up or down across the speaker (y). Height above the floor is not shown.', fmt: (v) => `${fmtLen(Math.abs(v))} ${v <= 0 ? 'above' : 'below'} the cone axis` },
-  z: { label: 'ACROSS', short: 'ACROSS', blurb: 'Left or right across the speaker (z).', fmt: (v) => `${fmtLen(Math.abs(v))} to the ${v >= 0 ? 'right' : 'left'} of the axis` },
+  x: { label: 'OUT FROM THE GRILLE', short: 'OUT', blurb: 'Toward or away from the cabinet. Distances are read from the grille.', fmt: (v) => `${fmtLen(Math.abs(v - G))} ${v >= G ? 'in front of' : 'behind'} the grille` },
+  y: { label: 'UP–DOWN', short: 'HEIGHT', blurb: 'Up or down across the speaker. Height above the floor is not shown.', fmt: (v) => `${fmtLen(Math.abs(v))} ${v <= 0 ? 'above' : 'below'} the cone axis` },
+  z: { label: 'ACROSS', short: 'ACROSS', blurb: 'Left or right across the speaker.', fmt: (v) => `${fmtLen(Math.abs(v))} to the ${v >= 0 ? 'right' : 'left'} of the axis` },
 };
 const AIM_WORDS = { az: 'Swing the front left or right (seen from above).', el: 'Tilt the front up or down (seen from the side).' };
 
@@ -785,12 +785,12 @@ export function SpkPlacement({ lesson, answers, onAnswered, onInteractive, inter
   const [exStep, setExStep] = useState(0);
   const exShown = ex.shown('A');
   const worked: { title: string; text: string; cell: number }[] = [
-    { title: 'WHERE TO BEGIN', text: `${exZone.label}. After our research, this is one place we suggest you begin with a cabinet — a starting point, not a rule, and not a promise of a sound.`, cell: 3 },
-    { title: 'THE SPEAKER', text: 'In front of the speaker that is really sounding — marked from outside the grille with the amp off or muted. In a cabinet with several, ask which one.', cell: 1 },
+    { title: 'WHERE TO BEGIN', text: `${exZone.label}. After our research, this is one place we suggest you begin with a cabinet — a starting point, not a rule, and not a promise of a certain sound.`, cell: 3 },
+    { title: 'THE SPEAKER', text: 'Put the mic in front of the speaker that is really sounding. Mark that speaker from outside the grille with the amp off or muted. In a cabinet with several, ask which one is active.', cell: 1 },
     { title: 'THE DISTANCE', text: `${exZone.band} The readout measures from the grille cloth to the mic’s FRONT, rounded to ≈ 5 mm.`, cell: 0 },
-    { title: 'ACROSS THE CONE', text: 'Off the cone axis by the dust cap’s radius: aimed at the line where the dust cap meets the cone. The readouts show how far off the axis the mic sits.', cell: 1 },
-    { title: 'THE AIM', text: `Facing the speaker — the lab counts anything within ±${exZone.aim?.maxOffAxis ?? 20}°. Distance, the spot across the cone and the angle are separate things to try.`, cell: 2 },
-    { title: 'CLEARANCE', text: 'Off the grille cloth — never touching it — on a secure stand, the cable routed away from the player’s feet and the walkway. With the amp off or muted while you place it.', cell: 3 },
+    { title: 'ACROSS THE CONE', text: 'The mic sits off the cone axis by the dust cap’s radius, aimed at the line where the dust cap meets the cone. The readouts show how far off the axis the mic sits.', cell: 1 },
+    { title: 'THE AIM', text: `The mic faces the speaker. The lab counts any angle within ±${exZone.aim?.maxOffAxis ?? 20}° as facing it. Distance, the spot across the cone and the angle are separate things to try.`, cell: 2 },
+    { title: 'CLEARANCE', text: 'Keep the mic off the grille cloth, never touching it, on a secure stand. Route the cable away from the player’s feet and the walkway. Keep the amp off or muted while you place the mic.', cell: 3 },
   ];
   const wk = worked[exStep];
   // The piece being read is marked ON THE DRAWING, as in the Placement Studio:
@@ -937,8 +937,8 @@ export function SpkPlacement({ lesson, answers, onAnswered, onInteractive, inter
   const ARR: { id: LeslieArrangement; label: string; blurb: string }[] = [
     { id: 'upper', label: 'ONE MIC, UPPER', blurb: 'One mic outside the upper louvers — when one channel is all there is. The low register may be thin.' },
     { id: 'upperLower', label: 'UPPER + LOWER', blurb: 'One mic at the upper louvers, one at a lower opening: articulation and body. Check the blend in mono.' },
-    { id: 'xyLower', label: 'X/Y UPPER + LOWER', blurb: 'A coincident X/Y pair outside the upper louvers, and one lower mic: steadier in mono.' },
-    { id: 'sidesLower', label: 'TWO SIDES + LOWER', blurb: 'One upper mic at each side, and one lower mic: a wider, moving picture — check it in mono.' },
+    { id: 'xyLower', label: 'X/Y UPPER + LOWER', blurb: 'An X/Y pair (two mics together, angled apart) outside the upper louvers, and one lower mic. Steadier in mono than two side mics.' },
+    { id: 'sidesLower', label: 'TWO SIDES + LOWER', blurb: 'One upper mic at each side, and one lower mic: a wider stereo sound that moves with the horn. Check it in mono.' },
     { id: 'room', label: 'A PAIR FARTHER BACK', blurb: 'In a good, quiet room: a pair about 2 m away for the cabinet and the room together.' },
   ];
   const leslieBezel: BezelItem[] = [
@@ -962,7 +962,7 @@ export function SpkPlacement({ lesson, answers, onAnswered, onInteractive, inter
       kind: 'options',
       id: 'arr',
       label: 'PICKUP',
-      valueLabel: ARR.find((a) => a.id === arr)!.label.slice(0, 10),
+      valueLabel: ({ upper: 'UPPER', upperLower: 'UP + LOW', xyLower: 'X/Y + LOW', sidesLower: 'SIDES+LOW', room: 'FAR PAIR' } as const)[arr],
       selectedId: arr,
       onSelect: (id) => {
         if (power) return;
@@ -1012,11 +1012,11 @@ export function SpkPlacement({ lesson, answers, onAnswered, onInteractive, inter
       },
       well: (
         <>
-          <Landing looking="Worked example · an instrument dynamic · a 1 × 12 cabinet" prompt="Step through how this starting point is read, piece by piece. The lit readout and the mark on the drawing show the piece being read." />
+          <Landing looking="Worked example · an instrument dynamic · a 1 × 12 cabinet" prompt="Use PIECE to read this starting point one piece at a time. The lit readout and the mark on the drawing show the piece being read." />
           <Card>
             <Point title={`${exStep + 1} · ${wk.title}`}>{wk.text}</Point>
           </Card>
-          {exStep === worked.length - 1 ? <Note tone="ok">That is the whole reading: where to begin, the speaker, the distance, across the cone, the aim, clearance. Next you place the mic yourself — then build a rotary cabinet’s pickup.</Note> : null}
+          {exStep === worked.length - 1 ? <Note tone="ok">That is how to read a starting point: where to begin, the speaker, the distance, the spot across the cone, the aim and the clearance. Next you place the mic yourself — then build a rotary cabinet’s pickup.</Note> : null}
         </>
       ),
     },
@@ -1037,12 +1037,12 @@ export function SpkPlacement({ lesson, answers, onAnswered, onInteractive, inter
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
           <Landing looking={`${t.short} · ${cab.label.toLowerCase()}`} prompt="Drag the mic (or use POSITION and AIM; drag the amber ring to turn it). Rest it in two different blue zones — then move it across the cone and away from it, one change at a time." />
           <NowLine text={cabNow(rig, ['A'])} />
-          {shown.blocked ? <Note tone="warn">{`It would touch the ${shown.blocked.label} — the mic stops there. Keep it off the grille cloth.`}</Note> : null}
+          {shown.blocked ? <Note tone="warn">{`The mic would touch the ${shown.blocked.label}, so it stops there. Keep it off the grille cloth.`}</Note> : null}
           {zone ? <ZoneCard z={zone} /> : <Body>{`Not at a suggested starting point. Starting points for this mic: ${available.map((z) => z.label).join('; ')}.`}</Body>}
           <Body>{zoneActivityLine([...visited].map((id) => rig.lesson.zones.find((z) => z.id === id)?.label ?? id))}</Body>
-          {tried ? <Note tone="ok">{`You predicted “${predicted}”. Across the cone at the same distance, the edge most often sounds mellower — and speakers vary, so “it depends on this speaker” is fair too.`}</Note> : null}
-          {cab.kind !== '1x12' ? <Note>The zones sit on the miked speaker (ringed on page 1). Placing a mic between two speakers can give strong phase effects — start on one.</Note> : null}
-          {cab.kind === 'bass410' ? <Note>A bass cabinet: a low-frequency-capable mic with enough headroom, and listen for what the horn adds — one cone may not represent the whole cabinet.</Note> : null}
+          {tried ? <Note tone="ok">{`You predicted “${predicted}”. At the same distance, a mic moved toward the edge of the cone most often sounds mellower. Speakers vary, so “it depends on this speaker” is a fair answer too.`}</Note> : null}
+          {cab.kind !== '1x12' ? <Note>The zones are in front of one speaker: the one with the amber ring on page 1. A mic placed between two speakers can pick up strong phase effects, so start in front of one speaker.</Note> : null}
+          {cab.kind === 'bass410' ? <Note>For a bass cabinet, start with a mic that picks up low frequencies well and has enough headroom. Listen for what the horn adds: one cone may not represent the whole cabinet.</Note> : null}
         </>
       ),
     },
@@ -1062,14 +1062,14 @@ export function SpkPlacement({ lesson, answers, onAnswered, onInteractive, inter
         <>
           <Landing looking={`The rotary cabinet · ${ARR.find((a) => a.id === arr)!.label.toLowerCase()}`} prompt={power ? 'Run it, slow then fast: watch which mic the open bell points at as it turns. Switch the cabinet OFF to move a mic.' : 'With the cabinet OFF, choose a PICKUP and set the DISTANCE. Build an upper-and-lower pickup inside the starting range — then switch it on.'} />
           <Card>
-            <Point title="WHERE WE SUGGEST YOU BEGIN">{`Start about 7.5–30 cm (3–12 in) outside the upper louvers, and the same outside a lower opening. Side mics can sit from a few centimeters to about 30 cm out, just under the top louvers. A pair farther back: about 2 m, in a good room.`}</Point>
+            <Point title="WHERE WE SUGGEST YOU BEGIN">{`Start about 7.5–30 cm (3–12 in) outside the upper louvers, and the same outside a lower opening. Side mics can sit from a few centimeters to about 30 cm out, just under the top louvers. A pair farther back can start about 2 m away, in a good room.`}</Point>
           </Card>
-          <Body>{`Activity: an upper-and-lower pickup built outside, in range, with the cabinet off — ${built ? 'done' : 'not yet'}.`}</Body>
-          {!allIn ? <Note tone="warn">{mics.some((m) => distanceFromCabinet(m) < LESLIE_RANGES.close.min && m.level !== 'room') ? 'Closer than the starting range: keep every mic clear of the openings and the moving air — move it out.' : 'Farther than the starting range: try it closer, from outside.'}</Note> : null}
-          {arr === 'sidesLower' ? <Note>Two side mics hear the horn turn toward one, then the other: a wide, moving picture in stereo that can sound uneven in mono. Check the mono sum through a full turn and a speed change.</Note> : null}
-          {arr === 'xyLower' ? <Note>An X/Y pair: two directional capsules as close together as their mounts allow without touching, angled apart — a steadier mono sum than a spaced pair.</Note> : null}
-          {arr === 'upper' ? <Note>One upper mic carries the horn’s highs; the low register may be thin. Compare the full range and the speed changes.</Note> : null}
-          <Note tone="warn">Never push a mic, cable, finger or tool through a louver, and do not take a panel off. Keep cables off the cabinet and out of the moving air, and do not reach toward it while it runs. A lower mic can catch thumps from the moving air — angle or move it from outside, or try a windscreen if the mic allows.</Note>
+          <Body>{`Activity: build an upper-and-lower pickup outside the cabinet, in range, with the cabinet off — ${built ? 'done' : 'not yet'}.`}</Body>
+          {!allIn ? <Note tone="warn">{mics.some((m) => distanceFromCabinet(m) < LESLIE_RANGES.close.min && m.level !== 'room') ? 'This is closer than the starting range. Set a longer DISTANCE, and keep every mic clear of the openings and the moving air.' : 'This is farther than the starting range. Try a shorter DISTANCE, but keep every mic outside the cabinet.'}</Note> : null}
+          {arr === 'sidesLower' ? <Note>Two side mics hear the horn turn toward one, then the other. In stereo, the sound is wide and moves with the horn. In mono, it can sound uneven. Check the mono sum through a full turn and a speed change.</Note> : null}
+          {arr === 'xyLower' ? <Note>An X/Y pair is two directional mics angled apart, with their capsules as close together as the mounts allow without touching. Its mono sum is steadier than a spaced pair’s.</Note> : null}
+          {arr === 'upper' ? <Note>One upper mic carries the horn’s highs; the low register may be thin. Listen across the full range of notes and through the speed changes.</Note> : null}
+          <Note tone="warn">Never push a mic, cable, finger or tool through a louver, and do not take a panel off. Keep cables off the cabinet and out of the moving air, and do not reach toward the cabinet while it runs. A lower mic can catch thumps from the moving air. If it does, switch the cabinet off, then angle or move the mic from outside, or try a windscreen if the mic allows.</Note>
         </>
       ),
     },
@@ -1080,10 +1080,10 @@ export function SpkPlacement({ lesson, answers, onAnswered, onInteractive, inter
       layout: 'read',
       body: (
         <>
-          <Body>What you just did, in words. After our research, each blue zone is where we suggest you begin, measured from the grille in front of the speaker that is really sounding. They are starting points, not rules: move from there and listen — there is no single right answer, and every speaker and cabinet is different.</Body>
+          <Body>What you just did, in words. After our research, each blue zone is where we suggest you begin, measured from the grille in front of the speaker that is making the sound. They are starting points, not rules: move from there and listen — there is no single right answer, and every speaker and cabinet is different.</Body>
           <Body>Change one thing at a time. Keep the distance and move across the cone — center, dust-cap edge, toward the edge — or keep the spot and move away from the grille. A mic farther back hears more of the cabinet and the room; a mic moved toward the edge most often sounds mellower. Distances are measured to the mic’s FRONT and rounded to ≈ 5 mm.</Body>
           <Body>On a rotary cabinet: start with each mic alone, then add the lower to the upper at a useful level and check the blend in mono — through slow, fast and the change between them.</Body>
-          <Note tone="warn">Clearance comes first: off the grille cloth, the stand steady, the cable away from the player and the walkway; on a rotary cabinet everything outside, with the cabinet off while you place it.</Note>
+          <Note tone="warn">Clearance comes first. Keep the mic off the grille cloth, the stand steady, and the cable away from the player and the walkway. On a rotary cabinet, keep everything outside, and keep the cabinet off while you place the mics.</Note>
         </>
       ),
     },
@@ -1240,17 +1240,17 @@ export function SpkContext({ lesson, answers, onAnswered, onInteractive, interac
       well: live ? (
         <>
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking={`Top view · a mic in front of the speaker · ${wedge.short.toLowerCase()}`} prompt="The monitor stays where the player needs it. Turn the MIC (AIM) or change its PATTERN until the guitarist’s wedge sits in the rejection." />
-          <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? 'done — the wedge sat in a null by your aim or pattern' : 'not yet'}.`}</Body>
+          <Landing looking={`A mic in front of the speaker · ${wedge.short.toLowerCase()}`} prompt="The monitor stays where the player needs it. Turn the MIC (AIM) or change its PATTERN until the guitarist’s wedge sits where the mic rejects the most sound." />
+          <Body>{`Activity: ${interactiveDone.has('wedgeInNull') ? 'done — your aim or pattern put the wedge in a null' : 'not yet'}.`}</Body>
           {wedge.id === 'sideFill' ? <Note tone="warn">{wedge.note}</Note> : null}
-          {isDeepNull(db) ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.</Note> : null}
-          {tried ? (pattern === 'cardioid' ? <Note tone="ok">What you just saw: a cardioid rejects most directly behind (180°) — exactly where a mic facing the cabinet points its back at a downstage wedge.</Note> : <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but OFF the axis — and picks up a little directly behind (${fmtDb(gainDb(pattern, 180))}). With the wedge straight behind, the cardioid suits it better here.`}</Note>) : null}
+          {isDeepNull(db) ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to help you aim the mic, but do not expect silence.</Note> : null}
+          {tried ? (pattern === 'cardioid' ? <Note tone="ok">What you just saw: a cardioid rejects the most sound from directly behind it (180°). When the mic faces the cabinet, its back points at a downstage wedge.</Note> : <Note tone="ok">{`What you just saw: a ${pattern} rejects most at ≈ ${Math.round(nulls[0])}° — toward the rear but off to the sides — and still picks up some sound directly behind (${fmtDb(gainDb(pattern, 180))}). With the wedge straight behind the mic, a cardioid is the better fit here.`}</Note>) : null}
         </>
       ) : (
         <>
-          <Landing looking="Studio · no monitor" prompt="A studio session has no wedge to reject. The decision changes: what is the room worth?" />
+          <Landing looking="Studio · no monitor" prompt="A studio session has no wedge to reject. Now the question is different: how much of the room do you want to hear?" />
           <ScenarioList items={studioCard} answers={answers} onAnswered={onAnswered} />
-          <Note>In a studio you have time to compare positions with the player stopped; a farther mic or a pair can add a useful room. Switch back to LIVE for the monitor exercise.</Note>
+          <Note>In a studio you have time to compare positions, with the player stopping each time you move a mic. A farther mic or a pair can also add useful room sound. Switch back to LIVE for the monitor exercise.</Note>
         </>
       ),
     },
@@ -1261,14 +1261,14 @@ export function SpkContext({ lesson, answers, onAnswered, onInteractive, interac
       layout: 'read',
       body: (
         <>
-          <Body>These are scenario-based comparisons, not restrictions.</Body>
+          <Body>These are examples to compare, not rules.</Body>
           <Card>
-            <Point title="A GUITAR OR BASS CABINET">Studio: a close mic gives isolation in a dense mix; a farther mic can add the cabinet and the room. Live: a close, directional mic is often more controllable — but look at the real PA and monitor positions.</Point>
-            <Point title="A ROTARY CABINET, STUDIO">A farther perspective or a room pair can suit a good room. Keep a close upper-and-lower option if it shares the room with other players, and check the stereo picture in mono — especially for broadcast or a single speaker.</Point>
-            <Point title="A ROTARY CABINET, LIVE">Stable stands outside, usable gain, nothing in the players’ or crew’s way. A mono PA can use one upper and one lower channel; a stereo upper pair is optional. Room mics hear the PA and cut the feedback margin.</Point>
+            <Point title="A GUITAR OR BASS CABINET">Studio: a close mic gives isolation in a dense mix; a farther mic can add more of the cabinet and the room. Live: a close, directional mic is often more controllable — but look at the real PA and monitor positions.</Point>
+            <Point title="A ROTARY CABINET, STUDIO">In a good room, a farther mic or a room pair can work well. Keep a close upper-and-lower pickup as an option if the cabinet shares the room with other players, and check the stereo picture in mono — especially for broadcast or a single speaker.</Point>
+            <Point title="A ROTARY CABINET, LIVE">Use stable stands outside the cabinet, set a usable gain, and keep everything out of the players’ and crew’s way. A mono PA can use one upper and one lower channel; a stereo upper pair is optional. Room mics also hear the PA, so feedback starts at a lower gain.</Point>
             <Point title="WHAT TO SEND">The cabinets are already loud in the room: reinforce only what the audience needs. Let the system operator route the PA, wedges, in-ears and recording separately.</Point>
           </Card>
-          <Note tone="warn">No mic position alone prevents feedback: the monitors and PA, the gain, the room and the open mics all matter. Mic-to-PA feedback is made on purpose only to ring out a system — by its operator, at a controlled level.</Note>
+          <Note tone="warn">No mic position alone prevents feedback: the monitors and PA, the gain, the room and the open mics all matter. Mic-to-PA feedback is made on purpose only to ring out a system (to find the frequencies that feed back and turn them down), and only by the system’s operator, at a controlled level.</Note>
         </>
       ),
     },
@@ -1418,7 +1418,7 @@ export function SpkTwoMic({ lesson, answers, onAnswered, onInteractive, interact
     const t = deltaTms(dm);
     const eq = Math.abs(dm) < EQUAL_PATH_MM;
     const f1 = eq ? null : notchesHz(t, sEff, 20000, 4)[sEff === 1 ? 0 : 1] ?? null;
-    return `Simplified sum of the front and rear mics: ${eq ? 'no path difference' : `path difference ${fmtLen(Math.abs(dm))}, delay ${fmtMs(t)}`}; the rear polarity switch is ${B.polarity === 1 ? 'normal, so the sum is opposed' : 'inverted, so the sum is in step'}${f1 ? `; first notch about ${fmtHz(f1)}` : ''}.`;
+    return `Simplified sum of the front and rear mics: ${eq ? 'no path difference' : `path difference ${fmtLen(Math.abs(dm))}, delay ${fmtMs(t)}`}; the rear polarity switch is ${B.polarity === 1 ? 'normal, so the two mic signals are opposed' : 'inverted, so the two mic signals are in step'}${f1 ? `; first notch about ${fmtHz(f1)}` : ''}.`;
   };
   const pred = lesson.predictions.twoMic;
   const tick = (on: boolean) => (on ? '✓' : '○');
@@ -1440,13 +1440,13 @@ export function SpkTwoMic({ lesson, answers, onAnswered, onInteractive, interact
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
           <Landing looking="An open-backed 1 × 12 · mic A in front, mic B behind" prompt="Flip REAR POLARITY both ways, then move a mic. Watch which readout each action changes." />
           <Text style={styles.activity} accessibilityLabel={`Activity: polarity to minus ${flips.toInv ? 'done' : 'not yet'}, back to plus ${flips.toNorm ? 'done' : 'not yet'}, mic moved ${moved ? 'done' : 'not yet'}.`}>
-            {`Activity: polarity → − ${tick(flips.toInv)} · back to + ${tick(flips.toNorm)} · mic moved ${tick(moved)}`}
+            {`Activity: polarity to − ${tick(flips.toInv)} · back to + ${tick(flips.toNorm)} · mic moved ${tick(moved)}`}
           </Text>
           <NowLine text={cabNow(rig, ['A', 'B'])} />
           <View onLayout={(e) => setWellW(Math.round(e.nativeEvent.layout.width))}>{wellW > 0 ? <LivePairComb rig={rig} sFront={sFront} sBack={sBack} patA={A.pattern} patB={B.pattern} sEff={sEff} w={wellW} h={150} labelFor={combLabelFor} /> : null}</View>
-          <Body>{B.polarity === 1 ? 'With the rear switch at +, the two arrive OPPOSED: the back of the cone is the same motion, inverted. The lows cancel most — thin.' : 'With the rear switch at −, the inversion is undone: the two arrive in step, and only the delay is left — its notches sit higher up.'}</Body>
-          {predicted != null && (flips.toInv || flips.toNorm) ? <Note tone="ok">{`You predicted “${predicted}”. Δt did not change when you flipped polarity — only moving a mic changes it. Polarity flips the sign: the notches and peaks swap places, but the delay stays.`}</Note> : null}
-          <Note tone="warn">Each mic really hears its own side of the cone AND the room, so this graph shows only the shared part, not what the pair will sound like. Judge it by ear, in mono, at matched levels.</Note>
+          <Body>{B.polarity === 1 ? 'With the rear switch at +, the two mics’ signals arrive OPPOSED: the back of the cone makes the same motion, inverted. The lows cancel most, so the sum sounds thin.' : 'With the rear switch at −, the inversion is undone: the two mics’ signals arrive in step and the lows stop canceling. Only the delay is left, and its notches sit above the lows.'}</Body>
+          {predicted != null && (flips.toInv || flips.toNorm) ? <Note tone="ok">{`You predicted “${predicted}”. The delay did not change when you flipped polarity — only moving a mic changes it. Flipping polarity turns the signal upside down: the notches and peaks swap places, but the delay stays.`}</Note> : null}
+          <Note tone="warn">In real life, each mic hears its own side of the cone AND the room. This graph shows only the part the two mics share, not what the pair will sound like. Judge it by ear, in mono, at matched levels.</Note>
         </>
       ),
     },
@@ -1458,11 +1458,11 @@ export function SpkTwoMic({ lesson, answers, onAnswered, onInteractive, interact
       body: (
         <>
           <Card>
-            <Point title="UPPER + LOWER">Start with each mic alone. Add the lower to the upper at a musically useful level, then check that the low register and the organ’s articulation stay clear — in mono, through slow, fast and the change.</Point>
-            <Point title="AN X/Y PAIR">Directional capsules as close to coincident as their mounts safely allow, without touching, angled for the louvers you want to cover. The arrivals line up, so the mono sum stays steadier.</Point>
-            <Point title="SPACED SIDE MICS">As the horn turns it faces one mic, then the other: a larger, more moving picture in stereo — and time differences and room pickup that can color the mono sum. Listen through a whole rotation.</Point>
+            <Point title="UPPER + LOWER">Start with each mic alone. Add the lower to the upper at a musically useful level, then check that the low register and the organ’s articulation stay clear. Listen in mono: at the slow speed, at the fast speed and while it changes between them.</Point>
+            <Point title="AN X/Y PAIR">Set two directional mics with their capsules as close together (coincident) as the mounts safely allow, without touching. Angle them toward the louvers you want to cover. The arrivals line up, so the mono sum stays steadier than with spaced mics.</Point>
+            <Point title="SPACED SIDE MICS">As the horn turns, it faces one mic, then the other. In stereo the sound is wider and moves more, but time differences and room pickup can color the mono sum. Listen through a whole rotation.</Point>
           </Card>
-          <Note>A polarity flip is a diagnostic, not a general repair for different arrival times. Panning is a separate decision from the pickup: the lower channel is often centered, but the balance depends on the arrangement.</Note>
+          <Note>Flipping polarity is a way to test a pair, not a general fix for different arrival times. Panning is a separate choice from where the mics go: the lower channel is often centered, but the balance depends on the arrangement.</Note>
         </>
       ),
     },
@@ -1484,8 +1484,8 @@ export function SpkPractice(p: PageProps) {
     gainId: 'spk.prac.gain',
     secondId: 'spk.prac.3',
     mixIds: ['spk.mix.1', 'spk.mix.2', 'spk.mix.3'],
-    mixIntro: 'Three cards from earlier modules, mixed: a reference surface, what to send live, and polarity versus delay.',
-    sheetNote: 'For a real amp or cabinet, with the player’s agreement and the amp off or muted while anything moves. Write tendencies in words — what you heard, not a promised result.',
+    mixIntro: 'Three cards from earlier modules, mixed: where to measure from, what to send live, and polarity versus delay.',
+    sheetNote: 'Use this sheet with a real amp or cabinet. Get the player’s agreement first, and keep the amp off or muted while anything is being moved. Write down what you heard in your own words. Treat it as a tendency, not a promised result.',
   });
 }
 

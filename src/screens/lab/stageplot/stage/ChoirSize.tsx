@@ -17,7 +17,7 @@ export function ChoirSize({ value, onChange, mics }: { value: SpChoir; onChange:
   const lay = spChoirLayout(value);
   const want = spChoirMics(lay);
   const rows: RowsValue = value.rows === 'auto' ? 'auto' : (String(value.rows) as RowsValue);
-  const micLine = mics == null ? `Area microphones for this choir: about ${want}.` : mics === 0 ? `Area microphones for this choir: about ${want}. Its source has none yet.` : `Area microphones for this choir: about ${want}. Its source has ${mics}.`;
+  const micLine = mics == null ? `Area microphones for this choir: about ${want}.` : mics === 0 ? `Area microphones for this choir: about ${want}. Its source in the input list has none yet.` : `Area microphones for this choir: about ${want}. Its source in the input list has ${mics} now.`;
   return (
     <View style={styles.wrap}>
       <NumberField label={`Singers (${SP_CHOIR_MIN} to ${SP_CHOIR_MAX})`} value={value.singers} min={SP_CHOIR_MIN} max={SP_CHOIR_MAX} onCommit={(n) => (n != null ? onChange({ ...value, singers: n }) : undefined)} width="half" />
@@ -32,7 +32,7 @@ export function ChoirSize({ value, onChange, mics }: { value: SpChoir; onChange:
           { value: '4', label: '4' },
         ]}
         onChange={(v) => onChange({ ...value, rows: v === 'auto' ? 'auto' : Number(v) })}
-        hint="One row stands on the floor. Two, three or four rows stand on choral riser units, 6 ft (1.83 m) wide with steps 18 in (0.46 m) deep, in window spacing: each singer stands in a gap of the row in front."
+        hint="One row stands on the floor. Two, three or four rows stand on choral riser units, 6 ft (1.83 m) wide with steps 18 in (0.46 m) deep, in window spacing: singers stand behind the gaps between the singers in the row in front."
       />
       <Text style={styles.line}>{`${spChoirWords(value)}.`}</Text>
       <Text style={styles.line}>{micLine}</Text>

@@ -22,7 +22,7 @@ import type { EwGuide } from '../ewWalk';
 /** pages/electronicsGuides.ts EW_END_NEXT and EW_FREE_PLAY, word for word (the test pins the match). Copied, not
  *  imported (an import back would be a cycle once the lead registers GUIDE_03). */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   r1k: { rule: { param: 'load', eq: 'r_1k' }, hint: 'First, with POWER OFF, tap LOAD and pick 1 kΩ.' },
@@ -97,7 +97,7 @@ export const GUIDE_03: EwGuide = {
     seeing: [
       'Along the top, the supply’s face: SET 12 V, the CV and CC lamps, the LIMIT knob, the output posts and OUTPUT.',
       'CIRCUIT: the bench supply wired to the resistor R1, labeled with its value and its rating, with arrows while current flows.',
-      'COLOR BANDS: the same resistor close up at its real size, each band named in words.',
+      'COLOR BANDS: the same resistor close up, in its real proportions, with each band named in words.',
       'The readouts: MODE, V, I, P and RATING.',
     ],
     control: [

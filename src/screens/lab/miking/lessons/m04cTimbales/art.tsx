@@ -114,7 +114,7 @@ export function timbaleLabels(view: ViewId, variant: VariantId): ArtLabel[] {
       // pointed at the empty glass beside the drum); the 14 in is right behind
       // the 15 in, so its leader lands on the 15 in's shell.
       { id: 'large', text: '15 IN (IN FRONT)', short: '15 IN', u: LARGE.R + 30, v: top - 26, align: 'left', at: { u: LARGE.R + LARGE.rim.t - 4, v: top + 6 } },
-      { id: 'small', text: '14 IN BEHIND IT', short: '14 IN', u: LARGE.R + 30, v: top + 60, align: 'left', tone: 'muted', at: { u: LARGE.R * 0.35, v: (LARGE.headY + LARGE.bottomY) / 2 } },
+      { id: 'small', text: '14 IN (BEHIND)', short: '14 IN', u: LARGE.R + 30, v: top + 60, align: 'left', tone: 'muted', at: { u: LARGE.R * 0.35, v: (LARGE.headY + LARGE.bottomY) / 2 } },
       { id: 'shell', text: 'BRASS SHELL', short: 'SHELL', u: LARGE.R + 30, v: LARGE.bottomY + 4, align: 'left', tone: 'muted', at: { u: LARGE.R * 0.75, v: LARGE.bottomY - 30 } },
       { id: 'stand', text: 'STAND', u: 60, v: -420, align: 'left', tone: 'muted', at: { u: 0, v: -420 } },
       { id: 'player', text: '← PLAYER', u: TIMB_MODEL.views.side!.u0 + 20, v: top - 26, align: 'left', tone: 'muted', point: { u: TIMB_MODEL.views.side!.u0 - 6000, v: top - 26 } },

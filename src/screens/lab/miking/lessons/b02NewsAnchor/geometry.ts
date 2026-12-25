@@ -102,7 +102,7 @@ export const PA_C = v3(2200, SEATED_FLOOR - 1700, -1600);
 
 export const B02_VARIANTS: Variant[] = [
   { id: 'close', label: 'CLOSE', blurb: 'Close on the anchor: the camera 2.6 m in front, head and shoulders; the guest beside them, out of the picture.', phrase: 'close on the anchor' },
-  { id: 'twoShot', label: 'TWO-SHOT', blurb: 'The two-shot: the same camera wider, the anchor and the guest both in the picture — the frame’s top higher, the boom farther away.', phrase: 'in a two-shot' },
+  { id: 'twoShot', label: 'TWO-SHOT', blurb: 'The two-shot: the same camera with a wider view, the anchor and the guest both in the picture. The top of the frame is higher, so the boom is farther away.', phrase: 'in a two-shot' },
   { id: 'public', label: 'PUBLIC', blurb: 'A public interview: the two-shot, an audience in front, a PA at the stage’s front corner on the anchor’s left.', phrase: 'a public interview with a PA' },
 ];
 
@@ -117,12 +117,12 @@ const voiceG = talkerVoice(GUEST, IDS_G);
 
 const parts: Part[] = [
   ...talkerParts(ANCHOR, IDS_A, { who: 'the anchor', mouthRole: 'Where the anchor’s voice leaves — almost all of it. Every distance here is measured from the lips to the front of the mic.', headRole: 'The head turns to the camera, to the guest and down to the script: a chest mic stays put, a boom or a desk mic stays where it is — only the mouth moves.', chestRole: 'A lav clips here, over the breastbone, with the anchor’s agreement and wardrobe’s — on a firm edge, clear of the jacket’s movement.' }),
-  ...talkerParts(GUEST, IDS_G, { who: 'the guest', headRole: 'Beside the anchor, on their own lav: their voice reaches the anchor’s mics too — later and lower.' }),
-  { id: 'bc.desk', label: 'the anchor desk', short: 'desk', role: 'A hard top under the mouths: it reflects the voice back up into a raised desk mic. Papers, a keyboard and taps travel through it. A boundary mic lies on it.', solid: { kind: 'box', ...DESK }, prov: DD },
+  ...talkerParts(GUEST, IDS_G, { who: 'the guest', headRole: 'Beside the anchor, on their own lav: their voice reaches the anchor’s mics too — later and quieter.' }),
+  { id: 'bc.desk', label: 'the anchor desk', short: 'desk', role: 'A hard top under the mouths: it reflects the voice back up into a raised desk mic. Sounds from papers, a keyboard and taps travel through it. A boundary mic lies on it.', solid: { kind: 'box', ...DESK }, prov: DD },
   { id: 'b2.base', label: 'the gooseneck’s base', short: 'base', role: 'A weighted base on the desk, away from the papers and the hands, so taps stay out of the neck.', prov: DD },
   { id: 'bc.camera', label: 'the camera', short: 'camera', role: 'Its widest frame decides how close a boom may come. A desk mic is in the picture; a hidden lav is not.', solid: { kind: 'box', ...cameraBody(CAM_CLOSE) }, prov: DD },
   { id: 'b2.stand', mark: { as: ['b2.base'] }, label: 'the boom stand', short: 'boom stand', role: 'A fixed stand with a level arm, for a seated talker who stays put: set up and secured by trained crew before anyone sits beneath it, out of every frame and light.', prov: DD },
-  { id: 'b2.pa', label: 'the PA loudspeaker', short: 'PA', role: 'A public interview: it faces the audience, but every open mic on the set hears its back and side.', variants: ['public'], prov: DD },
+  { id: 'b2.pa', label: 'the PA loudspeaker', short: 'PA', role: 'In a public interview it faces the audience, but sound from its back and side still reaches every open mic on the set.', variants: ['public'], prov: DD },
   REACH_PART,
 ];
 

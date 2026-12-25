@@ -45,7 +45,7 @@ export function outstandingRows(cleared: ReadonlySet<string>): LeftRow[] {
     const missing = LESSON_UNITS[l.id].filter((u) => !cleared.has(u));
     if (missing.length === 0) return;
     let detail = 'Knowledge check not yet solved';
-    if (l.id === 'l10_tester') detail = 'Bench not yet cleared — name each fault, decide each cable';
+    if (l.id === 'l10_tester') detail = 'Bench not yet cleared — name each fault, then decide what happens to each cable';
     else if (l.id === 'l11_challenge') {
       const left = [
         missing.includes(CHALLENGE_A_UNIT) ? 'Show A (live show)' : null,
@@ -174,7 +174,7 @@ export function Lesson12Body() {
       <Eyebrow text={`GENERAL · ${generalSolved} SOLVED`} />
       <Text style={s.body}>
         Identification, routing, construction, balanced vs unbalanced, levels, protocols, inspection, troubleshooting,
-        contact roles and look-alikes — everything the lab taught. Wrong picks stay open; keep trying until each one is
+        contact roles and look-alikes — everything the lab taught. If a pick is wrong, try again. Keep going until every question is
         solved.
       </Text>
       {FINAL_QUESTIONS.map((q) => (

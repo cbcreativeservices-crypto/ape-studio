@@ -20,7 +20,7 @@ const generic = src('WP-MIC', 'a superposition of an omnidirectional (pressure) 
 export const MALLET_MIC_TYPES: Record<string, MicType> = {
   mlSdc: {
     id: 'mlSdc',
-    label: 'Small-diaphragm condenser (pencil), cardioid',
+    label: 'Small-diaphragm condenser (pencil)',
     short: 'CONDENSER',
     transducer: 'condenser',
     address: 'end',

@@ -87,12 +87,12 @@ const WORDS = (design: FluteDesign): WindPartWords => ({
         : design === 'wooden'
           ? 'The body: a grenadilla (dark wood) tube with the modern keywork — padded cups, often with five open-hole rings, over tone holes sized like a metal flute’s.'
           : 'The body: the tone holes under padded cups (often five with open-hole rings), worked by both hands. Which hole is open first sets the note.',
-    foot: 'The foot joint, under the right little finger: the lowest keys, and the open end — where the lowest notes, every hole closed, also leave.',
+    foot: 'The foot joint, under the right little finger: the lowest keys, and the open end, where the sound of the lowest notes also leaves when every hole is closed.',
   },
   keys:
     design === 'simple'
-      ? 'Six open finger holes and a few keys. As the player fingers each note, the first open hole moves — and much of the sound leaves there, with the embouchure hole.'
-      : 'About sixteen tone holes under cups and rings. As the player fingers each note, the first open hole moves — and much of the sound leaves there, with the embouchure hole.',
+      ? 'Six open finger holes and a few keys. As the player fingers each note, the first open hole moves. Much of the sound leaves from that hole and from the embouchure hole.'
+      : 'About sixteen tone holes under cups and rings. As the player fingers each note, the first open hole moves. Much of the sound leaves from that hole and from the embouchure hole.',
   exciter: { label: 'lip plate and embouchure hole', short: 'embouchure', role: 'The player’s air jet crosses the embouchure hole and strikes its far edge. The hole radiates sound for every note — and the air jet blows straight out past it.' },
   hands: 'The left hand near the head end, palm toward the player; the right hand farther out; both thumbs under. Nothing may sit in the fingers’ way.',
   player: 'The flutist, standing. The flute extends sideways to the right and moves with the head and the breath — leave room.',
@@ -112,7 +112,7 @@ function model(design: FluteDesign): InstrumentModel {
     rims: rims(),
     regions: windRegions(Lt, {
       holes: 'Much of each note leaves from the first open hole, which moves along the flute as the fingering changes.',
-      end: 'The open foot: the lowest notes — every hole closed — leave here too.',
+      end: 'The open foot: with every hole closed, the lowest notes leave here too.',
       exciter: 'The embouchure hole radiates for every note — and the air jet’s breath noise starts here.',
     }),
     variants: [

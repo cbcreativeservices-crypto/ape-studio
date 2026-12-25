@@ -33,10 +33,10 @@ import { channelRoute, connect, hotPatchSpeakers, JACK_NAMES, LEVELS, type Booth
 import { peakShort, useBoothKit } from './shared';
 
 const TERMS = [
-  { term: 'Line level', def: 'The everyday level between audio devices — players, mixers, interfaces. Consumer gear works around −10 dBV (about 0.3 V), professional gear around +4 dBu (about 1.2 V); dBu and dBV are voltages in the cable (0 dBu is 0.775 V, 0 dBV is 1 V), not loudness in the room and not the digital dBFS of a meter.' },
+  { term: 'Line level', def: 'The everyday level between audio devices — players, mixers, interfaces. Consumer gear works around −10 dBV (about 0.3 V), professional gear around +4 dBu (about 1.2 V); dBu and dBV measure the voltage in the cable (0 dBu is 0.775 V, 0 dBV is 1 V). They do not measure loudness in the room, and they are not the dBFS of a digital meter.' },
   { term: 'Phono level', def: 'The tiny signal straight from a turntable’s cartridge — a few thousandths of a volt. Records are also cut with the bass turned down and the treble up (the RIAA curve), so a PHONO input adds about 36 dB and undoes that curve. Without it a record is quiet, thin and bright.' },
   { term: 'Mic level', def: 'A microphone’s signal: around phono level or a little lower — about 1–3 thousandths of a volt for close speech, far more for a shout — so a mic input adds roughly 40–60 dB of gain.' },
-  { term: 'Balanced (mono)', def: 'One channel on three conductors (XLR, or a TRS jack used this way): two signal wires and a shield. The input takes the DIFFERENCE between the two wires, so hum picked up equally on both cancels. A stereo feed needs TWO balanced cables — and a stereo headphone TRS is the same plug shape doing a different job.' },
+  { term: 'Balanced (mono)', def: 'One channel on three conductors (XLR, or a TRS jack used this way): two signal wires and a shield. The input takes the DIFFERENCE between the two wires, so hum that both wires pick up equally cancels out. A stereo feed needs TWO balanced cables — and a stereo headphone TRS is the same plug shape doing a different job.' },
 ] as const;
 
 /* ── the rear stack (geometry/dressGeometry: pure, tested) ──────────── */
@@ -167,12 +167,12 @@ const SOCKETS: Sock[] = [
   { id: 'lan', label: 'LINK (LAN)', short: 'LAN', blurb: 'Network DATA both ways. A linked-player network shares track lists and timing — it carries NO audio to the mixer, so the RCA pair is still needed.', box: (s) => (s === 'A' ? { x: PLAYER_REAR_JACKS.lan.x - 11, y: PLAYER_REAR_JACKS.lan.y - 10, w: 22, h: 20 } : null) },
   { id: 'usb', label: 'USB', short: 'USB', blurb: 'DATA to and from a computer. It can carry control messages (knob and button moves), files and, on some devices, audio — it depends on the device and its software.', box: (s) => (s === 'A' ? { x: PLAYER_REAR_JACKS.usb.x - 9, y: PLAYER_REAR_JACKS.usb.y - 9, w: 18, h: 18 } : null) },
   { id: 'ac', label: 'AC IN', short: 'AC', blurb: 'AC POWER in (the IEC inlet). Not a signal at all — keep power cords apart from audio cables where you can.', box: (s) => (s === 'A' ? { x: PLAYER_REAR_JACKS.ac.x - 15, y: PLAYER_REAR_JACKS.ac.y - 11, w: 30, h: 22 } : { x: S3.ttX + TT_REAR_JACKS.ac.x - 15, y: TT_REAR_JACKS.ac.y - 3, w: 30, h: 22 }) },
-  { id: 'preamp', label: 'PHONO/LINE SWITCH', short: 'SWITCH', blurb: 'On a turntable with its own preamp: PHONO sends the raw cartridge signal (it needs a PHONO input); LINE switches the preamp on (it needs a LINE input). Use exactly one phono stage, the turntable’s or the mixer’s: not both, and not neither.', box: (s) => (s === 'TT' ? { x: S3.ttX + TT_REAR_JACKS.preamp.x - 14, y: TT_REAR_JACKS.preamp.y - 4, w: 28, h: 22 } : null) },
-  { id: 'line', label: 'CH1 LINE IN', short: 'LINE IN', blurb: 'An INPUT at line level, stereo on an RCA pair. Players, interfaces, a turntable with its preamp ON.', box: () => ({ x: mixJack('ch1.line.L').x - 9, y: mixJack('ch1.line.L').y - 9, w: 18, h: 42 }) },
+  { id: 'preamp', label: 'PHONO/LINE SWITCH', short: 'SWITCH', blurb: 'On a turntable with its own preamp: PHONO sends the raw cartridge signal (it needs a PHONO input); LINE switches the preamp on (it needs a LINE input). Use exactly one preamp (also called a phono stage): the turntable’s or the mixer’s. Never use both, and never leave both out.', box: (s) => (s === 'TT' ? { x: S3.ttX + TT_REAR_JACKS.preamp.x - 14, y: TT_REAR_JACKS.preamp.y - 4, w: 28, h: 22 } : null) },
+  { id: 'line', label: 'CH1 LINE IN', short: 'LINE IN', blurb: 'An INPUT at line level, stereo on an RCA pair. Use it for players, interfaces, or a turntable with its preamp ON.', box: () => ({ x: mixJack('ch1.line.L').x - 9, y: mixJack('ch1.line.L').y - 9, w: 18, h: 42 }) },
   { id: 'phono', label: 'CH1 PHONO IN', short: 'PHONO', blurb: 'An INPUT for a raw turntable cartridge: on this lab’s mixer it adds about 36 dB of gain and undoes the record’s RIAA curve. A line-level source here overloads it.', box: () => ({ x: mixJack('ch1.phono.L').x - 9, y: mixJack('ch1.phono.L').y - 9, w: 18, h: 42 }) },
   { id: 'gnd', label: 'GND POST', short: 'GND', blurb: 'Where a turntable’s thin ground wire goes (a SIGNAL ground, against hum). It is not the safety ground, and nothing replaces that.', box: () => ring(mixJack('gnd'), 9) },
   { id: 'master', label: 'MASTER OUT (XLR)', short: 'MASTER', blurb: 'On this lab’s mixer: OUTPUTS, balanced, line level, one XLR per side, left and right. Each is a MONO balanced channel — a stereo feed is two cables.', box: () => ({ x: Math.min(mixJack('master.L').x, mixJack('master.R').x) - 14, y: mixJack('master.L').y - 14, w: Math.abs(mixJack('master.R').x - mixJack('master.L').x) + 28, h: 28 }) },
-  { id: 'booth', label: 'BOOTH OUT (TRS)', short: 'BOOTH', blurb: 'On this lab’s mixer: OUTPUTS, balanced, line level, on 6.35 mm TRS jacks — each TRS is ONE mono channel (L or R). The same plug shape as stereo headphones, a different job. Some mixers put the booth out on RCA or unbalanced jacks: read the panel.', box: () => ({ x: mixJack('booth.L').x - 10, y: mixJack('booth.L').y - 10, w: 20, h: mixJack('booth.R').y - mixJack('booth.L').y + 20 }) },
+  { id: 'booth', label: 'BOOTH OUT (TRS)', short: 'BOOTH', blurb: 'On this lab’s mixer: OUTPUTS, balanced, line level, on 6.35 mm TRS jacks — each TRS is ONE mono channel (L or R). The plug has the same shape as a stereo headphone plug, but it does a different job. Some mixers put the booth out on RCA or unbalanced jacks: read the panel.', box: () => ({ x: mixJack('booth.L').x - 10, y: mixJack('booth.L').y - 10, w: 20, h: mixJack('booth.R').y - mixJack('booth.L').y + 20 }) },
 ];
 
 /** Find-the-socket questions (learning review p03 #3): answered by picking
@@ -180,7 +180,7 @@ const SOCKETS: Sock[] = [
 const FINDS: { ask: string; bezel: string; ids: readonly string[]; why: string }[] = [
   { ask: 'Which socket sends the mix to the PA?', bezel: 'MIX → PA', ids: ['master'], why: 'MASTER OUT: one balanced XLR per side, to the PA speakers.' },
   { ask: 'Which socket carries no audio at all?', bezel: 'NO AUDIO', ids: ['ac', 'lan'], why: 'AC power (AC IN) and the player link (LAN) carry no sound to the mixer.' },
-  { ask: 'Where does a raw turntable go?', bezel: 'RAW TT', ids: ['phono'], why: 'CH1 PHONO IN: about 36 dB of gain and the RIAA curve undone.' },
+  { ask: 'Which socket takes the raw signal from a turntable?', bezel: 'RAW TT', ids: ['phono'], why: 'CH1 PHONO IN: about 36 dB of gain and the RIAA curve undone.' },
 ];
 
 export const GOALS_CONNECT = ['Find three sockets by their job', 'Deck A into CH1 LINE, both sides', 'Hear one side go missing', 'Raw turntable into PHONO', 'Fix the thin, quiet record', 'Pass the check'] as const;
@@ -298,6 +298,8 @@ function PageConnect({ ctx }: { ctx: PageCtx }) {
   const selPair: 'line' | 'phono' | null = booth.ch[1].input === 'LINE' ? 'line' : booth.ch[1].input === 'PHONO' ? 'phono' : null;
   const peak = last ? Math.max(...Array.from(last.raw.ch1)) : null;
   const sideWord = (s: typeof route.L) => (s ? `${s.source === 'TT' ? 'TT' : 'DECK ' + s.source} ${s.side}` : '—');
+  // the same thing in words, for a screen reader
+  const sideSay = (s: typeof route.L) => (s ? `the ${s.side === 'L' ? 'left' : 'right'} side of ${s.source === 'TT' ? 'the turntable' : 'deck ' + s.source}` : 'nothing');
   // the leads (and the ground wire) are obstacles too: no word sits on a cable
   const leadBoxes: Box[] = [];
   for (const l of [lane3(src, 'L', runs[0].plugged ? (booth.plugs[runs[0].id as PlugId] as JackId) : null), lane3(src, 'R', runs[1].plugged ? (booth.plugs[runs[1].id as PlugId] as JackId) : null), ...(src === 'TT' ? [groundLane3()] : [])]) {
@@ -318,7 +320,7 @@ function PageConnect({ ctx }: { ctx: PageCtx }) {
         h={h}
         frame={FRAME}
         motion={motion}
-        a11y={`The back of ${src === 'A' ? 'deck A' : 'the turntable'} above the back of the mixer, with the source's white and red RCA plugs.${parked.length ? ` ${otherName === 'DECK A' ? 'Deck A' : 'The turntable'} is still plugged into ${parked.map((q) => q.jack.replace('ch1.', 'channel 1 ').replace('.', ' ')).join(' and ')}.` : ''} Channel 1 left hears ${sideWord(route.L)}, right hears ${sideWord(route.R)}; input selector ${booth.ch[1].input}.`}
+        a11y={`The back of ${src === 'A' ? 'deck A' : 'the turntable'} above the back of the mixer, with the source's white and red RCA plugs.${parked.length ? ` ${otherName === 'DECK A' ? 'Deck A' : 'The turntable'} is still plugged into ${parked.map((q) => q.jack.replace('ch1.', 'channel 1 ').replace('.', ' ')).join(' and ')}.` : ''} Channel 1 left hears ${sideSay(route.L)}, right hears ${sideSay(route.R)}; input selector ${booth.ch[1].input}.`}
         // labels keep OFF both panels (they sit in the gap or the margins,
         // with a leader) and prefer the space clear of the leads
         obstacles={[srcBox3(src), { x: S3.mix.x, y: S3.mix.y, w: MIXER_REAR.w, h: MIXER_REAR.h }, ...leadBoxes]}
@@ -363,8 +365,8 @@ function PageConnect({ ctx }: { ctx: PageCtx }) {
         render: stage,
         bezel: [
           find < FINDS.length ? { k: 'FIND', v: FINDS[find].bezel, tint: findMsg && !findMsg.ok ? '#ff8a7e' : colors.amber } : { k: 'CH1 INPUT', v: booth.ch[1].input, tint: colors.amber },
-          { k: 'CH1 L GETS', kNarrow: 'CH1 L', vA11y: `channel 1 left gets ${sideWord(route.L)}`, v: sideWord(route.L), tint: route.L ? colors.green : colors.textSub },
-          { k: 'CH1 R GETS', kNarrow: 'CH1 R', vA11y: `channel 1 right gets ${sideWord(route.R)}`, v: sideWord(route.R), tint: route.R ? colors.green : colors.textSub },
+          { k: 'CH1 L GETS', kNarrow: 'CH1 L', vA11y: `channel 1 left gets ${sideSay(route.L)}`, v: sideWord(route.L), tint: route.L ? colors.green : colors.textSub },
+          { k: 'CH1 R GETS', kNarrow: 'CH1 R', vA11y: `channel 1 right gets ${sideSay(route.R)}`, v: sideWord(route.R), tint: route.R ? colors.green : colors.textSub },
           peakShort('CH1 PEAK', peak == null ? null : peak <= -59.9 ? -Infinity : peak),
         ],
         params: [
@@ -449,11 +451,11 @@ function PageConnect({ ctx }: { ctx: PageCtx }) {
         <P>Open PLAY, start deck A and watch CH1 L GETS and CH1 R GETS (what channel 1’s left and right inputs get) on the readout strip. Pull the red plug: the right side of the crowd’s sound disappears, and the cable stops glowing.</P>
         <Note tone="safety">The lab keeps this quiet. On a real system, pull the channel fader (or the MASTER) down before you plug or unplug any audio cable — a half-inserted RCA plug buzzes loudly through the PA.</Note>
         <P>The green outline on the mixer’s back is the pair the CH1 INPUT selector is listening to; the other pair is dimmed.</P>
-        <P>Switch SOURCE to the TURNTABLE with its switch on PHONO. Into a LINE input it is tiny and thin; into PHONO (with the selector on PHONO) it is full and even.</P>
-        <Note>A line-level player plugged into PHONO is the opposite mistake: the phono stage overloads before the TRIM — turning the trim down cannot fix it.</Note>
+        <P>Switch SOURCE to the TURNTABLE with its switch on PHONO. Into a LINE input the record sounds quiet and thin; into PHONO (with the selector on PHONO) it sounds full and even.</P>
+        <Note>A line-level player plugged into PHONO is the opposite mistake: the phono stage overloads before the signal reaches the TRIM (the channel’s gain knob), so turning the TRIM down cannot fix it.</Note>
       </Step>
       <Step n={4}>
-        <Do>Find three sockets by their job, patch deck A into CH1 LINE on both sides, hear what one plug out does, then patch the raw turntable into PHONO correctly.</Do>
+        <Do>Find three sockets by their job, patch deck A into CH1 LINE on both sides, hear what happens with one plug pulled out, then patch the turntable’s raw signal into PHONO correctly.</Do>
         <GoalChips goals={goals.slice(0, 4)} latched={latched.slice(0, 4)} />
       </Step>
       <Step n={5}>
@@ -462,12 +464,12 @@ function PageConnect({ ctx }: { ctx: PageCtx }) {
           question="A turntable’s rear switch is set to LINE (its own preamp is on). Which mixer input should it use?"
           options={['LINE — the turntable already did the phono stage', 'PHONO — turntables always go to PHONO', 'Either — the mixer sorts it out', 'MASTER OUT']}
           correct={0}
-          explain="With its preamp on, the turntable sends a line-level signal that has already had its RIAA curve undone. A PHONO input would add the gain and the curve a SECOND time — loud, boomy and distorted."
+          explain="With its preamp on, the turntable sends a line-level signal that has already had its RIAA curve undone. A PHONO input would add the gain and undo the curve a SECOND time, so the record would sound loud, boomy and distorted."
           wrong={[undefined, 'Only a RAW cartridge signal (switch on PHONO) goes to a PHONO input.', 'The mixer cannot tell — the two inputs do very different things.', 'MASTER OUT is an output too: an output always goes into an INPUT, never into another output.']}
           onCorrect={() => setCheck(true)}
         />
         <FaultCard
-          title="THE RECORD SOUNDS TINY AND THIN"
+          title="THE RECORD SOUNDS QUIET AND THIN"
           symptom="The turntable is playing into channel 1. It is very quiet, and what you can hear has no bass."
           start={() => {
             void audio.requestSound();

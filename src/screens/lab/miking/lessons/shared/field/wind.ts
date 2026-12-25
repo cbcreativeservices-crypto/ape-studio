@@ -24,9 +24,9 @@ export type Exposure = { id: ExposureId; label: string; short: string; what: str
 export const WIND_LAYERS: readonly WindLayer[] = [
   { id: 'none', label: 'Bare mic', short: 'BARE', what: 'Nothing over the capsule: air moving across the grille makes its own low rumble — a different sound from wind in the trees.', rank: 0 },
   { id: 'foam', label: 'Foam windscreen', short: 'FOAM', what: 'A close-fitting foam sleeve: enough in light, sheltered air.', rank: 1 },
-  { id: 'softie', label: 'Fur over foam', short: 'FUR · FOAM', what: 'A long-hair fur slipped over the foam: slows the air at the surface before it reaches the capsule.', rank: 2 },
-  { id: 'basket', label: 'Basket with suspension', short: 'BASKET', what: 'A rigid open cage around the mic, held on a suspension inside: a still pocket of air around the capsule, and handling kept out.', rank: 3 },
-  { id: 'basketFur', label: 'Fur over the basket', short: 'BASKET · FUR', what: 'The basket under a long-hair cover: the most protection here — listen for a little of the top end lost.', rank: 4 },
+  { id: 'softie', label: 'Fur over foam', short: 'FUR · FOAM', what: 'A long-haired fur cover slipped over the foam: it slows the air at the surface before that air reaches the capsule.', rank: 2 },
+  { id: 'basket', label: 'Basket with suspension', short: 'BASKET', what: 'A rigid open cage around the mic, held on a suspension inside: a still pocket of air around the capsule, with handling noise kept out.', rank: 3 },
+  { id: 'basketFur', label: 'Fur over the basket', short: 'BASKET · FUR', what: 'The basket under a long-haired cover: the most protection here. Listen for a small loss in the highs.', rank: 4 },
 ];
 
 export const EXPOSURES: readonly Exposure[] = [
@@ -57,12 +57,12 @@ export function windVerdict(exposure: ExposureId, layer: WindLayerId): WindVerdi
   const where = exposure === 'open' ? 'on open ground' : 'around buildings';
   if (layer === 'none') return { marks, enough: false, words: `A bare capsule ${where} rumbles and can overload: protect it before anything else.` };
   if (layer === 'foam') return { marks, enough: false, words: `Foam alone is not enough ${where}: add fur, then a basket with its suspension.` };
-  if (layer === 'basketFur') return { marks, enough: true, words: 'Basket and fur together: the most protection — listen for a little top end lost, and still monitor for gusts.' };
+  if (layer === 'basketFur') return { marks, enough: true, words: 'Basket and fur together: the most protection. Listen for a small loss in the highs, and still monitor for gusts.' };
   return { marks, enough: false, words: `Better — keep monitoring: if gusts still thump the capsule ${where}, add the next layer or find shelter.` };
 }
 
 /** The filter is no rescue (F06 L37): the line every wind step ends with. */
-export const FILTER_LINE = 'A high-pass filter can take away some rumble — and real thunder, traffic, surf or a low call with it. It cannot undo a buffeted take: protect the mic first, keep an unfiltered track if you can, and write down any filter you used.';
+export const FILTER_LINE = 'A high-pass filter can take away some rumble — and real thunder, traffic, surf or a low call with it. It cannot rescue a take that wind has already spoiled: protect the mic first, keep an unfiltered track if you can, and write down any filter you used.';
 
 /** One monitoring protocol's wind line (science only, F06-C4). */
-export const MONITOR_WIND_LINE = 'One park sound-monitoring protocol leaves out wind above about 5 m/s (11 mph), because wind interferes with its measurements. That is a measurement rule — not a reason to throw away every windy creative take.';
+export const MONITOR_WIND_LINE = 'One park sound-monitoring protocol leaves out readings taken in wind above about 5 m/s (11 mph), because wind interferes with its measurements. That is a measurement rule — not a reason to throw away every creative take made in wind.';

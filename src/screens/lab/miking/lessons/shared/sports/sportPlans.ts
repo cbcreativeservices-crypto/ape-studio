@@ -110,7 +110,7 @@ function soccer(): VenueScene {
       { pts: goal(0, 1), closed: true },
       { pts: goal(L, -1), closed: true },
     ],
-    keepClear: band('runoff', f, 4, 'the run-off around the pitch', 'drawing', 'Players, assistant referees, ball attendants and warm-ups use it. A mic, a stand or an operator stays out of it.'),
+    keepClear: band('runoff', f, 4, 'the run-off around the pitch', 'drawing', 'Players, assistant referees and ball attendants use the run-off, the strip around the pitch, and players warm up there. Keep every mic, stand and operator out of it.'),
     routes: [
       { id: 'ar', label: 'the assistant referee’s run along the touchline', short: 'OFFICIAL', pts: [p2(2, -1.2), p2(L - 2, -1.2)], kind: 'officials' },
       { id: 'bench', label: 'the team benches and technical areas', short: 'BENCHES', pts: [p2(L / 2 - 14, -2.6), p2(L / 2 + 14, -2.6)], kind: 'bench' },
@@ -178,7 +178,7 @@ function football(): VenueScene {
   return {
     id: 'football',
     label: 'American football',
-    blurb: 'Cadence and calls where permitted, snap and contact, kicks — brief, moving sources; a midfield view is not coverage of the whole field.',
+    blurb: 'The quarterback’s cadence (the count before the snap) and other calls where permitted, the snap, contact and kicks: all are brief sounds, and their sources move. One mic near midfield does not cover the whole field.',
     play: rect(f),
     surface: 'grass',
     zones: [
@@ -202,14 +202,14 @@ function football(): VenueScene {
       { ...line(p2(0, W / 2 - 2.82), p2(0, W / 2 + 2.82)), ink: 'yellow' as const },
       { ...line(p2(L, W / 2 - 2.82), p2(L, W / 2 + 2.82)), ink: 'yellow' as const },
     ],
-    keepClear: band('side', f, 4, 'the restricted area along the sidelines and end lines', 'drawing', 'The event assigns the clearances and crew lanes; nothing stands inside them.'),
+    keepClear: band('side', f, 4, 'the restricted area along the sidelines and end lines', 'drawing', 'The event sets the restricted area along the sidelines and end lines, and it assigns the crew lanes. Nothing stands inside the restricted area.'),
     routes: [
       { id: 'teamN', label: 'the team area and its lane', short: 'TEAM AREA', pts: [p2(L / 2 - 23, -5), p2(L / 2 + 23, -5)], kind: 'bench' },
       { id: 'chain', label: 'the chain crew’s route', short: 'CHAIN CREW', pts: [p2(ez, -1.4), p2(L - ez, -1.4)], kind: 'officials' },
       { id: 'med', label: 'the medical route', short: 'MEDICAL', pts: [p2(L / 2 + 30, -11), p2(L / 2 + 30, -0.5)], kind: 'medical' },
     ],
     footprints: [
-      { id: 'crewA', label: 'an assigned crew lane, near sideline', short: 'CREW LANE', rect: { x0: 12, y0: -9, x1: 38, y1: -7.2 } },
+      { id: 'crewA', label: 'an assigned crew lane on the near sideline', short: 'CREW LANE', rect: { x0: 12, y0: -9, x1: 38, y1: -7.2 } },
       { id: 'end', label: 'an approved end-zone position', short: 'APPROVED', rect: { x0: L + 5.5, y0: W / 2 - 3, x1: L + 7.5, y1: W / 2 + 3 } },
     ],
     cameras: [{ id: 'cam', label: 'the main camera', p: p2(L / 2, -14), dirDeg: 0, halfDeg: 30, reach: 40 }],
@@ -231,7 +231,7 @@ function rugby(): VenueScene {
   return {
     id: 'rugby',
     label: 'Rugby union',
-    blurb: 'Boot-to-ball, permitted calls, lineouts, scrums and rucks — a cluster of bodies changes what a distant mic can hear.',
+    blurb: 'Boot-to-ball contact, permitted calls, lineouts, scrums and rucks — players packed together change what a distant mic can hear.',
     play: rect(f),
     surface: 'grass',
     markings: [
@@ -251,14 +251,14 @@ function rugby(): VenueScene {
       spot(p2(L, W / 2 - 2.8), 0.3),
       spot(p2(L, W / 2 + 2.8), 0.3),
     ],
-    keepClear: band('perim', f, 5, 'the perimeter around the ground', 'rule', `A ${CLEAR_ZONE_WORDS}: about 5 m where it can be, at least 3.5 m for the men’s game and 3 m for the women’s. A ground dimension — not a safe mic distance, and not space a crew may occupy.`),
+    keepClear: band('perim', f, 5, 'the perimeter around the ground', 'rule', `A ${CLEAR_ZONE_WORDS}. It is about 5 m wide where there is room, and at least 3.5 m for the men’s game and 3 m for the women’s. This is the size of the space around the field. It is not a safe mic distance, and a crew may not occupy it.`),
     routes: [
       { id: 'sub', label: 'the substitution and medical route', short: 'MEDICAL', pts: [p2(L / 2 - 6, -9), p2(L / 2 - 6, -0.5)], kind: 'medical' },
       { id: 'ball', label: 'the ball-retrieval route', short: 'BALL', pts: [p2(-ig + 1, -2.5), p2(L + ig - 1, -2.5)], kind: 'officials' },
     ],
     footprints: [
       { id: 'touch', label: 'an approved touchline position, outside the perimeter', short: 'APPROVED', rect: { x0: 30, y0: -8.5, x1: 36, y1: -6.5 } },
-      { id: 'goal', label: 'an approved in-goal-end position, outside the perimeter', short: 'APPROVED', rect: { x0: L + ig + 6.5, y0: W / 2 - 3, x1: L + ig + 8.5, y1: W / 2 + 3 } },
+      { id: 'goal', label: 'an approved position behind the in-goal area, outside the perimeter', short: 'APPROVED', rect: { x0: L + ig + 6.5, y0: W / 2 - 3, x1: L + ig + 8.5, y1: W / 2 + 3 } },
     ],
     cameras: [{ id: 'cam', label: 'the main camera', p: p2(L / 2, -14), dirDeg: 0, halfDeg: 30, reach: 40 }],
     sectors: [crowd('cr.far', 'the crowd, far side', { x0: 0, y0: W + 9, x1: L, y1: W + 15 })],
@@ -307,7 +307,7 @@ function diamond(id: 'baseball' | 'softball', path: number): VenueScene {
   return {
     id,
     label: id === 'baseball' ? 'Baseball' : 'Softball',
-    blurb: id === 'baseball' ? 'Bat contact, glove transients and selected footfalls; the plate, the bases and the outfield are separate pickup zones.' : 'Name the version of the game first — fast pitch, slow pitch, age group — then test the plate, the bases and the outfield separately.',
+    blurb: id === 'baseball' ? 'The bat hitting the ball, the ball popping into a glove, and some footfalls; the plate, the bases and the outfield are separate pickup zones.' : 'Name the version of the game first — fast pitch, slow pitch, age group — then test the plate, the bases and the outfield separately.',
     play: [home, ...fence],
     surface: 'diamond',
     markings: [
@@ -343,11 +343,11 @@ function basketball(): VenueScene {
   return {
     id: 'basketball',
     label: 'Basketball',
-    blurb: 'Bounce, shoes, rim and net — the basket is a repeatable place, the dribble travels the whole floor.',
+    blurb: 'Bounce, shoes, rim and net — the basket stays in one place, but the dribble travels the whole floor.',
     play: rect(f),
     surface: 'court',
     markings: basketballMarkings(L, W),
-    keepClear: band('lane', f, 2, 'the clear band around the court', 'rule', `A ${CLEAR_ZONE_WORDS}: no obstruction within about 2 m of the court. A clearance, not a crew strip.`),
+    keepClear: band('lane', f, 2, 'the clear band around the court', 'rule', `A ${CLEAR_ZONE_WORDS}. Nothing may stand within about 2 m of the court. This space is kept empty; it is not a crew strip.`),
     routes: [
       { id: 'bench', label: 'the team benches and the substitutes’ route', short: 'BENCH', pts: [p2(L / 2 - 8, -2.8), p2(L / 2 + 8, -2.8)], kind: 'bench' },
       { id: 'table', label: 'the officials’ table', short: 'TABLE', pts: [p2(L / 2 - 2.5, -2.4), p2(L / 2 + 2.5, -2.4)], kind: 'officials' },
@@ -377,11 +377,11 @@ function volleyball(): VenueScene {
   return {
     id: 'volleyball',
     label: 'Volleyball (indoor)',
-    blurb: 'Serve and attack contacts high up; digs, landings and shoes low down — and players chase beyond the court.',
+    blurb: 'Serve and attack contacts high up; digs, landings and shoes low down — and players chase the ball beyond the court.',
     play: rect(f),
     surface: 'court',
     markings: [{ pts: rect(f), closed: true }, line(p2(L / 2, -0.5), p2(L / 2, W + 0.5)), line(p2(L / 2 - 3, 0), p2(L / 2 - 3, W)), line(p2(L / 2 + 3, 0), p2(L / 2 + 3, W))],
-    keepClear: band('fz', f, 3, 'the clear zone around the court', 'rule', `A ${CLEAR_ZONE_WORDS}: at least about 3 m around the court, more at top events (about 5 m at the sides, 6.5 m at the ends), with clear space overhead. Part of the playing area — and players may chase a ball beyond it.`),
+    keepClear: band('fz', f, 3, 'the clear zone around the court', 'rule', `A ${CLEAR_ZONE_WORDS}. It is at least 3 m around the court, and more at top events (about 5 m at the sides, 6.5 m at the ends), with clear space overhead. It is part of the playing area, and players may chase a ball beyond it.`),
     routes: [
       { id: 'sub', label: 'the substitution zone and the libero’s route', short: 'SUBS', pts: [p2(L / 2 - 3, -3.6), p2(L / 2 + 3, -3.6)], kind: 'bench' },
       { id: 'lj', label: 'a line judge’s place', short: 'LINE JUDGE', pts: [p2(-3.4, -3.4), p2(-2.4, -2.4)], kind: 'officials' },
@@ -424,8 +424,8 @@ function tennis(): VenueScene {
       line(p2(L - 0.1, W / 2), p2(L, W / 2)),
     ],
     keepClear: [
-      { id: 'ro.0', label: 'the run-off', short: 'KEEP CLEAR', poly: [p2(runoff.x0, runoff.y0), p2(runoff.x1, runoff.y0), p2(runoff.x1, 0), p2(runoff.x0, 0)], basis: 'drawing', note: 'Lateral recovery, deep pursuit, ball persons and the chair: nothing creeps into it.' },
-      { id: 'ro.1', label: 'the run-off', short: 'KEEP CLEAR', poly: [p2(runoff.x0, W), p2(runoff.x1, W), p2(runoff.x1, runoff.y1), p2(runoff.x0, runoff.y1)], basis: 'drawing', note: 'Lateral recovery, deep pursuit, ball persons and the chair: nothing creeps into it.' },
+      { id: 'ro.0', label: 'the run-off', short: 'KEEP CLEAR', poly: [p2(runoff.x0, runoff.y0), p2(runoff.x1, runoff.y0), p2(runoff.x1, 0), p2(runoff.x0, 0)], basis: 'drawing', note: 'Players run wide and deep into the run-off, and the ball persons and the umpire’s chair are here too. Keep everything else out of it.' },
+      { id: 'ro.1', label: 'the run-off', short: 'KEEP CLEAR', poly: [p2(runoff.x0, W), p2(runoff.x1, W), p2(runoff.x1, runoff.y1), p2(runoff.x0, runoff.y1)], basis: 'drawing', note: 'Players run wide and deep into the run-off, and the ball persons and the umpire’s chair are here too. Keep everything else out of it.' },
       { id: 'ro.2', label: 'the run-off behind the baseline', short: 'KEEP CLEAR', poly: [p2(runoff.x0, 0), p2(0, 0), p2(0, W), p2(runoff.x0, W)], basis: 'drawing', note: 'Deep pursuit behind the baseline.' },
       { id: 'ro.3', label: 'the run-off behind the baseline', short: 'KEEP CLEAR', poly: [p2(L, 0), p2(runoff.x1, 0), p2(runoff.x1, W), p2(L, W)], basis: 'drawing', note: 'Deep pursuit behind the baseline.' },
     ],
@@ -470,7 +470,7 @@ function badminton(): VenueScene {
       line(p2(0, W / 2), p2(L / 2 - 1.98, W / 2)),
       line(p2(L / 2 + 1.98, W / 2), p2(L, W / 2)),
     ],
-    keepClear: band('ro', f, 2, 'the space around the court', 'drawing', 'Racket reach, lunge recovery and the shuttle overhead: keep mics out of all three.'),
+    keepClear: band('ro', f, 2, 'the space around the court', 'drawing', 'Players swing and lunge into this space, and the shuttle flies above it: keep every mic out of this space and out of the air above it.'),
     routes: [{ id: 'umpire', label: 'the umpire’s and service judge’s places', short: 'OFFICIALS', pts: [p2(L / 2 - 1.2, -1.4), p2(L / 2 + 1.2, -1.4)], kind: 'officials' }],
     footprints: [{ id: 'end', label: 'an approved perimeter position', short: 'APPROVED', rect: { x0: L + 2.6, y0: W / 2 - 0.8, x1: L + 4.2, y1: W / 2 + 0.8 } }],
     cameras: [{ id: 'cam', label: 'the main camera', p: p2(L / 2, -6), dirDeg: 0, halfDeg: 40, reach: 12 }],
@@ -503,7 +503,7 @@ function hockey(): VenueScene {
   return {
     id: 'hockey',
     label: 'Ice hockey',
-    blurb: 'Puck and stick, skate cuts and board impacts — the nearest boards sound close, center ice does not.',
+    blurb: 'Puck and stick, skate cuts and board impacts — the nearest boards sound close, but center ice does not.',
     play: pts,
     surface: 'ice',
     markings: [
@@ -527,8 +527,8 @@ function hockey(): VenueScene {
       { id: 'zam', label: 'the resurfacing vehicle’s gate and route', short: 'ICE CREW', pts: [p2(L + 0.3, W / 2), p2(L + 6, W / 2)], kind: 'crew' },
     ],
     footprints: [
-      { id: 'end', label: 'an approved fixed position outside the glass, end', short: 'APPROVED', rect: { x0: -3.8, y0: W / 2 + 4, x1: -2, y1: W / 2 + 6 } },
-      { id: 'side', label: 'an approved fixed position outside the glass, side', short: 'APPROVED', rect: { x0: 14, y0: W + 2, x1: 16, y1: W + 3.8 } },
+      { id: 'end', label: 'an approved fixed position outside the glass, at one end', short: 'APPROVED', rect: { x0: -3.8, y0: W / 2 + 4, x1: -2, y1: W / 2 + 6 } },
+      { id: 'side', label: 'an approved fixed position outside the glass, along one side', short: 'APPROVED', rect: { x0: 14, y0: W + 2, x1: 16, y1: W + 3.8 } },
     ],
     cameras: [{ id: 'cam', label: 'the main camera', p: p2(L / 2, -9), dirDeg: 0, halfDeg: 36, reach: 30 }],
     sectors: [crowd('cr.far', 'the crowd behind the far glass', { x0: 4, y0: W + 4.5, x1: L - 4, y1: W + 8 })],

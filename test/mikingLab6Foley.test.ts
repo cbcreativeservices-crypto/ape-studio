@@ -23,6 +23,7 @@
  *   • the registry: the field lab is ready with its blurbs, no lab total is
  *     hard-coded.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Lesson } from '../src/screens/lab/miking/engine/model/types.ts';
@@ -106,7 +107,7 @@ describe('the field mics and the engine additions', () => {
     for (const t of [FIELD_MIC_TYPES.hydrophone, FIELD_MIC_TYPES.contactSensor]) assert.deepEqual(t.patterns.map((p) => p.id), ['unstated']);
     for (const id of IDS) assert.ok(!L(id).micTypeIds.some((t) => t === 'hydrophone' || t === 'contactSensor'), id);
     assert.deepEqual(MEDIA.map((m) => m.id), ['air', 'water', 'structure']);
-    assert.match(MEDIA.find((m) => m.id === 'water')!.care, /never an ordinary mic/);
+    assert.match(MEDIA.find((m) => m.id === 'water')!.care, /Never lower an ordinary mic into a basin\./);
   });
   it('the POLE mount: the pole to the operator’s hands at chest height, the operator in the assembly', () => {
     const lesson = L('F02');

@@ -134,8 +134,8 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <Look>Each STEP is one foot contact on the stone path. The strip under the picture shows the last eight takes.</Look>
         <P>The ear notices an exact repeat immediately, so a footstep event holds several takes. A take is one version of the same sound. The event picks one take each time and changes its level and pitch a little. Every take must still sound like the same shoe.</P>
         <Terms items={TERMS} />
-        <ProNote hint="Pro note: the names of the holders that pick a take.">
-          <P>A holder that picks at random is a random container. One that plays in a set order is a sequence container. These are Wwise’s names: page 22 has the others.</P>
+        <ProNote hint="Pro note: Wwise’s names for the two ways to pick a take.">
+          <P>In Wwise, a random container picks takes at random, and a sequence container plays them in a set order. Page 22 has the names other tools use.</P>
           <Terms items={PRO_TERMS} />
         </ProNote>
       </Step>
@@ -147,7 +147,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       <Step n={3}>
         <Do>Press OPEN DOOR and read the log. Then switch RATTLE off in SETUP and press CLOSE DOOR.</Do>
         <P>The game posted one event. The audio side started two layers: the door, and one second later the loose latch. A layer is part of one event, not a second trigger from the game. With RATTLE off, only the door starts.</P>
-        <Note tone="mistake">Unlimited randomness, or details that cover the action. Takes that differ too much stop sounding like one source, and a long, loud rattle hides the door.</Note>
+        <Note tone="mistake">Using too much randomness, or adding details that hide the main sound. Takes that differ too much stop sounding like one source, and a long, loud rattle hides the door.</Note>
       </Step>
       <Step n={4}>
         <P>Do each of these once. Each one is marked done when it really happens in the scene.</P>
@@ -186,8 +186,8 @@ function Page({ ctx }: { ctx: PageCtx }) {
           explain="AVOID REPEAT removes only the take that has just played. Any of the other three can be chosen."
           wrong={[
             undefined,
-            'That is AVOID REPEAT · OFF: take 2 could then play twice in a row.',
-            'A set order is a sequence container. This event picks at random.',
+            'That would be true with AVOID REPEAT off: take 2 could then play twice in a row.',
+            'A sequence container plays takes in a set order. This event picks at random.',
             'The small pitch change is added to the take that is chosen. It does not let the same take play again.',
           ]}
           onCorrect={() => setTakesCheck(true)}

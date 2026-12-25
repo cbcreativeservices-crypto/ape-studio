@@ -13,9 +13,9 @@ export const B17_COPY: Partial<LessonCopy> = {
   sceneSubject: { venue: 'a mock venue with an action point, an audience and a stereo center' },
   viewTag: { side: 'SIDE · ACROSS THE VENUE', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { plus: 'across, to the right of the audience', minus: 'across, to the left of the audience', label: 'ACROSS', blurb: 'Across the venue (x).' },
-    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Heights are read from the floor.' },
-    z: { plus: 'back from the audience', minus: 'toward the audience', label: 'BACK · IN', blurb: 'Back from the audience or toward it (z).' },
+    x: { plus: 'across, to the right of the audience', minus: 'across, to the left of the audience', label: 'ACROSS', blurb: 'Across the venue.' },
+    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down. Heights are read from the floor.' },
+    z: { plus: 'back from the audience', minus: 'toward the audience', label: 'BACK · IN', blurb: 'Back from the audience or toward it.' },
   },
   instrument: {
     figureBadge: 'The mock venue from above',
@@ -28,7 +28,7 @@ export const B17_COPY: Partial<LessonCopy> = {
   placement: {
     workedZone: { venue: 'cc.amb.S' },
     workedLine: 'This starting point also reads how far the pair is from the audience.',
-    workedAim: 'Put the pair’s axis on U2 — the lab counts it within about {tol}°.',
+    workedAim: 'Put the pair’s axis on U2 — the lab accepts an aim within about {tol}°.',
     workedClear: 'In the pair’s own footprint, no seat, aisle or exit blocked.',
     blocked: {},
     reveal: '',
@@ -42,7 +42,7 @@ export const B17_COPY: Partial<LessonCopy> = {
       intro: 'After our research, each starting point is where we suggest you begin — a stable viewpoint first, then the detail it lacks. They are starting points, not rules. Experimentation is encouraged.',
       separate: 'Viewpoint, height, aim and width are separate decisions; change one at a time and log each.',
       clearance: 'Only an approved place: never a seat, an aisle, an exit or a camera’s view.',
-      tendencies: 'A broad viewpoint carries the venue; a closer one picks out nearby voices. Tendencies, to check by ear.',
+      tendencies: 'A broad viewpoint carries the venue; a closer one picks out nearby voices. These are tendencies to check by ear.',
     },
   },
   twoMic: {
@@ -52,16 +52,16 @@ export const B17_COPY: Partial<LessonCopy> = {
     B: { typeId: 'arrCard', pattern: 'cardioid', zone: 'cc.amb.S' },
     learn: [
       'The action mic and the audience pair hear the same clap at different times; the later room arrival can be part of the intended perspective.',
-      'A delay that fits one point is wrong once the source moves. Polarity flips the sign; it never removes a delay.',
+      'A delay that fits one point is wrong once the source moves. Flipping polarity turns the signal upside down; it never removes a delay.',
     ],
     warn: 'This simplified picture treats the source as one point and both mics as hearing it along straight paths; a real venue adds the crowd, the PA and reflections.',
   },
-  practice: { gain: 'cc.prac.gain', second: 'cc.prac.3', mixed: ['cc.mix.1', 'cc.mix.2', 'cc.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the mono sum, two mics in time, and a failed side of the pair.' },
+  practice: { gain: 'cc.prac.gain', second: 'cc.prac.3', mixed: ['cc.mix.1', 'cc.mix.2', 'cc.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the mono sum, the delay between two mics, and a pair with one failed side.' },
   terms: {
     instrument: 'the mock venue',
     aimRef: 'the audience',
     startIntro: 'This lesson brings it all together: commentary, action and audience as separately controllable feeds — the layout, the stereo picture, the downmix and what survives a failure.',
-    startNew: 'Good — NEXT takes you through the mock venue and the arena first. You can change how you started here at any time.',
+    startNew: 'Good — NEXT takes you through the mock venue and the arena first. You can change this choice here at any time.',
     refTitle: 'MEASURED TO',
     otherRef: 'Ranges are read from the capsules to the source, at its height.',
     noAim: 'This starting point gives no aim: aim across the useful audience region.',

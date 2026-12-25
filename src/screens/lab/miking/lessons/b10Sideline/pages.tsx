@@ -50,8 +50,8 @@ function useTools(): ReturnType<typeof useHandoffStep>[] {
     ...(V2 ? { held: { cfg: B10_HELD, typeId: 'bcFlagOmni', drawLen: flagDrawLen('bcFlagOmni') } } : {}),
     words: {
       looking: 'From above · the reporter and the guest, one handheld between them',
-      prompt: 'Move the mic: AT THE GUEST, LEFT BETWEEN, AT THE REPORTER — and change WHO SPEAKS. Then try the TIMING: moved late, moved early.',
-      done: 'The mic belongs at the mouth that is speaking, and it gets there BEFORE the answer starts: question, move, a short pause, answer — then back for the next question. Left between two people it hears both of them distant, and the crowd comes up with the gain.',
+      prompt: 'Move the mic: AT THE GUEST, LEFT BETWEEN THEM, AT THE REPORTER — and change WHO SPEAKS. Then try the TIMING: moved late, moved early.',
+      done: 'The mic belongs at the mouth that is speaking, and it gets there BEFORE the answer starts: question, move, a short pause, answer — then back for the next question. Left between two people, the mic hears both of them from too far away, and turning up the gain brings up the crowd too.',
     },
   });
   const mics = useOpenMicStep({
@@ -93,7 +93,7 @@ function useTools(): ReturnType<typeof useHandoffStep>[] {
       subject: 'a reporter with a headset and a guest with a handheld',
       looking: 'From above · the reporter’s headset and the guest’s handheld · rays from the one speaking',
       prompt: 'Choose WHO SPEAKS, then which mics are OPEN. Read how much of each voice reaches the other mic.',
-      done: 'Each voice also reaches the other mic — later and lower. Two open mics hear more crowd than one: keep the unused one down. And never leave a body mic and a handheld open on the same person without meaning to — the two copies comb.',
+      done: 'Each voice also reaches the other mic — later and quieter. Two open mics hear more crowd than one: keep the unused one down. And never leave a body mic and a handheld open on the same person by accident: the two copies cancel each other at some frequencies, and the voice sounds hollow.',
     },
   });
   return [handoff, mics];
@@ -104,7 +104,7 @@ const B10Sound = makeBroadcastSound({
   // (the cut-away: the talker at frame V's lips — the guest)
   who: 'talker.guest',
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a guest who turns to the camera or away, out of breath, drifts off the handheld’s axis and sounds duller — the reporter follows the mouth. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies mostly go straight out from the mouth: an out-of-breath guest who turns to the camera, or away, drifts off the handheld’s axis and sounds duller, so the reporter follows the mouth with the mic. The pictures do not show how the highest frequencies spread.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real interview sounds depends on the voices, the mic, the wind and the stadium. The pictures show where the sound comes from and where it goes.',
 });
 
@@ -138,7 +138,7 @@ const B10Setting = makeBroadcastSetting({
           id: 'heard',
           label: 'RETURN TO',
           options: [
-            { id: 'ear', label: 'Earpiece', blurb: 'The program return and the cues go to the reporter’s earpiece only.', sends: { ret: ['ifb'] } },
+            { id: 'ear', label: 'Earpiece', blurb: 'The program return goes to the reporter’s earpiece only.', sends: { ret: ['ifb'] } },
             { id: 'speaker', label: 'Speaker', blurb: 'The program return plays on a small loudspeaker beside the interview.', sends: { ret: ['monitor'] } },
           ],
         },
@@ -146,7 +146,7 @@ const B10Setting = makeBroadcastSetting({
           id: 'crowd',
           label: 'CROWD',
           options: [
-            { id: 'own', label: 'Separate', blurb: 'The crowd mics on their own channel into the program.', sends: { crowd: ['program', 'recorder'] } },
+            { id: 'own', label: 'Separate', blurb: 'The crowd mics go into the program on their own channel.', sends: { crowd: ['program', 'recorder'] } },
             { id: 'none', label: 'Not routed', blurb: 'No crowd mics: only what the interview mics happen to hear.', sends: { crowd: [] } },
           ],
         },
@@ -154,7 +154,7 @@ const B10Setting = makeBroadcastSetting({
           id: 'cue',
           label: 'CUES',
           options: [
-            { id: 'ifb', label: 'Earpiece', blurb: 'The producer’s cues to the reporter’s earpiece.', sends: { prod: ['ifb'] } },
+            { id: 'ifb', label: 'Earpiece', blurb: 'The producer’s cues go to the reporter’s earpiece only.', sends: { prod: ['ifb'] } },
             { id: 'air', label: 'On air', blurb: 'The producer’s cues end up in the program.', sends: { prod: ['ifb', 'program'] } },
           ],
         },
@@ -162,7 +162,7 @@ const B10Setting = makeBroadcastSetting({
       words: {
         looking: 'A signal-flow drawing · the interview mics, the crowd, the return and the cues',
         prompt: 'TRACE each source. Then send the RETURN to a loudspeaker, take the CROWD off, put the CUES on air — and read what goes wrong.',
-        done: 'The guest and the reporter on their own channels at the actual program; the crowd on its own; the return and the cues only in the reporter’s earpiece — the guest hears no uncontrolled delayed return: a clean plan.',
+        done: 'The guest and the reporter reach the actual program on their own channels, and so does the crowd. The return and the cues go only to the reporter’s earpiece, so the guest hears no delayed copy of the program. That is a clean plan.',
       },
       points: [
         { title: 'CHECK THE DESTINATION', text: 'Verify the speech channel at the actual program or stream, not only on a camera meter. The reporter’s cues and return are separate from the program.' },

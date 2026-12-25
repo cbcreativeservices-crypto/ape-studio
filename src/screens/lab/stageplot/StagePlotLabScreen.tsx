@@ -271,7 +271,7 @@ function LabRecap() {
           onPress={() => (navigation as unknown as { navigate: (route: string, params?: undefined, opts?: { pop: boolean }) => void }).navigate(c.next!.route, undefined, { pop: true })}
           style={styles.recapNext}
           accessibilityRole="button"
-          accessibilityLabel={`After this lab: ${c.next.title}${c.next.why ? `, ${c.next.why}` : ''}. Leaves this lab and opens it.`}
+          accessibilityLabel={`After this lab: ${c.next.title}${c.next.why ? `, ${c.next.why}` : ''}. Leaves this lab and opens the next one.`}
         >
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={styles.recapHead}>AFTER THIS LAB</Text>

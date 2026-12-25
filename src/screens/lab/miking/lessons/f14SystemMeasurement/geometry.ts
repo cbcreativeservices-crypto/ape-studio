@@ -76,25 +76,25 @@ export const FILL_GEOM: TestSpeakerGeom = { front: V.fill.x, depth: V.fill.depth
 
 const PARTS: Part[] = [
   /* bench */
-  { id: 'spk.box', label: 'the test loudspeaker', short: 'loudspeaker', role: 'The loudspeaker under test. Its reference point — here on the front baffle between the drivers — and its reference axis are where every distance and angle is measured from, and both are written down.', variants: ['bench'], solid: { kind: 'box', min: { x: -SPK14.depth, y: SPK14.top, z: -SPK14.half }, max: { x: 14, y: SPK14.bottom, z: SPK14.half } }, prov: SPK },
+  { id: 'spk.box', label: 'the test loudspeaker', short: 'loudspeaker', role: 'The loudspeaker under test. Every distance and angle is measured from its reference point (here on the front baffle, between the drivers) and its reference axis. Write both down.', variants: ['bench'], solid: { kind: 'box', min: { x: -SPK14.depth, y: SPK14.top, z: -SPK14.half }, max: { x: 14, y: SPK14.bottom, z: SPK14.half } }, prov: SPK },
   { id: 'spk.woofer', label: 'the woofer', short: 'woofer', role: 'The larger driver: the lows and mids leave its cone. A near-field mic close to it hears it far more than the room — and far more than the tweeter.', variants: ['bench'], prov: SPK },
   { id: 'spk.tweeter', label: 'the tweeter', short: 'tweeter', role: 'The small driver for the highs. A mic too far above or below the axis hears the two drivers at different distances.', variants: ['bench'], prov: SPK },
-  { id: 'spk.port', mark: { as: ['spk.box'] }, label: 'the port', short: 'port', role: 'The reflex port under the woofer: another place the lows leave, and one a close mic on the cone alone does not hear.', variants: ['bench'], prov: SPK },
+  { id: 'spk.port', mark: { as: ['spk.box'] }, label: 'the port', short: 'port', role: 'The reflex port under the woofer: the lows come out here too, and a close mic on the cone alone does not hear them.', variants: ['bench'], prov: SPK },
   { id: 'spk.stand', label: 'the loudspeaker stand', short: 'stand', role: 'A rigid stand on a weighted base: the loudspeaker does not move between readings.', variants: ['bench'], solid: { kind: 'box', min: { x: -125 - 190, y: SPK14.bottom, z: -170 }, max: { x: -125 + 190, y: 0, z: 170 } }, prov: SPK },
-  { ...operatorPart(OP14.x, OP14.z, 0, 'You, back from the mic and to one side, the log sheet in your hands: a person near the capsule reflects sound into it and changes the very field being measured.'), solid: operatorReadingSolid(OP14.x, OP14.z, 0, -1), variants: ['bench'] },
+  { ...operatorPart(OP14.x, OP14.z, 0, 'You stand back from the mic and to one side, with the log sheet in your hands. A person near the capsule reflects sound into it and changes the sound being measured.'), solid: operatorReadingSolid(OP14.x, OP14.z, 0, -1), variants: ['bench'] },
   /* venue */
   ...cabinet('mainL', 'the left main loudspeaker', 'left main', 'The left main on its stand at the stage’s corner: the sound most of the left side of the audience hears. Measure it alone across its seats first.', MAIN_L_GEOM, ['venue'], VEN),
   ...cabinet('mainR', 'the right main loudspeaker', 'right main', 'The right main, mirrored: muted while you measure the left one alone.', MAIN_R_GEOM, ['venue'], VEN, []),
-  { id: 'sub', label: 'the subwoofer', short: 'sub', role: 'The lows below the mains, from the floor in front of the stage. Measure it alone, then with the mains around the crossover — the room and the floor shape the lows at every seat.', variants: ['venue'], solid: { kind: 'box', min: { x: V.sub.x0, y: -V.sub.h, z: -V.sub.half }, max: { x: V.sub.x1, y: 0, z: V.sub.half } }, prov: VEN },
+  { id: 'sub', label: 'the subwoofer', short: 'sub', role: 'It plays the lows below the mains’ range, from the floor in front of the stage. Measure it alone, then with the mains around the crossover — the room and the floor shape the lows at every seat.', variants: ['venue'], solid: { kind: 'box', min: { x: V.sub.x0, y: -V.sub.h, z: -V.sub.half }, max: { x: V.sub.x1, y: 0, z: V.sub.half } }, prov: VEN },
   { id: 'fill', label: 'the front fill', short: 'front fill', role: 'A small loudspeaker on the stage lip for the first rows, under the mains’ coverage. Where its sound and a main’s meet, they arrive at different times.', variants: ['venue'], solid: { kind: 'box', min: { x: V.fill.x - V.fill.depth, y: -V.stage.deck - V.fill.h, z: -V.fill.half }, max: { x: V.fill.x + 14, y: -V.stage.deck, z: V.fill.half } }, prov: VEN },
   { id: 'stage', label: 'the stage', short: 'stage', role: 'The stage deck: the performers’ area, raised above the audience floor.', variants: ['venue'], solid: { kind: 'box', min: { x: V.stage.x0, y: -V.stage.deck, z: -V.room.half }, max: { x: V.stage.x1, y: 0, z: V.room.half } }, prov: VEN },
-  { id: 'seats', label: 'the seats', short: 'seats', role: 'Where the audience sits — and where the receivers go, at a seated ear height. Each region whose sound matters gets its own points.', variants: ['venue'], prov: VEN },
-  { id: 'standing', label: 'the standing area', short: 'standing area', role: 'Behind the last row the audience stands: a receiver there sits at a standing ear height.', variants: ['venue'], prov: VEN },
+  { id: 'seats', label: 'the seats', short: 'seats', role: 'Where the audience sits, and where the measurement mic goes, at a seated ear height. Each region whose sound matters gets its own mic positions.', variants: ['venue'], prov: VEN },
+  { id: 'standing', label: 'the standing area', short: 'standing area', role: 'Behind the last row the audience stands, so the measurement mic goes at a standing ear height there.', variants: ['venue'], prov: VEN },
   /* studio */
   ...cabinet('monL', 'the left monitor', 'left monitor', 'The left studio monitor on its stand: measured alone first, then the right one, at the working listening position.', monGeom(-MON.z), ['studio'], STU),
   ...cabinet('monR', 'the right monitor', 'right monitor', 'The right monitor, mirrored: measured alone, after the left.', monGeom(MON.z), ['studio'], STU, []),
   { id: 'desk', label: 'the desk', short: 'desk', role: 'The desk between the monitors and you: its top reflects sound toward the listening position — one cause of a narrow dip at one spot.', variants: ['studio'], solid: { kind: 'box', min: { x: DESK.x0, y: -DESK.top, z: -DESK.half }, max: { x: DESK.x1, y: 0, z: DESK.half } }, prov: STU },
-  { id: 'chair', label: 'the listening position', short: 'listening position', role: 'Where the engineer’s head is when working: the first place to measure — and only one of the places a head goes.', variants: ['studio'], prov: STU },
+  { id: 'chair', label: 'the listening position', short: 'listening position', role: 'Where your head is when you work: the first place to measure, but only one of the places your head goes.', variants: ['studio'], prov: STU },
   /* the rooms' walls: solids (a mic stops at them), not parts to name */
   ...walls('v', ['venue'], { back: V.room.back, front: V.room.rear, half: V.room.half, top: -3600 }, VEN),
   ...walls('s', ['studio'], { back: STUDIO_ROOM.front, front: STUDIO_ROOM.rear, half: STUDIO_ROOM.half, top: -1950 }, STU),
@@ -138,9 +138,9 @@ export const F14_MODEL: InstrumentModel = measureModel({
   parts: PARTS,
   regions: [
     { id: 'drivers', partId: 'spk.box', label: 'the drivers on the baffle', anchor: REF14, prov: SPK, variants: ['bench'], note: 'The sound under test leaves the woofer’s cone, the tweeter’s dome and the port.' },
-    { id: 'mainL', partId: 'mainL', label: 'the left main', anchor: MAIN_L, prov: VEN, variants: ['venue'], note: 'The main covers most of its side of the audience, mostly forward.' },
+    { id: 'mainL', partId: 'mainL', label: 'the left main', anchor: MAIN_L, prov: VEN, variants: ['venue'], note: 'The main sends its sound mostly forward and covers most of its side of the audience.' },
     { id: 'fill', partId: 'fill', label: 'the front fill', anchor: FILL, prov: VEN, variants: ['venue'], note: 'The fill covers the first rows, which the mains overshoot.' },
-    { id: 'sub', partId: 'sub', label: 'the subwoofer', anchor: SUB, prov: VEN, variants: ['venue'], note: 'The lows, broadly in every direction.' },
+    { id: 'sub', partId: 'sub', label: 'the subwoofer', anchor: SUB, prov: VEN, variants: ['venue'], note: 'The sub sends the lows out in nearly every direction.' },
     { id: 'monL', partId: 'monL', label: 'the left monitor', anchor: MON_L, prov: STU, variants: ['studio'], note: 'The left monitor, aimed toward the listening position.' },
   ],
   surfaces: F14_SURFACES,
@@ -148,7 +148,7 @@ export const F14_MODEL: InstrumentModel = measureModel({
   variants: [
     { id: 'bench', label: 'TEST BENCH', blurb: 'One loudspeaker on a stand: its reference axis, angles off it, and a close look at one driver.', phrase: 'on a test bench' },
     { id: 'venue', label: 'VENUE · MAINS, SUB AND FILL', blurb: 'An installed system in a small venue: each subsystem alone across its seats, then where they overlap.', phrase: 'in a venue' },
-    { id: 'studio', label: 'STUDIO MONITORS', blurb: 'A pair of monitors and the working listening position — and the positions a head moves to.', phrase: 'in a studio' },
+    { id: 'studio', label: 'STUDIO MONITORS', blurb: 'A pair of monitors and the working listening position — and the positions your head moves to.', phrase: 'in a studio' },
   ],
   defaultVariant: 'bench',
   views: F14_VIEWS.bench,

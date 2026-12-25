@@ -127,7 +127,7 @@ export function carriedValue(src: PriorStep, value: number): { value: number; no
     return { value: NaN, note: `The voltage drop does not limit this run (it allows ${awgLabel(value)}); size it by ampacity: type a gauge of 14 AWG or thicker here.` };
   }
   const v = snapAwgToTable(value);
-  return v === value ? { value, note: null } : { value: v, note: `${awgLabel(value)} is not a size Table 310.16 lists; using ${awgLabel(v)}, the next thicker.` };
+  return v === value ? { value, note: null } : { value: v, note: `${awgLabel(value)} is not a size Table 310.16 lists; using ${awgLabel(v)}, the next thicker size.` };
 }
 
 /** A step's inputs as carried values (BASE units), for a later step to read.

@@ -10,16 +10,16 @@ import type { ScreenGuide } from '../../../../../features/lab/screenGuide/types.
 export const G04: ScreenGuide = {
   intro: {
     learning: 'Genre, perspective and play mode are three separate choices, and each kind of game puts different sounds first.',
-    start: 'Open GAMES and pick a kind of game. The scene starts again and shows one thing that kind cares about. Read its card in step 2, then pick two more.',
+    start: 'Open GAMES and pick a kind of game. The scene starts again and shows one thing that matters in that kind of game. Read its card in step 2, then pick two more.',
   },
   seeing: [
     'You look down on the scene, as on a strategy game’s map.',
     'Step 2’s card is the kind of game you picked, with the sounds it often puts first.',
-    'LISTENER names whose ears are in use. One kind of game hands them to a camera; the next page is about that.',
+    'LISTENER shows who is listening: YOU or CAMERA. In one kind of game, the camera is the listener; the next page is about that.',
   ],
   control: [
-    'GAMES opens twelve kinds of game. A pick starts the scene again and shows one thing that kind cares about. The line at the top of the tray says what you are seeing.',
-    'LEVEL is the lab’s playback level, on the slider. It is the first key on this page.',
+    'GAMES opens twelve kinds of game. Each pick starts the scene again and shows one thing that matters in that kind of game. The line at the top of the tray says what you are seeing.',
+    'LEVEL sets how loud the lab plays. It is the first key on this page, and the slider controls it when the page opens.',
   ],
   changes: [
     'Each pick empties the scene and runs one short demonstration: a door, a footstep, a burst of impacts, a warning with a sign.',
@@ -30,7 +30,7 @@ export const G04: ScreenGuide = {
     'Kinds of game differ in which sounds matter most. All kinds are built from the same parts.',
   ],
   tryThis: [
-    'In GAMES pick STRATEGY: the camera becomes the listener. Then pick RACING: the generator starts at high speed, and its rings crowd close.',
+    'In GAMES pick STRATEGY: the camera becomes the listener. Then pick RACING: the generator starts at high speed, and its rings crowd close together.',
     'Pick HORROR and read its card. Which sounds does that kind of game often put first?',
   ],
 };

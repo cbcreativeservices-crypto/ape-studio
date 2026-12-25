@@ -17,6 +17,7 @@
  *   DJ-R2-14 the stage box inputs are mic preamps
  *   DJ-R2-15 this controller carries no audio (many have an interface)
  *   DJ-R2-16 LANE4's doc and ROOM_SCALE's comment
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -53,7 +54,7 @@ describe('wiring round 2 — DJ copy', () => {
     // DJ-R3-ADAPTER (owner 2026-10-21) renamed it: a jack lead with an XLR adapter (test/wiringFix_r3_dj_20261021.test.ts)
     assert.match(p20, /label="JACK CABLE \+ XLR ADAPTER"/);
     assert.match(p20, /the TS jack ties pin 3 to pin 1/);
-    assert.match(p20, /over 20 m its shield also carries ground current between the booth’s ground and the stage’s ground: that is the hum/);
+    assert.match(p20, /Over 20 m, that shield also carries ground current between the booth’s ground and the stage’s ground, and that is the hum\./);
     assert.doesNotMatch(p20, /why="Over a long run, an unbalanced lead picks up hum/);
   });
   it('DJ-R2-03 (replaced by DJ-R3-PHONES, owner 2026-10-21): the "two outputs joined" move is gone — the booth cable’s mixer end goes to PHONES', () => {
@@ -89,7 +90,7 @@ describe('wiring round 2 — DJ copy', () => {
     assert.equal(Math.round(db(LEVELS.mic.volts, LEVELS.proLine.volts)), 56, 'mic → pro line');
   });
   it('DJ-R2-14: the stage box inputs are mic preamps, padded or set low for a line feed', () => {
-    assert.match(read(`${DJ}pages/p20Pa.tsx`), /The stage box inputs are mic preamps: the engineer pads them or sets the gain low for your line feed\./);
+    assert.match(read(`${DJ}pages/p20Pa.tsx`), /The stage box inputs are mic preamps: the engineer switches on a pad, which lowers the level, or sets the gain low for your line feed\./);
   });
   it('DJ-R2-15: THIS controller carries no audio — many have their own interface', () => {
     const p16 = read(`${DJ}pages/p16Laptop.tsx`);

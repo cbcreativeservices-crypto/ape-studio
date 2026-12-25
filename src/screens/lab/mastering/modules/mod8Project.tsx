@@ -91,7 +91,7 @@ export function Mod8Project({ onAnswered, onQcComplete, savedChecks, savedQc, on
                     {t.title.padEnd(14)} <Text style={{ color: lufsTint(t.lufsEstimate) }}>{t.lufsEstimate.toFixed(1)} LUFS</Text>  <Text style={{ color: levelTint(t.truePeakDb) }}>{t.truePeakDb.toFixed(1)} dBTP</Text>
                   </Text>
                 ))}
-                <Body>Numbers from the inspection pass: integrated loudness estimates and true peaks of the approved mixes (tinted against 0 dBTP). "Night Signal" is now v8, not the v7 you inspected in Module 5. 24-bit / 48 kHz WAV, stereo, all four.</Body>
+                <Body>These numbers come from the inspection: the estimated integrated loudness and the true peak of each approved mix. The color of the true-peak number shows how close it is to 0 dBTP. "Night Signal" is now v8, not the v7 you inspected in Module 5. All four files are stereo 24-bit / 48 kHz WAV.</Body>
               </Card>
             </>
           ),
@@ -143,16 +143,16 @@ export function Mod8Project({ onAnswered, onQcComplete, savedChecks, savedQc, on
           },
           well: (
             <>
-              <Body>Choose an ORDER, ride GAP, try CROSSFADE. The top strip is the running order on a real time base: block length is the track length, block height and color are its loudness, the wedge is its fade-out. The lower strip zooms the three transitions to ±15 s so the gap, the fade wedge and a crossfade overlap are all visible and all move with the fader; with CROSSFADE on the gap is 0 and the next track starts inside the fade. The largest loudness step between neighbors is the number sequencing watches (steps over 6 LU flagged) — here the quiet song makes a step the client asked for, so the gap around it is a decision, not an accident.</Body>
+              <Body>Choose an ORDER, ride GAP, try CROSSFADE. The top strip shows the running order to scale: the length of a block is the track length, its height and color show its loudness, and the wedge is its fade-out. The lower strip zooms in on the three transitions, 15 seconds on each side, so you can see the gap, the fade wedge and any crossfade overlap. The gap opens or closes as you move GAP. With CROSSFADE on, the gap is 0 and the next track starts inside the fade. MAX STEP is the largest loudness step between neighboring tracks; steps over 6 LU are flagged. Here the quiet song makes a step that the client asked for, so choose the gap around it on purpose.</Body>
               <Card tone="accent">
                 <Point title={seq.label}>{seq.why}</Point>
               </Card>
               <SectionTitle>THE DELIVERY PLAN</SectionTitle>
               <Card>
-                <Point title="Digital distribution first">Confirm the distributor's current file spec and the services' current loudness / true-peak guidance; deliver masters plus the instrumentals, named to the agreed convention, with ISRCs and titles. Dither the 24-bit files too: float to 24-bit is still a reduction. Most mastering engineers do, though it matters far less than at 16-bit.</Point>
-                <Point title="CD a month later">Red Book: sample-rate conversion 48 → 44.1 kHz first, dither to 16-bit as the very last step; the plant's accepted master format (often a DDP image — confirm); an ISRC per track and the UPC/EAN; CD-Text if wanted; the approved gaps and order.</Point>
+                <Point title="Digital distribution first">Confirm the distributor's current file spec and the services' current loudness / true-peak guidance; deliver masters plus the instrumentals, named to the agreed convention, with ISRCs and titles. Dither the 24-bit files too: going from floating point to 24-bit still reduces the bit depth. Most mastering engineers do, though it matters far less than at 16-bit.</Point>
+                <Point title="CD a month later">Red Book: sample-rate conversion from 48 to 44.1 kHz first, dither to 16-bit as the very last step; the plant's accepted master format (often a DDP image — confirm); an ISRC per track and the UPC/EAN; CD-Text if wanted; the approved gaps and order.</Point>
                 <Point title={'Vinyl "maybe"'}>Ask the cutting engineer before promising anything: side lengths, whether a less limited pre-master is preferred, bass centering, and which song sits at the inner groove.</Point>
-                <Point title="Document it">A delivery note with what was sent where, and the measured numbers.</Point>
+                <Point title="Document it">Write a delivery note that lists what you sent, where you sent it, and the measured numbers.</Point>
               </Card>
             </>
           ),
@@ -161,7 +161,7 @@ export function Mod8Project({ onAnswered, onQcComplete, savedChecks, savedQc, on
           key: 'qc', title: 'Final QC checklist', kind: 'PRACTICE', layout: 'read',
           body: (
             <>
-              <Body>The exports are rendered. Work the checklist on the files themselves — every line checked, with the four track decisions on step 2 answered, completes the module. Your check marks are kept.</Body>
+              <Body>The exports are rendered. Work through the checklist on the files themselves. The module is complete when every line is checked and the four track decisions on step 2 are answered. Your check marks are kept.</Body>
               <Checklist items={PROJECT_QC} chosen={qc} onToggle={toggleQc} />
               {/* "Delivered — a mastering job finished" only when it IS: with
                   every QC line ticked but a track decision still open, the

@@ -8,6 +8,7 @@
  * a moved input keeps its links; a copy shares nothing with its master), not
  * the implementation's own arithmetic re-run.
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { SP_PACKAGES, SP_PALETTE } from '../src/features/stageplot/spCatalog.ts';
@@ -169,7 +170,7 @@ describe('the worked example (handoff section 11)', () => {
     const g = spTextSummary(gig);
     assert.match(g, /Club Example, December 5, 2026/);
     assert.match(g, /Band monitor rig: 1 input\./);
-    assert.match(g, /Who creates 1 mix is to be confirmed\./);
+    assert.match(g, /Still to be confirmed: who creates 1 mix\./);
   });
 });
 

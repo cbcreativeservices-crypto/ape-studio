@@ -96,7 +96,7 @@ export const STEREO_NEEDS = {
    *  OFF too, before its own WIDTH 0% locks the key. */
   bassOff: {
     rule: { param: 'bass', eq: 0 },
-    restore: 'Tap BASS if its settings are closed, and pick OFF. On BASS 120 Hz (hertz) the graph’s line bends: the deep sounds turn mono. While BASS reads LOCKED, drag the WIDTH slider above 0% to unlock it.',
+    restore: 'Tap BASS if its settings are closed, and pick OFF. At BASS 120 Hz (hertz) the graph’s line bends: the deep sounds turn mono. While BASS reads LOCKED, drag the WIDTH slider above 0% to unlock it.',
     tap: ['key:bass', 'chip:bass', 'lane:width'],
   },
   /** PINK NOISE · MONO has no SIDE: nothing joins, pulls apart or bends. */
@@ -170,7 +170,7 @@ export const STEREO_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display shows a stereo sound. It has two channels, one for each speaker, L (left) and R (right). Both enter at IN, pass the green M/S (MID/SIDE) WIDTH stage and leave at OUT.',
+        line: 'The display shows a stereo sound. It has two channels, one for each speaker, L (left) and R (right). Both enter at IN, go through the green M/S (MID/SIDE) WIDTH stage and leave at OUT.',
         introduces: ['display'],
         // True on every setting and on every source.
         requires: [],
@@ -236,14 +236,14 @@ export const STEREO_WALK: Walk | undefined = {
       id: 'width',
       anchor: ['lane:width', 'key:width', 'bezel:width', 'stereo.out', 'stereo.graph'],
       title: 'WIDTH',
-      line: 'WIDTH turns the SIDE up or down. The MID stays the same. Drag the slider from 0% to 200%. More SIDE sounds wider, pulls the two lines at OUT apart and raises the graph’s line. Less does the reverse.',
+      line: 'WIDTH turns the SIDE up or down. The MID stays the same. Drag the slider from 0% to 200%. More SIDE sounds wider, pulls the lines at OUT apart and raises the graph’s line. Less SIDE does the reverse.',
       introduces: ['lane:width', 'key:width'],
       tapTargets: ['lane:width'],
       requires: [STEREO_NEEDS.panCenter, STEREO_NEEDS.monoOff, STEREO_NEEDS.stereoSrc],
     },
     // True at every WIDTH, source and MONO CHECK: the engine adds L and R
     // before PAN, so one line still goes flat.
-    controlCard('pan', 'key:pan', 'PAN', 'Tap PAN. A row of settings opens. Pick L, CENTER or R. L turns the right channel off, and R the left. At OUT, one line goes flat and the other grows. The graph shows the SIDE before PAN, so it stays.', ['bezel:pan', 'stereo.out', 'stereo.graph'], ['key:pan'], []),
+    controlCard('pan', 'key:pan', 'PAN', 'Tap PAN. A row of settings opens. Pick L, CENTER or R. L turns the right channel off, and R the left. At OUT, one line goes flat and one grows. The graph stays the same: it shows the SIDE before PAN.', ['bezel:pan', 'stereo.out', 'stereo.graph'], ['key:pan'], []),
     controlCard('bass', 'key:bass', 'BASS', 'Tap BASS. A row of settings opens. Pick OFF or 120 Hz (hertz). 120 Hz takes the SIDE out of the bass, the deep sounds, so they turn mono. The graph’s line bends down toward 20 Hz.', ['bezel:bass', 'stereo.low'], ['key:bass'], [STEREO_NEEDS.bassMonoOff, STEREO_NEEDS.bassWidthUp, STEREO_NEEDS.bassNoise]),
     controlCard('monocheck', 'key:monocheck', 'MONO CHECK', 'Tap MONO CHECK. A row of settings opens. Pick OFF or ON. ON adds L and R into one, called mono, as a single phone speaker does. At OUT, the two lines become one. On the graph, the line drops to 0%.', ['bezel:monocheck', 'stereo.out', 'stereo.graph'], ['key:monocheck'], [STEREO_NEEDS.widthUp, STEREO_NEEDS.monoStereoSrc, STEREO_NEEDS.panCenter]),
     controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens. Pick PINK NOISE · STEREO, SINE 440 Hz · STEREO or PINK NOISE · MONO. IN shows the one you pick. PINK NOISE · MONO is the same in L and R, so it has no SIDE.', ['stereo.in'], ['key:src'], []),
@@ -252,7 +252,7 @@ export const STEREO_WALK: Walk | undefined = {
       id: 'tone',
       anchor: ['stereo.in', 'stereo.tone', 'stereo.reading'],
       title: 'THE DOT',
-      line: 'SINE 440 Hz · STEREO is a smooth wave with one frequency. R is the same wave as L, a little later. On the graph, only the white dot is this sound. The reading that starts with 440 Hz gives its SIDE.',
+      line: 'SINE 440 Hz · STEREO is a smooth wave with one frequency. R is the same wave as L, a little later. Only the white dot on the graph shows this sound. The reading that starts with 440 Hz gives its SIDE.',
       requires: [STEREO_NEEDS.sine],
     },
     controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the sound, and tap it again to stop. The display is a model. It is worked out from the settings, not measured, so it moves with the sound on or off.', ['stereo.in', 'stereo.out'], ['play'], []),

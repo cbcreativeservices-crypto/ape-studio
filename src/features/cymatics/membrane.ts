@@ -248,10 +248,10 @@ export type Driver = {
   blurb: string;
 };
 export const DRIVERS: readonly Driver[] = [
-  { id: 'tweeter25', label: '25 mm dome tweeter', diameterMm: 25, fs: 800, qts: 0.7, breakupHz: 22000, cone: 'aluminum dome', blurb: 'A stiff metal dome: pistonic to the top of hearing, then one violent breakup above it.' },
-  { id: 'full100', label: '100 mm full-range', diameterMm: 100, fs: 90, qts: 0.6, breakupHz: 4500, cone: 'paper cone', blurb: 'Small and light: rigid low, cone flexing in the upper mids, breakup in the presence region.' },
+  { id: 'tweeter25', label: '25 mm dome tweeter', diameterMm: 25, fs: 800, qts: 0.7, breakupHz: 22000, cone: 'aluminum dome', blurb: 'A stiff metal dome: it moves as one piston up to the top of hearing, then has one sharp breakup above it.' },
+  { id: 'full100', label: '100 mm full-range', diameterMm: 100, fs: 90, qts: 0.6, breakupHz: 4500, cone: 'paper cone', blurb: 'Small and light: the cone is rigid in the lows, flexes in the upper mids and breaks up in the presence region.' },
   { id: 'mid130', label: '130 mm midrange', diameterMm: 130, fs: 60, qts: 0.45, breakupHz: 3200, cone: 'polypropylene cone', blurb: 'Damped plastic cone: the breakup is soft and broad rather than a single peak.' },
-  { id: 'woofer200', label: '200 mm woofer', diameterMm: 200, fs: 40, qts: 0.4, breakupHz: 2000, cone: 'paper cone', blurb: 'A classic 8": mass-controlled piston through the bass, edge flexing in the low mids.' },
+  { id: 'woofer200', label: '200 mm woofer', diameterMm: 200, fs: 40, qts: 0.4, breakupHz: 2000, cone: 'paper cone', blurb: 'A classic 8": the cone moves as one piston through the bass, and its edge starts to flex in the low mids.' },
   { id: 'woofer300', label: '300 mm woofer', diameterMm: 300, fs: 30, qts: 0.35, breakupHz: 1200, cone: 'treated paper cone', blurb: 'A 12": large piston area, low resonance, breakup already in the mids — hence the crossover.' },
   { id: 'sub380', label: '380 mm subwoofer', diameterMm: 380, fs: 22, qts: 0.5, breakupHz: 700, cone: 'aluminum cone', blurb: 'A 15" sub: stiff cone for large excursion; used far below its breakup.' },
 ];
@@ -260,7 +260,7 @@ export const DRIVER_BY_ID: Record<DriverId, Driver> = Object.fromEntries(DRIVERS
 export type ConeStage = 'stiffness' | 'resonance' | 'piston' | 'edge' | 'radial' | 'breakup';
 export const CONE_STAGE_LABEL: Record<ConeStage, string> = {
   stiffness: 'BELOW RESONANCE — STIFFNESS-CONTROLLED',
-  resonance: 'AT RESONANCE — MAXIMUM EXCURSION',
+  resonance: 'AT RESONANCE — FASTEST CONE MOVEMENT',
   piston: 'PISTON BAND — THE CONE MOVES AS ONE',
   edge: 'EDGE FLEXING — SURROUND DECOUPLES',
   radial: 'CIRCUMFERENTIAL MODES — BELL-LIKE CONE MODES',
@@ -293,7 +293,7 @@ export function readCone(driver: Driver, f: number): ConeRead {
   const peak = driver.qts; // |H| at r = 1
   const excursion = Math.min(1, mag / peak);
   const ka = (Math.PI * f * (driver.diameterMm / 1000)) / C_AIR;
-  const beamDeg = ka > 1 ? Math.max(8, Math.round((58 / ka) * 2)) : null;
+  const beamDeg = ka > 1 ? Math.max(8, Math.round((2 * Math.asin(Math.min(1, 1.616 / ka)) * 180) / Math.PI)) : null;
   const b = f / driver.breakupHz;
   let stage: ConeStage;
   let drawMode = 0;
@@ -301,7 +301,7 @@ export function readCone(driver: Driver, f: number): ConeRead {
   let label: ConeRead['label'] = 'ILLUSTRATIVE';
   if (r < 0.7) {
     stage = 'stiffness';
-    why = 'Below the suspension resonance the cone is stiffness-controlled. For a given drive it moves about the same amount, but the output falls about 12 dB per octave. A sealed box adds an air spring, which raises the system resonance above fs and stiffens this region further.';
+    why = 'Below the suspension resonance the cone is stiffness-controlled. For a given drive it moves about the same amount at every frequency here, but the output falls about 12 dB for each octave you go down. A sealed box adds an air spring, which raises the system resonance above fs and stiffens this region further.';
   } else if (r <= 1.4) {
     stage = 'resonance';
     why = `At fs ≈ ${driver.fs} Hz the moving mass and the suspension exchange energy freely: the cone moves fastest here for the least drive (Qts ${driver.qts} says how sharp this peak is). Above it the cone becomes mass-controlled.`;
@@ -313,11 +313,11 @@ export function readCone(driver: Driver, f: number): ConeRead {
   } else if (b < 0.55) {
     stage = 'edge';
     drawMode = 1;
-    why = 'Edge flexing: the surround and the outer cone can no longer follow the voice coil rigidly — the center moves more than the rim (a J₀-like profile). ka has passed 1 (the rim now spans more than one wavelength), so the output begins to beam forward.';
+    why = 'Edge flexing: the surround and the outer cone can no longer follow the voice coil rigidly — the center moves more than the rim (a J₀-like profile). Once ka passes 1 (the distance around the rim is more than one wavelength), the output begins to beam forward.';
   } else if (b < 1) {
     stage = 'radial';
     drawMode = 2 + Math.min(3, Math.floor((b - 0.55) / 0.15));
-    why = 'Circumferential (bell-like) modes: the cone rim splits into lobes that move in opposite directions — the same Jₙ cos nθ family as the drumhead, on a stiff shell. Response ripples; off-axis output falls apart.';
+    why = 'Circumferential (bell-like) modes: the cone rim splits into lobes that move in opposite directions — the same family of shapes as the drumhead’s (Jₙ cos nθ), on a stiff shell. The response ripples, and the output off to the sides becomes uneven.';
   } else {
     stage = 'breakup';
     drawMode = 5;

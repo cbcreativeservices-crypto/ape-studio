@@ -6,6 +6,7 @@
  * center line, the same look as every other lab; OUT is the same tone, louder
  * or quieter by the exact linear gain at 1 kHz, so its wave is bigger or
  * smaller (owner 2026-12-01: a sound gets louder, never "taller").
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -39,7 +40,7 @@ test('the strip marks the band’s CENTER FREQUENCY with one dot (owner 2026-12-
   assert.match(eq, /const dotX = eqCurveX\(centerHz, x0, x1\);/);
   assert.match(eq, /\{isPass \? 'cutoff frequency' : 'center frequency'\}/);
   const walk = code('src/screens/lab/walks/eqWalk.ts');
-  assert.match(walk, /the SOURCE sound goes IN, through the green EQ \(EQUALIZER\) stage, to OUT/);
+  assert.match(walk, /On the display, the sound goes IN, through the green EQ \(EQUALIZER\), and OUT\./);
   assert.match(walk, /The dot is the center frequency, the band’s middle\./);
   for (const p of ['src/screens/lab/walks/eqWalk.ts', 'src/features/lab/guidedLessons/content.ts', 'src/screens/lab/fxLabConfigs.tsx', 'src/screens/lab/eq/equalizerScreenGuides.ts']) {
     assert.doesNotMatch(code(p), /three test tones|test wave of three tones|one per lane|150 Hz, 1k and 6k dots|150 Hz · 1k · 6k tones/, p);

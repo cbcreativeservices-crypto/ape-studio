@@ -75,12 +75,12 @@ export const SAVED_THEN_DELETED = 'That save was deleted from this device. The d
 export type SaveResult = { ok: boolean; at: RoomDesign; held?: boolean };
 
 /** A guest's SAVE that the session hand-off holds (owner ruling 2026-10-01). */
-export const SAVE_HELD = 'Kept for this session — you are not signed in yet. Sign in before you close the app and it is saved on this device.';
+export const SAVE_HELD = 'Kept for this session — you are not signed in yet. Sign in before you close the app and it will be saved on this device.';
 
 /** The not-saved line for `ctx.account` (tier sweep 2026-10-03): the honest
  *  state, never "you are not signed in". */
 export function accountDesignsLine(account: AccountWording): string {
-  return `${accountWhy(account)} Until it is confirmed, designs are not saved on this device — design freely.`;
+  return `${accountWhy(account)} Until it is confirmed, designs are not saved on this device, but you can keep designing.`;
 }
 
 /** …and the SAVE result for it: `held` = kept for this app session. */

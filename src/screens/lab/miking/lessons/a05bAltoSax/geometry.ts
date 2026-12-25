@@ -15,7 +15,7 @@ export const ALTO_VIEWS = {
 };
 
 export const ALTO_SAX = saxFamily(ALTO, ALTO_VIEWS, {
-  standing: 'The player stands, the alto on a neck strap: the body angled across to the right, the bottom of the horn beside the right hip.',
-  seated: 'The player sits, as in a big band’s sax section: the same hold — the horn hangs beside the right knee, and the floor and the chair come closer.',
+  standing: 'The player stands with the alto on a neck strap. The horn is angled across to the right, and its bottom end is beside the right hip.',
+  seated: 'The player sits, as in a big band’s sax section: the same hold — the horn hangs beside the right knee, and the floor and the chair are closer to the horn.',
 });
 export const ALTO_MODEL = ALTO_SAX.MODEL;

@@ -94,7 +94,7 @@ export function useKeepAwayStep({ words, speaker, mic, box, onClear, v2 = false 
         <Landing looking={words.looking} prompt={words.prompt} />
         <Card>
           <Point title={clear ? 'OUTSIDE THE RING' : 'INSIDE THE RING'}>{clear ? words.outside : words.inside}</Point>
-          <Point title="WHAT YOUR BODY ADDS">{`A copy of the sound off your body, ${fmtMetres(r.extra)} farther, so ${r.ms.toFixed(1)} ms late${r.firstNotchHz ? ` — summed with the direct sound it would put its first notch near ${Math.round(r.firstNotchHz)} Hz` : ''} — and about ${Math.abs(r.belowDb).toFixed(1)} dB below the direct sound by spreading alone. Closer, it is stronger.`}</Point>
+          <Point title="WHAT YOUR BODY ADDS">{`The sound that bounces off your body travels ${fmtMetres(r.extra)} farther, so it arrives ${r.ms.toFixed(1)} ms late.${r.firstNotchHz ? ` Summed with the direct sound, it would put its first notch near ${Math.round(r.firstNotchHz)} Hz.` : ''} It is about ${Math.abs(r.belowDb).toFixed(1)} dB below the direct sound by spreading alone. The closer you stand, the stronger it is.`}</Point>
         </Card>
         <Note>{words.note}</Note>
       </>

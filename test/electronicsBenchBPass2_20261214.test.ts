@@ -19,6 +19,7 @@
  *      guide's caps and its numbers pinned to the models;
  *   8. each guide walked in node both ways (rule 69), through the page's locks and settle.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks, stripTypeScriptTypes } from 'node:module';
@@ -817,7 +818,9 @@ describe('7. the guides', () => {
     go('test_point', 'tp2');
     const tp3 = go('test_point', 'tp3');
     assert.deepEqual([bez(tp3, 'RMS'), tp3.scene.testPoints[2].predictRms, bez(tp3, 'GAIN FROM TP2')], ['800 mV', '400 mV', '+12.04 dB']);
-    assert.match(g.tryThis[0], /JOB 3, SCOPE, SQUARE: read TP2, then TP3\. TP3 reads 800 mV RMS where 400 mV RMS is printed, and GAIN FROM TP2 reads \+12\.04 dB\./);
+    // JOB 2 and JOB 3 are the learner's own tasks: the guide says what to compare and never prints the readings or the fault.
+    assert.match(g.tryThis[0], /^JOB 3, SCOPE, SQUARE: read TP2, then TP3\. Compare each reading with the level printed under it, and look at GAIN FROM TP2\.$/);
+    assert.doesNotMatch(g.tryThis.join(' '), /800 mV|400 mV|12\.04|NO FAULT/);
     for (const job of ['1', '2', '3']) {
       const m3 = M7.model07({ ...M7.START_07, job, tool: 'meter_dc', test_point: 'tp3' });
       const m4 = M7.model07({ ...M7.START_07, job, tool: 'meter_dc', test_point: 'tp4' });
@@ -828,10 +831,12 @@ describe('7. the guides', () => {
     go('job', '2');
     go('tool', 'scope');
     go('wave', 'square');
-    assert.equal(bez(go('test_point', 'tp1'), 'RMS'), '1 V');
-    assert.equal(bez(go('test_point', 'tp4'), 'RMS'), '400 mV');
+    const j2tp1 = go('test_point', 'tp1');
+    assert.deepEqual([bez(j2tp1, 'RMS'), j2tp1.scene.testPoints[0].predictRms], ['1 V', '1 V']);
+    const j2tp4 = go('test_point', 'tp4');
+    assert.deepEqual([bez(j2tp4, 'RMS'), j2tp4.scene.testPoints[3].predictRms], ['400 mV', '400 mV']);
     assert.equal(go('found', 'no_fault').states[0], 'e07_no_fault_right');
-    assert.match(g.tryThis[2], /JOB 2, SCOPE: TP1 reads 1 V RMS on SQUARE and TP4 reads 400 mV RMS\. FOUND IT on NO FAULT then counts\./);
+    assert.match(g.tryThis[2], /^JOB 2, SCOPE, SQUARE: read TP1, then TP4\. Compare each reading with the level printed under it, then answer with FOUND IT\.$/);
   });
 });
 

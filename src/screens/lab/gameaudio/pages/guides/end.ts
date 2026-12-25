@@ -21,10 +21,10 @@ import type { ScreenGuide } from '../../../../../features/lab/screenGuide/types.
 export const GA_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'How a game asks for sound, and how the audio side answers: what plays, where it goes and what is stopped first.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are. Tap any page in the list to open it.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next. Tap any page in the list to open it.',
   },
   seeing: [
-    'This screen is headed Where you are. Its list is titled WHAT’S LEFT while pages are still to do, and LAB COMPLETE once every page is done. If your saved progress cannot be read, it reads YOUR PROGRESS.',
+    'This screen is headed Where you are. Its list is titled WHAT’S LEFT while pages are still to do, and LAB COMPLETE once every page is done. If your saved progress cannot be read, the title says YOUR PROGRESS.',
     'Each page still to do is listed by name. Finished pages fold into one ✓ DONE line.',
   ],
   control: [
@@ -33,11 +33,11 @@ export const GA_END_GUIDE: ScreenGuide = {
     'DONE · BACK TO LABS leaves the lab.',
   ],
   changes: [
-    'A page with the scene is done when every goal on it is ✓ in one visit. Page 22 is done when its six checks are passed, page 23 when its two are. The capstone is done when its seven goals are ✓.',
+    'A page with the scene is done when every goal on it is ✓ in one visit. Page 22 is done when you pass its six checks. Page 23 is done when you pass its two checks. The capstone is done when its seven goals are ✓.',
     'Moving on does not finish a page. Goals start empty each visit, and reopening a finished page to practice does not clear its ✓ DONE.',
   ],
   teaches: [
-    'Game sound is built from behaviors that wait to be asked for: events start sounds, and switches, states and parameters shape them.',
+    'Game sounds wait until the game asks for them: events start them, and switches, states and parameters shape them.',
     'Every sound has a place in a mix and a share of a budget; priority decides what is stopped first.',
     'The activity log shows what really happened, as the profiler of a real tool does.',
     'You have not opened a real tool in this lab. Page 22 is the map to take with you when you do.',

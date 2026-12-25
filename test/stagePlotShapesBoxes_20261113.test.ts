@@ -13,6 +13,7 @@
  *
  * Run: node --test --test-timeout=120000 test/stagePlotShapesBoxes_20261113.test.ts
  */
+// wording updated 2026-12-24, text audit
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -142,7 +143,7 @@ describe('stage shapes: the model', () => {
     const long = { ...round, roundRef: 'X'.repeat(S.SP_ROUND_REF_MAX) };
     for (let r = 0; r < 360; r += 5) assert.ok(`${r}° · ${stageFacingShort(r, long)}`.length <= 48, `${r}: ${stageFacingShort(r, long)}`);
     // the short form says "faces", so a turn is never read as a place
-    assert.equal(stageFacingShort(45, round), 'faces FOH side, to stage right');
+    assert.equal(stageFacingShort(45, round), 'faces FOH, toward stage right');
   });
 
   it('the review asks about an object off the stage, per shape', () => {
@@ -247,7 +248,7 @@ describe('stage shapes: the model', () => {
     const text = spDocText(spBuildDoc(spBuildSnapshot(p, { paper: 'letter', packet: 'full' }, NOW)));
     assert.match(text, /the FOH side, center/);
     assert.doesNotMatch(text, /fOH/);
-    assert.match(text, /said from the FOH side/);
+    assert.match(text, /positions are given as seen from the FOH side/);
   });
 
   it('every shape and paper makes a PDF that opens as one', () => {

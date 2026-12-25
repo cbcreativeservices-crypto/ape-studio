@@ -37,7 +37,7 @@ const PATH = ['SOUND', 'ANALOG', 'SAMPLES', 'NUMBERS', 'PROCESSING', 'RECONSTRUC
  *  order of the arrow chain it replaced (DG-01 2026-10-20: mic then preamp; DG-R2-01: the
  *  path ends in an amplifier and a loudspeaker), in plain words. */
 export const DIGITAL_HOME_LEAD =
-  'Your voice is moving air. A microphone and its preamp turn it into electricity, a converter turns that into numbers, and on the way out a converter, an amplifier and a loudspeaker turn the numbers back into air. The eight short modules below follow it, one step at a time.';
+  'Your voice is moving air. A microphone and its preamp turn it into electricity, a converter turns that into numbers, and on the way out a converter, an amplifier and a loudspeaker turn the numbers back into air. The eight short modules below follow that path, one step at a time.';
 
 function SignalPathBanner() {
   return (
@@ -108,7 +108,7 @@ export function DigitalLabHomeScreen() {
           labTitle="Digital Audio Sampling & Conversion Lab"
           units={DIGITAL_MODULES.map((m) => ({ id: m.id, label: m.title, detail: digitalLeftDetail(m.id) }))}
           // Phase 2 end screen (2026-11-14): the rule every row shares, said once.
-          howItCounts="A module counts once every CHECK YOURSELF on it is answered right. Opening it again, or practicing, never removes it."
+          howItCounts="A module counts once every CHECK YOURSELF on it is answered right. Once a module counts, opening it again or practicing never undoes that."
           cleared={clearedUnits}
           unreadable={unreadable}
           mode="credit"
@@ -172,8 +172,7 @@ export function DigitalLabHomeScreen() {
           <ToolChip label="KNOWLEDGE CHECKS" onPress={() => open('errors')} />
         </View>
         <Text style={styles.caption}>
-          Every module carries its own checks; the misconceptions panel lives in Module 8 and is
-          the heart of this lab — digital audio is NOT made of stair steps.
+          Every module has its own checks. The MYTH vs REALITY panel in Module 8 corrects common myths, such as the idea that digital audio is made of stair steps. It is NOT.
         </Text>
         </CollapsibleSection>
       </ScrollView>

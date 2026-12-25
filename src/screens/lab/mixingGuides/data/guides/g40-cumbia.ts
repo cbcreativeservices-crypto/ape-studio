@@ -15,16 +15,16 @@ export const GUIDE: MixingGuide = {
   "title": "Cumbia",
   "expects": "Audiences expect a relaxed but unstoppable sway, a melody they can sing back, and the lead line (accordion, keyboard or guitar) bright and present.",
   "glance": {
-    "origin": "Caribbean coast of Colombia (Magdalena River basin, Depresión Momposina), documented by the early 1800s; urbanized by Discos Fuentes-era orchestras in the 1940s–60s, then spread into Mexican sonidera (Mexican sound-system style) and tecnocumbia (keyboard-driven cumbia), Peruvian chicha (psychedelic cumbia, late 1960s) and Argentine villera (shantytown cumbia, 1999)",
+    "origin": "Caribbean coast of Colombia (Magdalena River basin, Depresión Momposina), documented by the early 1800s; urbanized by Discos Fuentes-era orchestras in the 1940s–60s, then spread into Mexican sonidera (sound-system style) and tecnocumbia (keyboard-driven cumbia), Peruvian chicha (psychedelic cumbia, late 1960s) and Argentine villera (shantytown cumbia, 1999)",
     "tempo": "80–110 BPM, felt in 2; rebajada/sonidera (slowed-down / sound-system styles) can drop to 70–85; villera (Argentine shantytown cumbia) and tecnocumbia often 95–110",
-    "ensemble": "6–14 piece: accordion or keys/keytar, bass, güiro/guacharaca (gourd and cane scrapers), congas, timbales (two metal-shelled drums with cymbal and cowbells), optional kit, guitar, 1–3 vocalists, sometimes horns; or a sonidero (sound-system DJ) with turntables/laptop plus MC mic",
-    "priority": "The bass-and-güiro groove: the bass on 1, 2 and the “and” of 2, with the scraper’s steady chop always audible",
+    "ensemble": "6–14 piece band: accordion or keys/keytar, bass, güiro/guacharaca (gourd and cane scrapers), congas, timbales (two metal-shelled drums with a cymbal and cowbells), optional kit, guitar, 1–3 vocalists, sometimes horns; or a sonidero (sound-system DJ) with turntables/laptop plus MC mic",
+    "priority": "The groove of bass and güiro (scraped gourd): the bass on 1, 2 and the “and” of 2, with the güiro’s steady scrape always audible",
     "liveSpl": "94–100 dBA LAeq,15min; about 110–120 dBC; sonidero street parties often run hotter in the subs",
     "studioLoudness": "Modern masters commonly −10 to −8 LUFS-I (vintage reissues −14 to −11); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Cumbia is dance music first: couples turning in circles at weddings, quinceañeras (15th-birthday parties), block parties, bailes (dance parties) in rented halls and sonidero (sound-system DJ) street dances in Iztapalapa, Tepito, Monterrey, Lima or the conurbano (sprawling suburbs) of Buenos Aires. It carries regional and class identity: Colombian coastal heritage (national intangible heritage, 2022), Mexico City’s working-class sonideros (city heritage, 2023), chicha’s (Peruvian cumbia’s) migrant stories and villera’s (shantytown cumbia’s) street swagger. Audiences expect a relaxed but unstoppable sway, a melody they can sing back, and the lead line (accordion, keyboard or guitar) bright and present. They will say “that sounded wrong” if the güiro (scraped gourd) disappears, the bass is boomy and loses its bounce, the accordion turns shrill, or the vocals are unintelligible. At sonidero events the saludos (dedications read over the music, drenched in echo) matter as much as the record itself."
+      "text": "Cumbia is dance music first: couples turning in circles at weddings, quinceañeras (15th-birthday parties), block parties, bailes (dance parties) in rented halls and sonidero (sound-system DJ) street dances in Iztapalapa, Tepito, Monterrey, Lima or the conurbano (sprawling suburbs) of Buenos Aires. It carries regional and class identity: Colombian coastal heritage (national intangible heritage, 2022), Mexico City’s working-class sonideros (city heritage, 2023), the migrant stories of chicha (Peruvian cumbia) and the street swagger of villera (shantytown cumbia). Audiences expect a relaxed but unstoppable sway, a melody they can sing back, and the lead line (accordion, keyboard or guitar) bright and present. They will say “that sounded wrong” if the güiro (scraped gourd) disappears, the bass is boomy and loses its bounce, the accordion turns shrill, or the vocals are unintelligible. At sonidero events the saludos (dedications read over the music, drenched in echo) matter as much as the record itself."
     }
   ],
   "instruments": [
@@ -35,7 +35,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Accordion:",
-      "text": "diatonic button accordion, with the treble side for melody and the bass buttons for punctuation; central to Colombian vallenato-tinged (Colombian accordion-flavored) cumbia and to Monterrey’s colombiana (Colombian-style cumbia) scene.",
+      "text": "diatonic button accordion, with the treble side for melody and the bass buttons for punctuation; central to Colombian cumbia with a touch of vallenato (folk music led by the accordion) and to Monterrey’s colombiana (Colombian-style cumbia) scene.",
       "bullet": true
     },
     {
@@ -45,12 +45,12 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Latin percussion:",
-      "text": "congas, timbales (two metal-shelled drums with cymbal and cowbells), bongó (small pair of hand drums), sometimes kit or electronic drums.",
+      "text": "congas, timbales (two metal-shelled drums with a cymbal and cowbells), bongó (small pair of hand drums), sometimes kit or electronic drums.",
       "bullet": true
     },
     {
       "label": "Bass:",
-      "text": "electric, or synth in tecnocumbia (keyboard-driven cumbia) and villera, carrying root–fifth figures.",
+      "text": "electric, or synth in tecnocumbia (keyboard-driven cumbia) and villera, carrying a root, third and fifth pattern.",
       "bullet": true
     },
     {
@@ -76,17 +76,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "A typical stage has percussion upstage center (congas one side, timbales (two metal-shelled drums with cymbal and cowbells) the other, güiro (scraped gourd) player often standing beside the singer), bass near the percussion, accordion or keys downstage, singers front. Bass and güiro lock the groove; the bass usually plays root on 1, third on 2, fifth on the “and” of 2, while the güiro plays a down-stroke on the beat followed by a fast down-up figure. Congas alternate bass and open tones, and timbales add cáscara (pattern played on the drum shells), fills and rolls into sections. Accordion or keyboard states the melody in the intro, answers vocal lines and takes instrumental breaks between verses. Arrangements are cyclical: intro riff, verse, coro (vocal chorus), instrumental (accordion or guitar solo, timbal (the timbales) break), repeat, with a stripped breakdown where the singer calls out band members or towns. Sections are marked by fills and hits, not big density shifts."
+      "text": "A typical stage has percussion upstage center, with congas on one side and timbales (two metal-shelled drums with a cymbal and cowbells) on the other. The güiro (scraped gourd) player often stands beside the singer. The bass is near the percussion, the accordion or keys are downstage, and the singers are in front. Bass and güiro lock the groove; the bass usually plays root on 1, third on 2, fifth on the “and” of 2, while the güiro plays a down-stroke on the beat followed by a fast down-up figure. Congas alternate bass and open tones, and timbales add cáscara (pattern played on the drum shells), fills and rolls into sections. Accordion or keyboard states the melody in the intro, answers vocal lines and takes instrumental breaks between verses. Arrangements are cyclical: intro riff, verse, coro (vocal chorus), instrumental (accordion or guitar solo, or a timbales break), repeat, with a stripped breakdown where the singer calls out band members or towns. Sections are marked by fills and hits, not big density shifts."
     }
   ],
   "dynamics": [
     {
-      "text": "Cumbia is steady by nature: dancers want continuous energy through 5–7 minute medleys, and macro dynamics are small (about 3–6 dB). Drama comes from the lead instrument entering, timbal (the timbales) fills and breakdowns to bass and güiro (scraped gourd). Preserve those breakdowns and the timbal accents; control the micro-dynamics of accordion (bellows swells can jump 6–10 dB) and of shouting backing vocalists. Over-limiting kills the bounce of the bass and flattens the güiro into hiss."
+      "text": "Cumbia is steady by nature: dancers want continuous energy through 5–7 minute medleys, and macro dynamics are small (about 3–6 dB). Drama comes from the lead instrument entering, timbales fills and breakdowns to bass and güiro (scraped gourd). Preserve those breakdowns and the timbales accents; control the micro-dynamics of accordion (bellows swells can jump 6–10 dB) and of shouting backing vocalists. Over-limiting kills the bounce of the bass and flattens the güiro into hiss."
     }
   ],
   "balance": [
     {
-      "text": "Typical hierarchy, loudest to quietest: lead vocal (or MC), lead instrument (accordion/keys/guitar) during its spots, bass, güiro (scraped gourd), congas, timbales (two metal-shelled drums with cymbal and cowbells), kick (if present), horns, backing vocals, pads, effects. Low end: the bass owns 60–200 Hz; the kick, when used, should be short and tucked (cumbia is not a four-on-the-floor kick genre) and the tambora (two-headed bass drum) or conga bass tone sits around 80–120 Hz. Keep the bass articulate at 700 Hz–1 kHz so the bounce reads on small speakers. Pan the güiro 10–25% off center, where it stays clearly audible. Put congas and timbales on opposite sides to match the stage; accordion or keys near center; horns spread moderately. Lead vocal and bass dead center."
+      "text": "Typical hierarchy, loudest to quietest: lead vocal (or MC), lead instrument (accordion/keys/guitar) during its spots, bass, güiro (scraped gourd), congas, timbales (two metal-shelled drums with a cymbal and cowbells), kick (if present), horns, backing vocals, pads, effects. Low end: the bass owns 60–200 Hz; the kick, when used, should be short and tucked (cumbia is not a four-on-the-floor kick genre) and the tambora (two-headed bass drum) or conga bass tone sits around 80–120 Hz. Keep the bass articulate at 700 Hz–1 kHz so the bounce reads on small speakers. Pan the güiro 10–25% off center, where it stays clearly audible. Put congas and timbales on opposite sides to match the stage; accordion or keys near center; horns spread moderately. Keep the lead vocal and bass dead center."
     }
   ],
   "eq": {
@@ -125,7 +125,7 @@ export const GUIDE: MixingGuide = {
         "source": "Accordion",
         "cut": "HPF 80–120 Hz (treble mic), 60 Hz (bass mic); −2–4 dB at 2.5–4 kHz (reed harshness); −2 dB at 250–400 Hz",
         "boost": "+1–2 dB at 1–2 kHz for bite; gentle 8–10 kHz shelf",
-        "notes": "Musette (detuned-reed) tuning makes a wavering beat; avoid boosting where it gets shrill"
+        "notes": "Musette (detuned-reed) tuning makes each note waver; avoid boosting where it gets shrill"
       },
       {
         "source": "Keyboards / keytar",
@@ -228,7 +228,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Prefer an expander (10–15 dB range) over hard gates on timbales (two metal-shelled drums with cymbal and cowbells); gates chop rolls. De-ess vocals at 5–8 kHz for 2–3 dB. Parallel percussion-bus compression blended 15–25% adds density."
+        "text": "Prefer an expander (10–15 dB range) over hard gates on timbales (two metal-shelled drums with a cymbal and cowbells); gates chop rolls. De-ess vocals at 5–8 kHz for 2–3 dB. Parallel percussion-bus compression blended in at 15–25% adds density."
       }
     ]
   },
@@ -271,8 +271,8 @@ export const GUIDE: MixingGuide = {
         "amount": "Part of the patch"
       },
       {
-        "effect": "Plate on timbal (the timbales) solos",
-        "appliedTo": "Timbales (two metal-shelled drums with cymbal and cowbells)",
+        "effect": "Plate on timbales solos",
+        "appliedTo": "Timbales (two metal-shelled drums with a cymbal and cowbells)",
         "setting": "≤0.8 s decay",
         "amount": "Only in breaks"
       }
@@ -285,17 +285,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The lead vocal sits about 2–4 dB above the accordion/keys by perceived level, every word clear; this audience sings along. Tone is warm and mid-forward; a nasal edge is normal in Colombian and chicha (Peruvian psychedelic cumbia) styles. Pitch correction is light in modern pop-cumbia (Grupo 5, Los Ángeles Azules); villera (Argentine shantytown cumbia) vocals are raw, often spoken-shouted. Coros (chorus vocals) are compressed harder, panned moderately wide, 4–6 dB under the lead. Use dynamic mics live; give the MC a dedicated channel with its own delay send. Notch cowbell bleed (800 Hz–1.2 kHz) on nearby vocal mics."
+      "text": "The lead vocal sits about 2–4 dB above the accordion/keys by perceived level, every word clear; this audience sings along. The tone is warm and mid-forward; a nasal edge is normal in Colombian and chicha (Peruvian psychedelic cumbia) styles. Pitch correction is light in modern pop-cumbia (Grupo 5, Los Ángeles Azules); villera (Argentine shantytown cumbia) vocals are raw, often half spoken, half shouted. Coros (chorus vocals) are compressed harder, panned moderately wide, 4–6 dB under the lead. Use dynamic mics live; give the MC a dedicated channel with its own delay send. Notch cowbell bleed (800 Hz–1.2 kHz) on nearby vocal mics."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Halls, ballrooms and festival stages typically run 94–100 dBA LAeq,15min at FOH with peaks to 108–110 dBA; C-weighted levels around 110–120 dBC. Crowds range from children to grandparents; 96–98 dBA is usually plenty. Sonidero (sound-system DJ) street systems lean on subs; a C-minus-A gap above 20 dB signals that low frequencies may be excessive. NIOSH advises no more than about 15 minutes a day at 100 dBA, and every 3 dB more halves that; parties often run 4–6 hours, so offer earplugs and watch your own exposure."
+      "text": "Halls, ballrooms and festival stages typically run 94–100 dBA LAeq,15min at FOH with peaks to 108–110 dBA; C-weighted levels are around 110–120 dBC. Crowds range from children to grandparents; 96–98 dBA is usually plenty. Sonidero (sound-system DJ) street systems lean on subs; a dBC reading more than 20 dB above the dBA reading signals that low frequencies may be excessive. NIOSH advises no more than about 15 minutes a day at 100 dBA, and every 3 dB more halves that; parties often run 4–6 hours, so offer earplugs and watch your own exposure."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Modern cumbia and tecnocumbia (keyboard-driven cumbia) masters land around −10 to −8 LUFS-I, with true peak at −1 dBTP (−2 dBTP for masters louder than −14 LUFS). Most streaming services normalize to about −14 LUFS, some to −16, so very loud masters gain nothing. At −2 dBTP those masters have a PLR of only 6–8 dB; a PLR of 9–11 dB, meaning about −11 to −13 LUFS-I, keeps the bass bounce and güiro (scraped gourd) transients more alive. Vintage-style productions, such as Ondatrópica or the chicha (Peruvian psychedelic cumbia) revival, usually sit at −12 to −11 LUFS-I."
+      "text": "Modern cumbia and tecnocumbia (keyboard-driven cumbia) masters land around −10 to −8 LUFS-I, with true peak at −2 dBTP for masters louder than −14 LUFS (−1 dBTP is enough for quieter masters). Most streaming services normalize to about −14 LUFS, some to −16, so very loud masters gain nothing. At −2 dBTP those masters have a PLR of only 6–8 dB; a PLR of 9–11 dB, meaning about −11 to −13 LUFS-I, keeps the bass bounce and güiro (scraped gourd) transients more alive. Vintage-style productions, such as Ondatrópica or the chicha (Peruvian psychedelic cumbia) revival, usually sit at −12 to −11 LUFS-I."
     }
   ],
   "liveStudio": {
@@ -307,7 +307,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Accordion",
-        "live": "A stereo pair of clip-on mics or a dynamic at 30–45 cm; watch feedback around 2–4 kHz",
+        "live": "A stereo pair of clip-on mics or a dynamic at 30–45 cm; watch for feedback around 2–4 kHz",
         "studio": "Two condensers, one each side, 30–60 cm; blend treble and bass sides"
       },
       {
@@ -322,7 +322,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "One plate, one tap delay, MC echo",
+        "live": "One plate, one tap-tempo delay, MC echo",
         "studio": "Spring, tape and plate per element; vintage character"
       },
       {
@@ -344,11 +344,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t treat cumbia like reggaeton or EDM: a big sustained kick and sub boom smother the root–fifth bass pattern.",
+      "text": "Don’t treat cumbia like reggaeton or EDM: a big sustained kick and sub boom smother the root, third and fifth bass pattern.",
       "bullet": true
     },
     {
-      "text": "Mic the accordion from enough distance to hear both reed sides, or use dedicated clip-on systems; a single close mic on the grille sounds thin and harsh.",
+      "text": "Mic the accordion from far enough away to pick up both the treble and bass sides, or use dedicated clip-on systems; a single close mic on the grille sounds thin and harsh.",
       "bullet": true
     },
     {
@@ -360,7 +360,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t over-gate timbales (two metal-shelled drums with cymbal and cowbells) or congas; fills and ghost strokes are the groove.",
+      "text": "Don’t over-gate timbales (two metal-shelled drums with a cymbal and cowbells) or congas; gates cut off the fills and ghost strokes that make the groove.",
       "bullet": true
     },
     {

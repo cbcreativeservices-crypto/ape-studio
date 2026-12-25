@@ -87,7 +87,7 @@ const BOTTOMS: { id: BottomShape; label: string }[] = [
   { id: 'bowl', label: 'Shallow bowl' },
 ];
 const CONTACTS: { id: ContactLine; label: string }[] = [
-  { id: 'pinned', label: 'Pinned rim (wets)' },
+  { id: 'pinned', label: 'Pinned rim (wetted)' },
   { id: 'free', label: 'Free rim' },
 ];
 const WAVES: { id: Waveform; label: string }[] = [
@@ -146,9 +146,9 @@ const DUALS: { id: string; label: string; ratio: number | null }[] = [
   { id: 'fourth', label: '+ 4:3', ratio: 4 / 3 },
 ];
 const VIEWS: { id: LiquidViewMode; label: string; short: string; blurb: string }[] = [
-  { id: 'rig', label: 'The rig', short: 'Rig', blurb: 'Side view of the apparatus: lamp, dish, liquid layer, coupling platform, shaker. The platform bobs at the drive frequency; the surface answers at half of it.' },
+  { id: 'rig', label: 'The rig', short: 'Rig', blurb: 'Side view of the apparatus: lamp, dish, liquid layer, coupling platform, shaker. The platform bobs at the drive frequency; above the threshold, the surface moves at half of it.' },
   { id: 'surface', label: 'Liquid surface', short: 'Surf', blurb: 'The lit, glossy surface as a camera above the dish would see it.' },
-  { id: 'height', label: 'Height map', short: 'Height', blurb: 'Surface displacement on the amplitude ramp: dark = still, red = the highest crests and deepest troughs.' },
+  { id: 'height', label: 'Height map', short: 'Height', blurb: 'How far the surface moves up or down, shown in color: dark = still, red = the highest crests and deepest troughs.' },
   { id: 'contours', label: 'Contours', short: 'Cont', blurb: 'Lines of equal height over the dimmed height map: amber = crests, blue = troughs.' },
   { id: 'refraction', label: 'Refraction', short: 'Refr', blurb: 'The classic cymatics photograph: light through the liquid focuses into a bright web under the raised crests, which act like small lenses.' },
   { id: 'liquid3d', label: '3D surface', short: '3D', blurb: 'Exaggerated surface height, strobed to a few hertz so you can see it (the real surface moves at the response frequency).' },
@@ -328,7 +328,7 @@ function LiquidStudio() {
   const modeOptions = laneModes.slice(0, 10).map((m) => ({
     id: m.id,
     label: `${formatHz(2 * m.hz)} · ${m.label}`,
-    blurb: `Dish mode ${m.label} lives at ${m.hz.toFixed(1)} Hz. Driving at TWICE that (${formatHz(2 * m.hz)}) lets the half-frequency (subharmonic) response land on it.`,
+    blurb: `Dish mode ${m.label} is at ${m.hz.toFixed(1)} Hz. Driving at TWICE that (${formatHz(2 * m.hz)}) lets the half-frequency (subharmonic) response land on it.`,
   }));
 
   const params: DockParam[] = [
@@ -363,7 +363,7 @@ function LiquidStudio() {
       label: 'SHAKE',
       value: posFromG(accel),
       onChange: (v) => setAccel(Math.round(gFromPos(v) * 1000) / 1000),
-      format: () => `${accel.toFixed(2)} g · platform travel ${fr.displacementUm < 1000 ? `${fr.displacementUm.toFixed(0)} µm` : `${(fr.displacementUm / 1000).toFixed(2)} mm`}`,
+      format: () => `${accel.toFixed(2)} g · platform travel ±${fr.displacementUm < 1000 ? `${fr.displacementUm.toFixed(0)} µm` : `${(fr.displacementUm / 1000).toFixed(2)} mm`}`,
       formatShort: () => `${accel.toFixed(2)}g`,
       level: true,
       helpKey: 'acceleration',
@@ -462,7 +462,7 @@ function LiquidStudio() {
               <LabChip key={c.id} label={c.label} selected={spec.contact === c.id} onPress={() => patch({ contact: c.id })} onLongPress={() => openLesson('contact_line')} />
             ))}
           </View>
-          <Text style={styles.trayBlurb}>A rim the liquid wets pins the edge and damps the wave — the threshold rises. Container size matters most when the wavelength is comparable to the dish.</Text>
+          <Text style={styles.trayBlurb}>When the liquid wets the rim, the liquid’s edge is pinned in place. That damps the wave and raises the threshold. Container size matters most when the wavelength is comparable to the dish.</Text>
         </View>
       ),
     },
@@ -488,8 +488,8 @@ function LiquidStudio() {
                 // waveform, and with a second frequency playing the two tones
                 // are sines (useDriveTone's dual branch), so the shape is not heard.
                 spec.waveform === 'pulse'
-                ? `${dualId !== 'off' && tone.dualReady ? 'With a SECOND FREQUENCY on, the two tones play as steady sines, not bursts.' : 'Tone bursts (four per second) at the drive frequency, heard as bursts.'} The picture shows the steady pattern; this simulation does not draw each burst.`
-                : `A ${spec.waveform} adds odd harmonics of the drive: ${dualId !== 'off' && tone.dualReady ? 'not heard while a SECOND FREQUENCY plays (the two tones play as sines)' : tone.additiveReady ? 'you hear them' : 'not heard on this device'}. The picture stays the same: Faraday onset keys on the fundamental, and this simulation draws the fundamental’s pattern.`}
+                ? `${dualId !== 'off' && tone.dualReady ? 'With a SECOND FREQUENCY on, the two tones play as steady sines, not bursts.' : 'The tone plays in short bursts at the drive frequency, four per second.'} The picture shows the steady pattern; this simulation does not draw each burst.`
+                : `A ${spec.waveform} wave adds odd harmonics of the drive frequency: ${dualId !== 'off' && tone.dualReady ? 'not heard while a SECOND FREQUENCY plays (the two tones play as sines)' : tone.additiveReady ? 'you hear them' : 'not heard on this device'}. The picture stays the same: the fundamental (the drive frequency itself) sets when the waves begin, and this simulation draws the fundamental’s pattern.`}
           </Text>
           <Text style={styles.trayHead}>RUN</Text>
           <View style={styles.chips}>
@@ -522,7 +522,7 @@ function LiquidStudio() {
           ) : null}
           <Text style={styles.trayBlurb}>
             {dualId === 'off'
-              ? 'One drive frequency. Two-frequency forcing is the usual way “superlattice” and quasiperiodic patterns are made.'
+              ? 'One drive frequency. Shaking at two frequencies at once is the usual way to make “superlattice” patterns (a small pattern repeating inside a larger one) and quasiperiodic ones (ordered, but never exactly repeating).'
               : tone.dualReady
                 ? `Two tones summed in one channel (${formatHz(freq)} + ${formatHz(freqB!)}) — heard AND shown. The surface can form a quasiperiodic lattice, depending on the two frequencies and their mix.`
                 : 'The second tone is SHOWN only — this version of the app plays one tone at a time.'}
@@ -612,7 +612,7 @@ function LiquidStudio() {
         subtitle="Cymatics Lab: Sound Made Visible"
         // The first sentence says how the studio relates to the modules (owner 2026-11-15, D62 CY-02); "A shallow dish on a shaker" moved into it.
         intro={`${STUDIO_RELATION.liquid} Below a threshold the liquid in the dish just rides the shaker; above it the surface breaks into standing Faraday waves that oscillate at HALF the drive frequency. Which pattern appears depends on the liquid, the depth, the dish and how hard it is shaken — not on the frequency alone.`}
-        exploreCaption="Raise SHAKE past the threshold and watch the stage ladder climb. Swap the liquid, the depth or the dish and the same drive stops working — or works differently."
+        exploreCaption="Raise SHAKE past the threshold and watch the STAGE number climb. Change the liquid, the depth or the dish, and the same drive may stop making a pattern or make a different one."
         headerAction={
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <HeaderTextButton label="SAVE" onPress={savePattern} disabled={saving} accessibilityLabel="Save this pattern to the gallery" />
@@ -709,12 +709,12 @@ function LiquidStudio() {
           </Text>
         </View>
 
-        <Text style={styles.caption}>The dish moves only while it is driven — press ▶ to play the tone, or DRIVE › SILENT to shake it without sound. DRIVE › SWEEP walks 15 → 150 Hz. Displays are strobed to a few hertz; the real surface moves at the response frequency.</Text>
+        <Text style={styles.caption}>The dish moves only while it is driven — press ▶ to play the tone, or DRIVE › SILENT to shake it without sound. DRIVE › SWEEP moves from 15 to 150 Hz. Displays are strobed to a few hertz; the real surface moves at the response frequency.</Text>
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>WHAT THIS RIG IS</Text>
           <Text style={styles.body}>
-            {liquid.label}, {spec.depthMm} mm deep, in a {spec.shape === 'circle' ? `Ø ${spec.sizeMm} mm` : spec.shape === 'ring' ? `Ø ${spec.sizeMm} mm ring` : spec.shape === 'rect' ? `${spec.sizeMm} × ${Math.round(spec.sizeMm * spec.aspect)} mm` : `${spec.sizeMm} mm square`} dish with a {spec.contact === 'pinned' ? 'pinned' : 'free'} rim and a {spec.bottom} bottom, on a platform shaken vertically at {formatHz(freq)} and {accel.toFixed(2)} g. Dish / wavelength ≈ {fr.sizeOverLambda.toFixed(1)} — {fr.sizeOverLambda < 2.5 ? 'the dish’s own modes shape the pattern' : 'bulk Faraday lattice regime'}. Above threshold the surface answers at half the drive frequency (the subharmonic).
+            {liquid.label}, {spec.depthMm} mm deep, in a {spec.shape === 'circle' ? `Ø ${spec.sizeMm} mm` : spec.shape === 'ring' ? `Ø ${spec.sizeMm} mm ring` : spec.shape === 'rect' ? `${spec.sizeMm} × ${Math.round(spec.sizeMm * spec.aspect)} mm` : `${spec.sizeMm} mm square`} dish with a {spec.contact === 'pinned' ? 'pinned' : 'free'} rim and a {spec.bottom} bottom, on a platform shaken vertically at {formatHz(freq)} and {accel.toFixed(2)} g. Dish / wavelength ≈ {fr.sizeOverLambda.toFixed(1)} — {fr.sizeOverLambda < 2.5 ? 'the dish’s own modes shape the pattern' : 'the dish is wide enough that its walls no longer shape the pattern'}. Above threshold the surface answers at half the drive frequency (the subharmonic).
           </Text>
           <Text style={styles.body}>
             Surface wavelength λ = {fr.lambdaMm.toFixed(fr.lambdaMm < 10 ? 1 : 0)} mm. Lowest dish modes: {modes.slice(0, 4).map((m) => `${m.hz.toFixed(1)} Hz`).join(' · ')}. Drive at twice a mode frequency to land the half-frequency response on it.
@@ -734,9 +734,9 @@ function LiquidStudio() {
           <LabChip label="Evidence vs myth ›" selected={false} onPress={() => goToCymatics(navigation, 'CymaticsModule', { id: 'myth' })} />
         </View>
         <Text style={styles.honest}>SIMULATION — no fluid-dynamics solver runs on the phone.</Text>
-        <Text style={styles.honest}>· Calculated: the dispersion relation and the dish’s own modes.</Text>
+        <Text style={styles.honest}>· Calculated: the dispersion relation (how wavelength changes with frequency) and the dish’s own modes.</Text>
         <Text style={styles.honest}>· Approximated: the onset threshold (low-viscosity Faraday estimate with bottom and rim damping) and which lattice forms above it (the published phase maps, blended by hand for the transition stages).</Text>
-        <Text style={styles.honest}>· A real dish also depends on cleanliness, the meniscus and the shaker’s true motion.</Text>
+        <Text style={styles.honest}>· The pattern in a real dish also depends on how clean it is, on the meniscus (the curved edge of the liquid) and on the shaker’s true motion.</Text>
       </LabShell>
       <GuidedLessonSheet visible={lessonOpen} lesson={getLabLesson('cymatics')} controlKey={lessonKey} onClose={() => setLessonOpen(false)} />
     </>

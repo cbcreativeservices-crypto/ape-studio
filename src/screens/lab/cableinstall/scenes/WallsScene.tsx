@@ -83,48 +83,64 @@ const S1_ROUTES: { id: RouteId; label: string; good: boolean; ruleId: string; sh
     label: 'A — Baseboard raceway with fittings to the device',
     good: true,
     ruleId: 'wall-raceway-fill-transitions',
-    short: 'Raceway with capacity, a fitting at every transition, and a clean riser to the plate — protected and serviceable.',
+    short: 'The raceway has room for the cable, a fitting at every transition and a clean vertical run up to the wall plate. The cable is protected and easy to service.',
   },
   {
     id: 'b',
-    label: 'B — Diagonal straight across the open wall',
+    label: 'B — Diagonal run straight across the open wall',
     good: false,
     ruleId: 'wall-raceway-fill-transitions',
-    short: 'An exposed diagonal across a finished wall: no pathway, no protection, and workmanship that invites damage.',
+    short: 'The cable runs exposed and diagonally across a finished wall. It has no pathway and no protection, and it is easy to damage.',
   },
   {
     id: 'c',
-    label: 'C — Along the floor and through the doorway',
+    label: 'C — Along the floor, through the doorway and around to the device',
     good: false,
     ruleId: 'wall-doorway',
-    short: 'Through the door gap — that door will pinch this cable on every one of its thousands of cycles.',
+    short: 'This route goes through the door gap. The door will pinch the cable every time it closes, and it will close thousands of times.',
   },
 ];
 
 /** Correct-pick one-liners for the three wall types (wrong picks fall back to
  *  the rule's studentText). */
 const WALL_GOOD_SHORT: Record<string, string> = {
-  'w-ordinary': 'Verified non-rated from the drawings — sleeve and bushing the opening, then route through.',
-  'w-rated': 'The listed penetration/firestop system matched to THIS assembly — never generic caulk, never "later."',
-  'w-unknown': 'Stop and VERIFY. Drilling is the one step you can never take back — unknown assembly means no drill.',
+  'w-ordinary': 'The drawings confirm this wall is not fire-rated. Fit a sleeve or bushing in the opening, then route the cable through.',
+  'w-rated': 'Use the listed penetration/firestop system that matches THIS wall assembly. Never use generic caulk, and never leave the firestopping for later.',
+  'w-unknown': 'Stop and VERIFY. Drilling is the one step you can never take back. If the wall assembly is unknown, do not drill.',
+};
+
+/** Replies to the wrong wall actions, keyed by the action's place in `actions`. */
+const WALL_WRONG_SHORT: Record<string, Record<number, string>> = {
+  'w-ordinary': {
+    1: 'The drawings confirm that this wall is not fire-rated, so you do not need to stop work. The opening still needs care before the cable goes through.',
+    2: 'A raw hole has rough edges that wear into the cable jacket with every small movement. The opening needs a smooth, finished edge first.',
+  },
+  'w-rated': {
+    1: 'Fire caulk alone is not enough. A fire-rated wall needs a system that was tested and listed for this wall, this opening and these cables.',
+    2: 'Never open a fire-rated wall and leave the sealing for later. Until the hole is properly firestopped, the wall cannot hold back a fire as it was built to.',
+  },
+  'w-unknown': {
+    1: 'You cannot undo a drilled hole. If this turns out to be a fire-rated wall, you have already damaged its fire protection.',
+    2: 'A guess is not a check. If you are wrong, you have made a hole in a wall that protects people from fire.',
+  },
 };
 
 const S3_TEMP: { id: string; label: string; good: boolean; short: string }[] = [
-  { id: 'protect', label: 'Protect the crossing with a proper threshold solution', good: true, short: 'Temporary work changes the solutions, not the standard of care — a suitable threshold protector keeps the door and the cable working.' },
-  { id: 'wedge', label: 'Wedge the door open for the event', good: false, short: 'Now the DOOR is defeated — possibly a fire door. The cable problem became a life-safety problem.' },
-  { id: 'ride', label: 'Let the door close on it — it is only two days', good: false, short: 'A door cycles thousands of times. Two days of pinching is real damage, and workplace rules apply to temporary work too.' },
+  { id: 'protect', label: 'Cover the cable with a suitable threshold protector', good: true, short: 'A temporary job can use a different solution, but it needs the same standard of care. A suitable threshold protector keeps both the door and the cable working.' },
+  { id: 'wedge', label: 'Wedge the door open for the event', good: false, short: 'Now the DOOR cannot close, and it may be a fire door. The cable problem has become a life-safety problem.' },
+  { id: 'ride', label: 'Let the door close on it — it is only two days', good: false, short: 'A door can open and close thousands of times. Even two days of pinching does real damage, and workplace rules apply to temporary work too.' },
 ];
 
 const S3_PERM: { id: string; label: string; good: boolean; short: string }[] = [
-  { id: 'reroute', label: 'Reroute through a building pathway', good: true, short: 'Permanent runs live in pathways. The doorway stops being part of the route at all.' },
-  { id: 'keep', label: 'Keep it through the doorway — it has been fine', good: false, short: '"Fine so far" is how intermittent faults are born. Permanent runs never fight doors.' },
+  { id: 'reroute', label: 'Reroute through a building pathway', good: true, short: 'Permanent runs belong in pathways. The doorway is no longer part of the route at all.' },
+  { id: 'keep', label: 'Keep it through the doorway — it has been fine', good: false, short: 'Many intermittent faults start out as "fine so far." Never put a permanent run where a door can pinch it.' },
   { id: 'cord', label: 'Staple flexible cord around the frame as the permanent feed', good: false, short: 'Flexible cord is not permanent building wiring — permanent runs use approved wiring in a pathway.' },
 ];
 
 const S4_OPTS: { id: string; label: string; good: boolean; short: string }[] = [
-  { id: 'bushing', label: 'Install a bushing / grommet on the opening', good: true, short: 'A finished edge before the cable — pennies now instead of a re-pull later.' },
-  { id: 'tape', label: 'Wrap the edge in tape and move on', good: false, short: 'Tape creeps, dries and quits. The raw edge is still there, abrading with every micro-movement.' },
-  { id: 'leave', label: 'Leave it — the jacket looks fine today', good: false, short: 'Edge damage is cumulative and often hidden until failure. Today\'s "fine" is next year\'s intermittent.' },
+  { id: 'bushing', label: 'Install a bushing / grommet on the opening', good: true, short: 'The bushing or grommet covers the raw edge so it cannot cut the cable. It costs pennies now and can save you from pulling a new cable later.' },
+  { id: 'tape', label: 'Wrap the edge in tape and move on', good: false, short: 'Tape slips, dries out and falls off. The raw edge is still there, wearing into the jacket with every small movement.' },
+  { id: 'leave', label: 'Leave it — the jacket looks fine today', good: false, short: 'Edge damage builds up and often stays hidden until the cable fails. A cable that looks fine today can have an intermittent fault next year.' },
 ];
 
 /* ── the room elevation (training visualization) ────────────────────────── */
@@ -437,7 +453,7 @@ export function RoomSvg({
       width={w}
       height={h}
       viewBox={`0 0 ${VB_W} ${VB_H}`}
-      accessibilityLabel={`Room elevation: equipment rack at left, wall device mid-wall, unfinished opening above it, doorway at right. Three candidate routes A, B, C and three numbered wall zones. X-ray ${xray ? 'on' : 'off'}.`}
+      accessibilityLabel={`Room elevation: equipment rack at left, wall device mid-wall, unfinished opening above and to the left of it, doorway at right. Three candidate routes A, B, C and three numbered wall zones. X-ray ${xray ? 'on' : 'off'}.`}
     >
       <Rect x={2} y={6} width={356} height={186} rx={10} fill="#101014" />
       <WallSurface />
@@ -567,7 +583,7 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
     setRoutePick(r.id);
     if (r.good) setS1Solved(true);
     else wrongs.current.s1 += 1;
-    say(`${r.good ? 'Correct.' : 'Not the professional route.'} ${r.short}`);
+    say(`${r.good ? 'Correct.' : 'That is not the right route.'} ${r.short}`);
   };
 
   /* S2 */
@@ -578,7 +594,7 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
     setWallPick(action);
     const right = action === wall.correctAction;
     if (!right) wrongs.current.s2 += 1;
-    say(right ? `Correct. ${WALL_GOOD_SHORT[wall.id] ?? ''}` : 'Not the professional action for this wall.');
+    say(right ? `Correct. ${WALL_GOOD_SHORT[wall.id] ?? ''}` : 'That is not the right action for this wall.');
   };
   // Absolute, not functional (bug hunt 2026-09-29): `(i) => i + 1` let a
   // same-frame double tap on NEXT WALL advance twice and skip a wall unseen.
@@ -641,7 +657,7 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
           width={artW}
           aspect={VB_W / VB_H}
           title="ROOM"
-          badge="Training visualization — teaching colors, not field colors."
+          badge="Training drawing — real cable colors vary."
           render={(w) => (
             <RoomSvg
               w={w}
@@ -658,12 +674,12 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
           controls={<View style={{ paddingHorizontal: 12 }}>{xrayChip}</View>}
         />
         <Text style={styles.legend}>
-          Rack · route A (raceway) · route B (diagonal) · route C (doorway) · rough opening · wall zones ① ② ③
+          Rack · route A (raceway) · route B (diagonal) · route C (doorway) · unfinished opening · wall zones ① ② ③
         </Text>
         {xray ? (
           <Appear>
             <Text style={styles.xrayNote}>
-              X-ray shows geometry — studs and hidden runs. It cannot show a fire rating; the drawings can, and so can fire-wall markings above the ceiling. Remember
+              X-ray shows what is inside the wall: studs and hidden cable runs. It cannot show a fire rating. The drawings can, and so can fire-wall markings above the ceiling. Remember
               that for scenario 2.
             </Text>
           </Appear>
@@ -673,8 +689,8 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
       {/* S1 — SURFACE RACEWAY */}
       <CiSection title="1 · SURFACE RACEWAY — PICK THE ROUTE">
         <Text style={styles.lead}>
-          A permanent line must get from the rack to the wall device (raceway = a channel fixed to the wall that holds
-          cable). Three candidates are drawn — judge the whole life of the cable.
+          A permanent cable must get from the rack to the wall device. A raceway is a channel fixed to the wall that holds
+          cable. Three routes are drawn. Think about what each one does to the cable over its whole life, then pick one.
         </Text>
         <View style={{ gap: 7 }}>
           {S1_ROUTES.map((r, i) => (
@@ -705,7 +721,7 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
         <Appear>
           <CiSection title="2 · WALL PENETRATION — WHAT KIND OF WALL IS THIS?">
             <Text style={styles.lead}>
-              The route must pass through three walls (markers ① ② ③). The action follows the ASSEMBLY — one wall at a
+              Now picture a new route that must pass through three different walls. Markers ① ② ③ stand for them. The right action depends on the ASSEMBLY, which means how the wall is built. Take one wall at a
               time.
             </Text>
             {CI_WALL_TYPES.slice(0, wallIdx).map((wSolved) => (
@@ -735,7 +751,7 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
                     <RuleFeedback
                       ruleId={wall.ruleId}
                       verdict={wallRight ? 'good' : 'bad'}
-                      short={wallRight ? WALL_GOOD_SHORT[wall.id] : undefined}
+                      short={wallRight ? WALL_GOOD_SHORT[wall.id] : WALL_WRONG_SHORT[wall.id]?.[wall.actions.indexOf(wallPick)]}
                       openSources={openSources}
                     />
                   </Appear>
@@ -752,8 +768,8 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
               </View>
             ) : (
               <Text style={styles.doneLine}>
-                ✓ All three answered. The unknown wall is the one that matters most: verify BEFORE penetrating — never
-                drill-first.
+                ✓ All three answered. The unknown wall is the one that matters most: verify BEFORE penetrating, and never
+                drill first.
               </Text>
             )}
           </CiSection>
@@ -763,10 +779,10 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
       {/* S3 — DOORWAY, both time-frames */}
       {s2Done ? (
         <Appear>
-          <CiSection title="3 · THE DOORWAY — TWO TIME-FRAMES">
+          <CiSection title="3 · THE DOORWAY — TWO TIME FRAMES">
             <Text style={styles.lead}>
-              A cable must get past the active doorway (route C showed the failure). The correct answer depends on how
-              long it stays.
+              A cable must get past a doorway that is in use. On route C, the door pinches the cable. The correct answer depends on how
+              long the cable stays.
             </Text>
             <Text style={styles.qLabel}>TEMPORARY — a two-day event:</Text>
             <View style={{ gap: 7 }}>
@@ -803,8 +819,8 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
         <Appear>
           <CiSection title="4 · SHARP EDGE — THE UNFINISHED OPENING">
             <Text style={styles.lead}>
-              A cable exits the rough opening beside the device, folded hard over a raw edge. Pick the fix — the drawing
-              corrects when you do.
+              A cable comes out of the unfinished opening near the wall device, folded hard over a raw edge. Pick the right fix and the drawing
+              will change to show it.
             </Text>
             <View style={{ gap: 7 }}>
               {stableShuffle(S4_OPTS).map(({ item: o }, i) => (
@@ -827,14 +843,14 @@ export function WallsScene({ width, completed, onComplete, openSources }: CiModu
           <View style={styles.doneCard}>
             <Text style={styles.doneHead}>✓ STAGE 7 COMPLETE</Text>
             <Text style={styles.doneBody}>
-              Route in a pathway, action matched to the assembly, doors never pinch, edges always finished — and the
-              unknown wall answered the only professional way: verify before penetrating.
+              Route cable in a pathway, match your action to the wall assembly, keep cable where doors cannot pinch it and finish every edge.
+              If a wall is unknown, always verify it before penetrating.
             </Text>
           </View>
         </Appear>
       ) : null}
 
-      <Text style={styles.tintNote}>Training visualization — colors identify routes and classes here; actual field cable and hardware colors vary.</Text>
+      <Text style={styles.tintNote}>This is a training drawing. The colors here only show which route is which. Real cable and hardware colors vary.</Text>
     </View>
   );
 }

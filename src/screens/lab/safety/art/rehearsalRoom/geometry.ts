@@ -66,7 +66,7 @@ export const LABELS: readonly FigLabel[] = [
   { x: 232, y: 30, text: 'OVERHEAD, NOT CHECKED', fs: 9, color: '#ffd0c8', align: 'left', w: 76, face: 'bold' },
   { x: 204, y: 92, text: 'CABLE ACROSS AISLE', fs: 9, color: '#ffd0c8', align: 'left', w: 78, face: 'bold' },
   { x: 302, y: 135, text: 'CASE AT EXIT', fs: 9, color: '#ffd0c8', align: 'right', w: 96, face: 'bold' },
-  { x: DESK.x + DESK.w / 2, y: DESK.y + 5, text: 'MIX DESK', fs: 9, color: SA_INK.text, align: 'center', w: 60 },
+  { x: DESK.x + DESK.w / 2, y: DESK.y + 5, text: 'MIXER', fs: 9, color: SA_INK.text, align: 'center', w: 60 },
   { x: CASE.x + CASE.w / 2, y: CASE.y + 3, text: 'CASE', fs: 9, color: SA_INK.text, align: 'center', w: CASE.w + 10 },
   { x: 206, y: 175, text: 'EXIT PATH', fs: 9, color: SA_INK.exit, align: 'left', w: 70 },
   { x: 350, y: 190, text: 'EXIT', fs: 9.5, color: SA_INK.exit, align: 'right', w: 40, face: 'bold' },
@@ -91,7 +91,7 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
 ];
 
 /** The shared response steps, read from the lesson's own key idea
- *  ("The shared response has seven steps, in this order: Recognize; …; Resume …").
+ *  ("The shared response is how every lesson in this lab handles a hazard. It has seven steps, in this order: Recognize; …; Resume …").
  *  The steps are separated by a semicolon: learner text carries no arrows. */
 export function responseSteps(points: readonly string[]): string[] {
   const p = points.find((x) => x.startsWith('The shared response')) ?? '';

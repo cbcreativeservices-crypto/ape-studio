@@ -22,7 +22,7 @@ const ill = (reason: string): Provenance => ({ kind: 'illustrative', reason });
 
 export const C05A_VARIANTS: GVariant[] = [
   { id: 'reso', label: 'RESONATOR', blurb: 'A five-string banjo with a resonator: a wooden bowl behind the pot that reflects sound forward.', phrase: 'a resonator banjo', spec: BANJO_5, posture: 'standing' },
-  { id: 'open', label: 'OPEN BACK', blurb: 'An open-back banjo: no resonator, so more sound leaves behind, into the player — often played in a gentler, clawhammer style.', phrase: 'an open-back banjo', spec: BANJO_OPEN, posture: 'standing' },
+  { id: 'open', label: 'OPEN BACK', blurb: 'An open-back banjo: no resonator, so more sound goes out the back, into the player — often played in a gentler, clawhammer style.', phrase: 'an open-back banjo', spec: BANJO_OPEN, posture: 'standing' },
 ];
 
 const STAND = ['sdcCard', 'instDynCard'];
@@ -49,7 +49,7 @@ export function c05aZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       // the 4.5 cm "centre" allowance): the bridge sits a third of the way in
       // from the tail rim, so the centre is under the picking fingers (round 2).
       start: { d: 76, dx: 42 },
-      tendency: 'The note’s attack and the head’s projection, close and clear. Too close can overstate the head or the pick’s transients; a small move changes it a lot.',
+      tendency: 'The note’s attack and the head’s projection, close and clear. If the mic is too close, it can exaggerate the head or the pick’s sharp attack; a small move changes the sound a lot.',
       checks: ['Clear of the picking hand and the forearm on the rim', 'A hard, papery head sound', 'How it changes as the player moves'],
     },
     {
@@ -67,7 +67,7 @@ export function c05aZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       boxG: { min: { x: cx - R - 10, y: -45, z: 60 }, max: { x: cx - R + 50, y: 45, z: 95 }, prov: ill('over the head’s tail-side edge') },
       start: { dx: cx - R + 20, d: 76, aimAt: { x: cx - R + 40, y: 0, z: 0 } },
       tendency: 'A different balance from the center — often a little less of the head’s punch and more of its ring. Compare the two at matched levels.',
-      checks: ['Clear of the tailpiece and the forearm', 'Compare with the center position', 'The resonator or open back changes it'],
+      checks: ['Clear of the tailpiece and the forearm', 'Compare with the center position', 'How the resonator or open back changes the sound'],
     },
     {
       id: 'joint',
@@ -83,7 +83,7 @@ export function c05aZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 120, prov: ill('aimed at the junction') },
       micTypeIds: STAND,
       start: { d: 340, dx: -20 },
-      tendency: 'A blend of strings, fingers and the ringing head — a balanced first view. Farther back brings the room and the band in, too.',
+      tendency: 'A blend of strings, fingers and the ringing head — a balanced place to start. Farther back brings the room and the band in, too.',
       checks: ['Clear of the fretting hand and the neck', 'Room and bleed as the distance grows', 'How it changes as the player moves'],
     },
     {
@@ -103,8 +103,8 @@ export function c05aZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       // over the head, aimed along it at the bridge (round 2: was cx − R + 85,
       // 7 mm past the old tailpiece's end).
       start: { dx: cx - R + 55, d: 45, aimAt: { x: 0, y: 0, z: 10 } },
-      tendency: 'Close, steady and moving with the banjo — a stage option. It hears a small, bright view; check it is not all bridge and pick.',
-      checks: ['An approved clip, with the player’s OK — never on the strings, bridge or head', 'The picking hand', 'The cable, strain-relieved'],
+      tendency: 'Close, steady and moving with the banjo — a stage option. It hears only a small, bright part of the banjo, so check that you hear more than bridge and pick.',
+      checks: ['An approved clip, with the player’s OK — never on the strings, bridge or head', 'The picking hand', 'The cable, secured so it cannot pull on the mic'],
     },
   ];
 }

@@ -23,7 +23,7 @@ export const F16_LADDER: ClaimLadder = {
     { id: 'probe', label: 'An intensity survey by a qualified operator', short: 'INTENSITY SURVEY', blurb: 'A calibrated probe over a defined enclosing surface, under the named method and its validity checks.', reach: 'power' },
   ],
   claims: [
-    { id: 'sharper', text: 'The click sounded sharper on the left', short: 'SHARPER ON THE LEFT', needs: 'heard', why: 'A heard impression can be reported from any honest recording — said as an impression.' },
+    { id: 'sharper', text: 'The click sounded sharper on the left', short: 'SHARPER ON THE LEFT', needs: 'heard', why: 'You can report what you heard from any honest recording, as long as you call it an impression.' },
     { id: 'first', text: 'The right element heard the side click first', short: 'RIGHT HEARD IT FIRST', needs: 'order', why: 'An arrival order needs both elements on one clock and the geometry written down.' },
     { id: 'angle', text: 'The source is in front, about 25° to the right', short: '25° RIGHT, IN FRONT', needs: 'direction', why: 'One straight baseline cannot tell front from back: a direction needs more matched elements in a known layout.' },
     { id: 'power', text: 'The device radiates 60 dB of sound power', short: 'SOUND POWER 60 dB', needs: 'power', why: 'Sound power from intensity needs calibrated gear, the method’s surface and its validity indicators — and a qualified operator.' },

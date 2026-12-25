@@ -250,7 +250,7 @@ export function TuningLabScreen() {
   const confirmReset = () =>
     confirmDialog(
       'Start a fresh practice run?',
-      'Goes back to the first chapter of the Tuning & Temperament Lab and clears the chapter marks. Credit you have already earned stays.',
+      'This goes back to the first chapter of the Tuning & Temperament Lab and clears the chapter marks. Credit you have already earned stays.',
       'Start over',
       doReset,
     );

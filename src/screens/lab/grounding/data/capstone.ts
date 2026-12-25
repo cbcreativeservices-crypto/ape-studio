@@ -99,7 +99,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'd_lift_buzz',
-        text: 'Use a “cheater” adapter (one that leaves out the ground pin) on the mixer’s power cord to stop the buzz, then carry on with the take. With the ground pin out of the circuit the hum stops, and the tingle stops with it',
+        text: 'Use a “cheater” adapter (one that leaves out the ground pin) on the mixer’s power cord to stop the buzz, then carry on with the take. With the ground pin out of the circuit, the buzz stops, and the tingle stops with it',
         why: 'The buzz is not the main problem: the shock is. A cheater adapter removes the protective earth, the path that lets protection act in a fault, so it can make the shock hazard worse.',
       },
     ],
@@ -125,7 +125,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'b_still_works',
         text: 'Keep using it. It powers up and sounds fine, so the pin isn’t needed for this amp, which has a metal case that grounds it through the rack',
-        why: 'Good sound says nothing about the protective path. The ground pin does nothing you can hear until a fault happens, and then it is the thing that protects people. Touching a metal rack is not a protective earth; only the ground pin connects the case to PE.',
+        why: 'Good sound says nothing about the protective path. The ground pin does nothing you can hear until a fault happens, and then it is the thing that protects people. Contact with a metal rack does not replace protective earth (PE); only the ground pin connects the case to PE.',
       },
       {
         id: 'c_remove',
@@ -185,7 +185,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'a_reset_again',
         text: 'Reset it again and watch it closely. It was probably a one-off surge from the subwoofer when it was first switched on',
-        why: 'Two trips is a pattern, not bad luck. The breaker is reporting an overload, a fault or damaged gear. Resetting it again and again sends current back into a problem that can overheat or arc.',
+        why: 'Two trips is a pattern, not bad luck. The breaker is reporting an overload, a fault or damaged gear. Each reset sends current back into a problem spot that can overheat or arc.',
       },
       {
         id: 'b_bigger_breaker',
@@ -220,7 +220,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'a_stop',
         text: 'Keep everyone away and don’t touch the strip or the water. Stop that part of the show and have the power to the strip isolated at its source (by you only if you are authorized and can do it without going near the water), then report it to the stage manager and power lead',
-        why: 'Right. Water and live power are a shock and fire hazard. Avoid contact, stop, get the power isolated only by authorized means that keep everyone clear, and escalate.',
+        why: 'Right. Water and live power are a shock and fire hazard. Avoid contact, stop, keep everyone clear, have an authorized person (and no one else) isolate the power, and escalate.',
       },
       {
         id: 'b_lift_out',
@@ -239,7 +239,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
     ],
     correctId: 'a_stop',
-    rationale: 'Moisture on live, indoor-rated gear is a shock and fire hazard, so you avoid contact, stop, get it isolated by authorized means, and escalate.',
+    rationale: 'Moisture on live, indoor-rated gear is a shock and fire hazard, so you avoid contact, stop, have an authorized person isolate the power, and escalate.',
     lessonRef: 'l05_faults_protection',
   },
 
@@ -295,21 +295,21 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'b_push_object',
         text: 'Knock the stand away with a wooden broom handle or another object',
-        why: 'Improvised objects can still conduct, especially when wet, and it is not a rescue method this lab teaches. Stay out of contact with them and the gear until the power is isolated.',
+        why: 'Improvised objects can still conduct, especially when wet, and using one is not a rescue method this lab teaches. Stay out of contact with them and the gear until the power is isolated.',
       },
       {
         id: 'c_call',
-        text: 'Don’t touch them or the gear. Call emergency services, keep everyone back, and get the power isolated at its source by authorized means. Give first aid only once the power is off, within your training or as the dispatcher tells you',
-        why: 'Right. Rescuers can become current paths. Protect everyone from contact, call for help at once, and have the source isolated by authorized means before anyone touches the person.',
+        text: 'Don’t touch them or the gear. Call emergency services, keep everyone back, and have an authorized person isolate the power at its source. Give first aid only once the power is off, within your training or as the dispatcher tells you',
+        why: 'Right. A rescuer who touches the person can become part of the current path. Protect everyone from contact, call for help at once, and have an authorized person isolate the power at its source before anyone touches the person.',
       },
       {
         id: 'd_unplug',
         text: 'Pull the speaker’s plug out of the wet extension cord to cut the power, then check on them. You are not touching them or the stand, so pulling the plug with a bare hand cannot hurt you',
-        why: 'Reaching into wet, live gear right beside the person can put you in the current path. Power must be isolated at its source by authorized means, not by grabbing connections at the scene.',
+        why: 'Reaching into wet, live gear right beside the person can put you in the current path. Power must be isolated at its source by an authorized person, not by grabbing connections at the scene.',
       },
     ],
     correctId: 'c_call',
-    rationale: 'Rescuers can become current paths, so you never touch the person, call emergency services, keep others away and get the power isolated by authorized means.',
+    rationale: 'A rescuer who touches the person can become part of the current path. Do not touch the person or the gear. Call emergency services, keep others away and have an authorized person isolate the power.',
     lessonRef: 'l12_safe_operation',
   },
 
@@ -319,7 +319,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     production: 'installed_av',
     critical: true,
     situation:
-      'The hall is lending a spare playback unit to its partner hall overseas, where the supply is nominal 230 V / 50 Hz. The unit’s label reads “AC 120 V ~ 60 Hz”, with no voltage switch and no 100–240 V marking. Someone packed a travel plug adapter so it will fit the wall outlet there.',
+      'The hall is lending a spare playback unit to its partner hall overseas, where the supply is nominally 230 V / 50 Hz. The unit’s label reads “AC 120 V ~ 60 Hz”, with no voltage switch and no 100–240 V marking. Someone packed a travel plug adapter so it will fit the wall outlet there.',
     prompt: 'Can the partner hall use it with the adapter?',
     choices: [
       {
@@ -369,12 +369,12 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'd_remove',
-        text: 'Keep everyone off it and don’t handle the damaged section. Have its power cut at the source by someone authorized, then take the cord out of service, tag it, and replace it with an intact cord of the right rating',
-        why: 'Right. Damaged cords come out of service without anyone handling the live damage. Isolate first by authorized means, then remove, tag and replace.',
+        text: 'Keep everyone off the cord and don’t handle any part of it while it is live. Have its power cut at the source by someone authorized, then take the cord out of service, tag it, and replace it with an intact cord of the right rating',
+        why: 'Right. No one handles a damaged cord while it is live. Someone authorized cuts the power at the source first. Then the cord is taken out of service, tagged and replaced.',
       },
     ],
     correctId: 'd_remove',
-    rationale: 'A crushed cord with an exposed conductor is a shock and fire hazard, so it comes out of service without anyone handling the live damage.',
+    rationale: 'A crushed cord with an exposed conductor is a shock and fire hazard, so no one handles it while it is live: the power is cut first, and then the cord comes out of service.',
     lessonRef: 'l05_faults_protection',
   },
 
@@ -390,7 +390,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'a_both_ends',
         text: 'Continuous through the cable and connected at both ends, pin 1 to pin 1',
-        why: 'Right. The standard balanced cable carries its shield to pin 1 at both ends, so the gear can send it to the chassis where it enters. That gives the best shielding.',
+        why: 'Right. The standard balanced cable carries its shield to pin 1 at both ends, so each device can connect the shield to its chassis right where the cable enters. That gives the best shielding.',
       },
       {
         id: 'b_one_end',
@@ -439,7 +439,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
     ],
     correctId: 'b_known_good',
-    rationale: 'An open pin 1 interrupts the phantom power return path, so a known-good cable and the manufacturer’s order restore it.',
+    rationale: 'An open pin 1 interrupts the phantom power return path, so a known-good cable restores it. Switching phantom power in the manufacturer’s order protects ears and gear.',
     lessonRef: 'l07_shields_phantom',
   },
 
@@ -575,7 +575,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
     ],
     correctId: 'a_no_conclusion',
-    rationale: 'A loop alone does not establish noise or a hazard, and protective earth is never disturbed to deal with it.',
+    rationale: 'A loop alone is not proof of noise or a hazard, and protective earth is never disturbed to deal with it.',
     lessonRef: 'l08_ground_loops',
   },
 ];

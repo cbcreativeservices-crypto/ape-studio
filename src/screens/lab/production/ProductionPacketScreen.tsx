@@ -181,7 +181,7 @@ export function ProductionPacketScreen() {
         <View style={styles.empty}>
           <Text style={styles.emptyText}>
             {project
-              ? 'This packet could not be worked out from the saved answers just now. Your answers are unchanged — go back and open it again.'
+              ? 'This packet could not be loaded from your saved answers just now. Your answers are unchanged — go back and open it again.'
               : loadState === 'unreadable'
                 ? 'This project could not be read on this device just now. Go back and open it again.'
                 : loadState === 'missing'
@@ -197,7 +197,7 @@ export function ProductionPacketScreen() {
           <View style={readingColumn}>
             {stale ? (
               <Text style={styles.staleNote}>
-                Your saved answers could not be re-read just now, so this is the last copy read and may be out of date.
+                Your saved answers could not be re-read just now, so this is an earlier copy and may be out of date.
                 Leave this screen and open it again.
               </Text>
             ) : null}
@@ -225,8 +225,7 @@ export function ProductionPacketScreen() {
             </Text>
             {built.left.length === 0 ? (
               <Text style={styles.para}>
-                Nothing is left that this plan requires: every stage has its required decisions made, nothing blocks
-                it, and nothing is flagged for you to look at. Any notes printed below are for information.
+                Nothing required is left: every required decision is made, nothing blocks the project, and nothing is flagged for you to look at. Any safety, qualified-personnel or legal notes printed below still apply; any other notes are for information.
               </Text>
             ) : (
               built.left.map((g) => (

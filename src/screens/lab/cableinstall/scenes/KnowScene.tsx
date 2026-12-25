@@ -78,17 +78,17 @@ const DRILL_COPY: Record<string, { use: string; pathway: string; risk: string }>
   'mic-perm': {
     use: 'Installed for the building’s life — pathway choice, space rating and records all follow from that.',
     pathway: 'A permanent low-level line lives in the building’s cabling pathways, rated for every space it crosses.',
-    risk: 'Mic level is the most vulnerable signal in the building — interference exposure and shield integrity drive the whole installation method.',
+    risk: 'Mic level is the most vulnerable signal in the building. The whole installation is planned to keep interference out and the shield intact.',
   },
   'foh-temp': {
-    use: 'One night: deployed, protected from the show’s traffic, then struck. Temporary work changes the solutions, not the standard of care.',
-    pathway: 'Perimeter first, and a protected crossing only where one is truly unavoidable — walking routes stay walking routes.',
+    use: 'The run is out for one night: laid down, protected from the show’s traffic, then struck (taken down). Temporary work uses different methods, but it needs the same care.',
+    pathway: 'Follow the perimeter first, and use a protected crossing only where one is truly unavoidable. That keeps the walking routes clear.',
     risk: 'Feet, carts and doors are tonight’s hazard — mechanical protection outranks every other concern for this run.',
   },
   'dante-perm': {
     use: 'Permanent network infrastructure — installed, documented and serviceable like any telecom run.',
     pathway: 'Data rides the telecom pathway system the project designed — not another trade’s pipes or ducts.',
-    risk: 'The pairs’ geometry IS the performance — crush and over-tension quietly degrade the link long before anything looks broken.',
+    risk: 'The shape and twist of the pairs set how well the cable performs. Crushing the cable or pulling it too hard degrades the link long before anything looks broken.',
   },
 };
 
@@ -297,7 +297,7 @@ export function KnowScene({ completed, onComplete, openSources }: CiModuleProps)
   useEffect(() => {
     if (Platform.OS !== 'ios') return;
     AccessibilityInfo.announceForAccessibility(
-      `${viewed.size} cable types reviewed`,
+      `Cable types reviewed: ${viewed.size}`,
     );
   }, [viewed.size]);
   const [ans, setAns] = useState<Record<string, DrillAnswers>>({});
@@ -432,7 +432,7 @@ export function KnowScene({ completed, onComplete, openSources }: CiModuleProps)
                   {g.pathway != null ? (
                     <VerdictBanner
                       verdict={g.pathway === s.pathway ? 'correct' : 'wrong'}
-                      text={`${g.pathway === s.pathway ? '' : `The call: “${s.pathway}.” `}${copy.pathway}`}
+                      text={`${g.pathway === s.pathway ? '' : `The right call: “${s.pathway}.” `}${copy.pathway}`}
                     />
                   ) : null}
                 </Appear>
@@ -466,7 +466,7 @@ export function KnowScene({ completed, onComplete, openSources }: CiModuleProps)
 
               {g.risk != null ? (
                 <Appear delay={QSTEP} style={styles.docBlock}>
-                  <Text style={styles.docHead}>THEN THE PAPERWORK — {perScenarioScore(s, g)}/4 CALLS RIGHT</Text>
+                  <Text style={styles.docHead}>{perScenarioScore(s, g)}/4 CALLS RIGHT · NOW THE PAPERWORK</Text>
                   <RuleFeedback ruleId="label-both-ends" verdict="info" short={s.doc} openSources={openSources} />
                 </Appear>
               ) : null}
@@ -479,10 +479,10 @@ export function KnowScene({ completed, onComplete, openSources }: CiModuleProps)
           <Appear delay={CI_MOTION.quick} style={styles.lessonCard}>
             <Text style={styles.lessonHead}>INSTALLATION METHOD FOLLOWS CABLE TYPE AND USE CASE</Text>
             <Text style={styles.lessonBody}>
-              {'Identify what the cable is, what it carries, and how long it stays — the pathway, the protection and the paperwork all follow from those three answers. Same room, different cable or different duration: different installation.'}
+              {'Identify what the cable is, what it carries, and how long it stays — the pathway, the protection and the paperwork all follow from those three answers. Even in the same room, a different cable or a different length of time calls for a different installation.'}
             </Text>
             <Text style={styles.lessonScore}>
-              {summary.idc + summary.riskc} calls correct, {12 - summary.idc - summary.riskc} missed — replay any time.
+              Correct calls: {summary.idc + summary.riskc}. Missed: {12 - summary.idc - summary.riskc}. Replay any time.
             </Text>
           </Appear>
         ) : null}

@@ -43,7 +43,7 @@ const RHODES_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', min: CONE_SPOTS.boundary - TOL, max: CONE_SPOTS.boundary + TOL, prov: ill('"between the dust cover and the speaker cone": the dust-cap radius (a drawing default, 50 mm) ± 15 mm') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 40, y: -CONE_SPOTS.boundary, z: 0 }, az: 0, el: 0 },
-    tendency: 'A dependable first listen for chords and melody: the tine’s attack with the amp’s body. From here, slide toward the center for more bark or toward the edge for warmer backing chords, keeping the distance.',
+    tendency: 'The tine’s attack with the body of the amp’s sound: a dependable place to start for chords and melody. From here, slide toward the center for more bark or toward the edge for warmer backing chords, and keep the same distance.',
     checks: ['The grille is not touched', 'Soft chords and hard accents', 'Bass notes and top notes'],
   },
   {
@@ -59,7 +59,7 @@ const RHODES_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', max: TOL, prov: ill('"the speaker’s center": within 15 mm of the axis is the lab’s tolerance') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 40, y: 0, z: 0 }, az: 0, el: 0 },
-    tendency: 'Most often the brightest, most forward spot — more of the bark on hard notes. If it turns brittle in the upper mids, slide outward: a tendency to check on this speaker.',
+    tendency: 'Most often the brightest, most forward spot, with more bark on hard notes. Check it by ear on this speaker. If it turns brittle in the upper mids, slide outward.',
     checks: ['Brittle upper mids on accents', 'The amp’s own drive versus the mic overloading', 'Matched level when you compare'],
   },
   {
@@ -75,8 +75,8 @@ const RHODES_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', min: CONE_SPOTS.edge - TOL, max: CONE_SPOTS.edge + TOL, prov: ill('"toward the edge": 10 mm inside the surround (a drawing default) ± 15 mm') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 40, y: -CONE_SPOTS.edge, z: 0 }, az: 0, el: 0 },
-    tendency: 'Most often warmer and rounder — full backing chords. Check that the notes keep their definition in the band.',
-    checks: ['Note definition in full chords', 'That it is still the speaker that sounds', 'The grille is not touched'],
+    tendency: 'Most often a warmer, rounder sound that suits full backing chords. Check that each note stays clear when the band plays.',
+    checks: ['Note definition in full chords', 'The mic is still in front of the speaker', 'The grille is not touched'],
   },
   {
     id: 'rh.close',
@@ -91,7 +91,7 @@ const RHODES_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', max: R12, prov: ill('"in front of the speaker": within the cone’s own radius (141.5 mm) of its axis') },
     aim: AIM_LOOSE,
     start: { p: { x: G + 90, y: -90, z: 0 }, az: 0, el: 0 },
-    tendency: 'The speaker itself, with little of the room: isolation on a loud stage. Toward the center tends to be clearer and more aggressive; toward the edge, mellower.',
+    tendency: 'The speaker itself, with little of the room: isolation on a loud stage. A mic toward the center tends to sound clearer and more aggressive; a mic toward the edge tends to sound mellower.',
     checks: ['One change at a time: keep the distance while you move across', 'Stage spill from drums and wedges', 'The level on the strongest accents'],
   },
   {
@@ -107,15 +107,15 @@ const RHODES_ZONES: readonly DocumentedZone[] = [
     radial: { line: 'axis', max: 80, prov: ill('"on-axis": within 80 mm of the axis is the lab’s tolerance at this distance') },
     aim: AIM_TIGHT,
     start: { p: { x: G + 750, y: 0, z: 0 }, az: 0, el: 0 },
-    tendency: 'A softer attack with more of the amp and the room. A studio perspective after a reliable close mic — rarely a help on a loud stage.',
-    checks: ['The room is worth hearing', 'Spill from the band', 'The pair in mono with the close mic'],
+    tendency: 'A softer attack with more of the amp and the room. Try it in a studio once you have a reliable close mic. It rarely helps on a loud stage.',
+    checks: ['The room is worth hearing', 'Spill from the band', 'This mic and the close mic together in mono'],
   },
 ];
 
 /** Behind the combo's open back (the speaker family's rear zone, renamed). */
 function rhodesRear(): DocumentedZone {
   const z = guitarRearZone();
-  return { ...z, id: 'rh.rear', tendency: 'The back of the cone: thicker and duller. It is opposite in polarity to the front — flip this mic’s polarity before you blend, then judge the pair in mono. Only where the cabinet is open and safe to reach from outside.' };
+  return { ...z, id: 'rh.rear', tendency: 'The back of the cone: thicker and duller. It is opposite in polarity to the front — flip this mic’s polarity before you blend it with the front mic, then judge the pair in mono. Use this spot only where the cabinet is open and safe to reach from outside.' };
 }
 
 /** The tine piano's zones on the combo, with their drawings. */

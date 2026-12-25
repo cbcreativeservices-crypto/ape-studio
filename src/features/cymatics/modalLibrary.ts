@@ -42,11 +42,11 @@ export const LIBRARY_SHAPES: readonly LibraryShapeInfo[] = [
   { id: 'triangle', label: 'Triangle', unitLabel: 'side', boundaryLabel: 'Free edges (solved)', blurb: 'Equilateral, all edges free — three-fold figures the square cannot make.' },
   { id: 'hexagon', label: 'Hexagon', unitLabel: 'flat-to-flat', boundaryLabel: 'Free edges (solved)', blurb: 'Regular hexagon, free edges — six-fold families, many degenerate pairs (two modes sharing one frequency).' },
   { id: 'ring', label: 'Ring', unitLabel: 'outer Ø', boundaryLabel: 'Free outer and inner edge (solved)', blurb: 'An annulus (a flat ring), inner Ø 35 % of the outer — the hole removes the center antinode.' },
-  { id: 'ring-clamped-inner', label: 'Ring · clamped hub', unitLabel: 'outer Ø', boundaryLabel: 'Free outer edge, clamped inner edge (solved)', blurb: 'The same annulus held rigidly at its hub — every mode rises and the umbrella mode appears.' },
-  { id: 'bell', label: 'Bell plate', unitLabel: 'outer Ø', boundaryLabel: 'Clamped center post (Ø 12 %), free rim (solved)', blurb: 'A disc clamped on a center post — the classic bowed-plate rig, with the (0,0) umbrella mode.' },
+  { id: 'ring-clamped-inner', label: 'Ring · clamped hub', unitLabel: 'outer Ø', boundaryLabel: 'Free outer edge, clamped inner edge (solved)', blurb: 'Hold a flat ring rigidly at its hub: every mode rises in frequency, and the umbrella mode appears (the whole rim moves up and down together).' },
+  { id: 'bell', label: 'Bell plate', unitLabel: 'outer Ø', boundaryLabel: 'Clamped center post (Ø 12 %), free rim (solved)', blurb: 'A disc clamped on a center post — the classic bowed-plate rig, with the (0,0) umbrella mode (the whole rim moves up and down together).' },
   { id: 'guitar', label: 'Guitar plate', unitLabel: 'body length', boundaryLabel: 'Free edges (solved)', blurb: 'A classical-guitar top outline — the bending, torsion and ring modes luthiers (guitar makers) work with.' },
-  { id: 'violin', label: 'Violin plate', unitLabel: 'body length', boundaryLabel: 'Free edges (solved)', blurb: 'A violin top without f-holes — the free-plate modes luthiers tune by tap tone.' },
-  { id: 'violin-fholes', label: 'Violin · f-holes', unitLabel: 'body length', boundaryLabel: 'Free edges (solved)', blurb: 'The same top with f-holes cut — see which modes the holes move.' },
+  { id: 'violin', label: 'Violin plate', unitLabel: 'body length', boundaryLabel: 'Free edges (solved)', blurb: 'A violin top without f-holes — the free-plate modes that violin makers tune by tapping the wood and listening to the tap tone.' },
+  { id: 'violin-fholes', label: 'Violin · f-holes', unitLabel: 'body length', boundaryLabel: 'Free edges (solved)', blurb: 'A violin top with its f-holes cut — see which modes the holes shift to a new frequency.' },
 ];
 
 const IDS = new Set<string>(LIBRARY_SHAPES.map((s) => s.id));
@@ -159,7 +159,7 @@ export function parseLibraryFile(raw: LibraryFile): LibraryShape {
     const worst = Math.max(...validation.map((v) => Math.abs(v.lambda2 / (v.published as number) - 1)));
     validationNote = `the first ${validation.length} modes match the exact solution to within ${(worst * 100).toFixed(2)} %`;
   } else if (validation.some((v) => /mesh refinement/i.test(v.source))) {
-    validationNote = 'no published table exists for this boundary; a finer grid changes results < 0.01 %; method checked against the exact disc solution';
+    validationNote = 'no published table exists for this boundary; a finer grid changes the results by less than 0.01 %; method checked against the exact disc solution';
   } else {
     validationNote = 'custom outline, no published values; method checked against the exact disc solution';
   }

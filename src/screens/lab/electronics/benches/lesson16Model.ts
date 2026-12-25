@@ -73,7 +73,7 @@ const choose = (v: BenchValues, id: string, table: Readonly<Record<string, numbe
 
 /** FAULT's lock reason while POWER is ON and the weak capacitor is in: the repair is refused. */
 export const REPAIR_REFUSED =
-  'The supply is powered. Replacing a part changes the circuit: tap POWER and pick OFF first. In real equipment a supply’s capacitors can stay charged after the power is off, and that work belongs to a qualified technician.';
+  'The supply is powered. Setting FAULT back to NONE replaces the weak capacitor, and replacing a part changes the circuit: tap POWER and pick OFF first. In real equipment a supply’s capacitors can stay charged after the power is off, so work inside a real supply belongs to a qualified technician.';
 
 const inRegulator = (v: BenchValues): boolean => pick(v, 'view') === 'regulator';
 const inSpectrum = (v: BenchValues): boolean => pick(v, 'view') === 'spectrum';
@@ -450,7 +450,7 @@ function rippleView(v: BenchValues): Model16 {
       { k: 'FREQ', v: freq, vA11y: `the ripple repeats at ${freq}` },
       loadCell(true, loadLabel),
     ],
-    summary: `RIPPLE view: the rectified input feeds a ${base.cap.ratedLabel} reservoir capacitor${weak ? `, worn down to ${capLabel},` : ''} and a ${loadLabel} load, with POWER ON. The scope on AC coupling reads ${pp} of ripple peak to peak, repeating at ${freq}; the short formula predicts ${formula}${rough ? ', only a rough guide at this size' : ''}.${zoomed ? ` The scope is set to ${fmtVolts(vdiv)} per division so the whole ripple fits on the screen.` : ''}`,
+    summary: `RIPPLE view: the rectified input feeds a ${base.cap.ratedLabel} reservoir capacitor${weak ? `, worn down to ${capLabel},` : ''} and a ${loadLabel} load, with POWER ON. The scope on AC coupling reads ${pp} of ripple peak to peak, repeating at ${freq}; the short formula predicts ${formula}${rough ? (r.approxVpp > r.railVolts / 2 ? ', which is no guide at all at this size' : ', only a rough guide at this size') : ''}.${zoomed ? ` The scope is set to ${fmtVolts(vdiv)} per division so the whole ripple fits on the screen.` : ''}`,
     keyHere: keyRail({ scope: true, trace: true, spectrum: false }),
     scene: {
       ...base,
@@ -520,7 +520,7 @@ function spectrumView16(v: BenchValues): Model16 {
       { k: 'FREQ', v: bigAt, ...(largest ? { sub: 'LARGEST' } : {}), flex: SPECTRUM_BEZEL_FLEX_16[1], vA11y: largest ? `the largest line stands at ${bigAt}, the ripple's own frequency` : 'no line above the noise floor' },
       loadCell(true, loadLabel, SPECTRUM_BEZEL_FLEX_16[2]),
     ],
-    summary: `SPECTRUM view: the same rail, a ${base.cap.ratedLabel} reservoir capacitor${weak ? `, worn down to ${capLabel},` : ''} feeding a ${loadLabel} load, with POWER ON. ${peaks.length} lines stand above the noise floor, from ${fmtHertz(peaks[0]?.hz ?? 0)} to ${fmtHertz(peaks[peaks.length - 1]?.hz ?? 0)}; the largest, at ${bigAt}, the ripple's own frequency, reads ${bigText} RMS.${axis.maxDb !== SPECTRUM_AXIS_16.maxDb ? ` The level axis runs up to ${axis.maxDb} dB so the largest line fits.` : ''}`,
+    summary: `SPECTRUM view: the rectified input feeds a ${base.cap.ratedLabel} reservoir capacitor${weak ? `, worn down to ${capLabel},` : ''} and a ${loadLabel} load, with POWER ON. ${peaks.length} lines stand above the noise floor, from ${fmtHertz(peaks[0]?.hz ?? 0)} to ${fmtHertz(peaks[peaks.length - 1]?.hz ?? 0)}; the largest stands at ${bigAt}, the ripple's own frequency, and reads ${bigText} RMS.${axis.maxDb !== SPECTRUM_AXIS_16.maxDb ? ` The level axis runs up to ${axis.maxDb} dB so the largest line fits.` : ''}`,
     keyHere: keyRail({ scope: false, trace: false, spectrum: true }),
     scene: { ...base, view: 'spectrum', spectrum: { peaks, under, runWords, ...floor, axis, largest } },
   };
@@ -574,7 +574,7 @@ function regulatorView(v: BenchValues): Model16 {
       { k: 'HEAT', v: heat, vA11y: `${heat} turned into heat in the regulator` },
       loadCell(true, loadLabel, REG_LOAD_FLEX),
     ],
-    summary: `REGULATOR view: the bench supply feeds ${inLabel} into a ${setLabel} regulator, which feeds a ${loadLabel} load, with POWER ON. The output reads ${outLabel}${dropout ? `, below its ${setLabel} setting: ${inLabel} leaves less than the ${dropoutLabel} of room the regulator needs, which is dropout` : ''}. The regulator turns ${heat} into heat.`,
+    summary: `REGULATOR view: the bench supply feeds ${inLabel} into a ${setLabel} regulator, which feeds a ${loadLabel} load, with POWER ON. The output reads ${outLabel}${dropout ? `, below its ${setLabel} setting: ${inLabel} at the input leaves less than the ${dropoutLabel} of room the regulator needs. This is called dropout` : ''}. The regulator turns ${heat} into heat.`,
     keyHere: [false, false, true, true, true, true, false, false, true, false, false, false, false],
     scene: {
       view: 'regulator',

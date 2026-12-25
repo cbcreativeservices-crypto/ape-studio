@@ -123,7 +123,7 @@ export function calcWorkspaceGuideTitle(ws: Workspace): string {
 /** The intro card every calculator shares, shown once per device. */
 export const CALC_WORKSPACE_INTRO = {
   learning: 'What each calculator works out, and how each input moves the answer through its formula.',
-  start: 'Type the gray example value into each box (then CALCULATE, if it shows) and read each line of YOUR ANSWER. Then change one input and watch which results move. Tap the ⓘ at the top for this calculation’s own example.',
+  start: 'Type the gray example value into each box (tap CALCULATE, if it shows) and read each line of YOUR ANSWER. Then change one input and watch which results move. Tap the ⓘ at the top for this calculation’s own example.',
 } as const;
 
 /** The guide for one calculator, on the calculation currently picked.
@@ -143,7 +143,7 @@ export function calcWorkspaceGuide(ws: Workspace, fn: CalcFunction, ex: CalcGuid
   if (ex) {
     const stepsLine = 'Open ▸ WORKED STEPS under the answer and follow the example numbers through the formula, one line at a time.';
     const unitLine = (shown: string, next: string) => `Tap ${shown} itself: it now reads ${next}, the same quantity in another unit.`;
-    tryThis.push(`Type the gray example value into each box (then CALCULATE, if it shows): ${ex.label} reads ${ex.at4}.`);
+    tryThis.push(`Type the gray example value into each box (tap CALCULATE, if it shows): ${ex.label} reads ${ex.at4}.`);
     let usedSig = false;
     let usedUnit = false;
     let usedSteps = false;
@@ -184,7 +184,7 @@ export function calcWorkspaceGuide(ws: Workspace, fn: CalcFunction, ex: CalcGuid
     }
     if (tryThis.length < 2) tryThis.push('Change one input and watch which results move. Then open π KEY to see why the formula moves them.');
   } else {
-    tryThis.push('Type the gray example value into each box (then CALCULATE, if it shows) and read each line of YOUR ANSWER.');
+    tryThis.push('Type the gray example value into each box (tap CALCULATE, if it shows) and read each line of YOUR ANSWER.');
     tryThis.push('Change one input and watch which results move. Then open π KEY to see why the formula moves them.');
   }
 
@@ -200,7 +200,7 @@ export function calcWorkspaceGuide(ws: Workspace, fn: CalcFunction, ex: CalcGuid
   const controlRest = [
     'Tap ⇄ to switch a box’s unit and ⓘ to see what an input means. A ⚠ under a box flags a value worth a second look.',
     picker,
-    'In the answer, tap a number to see another unit. SEND → (if an input takes it) passes it on. SHARE / COPY RESULT sends the report. SIG FIGS cycles 3, 4, 5.',
+    'In the answer, tap a number to see another unit. SEND → (shown when another calculation can use the number) passes it on. SHARE / COPY RESULT sends the report. SIG FIGS cycles through 3, 4 and 5 figures.',
   ];
   // Not "On this account" (owner 2026-11-23): a known guest is capped too,
   // with no account.
@@ -219,10 +219,10 @@ export function calcWorkspaceGuide(ws: Workspace, fn: CalcFunction, ex: CalcGuid
   const fits = (lines: string[]) => lines.join(' ').length <= SCREEN_GUIDE_BUDGET.low;
   const firstFit = (options: string[][]) => options.find(fits) ?? options[options.length - 1];
   const moves = capped
-    ? 'New inputs wait until you tap CALCULATE (one more of this week’s calculations); ▸ WORKED STEPS shows your numbers in the formula.'
+    ? 'New inputs wait until you tap CALCULATE, which uses one more of this week’s calculations; ▸ WORKED STEPS shows your numbers in the formula.'
     : 'Change any input and every result updates at once; ▸ WORKED STEPS puts your numbers into the formula.';
-  const noAnswer = 'If your inputs have no answer (a zero, or a pair in the wrong order), you see words saying what is wrong instead of a number.';
-  const noAnswerShort = 'If your inputs have no answer, you see words saying what is wrong instead of a number.';
+  const noAnswer = 'If your inputs have no answer (a zero, or a pair in the wrong order), you see a message instead of a number. It says what is wrong.';
+  const noAnswerShort = 'If your inputs have no answer, you see a message instead of a number. It says what is wrong.';
   const formulaLine = `Your answer comes from this formula: ${fn.formula}`;
   // A formula that already ends in a full stop takes no second one.
   const withWords = fn.plainFormula ? `${formulaLine.replace(/\.$/, '')}. In words: ${fn.plainFormula}` : formulaLine;
@@ -285,12 +285,12 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
   home: {
     intro: {
       learning: 'How the everyday numbers of audio jobs — level, distance and time, power, rooms, digital — come from short formulas, and how one answer can feed the next.',
-      start: 'New here? Tap a job under PICK A JOB, GET A NUMBER YOU CAN USE. Or tap WAVES & TIME, open Sound & Wave and type 100 in FREQUENCY: PERIOD reads 10 ms.',
+      start: 'New here? Tap a job under PICK A JOB, GET A NUMBER YOU CAN USE. Or tap WAVES & TIME, open Sound & Wave and type 100 in FREQUENCY (tap CALCULATE, if it shows): PERIOD reads 10 ms.',
     },
     seeing: [
       'Every calculator sits in one of ten category tiles, from WAVES & TIME to ELECTRONICS; each tile shows how many CALCULATORS it holds.',
       'Up top: PICK A JOB… (three jobs), ▸ CUSTOM CALCULATOR WORKFLOWS, ▸ ABOUT THIS LAB. ⛓ CHAIN ACTIVE shows while a sent result waits.',
-      'π KEY opens the SYMBOL KEY; ✓ opens VERIFIED CALCULATION, how each result is computed. OPEN CALCULATORS on Home brings you back here.',
+      'π KEY opens the SYMBOL KEY; ✓ opens VERIFIED CALCULATION: how each result is computed. OPEN CALCULATORS on Home brings you back here.',
     ],
     control: [
       'Tap a job: members run its calculators in order; everyone else opens its first calculator. Or tap a category tile under OR BROWSE ALL 166 CALCULATORS BY TOPIC for its popup list; ✕ closes it.',
@@ -299,8 +299,8 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
       'Tap π KEY to look up the Greek letters and math symbols the calculators use.',
     ],
     changes: [
-      'When one job can be worked out several ways, those calculators share a page. Pick yours under WHAT ARE YOU CALCULATING? and the inputs change to match.',
-      'You can SEND a result into another calculator, so one answer feeds the next: sensitivity → voltage → gain → headroom.',
+      'When one job can be worked out several ways, its calculators share a page. Pick yours under WHAT ARE YOU CALCULATING? and the inputs change to match.',
+      'You can SEND a result into another calculator, so one answer feeds the next, from sensitivity to voltage, then gain, then headroom.',
       'A workflow runs several calculators in order and carries each answer forward for you.',
     ],
     teaches: [
@@ -309,8 +309,8 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
       'Real system design is a chain: one answer feeds the next, from sensitivity to voltage, then gain, then headroom.',
     ],
     tryThis: [
-      'Open WAVES & TIME › Sound & Wave and type 100 in FREQUENCY (then CALCULATE, if it shows). PERIOD reads 10 ms: one cycle of a 100 Hz tone.',
-      'Open LEVELS & DECIBELS › Audio Level Converter and type 4 in LEVEL (dBu) (then CALCULATE, if it shows). VOLTAGE (RMS) reads 1.228 V: +4 dBu pro line level.',
+      'Open WAVES & TIME › Sound & Wave and type 100 in FREQUENCY (tap CALCULATE, if it shows). PERIOD reads 10 ms: one cycle of a 100 Hz tone.',
+      'Open LEVELS & DECIBELS › Audio Level Converter and type 4 in LEVEL (dBu) (tap CALCULATE, if it shows). VOLTAGE (RMS) reads 1.228 V: +4 dBu pro line level.',
       'Tap π KEY and find λ (lambda): wavelength, the length of one cycle. λ = c / f (c is the speed of sound), so the higher the frequency, the shorter the wave.',
     ],
   },
@@ -329,7 +329,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     control: [
       'Scroll to browse the groups.',
       'Tap a row marked ⓘ TAP FOR GLOSSARY DEFINITION to read that term right here; close it to come back to the key.',
-      'Tap ‹ to go back where you came from: the lab home, or the calculator whose FORMULA KEY you left through π OPEN THE FULL SYMBOL KEY ›.',
+      'Tap ‹ to return to the last screen: the lab home, or the calculator where you tapped π OPEN THE FULL SYMBOL KEY › in its FORMULA KEY.',
     ],
     changes: [
       'Nothing here calculates. This is the dictionary for the formulas.',
@@ -354,7 +354,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     intro: {
       learning: 'How a real audio design job chains calculations in order: in a room survey, RT60 comes first, then critical distance, then the direct-to-reverberant ratio.',
       // Round 2 (2026-11-25): the template now CARRIES RT60 into step 2.
-      start: 'Tap ▶ RUN on the Room Acoustics Survey template and fill in step 1. On step 2, RT60 arrives carried in from step 1, marked with its source.',
+      start: 'Tap ▶ RUN on the Room Acoustics Survey template and fill in step 1. On step 2, RT60 is already filled in from step 1, and a label shows where it came from.',
     },
     seeing: [
       'CALCULATOR WORKFLOWS are guided sequences that run several calculators in order.',
@@ -369,16 +369,16 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     ],
     changes: [
       'Each step uses one of the lab’s own calculators, with the same formula as on its own page.',
-      'During a run, a later step is offered an earlier answer only when it means the same thing: an RT60 fills an RT60, but a voltage drop never fills a supply voltage.',
+      'During a run, a later step offers you an earlier answer only when it means the same thing as the input: an RT60 answer can fill an RT60 box, but a voltage drop never goes into a supply voltage box.',
       'Templates can’t be changed, so your edits always go into your own copy.',
     ],
     teaches: [
       'A design job is a chain of calculations: in a room survey, RT60 comes first, then critical distance, then the direct-to-reverberant ratio. It’s one job, not three.',
       'Order matters: you can’t work out a value before you have the numbers it depends on.',
-      'Same unit isn’t same meaning: the voltage lost along a cable is not the voltage your supply delivers.',
+      'Two numbers can share a unit and still mean different things: the voltage lost along a cable is not the voltage your supply delivers.',
     ],
     tryThis: [
-      'Tap ▶ RUN on Room Acoustics Survey and fill in step 1. On step 2, RT60 arrives carried in from step 1, marked with its source: the RT60 you just worked out, already in place.',
+      'Tap ▶ RUN on Room Acoustics Survey and fill in step 1. On step 2, the RT60 you just worked out is already filled in, and a label shows that it came from step 1.',
       'Tap DUPLICATE & CUSTOMIZE on a template: your copy opens in the builder with “copy” added to its name.',
     ],
   },
@@ -392,7 +392,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     seeing: [
       'This is the builder: NEW WORKFLOW, or EDIT WORKFLOW when you change one you saved.',
       'At the top: WORKFLOW NAME and DESCRIPTION (OPTIONAL).',
-      'Under STEPS, the calculators in run order. Each shows its number, its calculation and its calculator’s name, plus a box for a short instruction you’ll see while it runs.',
+      'Under STEPS are the calculators, in the order they run. Each shows its number, its calculation and its calculator’s name, plus a box for a short instruction you’ll see while it runs.',
     ],
     control: [
       'Tap ＋ ADD CALCULATOR to list every calculation. Type in Search calculators to narrow the list, then tap one to add it as the last step.',
@@ -401,7 +401,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     ],
     changes: [
       'Step order is run order. A step can use answers only from the steps before it, so put the step that produces a value first.',
-      'A step is offered only answers that mean the same thing as its input: a power fills a power, but a calculated RT60 never fills a target RT60. Where nothing fits, type it.',
+      'A step offers only answers that mean the same thing as its input: a power answer can fill a power box, but a calculated RT60 never goes into a target RT60 box. Where nothing fits, type the value.',
       'A saved workflow runs again with new numbers any time.',
     ],
     teaches: [
@@ -409,7 +409,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
       'The right unit can still be the wrong quantity: a target RT60 is the decay time you’re aiming for, not one the room already has.',
     ],
     tryThis: [
-      'Name it, add Power from voltage & impedance, then Current from power & voltage, and SAVE. Run it, fill in step 1, and step 2 offers ⤵ USE POWER (STEP 1).',
+      'Name the workflow, add Power from voltage & impedance, then Current from power & voltage, and SAVE. Run it, fill in step 1, and step 2 offers ⤵ USE POWER (STEP 1).',
       'Tap ▲ on the last step: it moves up, and the step numbers follow the new order.',
     ],
   },
@@ -425,7 +425,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
       // values it shares with earlier steps carried in.
       // Round 2 (2026-11-25): templates (and copies made from them) carry; a
       // workflow built from scratch offers ⤵ USE only.
-      start: 'Fill in step 1 and read its answer, then tap CONTINUE ›. In a template, the next step arrives with what it shares with step 1 carried in; ⤵ USE … offers anything else that fits.',
+      start: 'Fill in step 1 and read its answer, then tap CONTINUE ›. In a template, any value the next step shares with step 1 is already filled in; ⤵ USE … offers anything else that fits.',
     },
     seeing: [
       'At the top: the workflow’s name, with this step’s calculation under it.',
@@ -434,14 +434,14 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     ],
     control: [
       'Type values as in any calculator: ⇄ switches a unit, ⓘ explains an input, and tapping an answer number changes its unit.',
-      '⤵ USE … (STEP n) fills an input with an earlier step’s answer that means the same thing. Type over it and it’s marked Manually overridden; ⟲ RESTORE IMPORT brings it back. If a saved import no longer fits, it says so: type a value.',
-      '⛭ USE A SAVED PROJECT (when you have one) attaches a project, so its values offer ⤵ USE … (PROJECT) on inputs of the same kind.',
+      '⤵ USE … (STEP n) fills an input with an earlier step’s answer that means the same thing. Type over it and it’s marked Manually overridden; ⟲ RESTORE IMPORT brings it back. If a saved import no longer fits, a note under the box says so, and you type a value instead.',
+      '⛭ USE A SAVED PROJECT (when you have one) attaches a project, so an input offers ⤵ USE … (PROJECT) for each project value of the same kind.',
       '‹ PREVIOUS and CONTINUE › move between steps (FINISH ✓ on the last). Tap a step button to jump. SAVE, where it shows, keeps your progress.',
     ],
     changes: [
       'Each step works exactly as its calculator does on its own page.',
-      'Change a value a later step used, and that later result recalculates; a ↻ note says how many changed.',
-      'An answer is offered only where it means the same thing: a distance never fills a time, and a voltage drop never fills a supply voltage. If nothing earlier fits, type the value.',
+      'When you change a value that a later step used, that later result recalculates, and a ↻ note says how many results changed.',
+      'An answer is offered only where it means the same thing: a distance never goes into a time box, and a voltage drop never goes into a supply voltage box. If nothing earlier fits, type the value.',
     ],
     teaches: [
       'In system design, one answer becomes the next input: the power from step 1 is what step 2 turns into current.',
@@ -450,7 +450,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     ],
     tryThis: [
       'In the Ohm’s Law template, type 40 in VOLTAGE (RMS) and 8 in IMPEDANCE on step 1: POWER reads 200 W and CURRENT reads 5 A.',
-      'Then CONTINUE ›. Step 2 arrives with POWER and VOLTAGE (RMS) carried in from step 1: CURRENT reads 5 A, the same current worked out from the power.',
+      'Then tap CONTINUE ›. Step 2 opens with POWER and VOLTAGE (RMS) already filled in from step 1: CURRENT reads 5 A, the same current worked out from the power.',
     ],
   },
 
@@ -471,7 +471,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     ],
     changes: [
       'The report uses each step’s answer as it stood when you tapped FINISH ✓.',
-      'Type in YOUR NOTES and SAVED ✓ turns back into SAVE RESULT, so you always know whether your latest words are stored.',
+      'When you type in YOUR NOTES, SAVED ✓ turns back into SAVE RESULT, so you always know whether your latest words are stored.',
     ],
     teaches: [
       'On the job, a figure is only useful if someone can check it: a calculation is documented by what went in, where it came from and what came out.',
@@ -486,8 +486,8 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
   // ── CalcProjectsScreen — the list ─────────────────────────────────────────
   projects: {
     intro: {
-      learning: 'Why a venue’s fixed numbers — room size, temperature, distances — are worth storing once, with their units, and reusing for every calculation in that room or rig.',
-      start: 'Tap ＋ NEW, name the project, add a value labeled Listener distance as Length / distance, type 12, and SAVE.',
+      learning: 'Why a venue’s basic numbers — room size, temperature, distances — are worth storing once, with their units, and reusing for every calculation in that room or rig.',
+      start: 'Tap ＋ NEW, name the project, add a value labeled Listener distance, leave its type on Length / distance, enter 12, and tap SAVE.',
     },
     seeing: [
       'SAVED PROJECTS holds reusable values for one venue or rig: room dimensions, temperature, listener distance, impedance, target SPL.',
@@ -499,14 +499,14 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
     ],
     changes: [
       'A project changes only when you edit it here. Running a workflow never writes back into it.',
-      'A project value is offered only to an input of the same kind: a power never fills a voltage. Check it’s the same thing before you tap ⤵ USE.',
+      'A project value is offered only to an input of the same kind: a power value never goes into a voltage box. Check that it means the same thing as the input before you tap ⤵ USE.',
     ],
     teaches: [
-      'A venue’s fixed numbers (room size, temperature, distances) can be stored once with their units and reused for every plan in that room or rig.',
+      'A venue’s basic numbers (room size, temperature, distances) can be stored once with their units and reused for every plan in that room or rig.',
       'Temperature belongs with them: sound travels faster in warm air, so delay times and wavelengths shift with it.',
     ],
     tryThis: [
-      'Tap ＋ NEW, name it, add a value labeled Listener distance as Length / distance, type 12, and SAVE.',
+      'Tap ＋ NEW, name the project, add a value labeled Listener distance, leave its type on Length / distance, enter 12, and tap SAVE.',
       'Run a workflow, attach the project, and look for ⤵ USE … (PROJECT) under a distance input.',
     ],
   },
@@ -514,8 +514,8 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
   // ── CalcProjectsScreen — the editor ───────────────────────────────────────
   projectEdit: {
     intro: {
-      learning: 'Why every number in audio needs its kind and its unit: 10 alone means nothing, but 10 m and 10 Ω are different things.',
-      start: 'Type a PROJECT NAME and tap ＋ ADD VALUE. Give the value a label, tap its type button (marked ⇄) until it reads Length / distance, type a number, and SAVE.',
+      learning: 'Why every number in audio needs a type and a unit: 10 alone means nothing, but 10 m is a distance and 10 Ω is an impedance.',
+      start: 'Type a PROJECT NAME and tap ＋ ADD VALUE. Give the value a label, check that its type button (marked ⇄) reads Length / distance, enter a number, and tap SAVE.',
     },
     seeing: [
       'This is NEW PROJECT, or EDIT PROJECT for one you saved: PROJECT NAME, NOTES (OPTIONAL) and VALUES.',
@@ -527,17 +527,17 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
       'Tap SAVE (top right) to store the project. Tapping ‹ with unsaved changes asks “Discard changes?” first.',
     ],
     changes: [
-      'Change a value’s type and its number clears: a number only means something with its kind and unit.',
-      'Rows without a label or a valid number are skipped on save.',
-      'Each value is stored once, so a workflow can show it in whatever unit its input uses.',
+      'Change a value’s type and its number clears: a number only means something with its type and unit.',
+      'Rows without a label or a valid number are skipped when you save.',
+      'You enter each value in one unit, and a workflow converts it to whatever unit its input uses.',
     ],
     teaches: [
-      'Every number in audio needs its kind and its unit: 10 alone means nothing, and 10 m and 10 Ω are different things.',
-      'Changing a unit label is not converting: 20 m and 20 ft are very different distances, so the unit must match how the number was measured.',
+      'Every number in audio needs a type and a unit: 10 alone means nothing, but 10 m is a distance and 10 Ω is an impedance.',
+      'Changing the unit label does not convert the number: 20 m and 20 ft are very different distances, so the unit must match how the number was measured.',
     ],
     tryThis: [
       'Add a value, type 20, then tap its type button: the type moves on and the number clears.',
-      'Give a Length / distance value 20, then tap its unit button: m becomes ft and the number stays, so 20 m is now 20 ft, a different length. Pick the unit your number is in.',
+      'Enter 20 for a Length / distance value, then tap its unit button: m becomes ft and the number stays, so 20 m is now 20 ft, a different length. Pick the unit your number is in.',
     ],
   },
 
@@ -556,11 +556,11 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
       'In an open result: SHARE AS TEXT, SHARE AS IMAGE (where it shows) and DELETE (it asks first).',
     ],
     changes: [
-      'Nothing recalculates here. Every number is exactly what was saved when the run finished, so the record stays as it was on the day.',
+      'Nothing recalculates here. Every number is exactly what was saved when the run finished, so the record stays as it was that day.',
     ],
     teaches: [
       'A saved report shows how a figure was reached, long after the job: anyone can check the inputs behind it.',
-      'The date and project tie each number to one venue or rig; a figure worked out for another room may not apply to this one.',
+      'The date and project show when each number was worked out, and for which venue or rig; a figure for one room may not apply to another.',
     ],
     tryThis: [
       'Finish any workflow and tap SAVE RESULT on its report: it appears here.',

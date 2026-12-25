@@ -229,7 +229,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={3}>
         <Do parts={['Switch ID CHECK off and send the same action again.', 'Send ALERT TO YOU and ALERT TO OTHER.', 'Press CHAT LINE.']} />
-        <P>ID CHECK is read when an action arrives. With it off, the door sound plays again, but the door does not move. An alert for you plays a cue here; one for the other player plays nothing here.</P>
+        <P>ID CHECK works at the moment an action arrives. With it off, the door sound plays again, but the door does not move. An alert for you plays a cue here; one for the other player plays nothing here.</P>
         <P>The chat line is a stand-in for live chat.</P>
         <Note tone="mistake">Treating multiplayer audio as one shared mix, or letting a local action and its network copy both play the sound.</Note>
       </Step>
@@ -239,7 +239,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
+          eyebrow="QUESTION"
           question="You open a door. Your machine plays the door sound immediately. A moment later the network delivers your own action back to you with the same ID. What should your machine do?"
           options={[
             'See that its ID was handled, and play nothing more',
@@ -253,7 +253,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
             undefined,
             'The other player’s machine plays its own sound for its own listener. A second sound on your machine is a double.',
             'Games usually send the event, not the audio. Each machine plays the sound from its own files.',
-            'Then your own action would sound late, and it would still be the same sound twice.',
+            'That would cut off the first sound and start the same sound again, late. One action needs only one sound.',
           ]}
           onCorrect={() => setCheck(true)}
         />

@@ -184,7 +184,7 @@ function PopFilterSvg({ withFilter, w, h }: { withFilter: boolean; w: number; h:
 
 export function PopFilterDiagram({ withFilter, controls }: { withFilter: boolean; controls?: ReactNode }) {
   const W = 340, H = 118;
-  const note = 'Slow motion, with the gap squeezed: in real life the sound travels about 100 times faster than the puff of air.';
+  const note = 'Slow motion, with the time between the sound and the puff made shorter. In real life the sound travels about 100 times faster than the puff of air.';
   return (
     <View style={{ gap: 4 }}>
       <ExpandableFigure aspect={W / H} title="PLOSIVE" badge={note} controls={controls} render={(w, h) => (
@@ -212,11 +212,11 @@ export function PagePopFilter({ ctx }: { ctx: PageCtx }) {
       {toggle}
       <PopFilterDiagram withFilter={withFilter} controls={toggle} />
       <TraceChart wave={wave} durMs={PLOSIVE_DUR_MS} title={withFilter ? '"PA" AT THE CAPSULE · WITH A POP FILTER' : '"PA" AT THE CAPSULE · NO FILTER'} a11y={withFilter ? 'Waveform of "pa", 200 milliseconds: silence while the lips are closed, a short click as they part, a breathy rush, then the vowel, with only a faint slow ripple where the air arrives.' : 'Waveform of "pa", 200 milliseconds: the same click as the lips part, then a huge slow swing — the air jet — reaching the dashed full-scale line and swamping the breath and the start of the vowel.'} controls={toggle} />
-      <Notice>The click when the lips part (at 20 ms) is identical in both traces. The filter all but removes the slow swing, not the consonant — and notice that the bare swing reaches the dashed full-scale line, the loudest a recorder takes, so it would overload the recording.</Notice>
+      <Notice>The click when the lips part (at 20 ms) is identical in both traces. The filter removes nearly all of the slow swing, but not the consonant. Without the filter, the swing reaches the dashed full-scale line, the loudest level a recorder can take, so it would overload the recording.</Notice>
       <Card>
         <Eyebrow>WHY THE MESH WORKS</Eyebrow>
-        <Body>Sound is a tiny pressure ripple that passes through a fine mesh almost untouched. The plosive gust is a stream of moving air; the mesh breaks the stream into turbulence and spreads it out, so the jet never arrives at the capsule as one push. The consonant stays, the thump mostly goes.</Body>
-        <Body>Same idea, other tools: a foam windscreen, speaking slightly past the capsule instead of into it, or a mic placed above the mouth line.</Body>
+        <Body>Sound is a tiny pressure ripple that passes through a fine mesh almost untouched. The plosive gust is a stream of moving air; the mesh breaks the stream into turbulence and spreads it out, so the jet never arrives at the capsule as one push. The consonant stays, and most of the thump is gone.</Body>
+        <Body>Other ways to keep the gust off the capsule: a foam windscreen, speaking slightly past the capsule instead of into it, or a mic placed above the mouth line.</Body>
       </Card>
     </View>
   );
@@ -238,15 +238,15 @@ export function PageSibilance({ ctx }: { ctx: PageCtx }) {
     <View style={{ gap: 12 }}>
       <Lead>Say a long "sss". No pitch, just hiss — air squeezed through a narrow gap and broken up on the edge of the teeth. That turbulence is sibilance.</Lead>
       {toggle}
-      <SpectrumBars hz={sp.hz} db={sp.db} ghostDb={show === 's' ? ah.db : undefined} band={[4000, 10000]} bandKind="excess" bandLabel="S LIVES HERE" title={show === 's' ? '"S" · ENERGY 4–10 kHz · VOWEL IN GRAY' : 'VOWEL "AH" · ENERGY MOSTLY BELOW 1.5 kHz'} a11y={show === 's' ? 'Spectrum of an S: little below 1 kilohertz, rising steadily to most of its energy between 4 and 10 kilohertz, far above the vowel.' : 'Spectrum of the vowel AH: harmonics of the voice with peaks near 700 hertz and 1.1 kilohertz; above 4 kilohertz it falls below the bottom of the scale.'} controls={toggle} />
-      <Notice>Flip between the two: the vowel and the S barely overlap. That gap is what a de-esser exploits — and what a presence boost accidentally targets.</Notice>
+      <SpectrumBars hz={sp.hz} db={sp.db} ghostDb={show === 's' ? ah.db : undefined} band={[4000, 10000]} bandKind="excess" bandLabel="S LIVES HERE" title={show === 's' ? '"S" · ENERGY 4–10 kHz · VOWEL IN GRAY' : 'VOWEL "AH" · ENERGY MOSTLY BELOW 1.5 kHz'} a11y={show === 's' ? 'Spectrum of an S: little below 1 kilohertz, rising steadily, with most of its energy between 4 and 10 kilohertz, far above the vowel.' : 'Spectrum of the vowel AH: harmonics of the voice with peaks near 700 hertz and 1.1 kilohertz; above 4 kilohertz it falls below the bottom of the scale.'} controls={toggle} />
+      <Notice>Flip between the two: the vowel and the S barely overlap. That is why a de-esser can turn down the S and leave the vowel alone. A presence boost lifts the same band the S sits in, so it makes the S harsher.</Notice>
       <Card>
         <Eyebrow>WHY IT EXISTS</Eyebrow>
         <Body>The tongue almost touches the ridge behind the upper teeth, leaving a channel a millimeter or two wide. Air forced through it goes turbulent and hits the lower front teeth — a noise source whose energy sits roughly between 4 and 10 kHz, a band the ear picks out easily.</Body>
         <Eyebrow>WHY IT GETS WORSE</Eyebrow>
-        <Body>Bright condenser microphones and presence boosts lift exactly that band. Close placement puts the mic in the jet. Some voices and some dental shapes simply make more of it.</Body>
+        <Body>Bright condenser microphones and presence boosts lift exactly that band. Close placement puts the mic in the jet. Some voices and some tooth shapes simply make more hiss.</Body>
         <Eyebrow>WHAT TO DO</Eyebrow>
-        <Body>Placement first: a few degrees off-axis, a little more distance. Then EQ gently. Then a de-esser — a compressor that listens only to the hiss band. The De-Esser lab shows how it decides.</Body>
+        <Body>Start with placement: turn the mic a few degrees off-axis and move it back a little. Then EQ gently. Last, use a de-esser, which is a compressor that listens only to the hiss band. The De-Esser lab shows how it decides.</Body>
       </Card>
     </View>
   );
@@ -322,19 +322,19 @@ export function PageDistance({ ctx }: { ctx: PageCtx }) {
       <Lead>Distance is the biggest control you have and it costs nothing. Every bar is relative to the voice at 12 inches — except Voice over noise, which is how far the voice sits above the room's noise floor.</Lead>
       {picker}
       <DistanceScene inches={inches} a11y={`To scale: the talker and a microphone ${inches} inch${inches === 1 ? "" : "es"} from the lips. The direct sound fades as it spreads; the room reflections reach the mic from every direction at the same strength wherever it stands.`} />
-      <DbBars rows={rows} controls={<View style={{ gap: 8 }}>{distRead}{picker}</View>} a11y={`At ${inches} inches: direct voice ${d.directDb.toFixed(0)} dB, room ${d.roomDb} dB, plosive air ${d.plosiveDb.toFixed(0)} dB, proximity bass ${d.proximityDb.toFixed(0)} dB, voice over noise ${d.snrDb.toFixed(0)} dB, all relative and illustrative.`} />
+      <DbBars rows={rows} controls={<View style={{ gap: 8 }}>{distRead}{picker}</View>} a11y={`At ${inches} inch${inches === 1 ? '' : 'es'}: direct voice ${d.directDb.toFixed(0)} dB, room ${d.roomDb} dB, plosive air ${d.plosiveDb.toFixed(0)} dB, proximity bass ${d.proximityDb.toFixed(0)} dB, voice over noise ${d.snrDb.toFixed(0)} dB, all relative and illustrative.`} />
       {/* How big a dB change is, next to the bars, in the ONE shared wording
           (owner 2026-11-15: "build waves 1 thru 3", D62 VOX-02; guardrail 3,
           plainTerms.ts). A line in, a line out: the model list it replaces
           is now one short disclosure. */}
       <Text style={styles.foot}>{PLAIN_TERMS.db.term}: {PLAIN_TERMS.db.sentence} Relative, illustrative values from a simple model.</Text>
-      <Notice>Switch between 12", 6" and 1" and watch two bars: the room never moves, and the plosive bar moves far faster than the voice.</Notice>
+      <Notice>Switch between 12", 6" and 1" and watch two bars: the room never moves, and the plosive bar changes far more than the voice bar.</Notice>
       <Card>
         <Eyebrow>{inches}" · WHAT CHANGES</Eyebrow>
         <Body>{inches === 1
           ? 'Very close: the voice is loud and dry and the room disappears — but every plosive is a gust in the capsule, the bass lift is large, and moving an inch changes everything.'
           : inches === 6
-            ? 'The working distance for most speech: strong direct sound, the room well below it, a modest warmth from proximity — and plosives starting to matter: on-axis at 6 inches a pop filter earns its place.'
+            ? 'The working distance for most speech: strong direct sound, the room well below it, and a little warmth from the proximity effect. Plosives start to matter here, so a pop filter is worth adding when you speak on-axis at 6 inches.'
             : 'About a foot away: natural and forgiving of movement, but the room is only about 14 dB down and the gain you add to compensate brings the noise up with it.'}</Body>
         <Body>Direct sound falls 6 dB per doubling of distance; the reverberant room sound stays nearly the same. That ratio — direct to room — is what "close" and "far" actually sound like.</Body>
       </Card>
@@ -355,12 +355,12 @@ export function PageVoices({ ctx }: { ctx: PageCtx }) {
         colors={cols}
         a11y={`Typical speaking pitch and formant ranges, 60 hertz to 4 kilohertz: ${VOICE_RANGES.map((r) => `${r.name}, pitch ${r.f0LoHz} to ${r.f0HiHz} hertz, typical about ${r.f0TypicalHz}; formants F1 to F3 from ${r.fmLoHz} to ${r.fmHiHz} hertz`).join('. ')}. Typical, overlapping in real people, not fixed.`}
       />
-      <Notice>The pitch pills nearly touch and real voices spill past their edges — the gaps between them are an artifact of averaging, not a rule.</Notice>
+      <Notice>The male and female pitch pills nearly touch, and real voices spill past their edges. The small gap between them comes from averaging. It is not a real dividing line.</Notice>
       <Notice>The thin ticks across each formant band are that voice's harmonics at its typical pitch: packed close for a low voice, far apart for a child. The mouth can only boost harmonics that are there.</Notice>
       <Card tone="note">
         <Eyebrow>TYPICAL, NOT FIXED</Eyebrow>
         {/* NEW COPY ("a tenor speaks above many women" replaced — true of singing range, not speaking pitch) */}
-        <Body>These are population averages for speaking pitch. Real voices overlap freely: a low female voice sits inside the male band, a high male voice reaches into the female band, and a child's range depends on age. Treat the bands as starting points for gain and EQ, never as rules about the person.</Body>
+        <Body>These are population averages for speaking pitch. Real voices overlap freely: a low female voice sits inside the male band, a high male voice reaches into the female band, and a child's range depends on age. Treat the bands as starting points for EQ, never as rules about the person.</Body>
       </Card>
       {VOICE_RANGES.map((r) => (
         <Card key={r.id}>
@@ -368,10 +368,10 @@ export function PageVoices({ ctx }: { ctx: PageCtx }) {
           <Body>{r.note}</Body>
         </Card>
       ))}
-      <Body>For the engineer: a lower fundamental puts more energy in the bottom octaves (mind the proximity effect and the high-pass filter); higher formants push the presence region up — sibilance sits a little higher too.</Body>
+      <Body>For the engineer: a lower fundamental puts more energy in the bottom octaves (watch the proximity effect and where you set the high-pass filter). Higher formants push up the presence region (the band that makes a voice clear), and sibilance sits a little higher too.</Body>
       {/* The button used to vanish with no word of what it did (novice audit
           2026-11-14): the page now says it is done. */}
-      {!ctx.isDone ? <Btn label="GOT IT ›" tone="primary" onPress={ctx.markDone} /> : <Text style={styles.doneLine}>✓ THIS MODULE IS DONE · NEXT MOVES ON</Text>}
+      {!ctx.isDone ? <Btn label="GOT IT ›" tone="primary" onPress={ctx.markDone} /> : <Text style={styles.doneLine}>✓ THIS MODULE IS DONE · TAP NEXT TO MOVE ON</Text>}
     </View>
   );
 }
@@ -440,7 +440,7 @@ export function PageSpeechChecks({ ctx }: { ctx: PageCtx }) {
   }, [n]);
   return (
     <View style={{ gap: 12 }}>
-      <Lead>Seven checks, one per idea; the answers come in a fresh order each visit. Wrong picks explain themselves — read the note, then try again.</Lead>
+      <Lead>Seven checks, one per idea; the answers come in a fresh order each visit. A wrong pick comes with a note that says why. Read it, then try again.</Lead>
       {/* The count is THIS visit's (the answer chips reshuffle and start fresh each
           visit); the page mark is saved. So a page completed earlier reads
           "0 of 7 correct this visit · page complete" — practice, nothing lost. */}

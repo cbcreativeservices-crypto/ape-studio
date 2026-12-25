@@ -106,12 +106,12 @@ export const E05_ZONES: DocumentedZone[] = [
     variants: ['risers'],
     micTypeIds: ['arrCard'],
     tendency: 'The section’s blend, with a little of the room; closer and lower favors the first row, higher and farther evens the rows out.',
-    checks: ['The front row against the back rows', 'The 3:1 spacing to the next mic, and the sum in mono', 'Where the monitor sits against the pattern'],
+    checks: ['The front row against the back rows', 'The 3:1 spacing to the next mic, and the sum in mono', 'Where the monitor sits in the mic’s pattern'],
   }),
   mainZone({
     id: 'ch.pair',
     label: 'A main pair a few feet in front, above the heads',
-    band: 'Try the pair a few feet in front of the first row and above their heads — about 0.6–2.2 m (2–7 ft) out, 0.3–1.3 m (1–4 ft) above the heads — centered, aimed at the middle and back rows. Then move it toward or away and listen.',
+    band: 'Try the pair a few feet in front of the first row and above their heads — about 0.6–2.2 m (2–7 ft) out, 0.3–1.3 m (1–4 ft) above the heads — centered, aimed at the middle and back rows. Then move it closer or farther away and listen.',
     kind: 'trial',
     src: 'S-REC',
     quote: 'a few feet in front of, and a few feet above, the heads of the first row. It should be centered in front of the choir and aimed at the last row (S-REC p.6, one mic); the pair is moved toward or away while listening (the lesson L14)',
@@ -127,8 +127,8 @@ export const E05_ZONES: DocumentedZone[] = [
   }),
   targetZone({
     id: 'ch.spot',
-    label: 'A spot on the sopranos, under the pair',
-    band: 'For a weak section only: a cardioid about 1–2 m (3–6 ft) from the section’s middle, in front and above their mouths — farther than a solo vocal mic — raised under the pair until the line is just clear.',
+    label: 'A spot on the sopranos, blended under the pair',
+    band: 'For a weak section only: a cardioid about 1–2 m (3–6 ft) from the section’s middle, in front of and above the singers’ mouths — farther than a solo vocal mic — with its level kept under the pair and raised only until the section is just clear.',
     src: 'AKG-C414',
     quote: 'one stereo microphone plus one spot microphone each for the soprano, alto, tenor, and bass sections (§4.6.2); spots farther from the singers than a solo vocal microphone and above mouth level (the lesson L16)',
     kind: 'trial',
@@ -141,7 +141,7 @@ export const E05_ZONES: DocumentedZone[] = [
     variants: ['risers'],
     micTypeIds: ['arrCard'],
     tendency: 'The section clearer and a little closer; too much and the choir turns into separate soloists, or the image pulls toward the spot.',
-    checks: ['It alone, then under the pair', 'The image as it comes up', 'The sum in mono'],
+    checks: ['This mic alone, then blended under the pair', 'The stereo image as you turn up the spot', 'The sum in mono'],
     prov: ill('1–2 m from the section’s middle, in front and above: the lab’s drawing of "farther than a solo vocal mic, above mouth level"'),
   }),
   mainZone({
@@ -158,13 +158,13 @@ export const E05_ZONES: DocumentedZone[] = [
     start: ONE_ARC,
     variants: ['arc'],
     micTypeIds: ['arrCard'],
-    tendency: 'The whole small choir from one place: aimed at the back row, the rows arrive more evenly than aimed at the front.',
-    checks: ['The back row against the front', 'The outer singers', 'The monitor against the pattern'],
+    tendency: 'The whole small choir from one place: with the mic aimed at the back row, the rows sound more even than with it aimed at the front.',
+    checks: ['The back row against the front', 'The outer singers', 'Where the monitor sits in the mic’s pattern'],
   }),
   mainZone({
     id: 'ch.arcPair',
     label: 'A pair in front of the chamber choir',
-    band: 'Try the pair a few feet in front and above the heads — about 0.6–2 m (2–6.5 ft) out, 0.3–1.3 m (1–4 ft) above — centered, then move it toward or away and listen.',
+    band: 'Try the pair a few feet in front of the first row and above the singers’ heads — about 0.6–2 m (2–6.5 ft) out, 0.3–1.3 m (1–4 ft) above — centered. Then move it closer or farther away and listen.',
     kind: 'trial',
     src: 'S-REC',
     quote: 'a few feet in front of, and a few feet above, the heads of the first row (S-REC p.6); the pair moved toward or away while listening (the lesson L14)',
@@ -195,7 +195,7 @@ export const E05_MODEL = ensembleModel({
 
 /** A floor monitor in front of the choir, facing it: where a stage often puts one. */
 export const E05_WEDGES: Wedge[] = [
-  { id: 'mon', label: 'a floor monitor in front of the choir, facing it', short: 'MONITOR', p: v3(-AREA_X, 0, 1700), lift: 300, faces: v3(0, 0, -1), note: 'On the floor in front of the choir, facing the singers, below the area mic and on its hall side, behind the mic: the mic’s rejection can be tilted toward it. It carries the piano, and little or none of the choir’s own mics.', prov: ill('a typical position: a drawing default') },
+  { id: 'mon', label: 'a floor monitor in front of the choir, facing it', short: 'MONITOR', p: v3(-AREA_X, 0, 1700), lift: 300, faces: v3(0, 0, -1), note: 'On the floor in front of the choir, facing the singers. It sits below and behind the area mic, on the hall side, where the mic’s rejection can be tilted toward it. It carries the piano, and little or none of the choir’s own mics.', prov: ill('a typical position: a drawing default') },
 ];
 
 /* ── STARTING SETUPS ── */
@@ -205,17 +205,17 @@ const rig = (id: 'xy' | 'ortf' | 'ab', c: Vec3, params = {}, tilt = 20) => ({ id
 export const E05_SETUPS: EnsembleSetup[] = [
   { id: 'area', role: 'AREA MICS · TWO', title: 'Two area mics, 9 ft apart', short: 'AREA MICS', variants: ['risers'], singles: [single('l', AREA_L, 'LEFT AREA', RS), single('r', AREA_R, 'RIGHT AREA', RS)], mics: 'Two cardioid small condensers on tall stands, one for each half of the choir.', start: 'Each about 0.65 m (2 ft) in front of the first row and 0.3 m (1 ft) above their heads, aimed at the middle rows; 2.7 m (9 ft) apart — at least three times each mic’s distance to its nearest singer.', line: 'Practical coverage with two channels and a 3:1 spacing; check the outer singers and the back row.', core: true, view: 'plan' },
   { id: 'xy', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair a few feet in front', variants: ['risers'], rig: rig('xy', PAIR_NEAR, { angle: 110 }, 25), mics: 'Two matched cardioid small condensers, capsules together, on one tall stand.', start: 'A few feet in front of the first row and above their heads, centered, aimed at the middle rows; widen the angle if the outer sections sound weak (it aims each mic more at them but narrows the recording angle).', line: 'A stable image and a dependable mono sum; closer gives diction, farther the blend.', core: true, view: 'section' },
-  { id: 'ortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair farther back', variants: ['risers'], rig: rig('ortf', PAIR_FAR), mics: 'Two cardioid small condensers, 17 cm (6.7 in) apart, 110° between them — a fixed geometry.', start: 'Far enough back that the choir fills its 95° recording angle — about 1.7 m in front here, and above the heads; the front row’s outer singers sit just outside it.', line: 'Width from time and level, the choir filling the angle; check the edges and mono.', core: true, view: 'plan' },
-  { id: 'spots', role: 'MAIN PAIR + SECTION SPOTS', title: 'The pair and a spot for each section', short: 'PAIR + SPOTS', variants: ['risers'], rig: rig('ortf', PAIR_FAR), singles: [single('s', SPOT.sop, 'SOPRANOS'), single('a', SPOT.alt, 'ALTOS'), single('t', SPOT.ten, 'TENORS'), single('b', SPOT.bas, 'BASSES')], mics: 'The 17 cm pair, plus a cardioid on its own stand for each of the four sections.', start: 'Each spot about 1–2 m (3–6 ft) from its section, in front and above their mouths; muted, then raised only until a weak section is just clear.', line: 'Limited correction under a natural main pair; too much and the choir becomes separate soloists.', core: true, view: 'plan' },
+  { id: 'ortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair farther back', variants: ['risers'], rig: rig('ortf', PAIR_FAR), mics: 'Two cardioid small condensers, 17 cm (6.7 in) apart, 110° between them — a fixed geometry.', start: 'Far enough back that the choir fills its 95° recording angle — about 1.7 m in front here, and above the heads; the front row’s outer singers sit just outside it.', line: 'Width from time and level differences, with the choir filling the angle; check the edges and mono.', core: true, view: 'plan' },
+  { id: 'spots', role: 'MAIN PAIR + SECTION SPOTS', title: 'The pair and a spot for each section', short: 'PAIR + SPOTS', variants: ['risers'], rig: rig('ortf', PAIR_FAR), singles: [single('s', SPOT.sop, 'SOPRANOS'), single('a', SPOT.alt, 'ALTOS'), single('t', SPOT.ten, 'TENORS'), single('b', SPOT.bas, 'BASSES')], mics: 'The 17 cm pair, plus a cardioid on its own stand for each of the four sections.', start: 'Each spot about 1–2 m (3–6 ft) from its section, in front of and above the singers’ mouths. Start with each spot muted, then raise its level only until a weak section is just clear.', line: 'A little help for a weak section, mixed below a natural main pair; too much and the choir becomes separate soloists.', core: true, view: 'plan' },
   { id: 'area3', role: 'AREA MICS · THREE', title: 'Three area mics, 6 ft apart', short: 'AREA MICS', variants: ['risers'], singles: AREA3.map((m, i) => single(`a${i}`, m, ['LEFT', 'CENTER', 'RIGHT'][i])), mics: 'Three cardioid small condensers on tall stands.', start: `Each about 0.65 m (2 ft) in front and 0.3 m (1 ft) above the heads, 1.8 m (6 ft) apart — under 3:1 here: about ${(E05_31.three.ratio).toFixed(1)} to 1. Use fewer mics, or move them closer to the singers.`, line: 'More even coverage across the width, but more overlap: listen for a hollow sound in mono.', core: false, view: 'plan' },
   { id: 'ab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair', variants: ['risers'], rig: rig('ab', PAIR_FAR, { spacing: 600 }), mics: 'Two omni small condensers, 60 cm (2 ft) apart on one bar.', start: 'About 1.7 m (5.5 ft) in front and above the heads; only in a good, quiet room.', line: 'Natural and spacious in a fine room — more room, more low end, more noise; rarely a live choice.', core: false, view: 'front' },
-  { id: 'one', role: 'ONE AREA MIC', title: 'One mic, aimed at the back row', short: 'AREA MIC', variants: ['arc'], singles: [single('one', ONE_ARC, 'AREA MIC', AR)], mics: 'One cardioid small condenser on a tall stand.', start: 'About 0.75 m (2.5 ft) in front of the first row, a little above the heads, aimed at the back row — twelve voices, one mic.', line: 'The fewest open mics: the whole small choir from one place. Check the outer singers.', core: true, view: 'section' },
+  { id: 'one', role: 'ONE AREA MIC', title: 'One mic, aimed at the back row', short: 'AREA MIC', variants: ['arc'], singles: [single('one', ONE_ARC, 'AREA MIC', AR)], mics: 'One cardioid small condenser on a tall stand.', start: 'About 0.75 m (2.5 ft) in front of the first row, a little above the heads, aimed at the back row — twelve voices, one mic.', line: 'Only one open mic, and it hears the whole small choir. Check the outer singers.', core: true, view: 'section' },
   { id: 'axy', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of the chamber choir', variants: ['arc'], rig: rig('xy', ARC_PAIR, { angle: 100 }, 25), mics: 'Two matched cardioid small condensers, capsules together.', start: 'About 1.3 m (4 ft) in front and 0.7 m (2 ft) above the heads, centered.', line: 'A stable, compact picture of the group; a dependable mono sum.', core: true, view: 'plan' },
-  { id: 'aortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm pair in front of the chamber choir', variants: ['arc'], rig: rig('ortf', ARC_PAIR), mics: 'Two cardioid small condensers, 17 cm apart, 110° between them.', start: 'About 1.3 m (4 ft) in front and 0.7 m (2 ft) above the heads; move the whole pair, never its spacing.', line: 'More width than the X/Y; check the outer singers and mono.', core: true, view: 'plan' },
-  { id: 'aab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair in front of the chamber choir', variants: ['arc'], rig: rig('ab', ARC_PAIR, { spacing: 500 }), mics: 'Two omni small condensers, 50 cm apart.', start: 'About 1.3 m (4 ft) in front and 0.7 m (2 ft) above the heads, in a good room.', line: 'Spacious and natural; more room and noise, and the center to check in mono.', core: true, view: 'front' },
+  { id: 'aortf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm pair in front of the chamber choir', variants: ['arc'], rig: rig('ortf', ARC_PAIR), mics: 'Two cardioid small condensers, 17 cm apart, 110° between them.', start: 'About 1.3 m (4 ft) in front and 0.7 m (2 ft) above the heads; move the whole pair, but never change its spacing.', line: 'More width than the X/Y; check the outer singers and mono.', core: true, view: 'plan' },
+  { id: 'aab', role: 'MAIN PAIR · SPACED', title: 'A spaced omni pair in front of the chamber choir', variants: ['arc'], rig: rig('ab', ARC_PAIR, { spacing: 500 }), mics: 'Two omni small condensers, 50 cm apart.', start: 'About 1.3 m (4 ft) in front and 0.7 m (2 ft) above the heads, in a good room.', line: 'Spacious and natural, with more room and noise; check the center in mono.', core: true, view: 'front' },
 ];
 
 export const E05_PLACE: PlaceZone[] = [
   { id: 'pz.near', label: 'Near: 0.6–1.2 m in front', band: 'About 0.6–1.2 m (2–4 ft) in front of the first row, 0.3–0.9 m (1–3 ft) above their heads.', box: { min: v3(-700, above(LIVE.above.max), LIVE.ahead.min), max: v3(700, above(LIVE.above.min), LIVE.ahead.max) }, variants: ['risers', 'arc'], tendency: 'More diction and more of the first rows; the outer sections can fall outside the pair’s angle.' },
-  { id: 'pz.far', label: 'Farther: 1.2–2.2 m in front, higher', band: 'About 1.2–2.2 m (4–7 ft) in front, 0.6–1.3 m (2–4 ft) above the heads. Only near the far end is the whole choir inside a 17 cm pair’s angle.', box: { min: v3(-700, above(1300), LIVE.ahead.max), max: v3(700, above(600), 2200) }, variants: ['risers', 'arc'], tendency: 'More blend between the rows and more of the room; the choir fills the pair’s angle.' },
+  { id: 'pz.far', label: 'Farther: 1.2–2.2 m in front, higher', band: 'About 1.2–2.2 m (4–7 ft) in front, 0.6–1.3 m (2–4 ft) above the heads. Only near the far end is the whole choir inside a 17 cm pair’s angle.', box: { min: v3(-700, above(1300), LIVE.ahead.max), max: v3(700, above(600), 2200) }, variants: ['risers', 'arc'], tendency: 'More blend between the rows and more of the room; toward the far end, the choir fills the pair’s angle.' },
 ];

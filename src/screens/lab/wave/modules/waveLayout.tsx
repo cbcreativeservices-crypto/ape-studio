@@ -131,7 +131,7 @@ export function WaveLayout({
             accessibilityRole="button"
             accessibilityLabel="Open the guided lesson"
           >
-            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+            <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
           </Pressable>
         </View>
       </RackUnit>

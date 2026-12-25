@@ -8,6 +8,7 @@
  * 2. The worked example's STEP control moved a card and a bezel marker while
  *    the drawing stayed frozen. Every piece now marks the drawing (workedMark,
  *    as in PPlacement), and each piece marks something different.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -53,9 +54,9 @@ test('the note never names the string step MEET IT leaves out', () => {
     const words = new Function('stringOwed', 'reached', 'st', `return \`${body}\`;`)(stringOwed, reached, st) as string;
     return { showing: !reached || stringOwed, words };
   };
-  assert.equal(run(true, false, false).words, 'step the cone through to the end.', 'dropped: only the cone is named');
+  assert.equal(run(true, false, false).words, 'go through all four events of the speaker cone.', 'dropped: only the cone is named');
   assert.equal(run(true, false, true).showing, false, 'dropped: the note clears on the cone alone');
-  assert.match(run(false, false, false).words, /three harmonics.*, and step the cone/, 'shown: the string step is still asked for');
+  assert.match(run(false, false, false).words, /three harmonics.*, and go through all four events of the speaker cone\./, 'shown: the string step is still asked for');
   assert.equal(run(false, false, true).showing, true, 'shown: the note stays until the string is done');
 });
 

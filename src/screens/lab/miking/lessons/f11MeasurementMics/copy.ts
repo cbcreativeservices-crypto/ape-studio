@@ -12,9 +12,9 @@ export const F11_COPY: Partial<LessonCopy> = {
   sceneSubject: { bench: 'a test bench with a small loudspeaker' },
   viewTag: { side: 'SIDE', top: 'FROM ABOVE' },
   axes: {
-    x: { plus: 'away from the loudspeaker', minus: 'toward the loudspeaker', label: 'DISTANCE', blurb: 'Out along the loudspeaker’s axis, or back toward it (x).' },
-    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). The reference axis is drawn 1.2 m above the floor.' },
-    z: { plus: 'to the right', minus: 'to the left', label: 'ACROSS', blurb: 'Off to one side of the axis or the other (z).' },
+    x: { plus: 'away from the loudspeaker', minus: 'toward the loudspeaker', label: 'DISTANCE', blurb: 'Out along the loudspeaker’s axis, or back toward it.' },
+    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down. The reference axis is drawn 1.2 m above the floor.' },
+    z: { plus: 'to the right', minus: 'to the left', label: 'ACROSS', blurb: 'Off to one side of the axis or the other.' },
   },
   instrument: {
     figureBadge: 'The test bench, drawn from the side',
@@ -27,7 +27,7 @@ export const F11_COPY: Partial<LessonCopy> = {
   placement: {
     workedZone: { bench: 'mm.axis' },
     workedLine: 'This starting point also keeps the mic on the loudspeaker’s axis, drawn dashed.',
-    workedAim: 'Point the mic at the loudspeaker’s reference point, as its data says.',
+    workedAim: 'Point the mic at the loudspeaker’s reference point, as the mic’s data says.',
     workedClear: 'Clear of the loudspeaker, its stand and you. The stand stays out of paths, and you stand back before any reading.',
     blocked: { bench: 'The mic or its stand would touch the loudspeaker, its stand or you — move it clear.' },
     reveal: 'Each position stands for one thing: on the axis, the loudspeaker; farther back, more of the room; off the axis, the loudspeaker’s sound to the side; out in the room, sound from every side.',
@@ -39,10 +39,10 @@ export const F11_COPY: Partial<LessonCopy> = {
     note: 'You stand back from the capsule before a reading: your body is part of the field.',
     availableLead: 'Starting points for this mic here',
     learn: {
-      intro: 'After our research, each blue zone is a place we suggest you begin — measured from the loudspeaker’s reference point. The method you are handed sets the real distances.',
+      intro: 'After our research, each blue zone is where we suggest you begin — measured from the loudspeaker’s reference point. The method you are handed sets the real distances.',
       separate: 'Distance, height and angle are separate: change one at a time, and write each one down.',
-      clearance: 'Clearance comes first: the stand clear of the loudspeaker, out of paths; you back from the capsule.',
-      tendencies: 'What a position stands for is a tendency to check against the method — never a promise.',
+      clearance: 'Clearance comes first: keep the stand clear of the loudspeaker and out of paths, and stand back from the capsule yourself.',
+      tendencies: 'What we say about a position is a tendency, never a promise, so check it against the method.',
     },
   },
   practice: {
@@ -62,7 +62,7 @@ export const F11_COPY: Partial<LessonCopy> = {
     shield: 'loudspeaker in path',
     mountStand: 'Mount: a sturdy stand, the cable relieved of strain, nothing over the vents',
     mountClip: 'Mount: a sturdy stand',
-    sheet: 'For real equipment, with someone qualified on it. Write what you did and what the result may honestly be called.',
+    sheet: 'For real equipment, with someone qualified on it. Write down what you did, and whether you can honestly call the result calibrated or only relative.',
     viewSide: 'Side view,',
     viewTop: 'From above,',
   },

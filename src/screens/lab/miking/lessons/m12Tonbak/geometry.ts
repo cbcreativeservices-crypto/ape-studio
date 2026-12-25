@@ -39,7 +39,7 @@ const CLEAR = { mm: 10, prov: ill('keep the mic off the drum: 10 mm is the lab�
 
 const parts: Part[] = [
   { id: 'tb.head', label: 'head (skin)', short: 'head', role: 'The skin head over the wide end. Strokes near the middle give the deep, low sound; strokes at the edge give the bright, ringing one.', prov: D.headD.prov },
-  { id: 'tb.rim', label: 'edge of the head', short: 'edge', role: 'Where the edge strokes and much of the quiet finger work land — the bright part of the vocabulary.', prov: D.headD.prov },
+  { id: 'tb.rim', label: 'edge of the head', short: 'edge', role: 'Where the edge strokes and much of the quiet finger work land. The strokes here sound brighter.', prov: D.headD.prov },
   { id: 'tb.bowl', label: 'bowl', short: 'bowl', role: 'The wide upper body under the head. With the air inside, it shapes how the drum resonates.', solid: cyl('bowl'), clearance: CLEAR, prov: D.length.prov },
   { id: 'tb.neck', label: 'neck (waist)', short: 'neck', role: 'The narrow middle of the goblet, between the bowl and the foot.', solid: cyl('neck'), clearance: CLEAR, prov: D.waistD.prov },
   { id: 'tb.foot', label: 'foot', short: 'foot', role: 'The flared lower end, open at the bottom.', solid: cyl('foot'), clearance: CLEAR, prov: D.footD.prov },
@@ -80,8 +80,8 @@ export const TONBAK_ZONES: DocumentedZone[] = [
     surfaceC: T_H0,
     surfaceN: T_N,
     dA: [35, 70],
-    tendency: 'More isolation and more articulation. Listen for contact noise or one stroke taking over; if quiet strokes disappear, check the target and the playing first.',
-    checks: ['Every stroke still comfortable for the player', 'Contact and finger noise', 'Whether one articulation now dominates'],
+    tendency: 'More isolation and more articulation. Listen for contact noise or one stroke taking over; if quiet strokes disappear, first check where the mic is aimed and how the strokes are being played.',
+    checks: ['Every stroke still comfortable for the player', 'Contact and finger noise', 'Whether one kind of stroke now dominates'],
   }),
   z({
     id: 'tb.A',
@@ -96,7 +96,7 @@ export const TONBAK_ZONES: DocumentedZone[] = [
     surfaceC: T_H0,
     surfaceN: T_N,
     dA: [30, 45],
-    tendency: 'A balanced picture of the whole vocabulary — deep strokes, edge strokes and quiet finger work together. If one hand or the edge dominates, move to a different viewpoint rather than only turning the mic.',
+    tendency: 'A balanced sound, with deep strokes, edge strokes and quiet finger work together. If one hand or the edge dominates, move to a different viewpoint rather than only turning the mic.',
     checks: ['The hands’ full paths, vigorous passages too', 'Deep, edge and quiet strokes all present', 'The player’s own idea of the balance'],
   }),
   z({
@@ -112,13 +112,13 @@ export const TONBAK_ZONES: DocumentedZone[] = [
     surfaceC: T_F,
     surfaceN: T_A,
     dA: [0, 60],
-    tendency: 'Some of the body’s resonance — or too much color, floor noise or spill. It can support the head mic; it never replaces it. Bring it in quietly and check the pair in mono, both polarity states.',
+    tendency: 'Some of the body’s resonance — or too much color, floor noise or spill. It can support the head mic; it never replaces it. Bring it in quietly and check the pair in mono, in both polarity states.',
     checks: ['The opening left unblocked', 'The stand clear of the legs and their movement', 'The pair in mono, both polarity states'],
   }),
   z({
     id: 'tb.C',
     label: 'Farther back, for the room',
-    band: 'In a quiet studio, try about 60–100 cm (24–40 in) from the drum, seeing the head and the body, favoring neither hand.',
+    band: 'In a quiet studio, try about 60–100 cm (24–40 in) from the drum, at a spot where the mic covers both the head and the body and favors neither hand.',
     quote: 'Trial C: in a suitable quiet studio, compare 60–100 cm from the instrument, selecting a viewpoint that covers the head and body without favoring one hand',
     refSurface: 'head',
     distance: { min: 600, max: 1000 },
@@ -144,8 +144,8 @@ export const TONBAK_ZONES: DocumentedZone[] = [
     surfaceC: T_H0,
     surfaceN: T_N,
     dA: [20, 85],
-    tendency: 'The room’s own sound around the drum. Keep the simpler setup if a second channel adds no useful space.',
-    checks: ['The room sound is wanted', 'The mono fold-down', 'Whether it earns its channel'],
+    tendency: 'The room’s own sound around the drum. Keep the simpler setup if a second channel adds no useful sense of space.',
+    checks: ['The room sound is wanted', 'The mono fold-down', 'Whether the extra channel adds something useful'],
   }),
 ];
 
@@ -164,7 +164,7 @@ export const TONBAK_MODEL: InstrumentModel = {
   ],
   lines: [{ id: 'axis', label: 'the drum’s axis', point: T_H0, dir: T_A }],
   envelopes,
-  variants: [{ id: 'wood', label: 'WOODEN', blurb: 'A wooden tonbak with a skin head — the example drawn here. Tonbaks vary (one real example is brass): work with the drum in front of you.' }],
+  variants: [{ id: 'wood', label: 'WOODEN', blurb: 'A wooden tonbak with a skin head — the example drawn here. Tonbaks vary (brass ones exist too), so work with the drum in front of you.' }],
   defaultVariant: 'wood',
   views: { side: { u0: -750, u1: 1250, v0: -1250, v1: 40 }, top: { u0: -750, u1: 1250, v0: -700, v1: 700 } },
   viewTags: { side: 'FROM THE PLAYER’S RIGHT', top: 'FROM ABOVE' },

@@ -480,8 +480,8 @@ export function gaSceneSummary(s: GaState, now: number = s.t): string {
   const speaking = s.inst.some((i) => i.event === 'vo_greeting' || i.event === 'vo_warning');
   return (
     `A courtyard on the left and a workshop on the right, seen from above. You are ${where}, facing ${Math.round(p.facing)} degrees. ` +
-    `The door is ${s.doorOpen ? 'open' : 'closed'}. The listener is ${s.listenerMode === 'camera' ? 'an overhead camera' : 'the player'} at ${L.x.toFixed(1)}, ${L.y.toFixed(1)} meters. ` +
-    (heard.length ? `Sounding now: ${list([...clear, ...wall.map((n) => `${n} (through the closed door)`)])}.` : 'Nothing positioned is sounding.') +
+    `The door is ${s.doorOpen ? 'open' : 'closed'}. The listener is ${s.listenerMode === 'camera' ? 'an overhead camera' : 'the player'}, ${L.x.toFixed(1)} meters from the left edge of the picture and ${L.y.toFixed(1)} meters from the top. ` +
+    (heard.length ? `Sounding now: ${list([...clear, ...wall.map((n) => `${n} (through the closed door)`)])}.` : 'No positioned sound is playing.') +
     (silenced.length ? ` Silenced by the mix: ${list(silenced)}.` : '') +
     (virtual.length ? ` Out of range, tracked but not played (virtual): ${list(virtual)}.` : '') +
     (stolen.length ? ` No voice because of the budget (stolen or waiting for a voice): ${list(stolen)}.` : '') +

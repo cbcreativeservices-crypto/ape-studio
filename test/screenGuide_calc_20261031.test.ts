@@ -17,6 +17,7 @@
  *      runCompute / formatOutput, loaded from calcPanel.tsx itself), and the
  *      static guides' numbers are recomputed here the same way;
  *   5. wiring + the accuracy-chip decision (calculators keep ✓ VERIFIED).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -227,7 +228,7 @@ describe('3. the guides quote each screen’s real names', () => {
   };
   const NAMES: Record<string, [string, string[]][]> = {
     home: [
-      [S.home, ['CALCULATORS', 'CUSTOM CALCULATOR WORKFLOWS', 'ABOUT THIS LAB', '⛓ CHAIN ACTIVE', '✕ CLEAR', '＋ NEW WORKFLOW', 'SAVED PROJECTS ›', 'SAVED RESULTS ›', 'RECENT · TAP TO RUN', 'sensitivity → voltage → gain → headroom']],
+      [S.home, ['CALCULATORS', 'CUSTOM CALCULATOR WORKFLOWS', 'ABOUT THIS LAB', '⛓ CHAIN ACTIVE', '✕ CLEAR', '＋ NEW WORKFLOW', 'SAVED PROJECTS ›', 'SAVED RESULTS ›', 'RECENT · TAP TO RUN', 'from sensitivity to voltage, then gain, then headroom']],
       [S.home + S.note, ['VERIFIED CALCULATION', 'KEY']],
       [S.workspace, ['WHAT ARE YOU CALCULATING?', 'WORKED STEPS', 'WHY THIS MATTERS', 'PRACTICAL EXAMPLE', 'COMMON MISTAKES']],
     ],
@@ -254,7 +255,7 @@ describe('3. the guides quote each screen’s real names', () => {
       [S.run, ['⛭ USE A SAVED PROJECT', '(PROJECT)']],
     ],
     projectEdit: [
-      [S.projects, ['NEW PROJECT', 'EDIT PROJECT', 'PROJECT NAME', 'NOTES (OPTIONAL)', 'VALUES', 'Length / distance', 'Temperature', 'SPL', 'Power', 'Impedance', '＋ ADD VALUE', '✕', 'SAVE', 'Discard changes?', 'Rows without a label or a valid number are skipped on save']],
+      [S.projects, ['NEW PROJECT', 'EDIT PROJECT', 'PROJECT NAME', 'NOTES (OPTIONAL)', 'VALUES', 'Length / distance', 'Temperature', 'SPL', 'Power', 'Impedance', '＋ ADD VALUE', '✕', 'SAVE', 'Discard changes?', 'Rows without a label or a valid number are skipped when you save']],
     ],
     results: [
       [S.results, ['SAVED RESULTS', 'SHARE AS TEXT', 'SHARE AS IMAGE', 'DELETE', '▸ ', '▾ ']],
@@ -294,7 +295,7 @@ describe('3. the guides quote each screen’s real names', () => {
     assert.ok(page.includes('CALCULATE'));
     for (const b of BUILT) {
       assert.ok(fixed(b.gdCapped).includes('CALCULATE'), `${b.id}: capped guide explains CALCULATE`);
-      assert.ok(b.gd.tryThis[0].includes('(then CALCULATE, if it shows)'), `${b.id}: TRY THIS allows for CALCULATE`);
+      assert.ok(b.gd.tryThis[0].includes('(tap CALCULATE, if it shows)'), `${b.id}: TRY THIS allows for CALCULATE`);
     }
     assert.ok(page.includes('⤵ USE'));
     assert.ok(BUILT.some((b) => b.gd.tryThis.join(' ').includes('⤵ USE')), 'a calculator guide names ⤵ USE');
@@ -424,7 +425,7 @@ describe('4. every TRY THIS number is what the screen prints', () => {
       // account, so the line no longer opens "On this account,".
       assert.match(b.gdCapped.control.join(' '), /CALCULATE shows each new answer and uses one of this week’s calculations/);
       assert.doesNotMatch(b.gdCapped.control.join(' '), /On this account/);
-      assert.match(b.gdCapped.changes.join(' '), /New inputs wait until you tap CALCULATE \(one more of this week’s calculations\)/);
+      assert.match(b.gdCapped.changes.join(' '), /New inputs wait until you tap CALCULATE, which uses one more of this week’s calculations/);
       const ownCapped = ownWords(textOf(b.gdCapped), b);
       assert.doesNotMatch(pf ? ownCapped.split(pf).join('«»') : ownCapped, /\bfree\b|membership/i, `${b.id}: capped copy stays neutral`);
     }
@@ -479,8 +480,8 @@ describe('4. every TRY THIS number is what the screen prints', () => {
     assert.equal(b.r.outputs[0].label, 'VOLTAGE (RMS)');
     assert.equal(Panel.formatOutput(b.r.outputs[0], 4, 0), '1.228 V');
     const t = STATIC.home.tryThis.join('\n');
-    assert.ok(t.includes('Open WAVES & TIME › Sound & Wave and type 100 in FREQUENCY (then CALCULATE, if it shows). PERIOD reads 10 ms'));
-    assert.ok(t.includes('Open LEVELS & DECIBELS › Audio Level Converter and type 4 in LEVEL (dBu) (then CALCULATE, if it shows). VOLTAGE (RMS) reads 1.228 V'));
+    assert.ok(t.includes('Open WAVES & TIME › Sound & Wave and type 100 in FREQUENCY (tap CALCULATE, if it shows). PERIOD reads 10 ms'));
+    assert.ok(t.includes('Open LEVELS & DECIBELS › Audio Level Converter and type 4 in LEVEL (dBu) (tap CALCULATE, if it shows). VOLTAGE (RMS) reads 1.228 V'));
   });
   it('workflowRun: the Ohm’s Law template — step 1 POWER 200 W, CURRENT 5 A; step 2 imports POWER as the runner does → the same 5 A', () => {
     const tpl = (WORKFLOW_TEMPLATES as any[]).find((w) => w.name === 'Ohm’s Law');
@@ -515,7 +516,7 @@ describe('4. every TRY THIS number is what the screen prints', () => {
     // Owner 2026-11-25, fix-first 15: the template CARRIES POWER and VOLTAGE
     // (RMS) into step 2 (the same '200' and '40' as above), no tap or retyping.
     assert.deepEqual(Object.keys(tpl.steps[1].carry ?? {}).sort(), ['p', 'vrms']);
-    assert.ok(t.includes(`Step 2 arrives with POWER and VOLTAGE (RMS) carried in from step 1: CURRENT reads ${shown}, the same current`), `CURRENT reads ${shown}`);
+    assert.ok(t.includes(`Step 2 opens with POWER and VOLTAGE (RMS) already filled in from step 1: CURRENT reads ${shown}, the same current`), `CURRENT reads ${shown}`);
     // The import button's words, as drawn.
     assert.match(code('src/screens/lab/calc/CalcWorkflowRunScreen.tsx'), /⤵ USE \{s\.label\.toUpperCase\(\)\} \(STEP \{s\.fromStep \+ 1\}\)/);
   });
@@ -523,7 +524,7 @@ describe('4. every TRY THIS number is what the screen prints', () => {
     const ws = getWorkspace('ohmspower') as any;
     const names = ws.functions.map((f: any) => f.name);
     assert.ok(names.includes('Power from voltage & impedance') && names.includes('Current from power & voltage'));
-    assert.ok(STATIC.workflowEdit.tryThis.join('\n').includes('Name it, add Power from voltage & impedance, then Current from power & voltage, and SAVE. Run it, fill in step 1, and step 2 offers ⤵ USE POWER (STEP 1).'));
+    assert.ok(STATIC.workflowEdit.tryThis.join('\n').includes('Name the workflow, add Power from voltage & impedance, then Current from power & voltage, and SAVE. Run it, fill in step 1, and step 2 offers ⤵ USE POWER (STEP 1).'));
     // SAVE refuses an unnamed workflow; an incomplete step offers nothing to import.
     const E = code('src/screens/lab/calc/CalcWorkflowEditScreen.tsx');
     assert.match(E, /if \(!trimmed\) \{\s*notify\('Name the workflow'/);
@@ -553,7 +554,7 @@ describe('4. every TRY THIS number is what the screen prints', () => {
     assert.ok(STATIC.projectEdit.tryThis.join(' ').includes('m becomes ft and the number stays, so 20 m is now 20 ft'));
     // projects: a row needs a valid number to be saved, so the TRY THIS types one.
     assert.match(P, /if \(!label \|\| !Number\.isFinite\(base\)\) \{/);
-    assert.ok(STATIC.projects.tryThis.join(' ').includes('as Length / distance, type 12, and SAVE'));
+    assert.ok(STATIC.projects.tryThis.join(' ').includes('leave its type on Length / distance, enter 12, and tap SAVE'));
   });
   it('workflows: the duplicate is named “… copy” and opens in the builder; the templates named exist', () => {
     const W = code('src/screens/lab/calc/CalcWorkflowsScreen.tsx');
@@ -584,8 +585,8 @@ describe('4. every TRY THIS number is what the screen prints', () => {
     assert.ok(textOf(STATIC.workflows).includes('Room Acoustics Survey'));
     // owner 2026-11-25, fix-first 15 round 2: the template CARRIES RT60 into
     // step 2 now, so no ⤵ USE button is drawn for it.
-    assert.ok(STATIC.workflows.tryThis.join(' ').includes('On step 2, RT60 arrives carried in from step 1, marked with its source'));
-    assert.ok(STATIC.workflows.intro.start.includes('On step 2, RT60 arrives carried in from step 1, marked with its source.'));
+    assert.ok(STATIC.workflows.tryThis.join(' ').includes('On step 2, the RT60 you just worked out is already filled in, and a label shows that it came from step 1.'));
+    assert.ok(STATIC.workflows.intro.start.includes('On step 2, RT60 is already filled in from step 1, and a label shows where it came from.'));
     assert.doesNotMatch(textOf(STATIC.workflows), /look for ⤵ USE RT60/);
     assert.doesNotMatch(textOf(STATIC.workflows), /speed of sound → distance delay/i);
   });
@@ -595,11 +596,11 @@ describe('4. every TRY THIS number is what the screen prints', () => {
     assert.ok(textOf(STATIC.home).includes('OPEN CALCULATORS on Home brings you back here'));
     assert.doesNotMatch(textOf(STATIC.home), /Advanced Training Labs/);
     assert.deepEqual((WORKSPACES as any[]).filter((w) => w.functions.length === 1).map((w) => w.id).sort(), ['diffuser', 'imd', 'loudnorm', 'treatment']);
-    assert.ok(STATIC.home.changes[0].startsWith('When one job can be worked out several ways, those calculators share a page'));
+    assert.ok(STATIC.home.changes[0].startsWith('When one job can be worked out several ways, its calculators share a page'));
   });
   it('symbols: ‹ returns to the calculator page (its FORMULA KEY closes before the symbol key opens)', () => {
     assert.match(code('src/screens/lab/calc/CalcWorkspaceScreen.tsx'), /onOpenFullKey=\{\(\) => \{\s*setKeyOpen\(false\);\s*navigation\.navigate\('CalcSymbolsKey'\);/);
-    assert.ok(STATIC.symbols.control.join(' ').includes('the calculator whose FORMULA KEY you left through π OPEN THE FULL SYMBOL KEY ›'));
+    assert.ok(STATIC.symbols.control.join(' ').includes('the calculator where you tapped π OPEN THE FULL SYMBOL KEY › in its FORMULA KEY'));
   });
 });
 

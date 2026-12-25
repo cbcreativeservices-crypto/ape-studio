@@ -25,10 +25,10 @@ export type DimensionId = (typeof DIMENSIONS)[number]['id'];
  *  legitimate professional answer — the exercise scores COMMITMENT, not a
  *  "correct" choice (subjective calls have no single right answer). */
 export const FOCAL_CHOICES = [
-  { id: 'vocal', name: 'Lead vocal', note: 'Most songs: the story rides in front.' },
-  { id: 'groove', name: 'The groove', note: 'Drums + bass carry it; everything else serves the pocket.' },
-  { id: 'instrument', name: 'A featured instrument', note: 'The hook lives in an instrument — give it the vocal’s seat.' },
-  { id: 'atmosphere', name: 'The atmosphere', note: 'Texture and space ARE the point — focus can be a feeling.' },
+  { id: 'vocal', name: 'Lead vocal', note: 'In most songs the vocal tells the story, so it sits in front.' },
+  { id: 'groove', name: 'The groove', note: 'Drums and bass carry the song, and every other part supports their groove.' },
+  { id: 'instrument', name: 'A featured instrument', note: 'An instrument plays the hook, so give it the place the vocal usually gets.' },
+  { id: 'atmosphere', name: 'The atmosphere', note: 'Texture and space matter most here, so the focus is a mood instead of a single part.' },
 ] as const;
 
 /* ── The session (used through BOTH labs) ────────────────────────────────── */
@@ -119,8 +119,8 @@ export const SUBTRACTIVE_MOVES: readonly { id: SubtractiveMove; name: string; bl
   { id: 'arrangement', name: 'Arrangement subtraction', blurb: 'Mute a layer the section doesn’t need.' },
   { id: 'level', name: 'Level subtraction', blurb: 'Lower the competing sound instead of raising the focal one again.' },
   { id: 'frequency', name: 'Frequency subtraction', blurb: 'Reduce masking frequencies before boosting new ones.' },
-  { id: 'processing', name: 'Processing subtraction', blurb: 'Bypass a plugin that isn’t clearly earning its place.' },
-  { id: 'space', name: 'Space subtraction', blurb: 'Pull back reverb, delay or width when the mix crowds.' },
+  { id: 'processing', name: 'Processing subtraction', blurb: 'Bypass a plugin that isn’t clearly helping the mix.' },
+  { id: 'space', name: 'Space subtraction', blurb: 'Pull back reverb, delay or width when the mix gets crowded.' },
   { id: 'automation', name: 'Automation subtraction', blurb: 'Take something away so its return hits harder.' },
 ] as const;
 

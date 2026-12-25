@@ -35,12 +35,12 @@ function parts(s: TmbState): Part[] {
     const caps = crescentCapsules(s, r);
     return [
       { id: `tmb.frame.${v}`, label: 'crescent frame (with a grip)', short: 'frame', role: 'A curved half-ring frame with a molded grip — no head. The player holds it by the grip and shakes or strikes it.', moving: true, prov: TMB_DIMS.crescentR.prov, solid: { kind: 'capsule', a: caps[1].a, b: caps[2].b, r: TMB_DIMS.crescentW.mm / 2 + 6 } },
-      { id: `tmb.jingles.${v}`, label: 'jingle pairs (one row)', short: 'jingles', role: 'Pairs of thin metal discs loose on pins in slots along the frame. Every shake and strike throws them against each other — the whole sound of a headless tambourine.', moving: true, prov: TMB_DIMS.slots.prov, solid: { kind: 'capsule', a: caps[0].a, b: caps[3].b, r: TMB_DIMS.crescentW.mm / 2 } },
+      { id: `tmb.jingles.${v}`, label: 'jingle pairs (one row)', short: 'jingles', role: 'Pairs of thin metal discs loose on pins in slots along the frame. Every shake and strike throws them against each other — almost all of the sound of a headless tambourine.', moving: true, prov: TMB_DIMS.slots.prov, solid: { kind: 'capsule', a: caps[0].a, b: caps[3].b, r: TMB_DIMS.crescentW.mm / 2 } },
     ];
   }
   const out: Part[] = [
-    { id: `tmb.frame.${v}`, label: 'frame (ring, no head)', short: 'frame', role: 'A wooden ring with slots for the jingles — and no head: nothing in the middle vibrates. The player holds it at the grip edge.', moving: v !== 'mounted', prov: TMB_DIMS.d.prov, solid: { kind: 'tube', c: p.c, axis: into, rIn: R - FT, rOut: R, x0: -DEPTH / 2, x1: DEPTH / 2 } },
-    { id: `tmb.jingles.${v}`, label: 'jingle pairs (one row)', short: 'jingles', role: 'Pairs of thin metal discs loose on pins in slots around the frame. Every shake and strike throws them against each other — the whole sound of a headless tambourine.', moving: v !== 'mounted', prov: { kind: 'sourced', src: 'MEINL-MTA1', quote: '1 row and 2 row versions' }, solid: { kind: 'tube', c: p.c, axis: into, rIn: R, rOut: R + JOUT, x0: -DEPTH / 2 + 6, x1: DEPTH / 2 - 6 } },
+    { id: `tmb.frame.${v}`, label: 'frame (ring, no head)', short: 'frame', role: 'A wooden ring with slots for the jingles — and no head: nothing in the middle vibrates. The player holds it by the edge of the frame.', moving: v !== 'mounted', prov: TMB_DIMS.d.prov, solid: { kind: 'tube', c: p.c, axis: into, rIn: R - FT, rOut: R, x0: -DEPTH / 2, x1: DEPTH / 2 } },
+    { id: `tmb.jingles.${v}`, label: 'jingle pairs (one row)', short: 'jingles', role: 'Pairs of thin metal discs loose on pins in slots around the frame. Every shake and strike throws them against each other — almost all of the sound of a headless tambourine.', moving: v !== 'mounted', prov: { kind: 'sourced', src: 'MEINL-MTA1', quote: '1 row and 2 row versions' }, solid: { kind: 'tube', c: p.c, axis: into, rIn: R, rOut: R + JOUT, x0: -DEPTH / 2 + 6, x1: DEPTH / 2 - 6 } },
   ];
   if (v === 'mounted') {
     out.push({ id: 'tmb.mount', label: 'stand clamp and stand', short: 'mount', role: 'A stand clamp holding the ring flat for stick playing. Check it is secure and listen for its own rattles.', prov: ill('a stand clamp at h 1000 (proposal)'), solid: { kind: 'capsule', a: v3(-R - 30, p.c.y + 20, 0), b: v3(-R - 30, -40, 0), r: 12 } });
@@ -64,7 +64,7 @@ function state(s: TmbState, label: string, blurb: string, phrase: string): State
       ...(s.id === 'struck' ? [{ id: 'side.struck', partId: 'tmb.frame.struck', label: 'the side of the tambourine', point: v3(s.pose.c.x, s.pose.c.y, R + JOUT), normal: v3(0, 0, 1), target: true }] : []),
     ],
     envelopes: env,
-    regions: [{ id: `r.jingles.${s.id}`, partId: `tmb.jingles.${s.id}`, label: 'jingles', anchor: add(s.pose.c, mul(s.pose.e1, R)), prov: TMB_DIMS.d.prov, note: 'The jingle pairs around the frame: the whole sound — bright, metallic, with brief high peaks.' }],
+    regions: [{ id: `r.jingles.${s.id}`, partId: `tmb.jingles.${s.id}`, label: 'jingles', anchor: add(s.pose.c, mul(s.pose.e1, R)), prov: TMB_DIMS.d.prov, note: 'The jingle pairs around the frame: almost all of the sound — bright, metallic, with brief high peaks.' }],
   };
 }
 
@@ -73,7 +73,7 @@ export const TMB_MODEL: InstrumentModel = smallPercModel({
   name: '10 in headless tambourine',
   states: [
     state(STATES.shaken, 'RING, SHAKEN', 'A 10 in ring held at about 45° and shaken side to side: the jingles clash on every change of direction.', 'shaken'),
-    state(STATES.struck, 'STRUCK INTO THE HAND', 'The same ring struck into the other hand: a stronger, less continuous accent.', 'struck into the hand'),
+    state(STATES.struck, 'STRUCK INTO THE HAND', 'The same ring struck into the other hand: a stronger, shorter accent.', 'struck into the hand'),
     state(STATES.crescent, 'CRESCENT', 'A crescent-shaped frame with a grip, shaken: the same jingles, a different hold.', 'a crescent, shaken'),
     state(STATES.mounted, 'MOUNTED', 'The ring flat on a stand clamp, struck with a stick: the instrument stays put; the clamp may rattle.', 'on a stand clamp'),
   ],

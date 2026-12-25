@@ -124,7 +124,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <P>Game audio is every sound a game makes. It is interactive: it reacts to what the player does.</P>
         <P>Every sound in this lab is made in the app, not recorded. People and objects are drawn larger than their real size. Positions and distances are true.</P>
         <P>The activity log lists what the game asked for (GAME) and what the audio side answered (START).</P>
-        <P>{P01_VOICE_LINE} PLAYING counts what the game asked to play: page 8 explains how the two differ. SOUND says whether you can hear it. On a narrow phone they read PLAYS and SND.</P>
+        <P>{P01_VOICE_LINE} PLAYING counts what the game asked to play: page 8 explains how the two differ. SOUND says whether you can hear it. On a narrow phone, PLAYING reads PLAYS and SOUND reads SND.</P>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
@@ -150,7 +150,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
       <Step n={5}>
         <UnderstandingCheck
           eyebrow=""
-          question="You are about to start a sound you have not heard before. Which order protects your hearing?"
+          question="You are about to start a sound you have not heard before. Which choice protects your hearing?"
           options={[
             'Set the level low, start the sound, then raise the level slowly',
             'Start the sound at the usual level, and lower it if it is too loud',

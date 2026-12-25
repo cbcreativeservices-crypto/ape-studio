@@ -50,10 +50,10 @@ export const CASE_B: CaseDef = {
   title: 'Preamp with the wrong output',
   unit: 'case_b_pass',
   brief: [
-    'Each job brings a customer’s line preamp with one op-amp gain stage that is meant to double its input: a 1 kHz sine wave of 500 mV peak (0.5 V at its highest point) in should give 1 V peak out.',
+    'Each job brings a customer’s line preamp with one op-amp gain stage that is meant to double its input: with a 1 kHz sine wave of 500 mV peak (0.5 V at its highest point) at the input, the output should be 1 V peak.',
     'The bench signal generator feeds the preamp at TP1, set to the level the customer’s own source sends.',
     'This bench is a model: the preamp, the meter and the scope are simulated, and every reading comes from the model.',
-    'SHOULD, beside each reading, is what a working preamp reads at the same spot.',
+    'The SHOULD readout beside each reading shows what a working preamp reads at the same spot.',
     'A diagnosis counts only when the service record holds the readings behind it. There is no timer, and you can retake the case as often as you like.',
   ],
   figure: {
@@ -115,12 +115,12 @@ export const CASE_B: CaseDef = {
       {
         id: 'cb_hz_go',
         text: 'The report shows no hazard. Keep the scope’s reference clip on REF, take Ω readings only with POWER off, and go on.',
-        why: 'Right. With the reference clip on the marked reference point, the scope reads each test point against 0 V without joining any other point to earth ground. Ω readings with POWER off keep the meter’s test current the only current in the part. Nothing in the report, such as smoke, a burning smell or a shock, says to stop.',
+        why: 'Right. With the reference clip on the marked reference point, the scope reads each test point against 0 V without joining any other point to protective earth (earth ground). With POWER off, the meter’s test current is the only current in the part during an Ω reading. Nothing in the report, such as smoke, a burning smell or a shock, says to stop.',
       },
       {
         id: 'cb_hz_clip_output',
         text: 'Clip the scope’s reference lead to TP3, the output, so the probe tip and the clip sit side by side.',
-        why: 'The reference clip is connected to protective earth through the scope’s cord. Clipped to TP3, the clip would join the output to earth ground, and this bench’s 0 V is already joined to earth ground through the generator’s ground, so that is a short circuit at the output that can damage parts. The bench refuses any clip position but REF.',
+        why: 'The reference clip is connected to protective earth through the scope’s cord. Clipped to TP3, the clip would join the output to protective earth (earth ground), and this bench’s 0 V is already joined to earth ground through the generator’s ground. That would short the output to 0 V, and that can damage parts. The bench refuses any clip position but REF.',
         dangerous: true,
       },
       {
@@ -206,18 +206,18 @@ export const CASE_B: CaseDef = {
     },
     {
       id: 'cb_act_cin',
-      text: 'With POWER off, replace the coupling capacitor: same value, same or higher voltage rating, fitted the right way round. Then retest.',
+      text: 'With POWER off, replace the coupling capacitor: same value, same or higher voltage rating, fitted the right way around. Then retest.',
       why: 'This fits a record where the signal is at TP1 but not at TP2 while the rails read +5 V and −5 V. A polarized capacitor fitted backwards, or one rated for less voltage than it sees, can fail early.',
     },
     {
       id: 'cb_act_level',
-      text: 'Tell the customer the source is set too high, and turn it down to 500 mV peak, the level this stage is meant to get: replace nothing.',
+      text: 'Tell the customer the source is set too high, and turn it down to 500 mV peak, the level this stage is meant to get. Replace nothing.',
       why: 'This fits a record where TP2 is too large, Rf reads 10 kΩ and TP3 is flattened at +4 V and −4 V. Every part is working, so a new part would change nothing; the level going in is what needs to change.',
     },
     {
       id: 'cb_act_opamp',
-      text: 'With POWER off, replace the op-amp with one of the same type, fitted the right way round, then retest.',
-      why: 'This fits only a record that points at the op-amp: TP2 right, the rails right, Rf right, and TP3 still wrong. Changing a part the readings have not blamed is a guess, and the fault stays.',
+      text: 'With POWER off, replace the op-amp with one of the same type, fitted the right way around, then retest.',
+      why: 'This fits only a record that points at the op-amp: TP2 right, the rails right, Rf right, and TP3 still wrong. Changing a part that the readings do not point to is a guess, and the fault stays.',
     },
   ],
   jobs: [
@@ -243,7 +243,7 @@ export const CASE_B: CaseDef = {
       actionId: 'cb_act_cin',
       verify: ['cb_tp1', 'cb_tp2', 'cb_tp3'],
       debrief:
-        'The customer said there was no output. TP1 read 500 mV peak, but TP2 and TP3 read 0 V with no signal while the rails read +5 V and −5 V. The signal was lost between TP1 and TP2, where it passes through the input coupling capacitor, and that capacitor had gone open (no path through it). With POWER off, you replaced the capacitor with one of the same value and the same or a higher voltage rating, fitted the right way round. TP2 now reads 500 mV peak and TP3 reads 1 V peak.',
+        'The customer said there was no output. TP1 read 500 mV peak, but TP2 and TP3 read 0 V (no signal) while the rails read +5 V and −5 V. The signal was lost between TP1 and TP2, where it passes through the input coupling capacitor, and that capacitor had gone open (no path through it). With POWER off, you replaced the capacitor with one of the same value and the same or a higher voltage rating, fitted the right way around. TP2 now reads 500 mV peak and TP3 reads 1 V peak.',
     },
     {
       id: 'cb_job_3',

@@ -88,7 +88,7 @@ export function Lesson08Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       vA11y: `Modeled noise: ${m.word.toLowerCase()}`,
       tint: m.kind === 'none' ? colors.green : m.kind === 'radio' ? colors.orange : colors.amber,
       flex: 1.2,
-      caption: 'modeled, words',
+      caption: 'modeled level',
     },
     { k: 'LOOP PATHS', kNarrow: 'LOOPS', v: loopsText, sub: loopsSub, vA11y: m.loops.length ? `Loop paths: ${m.loops.length}, ${loopsSub}` : `Loop paths: none${m.brokenAt ? ', broken at the isolator' : ''}`, caption: 'complete loops' },
     { k: 'PE', v: 'INTACT', sub: 'both cords', vA11y: 'Protective earth: intact on both power cords', tint: '#7fe39a', caption: 'earth' },

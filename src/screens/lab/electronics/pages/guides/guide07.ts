@@ -27,7 +27,7 @@ import type { EwGuide } from '../ewWalk';
 /** pages/electronicsGuides.ts EW_END_NEXT and EW_FREE_PLAY, word for word (the test pins the match). Copied, not
  *  imported (an import back would be a cycle once the lead registers GUIDE_07). */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
-const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+const FREE_PLAY = 'You’ve done every guided step. Now try anything you like on this page.';
 
 const K = {
   job1: { rule: { param: 'job', eq: '1' }, hint: 'First, tap JOB and pick 1.' },
@@ -100,12 +100,12 @@ export const GUIDE_07: EwGuide = {
       start: 'JOB 1 starts on METER DC at TP1. Tap TOOL and pick SCOPE: TP1 reads 707.1 mV RMS, the level printed under TP1.',
     },
     seeing: [
-      'The chain: G, ATTEN (the attenuator), GAIN (the gain stage, on its 9 V supply) and OUTPUT (the output stage), with TP1 to TP4 and the amber probe on the test point picked.',
-      'Under each test point, the level a healthy chain gives there with the present TOOL.',
-      'Under the chain, the scope screen or the meter, by TOOL. At the bottom, the RECORD of the present job, newest reading first.',
+      'The chain: G (the generator), ATTEN (the attenuator), GAIN (the gain stage, on its 9 V supply) and OUTPUT (the output stage), with TP1 to TP4 and the amber probe on the test point you picked.',
+      'Under each test point, the level a healthy chain gives there with the TOOL you picked.',
+      'Under the chain, the TOOL you picked: scope screen or meter. At the bottom, the RECORD of the current job, newest reading first.',
     ],
     control: [
-      'JOB: 1, 2 or 3, three chains; one has an open path, one the wrong gain, one no fault.',
+      'JOB: 1, 2 or 3. Each is a different chain: one has an open path, one has the wrong gain and one has no fault.',
       'TEST POINT: TP1 to TP4. TOOL: METER DC for the steady level, SCOPE for the signal.',
       'WAVE: SINE or SQUARE from the generator.',
       'FOUND IT: a stage, NO FAULT, or NO ANSWER to take the answer back. The named stage is lit.',
@@ -121,9 +121,9 @@ export const GUIDE_07: EwGuide = {
       'Use the tool that answers the question: the meter for the steady level, the scope for the signal.',
     ],
     tryThis: [
-      'JOB 3, SCOPE, SQUARE: read TP2, then TP3. TP3 reads 800 mV RMS where 400 mV RMS is printed, and GAIN FROM TP2 reads +12.04 dB.',
+      'JOB 3, SCOPE, SQUARE: read TP2, then TP3. Compare each reading with the level printed under it, and look at GAIN FROM TP2.',
       'METER DC on any job: TP3 reads 4.5 V, the gain stage’s resting level, and TP4 reads 0 V.',
-      'JOB 2, SCOPE: TP1 reads 1 V RMS on SQUARE and TP4 reads 400 mV RMS. FOUND IT on NO FAULT then counts.',
+      'JOB 2, SCOPE, SQUARE: read TP1, then TP4. Compare each reading with the level printed under it, then answer with FOUND IT.',
     ],
   },
 };

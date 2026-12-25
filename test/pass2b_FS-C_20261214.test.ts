@@ -25,6 +25,7 @@
  *                      Lessons 11 to 14.
  *
  * Held for the owner and NOT changed here: S2-C-011 (B9), S2-C-012 and X2-014 (W1).
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -70,7 +71,7 @@ const LINES: readonly [string, number, string, string][] = [
   ['S2-C-007', 12, 'above a timeline from setup to late afternoon. A weather panel', 'from setup to evening'],
   ['S2-C-007', 12, 'Tap LATER to move to the next step of the day; nothing here is timed.', 'Tap LATER to move the clock forward;'],
   ['S2-C-007', 12, "says: 'One fictional festival day, from setup to late afternoon. Tap LATER to move to the next step. Nothing is timed.',", 'Tap LATER to move the clock forward.'],
-  ['S2-C-009', 13, "says: 'Open a request, then pick the reply you would give. Other words that take the same safety action are just as good.',", "says: 'Pick the reply you would give."],
+  ['S2-C-009', 13, "says: 'Open a request, then pick the reply you would give. Other wording that does the same thing is just as good.',", "says: 'Pick the reply you would give."],
   ['S2-C-010', 14, "text: 'Close the door, raise the alarm, alert others, evacuate by the planned route, and do not go back in',", 'raise the alarm at the pull station'],
   // X2-005: the four lines written on 2026-12-14 with a straight apostrophe
   ['X2-005', 12, 'this plan’s 30 minutes start again from the latest thunder', "plan\\'s"],

@@ -189,21 +189,21 @@ function Page({ ctx }: { ctx: PageCtx }) {
       }}
     >
       <Step n={1}>
-        <Look>The guide speaks every line on this page. The strip under the picture draws each line as a bar as long as its file; it fills while the line speaks.</Look>
+        <Look>The guide speaks every line on this page. The strip under the picture draws a bar for each line. A longer file makes a longer bar, and the bar fills while the line speaks.</Look>
         <P>A dialogue system decides which recorded line plays, and when. Each line has a priority: the higher number wins. A more important line may interrupt a less important one. In this scene a less important line is refused while a more important one speaks. Other games make it wait.</P>
         <P>Live voice chat between players is a different system. Here the event that starts a recorded line also shows its caption.</P>
-        <Note>The voice is a wordless stand-in, and the caption carries the words. Each Spanish take is the same voice played slower: longer and lower.</Note>
+        <Note>The voice is a wordless stand-in, and the caption carries the words. Each Spanish take is the same voice played slower, so it is longer and lower in pitch.</Note>
         <Terms items={TERMS} />
       </Step>
       <Step n={2}>
         <Do parts={['Open LINES and press GREETING.', 'While it speaks, press WARNING.', 'Press GREETING again immediately.']} />
         <CaptionSlot state={s} />
         <P>The log and the strip show the greeting INTERRUPTED, then REFUSED while the warning speaks.</P>
-        <ActivityLog state={p15Log(s)} lines={6} empty="No speech line yet. This log shows the lines, and the LANGUAGE setting." />
+        <ActivityLog state={p15Log(s)} lines={6} empty="No line has been spoken yet. This log shows the lines and the LANGUAGE setting." />
       </Step>
       <Step n={3}>
         <Do>Set LANGUAGE to SPANISH. Open LINES and press GREETING.</Do>
-        <P>The START line names the Spanish file: the same line, a different file. In the strip both bars grow longer. Text and game logic follow the file that plays, not a length guessed from English.</P>
+        <P>In the log, START names the Spanish file: the same spoken line, but a different file. In the strip both bars grow longer. Text and game logic follow the file that plays, not a length guessed from English.</P>
         <TakesCard language={s.options.language} />
         <Note>{CHC_LANGUAGE_VERSIONS_NOTE}</Note>
         <Note tone="mistake">Changing the on-screen language while the audio stays in the old one: the player reads one language and hears another.</Note>
@@ -214,11 +214,11 @@ function Page({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={5}>
         <UnderstandingCheck
-          eyebrow="CHECK YOURSELF"
-          question="The Spanish take of a line is longer than the English take. The game hides the caption after the length of the English take. What happens in Spanish?"
+          eyebrow="QUESTION"
+          question="The Spanish take of a line is longer than the English take. Suppose a game always hides the caption when the English take would end. What happens in Spanish?"
           options={['The caption ends while the line still speaks', 'The Spanish line is cut short at the English length', 'The line plays faster so that it fits the time', 'Nothing: every language has the same length']}
           correct={0}
-          explain="Text and logic that depend on one take’s length break when another language is longer. In this scene the caption ends when the line’s own instance ends, whichever file played."
+          explain="If text and game logic depend on the length of one take, they break when another language is longer. In this scene the caption ends when the line itself ends, whichever file played."
           wrong={[
             undefined,
             'Nothing in that rule touches the audio. It only hides the text, so the voice goes on with no caption.',

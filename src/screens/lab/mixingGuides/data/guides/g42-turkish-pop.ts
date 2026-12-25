@@ -11,21 +11,21 @@ export const GUIDE: MixingGuide = {
   "id": "turkish-pop",
   "num": 42,
   "title": "Turkish Pop",
-  "expects": "Fans sing whole songs back, clap along, and get up to dance the moment a darbuka (goblet drum) break or 9/8 section starts: shoulder shimmies, göbek atmak (belly-dance shimmy), halay (folk line dance) lines.",
+  "expects": "Fans sing whole songs back, clap along, and get up to dance the moment a darbuka (goblet drum) break or 9/8 section starts: shoulder shimmies, göbek atmak (belly-dance shimmy) and halay (folk line dancing).",
   "glance": {
     "origin": "Turkey (Istanbul studios and stages), from late-1950s Western covers and the 1960s–70s aranjman (Turkish-lyric cover songs) era; reshaped by arabesk (melancholic Arab-influenced style, late 1960s–80s) and the 1990s pop boom led by Sezen Aksu and Tarkan",
     "tempo": "95–130 BPM for dance-pop and fantezi (lighter arabesk-pop); 9/8 roman havası (Romani 9/8 dance tune) sections felt at roughly 110–140 BPM (quarter-note pulse); arabesk (melancholic Arab-influenced style) ballads 60–85 BPM",
-    "ensemble": "Star singer plus 8–14 piece band: drums, bass, keys/programming, guitar, bağlama (long-necked Turkish lute), darbuka (goblet drum)/percussion, 3–6 strings (or keyboard strings), kanun (plucked zither) or clarinet, 2–3 backing vocals; often with tracks",
-    "priority": "The lead vocal, with every ornament and word clear, riding over a darbuka-and-kick groove that makes people dance",
+    "ensemble": "Star singer plus 8–14 piece band: drums, bass, keys/programming, guitar, bağlama (long-necked Turkish lute), darbuka (goblet drum)/percussion, 3–6 strings (or keyboard strings), kanun (plucked zither) or clarinet, 2–3 backing vocals; often with backing tracks",
+    "priority": "The lead vocal, with every ornament and word clear, riding over a groove of darbuka (goblet drum) and kick that makes people dance",
     "liveSpl": "96–102 dBA LAeq,15min for open-air and arena shows; roughly 112–120 dBC; club and gazino (music-hall nightclub) shows 92–98 dBA",
     "studioLoudness": "Masters commonly −9 to −6 LUFS-I (dance-pop) and −11 to −8 (ballads, arabesk-pop); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Turkish pop is singing music first and dance music a close second. Its central theme is love: longing, jealousy and the bittersweet pain inherited from arabesk (melancholic Arab-influenced style), delivered by a star whose voice the audience knows intimately. Fans sing whole songs back, clap along, and get up to dance the moment a darbuka (goblet drum) break or 9/8 section starts: shoulder shimmies, göbek atmak (belly-dance shimmy), halay (folk line dance) lines. Its natural homes are weddings, gazinos (music-hall nightclubs), summer open-air theaters such as Istanbul’s Harbiye, and arenas."
+      "text": "Turkish pop is singing music first and dance music a close second. Its central theme is love: longing, jealousy and the bittersweet pain inherited from arabesk (melancholic Arab-influenced style), delivered by a star whose voice the audience knows intimately. Fans sing whole songs back, clap along, and get up to dance the moment a darbuka (goblet drum) break or 9/8 section starts: shoulder shimmies, göbek atmak (belly-dance shimmy) and halay (folk line dancing). Its natural homes are weddings, gazinos (music-hall nightclubs), summer open-air theaters such as Istanbul’s Harbiye, and arenas."
     },
     {
-      "text": "The audience will say “that sounded wrong” if the vocal is not clearly on top, if melismas smear into mush, if the darbuka is buried in the dance break, or if the strings sound thin when they should weep. A Western-pop mix that treats the Turkish instruments as background seasoning misses the point."
+      "text": "The audience will say “that sounded wrong” if the vocal is not clearly on top, if melismas (many notes sung on one syllable) smear into mush, if the darbuka is buried in the dance break, or if the strings sound thin when they should weep. A Western-pop mix that treats the Turkish instruments as background seasoning misses the point."
     }
   ],
   "instruments": [
@@ -75,15 +75,15 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Recorded Turkish pop is dense and loud like modern Western pop, but choruses still lift 3–6 dB in perceived energy and instrumental breaks hit hard. Live, the range is wider: a taksim (improvised solo) or a cappella intro may sit 15–20 dB below the full chorus, and the crowd can outsing the PA in quiet passages. Preserve those soft openings; the hush before the band enters is part of the drama. Control micro-dynamics firmly on the darbuka (big peaks on the tek, the sharp rim stroke), the lead vocal (whispered lows to belted ornaments) and the strings (bow attacks and swells)."
+      "text": "Recorded Turkish pop is dense and loud like modern Western pop, but choruses still feel 3–6 dB louder and instrumental breaks hit hard. Live, the range is wider: a taksim (improvised solo) or a cappella intro may sit 15–20 dB below the full chorus, and the crowd can outsing the PA in quiet passages. Preserve those soft openings; the hush before the band enters is part of the drama. Control micro-dynamics firmly on the darbuka (big peaks on the tek, the sharp rim stroke), the lead vocal (whispered lows to belted ornaments) and the strings (bow attacks and swells)."
     }
   ],
   "balance": [
     {
-      "text": "Loudest to quietest: lead vocal; kick and darbuka (goblet drum; roughly equal, with the darbuka pushed up in breaks); bass; string/bağlama hook (pushed when it carries the melody, tucked under the vocal otherwise); snare/clap; keys and pads; backing vocals; kanun (plucked zither)/clarinet fills; reverb returns."
+      "text": "Loudest to quietest: lead vocal; kick and darbuka (goblet drum) at roughly equal level, with the darbuka pushed up in breaks; bass; string/bağlama hook (pushed when it carries the melody, tucked under the vocal otherwise); snare/clap; keys and pads; backing vocals; kanun (plucked zither)/clarinet fills; reverb returns."
     },
     {
-      "text": "Low end: the kick or 808 owns 45–70 Hz, the bass owns 70–200 Hz, and the darbuka düm (low center stroke) needs a small window around 90–130 Hz. If all three fight, high-pass the darbuka at 70–80 Hz and let it read from its 2–5 kHz attack. Lead vocal, kick, bass, snare and darbuka sit center. Spread first and second violins left and right (or the stereo string pair wide), bağlama (long-necked Turkish lute) roughly 20–40% one side, kanun or clarinet opposite. Percussion layers such as def (frame drum with jingles), bendir (frame drum with a snare) and shakers go wider, 50–70%."
+      "text": "Low end: the kick or 808 owns 45–70 Hz, the bass owns 70–200 Hz, and the darbuka düm (low center stroke) needs a small window around 90–130 Hz. If all three fight, high-pass the darbuka at 70–80 Hz and rely on its 2–5 kHz attack to make it heard. Lead vocal, kick, bass, snare and darbuka sit center. Spread first and second violins left and right (or the stereo string pair wide), bağlama (long-necked Turkish lute) roughly 20–40% to one side, and kanun or clarinet on the opposite side. Percussion layers such as def (frame drum with jingles), bendir (frame drum with a snare) and shakers go wider, 50–70%."
     }
   ],
   "eq": {
@@ -128,7 +128,7 @@ export const GUIDE: MixingGuide = {
         "source": "Violins / string section",
         "cut": "HPF 150–200 Hz (violins), 60–80 Hz (cello); −2 dB at 2.5–3.5 kHz on close/clip mics",
         "boost": "+1–2 dB at 6–10 kHz (air); +1–2 dB at 250–300 Hz on cellos for warmth",
-        "notes": "Unison violin lines get shrill fast; smoothness beats brightness"
+        "notes": "Unison violin lines get shrill fast; aim for smooth rather than bright"
       },
       {
         "source": "Kanun (plucked zither) / ud (fretless lute)",
@@ -140,7 +140,7 @@ export const GUIDE: MixingGuide = {
         "source": "Clarinet / zurna (loud double-reed folk pipe)",
         "cut": "HPF 150–200 Hz; −2–4 dB at 1–2 kHz if honky",
         "boost": "+1 dB at 5 kHz",
-        "notes": "Zurna is extremely loud; mic far and expect to cut"
+        "notes": "Zurna is extremely loud; mic it from farther away and expect to use EQ cuts"
       },
       {
         "source": "Keys / synth pads",
@@ -175,7 +175,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1–6:1",
         "attackRelease": "3–8 ms / 50–80 ms",
         "gainReduction": "3–6 dB",
-        "notes": "Tames tek (sharp rim stroke) spikes; parallel crush (10:1, 10 dB) blended 20–30% adds body"
+        "notes": "Tames tek (sharp rim stroke) spikes; heavy parallel compression (10:1, 10 dB of gain reduction) blended in at 20–30% adds body"
       },
       {
         "source": "Kick / 808",
@@ -183,7 +183,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "15–30 ms / 50–80 ms",
         "gainReduction": "2–4 dB",
-        "notes": "Sidechain bass and 808 to kick 2–3 dB in dance tracks"
+        "notes": "In dance tracks, sidechain the bass and 808 so the kick ducks them by 2–3 dB"
       },
       {
         "source": "Bass",
@@ -199,7 +199,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1",
         "attackRelease": "5–15 ms / 80–120 ms",
         "gainReduction": "2–4 dB",
-        "notes": "Evens strumming; slower attack keeps pick definition"
+        "notes": "Evens out strumming; slower attack keeps pick definition"
       },
       {
         "source": "String section bus",
@@ -220,7 +220,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "De-ess the lead at 5–8 kHz, 2–4 dB; Turkish has many “ş”, “s” and “ç” sounds that pile up under bright reverb. Gate toms live but do not gate the darbuka (fast rolls and ghost notes need to pass); use a high-pass and an expander at 2:1 at most. In mastering, a multiband limiter around 2–5 kHz helps control the combined darbuka and string peaks."
+        "text": "De-ess the lead at 5–8 kHz, 2–4 dB; Turkish has many “ş”, “s” and “ç” sounds that pile up under bright reverb. For live shows, gate the toms but do not gate the darbuka (fast rolls and ghost notes need to pass); use a high-pass and an expander at 2:1 at most. In mastering, a multiband limiter around 2–5 kHz helps control the combined darbuka and string peaks."
       }
     ]
   },
@@ -265,33 +265,33 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Arabesk-style ballads tolerate far more vocal reverb than Western pop; up-tempo dance-pop stays drier and uses delay throws."
+        "text": "Arabesk-style ballads tolerate far more vocal reverb than Western pop; up-tempo dance-pop stays drier and uses delay throws (echoes added to just one word or phrase)."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The lead vocal sits clearly above the band, about 3–5 dB above the instrumental hook by perceived level, every syllable intelligible because the audience sings along. Tone should be warm and present; many stars have a husky low register that needs 150–250 Hz kept. Ornaments (gırtlak, or throat, turns; slides; glottal breaks) are the emotional core, so avoid compression that flattens them and de-essing so heavy it makes the singer lisp."
+      "text": "The lead vocal sits clearly above the band, about 3–5 dB above the instrumental hook by perceived level. Every syllable must be easy to understand, because the audience sings along. Tone should be warm and present; many stars have a husky low register that needs 150–250 Hz kept. Ornaments such as gırtlak (throat) turns, slides and glottal breaks are the emotional core, so avoid compression that flattens them and de-essing so heavy it makes the singer lisp."
     },
     {
-      "text": "Pitch correction is the trickiest point. Makam (Turkish melodic mode) intervals fall between Western semitones, so 12-tone automatic pitch correction “corrects” intentional notes into wrong ones. Tune graphically, fixing only obvious misses, and never hard-tune an arabesk (melancholic Arab-influenced style) melody unless the artist wants that effect. Chorus doubles sit 6–10 dB under the lead; BGVs are usually unison or octaves rather than dense harmonies, panned moderately wide. Live, a good handheld dynamic or condenser suits most singers, with a 2–4 kHz dynamic band and a tap delay in reach."
+      "text": "Pitch correction is the trickiest point. Makam (Turkish melodic mode) intervals fall between Western semitones, so 12-tone automatic pitch correction “corrects” intentional notes into wrong ones. Tune note by note in a graphical pitch editor, fixing only obvious misses, and never hard-tune an arabesk (melancholic Arab-influenced style) melody unless the artist wants that effect. Chorus doubles sit 6–10 dB under the lead; BGVs are usually unison or octaves rather than dense harmonies, panned moderately wide. Live, a good handheld dynamic or condenser suits most singers. Keep a dynamic EQ band at 2–4 kHz and a tap-tempo delay within reach."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Open-air theaters and arenas run around 96–102 dBA LAeq,15min at FOH, about 112–120 dBC, peaking at 108–112 dBA in dance breaks. Club, gazino (music-hall nightclub) and wedding gigs are often 92–98 dBA with the vocal very hot. Sub is moderate except on EDM-influenced tracks; keep the C-minus-A gap under about 18 dB. European festivals often cap at 100 dBA LAeq,60min or 102–103 dBA LAeq,15min. Singing crowds add several dB up front; offer earplugs and protect string players seated near drums and wedges."
+      "text": "Open-air theaters and arenas run around 96–102 dBA LAeq,15min at FOH, about 112–120 dBC, peaking at 108–112 dBA in dance breaks. Club, gazino (music-hall nightclub) and wedding gigs are often 92–98 dBA with the vocal very hot. Sub is moderate except on EDM-influenced tracks; keep the dBC reading less than about 18 dB above the dBA reading. European festivals often cap at 100 dBA LAeq,60min or 102–103 dBA LAeq,15min. Singing crowds add several dB up front; offer earplugs and protect string players seated near drums and wedges."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Dance-pop masters typically reach −9 to −6 LUFS-I, ballads and arabesk-pop −11 to −8. Most streaming services normalize to about −14 LUFS, some to −16; keep true peaks below −1 dBTP (below −2 dBTP for masters louder than −14). Because playback is normalized, a slightly more open master (PLR 8–10 dB, LRA 4–7 LU) keeps the darbuka (goblet drum) and string attacks alive."
+      "text": "Dance-pop masters typically reach −9 to −6 LUFS-I, ballads and arabesk-pop −11 to −8. Most streaming services normalize to about −14 LUFS, some to −16; keep true peaks below −1 dBTP (below −2 dBTP for masters louder than −14). Because playback is normalized, a slightly more open master (a peak-to-loudness ratio, or PLR, of 8–10 dB and a loudness range, or LRA, of 4–7 LU) keeps the darbuka (goblet drum) and string attacks alive."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Lead vocal",
-        "live": "Gain-before-feedback limits; dynamic EQ on 2–4 kHz; tap delay thrown by hand",
+        "live": "Gain-before-feedback limits; dynamic EQ on 2–4 kHz; tap-tempo delay brought in by hand",
         "studio": "Comping, careful makam-aware tuning, line-by-line rides, longer reverbs"
       },
       {
@@ -301,22 +301,22 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Strings",
-        "live": "Clip-on mics or pickups; tricky feedback with wedges; often blended with keyboard strings",
-        "studio": "Section with spot and stereo pair, or overdubbed layers to sound bigger"
+        "live": "Clip-on mics or pickups; feedback is tricky to control with wedges; often blended with keyboard strings",
+        "studio": "Section with spot mics and a stereo pair, or overdubbed layers to sound bigger"
       },
       {
         "area": "Bağlama (long-necked Turkish lute)",
         "live": "Magnetic pickup or piezo DI, sometimes blended with a mic; high-pass hard",
-        "studio": "Small condenser 20–30 cm from the body, aimed between soundhole and neck joint"
+        "studio": "Small condenser 20–30 cm from the body, aimed between the bridge and the neck joint"
       },
       {
         "area": "Low end",
         "live": "Moderate sub; keep the darbuka düm (low center stroke) audible in the room",
-        "studio": "808s and sidechaining carve out precise space"
+        "studio": "Sidechaining the bass and 808s leaves precise space for the kick"
       },
       {
         "area": "Effects",
-        "live": "Two reverbs, one tap delay, instant snapshot changes for taksim (improvised solo) intros",
+        "live": "Two reverbs, one tap-tempo delay, instant snapshot changes for taksim (improvised solo) intros",
         "studio": "Several reverbs and delays automated by section"
       },
       {
@@ -345,7 +345,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Unison violins, bağlama and bright vocal pile up at 2.5–4 kHz; carve and use dynamic EQ.",
+      "text": "Unison violins, bağlama and a bright vocal all pile up at 2.5–4 kHz; make room with EQ cuts and dynamic EQ.",
       "bullet": true
     },
     {

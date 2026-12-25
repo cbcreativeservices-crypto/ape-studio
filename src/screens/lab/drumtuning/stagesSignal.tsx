@@ -158,7 +158,7 @@ export function WaveStage({ width, height, ov, envDb, t60, seconds, label, progr
           );
         })}
         {tiny ? null : <SvgText x={x0} y={WAVE_H - 20} fontSize={fs} fill={ink.amber} fontFamily={fonts.oswaldMedium}>{label.toUpperCase()}</SvgText>}
-        {tiny ? null : <SvgText x={x0} y={WAVE_H - 5} fontSize={fsS} fill={ink.dim} fontFamily={fonts.barlowMedium}>real time base · loudness (dB) below · green = gone</SvgText>}
+        {tiny ? null : <SvgText x={x0} y={WAVE_H - 5} fontSize={fsS} fill={ink.dim} fontFamily={fonts.barlowMedium}>time in seconds · loudness (dB) below · green = died away</SvgText>}
       </Svg>
       <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: top * s, width: Math.max(1, 1.2 * s), height: (lBot - top) * s, backgroundColor: colors.textPrimary }, headStyle]} />
     </View>
@@ -374,7 +374,7 @@ export function PitchStage({ width, height, traces, seconds, resoCents, progress
         ) : null}
         <SvgText x={x0 + 3} y={yOf(0) - 3} fontSize={fsS} fill={ink.cyan} fontFamily={fonts.mono}>batter's own pitch = 0¢</SvgText>
         {segs.length ? segs.map((tr) => tr.segs.map((sg, k) => <Path key={`${tr.label}${k}`} d={sg.d} stroke={ink.amber} strokeWidth={2} fill="none" opacity={0.12 + 0.88 * Math.min(1, sg.a)} />)) : (
-          <SvgText x={(x0 + x1) / 2} y={(top + bot) / 2 + 4} fontSize={f2} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>press ▶ STRIKE — the pitch trace draws here</SvgText>
+          <SvgText x={(x0 + x1) / 2} y={(top + bot) / 2 + 4} fontSize={f2} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>press ▶ STRIKE to draw the pitch trace here</SvgText>
         )}
         {Array.from({ length: Math.floor(seconds * 2) + 1 }, (_, k) => {
           const t = k / 2;
@@ -488,7 +488,7 @@ export function VibrationStage({ width, height, n, s, mix, hz, label, progress, 
       <Path d={paths.nodal} stroke={colors.textPrimary} strokeWidth={1.6} fill="none" />
       <SvgText x={6} y={14} fontSize={fs} fill={ink.amber} fontFamily={fonts.oswaldMedium}>{label.toUpperCase()}</SvgText>
       <SvgText x={W - 6} y={14} fontSize={fs} fill={ink.cyan} textAnchor="end" fontFamily={fonts.mono}>({n},{s}) · {hz.toFixed(0)} Hz</SvgText>
-      {tiny ? null : <SvgText x={W / 2} y={VIB_H - 6} fontSize={fsS} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>white = still lines · fades with the hit</SvgText>}
+      {tiny ? null : <SvgText x={W / 2} y={VIB_H - 6} fontSize={fsS} fill={ink.dim} textAnchor="middle" fontFamily={fonts.barlowMedium}>white = lines that stay still · fades with the hit</SvgText>}
     </Svg>
   );
   const over = (d: string[], color: string) => (

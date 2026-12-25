@@ -20,6 +20,7 @@
  *      is pinned to the code: progress mode (✓ DONE, never CREDITED), the
  *      button labels, no check row, screens 16–18 optional, the self-marking
  *      goal rule, the Left: line and where DONE goes.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -210,7 +211,7 @@ describe('3. every TRY THIS number is the screen’s own', () => {
     const goal = (f: string, s: string) => assert.ok(code(`${DJ}/pages/${f}`).includes(s), `${f}: "${s}"`);
     goal('p06Gain.tsx', "'Deck A: average −21…−15, peaks under −3'");
     goal('p06Gain.tsx', 'within 2 dB of CH1 AVG');
-    assert.ok(tryOf(G(6)).includes('−21…−15 dBFS with PK under −3') && tryOf(G(6)).includes('within 2 dB of CH1 AVG'));
+    assert.ok(tryOf(G(6)).includes('between −21 and −15 dBFS with PK under −3') && tryOf(G(6)).includes('within 2 dB of CH1 AVG'));
     goal('p10Tempo.tsx', "'Match the tempo (±0.1 BPM)', 'Line the beats up (≤ 1/16 beat)'");
     assert.ok(tryOf(G(10)).includes('within a sixteenth of a beat'));
     goal('p19Mic.tsx', "'Mic live: speech peaks −18 … −8 dBFS'");
@@ -218,7 +219,7 @@ describe('3. every TRY THIS number is the screen’s own', () => {
     goal('p19Mic.tsx', "'Make it ring, then win back 6 dB'");
     goal('p20Pa.tsx', 'until the FLOOR reads about 88 dBA');
     goal('p20Pa.tsx', 'get the room to about 88 dBA through the engineer');
-    goal('p20Pa.tsx', 'with the floor still at 88 dBA or more.');
+    goal('p20Pa.tsx', 'and keep the floor at 88 dBA or more.');
     goal('p20Pa.tsx', 'const FLOOR_TARGET_DBA = 88;');
     // the suggested floor level is inside Screen 1's 4-hour dose: 88 dBA for 4 h is 100 % (NIOSH, 3 dB exchange)
     assert.ok(Math.round(nioshDose([88], [240])) <= 100);
@@ -410,13 +411,13 @@ describe('6. the what’s-left END screen has its own guide, every fact pinned t
     assert.equal(leftLine('X', ['a', 'b', 'c', 'd']), 'Left: b');
     // a last visit that met every goal (e.g. after START OVER) shows no Left: at all
     reportGoals('X', ['a', 'b', 'c', 'd'], [true, true, true, true]);
-    assert.equal(leftLine('X', ['a', 'b', 'c', 'd']), 'Every goal is met — open it once more to count it.');
+    assert.equal(leftLine('X', ['a', 'b', 'c', 'd']), 'Every goal is met. Open this screen once more to count it.');
     clearGoalReports();
     // every DJ screen has at least four goals, so a fresh one never lists them all
     const counts = PAGE_FILES.map((f) => (code(`${DJ}/pages/${f}`).match(/export const GOALS_\w+ = \[([^\]]*)\]/)?.[1].match(/'[^']*'/g) ?? []).length);
     assert.ok(Math.min(...counts) > LEFT_SHOWN, `fewest goals ${Math.min(...counts)}`);
-    assert.ok(et.includes('usually with Left: and up to three goals your last visit missed, then + n more'));
-    assert.ok(et.includes('Left: shows what your last visit this session missed (every goal if unopened).'));
+    assert.ok(et.includes('Left: usually names up to three goals your last visit missed, then how many more there are.'));
+    assert.ok(et.includes('Left: lists missed goals, or every goal for a screen not opened this session.'));
     assert.ok(et.includes('Chips start empty each visit.') && et.includes('every goal chip on it is ✓ in a single visit'));
     assert.ok(!/still needs\.|lists all its goals|goals it still needs/.test(et));
     assert.match(code(`${DJ}/bits.tsx`), /const seen = useRef<boolean\[\]>\(visitStart\(goals\.length\)\);/);

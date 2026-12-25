@@ -109,9 +109,9 @@ function GroupPage({ group, ctx }: { group: FaultGroup; ctx: PageCtx }) {
   };
   const gradeText = grade
     ? grade.correct
-      ? `Correct${grade.forward ? ' — and a source-forward walk' : ' — but not a forward walk'}. ${grade.probes} probe${grade.probes === 1 ? '' : 's'}; a disciplined walk from ${c ? label(c.startAt) : ''} needs ${grade.minimal}.`
+      ? `Correct${grade.forward ? ' — and a source-forward walk' : ' — but not a forward walk'}. ${grade.probes} probe${grade.probes === 1 ? '' : 's'}; a disciplined walk from the ${c ? label(c.startAt) : ''} needs ${grade.minimal}.`
       : // the option's own reason first (lab fix round 2026-11-14, phase 2, F2)
-        `Not this one. ${c && pick != null && c.why?.[pick] ? `${c.why[pick]} ` : ''}${grade.sawFault ? 'You have already read the station that changed — look at that reading again.' : 'You have not yet read the station where the reading changes. Keep walking forward.'} FAULT re-opens after your next probe.`
+        `Not this one. ${c && pick != null && c.why?.[pick] ? `${c.why[pick]} ` : ''}${grade.sawFault ? 'You have already read the station where the reading changed. Look at that reading again.' : 'You have not yet read the station where the reading changes. Keep walking forward.'} FAULT re-opens after your next probe.`
     : null;
   const params: DockParam[] = [
     {
@@ -139,7 +139,7 @@ function GroupPage({ group, ctx }: { group: FaultGroup; ctx: PageCtx }) {
             options: STATION_ORDER.map((s) => ({
               id: s,
               label: `${probes.includes(s) ? `${readoutOf(c.reads[s])} · ` : ''}${label(s)}`,
-              blurb: probes.includes(s) ? c.reads[s].note : s === c.startAt && probes.length === 0 ? 'The symptom clears everything before here. Start the walk at this station.' : 'Not read yet. Tap to probe it.',
+              blurb: probes.includes(s) ? c.reads[s].note : s === c.startAt && probes.length === 0 ? 'This is the first station in doubt. Start the walk here.' : 'Not read yet. Tap to probe it.',
             })),
             selectedId: last,
             onSelect: (id) => probe(id as Station),
@@ -198,7 +198,7 @@ function GroupPage({ group, ctx }: { group: FaultGroup; ctx: PageCtx }) {
       </Card>
       {/* The step line follows the walk (checker C1): it went stale once a
           reading had changed and after the case was solved. */}
-      <Prompt>{probes.length === 0 ? `The symptom clears everything before ${label(c.startAt).toUpperCase()}. Start there and walk forward.` : solved ? 'Solved. Read WHY, THE FIX and THE WALK below.' : reading && stateOf(reading) !== 'ok' ? 'This reading is not healthy. Open FAULT and name what you think changed here, or probe one more station to be sure.' : 'Keep walking forward until the reading changes — then name the fault.'}</Prompt>
+      <Prompt>{probes.length === 0 ? `The first station the symptom leaves in doubt is the ${label(c.startAt).toUpperCase()}. Start there and walk forward.` : solved ? 'Solved. Read WHY, THE FIX and THE WALK below.' : reading && stateOf(reading) !== 'ok' ? 'This reading is not healthy. Open FAULT and name what you think changed here, or probe one more station to be sure.' : 'Keep walking forward until the reading changes — then name the fault.'}</Prompt>
       {backwards ? <VerdictLine ok={false} warn>You jumped backward. The bench still records the answer, but not as a forward walk.</VerdictLine> : null}
       {reading && last ? (
         <Card tone={stateOf(reading) === 'ok' ? 'ok' : 'warn'}>
@@ -250,13 +250,13 @@ function GroupPage({ group, ctx }: { group: FaultGroup; ctx: PageCtx }) {
               running={false}
               onTap={c ? (id) => probe(id as Station) : undefined}
               selectedId={c ? last ?? c.startAt : null}
-              a11y={c ? `The nine stations. ${probes.length} probed. The symptom clears everything before ${label(c.startAt)}. Tap a station to read it.` : 'The nine stations of the bench, nothing probed. Pick a case to begin.'}
+              a11y={c ? `The nine stations. ${probes.length} probed. The first station in doubt is the ${label(c.startAt)}. Tap a station to read it.` : 'The nine stations of the bench, nothing probed. Pick a case to begin.'}
             />
           </TitledStage>
         ),
         params,
       }}
-      caption={c ? 'PROBE a station (or tap it on the map) and read it. Walk forward until the reading changes, then open FAULT and name it. BENCH returns to the list.' : 'Open CASE (or tap a fault below) to put it on the bench. The nine stations above are where you will read it.'}
+      caption={c ? 'PROBE a station (or tap it on the map) and read it. Walk forward until the reading changes, then open FAULT and name it. BENCH returns to the list.' : 'Open CASE and pick a fault (or tap one below) to put it on the bench. You will take your readings at the nine stations above.'}
       wellTop={c ? caseView : caseList}
     >
       <ChapterTag n={14}>{`THE BENCH · ${g.title.toUpperCase()}`}</ChapterTag>
@@ -286,8 +286,8 @@ function PageBenchIntro({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       <ChapterTag n={14}>TESTING AND TROUBLESHOOTING · THE BENCH</ChapterTag>
-      <Body>How a case reads: the symptom cleared the first three stations, so the walk started at the console input and moved forward one station at a time. Find the station where this walk stopped, and tap it on the map.</Body>
-      <SystemMap nodes={nodes} edges={demo.edges.map((e) => ({ ...e, dead: STATION_ORDER.indexOf(e.to as Station) > 5 }))} running={false} onTap={(id) => setPicked(id as Station)} selectedId={picked} a11y="An example walk: console in and console out read healthy, one station reads no signal, everything after it is unlit. Tap a station." />
+      <Body>Here is an example case. The symptom cleared the first three stations, which means the fault cannot be there. So the walk started at the console input and moved forward one station at a time. Find the station where this walk stopped, and tap it on the map.</Body>
+      <SystemMap nodes={nodes} edges={demo.edges.map((e) => ({ ...e, dead: STATION_ORDER.indexOf(e.to as Station) > 5 }))} running={false} onTap={(id) => setPicked(id as Station)} selectedId={picked} a11y="An example walk: console in and console out read healthy, one station reads no signal, and everything after it is unlit. Tap a station." />
       {picked ? (
         <VerdictLine ok={found}>
           {found
@@ -304,11 +304,11 @@ function PageBenchIntro({ ctx }: { ctx: PageCtx }) {
       </Lead>
       <Card tone="math">
         <Eyebrow>WHERE THE WALK STARTS</Eyebrow>
-        <Body>Not always at the microphone. The symptom tells you which stations are already cleared: “one vocal is dead, the band is fine” starts at that source; “nothing anywhere” starts at the console input, because one look at the channel meters clears or condemns everything before it — and when they are dancing, the next probe is the console output. Every case prints its start. Probes before it are not wrong, only wasted.</Body>
+        <Body>Not always at the microphone. The symptom tells you which stations are already cleared: “one vocal is dead, the band is fine” starts at that source; “nothing anywhere” starts at the console input, because one look at the channel meters tells you whether everything before the console is working. If those meters are moving, the next probe is the console output. Every case tells you where to start. A probe before that station is not wrong, only wasted.</Body>
       </Card>
       <Card tone="math">
         <Eyebrow>HOW A CASE IS GRADED</Eyebrow>
-        <Body>✓ — the right diagnosis. ✓✓ — the right diagnosis AND a source-forward walk: every probe at or after the one before it, never a jump back toward the source, never a guess at the loudspeaker first. The bench counts your probes against the minimum a disciplined walk from the start needs.</Body>
+        <Body>✓ — the right diagnosis. ✓✓ — the right diagnosis AND a source-forward walk: you read the starting station and the faulty one, never jump back toward the source, and never guess at the loudspeaker first. The bench also compares your number of probes with the fewest that a disciplined walk from the start needs.</Body>
       </Card>
       <KeyFact>Start where the symptom leaves doubt. Read each station. Stop at the first reading that is not healthy. That station is the fault, or where the fault became visible — and the reading tells you which.</KeyFact>
       <Card>

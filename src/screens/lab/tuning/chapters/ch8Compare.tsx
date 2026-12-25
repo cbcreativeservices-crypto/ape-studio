@@ -131,12 +131,12 @@ export function Ch8Compare({ ctx }: ChapterProps) {
         bezel: compared
           ? [
               { k: `PYTH ${sel}`, v: `${pyC.toFixed(2)} ¢`, tint: colors.gold, caption: 'by fifths' },
-              { k: `JUST ${sel}`, v: `${juC.toFixed(2)} ¢`, tint: colors.green, caption: 'by small ratio' },
+              { k: `JUST ${sel}`, v: `${juC.toFixed(2)} ¢`, tint: colors.green, caption: 'small ratios' },
               { k: ctx.mathView ? '81/80' : 'COMMA', v: `${SYNTONIC_COMMA.cents.toFixed(2)} ¢`, caption: 'comma size' }, // D62 TU-01: words in BASIC
               soundCell(status),
             ]
           : [
-              { k: 'PYTHAGOREAN', v: PY.notes.slice(0, 7).map((n) => n.spelling).join(' '), flex: 1.5, caption: 'fifths-built' },
+              { k: 'PYTHAGOREAN', v: PY.notes.slice(0, 7).map((n) => n.spelling).join(' '), flex: 1.5, caption: 'from fifths' },
               { k: 'JUST', v: JU.notes.slice(0, 7).map((n) => n.spelling).join(' '), flex: 1.5, caption: 'small ratios' },
               soundCell(status),
             ],
@@ -163,12 +163,12 @@ export function Ch8Compare({ ctx }: ChapterProps) {
       <Card>
         <Eyebrow>PYTHAGOREAN</Eyebrow>
         <Text style={styles.rowText}>{PY.notes.map((n) => (compared ? `${n.spelling} ${n.value.exactLabel}` : n.spelling)).join('   ')}</Text>
-        <Eyebrow>JUST (ONE COMMON FIVE-LIMIT EXAMPLE)</Eyebrow>
+        <Eyebrow>JUST (ONE COMMON EXAMPLE)</Eyebrow>
         <Text style={styles.rowText}>{JU.notes.map((n) => (compared ? `${n.spelling} ${n.value.exactLabel}` : n.spelling)).join('   ')}</Text>
       </Card>
       {compared ? (
         <>
-          <Body>C, D, F and G match in these selected examples. E, A and B do not: the same written scale degrees receive slightly different frequencies — the Pythagorean versions sit higher by 81/80 ({SYNTONIC_COMMA.decimalLabel}, ≈ {SYNTONIC_COMMA.cents.toFixed(2)} ¢).</Body>
+          <Body>C, D, F and G match in these two scales. E, A and B do not: the note names are the same, but the frequencies are slightly different. The Pythagorean versions are higher by 81/80 ({SYNTONIC_COMMA.decimalLabel}, ≈ {SYNTONIC_COMMA.cents.toFixed(2)} ¢).</Body>
           <Card tone="math">
             <Eyebrow>{sel} DETAIL</Eyebrow>
             <MathLine>Pythagorean {sel}: {fracLabel(frac(...PY_FRACS[sel]))} ≈ {note(PY, sel).value.decimalLabel} · {note(PY, sel).value.cents.toFixed(2)} ¢ · {hzOf(PY, sel).toFixed(2)} Hz</MathLine>
@@ -191,19 +191,19 @@ export function Ch8Compare({ ctx }: ChapterProps) {
           <Body>Just: the fourth harmonic of E aligns with the fifth harmonic of C ({(hzOf(JU, 'E') * 4).toFixed(2)} Hz = {(root * 5).toFixed(2)} Hz). Pythagorean: the fourth harmonic of E ({(hzOf(PY, 'E') * 4).toFixed(2)} Hz) lies above the fifth harmonic of C. The Pythagorean scale prioritizes pure 3:2 fifths; this Just scale changes selected notes to create pure 5:4 major thirds. Neither is “correct.”</Body>
           {/* NEW COPY — per-distractor feedback. */}
           <UnderstandingCheck
-            question="Which notes differ between these selected C-major examples?"
+            question="Which notes differ between these two C-major scales?"
             options={['C, D and G', 'E, A and B', 'F and G only', 'All seven']}
             correct={1}
             explain="E, A and B. The Pythagorean versions are higher by the ratio 81/80 — about 21.51 cents — because they come from stacked fifths, while the Just versions are built as pure thirds."
             wrong={[
               'Look at the rail: C, D and G carry ONE marker each — both systems build them from fifths alone (1, 9/8, 3/2).',
               undefined,
-              'F (4/3) and G (3/2) are identical in both — they are the pure fourth and fifth, which every system here agrees on.',
-              'Only three degrees split on the rail. The rest are built from 2 and 3 alone, so both systems reach the same ratio.',
+              'F (4/3) and G (3/2) are identical in both — they are the pure fourth and fifth, and both systems use them.',
+              'Only three degrees split on the rail. Both systems build the other four from fifths and octaves alone, so they get the same ratios.',
             ]}
             onCorrect={ctx.markDone}
           />
-          <Body>Different tuning systems can use the same note names while assigning different exact frequencies. Those changes alter both interval size and harmonic interaction.</Body>
+          <Body>Different tuning systems can use the same note names for slightly different frequencies. Those differences change the size of the intervals and how the harmonics of the notes line up.</Body>
         </>
       ) : (
         <Body>Note names only, for now. Press RATIOS to reveal the ratios and see which degrees move.</Body>

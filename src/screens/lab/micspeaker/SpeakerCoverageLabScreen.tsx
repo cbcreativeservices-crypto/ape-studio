@@ -98,21 +98,20 @@ function Legend() {
       {/* The map's physics in one breath (fix pass 2026-10-16): the ramp is a
           level scale, the distance law and the rated-angle meaning are real. */}
       <Text style={styles.caption}>
-        Red to deep blue spans about 20 dB; BLACK is below that — the pattern has not arrived. Each
-        time the distance doubles, a seat drops about 6 dB down the ramp, and the edges of a box’s
-        rated angle (90°, 60°…) are where it is already 6 dB quieter than straight ahead. Overlapping speakers read
+        Red to deep blue spans about 20 dB; BLACK is below that: the pattern does not reach those seats. Each
+        time the distance doubles, a seat drops about 6 dB down the color key, and the edges of a box’s
+        rated angle (90°, 60°…) are where the sound is already 6 dB quieter than straight ahead. Overlapping speakers read
         as hot ridges where their beams cross.
       </Text>
       <Text style={styles.caption}>
-        People, chairs and cabinets are drawn at their real size — the 5 m bar under each map is the
-        scale.
+        People, chairs and cabinets are drawn to the same scale as the room. The 5 m bar under each map shows that scale.
       </Text>
     </View>
   );
 }
 
 const TOP_CHECK: CheckSpec = {
-  question: 'Two mains overlap across the middle seats and the map runs HOT there. In a real room those seats hear…',
+  question: 'Two main speakers overlap across the middle seats and the map runs HOT there. In a real room those seats hear…',
   options: [
     'Cleaner, louder sound — two speakers always beat one',
     'Rough, comb-filtered sound — two arrivals of the same signal interfere',
@@ -121,7 +120,7 @@ const TOP_CHECK: CheckSpec = {
   why: { 0: 'Two arrivals of the same signal do not simply add. Watch the ridge where the wedges cross.', 2: 'The colors show real overlap: both speakers reach those seats, a little apart in time.' },
   correctIdx: 1,
   reveal:
-    'Where both boxes cover the same seats, energy piles up AND the two arrival times interfere — boosting some frequencies, canceling others (comb filtering, the Wave lab’s Module 7). Real designs minimize or carefully control overlap.',
+    'Where both boxes cover the same seats, energy piles up AND the two sounds arrive at different times and interfere — boosting some frequencies, canceling others (comb filtering, the Wave lab’s Module 7). Real designs minimize or carefully control overlap.',
   // WHAT'S HAPPENING starts closed (owner 2026-11-21: "Build all 40"), so the hint says open it.
   wrongHint: 'Watch the ridge where the two wedges cross — then open WHAT’S HAPPENING.',
 };
@@ -133,25 +132,25 @@ const READING_CHECK: CheckSpec = {
     'A dead zone — the pattern never reaches it at a usable level',
     'Too loud — black marks the very hottest spots',
   ],
-  why: { 0: 'Black is past the cool end of the color ramp. Check the legend.', 2: 'The hottest spots are red. Check which end of the ramp black sits on.' },
+  why: { 0: 'Black is past the quiet blue end of the color key. Read the BLACK row again.', 2: 'The hottest spots are red. Check which end of the color key black sits on.' },
   correctIdx: 1,
   reveal:
     'BLACK means the pattern never reaches that seat at a workable level — a dead zone. Distance alone paints cool blues; black means the speaker’s position, aim and pattern miss that seat. The fixes are aim, fills, or a delay speaker — turning the level up alone rarely fixes it.',
-  wrongHint: 'Check the legend: which end of the ramp is black on?',
+  wrongHint: 'Check the color key: which end is black on?',
 };
 
 const SIDE_CHECK: CheckSpec = {
   question:
-    'When the rear seats have low coverage level while the front seats are at their full level, the classic fix is…',
+    'When the rear seats are much quieter than the front seats, the classic fix is…',
   options: [
     'Turn the whole system up until the back is loud enough',
-    'Raise it and tilt it down — height plus aim evens out front and back',
+    'Raise the speaker and tilt it down to even out front and back',
     'Move the speaker closer to the front row so it covers more',
   ],
-  why: { 0: 'Louder lifts the front rows as much as the back, so the gap stays. Try HEIGHT and TILT instead.', 2: 'Closer to the front makes the front even louder than the back. Watch the side view.' },
+  why: { 0: 'Turning it up makes the front rows louder by the same amount as the back, so the gap stays. Try HEIGHT and TILT instead.', 2: 'Moving the speaker closer makes the front rows even louder than the back. Watch the side view.' },
   correctIdx: 1,
   reveal:
-    'Raising the box and aiming it so the loud CENTER of its vertical pattern reaches the DISTANT rows — while the near rows sit at the quieter EDGE of the pattern — lets extra distance and the pattern’s shape offset each other, so front and back hear similar levels. Turning the whole system up just makes the already-loud front rows louder; moving the box closer to the front makes the front-to-back imbalance worse.',
+    'Raise the box and aim the loud CENTER of its vertical pattern at the DISTANT rows, so the near rows sit at the quieter EDGE. The far rows lose level to distance and the near rows lose level at the edge of the pattern, so front and back hear similar levels. Turning the whole system up just makes the already-loud front rows louder; moving the box closer to the front makes the front-to-back imbalance worse.',
   wrongHint: 'Raise the HEIGHT fader and add down-tilt with the TILT fader so the pattern’s center reaches the back rows, not just the front.',
 };
 
@@ -160,12 +159,12 @@ const SIDE_CHECK: CheckSpec = {
 function ConceptsSection({ help }: { help: (k: string) => void }) {
   const rows: { t: string; d: string }[] = [
     { t: 'COVERAGE', d: 'Every listener inside the pattern at a workable level — the entire goal of placement.' },
-    { t: 'DISPERSION', d: 'The nominal H° × V° wedge a cabinet actually controls. Outside it, level and tone fall apart.' },
+    { t: 'DISPERSION', d: 'The wedge a cabinet is rated to cover, written as width × height in degrees (such as 90°×60°). Outside it, the level drops and the tone changes.' },
     { t: 'HOT SPOT', d: 'Somewhere too loud — usually too close to a box, or two boxes overlapping.' },
-    { t: 'DEAD ZONE', d: 'Somewhere the pattern never reaches at a workable level (the lows may still leak in, dull and muddy) — under-balcony rear rows are the classic.' },
+    { t: 'DEAD ZONE', d: 'Somewhere the pattern never reaches at a workable level (the lows may still leak in, dull and muddy) — the rear rows under a balcony are the classic example.' },
     { t: 'OVERLAP', d: 'Two speakers covering the same seats: louder, but rough — real systems minimize or control it.' },
-    { t: 'FRONT FILLS', d: 'Small speakers along the stage lip covering the rows the flown mains pass over.' },
-    { t: 'DELAY SPEAKERS', d: 'Extra cabinets deeper in the room, time-aligned to the mains, extending coverage rearward.' },
+    { t: 'FRONT FILLS', d: 'Small speakers along the stage lip covering the front rows that the sound from the main speakers passes over.' },
+    { t: 'DELAY SPEAKERS', d: 'Extra cabinets deeper in the room, time-aligned to the main speakers. They carry the coverage to the back rows.' },
   ];
   return (
     <View style={styles.panelCard}>
@@ -206,7 +205,7 @@ function LessonRow({ onPress }: { onPress: () => void }) {
       accessibilityRole="button"
       accessibilityLabel="Open the guided lesson"
     >
-      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — every control long-presses for its own entry</Text>
+      <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — long-press any control for its own entry</Text>
     </Pressable>
   );
 }
@@ -215,7 +214,7 @@ const SECTIONS: { key: SpeakerSectionId; label: string; title: string; blurb: st
   // SPK-02 (owner 2026-11-15, "build waves 1 thru 3", D62): each word gets its plain
   // meaning where modules 1 and 2 first use it (READING IT, the full list, stays last).
   { key: 'top', label: 'TOP VIEW', title: 'COVERAGE FROM ABOVE', blurb: 'Move the speakers, choose their PATTERN (how wide they spread), aim them — and watch who they reach. Black seats (dead zones) get no useful sound: add SPKR 2 or FILLS (small speakers on the stage lip). (Stage right is the performers’ right — the left of your screen.)' },
-  { key: 'side', label: 'SIDE VIEW', title: 'HEIGHT & TILT', blurb: 'Raise, tilt, and shape the room — make the wedge land on every row.' },
+  { key: 'side', label: 'SIDE VIEW', title: 'HEIGHT & TILT', blurb: 'Raise and tilt the speaker, and shape the room, so the wedge lands on every row.' },
   { key: 'read', label: 'READING IT', title: 'READING A COVERAGE MAP', blurb: 'The heat-map colors, and the vocabulary every system tech uses.' },
 ];
 
@@ -527,7 +526,7 @@ export function SpeakerCoverageLabScreen() {
       label: 'TILT',
       value: (tilt + 5) / 40,
       onChange: (v) => setTilt(Math.round(v * 40 - 5)),
-      format: () => `${tilt}° down-tilt`,
+      format: () => `${Math.abs(tilt)}° ${tilt < 0 ? 'up' : 'down'}-tilt`,
       formatShort: () => `${tilt}°`,
       helpKey: 'height_tilt',
     },
@@ -684,16 +683,16 @@ export function SpeakerCoverageLabScreen() {
           ) : null}
           {sectionIdx === 1 && lineArray ? (
             <Text style={styles.modelNote}>
-              A line array, as a conceptual model, not an SPL prediction. The summed field shows why several
-              hung boxes, angled apart, hold level deeper than one box; real array prediction is far more involved.
+              This is a conceptual model of a line array, not an SPL prediction. The map adds up the sound of several
+              hung boxes, angled apart, to show why they hold their level deeper into the room than one box does. Real array prediction is far more involved.
             </Text>
           ) : null}
           {sectionIdx === 1 && rearDelay ? (
             <Text style={styles.modelNote}>
-              Delay alignment, simplified: measured along the floor. The two traveling fronts (green
-              lines) show firing the rear speaker late so the arrivals fuse. In the
-              field it is set a few milliseconds later still, so the ear keeps locating the sound on
-              the stage (the precedence effect). The fronts are slowed down so you can watch them; both move at
+              Delay alignment, simplified: measured along the floor. The two moving green
+              lines are the sound from the stage and the sound from the rear speaker. When TIME-ALIGNED, the rear speaker fires late, so both reach the rear rows together. In a
+              real room the delay is set a few milliseconds longer still, so the ear keeps locating the sound on
+              the stage (the precedence effect). The lines are slowed down so you can watch them; both move at
               one speed, and the aligned rear speaker waits exactly as long as the stage sound takes to reach it.
             </Text>
           ) : null}
@@ -706,19 +705,19 @@ export function SpeakerCoverageLabScreen() {
                 mistake a learner carries into system design. */}
             {sectionIdx === 0 ? (
               <Text style={styles.caption}>
-                Narrow boxes (60°) put the same power into a smaller wedge, so they arrive louder at the
-                back — but they demand careful aim. Wide boxes (120°) spread that power over far more
-                area, so they cover close and wide at a lower level everywhere, not just at the back.
-                Where two speakers overlap (cover the same seats), the shared zone runs hotter — about +3 dB on average as energy piles up
-                (in the real world it also combs: up to +6 dB at some frequencies, deep cuts at others). Front fills cover the gap between the mains (the main
-                speakers) at the front — and, when the mains fly, the first rows they pass over.
+                Narrow boxes (60°) put the same power into a smaller wedge, so their sound arrives louder at the
+                back, but they need careful aim. Wide boxes (120°) spread that power over far more
+                area, so they cover wide, nearby seating, but at a lower level everywhere, not just at the back.
+                Where two speakers overlap (cover the same seats), those seats run hotter: about +3 dB on average.
+                In a real room the overlap also causes comb filtering: up to +6 dB at some frequencies, deep cuts at others. Front fills cover the gap between the mains (the main
+                speakers) at the front — and, when the mains are hung high, the first rows their sound passes over.
               </Text>
             ) : (
               <Text style={styles.caption}>
                 The vertical pattern is a wedge: aim its CENTER at the far seats and let its EDGE graze the
-                near ones. Deep rooms outrun any single box — a LINE ARRAY splays several boxes so the whole
-                depth hears an even level, and a REAR DELAY speaker (fired late, so its sound arrives in step
-                with the mains) rescues the back rows. Both are conceptual illustrations, not SPL predictions.
+                near ones. In a deep room, one box can’t reach every row evenly. A LINE ARRAY angles several boxes apart so the
+                level stays even from front to back, and a REAR DELAY speaker (fired late, so its sound arrives in step
+                with the mains) covers the back rows. Both are conceptual illustrations, not SPL predictions.
               </Text>
             )}
           </CollapsibleSection>

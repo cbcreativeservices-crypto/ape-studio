@@ -26,7 +26,7 @@ function verdicts(keepWhy: string, removeWhy: string, escalateWhy: string, escal
     },
     {
       id: 'c_escalate',
-      text: 'ESCALATE: stop, keep everyone clear and get the responsible person now; power is isolated only by safe, authorized means',
+      text: 'ESCALATE: stop, keep everyone clear and get the responsible person now; only an authorized person switches the power off',
       why: escalateWhy,
       ...(escalateIsCautious ? { cautious: true as const } : null),
     },
@@ -48,7 +48,7 @@ export const LESSON_05: LessonDef = {
   ],
   figure: {
     caption:
-      'Three protection devices side by side, each with what it watches: a breaker or fuse (current too high), a GFCI / RCD (current out not equal to current back) and a surge protective device (voltage spikes). Under them, one simple path from a source to a load: line (L) out, neutral (N) back, protective earth (PE) from the metal chassis, and a dashed leakage path that does not return on neutral. At the bottom, INSPECT FIRST: four numbered points on a cord (1 jacket, 2 plug pins, 3 connector body, 4 rating label), then the three verdicts: KEEP, REMOVE and ESCALATE.',
+      'Three protection devices side by side, each with what it watches for: a breaker or fuse (current too high), a GFCI / RCD (current out not equal to current back) and a surge protective device (voltage spikes). Under them, one simple path from a source to a load: line (L) out, neutral (N) back, protective earth (PE) from the metal chassis, and a dashed leakage path that does not return on neutral. At the bottom, INSPECT FIRST: four numbered points on a cord (1 jacket, 2 plug pins, 3 connector body, 4 rating label), then the three verdicts: KEEP, REMOVE and ESCALATE.',
     key: [
       'Breaker / fuse — overcurrent',
       'GFCI / RCD — current imbalance (current out not equal to current back)',
@@ -65,7 +65,7 @@ export const LESSON_05: LessonDef = {
     kind: 'cards',
     unit: 'l05_inspect',
     intro:
-      'Seven inspection cards from a load-in (bringing the gear into the venue and setting it up), then four cards that match a fault to the protection that answers it. For every hazard the pattern is the same: stop using it, isolate power only by safe, authorized means, prevent anyone else using it, tell the responsible person, and leave repair or testing to a qualified person. This lab never teaches repair steps.',
+      'Seven inspection cards from a load-in (bringing the gear into the venue and setting it up), then four cards that match a fault to the protection that responds to it. For every hazard the pattern is the same: stop using the equipment, have an authorized person isolate the power (cut it off) safely, keep anyone else from using the equipment, tell the responsible person, and leave repair or testing to a qualified person. This lab never teaches repair steps.',
     cards: [
       {
         id: 'l05_card_crushed',
@@ -76,8 +76,8 @@ export const LESSON_05: LessonDef = {
         ],
         choices: verdicts(
           'Crushing can break conductors or insulation inside even when the jacket looks whole. A cord that may be damaged inside is not kept in use.',
-          'Right. Possible hidden damage is enough: the cord leaves service until a qualified person tests it or it is replaced.',
-          'It is unplugged, so there is no live hazard to clear people from. The right action is to take it out of service and report it.',
+          'Right. Possible hidden damage is enough: the cord is taken out of service until a qualified person tests it or it is replaced.',
+          'It is unplugged, so there is no live hazard to keep people away from. The right action is to take it out of service and report it.',
           true,
         ),
         correctId: 'b_remove',
@@ -92,8 +92,8 @@ export const LESSON_05: LessonDef = {
         ],
         choices: verdicts(
           'Never. Exposed conductors are a direct shock and fire hazard.',
-          'It must leave service, but not by grabbing a damaged cord that is still live (connected to power). First keep everyone clear and have power isolated by authorized means.',
-          'Right. It is live and damaged: no one handles it. Keep people away, get the responsible person to isolate power, and only then does it leave service.',
+          'It must be taken out of service, but never by grabbing a damaged cord that is still live (connected to power). First keep everyone clear and have an authorized person isolate the power.',
+          'Right. It is live and damaged: no one handles it. Keep people away and get the responsible person to isolate power. Only then is the strip taken out of service.',
         ),
         correctId: 'c_escalate',
         critical: true,
@@ -107,7 +107,7 @@ export const LESSON_05: LessonDef = {
         ],
         choices: verdicts(
           'Never. The ground pin is its protective fault path; without it a fault can leave the metal case live.',
-          'Right. It leaves service for qualified repair or a replacement cord, never an adapter or a workaround.',
+          'Right. Take it out of service until a qualified person repairs it or the cord is replaced. Never use an adapter or a workaround.',
           'Nothing is live, so there is no one to clear. The action is to take it out of service and report it.',
           true,
         ),
@@ -123,8 +123,8 @@ export const LESSON_05: LessonDef = {
         ],
         choices: verdicts(
           'Discoloration and melting mean the connection has been overheating. It can fail or start a fire.',
-          'It must leave service, but it is live and hot right now. Keep clear and get power isolated by authorized means first.',
-          'Right. Stop using it, keep people clear, and have the responsible person isolate power. Then it leaves service for qualified inspection.',
+          'It must be taken out of service, but it is live and hot right now. Keep clear and have an authorized person isolate the power first.',
+          'Right. Stop using it, keep people clear, and have the responsible person isolate power. Then it is taken out of service for inspection by a qualified person.',
         ),
         correctId: 'c_escalate',
         critical: true,
@@ -138,8 +138,8 @@ export const LESSON_05: LessonDef = {
         ],
         choices: verdicts(
           'Never. Water and live indoor-rated equipment are a shock hazard, whether or not anything has tripped.',
-          'It must leave service, but no one reaches into water to unplug it. Keep clear and get power isolated by authorized means first.',
-          'Right. Avoid contact, stop, keep everyone away, and escalate so power is isolated by safe, authorized means.',
+          'It must be taken out of service, but no one reaches into water to unplug it. Keep clear and have an authorized person isolate the power first.',
+          'Right. Do not touch it, stop using it, keep everyone away, and escalate so that an authorized person can isolate the power safely.',
         ),
         correctId: 'c_escalate',
         critical: true,
@@ -149,12 +149,12 @@ export const LESSON_05: LessonDef = {
         title: 'Intact double-insulated appliance',
         details: [
           'A keyboard power supply marked with the Class II symbol (square in a square).',
-          'Two-blade plug, no ground pin. Case, cord and plug are undamaged, and the label matches the supply.',
+          'Two-blade plug, no ground pin. Case, cord and plug are undamaged, and the rating on its label matches the wall outlet.',
         ],
         choices: verdicts(
           'Right. A two-blade plug is correct on Class II equipment, and nothing is damaged.',
           'There is no defect. On Class II equipment the missing ground pin is correct by design.',
-          'Nothing here is a hazard. Escalation is for real damage or danger.',
+          'Nothing here is a hazard. Escalation is for a danger that people must be kept away from right now.',
         ),
         correctId: 'a_keep',
       },
@@ -168,7 +168,7 @@ export const LESSON_05: LessonDef = {
         choices: verdicts(
           'Right. Nothing is damaged and the rating matches.',
           'No defect is visible. Inspection is about finding real damage, not rejecting every cord.',
-          'Nothing here is a hazard. Escalation is for real damage or danger.',
+          'Nothing here is a hazard. Escalation is for a danger that people must be kept away from right now.',
         ),
         correctId: 'a_keep',
       },
@@ -190,7 +190,7 @@ export const LESSON_05: LessonDef = {
           {
             id: 'b_rcd',
             text: 'GFCI / RCD, where one is fitted and suitable',
-            why: 'In an overload the current going out still equals the current coming back, so a GFCI / RCD has nothing to see.',
+            why: 'In an overload the current going out still equals the current coming back, so a GFCI / RCD has no difference to react to.',
           },
         ],
         correctId: 'a_ocp',
@@ -226,12 +226,12 @@ export const LESSON_05: LessonDef = {
           {
             id: 'c_spd',
             text: 'Surge protective device',
-            why: 'A surge device answers voltage spikes, not a short circuit.',
+            why: 'A surge device responds to voltage spikes, not to a short circuit.',
           },
           {
             id: 'a_ocp',
             text: 'Breaker or fuse (overcurrent protection)',
-            why: 'Right. The current is far above the rating, which overcurrent protection is built to answer.',
+            why: 'Right. The current is far above the rating, and overcurrent protection is built to respond to that.',
           },
           {
             id: 'b_rcd',
@@ -259,7 +259,7 @@ export const LESSON_05: LessonDef = {
           {
             id: 'c_either',
             text: 'Either can respond; a breaker or fuse may trip, or a GFCI / RCD where one is fitted',
-            why: 'Right. Different protections can operate on the same fault. Which one acts first depends on the devices and the fault.',
+            why: 'Right. More than one protection device can respond to the same fault. Which one acts first depends on the devices and the fault.',
           },
         ],
         correctId: 'c_either',
@@ -284,7 +284,7 @@ export const LESSON_05: LessonDef = {
         {
           id: 'c_instant',
           text: 'No fault of any kind has happened on that circuit, since every fault trips a breaker at once',
-          why: 'A leakage, or a missing ground, can be there without ever tripping a breaker.',
+          why: 'Leakage or a missing ground can be there without ever tripping a breaker.',
         },
       ],
       correctId: 'b_below_trip',
@@ -301,7 +301,7 @@ export const LESSON_05: LessonDef = {
         {
           id: 'c_investigate',
           text: 'Stop using that circuit’s loads and have the responsible person investigate the cause',
-          why: 'Right. A protective device that keeps operating is telling you something is wrong.',
+          why: 'Right. A breaker that keeps tripping is telling you something is wrong.',
         },
         {
           id: 'b_larger',
@@ -318,7 +318,7 @@ export const LESSON_05: LessonDef = {
         {
           id: 'c_out',
           text: 'No. Damaged equipment stays out of service until qualified repair or testing',
-          why: 'Right. Damage takes equipment out of service, and powering on does not bring it back.',
+          why: 'Right. Damaged equipment is taken out of service, even if it still turns on.',
         },
         {
           id: 'a_works',
@@ -328,7 +328,7 @@ export const LESSON_05: LessonDef = {
         {
           id: 'b_tape',
           text: 'Yes, after taping over the damaged part of the cord so that nothing is exposed',
-          why: 'Tape does not restore insulation or strength. Repairs are qualified-person work, and the amplifier stays out of service.',
+          why: 'Tape does not restore insulation or strength. Repairs are a job for a qualified person only, and the amplifier stays out of service.',
         },
       ],
       correctId: 'c_out',
@@ -336,7 +336,7 @@ export const LESSON_05: LessonDef = {
   ],
   checkUnit: 'l05_check',
   takeaway:
-    'Inspect before connecting, know which protection actually sees which fault, and stop when in doubt.',
+    'Inspect before connecting, know which protection responds to which fault, and stop when in doubt.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['Circuit Breaker', 'Fuse', 'GFCI', 'RCD', 'Ground Fault', 'Surge Protector', 'Cable Inspection'],
   details: [
@@ -344,14 +344,14 @@ export const LESSON_05: LessonDef = {
       title: 'What a receptacle tester can and cannot tell you',
       body: [
         'A plug-in receptacle tester lights a pattern for some common outlet wiring errors.',
-        'A “correct” pattern cannot prove a good protective earth, enough capacity, or the absence of every wiring fault; some miswiring shows the same lights as correct wiring. It does not replace a qualified person’s verification, and this lab teaches no live testing.',
+        'A “correct” pattern does not prove that the protective earth is good, that the circuit has enough capacity, or that the wiring has no faults. Some miswiring shows the same lights as correct wiring. The tester does not replace a check by a qualified person, and this lab teaches no live testing.',
       ],
     },
     {
       title: 'Stored energy',
       body: [
         'Some equipment, especially amplifiers, lighting and power supplies, has parts that can hold a charge after the plug is pulled.',
-        'That is one more reason equipment is never opened outside qualified service.',
+        'That is one more reason never to open equipment yourself. Leave that to a qualified service person.',
       ],
     },
     {
@@ -376,7 +376,7 @@ export const LESSON_05: LessonDef = {
     {
       id: 't_inspect',
       anchor: 'ge.05.inspect_cards',
-      says: 'Seven inspection cards from setting up a show. On each one, check the cord jacket, the plug pins, the connector body and the rating label.',
+      says: 'These seven inspection cards come from setting up a show. On each one, check the cord jacket, the plug pins, the connector body and the rating label.',
     },
     {
       id: 't_verdict',
@@ -386,7 +386,7 @@ export const LESSON_05: LessonDef = {
     {
       id: 't_match',
       anchor: 'ge.05.match_cards',
-      says: 'Four more cards each name a fault. Pick the protection device that answers it.',
+      says: 'Four more cards each name a fault. Pick the protection device that responds to it.',
     },
     {
       id: 't_checks',
@@ -410,7 +410,7 @@ export const LESSON_05: LessonDef = {
       anchor: ['ge.05.card_exposed'],
       do: 'On the card “Exposed conductors, still plugged in”, pick the verdict that fits.',
       notice: 'The strip is still plugged in, so nobody handles it. Everyone is kept clear until the responsible person has the power switched off.',
-      why: 'Damaged equipment that is still powered is never handled. Its power is switched off only by authorized means.',
+      why: 'Damaged equipment that is still powered is never handled. Only an authorized person switches its power off.',
       target: { control: 'l05_card_exposed', value: 'c_escalate' },
       showMe: false,
     },

@@ -8,7 +8,7 @@
  *  R5-CB-02  CRACKED JOINT label in its own band under the jacket, off the outline.
  *  R5-CS-01  exploded-cable and tester labels ≥ 9 pt inline.
  *  R5-CS-02  the TRS extension is TRS at both ends.
- *  R5-CS-03  "the SAME cable" keeps its etherCON shell at end b.
+ *  R5-CS-03  the etherCON cable into the wrong network keeps its shell at end b.
  *  R5-PB-01  faceplate cord clears the jack below by ≥ 9.87 from its centre.
  *  R5-PB-02  studio-bay cord clears the jack below by ≥ 13.03.
  *  R5-PB-03  the "S" label stays off the bushing / panel at every insertion.
@@ -16,6 +16,7 @@
  *  R5-CI-01  catwalk feed ends on the top box's rear input (x 247, y ≈ 96).
  *  R5-CI-02  catwalk card ×1.3 = drawn ×1.3.
  *  R5-CI-03  ins-11's receptacle at true scale (2.2 × 4).
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -87,7 +88,7 @@ const INSPECT = src('cableinstall/scenes/InspectScene.tsx');
 
 describe('R5-CB-01 bi-amp 2-pole lead: HF damage is conditional on the pinout', () => {
   it('names circuit 1 as the condition and sends the reader to the pinout', () => {
-    assert.match(L05, /A 2-pole lead engages circuit 1 only: one driver section plays, the other stays silent\. There is no crossover inside the cabinet, so if circuit 1 is the HF section, a full-range feed down that lead can damage it — check the pinout\./);
+    assert.match(L05, /A 2-pole lead engages circuit 1 only: one driver section plays, the other stays silent\. In bi-amp mode, no crossover inside the cabinet protects the drivers, so if circuit 1 is the high-frequency \(HF\) section, a full-range feed down that lead can damage it — check the pinout\./);
     assert.doesNotMatch(L05, /full-range amp channel, its HF section can be damaged/);
   });
 });
@@ -152,10 +153,10 @@ describe('R5-CS-02 / R5-CS-03 the cables are drawn as named', () => {
     assert.equal(c.a, 'trs_35');
     assert.equal(c.b, 'trs_35');
   });
-  it('"the SAME cable" keeps its etherCON shell at both ends', () => {
+  it('the etherCON cable into an office network keeps its etherCON shell at both ends', () => {
     const same = choice('s12_stagebox', 'd');
     const right = choice('s12_stagebox', 'a');
-    assert.match(same.name, /The SAME cable/);
+    assert.match(same.name, /^An etherCON cable into an office network switch$/);
     assert.equal(same.a, right.a);
     assert.equal(same.b, right.b);
     assert.equal(same.b, 'ethercon_style');

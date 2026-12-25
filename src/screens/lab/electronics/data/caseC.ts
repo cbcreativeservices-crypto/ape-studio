@@ -73,7 +73,7 @@ export const CASE_C: CaseDef = {
     'Each job brings an audio unit that a customer says is noisy. On the bench: the unit’s low-voltage DC supply section after its rectifier (the part that turns AC into DC), and the audio stage that this supply feeds.',
     'The customer’s cable is plugged into SIGNAL IN, and the source at its other end plays nothing, so anything you find at SIGNAL IN or OUTPUT is noise.',
     'This bench is a model: nothing on the wall-power side is modeled or probed, and every reading comes from the model.',
-    'SHOULD, beside each reading, is what a working unit reads at the same spot.',
+    'The SHOULD readout beside each reading shows what a working unit reads at the same spot.',
     'Read each job’s report for hazard clues first. A diagnosis counts only when the service record holds the readings behind it. There is no timer, and you can retake the case as often as you like.',
   ],
   figure: {
@@ -90,8 +90,8 @@ export const CASE_C: CaseDef = {
       'Triangle marked REF: 0 V, the circuit’s reference point, which is not the same thing as protective earth.',
       'CH1 and CLIP: the instrument’s probe on the chosen test point, and its reference clip, which stays on the 0 V line.',
       'Scope trace: the rail’s ripple with AC coupling, which removes the steady DC so only the ripple shows.',
-      'Spectrum: frequency runs across and level runs up. Each line standing above the noise floor is one frequency present at the test point; on a spectrum, a peak means one such line, not the top of a wave. Each line above the floor has a marked tip. The words above the graph name each line’s frequency, or, for a long run of lines, how many there are and the largest line’s level and frequency; lines under the floor are drawn dim. The level scale is in dB re 1 V: 0 dB is a line of 1 V RMS (root mean square), −20 dB one of 100 mV, −40 dB one of 10 mV. A line’s level is the RMS size of that one frequency, so the ripple’s largest line reads smaller than the ripple’s peak-to-peak size on SCOPE AC. In a long run, the lines toward the right sit too close together to tell apart at this size; PEAKS gives how many there are.',
-      'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB, the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.',
+      'Spectrum: frequency runs across and level runs up. Each line standing above the noise floor is one frequency present at the test point; on a spectrum, a peak means one such line, not the top of a wave. Each line above the floor has a marked tip. The words above the graph name each line’s frequency, or, for a long run of lines, how many there are and the largest line’s level and frequency; lines under the floor are drawn dim. The level scale is in dB re 1 V: 0 dB is a line of 1 V RMS (root mean square), −20 dB one of 100 mV, −40 dB one of 10 mV. A line’s level is the RMS size of that one frequency, so the ripple’s largest line reads smaller than the ripple’s peak-to-peak size on SCOPE AC. In a long run, the lines toward the right sit too close together to tell apart at this size; PEAKS shows how many there are.',
+      'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB. It shows the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.',
       'Light shading behind a line or a run of lines on the spectrum: the span that the blue words above the graph name.',
     ],
   },
@@ -103,7 +103,7 @@ export const CASE_C: CaseDef = {
       id: 'tool',
       label: 'TOOL',
       range: 'SCOPE AC / SPECTRUM',
-      note: 'SCOPE AC is the scope with AC coupling, which removes the steady DC and shows the ripple’s peak-to-peak size (from its lowest point to its highest). SPECTRUM shows which frequencies are present: frequency runs across and level runs up, and each line standing above the noise floor (the background every circuit has) is one frequency at the test point. On a spectrum, that line is called a peak. A line’s level is the RMS (root mean square) size of that one frequency, so the ripple’s largest line reads smaller than the ripple’s peak-to-peak size on SCOPE AC.',
+      note: 'SCOPE AC is the scope with AC coupling, which removes the steady DC and shows the ripple’s peak-to-peak size (from its lowest point to its highest). SPECTRUM shows which frequencies are present: frequency runs across and level runs up, and each line standing above the noise floor (the faint background noise every circuit has) is one frequency at the test point. On a spectrum, that line is called a peak. A line’s level is the RMS (root mean square) size of that one frequency, so the ripple’s largest line reads smaller than the ripple’s peak-to-peak size on SCOPE AC.',
     },
     {
       id: 'point',
@@ -118,9 +118,9 @@ export const CASE_C: CaseDef = {
     id: 'cc_hazard',
     title: 'Hazard check before any reading',
     details: [
-      'Read the customer’s report and look at the unit before any reading.',
+      'Read the customer’s report and look at the unit before you measure anything.',
       'Hazard clues: a cracked or missing cover, bare metal where a cover should be, smoke, a burning smell, or a shock or tingle from the case.',
-      'This bench measures only the low-voltage DC section after the rectifier and the audio stage, with the scope’s reference clip on REF. The wall-power section is never opened or probed here.',
+      'This bench measures only the audio stage and the low-voltage DC section after the rectifier, with the scope’s reference clip on REF. The wall-power section is never opened or probed here.',
       'What is the right call for this job?',
     ],
     choices: [
@@ -201,18 +201,18 @@ export const CASE_C: CaseDef = {
   actions: [
     {
       id: 'cc_act_cap',
-      text: 'With POWER off, replace the reservoir capacitor with one of the same capacitance and voltage rating, fitted the right way round. On a real unit this is work for a trained person.',
+      text: 'With POWER off, replace the reservoir capacitor with one of the same capacitance and voltage rating, fitted the right way around. On a real unit this is work for a trained person.',
       why: 'This fits a record where the rail ripple is far too large while the signal input is clean. A reservoir capacitor can hold its charge after the power is off, which is one reason real replacement is work for a trained person.',
     },
     {
       id: 'cc_act_trace',
       text: 'Trace and remove the interference at its source or in the input cable: replace nothing inside the unit.',
-      why: 'This fits a record where the rail ripple is normal and the unwanted peak is already at the signal input. The unit passes on what arrives at its input, so the cure is wherever the noise gets in, such as a nearby noisy device or a damaged cable.',
+      why: 'This fits a record where the rail ripple is normal and the unwanted peak is already at the signal input. The unit passes on what arrives at its input, so the repair is made where the noise starts or gets in, such as at a nearby noisy device or a damaged cable.',
     },
     {
       id: 'cc_act_stage',
-      text: 'With POWER off, replace the audio stage’s op-amp with one of the same type, fitted the right way round, then retest the signal at the output.',
-      why: 'This fits only a record where the rail and the signal input are clean and the output still is not. Changing a part the readings have not blamed is a guess, and the noise stays.',
+      text: 'With POWER off, replace the audio stage’s op-amp with one of the same type, fitted the right way around, then retest the signal at the output.',
+      why: 'This fits only a record where the rail and the signal input are clean and the output still is not. Changing a part that the readings do not point to is a guess, and the noise stays.',
     },
     {
       id: 'cc_act_none',
@@ -236,7 +236,7 @@ export const CASE_C: CaseDef = {
       actionId: 'cc_act_cap',
       verify: ['cc_rail', 'cc_out'],
       debrief:
-        'The customer heard hum at the output with nothing playing. The rail ripple read 854.5 mV peak to peak, against 95.31 mV for this unit when healthy, and the output spectrum showed 100 Hz and its multiples while the signal input was clean. A hum at 100 Hz or 120 Hz alone never proved the capacitor: the rail measurement did. With POWER off, the capacitor was replaced with one of the same capacitance and voltage rating, fitted the right way round, and a test of the removed capacitor showed it had dropped from 1000 µF to 100 µF. The rail ripple now reads 95.31 mV peak to peak, and the output spectrum shows no peaks above the noise floor.',
+        'The customer heard hum at the output with nothing playing. The rail ripple read 854.5 mV peak to peak, against 95.31 mV for this unit when healthy, and the output spectrum showed 100 Hz and its multiples while the signal input was clean. A hum at 100 Hz or 120 Hz alone does not prove a capacitor bad. Here the rail measurement was the proof. With POWER off, the capacitor was replaced with one of the same capacitance and voltage rating, fitted the right way around, and a test of the removed capacitor showed it had dropped from 1000 µF to 100 µF. The rail ripple now reads 95.31 mV peak to peak, and the output spectrum shows no peaks above the noise floor.',
     },
     {
       id: 'cc_job_2',
@@ -262,7 +262,7 @@ export const CASE_C: CaseDef = {
       actionId: 'cc_act_stop',
       verify: [],
       debrief:
-        'The customer reported hum and a cracked cover over the wall-power section with bare metal showing. A cracked cover with bare metal showing is a hazard clue, and it outranks the hum. You took no readings and opened nothing. The unit was labeled out of service and handed to a qualified technician, unplugged only where the plug could be reached without touching the unit. The hum waits until that technician has made the wall-power section whole again.',
+        'The customer reported hum and a cracked cover over the wall-power section with bare metal showing. A cracked cover with bare metal showing is a hazard clue, and it outranks the hum. You took no readings and opened nothing. You labeled the unit out of service and handed it to a qualified technician. A unit like this is unplugged only if the plug can be reached without touching the unit. Nobody looks for the cause of the hum until that technician has made the wall-power section safe.',
     },
   ],
   takeaway:

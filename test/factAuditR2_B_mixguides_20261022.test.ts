@@ -8,6 +8,7 @@
  * made in the guide files directly and are listed in the round's ledger
  * (`generated: true`) so the converter can mirror them.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -88,7 +89,7 @@ describe('fact audit R2 · mixing guides: fixed claims', () => {
 });
 
 describe('fact audit R2 · mixing guides: the ONE WHO hearing note (owner ruling 3)', () => {
-  const NOTE = 'WHO advises keeping audience exposure to no more than 100 dB LAeq over 15 minutes — protect your hearing.';
+  const NOTE = 'The World Health Organization (WHO) advises keeping audience exposure to no more than 100 dB LAeq, averaged over 15 minutes — protect your hearing.';
   it('is one shared constant, rendered under the live level', () => {
     const types = read('src/screens/lab/mixingGuides/data/types.ts');
     assert.ok(types.includes(`WHO_LIVE_LEVEL_NOTE =\n  '${NOTE}'`));
@@ -102,7 +103,7 @@ describe('fact audit R2 · mixing guides: the ONE WHO hearing note (owner ruling
   });
   it('is not copied into the guide files', () => {
     for (const f of readdirSync(join(ROOT, DIR))) {
-      assert.ok(!read(`${DIR}/${f}`).includes('WHO advises keeping audience'), `${f} carries its own copy of the WHO note`);
+      assert.ok(!/WHO\)? advises keeping audience/.test(read(`${DIR}/${f}`)), `${f} carries its own copy of the WHO note`);
     }
   });
 });

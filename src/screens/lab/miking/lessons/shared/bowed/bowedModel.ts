@@ -130,7 +130,7 @@ export function bowedModel(P: Posture, o: BowedModelOpts): InstrumentModel {
       id: 'bw.fingerboard',
       label: 'fingerboard',
       short: 'fingerboard',
-      role: 'The ebony board under the strings. The left hand stops the strings against it; its far end overhangs the top.',
+      role: 'The ebony board under the strings. The left hand presses the strings against it (players call this “stopping” a string). The end nearer the bridge hangs over the top of the body.',
       prov: ddProv(spec.fbEnd),
       clearance: clr,
       solid: cap(B({ x: st.handEndX, y: 0, z: fingerboardZ(spec, st.handEndX) - fbHalf(spec, st.handEndX) * 0.7 }), B({ x: st.nutX, y: 0, z: fingerboardZ(spec, st.nutX) - fbHalf(spec, st.nutX) * 0.7 }), fbHalf(spec, st.handEndX) * 0.75),
@@ -139,7 +139,7 @@ export function bowedModel(P: Posture, o: BowedModelOpts): InstrumentModel {
       id: 'bw.neck',
       label: 'neck, pegbox and scroll',
       short: 'scroll',
-      role: spec.id === 'bass' ? 'The neck carries the fingerboard; geared tuning machines in the pegbox tune the strings; the carved scroll ends it.' : 'The neck carries the fingerboard; the pegs in the pegbox tune the strings; the carved scroll ends it.',
+      role: spec.id === 'bass' ? 'The neck carries the fingerboard; geared tuning machines in the pegbox tune the strings; the neck ends in the carved scroll.' : 'The neck carries the fingerboard; the pegs in the pegbox tune the strings; the neck ends in the carved scroll.',
       prov: spec.overall.prov,
       clearance: clr,
       solid: cap(B({ x: st.neckX, y: 0, z: -fbHalf(spec, st.neckX) * 0.4 }), B({ x: st.scrollX - fbHalf(spec, st.nutX) * 0.9, y: 0, z: fingerboardZ(spec, st.nutX) - fbHalf(spec, st.nutX) * 1.4 }), fbHalf(spec, st.nutX) * 1.05),
@@ -208,7 +208,7 @@ export function bowedModel(P: Posture, o: BowedModelOpts): InstrumentModel {
       id: 'bw.bow',
       label: 'the bow’s path',
       short: 'bow path',
-      role: 'The bow crosses the strings both ways — its tip side reaches out when the frog is at the strings, and the frog side when the tip is — tilting to reach each string. Nothing may stand in this sweep.',
+      role: 'The bow crosses the strings in both directions and tilts to reach each string. When the frog (the end the player holds) is at the strings, the tip reaches far out; when the tip is at the strings, the frog does. Nothing may stand in this sweep.',
       moving: true,
       prov: ill(spec.bowHair ? 'bow hair sourced; the sweep ±25°, the stick’s thickness and the contact travel are drawing defaults' : 'bow length, the sweep ±25° and the contact travel are drawing defaults'),
       solid: { kind: 'fan', c: sweepC, axis: along, u: ax.y, v: ax.z, r: bowR, ang: 25 * D, halfW: halfAlong, round: 25, twoSided: true },
@@ -238,14 +238,14 @@ export function bowedModel(P: Posture, o: BowedModelOpts): InstrumentModel {
   // The bow arm: shoulder → elbow → hand, at three points of a stroke.
   const arm = o.right === 'bow' ? P.strokes : [{ hand: pl.handR, elbow: pl.elbowR }];
   arm.forEach((s, i) => {
-    parts.push({ id: `bw.armR${i}a`, label: o.right === 'bow' ? 'the bow arm' : 'the right arm', short: o.right === 'bow' ? 'bow arm' : 'arm', role: o.right === 'bow' ? 'The bow arm swings from the shoulder as the bow travels — from close to the body at the frog to out at arm’s length at the tip.' : 'The right arm reaches the strings from the player’s side.', moving: true, prov: PLAYER, listIn: i === 1 || o.right === 'pluck' ? undefined : [], solid: cap(pl.shoulderR, s.elbow, 55) });
+    parts.push({ id: `bw.armR${i}a`, label: o.right === 'bow' ? 'the bow arm' : 'the right arm', short: o.right === 'bow' ? 'bow arm' : 'arm', role: o.right === 'bow' ? 'The bow arm swings from the shoulder as the bow travels. It is close to the body when the frog is at the strings, and out at arm’s length when the tip is.' : 'The right arm reaches the strings from the player’s side.', moving: true, prov: PLAYER, listIn: i === 1 || o.right === 'pluck' ? undefined : [], solid: cap(pl.shoulderR, s.elbow, 55) });
     parts.push({ id: `bw.armR${i}b`, label: o.right === 'bow' ? 'the bow arm' : 'the right arm', short: o.right === 'bow' ? 'bow arm' : 'arm', role: 'The forearm and hand.', moving: true, prov: PLAYER, listIn: [], solid: cap(s.elbow, s.hand, 50) });
   });
   parts.push({
     id: 'bw.leftHand',
     label: 'the left hand’s path',
     short: 'left hand',
-    role: 'The left hand stops the strings anywhere along the fingerboard and shifts up and down it.',
+    role: 'The left hand presses the strings down anywhere along the fingerboard and shifts up and down it.',
     moving: true,
     prov: ill('env.bw.leftHand: the fingerboard, ±70 around the neck (proposal)'),
     solid: cap(B({ x: st.handEndX + 40, y: 0, z: fingerboardZ(spec, st.handEndX + 40) - 10 }), B({ x: st.nutX - 10, y: 0, z: fingerboardZ(spec, st.nutX) - 10 }), 70),
@@ -256,7 +256,7 @@ export function bowedModel(P: Posture, o: BowedModelOpts): InstrumentModel {
     id: 'bw.player',
     label: 'the player',
     short: 'player',
-    role: P.kind === 'seated' ? 'The cellist sits behind the instrument, its back against the chest, knees beside the lower bouts.' : P.kind === 'standing' ? 'Here the bassist stands behind the instrument, its back resting against the body.' : 'The player holds the instrument between the jaw and the shoulder, and moves with the music.',
+    role: P.kind === 'seated' ? 'The cellist sits behind the instrument, its back against the chest, knees beside the lower bouts.' : P.kind === 'standing' ? 'Here the bassist stands behind the instrument, and the back of the bass rests against the player’s body.' : 'The player holds the instrument between the jaw and the shoulder, and moves with the music.',
     prov: PLAYER,
     solid: cap(pl.pelvis, pl.neck, 150),
   });
@@ -296,7 +296,7 @@ export function bowedModel(P: Posture, o: BowedModelOpts): InstrumentModel {
     name: o.name,
     parts,
     regions: [
-      { id: 'r.contact', partId: 'bw.strings', label: o.right === 'bow' ? 'where the bow meets the strings' : 'where the fingers pluck', anchor: o.right === 'bow' ? A.contact : B({ x: 200, y: 0, z: stringZ(spec, 200) }), prov: ill('the contact drawn at the middle of its travel'), note: o.right === 'bow' ? 'The bow drives the string here: the rosin and hair noise — the bow’s articulation — starts here.' : 'The fingers set the strings moving here: the pluck’s attack starts here.' },
+      { id: 'r.contact', partId: 'bw.strings', label: o.right === 'bow' ? 'where the bow meets the strings' : 'where the fingers pluck', anchor: o.right === 'bow' ? A.contact : B({ x: 200, y: 0, z: stringZ(spec, 200) }), prov: ill('the contact drawn at the middle of its travel'), note: o.right === 'bow' ? 'The bow drives the string here, so the noise of the rosin and the bow hair starts here too. That noise is part of the bow’s articulation (how clearly each note begins).' : 'The fingers set the strings moving here: the pluck’s attack starts here.' },
       { id: 'r.bridge', partId: 'bw.bridge', label: 'the bridge', anchor: A.bridgeTop, prov: ill('the bridge’s top'), note: 'The strings rock the bridge, and the bridge drives the top.' },
       { id: 'r.top', partId: 'bw.body', label: 'the top and back', anchor: A.topCentre, prov: sizeProv, note: 'The top and back plates radiate most of the sound, each part differently at each pitch.' },
       { id: 'r.fhole', partId: 'bw.fholes', label: 'the f-holes', anchor: A.fholeT, prov: ill('the treble f-hole’s middle'), note: 'The air inside breathes in and out through the f-holes, strongest in the low notes.' },

@@ -22,7 +22,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Worship music exists to help a gathered congregation sing, pray and respond together; CCM recordings carry that into car stereos, earbuds and Christian radio. In a service, the band is a guide and the congregation is the real choir, so the engineer serves participation more than performance. People expect every lyric to be clear, a bridge that lifts as it repeats, and space in quiet moments of prayer. Worshipers notice at once when it is too loud to hear themselves sing, when the lead is unintelligible, when a click or count-in leaks into the house, when feedback breaks a quiet moment, or when transitions between songs and speaking are abrupt."
+      "text": "Worship music exists to help a gathered congregation sing, pray and respond together; contemporary Christian music (CCM) recordings carry that experience into car stereos, earbuds and Christian radio. In a service, the band is a guide and the congregation is the real choir, so for the engineer, helping people sing matters more than showing off the band. People expect every lyric to be clear, a bridge that lifts as it repeats, and space in quiet moments of prayer. Worshipers notice at once when it is too loud to hear themselves sing, when the lead is unintelligible, when a click or count-in leaks into the house, when feedback breaks a quiet moment, or when transitions between songs and speaking are abrupt."
     }
   ],
   "instruments": [
@@ -53,7 +53,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Tracks:",
-      "text": "a playback app or DAW supplying click, spoken guide cues, pads, strings, synths, percussion and extra BGVs.",
+      "text": "a playback app or DAW supplying click, spoken guide cues, pads, strings, synths, percussion and extra backing vocals (BGVs).",
       "bullet": true
     }
   ],
@@ -64,7 +64,7 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Worship is arranged around large macro-dynamics: a stripped bridge to a full final chorus can span 10–15 dB of perceived level. Preserve this — the build is the emotional and spiritual point — but cap the top so the loudest chorus still lets people hear their own voices. Start lower than you think, ramp through walk-in and the build, and drop back for prayer and speaking. Ride the mix by section rather than compressing it flat; sub rides on the build and BGV pushes in the big chorus sell the moment."
+      "text": "Worship is arranged around large macro-dynamics: the climb from a stripped-down bridge to a full final chorus can span 10–15 dB of perceived level. Preserve this — the build is the emotional and spiritual point — but cap the top so the loudest chorus still lets people hear their own voices. Start lower than you think you need to, raise the level gradually as people walk in and as the songs build, and drop back for prayer and speaking. Ride the mix by section rather than compressing it flat; bringing up the sub during the build and the BGVs in the big chorus gives the moment its power."
     }
   ],
   "balance": [
@@ -78,7 +78,7 @@ export const GUIDE: MixingGuide = {
         "source": "Lead vocal",
         "cut": "HPF 100–120 Hz; −2–3 dB at 250–500 Hz; −2 dB at 4–5 kHz if harsh",
         "boost": "+2 dB at 2.5–3.5 kHz (intelligibility); +1–2 dB shelf at 10 kHz (air)",
-        "notes": "Clear words are non-negotiable; watch feedback rings in quiet sets"
+        "notes": "Clear words matter most; watch for feedback ringing in quiet sets"
       },
       {
         "source": "BGVs",
@@ -132,7 +132,7 @@ export const GUIDE: MixingGuide = {
         "source": "Keys / pads",
         "cut": "HPF 150–250 Hz (pads); −2–3 dB at 300–500 Hz",
         "boost": "Gentle shelf at 8–10 kHz on piano",
-        "notes": "Pads should fill, never mask the vocal"
+        "notes": "Pads should fill space but never mask the vocal"
       }
     ],
     "notes": [
@@ -158,7 +158,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10 ms / auto",
         "gainReduction": "4–6 dB",
-        "notes": "Glue the block, ride the group fader"
+        "notes": "Glues the backing vocals together; ride the group fader"
       },
       {
         "source": "Kick",
@@ -174,7 +174,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "10–20 ms / 100 ms",
         "gainReduction": "3–6 dB",
-        "notes": "Volunteer players vary — even it out"
+        "notes": "Volunteer players vary in level; compression evens that out"
       },
       {
         "source": "Acoustic guitar",
@@ -211,7 +211,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Group processing (vocals, band, tracks) simplifies volunteer mixing and adds glue. De-ess vocals at 5–8 kHz for 2–4 dB. Gate toms gently live (or leave them open on electronic kits). On the stream bus, add a final true-peak limiter with a −1 dBTP ceiling."
+        "text": "Group processing (vocals, band, tracks) simplifies volunteer mixing and adds glue. De-ess vocals at 5–8 kHz for 2–4 dB. In live services, gate the toms gently (or leave them open on electronic kits). On the stream bus, add a final true-peak limiter with a −1 dBTP ceiling."
       }
     ]
   },
@@ -245,7 +245,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Short room",
         "appliedTo": "Drums, acoustic",
         "setting": "0.6–1 s",
-        "amount": "Subtle; cohesion"
+        "amount": "Subtle; ties the parts together"
       },
       {
         "effect": "Speaking mic",
@@ -262,7 +262,7 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The worship leader’s vocal is the conductor of the congregation: it must be clear, warm and confident, sounding about 2–4 dB above the band, but not so dominant that the room listens instead of sings. Lyrics on screens help, yet intelligibility at 2–4 kHz still matters most. BGVs act as a choir pad, often tight unison or thirds; keep them compressed and slightly below and behind the lead, and lift the group in big choruses. Watch the leader for spontaneous singing and spoken moments mid-song. Pitch correction live is increasingly common on large stages and sparing at most churches; on records, CCM uses tight pop-style tuning while live worship albums keep more natural tuning. Live mics are usually rugged dynamics or handheld condensers. For in-ears, give the leader a flat, clear vocal with little reverb and light compression so they do not over-sing, plus ambient or crowd mics so they hear the congregation."
+      "text": "The worship leader’s vocal is the conductor of the congregation: it must be clear, warm and confident, sounding about 2–4 dB above the band, but not so dominant that the room listens instead of singing. Lyrics on screens help, yet intelligibility at 2–4 kHz still matters most. BGVs act as a choir pad, often tight unison or thirds; keep them compressed and slightly below and behind the lead, and lift the group in big choruses. Watch the leader for spontaneous singing and spoken moments mid-song. Live pitch correction is increasingly common on large stages but used sparingly at most churches; on records, CCM uses tight pop-style tuning while live worship albums keep more natural tuning. Live mics are usually rugged dynamics or handheld condensers. For in-ears, give the leader a flat, clear vocal with little reverb and light compression so they do not over-sing, plus ambient or crowd mics so they hear the congregation."
     }
   ],
   "loudness": [
@@ -284,12 +284,12 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Low end",
-        "live": "Sub rides for builds; synth bass from tracks needs careful level",
+        "live": "Sub rides for builds; synth bass from tracks needs careful level control",
         "studio": "Tightly carved kick, bass guitar and synth bass; sidechain common"
       },
       {
         "area": "Vocals",
-        "live": "Gain-before-feedback limits EQ; quiet sets ring easily",
+        "live": "Feedback risk limits how much you can boost; quiet sets ring easily",
         "studio": "Comped, tuned, doubled, heavily processed"
       },
       {
@@ -305,7 +305,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Stream / broadcast",
         "live": "Separate post-fader bus or matrix with more band, more crowd, less vocal than the room mix",
-        "studio": "Not applicable; mastered deliverables"
+        "studio": "Not applicable; studio work ends in mastered files"
       },
       {
         "area": "Loudness",
@@ -325,11 +325,11 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Keep stage volume low: drum shields, IEMs, amps offstage or modelers. Stage wash is the enemy of clarity in reflective sanctuaries.",
+      "text": "Keep stage volume low: drum shields, IEMs, amps offstage or modelers. In a reflective sanctuary, sound spilling off the stage blurs the mix.",
       "bullet": true
     },
     {
-      "text": "Use groups, scenes and a written gain chart so volunteers can recover quickly.",
+      "text": "Use groups, scenes and a written gain chart so volunteers can recover quickly from a mistake.",
       "bullet": true
     },
     {

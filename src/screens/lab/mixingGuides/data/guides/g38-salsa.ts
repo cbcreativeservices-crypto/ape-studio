@@ -23,16 +23,16 @@ export const GUIDE: MixingGuide = {
   "title": "Salsa",
   "expects": "Audiences expect brassy excitement, a crisp percussive piano, a bass felt in the hips, and a sonero (lead improvising singer) whose inspiraciones (improvised sung lines) come through clearly, word by word.",
   "glance": {
-    "origin": "New York City, mid-1960s–1970s (Fania era), rooted in Cuban son montuno (Cuban son built on a vamp), mambo (1940s–50s Cuban big-band dance style) and guaracha (fast, playful Cuban song style) with Puerto Rican players and arrangers; later centers in Puerto Rico, Colombia (Cali), Venezuela and Miami. Salsa romántica (smooth romantic salsa) from the mid-1980s",
+    "origin": "New York City, mid-1960s–1970s (Fania era), rooted in Cuban son montuno (Cuban son built on a short repeating pattern), mambo (1940s–50s Cuban big-band dance style) and guaracha (fast, playful Cuban song style) with Puerto Rican players and arrangers; later centers in Puerto Rico, Colombia (Cali), Venezuela and Miami. Salsa romántica (smooth romantic salsa) from the mid-1980s",
     "tempo": "About 160–220 BPM counted in quarter notes (felt in cut time, roughly 80–110); romántica sits at the slower end; descargas (jam sessions) and Cali-style tunes push past 220",
-    "ensemble": "10–16 piece orquesta (dance orchestra): piano, baby bass, timbales (two metal-shelled drums with cymbal and cowbells), congas, bongó (small pair of hand drums; the player doubles on campana, the hand-held cowbell), 2–3 trumpets, 2–3 trombones (sometimes sax), lead singer (sonero) plus 2–4 coro (vocal chorus) singers",
-    "priority": "The rhythm-section lock of piano montuno (the piano's repeating syncopated pattern), bass tumbao (the bass's repeating rhythm pattern), congas and bells, with the sonero (lead improvising singer) and coro clearly on top",
+    "ensemble": "10–16-piece orquesta (dance orchestra): piano, baby bass, timbales (two metal-shelled drums with a cymbal and cowbells), congas, bongó (small pair of hand drums; the player doubles on campana, the hand-held cowbell), 2–3 trumpets, 2–3 trombones (sometimes sax), lead singer (sonero) plus 2–4 coro (vocal chorus) singers",
+    "priority": "A tight lock between piano montuno (the piano's repeating syncopated pattern), bass tumbao (the bass's repeating rhythm pattern), congas and bells, with the sonero (lead improvising singer) and coro (vocal chorus) clearly on top",
     "liveSpl": "94–100 dBA LAeq,15min in dance halls; 98–102 dBA at festivals and arenas; about 108–115 dBC LCeq",
     "studioLoudness": "Modern masters commonly −10 to −8 LUFS-I (classic Fania reissues around −13 to −10); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Salsa is first of all dance music: couples at clubs, socials and festivals lock to the clave (the 2-bar rhythm key) and to the bass and conga accents that mark the step, on 1 (LA style) or on 2 (New York style, which follows the conga tumbao, the conga's repeating pattern). It is also a music of Latino identity and pride, from barrio (neighborhood) storytelling and social commentary (salsa dura) to love songs (romántica). Audiences expect brassy excitement, a crisp percussive piano, a bass felt in the hips, and a sonero (lead improvising singer) whose inspiraciones (improvised sung lines) come through clearly, word by word. Dancers notice at once when the cowbell vanishes, the piano montuno (the piano's repeating syncopated pattern) disappears under the horns, the coro (vocal chorus) is buried, the bass is boomy and late-sounding, or the mix is muddied by long reverb that blurs the clave."
+      "text": "Salsa is first of all dance music: couples at clubs, socials and festivals lock to the clave (the 2-bar rhythm that guides the groove) and to the bass and conga accents that mark the step, on 1 (LA style) or on 2 (New York style, which follows the conga tumbao, the conga's repeating pattern). It is also a music of Latino identity and pride, from barrio (neighborhood) storytelling and social commentary (salsa dura, the hard-hitting, horn-heavy style) to love songs (romántica). Audiences expect brassy excitement, a crisp percussive piano, a bass felt in the hips, and a sonero (lead improvising singer) whose inspiraciones (improvised sung lines) come through clearly, word by word. Dancers notice at once when the cowbell vanishes, the piano montuno (the piano's repeating syncopated pattern) disappears under the horns, the coro (vocal chorus) is buried, the bass is boomy and late-sounding, or the mix is muddied by long reverb that blurs the clave."
     }
   ],
   "instruments": [
@@ -43,17 +43,17 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Bass:",
-      "text": "baby bass (electric upright), upright or electric bass, playing the anticipated tumbao (the bass's repeating rhythm pattern).",
+      "text": "baby bass (electric upright), upright or electric bass, playing the tumbao (the bass's repeating rhythm pattern, with notes that land ahead of the beat).",
       "bullet": true
     },
     {
       "label": "Timbales:",
-      "text": "two shell drums, cymbal, one or two cowbells and cáscara (playing on the shells).",
+      "text": "two metal-shelled drums, cymbal, one or two cowbells and cáscara (playing on the shells).",
       "bullet": true
     },
     {
       "label": "Congas:",
-      "text": "two or three drums (quinto, highest; conga, middle; tumba, lowest) with open tones, slaps and the ponche (on beat 4) accent.",
+      "text": "two or three drums (quinto, highest; conga, middle; tumba, lowest) with open tones, slaps and the ponche accent (on beat 4).",
       "bullet": true
     },
     {
@@ -79,17 +79,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Common layout: percussion across the back, piano on one side, bass near the congas, horns opposite the piano, coro (vocal chorus) front, sonero (lead improvising singer) center. Songs follow the son montuno (Cuban son built on a vamp) model: an introduction (often horn-led), the verse sung by the lead, then the montuno, a call-and-response section where the coro repeats a refrain and the sonero improvises between lines. Inside it come mambo and moña sections (layered horn riffs in counterpoint), percussion breaks, the bongó-to-bell (hand drums to cowbell) switch and often a push in tempo. Piano and bass mostly hold guajeo (the piano's repeating pattern) and tumbao (the bass's repeating rhythm pattern), though the piano often switches to doubling the bass; congas and bells mark the pulse; horns punctuate and take over in the mambos (horn-led instrumental sections). The final section is the loudest and busiest."
+      "text": "Common layout: percussion across the back, piano on one side, bass near the congas, horns opposite the piano, coro (vocal chorus) front, sonero (lead improvising singer) center. Songs follow the son montuno (Cuban son built on a short repeating pattern) model: an introduction (often horn-led), the verse sung by the lead, then the montuno, a call-and-response section where the coro repeats a refrain and the sonero improvises between lines. Inside it come mambo and moña sections (layered horn riffs in counterpoint), percussion breaks, the bongó-to-bell (hand drums to cowbell) switch and often a push in tempo. Piano and bass mostly hold guajeo (the piano's repeating pattern) and tumbao (the bass's repeating rhythm pattern), though the piano often switches to doubling the bass; congas and bells mark the pulse; horns punctuate and take over in the mambos (horn-led instrumental sections). The final section is the loudest and busiest."
     }
   ],
   "dynamics": [
     {
-      "text": "Salsa has moderate macro-dynamics: verse to mambo (horn-led instrumental section) is often 6–10 dB in the room, with horn hits and timbal (the timbales) fills producing sharp transient peaks well above the average. The excitement comes from those attacks (horn stabs, rimshots, slaps, bell), so preserve transients and control level with rides and gentle compression rather than heavy squashing. Leave 4–6 dB of FOH headroom for the final mambo. Romántica (smooth romantic salsa) is smoother and more even; dura (hard-hitting, horn-heavy salsa) tolerates rawer punch."
+      "text": "Salsa has moderate macro-dynamics (level changes from section to section): verse to mambo (horn-led instrumental section) is often 6–10 dB in the room, with horn hits and timbales fills producing sharp transient peaks well above the average. The excitement comes from those attacks (horn stabs, rimshots, slaps, bell), so preserve transients and control level with rides and gentle compression rather than heavy squashing. Leave 4–6 dB of FOH headroom for the final mambo. Romántica (smooth romantic salsa) is smoother and more even; dura (hard-hitting, horn-heavy salsa) can take a rawer, punchier sound."
     }
   ],
   "balance": [
     {
-      "text": "Typical hierarchy, loudest to quietest: lead vocal, coro (vocal chorus; close behind, sometimes nearly equal in the montuno, the call-and-response section), bass, piano, horns (pushed up in intros and in the mambos, the horn-led instrumental sections), congas, timbales (two metal-shelled drums with cymbal and cowbells) and bell, bongó (small pair of hand drums), güiro (scraped gourd) and maracas, effects. The cowbell is often surprisingly loud, near vocal level in the montuno. There is often no kick drum: the bass, the piano’s left hand and the tumba (the lowest conga) carry the low end. The piano often switches from its montuno to doubling the bass in octaves or unison, so let bass and piano share roughly 50–200 Hz as one full line, and keep the tumba’s body around 100–200 Hz from masking them; with no kick, sub content is moderate, but the bass and the piano both belong in it. Lead vocal, bass and clave (wooden sticks)/maracas center. A common studio image (audience view): timbales slightly left with the high shell left, congas near center with the drums spread a little, bongó and bell to the right, piano either narrow mono slightly off-center or wide stereo, trombones spread, trumpets nearer center, coro spread wide in a stereo pair. Live, keep panning minimal; experienced salsa FOH engineers separate parts with mic choice and EQ rather than panning."
+      "text": "Typical hierarchy, loudest to quietest: lead vocal, coro (vocal chorus; close behind, sometimes nearly equal in the montuno, the call-and-response section), bass, piano, horns (pushed up in intros and in the mambos, the horn-led instrumental sections), congas, timbales (two metal-shelled drums with a cymbal and cowbells) and bell, bongó (small pair of hand drums), güiro (scraped gourd) and maracas, effects. The cowbell is often surprisingly loud, near vocal level in the montuno. There is often no kick drum: the bass, the piano’s left hand and the tumba (the lowest conga) carry the low end. The piano often switches from its montuno to doubling the bass in octaves or unison, so let bass and piano share roughly 50–200 Hz as one full line, and keep the tumba’s body around 100–200 Hz from masking them; with no kick, sub content is moderate, but the bass and the piano both belong in it. Lead vocal, bass, clave (wooden sticks) and maracas sit center. A common studio image (audience view): timbales slightly left (the higher-pitched drum on the left), congas near center with the drums spread a little, bongó and bell to the right, piano either in mono slightly off-center or in wide stereo, trombones spread, trumpets nearer center, coro spread wide in a stereo pair. Live, keep panning minimal; experienced salsa FOH engineers separate parts with mic choice and EQ rather than panning."
     }
   ],
   "eq": {
@@ -202,7 +202,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1",
         "attackRelease": "10–20 ms / 80 ms",
         "gainReduction": "2–3 dB",
-        "notes": "Too much flattens the montuno’s (piano pattern’s) accents"
+        "notes": "Too much flattens the accents of the montuno (piano pattern)"
       },
       {
         "source": "Congas",
@@ -218,7 +218,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "10–20 ms / 80 ms",
         "gainReduction": "2–4 dB on fills",
-        "notes": "Rides or a dynamic EQ around 2–4 kHz tame rimshot peaks"
+        "notes": "Fader rides or a dynamic EQ around 2–4 kHz tame rimshot peaks"
       },
       {
         "source": "Horn buses (trumpets, trombones separate)",
@@ -278,7 +278,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Keep the rhythm section dry and put the space on horns and vocals; long reverb on congas or piano blurs the clave (the 2-bar rhythm key)."
+        "text": "Keep the rhythm section dry and put the space on horns and vocals; long reverb on congas or piano blurs the clave (the 2-bar rhythm that guides the groove)."
       }
     ]
   },
@@ -290,11 +290,11 @@ export const GUIDE: MixingGuide = {
   "loudness": [
     {
       "label": "Live:",
-      "text": "Salsa clubs and dance halls typically run 94–100 dBA LAeq,15min at FOH, festivals and arenas 98–102 dBA, with C-weighted LCeq around 108–115 dBC. Because there is usually no kick and the low end is bass, piano and tumba (the lowest conga), sub energy is moderate; a C-minus-A gap of more than about 15–18 dB suggests too much sub for this style. Hard-floored halls get harsh fast at 2–4 kHz. NIOSH advises no more than about 15 minutes a day at 100 dBA, so long dance nights favor the lower end of the range."
+      "text": "Salsa clubs and dance halls typically run 94–100 dBA LAeq,15min at FOH, festivals and arenas 98–102 dBA, with C-weighted LCeq around 108–115 dBC. Because there is usually no kick and the low end is bass, piano and tumba (the lowest conga), sub energy is moderate; a dBC reading more than about 15–18 dB above the dBA reading suggests too much sub for this style. Hard-floored halls get harsh fast at 2–4 kHz. NIOSH advises no more than about 15 minutes a day at 100 dBA, so stay at the lower end of the range on long dance nights."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Contemporary salsa masters usually land at −10 to −8 LUFS-I with true peak at −1 dBTP (−2 dBTP if louder than −14 LUFS). Fania-era reissues sit around −13 to −10 LUFS-I. Most streaming services normalize to about −14 LUFS, some to −16, so very loud masters gain nothing and lose horn and percussion snap. A PLR of 10–13 dB (about −12 to −15 LUFS-I at −2 dBTP, quieter than contemporary masters) and a loudness range of 5–8 LU keep transients and mambo (horn-led instrumental section) lift alive."
+      "text": "Contemporary salsa masters usually land at −10 to −8 LUFS-I with true peak at −2 dBTP for masters louder than −14 LUFS (−1 dBTP is enough for quieter masters). Fania-era reissues sit around −13 to −10 LUFS-I. Most streaming services normalize to about −14 LUFS, some to −16, so very loud masters gain nothing and lose horn and percussion snap. A PLR of 10–13 dB (about −12 to −15 LUFS-I at −2 dBTP, quieter than contemporary masters) and a loudness range of 5–8 LU keep the transients alive, along with the lift of the mambo (horn-led instrumental section)."
     }
   ],
   "liveStudio": {
@@ -311,22 +311,22 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Percussion",
-        "live": "Few mics per player; bleed is the “room”; minimal panning",
-        "studio": "Multiple mics per drum (top/under timbales, the metal-shelled drums), detailed panning"
+        "live": "Few mics per player; bleed takes the place of room mics; minimal panning",
+        "studio": "Multiple mics per drum (such as over and under the metal-shelled timbales), detailed panning"
       },
       {
         "area": "Horns",
-        "live": "Section mics or one per player; sub-bus compression; watch harshness",
+        "live": "Section mics or one per player; sub-bus compression; watch for harshness",
         "studio": "Separate buses for trumpets and trombones, more reverb and stereo width"
       },
       {
         "area": "Vocals",
-        "live": "Gain before feedback limits EQ; coro (vocal chorus) mics pick up shakers",
+        "live": "Feedback risk limits how much you can boost with EQ; coro (vocal chorus) mics pick up shakers",
         "studio": "Comping, doubles, detailed rides, more polish in romántica (smooth romantic salsa)"
       },
       {
         "area": "Effects",
-        "live": "One plate, one hall, tapped delay",
+        "live": "One plate, one hall, one tap-tempo delay",
         "studio": "Several reverbs and delays automated by section"
       },
       {
@@ -347,7 +347,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t bury the piano under brass or the coro under the lead; both are structural.",
+      "text": "Don’t bury the piano under brass or the coro under the lead; the song is built on both.",
       "bullet": true
     },
     {
@@ -360,7 +360,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Avoid fast attacks and gates on hand percussion; transients are the groove.",
+      "text": "Avoid fast attacks and gates on hand percussion; they weaken the sharp hits that make the groove.",
       "bullet": true
     },
     {

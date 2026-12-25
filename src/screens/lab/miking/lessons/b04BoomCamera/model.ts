@@ -59,7 +59,7 @@ const ABOVE: VoiceZoneSpec = {
   mount: 'clip',
   variants: ['close', 'live'],
   start: { d: near(BOOM_ABOVE.d), deg: 45, spread: 12, at: 'mouth' },
-  tendency: 'A natural voice with some of the room, no clothing noise — and it needs re-aiming as the talker turns. A wider shot pushes it farther away: more room against the voice.',
+  tendency: 'A natural voice with some of the room, and no clothing noise. The mic needs re-aiming as the talker turns, and a wider shot pushes it farther away, so it hears more of the room and less of the voice.',
   checks: ['The top of every frame: no mic, pole or shadow in the picture', 'Head turns: the mic re-aimed with the talker', 'What its axis points at past the talker: a hard floor, a window'],
 };
 
@@ -81,7 +81,7 @@ const COMPACT: VoiceZoneSpec = {
 const BELOW: VoiceZoneSpec = {
   id: 'b4.below',
   label: 'Below the frame, aimed up at the mouth',
-  band: `When the top of the picture, the light or the set blocks overhead, an idea to try: the mic below the bottom of the frame, about 15 cm clear of it, aimed up at the mouth — here its capsule about ${cm(BOOM_BELOW.d)} cm away.`,
+  band: `When the top of the picture, the light or the set blocks the space overhead, here is an idea to try: put the mic below the bottom of the frame, about 15 cm clear of it, aimed up at the mouth. Here its capsule is about ${cm(BOOM_BELOW.d)} cm from the lips.`,
   kind: 'sourced',
   src: 'R-BOOM',
   quote: 'boom from above, or below if absolutely necessary',
@@ -99,8 +99,8 @@ const BELOW: VoiceZoneSpec = {
 
 const SIDE: VoiceZoneSpec = {
   id: 'b4.side',
-  label: 'Beside the frame — a conditional start',
-  band: `Only when the shot and the blocking leave no better place: beside the frame at about mouth height, about 15 cm clear of its edge, aimed at the mouth — here its capsule about ${cm(BOOM_SIDE.d)} cm away. Audition it; do not assume it.`,
+  label: 'Beside the frame — only if needed',
+  band: `Use this only when the shot and the blocking (where people stand and move) leave no better place: put the mic beside the frame at about mouth height, about 15 cm clear of its edge, aimed at the mouth. Here its capsule is about ${cm(BOOM_SIDE.d)} cm from the lips. Listen to it before you rely on it.`,
   kind: 'sourced',
   src: 'S-SHOTGUN',
   quote: 'slightly above, below, or to the side of the sound source',
@@ -112,14 +112,14 @@ const SIDE: VoiceZoneSpec = {
   mount: 'clip',
   variant: 'close',
   start: { d: near(BOOM_SIDE.d), deg: 70, spread: 12, at: 'mouth' },
-  tendency: 'It can hear more of the room around at head height, and a turn away from it loses the voice fast. Sometimes the only place the picture allows.',
-  checks: ['A turn toward it and away from it', 'What lies behind the talker along its axis', 'The edge of the frame on that side'],
+  tendency: 'It can hear more of the room at head height, and it loses the voice fast when the talker turns away. Sometimes it is the only place the picture allows.',
+  checks: ['A turn toward it and away from it', 'What lies behind the talker along the mic’s axis', 'The edge of the frame on that side'],
 };
 
 const LAVZ: VoiceZoneSpec = {
   id: 'b4.lav',
   label: 'A lav on the chest — a safety track to compare',
-  band: 'For a safety track, with the talker’s agreement: a lav clipped over the middle of the chest, about 12–25 cm from the lips, on its own channel — compared with the boom, never summed with it by default.',
+  band: 'For a safety track, with the talker’s agreement: a lav clipped over the middle of the chest, about 12–25 cm from the lips, on its own channel. Compare it with the boom, but do not sum the two out of habit.',
   kind: 'sourced',
   src: LAV_BAND.src,
   quote: LAV_BAND.quote,
@@ -132,7 +132,7 @@ const LAVZ: VoiceZoneSpec = {
   mount: 'clip',
   start: { d: [Math.hypot(LAV.at.x, LAV.at.y)], deg: 85, spread: 2, at: 'mouth' },
   noDraw: true,
-  tendency: 'A closer, drier voice from below the chin, with the clothes — a different perspective from the boom. Kept on its own track, it is a fallback; summed with the boom, the two arrival times comb.',
+  tendency: 'A closer, drier voice from below the chin, with some clothing noise — a different perspective from the boom. Kept on its own track, it is a fallback. When it is summed with the boom, some frequencies cancel (comb filtering).',
   checks: ['Each track alone, then any sum in mono', 'Rubbing and the cable', 'Which one the program uses'],
 };
 
@@ -153,7 +153,7 @@ function camZone(id: string, label: string, variant: 'close' | 'wide' | 'live', 
     aim: { maxOffAxis: 15, prov: ill('aimed at the talker within 15° (the lab’s tolerance)') },
     requires: { ...(variants ? { variants } : { variant }), micTypeIds: ['camMic'], mount: 'clip' },
     start: { p, ...aimOf(sub(LIP, p)) },
-    tendency: 'The voice from where the camera stands: far more of the room and the noise, and the voice weaker against them. Pointing it does not bring the voice closer — moving the camera back takes the mic back too.',
+    tendency: 'The voice from where the camera stands: far more of the room and the noise, and the voice weaker against them. Pointing it at the talker does not bring the voice closer, and moving the camera back takes the mic back too.',
     checks: ['Intelligibility against the boom at matched loudness', 'Camera motors, the zoom, the operator’s hands', 'The camera’s automatic gain: set it by hand where you can'],
   };
 }
@@ -164,8 +164,8 @@ export const B04_ZONES: DocumentedZone[] = [
   atPlace(COMPACT, BOOM_ABOVE.tip),
   atPlace(BELOW, BOOM_BELOW.p),
   atPlace(SIDE, BOOM_SIDE.p),
-  camZone('b4.cam', 'On the camera — as far away as the camera is', 'close', ['close', 'live'], CAMMIC_CLOSE.p, `For a reference or a backup track: a short shotgun on the camera’s shoe, aimed at the talker — about ${(Math.hypot(CAMMIC_CLOSE.p.x, CAMMIC_CLOSE.p.y) / 1000).toFixed(1)} m from the lips here; move the camera back and it goes back too.`),
+  camZone('b4.cam', 'On the camera — as far away as the camera is', 'close', ['close', 'live'], CAMMIC_CLOSE.p, `For a reference or a backup track: a short shotgun on the camera’s shoe, aimed at the talker — about ${(Math.hypot(CAMMIC_CLOSE.p.x, CAMMIC_CLOSE.p.y) / 1000).toFixed(1)} m from the lips here. Move the camera back and the mic goes back too.`),
   atPlace(LAVZ, LAV.at),
-  atPlace({ ...ABOVE, id: 'b4.above.wide', label: 'Above the wider frame, aimed at the mouth', band: `In the wider shot the frame’s top is higher: as close as it allows, the mic about 15 cm above it and a little in front, aimed at the mouth — its capsule about ${cm(BOOM_WIDE.d)} cm from the lips, farther than in the close shot.`, variants: undefined, variant: 'wide', start: { d: near(BOOM_WIDE.d), deg: 45, spread: 12, at: 'mouth' } }, BOOM_WIDE.p),
-  camZone('b4.cam.wide', 'On the camera, moved back for the wider shot', 'wide', null, CAMMIC_WIDE.p, `The camera moved back for the wider shot, and its mic went with it — about ${(Math.hypot(CAMMIC_WIDE.p.x, CAMMIC_WIDE.p.y) / 1000).toFixed(1)} m from the lips now: more room and noise against the voice than before.`),
+  atPlace({ ...ABOVE, id: 'b4.above.wide', label: 'Above the wider frame, aimed at the mouth', band: `In the wider shot the frame’s top is higher. Start with the mic as close as the frame allows, about 15 cm above its top edge and a little in front, aimed at the mouth. Its capsule is about ${cm(BOOM_WIDE.d)} cm from the lips, farther than in the close shot.`, variants: undefined, variant: 'wide', start: { d: near(BOOM_WIDE.d), deg: 45, spread: 12, at: 'mouth' } }, BOOM_WIDE.p),
+  camZone('b4.cam.wide', 'On the camera, moved back for the wider shot', 'wide', null, CAMMIC_WIDE.p, `The camera moved back for the wider shot, and its mic went with it — about ${(Math.hypot(CAMMIC_WIDE.p.x, CAMMIC_WIDE.p.y) / 1000).toFixed(1)} m from the lips now, so it hears more room and noise compared with the voice than before.`),
 ];

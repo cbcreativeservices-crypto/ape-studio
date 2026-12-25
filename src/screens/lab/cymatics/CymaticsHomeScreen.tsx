@@ -245,7 +245,7 @@ export function CymaticsHomeScreen() {
         ))}
 
         <Pressable style={styles.lessonRow} onPress={() => setLessonOpen(true)} accessibilityRole="button" accessibilityLabel="Open the guided lesson">
-          <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — the lab in one read</Text>
+          <Text style={styles.lessonRowText}>ⓘ GUIDED LESSON — the whole lab explained in one place</Text>
         </Pressable>
       </ScrollView>
       )}

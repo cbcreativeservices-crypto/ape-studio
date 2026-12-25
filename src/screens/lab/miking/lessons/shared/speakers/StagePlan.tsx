@@ -390,7 +390,7 @@ export function SignalChain({ w, h, highlight, onTap, accessibilityLabel }: { w:
     { id: 'cab', text: 'SPEAKER', u: at.cab.u, v: -125, align: 'center', tone: highlight === 'cab' ? 'amber' : 'muted' },
     { id: 'air', text: 'AIR', u: at.air.u, v: -125, align: 'center', tone: highlight === 'air' ? 'amber' : 'blue' },
     { id: 'mic', text: 'MIC', u: at.mic.u, v: -125, align: 'center', tone: highlight === 'mic' ? 'amber' : 'muted' },
-    { id: 'desk', text: 'DESK', u: 940, v: -125, align: 'center', tone: 'muted' },
+    { id: 'desk', text: 'MIXER', u: 940, v: -125, align: 'center', tone: 'muted' },
     { id: 'di', text: 'DIRECT OUT · ELECTRICAL', short: 'DIRECT OUT', u: at.di.u, v: 290, align: 'center', tone: highlight === 'di' ? 'amber' : 'muted' },
   ];
   const tap = (x: number, y: number) => {

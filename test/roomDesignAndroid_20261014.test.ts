@@ -3,6 +3,7 @@
  * One block per finding: model behaviour where the bug lives in the model,
  * a source guard where it lives in a view the node runner cannot mount.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -61,7 +62,7 @@ describe('Module 3: a seat that is not in front of the speakers is no triangle',
     const a = analyze(dd);
     assert.ok(!a.suggestions.some((s) => /listening angle is/.test(s.text)), 'no "listening angle is N°" advice');
     assert.ok(a.suggestions.some((s) => /not far enough in front of both speakers/.test(s.text)));
-    assert.ok(placementConflicts(dd, a).some((c) => /level with the listening position, or behind it/.test(c.text)));
+    assert.ok(placementConflicts(dd, a).some((c) => /not far enough in front of the listening position, or is behind it/.test(c.text)));
   });
   it('the module and the plan say so instead of "within tolerance" / an angle', () => {
     const mon = strip(read(`${LAB}modules/modMonitoring.tsx`));

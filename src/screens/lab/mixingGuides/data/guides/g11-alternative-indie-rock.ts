@@ -11,7 +11,7 @@ export const GUIDE: MixingGuide = {
   "id": "alternative-indie-rock",
   "num": 11,
   "title": "Alternative / Indie Rock",
-  "expects": "Audiences expect the band’s recorded personality: the specific fuzz pedal, the jangly chord, the off-kilter vocal.",
+  "expects": "Audiences expect the personality they know from the band’s records: the specific fuzz pedal, the jangly chord, the off-kilter vocal.",
   "glance": {
     "origin": "US and UK, late 1970s–1980s (post-punk, college radio, independent labels); went mainstream 1991–96 with Nirvana and the “alternative” boom; 2000s indie revival (Strokes, Arctic Monkeys) to today’s bedroom-indie scene",
     "tempo": "90–140 BPM (slowcore and ballads 60–85; post-punk and garage revival 140–170)",
@@ -22,7 +22,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Alternative and indie rock grew out of punk’s do-it-yourself ethic: bands on small labels, played on student-run college radio, charted by CMJ and showcased on MTV’s 120 Minutes. Fans listen closely, know every lyric and value authenticity and quirk over polish. Audiences expect the band’s recorded personality: the specific fuzz pedal, the jangly chord, the off-kilter vocal. Listeners notice at once when the mix sounds like generic arena rock (scooped guitars, triggered drums, glossy vocal), when the words vanish where the band wants them heard, or when a raw, roomy record comes out sterile. At the same time, a shoegaze or noise-pop act may want the vocal to sit inside the guitars — know the band’s records before you start."
+      "text": "Alternative and indie rock grew out of punk’s do-it-yourself ethic: bands on small labels, played on student-run college radio, charted by the trade magazine CMJ and showcased on MTV’s 120 Minutes. Fans listen closely, know every lyric and value authenticity and quirk over polish. Audiences expect the personality they know from the band’s records: the specific fuzz pedal, the jangly chord, the off-kilter vocal. Listeners notice at once when the mix sounds like generic arena rock (scooped guitars, triggered drums, glossy vocal), when the words vanish where the band wants them heard, or when a raw, roomy record comes out sterile. At the same time, a shoegaze or noise-pop act may want the vocal to sit inside the guitars — know the band’s records before you start."
     }
   ],
   "instruments": [
@@ -38,7 +38,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Electric guitars:",
-      "text": "the genre’s signature — jangle (bright 12-string or clean single-coil with compression and chorus), fuzz from classic fuzz pedals, offset guitars with tremolo, heavy reverb and delay pedals, alternate tunings and feedback.",
+      "text": "the genre’s signature — jangle (bright 12-string or clean single-coil with compression and chorus), fuzz from classic pedals, offset-body guitars with tremolo arms, heavy reverb and delay pedals, alternate tunings and feedback.",
       "bullet": true
     },
     {
@@ -59,12 +59,12 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics are wide by rock standards: quiet-loud songs can jump 10–15 dB between verse and chorus, and a full set may span whispered solo numbers to fuzz-drenched closers. Preserve that contrast — it is often the point of the song. Control micro-dynamics with fader rides and moderate compression; crushing the loud sections makes the chorus feel smaller. Many indie producers record live to tape with minimal editing, and that push and pull of tempo and level should survive the mix."
+      "text": "Macro-dynamics are wide by rock standards: quiet-loud songs can jump 10–15 dB between verse and chorus, and a full set may run from whispered solo numbers to fuzz-drenched closers. Preserve that contrast — it is often the point of the song. Control micro-dynamics with fader rides and moderate compression; crushing the loud sections makes the chorus feel smaller. Many indie producers record live to tape with minimal editing, and the natural push and pull of tempo and level should survive the mix."
     }
   ],
   "balance": [
     {
-      "text": "Typical hierarchy, loudest to quietest: lead vocal and the main guitar (often near-equal), snare, kick and bass, second guitar or synth, overheads/room, keys and extras, backing vocals, effects returns. Indie mixes often sit the vocal slightly lower than pop or classic rock, but it must stay intelligible unless the band’s style is explicitly a wash. Low end: let the bass carry warmth (60–200 Hz) and the kick provide a rounder, less clicky punch than in metal or pop-punk. Pan double-tracked guitars wide; with two distinct guitarists, pan each 60–100% to their stage side and place keys slightly off-center. Overheads and room mics carry much of the kit image and sit louder than in mainstream rock."
+      "text": "Typical hierarchy, loudest to quietest: lead vocal and the main guitar (often near-equal), snare, kick and bass, second guitar or synth, overheads/room, keys and extras, backing vocals, effects returns. Indie mixes often sit the vocal slightly lower than pop or classic rock, but it must stay intelligible unless the band clearly wants the vocal blurred into the music. Low end: let the bass carry warmth (60–200 Hz) and the kick provide a rounder, less clicky punch than in metal or pop-punk. Pan double-tracked guitars wide; with two distinct guitarists, pan each 60–100% to their stage side and place keys slightly off-center. Overheads and room mics carry much of the kit image and sit louder than in mainstream rock."
     }
   ],
   "eq": {
@@ -73,13 +73,13 @@ export const GUIDE: MixingGuide = {
         "source": "Kick",
         "cut": "HPF 30–40 Hz; −3 to −5 dB at 300–500 Hz",
         "boost": "+2–3 dB at 60–90 Hz; +1–2 dB at 2–3 kHz",
-        "notes": "Keep it rounder and less clicky than modern rock; front-head mic adds resonance"
+        "notes": "Keep it rounder and less clicky than in modern rock; front-head mic adds resonance"
       },
       {
         "source": "Snare",
         "cut": "HPF 80–100 Hz; narrow cut at ring (400 Hz–1 kHz)",
         "boost": "+2 dB at 180–250 Hz; +2 dB at 4–6 kHz",
-        "notes": "Top dynamic plus small condenser or bottom mic blended for crack and body"
+        "notes": "Blend a dynamic mic on top with a small condenser or a bottom mic for crack and body"
       },
       {
         "source": "Overheads / room",
@@ -113,7 +113,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Lead vocal",
-        "cut": "HPF 80–120 Hz; −2–3 dB at 200–400 Hz; notch amp bleed resonances live",
+        "cut": "HPF 80–120 Hz; −2–3 dB at 200–400 Hz; live, notch out resonances from amp bleed",
         "boost": "+2 dB at 2–4 kHz; small air shelf at 10–12 kHz",
         "notes": "Mid-forward, not glossy; deliberately lo-fi records may band-limit to 200 Hz–6 kHz"
       },
@@ -161,7 +161,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "20–30 ms / 80 ms",
         "gainReduction": "2–4 dB",
-        "notes": "Lighter than mainstream rock to keep the natural feel"
+        "notes": "Lighter than in mainstream rock, to keep the natural feel"
       },
       {
         "source": "Snare",
@@ -214,7 +214,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Gate toms live with gentle settings (range 10–15 dB, 50 ms hold, 150 ms release) so the kit still breathes; in the studio, edit the toms or leave the bleed in. De-ess at 5–8 kHz for 2–3 dB — recording to tape can soften sibilance enough that less is needed. Keep final limiting to 2–3 dB."
+        "text": "In live shows, gate the toms with gentle settings (range 10–15 dB, 50 ms hold, 150 ms release) so the kit still breathes; in the studio, edit the toms or leave the bleed in. De-ess at 5–8 kHz for 2–3 dB — recording to tape can soften sibilance enough that less is needed. Keep final limiting to 2–3 dB."
       }
     ]
   },
@@ -242,7 +242,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Large hall / shimmer",
         "appliedTo": "Shoegaze and dream-pop guitars and vocals",
         "setting": "3–6 s decay, 0–30 ms pre-delay, darkened above 6 kHz",
-        "amount": "Heavy — the wash is the arrangement"
+        "amount": "Heavy — the reverb wash is part of the arrangement"
       },
       {
         "effect": "Tempo delay",
@@ -254,10 +254,10 @@ export const GUIDE: MixingGuide = {
         "effect": "Chorus / vibrato / tremolo",
         "appliedTo": "Clean guitars, keys, backing vocals",
         "setting": "Chorus 0.5–1.5 Hz; vibrato/tremolo 3–7 Hz; low depth",
-        "amount": "As part of the tone"
+        "amount": "Enough to be part of the tone"
       },
       {
-        "effect": "Saturation / amp re-amping",
+        "effect": "Saturation / re-amping",
         "appliedTo": "Vocals, drums, synths",
         "setting": "Drive a tube preamp or amp to the edge of breakup",
         "amount": "Subtle–moderate; adds midrange bite"
@@ -271,17 +271,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "Indie vocals are personal and characterful — breathy, deadpan, conversational or yelped — and the mix should flatter the singer’s quirks rather than standardize them. Sit the lead roughly level with the main guitar and slightly into the band; in shoegaze, tuck it further and let reverb carry it. Pitch correction should be minimal and inaudible; some producers avoid heavy comping altogether because syllable-level editing kills the performance. Doubles and harmonies, sometimes sung by two people around one mic, are tucked 6–10 dB under the lead or panned wide. A distinctive trick is splitting the vocal to a guitar amp and blending it back for midrange bite. Live, singer-guitarists stand close to loud amps: use a tight-pattern mic (a supercardioid dynamic, or a condenser with strong off-axis rejection), work the HPF, and keep EQ narrow to protect gain-before-feedback."
+      "text": "Indie vocals are personal and characterful — breathy, deadpan, conversational or yelped — and the mix should flatter the singer’s quirks rather than standardize them. Sit the lead roughly level with the main guitar and slightly into the band; in shoegaze, tuck it further and let reverb carry it. Pitch correction should be minimal and inaudible; some producers avoid heavy comping altogether because syllable-level editing kills the performance. Doubles and harmonies, sometimes sung by two people around one mic, are tucked 6–10 dB under the lead or panned wide. A distinctive trick is splitting the vocal to a guitar amp and blending it back for midrange bite. Live, singer-guitarists stand close to loud amps: use a tight-pattern mic (a supercardioid dynamic, or a condenser with strong off-axis rejection), set the HPF carefully, and keep EQ narrow to protect gain-before-feedback."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Club and theater shows typically run 94–100 dBA LAeq,15min at FOH, with louder fuzz and noise acts reaching 100–103 dBA and C-weighted LCeq around 110–118 dBC. Indie needs only moderate sub, since most of the energy is in the guitars and midrange; a C-minus-A gap above roughly 18–20 dB means the sub is too hot for the genre. Outdoor city parks commonly enforce limits around 95 dBA, and crowd singalongs can measure louder than the band. Shoegaze and noise-rock crowds expect volume as part of the experience; offer earplugs and watch your own exposure."
+      "text": "Club and theater shows typically run 94–100 dBA LAeq,15min at FOH, with louder fuzz and noise acts reaching 100–103 dBA and C-weighted LCeq around 110–118 dBC. Indie needs only moderate sub, since most of the energy is in the guitars and midrange; a dBC reading more than roughly 18–20 dB above the dBA reading means the sub is too hot for the genre. Outdoor city parks commonly enforce limits around 95 dBA, and crowd singalongs can measure louder than the band. Shoegaze and noise-rock crowds expect volume as part of the experience; offer earplugs and watch your own exposure."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Modern indie masters typically land at −11 to −8 LUFS-I, with lo-fi, folk-leaning or audiophile releases at −14 to −11. Use −1 dBTP for masters near −14 LUFS and around −2 dBTP for louder ones, a common streaming guideline. The genre rewards dynamics: where the band allows, aim for a PLR of 10–13 dB (at −2 dBTP that means about −12 LUFS-I or quieter, below the typical range) and a loudness range of 6–10 LU so quiet-loud songs keep their impact after normalization. Tape saturation is often preferred to hard digital limiting."
+      "text": "Modern indie masters typically land at −11 to −8 LUFS-I, with lo-fi, folk-leaning or audiophile releases at −14 to −11. Use −1 dBTP for masters near −14 LUFS and around −2 dBTP for louder ones, a common streaming guideline. The genre rewards dynamics: where the band allows, aim for a PLR (peak-to-loudness ratio) of 10–13 dB (at −2 dBTP that means about −12 LUFS-I or quieter, below the typical range) and a loudness range of 6–10 LU so quiet-loud songs keep their impact after normalization. Tape saturation is often preferred to hard digital limiting."
     }
   ],
   "liveStudio": {
@@ -293,8 +293,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Drums",
-        "live": "Fewer inputs, light gating, rely on stage room; plate on snare and toms",
-        "studio": "Minimal-mic, roomy setups with ribbons; parallel color; live-to-tape takes"
+        "live": "Fewer inputs, light gating, natural room sound; plate reverb on snare and toms",
+        "studio": "Minimal-mic, roomy setups with ribbons; parallel compression for color; live-to-tape takes"
       },
       {
         "area": "Vocals",
@@ -313,7 +313,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Loudness",
-        "live": "94–100 dBA LAeq,15min; ordinance limits outdoors",
+        "live": "94–100 dBA LAeq,15min; local noise limits apply outdoors",
         "studio": "−11 to −8 LUFS-I, −2 dBTP"
       },
       {

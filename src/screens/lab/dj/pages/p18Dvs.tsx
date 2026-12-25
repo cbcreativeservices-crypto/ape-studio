@@ -38,9 +38,9 @@ import { SkipOptional } from './skipOptional';
 import { clampNeedle } from './eventGuards';
 
 const TERMS = [
-  { term: 'Control record', def: 'A record with no music on it — a coded tone the software can read. Its speed and direction tell the software how to play the track, and its code tells it where the needle is.' },
+  { term: 'Control record', def: 'A record with no music on it, just a coded tone the software can read. Its speed and direction tell the software how to play the track, and its code tells it where the needle is.' },
   { term: 'Calibrate', def: 'Letting the software measure the noise — on this system, with the needle on the still record — so it can tell the control tone from hum and crackle.' },
-  { term: 'Absolute / relative', def: 'ABSOLUTE: the needle’s place is the track’s place, so a needle drop jumps the music. RELATIVE: only speed and direction follow; the music keeps its own place.' },
+  { term: 'Absolute / relative', def: 'ABSOLUTE: the needle’s place is the track’s place, so a needle drop makes the music jump. RELATIVE: only speed and direction follow; the music keeps its own place.' },
   { term: 'Internal', def: 'The software plays on its own and ignores the turntable — the way to keep the music going when the control signal fails.' },
 ] as const;
 
@@ -292,16 +292,16 @@ function PageDvs({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={3}>
         <P>Open SIGNAL. Loosen the ground wire: the ring wobbles with hum and the quality drops — the deck stutters now and then. Switch the turntable to LINE: the phono stage clips the tone and the ring squares off. Put both back.</P>
-        <P>Make the record DUSTY: the needle skips, and the dust hides the control tone. SIGNAL reads LOST and deck 1 stops, in ABSOLUTE and in RELATIVE alike, because both follow the record. Switch MODE to INTERNAL: the software plays on its own while you clean the record. (When the software can still follow a skipping record, ABSOLUTE jumps the music at every skip; RELATIVE does not.)</P>
+        <P>Make the record DUSTY: the needle skips, and the dust hides the control tone. SIGNAL reads LOST and deck 1 stops, in ABSOLUTE and in RELATIVE alike, because both follow the record. Switch MODE to INTERNAL: the software plays on its own while you clean the record. (When the software can still follow a skipping record, in ABSOLUTE the music jumps at every skip; in RELATIVE it does not.)</P>
         <Note>DVS hardware, software and modes vary; this lab simulates one generic system — no real control record is read. Your own system’s manual has its calibration steps.</Note>
       </Step>
       <Step n={4}>
         <Do>Play deck 1 from the turntable; do a needle drop in ABSOLUTE and another in RELATIVE; then ride out a dusty record in INTERNAL.</Do>
-        <P>Some DJs live in RELATIVE (skips cannot jump the music); others use ABSOLUTE for needle drops. Many switch to INTERNAL the moment a signal fails. Choose what suits your set.</P>
+        <P>Some DJs live in RELATIVE (skips cannot make the music jump); others use ABSOLUTE for needle drops. Many switch to INTERNAL the moment a signal fails. Choose what suits your set.</P>
         <GoalChips goals={goals.slice(0, 4)} latched={latched.slice(0, 4)} />
       </Step>
       <Step n={5}>
-        <Do>On your own: change something in SIGNAL, then CALIBRATE so the signal reads clean again.</Do>
+        <Do>On your own: change something in SIGNAL, put it back, then CALIBRATE so the signal reads clean again.</Do>
         {calMsg ? <Note tone="try">{calMsg}</Note> : null}
         <UnderstandingCheck
           eyebrow="CHECK YOURSELF"

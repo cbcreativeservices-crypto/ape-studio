@@ -46,8 +46,8 @@ export function c15ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
       micTypeIds: STAND,
       start: { p: v(at.plate.x, 300, 380), aimAt: at.plate },
       drawHalf: 85,
-      tendency: 'A starting blend of melody, body and the bridge’s buzz. Ask the player whether the tala strokes and the gamakas (bends) still sit where they should.',
-      checks: ['Outside the plucking hand’s reach and the arm', 'Tala strokes in proportion to the melody', 'The buzz the player intends — not more'],
+      tendency: 'A starting blend of melody, body and the bridge’s buzz. Ask the player whether the tala strokes and the gamakas (bends) are still in the right balance.',
+      checks: ['Clear of the plucking hand and arm, and out of their reach', 'Tala strokes in proportion to the melody', 'The buzz the player wants, and no more'],
     },
     {
       id: 'bridge',
@@ -65,7 +65,7 @@ export function c15ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
       start: { p: v(30, 300, 380), aimAt: v(0, 0, 10) },
       drawHalf: 85,
       tendency: 'More of each note’s start — and maybe more finger click or buzz than the music wants. Tell the instrument’s intended buzz apart from what the mic is adding.',
-      checks: ['The hand’s path stays clear', 'Buzz: intended, or added by the aim?', 'Compare with the plate aim at matched levels'],
+      checks: ['The hand’s path stays clear', 'Buzz: intended, or added by the aim?', 'Compare with the mic aimed at the plate, at matched levels'],
     },
   ];
 }

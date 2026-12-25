@@ -58,7 +58,7 @@ export function FundamentalsCreditBanner() {
       <View style={{ flex: 1 }}>
         <Text style={styles.title}>AUDIO FUNDAMENTALS CREDIT EARNED</Text>
         <Text style={styles.body}>
-          You’ve completed every Audio Fundamentals lab — that requirement is met toward your
+          You’ve completed every Audio Fundamentals lab — that requirement is now met for your
           certificates and programs.
         </Text>
       </View>

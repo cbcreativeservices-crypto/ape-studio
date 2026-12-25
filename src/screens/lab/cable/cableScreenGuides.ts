@@ -36,31 +36,31 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
     ],
     control: [
       'Tap any category chip to read its card. MIC-LEVEL AUDIO is open first.',
-      'In WHAT MUST TRAVEL HERE?, tap what has to travel between the two devices. A wrong pick shows NOT QUITE and stays open, so keep trying.',
-      'A right pick shows CORRECT, or ALSO DEFENSIBLE when a second answer can be argued. Tap NEXT PAIR › to go on; the last pair shows FINISH CHECK ✓.',
+      'In WHAT MUST TRAVEL HERE?, tap what has to travel between the two devices. A wrong pick shows NOT QUITE, and you can try again.',
+      'A right pick shows CORRECT, or ALSO ACCEPTABLE when you pick a second answer that also works. Tap NEXT PAIR › to go on; the last pair shows FINISH CHECK ✓.',
       'The strip under the title moves between lessons; its readout opens CONTENTS. The header ‹ leaves the lab.',
     ],
     changes: [
-      'The answer depends on what leaves the source: its level (how big the signal is) and its kind. A wrong pick’s hint points you back there.',
-      'A mic makes a few thousandths of a volt. A power amplifier makes whole volts to over a hundred, with real current. Data, clock and power are different things again.',
+      'The answer depends on what leaves the source: its level (how big the signal is) and its kind. After a wrong pick, the hint points you back to the source.',
+      'A mic makes a few thousandths of a volt. A power amplifier makes from a few volts to over a hundred, with real current. Data, clock and power are different things again.',
       'So you judge each pair by the devices at the two ends, never by the sockets on them.',
     ],
     teaches: [
       'Cables in an audio system carry twelve different kinds of thing, from a mic’s few thousandths of a volt to loudspeaker current, data, clock and AC power.',
-      'Professionals name WHAT travels first, because its level and kind decide the cable. The connector comes after.',
+      'Professionals start by naming WHAT travels, because its level and kind decide the cable. The connector comes after.',
       'One cable can carry two things at once, such as audio data and the power that runs the device.',
     ],
     tryThis: [
       'Tap LOUDSPEAKER-LEVEL AUDIO, then MIC-LEVEL AUDIO, and compare the two cards: the biggest and the smallest signal in the room.',
-      'On Mixer → Powered loudspeaker, pick LOUDSPEAKER-LEVEL AUDIO. NOT QUITE: think about the LEVEL and the KIND of what leaves the mixer. Where is this speaker’s amplifier?',
-      'On Audio interface → Computer, pick POWER + DATA TOGETHER. You get ALSO DEFENSIBLE: many interfaces take their power from the computer over the same cable that carries the audio.',
+      'On Mixer → Powered loudspeaker, pick LOUDSPEAKER-LEVEL AUDIO. NOT QUITE: the reply asks whether a power amplifier’s output is what leaves the mixer. Where is this speaker’s amplifier?',
+      'On Audio interface → Computer, pick POWER + DATA TOGETHER. You get ALSO ACCEPTABLE: many interfaces take their power from the computer over the same cable that carries the audio.',
     ],
   },
 
   // ── Lesson 2 ──────────────────────────────────────────────────────────────
   l02_anatomy: {
     intro: {
-      learning: 'The names of a connector’s parts and the layers inside a cable, and why a mic, speaker, power, network, coax or fiber cable is built differently.',
+      learning: 'The names of a connector’s parts and the layers inside a cable, and why mic, speaker, power, network, coax and fiber cables are each built differently.',
       start: 'Under SEVEN CONSTRUCTIONS, BALANCED PAIR is ready: tap PEEL THE FIRST LAYER ›, then PEEL DEEPER › until it’s bare. Then pick SPEAKER, peel it and see which layer is missing.',
     },
     seeing: [
@@ -73,7 +73,7 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
       'Tap any part or layer chip to read its definition.',
       'Pick a construction: BALANCED PAIR (open first), INSTRUMENT, SPEAKER, AC POWER, ETHERNET, COAX or FIBER.',
       'Tap PEEL THE FIRST LAYER ›, then PEEL DEEPER ›. Each tap takes one layer off, outside to inside, and adds it to the numbered list with its job. A build you’ve fully peeled gets a ✓.',
-      'Answer the three KNOWLEDGE CHECK questions. A wrong pick stays open, so you can try again.',
+      'Answer the three KNOWLEDGE CHECK questions. If a pick is wrong, you can try again.',
     ],
     changes: [
       'Each tap names one more layer, outside to inside — the order a knife would meet them — with that layer’s job.',
@@ -86,70 +86,70 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
       'Builds differ because signals differ: a tiny signal needs protection from noise, a large current needs heavy copper, and light needs a core that guides it.',
     ],
     tryThis: [
-      'Peel BALANCED PAIR to the end: JACKET, SHIELD, INSULATION, then TWISTED PAIR. Four layers look after one quiet signal.',
-      'Peel SPEAKER: just three layers and no SHIELD. Its signal is strong and the speaker circuit is only a few ohms, so any noise it picks up stays tiny beside it.',
-      'Peel COAX: the SHIELD wraps a DIELECTRIC around one CENTER CONDUCTOR, and the shield is also the signal’s return path.',
+      'Peel BALANCED PAIR to the end: JACKET, SHIELD, INSULATION, then TWISTED PAIR. The first three layers protect the pair, and the pair carries the quiet signal.',
+      'Peel SPEAKER: just three layers and no SHIELD. Its signal is strong and the speaker circuit is only a few ohms, so any noise the cable picks up stays tiny next to the signal.',
+      'Peel COAX: the SHIELD goes around a DIELECTRIC (an insulating spacer) with one CENTER CONDUCTOR inside it. The shield is also the signal’s return path.',
     ],
   },
 
   // ── Lesson 3 ──────────────────────────────────────────────────────────────
   l03_analog: {
     intro: {
-      learning: 'What each contact on the common analog connectors does, why XLR doesn’t always mean mic or TRS always mean stereo, and how a balanced line cancels noise.',
+      learning: 'What each contact on the common analog connectors does, why XLR doesn’t always mean mic and TRS doesn’t always mean stereo, and how a balanced line cancels noise.',
       start: '3-PIN XLR is picked: tap CONTACTS & USES to open it. Then tap 1/4-INCH TRS and count its wirings. Scroll down to BALANCED VS UNBALANCED to see the noise cancel.',
     },
     seeing: [
-      'THE ANALOG FAMILY draws seven connectors at one scale, so you see their real sizes side by side. PINOUT INK KEY colors each contact; always read it with the printed label.',
-      'Then WHY THIS ONE MATTERS and the connector card: photo, ⚠ cautions, and sections from CONTACTS & USES to INSPECT & TEST.',
+      'THE ANALOG FAMILY draws seven connectors at one scale, so you see their real sizes side by side. PINOUT COLOR KEY shows what each contact color means; always read it with the printed label.',
+      'Then come WHY THIS ONE MATTERS and the connector card: photo, ⚠ cautions, and sections from CONTACTS & USES to INSPECT & TEST.',
       'BALANCED VS UNBALANCED shows noise canceling. Four questions and ALSO RECOGNIZE follow.',
     ],
     control: [
       'Tap a chip or a connector in the drawing: 3-PIN XLR (open first), 1/4-INCH TS, 1/4-INCH TRS, 3.5 MM TRS, 3.5 MM TRRS, RCA, COMBO XLR/TRS.',
       'Tap a section title to open or close it; every section starts closed. MALE / FEMALE / CABLE switch the photo where shown.',
       'Tap ⤢ FULL SCREEN under a drawing to enlarge it.',
-      'Solve all four questions; wrong picks stay open. ALSO RECOGNIZE browses patch, multipin and compact connectors.',
+      'Solve all four questions. If a pick is wrong, try again. ALSO RECOGNIZE browses patch, multipin and compact connectors.',
     ],
     changes: [
       'Each wiring on a card is tagged STANDARD, CONVENTION or EQUIPMENT-DEPENDENT, so you know whether to check the gear’s manual before you trust it.',
-      'One shell can carry several jobs, so a card can list more than one wiring.',
+      'One connector shape can be used for several jobs, so a card can list more than one wiring.',
       'Balanced: the same noise lands on both legs of the twisted pair, and the input keeps only their difference — the noise cancels. Unbalanced: the noise stays in.',
     ],
     teaches: [
       'What each contact on XLR, TS, TRS, TRRS, RCA and the combo jack does.',
       'XLR is not automatically a mic; TRS is not automatically stereo or balanced. The wiring and the gear decide.',
-      'A line is balanced when its two legs have equal impedance (how a circuit resists an AC signal, in ohms). That match is what lets the noise cancel.',
+      'A line is balanced when its two legs have equal impedance (how much a circuit resists an AC signal, in ohms). That match is what lets the noise cancel.',
     ],
     tryThis: [
       'Pick 1/4-INCH TRS: CONTACTS & USES lists three wirings — balanced mono, unbalanced stereo, and a console insert. One plug, three jobs.',
       'Pick 3.5 MM TRRS: two wiring orders (CTIA/AHJ and OMTP) swap the mic and ground on plugs that look identical.',
-      'Pick RCA: WHY THIS ONE MATTERS says coaxial digital needs real 75-ohm cable. An analog RCA cable fits, but it isn’t built for it.',
+      'Pick RCA: WHY THIS ONE MATTERS says coaxial digital needs real 75-ohm cable. An analog RCA cable fits, but it isn’t built for digital audio.',
     ],
   },
 
   // ── Lesson 4 ──────────────────────────────────────────────────────────────
   l04_same_plug: {
     intro: {
-      learning: 'Identical plugs can hide cables built for different jobs: gauge, shield, impedance and protocol decide whether two look-alikes can swap, not whether they fit.',
-      start: 'On the first pair, compare cards A and B, then answer “Interchangeable?” with YES, NO or IT DEPENDS. After CORRECT, read THE HONEST RESULT OF CHOOSING WRONG.',
+      learning: 'Identical plugs can hide cables built for different jobs: gauge, shield, impedance and protocol decide whether one can replace the other. A plug that fits is not enough.',
+      start: 'On the first pair, compare cards A and B, then answer “Interchangeable?” with YES, NO or IT DEPENDS. After CORRECT, read WHAT REALLY HAPPENS IF YOU CHOOSE WRONG.',
     },
     seeing: [
       'Ten look-alike pairs, one at a time; the heading keeps count.',
-      'For most pairs, THE PLUG BOTH CABLES WEAR draws the shared plug once, and cards A and B (C for the TRS case) show each cable cut open at one scale. When the difference isn’t in the copper, the cards are text only.',
+      'For most pairs, THE PLUG THESE CABLES SHARE is drawn once, and cards A and B (C for the TRS case) show each cable cut open at one scale. When the difference isn’t in the copper, the cards are text only.',
       'WHY THEY LOOK ALIKE, the question “Interchangeable?”, and three answers: YES, NO, IT DEPENDS.',
     ],
     control: [
-      'Tap YES, NO or IT DEPENDS. A wrong pick shows NOT QUITE with a hint and stays open, so try again.',
-      'After CORRECT, read THE HONEST RESULT OF CHOOSING WRONG, then tap NEXT LOOK-ALIKE ›. The last pair shows FINISH CHECK ✓.',
+      'Tap YES, NO or IT DEPENDS. A wrong pick shows NOT QUITE with a hint, and you can try again.',
+      'After CORRECT, read WHAT REALLY HAPPENS IF YOU CHOOSE WRONG, then tap NEXT LOOK-ALIKE ›. The last pair shows FINISH CHECK ✓.',
       'The pairs always come in the same order. The check is done when you’ve called all ten.',
     ],
     changes: [
       'YES is never right: fit is not the test.',
-      'NO when the difference is built into the cable, connector or system — gauge, shield, impedance, keying, or a protocol (a port’s data language) the device can’t change. Some pairs add “One way only”: the better one does the lesser job.',
-      'IT DEPENDS only when the same cable serves either job and a setting at both ends decides it (TRS assignment, optical S/PDIF vs ADAT).',
+      'NO is right if the difference is in the cable, connector or system — gauge, shield, impedance, keying, or a protocol (a port’s data language) the device can’t change. Some pairs add “One way only”: the better cable does both jobs.',
+      'IT DEPENDS is right only if one cable does both jobs and a setting at both ends decides it (TRS assignment, optical S/PDIF vs ADAT).',
     ],
     teaches: [
       'Identical connectors can hide cables built for different jobs.',
-      'Impedance (how a cable resists and shapes an AC signal, built to a set value: 50, 75, 110, 120 ohm) and conductor size matter where the plug says nothing.',
+      'The plug can’t show you two things that matter: conductor size and impedance (how a cable resists and shapes an AC signal). Some cables are built to a set impedance: 50, 75, 110 or 120 ohms.',
       'Some swaps work one way only: the cable built for the harder job can do the easier one, but not the reverse.',
     ],
     tryThis: [
@@ -162,7 +162,7 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
   // ── Lesson 5 ──────────────────────────────────────────────────────────────
   l05_loudspeaker: {
     intro: {
-      learning: 'Line level, speaker level and AC power are three separate jobs around one loudspeaker, met in four connections, and a powered loudspeaker is fed differently from a passive one.',
+      learning: 'Line level, speaker level and AC power are three separate jobs around one loudspeaker. Four connections show why a powered loudspeaker is fed differently from a passive one.',
       start: 'Read THE FOUR DIFFERENT CONNECTIONS first. Then compare the two cut ends under INSTRUMENT CABLE VS LOUDSPEAKER CABLE, and work the first scenario in ROUTING PICKS.',
     },
     seeing: [
@@ -172,14 +172,14 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
       'ROUTING PICKS: five links for you to cable, counted in the heading.',
     ],
     control: [
-      'Tap a connector chip. The first two are the 2-pole and 4-pole twist-lock connectors (2-pole opens first), then BINDING POST, BANANA PLUG, BARE WIRE and LEGACY 1/4-INCH TS.',
+      'Tap a connector chip. The first two are SPEAKON-STYLE 2-POLE (opens first) and SPEAKON-STYLE 4-POLE, then BINDING POST, BANANA PLUG, BARE WIRE and LEGACY 1/4-INCH TS.',
       'Tap a card section title to open it. ALSO RECOGNIZE shows one more loudspeaker connector.',
-      'In ROUTING PICKS, tap the level and the cable for each source → destination. A wrong pick stays open; NEXT SCENARIO › moves on, and the last shows FINISH CHECK ✓.',
+      'In ROUTING PICKS, tap the answer with the right level and cable for each source and destination. If a pick is wrong, try again. NEXT SCENARIO › moves on, and the last one shows FINISH CHECK ✓.',
     ],
     changes: [
       'A powered loudspeaker has its own amplifier inside: it takes line level, plus its own power cord for AC power.',
-      'A passive loudspeaker has none. It takes the amplifier’s output, whole volts to over a hundred with real current, on heavy conductors.',
-      'On that current, a thin instrument cable heats, loses level and can fail. A 4-pole cable carries two circuits, for a bi-amplified box (fed by two amp channels).',
+      'A passive one has no amplifier. It takes a power amp’s output (a few volts to over a hundred, with real current) on heavy conductors.',
+      'With that current, a thin instrument cable heats up, loses level and can fail. A 4-pole cable carries two circuits, for a bi-amplified box (fed by two amp channels).',
     ],
     teaches: [
       'Line level, speaker level and AC power are three separate jobs around one loudspeaker, each on its own cable.',
@@ -207,9 +207,9 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
     ],
     control: [
       'Tap a family chip — USB, NETWORK, COAX & OPTICAL, AV & CONTROL — and its first connector opens.',
-      'Then tap a connector: USB-A, USB-B, USB MICRO-B, USB-C; ETHERNET 8P8C and, beside it, its locking-shell version; BNC, TOSLINK; HDMI, MIDI DIN-5.',
+      'Then tap a connector: USB-A, USB-B, USB MICRO-B, USB-C; ETHERNET 8P8C, ETHERCON-STYLE (its locking-shell version); BNC, TOSLINK; HDMI, MIDI DIN-5.',
       'Tap a card section title to open it. CONNECTING IT holds the direction rules: which end the data leaves and which end it enters.',
-      'Solve all four questions; a wrong pick stays open.',
+      'Solve all four questions. If a pick is wrong, try again.',
     ],
     changes: [
       'A connector is not a protocol (the agreed data language both devices must speak). One port shape can carry systems that cannot talk to each other.',
@@ -222,9 +222,9 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
       'BNC comes in 50 and 75 ohm versions, and MIDI runs one way only.',
     ],
     tryThis: [
-      'Read ETHERNET — ONE PLUG, MANY SYSTEMS, then tap NETWORK → ETHERNET 8P8C and compare its card: office networks, audio networks and digital snakes share one plug.',
+      'Read ETHERNET — ONE PLUG, MANY SYSTEMS, then tap NETWORK, then ETHERNET 8P8C, and compare its card: office networks, audio networks and digital snakes share one plug.',
       'Tap USB, then USB-C, and open CABLE BEHIND IT: two USB-C cables that look identical can differ in data speed and power rating.',
-      'Tap AV & CONTROL, then MIDI DIN-5, and open CONNECTING IT: data runs OUT → IN only, so two-way talk between two devices needs two cables.',
+      'Tap AV & CONTROL, then MIDI DIN-5, and open CONNECTING IT: data runs only from OUT to IN, so two-way talk between two devices needs two cables.',
     ],
   },
 
@@ -242,14 +242,14 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
     ],
     control: [
       'Tap a blade or the pin on the drawing, or its chip: NARROW BLADE (first), WIDE BLADE, ROUND PIN.',
-      'Tap a family chip: WALL & IEC, then the middle chip (the locking stage-power family), then DC & NEGOTIATED. Then tap a connector, from WALL PLUG and IEC C13/C14 to USB-C POWER and PoE.',
+      'Tap a family chip: WALL & IEC, powerCON (the locking stage-power family) or DC & NEGOTIATED. Then tap a connector, from WALL PLUG and IEC C13/C14 to USB-C POWER and PoE.',
       'RECOGNIZE — NEVER HANDLE shows NEMA TWIST-LOCK, STAGE PIN, CAM FEEDER and MULTICIRCUIT. Look only: handling them belongs to qualified persons.',
-      'Solve all five questions; a wrong pick stays open.',
+      'Solve all five questions. If a pick is wrong, try again.',
     ],
     changes: [
       'On this North American plug the narrow blade is line (hot), the energized conductor; the wide blade is neutral, the return.',
       'The round pin is safety ground: it gives fault current a safe path, so it is never removed or bypassed.',
-      'A DC plug shows nothing about voltage, polarity or current — only the printed labels do. The wrong supply can destroy equipment.',
+      'A DC plug tells you nothing about voltage, polarity or current. Only the printed labels tell you. The wrong supply can destroy equipment.',
     ],
     teaches: [
       'A power connector is identified by its shape and its printed labels, and each AC conductor has one role: line (hot), neutral or safety ground.',
@@ -257,7 +257,7 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
       'Hum is traced on the signal side; lifting the safety ground is never the cure.',
     ],
     tryThis: [
-      'Tap ROUND PIN: Safety ground — the fault-current path that protects people. Never removed, never bypassed.',
+      'Tap ROUND PIN: Safety ground — this is the path for fault current, and it protects people. Never remove it and never bypass it.',
       'Tap DC & NEGOTIATED, then DC BARREL, and open CABLE BEHIND IT: nothing on the plug shows voltage, polarity or current.',
       'Read THE NEVER LIST: a ground-lift adapter is never the cure for hum. Hum is diagnosed on the signal side, and the safety ground always stays.',
     ],
@@ -276,13 +276,13 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
     ],
     control: [
       'Tap a connection chip to work it. Your progress is kept when you switch.',
-      'Tap an answer. A wrong pick stays open with a hint; CORRECT or ALSO DEFENSIBLE explains why.',
+      'Tap an answer. After a wrong pick you get a hint and can try again. CORRECT or ALSO ACCEPTABLE explains why.',
       'NEXT DECISION › goes on; SOLVE CONNECTION ✓ closes the last step. NEXT CONNECTION › jumps to the next unsolved chip.',
     ],
     changes: [
       'Each answer narrows the next: what travels decides the connector, and the connector plus the job decide the cable or the ports.',
       'The last step is the requirement: a safe sequence, locking, compatibility, or a cable rating.',
-      'ALSO DEFENSIBLE means a second answer can be argued too; the card explains the trade-off.',
+      'ALSO ACCEPTABLE means a second answer works too; the card explains the trade-off.',
     ],
     teaches: [
       'One method for any connection: what travels, connector, cable or ports, requirement.',
@@ -291,7 +291,7 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
     ],
     tryThis: [
       'Work MIC → MIXER to its last step and pick NOTHING — XLR IS HOT-SAFE. NOT QUITE: a live channel pops, and +48 V phantom power has its own extra rule.',
-      'On GUITAR → DI, the last step offers TS plugs on a jacket reading SPEAKER. Pick YES — THE PLUGS MATCH. NOT QUITE: what does a missing shield do to a tiny signal?',
+      'On GUITAR → DI, the last step offers a cable with TS plugs and SPEAKER printed on its jacket. Pick YES — THE PLUGS MATCH. NOT QUITE: what does a missing shield do to a tiny signal?',
       'Start MIXER → POWERED SPKR, then switch away and back: the step you reached is still there.',
     ],
   },
@@ -309,18 +309,18 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
     ],
     control: [
       'Tap any practice chip to read the habit and why it matters.',
-      'In the scene, judge each item: FAULT or OK. A wrong call shows NOT QUITE and stays open, so look again.',
+      'In the scene, judge each item: FAULT or OK. A wrong call shows NOT QUITE, so look again and retry.',
       'After CORRECT, NEXT ITEM › moves on. The last item shows FINISH INSPECTION ✓.',
     ],
     changes: [
-      'A fault you judge right comes with what happens to it next: repair by a qualified person, relabel, or remove from service.',
+      'When you judge a fault correctly, you also see what happens to that item next: it is repaired by a qualified person, relabeled, or removed from service.',
       'An OK item passes for a stated reason, not because it looked fine at a glance.',
       'Some damage builds up inside a cable where you can’t see it, so the habits that prevent it matter as much as the inspection.',
     ],
     teaches: [
       'The handling habits that keep cables reliable: grip the body, latch, support, coil over-under, and keep signal apart from AC power.',
       'The names of cable faults, so your eye knows what to look for.',
-      'Some damage, like permanent twists or a pair that loses its geometry, starts inside the cable before anything shows on the outside.',
+      'Some damage, like permanent twists or a pair that loses its geometry (the exact shape and spacing of its wires), starts inside the cable before anything shows on the outside.',
     ],
     tryThis: [
       'Tap COIL OVER-UNDER, then NO KNOTS, NO TIGHT BENDS: both cards describe damage built up inside a cable — permanent twists, and pairs that lose their geometry.',
@@ -343,18 +343,18 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
     control: [
       'Tap a cable chip, A to H: three XLR mic cables, then TS, TRS, a loudspeaker cable (F), NETWORK and POWER.',
       'Tap CONNECT BOTH ENDS ›, then RUN TEST ›. The map fills row by row.',
-      'Under NAME THE FAULT, tap the cause. Under DECIDE THE DISPOSITION, choose PASSES — RETURN TO SERVICE, RELABEL IT AND KEEP USING IT, REPAIR (QUALIFIED PERSON), THEN RETEST, or REMOVE FROM SERVICE.',
-      'Wrong picks stay open. When all eight are cleared, PRACTICE AGAIN ↻ runs the bench again.',
+      'Under NAME THE FAULT, tap the cause. Under DECIDE WHAT HAPPENS TO THE CABLE, choose PASSES — RETURN TO SERVICE, RELABEL IT AND KEEP USING IT, REPAIR (QUALIFIED PERSON), THEN RETEST, or REMOVE FROM SERVICE.',
+      'If a pick is wrong, try again. When all eight are cleared, PRACTICE AGAIN ↻ runs the bench again.',
     ],
     changes: [
-      'A continuity tester checks for a path between two contacts: CLOSED means connected, OPEN means not. Every test is de-energized: unplugged from all gear and power.',
-      'DROPS ON FLEX: the path breaks when the cable bends. SPLIT: every pin lands right, so plain continuity passes; only the Pair rows catch it.',
+      'A continuity tester checks for a path between two contacts: CLOSED means connected, OPEN means not. Every cable is de-energized: unplugged from all gear and power.',
+      'DROPS ON FLEX: the path breaks when the cable bends. SPLIT: every pin connects, but wires sit in the wrong pairs; only the Pair rows catch it.',
       'The ✕ rows show the fault. A cable that passes audio can still be wired wrong — only the map proves it.',
     ],
     teaches: [
       'A continuity map shows, contact by contact, whether a cable is wired as it should be; the pattern of ✕ rows names the fault.',
       'A tested cable goes back into service, is relabeled, is repaired by a qualified person and retested, or is removed from service.',
-      'Some faults hide from a quick check: one only breaks when the cable bends, another passes plain continuity.',
+      'Some faults hide from a quick check: one shows up only when the cable bends, and another passes a plain continuity test.',
     ],
     tryThis: [
       'Test cable A: every row ✓ — each MEASURED value matches EXPECTED. This is what a good cable looks like.',
@@ -381,18 +381,18 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
       'In FAULT HUNT, tap the faulty line, then answer NAME WHY IT FAILS. PRACTICE AGAIN ↻ replays a finished show.',
     ],
     changes: [
-      'Sources and processors power up first; amplification last, so nothing upstream is amplified into the room as it wakes. Power-down runs in reverse.',
+      'Sources and processors power up first and amplification last, so their switch-on noise is not amplified into the room. Power-down runs in reverse.',
       'A wrong order is cleared so you can try again.',
-      'In FAULT HUNT, an OK line explains why it is sound; a faulty one asks why it fails. Data and control picks ask about direction too.',
+      'In FAULT HUNT, tapping an OK line tells you why nothing is wrong with it; tapping the faulty one asks why it fails. Data and control picks ask about direction too.',
     ],
     teaches: [
       'How a whole system is cabled: every source to every destination, signal kept apart from power.',
       'The safe power-up and power-down order, and why switching amplification on last and off first protects the room and the gear.',
-      'Data has direction: a data or control link needs each end the right way around.',
+      'Data has direction: a data or control link must be connected the right way around.',
     ],
     tryThis: [
       'In SHOW A’s POWER-UP SEQUENCE, put Powered main loudspeakers first and confirm: the order is refused and cleared. Why can’t they go first?',
-      'Swap the network switch and the computer in your order: either way around can be accepted. The source group’s order is flexible; only where amplification goes is fixed.',
+      'Swap the network switch and the computer in your order: both ways are accepted. The sources and processors can go in any order, as long as amplification comes last.',
       'In STUDIO B’s DATA & CONTROL, answer WHAT TRAVELS HERE? and the next question reads WHICH WAY AROUND? — data has direction.',
     ],
   },
@@ -401,7 +401,7 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
   l12_final: {
     intro: {
       learning: 'A review of the whole lab: identification, routing, construction, contact roles and troubleshooting, plus the safety rules that are never judgment calls.',
-      start: 'Look at WHAT’S LEFT and tap any row to finish that step. Then answer the ten GENERAL questions and the seven CRITICAL SAFETY questions.',
+      start: 'Look at WHAT’S LEFT and tap any row to go to that step and finish it. Then answer the ten GENERAL questions and the seven CRITICAL SAFETY questions.',
     },
     seeing: [
       'A WHAT’S LEFT list: each step not yet done, with what remains. When everything is done, you see LAB COMPLETE.',
@@ -411,23 +411,23 @@ export const CABLE_SCREEN_GUIDES: Record<CableLessonId, ScreenGuide> = {
     ],
     control: [
       'Tap a WHAT’S LEFT row to jump to that step. A row for this page tells you what is still left further down.',
-      'Tap an answer. A wrong pick stays open until you find the right one.',
+      'Tap an answer. After a wrong pick, the question stays open until you find the right answer.',
       'REVIEW CONNECTORS › takes you to Lesson 3; RETRY FINAL CHALLENGE › to the challenge.',
       'Here the strip’s readout says WHAT’S LEFT; the header ‹ leaves the lab.',
     ],
     changes: [
       'Each CRITICAL SAFETY question counts the moment you solve it. The GENERAL set counts once all ten are solved.',
-      'The lab completes only when every lesson check, the tester, both challenges and all seventeen questions are done.',
+      'The lab is complete only when every lesson check, the tester, both challenges and all seventeen questions are done.',
       'Safety questions must each be right because these rules protect people: a safety ground is either there or it isn’t.',
     ],
     teaches: [
       'The whole lab in one check: identification, routing, construction, contact roles and troubleshooting.',
-      'Some rules are not judgment calls: safety ground, damaged cords, speaker outputs and AC power work.',
+      'The rules about safety ground, damaged cords, speaker outputs and AC power work are never judgment calls.',
       'Every cable decision starts the same way: name what travels, then choose the connector and the cable to suit it.',
     ],
     tryThis: [
       'Tap any WHAT’S LEFT row: you jump straight to that step.',
-      'Answer a CRITICAL SAFETY question wrong first: it stays open, and the lab can’t complete until it’s right.',
+      'Answer a CRITICAL SAFETY question wrong first: it stays open, and the lab can’t be completed until you get it right.',
       'Tap REVIEW CONNECTORS ›: you jump back to Lesson 3, THE ANALOG FAMILY, with its connector cards.',
     ],
   },

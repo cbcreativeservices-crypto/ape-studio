@@ -1201,10 +1201,10 @@ export function spPlotDoc(p: SpProject, how: boolean | { brief?: boolean; roomy?
   const atBottom = sides === 'clock' ? `12 o’clock (the ${spRoundRef(p.stage)} side) is at the bottom` : sides === 'numbered' ? `side 1 (the ${spRoundRef(p.stage)} side) is at the bottom` : `the ${spRoundRef(p.stage)} side is at the bottom`;
   if (shape === 'round') sizeNote = `${st.toScale ? (spIsCircle(p.stage) ? `${num(p.stage.width ?? 0)} ${unit} across (${p.stage.dims})` : sizeNote) : 'Not to scale'}, in the round: ${atBottom}`;
   else if (shape === 'thrust' && !st.toScale) sizeNote = `Not to scale; a thrust reaches into the audience at the front${wings ? ', with wings at each side' : ''}`;
-  else if (st.toScale && shape === 'thrust') sizeNote += spThrustFrac(p.stage).given ? `; thrust ${num(p.stage.thrustWidth ?? 0)} ${unit} × ${num(p.stage.thrustDepth ?? 0)} ${unit}` : '; thrust drawn at a usual size';
+  else if (st.toScale && shape === 'thrust') sizeNote += spThrustFrac(p.stage).given ? `; thrust ${num(p.stage.thrustWidth ?? 0)} ${unit} × ${num(p.stage.thrustDepth ?? 0)} ${unit}` : '; thrust drawn at a typical size';
   // wings are an option of a rectangle or a thrust (2026-11-13 R2): "thrust
   // 10 ft × 8 ft; wings 6 ft each"
-  if (st.toScale && wings) sizeNote += spWingFrac(p.stage).given ? `; wings ${num(p.stage.wingWidth ?? 0)} ${unit} each` : '; wings drawn at a usual width';
+  if (st.toScale && wings) sizeNote += spWingFrac(p.stage).given ? `; wings ${num(p.stage.wingWidth ?? 0)} ${unit} each` : '; wings drawn at a typical width';
   // the shape's own drawing, in the plot's space (absent for a rectangle)
   let deck: SpDocDeck | undefined;
   if (spIsShaped(p.stage)) {
@@ -1252,9 +1252,9 @@ export function spPlotDoc(p: SpProject, how: boolean | { brief?: boolean; roomy?
   }
   if (badges.length) {
     const lines = [brief ? `${SP_KEY_BADGE_NUMBER} ${SP_KEY_BADGE_MIX}` : `A number in a box is an input channel in the input list. ${SP_KEY_BADGE_MIX}`];
-    if (badges.some((b) => /^B\d/.test(b))) lines.push('A number with B is a channel of the band monitor rig.');
+    if (badges.some((b) => /^B\d/.test(b))) lines.push('A number that starts with B, such as B1, is a channel of the band monitor rig.');
     // a crowded stage: equipment printed with its reference alone
-    if (items.some((i) => !i.label && i.badges.length)) lines.push(brief ? 'A number or a code with no name beside it: the key shows what the symbol is.' : 'Where a number or a code has no name beside it, the key shows what the symbol is, and the input list or the monitor plan names it.');
+    if (items.some((i) => !i.label && i.badges.length)) lines.push(brief ? 'Where a number or a code has no name beside it, the key shows what the symbol is.' : 'Where a number or a code has no name beside it, the key shows what the symbol is, and the input list or the monitor plan names it.');
     legend.push(lines.join(' '));
   }
   // a crowded shaped stage: a symbol printed with no name, where its name
@@ -1637,7 +1637,7 @@ function equipmentRows(p: SpProject, s: SpSummary): EquipRow[] {
   const loose = p.inputs.filter((i) => i.capture === 'di' && !i.diDeviceId);
   if (loose.length) {
     const one = loose.length === 1;
-    add(`DI channel${one ? '' : 's'} with no DI device yet`, loose.length, countInputs(p, loose), `Which DI box carries ${one ? 'it' : 'them'} is to be confirmed: ${loose.map((i) => i.label).join(', ')}`);
+    add(`DI channel${one ? '' : 's'} with no DI device yet`, loose.length, countInputs(p, loose), `DI box to be confirmed for: ${loose.map((i) => i.label).join(', ')}`);
   }
   for (const t of Object.keys(s.monitors.devices) as SpDeviceType[]) {
     const n = s.monitors.devices[t];
@@ -1803,7 +1803,7 @@ function inputsSection(p: SpProject, s: SpSummary, breakBefore: Break, compact: 
     // an input sits on is a review question, never "free" on paper.
     const used = new Set(patch.order.map((id) => patch.numbers[id]).filter((x): x is number => x != null));
     const free = patch.reserved.filter((x) => !used.has(x));
-    if (free.length) blocks.push(para(`${patch.name}: channels kept free on purpose: ${free.join(', ')}.`, 'muted'));
+    if (free.length) blocks.push(para(`${patch.name} channels kept free on purpose: ${free.join(', ')}.`, 'muted'));
   }
   // THE PATCH SUMMARY: each stage box, its sockets used and free
   const boxes = spBoxUse(p);
@@ -1817,7 +1817,7 @@ function inputsSection(p: SpProject, s: SpSummary, breakBefore: Break, compact: 
         // where it stands and which channels it carries: what the crew patches by
         const where = o ? `, ${lower(spLocationWord(o, p.stage))}` : '';
         const chans = spBadgeRuns(u.plugged.map((x) => spBadge(p, x.input.id)));
-        const carries = chans.length ? `: channel${u.plugged.length === 1 ? '' : 's'} ${chans.join(', ')} on ${spBoxUseWords(u)}` : `: ${spBoxUseWords(u)}`;
+        const carries = chans.length ? `: channel${u.plugged.length === 1 ? '' : 's'} ${chans.join(', ')} (${spBoxUseWords(u)})` : `: ${spBoxUseWords(u)}`;
         const extra = [by, u.drawn ? '' : 'not placed on the plot yet'].filter(Boolean).join('; ');
         // the student's own note is its own sentence ("…the band. By the drum riser."),
         // never glued on after a semicolon with its capital letter
@@ -1829,7 +1829,7 @@ function inputsSection(p: SpProject, s: SpSummary, breakBefore: Break, compact: 
         return `${spBoxName(u.box)} (${spBoxSizeWords(u.box)})${where}${carries}${more.length ? `; ${more.join('; ')}` : ''}. ${extra.charAt(0).toUpperCase()}${extra.slice(1)}.${note}`;
       }),
     });
-    blocks.push(para('Box and socket are the band’s suggestion. On the venue’s own stage boxes, the venue’s patch comes first.', 'muted'));
+    blocks.push(para('The box and socket for each input are the band’s suggestion. On the venue’s own stage boxes, the venue’s patch comes first.', 'muted'));
     // (round 3) what a sub-snake and "via" mean, only when one is listed (learner review)
     const sub = spBoxes(p).find((b) => b.feed && spBox(p, b.feed.boxId));
     if (sub && sub.feed) {
@@ -1882,7 +1882,7 @@ function monitorsSection(p: SpProject, s: SpSummary, breakBefore: Break, compact
       // follows the house-console line, before the mixes made elsewhere
       // (it read as part of the personal-mixer line: R2-SP2-10)
       const more: string[] = [];
-      if (m.house.channels) more.push(`If each audio channel is carried on its own analog console output, that is ${plural(m.house.channels, 'output')}. The real number depends on how the venue sends the feeds to the stage: to be confirmed with the venue.`);
+      if (m.house.channels) more.push(`If each audio channel is carried on its own analog console output, that is ${plural(m.house.channels, 'output')}. The real number depends on how the venue sends the feeds to the stage. It is still to be confirmed with the venue.`);
       more.push(...apart);
       if (more.length) blocks.push(para(more.join(' ')));
     }
@@ -1962,7 +1962,7 @@ function notesSection(p: SpProject, issues: SpIssue[], breakBefore: Break): SpDo
   const alone = blocks.length === 0;
   if (!alone) blocks.push(h2('Unresolved: to be confirmed'));
   if (open.length) blocks.push({ t: 'list', items: open });
-  else blocks.push(para('No open question is recorded in this revision.'));
+  else blocks.push(para('There are no open questions in this revision.'));
   // What the packet is, and when it was made, is said on the FIRST page
   // (plotSection): as the last lines here it sent a compact packet onto a
   // sheet of its own (bug test, 2026-11-13).
@@ -2060,7 +2060,7 @@ function plotText(plot: SpDocPlot): string[] {
         ? `The drawing, in words (in the round, in clock positions: 12 o’clock is the ${plot.deck.stage.roundRef} side, at the bottom of the drawing):`
         : plot.deck.stage.roundSides === 'numbered'
           ? `The drawing, in words (in the round, by numbered sides: side 1 is the ${plot.deck.stage.roundRef} side, at the bottom of the drawing):`
-          : `The drawing, in words (in the round: said from the ${plot.deck.stage.roundRef} side, at the bottom of the drawing):`
+          : `The drawing, in words (in the round: positions are given as seen from the ${plot.deck.stage.roundRef} side, at the bottom of the drawing):`
       : 'The drawing, in words (upstage is the back of the stage; downstage is the edge nearest the audience):',
   ];
   if (!plot.items.length) out.push('Nothing is placed on the stage yet.');

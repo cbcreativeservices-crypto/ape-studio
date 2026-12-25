@@ -27,7 +27,7 @@ export const FREE_REED_MIC_TYPES = {
     address: 'end',
     patterns: [{ id: 'omni', label: 'omni — no rear null', prov: BULLET.pattern }],
     body: { length: BULLET.l, radius: { mm: BULLET.d.mm / 2, prov: BULLET.d.prov } },
-    power: 'none (a dynamic) — with a volume knob on the body and an attached cable for a high-impedance amp input',
+    power: 'none (a dynamic). The body has a volume knob and an attached cable for a high-impedance amp input',
     mount: 'stand',
     examples: [{ model: 'Shure 520DX', fact: 'omnidirectional dynamic, high impedance, attached 1/4-in cable; 63 mm × 82.6 mm, 737 g', src: 'S-520DX' }],
     art: 'kickDynamic',
@@ -46,6 +46,6 @@ export const FREE_REED_MIC_TYPES = {
     clip: { reach: placeholder(150, 'the gooseneck’s reach from its mount to the capsule') },
     examples: [{ model: 'AKG C 416III', fact: 'miniature hypercardioid condenser; mounted on the bass side, aimed at a sound hole', src: 'AKG-416' }],
     art: 'gooseneck',
-    blurb: 'A tiny condenser on a short gooseneck, held by a mount made for the accordion: it moves with the side it is on, so the distance to that side stays the same. Needs phantom power. Only hardware made for the instrument, and only with the player’s agreement.',
+    blurb: 'A tiny condenser on a short gooseneck, held by a mount made for the accordion: it moves with the side it is on, so the distance to that side stays the same. It needs phantom power, or power from a wireless pack. Use only hardware made for the instrument, and only with the player’s agreement.',
   },
 } satisfies Record<string, MicType>;

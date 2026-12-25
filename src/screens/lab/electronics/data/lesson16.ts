@@ -80,9 +80,9 @@ export const LESSON_16: ElectronicsLessonDef = {
   points: [
     'A DC supply works in stages. A rectifier (diodes that let current through one way only) turns AC into bumps of DC, a reservoir capacitor fills in between the bumps, a regulator holds the output steady, and small decoupling capacitors beside each chip handle fast changes. This lesson starts after the rectifier.',
     'A full-wave rectifier recharges the reservoir capacitor twice in every wall-power cycle, so 50 Hz wall power gives ripple at 100 Hz and 60 Hz wall power gives ripple at 120 Hz. Between recharges the capacitor alone feeds the load and the rail sags a little. That repeated sag is ripple. On a spectrum (a display of which frequencies are present) the ripple stands as a line at 100 Hz or 120 Hz, with smaller lines at its multiples: 200 Hz, 300 Hz and so on.',
-    'A short formula predicts the ripple, peak to peak: about load current ÷ (ripple frequency × capacitance). More current means more ripple; more capacitance or a higher ripple frequency means less. The formula assumes the capacitor refills in an instant, but the refill takes part of each cycle, so the real ripple is always smaller than the prediction: only a little smaller while the ripple is small. Once the ripple is large, the formula is only a rough guide, and the scope’s reading is the evidence.',
+    'A short formula predicts the ripple, peak to peak: about load current ÷ (ripple frequency × capacitance). More current means more ripple; more capacitance or a higher ripple frequency means less. The formula assumes the capacitor refills in an instant, but the refill takes up part of each cycle, so the real ripple is always smaller than the prediction: only a little smaller while the ripple is small. Once the ripple is large, the formula is only a rough guide, so go by the scope’s reading.',
     'A linear regulator turns its spare voltage into heat: heat = (input − output) × current. It also needs some room between its input and its output; with too little room, called dropout, it can no longer hold its output. A switching supply turns its input on and off very fast to waste less power, but it can add high-frequency noise.',
-    'Ripple on a supply rail can reach the audio as hum or buzz. A hum at 100 Hz or 120 Hz does not prove the capacitor failed, because other faults can hum at the same frequency: the rail’s ripple is measured first.',
+    'Ripple on a supply rail can reach the audio as hum or buzz. A hum at 100 Hz or 120 Hz does not prove the capacitor failed, because other faults can cause hum at the same frequency. That is why the rail’s ripple is measured first.',
     'A device with a 5 V rail inside can still hold dangerous voltages elsewhere, at its wall-power input and in its power supply. That side belongs to a qualified technician.',
   ],
   figure: {
@@ -99,8 +99,8 @@ export const LESSON_16: ElectronicsLessonDef = {
       'P-P: the ripple measured from its lowest point to its highest',
       'Heat mark: the power the regulator turns into heat',
       'CH1 and CLIP: the probe on the rail and its reference clip on the return, 0 V',
-      'Spectrum: frequency runs across and level runs up. Each line that stands above the noise floor is one frequency present at the probe, with a marked tip; the words above the graph give how many lines stand there, and the largest line’s level and frequency. On a spectrum such a line is called a peak: one frequency, not the top of a wave. Lines under the floor are drawn dim. The level scale is in dB re 1 V: 0 dB is a line of 1 V RMS (root mean square), −20 dB one of 100 mV, −40 dB one of 10 mV.',
-      'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB, the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.',
+      'Spectrum: frequency runs across and level runs up. Each line that stands above the noise floor is one frequency present at the probe, with a marked tip; the words above the graph say how many lines stand there and give the largest line’s level and frequency. On a spectrum such a line is called a peak: one frequency, not the top of a wave. Lines under the floor are drawn dim. The level scale is in dB re 1 V: 0 dB is a line of 1 V RMS (root mean square), −20 dB one of 100 mV, −40 dB one of 10 mV.',
+      'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB. It shows the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.',
       'Light shading behind a line or a run of lines on the spectrum: the span that the blue words above the graph name.',
     ],
   },
@@ -155,7 +155,7 @@ export const LESSON_16: ElectronicsLessonDef = {
         id: 'e16_ripple_60',
         label: 'Ripple, 60 Hz wall power, 10 mA',
         caption:
-          'Recharges come 120 times a second, so the capacitor has less time to sag. The short formula predicts 10 mA ÷ (120 Hz × 1000 µF) = 83.33 mV. The scope reads a little less, 79.76 mV peak to peak, because the capacitor refills during part of each cycle, not in an instant.',
+          'Recharges come 120 times a second, so the rail has less time to sag. The short formula predicts 10 mA ÷ (120 Hz × 1000 µF) = 83.33 mV. The scope reads a little less, 79.76 mV peak to peak, because the capacitor refills during part of each cycle, not in an instant.',
       },
       {
         id: 'e16_ripple_load',
@@ -181,19 +181,19 @@ export const LESSON_16: ElectronicsLessonDef = {
         id: 'e16_spectrum',
         label: 'Spectrum, small ripple',
         caption:
-          'The spectrum shows the same rail by frequency: frequency runs across and level runs up. Each line standing above the noise floor (the uneven background line below the middle of the plot, the noise every circuit has) is one frequency present on the rail; on a spectrum such a line is called a peak, not the top of a wave. The largest line stands at the ripple’s own frequency, 100 Hz with LINE at 50 Hz, and smaller lines stand at its multiples: 200 Hz, 300 Hz and so on. With LINE at 60 Hz they stand at 120 Hz, 240 Hz, 360 Hz and so on.',
+          'The spectrum shows the same rail by frequency: frequency runs across and level runs up. Each line standing above the noise floor (the uneven background line below the middle of the plot, the noise every circuit has) is one frequency present on the rail. On a spectrum, such a line is called a peak. Here the word means one frequency, not the top of a wave. The largest line stands at the ripple’s own frequency, 100 Hz with LINE at 50 Hz, and smaller lines stand at its multiples: 200 Hz, 300 Hz and so on. With LINE at 60 Hz they stand at 120 Hz, 240 Hz, 360 Hz and so on.',
       },
       {
         id: 'e16_spectrum_big',
         label: 'Spectrum, larger ripple',
         caption:
-          'A larger ripple stands taller on the spectrum. With FAULT at WEAK CAPACITOR or with LOAD at 100 mA, the largest line reads 219.5 mV RMS (root mean square) at 100 Hz with LINE at 50 Hz, or 183.7 mV at 120 Hz with LINE at 60 Hz. With FAULT at NONE and LOAD at 10 mA, the largest line reads 22.45 mV at 100 Hz or 18.72 mV at 120 Hz. The lines still stand at the ripple’s frequency and its multiples, and more of the multiples now reach above the noise floor. Toward the right the lines sit too close together to tell apart at this size; PEAKS gives how many there are.',
+          'A larger ripple stands taller on the spectrum. With FAULT at WEAK CAPACITOR or with LOAD at 100 mA, the largest line reads 219.5 mV RMS (root mean square) at 100 Hz with LINE at 50 Hz, or 183.7 mV at 120 Hz with LINE at 60 Hz. With FAULT at NONE and LOAD at 10 mA, the largest line reads 22.45 mV at 100 Hz or 18.72 mV at 120 Hz. The lines still stand at the ripple’s frequency and its multiples, and more of the multiples now reach above the noise floor. Toward the right the lines sit too close together to tell apart at this size; PEAKS shows how many there are.',
       },
       {
         id: 'e16_spectrum_huge',
         label: 'Spectrum, weak capacitor at 100 mA',
         caption:
-          'With FAULT at WEAK CAPACITOR and LOAD at 100 mA together, the rail sags deep between recharges, and the largest line reads 1.709 V RMS (root mean square) at 100 Hz with LINE at 50 Hz, or 1.495 V at 120 Hz with LINE at 60 Hz. The lines still stand at the ripple’s frequency and its multiples. Toward the right the lines sit too close together to tell apart at this size; PEAKS gives how many there are.',
+          'With FAULT at WEAK CAPACITOR and LOAD at 100 mA together, the rail sags deep between recharges, and the largest line reads 1.709 V RMS (root mean square) at 100 Hz with LINE at 50 Hz, or 1.495 V at 120 Hz with LINE at 60 Hz. The lines still stand at the ripple’s frequency and its multiples. Toward the right the lines sit too close together to tell apart at this size; PEAKS shows how many there are.',
       },
       {
         id: 'e16_reg_10',
@@ -223,7 +223,7 @@ export const LESSON_16: ElectronicsLessonDef = {
     },
     {
       id: 'e16_t2',
-      text: 'With LOAD at 10 mA, set FAULT to WEAK CAPACITOR and watch the ripple grow more than eight times. Then pick SPECTRUM under VIEW and find the line at the ripple’s own frequency and the smaller lines at its multiples.',
+      text: 'With LOAD at 10 mA, set FAULT to WEAK CAPACITOR and watch the ripple grow to more than eight times its size. Then pick SPECTRUM under VIEW and find the line at the ripple’s own frequency and the smaller lines at its multiples.',
       proof: ['e16_weak_cap', 'e16_spectrum_big'],
     },
     {
@@ -314,21 +314,21 @@ export const LESSON_16: ElectronicsLessonDef = {
     {
       title: 'Why the short formula is only a guide',
       body: [
-        'The formula assumes the capacitor feeds the load for the whole time between recharges and is refilled in an instant. In this model the refill follows the rising rectified bump and takes part of each cycle, so the scope reads a little less than the formula predicts while the ripple is small compared with the 9 V rail: 95.31 mV where the formula predicts 100 mV.',
+        'The formula assumes the capacitor feeds the load for the whole time between recharges and is refilled in an instant. In this model the refill follows the rising rectified bump and takes up part of each cycle, so the scope reads a little less than the formula predicts while the ripple is small compared with the 9 V rail: 95.31 mV where the formula predicts 100 mV.',
         'With a large ripple the rail falls so far that the next rectified bump reaches it early, so the capacitor drains for less than a full ripple period. The real ripple is then smaller than the formula predicts: the scope reads 854.5 mV where the formula predicts 1 V. In a real supply the load current can also change as the rail sags.',
       ],
     },
     {
       title: 'Which voltage the regulator needs',
       body: [
-        'When a regulator is fed from a reservoir capacitor, the lowest point of the ripple must stay at least the regulator’s needed room (2 V in this model) above the output, not only the average.',
+        'When a regulator is fed from a reservoir capacitor, the lowest point of the ripple, not only the average, must stay above the output by at least the room the regulator needs (2 V in this model).',
         'If the dips go lower, the output dips with them 100 or 120 times a second, and that can be heard as hum.',
       ],
     },
     {
       title: 'Decoupling, briefly',
       body: [
-        'The reservoir capacitor is the large one near the rectifier. Small decoupling capacitors placed right at each chip’s supply legs supply the quick bursts of current the chip draws, so those bursts do not travel along the board.',
+        'The reservoir capacitor is the large one near the rectifier. Small decoupling capacitors, placed right at each chip’s supply legs, provide the quick bursts of current the chip draws, so those bursts do not travel along the board.',
         'Decoupling lowers noise on the rails. It does not remove all of it.',
       ],
     },

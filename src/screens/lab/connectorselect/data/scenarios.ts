@@ -84,7 +84,7 @@ export const SCENARIOS: readonly Scenario[] = [
     choices: [
       { id: 'a', name: 'XLR microphone cable — balanced shielded pair', a: 'xlr3', b: 'xlr3', verdict: 'correct', explain: 'The classic connection: balanced mic level on shielded twisted pair, latched at both ends. 15 m is easy for a balanced run.' },
       { id: 'b', name: '1/4-inch TS instrument cable', a: 'ts_quarter', b: 'ts_quarter', verdict: 'no_fit', explain: 'A TS plug does not mate with the mic’s XLR output or the XLR input. It fails question 1 — fit.' },
-      { id: 'c', name: 'RCA stereo interconnect pair', a: 'rca', b: 'rca', verdict: 'no_fit', explain: 'RCA plugs fit neither end. Consumer interconnects live in a different part of the system.' },
+      { id: 'c', name: 'RCA stereo interconnect pair', a: 'rca', b: 'rca', verdict: 'no_fit', explain: 'RCA plugs fit neither end. This kind of cable is made for consumer gear, not microphones.' },
       { id: 'd', name: 'XLR-shell lighting/data cable from the utility bin', a: 'xlr3', b: 'xlr3', verdict: 'fits_but_verify', explain: 'It fits perfectly — and that proves nothing. XLR shells also serve digital and control runs built on different cable. An unknown cable must be verified before it carries your show.' },
     ],
     note: 'The correct choice was decided by all four questions, not the plug: fit, mic-level signal, shielded-pair construction, and a safe path.',
@@ -92,16 +92,16 @@ export const SCENARIOS: readonly Scenario[] = [
   {
     id: 's02_condenser',
     title: 'Condenser microphone → mixer (phantom power)',
-    brief: 'A condenser mic needs the same mixer input — and this one needs +48 V phantom power to work at all.',
+    brief: 'A condenser mic needs to reach a mixer mic input — and this mic needs +48 V phantom power to work at all.',
     from: { device: 'Condenser microphone', port: 'XLR output' },
     to: { device: 'Mixer', port: 'Channel 2 mic input · +48 V available' },
     choices: [
-      { id: 'a', name: 'XLR microphone cable — balanced shielded pair', a: 'xlr3', b: 'xlr3', verdict: 'correct', explain: 'Phantom power rides the SAME two signal pins back up the mic cable — a proper balanced cable carries the signal down and the power up. Mute the channel before plugging, then switch +48 V on.' },
+      { id: 'a', name: 'XLR microphone cable — balanced shielded pair', a: 'xlr3', b: 'xlr3', verdict: 'correct', explain: 'Phantom power rides the SAME two signal pins back up the mic cable — a proper balanced cable carries the signal down and the power up. Mute the channel before plugging in, then switch +48 V on.' },
       { id: 'b', name: 'XLR-to-TS adapter cable into a line input', a: 'xlr3', b: 'ts_quarter', verdict: 'bal_unbal', explain: 'A line input does not supply phantom power, and the adapter unbalances the connection. The condenser gets no power and stays silent.' },
       { id: 'c', name: 'RCA interconnect with adapters piled on each end', a: 'rca', b: 'rca', verdict: 'bal_unbal', explain: 'Adapters make it fit; they do not make it balanced, and phantom cannot ride an unbalanced consumer interconnect. A plain wired adapter changes only the shape, never the signal.' },
       { id: 'd', name: '1/4-inch speaker cable', a: 'ts_speaker_legacy', b: 'ts_speaker_legacy', verdict: 'no_fit', explain: 'Wrong plugs for both ends — and speaker cable is the wrong construction for any mic-level job even where it fits.' },
     ],
-    note: 'Phantom power is the reason the CABLE matters, not just the plugs: it needs both signal conductors and the shield reference intact.',
+    note: 'Phantom power is the reason the CABLE matters, not just the plugs: it needs both signal conductors and the shield (its return path) intact.',
   },
   {
     id: 's03_guitar_di',
@@ -110,10 +110,10 @@ export const SCENARIOS: readonly Scenario[] = [
     from: { device: 'Electric guitar', port: '1/4-inch output' },
     to: { device: 'DI box → mixer', port: 'DI instrument in · DI XLR out → mic input' },
     choices: [
-      { id: 'a', name: 'TS instrument cable to the DI + XLR mic cable to the mixer', a: 'ts_quarter', b: 'xlr3', via: 'DI box', verdict: 'correct', explain: 'Exactly the DI’s job: a short unbalanced instrument cable into the DI, then a balanced XLR run to the mixer. High-impedance signal travels short; balanced signal travels far.' },
+      { id: 'a', name: 'TS instrument cable to the DI + XLR mic cable to the mixer', a: 'ts_quarter', b: 'xlr3', via: 'DI box', verdict: 'correct', explain: 'Exactly the DI’s job: a short unbalanced instrument cable into the DI, then a balanced XLR run to the mixer. The high-impedance signal only goes a short way, and the balanced signal can go far.' },
       { id: 'b', name: 'One long TS instrument cable straight to a mixer line input', a: 'ts_quarter', b: 'ts_quarter', verdict: 'wrong_level', explain: 'It fits, but it is the wrong level and load: a line input expects a hotter signal and loads a passive pickup far more than an instrument input does, so the guitar sounds thin and weak. A long unbalanced high-impedance run also picks up noise and loses top end. This is what the DI exists to fix.' },
       { id: 'c', name: '1/4-inch speaker cable to the DI', a: 'ts_speaker_legacy', b: 'ts_speaker_legacy', verdict: 'wrong_construction', explain: 'Identical plug, wrong cable: unshielded speaker cable on an instrument run hums and buzzes. The jacket printing — not the plug — tells you which you are holding.' },
-      { id: 'd', name: 'XLR mic cable straight from the guitar', a: 'xlr3', b: 'xlr3', verdict: 'no_fit', explain: 'The guitar has no XLR output. Fit fails first.' },
+      { id: 'd', name: 'XLR mic cable straight from the guitar', a: 'xlr3', b: 'xlr3', verdict: 'no_fit', explain: 'The guitar has no XLR output. This cable fails question 1 — fit.' },
     ],
   },
   {
@@ -124,11 +124,11 @@ export const SCENARIOS: readonly Scenario[] = [
     to: { device: 'Mixer', port: 'Line inputs 5 and 6' },
     choices: [
       { id: 'a', name: 'TWO balanced TRS cables — L to input 5, R to input 6', a: 'trs_quarter', b: 'trs_quarter', verdict: 'correct', explain: 'Stereo is two mono connections. Two cables, two inputs, panned left and right at the mixer.' },
-      { id: 'b', name: 'One Y-cable joining L and R into one input', a: 'ts_quarter', b: 'ts_quarter', verdict: 'outputs_combined', explain: 'A passive Y forces two output stages to fight each other into one jack — level and tone suffer and the outputs are stressed. Outputs are never passively joined.' },
-      { id: 'c', name: 'A 2×TS-to-TRS Y-cable into ONE balanced input', a: 'ts_quarter', b: 'trs_quarter', verdict: 'bal_unbal', rowsOverride: { construction: true }, explain: 'A balanced input amplifies the DIFFERENCE between tip and ring — fed L and R, it hears left-minus-right and the center of the music cancels to a thin ghost. The cable’s construction is fine; the ASSIGNMENT is the mismatch.' },
+      { id: 'b', name: 'One Y-cable joining L and R into one input', a: 'ts_quarter', b: 'ts_quarter', verdict: 'outputs_combined', explain: 'A passive Y joins two output stages at one jack, where they fight each other — level and tone suffer and the outputs are stressed. Outputs are never passively joined.' },
+      { id: 'c', name: 'A 2×TS-to-TRS Y-cable into ONE balanced input', a: 'ts_quarter', b: 'trs_quarter', verdict: 'bal_unbal', rowsOverride: { construction: true }, explain: 'A balanced input amplifies the DIFFERENCE between tip and ring — fed L and R, it hears left-minus-right, so everything in the center of the mix cancels and what is left sounds thin. The cable’s construction is fine; the ASSIGNMENT is the mismatch.' },
       { id: 'd', name: 'RCA stereo pair', a: 'rca', b: 'rca', verdict: 'no_fit', explain: 'The keyboard’s 1/4-inch outputs will not accept RCA plugs without adapters — and the right answer is sitting in the tray.' },
     ],
-    note: 'The Y-cable rule has a mirror: one output may feed a Y that SPLITS to two inputs on some gear, but two OUTPUTS never passively join.',
+    note: 'Splitting is different from joining: one output may feed a Y that SPLITS to two inputs on some gear, but two OUTPUTS are never passively joined.',
   },
   {
     id: 's05_interface_monitors',
@@ -138,7 +138,7 @@ export const SCENARIOS: readonly Scenario[] = [
     to: { device: 'Powered monitors ×2', port: 'INPUT (XLR female)' },
     choices: [
       { id: 'a', name: 'Two balanced TRS-to-XLR cables', a: 'trs_quarter', b: 'xlr3', verdict: 'correct', explain: 'Balanced out to balanced in, one cable per monitor. Different plugs on each end, same balanced construction inside.' },
-      { id: 'b', name: 'Two TS instrument cables with TS-to-XLR adapters', a: 'ts_quarter', b: 'xlr3', verdict: 'bal_unbal', explain: 'The TS plug grounds the balanced input’s inverting leg — it usually passes sound but throws away the noise rejection you paid for. At the interface end the TS sleeve also grounds the output’s cold leg — some balanced outputs do not like that, so check the manual. The adapter converted the fit, not the signal.' },
+      { id: 'b', name: 'Two TS instrument cables with TS-to-XLR adapters', a: 'ts_quarter', b: 'xlr3', verdict: 'bal_unbal', explain: 'The TS plug grounds the balanced input’s inverting leg — it usually passes sound but throws away the noise rejection you paid for. At the interface end the TS sleeve also grounds the output’s cold leg — that can be a problem for some balanced outputs, so check the manual. The adapter converted the fit, not the signal.' },
       { id: 'c', name: 'Two 1/4-inch speaker cables with adapters', a: 'ts_speaker_legacy', b: 'xlr3', verdict: 'wrong_construction', explain: 'Powered monitors take LINE level on shielded cable — unshielded speaker cable is built for a different job and invites hum.' },
       { id: 'd', name: 'One TOSLINK optical cable', a: 'toslink', b: 'toslink', verdict: 'no_fit', explain: 'Neither the interface’s analog outs nor the monitors’ XLR inputs are optical ports.' },
     ],
@@ -165,7 +165,7 @@ export const SCENARIOS: readonly Scenario[] = [
     choices: [
       { id: 'a', name: 'speakON speaker cable — heavy-gauge two-conductor', a: 'speakon_nl4', b: 'speakon_nl4', verdict: 'correct', explain: 'Exactly what speakON exists for: latched, touch-safe contacts and heavy unshielded conductors sized for amplifier current.' },
       { id: 'b', name: '1/4-inch instrument cable with adapters', a: 'ts_quarter', b: 'ts_quarter', verdict: 'wrong_construction', rowsOverride: { safe: false }, explain: 'The classic damaging substitution in live sound: an instrument cable’s small conductor loses power and can heat and fail on amplifier duty. Never substitute instrument cable for speaker cable.' },
-      { id: 'c', name: 'XLR mic cable with adapters', a: 'xlr3', b: 'xlr3', verdict: 'wrong_construction', rowsOverride: { safe: false }, explain: 'Mic cable is shielded small-gauge pair for tiny signals — a speaker-level signal does not belong on it, whatever adapters make it fit.' },
+      { id: 'c', name: 'XLR mic cable with adapters', a: 'xlr3', b: 'xlr3', verdict: 'wrong_construction', rowsOverride: { safe: false }, explain: 'Mic cable is a shielded small-gauge pair for tiny signals — a speaker-level signal does not belong on it, whatever adapters make it fit.' },
       { id: 'd', name: 'speakON cable, amp output → mixer LINE INPUT', a: 'speakon_nl4', b: 'xlr3', verdict: 'speaker_into_input', explain: 'Never. An amplifier output into any mic or line input can overdrive and damage the input circuitry — this is the tray choice most likely to damage equipment directly, not just the show.' },
     ],
     note: 'Speaker runs follow their own power rule: amplifier off before connecting or disconnecting speaker cables.',
@@ -173,14 +173,14 @@ export const SCENARIOS: readonly Scenario[] = [
   {
     id: 's08_phones_headset',
     title: 'Headphones vs headset',
-    brief: 'Two jobs at the same 3.5 mm jack: just LISTENING — or listening AND talking on a call.',
+    brief: 'You are joining a call on a laptop. You need to listen AND talk through one 3.5 mm jack.',
     from: { device: 'Laptop', port: 'Headset jack (3.5 mm TRRS)' },
-    to: { device: 'On your head', port: 'Ears — and maybe a microphone' },
+    to: { device: 'On your head', port: 'Ears and a microphone' },
     choices: [
       { id: 'a', name: 'Headset on a TRRS plug (4 contacts) — for the call', a: 'trrs_35', b: 'trrs_35', fixedTo: 'headset', verdict: 'correct', explain: 'The fourth contact IS the microphone path. Stereo down, mic back up, one plug — provided the headset’s wiring order (CTIA/OMTP) matches the jack.' },
-      { id: 'b', name: 'Headphones on a TRS plug (3 contacts) — for the call', a: 'trs_35', b: 'trs_35', fixedTo: 'headphones', verdict: 'wrong_construction', explain: 'It fits and music plays — but headphones built with three contacts have no microphone path, so the call hears nothing from you. Count the rings.' },
-      { id: 'c', name: 'TRS extension cable in the middle of a headset run', a: 'trs_35', b: 'trs_35', verdict: 'wrong_construction', explain: 'The 3-contact extension is built without the fourth conductor, so it physically drops the headset’s mic path — a chain’s contact count is only as good as its weakest cable.' },
-      { id: 'd', name: '1/4-inch TRS headphone cable', a: 'trs_quarter', b: 'trs_quarter', verdict: 'no_fit', explain: 'The big brother does not fit the 3.5 mm jack without an adapter — and adapters never add a missing mic path.' },
+      { id: 'b', name: 'Headphones on a TRS plug (3 contacts) — for the call', a: 'trs_35', b: 'trs_35', fixedTo: 'headphones', verdict: 'wrong_construction', explain: 'It fits and music plays — but headphones built with three contacts have no microphone path, so they cannot send your voice to the call. Count the insulator rings: two on TRS, three on TRRS.' },
+      { id: 'c', name: 'TRS extension cable in the middle of a headset run', a: 'trs_35', b: 'trs_35', verdict: 'wrong_construction', explain: 'The 3-contact extension is built without the fourth conductor, so it physically drops the headset’s mic path — every cable in the chain needs all four contacts.' },
+      { id: 'd', name: '1/4-inch TRS headphone cable', a: 'trs_quarter', b: 'trs_quarter', verdict: 'no_fit', explain: 'This larger plug does not fit the 3.5 mm jack without an adapter — and adapters never add a missing mic path.' },
     ],
   },
   {
@@ -192,7 +192,7 @@ export const SCENARIOS: readonly Scenario[] = [
     choices: [
       { id: 'a', name: 'RCA stereo pair into the PHONO input (+ ground lead)', a: 'rca', b: 'rca', verdict: 'correct', explain: 'Phono level is millivolts with RIAA equalization — it needs the phono stage behind the PHONO jacks, and the ground lead stops the hum.' },
       { id: 'b', name: 'Same RCA pair into the CD/LINE input', a: 'rca', b: 'rca', verdict: 'wrong_level', explain: 'Identical plugs, wrong level: phono into a line input is faint and thin because the line input has no phono gain or RIAA curve. Fit was never the question.' },
-      { id: 'c', name: 'RCA pair into a coaxial S/PDIF DIGITAL input', a: 'rca', b: 'rca', verdict: 'protocol', explain: 'The S/PDIF jack expects digital data, not analog millivolts — same shell, different world. Silence.' },
+      { id: 'c', name: 'RCA pair into a coaxial S/PDIF DIGITAL input', a: 'rca', b: 'rca', verdict: 'protocol', explain: 'The S/PDIF jack expects digital data, not analog millivolts. The plug fits, but the signal is wrong, so you hear nothing.' },
       { id: 'd', name: '3.5 mm TRS cable with RCA adapters into LINE', a: 'trs_35', b: 'rca', verdict: 'wrong_level', explain: 'However it is adapted, phono level into a line input stays faint and thin — a plain wired adapter changes the fit, never the level or equalization.' },
     ],
     note: 'If the turntable has a PHONO/LINE switch, the switch decides which input is right — check it before blaming the cable.',
@@ -205,9 +205,9 @@ export const SCENARIOS: readonly Scenario[] = [
     to: { device: 'Soundbar', port: 'HDMI ARC · OPTICAL IN' },
     choices: [
       { id: 'a', name: 'HDMI cable between the ARC/eARC-labeled ports', a: 'hdmi', b: 'hdmi', verdict: 'correct', explain: 'ARC/eARC sends the TV’s audio BACK down the HDMI cable to the soundbar — one cable, control included. It must be the marked port on both ends.' },
-      { id: 'b', name: 'HDMI cable into a non-ARC HDMI input', a: 'hdmi', b: 'hdmi', verdict: 'protocol', explain: 'Identical connector, missing capability: a non-ARC port cannot return audio. The cable is fine; the port’s protocol support is what failed.' },
-      { id: 'c', name: 'TOSLINK optical cable to OPTICAL IN', a: 'toslink', b: 'toslink', verdict: 'fits_but_verify', explain: 'Genuinely workable — optical carries the TV audio too. It is the fallback rather than the first choice here only because ARC also carries control and, on eARC, higher-bandwidth formats. Verify what each path supports.' },
-      { id: 'd', name: 'RCA analog pair', a: 'rca', b: 'rca', verdict: 'no_fit', explain: 'Neither the TV output nor this soundbar exposes analog RCA audio for this job.' },
+      { id: 'b', name: 'HDMI cable into a non-ARC HDMI input', a: 'hdmi', b: 'hdmi', verdict: 'protocol', explain: 'Identical connector, missing capability: a non-ARC port cannot return audio. The cable is fine; the port just does not support ARC.' },
+      { id: 'c', name: 'TOSLINK optical cable to OPTICAL IN', a: 'toslink', b: 'toslink', verdict: 'fits_but_verify', explain: 'This can work — optical carries the TV audio too. It is the fallback rather than the first choice here only because ARC also carries control and, on eARC, higher-bandwidth formats. Verify what each path supports.' },
+      { id: 'd', name: 'RCA analog pair', a: 'rca', b: 'rca', verdict: 'no_fit', explain: 'Neither the TV nor this soundbar has an analog RCA connection for this job.' },
     ],
   },
   {
@@ -218,7 +218,7 @@ export const SCENARIOS: readonly Scenario[] = [
     to: { device: 'Audio interface', port: 'USB-C port' },
     choices: [
       { id: 'a', name: 'The interface’s own USB-C data cable', a: 'usb_c', b: 'usb_c', verdict: 'correct', explain: 'A cable KNOWN to carry data at the needed rate — audio is data here, and the manufacturer shipped a cable that carries it.' },
-      { id: 'b', name: 'A charge-only USB-C cable from a phone charger', a: 'usb_c', b: 'usb_c', verdict: 'fits_but_verify', explain: 'Identical plugs — but some USB-C cables are wired for power only, with no data wires. The interface may not even appear. NOT all USB-C cables are the same; verify the cable’s capability.' },
+      { id: 'b', name: 'A charge-only USB-C cable from a phone charger', a: 'usb_c', b: 'usb_c', verdict: 'fits_but_verify', explain: 'Identical plugs — but some USB-C cables are wired for power only, with no data wires. The interface may not show up on the laptop at all. NOT all USB-C cables are the same, so check what the cable can carry.' },
       { id: 'c', name: 'USB-A to USB-B printer-style cable', a: 'usb_a', b: 'usb_b', verdict: 'no_fit', explain: 'The USB-B end does not fit this interface’s USB-C port. USB’s shapes exist to stop wrong hookups.' },
       { id: 'd', name: 'HDMI cable', a: 'hdmi', b: 'hdmi', verdict: 'no_fit', explain: 'HDMI and USB do not mate — different connectors for different protocols.' },
     ],
@@ -230,11 +230,11 @@ export const SCENARIOS: readonly Scenario[] = [
     from: { device: 'Digital console', port: 'NETWORK / AUDIO PORT (etherCON)' },
     to: { device: 'Stagebox', port: 'NETWORK / AUDIO PORT (etherCON)' },
     choices: [
-      { id: 'a', name: 'Ruggedized category cable with etherCON shells', a: 'ethercon_style', b: 'ethercon_style', verdict: 'correct', explain: 'Dozens of channels down four twisted pairs, in a shell that latches and shrugs off stage traffic. The cable must meet the system’s category specification.' },
-      { id: 'b', name: 'Office patch cable from the IT drawer', a: 'ethernet_8p8c', b: 'ethernet_8p8c', verdict: 'fits_but_verify', explain: 'It fits and may pass — but an unlatched, light-duty cable of unknown category on the one link carrying EVERY channel of the show is a gamble. Verify category, then choose the rugged cable anyway.' },
+      { id: 'a', name: 'Ruggedized category cable with etherCON shells', a: 'ethercon_style', b: 'ethercon_style', verdict: 'correct', explain: 'Four twisted pairs carry dozens of channels, and the tough connector shells latch in place and stand up to rough use on stage. The cable must meet the system’s category specification.' },
+      { id: 'b', name: 'Office patch cable from the IT drawer', a: 'ethernet_8p8c', b: 'ethernet_8p8c', verdict: 'fits_but_verify', explain: 'It fits and may even work, but it is a light-duty cable of unknown category, held by one small plastic tab. That is a gamble on the one link carrying EVERY channel of the show. Verify the category first. Even then, the rugged cable is the better choice.' },
       { id: 'c', name: 'XLR mic cable', a: 'xlr3', b: 'xlr3', verdict: 'no_fit', explain: 'The network port will not accept an XLR — this link is data, not an analog channel.' },
-      { id: 'd', name: 'The SAME cable into an office network switch', a: 'ethercon_style', b: 'ethercon_style', verdict: 'protocol', explain: 'Some console↔stagebox links are real Ethernet; others are proprietary point-to-point protocols that only LOOK like it. Into the wrong network, nothing routes — check the system’s documentation, not the connector.' },
+      { id: 'd', name: 'An etherCON cable into an office network switch', a: 'ethercon_style', b: 'ethercon_style', verdict: 'protocol', explain: 'Some links between a console and its stagebox are real Ethernet; others are proprietary point-to-point protocols that only LOOK like it. Plugged into the wrong network, the stagebox passes no audio. Check the system’s documentation, not the connector.' },
     ],
-    note: 'One data cable now does what a 48-channel copper snake did — which is exactly why its specification and condition matter more, not less.',
+    note: 'One data cable now does the job of a 48-channel copper snake, so its specification and condition matter even more.',
   },
 ];

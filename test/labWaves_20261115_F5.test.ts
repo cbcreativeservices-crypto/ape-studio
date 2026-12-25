@@ -9,6 +9,7 @@
  * the old string or the old rule). Report:
  * docs/labs/beginner_waves_2026_11_15/F5_REPORT.md
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -100,7 +101,7 @@ describe('RO-02 · the bass-map caption on the plan is in plain words', async ()
   it('the lowest length mode reads as the lowest front-to-back bass note', () => {
     assert.deepEqual(modeCaptionLines({ nx: 1, ny: 0, nz: 0, f: 34.3, kind: 'axial' }), [
       'Lowest front-to-back bass note (34.3 Hz)',
-      'At ear height: red piles up, blue vanishes (shape only)',
+      'At ear height: strong in red, faint in blue (shape only)',
     ]);
     assert.equal(modeCaptionLines({ nx: 0, ny: 2, nz: 0, f: 85.75, kind: 'axial' })[0], 'Second side-to-side bass note (85.8 Hz)');
     assert.equal(modeCaptionLines({ nx: 0, ny: 0, nz: 1, f: 68.6, kind: 'axial' })[0], 'Lowest floor-to-ceiling bass note (68.6 Hz)');
@@ -129,8 +130,8 @@ describe('AMP-04 · one popup, one promise', () => {
   it('the lab card says it teaches one thing, and no longer promises peak, RMS and dB SPL', async () => {
     const { AMPLITUDE_SCREEN_GUIDES } = await import('../src/screens/lab/amplitude/amplitudeScreenGuides.ts');
     const l = AMPLITUDE_SCREEN_GUIDES.lab.intro!.learning;
-    assert.match(l, /^This lab teaches one thing: the color key every Academy display uses for level: cooler means less, warmer means more\./);
-    assert.match(l, /Shown on six displays, then three quick questions\.$/);
+    assert.match(l, /^This lab teaches one thing: the color key every Academy display uses for level\. Cooler means less; warmer means more\./);
+    assert.match(l, /See it on six displays, then answer three quick questions\.$/);
     assert.ok(l.split(/\s+/).length <= 30);
     assert.doesNotMatch(l, /peak|RMS|dB SPL/i);
   });
@@ -208,7 +209,7 @@ describe('PG-02 · the SOURCE tray opens on the four shapes; one MORE CONTROLS f
 describe('PG-01 · the Playground says it comes after Foundations of Sound, and leads there', () => {
   it('the page subtitle is the line, and a tap opens Foundations of Sound', () => {
     const src = code(`${F}FoundationsPlaygroundScreen.tsx`);
-    assert.match(src, /export const PLAYGROUND_AFTER_LINE = 'Best after Foundations of Sound; every control here was taught there';/);
+    assert.match(src, /export const PLAYGROUND_AFTER_LINE = 'Best after Foundations of Sound, which teaches the main ideas used here';/);
     // toddler P1 2026-12-01: the link goes BACK to a course already under it (`pop: true`), never pushes a second one
     assert.match(src, /onPress=\{\(\) => \(navigation as unknown as [\s\S]{0,120}?\)\.navigate\('FoundationsCourse', undefined, \{ pop: true \}\)\}[\s\S]{0,400}\{PLAYGROUND_AFTER_LINE\} ›/);
     assert.doesNotMatch(src, />Drive the views, hear the change/);
@@ -216,7 +217,7 @@ describe('PG-01 · the Playground says it comes after Foundations of Sound, and 
   });
   it('the intro card opens on the same words', async () => {
     const { PLAYGROUND_SCREEN_GUIDE } = await import('../src/screens/lab/foundations/foundationsScreenGuides.ts');
-    assert.match(PLAYGROUND_SCREEN_GUIDE.intro!.learning, /^Best after Foundations of Sound; every control here was taught there\./);
+    assert.match(PLAYGROUND_SCREEN_GUIDE.intro!.learning, /^Best after Foundations of Sound, which teaches the main ideas used here\./);
   });
 });
 
@@ -366,7 +367,7 @@ describe('WA-05 · RT60 is said once, in the shared sentence, in module 2 and at
     const readouts = rev.slice(rev.indexOf('readouts={'));
     assert.ok(readouts.indexOf('{PLAIN_TERMS.rt60.sentence}') > 0 && readouts.indexOf('{PLAIN_TERMS.rt60.sentence}') < readouts.indexOf('<FoldedReadoutGrid'), 'first, above the RT60 readouts');
     // The model's honesty clause stays.
-    assert.match(readouts, /the model’s image sources only begin to sketch/);
+    assert.match(readouts, /The room drawing here shows only the start of that tail\./);
     // No lab-made RT60 definition beside the shared one.
     for (const src of [abs, readouts]) assert.doesNotMatch(src, /RT60 is how long/);
   });
@@ -390,7 +391,7 @@ describe('RO-03 · the treatment page says once what RT60 is, in the shared sent
   it('the second paragraph opens with PLAIN_TERMS.rt60.sentence, before "the RT60 estimate"', () => {
     const t = code(`${RD}modules/modTreatment.tsx`);
     assert.match(t, /import \{ PLAIN_TERMS \} from '\.\.\/\.\.\/\.\.\/\.\.\/features\/lab\/plainTerms';/);
-    const at = t.indexOf('{PLAIN_TERMS.rt60.sentence} Compare, don');
+    const at = t.indexOf('{PLAIN_TERMS.rt60.sentence} Do not cover everything');
     assert.ok(at > 0 && at < t.indexOf('read the RT60 estimate'));
     assert.equal((t.match(/PLAIN_TERMS\.rt60\.sentence/g) ?? []).length, 1, 'once');
     assert.doesNotMatch(t, /makes mixes sound dry everywhere else/, 'a line out');

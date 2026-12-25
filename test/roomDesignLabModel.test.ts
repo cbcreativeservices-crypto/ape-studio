@@ -5,6 +5,7 @@
  * the image-source reflection points and their delays, SBIR, Sabine and
  * Eyring, exact unit conversion, stereo symmetry, the non-rectangle label,
  * suggestions, the layout diff and the measured comparison.
+ * (wording updated 2026-12-24, text audit)
  */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -368,7 +369,7 @@ describe('SBIR — the first cancellation AT THE SEAT from the image-source path
     assert.match(s[0].text, /^Both speakers are 90 cm from the front wall/);
     assert.match(s[0].text, /101\.9 Hz/);
     assert.match(s[0].text, /woofer/);
-    assert.match(s[0].text, /under about 50 cm: the cancellation moves up out of the low bass, where thick absorption — 10 cm or more — behind the speakers can reduce it; keep the rear-port clearance/);
+    assert.match(s[0].text, /under about 50 cm\), the cancellation moves up out of the low bass, to frequencies where thick absorption \(10 cm or more\) behind the speakers can reduce it\. Keep the rear-port clearance the maker gives\./);
     assert.match(s[0].text, /over about 2 m/);
   });
 });
@@ -701,7 +702,7 @@ describe('analysis bundle, suggestions and comparison', () => {
     assert.deepEqual(a.listenerZones.map((z) => `${z.mode.axis}:${z.zone}`), ['L:null', 'W:null', 'H:null']);
     const L = a.suggestions.find((s) => /first length mode \(34\.3 Hz\)/.test(s.text))!;
     assert.equal(L.level, 'check');
-    assert.match(L.text, /Move fore\/aft — try the seat at roughly 35–40% of the room length/);
+    assert.match(L.text, /Move the seat forward or back: try it at roughly 35–40% of the room length/);
     const W = a.suggestions.find((s) => /every odd width mode/.test(s.text))!;
     assert.equal(W.level, 'ok', 'the width null on the center line is the accepted trade, not a warning');
     assert.match(W.text, /here 42\.9 Hz/);

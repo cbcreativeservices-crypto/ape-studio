@@ -36,7 +36,7 @@ export const MODEL_NOTES: Readonly<Record<string, string>> = {
     "A model: the level drops off-axis, and the highs roll off faster as the angle grows.",
   "CONCEPTUAL — blue = the air blast (wind), amber = the voice; the voice always passes":
     "A concept picture: blue is the air blast (wind), amber is the voice; the voice always passes.",
-  "CONCEPTUAL — the STAND is being shaken (red readout, bottom). The readout above the capsule shows how much of that shake actually arrives at the mic; with a shock mount you can watch the elastic bands take up the difference.":
+  "CONCEPTUAL — the STAND is being shaken (red readout, bottom). The readout above the capsule shows how much of that shake actually arrives at the mic; with a shock mount you can watch the elastic bands soak up most of it.":
     "A concept picture: the stand shakes (red readout); the upper readout shows how much reaches the mic.",
   "CONCEPTUAL PICKUP FIELD — ILLUSTRATIVE MODEL, NOT A MEASUREMENT · each capsule’s pattern |A + B·cosθ| × 1/d distance falloff, added together for this technique’s layout · the lit deck at the top is the stage":
     "A model of the capsules’ patterns added together, not a measurement; the lit deck is the stage.",

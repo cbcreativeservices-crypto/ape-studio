@@ -13,7 +13,7 @@ export type EqSection = 'learn' | 'explore' | 'train' | 'challenge';
 
 export const EQ_SECTION_META: { id: EqSection; title: string; note: string }[] = [
   { id: 'learn', title: 'LEARN', note: 'Frequency & spectrum · EQ parameters · filter types · slope & bandwidth.' },
-  { id: 'explore', title: 'EXPLORE', note: 'Hands-on EQs against real and example signals.' },
+  { id: 'explore', title: 'EXPLORE', note: 'Hands-on EQs with real and example signals.' },
   { id: 'train', title: 'TRAIN', note: 'Find it, match it, fix it.' },
   { id: 'challenge', title: 'CHALLENGE', note: 'Practical problems — you decide what to change.' },
 ];
@@ -69,7 +69,7 @@ export const EQ_MODULES: EqModuleDef[] = [
     id: 'spectrum',
     title: 'Seeing Frequency',
     blurb:
-      'Live spectrum from your phone microphone — look below 100 Hz, then cover that region with a low-cut filter.',
+      'Live spectrum from your phone microphone — look below 100 Hz, then turn that region down with a low-cut filter.',
     section: 'learn',
   },
   {
@@ -99,19 +99,19 @@ export const EQ_MODULES: EqModuleDef[] = [
   {
     id: 'slopes',
     title: 'Filter Slopes',
-    blurb: '6 → 48 dB/octave overlaid, cutoff held constant.',
+    blurb: 'Slopes from 6 to 48 dB/octave, drawn together at one cutoff.',
     section: 'learn',
   },
   {
     id: 'gvp',
     title: 'Graphic vs. Parametric',
-    blurb: 'Drive the 1-octave and 1/3-octave boards — fixed bands vs full control.',
+    blurb: 'Try the 1-octave and 1/3-octave boards — fixed bands vs full control.',
     section: 'learn',
   },
   {
     id: 'multiband',
     title: 'Multi-Band Parametric',
-    blurb: 'Six bands, dragged right on the graph — individual curves and the combined response.',
+    blurb: 'Six bands you drag on the graph — individual curves and the combined response.',
     section: 'explore',
   },
   {
@@ -129,7 +129,7 @@ export const EQ_MODULES: EqModuleDef[] = [
   {
     id: 'findFreq',
     title: 'Find the Frequency',
-    blurb: 'Something is wrong with this signal. Find it. Five levels.',
+    blurb: 'Find what is wrong with each signal, over five levels.',
     section: 'train',
   },
   {

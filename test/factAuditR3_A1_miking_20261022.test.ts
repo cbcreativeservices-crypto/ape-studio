@@ -4,6 +4,8 @@
  * lessons a* / b* / c* (new words present, old claim gone), and the owner
  * ruling of 2026-10-22: comb filtering cancels FREQUENCIES, not pitches.
  * Ledger: LEDGER_R3_A1_miking.json (scratchpad of the parent session).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -72,6 +74,6 @@ describe('fact audit R3 · A1 miking: hedged wording stays hedged', () => {
   it('the comb wording now names frequencies', () => {
     assert.match(read('a01Trumpet/lesson.ts'), /some frequencies cancel in the sum/);
     assert.match(read('b02NewsAnchor/lesson.ts'), /EQ cannot fill the canceled frequencies/);
-    assert.match(read('c01Guitar/lesson.ts'), /some frequencies add, some cancel/);
+    assert.match(read('c01Guitar/lesson.ts'), /some frequencies get louder and some cancel/);
   });
 });

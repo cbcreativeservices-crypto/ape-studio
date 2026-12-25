@@ -3,6 +3,7 @@
  * next fixes"). Checker corrections T1–T5 on the round-1 changes, then the
  * next fixes from the lab controls audit (Downloads/2026-11-25_LAB_CONTROLS_AUDIT.md,
  * Appendices C and D). Each `it` fails on the code before this round.
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -69,11 +70,11 @@ describe('T2 · SPL Meter: START clears the LED meter’s own held peak too', ()
 describe('T3 · SPL help lines say what the screen does', () => {
   const H = read('src/features/lab/guidedLessons/toolHelp.tsx');
   it('PEAK is on the same scale as the big number (dBFS in dBFS mode)', () => {
-    assert.match(H, /"The highest instant in the raw, unweighted signal right now, on the same scale as the big number\. CLIP/);
+    assert.match(H, /"The highest level in the raw, unweighted signal right now, on the same scale as the big number\. CLIP/);
     assert.doesNotMatch(H, /same estimated scale/);
   });
   it('SESSION LOG: with C the column is the unweighted Leq', () => {
-    assert.match(H, /SAVE LOG stores it\. With C, that second column is the unweighted Leq: this meter does not log a C-weighted Leq\."/);
+    assert.match(H, /SAVE LOG stores them\. With C, the second column shows the unweighted Leq, because this meter does not log a C-weighted Leq\."/);
   });
 });
 
@@ -388,6 +389,6 @@ describe('Check 3 · Cable Install Supports: the compressed scale is said on scr
   });
   it('the guide says it too, and stays true', () => {
     const G = read('src/screens/lab/cableinstall/cableInstallScreenGuides.ts');
-    assert.match(G, /double the span, four times the dip\. Past the limit the dip glows strained and is drawn compressed, not to scale\./);
+    assert.match(G, /double the span, four times the dip\. Past the limit, the dip glows as a warning and is drawn compressed, not to scale\./);
   });
 });

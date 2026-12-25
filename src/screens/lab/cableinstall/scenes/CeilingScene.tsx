@@ -87,7 +87,7 @@ import { CollapsibleSection } from '../../LabShell';
 export const CEILING_COLOR_KEY =
   'Teaching colors, this scene only: gray / blue / orange = other tenants’ bundle · cyan + green = the previous contractor’s runs · violet = your bundle · red = sprinkler. Rings = details to inspect. These colors differ from the cable-type key.';
 /** The tag drawn on the above-ceiling view (CI-01). */
-export const CEILING_OWN_COLORS_TAG = 'OWN COLORS · KEY BELOW';
+export const CEILING_OWN_COLORS_TAG = 'THIS SCENE’S OWN COLORS · KEY BELOW';
 
 const VB_W = 360;
 const VB_H = 220;
@@ -123,15 +123,15 @@ const LEAD_LEN = 260;
 const PATH_OPTS: { id: string; label: string; good: boolean; short: string }[] = [
   {
     id: 'tray',
-    label: 'Tray across its span, then J-hooks on to the wall sleeve',
+    label: 'Use the tray for its length, then J-hooks to the wall sleeve',
     good: true,
-    short: 'Tray where it exists, purpose-built hooks beyond — the whole run supported from structure.',
+    short: 'The bundle rides in the tray as far as the tray goes, then purpose-built hooks carry it the rest of the way. The building structure supports the whole run.',
   },
   {
     id: 'tiles',
     label: 'Lay the bundle across the ceiling tiles',
     good: false,
-    short: 'Tiles are a finish system, not a support — where the electrical code is adopted this is a violation (confirm with the AHJ, the official who approves the work), and defect #1 out there shows how it ends.',
+    short: 'Tiles are a ceiling finish, not a support. Where the electrical code is adopted, this is a violation (confirm with the AHJ, the official who approves the work). The audio pair lying across the tiles in Exercise 1 is the same mistake.',
   },
   {
     id: 'duct',
@@ -632,7 +632,7 @@ function AboveSvg({
         above
           ? 'Above-ceiling section, as found: structural deck and beams on top, hanger wires, duct, sprinkler main with heads, conduit, cable tray, J-hooks, light fixture, and the grid with tiles at the bottom. Eight suspect details are marked.'
           : confirmed
-            ? 'The same section, finished: every run on its own right-sized J-hooks from structure, clear of the sprinkler main, the duct and the light fixture; the audio pairs in the shared hook route; service loops lying in the tray; both wall entries sleeved and bushed; your new run on your hooks into the bushed sleeve.'
+            ? 'The same section, finished: every run on right-sized J-hooks from structure, clear of the sprinkler main, the duct and the light fixture; the audio pairs in the shared hook route; service loops lying in the tray; both wall entries sleeved and bushed; your new run on your hooks into the bushed sleeve.'
             : 'The same section, finished: every existing run on right-sized J-hooks from structure, clear of the sprinkler main, the duct and the light fixture; the audio pairs in the shared hook route; the wall entry sleeved and bushed. A dashed outline marks where your new run goes — you install it in Exercise 2.'
       }
     >
@@ -880,7 +880,7 @@ export function CeilingScene({ width, completed, onComplete, openSources }: CiMo
       failedLayouts.current.add(hookKey);
       wrongs.current.spacing += 1;
     }
-    say(ok ? 'Spacing meets the supplied specification.' : `Widest span is ${maxGap} units — the supplied spec says a support every ${SPEC_MAX_GAP} units.`);
+    say(ok ? 'Spacing meets the supplied specification.' : `Widest span is ${maxGap} units — the supplied spec calls for a support at least every ${SPEC_MAX_GAP} units.`);
   };
   const confirmRoute = () => {
     if (confirmed || spacing?.ok !== true) return;
@@ -1038,7 +1038,7 @@ export function CeilingScene({ width, completed, onComplete, openSources }: CiMo
           </Appear>
         ) : null}
         <OptionChip
-          label={listOpen ? '▾ SUSPECT LIST (ACCESSIBLE ALTERNATIVE)' : '▸ SUSPECT LIST (ACCESSIBLE ALTERNATIVE)'}
+          label={listOpen ? '▾ SUSPECT LIST (INSTEAD OF TAPPING THE DRAWING)' : '▸ SUSPECT LIST (INSTEAD OF TAPPING THE DRAWING)'}
           active={listOpen}
           onPress={() => setListOpen((o) => !o)}
         />
@@ -1085,8 +1085,8 @@ export function CeilingScene({ width, completed, onComplete, openSources }: CiMo
         <Appear>
           <CiSection title="EXERCISE 2 · INSTALL THE ROUTE">
             <Text style={styles.lead}>
-              Now do it right: a new bundle from the equipment room to the far wall. Work each step to the SYSTEM’s
-              supplied criteria below — never a rule of thumb:
+              Now do it right: a new bundle from the equipment room to the far wall. At every step, follow
+              the support system’s own spec below, never a rule of thumb:
             </Text>
             <SpecCard text={CI_SUPPORT_SPACING_SPEC} />
             <View style={{ gap: 4 }}>
@@ -1137,14 +1137,14 @@ export function CeilingScene({ width, completed, onComplete, openSources }: CiMo
                         short={
                           spacing.ok
                             ? `Every span is ${SPEC_MAX_GAP} units or less — the run meets the supplied system spec.`
-                            : `Widest span is ${spacing.maxGap} units — the supplied spec says a support every ${SPEC_MAX_GAP}. Real cable would sag past the limit there.`
+                            : `Widest span is ${spacing.maxGap} units — the supplied spec calls for a support at least every ${SPEC_MAX_GAP} units. Real cable would sag past the limit there.`
                         }
                         openSources={openSources}
                       />
                     </Appear>
                   ) : null}
                   {spacing?.extra ? (
-                    <Text style={styles.hint}>More hardware than the spec needs — compliant, but every extra hook is cost and congestion.</Text>
+                    <Text style={styles.hint}>That is more hooks than the spec needs. The run still meets the spec, but every extra hook costs money and takes up space.</Text>
                   ) : null}
                 </View>
               </Appear>
@@ -1161,7 +1161,7 @@ export function CeilingScene({ width, completed, onComplete, openSources }: CiMo
                 <RuleFeedback
                   ruleId="ceil-maintain-access"
                   verdict="good"
-                  short="Its own hooks from structure, spaced so the sag stays inside the supplied spec; clear of the sprinkler, the duct and the light; a dressed service loop left in the tray; into the wall through the bushed sleeve (firestopped with the listed system if that wall is rated — verify). Every tile still lifts; the next technician can reach all of it."
+                  short="The bundle hangs on its own hooks from the building structure, spaced so the sag stays inside the supplied spec. It stays clear of the sprinkler, the duct and the light. A neat service loop is left in the tray, and the bundle enters the wall through the bushed sleeve (firestopped with the listed system if that wall is rated — verify). Every tile still lifts, and the next technician can reach all of it."
                   openSources={openSources}
                 />
               </Appear>
@@ -1176,8 +1176,8 @@ export function CeilingScene({ width, completed, onComplete, openSources }: CiMo
             <Text style={styles.doneHead}>✓ STAGE 8 COMPLETE</Text>
             <Text style={styles.doneBody}>
               You found {found.size === CI_CEILING_DEFECTS.length ? 'every violation' : `${found.size} violations (${CI_CEILING_DEFECTS.length - found.size} missed)`}, then installed the route the professional
-              way: independent supports from structure, spaced to the supplied system’s criteria — flip to FINISHED VIEW
-              and remember that all of this rides above every clean ceiling.
+              way, on its own supports hung from the building structure and spaced to the supplied spec. Switch to FINISHED VIEW
+              to see it. Work like this sits out of sight above a clean ceiling.
             </Text>
           </View>
         </Appear>
@@ -1185,8 +1185,8 @@ export function CeilingScene({ width, completed, onComplete, openSources }: CiMo
 
       <Text style={styles.tintNote}>
         Training visualization — colors identify systems and classes here (sprinkler red, existing runs cyan/green, your
-        bundle violet); actual field colors vary, and cable diameters are exaggerated so they read. Drawn to scale otherwise
-        (1 m bar). If a ceiling cavity is a return-air plenum (a space the building’s air flows back through), cable run in it must be listed for that space (or run in a raceway the code allows
+        bundle violet); actual field colors vary, and cables are drawn thicker than they really are so you can see them. Everything else is drawn to scale
+        (see the 1 m bar). If a ceiling cavity is a return-air plenum (a space the building’s air flows back through), cable run in it must be listed for that space (or run in a raceway the code allows
         there, such as metal conduit) where the code is adopted — confirm with the plans and the AHJ (the official who approves the work).
       </Text>
     </View>

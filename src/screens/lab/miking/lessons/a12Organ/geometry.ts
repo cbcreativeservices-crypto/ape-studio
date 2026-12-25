@@ -45,7 +45,7 @@ const parts: Part[] = [
     solid: { kind: 'box', min: v3(CONSOLE.x0, -CONSOLE.h, CONSOLE.z0), max: v3(CONSOLE.x1, 0, CONSOLE.z1) },
     prov: ill('a detached console in the chancel: a drawing default'),
   },
-  { id: 'org.antiphonal', label: 'antiphonal division (rear gallery)', short: 'antiphonal', role: 'Some organs have a division far from the main case — here on the rear gallery. A spot on the main case hears it only faintly; the main pair may.', listIn: [], prov: src('S-HOW', 'located on opposite sides of the worship facility, as is the case with antiphonal ranks') },
+  { id: 'org.antiphonal', label: 'antiphonal division (rear gallery)', short: 'antiphonal', role: 'Some organs have a division far from the main case — here, in the rear gallery. A spot on the main case hears it only faintly; the main pair may hear it more clearly.', listIn: [], prov: src('S-HOW', 'located on opposite sides of the worship facility, as is the case with antiphonal ranks') },
   wall('org.wallL', -NAVE.zHalf - 300, -NAVE.zHalf),
   wall('org.wallR', NAVE.zHalf, NAVE.zHalf + 300),
   ...([-1, 1] as const).map((s) => ({
@@ -77,8 +77,8 @@ const GREAT = divisionPoint('great');
 export const A12_ZONES: DocumentedZone[] = [
   {
     id: 'org.listen',
-    label: 'A listening seat in the room (one case: the fourth pew)',
-    band: 'One reported search, after many moves, ended about 10.7 m (35 ft) from that organ’s pipework, about 2.4 m (8 ft) up, midway between the side walls. A case study — walk and listen in your own room.',
+    label: 'A listening seat in the room (one case study: the fourth pew)',
+    band: 'In one church, a reported search for a mic position ended, after many moves, about 10.7 m (35 ft) from that organ’s pipework, about 2.4 m (8 ft) up, midway between the side walls. This is a case study: walk and listen in your own room.',
     kind: 'sourced',
     src: 'NEU-ORGAN',
     quote: 'the fourth pew back, which is about 35 feet from the pipework; approximately eight feet off the floor; midway between the side walls (a case study, not a distance for other organs)',
@@ -116,7 +116,7 @@ export const A12_ZONES: DocumentedZone[] = [
   {
     id: 'org.div',
     label: 'A spot in front of one division',
-    band: 'For independent control or a less ambient sound: in front of one division, far enough to hear more than one pipe (in this drawing about 3–6 m from the case), close enough to help separation.',
+    band: 'For independent control or a less ambient sound: in front of one division, far enough away to hear more than one pipe (in this drawing about 3–6 m from the case), but close enough to help separate that division from the rest.',
     kind: 'trial',
     src: 'S-HOW',
     quote: 'microphones closer to each main pipe location when independent organ control or a less ambient sound is required (no distance given: the lesson’s "far enough from an outlet to hear more than one pipe … close enough to improve separation")',
@@ -130,7 +130,7 @@ export const A12_ZONES: DocumentedZone[] = [
     start: pose(v3(4300, -3000, 300), GREAT),
     drawn: { side: { u0: 3000, u1: 6000, v0: -4200, v1: -1800 }, top: { u0: 3000, u1: 6000, v0: -1600, v1: 1600 } },
     tendency: 'More of one division and less of the room, choir and PA — but a narrower view: it can omit a remote or antiphonal division, and hear the blower, the action (the key mechanism) or the shutters. Bring it up only under the main pair.',
-    checks: ['It alone, with the relevant stops', 'Blower, action and shutter noise', 'Under the main pair, in mono'],
+    checks: ['The spot alone, with that division’s stops', 'Blower, action and shutter noise', 'Blended under the main pair, in mono'],
   },
 ];
 
@@ -177,6 +177,6 @@ export const A12_WEDGES: Wedge[] = ([1, -1] as const).map((s) => ({
   lift: (PA.h0 + PA.h1) / 2,
   faces: v3(1, 0, -0.25 * s),
   glyph: 'none' as const,
-  note: s > 0 ? 'Up on the arch, to one side of a spot mic that faces the organ and a little behind it — a pattern’s rejection can be aimed toward it.' : 'The same on the other side. A cardioid’s null cannot face both at once; a supercardioid’s or hypercardioid’s runs all around the rear and can come near both. Level and routing do the rest.',
+  note: s > 0 ? 'Up on the arch. The spot mic faces the organ, and this loudspeaker is to one side of the mic and a little behind it. A pattern’s rejection can be aimed toward the loudspeaker.' : 'This is the matching loudspeaker on the other side of the arch. A cardioid’s null cannot face both loudspeakers at once. The null of a supercardioid or hypercardioid forms a ring around the rear of the mic and can come near both. Level and routing do the rest.',
   prov: ill('a typical position for a church’s PA: a drawing default'),
 }));

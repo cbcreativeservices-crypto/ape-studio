@@ -516,7 +516,9 @@ describe('A2 · Lesson 2: the NEMA 5-15 plug face (rule R6)', () => {
     // The blades' own letters are beside the pin, not on it.
     assert.ok(g.cx - g.r > CONN.NEMA.bladeL.cx + 3 && g.cx + g.r < CONN.NEMA.bladeN.cx - 3);
   });
-  it('the IEC C13 / C14 face and the locking connector are not touched (R1 is not answered)', () => {
+  it('the IEC C14 face has its two cut corners beside PE (R1 answered as G-01, 2026-12-25); the bezel and labels are unchanged', () => {
+    assert.equal(CONN.IEC.outline, 'M162 56 L198 56 L208 66 L208 102 L152 102 L152 66 Z');
+    assert.ok(CONN.IEC.pe.y1 < CONN.IEC.pinA.y0, 'PE sits nearer the cut corners than L and N');
     assert.deepEqual(CONN.IEC.bezel, { x: 146, y: 50, w: 68, h: 58, r: 4 });
     const pe = (CONN.LABELS as { text: string; x: number; y: number }[]).filter((l) => l.text === 'PE').map((l) => [l.x, l.y]);
     assert.deepEqual(pe.slice(1), [[186, 62], [300, 75]]);

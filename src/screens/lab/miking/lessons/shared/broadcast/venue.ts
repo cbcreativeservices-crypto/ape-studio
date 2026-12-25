@@ -79,7 +79,7 @@ export const STUDIO = {
 export const STUDIO_SCENE: VenueScene = {
   id: 'studioAudience',
   label: 'Studio audience',
-  blurb: 'A small studio audience: one raked section of seats in front of the stage, an aisle down each side, a PA at each front corner of the stage.',
+  blurb: 'A small studio audience: one raked section of seats in front of the stage, an aisle down each side, and a PA at each front corner of the stage.',
   play: rect(-4, -4, 4, 0),
   surface: 'mock',
   markings: [],
@@ -91,7 +91,7 @@ export const STUDIO_SCENE: VenueScene = {
     { id: 'exitR', label: 'the exit at the back right', short: 'EXIT', pts: [p2(5.2, 8.6), p2(6.4, 9.6)], kind: 'exit' },
   ],
   footprints: [
-    { id: 'bar', label: 'the rigging bar above the front rows (qualified rigger)', short: 'RIGGING BAR', rect: STUDIO.bar },
+    { id: 'bar', label: 'the rigging bar just in front of the front row (for a qualified rigger only)', short: 'RIGGING BAR', rect: STUDIO.bar },
     { id: 'cornerL', label: 'the stage’s front corner on the left', short: 'STAGE CORNER', rect: STUDIO.cornerL },
     { id: 'cornerR', label: 'the stage’s front corner on the right', short: 'STAGE CORNER', rect: STUDIO.cornerR },
   ],
@@ -140,7 +140,7 @@ export const EVENT = {
 export const EVENT_SCENE: VenueScene = {
   id: 'eventHall',
   label: 'Multi-section event',
-  blurb: 'A larger event: three sections around a wide stage, aisles between them, PA clusters high at the stage’s corners and a front fill, a camera riser at the back.',
+  blurb: 'A larger event: three sections around a wide stage, aisles between them, PA clusters high at the stage’s corners, a front fill, and a camera riser at the back.',
   play: rect(-7.5, -7, 7.5, 0),
   surface: 'mock',
   markings: [],
@@ -156,7 +156,7 @@ export const EVENT_SCENE: VenueScene = {
     { id: 'railL', label: 'the rail at the front of the left section', short: 'RAIL', rect: EVENT.railL },
     { id: 'railC', label: 'the rail at the front of the center section', short: 'RAIL', rect: EVENT.railC },
     { id: 'railR', label: 'the rail at the front of the right section', short: 'RAIL', rect: EVENT.railR },
-    { id: 'truss', label: 'the truss over the hall (a qualified rigger)', short: 'TRUSS', rect: EVENT.truss },
+    { id: 'truss', label: 'the truss over the hall (for a qualified rigger only)', short: 'TRUSS', rect: EVENT.truss },
   ],
   cameras: [{ id: 'cam', label: 'the camera riser at the back', p: p2(0, 16.6), dirDeg: 180, halfDeg: 16, reach: 15 }],
   sectors: [

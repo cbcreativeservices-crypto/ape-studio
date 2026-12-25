@@ -10,6 +10,8 @@
  * band hid is nowhere; a band's name cannot break the page; and the packet is
  * short enough to be read in two minutes (pages are counted with the app's
  * own PDF writer).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -147,7 +149,7 @@ describe('the worked example, as a packet (handoff section 11)', () => {
   });
   it('never says that one house MIX is one console output (a stereo mix is two audio channels)', () => {
     assert.ok(!/each house mix/i.test(text));
-    assert.ok(text.includes('The real number depends on how the venue sends the feeds to the stage: to be confirmed with the venue.'));
+    assert.ok(text.includes('The real number depends on how the venue sends the feeds to the stage. It is still to be confirmed with the venue.'));
   });
   it('the click is printed as monitor only, in bold, and each mix says whether it hears it', () => {
     const [inputs] = tablesOf(d, 'inputs');
@@ -317,7 +319,7 @@ describe('a large band: 32 inputs, long names and long notes (section 12, check 
     const wanted = spReview(p)
       .filter((i) => i.level !== 'block' && i.rule !== 'example-title')
       .map((i) => (i.packetText ?? i.text).replace(/^To be confirmed — /, ''));
-    assert.ok(listed.includes('No technical contact is listed for this band.'));
+    assert.ok(listed.includes('No technical contact with a phone number or an email is listed for this band.'));
     assert.ok(!listed.some((l) => /has nobody to ask|still says/.test(l)), 'never the sentence written for the band');
     for (const w of wanted) assert.ok(listed.includes(w), `a review question is not printed: ${w}`);
     assert.deepEqual(spUnresolved(spReview(p)), [...new Set(wanted)]);
@@ -660,11 +662,11 @@ describe('the plot', () => {
     assert.ok(spPacketHtml(docOf(p, { paper: 'letter', packet: 'plot' })).includes('Click (14) is monitor only: kept out of the audience mix.'));
   });
   it('the legend explains a B number and the short tags, only when the plot has them', () => {
-    assert.ok(!plot.legend.some((l) => /A number with B/.test(l)));
+    assert.ok(!plot.legend.some((l) => /A number that starts with B/.test(l)));
     assert.ok(plot.legend.includes('IEM = in-ear monitor.'));
     const pb = spPlotDoc(example('playback'));
     assert.ok(pb.items.some((i) => i.badges.some((b) => /^B\d/.test(b))), 'the click is a band-rig-only channel');
-    assert.ok(pb.legend.some((l) => l.includes('A number with B is a channel of the band monitor rig.')));
+    assert.ok(pb.legend.some((l) => l.includes('A number that starts with B, such as B1, is a channel of the band monitor rig.')));
     assert.ok(pb.legend.includes('Click (B11) is monitor only: kept out of the audience mix.'));
   });
   it('no word on the plot is smaller than 9 points, at print size and at the preview size', () => {
@@ -1028,7 +1030,7 @@ describe('an empty draft, a band with its own monitor rig, and the message', () 
     assert.ok(spDocText(unnamed).includes('Band: not named yet'));
     assert.ok(listsOf(unnamed, 'notes').includes('No band or artist name is given.'));
     assert.ok(!/Untitled/i.test(spDocText(unnamed) + spPacketHtml(unnamed)));
-    for (const words of ['No inputs yet.', 'No monitor mixes yet.', 'No equipment listed yet.', 'No performers yet.', 'No open question is recorded in this revision.', 'NOT TO SCALE', 'AUDIENCE / DOWNSTAGE']) assert.ok(html.includes(words), `the empty packet does not say "${words}"`);
+    for (const words of ['No inputs yet.', 'No monitor mixes yet.', 'No equipment listed yet.', 'No performers yet.', 'There are no open questions in this revision.', 'NOT TO SCALE', 'AUDIENCE / DOWNSTAGE']) assert.ok(html.includes(words), `the empty packet does not say "${words}"`);
     assert.ok(text.includes('Nothing is placed on the stage yet.'));
     for (const once of ['No inputs yet.', 'No monitor mixes yet.', 'No equipment listed yet.']) assert.equal(text.split(once).length - 1, 1, `"${once}" is said once`);
     assert.ok(!text.includes('No input channels yet.'));
@@ -1236,7 +1238,7 @@ describe('the Export area: its guide, its memory and its wiring', async () => {
     assert.match(area, /if \(SP_IS_WEB\) \{[\s\S]{0,400}?setPrintView\(true\);[\s\S]{0,200}?return;\s+\}/);
     assert.match(printView, /<Button label="CLOSE" onPress=\{onClose\}/);
     assert.match(area, /onClose=\{\(\) => setPrintView\(false\)\}/);
-    assert.match(area, /the browser’s own dialog opens then, and “Save as PDF” there makes a file\./);
+    assert.match(area, /PRINT opens the print view here\. Press PRINT THIS VIEW in it to open the browser’s own print dialog\. To keep a file, choose “Save as PDF” there\./);
   });
   it('what the area remembers is held outside it, for the open stage plot, and the account wipe clears it', () => {
     const start = (): ReturnType<typeof session.spExportSession> => ({ packet: 'full', paper: 'letter', mail: null, kept: null, said: {} });
@@ -1572,9 +1574,9 @@ describe('the words of review 2 in the packet', () => {
         for (const i of d.inputs) if (labels.includes(i.label)) i.diDeviceId = null;
       });
     const one = tablesOf(docOf(loose(['Bass DI'])), 'equipment')[0].rows.find((r) => r.cells.item.startsWith('DI channel'));
-    assert.deepEqual([one?.cells.item, one?.cells.qty, one?.cells.notes], ['DI channel with no DI device yet', '1', 'Which DI box carries it is to be confirmed: Bass DI']);
+    assert.deepEqual([one?.cells.item, one?.cells.qty, one?.cells.notes], ['DI channel with no DI device yet', '1', 'DI box to be confirmed for: Bass DI']);
     const two = tablesOf(docOf(loose(['Keys L', 'Keys R'])), 'equipment')[0].rows.find((r) => r.cells.item.startsWith('DI channel'));
-    assert.deepEqual([two?.cells.item, two?.cells.qty, two?.cells.notes], ['DI channels with no DI device yet', '2', 'Which DI box carries them is to be confirmed: Keys L, Keys R']);
+    assert.deepEqual([two?.cells.item, two?.cells.qty, two?.cells.notes], ['DI channels with no DI device yet', '2', 'DI box to be confirmed for: Keys L, Keys R']);
   });
   it('the tables give the room to the columns that need it (relative widths, as review 2 measured them)', () => {
     const [mixes, devices] = tablesOf(docOf(example('playback')), 'monitors');

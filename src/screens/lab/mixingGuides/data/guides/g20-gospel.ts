@@ -14,7 +14,7 @@ export const GUIDE: MixingGuide = {
   "id": "gospel",
   "num": 20,
   "title": "Gospel",
-  "expects": "The audience expects to understand every lyric, hear the call-and-response between leader and choir, and feel the band push the room higher through vamps and key changes.",
+  "expects": "The audience expects to understand every lyric, hear the call-and-response between leader and choir, and feel the band push the room higher through vamps (short sections repeated many times) and key changes.",
   "glance": {
     "origin": "African American churches of the United States; Thomas A. Dorsey’s Chicago gospel of the 1930s, grown from spirituals, hymns and Holiness-Pentecostal worship; urban contemporary gospel from the late 1960s onward",
     "tempo": "60–80 BPM (ballads, 6/8 and 12/8 worship), 90–120 BPM (mid-tempo praise), 130–160+ BPM (shout music / praise breaks)",
@@ -25,7 +25,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Gospel is worship first, carrying testimony and praise, and it is designed to move a congregation from listening to responding — clapping, standing, shouting, dancing in the aisles during a praise break. The audience expects to understand every lyric, hear the call-and-response between leader and choir, and feel the band push the room higher through vamps and key changes. The engineer is mixing a worship service, not a show, following the worship leader and pastor, often with no setlist. Listeners notice at once when the choir disappears under the drums, the organ is missing or harsh, the lead’s runs get clipped or squashed, or a modulation or vamp doesn’t lift."
+      "text": "Gospel is worship first, carrying testimony and praise, and it is designed to move a congregation from listening to responding — clapping, standing, shouting, dancing in the aisles during a praise break. The audience expects to understand every lyric, hear the call-and-response between leader and choir, and feel the band push the room higher through vamps (short sections repeated many times) and key changes. The engineer is mixing a worship service, not a show, following the worship leader and pastor, often with no setlist. Listeners notice at once when the choir disappears under the drums, the organ is missing or harsh, the lead’s runs get clipped or squashed, or a modulation or vamp doesn’t lift."
     }
   ],
   "instruments": [
@@ -36,7 +36,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Piano / keyboards:",
-      "text": "acoustic or digital piano as harmonic and rhythmic anchor; synth pads, strings and electric piano in contemporary settings.",
+      "text": "acoustic or digital piano as the harmonic and rhythmic anchor; synth pads, strings and electric piano in contemporary settings.",
       "bullet": true
     },
     {
@@ -51,7 +51,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Guitar:",
-      "text": "clean, chorus-laden comping and lead lines in contemporary styles.",
+      "text": "clean backing chords and lead lines, often with a chorus effect, in contemporary styles.",
       "bullet": true
     },
     {
@@ -67,17 +67,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "A typical stage has the choir on risers upstage, praise team or soloists downstage center, organ and keys to one side, drums (ideally shielded) center or off to the side, and bass near the drummer. Arrangements run in sections: verse led by a soloist, chorus answered by choir in three- or four-part harmony, then a long vamp where the leader ad-libs over a repeated choir phrase. Songs routinely modulate upward by a half or whole step — sometimes several times — at the climax. Endings and breakdowns are cued live by the leader and organist. Praise breaks shift abruptly into fast shout music with organ riffing on dominant chords, snare and claps on the upbeat, and the band at full tilt for minutes at a time."
+      "text": "A typical stage has the choir on risers upstage, praise team or soloists downstage center, organ and keys to one side, drums (ideally shielded) center or off to the side, and bass near the drummer. Arrangements run in sections: a verse led by a soloist, a chorus answered by the choir in three- or four-part harmony, then a long vamp where the leader ad-libs over a repeated choir phrase. Songs routinely modulate upward by a half or whole step — sometimes several times — at the climax. Endings and breakdowns are cued live by the leader and organist. Praise breaks shift abruptly into fast shout music with organ riffing on dominant chords, snare and claps on the upbeat, and the band at full tilt for minutes at a time."
     }
   ],
   "dynamics": [
     {
-      "text": "Gospel has wide macro-dynamics: a quiet piano-and-voice opening at 75–80 dBA can grow into a full choir-and-band vamp at 100 dBA — roughly 20–25 dB of range within one song. Preserve that arc; the service is built on it. Control the micro-dynamics instead: soloists swing from whispers to full belts with long held notes, and drummers hit hard. Ride the lead, push the choir on its answers, and lift the mix at each modulation. Save the last 3–4 dB for the climax."
+      "text": "Gospel has wide macro-dynamics: a quiet piano-and-voice opening at 75–80 dBA can grow into a full choir-and-band vamp at 100 dBA — roughly 20–25 dB of range within one song. Preserve that arc; the service is built on it. Control the micro-dynamics instead: soloists swing from whispers to full belting on long held notes, and drummers hit hard. Ride the lead, push the choir on its answers, and lift the mix at each modulation. Save the last 3–4 dB for the climax."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal; choir or praise team (nearly as loud as the lead during responses); snare and kick; bass; organ; piano/keys; guitar; percussion; effects returns. The low end is shared three ways — kick, a busy extended-range bass, and organ pedals or the rotating speaker’s lower rotor — so give the kick roughly 50–80 Hz punch, let bass own about 60–200 Hz sustain, and, when the organist is not playing bass, high-pass the organ’s lower channel around 60–80 Hz so it adds warmth rather than mud. Ask first: many organists play bass on the pedals or with the left hand, especially when there is no bass player, and then those notes stay in and are balanced against the bass, not filtered out. Lead, kick, snare and bass sit center. Pan the rotating-speaker horn mics hard left and right, spread the piano moderately, and place the choir across the stereo field by section (for example sopranos left, altos just off center, tenors right) to keep the center clear for the lead."
+      "text": "Hierarchy, loudest to quietest: lead vocal; choir or praise team (nearly as loud as the lead during responses); snare and kick; bass; organ; piano/keys; guitar; percussion; effects returns. The low end is shared three ways: kick, a busy extended-range bass, and the organ pedals or the rotating speaker’s lower rotor. Give the kick its punch at roughly 50–80 Hz and let the bass own the sustain at about 60–200 Hz. When the organist is not playing bass, high-pass the organ’s lower channel around 60–80 Hz so it adds warmth rather than mud. Ask the organist first: many play bass on the pedals or with the left hand, especially when there is no bass player. Leave those notes in, and if there is a bass player too, balance the two instead of filtering the organ. Lead, kick, snare and bass sit center. Pan the rotating-speaker horn mics hard left and right, spread the piano moderately, and place the choir across the stereo field by section (for example sopranos left, altos just off center, tenors right) to keep the center clear for the lead."
     }
   ],
   "eq": {
@@ -90,7 +90,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Choir mics",
-        "cut": "HPF 120–200 Hz; −3–6 dB at 2–5 kHz if cymbal bleed; notch ringing frequencies",
+        "cut": "HPF 120–200 Hz; −3–6 dB at 2–5 kHz if cymbals bleed in; notch ringing frequencies",
         "boost": "+2 dB at 3–5 kHz for diction (only after feedback is under control)",
         "notes": "Mic the choir from above, 2–3 ft in front of the first row; the less EQ, the more natural"
       },
@@ -98,7 +98,7 @@ export const GUIDE: MixingGuide = {
         "source": "Praise team / background vocal mics",
         "cut": "HPF 120–150 Hz; −2–3 dB at 300–500 Hz",
         "boost": "+1–2 dB at 2–4 kHz",
-        "notes": "Keep them darker than the lead so the lead cuts"
+        "notes": "Keep them darker than the lead so the lead cuts through"
       },
       {
         "source": "Hammond top (horn)",
@@ -108,9 +108,9 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Hammond bottom (rotor)",
-        "cut": "HPF 50–70 Hz unless the organ carries the bass; −2–4 dB at 200–300 Hz",
+        "cut": "HPF 60–80 Hz unless the organ carries the bass; −2–4 dB at 200–300 Hz",
         "boost": "+2 dB at 80–100 Hz if thin",
-        "notes": "Kick-style mic about 3 in. from the opening, angled out of the wind"
+        "notes": "Kick-style mic about 3 in. from the opening, angled out of the rotor’s wind"
       },
       // Owner-approved 2026-10-16 (keyboard low-end pass).
       {
@@ -129,7 +129,7 @@ export const GUIDE: MixingGuide = {
         "source": "Kick",
         "cut": "HPF 30–40 Hz; −3–6 dB at 300–600 Hz",
         "boost": "+2–4 dB at 50–80 Hz; +2–3 dB at 3–4 kHz",
-        "notes": "Leave room below for the bass"
+        "notes": "Don’t boost below 50 Hz; leave that room for the bass’s lowest notes"
       },
       {
         "source": "Snare",
@@ -154,7 +154,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1–4:1",
         "attackRelease": "3–10 ms / 60–150 ms (or auto)",
         "gainReduction": "4–8 dB on belts",
-        "notes": "Serial FET then opto works well; still ride the fader"
+        "notes": "A FET compressor followed by an opto compressor works well; still ride the fader"
       },
       {
         "source": "Choir group",
@@ -210,12 +210,12 @@ export const GUIDE: MixingGuide = {
         "ratio": "1.5:1–2:1",
         "attackRelease": "30 ms / auto",
         "gainReduction": "1–2 dB",
-        "notes": "Glue only; release shorter than the room’s reverb tail"
+        "notes": "Glue only; if you set the release by hand, keep it shorter than the room’s reverb tail"
       }
     ],
     "notes": [
       {
-        "text": "De-ess lead and praise-team vocals at 5–8 kHz for 2–4 dB. Gate toms live (30–50 ms hold); avoid gating choir mics, which makes choirs sound chopped — use mute groups between songs instead. A limiter on the lead vocal (fast attack, threshold 2–3 dB above typical peaks) protects the PA from sudden screams."
+        "text": "De-ess lead and praise-team vocals by 2–4 dB at 5–8 kHz. In a live mix, gate the toms (30–50 ms hold); avoid gating choir mics, which makes choirs sound chopped — use mute groups between songs instead. A limiter on the lead vocal (fast attack, threshold 2–3 dB above typical peaks) protects the PA from sudden screams."
       }
     ]
   },
@@ -255,7 +255,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Rotating speaker (real or modeled)",
         "appliedTo": "Organ",
         "setting": "Slow chorale / fast tremolo controlled by the organist",
-        "amount": "Part of the tone"
+        "amount": "Enough to be part of the tone"
       },
       {
         "effect": "Stereo spread",
@@ -272,17 +272,17 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "Gospel is a singer’s music. Lead vocals sit clearly above the band — often 3–5 dB louder in perceived level than in rock — with every melisma, growl and run audible. Keep the tone warm and present; harshness on big belts is the top complaint, so use dynamic EQ at 2.5–4 kHz rather than static cuts. A supercardioid handheld helps, since leaders roam in front of loud wedges, but its nulls sit to the sides of its rear (about 125° off axis), so place wedges there, not straight behind it. Pitch correction is light; audible tuning on a gospel lead robs the runs of feeling. Ad-libs over the vamp are featured, not tucked. Choirs: one cardioid condenser covers roughly 15–20 singers; place at or above back-row height, 2–3 ft in front, spaced by the 3:1 rule, and keep choir mics out of the choir wedges where you can (in-ears are the exception; if the choir needs some in its wedges, add only a little, with care)."
+      "text": "Gospel is a singer’s music. Lead vocals sit clearly above the band — often 3–5 dB louder in perceived level than in rock — with every melisma (one syllable sung over many notes), growl and run audible. Keep the tone warm and present; harshness on big belts is the top complaint, so use dynamic EQ at 2.5–4 kHz rather than static cuts. A supercardioid handheld helps, since leaders roam in front of loud wedges, but its nulls (the angles where it picks up the least) are toward the back on each side, about 125° off axis, so place wedges there, not straight behind it. Pitch correction is light; audible tuning on a gospel lead robs the runs of feeling. Ad-libs over the vamp are featured, not tucked. Choirs: one cardioid condenser covers roughly 15–20 singers. Place the mics at or above back-row height, 2–3 ft in front of the first row, spaced by the 3:1 rule, and keep choir mics out of the choir wedges where you can (in-ears are the exception; if the choir needs to hear itself in its wedges, add only a little, with care)."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Sunday services typically run 88–96 dBA LAeq,15min at FOH, with praise breaks and concert or live-recording events reaching 98–101 dBA and peaks of 108–112 dBA. Bass, kick and organ lift C-weighted levels: a C-weighted Leq about 10–20 dB above the A level is normal, and a bigger gap means too much low end. Many churches set targets around 90–95 dBA and allow brief peaks near 100 dBA. Stage volume is often the real problem; absorptive drum shields, in-ears and amps aimed away from the choir help."
+      "text": "Sunday services typically run 88–96 dBA LAeq,15min at FOH, with praise breaks and concert or live-recording events reaching 98–101 dBA and peaks of 108–112 dBA. Bass, kick and organ lift C-weighted levels: a C-weighted Leq about 10–20 dB above the A level is normal, and a bigger gap means too much low end. Many churches set targets around 90–95 dBA and allow brief peaks near 100 dBA. Stage volume is often the real problem; it helps to use absorptive drum shields and in-ears, and to aim amps away from the choir."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Contemporary studio gospel commonly lands at −11 to −9 LUFS-I; live-choir albums and traditional gospel often sit at −16 to −13 to keep the room’s dynamics and reverb tail intact. Keep true peak at or below −1 dBTP (−2 dBTP for masters louder than −14). The genre benefits from a PLR (peak-to-loudness ratio) of 10–14 dB (at −2 dBTP that means a master at about −12 LUFS-I or quieter, below most contemporary studio masters) and a loudness range of 6–10 LU so modulations and vamps still build. Limit gently (about 3 dB maximum)."
+      "text": "Contemporary studio gospel commonly lands at −11 to −9 LUFS-I; live-choir albums and traditional gospel often sit at −16 to −13 to keep the room’s dynamics and reverb tail intact. Keep true peak at or below −1 dBTP (−2 dBTP for masters louder than −14). The genre benefits from a PLR (peak-to-loudness ratio) of 10–14 dB and a loudness range of 6–10 LU, so modulations and vamps still build. At −2 dBTP, that PLR means a master at about −12 LUFS-I or quieter, which is quieter than most contemporary studio masters. Limit gently (about 3 dB maximum)."
     }
   ],
   "liveStudio": {
@@ -294,7 +294,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Low end",
-        "live": "Kick, 5/6-string bass and organ fight room buildup; HPF the parts that carry no bass more aggressively (not organ pedal or a left-hand bass line)",
+        "live": "Kick, 5/6-string bass and organ all build up in the room; set the HPF higher on parts that carry no bass (not on organ pedals or a left-hand bass line)",
         "studio": "Carve kick/bass/organ with EQ and sidechain; check on headphones"
       },
       {
@@ -305,7 +305,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Vocals",
         "live": "Ride every line; lead limited for safety",
-        "studio": "Comp, serial compression, detailed automation of runs and ad-libs"
+        "studio": "The best takes pieced together, serial compression, detailed automation of runs and ad-libs"
       },
       {
         "area": "Structure",
@@ -314,7 +314,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "One vocal reverb, one choir reverb, tapped delay",
+        "live": "One vocal reverb, one choir reverb, one tap-tempo delay",
         "studio": "Multiple reverbs, crowd and room mics blended in for live albums"
       },
       {
@@ -327,7 +327,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Learn the service: talk to the music director and know who the organist cues from; vamps can run 10 minutes.",
+      "text": "Learn the service: talk to the music director and know who the organist takes cues from; vamps can run 10 minutes.",
       "bullet": true
     },
     {

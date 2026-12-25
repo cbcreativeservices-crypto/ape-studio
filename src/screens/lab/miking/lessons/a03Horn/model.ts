@@ -66,7 +66,7 @@ export const HORN_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['smallDynCard', 'sdcCard'] },
     draw: coneDraw(RIM, AXIS, DOWN, 500, 1000, 8, 50),
     start: poseAt(RIM, REAR_DIR, 760),
-    tendency: 'A direct, more forceful horn — more brass edge, hand and bell detail, and bigger swings in level — with less of the room. Listen for an unnaturally hard sound; if so, move off axis or farther.',
+    tendency: 'A direct, more forceful horn — more brass edge, hand and bell detail, and bigger swings in level — with less of the room. If the sound is unnaturally hard, move the mic farther off axis or farther away.',
     checks: ['The bell rising in a “bells up” passage', 'The right hand and a mute going in and out', 'Level swings on the loudest accents'],
   },
   {
@@ -85,13 +85,13 @@ export const HORN_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['lbRibbon', 'sdcCard'] },
     draw: coneDraw(CENTRE, X, UP, 400, 800, 25, 65),
     start: poseAt(CENTRE, FRONT_UP, 600),
-    tendency: 'The horn as the audience side hears it — softer, rounder and more blended, the room’s reflection part of the sound. In a dry or noisy room it can sound dull or distant.',
+    tendency: 'The horn as the audience hears it: softer, rounder and more blended, with the room’s reflection as part of the sound. In a dry or noisy room it can sound dull or distant.',
     checks: ['The room is worth hearing', 'The player’s sight line to the music and the conductor', 'Where a figure-8’s side null points (a piano, a neighbor)'],
   },
   {
     id: 'hn.below',
     label: 'In front of the player, below the horn',
-    band: 'Or try about 40–70 cm (16–28 in) in front and below the horn, aimed up at it — the other front spot, compared at matched level.',
+    band: 'Or try about 40–70 cm (16–28 in) in front of and below the horn, aimed up at it. This is the other front spot; compare the two at matched level.',
     kind: 'trial',
     src: 'IHS-ROSTRUP',
     quote: 'a vacuum tube large diaphragm cardioid from beneath the horn',
@@ -104,7 +104,7 @@ export const HORN_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['lbLdc', 'sdcCard'] },
     draw: coneDraw(CENTRE, X, DOWN, 400, 700, 20, 60),
     start: poseAt(CENTRE, FRONT_DOWN, 550),
-    tendency: 'A front view that may give a little more body than the mic above. Compare the two at matched level — a different balance, not a better one.',
+    tendency: 'The horn from in front, perhaps with a little more body than a mic above the horn hears. Compare the two at matched level — a different balance, not a better one.',
     checks: ['The knees, the feet and the stand’s base', 'Floor reflections and stage rumble', 'Matched level when you compare'],
   },
 ];

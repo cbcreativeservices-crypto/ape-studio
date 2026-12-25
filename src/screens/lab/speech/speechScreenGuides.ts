@@ -60,7 +60,7 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Tap ⓘ beside any module’s title to have that module explained.',
     ],
     changes: [
-      'When you pick a part, it lights cyan and the card’s color key changes to show that part’s role.',
+      'When you pick a part, it lights up in cyan and the card’s color key changes to show that part’s role.',
       'The numbers follow the air on purpose: the power (lungs), the pipe (trachea), the source (larynx), the resonators and their valve (throat, soft palate, nose), then the parts that shape the sound.',
       'The next module, How a Voice Is Made, sets these parts working in the same order.',
     ],
@@ -80,7 +80,7 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p2: {
     intro: {
       // The page draws FIVE stages (speechPagesA.tsx:149); "four jobs" clashed (novice audit 2026-11-14).
-      learning: 'How a voice is built in five stages, always in order: breath powers it, the folds buzz, the cavities shape it, the mouth cuts words, and speech comes out.',
+      learning: 'How a voice is built in five stages, always in order: breath powers it, the folds buzz, the cavities shape it, the mouth forms the words, and speech comes out.',
       start: 'Tap ▶ PLAY THE SEQUENCE and watch which parts light at each stage. Then tap RESONANCE on the strip and read the card.',
     },
     seeing: [
@@ -95,13 +95,13 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       '⤢ FULL SCREEN enlarges the drawing; the strip, the readout and the stage keys come with it.',
     ],
     changes: [
-      'Each stage adds one job. BREATH: air flows up. VOCAL FOLDS: the air sets the folds buzzing. RESONANCE: the throat, mouth and sometimes the nose boost some harmonics (the higher tones stacked on the buzz). ARTICULATION: tongue, lips, teeth and jaw shape and interrupt the sound.',
-      'SPEECH lights every part from the larynx up, because real talking runs all the stages at once.',
+      'Each stage adds one job. BREATH: air flows up. VOCAL FOLDS: the air sets the folds buzzing. RESONANCE: the throat, mouth and sometimes the nose boost some harmonics (the higher frequencies stacked above the pitch). ARTICULATION: tongue, lips, teeth and jaw shape and interrupt the sound.',
+      'SPEECH lights every part from the larynx up, because in real talking all these parts work together.',
     ],
     teaches: [
       'A voice is built in a fixed order: a power supply, a buzzing source, cavities that shape it, and movers that cut it into words.',
-      'The cavities shape the buzz the folds hand them; they don’t create it.',
-      'Voicing belongs to the folds, vowels to the cavities, and consonants to the movers.',
+      'The cavities only shape the buzz. The vocal folds create it.',
+      'The folds make the voicing, the cavities shape the vowels, and the movers make the consonants.',
     ],
     tryThis: [
       'Tap ▶ PLAY THE SEQUENCE and watch the lit parts climb the body, from the lungs to the lips.',
@@ -113,17 +113,17 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   // ── 3 · Voiced vs Unvoiced ────────────────────────────────────────────────
   p3: {
     intro: {
-      learning: 'What separates S from Z, F from V and P from B: the same mouth shape, with the vocal folds either buzzing (voiced) or held apart (unvoiced).',
+      learning: 'What separates S from Z, F from V and P from B: the mouth shape is the same, but the vocal folds either buzz (voiced) or are held apart (unvoiced).',
       start: 'Put a finger on your throat and say “sss”, then “zzz”. Tap UNVOICED · S and VOICED · Z as you go and compare the trace on the right.',
     },
     seeing: [
       'You’re looking down at the larynx (LOOKING DOWN THE LARYNX · FRONT AT TOP): epiglottis, false fold, vocal fold, glottis, arytenoid. Two keys sit above: UNVOICED · S and VOICED · Z.',
-      'On the right, a trace shows what leaves: puffs of air when voiced (WHAT COMES OUT), the mouth’s noise when not (WHAT THE MIC HEARS).',
+      'On the right, a trace shows the result. Voiced: puffs of air (WHAT COMES OUT). Unvoiced: noise from the mouth (WHAT THE MIC HEARS).',
       'Below: a card, a cue line, then THE PAIRS · SAME SHAPE, FOLDS OFF / ON with seven pair keys.',
     ],
     control: [
       'UNVOICED holds the folds apart; VOICED brings them together. The two keys show the chosen pair’s letters (S and Z to start).',
-      'Tap a pair key (P / B, T / D, K / G, F / V, S / Z, SH / ZH and the two TH sounds) to change which pair the keys and the card talk about. The drawing stays the same for every pair, because inside a pair only the folds change.',
+      'Tap a pair key (P / B, T / D, K / G, F / V, S / Z, SH / ZH and the two TH sounds) to change which pair the keys and the card talk about. The drawing stays the same for every pair, because it shows only the folds, and they work the same way in each pair.',
       '⤢ FULL SCREEN enlarges the larynx view, with the two keys under it.',
     ],
     changes: [
@@ -154,13 +154,13 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'The chart shows the voice’s harmonics as bars, in dB below the strongest. The gold dashes are the mouth’s resonance, with F1, F2 and F3 marked. The card gives the formants in Hz.',
     ],
     control: [
-      'Tap a vowel key. Its dot turns cyan, and the ring, the tongue, the jaw, the lips and the gold peaks glide to the new shape (they jump if reduced motion is on).',
+      'Tap a vowel key. Its dot turns cyan, and the ring around the dot, the tongue, the jaw, the lips and the gold peaks glide to the new shape (they jump if reduced motion is on).',
       'Each drawing has ⤢ FULL SCREEN with the same keys under it; the chart’s full screen adds the formant readout.',
     ],
     changes: [
       'Where the tongue sits sets the mouth’s resonant peaks, called formants. They boost the harmonics near them, so the bars under a gold peak stand tallest.',
       'Tongue high, jaw nearly closed: a low F1. Tongue low, jaw open: a high F1. Tongue forward: a high F2; back: a low F2. Rounded lips pull every formant down a little.',
-      'The harmonics stay 120 Hz apart: the pitch never moves, only their heights change.',
+      'The harmonics stay 120 Hz apart: the pitch never moves. Only the heights of the bars change.',
     ],
     teaches: [
       'A vowel is a mouth shape, not a pitch: the same buzz through a different filter.',
@@ -197,7 +197,7 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     teaches: [
       'Consonants are what the mouth does to the air: block it, squeeze it, reroute it through the nose, or slide between shapes.',
-      'Where the energy sits explains two microphone problems: the hiss is a job for a de-esser (a compressor that acts only while it hears hiss), the plosive’s air for a pop filter.',
+      'Knowing where the energy sits helps you fix two microphone problems. Hiss is a job for a de-esser (a compressor that acts only while it hears hiss). The plosive’s air is a job for a pop filter.',
       'A spectrogram shows both at once: when a sound happens and where its energy sits.',
     ],
     tryThis: [
@@ -216,20 +216,20 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     seeing: [
       'A slow-motion replay of one “P”: the talker on the left, a microphone’s capsule (the part that picks up sound) on the right, and a pop filter between them when it’s on.',
       'The legend: ● air (orange, the puff of moving air) and ) sound (cyan, the pressure fronts).',
-      'Under it, the waveform of “PA” AT THE CAPSULE, 0 to 200 ms. The dashed lines are full scale, the loudest a recorder takes. Then WHY THE MESH WORKS.',
+      'Under it, the waveform of “PA” AT THE CAPSULE, 0 to 200 ms. Dashed lines are full scale, the loudest a recorder can take. Then WHY THE MESH WORKS.',
     ],
     control: [
       'NO FILTER and WITH A POP FILTER switch the replay and the waveform together, so you can compare what moves and what gets recorded.',
       'Each drawing has ⤢ FULL SCREEN, with the two keys under it.',
     ],
     changes: [
-      'Either way, the sound front reaches the capsule first and passes the mesh untouched.',
+      'Either way, the sound front reaches the capsule first. With the filter on, it passes through the mesh almost untouched.',
       'On NO FILTER, the slow puff lands later and shoves the capsule’s thin membrane hard (it flashes orange). On the waveform, a huge slow swing reaches the dashed full-scale line.',
-      'WITH A POP FILTER, the mesh breaks the puff into small eddies that die out, and the swing all but goes.',
+      'WITH A POP FILTER, the mesh breaks the puff into small eddies that die out, and the swing almost disappears.',
     ],
     teaches: [
       'A “P” is two things at once: a small sound and a gust of moving air.',
-      'Sound is a pressure ripple that passes through a fine mesh; a gust is moving air that the mesh breaks up. The consonant stays, the thump mostly goes.',
+      'Sound is a pressure ripple that passes through a fine mesh; a gust is moving air that the mesh breaks up. The consonant stays, and most of the thump is gone.',
       'The same idea is behind foam windscreens and speaking slightly past the capsule.',
     ],
     tryThis: [
@@ -255,9 +255,9 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       '⤢ FULL SCREEN enlarges the spectrum with the two keys under it.',
     ],
     changes: [
-      'On "S" there’s very little low down; the energy peaks between 4 and 10 kHz, far above the vowel.',
-      'On VOWEL · AH you see the voice’s harmonics, mostly below 1.5 kHz, too quiet to show well before 4 kHz.',
-      'The two barely overlap. That gap is what a de-esser uses, and what a presence boost (an EQ lift in the upper frequencies) hits by accident.',
+      'On "S" there’s very little energy at the low end; it peaks between 4 and 10 kHz, far above the vowel.',
+      'On VOWEL · AH you see the voice’s harmonics, mostly below 1.5 kHz. They fade from view well before 4 kHz.',
+      'The two barely overlap, so a de-esser can turn down the S and leave the vowel alone. A presence boost (an EQ lift in the upper frequencies) can raise the S by accident.',
     ],
     teaches: [
       'Sibilance is turbulence: air squeezed through a narrow channel and broken up on the teeth. It has no pitch.',
@@ -265,7 +265,7 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'Because the hiss and the vowel sit in separate bands, the hiss can be turned down without dulling the vowel.',
     ],
     tryThis: [
-      'On "S", find the gray vowel outline: it sits low and to the left, the S bars high and to the right, inside S LIVES HERE.',
+      'On "S", find the gray vowel outline: it sits on the left, at the low frequencies. The S bars are tallest on the right, inside S LIVES HERE.',
       'Tap VOWEL · AH: inside the orange band the bars are gone. A de-esser listening there hears only the S.',
     ],
   },
@@ -288,8 +288,8 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'In the UNDERSTANDING CHECK at the foot, tap an answer. A wrong pick explains why, and you try again.',
     ],
     changes: [
-      'Direct voice and Room compare to direct voice at 12", Plosive air to the puff at 12". Proximity bass is the lift; Voice over noise, how far voice tops noise.',
-      'Direct voice spreads as it travels, so moving in adds about 6 dB per halving of distance. Room sound comes from all sides and holds steady: closer is drier.',
+      'Direct voice and Room are compared with the voice at 12", and Plosive air with the puff at 12". Voice over noise is how far the voice is above the noise.',
+      'Direct voice spreads as it travels, so halving the distance adds about 6 dB. Room sound comes from all sides and holds steady, so a close voice sounds less roomy.',
       'Plosive air climbs far faster; Proximity bass, a directional mic’s close-up lift, grows too.',
     ],
     teaches: [
@@ -327,7 +327,7 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     teaches: [
       'Voices differ in pitch, set by the folds, and in formant height, set by the length of the tract. In real people the bands overlap.',
       'A lower voice puts more energy in the bottom octaves; higher formants push presence and sibilance up a little.',
-      'The bands are starting points for gain and EQ, never rules about a person.',
+      'The bands are starting points for EQ, never rules about a person.',
     ],
     tryThis: [
       'Read the rows: pitch ~120 Hz, ~210 Hz and ~300 Hz; formants 270 Hz–3 kHz, 310 Hz–3.3 kHz and 370 Hz–3.7 kHz.',
@@ -371,20 +371,20 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
   p11: {
     intro: {
       learning: 'A review of seven ideas from this lab: voicing, formants, pop filters, the soft palate, sibilance, voice ranges and why a voice turns boomy up close.',
-      start: 'Read each question and tap your answer. If it’s wrong, read why that one is not it before you pick again. Five right completes the module.',
+      start: 'Read each question and tap your answer. If it’s wrong, read why before you pick again. Five right completes the module.',
     },
     seeing: [
       'Seven questions, one per idea, each in an UNDERSTANDING CHECK card. The answers come in a fresh order each visit, so you can’t go by position.',
       'A line on top counts how many are correct this visit and says whether the module is complete.',
     ],
     control: [
-      'Tap an answer. A wrong pick says why that one is not it: read it, then try again. From the second miss on, the explanation shows too.',
+      'Tap an answer. A wrong pick shows a note that says why: read it, then try again. From the second miss on, the explanation shows too.',
       'Five right completes the module; NEXT › moves on to the lab’s final check at any time.',
       'If you leave, the questions start fresh; a module already complete stays complete.',
     ],
     changes: [
       'A right pick turns green with its explanation, and the card locks.',
-      'Each question targets a common mix-up, such as loudness versus voicing, pitch versus vowel, mesh versus EQ, the epiglottis versus the soft palate, or a typical pitch number versus a real person’s voice.',
+      'Each question targets a common mix-up, such as loudness versus voicing, pitch versus vowel, a pop filter versus an EQ, the epiglottis versus the soft palate, or a typical pitch number versus a real person’s voice.',
     ],
     teaches: [
       'Voicing, formants, pop filters, the soft palate, sibilance, voice ranges and close-up boom each explain one step in how speech reaches a microphone.',
@@ -408,7 +408,7 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       'A right answer shows CORRECT with its explanation; a wrong one shows NOT QUITE — TRY ANOTHER with what to look at again.',
     ],
     control: [
-      'Tap an answer. A wrong one stays open: pick again right away.',
+      'Tap an answer. If it’s wrong, the question stays open, so you can pick again right away.',
       'FINISH · SEE WHAT’S LEFT › at the foot of the screen (FINISH › in the strip) shows what is left in the lab, at any time.',
       'If you leave this screen before all four are right, the questions start fresh.',
     ],
@@ -444,11 +444,11 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
 export const SPEECH_END_GUIDE: ScreenGuide = {
   intro: {
     learning: 'The lab’s path at a glance: how speech is made from the lungs to the lips, and how voicing, formants, consonants, distance and voice type shape what a mic hears.',
-    start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
+    start: 'Read WHERE TO START at the top: it tells you what to do next.',
   },
   seeing: [
     'The big title reads WHAT’S LEFT, or LAB COMPLETE once every module and the check are done. The line under it says what is left and whether your work is saved on this device.',
-    'Each module not done yet is a row, by name; the check’s row, Check your understanding, is marked CHECK.',
+    'Each unfinished module has its own row; the check’s row, Check your understanding, is marked CHECK.',
     'Done modules, and the check once passed, fold into one ✓ DONE line. If saved progress can’t be read, the title reads YOUR PROGRESS.',
   ],
   control: [
@@ -458,7 +458,7 @@ export const SPEECH_END_GUIDE: ScreenGuide = {
     'On the strip, ‹ PREV returns to the module you came from, ⏮ opens the first module, and WHAT’S LEFT ▾ lists every module.',
   ],
   changes: [
-    'A module counts once you tap one of its main keys; NEXT › alone moves on without counting it. Voices Differ, a module for reading, counts with GOT IT › or NEXT ›. Opening a module from a list counts nothing.',
+    'A module counts once you tap one of its main keys; NEXT › alone moves on without counting it. Voices Differ, a module for reading, counts with GOT IT › or NEXT ›. Just opening a module from a list does not count.',
     'Check Yourself counts only at five right in one visit; the check, only once all four are right.',
     'START OVER (PRACTICE), in the strip’s list, clears the module marks; a passed check stays done.',
   ],
@@ -469,7 +469,7 @@ export const SPEECH_END_GUIDE: ScreenGuide = {
   tryThis: [
     'If any row is still listed, open the first one straight from here and try its keys or answers; its row says what is still to do.',
     'If the CHECK row is still listed, open it: a wrong answer says what to look at again, so read it and pick again.',
-    'Open the Speech Problem Simulator, from its row or from REVIEW ▾, and tap each problem key: name the earlier module each problem comes from.',
+    'Open the Speech Problem Simulator, from its row or from REVIEW ▾. Tap SIBILANCE, PLOSIVES and EXCESSIVE DISTANCE, and name the earlier module that explains each one.',
   ],
 };
 

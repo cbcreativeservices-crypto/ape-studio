@@ -373,7 +373,7 @@ export const SystemMap = memo(function SystemMap({ booth, last, flow, thump = []
           <LinearGradient start={vec(0, PATCH_TOP)} end={vec(0, 840)} colors={['#111216', '#0b0b0d']} />
         </Rect>
         <Line p1={vec(-8, PATCH_TOP)} p2={vec(1048, PATCH_TOP)} color="rgba(255,198,77,0.45)" strokeWidth={1.4} />
-        <SceneText x={-2} y={PATCH_TOP + 4 + note * 0.95} size={note} text="WHAT YOU PLUG · 1:1 (FULL SIZE) · SEEN FROM BEHIND" color={INK.amber} face="label" />
+        <SceneText x={-2} y={PATCH_TOP + 4 + note * 0.95} size={note} text="WHAT YOU PLUG IN · 1:1 (FULL SIZE) · SEEN FROM BEHIND" color={INK.amber} face="label" />
         {(['paR', 'boothR', 'boothL', 'paL'] as const).map((k) => {
           const pl = MAP.plate[k];
           return (

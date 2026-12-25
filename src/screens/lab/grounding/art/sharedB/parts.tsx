@@ -162,7 +162,7 @@ export function KeyStrip({
   /** The short line top right ("DIM LINES: …"). */
   note?: string;
 }) {
-  const label = `Key: ${items.join('; ')}.`;
+  const label = `Key: ${items.map((t) => t.replace(/\.$/, '')).join('; ')}.`;
   const body = (
     <View pointerEvents="none" style={{ width: w, height: layout.height }}>
       <Canvas style={{ width: w, height: layout.height }}>

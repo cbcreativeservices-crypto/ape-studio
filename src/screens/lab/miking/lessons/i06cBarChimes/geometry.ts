@@ -25,8 +25,8 @@ const swingX = BC.longest.mm * Math.sin((BC.swingDeg.mm * Math.PI) / 180);
 const parts: Part[] = [
   { id: 'bc.rail', label: 'rail (wooden mantle)', short: 'rail', role: 'The wooden rail the bars hang from — often about 30–40 cm long, longer on big sets. A damper bar can be fitted along it on some models.', solid: { kind: 'box', min: v3(-BC.railDepth.mm / 2, RAIL_Y - BC.railH.mm / 2, -HALF), max: v3(BC.railDepth.mm / 2, RAIL_Y + BC.railH.mm / 2, HALF) }, prov: BC.rail.prov },
   { id: 'bc.bars', label: 'bars (graduated)', short: 'bars', role: 'Metal bars of graduated length, each hung on its own filament: the long ones lower in pitch, the short ones higher. Each rings on after the hand passes.', solid: { kind: 'box', min: v3(-12, BAR_TOP, -HALF + 4), max: v3(12, BAR_TOP + BC.longest.mm, HALF - 4) }, moving: true, prov: { kind: 'sourced', src: 'PAS-ECV02', quote: 'A mark tree is made of graduated metal cylinders that are hung from a single piece of wood.' } },
-  { id: 'bc.filament', label: 'filaments', short: 'filaments', role: 'A strong thread from the rail to each bar, so every bar swings and rings freely. Check them — a loose bar can fall.', prov: { kind: 'sourced', src: 'GROVER-MT35', quote: 'Each individual bar is secured to the mantle with a super-strong filament.' } },
-  { id: 'bc.stand', label: 'stand and clamp', short: 'stand', role: 'The stand and clamp that hold the rail. Use hardware rated for it — and listen for clanks or buzzes from the clamp under the sweep.', solid: { kind: 'capsule', a: v3(0, 0, STAND.z), b: v3(0, RAIL_Y, STAND.z), r: STAND.r }, prov: ill('a stand beside the rail’s short end: a drawing default') },
+  { id: 'bc.filament', label: 'filaments', short: 'filaments', role: 'A strong thread from the rail to each bar, so every bar swings and rings freely. Check the filaments — a loose bar can fall.', prov: { kind: 'sourced', src: 'GROVER-MT35', quote: 'Each individual bar is secured to the mantle with a super-strong filament.' } },
+  { id: 'bc.stand', label: 'stand and clamp', short: 'stand', role: 'The stand and clamp that hold the rail. Use hardware rated for it — and listen for clanks or buzzes from the clamp during the sweep.', solid: { kind: 'capsule', a: v3(0, 0, STAND.z), b: v3(0, RAIL_Y, STAND.z), r: STAND.r }, prov: ill('a stand beside the rail’s short end: a drawing default') },
   { id: 'bc.hand', label: 'the sweeping hand', short: 'hand', role: 'The player’s hand moves fluidly through the bars along the row, in one direction or both — or strikes a single bar. Its whole path is the player’s space.', prov: { kind: 'sourced', src: 'PAS-ECV02', quote: 'played by moving one’s hand through the cylinders in a fluid motion' } },
 ];
 
@@ -45,7 +45,7 @@ export const BC_ZONES: DocumentedZone[] = [
   {
     id: 'bc.A',
     label: 'In front of the row, facing its length',
-    band: 'Start about 40–60 cm (16–24 in) from the middle of the row, in front of it, facing its whole length — at a height that sees the bars, not only the rail.',
+    band: 'Start about 40–60 cm (16–24 in) from the middle of the row, in front of it, facing its whole length, at a height where the mic sees the bars, not only the rail.',
     kind: 'trial',
     src: 'LESSON-BC',
     quote: 'try a stand-mounted cardioid condenser or another suitable mic roughly 40–80 cm (16–32 in) from the center of the row, facing its length, at a height that captures the bars rather than only the wooden rail',
@@ -121,7 +121,7 @@ export const BC_MODEL: InstrumentModel = {
   name: '27-bar chimes (mark tree)',
   parts,
   regions: [
-    { id: 'r.long', partId: 'bc.bars', label: 'the long bars', anchor: END_L, prov: BC.longest.prov, note: 'The long, lower bars at one end of the row.' },
+    { id: 'r.long', partId: 'bc.bars', label: 'the long bars', anchor: END_L, prov: BC.longest.prov, note: 'Every bar in the row sounds; the long, lower bars hang at one end of the row.' },
     { id: 'r.mid', partId: 'bc.bars', label: 'the middle of the row', anchor: P0, prov: BC.rail.prov, note: 'The middle of the row.' },
     { id: 'r.short', partId: 'bc.bars', label: 'the short bars', anchor: END_R, prov: BC.shortest.prov, note: 'The short, higher bars at the other end.' },
   ],
@@ -134,7 +134,7 @@ export const BC_MODEL: InstrumentModel = {
   envelopes,
   variants: [
     { id: 'single', label: 'SINGLE ROW', blurb: 'One straight row of graduated bars on a wooden rail — 27 here.' },
-    { id: 'double', label: 'DOUBLE ROW', blurb: 'Two staggered rows on the same rail — 60 bars here: a denser shimmer, and a wider source to cover evenly.' },
+    { id: 'double', label: 'DOUBLE ROW', blurb: 'Two staggered rows on the same rail — 60 bars here: a denser shimmer, and two rows for the mic to cover evenly.' },
   ],
   defaultVariant: 'single',
   views: {

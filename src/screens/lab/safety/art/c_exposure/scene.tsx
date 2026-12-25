@@ -375,7 +375,7 @@ function Words({ L, st }: { L: ExpLayout; st: ExposureStageState }): ReactNode {
         </View>
       ) : st.plan.segs.length === 0 ? (
         <View style={[styles.spot, styles.center, { left: L.chart.x, top: L.chart.y, width: L.total.x - L.chart.x, height: L.chart.h }]}>
-          <Text numberOfLines={2} style={[styles.msg, { fontSize: 10 * L.ts, lineHeight: 13 * L.ts }]}>No segments yet. SEGMENTS adds one.</Text>
+          <Text numberOfLines={2} style={[styles.msg, { fontSize: 10 * L.ts, lineHeight: 13 * L.ts }]}>No segments yet. Tap SEGMENTS to add one.</Text>
         </View>
       ) : null}
     </>

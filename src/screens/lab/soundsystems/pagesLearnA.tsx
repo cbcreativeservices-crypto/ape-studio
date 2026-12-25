@@ -85,7 +85,7 @@ function PageSystem({ ctx }: { ctx: PageCtx }) {
       label: 'STAGE IN',
       valueLabel: v.input === 'snake' ? 'Snake' : 'Stagebox',
       options: [
-        { id: 'snake', label: 'Analog snake', blurb: 'A multicore carries every microphone to the console at mic level, and the returns come back on the same loom. The preamps are at front of house.' },
+        { id: 'snake', label: 'Analog snake', blurb: 'One multicore cable carries every microphone to the console at mic level, and the returns come back on the same cable. The preamps are at front of house.' },
         { id: 'stagebox', label: 'Digital stagebox', blurb: 'The preamps move to the stage; one network cable carries every channel to the console and the returns back — both ways on one link.' },
       ],
       selectedId: v.input,
@@ -98,7 +98,7 @@ function PageSystem({ ctx }: { ctx: PageCtx }) {
       label: 'HOUSE',
       valueLabel: v.house === 'passive' ? 'Passive' : 'Powered',
       options: [
-        { id: 'passive', label: 'Passive + amps', blurb: 'Main mix → processor → amplifiers → passive tops and subs, each amplifier channel on its own speaker cable.' },
+        { id: 'passive', label: 'Passive + amps', blurb: 'The main mix goes to the processor, then the amplifiers, then passive tops and subs. Each amplifier channel has its own speaker cable.' },
         { id: 'powered', label: 'Powered boxes', blurb: 'The amplifier lives inside the cabinet: the main mix goes straight to the tops at line level, and the sub takes its own console output.' },
       ],
       selectedId: v.house,
@@ -153,16 +153,16 @@ function PageSystem({ ctx }: { ctx: PageCtx }) {
       wellTop={inspect}
     >
       <ChapterTag n={1}>UNDERSTANDING THE COMPLETE PA SYSTEM</ChapterTag>
-      <Body>A live sound reinforcement system as a system technician draws it: three columns — STAGE, CONSOLE · RACKS, LOUDSPEAKERS — each read top to bottom, its inputs at the top and its outputs at the bottom. The cables running across are the hand-offs: the stage input carrying every source to the console, the house path and the monitor path leaving the console separately, each loudspeaker on its own cable.</Body>
+      <Body>This is a live sound reinforcement system the way a system technician draws it: three columns — STAGE, CONSOLE · RACKS, LOUDSPEAKERS — each read top to bottom, its inputs at the top and its outputs at the bottom. The cables running across are the hand-offs: the stage input carrying every source to the console, the house path and the monitor path leaving the console separately, each loudspeaker on its own cable.</Body>
       <Prompt>Tap any station. Where does its signal come from — and where does it go next?</Prompt>
       <GoalChips goals={goals} latched={latched} />
       <Card>
         <Eyebrow>ONE MAP, MANY SYSTEMS</Eyebrow>
-        <Body>Switch the stage input and the house build and the map redraws — but the ORDER never changes: source → stage input → console → processing → amplification → loudspeaker → listener. A powered loudspeaker is the amplifier and the cabinet in one box. A digital stagebox turns the snake into a network cable, carries the returns to the stage on the same link, and moves the preamps to the stage. The fault bench you’ll use later walks every case against this order.</Body>
+        <Body>Switch the stage input and the house build and the map redraws — but the ORDER never changes: source, stage input, console, processing, amplification, loudspeaker, listener. A powered loudspeaker is the amplifier and the cabinet in one box. A digital stagebox turns the snake into a network cable, carries the returns to the stage on the same link, and moves the preamps to the stage. Later, on the fault bench, you will check every case in this order.</Body>
       </Card>
       <Card>
         <Eyebrow>THE SECTIONS OF EVERY SYSTEM</Eyebrow>
-        <Body>Sound sources — microphones, DIs, playback and wireless → stage inputs — analog snake or digital stagebox → mixing console, with its main, auxiliary, group, matrix and zone outputs → signal processing → loudspeaker management processor → power amplifiers → passive and powered loudspeakers, subwoofers, stage monitors and in-ears — all of it standing on electrical power and grounding that were designed for it.</Body>
+        <Body>The sound sources come first: microphones, DIs, playback and wireless. They plug into the stage inputs, which can be an analog snake or a digital stagebox. Next is the mixing console, with its main, auxiliary, group, matrix and zone outputs. After it come signal processing, the loudspeaker management processor and the power amplifiers. Last are the passive and powered loudspeakers, subwoofers, stage monitors and in-ears. All of it needs electrical power and grounding designed for the system.</Body>
       </Card>
     </SoundSystemsRackLayout>
   );
@@ -193,7 +193,7 @@ function PageTrace({ ctx }: { ctx: PageCtx }) {
   const reachedOk = wrongAt >= 0 ? wrongAt : picked.length;
   const edges = useMemo<MapEdge[]>(() => base.edges.map((e) => ({ ...e, dead: STATION_ORDER.indexOf(e.to as Station) >= reachedOk })), [base, reachedOk]);
   const last = picked[picked.length - 1] ?? null;
-  const wrongText = wrongAt >= 0 ? `${STATION_LABEL[picked[wrongAt]]} cannot come after ${wrongAt === 0 ? 'the start' : STATION_LABEL[picked[wrongAt - 1]]} — the signal has not reached it yet. Reset and try again.` : null;
+  const wrongText = wrongAt >= 0 ? `${STATION_LABEL[picked[wrongAt]]} cannot come ${wrongAt === 0 ? 'first' : `right after ${STATION_LABEL[picked[wrongAt - 1]]}`} — the signal has not reached it yet. Reset and try again.` : null;
   const params: DockParam[] = [
     {
       kind: 'options',
@@ -235,12 +235,12 @@ function PageTrace({ ctx }: { ctx: PageCtx }) {
         ),
         params,
       }}
-      caption="Open STATION and tap the stations in the order the signal travels — the map lights as you go, and stays open for the next one."
+      caption="Open STATION and tap the stations in the order the signal travels — the map lights as you go, and the list stays open for the next one."
       wellTop={
         wrongAt >= 0 ? (
           <VerdictLine ok={false}>{wrongText}</VerdictLine>
         ) : complete ? (
-          <VerdictLine ok>Source to listener, in order — and the LEDs chase with program. That is the walk you will make on every fault.</VerdictLine>
+          <VerdictLine ok>Source to listener, in order, and the LEDs now light along the path the way a signal flows. You will check the stations in this same order on every fault.</VerdictLine>
         ) : null
       }
     >
@@ -248,7 +248,7 @@ function PageTrace({ ctx }: { ctx: PageCtx }) {
       <Body>The nine stations of the house path, the same ones you’ll check on the fault bench later. Light them in the order the signal travels.</Body>
       <Prompt>Tap the next station the signal reaches.</Prompt>
       <GoalChips goals={goals} latched={latched} />
-      <KeyFact>Signal flows forward: source, cable, stage input, console in, console out, processor, amplifier, loudspeaker, listener. A fault is found by walking that order from wherever the symptom leaves doubt — never by guessing at the far end.</KeyFact>
+      <KeyFact>Signal flows forward: source, cable, stage input, console in, console out, processor, amplifier, loudspeaker, listener. To find a fault, check the stations in that order, starting at the first one you are not sure about. Never guess at the far end.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -303,7 +303,7 @@ function PageSystemTypes({ ctx }: { ctx: PageCtx }) {
               placed={layoutToPlaced(t.layout, t.powered !== false)}
               beams={layoutToBeams(t.layout, { flown: FLOWN_TYPES.has(t.id) })}
               field
-              a11y={`Plan of a ${t.name}: ${t.layout.map((p) => `${p.kind} at ${slotDef(p.slot).label}`).join(', ')}`}
+              a11y={`Plan view. ${t.name}: ${t.layout.map((p) => `${p.kind} at ${slotDef(p.slot).label}`).join(', ')}`}
             />
           </TitledStage>
         ),
@@ -321,7 +321,7 @@ function PageSystemTypes({ ctx }: { ctx: PageCtx }) {
         <Body>WHEN · {t.when}</Body>
         <Body>NOT WHEN · {t.notWhen}</Body>
       </Card>
-      <KeyFact>Systems differ by WHEN they are the right answer, not just by what is in the case. The same band in a café, a club and a field needs three different systems — and the chain above is the common shape, not the only wiring: a powered box folds the amplifier in, a processor can live inside the amplifier, and a small show mixes monitors from the house console.</KeyFact>
+      <KeyFact>What matters most is WHEN each system is the right choice. The same band in a café, a club and a field needs three different systems — and the chain above is the common shape, not the only wiring: a powered box folds the amplifier in, a processor can live inside the amplifier, and a small show mixes monitors from the house console.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -435,7 +435,7 @@ function PageConfigs({ ctx }: { ctx: PageCtx }) {
       caption="Slide CONFIG through the thirteen ways the console’s outputs can reach a room: the plan shows where each loudspeaker stands, the tag beside it says what it carries, and the floor shows where that lands."
     >
       <ChapterTag n={3}>OUTPUT CONFIGURATIONS</ChapterTag>
-      <Body>The sectors are each loudspeaker’s nominal (−6 dB) coverage; the floor shows a simplified sum of them. Hatched floor is where two arrivals overlap: they add at some pitches and cancel at others (comb filtering), so the sound there is uneven.</Body>
+      <Body>Each fan shape is one loudspeaker’s nominal (−6 dB) coverage; the floor shows a simplified sum of them. Hatched floor is where two arrivals overlap: they add at some frequencies and cancel at others (comb filtering), so the sound there is uneven.</Body>
       <FieldKey />
       <ReadoutRow>
         {bars.map(([feed, n]) => (
@@ -450,7 +450,7 @@ function PageConfigs({ ctx }: { ctx: PageCtx }) {
         <Body>WHAT CHANGES · {c.changes}</Body>
         <Text style={styles.busLine}>BUSES · {bars.map(([f]) => `${FEEDS[f].name}: ${FEEDS[f].bus}`).join(' · ')}</Text>
       </Card>
-      <KeyFact>The output configuration is the decision that shapes everything downstream: how many loudspeaker positions, what each one carries, and which console buses feed them. The bus list is the common practice, not the only one — a sub can be fed from a crossover, an aux or a matrix, and the next chapter shows all three.</KeyFact>
+      <KeyFact>The output configuration is the decision that shapes everything downstream: how many loudspeaker positions, what each one carries, and which console buses feed them. The bus list is the common practice, not the only one — a sub can be fed from a crossover, an aux or a matrix, and the subwoofer chapter shows all three.</KeyFact>
     </SoundSystemsRackLayout>
   );
 }
@@ -461,7 +461,7 @@ const CONFIG_CASES: readonly { id: string; situation: string; correct: string; d
   { id: 'c-speech', situation: 'A lecture in a long, narrow hall. One presenter, no music.', correct: 'mono', distractors: ['stereo', 'stereo-subs', 'lcr'], why: 'One position, one signal: every seat hears the same thing, and there is no pair to comb-filter down the middle of a narrow room.' },
   { id: 'c-musical', situation: 'A musical in a wide theater — the voice must seem to come from the actor for the seats at the far sides.', correct: 'lcr', distractors: ['stereo', 'dual-mono', 'zones'], why: 'A center cluster carries the voice for every seat; left and right carry the width. Stereo alone gives the side seats a one-sided vocal.' },
   { id: 'c-dj', situation: 'A DJ in a bar. The owner wants to turn the bass down at 11 pm without touching the tops.', correct: 'mono-sub-out', distractors: ['no-subs', 'stereo-subs', 'dual-mono'], why: 'A separate subwoofer output makes the sub level a console decision — a fader move at 11 pm, not a trip to the cabinet.' },
-  { id: 'c-field', situation: 'An outdoor stage. The back rows are 80 m away and hear a quiet, muddy mush.', correct: 'delays', distractors: ['front-fills', 'stereo', 'mono'], why: 'Delay loudspeakers restore level at the back without raising the front, and arrive with the mains when set to the distance — many engineers add a few milliseconds more so the stage stays the perceived source.' },
+  { id: 'c-field', situation: 'An outdoor stage. The back rows are 80 m away and hear a quiet, muddy mush.', correct: 'delays', distractors: ['front-fills', 'stereo', 'mono'], why: 'Delay loudspeakers restore level at the back without raising the front, and their sound arrives with the mains when their delay time matches the distance. Many engineers add a few milliseconds more so the sound still seems to come from the stage.' },
   { id: 'c-flown', situation: 'Flown mains fire over the heads of the first five rows.', correct: 'front-fills', distractors: ['delays', 'zones', 'lcr'], why: 'Front fills on the stage lip cover what the flown mains cannot reach, at a modest level, matrix-fed so they can be delayed and equalized.' },
   { id: 'c-stream', situation: 'A conference needs the mix in the lobby, on the recorder and on the stream — each balanced a little differently.', correct: 'feeds', distractors: ['zones', 'stereo', 'dual-mono'], why: 'Matrix feeds start from the finished mix and re-balance for each destination; nothing changes in the room.' },
 ];
@@ -475,7 +475,7 @@ function PageChooseConfig({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 12 }}>
       <ChapterTag n={3}>CHOOSING THE CONFIGURATION</ChapterTag>
-      <Lead>Six rooms, six briefs. Choose the output configuration and read why.</Lead>
+      <Lead>Here are six situations. Choose the output configuration for each one and read why.</Lead>
       <GoalChips goals={goals} latched={latched} />
       {CONFIG_CASES.map((c, i) => (
         <UnderstandingCheck
@@ -498,7 +498,7 @@ function PageChooseConfig({ ctx }: { ctx: PageCtx }) {
  *  the brief (lab fix round 2026-11-14, phase 2, F2 — every wrong option used
  *  to get the same "try again"). */
 export function builtFor(when: string | undefined): string | undefined {
-  return when ? `Not this one here. It is built for: ${when}` : undefined;
+  return when ? `This is not the best fit here. When to use it: ${when}` : undefined;
 }
 
 /* ── 7 · The routing map ────────────────────────────────────────────────── */
@@ -512,7 +512,7 @@ function PageRoutingMap({ ctx }: { ctx: PageCtx }) {
     <View style={{ gap: 12 }}>
       <ChapterTag n={4}>MIXER ROUTING AND BUSSING</ChapterTag>
       <Lead>
-        Six tools on most full-size consoles, and four of them are confused with each other daily. The confusion ends when you ask two questions of each: does audio pass THROUGH it, and does it SUM channels or COPY them?
+        Most full-size consoles have these six tools, and four of them are easy to confuse. To tell them apart, ask two questions about each one: does audio pass THROUGH it, and does it SUM channels or COPY them?
       </Lead>
       <GoalChips goals={goals} latched={latched} />
       {ROUTING_TOOLS.map((t) => {
@@ -538,10 +538,10 @@ function PageRoutingMap({ ctx }: { ctx: PageCtx }) {
       })}
       <Card>
         <Eyebrow>ALSO ON THE CONSOLE</Eyebrow>
-        <Body>Input channels · pre-fader and post-fader sends · direct outputs · control-room and monitor outputs · solo, PFL and AFL · inserts · digital patching and output patching. ROUTE mode puts every one of them under your fingers on a live console model. A compact analog mixer may have only two auxes and no matrix; the ideas are the same, there are just fewer of them.</Body>
+        <Body>Input channels · pre-fader and post-fader sends · direct outputs · control-room and monitor outputs · solo, PFL and AFL · inserts · digital patching and output patching. ROUTE mode puts every one of them under your fingers on a live console model. A compact analog mixer may have only two auxes and no matrix; the ideas are the same, but there are fewer outputs to work with.</Body>
       </Card>
       <DeeperRow>
-        <LabLink route="SoundSystemsRoute" label="ROUTE mode — drill the console" />
+        <LabLink route="SoundSystemsRoute" label="ROUTE mode — practice on the console" />
         <LabLink route="BeginningMixingLab" label="Beginning Mixing" />
       </DeeperRow>
     </View>

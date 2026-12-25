@@ -30,7 +30,7 @@ export function c14ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
     {
       id: 'jawari',
       label: 'Below the bridge, angled up at its top',
-      band: 'Start about 20 cm (8 in) from the soundboard, below the bridge, angled up at the bridge’s top — a close omni.',
+      band: 'Start with an omni about 20 cm (8 in) from the soundboard, below the bridge, angled up at the bridge’s top.',
       kind: 'sourced',
       src: 'GEOS',
       quote: 'placed approximately 20cm from the tabkadi (soundboard) and pointed diagonally upwards at the jawari (the bone plate that forms the top of the main bridge)',
@@ -44,7 +44,7 @@ export function c14ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
       micTypeIds: ['sdcCard'],
       start: { p: v(-130, 0, 210), aimAt: at.jawari },
       tendency: 'A close, open view of the bridge and the board — the buzz and the attack up front, with the room still around it. Getting this close suits a noisy hall; it is a choice for that room, not a rule.',
-      checks: ['Clear of the mizrab hand and the gourd', 'The bridge buzz the player intends — not more', 'What else an omni this close still hears'],
+      checks: ['Clear of the mizrab hand and the gourd', 'The bridge buzz the player intends, and no more', 'What else an omni this close still hears'],
     },
     {
       id: 'low',
@@ -60,13 +60,13 @@ export function c14ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
       aimAt: { surface: 'bridge', r: 110, prov: ill('pointed at the bridge and body: the axis meets the board within 11 cm of the bridge — the lab’s tolerance') },
       micTypeIds: STAND,
       start: { p: v(-110, -20, 190), aimAt: v(-10, 0, 0) },
-      tendency: 'Most of the sitar’s sound in one mic: the main line, the body and the bridge’s edge together. A good place to begin on its own; add the high mic only if it brings something you need.',
+      tendency: 'Most of the sitar’s sound in one mic: the melody, the body and the bridge’s buzz together. A good place to begin on its own; add the high mic only if it brings something you need.',
       checks: ['Clear of the mizrab hand and the gourd', 'Melody, body and buzz in balance', 'Other instruments nearby'],
     },
     {
       id: 'high',
       label: 'High: toward the neck',
-      band: 'Start about 18–20 cm (7–8 in) from the neck, above the gourd, angled in at it.',
+      band: 'Start about 18–20 cm (7–8 in) from the neck, above the gourd, angled in at the neck.',
       kind: 'sourced',
       src: 'S-DUVEL',
       quote: 'One \'high\' pointed at the neck and one \'low\' pointed at the bridge and body',
@@ -77,7 +77,7 @@ export function c14ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
       aimAt: { surface: 'neck', r: 120, prov: ill('pointed at the neck: the axis meets it within 12 cm — the lab’s tolerance') },
       micTypeIds: STAND,
       start: { p: v(390, 0, 190), aimAt: at.neck },
-      tendency: 'More string character and, on a sitar that has them, the sympathetic strings’ shimmer can stand out more — with more fret and hand noise. On its own it loses the body; it is usually the second of a pair.',
+      tendency: 'More string character, with more fret and hand noise. If the sitar has sympathetic strings, their shimmer can stand out more too. On its own, a mic here loses the body, so it is usually the second of a pair.',
       checks: ['Clear of the left hand’s travel along the neck', 'Fret and hand noise', 'The pair in mono with the low mic'],
     },
     {
@@ -94,7 +94,7 @@ export function c14ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
       aimAt: { surface: 'bridge', r: 130, prov: ill('across the bridge and board: the axis meets the board within 13 cm of the bridge — the lab’s tolerance') },
       micTypeIds: STAND,
       start: { p: v(-60, 0, 330), aimAt: at.bridge },
-      tendency: 'A softer, rounder view: less of the nearest attack, more of the whole instrument and its decay — and more of the room and anything near it.',
+      tendency: 'A softer, rounder sound: less of the sharp close-up attack, more of the whole instrument and its decay — and more of the room and anything near it.',
       checks: ['The quiet opening still clear', 'The decay of the sympathetic strings, if it has them', 'Spill from other instruments'],
     },
   ];

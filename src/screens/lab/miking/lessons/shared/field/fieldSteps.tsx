@@ -14,7 +14,7 @@
  *   useImageStep     a stereo pair and a source: level and time differences
  *                    and where the image tends to land (stereoImage.ts)
  *   usePathStep      scrub a moving source along its path: distance, angle,
- *                    level against the closest point, ideal Doppler (path.ts)
+ *                    level compared with the closest point, ideal Doppler (path.ts)
  *   useWindStep      a mic's wind protection at three kinds of site (wind.ts)
  *   useDishStep      a dish cut through its axis, the wavelength against its
  *                    diameter (dish.ts)
@@ -360,7 +360,7 @@ export function useImageStep(spec: ImageSpec): MikingStep {
       ? [{ kind: 'fader' as const, id: 'width', label: 'WIDTH', value: (sideDb + 12) / 18, home: 12 / 18, onChange: (v: number) => setSideDb(Math.round(v * 18 - 12)), format: () => `the Side ${sideDb >= 0 ? '+' : '−'}${Math.abs(sideDb)} dB against the Mid, set in the matrix`, formatShort: () => `${sideDb >= 0 ? '+' : '−'}${Math.abs(sideDb)} dB` }]
       : []),
   ];
-  const a11y = `Plan of the pair and the source. ${arr === 'mono' ? 'One mic.' : ARRAYS[arr].name}. The source ${srcWord.toLowerCase()}. The left channel ${img.levelDiffDb >= 0 ? 'louder' : 'quieter'} by ${Math.abs(img.levelDiffDb).toFixed(1)} decibels; the image ${imageWords(img.pos)}.`;
+  const a11y = `Plan of the pair and the source. ${arr === 'mono' ? 'One mic' : ARRAYS[arr].name}. The source is ${srcWord.toLowerCase()}. ${arr === 'mono' ? 'There is no left or right.' : `The left channel is ${img.levelDiffDb >= 0 ? 'louder' : 'quieter'} by ${Math.abs(img.levelDiffDb).toFixed(1)} decibels; the image is ${imageWords(img.pos)}.`}`;
   return {
     key: spec.key ?? 'image',
     title: spec.words.title,
@@ -608,9 +608,9 @@ export function usePathStep(spec: PathSpec): MikingStep {
         <Landing looking={`${spec.words.looking} · ${mic.label}`} prompt={spec.words.prompt} />
         <Card>
           <Point title={mic.label.toUpperCase()}>{mic.blurb}</Point>
-          <Body>{`Now: the source is ${phase.toLowerCase()}, ${fmtMetres(r.r)} away. Against its closest point (${fmtMetres(r.rMin)}) the level is ${fmtDbSigned(r.levelDb)} from distance${mic.pattern !== 'omni' && !mic.tracked ? ` and ${fmtDbSigned(r.patternDb)} from the pattern` : ''}.${spec.showPitch === false ? '' : ` A steady tone would arrive ${Math.abs(cents) < 0.05 ? 'at its own pitch' : `${Math.abs(cents).toFixed(1)} cents ${cents > 0 ? 'higher' : 'lower'}`}.`}`}</Body>
+          <Body>{`Now: the source is ${phase.toLowerCase()}, ${fmtMetres(r.r)} away. Compared with its closest point (${fmtMetres(r.rMin)}), the level changes by ${fmtDbSigned(r.levelDb)} because of distance${mic.pattern !== 'omni' && !mic.tracked ? ` and by ${fmtDbSigned(r.patternDb)} because of the pattern` : ''}.${spec.showPitch === false ? '' : ` A steady tone would arrive ${Math.abs(cents) < 0.05 ? 'at its own pitch' : `${Math.abs(cents).toFixed(1)} cents ${cents > 0 ? 'higher' : 'lower'}`}.`}`}</Body>
         </Card>
-        {dt != null && spec.pair ? <Note>{`${spec.pair.note} Right now the two mics hear it ${Math.abs(dt).toFixed(1)} ms apart: summed, the first notch would sit near ${notch == null ? '—' : notch >= 1000 ? `${(notch / 1000).toFixed(1)} kHz` : `${Math.round(notch)} Hz`} — and it moves as the source moves.`}</Note> : null}
+        {dt != null && spec.pair ? <Note>{`${spec.pair.note} Right now the two mics hear the source ${Math.abs(dt).toFixed(1)} ms apart${notch == null ? ', so there is no notch at this point. One appears as the source moves.' : `: summed, the first notch would sit near ${notch >= 1000 ? `${(notch / 1000).toFixed(1)} kHz` : `${Math.round(notch)} Hz`} — and it moves as the source moves.`}`}</Note> : null}
         {done ? <Note tone="ok">{spec.words.after}</Note> : <Note>Drag SOURCE the whole way, from the start to the end of the path.</Note>}
       </>
     ),
@@ -661,7 +661,7 @@ function Strips({ w, h, strip, s, sClosest, pitch = true }: { w: number; h: numb
   ];
   return (
     <View style={{ width: w, height: h }}>
-      <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={pitch ? `Two strips along the path: the level rises to its closest point and falls again; the pitch of a steady tone sits above its own while the source approaches and below once it recedes, up to ${cMax} cents on this scale.` : 'A strip along the path: the level rises to its closest point and falls again.'}>
+      <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={pitch ? `Two strips along the path: the level rises until the source is closest, then falls again; a steady tone arrives higher than its own pitch while the source approaches and lower once it recedes. The scale runs to ${cMax} cents either way.` : 'A strip along the path: the level rises until the source is closest, then falls again.'}>
         <Path path={frame.build()} color="#101114" />
         <Path path={frame.build()} style="stroke" strokeWidth={1} color="#2c2f36" />
         {pitch ? <Path path={zero.build()} style="stroke" strokeWidth={1} color="#4a4e57" /> : null}
@@ -803,7 +803,7 @@ export function useDishStep(spec: { key?: string; words: { title: string; badge:
     { id: 'focus', text: 'FOCUS · THE CAPSULE FACES THE DISH', short: 'FOCUS', u: dish.f + 70, v: 330, align: 'left', tone: 'amber', at: { u: dish.f, v: 40 } },
     { id: 'from', text: 'FROM THE TARGET →', short: 'FROM THE TARGET', u: 1240, v: -440, align: 'right', tone: 'blue' },
     { id: 'lam', text: `WAVEFRONTS ${fmtMetres(lam).toUpperCase()} APART`, short: fmtMetres(lam).toUpperCase(), u: 1240, v: 440, align: 'right', tone: 'blue' },
-    { id: 'dia', text: `DISH ${Math.round(dish.D / 10)} CM ACROSS`, short: `${Math.round(dish.D / 10)} CM`, u: -140, v: 440, align: 'left', tone: 'muted' },
+    { id: 'dia', text: `DISH ${dish.D / 10} CM ACROSS`, short: `${dish.D / 10} CM`, u: -140, v: 440, align: 'left', tone: 'muted' },
   ];
   return {
     key: spec.key ?? 'dish',
@@ -811,10 +811,10 @@ export function useDishStep(spec: { key?: string; words: { title: string; badge:
     kind: 'TRY',
     layout: 'rack',
     rack: {
-      render: (w, h) => <DishCanvas w={w} h={h} box={BOX} dishId={dishId} fHz={f} labels={labels} label={`A ${Math.round(dish.D / 10)} centimeter dish cut through its axis, the capsule at the focus facing the dish. Sound at ${f} hertz, its wavefronts ${Math.round(lam)} millimeters apart: ${helps ? 'shorter than the dish, so the bowl sends it to the focus' : 'longer than the dish, so it gets little help from the bowl'}.`} />,
+      render: (w, h) => <DishCanvas w={w} h={h} box={BOX} dishId={dishId} fHz={f} labels={labels} label={`A ${dish.D / 10} centimeter dish cut through its axis, the capsule at the focus facing the dish. Sound at ${f} hertz, its wavefronts ${Math.round(lam)} millimeters apart: ${helps ? 'shorter than the dish, so the bowl sends it to the focus' : 'longer than the dish, so it gets little help from the bowl'}.`} />,
       badge: spec.words.badge,
       bezel: [
-        { k: 'DISH', v: `${Math.round(dish.D / 10)} cm`, sub: `focus ${Math.round(dish.f / 10)} cm`, flex: 1 },
+        { k: 'DISH', v: `${dish.D / 10} cm`, sub: `focus ${Math.round(dish.f / 10)} cm`, flex: 1 },
         { k: 'WAVE', v: fmtMetres(lam), flex: 1 },
         { k: 'HELPS ABOVE', v: fmtHelpHz(below).replace('about ', '≈ '), flex: 1.1 },
         { k: 'THE DISH', v: helps ? 'CONCENTRATES' : 'LITTLE HELP', flex: 1.2 },
@@ -827,10 +827,10 @@ export function useDishStep(spec: { key?: string; words: { title: string; badge:
         {spec.prediction ? <PredictCard p={spec.prediction} value={predicted} onPick={setPredicted} /> : null}
         <Landing looking={`${spec.words.looking} · ${dish.label}`} prompt={spec.words.prompt} />
         <Card>
-          <Point title={helps ? 'SHORTER THAN THE DISH' : 'LONGER THAN THE DISH'}>{helps ? `At ${f >= 1000 ? `${f / 1000} kHz` : `${f} Hz`} the wavefronts are ${fmtMetres(lam)} apart — shorter than this ${Math.round(dish.D / 10)} cm dish — so the bowl gathers them to the focus: the dish concentrates the sound there. That is acoustic gain at the focus, not electrical gain.` : `At ${f} Hz the wavefronts are ${fmtMetres(lam)} apart — longer than the ${Math.round(dish.D / 10)} cm dish. The bowl gives little help: the capsule still hears the sound directly, it is just not concentrated.`}</Point>
-          <Body>{`For this dish: little help below ${fmtHelpHz(below)} — the pitch whose wavelength matches its width. A bigger dish lowers that line; a smaller one raises it. It belongs to this dish, not to every dish.`}</Body>
+          <Point title={helps ? 'SHORTER THAN THE DISH' : 'LONGER THAN THE DISH'}>{helps ? `At ${f >= 1000 ? `${f / 1000} kHz` : `${f} Hz`} the wavefronts are ${fmtMetres(lam)} apart — shorter than this ${dish.D / 10} cm dish — so the bowl gathers them to the focus: the dish concentrates the sound there. That is acoustic gain at the focus, not electrical gain.` : `At ${f} Hz the wavefronts are ${fmtMetres(lam)} apart — ${Math.round(lam / 10) === Math.round(dish.D / 10) ? 'only just ' : ''}longer than the ${dish.D / 10} cm dish. The bowl gives little help: the capsule still hears the sound directly, but it is not concentrated.`}</Point>
+          <Body>{`For this dish: little help below ${fmtHelpHz(below)} — the pitch whose wavelength matches its width. A bigger dish lowers that frequency; a smaller one raises it. Each size of dish has its own.`}</Body>
         </Card>
-        {done ? <Note tone="ok">{spec.words.after}</Note> : <Note>Move PITCH below and above the dish’s line, and watch the rays to the focus appear and go.</Note>}
+        {done ? <Note tone="ok">{spec.words.after}</Note> : <Note>Move PITCH below and above the HELPS ABOVE frequency, and watch the rays to the focus disappear and come back.</Note>}
       </>
     ),
   };
@@ -895,7 +895,7 @@ export function useDishAimStep(spec: { key?: string; words: { title: string; bad
     kind: 'TRY',
     layout: 'rack',
     rack: {
-      render: (w, h) => <BeamCanvas w={w} h={h} aimDeg={aim} label={`The dish aimed ${Math.abs(aim)} degrees ${aim >= 0 ? 'right' : 'left'} of the ${spec.words.target}. ${helps.map((b) => `${b.label.split(' · ')[0]}: ${AIM_HELP_WORDS[b.help]}`).join('. ')}.`} target={spec.words.target} />,
+      render: (w, h) => <BeamCanvas w={w} h={h} aimDeg={aim} label={`The dish is aimed ${aim === 0 ? 'at' : `${Math.abs(aim)} degrees ${aim > 0 ? 'right' : 'left'} of`} the ${spec.words.target}. ${helps.map((b) => `${b.label.split(' · ')[0]}: ${AIM_HELP_WORDS[b.help]}`).join('. ')}.`} target={spec.words.target} />,
       badge: spec.words.badge,
       bezel: [
         { k: 'AIM', v: aim === 0 ? 'ON TARGET' : `${Math.abs(aim)}° OFF`, flex: 1.2 },
@@ -914,7 +914,7 @@ export function useDishAimStep(spec: { key?: string; words: { title: string; bad
             </Point>
           ))}
         </Card>
-        {done ? <Note tone="ok">{spec.words.after}</Note> : <Note>Bring AIM onto the target, then swing it off and watch the high band go first.</Note>}
+        {done ? <Note tone="ok">{spec.words.after}</Note> : <Note>Bring AIM onto the target, then swing it off and watch the high band lose the dish’s help first.</Note>}
       </>
     ),
   };

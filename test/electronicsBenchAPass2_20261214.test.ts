@@ -16,6 +16,7 @@
  *   6. each guide walked in node both ways (rule 69), through the page's locks;
  *   7. the lead's rulings: e02_fault_on_board first on the board with a fault (e02_fault_on_schematic on the
  *      schematic); no refused state left.
+ * wording updated 2026-12-24, text audit.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -637,7 +638,7 @@ describe('5. the guides', () => {
     assert.match(g.tryThis[0], /OUT reads 3\.333 V and I reads 6\.667 mA/);
     const par = at({ power: 'on', circuit: 'parallel' });
     assert.deepEqual(['I', 'I LEFT', 'I RIGHT'].map((k) => bez(par, k)), ['20 mA', '10 mA', '10 mA']);
-    assert.match(g.tryThis[1], /I reads 20 mA, I LEFT and I RIGHT each read 10 mA/);
+    assert.match(g.tryThis[1], /I reads 20 mA, and I LEFT and I RIGHT each read 10 mA/);
     assert.equal(bez(at({ power: 'on', circuit: 'pot', load: 'r_1k', pot: 50 }), 'OUT'), '3.333 V');
     assert.equal(bez(at({ power: 'on', circuit: 'pot', load: 'r_1k', pot: 25 }), 'OUT'), '1.818 V');
     assert.match(g.tryThis[2], /OUT reads 3\.333 V at POT 50 % and 1\.818 V at POT 25 %/);

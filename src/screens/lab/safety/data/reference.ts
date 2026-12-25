@@ -86,4 +86,4 @@ export const PREPRODUCTION_CHECKLIST: { id: string; section: string; items: { id
 
 /** Shown with the checklist (spec §12): an item that seems not to apply, or that no one can confirm, never implies safe. */
 export const CHECKLIST_NOTE =
-  'This checklist is an educational reminder, not a real-site sign-off. A check mark here is for practice only. On a real job, an item that seems not to apply, or that no one can confirm, does not mean there is no hazard. If a high-consequence item is unknown, hold and confirm before work goes ahead.';
+  'This checklist is an educational reminder, not a real-site sign-off. A check mark here is for practice only. On a real job, an item that seems not to apply, or that no one can confirm, does not mean there is no hazard. If an item that could cause serious harm is still unconfirmed, hold the work and confirm that item before work goes ahead.';

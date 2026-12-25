@@ -514,19 +514,20 @@ export function Rj45({ x, y, s }: { x: number; y: number; s: number }) {
   );
 }
 
-/** IEC C14 mains inlet (the "kettle" inlet), three blades. */
+/** IEC C14 mains inlet (the "kettle" inlet), three blades. The two cut corners sit beside the middle
+ *  (protective earth) blade (owner G-01, 2026-12-25). */
 export function IecInlet({ x, y, s }: { x: number; y: number; s: number }) {
   const p = useMemo(() => {
     const q = Skia.PathBuilder.Make();
     const w = 24 * s;
     const h = 16 * s;
     const c = 4.5 * s;
-    q.moveTo(x, y);
-    q.lineTo(x + w, y);
-    q.lineTo(x + w, y + h - c);
-    q.lineTo(x + w - c, y + h);
-    q.lineTo(x + c, y + h);
-    q.lineTo(x, y + h - c);
+    q.moveTo(x + c, y);
+    q.lineTo(x + w - c, y);
+    q.lineTo(x + w, y + c);
+    q.lineTo(x + w, y + h);
+    q.lineTo(x, y + h);
+    q.lineTo(x, y + c);
     q.close();
     return q.detach();
   }, [x, y, s]);

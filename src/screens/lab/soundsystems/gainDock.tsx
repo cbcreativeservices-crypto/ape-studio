@@ -17,11 +17,11 @@ import { lanePos, laneVal } from './rackLayout';
 
 const STAGE_BLURB: Record<GainStageId, string> = {
   source: '',
-  preamp: 'The one control that adds gain to a mic-level signal. Set here, once, for the source — starved, and every later stage amplifies its hiss; cranked, and every later stage inherits its clipping.',
+  preamp: 'The one control that adds gain to a mic-level signal. Set it once, to suit the source. If it is too low, every later stage amplifies the hiss. If it is too high, every later stage passes on the clipping.',
   fader: 'The channel’s level in the mix. Near unity when the preamp is right; a fader far from 0 often means a preamp set wrong.',
-  main: 'The main bus level. Unity: it passes what the channels sum to.',
-  procIn: 'The processor’s input trim. Nominal +4 dBu in; anything else usually makes up for a mistake upstream.',
-  procOut: 'The processor’s output trim, feeding the amplifier. Unity — the limiter is set here, from the cabinet’s ratings.',
+  main: 'The main bus level. At unity, it passes the sum of the channels without changing the level.',
+  procIn: 'The processor’s input trim. Leave it at unity for a nominal +4 dBu signal; any other setting usually makes up for a mistake upstream.',
+  procOut: 'The processor’s output trim, feeding the amplifier. Leave it at unity. The limiter is set at this stage, from the cabinet’s ratings.',
   amp: 'The amplifier’s input attenuator. Set it so the amplifier is the LAST stage to clip: around −18 dB here, a little below −16 dB, where it would clip at the same moment as a console that clips at +20 dBu.',
   speaker: '',
 };

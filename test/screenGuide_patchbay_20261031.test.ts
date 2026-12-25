@@ -21,6 +21,7 @@
  *      useLabNav and the props this lab passes (credit mode, noun, no check,
  *      button labels, which pages NEXT ticks, where DONE goes).
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -157,11 +158,11 @@ describe('2. each guide quotes its page’s real names', () => {
     p16: ['SYNTH (SOURCE C)', 'NORMAL PATH', 'OVERPATCH', 'OVERPATCH IT (patch the bottom)', 'OVERPATCHED'],
     p17: ['VOCAL PAIR', 'PROCESSOR PAIR', 'VOCAL OUT', 'CONSOLE IN 2', 'COMPRESSOR OUT', 'COMPRESSOR IN', '① SEND', '② RETURN', 'COMPRESSOR', 'BYPASSED', 'INSERT COMPRESSOR', 'VIEW', 'INSERT THE COMPRESSOR', 'BYPASS IT AGAIN', 'SERVICE CALL (answer below)'],
     p18: ['CALL', 'YOUR DIAGNOSIS', 'The re-wired compressor', 'Nothing happens'],
-    p19: ['TAPE OUT 1', 'CONSOLE TAPE RTN 1', 'YOUR CABLE', 'ALT SOURCE', 'BREAK IT FROM THE TOP', 'SEE THE CLASH (bottom on this bay)', 'THE RULE THAT TRAVELS', 'CLASH'],
+    p19: ['TAPE OUT 1', 'CONSOLE TAPE RTN 1', 'YOUR CABLE', 'ALT SOURCE', 'BREAK IT FROM THE TOP', 'SEE THE CLASH (bottom on this bay)', 'THE RULE TO REMEMBER', 'CLASH'],
     p20: ['PLUG INSERTION', 'T · R · S', 'TIP', 'RING', 'SLEEVE', 'CONCEPTUAL MODEL', 'TOUCHING', 'INTACT'],
     p21: ['⚠ PHANTOM POWER + PATCHBAYS', '+48 V', 'Patch quickly so the transient is short'],
     p22: ['CONSOLE DIRECT OUT 1 → INTERFACE INPUT 1', 'SPARE PAIR (future gear)', 'COMPRESSOR OUT → COMPRESSOR IN', 'FULL-NORMAL', 'HALF-NORMAL', 'THRU', '✓', '△'],
-    p23: ['IDENTIFY THE CONFIGURATION', 'SPOT THE HAZARD', 'Confirmed — read the path.', 'LAB COMPLETE', 'THE PATCHBAY MANTRA', 'FINISH'],
+    p23: ['IDENTIFY THE CONFIGURATION', 'SPOT THE HAZARD', 'Confirmed — read the path.', 'ALL TEN SOLVED', 'THE PATCHBAY MANTRA', 'FINISH'],
   };
   it('a name list for every page', () => {
     assert.deepEqual(Object.keys(NAMES), Object.keys(GUIDES));
@@ -186,7 +187,7 @@ describe('3. the numbers and states TRY THIS quotes are what the screen shows', 
     assert.equal(E.contactsOpen(0.84), false);
     assert.equal(E.contactsOpen(0.85), true);
     assert.equal(E.contactsOpen(0.5), false);
-    assert.match(code(`${PB}/art/JackCutaway.tsx`), /contacts open at \$\{Math\.round\(CONTACT_OPEN_AT \* 100\)\}% in/);
+    assert.match(code(`${PB}/art/JackCutaway.tsx`), /the contacts open when the plug is \$\{Math\.round\(CONTACT_OPEN_AT \* 100\)\}% in/);
     assert.match(code(`${PB}/rackLayout.tsx`), /Math\.round\(v \* 100\) \/ 100/, '1% fader steps');
     for (const id of ['p5', 'p20']) assert.match(textOf(GUIDES[id]), /85%/);
   });

@@ -15,7 +15,7 @@ export const SP_GUIDE_EXPORT: ScreenGuide = {
   },
   seeing: [
     'The counts are worked out from your stage, inputs and monitors. You do not type them, so they cannot disagree with your lists.',
-    'REVIEW holds every question that is still open, each with its answers, or with GO TO where the answer is typed.',
+    'REVIEW holds every question that is still open. Some show answers you can tap. The GO TO button opens the place where an answer is typed.',
     'PREVIEW is the packet itself: the plot seen from above, with the audience at the bottom, then every table row and every note.',
   ],
   control: [
@@ -26,18 +26,18 @@ export const SP_GUIDE_EXPORT: ScreenGuide = {
     '“Show the packet as” switches PREVIEW between “Formatted” and “Text only”.',
   ],
   changes: [
-    'Each button takes a copy of your stage plot at that moment and makes every page from that copy.',
+    'When you print or make a PDF, the lab takes a copy of your stage plot at that moment and makes every page from that copy.',
     'After you print or share a packet, your next edit moves the revision number forward. Two different documents never share a number.',
     'A packet is stamped DRAFT while the status is Draft or something must be corrected. You can still print and share a draft.',
   ],
   teaches: [
     'A venue engineer plans from the packet, so an honest “to be confirmed” helps more than a guess.',
     '“Ready to advance” means your document is prepared for discussion. It does not mean the venue has agreed.',
-    'Opening a share menu is not sending. Only your mail app knows whether the message went.',
+    'Opening a share menu is not sending. Look in your mail app to see whether the message was sent.',
   ],
   tryThis: [
     'Switch “Packet” to the stage plot only and open PREVIEW. Then switch back and find the same performers in the input list.',
-    'Press COPY TECHNICAL SUMMARY and paste it into a note. Compare its totals with the counts at the top of this area.',
-    'Leave one detail as “to be confirmed” in Inputs, come back here, open PREVIEW and find it in its last section.',
+    'Press COPY TECHNICAL SUMMARY and paste it into a note. Compare its totals with the counts under REQUIREMENTS SUMMARY.',
+    'Leave one detail as “to be confirmed” in Inputs, come back here, open PREVIEW and find that detail in the last section of the packet.',
   ],
 };

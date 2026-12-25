@@ -188,7 +188,7 @@ export function DuckArt({ ducking }: { ducking: boolean }) {
       h={292}
       a11y={
         ducking
-          ? `The bass compressor with its key input lit from the kick: threshold −26 dB, 8 to 1, 2 millisecond attack, 110 millisecond release. Below, two bars of the real kick track, and the gain the compressor applies to the bass: it dips by up to ${Math.round(-deepest)} dB on every kick hit and recovers in about a third of a second.`
+          ? `The bass compressor with its key input fed by the kick: threshold −26 dB, 8 to 1, 2 millisecond attack, 110 millisecond release. Below, two bars of the real kick track, and the gain the compressor applies to the bass: it dips by up to ${Math.round(-deepest)} dB on every kick hit and recovers in about a third of a second.`
           : 'No compressor on the bass. Below, two bars of the real kick track, and the bass gain: a flat line at 0 dB — the bass never moves.'
       }
     >
@@ -281,7 +281,7 @@ export function CombPlot({ ms }: { ms: number | null }) {
       a11y={
         ms == null
           ? 'Frequency response of one microphone alone: flat at 0 dB. Pick a delay to see two summed paths comb the response.'
-          : `Frequency response of two equal paths, one delayed ${ms} milliseconds: peaks of +6 dB and deep notches, the first at ${fmtHz(notches[0])} hertz, then every ${fmtHz(1000 / ms)} hertz.`
+          : `Frequency response of two equal paths, one delayed ${ms} milliseconds: peaks of +6 dB and deep notches, the first at ${Math.round(notches[0])} hertz, then one every ${Math.round(1000 / ms)} hertz.`
       }
     >
       <FreqGrid x0={x0} x1={x1} y0={y0} y1={y1} />
@@ -307,7 +307,7 @@ export function CombPlot({ ms }: { ms: number | null }) {
           ))}
           {cols.some((b) => b.dense) ? (
             <T x={x0} y={12} anchor="start" color={ART.amber} ls={0.4}>
-              FAINT = TEETH TOO DENSE TO DRAW
+              FAINT = NOTCHES TOO CLOSE TO DRAW
             </T>
           ) : null}
           {notches.map((f, i) => (
@@ -490,10 +490,10 @@ export function DrivePlot({ driveDb }: { driveDb: number }) {
   return (
     <ArtFrame
       h={234}
-      a11y={`The bus saturator at ${driveDb ? `${driveDb} dB of drive` : 'no drive'}: the transfer curve ${driveDb ? 'bends over toward its ceiling' : 'is a straight line'}; a sine peaking near −6 dBFS comes out ${driveDb ? 'with rounded, flattened peaks' : 'unchanged'}, level-matched; and the added odd harmonics, compared with the fundamental, sit at ${h
+      a11y={`The bus saturator at ${driveDb ? `${driveDb} dB of drive` : 'no drive'}: the transfer curve ${driveDb ? 'bends over toward its ceiling' : 'is a straight line'}; a sine peaking near −6 dBFS comes out ${driveDb ? 'with rounded, flattened peaks' : 'unchanged'}, level-matched; and ${driveDb ? 'the added 3rd, 5th and 7th harmonics, compared with the fundamental, sit at ' : 'no harmonics are added'}${(driveDb ? h : [])
         .filter((_, i) => i % 2 === 0 && i > 0)
         .map((v) => `${Math.round(v)} dB`)
-        .join(', ')} below the fundamental.`}
+        .join(', ')}.`}
     >
       {/* transfer curve */}
       <Rect x={p1.x} y={p1.y} width={p1.w} height={p1.h} fill="#0b0c10" stroke="#232833" strokeWidth={0.7} />
@@ -598,7 +598,7 @@ export function WidthArt({ view }: { view: WidthView }) {
         R
       </T>
       <T x={300} y={16} color={mono ? ART.amber : ART.ink} ls={0.6}>
-        MONO PRICE
+        MONO LOSS
       </T>
       {rows.map((r, i) => {
         const y = 38 + i * 30;
@@ -773,7 +773,7 @@ export function StemsTimeline({ focus }: { focus: StemFocus }) {
   return (
     <ArtFrame
       h={top + STEMS.length * (laneH + 5) + 26}
-      a11y="A stem delivery on a timeline: drums, bass, music, vocals and effects stems, each a file named song, stem, version and date, all starting at the same timestamp and running the same length."
+      a11y="A stem delivery on a timeline: drums, bass, music, vocals and effects stems, each a file named with the song, stem, version and date, all starting at the same timestamp and running the same length."
     >
       {Array.from({ length: 9 }, (_, b) => {
         const x = x0 + (b / 8) * (x1 - x0);

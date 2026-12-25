@@ -64,7 +64,7 @@ const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.mid, FORWARD, 35, 600, 1200),
   tendency: 'The whole clarinet blended — holes, bell and some of the room. More of the room and the neighbors come with it; the player’s movement matters less.',
-  checks: ['How much room and how many neighbors it hears', 'Quiet passages against the noise floor', 'The stand’s base clear of the feet and the aisle'],
+  checks: ['How much of the room and the neighboring players the mic hears', 'Quiet passages against the noise floor', 'The stand’s base clear of the feet and the aisle'],
 };
 
 const SECTION_Z: Omit<DocumentedZone, 'start'> = {
@@ -82,14 +82,14 @@ const SECTION_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 20, dir: { x: 0, y: 1, z: 0 }, prov: ill('pointing straight down: within 20°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: { side: rect(SECTION.min.x, SECTION.max.x, SECTION.min.y, SECTION.max.y), top: rect(SECTION.min.x, SECTION.max.x, SECTION.min.z, SECTION.max.z) },
-  tendency: 'Two players together, with the sound that comes off a hard floor. An ensemble choice: the main pickup first — this is not a close position for one clarinet.',
+  tendency: 'Two players together, with the sound that comes off a hard floor. This is a choice for an ensemble, not a close position for one clarinet. Start with the main pair.',
   checks: ['A hard floor under the pair (carpet changes the reflection)', 'Both players’ sightlines to the conductor and the music', 'The balance of the two players by ear'],
 };
 
 const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   id: 'cl.clip',
   label: 'Miniature on a clip above the bell, aimed at the keys',
-  band: 'On a strap just above the bell, bring the capsule about 3–13 cm out and aim it back up at the keys — not into the bell. With a longer gooseneck, look back toward the upper joint.',
+  band: 'On a strap just above the bell, bring the capsule about 3–13 cm out and aim it back up at the keys — not into the bell. With a longer gooseneck (the bendable arm), aim the capsule farther up, toward the upper joint.',
   kind: 'sourced',
   src: 'DPA-CL',
   quote: 'fixed around the clarinet at the top, close to the bell, but not necessarily pointed into the bell! Point it toward the keys instead (DPA-MOUNT: extend the gooseneck … point it towards the upper joint)',
@@ -101,7 +101,7 @@ const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 45, dir: UP_INSTRUMENT, prov: ill('aimed back up the instrument, toward the keys: within 45°') },
   requires: { micTypeIds: ['wwMini'] },
   draw: draws(A.joint, N_THIRD, 75, 30, 130),
-  tendency: 'A steady close sound that moves with the clarinet — good isolation on a loud stage. Very close, its narrow view can make some notes stand out: aimed farther up toward the upper joint, the range tends to even out.',
+  tendency: 'A steady close sound that moves with the clarinet — good isolation on a loud stage. Very close, the mic’s narrow view can make some notes stand out. Aiming it farther up, toward the upper joint, tends to even out the range.',
   checks: ['A clip made for this clarinet, with the player’s agreement', 'Nothing on a ring key, a rod, a pad or across a joint', 'The cable clear of the fingers; phantom power through its adapter'],
 };
 

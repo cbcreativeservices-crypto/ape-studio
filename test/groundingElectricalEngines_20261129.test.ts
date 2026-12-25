@@ -312,12 +312,14 @@ describe('L4 evaluateFaultScenario (spec §7)', () => {
     assert.equal(r.faultPath, 'none');
     assert.equal(r.stopWork, false);
   });
-  it('stop-work matches the lesson04 alert, and every case is a lesson04 state', () => {
+  it('stop-work cases, and the intact-PE fault (owner G-05, 2026-12-25), carry the lesson04 alert, and every case is a lesson04 state', () => {
     for (const c of FAULT_CASES) {
       const r = evaluateFaultScenario(c);
       assert.ok(stateIds(LESSON_04).has(r.stateId), c);
       assert.equal(lesson04StateId(c), c);
-      assert.equal(r.stopWork, Boolean(stateOf(LESSON_04, r.stateId).alert), c);
+      const alert = stateOf(LESSON_04, r.stateId).alert;
+      assert.equal(r.stopWork || c === 'fault_pe', Boolean(alert), c);
+      if (alert) assert.match(alert, /^STOP WORK\. Do not touch the equipment/, c);
       assert.ok(!strings(r).some((s) => /\d+\s*(mA|A|V)\b/.test(s)), `${c}: no shock numbers`);
     }
   });

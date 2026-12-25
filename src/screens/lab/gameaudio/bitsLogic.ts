@@ -190,7 +190,7 @@ export const gaCount = (n: number, one: string, many: string = `${one}s`): strin
  *  when the visit began (the chips then carry their own "that is kept"
  *  line, so nothing is added until this visit's goals are all met too).
  *  No number in it: the lab shows no "N of total" (owner rule D117). */
-export const GA_GOALS_PENDING = 'This page counts once every goal here is ✓ in one visit. Moving on before then does not count it, and these marks start empty when you come back.';
+export const GA_GOALS_PENDING = 'This page counts once every goal here is ✓ in one visit. If you move on before then, the page does not count, and these marks start empty when you come back.';
 export const GA_GOALS_COUNTED = '✓ Every goal here is done, so this page is counted.';
 export function gaGoalsNote(all: boolean, doneBefore: boolean): string | null {
   if (all) return GA_GOALS_COUNTED;

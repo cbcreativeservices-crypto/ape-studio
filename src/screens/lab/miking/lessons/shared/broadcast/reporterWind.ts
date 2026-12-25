@@ -29,7 +29,7 @@ export type Site = { id: ReporterSite; label: string; short: string; what: strin
 export const REPORTER_COVERS: readonly Cover[] = [
   { id: 'grille', label: 'The built-in grille only', short: 'GRILLE', what: 'The mic’s own mesh grille with the pop filter inside it: it breaks up breath blasts and very light air — nothing more.', rank: 0 },
   { id: 'foam', label: 'A foam reporter windscreen', short: 'FOAM', what: 'A correctly sized open-cell foam ball over the grille: a common extra layer for light wind. It needs to fit snugly, cover the whole grille and not hide the flag.', rank: 1 },
-  { id: 'fur', label: 'A fitted furry cover', short: 'FUR', what: 'A long-hair cover made for this mic, over its foam: slows moving air at the surface before it reaches the capsule — for stronger wind. Check the fit, that it stays on, and how it sounds.', rank: 2 },
+  { id: 'fur', label: 'A fitted furry cover', short: 'FUR', what: 'A long-hair cover made for this mic, over its foam, for stronger wind. It slows moving air at the surface, before the air reaches the capsule. Check the fit, that it stays on, and how it sounds.', rank: 2 },
 ];
 
 export const REPORTER_SITES: readonly Site[] = [
@@ -59,15 +59,15 @@ export function coverVerdict(site: ReporterSite, cover: ReporterCover): CoverVer
   }
   if (site === 'street') {
     if (cover === 'grille') return { marks, enough: false, words: 'Gusts across a bare grille rumble and can overload the input: add a layer before anything else.' };
-    if (cover === 'foam') return { marks, enough: false, words: 'Foam helps in light wind; a gust between buildings can still thump it. Add the fitted fur, or turn the pair so the bodies shelter the mic.' };
+    if (cover === 'foam') return { marks, enough: false, words: 'Foam helps in light wind; a gust between buildings can still thump it. Add the fitted fur, or turn the pair so their bodies shelter the mic.' };
     return { marks, enough: true, words: 'The fitted fur takes the gusts at the surface. Still monitor: if the wind changes direction, recheck.' };
   }
-  if (cover === 'grille') return { marks, enough: false, words: 'Strong wind straight across a bare grille: the take is buffeted and can overload. Protect the mic, then find shelter.' };
+  if (cover === 'grille') return { marks, enough: false, words: 'Strong wind straight across a bare grille: the capsule is buffeted and can overload. Protect the mic, then find shelter.' };
   if (cover === 'foam') return { marks, enough: false, words: 'Foam alone is for light wind: here the capsule is still buffeted. Add the fitted fur — and look for a sheltered, permitted spot.' };
-  return { marks, enough: false, words: 'Fur is the most this handheld can wear, and the capsule still feels the gusts: turn the pair’s backs to the wind or move to a sheltered, permitted spot. If it keeps overloading, pause and relocate.' };
+  return { marks, enough: false, words: 'Fur is the most this handheld can wear, and some of the wind still reaches the capsule: turn the pair’s backs to the wind or move to a sheltered, permitted spot. If it keeps overloading, pause and relocate.' };
 }
 
 /** The filter is no rescue (the lesson L29): said once, after the layers. */
-export const REPORTER_FILTER_LINE = 'A high-pass filter can take away some low wind or handling rumble — and can also thin the voice. It cannot undo a capsule or an input that already overloaded: protect the mic first, and recheck if the wind changes.';
+export const REPORTER_FILTER_LINE = 'A high-pass filter can take away some low wind or handling rumble — and can also thin the voice. It cannot repair the sound once the capsule or the input has overloaded: protect the mic first, and recheck if the wind changes.';
 /** A windshield is not waterproofing (the lesson L27; safety). */
 export const NOT_WATERPROOF = 'A windscreen is not waterproofing: keep the mic, the transmitter and the connectors out of the rain — under cover, or stop.';

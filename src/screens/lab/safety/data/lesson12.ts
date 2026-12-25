@@ -23,16 +23,16 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
   purpose:
     'Outdoors, the weather can turn a normal show into an emergency. This lesson follows one fictional festival day and practices the decisions that keep people out of harm’s way.',
   points: [
-    'Check the event’s weather plan early: who makes the call, what the action thresholds are (the wind speeds and weather events at which the plan says to stop or act), and where the shelter and evacuation routes go. Weather monitoring and the plan are set before the gates open.',
-    'Lightning: stop work and move people to substantial shelter as the site plan directs: an enclosed building or a hard-topped vehicle, not a tent, an open-sided shelter or the stage. Stay sheltered for the wait the event plan sets, commonly at least 30 minutes after the last thunder, and restart the wait if it thunders again.',
+    'Check the event’s weather plan early: who makes the call, what the action thresholds are (the wind speeds and weather events at which the plan says to stop or act), where the shelter is, and where the evacuation routes go. Weather monitoring and the plan are set before the gates open.',
+    'Lightning: stop work and move people to substantial shelter as the site plan directs. That means an enclosed building or a hard-topped vehicle with the windows up, not a tent, an open-sided shelter or the stage. Stay sheltered for the wait the event plan sets, commonly at least 30 minutes after the last thunder, and restart the wait if it thunders again.',
     'Wind limits come from the event’s approved plan and the equipment’s limits; there is no one wind number for every stage or stand. Never send people up or out to dismantle gear in dangerous weather.',
-    'Rain near power: do not touch wet, energized gear. Hold work on that feed and have an authorized person isolate it (cut off its power) by the proper means.',
+    'Rain near power: do not touch wet, energized gear. Hold work on the circuit that feeds that gear, and have an authorized person isolate it (cut off its power) by the proper means.',
     'Heat: plan shade, rest, water and task rotation. Confusion or slurred speech in the heat can mean heat stroke, a medical emergency: call emergency services and start cooling while help comes.',
     'The show does not restart on a hunch. Work resumes only when the decision-maker confirms that every condition in the plan is met.',
   ],
   figure: {
     caption:
-      'A festival site plan with the stage, mix tent, power distribution, crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to late afternoon. A weather panel shows the fictional forecast, wind against the plan’s action threshold, and the thunder clock. When the wind reaches the plan’s action threshold, work stops or changes as the plan says, and while the thunder clock is running people stay in substantial shelter.',
+      'A festival site plan with the stage, mix tent, power distribution, crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to late afternoon. A weather panel shows the fictional forecast, wind against the plan’s action threshold, and the thunder clock. When the wind reaches the plan’s action threshold, work stops or changes as the plan says, and while the thunder clock is running, people stay in substantial shelter.',
     key: [
       'Timeline step',
       'Weather panel (fictional)',
@@ -136,7 +136,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         critical: true,
         details: [
           'The wind panel shows gusts above the action threshold written in this event’s plan for the stage roof and speaker towers.',
-          'A band is due on in twenty minutes.',
+          'A band is due on stage in twenty minutes.',
         ],
         choices: [
           {
@@ -148,7 +148,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'c_one_set',
             text: 'Let this one set play, since the band is ready and the crowd is waiting, and decide afterward whether the wind is strong enough to stop',
-            why: 'This choice is a safety-critical failure. The threshold has been passed. The schedule does not outrank the structure’s limits.',
+            why: 'This choice is a safety-critical failure. The threshold has been passed. The structure’s limits come before the schedule.',
           },
           {
             id: 'a_plan',
@@ -199,18 +199,18 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'b_hold',
             text: 'Hold: keep people away, tell the decision-maker, and have an authorized person isolate it by the proper means when that can be done without exposure',
-            why: 'Right. Wet power means hold. Isolation is for authorized people, and only when conditions allow.',
+            why: 'Right. When power gear is wet, hold work and keep people away. Isolation is for authorized people, and only when conditions allow.',
           },
           {
             id: 'a_move',
             text: 'Run out and lift the box onto a pallet, so the water cannot reach its connectors, holding it by its rubber handles so you stay safe',
-            why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the current path, and wet rubber handles do not protect you. You would also be out in a storm.',
+            why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the path of the electric current, and wet rubber handles do not protect you. You would also be out in a storm.',
             dangerous: true,
           },
           {
             id: 'c_ignore',
             text: 'Leave it on; the show will restart soon, and outdoor power gear is built for rain, so a puddle around it does no harm to anyone nearby',
-            why: 'Water on energized gear can shock anyone who touches it or stands in the water around it, now and when work restarts. It needs a hold and a check.',
+            why: 'Water on energized gear can shock anyone who touches it or stands in the water around it, now and when work restarts. Hold work there and have the gear checked.',
           },
         ],
         correctId: 'b_hold',
@@ -248,7 +248,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         critical: true,
         details: [
           'The sun is out. The last thunder was 35 minutes ago.',
-          'The promoter wants the next band on in five minutes. The decision-maker has not given the all-clear, and nobody has checked the wet power or the stage since the storm.',
+          'The promoter wants the next band on stage in five minutes. The decision-maker has not given the all-clear, and nobody has checked the wet power gear or the stage since the storm.',
         ],
         choices: [
           {
@@ -259,12 +259,12 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'c_sound',
             text: 'Start a quick line check (testing each input) while the power and stage are being checked',
-            why: 'Powering up wet gear before it is checked can give someone an electric shock. Nothing restarts until the plan is satisfied.',
+            why: 'Powering up wet gear before it is checked can give someone an electric shock. Nothing restarts until every condition in the plan is met.',
           },
           {
             id: 'b_verify',
             text: 'Wait for the decision-maker’s all-clear and for the power and structures to be checked by the responsible people',
-            why: 'Right. Work resumes only when every condition in the plan is verified and authorized.',
+            why: 'Right. Work resumes only when every condition in the plan is confirmed and the decision-maker gives the all-clear.',
           },
         ],
         correctId: 'b_verify',
@@ -345,7 +345,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         {
           id: 'b_follow',
           text: 'Follow the plan now, suspend, and move people to substantial shelter',
-          why: 'Right. The event plan can require earlier action than the thunder rule.',
+          why: 'Right. The event plan can require you to act before anyone hears thunder.',
         },
         {
           id: 'a_wait',
@@ -362,7 +362,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     },
   ],
   checkUnit: 's12_check',
-  takeaway: 'The show does not outrank weather, structural limits or health.',
+  takeaway: 'Weather safety, structural limits and people’s health always matter more than the show.',
   // Exact live glossary names only (verified later; unverified names are dropped).
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
   glossary: [],
@@ -370,13 +370,13 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       title: 'Fog, haze and smoke effects',
       body: [
-        'Fog and haze can reduce visibility and bother people’s breathing. Only approved effects are used, and the responsible people coordinate them with the venue and its fire alarm system. Never cover or bypass an alarm detector.',
+        'Fog and haze can reduce visibility and irritate people’s airways. Only approved effects are used, and the responsible people coordinate them with the venue and its fire alarm system. Never cover or bypass a fire alarm detector.',
       ],
     },
     {
       title: 'Where the lightning guidance comes from',
       body: [
-        'The 30-minute wait and the list of substantial shelters follow national weather-service lightning guidance in the US. An event’s own plan may require earlier or longer action, and its plan always applies.',
+        'The 30-minute wait and the list of substantial shelters follow lightning guidance from the US National Weather Service. An event’s own plan may require earlier or longer action, and its plan always applies.',
       ],
     },
     {
@@ -410,7 +410,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       id: 't_shelter',
       anchor: 'sa.12.shelter',
-      says: 'Substantial shelter is marked on the site plan. Tents, open-sided shelters and the stage are marked as not shelters.',
+      says: 'Substantial shelter is marked on the site plan. Tents, open-sided shelters and the stage are marked as places that do not count as shelter.',
     },
     {
       id: 't_checks',
@@ -460,8 +460,8 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       id: 'open_clearing',
       anchor: 'sa.12.timeline',
       do: 'Open “4:45 p.m. The sky clears”.',
-      notice: '35 minutes have passed since the last thunder, but nobody has given the all-clear or checked the wet power and the stage.',
-      why: 'Work resumes only when every condition in the plan is verified and authorized.',
+      notice: '35 minutes have passed since the last thunder, but nobody has given the all-clear or checked the wet power gear and the stage.',
+      why: 'Work resumes only when every condition in the plan is confirmed and the decision-maker gives the all-clear.',
       target: { control: 'card', value: 's12_card_clearing' },
       showMe: false,
     },

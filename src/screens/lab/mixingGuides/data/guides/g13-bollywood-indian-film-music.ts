@@ -11,7 +11,7 @@ export const GUIDE: MixingGuide = {
   "id": "bollywood-indian-film-music",
   "num": 13,
   "title": "Bollywood / Indian Film Music",
-  "expects": "The multigenerational audience knows every word, follows favorite playback singers for decades, and sings the mukhda (refrain) back at full volume.",
+  "expects": "The multigenerational audience knows every word, follows favorite playback singers (who record the songs that actors lip-sync on screen) for decades, and sings the mukhda (refrain) back at full volume.",
   "glance": {
     "origin": "Bombay (Mumbai), India, from the first Hindi talkie Alam Ara (1931); playback singing became standard by the early 1950s; also Chennai, Hyderabad and Kolkata film industries",
     "tempo": "70–100 BPM for romantic ballads; 100–130 BPM for dance songs and “item” numbers (showy dance songs placed in a film); qawwali-style (Sufi devotional-song) builds accelerate to 140+",
@@ -22,7 +22,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Film songs carry the story, compressing a romance, separation or wedding into four or five minutes. Released ahead of the film, they become hits on their own and live on at weddings, sangeet (pre-wedding music) nights, festivals and reality-TV contests. The multigenerational audience knows every word, follows favorite playback singers for decades, and sings the mukhda (refrain) back at full volume. Listeners notice at once when the vocal is buried or harsh, the lyric unclear, the dholak (two-headed folk drum) or tabla (pair of hand drums) thin, or the melodic hooks on flute, sarangi (bowed fiddle) or strings missing."
+      "text": "Film songs carry the story, compressing a romance, separation or wedding into four or five minutes. Released ahead of the film, they become hits on their own and live on at weddings, sangeet (pre-wedding music) nights, festivals and reality-TV contests. The multigenerational audience knows every word, follows favorite playback singers (who record the songs that actors lip-sync on screen) for decades, and sings the mukhda (refrain) back at full volume. Listeners notice at once when the vocal is buried or harsh, the lyric unclear, the dholak (two-headed folk drum) or tabla (pair of hand drums) thin, or the melodic hooks on flute, sarangi (bowed fiddle) or strings missing."
     }
   ],
   "instruments": [
@@ -33,7 +33,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Melodic instruments:",
-      "text": "bansuri flute, sitar (long-necked plucked lute), santoor (hammered dulcimer), sarangi (bowed fiddle), shehnai (double-reed oboe), harmonium, veena (South Indian lute); violin and string sections play the long unison lines heard in classic songs.",
+      "text": "bansuri flute, sitar (long-necked plucked lute), santoor (hammered dulcimer), sarangi (bowed fiddle), shehnai (oboe-like double-reed horn), harmonium, veena (South Indian lute); violin and string sections play the long unison lines heard in classic songs.",
       "bullet": true
     },
     {
@@ -54,12 +54,12 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Expect 6–10 dB of contrast between a sparse opening alap (slow free-time opening) or verse and a full refrain, more in ballads that open with voice and harmonium. Keep the vocal steady and let the band and strings do the swelling. Dance numbers are dense from bar one and need control of low end and transients rather than macro-dynamic shaping. Preserve the dramatic interludes and stops — the silence before a final mukhda (refrain) is part of the song."
+      "text": "Expect 6–10 dB of contrast between a sparse alap (slow opening with no steady beat) or verse and a full refrain, more in ballads that open with voice and harmonium. Keep the vocal steady and let the band and strings do the swelling. Dance numbers are dense from bar one and need control of the low end and transients, not big level changes between sections. Preserve the dramatic interludes and stops — the silence before a final mukhda (refrain) is part of the song."
     }
   ],
   "balance": [
     {
-      "text": "Hierarchy, loudest to quietest: lead vocal (clearly on top, more than in rock), Indian percussion and kick, bass, melodic hook instrument during interludes, keys/guitars, strings and pads, backing vocals and chorus, effects returns. The vocal typically sits 3–5 dB above the band by perceived level. Low end: the 808 or synth bass owns 40–100 Hz and the kick gives the click; the dholak (two-headed folk drum) low head and bayan (bass drum) glides also sit at 80–200 Hz, so carve space with EQ. Vocal, kick, bass and main percussion sit center; dayan (treble drum) and bayan slightly apart; strings and pads wide; duet partners center. The hook instrument comes up 2–4 dB in its interlude and drops back under the vocal."
+      "text": "Hierarchy, loudest to quietest: lead vocal (clearly on top, more than in rock), Indian percussion and kick, bass, melodic hook instrument during interludes, keys/guitars, strings and pads, backing vocals and chorus, effects returns. The vocal typically sits 3–5 dB above the band by perceived level. Low end: the 808 or synth bass owns 40–100 Hz and the kick gives the click; the low head of the dholak (two-headed folk drum) and the glides of the bayan (the low-pitched tabla drum) also sit at 80–200 Hz, so carve space with EQ. Vocal, kick, bass and main percussion sit center; dayan (treble drum) and bayan slightly apart; strings and pads wide; duet partners center. The hook instrument comes up 2–4 dB in its interlude and drops back under the vocal."
     }
   ],
   "eq": {
@@ -83,7 +83,7 @@ export const GUIDE: MixingGuide = {
         "notes": "The ringing tuned pitch is the sound — do not notch it out"
       },
       {
-        "source": "Tabla bayan (bass drum)",
+        "source": "Tabla bayan (low-pitched drum)",
         "cut": "HPF 40–50 Hz; −2–3 dB at 250–350 Hz",
         "boost": "+2–3 dB at 70–120 Hz (glide); +1–2 dB at 1–2 kHz (slap)",
         "notes": "Check phase against dayan mic"
@@ -107,7 +107,7 @@ export const GUIDE: MixingGuide = {
         "notes": "Keep separate from dholak low head"
       },
       {
-        "source": "Bansuri / shehnai (double-reed oboe)",
+        "source": "Bansuri / shehnai (oboe-like double-reed horn)",
         "cut": "HPF 200–300 Hz; −2–3 dB at 2–3 kHz if piercing",
         "boost": "+1–2 dB at 6–10 kHz (breath)",
         "notes": "Shehnai is loud and nasal — cut 1–1.5 kHz before adding level"
@@ -115,7 +115,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Sitar (long-necked plucked lute) / santoor (hammered dulcimer)",
         "cut": "HPF 120–150 Hz; −2 dB at 250–400 Hz",
-        "boost": "+2 dB at 3–5 kHz (the sitar’s jawari, or curved-bridge, buzz / the santoor’s hammer attack)",
+        "boost": "+2 dB at 3–5 kHz (the sitar’s jawari buzz from its curved bridge / the santoor’s hammer attack)",
         "notes": "Most of the sitar’s shimmer (jawari buzz and sympathetic strings) shows up as bright overtones above about 5 kHz — protect it"
       },
       {
@@ -167,7 +167,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–30 ms / 100–150 ms",
         "gainReduction": "3–6 dB",
-        "notes": "Sidechain to kick 1–3 dB in dance numbers"
+        "notes": "Sidechain to the kick for 1–3 dB of ducking in dance numbers"
       },
       {
         "source": "Strings / pads bus",
@@ -183,12 +183,12 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1",
         "attackRelease": "10–30 ms / auto",
         "gainReduction": "1–3 dB",
-        "notes": "Glue for a polished film-song gloss"
+        "notes": "Glue for a polished film-song sound"
       }
     ],
     "notes": [
       {
-        "text": "De-ess female vocals at 6–9 kHz and male at 5–7 kHz for 3–5 dB; sibilants in Hindi, Urdu and Punjabi (s, sh, ch) can be prominent. Gate kit toms live (30–50 ms hold); avoid gating tabla — it loses its ring and resonant glides. Mastering limiters on dance numbers often do 3–5 dB; keep ballads to 1–3 dB."
+        "text": "De-ess female vocals at 6–9 kHz and male at 5–7 kHz for 3–5 dB; sibilants in Hindi, Urdu and Punjabi (s, sh, ch) can be prominent. Gate kit toms live (30–50 ms hold); avoid gating tabla — it loses its ring and resonant glides. Mastering limiters on dance numbers often take off 3–5 dB; keep ballads to 1–3 dB."
       }
     ]
   },
@@ -234,28 +234,28 @@ export const GUIDE: MixingGuide = {
         "effect": "Gated or big reverb",
         "appliedTo": "Snare, claps in dance numbers",
         "setting": "0.4–0.8 s gated",
-        "amount": "As a sound-design element"
+        "amount": "Loud enough to hear as a special effect"
       }
     ],
     "notes": [
       {
-        "text": "Film vocals are lusher and wetter than Western pop; live, go a little drier since arenas add decay."
+        "text": "Film vocals are lusher and wetter than Western pop; on stage, go a little drier, since arenas add decay of their own."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The playback singer is the star: the vocal sits clearly on top so the audience catches the poetry of the lyric (often Hindi–Urdu with Punjabi or English lines). Tone is warm and sweet with a polished top end, never harsh; studio work means many comped takes, line-by-line rides and EQ automation. Pitch correction is common in modern productions, but respected playback singers have criticized heavy pitch correction for making voices sound alike; aim for transparent tuning that preserves meend (slides) and gamak (ornaments), which are melodic content, not errors. Do not hard-snap ornaments to the scale. Backing choruses and group “hey” chants sit 6–10 dB under the lead, panned wide. Duets need matched tone and level between partners. Live, some FOH engineers give a star singer three mics (headset, wireless and wired handheld) for different tonal zones. Expect singers to pull off-mic on high notes and point the mic at the crowd for the refrain; ride accordingly and keep an ambience mic open."
+      "text": "The playback singer is the star: the vocal sits clearly on top so the audience catches the poetry of the lyric (often Hindi–Urdu with Punjabi or English lines). Tone is warm and sweet with a polished top end, never harsh; studio work means many comped takes, line-by-line rides and EQ automation. Pitch correction is common in modern productions, but respected playback singers have criticized heavy pitch correction for making voices sound alike; aim for transparent tuning that preserves meend (slides) and gamak (ornaments), which are melodic content, not errors. Do not hard-snap ornaments to the scale. Backing choruses and group “hey” chants sit 6–10 dB under the lead, panned wide. Duets need matched tone and level between partners. Live, some FOH engineers give a star singer three mics (headset, wireless handheld and wired handheld), each with its own tone. Expect singers to pull off-mic on high notes and point the mic at the crowd for the refrain; ride accordingly and keep an ambience mic open."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Large Bollywood tours in arenas and stadiums typically run 95–102 dBA LAeq,15min at FOH, with peaks near 110 dBA and 110–120 dBC on dance numbers. Crowd sing-alongs add several dB, so leave vocal headroom. India’s Noise Pollution Rules, 2000, cap loudspeakers at the boundary at 10 dB(A) above the area’s ambient standard or 75 dB(A), whichever is lower, and ban outdoor amplified sound 10 pm–6 am except on limited festival nights; courts have enforced this on major concerts. NIOSH advises no more than about 15 minutes a day at 100 dBA — offer earplugs to crew. Watch a C-minus-A gap above 20 dB, which signals too much sub."
+      "text": "Large Bollywood tours in arenas and stadiums typically run 95–102 dBA LAeq,15min at FOH, with peaks near 110 dBA and 110–120 dBC on dance numbers. Crowd sing-alongs add several dB, so leave vocal headroom. India’s Noise Pollution Rules, 2000, cap loudspeakers at the boundary at 10 dB(A) above the area’s ambient standard or 75 dB(A), whichever is lower, and ban outdoor amplified sound 10 pm–6 am except on limited festival nights; courts have enforced this on major concerts. NIOSH advises no more than about 15 minutes a day at 100 dBA — offer earplugs to crew. Watch for a dBC reading more than 20 dB above the dBA reading, which signals too much sub."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Dance and item numbers commonly master at −8 to −6 LUFS-I; ballads at −11 to −9 LUFS-I. Keep true peak at −1 dBTP, or −2 dBTP for loud masters, because lossy streaming files can push peaks higher and distort; most streaming services then normalize to about −14 LUFS, some to −16. Check on phone speakers, where most listeners first hear these songs; theatrical 5.1/immersive versions keep wider dynamics."
+      "text": "Dance songs and “item” numbers commonly master at −8 to −6 LUFS-I; ballads at −11 to −9 LUFS-I. Keep true peak at −1 dBTP, or −2 dBTP for loud masters, because lossy streaming files can push peaks higher and distort; most streaming services then normalize to about −14 LUFS, some to −16. Check on phone speakers, where most listeners first hear these songs; theatrical 5.1/immersive versions keep wider dynamics."
     }
   ],
   "liveStudio": {
@@ -267,7 +267,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Percussion",
-        "live": "Dholak (two-headed folk drum), tabla (pair of hand drums) and electronic drum pads live plus kit — manage bleed and phase on stage",
+        "live": "Dholak (two-headed folk drum), tabla (pair of hand drums) and electronic drum pads plus a drum kit — manage bleed and phase on stage",
         "studio": "Live percussion layered with sampled loops, time-aligned"
       },
       {
@@ -304,7 +304,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Program artist scenes in advance; for multi-singer showcases, prepare sessions days ahead.",
+      "text": "Program a mixer scene for each artist in advance; for multi-singer showcases, prepare sessions days ahead.",
       "bullet": true
     },
     {
@@ -312,15 +312,15 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Bring hook instruments up for their interludes; a missing flute or sitar (long-necked plucked lute) answer is an obvious mistake to this audience.",
+      "text": "Bring hook instruments up for their interludes; this audience notices at once when it cannot hear the flute or sitar (long-necked plucked lute) answer the singer.",
       "bullet": true
     },
     {
-      "text": "Avoid audible hard-tune on classical ornaments; it reads as cheap.",
+      "text": "Avoid audible hard-tune on classical ornaments; it sounds cheap.",
       "bullet": true
     },
     {
-      "text": "Keep the vocal smooth at 2–5 kHz; stadium PA exaggerates bite.",
+      "text": "Keep the vocal smooth at 2–5 kHz; a stadium PA exaggerates the bite in that range.",
       "bullet": true
     },
     {

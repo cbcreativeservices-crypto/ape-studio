@@ -68,7 +68,7 @@ const INTRO_CHECK: CheckSpec = {
   ],
   correctIdx: 1,
   why: {
-    0: 'Push SOURCE up and watch: past the healthy band every stage after it clips.',
+    0: 'Push SOURCE up and watch: go too far and every stage after it clips.',
     2: 'Maxing the output only raises the last stage. A problem earlier in the chain stays.',
   },
   reveal:
@@ -127,8 +127,8 @@ export function IntroModule(_p: GainModuleComponentProps) {
         <Text style={styles.srcLine}>SOURCE: {sourceDesc(nodes[0])}</Text>
         <Text style={styles.caption}>
           The preamp and output are FIXED here — only the source moves. Push it loud and the fixed
-          preamp is forced into overload; pull it down and everything sinks toward TOO LOW. The whole
-          job: a healthy level at every stage.
+          preamp is forced into overload; pull it down and everything sinks toward TOO LOW. Your
+          job is to keep a healthy level at every stage.
         </Text>
         <GoalCheck spec={INTRO_CHECK} />
       </View>
@@ -203,7 +203,7 @@ export function InputGainModule(_p: GainModuleComponentProps) {
             {preNode.stageClipped
               ? '✗ Too hot — the preamp is clipping. Back it off.'
               : preNode.region === 'low'
-                ? '• Too low — the signal is buried near the noise. Bring it up.'
+                ? '• Too low — the signal is too close to the noise. Bring it up.'
                 : preNode.region === 'hot'
                   ? '• Hot — usable, but little headroom. Ease it down a touch.'
                   : '✓ Healthy input gain — strong and clean.'}
@@ -224,8 +224,8 @@ const FOLLOW_CHECK: CheckSpec = {
   options: ['Fix the distortion it caused', 'Lower the level, not the distortion', 'Do nothing at all downstream'],
   correctIdx: 1,
   why: {
-    0: 'The flattened shape was made at the preamp. A later stage only scales what it is handed.',
-    2: 'Turning the processor down does lower everything after it. Watch PROC and OUTPUT move.',
+    0: 'The preamp flattened the peaks of the wave. A later stage only turns that same wave up or down.',
+    2: 'Turning the processor down lowers its own level and the level of everything after it.',
   },
   reveal:
     'Turning a later stage down only changes LEVEL. Once a stage clips, the distortion is part of the signal and travels downstream — you have to fix it at the stage where it happened.',
@@ -317,7 +317,7 @@ export function FollowModule(_p: GainModuleComponentProps) {
  *  it had none, and this is where the misconception lives). NEW COPY — owner
  *  review. */
 const LOWHIGH_CHECK: CheckSpec = {
-  question: 'You compensated for a starved first stage with big gain later. The output meter now reads healthy — so what’s wrong?',
+  question: 'The first stage was set too low, so you added a lot of gain later. The output meter now reads healthy — so what’s wrong?',
   options: [
     'Nothing — a healthy final level means a healthy chain',
     'The noise floor came up with the late gain — hiss you can’t cleanly remove',
@@ -329,8 +329,8 @@ const LOWHIGH_CHECK: CheckSpec = {
     2: 'Gain changes level, never polarity. Nothing here flipped the wave.',
   },
   reveal:
-    'Every dB of gain lifts the noise a stage was handed along with the signal. Boost late and you boost the accumulated hiss of everything upstream — the meter reads healthy, the recording hisses. Set a healthy level EARLY instead.',
-  wrongHint: 'Run the TOO LOW scenario and watch the gray band at the bottom of the meters.',
+    'Every dB of gain lifts the signal and the noise that came in with it. Boost late and you also boost the hiss from every stage before it — the meter reads healthy, but the recording hisses. Set a healthy level EARLY instead.',
+  wrongHint: 'Run the TOO LOW EARLY scenario and watch the gray band at the bottom of the meters.',
 };
 
 const SCENARIOS: Record<string, { pre: number; out: number }> = {
@@ -383,8 +383,8 @@ export function LowHighModule(_p: GainModuleComponentProps) {
       label: 'SCENARIO',
       valueLabel: scenarioId === 'low' ? 'LOW' : scenarioId === 'high' ? 'HIGH' : scenarioId === 'bal' ? 'BAL' : '—',
       options: [
-        { id: 'low', label: 'TOO LOW EARLY', blurb: 'A starved first stage: every later stage must boost, and each boost lifts the noise floor with it — hiss you can’t cleanly remove.' },
-        { id: 'high', label: 'TOO HIGH EARLY', blurb: 'A slammed first stage clips immediately — and no later stage can un-clip it. No fader move undoes it.' },
+        { id: 'low', label: 'TOO LOW EARLY', blurb: 'The first stage is set too low, so the output must add a lot of gain. That gain lifts the noise floor too, and you can’t cleanly remove the hiss.' },
+        { id: 'high', label: 'TOO HIGH EARLY', blurb: 'The first stage is set too high, so it clips, and no later stage can un-clip it. Only turning the first stage down fixes it.' },
         { id: 'bal', label: 'BALANCED', blurb: 'Healthy level at EVERY stage: headroom above, noise floor far below, all the way down the chain. This is the goal.' },
       ],
       selectedId: scenarioId,
@@ -424,7 +424,7 @@ export function LowHighModule(_p: GainModuleComponentProps) {
     >
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
-          There are two ways to get it wrong. Set the preamp TOO LOW and you must add big gain later
+          There are two ways to get gain staging wrong. Set the preamp TOO LOW and you must add a lot of gain later
           just to be heard — which also lifts the noise. Set it TOO HIGH and it clips, and no amount
           of turning the output down afterward will clean it up. Try each SCENARIO, then ride the
           faders yourself.
@@ -437,9 +437,9 @@ export function LowHighModule(_p: GainModuleComponentProps) {
         <View style={styles.note}>
           <Text style={styles.noteText}>
             {anyClip
-              ? 'TOO HIGH: the preamp is clipping — the output is quieter now, but the distortion is baked in.'
+              ? 'TOO HIGH: a stage is clipping, and its distortion is now part of the signal. Turning down a later stage only makes it quieter.'
               : anyLow
-                ? 'TOO LOW: to make the weak signal usable you piled on gain later — and the gray hiss at the bottom of the meters came up with it.'
+                ? 'TOO LOW: a stage is down near the noise. Adding gain later makes a weak signal usable, but the gray hiss at the bottom of the meters comes up with it.'
                 : anyHot
                   ? 'HOT: nothing is clipping yet, but a stage is riding the ceiling — one loud note and it will.'
                   : 'BALANCED: healthy level at every stage, with headroom to spare.'}
@@ -455,13 +455,13 @@ export function LowHighModule(_p: GainModuleComponentProps) {
 const FADER_CHECK: CheckSpec = {
   question: 'The preamp clipped, then you pulled the fader down. The output is quiet but still distorted because…',
   options: [
-    'The fader is broken and no longer attenuating the signal',
+    'The fader is broken and no longer turns the signal down',
     'The clipping already happened upstream of the fader',
     'You didn’t pull the fader down far enough to clean it up',
   ],
   correctIdx: 1,
   why: {
-    0: 'The fader works: OUTPUT went down. Look at where the DIST tag first appeared.',
+    0: 'The fader works: OUTPUT went down. Look for the first stage that shows CLIP.',
     2: 'Pull FADER all the way down: the output gets quieter, and DIST still reads YES.',
   },
   reveal:
@@ -533,7 +533,7 @@ export function FaderVsGainModule(_p: GainModuleComponentProps) {
     >
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
-          This is the one that catches everyone. Overdrive the preamp so it clips (the OVERDRIVE
+          Many people try to fix clipping with the fader. Overdrive the preamp so it clips (the OVERDRIVE
           key does it in one press), then pull the fader down. The output gets quieter — but watch
           the DIST tag: the fader lowered the level, and did nothing to the distortion.
         </GlossaryText>
@@ -543,8 +543,8 @@ export function FaderVsGainModule(_p: GainModuleComponentProps) {
             {outDistorted && fader < 0
               ? 'The fader is down and the output is quieter — but it is STILL distorted. The fix is upstream: lower the preamp so it never clips.'
               : outDistorted
-                ? 'The preamp is clipping. Now pull the FADER down and watch what changes — and what doesn’t.'
-                : 'Clean chain. Clipping has to be prevented at the input gain, not patched at the fader.'}
+                ? 'The signal is clipping. Now pull the FADER down and watch what changes — and what doesn’t.'
+                : 'The chain is clean. Prevent clipping at the input gain; the fader can’t repair it later.'}
           </Text>
         </View>
         <GoalCheck spec={FADER_CHECK} />

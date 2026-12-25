@@ -17,13 +17,13 @@ export const G18: ScreenGuide = {
   ],
   control: [
     'SEND opens the messages. DOOR · NEW ID is a sound in the world. ALERT TO YOU and ALERT TO OTHER are private. The AGAIN chip sends your last action again with the same ID. CHAT LINE plays the stand-in for voice chat.',
-    'ID CHECK switches the test for repeated IDs on or off. It is read when an action arrives. The log prints a line for the setting each time.',
+    'ID CHECK switches the test for repeated IDs on or off. The setting is read when an action arrives. The log prints a line each time you change it.',
     'LEVEL sets how loud the lab plays. The slider controls it when the page opens.',
   ],
   changes: [
     'An action does nothing until it arrives. Then a new door action moves the door and plays its sound.',
     'With ID CHECK on, a repeated ID is ignored: nothing plays or moves.',
-    'With it off, the same action is handled again: the door sound plays a second time, but the door does not move.',
+    'With ID CHECK off, the same action is handled again: the door sound plays a second time, but the door does not move.',
     'An alert for you plays an interface cue here. One for the other player plays nothing here.',
   ],
   teaches: [

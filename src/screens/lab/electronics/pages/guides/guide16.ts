@@ -61,7 +61,7 @@ const K = {
   line50: { rule: { param: 'line', eq: '50_hz' }, hint: 'First, tap LINE and pick 50 Hz.' },
   line60: { rule: { param: 'line', eq: '60_hz' }, hint: 'First, tap LINE and pick 60 Hz.' },
   line60View: { rule: { param: 'line', eq: '60_hz' }, hint: 'First, tap VIEW and pick RIPPLE, then tap LINE and pick 60 Hz.' },
-  faultNone: { rule: { param: 'fault', eq: 'none' }, hint: 'First, tap POWER and pick OFF (FAULT changes only with POWER OFF), then tap FAULT and pick NONE.' },
+  faultNone: { rule: { param: 'fault', eq: 'none' }, hint: 'First, tap POWER and pick OFF (setting FAULT back to NONE needs POWER OFF), then tap FAULT and pick NONE.' },
   volts9: { rule: { param: 'volts', eq: '9_v' }, hint: 'First, tap VOLTS and pick 9 V.' },
   volts9View: { rule: { param: 'volts', eq: '9_v' }, hint: 'First, tap VIEW and pick REGULATOR, then tap VOLTS and pick 9 V.' },
 } as const;
@@ -69,7 +69,7 @@ const K = {
 const FINISH: GuideFinish = {
   walkIntro: {
     learn: 'What sets a power supply’s ripple, and why a regulator turns spare voltage into heat.',
-    next: 'You’ll read the ripple on a scope, wear the capacitor down, read the same rail as a spectrum, then load a regulator.',
+    next: 'You’ll read the ripple on a scope, switch in a worn capacitor, read the same rail as a spectrum, then load a regulator.',
   },
   abbreviations: {
     DC: 'direct current',
@@ -81,7 +81,7 @@ const FINISH: GuideFinish = {
     mW: 'milliwatts',
   },
   endNext: 'Next: the QUICK CHECKS have three questions on what you learned.',
-  freePlay: 'You’ve done every guided step. Try anything on this page freely.',
+  freePlay: 'You’ve done every guided step. Now try anything you like on this page.',
   steps: {
     // The hints print in this order and must be doable in it from ANY bench state, including the end of the guide
     // (rounds 3 and 4, WK-C-16-04, WK2-C-16-01): VIEW first, then FAULT (which turns POWER OFF), then POWER ON.
@@ -92,7 +92,7 @@ const FINISH: GuideFinish = {
     // After ‹ BACK FAULT may already read WEAK CAPACITOR (its key then locked while POWER is ON), and the step counts
     // as soon as its kept settings hold, with no tap on FAULT: the done line says what is so, not who set it
     // (round 5, WK3-C-16-02).
-    weak_cap: { doneLine: 'You have FAULT on WEAK CAPACITOR.', keep: [K.ripple, K.on, K.load10, K.line60] },
+    weak_cap: { doneLine: 'You have FAULT set to WEAK CAPACITOR.', keep: [K.ripple, K.on, K.load10, K.line60] },
     view_spectrum: { doneLine: 'You set VIEW to SPECTRUM.', keep: [K.on, K.line60View] },
     view_regulator: { doneLine: 'You set VIEW to REGULATOR.', keep: [K.on, K.volts9View, K.load10] },
     load_100: { doneLine: 'You set LOAD to 100 mA.', keep: [K.regulator, K.on, K.volts9] },
@@ -106,21 +106,21 @@ const SCREEN: ScreenGuide = {
     start: 'Tap POWER and pick ON, then watch the sawtooth on the scope and the P-P readout. Change LINE and LOAD and see how the ripple moves.',
   },
   seeing: [
-    'RIPPLE view: RECT feeds the + rail, the reservoir capacitor C1 and the LOAD, with REF on the return. The scope probe CH1 touches the rail and its CLIP the return.',
+    'RIPPLE view: RECT feeds the + rail, the reservoir capacitor C1 and the LOAD, with REF on the return. The scope probe CH1 touches the rail, and its CLIP is on the return.',
     'Under the drawing, the scope hides the steady DC and shows only the rail’s ripple. Its caption gives the ripple peak to peak and how often it repeats; its note gives what the short formula predicts.',
     'SPECTRUM view: the same rail by frequency. Frequency runs across and level runs up; each line above the noise floor (the uneven background line below the middle of the plot) is one frequency on the rail.',
     'REGULATOR view: the bench SUPPLY feeds REG, and REG feeds the LOAD. The rails show their volts, and with POWER ON the heat mark shows the heat REG makes.',
-    'The readouts: P-P, FREQ and LOAD in RIPPLE; PEAKS, FREQ and LOAD in SPECTRUM, where PEAKS counts the lines and gives the largest one’s level, and FREQ gives where it stands; IN, OUT, HEAT and LOAD in REGULATOR. With POWER OFF, LOAD reads 0 mA with its setting under it.',
+    'The readouts: P-P, FREQ and LOAD in RIPPLE; PEAKS, FREQ and LOAD in SPECTRUM, where PEAKS counts the lines and gives the level of the largest one, and FREQ gives its frequency; IN, OUT, HEAT and LOAD in REGULATOR. With POWER OFF, LOAD reads 0 mA with its setting under it.',
   ],
   control: [
     'POWER turns the supply on and off. VIEW switches between RIPPLE, SPECTRUM and REGULATOR.',
-    'LOAD sets the current the load draws, 10 mA or 100 mA, in either view.',
+    'LOAD sets the current the load draws, 10 mA or 100 mA, in every view.',
     'In RIPPLE and SPECTRUM, LINE picks 50 Hz or 60 Hz wall power and FAULT puts in a worn capacitor. Taking it out again needs POWER OFF first.',
     'In REGULATOR, VOLTS sets the bench supply to 9 V or 6 V.',
   ],
   changes: [
-    'With LOAD at 10 mA the ripple reads 95.31 mV at LINE 50 Hz and 79.76 mV at LINE 60 Hz: faster recharges leave less time to sag.',
-    'More LOAD current or a smaller capacitor makes more ripple: 854.5 mV at LINE 50 Hz, where the short formula predicts 1 V. WEAK CAPACITOR feeding 100 mA reads 5.646 V, with the scope at 1 V per division.',
+    'With LOAD at 10 mA the ripple reads 95.31 mV at LINE 50 Hz and 79.76 mV at LINE 60 Hz: at 60 Hz the capacitor recharges more often, so the rail has less time to sag.',
+    'More LOAD current or a smaller capacitor makes more ripple. LOAD at 100 mA reads 854.5 mV at LINE 50 Hz, where the short formula predicts 1 V. WEAK CAPACITOR feeding 100 mA reads 5.646 V, with the scope at 1 V per division.',
     'In SPECTRUM the largest line stands at 100 Hz or 120 Hz, with smaller lines at its multiples. A larger ripple stands taller.',
     'In REGULATOR, HEAT is the spare voltage times the LOAD current. At VOLTS 6 V the output falls below 5 V: dropout.',
   ],

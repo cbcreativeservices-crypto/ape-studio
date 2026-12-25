@@ -165,7 +165,7 @@ export function Ch1Intervals({ ctx }: ChapterProps) {
         correct={1}
         explain="The interval remains a pure perfect fifth, although both frequencies change. A ratio is preserved; hertz differences are not."
         wrong={[
-          'A hertz difference scales with the root: 200 → 300 Hz are 100 Hz apart, 400 → 600 Hz are 200 Hz apart — and both are 3:2.',
+          'A hertz difference scales with the root: 200 and 300 Hz are 100 Hz apart, 400 and 600 Hz are 200 Hz apart, and both pairs are 3:2.',
           undefined,
           'The upper note moves with the root — it is always 1.5 × the lower note, so it cannot stay put.',
           'The interval IS the ratio, not the notes. Any two frequencies in a 3:2 relationship make the same interval.',

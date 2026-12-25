@@ -40,8 +40,8 @@ export function c13ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
       aimAt: { surface: 'upper', r: 110, prov: ill('aimed at that space: the axis meets the face within 11 cm of it — the lab’s tolerance') },
       micTypeIds: STAND,
       start: { p: v(at.upper.x - 40, -30, 380), aimAt: at.upper },
-      tendency: 'A balanced first view: the risha’s articulation and the oud’s body together. Turn toward the neck and the left hand’s slides and finger noise grow; toward the main rose, more body — and, close in, more bloom. Move it and listen.',
-      checks: ['Clear of the risha’s arc, the left hand and the pegbox', 'Quiet ornaments and the loudest phrase, both', 'Finger noise against body'],
+      tendency: 'A balanced first view: the risha’s articulation and the oud’s body together. Turn the mic toward the neck, and the left hand’s slides and finger noise grow. Turn it toward the main rose, and you get more body — and, close in, more bloom. Move it and listen.',
+      checks: ['Clear of the risha’s arc, the left hand and the pegbox', 'Both the quiet ornaments and the loudest phrase', 'Finger noise against body'],
     },
     {
       id: 'face',

@@ -16,6 +16,7 @@
  *
  * The tour / walkthrough arrays belong to the guide writer and are not read
  * here, except by the arrow rule.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -73,17 +74,17 @@ SCOPE.GUIDE_B = read(`${SP}safetyScreenGuidesB.ts`);
 /** [finding, scope, the new words, the old words that must be gone]. */
 const PINS: [string, string, string | null, string | null][] = [
   // Lesson 1
-  ['S-T-001', 'L1', 'The shared response has seven steps, in this order: Recognize; Stop or hold if needed;', 'Recognize →'],
+  ['S-T-001', 'L1', 'The shared response is how every lesson in this lab handles a hazard. It has seven steps, in this order: Recognize; Stop or hold if needed;', 'Recognize →'],
   ['S-T-002', 'L1', 'A hazard is anything that could cause harm.', 'A hazard is a source of possible harm.'],
   ['S-T-003', 'L1', 'A warning sign is a weak control because it only works if people notice it, and in a crowd many will not.', 'the weakest kind of control'],
   ['S-T-008', 'L1', 'a site orientation (the safety briefing a venue or employer gives before you start work)', 'replace a site induction, a risk assessment'],
   // Lesson 2
-  ['S-T-010', 'L2', 'The A stands for A-weighting: the meter counts each part of the sound the way human ears hear it', 'are measured A-weighted (dBA), and'],
+  ['S-T-010', 'L2', 'The A stands for A-weighting: the meter counts each part of the sound roughly the way human ears hear it at quieter levels, with deep bass counting less.', 'are measured A-weighted (dBA), and'],
   ['S-T-011', 'L2', 'That needs a dosimeter, a meter worn through the day that adds up sound exposure.', 'is not a reliable dosimeter'],
   ['S-T-011', 'L2', 'It does not measure your dose.', 'It is not a dosimeter.'],
   ['S-T-015', 'L2', 'The break is quieter than 80 dBA, the lowest level this planner counts', 'The break sits outside the model’s range'],
-  ['S-T-016', 'L2', 'Decibels do not grow in even steps: each 3 dB more is about double the sound energy', 'logarithmic'],
-  ['S-T-017', 'L2', 'Average the levels to about 91 dBA, so the day is under the recommended dose', 'which is under 100%'], // T4 2026-12-15: no final full stop on a choice
+  ['S-T-016', 'L2', 'A small change in decibels can be a big change in sound energy. Each 3 dB more is about double the energy, so this model halves the allowed time.', 'logarithmic'],
+  ['S-T-017', 'L2', 'Under 100%: the levels average out to about 91 dBA for the day', 'which is under 100%'], // T4 2026-12-15: no final full stop on a choice
   // Lesson 3
   ['S-T-021', 'L3', 'Monitor path: console, then transmitter, then listener', 'console → amplifier'],
   ['S-T-022', 'L3', 'the cue send (the console control that sets how much of each sound goes to that listener)', 'headphone amplifiers and cue sends all change'],
@@ -91,7 +92,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-025', 'L3', 'the wedges (the floor monitor speakers that face the performers)', 'through the wedges. Two'],
   ['S-T-027', 'L3', 'The audience guideline’s maximum level is the level the show should reach', 'The audience number'], // T4 2026-12-15
   // Lesson 4
-  ['S-T-031', 'L4', 'The right tool leaves a flatter, less sharp end, eye protection guards your eyes from the flying piece', 'leaves no sharp stub'],
+  ['S-T-031', 'L4', 'The right tool leaves a flatter, less sharp end. Eye protection guards your eyes from the flying piece', 'leaves no sharp stub'],
   ['S-T-031', 'ENV', 'leaves fewer sharp ends, and eye protection guards your eyes from flying pieces', 'stops sharp ends flying'],
   ['S-T-034', 'L4', 'Soldering, opening equipment and internal service are not part of this lab.', 'Electronics Workbench'],
   // Lesson 5
@@ -104,14 +105,15 @@ const PINS: [string, string, string | null, string | null][] = [
   // Lesson 7
   ['S-T-045', 'L7', 'The point on the floor straight below the center of mass is called its projection.', null],
   ['S-T-045', 'L7', 'its combined center of mass (the balance point of the object and everything on it)', null],
-  ['S-T-046', 'L7', 'Height and extra weight up high make that balance easier to upset', 'all move that balance toward the edge'],
+  ['S-T-046', 'L7', 'Height and extra weight up high make the object easier to tip', 'all move that balance toward the edge'],
   ['S-T-047', 'L7', 'Outside the base: the object can no longer stay standing on its own.', 'static stability'],
   ['S-T-048', 'L7', 'Nothing in this scene shows a hazard, so there is nothing to respond to. A real site still needs its own checks.', 'hazard cue'],
   ['S-T-050', 'L7', 'If that line lands outside the base, the object tips over and can fall on anyone beside it.', null],
   // Lesson 8
   ['S-T-053', 'L8', 'Stay clear of moving lift trucks (forklifts) and anything suspended.', 'make eye contact or talk with the operator'],
   ['S-T-053', 'L8', 'wait until the operator has seen you and signals that you may cross', null],
-  ['S-T-054', 'L8', 'the dock plate (the metal plate that bridges the gap between the dock and the truck)', 'whether the dock plate is in place'],
+  // Owner 2026-12-24 (S-04): the Lesson 8 map reaches the truck by a ramp, so its card says ramp.
+  ['S-T-054', 'L8', 'whether the loading ramp is set in place', 'dock plate'],
   ['S-T-054', 'ENV', 'dock plate (the metal plate that bridges the gap between the dock and the truck) are ready', null],
   ['S-T-057', 'L8', 'Lift trucks, powered lifts and lift gates need specific training and authorization.', 'tail lift'],
   // Lesson 9
@@ -140,7 +142,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-093', 'L14', 'An AED is built to be used by a person without training, and it gives spoken instructions.', 'first aid need hands-on training'],
   ['S-T-093', 'L14', 'In an emergency, follow the dispatcher’s instructions', null],
   ['S-T-093', 'L14', 'First-aid courses teach CPR (chest compressions for a person whose heart has stopped) and AED use', null],
-  ['S-T-094', 'L14', 'the AED (automated external defibrillator, a portable device that talks a helper through aiding a person whose heart has stopped)', 'the exit or the AED. This'],
+  ['S-T-094', 'L14', 'the AED (automated external defibrillator, a portable device that tells you, step by step, how to help a person whose heart has stopped)', 'the exit or the AED. This'],
   ['S-T-095', 'L14', 'the orchestra pit (the lowered area in front of the stage)', 'into the pit and is in pain'],
   ['S-T-096', 'L14', 'The show’s sound system is not the venue’s emergency alarm and announcement system', 'life-safety system'],
   // Lesson 15
@@ -162,7 +164,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-118', 'ASSESS', 'Help them only once the power is confirmed off, following the dispatcher', 'scene is safe'], // T4 2026-12-15
   ['S-T-119', 'ASSESS', 'a required emergency exit in the house (the audience area)', 'exit in the house. A'],
   // Screen guide and captions
-  ['S-T-097', 'GUIDE_B', 'Markers: AED, + (first-aid kit), AL (alarm point), EL (emergency lead) and the ASSEMBLY AREA.', 'Markers: AED, +, AL, EL and'],
+  ['S-T-097', 'GUIDE_B', 'Markers: AED (automated external defibrillator), + (first-aid kit), AL (alarm point), EL (emergency lead) and the ASSEMBLY AREA.', 'Markers: AED, +, AL, EL and'],
   ['S-T-127', 'L2', 'When the total reaches the 100% line, the recommended daily dose is used up, and any more loud time that day adds to it.', null],
   ['S-T-127', 'L6', 'Those clear paths mean that every person, including a person using a wheelchair, can reach the exit with nothing to step over or go around.', null],
 ];
@@ -187,7 +189,7 @@ describe('safety text fixes 2026-12-14: no arrows in learner text (rule 33)', ()
     assert.deepEqual(ROOM.responseSteps(LESSONS[0].points), [
       'Recognize',
       'Stop or hold if needed',
-      'Protect people without exposing yourself',
+      'Protect people without putting yourself in danger',
       'Notify the responsible person or emergency services',
       'Correct through authorized controls',
       'Verify with the responsible qualified person',

@@ -79,7 +79,7 @@ export function useCymbalStrikeStep({ words, hidden, prediction, onReached }: { 
     kind: 'LEARN',
     layout: 'rack',
     rack: {
-      render: (w, h) => <CymbalStrike w={w} h={h} reveal={s.reveal} shown={s.shown} accessibilityLabel={`A 16 inch crash cymbal cut through the stick's line, on its felts. Event ${s.shown} of ${n}: ${stage.title}. ${stage.text}`} />,
+      render: (w, h) => <CymbalStrike w={w} h={h} reveal={s.reveal} shown={s.shown} accessibilityLabel={`A 16 inch crash cymbal resting on its felts, shown cut in half along the line of the stick. Event ${s.shown} of ${n}: ${stage.title}. ${stage.text}`} />,
       badge: words.badge,
       bezel,
       params,
@@ -137,7 +137,7 @@ export function useCymbalShapesStep({ words }: { words: ShapesWords }): MikingSt
       value: (swing + 1) / 2,
       home: 1,
       onChange: (v) => setSwing(Math.round((v * 2 - 1) * 20) / 20),
-      format: () => (Math.abs(swing) < 0.05 ? 'passing through flat' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
+      format: () => (Math.abs(swing) < 0.05 ? 'passing through rest' : `${Math.round(Math.abs(swing) * 100)} % of its swing, ${swing > 0 ? 'one way' : 'the other way'}`),
       formatShort: () => `${Math.round(swing * 100)} %`,
     },
     {
@@ -172,7 +172,7 @@ export function useCymbalShapesStep({ words }: { words: ShapesWords }): MikingSt
           shape={shape}
           strikeMm={SPOTS[spot]}
           swing={swing}
-          accessibilityLabel={`A 16 inch crash seen from above, in the shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through flat.' : 'Blue regions move toward you, amber away.'} The stick on the ${spot} moves ${pct} percent of this shape's peak.`}
+          accessibilityLabel={`A 16 inch crash seen from above, in the shape ${shape.label}: ${shape.still}. ${Math.abs(swing) < 0.05 ? 'Passing through rest.' : 'Blue regions move toward you, amber away.'} Under the stick, on the ${spot}, the plate moves ${pct} percent of this shape's peak.`}
         />
       ),
       badge: words.badge,

@@ -86,7 +86,7 @@ function pickFinal(seed: number) {
 
 type Dim = 'signal' | 'load' | 'connections' | 'thermal' | 'headroom' | 'mode';
 const DIM_LABEL: Record<Dim, string> = {
-  signal: 'Signal integrity', load: 'Load safety', connections: 'Connection correctness',
+  signal: 'Signal integrity', load: 'Load safety', connections: 'Connections',
   thermal: 'Thermal condition', headroom: 'Headroom', mode: 'Operating mode',
 };
 
@@ -185,11 +185,11 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
       },
       connections: {
         ok: chMode === 'stereo' || chLoad >= 8,
-        why: chMode === 'bridge' && chLoad < 8 ? 'Bridged into less than the 8 Ω bridged minimum — not a supported connection.' : 'Wiring matches a supported configuration.',
+        why: chMode === 'bridge' && chLoad < 8 ? 'This load is below the 8 Ω minimum for bridge mode, so the connection is not supported.' : 'Wiring matches a supported configuration.',
       },
       thermal: {
         ok: rig.thermal < 0.75,
-        why: rig.thermal < 0.75 ? 'Thermal state is comfortable.' : chVent === 'blocked' ? 'Blocked ventilation is driving the amplifier toward thermal limiting — clear the airflow.' : 'Sustained current into this load is heating the amplifier — raise the load impedance or lower the level.',
+        why: rig.thermal < 0.75 ? 'The amplifier is running at a safe temperature.' : chVent === 'blocked' ? 'Blocked ventilation is driving the amplifier toward thermal limiting — clear the vents.' : 'Sustained current into this load is heating the amplifier — raise the load impedance or lower the level.',
       },
       headroom: {
         ok: outLevel >= 0.5 && outLevel <= 0.85,
@@ -197,7 +197,7 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
       },
       mode: {
         ok: !(chMode === 'bridge' && chLoad < 8) && !(chSupply === 'sagging' && chMode === 'bridge'),
-        why: chSupply === 'sagging' && chMode === 'bridge' ? 'Bridging a supply that is already sagging doubles the demand on it — run stereo until the supply condition is fixed.' : chMode === 'bridge' && chLoad < 8 ? 'Bridge mode is not appropriate for this load.' : 'Operating mode suits the load and supply.',
+        why: chSupply === 'sagging' && chMode === 'bridge' ? 'Bridge mode doubles the demand on a supply that is already sagging. Run in stereo until the supply problem is fixed.' : chMode === 'bridge' && chLoad < 8 ? 'Bridge mode is not appropriate for this load.' : 'Operating mode suits the load and supply.',
       },
     };
     const passed = (Object.keys(dims) as Dim[]).filter((d) => dims[d].ok).length;
@@ -333,7 +333,7 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
           kind: 'rack',
           rack: {
             rig: diagPic,
-            badge: 'Read the output against the rail lines — conceptual pictures',
+            badge: 'Simplified pictures — read the output against the rail lines',
             // No supply / heat cells here: for a diagnosis they would be
             // decoys, not information.
             bezel: [
@@ -347,11 +347,11 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
           },
           well: (
             <>
-              <Body>Everything so far was practice. Now use it: read waveforms, choose amplifiers, kill myths, configure a system, and pass the check.</Body>
+              <Body>Everything so far was practice. Now use it: read waveforms, choose amplifiers, bust some myths, set up a system, and take the final assessment.</Body>
 
               {/* ── 1 waveform diagnosis ── */}
               <SectionTitle>1 · WAVEFORM DIAGNOSIS · PICTURE {diagIdx + 1}</SectionTitle>
-              <Body>Read the output against the rail lines. One picture may have two correct readings — the evidence will say so.</Body>
+              <Body>Read the output against the rail lines. Some pictures have two correct readings, and either one counts as right.</Body>
               <View style={{ gap: 6 }}>
                 {WAVE_KINDS.map((k) => {
                   const isAnswer = diagPick != null && (k.key === diagKind || (diagRight && k.key === diagPick));
@@ -409,7 +409,7 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
         },
         {
           key: 'choose',
-          title: 'Choose & myths',
+          title: 'Choices & myths',
           kind: 'read',
           body: (
             <>
@@ -431,14 +431,14 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
                   </Text>
                   <Body>{app.accepted.includes(appPick) ? app.reasoning[appPick] : app.rejected[appPick]}</Body>
                   {app.accepted.length > 1 ? (
-                    <Text style={styles.note}>Also defensible: {app.accepted.filter((a) => a !== appPick).map((a) => APP_CHOICES.find((c) => c.key === a)!.label).join(', ') || '—'}.</Text>
+                    <Text style={styles.note}>{app.accepted.includes(appPick) ? 'Also defensible' : 'Defensible here'}: {app.accepted.filter((a) => a !== appPick).map((a) => APP_CHOICES.find((c) => c.key === a)!.label).join(', ') || '—'}.</Text>
                   ) : null}
                   {appIdx < APP_SCENARIOS.length - 1 ? (
                     <Pressable style={styles.nextBtn} onPress={() => { setAppIdx(appIdx + 1); setAppPick(null); }} accessibilityRole="button" accessibilityLabel="Next scenario">
                       <Text style={styles.nextText}>NEXT SCENARIO ›</Text>
                     </Pressable>
                   ) : (
-                    <Text style={styles.score}>Selection round complete. Notice how often more than one class was defensible — the brief decides, not the letter.</Text>
+                    <Text style={styles.score}>Selection round complete. Notice how often more than one class was defensible — the job decides, not the class letter.</Text>
                   )}
                 </Card>
               ) : null}
@@ -500,9 +500,8 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
               {/* ── 4 final system challenge ── */}
               <SectionTitle>4 · FINAL SYSTEM CHALLENGE</SectionTitle>
               <Body>
-                This rig arrives misconfigured. Bring it to a clean output between 50% and 85% of full, within load limits, with
-                no thermal or protection faults and correct connections. The amplifier is rated 4 Ω per channel in stereo and
-                8 Ω bridged. Score it as often as you like — every failing dimension tells you what to change.
+                This rig arrives misconfigured. Bring it to a clean output between 50% and 85% of full, within load limits, with correct connections and no thermal or protection faults. The amplifier needs a load of at least 4 Ω per channel in stereo and
+                8 Ω bridged. Score it as often as you like — every area that fails tells you what to change.
               </Body>
               <Text style={styles.note}>SOURCE, MIXER and AMP IN are the faders below the display; mode, supply, load and ventilation are under SETUP.</Text>
               <FaultBanner primary={challenge.rig.primary} secondary={challenge.rig.secondary} />
@@ -512,7 +511,7 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
               {chSubmitted ? (
                 <Card tone="accent">
                   <Text style={[styles.verdict, { color: challenge.passed === 6 ? colors.green : colors.gold }]}>
-                    {challenge.passed === 6 ? 'EVERY DIMENSION PASSES — SYSTEM READY' : `${6 - challenge.passed} DIMENSION${6 - challenge.passed === 1 ? ' STILL FAILS' : 'S STILL FAIL'}`}
+                    {challenge.passed === 6 ? 'EVERY AREA PASSES — SYSTEM READY' : `${6 - challenge.passed} AREA${6 - challenge.passed === 1 ? ' STILL FAILS' : 'S STILL FAIL'}`}
                   </Text>
                   {(Object.keys(challenge.dims) as Dim[]).map((d) => (
                     <View key={d} style={styles.dimRow}>
@@ -590,7 +589,7 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
                 <Card>
                   <Text style={[styles.bigScore, { color: finalPct >= FINAL_STRONG_PCT ? colors.green : colors.gold }]}>{finalPct}%</Text>
                   <Body>
-                    {finalPct >= 90 ? 'Outstanding work.' : finalPct >= FINAL_STRONG_PCT ? 'Strong round.' : finalPct >= 50 ? 'Good progress.' : 'You’re building the picture.'}{' '}
+                    {finalPct >= 90 ? 'Outstanding work.' : finalPct >= FINAL_STRONG_PCT ? 'Strong round.' : finalPct >= 50 ? 'Good progress.' : 'Keep going.'}{' '}
                     {finalRight} correct, {finalItems.length - finalRight} missed.
                   </Body>
                   <Pressable style={styles.nextBtn} onPress={retakeFinal} accessibilityRole="button" accessibilityLabel="Retake with a different set">
@@ -624,8 +623,8 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
                 {summary.review.length === 0 ? (
                   <Text style={styles.sumSmall}>
                     {notKept
-                      ? `Answers from the other modules are not kept here, so none are listed${finalSubmitted ? '. The final you just took was clean' : ''}.`
-                      : `Nothing flagged — every module check you answered was right on the first pick${finalSubmitted ? ', and the final was clean' : ''}.`}
+                      ? `Answers from the other modules are not kept here, so none are listed${finalSubmitted ? '. You got every answer right on the final you just took' : ''}.`
+                      : `Nothing flagged — every module check you answered was right on the first pick${finalSubmitted ? ', and you got every answer right on the final' : ''}.`}
                   </Text>
                 ) : null}
                 {summary.review.map((r) => (

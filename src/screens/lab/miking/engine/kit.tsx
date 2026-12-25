@@ -85,7 +85,7 @@ export function MikingScenarioCard({ s, onAnswered, answered }: { s: Pickable; o
   // A miss survives a page change (owner ruling 2026-10-14, #19): see firstTryMemo.
   const firstWrong = useRef(firstTryMissed(s.id));
   const correct = picked === s.correct;
-  const whyOf = (o: string) => s.why?.[o] ?? 'Not the best fit here. Choose again.';
+  const whyOf = (o: string) => s.why?.[o] ?? 'Not the best fit here.';
   return (
     <Card tone="accent">
       <Text style={styles.q}>{s.prompt}</Text>

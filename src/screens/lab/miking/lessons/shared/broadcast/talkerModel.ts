@@ -62,7 +62,7 @@ export function deskArm(id: string, label: string, grip: Vec3, deskTopY: number,
   const vs = variants ? { variants } : {};
   return {
     rim: { id, label, c: grip, axis: { x: 0, y: -1, z: 0 }, r: 0, types, ...vs },
-    part: { id: `${id}.post`, label: 'the arm’s desk clamp', short: 'arm clamp', role: 'The spring arm’s clamp on the desk edge and its post: secured within its load rating, the cable with slack through the arm’s travel.', solid: { kind: 'capsule', a: { x: grip.x, y: grip.y + 20, z: grip.z }, b: { x: grip.x, y: deskTopY - 4, z: grip.z }, r: 16 }, prov: ill(`the clamp’s place and the ${DESK_ARM.post.mm} mm post: drawing defaults`), ...vs },
+    part: { id: `${id}.post`, label: 'the arm’s desk clamp', short: 'arm clamp', role: 'The spring arm’s clamp on the desk edge, and its post. Keep it secure and within its load rating, and leave the cable enough slack for the arm’s full travel.', solid: { kind: 'capsule', a: { x: grip.x, y: grip.y + 20, z: grip.z }, b: { x: grip.x, y: deskTopY - 4, z: grip.z }, r: 16 }, prov: ill(`the clamp’s place and the ${DESK_ARM.post.mm} mm post: drawing defaults`), ...vs },
   };
 }
 

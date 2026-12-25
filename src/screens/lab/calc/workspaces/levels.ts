@@ -45,22 +45,22 @@ const WS_LEVEL: Workspace = {
   tagline: 'dBu · dBV · voltage · amplitude & power ratios',
   section: 'levels',
   intro:
-    'The translator between the meter and the wire. Convert professional (dBu) and consumer ' +
-    '(dBV) levels to real voltages and back, and turn any linear ratio into decibels — with the ' +
-    'amplitude-vs-power distinction spelled out every single time, because that is where nearly ' +
-    'every dB mistake is born.',
+    'This workspace links the level on a meter to the voltage in the cable. Convert professional (dBu) and consumer ' +
+    '(dBV) levels to real voltages and back, and turn any linear ratio into decibels. ' +
+    'Amplitude and power ratios are always kept apart here, because mixing them up causes ' +
+    'many dB mistakes.',
   whyItMatters:
-    'Gain staging is arithmetic in dB but physics in volts. Knowing that +4 dBu is 1.228 V while ' +
+    'You plan gain staging in dB, but the gear works in volts. Knowing that +4 dBu is 1.228 V while ' +
     '−10 dBV is 0.316 V explains the ~12 dB gap between pro and consumer gear, why an interface ' +
     'input clips, and what a "+6 dB" fader move actually does to the signal (doubles voltage, ' +
-    'quadruples power). Every patchbay, DI box, and interface spec sheet speaks this language.',
+    'quadruples power). Spec sheets for patchbays, DI boxes, and interfaces all use these units.',
   example:
     'A console outputs +4 dBu: V = 0.7746 × 10^(4/20) ≈ 1.228 V. A consumer device expects ' +
     '−10 dBV ≈ 0.316 V. The real level gap is 20·log10(1.228/0.316) ≈ 11.8 dB — the famous ' +
-    '"about 12 dB" difference between pro and consumer line level, and why plugging one into ' +
-    'the other without matching makes it sound too hot or too weak.',
+    '"about 12 dB" difference between pro and consumer line level. That gap is why plugging one into ' +
+    'the other without matching the levels gives a signal that is too hot or too weak.',
   mistakes: [
-    'Using 10·log10 on a voltage ratio (or 20·log10 on a power ratio) — amplitude quantities use 20, power quantities use 10. The same dB result describes both only when the load stays the same, because power goes as voltage squared.',
+    'Using 10·log10 on a voltage ratio (or 20·log10 on a power ratio) — amplitude quantities use 20, power quantities use 10. The voltage ratio and the power ratio give the same dB figure only when the load stays the same, because power depends on the load as well as on the voltage.',
     'Treating dBu and dBV as interchangeable — they differ by a fixed 2.22 dB (dBu reads higher for the same voltage) because their references differ: 0.7746 V vs 1 V.',
     'Reading "−10 dBV" as "−10 dBu" on a spec sheet makes the gap to +4 dBu look like 14 dB — it is really ≈ 11.8 dB.',
     'Expecting +3 dB to sound twice as loud — it is double the POWER, a small but clearly audible step; to sound twice as loud takes about +10 dB.',
@@ -70,8 +70,8 @@ const WS_LEVEL: Workspace = {
   warnings:
     'dBFS CANNOT be converted to dBu or dBV here: the mapping depends entirely on the ' +
     'converter’s alignment reference (e.g. −18 dBFS = +4 dBu is one common calibration, not a ' +
-    'law), so this tool deliberately refuses to pretend otherwise. Likewise dBm is POWER ' +
-    'referenced (1 mW) and needs the load impedance to become a voltage, so this tool does not ' +
+    'law), so this tool does not offer that conversion. dBm is referenced ' +
+    'to POWER (1 mW). Turning it into a voltage needs the load impedance, so this tool does not ' +
     'convert it either.',
   glossary: ['Decibel', 'dBu', 'dBV', 'dBFS', 'Gain', 'Voltage'],
   fields: [
@@ -94,7 +94,7 @@ const WS_LEVEL: Workspace = {
       formula: 'V = 0.7746 · 10^(dBu/20)',
       plainFormula: 'The voltage equals 0.7746 volts times ten raised to the dBu level over twenty.',
       explain:
-        'dBu is referenced to 0.7746 V RMS (√0.6 V, often rounded to 0.775 V), the professional line-level scale. This undoes the twenty-times-log to recover the actual RMS voltage, and shows the same level in dBV. The divisor is 20 (not 10) because voltage is an amplitude quantity.',
+        'dBu is referenced to 0.7746 V RMS (√0.6 V, often rounded to 0.775 V), the professional line-level scale. This undoes the twenty-times-log formula to recover the actual RMS voltage, and shows the same level in dBV. The divisor is 20 (not 10) because voltage is an amplitude quantity.',
       keySymbols: ['·', 'x²'],
       refuse: (v) => tooFarFromRef(n(v.dbu), 20, 'a voltage'),
       compute: (v) => {
@@ -138,7 +138,7 @@ const WS_LEVEL: Workspace = {
       formula: 'V = 10^(dBV/20)',
       plainFormula: 'The voltage equals ten raised to the dBV level over twenty.',
       explain:
-        'dBV is referenced to exactly 1 V RMS — the consumer line-level scale — so the reference divides away and the voltage is simply ten to the level over twenty. It also shows the same level in dBu.',
+        'dBV is referenced to exactly 1 V RMS — the consumer line-level scale — so multiplying by the reference changes nothing, and the voltage is simply ten raised to the level over twenty. It also shows the same level in dBu.',
       keySymbols: ['x²'],
       refuse: (v) => tooFarFromRef(n(v.dbv), 20, 'a voltage'),
       compute: (v) => {
@@ -151,7 +151,7 @@ const WS_LEVEL: Workspace = {
       steps: (v) => {
         const d = n(v.dbv);
         return [
-          `dBV is referenced to exactly 1 V RMS, so the reference divides away.`,
+          `dBV is referenced to exactly 1 V RMS, so multiplying by the reference changes nothing.`,
           `V = 10^(${fmt(d)}/20) = ${fmt(Math.pow(10, d / 20))} V RMS.`,
         ];
       },
@@ -182,7 +182,7 @@ const WS_LEVEL: Workspace = {
       plainFormula:
         'A dBV reading equals the dBu reading minus 2.218; a dBu reading equals the dBV reading plus 2.218.',
       explain:
-        'The two scales measure the same voltage against different references — dBu against 0.7746 V, dBV against 1 V — so they differ by a fixed 2.218 dB (dBu always reads higher). Converting between them is a single addition.',
+        'The two scales measure the same voltage against different references — dBu against 0.7746 V, dBV against 1 V — so they differ by a fixed 2.218 dB (dBu always reads higher). Converting between them is a single addition or subtraction.',
       keySymbols: ['−', '·'],
       note: 'The offset is fixed: 20·log10(0.7746 V ÷ 1 V) ≈ −2.218 dB. The same voltage always reads 2.218 dB HIGHER in dBu.',
       // The same level the Voltage-from-dBu card refuses is refused here too.
@@ -198,7 +198,7 @@ const WS_LEVEL: Workspace = {
         const x = n(v.dbx);
         return [
           `The two scales measure the same voltage against different references: dBu against 0.7746 V, dBV against 1 V.`,
-          `Offset = 20 × log10(0.7746 ÷ 1) = ${fmt(DBU_DBV_OFFSET)} dB — a constant, so converting is one addition.`,
+          `Offset = 20 × log10(0.7746 ÷ 1) = ${fmt(DBU_DBV_OFFSET)} dB — a constant, so converting is one addition or subtraction.`,
           // Fixed 3 decimals (audit R2, 2026-10-23): 4 figures printed
           // "4000000 + (-2.218) = 4000000" — an addition that changed nothing.
           `${dec3(x)} dBu = ${dec3(x)} − ${dec3(-DBU_DBV_OFFSET)} = ${dec3(x + DBU_DBV_OFFSET)} dBV; ${dec3(x)} dBV = ${dec3(x)} + ${dec3(-DBU_DBV_OFFSET)} = ${dec3(x - DBU_DBV_OFFSET)} dBu.`,
@@ -212,16 +212,16 @@ const WS_LEVEL: Workspace = {
       formula: 'dB = 20 · log10(ratio)',
       plainFormula: 'The level change in dB equals twenty times the base-ten log of the amplitude ratio.',
       explain:
-        'Amplitude quantities — voltage, sound pressure, fader gain — use the 20 multiplier. Power goes as amplitude squared, and squaring inside a log doubles it, which is the whole reason amplitudes use 20 where power uses 10. Doubling voltage is +6 dB.',
+        'Amplitude quantities — voltage, sound pressure, fader gain — use the 20 multiplier. Power rises with the square of the amplitude, and squaring inside a log doubles it, which is the whole reason amplitudes use 20 where power uses 10. Doubling voltage is +6 dB.',
       keySymbols: ['·', 'log₁₀'],
       note: 'Amplitude quantities — voltage, sound pressure, fader gain — use the 20 multiplier.',
       compute: (v) => [{ label: 'LEVEL CHANGE', value: 20 * log10(n(v.ampRatio)), quantity: 'db', meaning: 'db:change' }],
       steps: (v) => {
         const r = n(v.ampRatio);
         return [
-          `Voltage is an AMPLITUDE. Power goes as amplitude SQUARED (P = V²/Z), and squaring inside a log doubles it — that is the entire reason amplitude uses 20 where power uses 10.`,
+          `Voltage is an AMPLITUDE. Power rises with the SQUARE of the amplitude (P = V²/Z), and squaring inside a log doubles it — that is the entire reason amplitude uses 20 where power uses 10.`,
           `dB = 20 × log10(${fmt(r)}) = ${fmt(20 * log10(r))} dB.`,
-          `Sanity anchor: ×2 in voltage = +6.02 dB; the same ×2 in POWER would be only +3.01 dB.`,
+          `Quick check: ×2 in voltage = +6.02 dB; the same ×2 in POWER would be only +3.01 dB.`,
         ];
       },
     },
@@ -343,23 +343,23 @@ const WS_OHMS: Workspace = {
   tagline: 'Ohm’s law + power for speaker & amp circuits',
   section: 'speakers',
   intro:
-    'The four electrical quantities of every amp-to-speaker connection, each solvable from any ' +
-    'two of the others: P = V²/Z = V·I = I²·Z. Plus the RMS · peak · peak-to-peak triangle, ' +
-    'because every one of these formulas assumes RMS and a scope trace is read in peaks.',
+    'This tool covers the four electrical quantities of every amp-to-speaker connection. You can find each one from any ' +
+    'two of the others: P = V²/Z = V·I = I²·Z. The tool also converts between RMS, peak, and peak-to-peak voltage, ' +
+    'because every one of these formulas assumes RMS, but an oscilloscope shows you peaks.',
   whyItMatters:
-    'This is how you size an amplifier, check whether a cable run or a load will cook, and read ' +
-    'a spec sheet honestly. "100 W into 8 Ω" is really a statement about ~28 V RMS and ~3.5 A — ' +
-    'and knowing that a 4 Ω load draws double the current from the same voltage is the ' +
-    'difference between a loud show and a thermal shutdown.',
+    'This is how you size an amplifier, check whether a cable run or a load will overheat, and read ' +
+    'a spec sheet correctly. "100 W into 8 Ω" really means about 28 V RMS and about 3.5 A. ' +
+    'A 4 Ω load draws double the current from the same voltage. Knowing that can save ' +
+    'a loud show from a thermal shutdown.',
   example:
     'Delivering 100 W into an 8 Ω speaker: V = √(P·Z) = √800 ≈ 28.3 V RMS, and the current is ' +
-    'I = P/V = 100 ÷ 28.3 ≈ 3.54 A. On a scope that RMS sine shows as a 40 V peak (28.3 × √2), ' +
-    '80 V peak-to-peak — the amp’s rails must clear it with headroom to spare.',
+    'I = P/V = 100 ÷ 28.3 ≈ 3.54 A. On an oscilloscope, that sine wave shows a 40 V peak (28.3 × √2), or ' +
+    '80 V peak-to-peak. The amp’s supply rails (the voltages that power its output) must cover that full swing with headroom to spare.',
   mistakes: [
     'Plugging PEAK voltage into the RMS formulas — a 40 V-peak sine is 28.3 V RMS; using 40 doubles your computed power.',
     'Treating a speaker’s "8 Ω nominal" as a constant — real impedance swings with frequency. It often dips below the nominal figure, and on some speakers it falls close to half of it.',
     'Doubling amplifier power and expecting double loudness — ×2 power is +3 dB, a small but clearly audible step; perceived doubling needs about ten times the power.',
-    'Halving the load (8 Ω → 4 Ω) without checking the amp — same voltage into half the impedance means DOUBLE the current and double the power demand.',
+    'Halving the load (from 8 Ω to 4 Ω) without checking the amp — same voltage into half the impedance means DOUBLE the current and double the power demand.',
     'Mixing RMS voltage with peak current (or vice versa) in P = V·I — both must be RMS for average power.',
   ],
   warnings:
@@ -381,7 +381,7 @@ const WS_OHMS: Workspace = {
       formula: 'P = V² / Z',
       plainFormula: 'The power equals the voltage squared divided by the impedance.',
       explain:
-        'One form of the power law for an amp-to-speaker circuit: it finds the power dissipated from the RMS voltage across the load and its impedance, along with the current that flows. All these formulas assume RMS voltage.',
+        'One form of the power law for an amp-to-speaker circuit: it uses the RMS voltage across the load and the load’s impedance to find the power dissipated and the current that flows. All these formulas assume RMS voltage.',
       keySymbols: ['x²', '/', 'Z'],
       compute: (v) => {
         const V = n(v.vrms);
@@ -408,7 +408,7 @@ const WS_OHMS: Workspace = {
       plainFormula:
         'The RMS voltage equals the peak voltage over root two; the power equals that RMS voltage squared over the impedance.',
       explain:
-        'An oscilloscope shows PEAK volts, but every power formula needs RMS. This converts peak to RMS first (÷√2 for a sine), then computes power. Skipping the conversion gives a result exactly 2× too high, the classic amplifier-power mistake, because power goes as voltage squared and (√2)² is 2.',
+        'An oscilloscope shows PEAK volts, but every power formula needs RMS. This converts peak to RMS first (÷√2 for a sine), then computes power. Skipping the conversion gives a result exactly 2× too high, the classic amplifier-power mistake, because power rises with the square of the voltage, and (√2)² is 2.',
       keySymbols: ['√', '/', '·', 'x²', 'Z'],
       note: 'Sine-wave assumption. Reading a scope gives PEAK volts — you MUST convert to RMS before the power formula, or the answer is 2× too high.',
       compute: (v) => {
@@ -431,7 +431,7 @@ const WS_OHMS: Workspace = {
         return [
           `A scope reads the crest (PEAK) voltage; power formulas need RMS, so convert first: Vrms = ${fmt(pk)} ÷ √2 = ${fmt(rms)} V.`,
           `P = Vrms² ÷ Z = ${fmt(rms)}² ÷ ${fmt(Z)} = ${fmt(rms * rms)} ÷ ${fmt(Z)} = ${fmt((rms * rms) / Z)} W average.`,
-          `Skipping the ÷√2 (using ${fmt(pk)} V directly) would give ${fmt((pk * pk) / Z)} W — double the truth, because power goes as voltage SQUARED and (√2)² = 2.`,
+          `Skipping the ÷√2 (using ${fmt(pk)} V directly) would give ${fmt((pk * pk) / Z)} W — double the true power, because power rises with the SQUARE of the voltage, and (√2)² = 2.`,
         ];
       },
     },
@@ -442,7 +442,7 @@ const WS_OHMS: Workspace = {
       formula: 'V = √(P · Z)',
       plainFormula: 'The voltage equals the square root of the power times the impedance.',
       explain:
-        'Rearranges the power law to find the RMS voltage that delivers a target power into a load, plus the current. “100 W into 8 Ω” is really a statement about ~28 V RMS and ~3.5 A.',
+        'Rearranges the power law to find the RMS voltage that delivers a target power into a load, plus the current. “100 W into 8 Ω” really means about 28 V RMS and about 3.5 A.',
       keySymbols: ['√', '·', 'Z'],
       compute: (v) => {
         const P = n(v.p);
@@ -470,7 +470,7 @@ const WS_OHMS: Workspace = {
       formula: 'I = P / V',
       plainFormula: 'The current equals the power divided by the voltage.',
       explain:
-        'Rearranges P = V·I for the current an amplifier and speaker cable must actually carry. Halving the load impedance at the same voltage doubles this current — the path to a thermal shutdown if the amp can’t supply it.',
+        'Rearranges P = V·I for the current an amplifier and speaker cable must actually carry. Halving the load impedance at the same voltage doubles this current. An amp that is not built to supply that much can overheat and shut down.',
       keySymbols: ['/'],
       compute: (v) => [{ label: 'CURRENT', value: n(v.p) / n(v.vrms), quantity: 'current', meaning: 'current:load' }],
       steps: (v) => {
@@ -509,9 +509,9 @@ const WS_OHMS: Workspace = {
       plainFormula:
         'The peak voltage equals the RMS voltage times root two; the peak-to-peak voltage is twice the peak.',
       explain:
-        'A sine’s crest is √2 (about 1.414) times its RMS value, and the peak-to-peak swing is twice that — the full excursion an amplifier’s rails must clear with headroom to spare. Sine waves only; music has a higher crest factor.',
+        'A sine’s crest is √2 (about 1.414) times its RMS value, and the peak-to-peak swing is twice that — the full voltage swing the amplifier must be able to deliver, with headroom to spare. This is for sine waves only; music has a higher crest factor (its peaks stand further above its RMS value).',
       keySymbols: ['·', '√'],
-      note: 'Sine waves only — music and noise have higher crest factors.',
+      note: 'Sine waves only — music and noise have higher crest factors (peaks further above the RMS value).',
       compute: (v) => {
         const V = n(v.vrms);
         const pk = V * Math.SQRT2;
@@ -525,7 +525,7 @@ const WS_OHMS: Workspace = {
         const pk = V * Math.SQRT2;
         return [
           `A sine’s crest is √2 ≈ 1.414 times its RMS value.`,
-          `Vpeak = ${fmt(V)} × 1.414 = ${fmt(pk)} V; Vpp = 2 × ${fmt(pk)} = ${fmt(2 * pk)} V — the full swing an amp’s rails must accommodate.`,
+          `Vpeak = ${fmt(V)} × 1.414 = ${fmt(pk)} V; Vpp = 2 × ${fmt(pk)} = ${fmt(2 * pk)} V — the full swing the amp must be able to deliver.`,
         ];
       },
     },
@@ -569,14 +569,14 @@ const WS_ELECTRONICS: Workspace = {
   tagline: 'Series & parallel R · dividers · reactance · RC filters',
   section: 'electronics',
   intro:
-    'These are the handful of passive-circuit calculations audio work keeps reusing: combining resistors, the ' +
-    'voltage divider hiding inside every pad and gain pot, how capacitors and inductors "resist" ' +
+    'These are the few passive-circuit calculations that come up again and again in audio work: combining resistors, the ' +
+    'voltage divider inside every passive pad and volume pot, how capacitors and inductors "resist" ' +
     'differently at different frequencies, and the RC corner that sets a filter’s cutoff.',
   whyItMatters:
-    'A passive attenuator IS a voltage divider; a crossover IS reactance doing frequency-' +
-    'dependent voltage division; a coupling cap and the next stage’s input impedance form an ' +
+    'A passive attenuator IS a voltage divider; a passive crossover uses reactance (frequency-' +
+    'dependent opposition to AC) to split the signal; a coupling cap and the next stage’s input impedance form an ' +
     'unintended high-pass filter. These numbers explain why a passive DI ' +
-    'loads a pickup, why long cable + high output impedance dulls the top end, and what the ' +
+    'loads a pickup, why a long cable and a high output impedance together dull the top end, and what the ' +
     '"−3 dB point" on a spec sheet physically is.',
   example:
     'A low-impedance source (an output of a few ohms) feeding a divider of R1 = 10 kΩ over ' +
@@ -587,14 +587,14 @@ const WS_ELECTRONICS: Workspace = {
   mistakes: [
     'Expecting parallel resistors to add — the combined value is always LESS than the smallest branch (two 8 Ω speakers in parallel are 4 Ω, not 16 Ω).',
     'Trusting the unloaded divider formula when the next stage’s input impedance is comparable to R2 — the load sits in parallel with R2 and pulls the output lower.',
-    'Mixing µF and farads (or mH and henries) in reactance formulas — 1 µF is 0.000001 F; slipping a factor of a million is the classic reactance blunder.',
-    'Forgetting reactance is frequency-dependent — the same capacitor can be nearly a wire at 20 kHz and nearly open at 20 Hz; quoting one Xc without its frequency is meaningless.',
+    'Mixing µF and farads (or mH and henries) in reactance formulas — 1 µF is 0.000001 F; being off by a factor of a million is the classic reactance blunder.',
+    'Forgetting reactance is frequency-dependent — the same capacitor can be nearly a wire at 20 kHz and nearly open at 20 Hz; quoting one reactance figure without its frequency is meaningless.',
     'Reading the RC cutoff as a brick wall — fc is only the −3 dB point; a first-order filter still passes plenty just beyond it, rolling off at a gentle 6 dB per octave.',
   ],
   warnings:
     'Ideal-component teaching math: real resistors have tolerance, capacitors have ESR (equivalent series resistance) and ' +
     'leakage, inductors have winding resistance, and the divider result assumes NO load on the ' +
-    'output. Fine for audio design intuition; not a substitute for a circuit simulator.',
+    'output. The results are good for learning how a circuit behaves, but they do not replace a circuit simulator.',
   glossary: ['Resistance', 'Impedance', 'Capacitor', 'Inductor', 'Voltage divider', 'Cutoff frequency', 'Reactance'],
   fields: [
     { key: 'rlist', name: 'RESISTORS (Ω, comma-separated)', quantity: 'list', nonNegative: true, placeholder: '8, 8, 16', help: 'The resistor (or speaker) values to combine, in ohms, separated by commas. Leave out thousands commas: write 1000, 4700.' },
@@ -711,7 +711,7 @@ const WS_ELECTRONICS: Workspace = {
       plainFormula:
         'The capacitive reactance equals one divided by two pi times the frequency times the capacitance.',
       explain:
-        'How much a capacitor “resists” AC at a frequency. Reactance falls as frequency rises, so a capacitor passes highs and blocks lows — the heart of every high-pass and tweeter feed. Reactance is meaningless without its frequency.',
+        'How much a capacitor “resists” AC at a frequency. Reactance falls as frequency rises, so a capacitor passes highs and blocks lows. That is why capacitors are used in high-pass filters and to feed tweeters. Reactance is meaningless without its frequency.',
       keySymbols: ['/', 'π', '·', 'f'],
       note: 'C entered in µF; converted to farads (×10⁻⁶) before computing.',
       compute: (v) => {
@@ -725,7 +725,7 @@ const WS_ELECTRONICS: Workspace = {
         return [
           `Convert to base units first: ${fmt(uf)} µF = ${fmt(C)} F.`,
           `Xc = 1 ÷ (2π × ${fmt(f)} × ${fmt(C)}) = ${fmt(1 / (TWO_PI * f * C))} Ω.`,
-          `Reactance FALLS as frequency rises — capacitors pass highs and block lows, the heart of every high-pass and tweeter feed.`,
+          `Reactance FALLS as frequency rises — capacitors pass highs and block lows, which is why they are used in high-pass filters and to feed tweeters.`,
         ];
       },
     },
@@ -831,24 +831,24 @@ const WS_QBW: Workspace = {
   tagline: 'Filter width — Q, Hz, octaves, and where the edges really sit',
   section: 'filters',
   intro:
-    'What a filter’s Q knob actually means: the ratio of center frequency to bandwidth, the ' +
-    'exact −3 dB edge frequencies (which are GEOMETRIC around the center, not symmetric in hertz), and ' +
-    'the translation to octave widths that EQ plots are drawn in.',
+    'This tool shows what a filter’s Q knob actually means: the ratio of center frequency to bandwidth. It also gives the ' +
+    'exact −3 dB edge frequencies (set at equal RATIOS above and below the center, not equal distances in hertz) and ' +
+    'the width in octaves, which matches how wide the band looks on an EQ plot.',
   whyItMatters:
-    'Every parametric EQ move is a bet about width. Knowing that Q 1.41 ≈ one octave, that the ' +
+    'Every parametric EQ move is also a choice of width. It helps to know that Q 1.41 ≈ one octave, that the ' +
     'edges of a band sit at fc·(√(1+1/4Q²) ± 1/2Q) rather than fc ± BW/2, and how far a bell ' +
-    'audibly reaches, is what separates surgical feedback control from accidentally hollowing ' +
+    'audibly reaches. Then a cut meant to stop feedback stays narrow and does not accidentally hollow ' +
     'out a vocal.',
   example:
     'A bell at fc = 1 kHz with Q = 1.41: BW = 1000 ÷ 1.41 ≈ 709 Hz, and the exact edges land ' +
-    'at ≈ 707 Hz and ≈ 1.41 kHz — a hair over one octave wide (log2(1415/707) ≈ 1.0). Note the ' +
-    'edges are NOT 1000 ± 354: they are placed so that f1 × f2 = fc², keeping the band symmetric ' +
+    'at ≈ 706 Hz and ≈ 1.416 kHz — a hair over one octave wide (log2(1415.6/706.4) ≈ 1.003). Note the ' +
+    'edges are NOT 1000 ± 355: they are placed so that f1 × f2 = fc², keeping the band symmetric ' +
     'on a logarithmic (musical) axis.',
   mistakes: [
     'Placing the edges at fc ± BW/2 — the true −3 dB edges are geometric (f1·f2 = fc²), so the band extends further in Hz above center than below.',
     'Comparing Q numbers across EQ brands as if they were standardized — some derive Q from different bandwidth definitions (or change width with gain), so Q 2 on one unit is not Q 2 on another.',
     'Using a narrow-Q cut to fix a broad tonal problem — a wide resonance needs a wide filter; stacking narrow notches just makes the response lumpy.',
-    'Assuming the filter stops mattering outside f1–f2 — on a bell, these edges are the −3 dB points of the matching bandpass shape, not points 3 dB below the bell’s peak. A big boost can still be most of its height at the edges, so at high gains the audible reach goes well past them.',
+    'Assuming the filter stops mattering outside f1–f2 — on a bell, these edges are the −3 dB points of the matching bandpass shape, not points 3 dB below the bell’s peak. At the edges a big boost still has most of its height, so at high gains the audible reach goes well past them.',
     'Confusing constant-Q with proportional-Q behavior (width that stays fixed vs. width that narrows as you boost or cut more) when copying settings between plugins — the same numbers can produce different curves.',
   ],
   warnings:
@@ -874,9 +874,9 @@ const WS_QBW: Workspace = {
       plainFormula:
         'The center frequency equals the square root of the two frequencies multiplied together — their geometric mean.',
       explain:
-        'Frequency is heard logarithmically, so the musical middle of two tones is their geometric mean, not their arithmetic average. The center of 100 Hz and 400 Hz is 200 Hz — one octave from each — not 250. It’s why parametric edges are geometric and 1/3-octave bands are spaced by a constant ratio.',
+        'Frequency is heard logarithmically, so the musical middle of two frequencies is their geometric mean, not their arithmetic average. The center of 100 Hz and 400 Hz is 200 Hz — one octave from each — not 250. That is why the band edges of a parametric EQ are geometric and 1/3-octave bands are spaced by a constant ratio.',
       keySymbols: ['f', '√', '·', 'x₁'],
-      note: 'Frequency is heard logarithmically, so the musical middle of two tones is their geometric mean, not their arithmetic average.',
+      note: 'Frequency is heard logarithmically, so the musical middle of two frequencies is their geometric mean, not their arithmetic average.',
       compute: (v) => {
         const a = Math.min(n(v.flo), n(v.fhi));
         const b = Math.max(n(v.flo), n(v.fhi));
@@ -905,7 +905,7 @@ const WS_QBW: Workspace = {
             ? `Both frequencies are ${fmt(a)} Hz, so the plain average and the geometric center are the same.`
             : `The plain average would be (${fmt(a)} + ${fmt(b)}) ÷ 2 = ${fmt((a + b) / 2)} Hz — but that sits above the musical middle, toward the higher frequency.`,
           `Example: the musical center of 100 Hz and 400 Hz is 200 Hz (one octave up from 100, one octave down from 400), not 250 Hz.`,
-          `That is why parametric edges are geometric around fc, and why 1/3-octave bands are spaced by a constant RATIO, not a constant number of Hz.`,
+          `That is why the band edges of a parametric EQ are geometric around fc, and why 1/3-octave bands are spaced by a constant RATIO, not a constant number of Hz.`,
         ];
       },
     },
@@ -951,7 +951,7 @@ const WS_QBW: Workspace = {
       formula: 'Q = fc / BW',
       plainFormula: 'The Q equals the center frequency divided by the bandwidth.',
       explain:
-        'The reverse: Q is simply the ratio of center frequency to bandwidth — a wider band is a lower Q. It also places the geometric −3 dB edges, which sit around the center rather than symmetrically in hertz.',
+        'The reverse: Q is simply the ratio of center frequency to bandwidth — a wider band is a lower Q. It also places the geometric −3 dB edges, which sit at equal ratios above and below the center, not at equal distances in hertz.',
       keySymbols: ['Q', '/'],
       compute: (v) => {
         const fc = n(v.fc);
@@ -982,7 +982,7 @@ const WS_QBW: Workspace = {
       plainFormula:
         'The width in octaves equals the base-two log of the ratio of the upper edge to the lower edge.',
       explain:
-        'Turns a Q into a width in octaves — the units EQ plots are drawn in. Octave width depends only on the edge ratio, so the center frequency cancels out entirely: Q 1.41 is about one octave everywhere.',
+        'Turns a Q into a width in octaves, which matches how wide the band looks on an EQ plot. Octave width depends only on the edge ratio, so the center frequency cancels out entirely: Q 1.41 is about one octave everywhere.',
       keySymbols: ['/', 'x₁'],
       refuse: (v) => refuseQ(n(v.q)),
       compute: (v) => {
@@ -1011,7 +1011,7 @@ const WS_QBW: Workspace = {
       plainFormula:
         'The Q equals the square root of two raised to the octave width, divided by one less than two raised to that width.',
       explain:
-        'The reverse: the Q for a target octave width. It raises two to the octave count (the edge ratio), then combines it into Q. Handy anchors: one octave is Q ≈ 1.41, one-third octave Q ≈ 4.32, two octaves Q ≈ 0.67.',
+        'The reverse: the Q for a target octave width. It raises two to the octave count to get the edge ratio, then works out Q from that ratio. Handy values to remember: one octave is Q ≈ 1.41, one-third octave Q ≈ 4.32, two octaves Q ≈ 0.67.',
       keySymbols: ['√', 'x²', '/', '−'],
       // 2^N overflows past ~1024 octaves (audit R2, 2026-10-23): the generic
       // "check for zeros" error named the wrong cause.
@@ -1031,7 +1031,7 @@ const WS_QBW: Workspace = {
         return [
           `First raise 2 to the octave width: 2^${fmt(N)} = ${fmtNotWhole(pw)} — the ratio between the band edges.`,
           `Q = √(2^N) ÷ (2^N − 1) = √${fmtNotWhole(pw)} ÷ ${fmt(pw - 1)} = ${fmtNotWhole(Math.sqrt(pw))} ÷ ${fmt(pw - 1)} = ${fmt(q)}.`,
-          `Handy anchors: 1 octave → Q ≈ 1.41; 1/3 octave → Q ≈ 4.32; 2 octaves → Q ≈ 0.67.`,
+          `Handy values to remember: 1 octave is Q ≈ 1.41; 1/3 octave is Q ≈ 4.32; 2 octaves is Q ≈ 0.67.`,
         ];
       },
     },
@@ -1043,7 +1043,7 @@ const WS_QBW: Workspace = {
       plainFormula:
         'The affected range runs from the lower edge to the upper edge set by the center frequency and Q; the audible reach widens as the absolute gain grows.',
       explain:
-        'The −3 dB edges describe the bandpass shape, but a bell’s audible footprint grows with gain — the skirts approach flat only gradually. When sweeping for a problem frequency, listen past the calculated edges before deciding the filter is missing it.',
+        'The −3 dB edges describe the bandpass shape, but a bell’s audible footprint grows with gain, because its sloping sides (the skirts) flatten out only gradually. When sweeping for a problem frequency, listen past the calculated edges before deciding the filter is missing it.',
       keySymbols: ['| |', 'x₁'],
       note: 'The −3 dB edges describe the bandpass shape; a bell’s AUDIBLE footprint grows with gain.',
       refuse: (v) => refuseQ(n(v.q)),
@@ -1063,11 +1063,11 @@ const WS_QBW: Workspace = {
             text:
               g === 0
                 ? `At 0 dB of gain the bell is flat — it changes nothing, inside or beyond ${fmt(f1)}–${fmt(f2)} Hz. ` +
-                  `The edges show where a boost or cut at this Q would put its −3 dB points.`
+                  `The edges show how wide a boost or cut at this Q would be.`
                 : `The band edges mark the −3 dB points of the shape, but a ${g >= 0 ? 'boost' : 'cut'} of ${fmt(Math.abs(g))} dB ` +
-                  `is still audibly shifting energy beyond ${fmt(f1)}–${fmt(f2)} Hz — ` +
-                  `the skirts of the bell only approach flat gradually, and the higher the gain, the further past ` +
-                  `the −3 dB points the audible influence extends.`,
+                  `still changes the level beyond ${fmt(f1)}–${fmt(f2)} Hz. ` +
+                  `The sides of the bell flatten out only gradually, and the bigger the boost or cut, the further past ` +
+                  `the −3 dB points you can hear it.`,
           },
         ];
       },
@@ -1077,10 +1077,10 @@ const WS_QBW: Workspace = {
         const g = n(v.gain);
         const { f1, f2 } = bandEdges(fc, q);
         return [
-          `Edges from fc and Q: f₁ = ${fmt(f1)} Hz, f₂ = ${fmt(f2)} Hz (${fmt(log2(f2 / f1))} octaves wide, f₁·f₂ = fc²).`,
+          `Edges from fc and Q: f₁ = ${fmt(f1)} Hz, f₂ = ${fmt(f2)} Hz (width in octaves: ${fmt(log2(f2 / f1))}; f₁·f₂ = fc²).`,
           g === 0
             ? `At 0 dB of gain the bell does nothing — set a boost or cut before listening for its reach.`
-            : `At ${fmt(g)} dB of ${g >= 0 ? 'boost' : 'cut'}, expect the move to be audible somewhat beyond that range — when sweeping for a problem frequency, listen past the calculated edges before deciding the filter is "missing".`,
+            : `With this ${g >= 0 ? 'boost' : 'cut'} (${fmt(g)} dB), expect the change to be audible somewhat beyond that range. When sweeping for a problem frequency, listen past the calculated edges before deciding the filter is missing it.`,
         ];
       },
     },

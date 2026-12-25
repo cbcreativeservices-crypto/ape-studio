@@ -8,13 +8,14 @@
  *        with a SEND → offering it to the next calculator and a capped account
  *        charged a weekly calculation for it. The MASS-LAW TL BY BAND table
  *        printed the same negative figures. Now: a refusal in words (costs
- *        nothing, feeds no workflow step), and "below the mass law" in the
+ *        nothing, feeds no workflow step), and "outside the mass law" in the
  *        table's affected bands.
  *  H13-2 Compressor "Threshold for a target gain reduction" at a ratio BELOW
  *        1:1 told the learner "At 0.5:1 the compressor makes no gain reduction"
  *        (an expander RAISES the level) and its steps said "At 1:1" for the
  *        0.5 they typed. Now the same NOT A COMPRESSOR RATIO words as the
  *        forward function.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -68,10 +69,10 @@ describe('H13-1 mass-law transmission loss never prints a negative isolation', (
     assert.ok(Math.abs(outs.find((o) => o.label === 'TL ONE OCTAVE UP')!.value! - (want + 20 * Math.log10(2))) < 1e-12);
   });
 
-  it('the band table says "below the mass law" instead of a negative TL', () => {
+  it('the band table says "outside the mass law" instead of a negative TL', () => {
     const rows = tl.table!({ mass: 1, f: 125 }).rows;
     for (const [, cell] of rows) assert.doesNotMatch(cell, /^[−-]\d/, `negative TL in table: ${cell}`);
-    assert.equal(rows[0][1], 'below the mass law'); // 1 × 125 < 224
+    assert.equal(rows[0][1], 'outside the mass law'); // 1 × 125 < 224
     assert.match(rows[1][1], /^\d/); // 1 × 250 > 224 → a real figure
   });
 });

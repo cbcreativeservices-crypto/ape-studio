@@ -53,15 +53,15 @@ export type SpTemplateId = 'blank' | 'solo' | 'duo' | 'four-piece' | 'playback' 
  *  stage completes the lab, through the GUIDED TASK's five steps (spReview
  *  `spGuidedSteps`). This line takes the place of the row's old line, and
  *  says what that old line said too. */
-export const SP_BLANK_LEARN_LINE = 'Recommended for learning: 5 guided steps, and it completes this lab. Nothing is placed or assumed.';
+export const SP_BLANK_LEARN_LINE = 'Recommended for learning: follow 5 guided steps to complete this lab. Nothing is placed or assumed.';
 
 export const SP_TEMPLATES: readonly { id: SpTemplateId; name: string; assumes: string }[] = [
   { id: 'blank', name: 'Blank stage', assumes: 'Nothing is placed and nothing is assumed.' },
   { id: 'solo', name: 'Solo performer', assumes: 'One singer with an acoustic guitar that has a pickup, and one wedge.' },
-  { id: 'duo', name: 'Acoustic duo', assumes: 'Two singers: one with an acoustic guitar, one with a keyboard. Each has a wedge.' },
+  { id: 'duo', name: 'Acoustic duo', assumes: 'Two singers, one with an acoustic guitar and one with a keyboard. Each has a wedge.' },
   { id: 'four-piece', name: 'Four-piece band', assumes: 'Drums with six microphones, bass through a DI, one guitar amplifier, a stereo keyboard, three vocals and a click. Two wedge mixes and two in-ear mixes from the house console.' },
   { id: 'playback', name: 'Band with playback', assumes: 'A four-piece band with stereo backing tracks and a click. The band makes its own in-ear mixes on its own mixer (four wireless transmitters). The venue is asked for an input split.' },
-  { id: 'salsa', name: 'Salsa band', assumes: 'Twelve players: piano (an electric piano through two DI channels), bass, congas, timbales, bongó, two trumpets, two trombones, a lead singer and two coro (chorus) singers. Six wedge mixes from the house console.' },
+  { id: 'salsa', name: 'Salsa band', assumes: 'A band of twelve, with piano (an electric piano through two DI channels), bass, congas, timbales, bongó, two trumpets, two trombones, a lead singer and two coro (chorus) singers. Six wedge mixes from the house console.' },
 ];
 
 /** A small builder so each example reads as a list of what is on the stage. */
@@ -279,7 +279,7 @@ function playback(b: Build): void {
     b.device('iem-pack', m, { label: `${name} pack`, supplier: 'band', performerId: id, selfContained: true });
     if (id === drummer) b.need(m, click.inputs[0], 'primary');
   }
-  b.extra('split', 'Input split for the band monitor rig', 'tbc', 'Split provider, connection and who handles phantom power: to confirm with the venue.');
+  b.extra('split', 'Input split for the band monitor rig', 'tbc', 'Who provides the split, how it connects and who handles phantom power: to confirm with the venue.');
   b.extra('backline', 'Drum kit, bass amplifier, guitar amplifier', 'band');
   b.p = spEdit(b.p, (d) => {
     for (const m of d.mixes) m.venueFeed = 'split';
@@ -350,7 +350,7 @@ function salsa(b: Build): void {
   b.p = spEdit(b.p, (d) => {
     const s = d.sources[d.sources.length - 1];
     s.noneReason = 'acoustic';
-    s.locationNote = 'Played by the two coro singers at their microphones; no input of their own.';
+    s.locationNote = 'Played by the two coro singers at their vocal microphones. The güiro and maracas have no input of their own.';
   });
 
   // an ELECTRIC piano (two DI channels, the backline says so): the keyboard

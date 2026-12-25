@@ -43,13 +43,13 @@ export function wrongHint(picked: InterchangeChoice, comp: Pick<PlugComparison, 
     return 'Fit is never the test. Behind identical shells, the cable construction, the specification, or the assigned job can differ — look again.';
   }
   if (comp.answer === 'depends') {
-    return 'Look closer: is anything physically different here, or is it the same cable — with a job assignment or format that must match at both ends?';
+    return 'Look closer: is anything physically different here, or is it the same cable, with a job or a format that must match at both ends?';
   }
   // R3-CB-02: a digital/data cable can do the analog job, so "no setting can
   // make this swap correct" was wrong one way. Still not interchangeable.
   return comp.oneWay
     ? `Not as a two-way swap — the difference is built into the cable. ${comp.oneWay}`
-    : 'No assignment or setting can make this swap correct — the difference is built into the cable, connector, or system itself.';
+    : 'No setting can make this swap correct — the difference is built into the cable, connector, or system itself.';
 }
 
 /** The correct-pick verdict: the why, plus the one-way note where it applies. */
@@ -96,15 +96,14 @@ export function Lesson04Body() {
     <>
       <Eyebrow text={`LOOK-ALIKE ${Math.min(idx + 1, PLUG_COMPARISONS.length)}`} />
       <Text style={s.body}>
-        Each pair below fits where the other fits. Decide whether they are interchangeable — then see what really
-        happens if you choose wrong.
+        The connections in each set below look alike. Decide whether they are interchangeable — then see what really happens if you choose wrong.
       </Text>
 
       {!allDone ? (
         <>
           {art ? (
             <View style={{ gap: 4 }} onLayout={(e) => setPlugW(Math.round(e.nativeEvent.layout.width))}>
-              <Text style={s.cardHead}>THE PLUG BOTH CABLES WEAR</Text>
+              <Text style={s.cardHead}>THE PLUG THESE CABLES SHARE</Text>
               {plugW > 0 ? <SharedPlugFigure plug={art.plug} width={plugW} /> : null}
               <Text style={s.hint}>Below: each cable cut open, drawn at one scale.</Text>
             </View>
@@ -146,7 +145,7 @@ export function Lesson04Body() {
             <Text style={s.cardHead}>WHY THEY LOOK ALIKE</Text>
             <Text style={s.body}>{comp.sameLooks}</Text>
             <Text style={s.cardTitle}>{comp.question}</Text>
-            <Text style={s.hint}>Wrong picks stay open — keep trying.</Text>
+            <Text style={s.hint}>If a pick is wrong, try again.</Text>
             <View style={s.chipWrap}>
               {CHOICES.map((c) => (
                 <OptionChip
@@ -167,7 +166,7 @@ export function Lesson04Body() {
           {solved ? (
             <>
               <DetailCard>
-                <Text style={s.cardHead}>THE HONEST RESULT OF CHOOSING WRONG</Text>
+                <Text style={s.cardHead}>WHAT REALLY HAPPENS IF YOU CHOOSE WRONG</Text>
                 <Text style={s.body}>{comp.consequence}</Text>
               </DetailCard>
               <OptionChip
@@ -180,7 +179,7 @@ export function Lesson04Body() {
           ) : null}
         </>
       ) : (
-        <CheckDoneBanner text="All ten look-alikes called correctly — never by the shell, always by what the connection carries." />
+        <CheckDoneBanner text="You judged all ten look-alikes correctly, by what the connection carries and not by the shell." />
       )}
 
       <PrincipleBanner />

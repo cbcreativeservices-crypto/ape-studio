@@ -30,7 +30,7 @@ const compLevel = (name: string) => ({
 
 /** The honest answer for a ratio below 1:1 — no downward compressor is set there. */
 const ratioBelowOne = (r: number) =>
-  `A ratio of ${fmt(r)}:1 is not compression. A compressor’s ratio starts at 1:1 (no change) and goes up — at 4:1, 4 dB in above the threshold gives 1 dB out. Below 1:1 the output would rise faster than the input, which is an expander, not a compressor. Enter a ratio of 1 or more.`;
+  `A ratio of ${fmt(r)}:1 is not compression. A compressor’s ratio starts at 1:1 (no change) and goes up — at 4:1, every 4 dB of input above the threshold gives 1 dB of output above it. Below 1:1 the output would rise faster than the input, which is an expander, not a compressor. Enter a ratio of 1 or more.`;
 
 /** No downward-compression ratio reaches the target — said in words (calc
  *  accuracy audit, 2026-10-04, D53); it was a thrown error that showed only
@@ -51,14 +51,14 @@ const WS_COMPRESSOR: Workspace = {
   section: 'levels',
   reportPrefix: 'CMP',
   intro:
-    'What a ratio actually does to a level. Above the threshold, a compressor lets only 1/ratio ' +
-    'of every extra decibel through; below it, the signal passes untouched. Enter threshold, ' +
-    'ratio and an input level and the lab returns the output level and the exact gain reduction — ' +
-    'and solves backwards for the ratio or threshold you would need to hit a target.',
+    'This workspace shows what a ratio does to a level. Above the threshold, a compressor lets only 1/ratio ' +
+    'of every extra decibel through; below it, the signal passes untouched. Enter a threshold, a ' +
+    'ratio, and an input level, and the calculator gives the output level and the exact gain reduction. ' +
+    'It also solves backwards for the ratio or threshold you would need to hit a target.',
   whyItMatters:
     'Ratio and threshold are abstract until you can predict the number on the meter. Knowing that ' +
-    'a −8 dBFS peak, 12 dB over a −20 threshold at 4:1, lands at −17 dBFS (9 dB of gain reduction) ' +
-    'is what lets you set a compressor deliberately instead of by ear-and-hope — and what makes ' +
+    'a −8 dBFS peak, 12 dB over a −20 dBFS threshold at 4:1, lands at −17 dBFS (9 dB of gain reduction) ' +
+    'lets you set a compressor on purpose instead of guessing. It also makes ' +
     'gain staging into and out of the processor predictable.',
   example:
     'Threshold −20 dBFS, ratio 4:1, input −8 dBFS. The signal is 12 dB above threshold, so only ' +
@@ -70,7 +70,7 @@ const WS_COMPRESSOR: Workspace = {
     'Reading the settled (steady-state) gain reduction as the peak reduction — attack time means transients briefly get LESS reduction than this static math predicts; release means it lingers after the signal drops.',
     'Forgetting that a signal below threshold is untouched — no ratio does anything until the level crosses the threshold.',
     'Confusing gain reduction with makeup gain — GR is how much the loud parts are pushed DOWN; makeup gain is a separate, opposite move to bring the whole signal back up afterward.',
-    'Treating a hard-knee number as exact on a soft-knee unit — most soft knees start compressing gently BELOW the nominal threshold and ease into the full ratio a few dB above it, so near the corner real gain reduction is MORE than this model shows. A few units put the whole knee above the threshold; check the manual.',
+    'Treating a hard-knee number as exact on a soft-knee unit — most soft knees start compressing gently BELOW the nominal threshold and ease into the full ratio a few dB above it, so near the threshold the real gain reduction is MORE than this model shows. A few units put the whole knee above the threshold; check the manual.',
   ],
   warnings:
     'Static hard-knee model: output = threshold + (input − threshold) / ratio for levels at or ' +
@@ -149,7 +149,7 @@ const WS_COMPRESSOR: Workspace = {
       plainFormula:
         'The ratio equals the input’s amount above the threshold divided by the wanted output’s amount above the threshold.',
       explain:
-        'Works backwards from a target. It compares how far the input sits above the threshold with how far you want the output to sit above it — the bigger that gap, the higher the ratio needed. If the target output is below the threshold, no downward ratio can reach it; only a gain cut after the compressor or a lower threshold would.',
+        'Works backwards from a target. It compares how far the input sits above the threshold with how far you want the output to sit above it — the bigger that gap, the higher the ratio needed. If the target output is below the threshold, no compressor ratio can reach it; only a gain cut after the compressor or a lower threshold would.',
       keySymbols: ['−', '/'],
       note: 'Requires the input to be above threshold and the target output to sit between threshold and input.',
       compute: (v) => {
@@ -183,7 +183,7 @@ const WS_COMPRESSOR: Workspace = {
           `Input above threshold: ${fmt(inp)} − (${fmt(thr)}) = ${fmt(above)} dB.`,
           `Wanted output above threshold: ${fmt(out)} − (${fmt(thr)}) = ${fmt(outAbove)} dB.`,
           `ratio = input above ÷ output above = ${fmt(above)} ÷ ${fmt(outAbove)} = ${fmt(above / outAbove)} → ${fmt(above / outAbove)}:1.`,
-          `(If the target output is below the threshold, no downward-compression ratio can reach it — only a gain cut after the compressor or a lower threshold would.)`,
+          `(If the target output is below the threshold, no compressor ratio can reach it — only a gain cut after the compressor or a lower threshold would.)`,
         ];
       },
     },
@@ -193,7 +193,7 @@ const WS_COMPRESSOR: Workspace = {
       inputs: ['inLvl', 'ratio', 'targetGr'],
       formula: 'thr = in − GR·ratio/(ratio − 1)',
       plainFormula:
-        'The threshold equals the input minus the gain reduction times the ratio, divided by the ratio minus one.',
+        'Multiply the gain reduction by the ratio, then divide by the ratio minus one. The threshold equals the input minus that amount.',
       explain:
         'Sets the threshold so a known input gets exactly the gain reduction you want. It converts your target gain reduction into how far above the threshold the input must sit (which depends on the ratio), then drops the threshold that far below the input. At 1:1 there is no gain reduction, so no threshold can produce the target.',
       keySymbols: ['−', '·', '/'],

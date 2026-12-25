@@ -69,12 +69,12 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Typical stage: drums center, electrics left and right, steel on a riser to one side, keys opposite, fiddle roaming on wireless, singer front center with harmony singers on the wings. Drums, bass and acoustic carry the groove; electrics, steel and fiddle trade fills in the holes between vocal lines rather than playing over them — that call-and-response is the core of the arrangement. Verses are sparse (acoustic, kick, bass, brushes or rim, one fill instrument); pre-choruses add snare and a rising guitar; choruses open with crashes, full electrics, an organ pad and harmony vocals. Solos rotate among steel, electric guitar and fiddle; a final-chorus breakdown to vocal and acoustic is common."
+      "text": "Typical stage: drums center, electrics left and right, steel on a riser to one side, keys opposite, fiddle roaming on wireless, singer front center with harmony singers on either side. Drums, bass and acoustic carry the groove; electrics, steel and fiddle trade fills in the holes between vocal lines rather than playing over them — that call-and-response is the core of the arrangement. Verses are sparse (acoustic, kick, bass, brushes or rim, one fill instrument); pre-choruses add snare and a rising guitar; choruses open with crashes, full electrics, an organ pad and harmony vocals. Solos rotate among steel, electric guitar and fiddle; a final-chorus breakdown to vocal and acoustic is common."
     }
   ],
   "dynamics": [
     {
-      "text": "Country has moderate macro-dynamics: a breakdown verse to a full chorus can span 6–12 dB, and ballads more. Preserve the arrangement’s builds — they carry the story’s emotional peaks — while controlling micro-dynamics so the lyric never dips below the band. Live, ride the lead vocal constantly, especially when the singer leans in on quiet lines and backs off on belts."
+      "text": "Country has moderate macro-dynamics: the jump from a breakdown verse to a full chorus can span 6–12 dB, and more in ballads. Preserve the arrangement’s builds — they carry the story’s emotional peaks — while controlling micro-dynamics so the lyric never dips below the band. Live, ride the lead vocal constantly, especially when the singer does not lean in on quiet lines and back off on belts."
     }
   ],
   "balance": [
@@ -94,7 +94,7 @@ export const GUIDE: MixingGuide = {
         "source": "Kick",
         "cut": "HPF 30–35 Hz; −3–5 dB at 300–500 Hz",
         "boost": "+2–3 dB at 55–70 Hz; +2 dB at 3–4 kHz",
-        "notes": "Tighter, less clicky than rock; blend sample sub on modern tracks"
+        "notes": "Tighter, less clicky than rock; blend in a sub sample on modern tracks"
       },
       {
         "source": "Snare",
@@ -106,7 +106,7 @@ export const GUIDE: MixingGuide = {
         "source": "Bass",
         "cut": "HPF 35–40 Hz; −2 dB at 250 Hz if woolly",
         "boost": "+2 dB at 80–100 Hz; +2 dB at 700 Hz–1 kHz",
-        "notes": "Mid growl helps it read on small speakers"
+        "notes": "Midrange growl helps it come through on small speakers"
       },
       {
         "source": "Acoustic guitar",
@@ -123,7 +123,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Pedal steel",
         "cut": "HPF 80–100 Hz; narrow −2–4 dB around 3–5 kHz",
-        "boost": "+1–2 dB near 2 kHz only if it needs cry",
+        "boost": "+1–2 dB near 2 kHz only if it needs more cry",
         "notes": "Mic off the cone center; a ribbon or a classic dynamic smooths highs"
       },
       {
@@ -170,7 +170,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1",
         "attackRelease": "Fast / medium",
         "gainReduction": "2–4 dB below 250 Hz",
-        "notes": "Evens chesty low notes vs. high belts (common live)"
+        "notes": "Evens out chesty low notes and high belts (common live)"
       },
       {
         "source": "Kick",
@@ -178,7 +178,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "20–30 ms / 60 ms",
         "gainReduction": "2–4 dB",
-        "notes": "Keep punch, not slam"
+        "notes": "Keep the punch; don’t squash the kick"
       },
       {
         "source": "Snare",
@@ -218,12 +218,12 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1–3:1",
         "attackRelease": "15–30 ms / 150 ms",
         "gainReduction": "2–3 dB",
-        "notes": "Swells are the music; ride faders instead"
+        "notes": "Swells are part of the music; compress lightly and ride the fader"
       }
     ],
     "notes": [
       {
-        "text": "Parallel vocal compression is a Nashville signature: some mixers run three parallel vocal paths (fat and pumping, clean, bright) and ride between them. Drum bus 2:1–4:1 for 2–3 dB; mix bus 1–2 dB of glue. Gate toms live; leave fiddle and steel ungated. De-ess at 6–8 kHz for 2–4 dB."
+        "text": "Parallel vocal compression is a Nashville signature: some mixing engineers run three parallel vocal paths (fat and pumping, clean, bright) and ride between them. Drum bus 2:1–4:1 for 2–3 dB; mix bus 1–2 dB of glue. Gate toms live; leave fiddle and steel ungated. De-ess at 6–8 kHz for 2–4 dB."
       }
     ]
   },
@@ -274,7 +274,7 @@ export const GUIDE: MixingGuide = {
   },
   "vocals": [
     {
-      "text": "The vocal is the record. Set it roughly 2–4 dB above the band by perceived level, more forward than rock, with every syllable intelligible from the back row. Tone should be warm and present with the natural twang intact — the 1.5–3 kHz region carries both twang and diction, so shape it gently rather than boosting hard. Pitch correction is near universal in modern Nashville but should be transparent: slow retune speeds (roughly 20–40 ms) preserve the slides, scoops and drawl that define the style; fast hard-tuning reads as hip-hop or pop and alienates traditional fans. Harmony vocals (usually a third or fifth above, or a third below) sit about 6 dB under the lead, compressed harder and panned moderately wide; chorus doubles tuck 6–10 dB under. Many records keep the first emotional take over a perfect comp. Live, singers use dynamic mics or handheld condensers; keep the chain short and ride the fader all night."
+      "text": "The vocal matters most in a country mix. Set it roughly 2–4 dB above the band by perceived level, more forward than in a rock mix, with every syllable intelligible from the back row. Tone should be warm and present with the natural twang intact — the 1.5–3 kHz region carries both twang and diction, so shape it gently rather than boosting hard. Pitch correction is near universal in modern Nashville but should be transparent: slow retune speeds (roughly 20–40 ms) preserve the slides, scoops and drawl that define the style; fast hard-tuning reads as hip-hop or pop and alienates traditional fans. Harmony vocals (usually a third or fifth above, or a third below) sit about 6 dB under the lead, compressed harder and panned moderately wide; chorus doubles tuck 6–10 dB under. Many records keep an emotional first take instead of a perfect comp (one vocal pieced together from several takes). Live, singers use dynamic mics or handheld condensers; keep the chain short and ride the fader all night."
     }
   ],
   "loudness": [
@@ -284,19 +284,19 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Studio / streaming:",
-      "text": "Modern Nashville masters commonly land at −9 to −7 LUFS-I. Because that is louder than −14 LUFS, a common streaming guideline puts true peak at or below −2 dBTP (−1 dBTP is enough for quieter masters). Traditional, Americana-leaning and acoustic records sit around −12 to −10 LUFS-I and keep a PLR (peak-to-loudness ratio) of roughly 8–11 dB, while a loud modern master at −2 dBTP leaves only 5–7 dB. A loudness range of 5–8 LU keeps ballads breathing and choruses lifting."
+      "text": "Modern Nashville masters commonly land at −9 to −7 LUFS-I. Because that is louder than −14 LUFS, a common streaming guideline puts true peak at or below −2 dBTP (−1 dBTP is enough for quieter masters). Traditional, Americana-leaning and acoustic records sit around −12 to −10 LUFS-I and keep a PLR (peak-to-loudness ratio) of roughly 8–11 dB, while a loud modern master at −2 dBTP leaves only 5–7 dB. A loudness range of 5–8 LU lets ballad verses stay quiet and choruses sound bigger."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Vocal",
-        "live": "Constant fader rides; short chain; snapshots per song; manage thrust/in-the-round positions",
+        "live": "Constant fader rides; short chain; snapshots per song; adjust for the singer’s position on a thrust (a stage runway into the crowd) or an in-the-round stage",
         "studio": "Parallel compression, comping, transparent tuning, line-by-line rides"
       },
       {
         "area": "Steel & fiddle",
-        "live": "Wireless fiddle and steel amps bleed into vocal mics; HPF hard, ride fills by hand",
+        "live": "The roaming wireless fiddle and the steel amp both bleed into vocal mics; HPF hard, ride fills by hand",
         "studio": "Record steel dry plus DI; add reverb in the mix; automate swells"
       },
       {
@@ -311,12 +311,12 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "One plate, one slap, tapped delay, harmonizer",
-        "studio": "Multiple delays and verbs automated by section"
+        "live": "One plate, one slap, one tap-tempo delay, harmonizer",
+        "studio": "Multiple delays and reverbs automated by section"
       },
       {
         "area": "Playback",
-        "live": "Click and tracks for strings, loops, extra BGVs",
+        "live": "Click and tracks for strings, loops, extra backing vocals",
         "studio": "Layered production, loops and programmed drums"
       },
       {
@@ -329,7 +329,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Mix from the lyric outward: if a word is lost, fix the arrangement balance before adding vocal level.",
+      "text": "Build the mix around the lyric. If a word is lost, fix the balance of the band before you turn up the vocal.",
       "bullet": true
     },
     {
@@ -337,7 +337,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t over-tune or over-grid. Good Nashville editors keep the players’ natural push and drag against the click to protect the groove.",
+      "text": "Don’t over-tune the vocal or snap every note to the click. Good Nashville editors keep the players’ natural push and drag against the click to protect the groove.",
       "bullet": true
     },
     {

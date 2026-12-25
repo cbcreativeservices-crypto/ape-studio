@@ -105,8 +105,8 @@ type ViewMode = 'spectrum' | 'eq' | 'combined';
 
 const CHALLENGES: { title: string; copy: string }[] = [
   { title: 'FIND THE LOW END', copy: 'Watch the spectrum below 100 Hz. What energy exists even when the room seems quiet?' },
-  { title: 'TRY A LOW CUT', copy: 'Set the HPF around 80 Hz (LOW CUT key). Compare the designed response with the filter OFF.' },
-  { title: 'CHANGE THE SLOPE', copy: 'Keep the cutoff constant. Compare 12, 24 and 48 dB/octave — watch the skirt swing.' },
+  { title: 'TRY A LOW CUT', copy: 'Set the HPF around 80 Hz (LOW CUT key). Then turn it OFF and compare.' },
+  { title: 'CHANGE THE SLOPE', copy: 'Keep the cutoff constant. Compare 12, 24 and 48 dB/octave — watch the curve below the cutoff get steeper.' },
   { title: 'FIND A FREQUENCY', copy: 'Ride the FREQ lane with a narrow boost (high Q, +8 dB) — watch which bands sit under the amber bump.' },
 ];
 
@@ -483,7 +483,7 @@ export function LiveSpectrumEqModule(p: EqModuleComponentProps) {
     >
       <View style={styles.well}>
         <GlossaryText style={styles.body}>
-          The spectrum is your room; the amber curve is your design. Point the phone around, ride
+          The bars show the sound in your room; the amber curve shows the EQ you design. Point the phone around, ride
           the FREQ/GAIN/Q lanes (touching one switches the band on), and work the challenges.
         </GlossaryText>
 
@@ -493,7 +493,7 @@ export function LiveSpectrumEqModule(p: EqModuleComponentProps) {
           <Text style={styles.starting}>The microphone is off. Tap the display, or VIEW › MIC OFF — START, to let it listen to your room.</Text>
         )}
         {!micPaused && state === 'starting' && <Text style={styles.starting}>Starting the analyzer…</Text>}
-        {anyUnresolvable && <Text style={styles.grayNote}>grayed bands: insufficient resolution at this setting</Text>}
+        {anyUnresolvable && <Text style={styles.grayNote}>Gray bands: there is not enough detail to measure these correctly</Text>}
 
         <Text style={styles.sectionTitle}>GUIDED CHALLENGES</Text>
         {CHALLENGES.map((c) => (
@@ -504,7 +504,7 @@ export function LiveSpectrumEqModule(p: EqModuleComponentProps) {
         ))}
 
         <Text style={styles.caveat}>
-          A phone microphone is an educational measurement source, not a calibrated reference. 1/3-octave
+          A phone microphone is fine for learning, but it is not a calibrated measuring tool. 1/3-octave
           bands.
         </Text>
       </View>

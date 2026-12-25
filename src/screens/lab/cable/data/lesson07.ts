@@ -22,7 +22,7 @@ export const L07_LEAD: L07Lead[] = [
     // mains_wall.constructionNote (three conductors: line/neutral/earth).
     title: 'AC POWER',
     body:
-      'Wall power — the building’s electrical system. In a grounded cord it rides three conductors: line, neutral and safety ground. It runs the equipment, it is dangerous to handle carelessly, and it never shares a connector with signal.',
+      'Wall power — the building’s electrical system. A grounded cord has three conductors: line, neutral and safety ground. It runs the equipment, it is dangerous to handle carelessly, and it never shares a connector with signal.',
   },
   {
     // Sources: lesson01 dc_power category blurb + dc_barrel.constructionNote
@@ -58,7 +58,7 @@ export const POWER_GROUPS: L07Group[] = [
     // about the voltage or the gauge behind it; the printed rating on the
     // cord jacket does") + friction locking on all five records.
     blurb:
-      'Friction-retained AC power connections. The coupler shape never tells you the voltage or the cord rating behind it — the printed markings do.',
+      'AC power connections that are held in only by friction. The coupler shape never tells you the voltage or the cord rating behind it — the printed markings do.',
     connectors: [
       { id: 'mains_wall', chip: 'WALL PLUG' },
       { id: 'iec_c13_c14', chip: 'IEC C13/C14' },
@@ -74,7 +74,7 @@ export const POWER_GROUPS: L07Group[] = [
     // reliability, not the stakes"), both records' notInterchangeableWith
     // (families do not intermate) and hotPlug (de-energize first default).
     blurb:
-      'Locking stage AC power — the lock changes reliability, not the stakes. The two families do not mate with each other despite the shared name. The original family must never be connected or disconnected under power. Some TRUE1 models are rated to break a live load, but check the exact product; de-energizing first stays the default for both.',
+      'Locking AC power connectors for the stage. The lock makes the connection more reliable, but the power is just as dangerous. The two families do not mate with each other despite the shared name. The original family must never be connected or disconnected under power. Some TRUE1 models are rated to be disconnected under a live load, but check the exact product. For both families, always switch the power off first.',
     connectors: [
       { id: 'powercon_xx', chip: 'powerCON 20 A' },
       { id: 'powercon_true1', chip: 'powerCON TRUE1' },
@@ -87,7 +87,7 @@ export const POWER_GROUPS: L07Group[] = [
     // usb_c_power.advantages ("voltage rises only after both ends agree"),
     // poe.advantages ("a compliant source powers only devices that ask for it").
     blurb:
-      'Low-voltage power, three disciplines: a barrel connector relies on you reading its printed labels, USB-C raises voltage only after negotiation, and compliant PoE powers only devices that ask for it.',
+      'Low-voltage power comes in three forms. With a barrel connector, you must read the printed labels on the supply and the device. USB-C raises the voltage only after the two ends agree on it (negotiation). Standards-based PoE powers only devices that ask for it.',
     connectors: [
       { id: 'dc_barrel', chip: 'DC BARREL' },
       { id: 'usb_c_power', chip: 'USB-C POWER' },
@@ -113,13 +113,13 @@ export const L07_INKS: ConnectorInk[] = [
 
 export const NEVER_ITEMS: string[] = [
   // mains_wall.commonMistakes (ground pin removal/adaptation)
-  'Removing, bending back or adapting away a ground pin so a plug will fit.',
+  'Removing a ground pin, bending it back, or using an adapter that bypasses it so a plug will fit.',
   // mains_wall.commonMistakes (ground-lift adapter; hum solved on signal side)
-  'Using a three-to-two “ground-lift” adapter to cure hum. Hum is diagnosed on the signal side — the safety ground is never the thing removed.',
+  'Using a three-to-two “ground-lift” adapter to cure hum. The fix for hum is on the signal side. The safety ground always stays connected.',
   // mains_wall.commonMistakes + inspectionPoints (damaged cord in service)
   'Using a power cable with visible damage — cracked jacket, exposed conductors, heat marks.',
   // nema_twist_lock / stage_pin cautions ("never tape it up", "never tape or improvise")
-  'Taping over serious damage and returning a cable to service.',
+  'Taping over damage and putting the cable back in service.',
   // mains_wall.commonMistakes (cord-yanking)
   'Pulling a plug out by its cable instead of gripping the plug body.',
   // mains_wall.commonMistakes (wet hands / rain while energized)
@@ -130,7 +130,7 @@ export const NEVER_ITEMS: string[] = [
   'Using a connector with missing, bent or burned contacts.',
   // powercon_xx.directionality ("never force, never adapt") + iec records
   // ("never modify a coupler to force the fit"; keying protects the wiring)
-  'Forcing a connector into a mating part it was not built for, or adapting across keyed families to make it fit.',
+  'Forcing a connector into a mating part it was not built for, or using an adapter to join connector types that are shaped not to fit each other.',
   // mains_wall.commonMistakes (male-to-male mains cable)
   'Building or using a male-to-male power cable — for any purpose. The free end carries live, exposed pins the instant the other end is plugged in.',
   // mains_wall.safety.cautions ("Never defeat polarization or grounding";
@@ -159,7 +159,7 @@ export const QP_CONNECTORS: L07Entry[] = [
 /** Lead sentence for the qualified-person section (derived from the four
  *  records' shared cautions: recognize, keep clear, report — never handle). */
 export const QP_LEAD =
-  'Four more power connectors live on real stages and job sites. Your job at this level is complete when you can name each one and what it carries. Connecting, disconnecting and repairing them belongs to qualified persons — the badge on every card marks that boundary.';
+  'You will see four more power connectors on real stages and job sites. Your job at this level is complete when you can name each one and what it carries. Connecting, disconnecting and repairing them belongs to qualified persons — the badge on every card marks that boundary.';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Knowledge check — 4 questions; ALL must be solved for unit credit.
@@ -191,24 +191,24 @@ export const L07_CHECKS: L07Check[] = [
     ],
     correctIdx: 1,
     why: {
-      0: 'Lifting the safety ground makes the chassis a shock risk if a fault happens. Safety first, always.',
+      0: 'Lifting the safety ground makes the chassis a shock risk if a fault happens. Never give up that protection for a cleaner sound.',
       2: 'Removing the ground pin defeats the protection the same way the adapter does.',
-      3: '“Only until” is still a show with no protection. The ground stays every minute.',
+      3: 'That still leaves the rack with no protection until the hum is fixed. The ground stays connected the whole time.',
     },
     reveal:
       'Hum is solved with isolation transformers, balanced lines and proper grounding practice — such as powering the whole system from one source — never by defeating the safety ground. The ground pin is what keeps a fault from energizing the equipment chassis.',
-    wrongHint: 'The safety ground is a life-safety path. Is any amount of hum worth removing it?',
+    wrongHint: 'The safety ground is there to protect lives. Is it ever right to remove it just to stop a hum?',
   },
   {
     // Source: iec_c13_c14.commonMistakes ("damaged mains cords leave service
     // immediately") + mains_wall.commonMistakes ("because it still works").
     question:
-      'An IEC power cord has a cracked coupler, but the amplifier it feeds powers up and runs fine. What happens to the cord?',
+      'An IEC power cord has a cracked coupler, but the amplifier it feeds powers up and runs fine. What should you do with the cord?',
     options: [
-      'It stays in service — it demonstrably works',
+      'Keep using it — it clearly works',
       'Tape the crack and keep it as a backup',
-      'It leaves service immediately',
-      'Downgrade it to low-power duty only',
+      'Take it out of service immediately',
+      'Keep it, but only for low-power gear',
     ],
     correctIdx: 2,
     why: {
@@ -217,14 +217,14 @@ export const L07_CHECKS: L07Check[] = [
       3: 'Less current does not make exposed or cracked parts safe to handle.',
     },
     reveal:
-      'Damaged power cords leave service immediately — cracked couplers, heat marks and loose strain reliefs disqualify a cord even when the equipment still powers up. “It still works” is not a safety test.',
-    wrongHint: 'Powering up proves the circuit conducts. It proves nothing about what the damage does next.',
+      'Take a damaged power cord out of service immediately. A cracked coupler, heat marks or a loose strain relief rules a cord out, even when the equipment still powers up. “It still works” is not a safety test.',
+    wrongHint: 'Powering up shows only that current can flow. It does not show that the damaged cord is safe.',
   },
   {
     // Source: the central lab principle (CORE_PRINCIPLE) + iec_c13_c14
     // ("treating a cord that fits as proof…") + dc_barrel ("physical fit
     // proves nothing").
-    question: 'A power connector slides into an inlet with a perfect fit. What has the fit proven?',
+    question: 'A power connector slides into an inlet with a perfect fit. What does that fit prove?',
     options: [
       'The voltage is correct for the equipment',
       'The cord is rated for the load',
@@ -233,12 +233,12 @@ export const L07_CHECKS: L07Check[] = [
     ],
     correctIdx: 3,
     why: {
-      0: 'Shapes can match across voltages. The fit does not check the supply.',
-      1: 'A plug can fit a cord rated for far less current than the load draws.',
+      0: 'The same shape can be used at different voltages. A good fit does not tell you the supply voltage.',
+      1: 'The same plug can come on a cord rated for far less current than the load draws.',
       2: 'Fit says nothing about damage, ratings or wiring. Check before you power up.',
     },
     reveal:
-      'A connector fitting into a receptacle does not prove the connection is correct or safe. The same coupler ships on cords of different gauges and regional voltages; identical barrels ship on supplies of different voltages and polarities. Ratings and labels govern — never the fit.',
+      'A connector fitting into a receptacle does not prove the connection is correct or safe. The same coupler ships on cords of different gauges and regional voltages; identical barrels ship on supplies of different voltages and polarities. Go by the ratings and labels, never by the fit.',
     wrongHint: 'Identical plugs ship on very different cords and supplies. What does the shape alone actually tell you?',
   },
   {
@@ -253,21 +253,21 @@ export const L07_CHECKS: L07Check[] = [
     ],
     correctIdx: 2,
     why: {
-      0: 'Care is not qualification. Power plug wiring is qualified-person work.',
-      1: 'Availability is not qualification. This is not a who-is-free job.',
-      3: 'Watching someone does not make the work qualified. It stays with a qualified person.',
+      0: 'Being careful does not make a person qualified. Wiring a power plug is a job for a qualified person only.',
+      1: 'Being free is not the same as being qualified. This job always waits for a qualified person.',
+      3: 'Having a qualified person watch does not make a beginner qualified. The qualified person must do the work.',
     },
     reveal:
-      'Internal wiring, termination or repair of any power plug, cord or receptacle is qualified-person work — never beginner work. Unplugging the cable makes it safe to inspect and report, not to rewire.',
-    wrongHint: 'Being careful is not the standard here. Qualification is.',
+      'Internal wiring, termination or repair of any power plug, cord or receptacle is a job for a qualified person only — never for a beginner. Unplugging the cable makes it safe to inspect and report, not to rewire.',
+    wrongHint: 'Being careful is not enough here. The person must be qualified.',
   },
 ];
 
 /** CheckDoneBanner copy once all four are genuinely solved. */
 export const L07_DONE =
-  'Lesson check complete — the ground stays connected, damaged cords retire, a good fit proves nothing, and AC wiring stays with qualified persons.';
+  'Lesson check complete — the ground stays connected, damaged cords come out of service, a good fit proves nothing, and AC wiring stays with qualified persons.';
 
 /** Lesson takeaway (LessonBanner idiom) — derived from the power records'
  *  shared cautions and inspection discipline. */
 export const L07_LESSON =
-  'Treat power connectors with respect, not fear: know what each one carries, inspect before use, keep the safety ground intact, retire damage on sight — and leave everything inside an AC power connector to a qualified person.';
+  'Treat power connectors with respect, not fear: know what each one carries, inspect before use, keep the safety ground intact, take anything damaged out of service on sight — and leave everything inside an AC power connector to a qualified person.';

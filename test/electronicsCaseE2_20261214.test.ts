@@ -11,6 +11,7 @@
  * engine/case20.ts CALLS the Calculator Lab (extensionless imports), so this file registers the resolve hook
  * (common brief §5) and loads everything after it.
  */
+// wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -648,7 +649,7 @@ describe('Lesson 20 and CASE_20 text: the numbers match the bench', () => {
   it('the brief’s should-read lines are the healthy readings', () => {
     const brief = CASE_20.brief.join(' ');
     for (const id of Object.keys(TABLE)) assert.ok(brief.includes(TABLE[id]!.healthy), `${id} ${TABLE[id]!.healthy}`);
-    assert.ok(/TP1 1 V/.test(brief));
+    assert.ok(/\b1 V at TP1\b/.test(brief));
   });
 
   it('the text describes the page as it works: no "fails the attempt" path, the HAZARD CHECK must be right, the record holds readings', () => {

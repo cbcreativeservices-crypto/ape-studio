@@ -80,7 +80,7 @@ export function Lesson02Body() {
     <>
       <Eyebrow text="THE CONNECTOR, PART BY PART" />
       <Text style={s.body}>
-        Every connector, whatever its shape, is built from the same short vocabulary. Tap each term — these are the
+        Every connector, whatever its shape, is built from the same few kinds of parts. Tap each term — these are the
         words the rest of this lab (and every spec sheet) will use.
       </Text>
       <View style={s.chipWrap}>
@@ -97,8 +97,7 @@ export function Lesson02Body() {
 
       <Eyebrow text="INSIDE THE CABLE" />
       <Text style={s.body}>
-        Under every jacket is a layered build, and each layer has a job. Learn the layer names first — the seven
-        constructions below are made of nothing else.
+        Under every jacket are layers, and each layer has a job. Learn the layer names first — all seven constructions below are built from these layers.
       </Text>
       <View style={s.chipWrap}>
         {CABLE_TERMS.map((t) => (

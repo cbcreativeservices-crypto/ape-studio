@@ -80,7 +80,7 @@ export function sheetHtml(
       ? `<h1>${esc(meta.name)}</h1>
 <div class="sub">${esc(meta.readout.studioLabel)} · ${esc(meta.readout.title)}</div>
 <table>${rows}<tr><th>Date</th><td>${esc(meta.date)}</td></tr>${meta.notes ? `<tr><th>Notes</th><td>${esc(meta.notes)}</td></tr>` : ''}</table>
-<div class="badge">SIMULATION — ${esc(meta.badge.replace(/^SIMULATION\s*[·—-]?\s*/i, ''))}</div>`
+<div class="badge">SIMULATION — ${esc(meta.badge.replace(/^(?:A )?SIMULATION\s*[·:—-]?\s*/i, ''))}</div>`
       // THE ART SHEET GETS ONE TOO (2026-09-18). The on-screen card was given
       // provenance in pass 2, but this is the PRINT/PDF path and it rendered no
       // block at all for `kind === 'art'` — so the artefact most likely to be
@@ -91,7 +91,7 @@ export function sheetHtml(
       //
       // Provenance only — no settings table. Hiding the numbers on the art print
       // is the right call; it just needs to say what it is.
-      : `<div class="badge">SIMULATION — ${esc(meta.badge.replace(/^SIMULATION\s*[·—-]?\s*/i, ''))}</div>`;
+      : `<div class="badge">SIMULATION — ${esc(meta.badge.replace(/^(?:A )?SIMULATION\s*[·:—-]?\s*/i, ''))}</div>`;
   const foot = meta.brand.slice(kind === 'lab' ? 1 : 0).map((l) => `<div>${esc(l)}</div>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @page { size: ${w}pt ${h}pt; margin: 0; }
@@ -124,7 +124,7 @@ export function compareHtml(page: PageId, items: { svg: string; caption: string 
   // that most looks like evidence — two figures side by side, captioned, on
   // paper — so it is the one that most needs to say it is computed.
   const foot =
-    `<div class="badge">SIMULATION — computed figures, not photographs of a real plate</div>` +
+    `<div class="badge">SIMULATION — computed figures, not photographs of a real plate, dish or drum</div>` +
     meta.brand.map((l) => `<div>${esc(l)}</div>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @page { size: ${w}pt ${h}pt; margin: 0; }

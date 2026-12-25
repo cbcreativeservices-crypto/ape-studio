@@ -75,7 +75,7 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
       kind: 'TRY',
       layout: 'rack',
       rack: {
-        render: (w, h) => <PipesFigure w={w} h={h} compare={compare} k={k} accessibilityLabel={`An open pipe and a stopped pipe ${compare === 'samePitch' ? 'half its length' : 'of the same length'}, each showing its pressure swing in mode ${k}.`} />,
+        render: (w, h) => <PipesFigure w={w} h={h} compare={compare} k={k} accessibilityLabel={`An open pipe and a stopped pipe ${compare === 'samePitch' ? 'half its length' : 'of the same length'}, each showing its pressure swing at resonance ${k}.`} />,
         badge: 'A simplified picture: ideal air columns (ignoring the small extra length an open end adds) · blue = pressure swing · silent',
         bezel: [
           { k: 'OPEN', v: `${Math.round(f8 * hOpen)} Hz`, sub: `×${hOpen}`, flex: 1 },
@@ -92,11 +92,11 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
       well: (
         <>
           {lesson.predictions.sound ? <PredictCard p={lesson.predictions.sound} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking="Two flue pipes, cut open · the mouth at the bottom" prompt="Choose COMPARE and tap through RESONANCE. Where is the pressure still, and which harmonics can each pipe sound?" />
+          <Landing looking="Two organ pipes, cut open · the mouth at the bottom" prompt="Choose COMPARE and tap through RESONANCE. Where does the pressure stay still, and which harmonics can each pipe sound?" />
           <Card>
-            <Point title="WHY 16′ AND 32′ NAME A PITCH">{`An open pipe sounds about c ÷ 2L (c = the speed of sound, L = the pipe’s length); a stopped pipe — capped at the top — about c ÷ 4L, an octave lower for the same length, and only the odd harmonics. So the longest pipe of an 8′ stop made of stopped pipes is only about 4′ long. The low C pipe of an open 8′ stop sounds about ${Math.round(f8)} Hz and is about ${fmtLen(Lopen * 1000)} long here.`}</Point>
+            <Point title="WHY 16′ AND 32′ NAME A PITCH">{`An open pipe sounds a pitch of about c ÷ 2L (c = the speed of sound, L = the pipe’s length). A stopped pipe, capped at the top, sounds about c ÷ 4L: an octave lower for the same length, with only the odd harmonics. So the longest pipe of an 8′ stop made of stopped pipes is only about 4′ long. The low C pipe of an open 8′ stop sounds about ${Math.round(f8)} Hz and is about ${fmtLen(Lopen * 1000)} long here.`}</Point>
           </Card>
-          <Note>Read the label as the pitch, not the pipe: verify the real lowest notes by ear, through the real monitoring, rather than inferring them from a label.</Note>
+          <Note>Read the label as a pitch, not a pipe length. Check the real lowest notes by ear, on the monitors you will use, instead of guessing them from the label.</Note>
         </>
       ),
     },
@@ -107,7 +107,7 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
       layout: 'rack',
       rack: {
         render: (w, h) => <ArrivalsFigure w={w} h={h} at={at} accessibilityLabel={`The nave from above with straight paths from the organ’s divisions to ${at.label.toLowerCase()}: the first and last arrive ${spread.toFixed(1)} ms apart.`} />,
-        badge: 'A simplified picture: straight paths, no reflections · c = 343 m/s · the layout is a drawing',
+        badge: 'A simplified picture: straight paths, no reflections · c = 343 m/s · a stylized church',
         bezel: [
           { k: 'LISTEN AT', v: at.short, flex: 1.4 },
           { k: 'SPREAD', v: `${spread.toFixed(1)} ms`, flex: 1 },
@@ -135,10 +135,10 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
         <>
           <Landing looking="The nave from above · paths from each division" prompt="Choose LISTEN AT — try all three. How far apart do the divisions arrive?" />
           <Card>
-            <Point title="ONE ORGAN, MANY PLACES">{`A large organ sounds from many ranks in several places — towers, a box behind shutters, a division in front, sometimes one at the far end of the room. At ${at.short.toLowerCase()}, the first and last divisions arrive about ${spread.toFixed(1)} ms apart. A mic a few centimeters from one pipe hears that pipe, not the organ.`}</Point>
+            <Point title="ONE ORGAN, MANY PLACES">{`A large organ sounds from many ranks in several places — towers, a box behind shutters, a division in front, sometimes one at the far end of the room. At this position (${at.short.toLowerCase()}), the first and last divisions arrive about ${spread.toFixed(1)} ms apart. A mic a few centimeters from one pipe hears that pipe, not the organ.`}</Point>
           </Card>
-          <Body>{`Activity: ${seen.size >= 3 ? 'done — you tried all three positions' : `positions tried: ${seen.size}`}.`}</Body>
-          {seen.size >= 3 && predicted != null ? <Note tone="ok">{`You predicted “${predicted}”. Close to the Great, the Swell and the Pedal arrive later and quieter; farther back, the paths even out — the room blends them.`}</Note> : null}
+          <Body>{`Activity: ${seen.size >= 3 ? 'done — you tried all three positions' : `you have tried ${seen.size} of the positions so far`}.`}</Body>
+          {seen.size >= 3 && predicted != null ? <Note tone="ok">{`You predicted “${predicted}”. When you listen close to the Great, sound from the Swell and the Pedal arrives later and quieter. Farther back, the paths are closer to equal, and the room blends the divisions.`}</Note> : null}
         </>
       ),
     },
@@ -165,9 +165,9 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
         <>
           <Landing looking="The nave cut along its length · one resonance near a pedal note" prompt="Choose a PEDAL NOTE and drag MOVE THE PAIR. How much does the low note change over a short move?" />
           <Card>
-            <Point title="WHY THE PEDAL CAN VANISH">The room has its own resonances. Near a low pedal note, the pressure swings strongly in some places and stays still in others — so a move of a few steps can take the pair from strong pedal to almost none. The higher the note, the shorter the move. This picture shows one ideal resonance along the length; a real room mixes many, in every direction.</Point>
+            <Point title="WHY THE PEDAL CAN VANISH">The room has its own resonances, called room modes. Near a low pedal note, the pressure swings strongly in some places and stays still in others (the still lines). So a move of a few steps can take the pair from strong pedal to almost none. The higher the note, the shorter the move it takes. This picture shows one ideal resonance along the length; a real room mixes many, in every direction.</Point>
           </Card>
-          <Note>Compare nearby safe floor positions with the lowest pedal notes and the real monitoring — and do not high-pass the pedal away by reflex.</Note>
+          <Note>Compare nearby safe floor positions while the organist plays the lowest pedal notes, and listen on the monitors you will use. Do not turn on a high-pass filter out of habit: it can take away the pedal notes.</Note>
         </>
       ),
     },
@@ -189,7 +189,7 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
             <Point title="ATTACK">{S.attack}</Point>
             <Point title="BODY">{S.body}</Point>
           </Card>
-          <Note>This lab never plays a sound and draws no frequency curve: how a real organ sounds depends on the instrument, its registration, the room and the listener’s place. The pictures show where the sound comes from and what the room does to it.</Note>
+          <Note>This lab never plays a sound and draws no frequency curve: how a real organ sounds depends on the instrument, its registration (the stops in use), the room and the listener’s place. The pictures show where the sound comes from and what the room does to it.</Note>
           <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'sound')} answers={answers} onAnswered={onAnswered} />
         </>
       ),
@@ -289,7 +289,7 @@ function OrganSetting(p: PageProps) {
       },
       well: (
         <>
-          <Landing looking="Plan · the whole nave from above" prompt="Tap what is in the room — or step through ITEM — to see what it means for a mic. Switch ROOM for a service." />
+          <Landing looking="Plan · the whole nave from above" prompt="Tap an item in the room, or step through ITEM, to see what it means for a mic. Switch ROOM to SERVICE to see the room during a service." />
           {it ? (
             <Card>
               <Point title={it.label.toUpperCase()}>{it.note}</Point>
@@ -309,10 +309,10 @@ function OrganSetting(p: PageProps) {
       body: (
         <>
           <Card>
-            <Point title="MEET THE ORGANIST AND THE VENUE">Ask for the stop list and the divisions, exposed or enclosed pipework, any antiphonal or remote ranks, the pedal range, choir or instruments, and the service, concert or stream routing. Venue and organ staff control the lofts, galleries, chambers and historic fixtures.</Point>
+            <Point title="MEET THE ORGANIST AND THE VENUE">Ask for the stop list. Ask where the divisions are, which pipes are in the open and which are enclosed in a box, and whether there are any antiphonal or other distant ranks. Ask about the pedal range, any choir or instruments, and where the sound must be sent for the service, concert or stream. Venue and organ staff control the lofts, galleries, chambers and historic fixtures.</Point>
             <Point title="HEAR IT">Ask for soft solo stops, a bright reed stop, a mixture (a stop that sounds several high pipes for each key), full organ, the lowest pedal notes and quick changes. Note where a swell shutter opens and whether the room will be full.</Point>
             <Point title="DECIDE WHAT IT IS FOR">A recording, a stream of a service, or local PA? Organs are usually picked up for recording or broadcast rather than amplified in the same room — a common practice, not a rule. Do not add the organ to the PA just because a mic is up.</Point>
-            <Point title="SAFE ACCESS">Accessible floor stands whenever they meet the goal. Anything elevated or suspended needs the venue’s approval and a qualified rigger with rated supports — never hang a mic from pipes, ornament, sprinklers, lighting or an unverified beam.</Point>
+            <Point title="SAFE ACCESS">Use floor stands in places you can reach safely whenever they meet the goal. Anything elevated or suspended needs the venue’s approval and a qualified rigger with rated supports — never hang a mic from pipes, ornament, sprinklers, lighting or an unverified beam.</Point>
           </Card>
           <Note tone="warn">Protect your hearing during full-organ and PA tests: NIOSH advises no more than 85 dBA over 8 hours a day, halving the time for every 3 dB more; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Both are limits for people where they listen, not a mic’s rating. No deliberate loud feedback test is ever needed.</Note>
           <SpkLink text="An electronic organ and its rotary speaker cabinet are miked like a loudspeaker — covered in full in the Amplified Speakers and Leslie module." />
@@ -327,28 +327,28 @@ function OrganSetting(p: PageProps) {
 /* ═══════════════ the shared pages, in the organ's words ═══════════════ */
 const fmtM = (mm: number) => `${(mm / 1000).toFixed(1)} m`;
 const AXES: HandSpec['axes'] = {
-  x: { label: 'DOWN THE NAVE', short: 'NAVE', blurb: 'Toward or away from the organ, along the nave (x).', fmt: (v) => `${fmtM(Math.abs(v))} from the façade` },
-  y: { label: 'UP–DOWN', short: 'HEIGHT', blurb: 'Up or down (y): a floor stand at a modest height.', fmt: (v) => `${fmtM(Math.max(0, -v))} above the floor` },
-  z: { label: 'ACROSS', short: 'ACROSS', blurb: 'Across the nave (z): mind the aisles.', fmt: (v) => `${fmtM(Math.abs(v))} ${v >= 0 ? 'right' : 'left'} of the middle` },
+  x: { label: 'DOWN THE NAVE', short: 'NAVE', blurb: 'Toward or away from the organ, along the nave.', fmt: (v) => `${fmtM(Math.abs(v))} from the façade` },
+  y: { label: 'UP–DOWN', short: 'HEIGHT', blurb: 'Up or down: a floor stand at a modest height.', fmt: (v) => `${fmtM(Math.max(0, -v))} above the floor` },
+  z: { label: 'ACROSS', short: 'ACROSS', blurb: 'Across the nave: mind the aisles.', fmt: (v) => `${fmtM(Math.abs(v))} ${v >= 0 ? 'right' : 'left'} of the middle` },
 };
 
 const worked = (z: DocumentedZone) => [
-  { title: 'WHERE TO BEGIN', text: `${z.label}. After our research, this is where we suggest you begin with a pipe organ: the listener’s perspective, a main pair in the body of the room — a practice, with no single distance.`, cell: 3 },
+  { title: 'WHERE TO BEGIN', text: `${z.label}. After our research, this is where we suggest you begin with a pipe organ: the listener’s perspective, with a main pair in the body of the room. This is a starting point, not a rule, and no single distance fits every room.`, cell: 3 },
   { title: 'MEASURED FROM', text: 'From the organ’s façade down the nave to the mic’s FRONT (here shown for the pair’s center). The readout also says how far the pair is off the case’s center line.', cell: 0 },
   { title: 'THE RANGE', text: z.band, cell: 0 },
-  { title: 'ACROSS AND UP', text: 'Over the pews, never in an aisle or an exit, on a safe floor stand at a modest height. Higher is not always better: compare the whole passage.', cell: 1 },
-  { title: 'THE AIM', text: 'At the main ranks. Then choose a coherent stereo method for the room and the pipes’ spread, and check the mono sum.', cell: 2 },
-  { title: 'CLEARANCE AND ACCESS', text: 'Clear of the aisles, the exits, the wheelchair route, the console and the organist. Nothing hangs from the organ; anything elevated is the venue’s installation, by a qualified rigger.', cell: 3 },
+  { title: 'ACROSS AND UP', text: 'Over the pews, never in an aisle or an exit, on a safe floor stand at a modest height. Higher is not always better: compare heights over a whole passage of music.', cell: 1 },
+  { title: 'THE AIM', text: 'At the main ranks. Then choose one stereo method that suits the room and the pipes’ spread, and check the mono sum.', cell: 2 },
+  { title: 'CLEARANCE AND ACCESS', text: 'Clear of the aisles, the exits, the wheelchair route, the console and the organist. Never hang anything from the organ. Anything elevated is a job for the venue only, with a qualified rigger.', cell: 3 },
 ];
 
 const STEREO = (
   <>
     <Card>
       <Point title="A COINCIDENT PAIR (X/Y, M/S)">The capsules together: a clear center and a robust mono sum.</Point>
-      <Point title="A NEAR-COINCIDENT PAIR">Two cardioids about 17 cm apart, splayed about 110° (some guides round the spacing to 15 cm): time and level differences for width — check it in mono.</Point>
-      <Point title="A SPACED OMNI PAIR">Wider room and low-frequency pickup — and the pair most in need of a mono check.</Point>
+      <Point title="A NEAR-COINCIDENT PAIR">Two cardioids about 17 cm apart, splayed about 110° (some guides say about 15 cm). Small time and level differences give the width. Check it in mono.</Point>
+      <Point title="A SPACED OMNI PAIR">This pair picks up more of the room and more low frequencies. It is also the pair that most needs a mono check.</Point>
     </Card>
-    <Body>Omni includes the room with the organ; a wide cardioid helps when the room or the bass balance is less favorable. Choose the method for the room, the pipes’ spread and the delivery format.</Body>
+    <Body>An omni picks up the room along with the organ. A wide cardioid helps when the room sounds poor or the bass is out of balance. Choose the method for the room, the pipes’ spread and the format you will deliver.</Body>
   </>
 );
 
@@ -363,27 +363,27 @@ const HAND: HandSpec = {
   partsWarn: '',
   plan: { items: [], label: () => '', looking: () => '', first: '', before: [] },
   mic: {
-    intro: 'No brand and no special “organ mic” is required. Choose by what the job needs: the pattern for the room and the pipes’ spread, the power, the size, a floor stand that can reach a modest height. The main pair is the organ’s sound; spots only add to it.',
-    mountLine: () => 'Mount: a safe floor stand, outside the aisles and exits; anything elevated or suspended is the venue’s installation',
+    intro: 'No brand and no special “organ mic” is required. Choose by what the job needs: the pattern for the room and the pipes’ spread, the power, the size, and a floor stand that can reach a modest height. The main pair gives you the organ’s overall sound; spots only add to it.',
+    mountLine: () => 'Mount: a safe floor stand, outside the aisles and exits; anything elevated or suspended is a job for the venue only, with a qualified rigger',
     extra: STEREO,
   },
   axes: AXES,
   aimWords: { az: 'Swing the front left or right (seen from above).', el: 'Tilt the front up or down (seen from the side).' },
   outside: 'on the nave floor',
-  worked: { zone: 'org.cong', mic: 'sdcCard', looking: 'Worked example · the main pair’s center · the nave from above', label: 'The nave with the main pair placed for you', done: 'That is the whole reading: where to begin, what it is measured from, the range, across and up, the aim, clearance. Next you place the pair yourself.', pieces: worked },
+  worked: { zone: 'org.cong', mic: 'sdcCard', looking: 'Worked example · the main pair’s center · the nave from above', label: 'The nave with the main pair placed for you', done: 'That is how to read a starting point: where to begin, what it is measured from, the range, the place across and up, the aim and the clearance. Next you place the pair yourself.', pieces: worked },
   place: {
     zone: 'org.cong',
     mic: 'sdcCard',
     looking: 'the nave from above',
-    prompt: 'Drag the mic — the pair’s center — (or use POSITION and AIM). Rest it in two different blue zones; switch ROOM below for a service.',
+    prompt: 'Drag the mic, which marks the pair’s center, or use POSITION and AIM. Rest it in two different blue zones. Switch ROOM below to SERVICE to see the room during a service.',
     label: 'The nave and the organ',
-    tried: (p) => `You predicted “${p}”. Farther back, more room and decay and a blend of the divisions; closer, clearer attacks — and the low notes change with every move. Compare at matched level.`,
+    tried: (p) => `You predicted “${p}”. Farther back, you hear more of the room and its decay, and a blend of the divisions. Closer, you hear clearer attacks. The low notes change with every move. Compare at matched level.`,
     notes: () => <VariantChips />,
   },
   learnZones: [
-    'What you just did, in words. After our research, each blue zone is where we suggest you begin: a main pair over the congregation aimed at the main ranks; a case study’s fourth-pew position; a spot in front of one division. The organ’s own starting points have no universal distances — walk, listen and compare.',
-    'Start with one coherent main pair; add a division spot only to solve a stated balance problem, bring it up under the pair, and recheck soft and full registrations in mono. Spots and mains arrive at different times: move or rebalance before reaching for delay or polarity.',
-    'Floor stands only, in the pews’ rows or other clear places — never in an aisle, an exit or the wheelchair route, never touching the organ. Anything elevated or suspended is the venue’s installation by a qualified rigger.',
+    'What you just did, in words. After our research, each blue zone is where we suggest you begin: a main pair over the congregation aimed at the main ranks; a case study’s fourth-pew position; a spot in front of one division. No single distance fits every organ: walk, listen and compare.',
+    'Start with one coherent main pair; add a division spot only to solve a balance problem you can name, bring it up under the pair, and recheck soft and full registrations in mono. Sound reaches the spot and the main pair at different times: move a mic or change the balance before reaching for delay or polarity.',
+    'Use floor stands only, in the pew rows or other clear places — never in an aisle, an exit or the wheelchair route, and never touching the organ. Anything elevated or suspended is a job for the venue only, with a qualified rigger.',
   ],
   ctx: {
     pose: { ...DIV, az: DIV.az + 10 },
@@ -392,12 +392,12 @@ const HAND: HandSpec = {
     side: { u0: -2600, u1: 10000, v0: -11000, v1: 400 },
     creditWedge: 'paR',
     looking: 'From above · a division spot and the PA',
-    prompt: 'The PA stays on the arch. Turn the spot mic (AIM) or change its PATTERN until the right-hand PA loudspeaker sits in the rejection — and keep the front on the Great.',
+    prompt: 'The PA stays on the arch. Turn the spot mic (AIM) or change its PATTERN until the right-hand PA loudspeaker sits where the mic rejects the most sound. Keep the mic’s front pointed at the Great.',
     label: 'the organ with a spot mic in front of the Great and the PA on the chancel arch.',
     learn: [
-      { title: 'RECORDING', text: 'One coherent main pair at a balanced listening position; a division spot only for a defined need. Set gain with full organ and the strongest attack, then check the softest stops against ventilation and traffic.' },
-      { title: 'STREAM', text: 'A main room pair for the organ’s scale and the room; separate, closer feeds for choir, speech and a selected organ spot — each on its own channel, with scenes for organ solo, accompaniment and speech. A suspended pair above an aisle is an installation by a qualified rigger.' },
-      { title: 'LOCAL PA', text: 'Reinforce only if the audience needs it. Local division spots give more gain before feedback than a distant pair; never send a distant room pair back into the same room’s PA at high gain. Begin low and listen through the real audience area.' },
+      { title: 'RECORDING', text: 'Use one coherent main pair at a balanced listening position. Add a division spot only for a clear need. Set the gain with full organ and the strongest attack, then check that the softest stops can be heard over ventilation and traffic.' },
+      { title: 'STREAM', text: 'Use a main room pair to capture the size of the organ and the room. Add separate, closer mics for choir, speech and one organ spot, each on its own channel. Save mixer scenes (stored settings) for organ solo, accompaniment and speech. A pair suspended above an aisle must be installed by a qualified rigger.' },
+      { title: 'LOCAL PA', text: 'Reinforce only if the audience needs it. Local division spots give more gain before feedback than a distant pair; never send a distant room pair back into the same room’s PA at high gain. Begin at a low level, and listen as you walk through the real audience area.' },
     ],
   },
   two: {
@@ -407,10 +407,10 @@ const HAND: HandSpec = {
     looking: 'Two mics · A the main pair, B a spot on the Great',
     prompt: 'Flip MIC B POLARITY both ways, then move a mic. Then change SOURCE: each division gives its own delay.',
     label: 'The nave with the main pair (A) and a division spot (B)',
-    warn: 'This simplified graph shows one point source and straight paths, no reflections. A real organ sounds from many places at once and the room answers back — so no single delay suits every registration. Read the notch depths as illustrative only, and judge by ear, in mono.',
+    warn: 'This simplified graph shows one point source and straight paths, with no room reflections. A real organ sounds from many places at once, and the room adds its reflections — so no single delay suits every registration. Treat the notch depths as a rough guide only, and judge by ear, in mono.',
     learn: [
-      'Distant mains and local spots hear each division at different times, with different room. A polarity flip or a fixed delay may improve one registration and worsen another: move or rebalance first.',
-      'If a delay is used for a defined output, measure and verify it at the listening positions instead of assuming a distance formula settles the mix.',
+      'The distant main pair and a closer spot mic hear each division at different times, with different amounts of room sound. A polarity flip or a fixed delay may improve one registration and worsen another: move or rebalance a mic first.',
+      'If you use a delay for one particular output, measure it and check it where people will listen. Do not assume that a formula based on distance will get the mix right.',
     ],
   },
   practice: {
@@ -418,14 +418,14 @@ const HAND: HandSpec = {
     gainId: 'org.prac.gain',
     secondId: 'org.prac.3',
     mixIds: ['org.mix.1', 'org.mix.2', 'org.mix.3'],
-    mixIntro: 'Three cards from earlier modules, mixed: where the organ’s balance starts with a choir, what a null can promise, and what removes a delay.',
-    sheetNote: 'For a real organ, with the organist’s and the venue’s agreement. Write tendencies in words — what you heard, not a promised result.',
+    mixIntro: 'Three cards from earlier modules, mixed: where the organ’s balance starts when a choir sings too, what a mic’s null can and cannot do, and what removes a delay.',
+    sheetNote: 'Use this sheet with a real organ. Get the organist’s and the venue’s agreement first. Write down what you heard in your own words. Treat it as a tendency, not a promised result.',
   },
   words: {
     placeBadge: 'Blue = suggested starting points · gray dashes = aisles, passages and exits kept clear · pinch to zoom',
-    clearance: 'Clearance and access come first: the aisles, the passages, the exits and the wheelchair route stay clear; nothing touches or hangs from the organ; the console and the organist keep their space. Elevated or suspended mics are the venue’s installation, by a qualified rigger.',
+    clearance: 'Clearance and access come first: the aisles, the passages, the exits and the wheelchair route stay clear; nothing touches or hangs from the organ; the console and the organist keep their space. Elevated or suspended mics must be installed by the venue, using a qualified rigger.',
     cardioidTried: 'What you just saw: a mic’s rejection sits behind it, or off to the sides of its rear. A spot facing up at the organ turns its back toward the nave — where a PA high on the arch can sit in a null.',
-    sourceNote: 'What you just saw: sound reaches two mics at different times. Summed, the delayed copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late: comb-filter notches. Polarity flips the sign — it moves the notches; it does not remove the delay. Change the SOURCE: each division gives its own delay, so no single setting suits every registration.',
+    sourceNote: 'What you just saw: sound reaches two mics at different times. When the two mics are summed, the delayed copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late. Those frequencies are the comb-filter notches. Flipping polarity turns the signal upside down. It moves the notches, but it does not remove the delay. Change the SOURCE: each division gives its own delay, so no single setting suits every registration.',
   },
 };
 
@@ -433,7 +433,7 @@ const base = makeHandPages(HAND, OrganSound);
 const meet = MetalInstrument({
   intro: HAND.intro,
   front: ORGAN_FRONT,
-  figure: { title: 'PIPE ORGAN', badge: 'A stylized pipe organ seen from the nave · not a particular instrument', label: () => 'A stylized pipe organ seen from the nave: an oak case about 8 m wide and 10 m high, two Pedal towers of tall pipes at the sides, the Great’s flat of pipes in the middle, the Swell’s shuttered box above it, and a small Positive low in front.' },
+  figure: { title: 'PIPE ORGAN', badge: 'A stylized pipe organ seen from the nave · not a particular instrument', label: () => 'A stylized pipe organ seen from the nave: an oak case about 8 m wide and 10 m high, two Pedal towers of tall pipes at the sides, the Great’s flat row of pipes in the middle, the Swell’s shuttered box above it, and a small Positive low in front.' },
   partsBadge: 'Tap a division to name it · a stylized layout',
   partsLooking: () => 'From the nave · the main case',
   partsNote: 'A pipe organ is many instruments in one case — and sometimes in several places in the room. Tap each division.',

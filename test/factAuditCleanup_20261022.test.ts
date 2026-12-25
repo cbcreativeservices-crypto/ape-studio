@@ -1,6 +1,8 @@
 /**
  * Fact audit 2026-10-22 — cleanup pass after the three rounds: partner lines the
  * round agents flagged in files outside their lists.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -59,15 +61,17 @@ describe('cleanup partners', () => {
     assert.match(e13, /as few supports as you can/);
   });
   it('speaker lesson names the mic’s tone among what decides feedback', () => {
-    assert.match(read('screens/lab/miking/lessons/spk/lesson.ts'), /the pattern, the placement, the mic’s tone and the monitors decide it\./);
+    assert.match(read('screens/lab/miking/lessons/spk/lesson.ts'), /what matters is the pattern, the placement, the mic’s tone and the monitors\./);
   });
-  it('Rhodes quiz: a speaker output never goes into a mixer input', () => {
+  it('Rhodes quiz: a speaker output never goes into a mixer input or an ordinary DI', () => {
     const r = read('screens/lab/miking/lessons/i11aRhodes/lesson.ts');
     assert.doesNotMatch(r, /'No — a speaker output goes only to a speaker'/);
-    assert.match(r, /'No — a speaker output never goes into a mixer input'/);
+    // The answer says "either one", so the question must name both.
+    assert.match(r, /Can the amp’s speaker output go into a mixer input or an ordinary DI\?/);
+    assert.match(r, /correct: 'No — a speaker output never goes into either one'/);
   });
   it('tuning: four fifths make a pure third only after dropping two octaves', () => {
-    assert.match(read('screens/lab/tuning/chapters/index.ts'), /four of them, less two octaves, make a pure third/);
+    assert.match(read('screens/lab/tuning/chapters/index.ts'), /four of them, brought down two octaves, make a pure third/);
     assert.match(read('screens/lab/tuning/chapters/ch9Meantone.tsx'), /four fifths, brought down two octaves, make a pure 5:4 major third/);
   });
   it('boom camera: the second shot is called the wider shot everywhere a learner reads it', () => {

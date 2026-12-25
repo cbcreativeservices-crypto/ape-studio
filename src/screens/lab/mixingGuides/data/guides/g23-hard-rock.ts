@@ -16,7 +16,7 @@ export const GUIDE: MixingGuide = {
     "origin": "UK and USA, mid-to-late 1960s (from blues rock, garage and psychedelia); arena rock peak in the 1970s–80s; post-grunge and “active rock” radio from the mid-1990s on",
     "tempo": "90–140 BPM (power ballads 60–80; shuffles and fast rockers 150–170)",
     "ensemble": "4–5 piece band: drums, bass, 1–2 electric guitars, lead vocal (keys optional) plus 1–3 backing vocals; modern acts often add click and backing tracks",
-    "priority": "The riff: big, mid-forward guitars locked to kick, snare and bass, with a lead vocal that cuts through without being buried",
+    "priority": "The riff: big, mid-forward guitars locked to kick, snare and bass, with a lead vocal that still cuts through clearly",
     "liveSpl": "98–103 dBA LAeq,15min; about 112–122 dBC LCeq; regulated venues often 99–102 dBA",
     "studioLoudness": "Masters commonly −9 to −6 LUFS-I (classic-era remasters −12 to −9); most streaming services normalize to about −14 LUFS, some to −16"
   },
@@ -38,12 +38,12 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Electric guitars:",
-      "text": "the core. Humbuckers into overdriven tube amps (British-style crunch is the archetype), power chords, pentatonic riffs, solos with wah, delay and whammy.",
+      "text": "the core. Humbuckers into overdriven tube amps (British-style crunch is the classic sound), power chords, pentatonic riffs, solos with wah, delay and whammy.",
       "bullet": true
     },
     {
       "label": "Keys and acoustic guitar:",
-      "text": "Hammond organ (the Deep Purple lineage), ballad piano, 1980s synth pads; acoustic for intros and power ballads.",
+      "text": "Hammond organ (as in Deep Purple), ballad piano, 1980s synth pads; acoustic for intros and power ballads.",
       "bullet": true
     },
     {
@@ -54,17 +54,17 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "Drums center upstage on a riser, bass beside the drummer, guitars stage left and right, singer front center, often with a thrust (a stage runway into the crowd). Classic acts (AC/DC) split two contrasting guitarists across the stereo field, one on rhythm, one on lead; modern post-grunge quad-tracks the rhythm part in the studio. The song shape is riff intro, palm-muted verse, pre-chorus build, huge chorus with crashes and stacked harmonies, solo after the second chorus, quiet bridge, then a final chorus. Big 1980s-style arena productions stack backing vocals into a choir and add extra chorus stages to keep escalating."
+      "text": "Drums center upstage on a riser, bass beside the drummer, guitars stage left and right, singer front center, often with a thrust (a stage runway into the crowd). Classic acts (AC/DC) split two contrasting guitarists across the stereo field, one on rhythm, one on lead; modern post-grunge bands record the rhythm part four times (quad-tracking) in the studio. The song shape is riff intro, palm-muted verse, pre-chorus build, huge chorus with crashes and stacked harmonies, solo after the second chorus, quiet bridge, then a final chorus. Big 1980s-style arena productions stack backing vocals into a choir and add extra chorus sections so the song keeps growing."
     }
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics are modest but structural: verse to full chorus is roughly 4–8 dB, power ballads more. Preserve section contrast with automation (chorus +1–2 dB, guitars wider, room up) and control micro-dynamics firmly so vocal, bass and snare stay steady. Distorted guitars arrive already compressed. Live, the stage sets the dynamics; your job is keeping the vocal on top with fader rides of 5–10 dB."
+      "text": "Macro-dynamics (level changes between sections) are modest, but they shape the song: verse to full chorus is roughly 4–8 dB, more in power ballads. Preserve section contrast with automation (chorus +1–2 dB, guitars wider, room up) and firmly control micro-dynamics (level changes from note to note) so vocal, bass and snare stay steady. Distorted guitars arrive already compressed. Live, the stage sets the dynamics; your job is keeping the vocal on top with fader rides of 5–10 dB."
     }
   ],
   "balance": [
     {
-      "text": "Loudest to quietest: lead vocal, snare, rhythm guitar pair, kick and bass, lead guitar (near vocal level in solos), toms, backing vocals, overheads/room, keys, effects returns. Low end: kick owns 50–80 Hz thump and 2–5 kHz click; bass owns sustained 60–200 Hz and its 700 Hz–1.5 kHz growl; guitars are high-passed to stay out of both. Kick, snare, bass and lead vocal dead center. Rhythm guitars hard left and right; one strong mono take per side often beats heavy layering. With quad-tracked parts, pan one pair hard and the other 70–80%. Solos center or slightly off; backing stacks wide."
+      "text": "Loudest to quietest: lead vocal, snare, rhythm guitar pair, kick and bass, lead guitar (near vocal level in solos), toms, backing vocals, overheads/room, keys, effects returns. Low end: kick owns 50–80 Hz thump and 2–5 kHz click; bass owns sustained 60–200 Hz and its 700 Hz–1.5 kHz growl; guitars are high-passed to stay out of both. Keep kick, snare, bass and lead vocal dead center. Pan rhythm guitars hard left and right; one strong mono take per side often beats heavy layering. With quad-tracked parts, pan one pair hard and the other 70–80%. Put solos in the center or slightly off it, and spread the backing vocal stacks wide."
     }
   ],
   "eq": {
@@ -126,7 +126,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Hammond / keys",
         "cut": "HPF 100 Hz; −2 dB at 250–400 Hz",
-        "boost": "+2 dB at 1–2 kHz on organ grit",
+        "boost": "+2 dB at 1–2 kHz for organ grit",
         "notes": "Keep out of the vocal’s 2–4 kHz zone"
       }
     ],
@@ -144,7 +144,7 @@ export const GUIDE: MixingGuide = {
         "use": "Yes",
         "ratio": "4:1–8:1",
         "attackRelease": "1–3 ms / 50–80 ms",
-        "gainReduction": "4–7 dB on belts",
+        "gainReduction": "4–7 dB on belted notes",
         "notes": "A fast FET-style unit catches screams; studios often add a limiter before it"
       },
       {
@@ -169,7 +169,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1",
         "attackRelease": "10–30 ms / 80–100 ms",
         "gainReduction": "4–6 dB",
-        "notes": "Plus parallel crush"
+        "notes": "Add heavy parallel compression too"
       },
       {
         "source": "Bass",
@@ -230,7 +230,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Tempo delay",
         "appliedTo": "Guitar solos, vocal phrase ends",
         "setting": "1/4 or dotted 1/8, 20–35% feedback",
-        "amount": "Moderate on solos, thrown on vocal tails"
+        "amount": "Moderate on solos; on vocals, only at the ends of lines"
       },
       {
         "effect": "Plate reverb",
@@ -242,7 +242,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Room / ambience",
         "appliedTo": "Drums",
         "setting": "0.8–1.2 s, gated or short",
-        "amount": "Moderate — arena size without washing riffs"
+        "amount": "Moderate — arena size without washing out the riffs"
       },
       {
         "effect": "Hall reverb",
@@ -252,32 +252,32 @@ export const GUIDE: MixingGuide = {
       },
       {
         "effect": "Stereo widener / short delay",
-        "appliedTo": "Rhythm guitars, BGV stacks",
+        "appliedTo": "Rhythm guitars, backing vocal stacks",
         "setting": "10–20 ms offset or pitch ±5–10 cents",
         "amount": "Subtle; check mono"
       },
       {
         "effect": "Modulation",
         "appliedTo": "Clean guitars, 1980s arena tones",
-        "setting": "Chorus 0.5–1 Hz, flanger on effects throws",
-        "amount": "Part of the tone"
+        "setting": "Chorus 0.5–1 Hz, flanger for short effect moments",
+        "amount": "Enough to be part of the tone"
       }
     ],
     "notes": [
       {
-        "text": "Keep rhythm guitars bone dry; space comes from drums and vocal. Recall effects per song with snapshots, as arena-era racks did with program changes."
+        "text": "Keep reverb off the rhythm guitars; the space comes from the drums and vocal. Save each song’s effect settings as a snapshot on the mixer and recall it live, as arena-era effects racks did with stored programs."
       }
     ]
   },
   "vocals": [
     {
-      "text": "Hard rock singers belt, rasp and scream at the top of their range, so the chain is about control and cut. Sit the lead 1–3 dB above the guitar pair in choruses, every hook word clear. Tone is mid-forward with bite at 2–4 kHz and grit allowed; tame belted peaks with dynamic EQ. Pitch correction is common but transparent in modern active rock, minimal in blues-based hard rock. Choruses get doubles (6–10 dB under) and harmony stacks, up to the huge choirs of 1980s arena records; thin and brighten them so they do not cloud the guitars. Live, use a rugged dynamic or high-SPL condenser handheld, a 10–12 kHz low-pass when the singer works the thrust, a slap delay and constant fader riding. Notch backing-vocal mics at cymbal (3–6 kHz) and amp (200–500 Hz) bleed."
+      "text": "Hard rock singers belt, rasp and scream at the top of their range, so the vocal chain has to control the peaks and help the voice cut through. Sit the lead 1–3 dB above the guitar pair in choruses, every hook word clear. Tone is mid-forward with bite at 2–4 kHz and grit allowed; tame belted peaks with dynamic EQ. Pitch correction is common but transparent in modern active rock, minimal in blues-based hard rock. Choruses get doubles (6–10 dB under) and harmony stacks, up to the huge choirs of 1980s arena records; thin and brighten them so they do not cloud the guitars. Live, use a rugged dynamic or high-SPL condenser handheld, a 10–12 kHz low-pass when the singer works the thrust, a slap delay and constant fader riding. On backing-vocal mics, notch out cymbal bleed (3–6 kHz) and amp bleed (200–500 Hz)."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Club and theater hard rock commonly runs 98–102 dBA LAeq,15min at FOH; arena tours 100–104 dBA, with peaks around 110–115 dBA and C-weighted LCeq of 112–122 dBC. Backline can exceed 120 dB on stage, so in small rooms the PA may add only vocals, kick and low end. Sub is moderate: a C-minus-A gap above 20 dB is too much. German rules set 99 dBA over 30 minutes and 135 dBC peak; UK and EU festivals often run 100–105 dBA LAeq,15min. Many experienced FOH mixes sit near 98 dBA and rely on compression and clarity for power. Offer earplugs; NIOSH advises no more than about 15 minutes a day at 100 dBA."
+      "text": "Club and theater hard rock commonly runs 98–102 dBA LAeq,15min at FOH; arena tours 100–104 dBA, with peaks around 110–115 dBA and C-weighted LCeq of 112–122 dBC. Backline can exceed 120 dB on stage, so in small rooms the PA may add only vocals, kick and low end. Sub is moderate: a dBC reading more than 20 dB above the dBA reading is too much. German rules set 99 dBA over 30 minutes and 135 dBC peak; UK and EU festivals often run 100–105 dBA LAeq,15min. Many experienced FOH engineers mix near 98 dBA and rely on compression and clarity for power. Offer earplugs; NIOSH advises no more than about 15 minutes a day at 100 dBA."
     },
     {
       "label": "Studio / streaming:",
@@ -294,12 +294,12 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Vocals",
         "live": "Fight stage wash; dynamic mic, LPF near 10 kHz on thrust, heavy fader rides",
-        "studio": "Comping, serial compression, tuning, dense stacks, automation every line"
+        "studio": "Comping, serial compression, tuning, dense stacks, automation on every line"
       },
       {
         "area": "Drums",
-        "live": "Gates on toms, triggers on large kits, minimal rooms",
-        "studio": "Sample reinforcement, room mics, parallel crush, editing to grid"
+        "live": "Gates on toms, triggers on large kits, few room mics",
+        "studio": "Sample reinforcement, room mics, heavy parallel compression, editing to the grid"
       },
       {
         "area": "Bass",
@@ -308,7 +308,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Effects",
-        "live": "Slap and tapped delays, one plate, scene-recalled per song",
+        "live": "Slap and tap-tempo delays, one plate, recalled for each song with a mixer snapshot",
         "studio": "Multiple delays and reverbs automated per section"
       },
       {

@@ -53,7 +53,7 @@ export const HAT_MODEL: InstrumentModel = cymbalModel({
   envelopes: [{ id: 'env.hatStick', label: 'the stick over the hats', shape: stickSector(HAT, 80, 30), prov: ill('the drummer-facing side of the pair, a stick’s length (406.4 mm) up — the lab’s drawing (hihat/GEOMETRY_PROPOSAL.md §4 ko.stick)') }],
   regions: [
     { id: 'r.stick', partId: 'hat.top', label: 'the stick on the top cymbal', anchor: STRIKE, prov: { kind: 'sourced', src: 'DPA-HH', quote: 'where the drummer hits the hi hat with the stick (usually around 2-3 cm (1 inch) from the edge)' }, note: 'Where the stick strikes the top cymbal, about 2–3 cm in from the edge: the attack starts here.' },
-    { id: 'r.edge', partId: 'hat.bottom', label: 'the pair’s edge (the air)', anchor: at(HAT, HAT_R, TH_FAR, -GAP.open / 2), prov: { kind: 'sourced', src: 'S-REC1', quote: 'the hi-hat resonates horizontally' }, note: 'Between the two edges: the pair’s sound spreads out sideways from here — and so does the air as it closes.' },
+    { id: 'r.edge', partId: 'hat.bottom', label: 'the pair’s edge (the air)', anchor: at(HAT, HAT_R, TH_FAR, -GAP.open / 2), prov: { kind: 'sourced', src: 'S-REC1', quote: 'the hi-hat resonates horizontally' }, note: 'Between the two edges: the pair’s sound spreads out sideways from here — and so does the air as the pair closes.' },
     { id: 'r.bell', partId: 'hat.top', label: 'the top cymbal’s cup', anchor: at(HAT, 0, 0, HAT_RISE), prov: layout, note: 'The raised cup at the center: the higher overtones sit toward it.' },
     { id: 'r.snare', partId: 'kit.snare', label: 'the snare', anchor: KIT_DRUMS.snare.c, prov: layout, note: 'The snare’s head, beside the hats: the neighbor a hat mic should hear least.' },
   ],

@@ -26,7 +26,7 @@ export const LESSON_02: LessonDef = {
     'Class II equipment is double insulated: it has two layers of insulation (or one extra-strong layer) between its live parts and anything a person can touch. It carries the square-in-a-square mark. It is designed without a ground pin, and none is ever added. A Class I device with a missing ground pin is removed from service, never adapted.',
     'Never judge voltage from plug shape. US outlets are nominally 120 V / 60 Hz; many other regions use 230 V / 50 Hz; other systems exist. A travel plug adapter changes the shape only: it does not convert voltage.',
     'A “100–240 V, 50/60 Hz” universal input still needs a correctly rated cord and plug, and equipment approved for where it is used.',
-    'A DC supply must match the voltage, DC (not AC) output, polarity (which contact of the plug is positive and which is negative) and plug size, and be rated for at least the current the device needs. A regulated supply holds its voltage steady (a constant-voltage supply). Its current rating is the most current it can deliver, and the device draws only the current it needs.',
+    'A DC supply must match the device’s voltage, polarity (which contact of the plug is positive and which is negative) and plug size. Its output must be DC, not AC, and it must be rated for at least the current the device needs. A regulated supply holds its voltage steady (a constant-voltage supply). Its current rating is the most current it can deliver, and the device draws only the current it needs.',
   ],
   figure: {
     caption:
@@ -192,17 +192,17 @@ export const LESSON_02: LessonDef = {
       },
       {
         id: 'l02_card_cord',
-        title: 'Powered subwoofer, light extension cord',
+        title: 'Powered subwoofer, light-duty extension cord',
         details: [
           'Device label: “120 V ~ 60 Hz 6 A”. Class I (grounded). Uses its own IEC cord.',
-          'Offered: a light grounded extension cord between the sub’s cord and the outlet, jacket printed “5 A 125 V”.',
+          'Offered: a light-duty grounded extension cord between the sub’s cord and the outlet, jacket printed “5 A 125 V”.',
           'The circuit is a verified 15 A circuit with nothing else on it.',
         ],
         choices: [
           {
             id: 'a_breaker',
             text: 'Compatible: it fits, and the 15 A breaker protects the cord',
-            why: 'The breaker is sized for the building wiring, not for this light cord. A 15 A breaker does not trip at 6 A, so the 5 A cord can overheat with nothing to switch the power off.',
+            why: 'The breaker is sized for the building wiring, not for this light-duty cord. A 15 A breaker does not trip at 6 A, so the 5 A cord can overheat with nothing to switch the power off.',
           },
           {
             id: 'b_uncoil',
@@ -229,7 +229,7 @@ export const LESSON_02: LessonDef = {
           {
             id: 'a_add_ground',
             text: 'Reject: it cannot be used until a ground pin is added',
-            why: 'Class II equipment is designed without protective earth. A ground pin is not needed, and no one improvises one.',
+            why: 'Class II equipment is designed without protective earth. A ground pin is not needed, and no one should ever add one.',
           },
           {
             id: 'b_accept',
@@ -346,7 +346,7 @@ export const LESSON_02: LessonDef = {
   ],
   checkUnit: 'l02_check',
   takeaway:
-    'Read the whole label on both ends: voltage, frequency, AC or DC, polarity, current and connector. When any item does not match, the answer is the right supply or cord, never an adapter.',
+    'Read the whole label on both the device and the supply: voltage, frequency, AC or DC, polarity, current and connector. When any item does not match, the answer is the right supply or cord, never an adapter.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['Edison Plug', 'NEMA Connector', 'IEC Connector', 'Barrel Connector', 'Equipment Grounding Conductor', 'Neutral Conductor'],
   details: [
@@ -354,7 +354,7 @@ export const LESSON_02: LessonDef = {
       title: 'Unplugging while current is flowing',
       body: [
         'Many locking stage power connectors are not rated to be connected or disconnected while current flows. Some locking models are rated for it. Pulling any power connector while current flows can make a spark that wears the contacts and can send a loud pop through the system.',
-        'Only that exact product’s documentation decides, never the shape. The beginner default is to switch the equipment off first.',
+        'Only the documentation for that exact product can tell you whether it is rated to be unplugged while current flows. The connector’s shape cannot. As a beginner, always switch the equipment off first.',
       ],
     },
     {
@@ -368,7 +368,7 @@ export const LESSON_02: LessonDef = {
       title: 'L, N and PE in words, not wire colors',
       body: [
         'Wire colors differ by region and by the age of an installation, so this lab names L, N and PE in words.',
-        'Recognizing them is knowledge only. Wiring or repairing any plug, cord or outlet is work for a qualified person.',
+        'This lab teaches you to recognize the names, not to do any wiring. Wiring or repairing any plug, cord or outlet is work for a qualified person.',
       ],
     },
   ],
@@ -391,7 +391,7 @@ export const LESSON_02: LessonDef = {
     {
       id: 't_label',
       anchor: 'ge.02.label',
-      says: 'Read every line on each card: voltage (V), frequency (Hz, hertz), AC (alternating current) or DC, polarity, current (A, amperes) and connector. One item that does not match rejects the supply.',
+      says: 'Read every line on each card: voltage (V), frequency (Hz, hertz), AC (alternating current) or DC, polarity, current (A, amperes) and connector. If any one item does not match, reject the supply.',
     },
     {
       id: 't_choices',

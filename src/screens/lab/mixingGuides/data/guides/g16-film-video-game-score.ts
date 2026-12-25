@@ -11,24 +11,24 @@ export const GUIDE: MixingGuide = {
   "id": "film-video-game-score",
   "num": 16,
   "title": "Film & Video Game Score",
-  "expects": "The listener rarely focuses on it directly, so the score has to work emotionally while sitting under dialogue and effects. In concert the relationship flips: fans come for the themes they grew up with and want the full orchestral sweep behind the footage.",
+  "expects": "The listener rarely focuses on the score directly, so it has to work emotionally while sitting under dialogue and effects. In concert the relationship flips: fans come for the themes they grew up with and want the full orchestral sweep behind the footage.",
   "glance": {
-    "origin": "Hollywood studio orchestras from the 1930s; hybrid orchestra-plus-synth scoring grew out of Los Angeles and London from the 1980s–2000s; game scores went orchestral from the late 1990s",
+    "origin": "Hollywood studio orchestras from the 1930s; hybrid orchestra-plus-synth scoring grew out of Los Angeles and London from the 1980s to the 2000s; game scores went orchestral from the late 1990s",
     "tempo": "Follows picture, not a dance pulse: 60–90 BPM for drama, 120–160 BPM for action cues; tempo maps often shift bar to bar to hit cuts",
-    "ensemble": "40–100-piece orchestra plus choir, overdubbed percussion (taiko, toms, anvils), synths and sound-design layers; live “in concert” shows 45–100 players plus band and playback",
+    "ensemble": "40–100-piece orchestra plus choir, overdubbed percussion (taiko, toms, anvils), synths and sound-design layers; live “in concert” shows use 45–100 players plus a band and playback",
     "priority": "Serving the picture: clarity of the main theme without masking dialogue, and stems (separate group mixes) that the film’s final mix or the game engine can actually use",
     "liveSpl": "Film-in-concert 85–92 dBA Leq with crescendos to about 100 dBA; arena hybrid score shows average near 90 dBA",
     "studioLoudness": "Theatrical and streaming mixes are dialogue-anchored (a major streaming spec: −27 LKFS dialogue-gated, −2 dBTP); games −24 LUFS console / −16 to −18 mobile, −1 dBTP; soundtrack albums −16 to −10 LUFS-I; most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Score is functional music: it tells the audience how to feel about what is on screen, carries themes that identify characters and places, and in games reacts to the player. The listener rarely focuses on it directly, so the score has to work emotionally while sitting under dialogue and effects. In concert the relationship flips: fans come for the themes they grew up with and want the full orchestral sweep behind the footage. Audiences say “that sounded wrong” when brass masks a line of dialogue, the hybrid low end turns to mush on a TV, or the live orchestra sounds like a thin copy of the album."
+      "text": "Score is functional music: it tells the audience how to feel about what is on screen, carries themes that identify characters and places, and in games reacts to the player. The listener rarely focuses on the score directly, so it has to work emotionally while sitting under dialogue and effects. In concert the relationship flips: fans come for the themes they grew up with and want the full orchestral sweep behind the footage. Audiences say “that sounded wrong” when brass masks a line of dialogue, the hybrid low end turns to mush on a TV, or the live orchestra sounds like a thin copy of the album."
     }
   ],
   "instruments": [
     {
       "label": "Strings:",
-      "text": "the emotional core — long legato (smooth, connected) lines, ostinatos (repeated figures; Zimmer-style spiccato cells, short and bounced), tremolo for tension.",
+      "text": "the emotional core — long legato (smooth, connected) lines, ostinatos (repeated figures, such as Zimmer-style spiccato, played with short, bounced bow strokes), tremolo for tension.",
       "bullet": true
     },
     {
@@ -37,7 +37,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "label": "Woodwinds, harp, celeste, piano:",
+      "label": "Woodwinds, harp, celesta, piano:",
       "text": "color and solos.",
       "bullet": true
     },
@@ -64,24 +64,24 @@ export const GUIDE: MixingGuide = {
   ],
   "arrangement": [
     {
-      "text": "On the scoring stage the orchestra sits in a classical layout — violins left, violas and cellos center-right, basses back right, winds center, brass behind, percussion at the rear — so the three-omni tree captures a natural image. Arrangement is driven by picture: sparse pads and solo instruments under dialogue scenes, full tutti (full ensemble) for action or emotional climaxes, and stingers at hard cuts. In games, music is built in vertical layers (the same cue with ambient, tension and combat stems that fade in) or horizontal segments that branch on gameplay, so each layer must sound complete on its own and in any combination."
+      "text": "On the scoring stage the orchestra sits in a classical layout — violins left, violas and cellos center-right, basses back right, winds center, brass behind, percussion at the rear — so the tree (three omni mics on a T-shaped bar) captures a natural image. Arrangement is driven by picture: sparse pads and solo instruments under dialogue scenes, tutti (full ensemble) for action or emotional climaxes, and stingers (short, sudden musical hits) at hard cuts. In games, music is built in vertical layers (the same cue with ambient, tension and combat stems that fade in) or in horizontal segments (sections that follow one another in an order set by the gameplay), so each layer must sound complete on its own and in any combination."
     }
   ],
   "dynamics": [
     {
-      "text": "Score has one of the widest dynamic ranges of any commercial music: the span from a solo flute at pianissimo (very soft) to a 100-piece tutti (full ensemble) with taiko (big Japanese drums) is easily 30–40 dB acoustically. In film the dub stage controls the final dynamics, so the score mixer should preserve range and deliver stems with headroom rather than limiting them; a squashed stem forces the re-recording mixer to fight it. Games need moderated dynamics because players hear the music for hours on TV speakers; aim for a loudness range of 10–15 LU on mobile and under about 20 LU on console."
+      "text": "Score has one of the widest dynamic ranges of any commercial music: the span from a solo flute at pianissimo (very soft) to a 100-piece tutti (full ensemble) with taiko (big Japanese drums) is easily 30–40 dB acoustically. In film the dub stage (where the film’s final mix is made) controls the final dynamics, so the score mixer should preserve range and deliver stems with headroom rather than limiting them; a squashed stem forces the re-recording mixer to fight it. Games need moderated dynamics because players hear the music for hours on TV speakers; aim for a loudness range of 10–15 LU on mobile and under about 20 LU on console."
     }
   ],
   "balance": [
     {
-      "text": "For the soundtrack album: melody (horns, high strings or choir carrying the theme) first, then the rhythm engine — string ostinato (repeated figure) and percussion — then harmony beds (low brass, pads), then color (harp, celeste, risers). Under dialogue the theme drops to the background and the score lives in the lows, high strings and sides. Low end: decide who owns the sub — synth bass and sub hits usually sit 30–60 Hz, timpani and bass drum 60–100 Hz, celli and basses 80–250 Hz, though the lowest bass notes reach about 41 Hz. Sidechain the orchestra’s lows (0–300 Hz band of a multiband compressor) to big hits so they don’t stack. In surround, follow the film mixer’s rule of not building the mix in the middle: keep the center channel mostly clear for dialogue, put the orchestra’s main image across left and right, and use the surrounds mostly for room and reverb, rarely for primary instruments."
+      "text": "For the soundtrack album: melody (horns, high strings or choir carrying the theme) first, then the rhythm engine — string ostinato (repeated figure) and percussion — then harmony beds (low brass, pads), then color (harp, celesta, risers). Under dialogue the theme drops to the background and the score lives in the lows, high strings and sides. Low end: decide which sound gets the sub — synth bass and sub hits usually sit at 30–60 Hz, timpani and bass drum 60–100 Hz, cellos and basses 80–250 Hz, though the lowest bass notes reach about 41 Hz. Sidechain the orchestra’s lows (0–300 Hz band of a multiband compressor) to big hits so they don’t stack. In surround, follow the film mixer’s rule of not building the mix in the middle: keep the center channel mostly clear for dialogue, put the orchestra’s main image across left and right, and use the surrounds mostly for room and reverb, rarely for primary instruments."
     }
   ],
   "eq": {
     "rows": [
       {
         "source": "Three-omni tree / room mics",
-        "cut": "HPF 25–40 Hz; −1–2 dB at 250 Hz if the hall is thick",
+        "cut": "HPF 25–40 Hz; −1–2 dB at 250 Hz if the hall sounds thick",
         "boost": "+1–2 dB shelf at 8 or 12 kHz",
         "notes": "The tree is the mix; spots only add detail"
       },
@@ -89,11 +89,11 @@ export const GUIDE: MixingGuide = {
         "source": "Violins / violas (spots)",
         "cut": "HPF 80–120 Hz; −2–3 dB around 200 Hz; narrow dips at 2.5, 4.6 or 7 kHz if strident",
         "boost": "+1–2 dB at 2.2–3.3 kHz (articulation)",
-        "notes": "Sample strings often have a 2.5 kHz bump — dip it narrowly"
+        "notes": "Sampled strings often have a 2.5 kHz bump — dip it narrowly"
       },
       {
-        "source": "Celli / basses",
-        "cut": "HPF 30–40 Hz (basses), 60 Hz (celli); −2 dB at 250–400 Hz",
+        "source": "Cellos / basses",
+        "cut": "HPF 30–40 Hz (basses), 60 Hz (cellos); −2 dB at 250–400 Hz",
         "boost": "+1–2 dB at 80–120 Hz; +1 dB at 1–2 kHz for bow detail",
         "notes": "Watch overlap with synth bass"
       },
@@ -101,7 +101,7 @@ export const GUIDE: MixingGuide = {
         "source": "French horns",
         "cut": "HPF 60–80 Hz; −2 dB around 3 kHz if blatty (blaring)",
         "boost": "+1–2 dB at 300–500 Hz (warmth); gentle shelf at 10 kHz",
-        "notes": "Horns radiate backward — most tone is in the room mics"
+        "notes": "Horns radiate backward — most of their tone is in the room mics"
       },
       {
         "source": "Trumpets / trombones",
@@ -211,7 +211,7 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Skip gates on orchestral mics; edit bleed instead. Live, upward compression that lifts quiet passages works well for hybrid score shows. Soundtrack albums tolerate mastering limiting of 2–4 dB; film stems should peak no hotter than about −6 dBFS so the dub stage has room."
+        "text": "Skip gates on orchestral mics; edit bleed instead. Live, upward compression that lifts quiet passages works well for hybrid score shows. Soundtrack albums can take 2–4 dB of limiting in mastering; film stems should peak no hotter than about −6 dBFS so the dub stage has room."
       }
     ]
   },
@@ -227,7 +227,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Surround reverb",
         "appliedTo": "Rear channels / height objects",
         "setting": "Same algorithm as front, longer pre-delay (40–80 ms)",
-        "amount": "Moderate — creates envelopment"
+        "amount": "Moderate — makes the sound wrap around the listener"
       },
       {
         "effect": "Short room / chamber",
@@ -255,20 +255,20 @@ export const GUIDE: MixingGuide = {
       },
       {
         "effect": "Saturation / tape",
-        "appliedTo": "Synth bass, percussion stem, celli",
+        "appliedTo": "Synth bass, percussion stem, cellos",
         "setting": "1–3 dB of drive",
         "amount": "Subtle — adds harmonics audible on small speakers"
       }
     ],
     "notes": [
       {
-        "text": "Give each stem its own reverb return so the dub stage can drop a stem without leaving orphan reverb behind."
+        "text": "Give each stem its own reverb return so the dub stage can drop a stem without leaving its reverb behind."
       }
     ]
   },
   "vocals": [
     {
-      "text": "Most score vocals are choir or wordless soloists. Treat choir as an orchestral section: tree or pair plus section spots, light compression, shared hall. Solo voices sit inside the orchestra rather than on top, typically with a long pre-delayed reverb for a “distant” effect; pitch correction is rare and should be inaudible. The critical “vocal” in film is dialogue, which belongs to the re-recording mixer — your job is to avoid competing with it: thin the score in 1–4 kHz during speech and keep music mostly out of the center channel. In live-to-picture shows, dialogue and effects come from playback stems; engineers often send extra dialogue level to the front fills to counter the acoustic orchestra, and ride each line because source levels vary."
+      "text": "Most score vocals are choir or wordless soloists. Treat choir as an orchestral section: tree or pair plus section spots, light compression, shared hall. Solo voices sit inside the orchestra rather than on top, typically with a long, heavy reverb for a “distant” effect; pitch correction is rare and should be inaudible. The critical “vocal” in film is dialogue, which belongs to the re-recording mixer — your job is to avoid competing with it: thin the score at 1–4 kHz during speech and keep music mostly out of the center channel. In live-to-picture shows, dialogue and effects come from playback stems; engineers often send extra dialogue level to the front fills to counter the acoustic orchestra, and ride each line because source levels vary."
     }
   ],
   "loudness": [
@@ -327,7 +327,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "In immersive formats, deliver a 7.1.2 bed plus object stems per section; keep percussion as a 7.1 stem so bus compression stays coherent.",
+      "text": "In immersive formats, deliver a 7.1.2 bed plus object stems per section; keep percussion as a 7.1 stem so one bus compressor still works on all of it together.",
       "bullet": true
     },
     {

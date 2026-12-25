@@ -28,18 +28,18 @@ export const CARRIED_CATEGORIES: CarriedCategory[] = [
   {
     id: 'line_level',
     label: 'LINE-LEVEL AUDIO',
-    blurb: 'The working level professional gear trades in — mixers, processors, interfaces and playback devices talk to each other at line level.',
+    blurb: 'The normal working level of professional gear. Mixers, processors, interfaces and playback devices send audio to each other at line level.',
   },
   {
     id: 'headphone_level',
     label: 'HEADPHONE AUDIO',
-    blurb: 'A small amplifier’s output. Its voltage is often close to line level; the difference is the current it can push into low-impedance earcups. Far less than a loudspeaker needs.',
+    blurb: 'A small amplifier’s output. Its voltage is often close to line level; the difference is that it can push more current into low-impedance headphones. That is still far less than a loudspeaker needs.',
   },
   {
     id: 'speaker_level',
     label: 'LOUDSPEAKER-LEVEL AUDIO',
     blurb:
-      'A power amplifier’s output: whole volts to well over a hundred, with real current behind it. It goes to loudspeaker terminals — never into a mic or line input.',
+      'A power amplifier’s output: from a few volts to well over a hundred, with a lot of current behind it. It goes to loudspeaker terminals — never into a mic or line input.',
   },
   {
     id: 'digital_audio',
@@ -74,7 +74,7 @@ export const CARRIED_CATEGORIES: CarriedCategory[] = [
   {
     id: 'hybrid_power_data',
     label: 'POWER + DATA TOGETHER',
-    blurb: 'One cable doing two jobs — USB charging while it carries data, or PoE powering a device over the same network line.',
+    blurb: 'One cable doing two jobs — USB charging while it carries data, or PoE (Power over Ethernet) powering a device over the same network line.',
   },
 ];
 
@@ -117,7 +117,7 @@ export const CARRY_PAIRS: CarryPair[] = [
     options: ['instrument_level', 'mic_level', 'line_level', 'speaker_level'],
     correct: 'instrument_level',
     explain:
-      'A passive pickup produces instrument-level audio that wants a high-impedance input — exactly what a DI box provides before converting the signal for the mic line.',
+      'A passive pickup produces instrument-level audio that needs a high-impedance input, which is what a DI box provides before converting the signal for the mic line.',
   },
   {
     id: 'mixer_powered',
@@ -135,7 +135,7 @@ export const CARRY_PAIRS: CarryPair[] = [
     options: ['speaker_level', 'line_level', 'instrument_level', 'ac_mains'],
     correct: 'speaker_level',
     explain:
-      'An amplifier’s output is loudspeaker-level — volts of drive with real current. It goes to loudspeaker terminals, over speaker cable sized for the job — never into a mic or line input.',
+      'An amplifier’s output is loudspeaker-level audio, with enough voltage and current to drive a loudspeaker. It goes to loudspeaker terminals, over speaker cable sized for the job — never into a mic or line input.',
   },
   {
     id: 'interface_computer',
@@ -145,7 +145,7 @@ export const CARRY_PAIRS: CarryPair[] = [
     correct: 'digital_audio',
     accept: ['hybrid_power_data'],
     explain:
-      'The audio crosses as computer data — digital audio over USB. Also defensible: many interfaces draw their power back up the very same cable, which makes the connection a power-and-data hybrid.',
+      'The audio crosses as computer data — digital audio over USB. POWER + DATA TOGETHER is also a fair answer: many interfaces draw their power from the computer over the same cable that carries the data.',
   },
   {
     id: 'switch_dante',
@@ -163,7 +163,7 @@ export const CARRY_PAIRS: CarryPair[] = [
     options: ['clock_sync', 'digital_audio', 'control_data', 'line_level'],
     correct: 'clock_sync',
     explain:
-      'Word clock carries no audio at all — it is the timing pulse that keeps every digital device sampling in step. Losing it causes clicks and drift, not silence in the audio.',
+      'Word clock carries no audio at all — it is the timing pulse that keeps every digital device sampling in step. Losing it can cause clicks, drift, dropouts or brief mutes in the audio.',
   },
   {
     id: 'midi_synth',

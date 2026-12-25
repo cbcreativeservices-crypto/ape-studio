@@ -27,12 +27,12 @@ export type CymaticsModuleId = 'intro' | 'nodes' | 'harmonics' | 'harmony' | 'sy
 export const CYMATICS_MODULES: { id: CymaticsModuleId; title: string; blurb: string }[] = [
   { id: 'intro', title: 'What Is Cymatics?', blurb: 'Sound as pressure and vibration; how vibration moves sand, powder and liquid; nodes, antinodes and why stable patterns appear at resonance.' },
   { id: 'nodes', title: 'Nodes, Antinodes & Modes', blurb: 'Interactive: pick a mode, see its still lines, its opposite-phase regions and its shape — every stable figure is one normal mode.' },
-  { id: 'change', title: 'Change One Thing', blurb: 'Two plates, one locked tone, every control identical but one — the discovery tool for the lab’s central principle.' },
+  { id: 'change', title: 'Change One Thing', blurb: 'Two plates and one locked tone, with only one thing different — find out for yourself what decides the figure.' },
   { id: 'harmonics', title: 'Harmonics vs Plate Modes', blurb: 'String · air column · membrane · plate — why only the first two form a harmonic series, and why Chladni figures are not pictures of chords.' },
-  { id: 'harmony', title: 'Harmony in Motion', blurb: 'Frequency ratios made visible and audible — wave addition, Lissajous figures, spectra and beats — kept honestly apart from plate modes.' },
+  { id: 'harmony', title: 'Harmony in Motion', blurb: 'Frequency ratios made visible and audible — wave addition, Lissajous figures, spectra and beats — kept separate from plate modes.' },
   { id: 'systems', title: 'Other Cymatic Systems', blurb: 'Strings, air columns, water surfaces, a loudspeaker with particles, bells and gongs, acoustic levitation — what is actually vibrating in each.' },
-  { id: 'myth', title: 'Evidence vs Myth', blurb: 'What the patterns genuinely show, what they do not, and why every pattern in this lab is labeled Simulation.' },
-  { id: 'experiments', title: 'Guided Experiments', blurb: 'Seventeen structured activities — predict first, then open the studio in exactly the situation each step describes.' },
+  { id: 'myth', title: 'Evidence vs Myth', blurb: 'What the patterns really show, what they do not, and why every pattern in this lab is a simulation, not a measurement.' },
+  { id: 'experiments', title: 'Guided Experiments', blurb: 'Seventeen structured activities — predict first, then open the studio already set up for that experiment.' },
 ];
 
 /** Later phases — shown on the lab home as planned rows (no promises, no dates).

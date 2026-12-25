@@ -22,6 +22,8 @@
  * CalcWorkflowRunScreen.tsx) run on the REAL calcPanel compute block and the
  * real carry and estimate helpers; source ratchets pin the rest. Single-calculator maths is untouched (the calculators' own outputs are
  * checked here unchanged, and the lab still has 166 calculators).
+ *
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -198,7 +200,7 @@ describe('C2 — Long Power Run: the gauge arrives as a size Table 310.16 lists'
     const c = runChain(w, { 0: { awg: manual('16'), len: manual('20'), current: manual('15'), vsrc: manual('120'), condTemp: manual('75') }, 1: { pct: manual('3') }, 2: step3 });
     assert.equal(shown(c[1], 'DROP-LIMITED AWG (CHECK AMPACITY)'), '11 AWG');
     assert.equal(c[2].effRaw.awg, '10');
-    assert.equal(c[2].snapNotes.awg, '11 AWG is not a size Table 310.16 lists; using 10 AWG, the next thicker.');
+    assert.equal(c[2].snapNotes.awg, '11 AWG is not a size Table 310.16 lists; using 10 AWG, the next thicker size.');
     assert.equal(c[2].complete, true);
     assert.equal(shown(c[2], 'ALLOWABLE AMPACITY'), '30 A'); // ≥ 15 A — and it is a thicker wire than the drop needs
     // The single Voltage Drop calculator's own answer is the same number as before.
@@ -296,7 +298,7 @@ describe('C5 — the editor keeps a customized copy’s carries true; the guide 
     assert.match(ed, /const move = \(step: WorkflowStep, dir: -1 \| 1\) => \{\n\s+mutate\(/);
     assert.match(ed, /const removeStep = \(step: WorkflowStep\) => mutate\(/);
     assert.match(ed, /const setNote = \(i: number, note: string\) =>\n\s+mutate\(/);
-    assert.match(CALC_SCREEN_GUIDES.workflowRun.intro.start, /In a template, the next step arrives/);
+    assert.match(CALC_SCREEN_GUIDES.workflowRun.intro.start, /In a template, any value the next step shares with step 1 is already filled in/);
   });
 });
 

@@ -48,28 +48,28 @@ export const BASS_SCREEN_GUIDES: Record<BassScreenId, ScreenGuide> = {
     },
     seeing: [
       'An electric bass with its frets spaced as on a real one: BRIDGE left, HEADSTOCK right, low E on top. Your string glows amber.',
-      'The finger dot marks your fret; a dashed ring marks fret 12 until you reach it. The dimmed part, nut to fret, no longer vibrates. One lobe, a single loop of swing, runs fret to bridge.',
+      'The finger dot marks your fret; a dashed ring marks fret 12 until you reach it. The dimmed part, nut to fret, no longer vibrates. The rest swings in one loop, a lobe, from fret to bridge.',
       'Watch NOTE, FREQ, INTERVAL (above the open string) and LENGTH (how much string still vibrates).',
     ],
     control: [
-      'Tap the fretboard to pick a string and a fret. A fret is the space up to its wire, so an inlay dot picks that fret. The nut or headstock gives OPEN; past fret 12 gives 12.',
-      'Tap ▶ in the header to hear a real bass play the note. While ■ shows, every new pick plays; ■ stops. If the screen says the string model is playing, you hear a modeled string.',
+      'Tap the fretboard to pick a string and a fret. Each fret is the space just behind its wire, where inlay dots sit. The nut or headstock gives OPEN; a tap past fret 12 picks 12.',
+      'Tap ▶ in the header to hear a real bass play the note. While ■ shows, every new pick plays; tap ■ to stop. If the screen says the string model is playing, you hear a computer-made sound.',
       'MODE switches between FRETTED and NATURAL HARMONICS. STRING picks E · 41 Hz, A · 55 Hz, D · 73 Hz or G · 98 Hz.',
       'Slide FRET from OPEN through frets 1 to 12, one fret per step.',
-      'Long-press a key or readout to read about it; ⓘ explains the display. LAB NOTES below: THE EXACT NUMBERS, THE NOTE, AS SOUND and two CHECK YOURSELF questions.',
+      'Long-press a key or readout to read about it; ⓘ explains the display. LAB NOTES below: THE EXACT NUMBERS; THE NOTE, AS SOUND; and two CHECK YOURSELF questions.',
     ],
     changes: [
-      'Each fret leaves 2^(−1/12), about 94.4%, of the length before it, so each fret raises pitch by the same ratio, ×1.0595. Equal shares of a shrinking length crowd frets toward the bridge.',
+      'Each fret leaves 2^(−1/12), about 94.4%, of the length before it, so each fret raises pitch by the same ratio, ×1.0595. As the length shrinks, so does the space between frets.',
       'Halve the length (fret 12) and FREQ doubles: an OCTAVE. About ⅔ (fret 7) gives 3:2, a PERFECT 5TH; about ¾ (fret 5) gives 4:3, a PERFECT 4TH.',
       'The swing is slowed so you can watch. On one string, a higher fret swings faster.',
     ],
     teaches: [
       'Pitch follows vibrating length, in inverse proportion: half the length gives twice the frequency; two-thirds the length gives 1.5 times.',
-      'The simple fractions of a string are the consonant intervals: ½ an octave, ⅔ a fifth, ¾ a fourth.',
+      'Simple fractions of a string give the consonant (smooth-sounding) intervals: ½ an octave, ⅔ a fifth, ¾ a fourth.',
       'Frets crowd toward the bridge because every semitone is the same ratio, ×1.0595, not the same distance.',
     ],
     tryThis: [
-      'Pick STRING E and slide FRET to 12: FREQ goes 41.2 → 82.4 Hz, NOTE E1 → E2, LENGTH 50%. Half the string, twice the frequency: an OCTAVE.',
+      'Pick STRING E and slide FRET to 12: FREQ goes from 41.2 to 82.4 Hz, NOTE from E1 to E2, and LENGTH reads 50%. Half the string, twice the frequency: an OCTAVE.',
       'Now FRET 7: B1, 61.7 Hz, PERFECT 5TH, LENGTH 67%. That’s about ⅔ of the string, and 61.7 ÷ 41.2 ≈ 1.50, the 3:2 of a fifth.',
       'Set FRET 5 on E: A1, 55.0 Hz, the same as STRING A, OPEN. A bass is tuned in fourths (E, A, D, G), so fret 5 on E, A or D matches the next string open.',
     ],
@@ -79,7 +79,7 @@ export const BASS_SCREEN_GUIDES: Record<BassScreenId, ScreenGuide> = {
   harmonics: {
     intro: {
       learning: 'How a lightly touched string keeps its full length but vibrates in equal parts, sounding one harmonic: a whole-number multiple of the open string’s frequency.',
-      start: 'Pick STRING E. Step NODE through ½, ⅓, ¼ and ⅕, and watch FREQ climb in equal steps of 41.2 Hz. Count the lobes each time, then tap ▶ to hear them.',
+      start: 'Pick STRING E. Step NODE through ½, ⅓, ¼ and ⅕, and watch FREQ climb in equal steps of 41.2 Hz. Count the lobes each time, then tap ▶ to hear each harmonic.',
     },
     seeing: [
       'Here the string is touched, not pressed, so it vibrates over its FULL length in equal lobes.',
@@ -88,7 +88,7 @@ export const BASS_SCREEN_GUIDES: Record<BassScreenId, ScreenGuide> = {
     ],
     control: [
       'Tap the fretboard to pick the nearest string and the nearest of the four touch points.',
-      'Tap ▶ in the header to hear that natural harmonic played on a real bass. While ■ shows, every new pick plays; ■ stops. If the screen says the string model is playing, you hear a modeled string.',
+      'Tap ▶ in the header to hear that natural harmonic played on a real bass. While ■ shows, every new pick plays; tap ■ to stop. If the screen says the string model is playing, you hear a computer-made sound.',
       'MODE takes you back to FRETTED. STRING picks E, A, D or G; the harmonics are always of the OPEN string.',
       'NODE picks the touch: ½ · H2 · OCTAVE (2:1), ⅓ · H3 · OCTAVE + 5TH (3:1), ¼ · H4 · 2 OCTAVES (4:1) or ⅕ · H5 · 2 OCT + MAJ 3RD (5:1).',
       'Long-press a key or readout to read about it; ⓘ explains the display. ⤢ FULL SCREEN and ▴ HIDE DISPLAY change the display’s size.',
@@ -99,14 +99,14 @@ export const BASS_SCREEN_GUIDES: Record<BassScreenId, ScreenGuide> = {
       'H5 reads ≈ and −14¢: 5 × the open string lands 14 cents (hundredths of a semitone) flat of the nearest piano key, tuned in 12 equal steps per octave.',
     ],
     teaches: [
-      'A string vibrates in whole-number parts at once: the harmonic series, n × the fundamental (the open string’s own pitch).',
+      'A string vibrates as a whole and in halves, thirds and smaller equal parts, all at once. That gives the harmonic series: n × the fundamental (the open string’s own pitch).',
       'Fretting makes a new, shorter string. Touching a node keeps the whole string and picks out one harmonic.',
       'Natural harmonics don’t all match piano pitches: the 5th harmonic lands 14 cents flat of the equal-tempered major third.',
     ],
     tryThis: [
       'Pick STRING E, NODE ½: E2, 82.4 Hz, the same as fret 12 in FRETTED. Here the whole string swings in two halves; fretting made the string half as long.',
-      'Step NODE ½ → ⅓ → ¼ → ⅕ on E: 82.4, 123.6, 164.8, 206.0 Hz. That’s 2, 3, 4 and 5 × 41.2, one more lobe each time.',
-      'At ⅓ the ring sits over fret 7 (33.3% from the nut). Same spot, two physics: fretted it’s B1 61.7 Hz; the harmonic is B2 123.6 Hz, an octave higher.',
+      'Step NODE through ½, ⅓, ¼ and ⅕ on E: FREQ reads 82.4, 123.6, 164.8 and 206.0 Hz. That’s 2, 3, 4 and 5 × 41.2, one more lobe each time.',
+      'At ⅓ the ring sits over fret 7 (33.3% from the nut). The same spot gives two different notes: fretted, it’s B1 at 61.7 Hz; the harmonic is B2 at 123.6 Hz, an octave higher.',
     ],
   },
 
@@ -135,7 +135,7 @@ export const BASS_SCREEN_GUIDES: Record<BassScreenId, ScreenGuide> = {
     teaches: [
       'The words for string physics: vibrating length, fret ratio, node, harmonic, interval.',
       'The wave on the string (λ = 2L) is not the sound wave in air: open E’s sound wave is about 8.32 m long.',
-      'A fret multiplies pitch by 2^(1/12) each step; a harmonic multiplies the open string by a whole number.',
+      'Each fret multiplies the pitch by 2^(1/12); a harmonic multiplies the open string by a whole number.',
     ],
     tryThis: [
       'Open PRO TIPS and read its first line, then try it on EXPLORE: open E reads E1 41.2 Hz; fret 12 and the ½ harmonic both read E2 82.4 Hz.',
@@ -146,20 +146,20 @@ export const BASS_SCREEN_GUIDES: Record<BassScreenId, ScreenGuide> = {
   // ── CHECK — the understanding check ───────────────────────────────────────
   check: {
     intro: {
-      learning: 'A review of the lab’s core physics: length and pitch, string fractions and intervals, why frets crowd together, and what a light touch at ⅓ sounds.',
+      learning: 'A review of the lab’s core physics: length and pitch, string fractions and intervals, why frets crowd together, and what a light touch at ⅓ sounds like.',
       start: 'Start with the 12th-fret question. Unsure? Open FORMULA / CONCEPT on LEARN, then come back. A wrong pick costs nothing, and you can pick again right away.',
     },
     seeing: [
       'CHECK YOUR UNDERSTANDING asks four questions: the 12th fret, the 7th fret, why frets crowd together, and the touch at ⅓.',
       'A ✓ replaces a question’s number once you answer it right.',
-      'When every answer is right, it reads “the check is passed”.',
+      'When every answer is right, the screen says “the check is passed”.',
     ],
     control: [
       'Tap an answer. Right: it turns green and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
       'Test an idea on EXPLORE and come back: answers already right stay right until you leave the lab.',
     ],
     changes: [
-      'A right answer stays right even when you switch to LEARN or EXPLORE, so you can test an idea on the fretboard and return.',
+      'A question you got right stays marked right even when you switch to LEARN or EXPLORE, so you can test an idea on the fretboard and return.',
       'Get all four right and the check is passed. A pass is kept: later visits show the check as passed.',
     ],
     teaches: [

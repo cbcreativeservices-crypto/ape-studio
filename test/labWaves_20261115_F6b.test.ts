@@ -4,6 +4,7 @@
  * Tube Fundamentals, Amplifier Principles, Audio Calculator Laboratory.
  * Owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan). Each block
  * would have failed before its change.
+ * wording updated 2026-12-24, text audit
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -68,7 +69,7 @@ describe('Cable & Connector Fundamentals', () => {
     assert.ok(s.indexOf('{L01_OPENING}') < s.indexOf('WHAT MUST TRAVEL HERE?'), 'the opening line comes first');
     assert.ok(s.indexOf('WHAT MUST TRAVEL HERE?') < s.indexOf('WHAT CAN TRAVEL THROUGH A CABLE?'), 'the question before the categories');
     assert.doesNotMatch(s, /Twelve different things ride cables/);
-    assert.match(s, /How big an audio signal is, is called its level\./);
+    assert.match(s, /The size of an audio signal is called its level\./);
     const groups = [...s.matchAll(/\{ title: '(\w+)', ids: \[([^\]]+)\] \}/g)];
     assert.deepEqual(groups.map((g) => g[1]), ['AUDIO', 'DATA', 'POWER']);
     const ids = groups.flatMap((g) => [...g[2].matchAll(/'(\w+)'/g)].map((m) => m[1]));
@@ -77,7 +78,7 @@ describe('Cable & Connector Fundamentals', () => {
     assert.deepEqual([...ids].sort(), [...all].sort(), 'every category, once');
   });
   it('CF-02: powered / passive, protocol and OPEN / CLOSED each get one plain line where they matter', () => {
-    assert.match(code(`${CAB}lessons/lesson05.tsx`), /Powered = the amplifier is\s+inside the box; passive = the amplifier is a separate box\./);
+    assert.match(code(`${CAB}lessons/lesson05.tsx`), /A powered loudspeaker has its amplifier inside the cabinet; a passive one needs a separate amplifier\./);
     assert.match(code(`${CAB}lessons/lesson06.tsx`), /A protocol is the data language both devices must speak/);
     const t = code(`${CAB}lessons/lesson10.tsx`);
     assert.match(t, /export const MAP_KEY = 'CLOSED = connected · OPEN = a gap, no path';/);
@@ -192,15 +193,15 @@ describe('Cable Dressing & Installation', async () => {
     const w = code(`${CI}scenes/WhyScene.tsx`);
     assert.ok(w.indexOf('WHICH INSTALLATION WOULD YOU APPROVE?') < w.indexOf('SIX THINGS RIDING ON EVERY RUN'));
     assert.ok(w.indexOf('SIX THINGS RIDING ON EVERY RUN') < w.indexOf('MARK STAGE COMPLETE ✓'));
-    assert.match(w, /Open all six consequences below/);
+    assert.match(w, /Open all six cards below/);
   });
   it('CI-03: trade words get their meaning inside the sentence where they first appear', async () => {
     assert.match(code(`${CI}scenes/MechScene.tsx`), /counted in OD: the cable's outside\s+diameter/);
-    assert.match(code(`${CI}scenes/MechScene.tsx`), /pull events \(moments while cable is pulled through its route\)/);
-    assert.match(code(`${CI}scenes/WallsScene.tsx`), /raceway = a channel fixed to the wall that holds\s+cable/);
+    assert.match(code(`${CI}scenes/MechScene.tsx`), /pull events \(things that can happen while a cable is pulled through its route\)/);
+    assert.match(code(`${CI}scenes/WallsScene.tsx`), /A raceway is a channel fixed to the wall that holds\s+cable/);
     assert.match(code(`${CI}scenes/CeilingScene.tsx`), /return-air plenum \(a space the building’s air flows back through\)/);
     assert.match(code(`${CI}scenes/FloorScene.tsx`), /SR \/ SL = stage right \/ stage left/);
-    assert.match(read(`${CI}data/scenarios.ts`), /record the added fill \(how much of its space cable now takes\)/);
+    assert.match(read(`${CI}data/scenarios.ts`), /record the new fill \(how much of its space the cables now take up\)/);
     assert.match(read(`${CI}registry.ts`), /rated assemblies \(walls and floors built to hold back fire\), air-handling spaces \(where building air flows\), risers \(shafts between floors\)/);
   });
 });
@@ -223,7 +224,7 @@ describe('Vacuum Tube Fundamentals', () => {
     assert.match(S, /valueLabel: touched\.size === 0 \? 'START HERE' :/);
   });
   it('TB-05: removing the control grid is said big, in the open tray AND the well, with ONE way to module 2', () => {
-    assert.match(S, /export const NO_GRID_RESULT = 'No grid → the flow can’t be controlled → no amplifier';/);
+    assert.match(S, /export const NO_GRID_RESULT = 'With no grid, nothing controls the flow, so the tube can’t amplify';/);
     assert.match(S, /const noGrid = firstMissing\?\.key === 'grid';/);
     assert.match(S, /<Text style=\{styles\.bigResult\} accessibilityRole="header">\{NO_GRID_RESULT\}<\/Text>/);
     assert.match(S, /bigResult: \{[^}]*fontSize: 19/);
@@ -232,7 +233,7 @@ describe('Vacuum Tube Fundamentals', () => {
     assert.match(S, /\{noGrid \? noGridResult\('well'\) : physics \?/);
     // One way on: the rack's own NEXT: ELECTRON FLOW ›, named; no second link.
     assert.doesNotMatch(S, /onNext|NEXT: WARM IT UP ›/);
-    assert.match(S, /NO_GRID_NEXT_TRAY = 'Next, warm it up: close ✕, then NEXT: ELECTRON FLOW\.'/);
+    assert.match(S, /NO_GRID_NEXT_TRAY = 'Next, warm the tube up: tap ✕ to close this tray, then tap NEXT: ELECTRON FLOW\.'/);
   });
   it('TB-02 + SH-27: GRID V says what its % measures and its ends read in words; lane values fit; the graphs name their axes', () => {
     assert.match(S, /format: \(x\) => \(x <= GRID_CUTOFF \? `\$\{pct\(x\)\} · \$\{CUTOFF_WORDS\}` : `\$\{pct\(x\)\} open · \$\{gridState\(x\)\.toLowerCase\(\)\}`\),/);
@@ -361,7 +362,7 @@ describe('Checker notes (small truths, 2026-11-15)', () => {
   it('Amp module 1: the open text says what voltage gain is (the check’s question 3 is answerable without LEARN MORE)', () => {
     const s = code(`${AMP}modules/mod1What.tsx`);
     const open = s.slice(s.indexOf('well: ('), s.indexOf('<LearnMore>'));
-    assert.match(open, /Its voltage gain is how many times bigger: the output\s+volts divided by the input volts\./);
+    assert.match(open, /The amplifier’s voltage gain is how many times bigger the output is than the input: the output\s+volts divided by the input volts\./);
   });
   it('Amp home guide no longer names "the three questions"; Cable lesson 1’s guide points at the line by place', async () => {
     const { AMP_HOME_GUIDE } = await import(`../${AMP}ampScreenGuides.ts`);

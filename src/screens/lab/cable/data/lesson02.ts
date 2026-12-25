@@ -43,17 +43,17 @@ export const CONNECTOR_TERMS: AnatomyTerm[] = [
   {
     id: 'male_female',
     label: 'MALE / FEMALE CONTACTS',
-    def: 'Male contacts are exposed pins that insert; female contacts are the sprung openings that receive them. The words describe the CONTACTS, not the outer body — a connector shell can enclose contacts of either kind.',
+    def: 'Male contacts are pins that go into the other connector; female contacts are the springy openings that receive them. The words describe the CONTACTS, not the outer body — a connector shell can enclose contacts of either kind.',
   },
   {
     id: 'pins_numbers',
     label: 'PINS & CONTACT NUMBERS',
-    def: 'Pins are a connector’s individual metal contacts. Each carries a number, usually molded or printed beside it, so documentation can name one contact unambiguously. What a numbered pin DOES belongs to that connector’s verified pinout — never to the shape alone.',
+    def: 'Pins are a connector’s individual metal contacts. Each carries a number, usually molded or printed beside it, so documentation can point to one exact contact. To learn what a numbered pin DOES, read that connector’s verified pinout (the chart of its pins). The shape alone does not tell you.',
   },
   {
     id: 'tip_ring_sleeve',
     label: 'TIP / RING / SLEEVE',
-    def: 'The contact regions of a phone-style plug, separated by insulating bands: the tip at the point, the sleeve along the barrel, and any rings between them. TS, TRS and TRRS count those regions. The names describe POSITION on the plug — not what signal each region carries.',
+    def: 'The contact regions of a phone-style plug, separated by insulating bands: the tip at the point, the sleeve along the barrel, and any rings between them. The letters in TS, TRS and TRRS list those regions in order. The names describe POSITION on the plug — not what signal each region carries.',
   },
   {
     id: 'shell',
@@ -68,7 +68,7 @@ export const CONNECTOR_TERMS: AnatomyTerm[] = [
   {
     id: 'locking',
     label: 'LOCKING MECHANISM',
-    def: 'Any design that keeps a connection from pulling apart: latches, twist-locks, screw rings, bayonets, push-pull sleeves. Each has its own confirm-and-release action — knowing the mechanism means knowing how to check it is engaged and how to undo it without force.',
+    def: 'Any design that keeps a connection from pulling apart: latches, twist-locks, screw rings, bayonets, push-pull sleeves. Each one locks and releases in its own way, so learn how to check that it is engaged and how to undo it without force.',
   },
   {
     id: 'termination',
@@ -78,7 +78,7 @@ export const CONNECTOR_TERMS: AnatomyTerm[] = [
   {
     id: 'strain_relief',
     label: 'STRAIN RELIEF',
-    def: 'The part that grips the cable jacket where it enters the connector, so pulling and flexing load the tough jacket instead of the delicate terminations. It is often the single biggest factor in how long a cable lives.',
+    def: 'The part that grips the cable jacket where it enters the connector, so that pulling and bending put the strain on the tough jacket instead of the delicate terminations. It is often the single biggest factor in how long a cable lives.',
   },
 ];
 
@@ -103,7 +103,7 @@ export const CABLE_TERMS: AnatomyTerm[] = [
   {
     id: 'shield',
     label: 'SHIELD (BRAID / FOIL / DRAIN)',
-    def: 'A conductive layer wrapped around the conductors that stops electric-field noise (low-frequency magnetic hum is rejected by the twist and the balanced input, not the shield). A braid shield is woven wire; a foil shield is a thin metal film, too thin and fragile to solder to a connector. So a foil-shielded cable adds a drain wire: a bare wire that runs the full length of the cable pressed against the foil’s metal side. The drain is what gets connected to the connector’s ground (pin 1 on an XLR, the sleeve on a TRS), and through it the whole foil. Cables may use braid, foil, or both.',
+    def: 'A conductive layer wrapped around the conductors that stops electric-field noise (low-frequency magnetic hum is rejected by the twist and the balanced input, not the shield). A braid shield is woven wire; a foil shield is a thin metal film, too thin and fragile to solder to a connector. So a foil-shielded cable adds a drain wire: a bare wire that runs the full length of the cable pressed against the foil’s metal side. The drain wire connects to the connector’s ground (pin 1 on an XLR, the sleeve on a TRS), and that grounds the whole foil. Cables may use braid, foil, or both.',
   },
   {
     id: 'twisted_pair',
@@ -154,24 +154,24 @@ export const CROSS_SECTIONS: CrossSection[] = [
     label: 'BALANCED SHIELDED PAIR',
     tagline: 'The conventional build behind microphone and balanced line cables.',
     layers: [
-      { name: 'JACKET', role: 'Outer protection — and the printed identity of the cable.' },
+      { name: 'JACKET', role: 'Outer protection, with printing that says what the cable is.' },
       {
         name: 'SHIELD',
-        role: 'Braid, foil, or both, wrapped around everything inside; stops electric-field noise before it reaches the pair; the twist rejects magnetic hum.',
+        role: 'Braid, foil, or both, wrapped around everything inside. It stops electric-field noise before it reaches the pair. The twist of the pair, not the shield, rejects magnetic hum.',
       },
       { name: 'INSULATION', role: 'A color-coded coat on each of the two conductors.' },
       { name: 'TWISTED PAIR', role: 'Two conductors twisted together — the balanced pair that carries the signal.' },
     ],
     note:
-      'This is the conventional microphone-cable build: two conductors for the balanced pair, plus an overall shield. The connector does not guarantee the construction — an unknown cable must be verified, not assumed.',
+      'This is the conventional microphone-cable build: two conductors for the balanced pair, plus an overall shield. The connector does not guarantee this build, so check an unknown cable before you trust it.',
   },
   {
     id: 'instrument_unbalanced',
     chip: 'INSTRUMENT',
     label: 'UNBALANCED INSTRUMENT CABLE',
-    tagline: 'Built to move a tiny high-impedance signal quietly.',
+    tagline: 'Built to carry a tiny high-impedance signal without picking up much noise.',
     layers: [
-      { name: 'JACKET', role: 'Outer protection and the printed identity.' },
+      { name: 'JACKET', role: 'Outer protection, with printing that says what the cable is.' },
       { name: 'SHIELD', role: 'Surrounds the single conductor and doubles as the signal’s return path.' },
       { name: 'INSULATION', role: 'Keeps the center conductor centered and separated from the shield.' },
       { name: 'CENTER CONDUCTOR', role: 'One small-gauge conductor carrying the signal.' },
@@ -185,25 +185,25 @@ export const CROSS_SECTIONS: CrossSection[] = [
     label: '2-CONDUCTOR SPEAKER CABLE',
     tagline: 'Two heavier conductors built to move amplifier current.',
     layers: [
-      { name: 'JACKET', role: 'Outer protection and the printed identity.' },
+      { name: 'JACKET', role: 'Outer protection, with printing that says what the cable is.' },
       { name: 'INSULATION', role: 'A heavy coat on each conductor; the marking tells the two apart.' },
       { name: 'TWO HEAVY CONDUCTORS', role: 'Sized for the current, the run length, and the load.' },
     ],
     note:
-      'What is MISSING matters here: no shield anywhere in this build, and much heavier conductors than any signal cable. The plug does not tell you which cable you are holding — the jacket printing and the construction do.',
+      'What is MISSING matters here: there is no shield anywhere in this build. The conductors are also much heavier than those in any signal cable. The plug does not tell you which cable you are holding — the jacket printing and the construction do.',
   },
   {
     id: 'ac_3c_grounded',
     chip: 'AC POWER',
     label: '3-CONDUCTOR GROUNDED AC CORD',
-    tagline: 'Wall power on the move: line, neutral, and safety ground.',
+    tagline: 'A wall-power cord with three conductors: line, neutral, and safety ground.',
     layers: [
       { name: 'JACKET', role: 'Tough outer cover; the printed rating on it governs what the cord may carry.' },
       { name: 'INSULATION', role: 'Each of the three conductors wears its own insulation, colored to a regional code.' },
       { name: 'THREE CONDUCTORS', role: 'Line, neutral, and safety ground.' },
     ],
     note:
-      'Conductor colors are a regional code, not a worldwide one — recognition knowledge only. Cord wiring and plug termination are qualified-person work; this cross-section is for recognition, never for rewiring.',
+      'Conductor colors are a regional code, not a worldwide one. Learn them only to recognize the wires. Cord wiring and plug termination are jobs for a qualified person only; this cross-section is for recognition, never for rewiring.',
   },
   {
     id: 'ethernet_4pair',
@@ -214,13 +214,13 @@ export const CROSS_SECTIONS: CrossSection[] = [
       { name: 'JACKET', role: 'Outer protection and the printed category marking.' },
       {
         name: 'FOUR TWISTED PAIRS',
-        role: 'Each pair is twisted at its own rate so the pairs pick up less of each other’s signal (crosstalk); the twist also rejects outside noise. Pair integrity is what makes high speeds work.',
+        role: 'Each pair is twisted at its own rate so the pairs pick up less of each other’s signal (crosstalk); the twist also rejects outside noise. Keeping each pair properly twisted is what makes high speeds work.',
       },
       { name: 'INSULATION', role: 'Color-coded insulation identifies each conductor and the pair it belongs to.' },
       { name: 'CONDUCTORS', role: 'Eight copper paths, working as four pairs.' },
     ],
     note:
-      'Terminations keep the untwisting as short as possible — pair integrity is the whole game. Cable CATEGORY sets the speed and distance the cable supports; the plug looks the same on all of them.',
+      'Where the wires meet the plug, the pairs are untwisted as little as possible, because the twist is what makes high speeds work. Cable CATEGORY sets the speed and distance the cable supports; the plug looks the same on all of them.',
   },
   {
     id: 'coax',
@@ -228,7 +228,7 @@ export const CROSS_SECTIONS: CrossSection[] = [
     label: 'COAXIAL CABLE',
     tagline: 'One conductor centered inside its own return path.',
     layers: [
-      { name: 'JACKET', role: 'Outer protection and the printed identity.' },
+      { name: 'JACKET', role: 'Outer protection, with printing that says what the cable is.' },
       { name: 'SHIELD', role: 'Wraps the dielectric completely — and is also the signal’s return path.' },
       {
         name: 'DIELECTRIC',
@@ -237,7 +237,7 @@ export const CROSS_SECTIONS: CrossSection[] = [
       { name: 'CENTER CONDUCTOR', role: 'The single conductor that carries the signal.' },
     ],
     note:
-      'The geometry of this sandwich sets the cable’s characteristic impedance — a property you cannot see from outside and a continuity tester cannot measure. The printing on the jacket is what tells look-alike coax cables apart.',
+      'The size and spacing of these layers set the cable’s characteristic impedance (a rating in ohms) — a property you cannot see from outside and a continuity tester cannot measure. The printing on the jacket is what tells look-alike coax cables apart.',
   },
   {
     id: 'optical_fiber',
@@ -250,7 +250,7 @@ export const CROSS_SECTIONS: CrossSection[] = [
       { name: 'CORE', role: 'The light-carrying center.' },
     ],
     note:
-      'No electrical conductor means immunity to hum, interference and ground loops — but kinks, tight bends and scratched end-faces, faults that would not bother a copper cable, can degrade or kill the signal.',
+      'No electrical conductor means immunity to hum, interference and ground loops — but kinks, tight bends and scratched end-faces can degrade or kill the signal.',
   },
 ];
 
@@ -265,7 +265,7 @@ export const L02_CHECKS: CheckSpec[] = [
     correctIdx: 1,
     why: {
       0: 'The jacket protects against scuffs and weather, not electrical interference.',
-      2: 'Insulation keeps each conductor from touching the others. Peel again: what wraps around everything?',
+      2: 'Insulation keeps each conductor from touching the others. Peel again: which layer wraps around all the conductors, just under the jacket?',
       3: 'Strain relief is at the plug, stopping the cable from being pulled out.',
     },
     reveal:
@@ -273,7 +273,7 @@ export const L02_CHECKS: CheckSpec[] = [
     wrongHint: 'Which layer is CONDUCTIVE and wraps around everything that carries signal?',
   },
   {
-    question: 'Which construction is conventionally hiding under the jacket of a microphone cable?',
+    question: 'Which construction do you normally find under the jacket of a microphone cable?',
     options: [
       'A single conductor inside a shield',
       'Two heavy unshielded conductors',
@@ -297,13 +297,13 @@ export const L02_CHECKS: CheckSpec[] = [
       'The plug — identical plugs mean identical cables',
       'The jacket printing and the construction inside',
       'The color of the jacket',
-      'The direction it was plugged in',
+      'The direction each cable was plugged in',
     ],
     correctIdx: 1,
     why: {
       0: 'This lesson’s SEVEN CONSTRUCTIONS showed two cables with the SAME plug built completely differently.',
       2: 'Jacket colors are a maker’s choice, not a standard. They prove nothing.',
-      3: 'Most audio cables work either way round; direction does not reveal what is inside.',
+      3: 'Most audio cables work in either direction, so the direction does not show what is inside.',
     },
     reveal:
       'The plug does not tell you which one you are holding — the jacket printing and the construction do. That is this lesson’s rule at work: the connector does not define the cable.',

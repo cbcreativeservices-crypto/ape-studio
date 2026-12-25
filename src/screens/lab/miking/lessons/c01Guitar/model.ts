@@ -20,7 +20,7 @@ import type { GVariant, GuitarScene, ZoneSpec } from '../shared/guitars/guitarMo
 const ill = (reason: string): Provenance => ({ kind: 'illustrative', reason });
 
 export const C01_VARIANTS: GVariant[] = [
-  { id: 'steel', label: 'STEEL 6', blurb: 'A steel-string six-string with a large, deep dreadnought body. Its neck meets the body at the 14th fret.', phrase: 'a steel-string dreadnought', spec: STEEL_DREAD, posture: 'seated' },
+  { id: 'steel', label: 'STEEL 6', blurb: 'A six-string guitar with steel strings and a large, deep dreadnought body. Its neck meets the body at the 14th fret.', phrase: 'a steel-string dreadnought', spec: STEEL_DREAD, posture: 'seated' },
   { id: 'twelve', label: '12-STRING', blurb: 'Six pairs of strings (courses); in common arrangements, each lower pair holds two strings tuned an octave apart. A dreadnought body; the neck meets it at the 14th fret.', phrase: 'a twelve-string dreadnought', spec: TWELVE_HD, posture: 'seated' },
   { id: 'nylon', label: 'NYLON', blurb: 'A classical nylon-string guitar: a smaller, shallower body, a wide flat neck, a tie-block bridge. Its neck meets the body at the 12th fret.', phrase: 'a nylon-string classical guitar', spec: NYLON_C5, posture: 'seated' },
 ];
@@ -40,7 +40,7 @@ export function c01ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
     {
       id: 'fret12',
       label: nylon ? 'Near the 12th fret (here, where the neck meets the body)' : 'Near the 12th fret',
-      band: 'Start about 15–30 cm (6–12 in) out from the 12th fret, aimed between the upper top and the nearby strings.',
+      band: 'Start about 15–30 cm (6–12 in) out from the 12th fret, aimed between the upper part of the top and the nearby strings.',
       kind: 'sourced',
       src: 'S-PGA27',
       quote: 'Acoustic guitar 6-12 inches (15-30 cm) Place near the sound hole for a full sound, or near the 12th fret for a balanced, natural sound.',
@@ -50,7 +50,7 @@ export function c01ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 110, prov: AIMED },
       micTypeIds: MIC_STAND,
       start: { d: 225, dx: -20, aimAt: { x: (nylon ? g.edge : g.fret12) - 45, y: 0, z: 0 } },
-      tendency: 'A balanced starting view: the strings’ detail with some of the body. Listen for fret and finger noise, and for how the balance shifts when the player moves.',
+      tendency: 'A balanced place to start: detail from the strings with some of the body. Listen for fret and finger noise, and for how the balance shifts when the player moves.',
       checks: ['Clear of the fretting hand, the strumming arm and the player’s sight line', 'Fret noise and finger squeak', 'How the balance changes as the player moves'],
     },
     {
@@ -66,7 +66,7 @@ export function c01ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 110, prov: AIMED },
       micTypeIds: MIC_STAND,
       start: { d: 235 },
-      tendency: 'A fuller sound, with more of the body and its low end. Very close to the hole it can turn boomy — about 8 cm (3 in) away is a common example of too much. Move it and listen.',
+      tendency: 'A fuller sound, with more of the body and its low end. Very close to the hole it can turn boomy — about 8 cm (3 in) away is a common example of being too close. Move it and listen.',
       checks: ['Boom and low-mid build-up', 'The strumming hand’s clearance', 'Breath or voice spill from a singing player'],
     },
     {
@@ -88,7 +88,7 @@ export function c01ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
     {
       id: 'upper',
       label: 'The upper bout, treble side, a little farther',
-      band: 'Start about 30 cm (12 in) out from the treble side of the upper bout.',
+      band: 'Start about 30 cm (12 in) out from the treble side of the upper bout, the narrower curve of the body near the neck.',
       kind: 'sourced',
       src: 'TAY-REC',
       quote: 'aimed at the treble side of the upper bout of the guitar — the cutaway region — from approximately 12 inches away',
@@ -99,7 +99,7 @@ export function c01ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       aimAtR: { r: 110, prov: AIMED },
       micTypeIds: MIC_STAND,
       start: { d: 300 },
-      tendency: 'A broader view of the top, with less of the hole. Another place engineers begin; if the low end builds up, turn the mic a little away from the sound hole.',
+      tendency: 'A broader sound from the top, with less of the hole. Another place engineers begin; if the low end builds up, turn the mic a little away from the sound hole.',
       checks: ['The fretting hand and the neck’s path', 'Room sound, compared with a closer start', 'Boom: turn away from the hole'],
     },
     {
@@ -116,7 +116,7 @@ export function c01ZoneSpecs(sc: GuitarScene): ZoneSpec[] {
       micTypeIds: ['clipCond'],
       boxG: { min: { x: clipX0, y: -55, z: 30 }, max: { x: clipX1, y: 55, z: 90 }, prov: ill('between the neck joint and the sound hole, over the strings: the lab’s drawing') },
       start: { dx: (clipX0 + clipX1) / 2, d: 60, aimAt: { x: (clipX0 + clipX1) / 2 - 25, y: 0, z: 0 } },
-      tendency: 'A close, steady view that moves with the guitar. Turning it toward the sound hole tends to give more level and low end; check that it does not overstate one small spot.',
+      tendency: 'A close, steady sound, because the mic moves with the guitar. Turning the mic toward the sound hole tends to give more level and low end; check that it does not overstate one small spot.',
       checks: ['A clip made for this body depth, with the owner’s OK', 'The strumming hand and the strings', 'The cable, strain-relieved and clear of the strap and feet'],
     },
   ];

@@ -18,7 +18,7 @@ import { useLightboxSide } from '../labPhoto';
 import { Modal } from '../../../components/DimModal';
 import { Canvas, Circle, Group, Line, LinearGradient, Oval, Path, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
 import { CondenserMic as SharedLdcMic, HandheldMic } from '../../../features/lab/micDrawings';
-import type { MicKind } from './micSelectData';
+import { MIC_TYPES, type MicKind } from './micSelectData';
 import { allMicImageUrls, micImageUrl } from './micImages';
 
 const BODY_LO = '#15161b';
@@ -481,6 +481,8 @@ export function MicArt({ kind, w = 56, h = 84 }: { kind: MicKind; w?: number; h?
 // ── Tap-to-enlarge photo lightbox (owner 2026-08-18) ─────────────────────────
 // One shared fullscreen modal for the whole lab. Wrap the lab screen in
 // <MicPhotoLightbox> once; every MicVisual then opens the big photo on tap.
+/** The mic's name as printed on its card, for the screen reader. */
+const micName = (kind: MicKind): string => MIC_TYPES.find((m) => m.kind === kind)?.name ?? kind;
 const LightboxCtx = createContext<((kind: MicKind) => void) | null>(null);
 
 export function MicPhotoLightbox({ children }: { children: ReactNode }) {
@@ -504,7 +506,7 @@ export function MicPhotoLightbox({ children }: { children: ReactNode }) {
           style={styles.lbBackdrop}
           onPress={() => setKind(null)}
           accessibilityRole="button"
-          accessibilityLabel={`${kind ? `${kind} microphone reference image` : 'Microphone reference image'}. Tap to close.`}
+          accessibilityLabel={`${kind ? `${micName(kind)} microphone reference image` : 'Microphone reference image'}. Tap to close.`}
           onAccessibilityEscape={() => setKind(null)}
         >
           <View style={[styles.lbCard, { width: lbSide, height: lbSide }]}>
@@ -566,7 +568,7 @@ export function MicVisual({
         cachePolicy="memory-disk"
         onError={() => setFailed(true)}
         accessibilityIgnoresInvertColors
-        accessibilityLabel={`${kind} microphone photo`}
+        accessibilityLabel={`${micName(kind)} microphone photo`}
       />
       {open && w >= 40 ? (
         <View style={styles.zoomBadge} pointerEvents="none">
@@ -577,7 +579,7 @@ export function MicVisual({
   );
   if (!open) return tile;
   return (
-    <Pressable onPress={() => open(kind)} accessibilityRole="button" accessibilityLabel={`Enlarge ${kind} microphone photo`}>
+    <Pressable onPress={() => open(kind)} accessibilityRole="button" accessibilityLabel={`Enlarge ${micName(kind)} microphone photo`}>
       {tile}
     </Pressable>
   );

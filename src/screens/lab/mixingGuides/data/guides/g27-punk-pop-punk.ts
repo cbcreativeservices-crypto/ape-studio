@@ -14,13 +14,13 @@ export const GUIDE: MixingGuide = {
     "origin": "New York and London, 1975–80 (Ramones, Sex Pistols, The Clash); US hardcore from 1979–81 (DC, Southern California); pop-punk from the Bay Area and SoCal scenes into the 1990s mainstream; emo-pop and the Warped Tour era 1995–2010s",
     "tempo": "Mostly 140–200 BPM (classic punk 150–180; skate punk and hardcore 180–240+; pop-punk choruses often 160–200 with half-time breakdowns)",
     "ensemble": "3–5 piece: drums, bass, 1–2 electric guitars, lead vocal, with band members singing backing and gang vocals",
-    "priority": "A tight, driving drums-guitars wall with the lead vocal and its hooks always intelligible on top",
-    "liveSpl": "98–103 dBA LAeq,15min in theaters and festivals; small clubs often 100–106 dBA; roughly 112–122 dBC; common safe-listening guidance and many festivals cap at 100 dBA LAeq,15min",
+    "priority": "A tight, driving wall of drums and guitars, with the lead vocal and its hooks always clear on top",
+    "liveSpl": "98–103 dBA LAeq,15min in theaters and festivals; small clubs often 100–106 dBA; roughly 112–122 dBC; common safe-listening guidance and many festivals cap levels at 100 dBA LAeq,15min",
     "studioLoudness": "Masters commonly −9 to −6 LUFS-I (1990s CD-era records around −10 to −8); most streaming services normalize to about −14 LUFS, some to −16"
   },
   "purpose": [
     {
-      "text": "Punk is music for release, defiance and belonging. It began as a mid-1970s DIY reaction against bloated rock; hardcore made it faster and all-ages, while pop-punk and emo-pop added big melodic choruses about suburban life and heartbreak. The audience does not stand and listen: they sing every word, crowd-surf, stage-dive and circle-pit. They expect relentless drive, a guitar wall, a cracking snare and a singer they can shout along with. “That sounded wrong” means a vocal lost under guitars, fizzy or thin guitars, a soft or boomy kick that blurs at 190 BPM, or — at the pop-punk end — a polished mix that has lost its aggression. Punk forgives sloppiness; it does not forgive lack of energy."
+      "text": "Punk is music for people who want to let off steam, push back and feel they belong. It began as a mid-1970s DIY reaction against bloated rock; hardcore made it faster and opened its shows to all ages, while pop-punk and emo-pop added big melodic choruses about suburban life and heartbreak. The audience does not stand and listen: they sing every word, crowd-surf, stage-dive and circle-pit. They expect relentless drive, a guitar wall, a cracking snare and a singer they can shout along with. “That sounded wrong” means a vocal lost under guitars, fizzy or thin guitars, a soft or boomy kick that blurs at 190 BPM, or — at the pop-punk end — a polished mix that has lost its aggression. Punk fans will forgive sloppy playing, but not a lack of energy."
     }
   ],
   "instruments": [
@@ -57,7 +57,7 @@ export const GUIDE: MixingGuide = {
   ],
   "dynamics": [
     {
-      "text": "Macro-dynamics are narrow: most songs run near full tilt, with contrast created by palm-muting, a guitar dropping out, a half-time breakdown or a quiet intro. Expect perhaps 3–6 dB between verse and chorus. Micro-dynamics on drums are wide (hard-hitting players with fast fills), so control peaks while keeping the snare crack. Preserve the arrangement drops — a stop before the last chorus is the genre’s drama — and use automation (chorus up 1 dB, gang vocals up) instead of more limiting; over-squashed mixes at 200 BPM lose their pulse."
+      "text": "Macro-dynamics are narrow: most songs run near full tilt, with contrast created by palm-muting, a guitar dropping out, a half-time breakdown or a quiet intro. Expect perhaps 3–6 dB between verse and chorus. Micro-dynamics on drums are wide (hard-hitting players with fast fills), so control peaks while keeping the snare crack. Preserve the arrangement drops — a stop before the last chorus gives the song its drama — and use automation (chorus up 1 dB, gang vocals up) instead of more limiting; over-squashed mixes at 200 BPM lose their pulse."
     }
   ],
   "balance": [
@@ -107,7 +107,7 @@ export const GUIDE: MixingGuide = {
         "source": "Lead / hook guitar",
         "cut": "HPF 120–150 Hz; dip 6–8 kHz fizz",
         "boost": "+2 dB around 550–600 Hz and 4 kHz to cut through",
-        "notes": "A different amp or pickup from the rhythm wall helps it speak"
+        "notes": "A different amp or pickup from the rhythm guitars helps it stand out"
       },
       {
         "source": "Lead vocal",
@@ -140,7 +140,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "~3:1",
         "attackRelease": "Program-dependent",
         "gainReduction": "2–4 dB",
-        "notes": "FET-into-optical chain is a live and studio standard"
+        "notes": "A FET compressor feeding an opto is a standard chain, live and in the studio"
       },
       {
         "source": "Kick",
@@ -164,7 +164,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1–6:1",
         "attackRelease": "5–15 ms / 80–120 ms",
         "gainReduction": "5–8 dB",
-        "notes": "Pick attack is spiky; keep it a steady floor"
+        "notes": "Pick attack is spiky; keep the bass level steady"
       },
       {
         "source": "Rhythm guitars",
@@ -180,7 +180,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "4:1 (bus) / 10:1+ (parallel)",
         "attackRelease": "10–30 ms / fast",
         "gainReduction": "2–4 dB / 10–15 dB",
-        "notes": "Blend parallel 20–40% for size without losing transients"
+        "notes": "Blend the parallel signal in at 20–40% for size without losing transients"
       },
       {
         "source": "Mix bus",
@@ -188,12 +188,12 @@ export const GUIDE: MixingGuide = {
         "ratio": "2:1",
         "attackRelease": "30 ms / auto",
         "gainReduction": "1–3 dB",
-        "notes": "Glue; leave the last loudness to mastering"
+        "notes": "Glue; leave the final loudness to mastering"
       }
     ],
     "notes": [
       {
-        "text": "Gate toms live (hold 20–40 ms, release 80–150 ms) but avoid hard-gating the snare on dynamic drummers; a gentle expander or a notch for cymbal bleed works better. De-ess at 5–8 kHz for 2–4 dB. Sidechain a few dB of bass to the kick (or multiband duck around 60–100 Hz) to keep the low end clear at speed."
+        "text": "Gate toms live (hold 20–40 ms, release 80–150 ms) but avoid hard-gating the snare if the drummer plays both soft and loud; a gentle expander or a notch for cymbal bleed works better. De-ess the vocal by 2–4 dB at 5–8 kHz. Sidechain the bass to the kick so each kick hit ducks (lowers) the bass by a few dB, or only its 60–100 Hz band, to keep the low end clear at fast tempos."
       }
     ]
   },
@@ -244,30 +244,30 @@ export const GUIDE: MixingGuide = {
     ],
     "notes": [
       {
-        "text": "Punk runs fairly dry, but not bone-dry: Green Day wanted Dookie dry, were unhappy with the first mix and had it remixed. Long tails turn fast songs to mush."
+        "text": "Punk runs fairly dry (little reverb), but not bone-dry. Green Day wanted their album Dookie dry, were unhappy with the first mix and had it remixed. Long tails turn fast songs to mush."
       }
     ]
   },
   "vocals": [
     {
-      "text": "The vocal leads and must be understood, but it sits slightly into the guitar wall rather than floating above it, roughly 1–3 dB louder in perceived level. Tone is mid-forward and present; nasal, raw or shouted delivery is part of the style and should not be smoothed away. Pitch correction is rare in classic punk and hardcore but normal in modern pop-punk, where tuned doubles and pitch-edited harmonies are common. Choruses typically carry a double tucked 6–10 dB under the lead, stacked harmonies panned wide, and gang vocals compressed hard and pushed in the “whoa-oh” sections. Live, use a rugged dynamic with strong rejection. Notch bleed (around 250–500 Hz and 2–3 kHz) on band members’ backing mics and mute them between parts."
+      "text": "The vocal leads and must be understood, but it sits slightly into the guitar wall rather than floating far above it, roughly 1–3 dB louder than the guitars in perceived level. Tone is mid-forward and present; nasal, raw or shouted delivery is part of the style and should not be smoothed away. Pitch correction is rare in classic punk and hardcore but normal in modern pop-punk, where tuned doubles and pitch-edited harmonies are common. Choruses typically carry a double tucked 6–10 dB under the lead, stacked harmonies panned wide, and gang vocals compressed hard and pushed in the “whoa-oh” sections. Live, use a rugged dynamic mic with strong rejection of sound from the sides and back. Notch bleed (around 250–500 Hz and 2–3 kHz) on band members’ backing mics and mute them between parts."
     }
   ],
   "loudness": [
     {
       "label": "Live:",
-      "text": "Small clubs and DIY rooms often run 100–106 dBA at FOH simply because stage volume is already high — sometimes the PA carries little more than vocals and kick. Theaters and festivals sit at 98–103 dBA LAeq,15min and 112–122 dBC; a C-minus-A gap above about 20 dB means too much sub for this style, which needs punch more than deep bass. Peaks run 110–115 dBA. The WHO safe-listening standard for venues sets 100 dBA LAeq,15min as the average limit, along with earplug availability and quiet zones, and many festivals enforce similar caps. Audiences skew young; offer earplugs, and plan for stage divers."
+      "text": "Small clubs and DIY rooms often run 100–106 dBA at FOH simply because stage volume is already high — sometimes the PA carries little more than vocals and kick. Theaters and festivals sit at 98–103 dBA LAeq,15min and 112–122 dBC; a dBC reading more than about 20 dB above the dBA reading means too much sub for this style, which needs punch more than deep bass. Peaks run 110–115 dBA. The WHO safe-listening standard for venues sets 100 dBA LAeq,15min as the average limit and also calls for earplugs and quiet zones, and many festivals enforce similar caps. Audiences skew young; offer earplugs, and plan for stage divers."
     },
     {
       "label": "Studio / streaming:",
-      "text": "Pop-punk and modern punk masters commonly land at −9 to −6 LUFS-I with true peak at −1 dBTP (−2 dBTP when mastering louder than −14 to avoid codec distortion). Most streaming services normalize to about −14 LUFS, some to −16, so extreme loudness gains nothing and costs punch. For more punch, aim for a PLR (peak-to-loudness ratio) of roughly 8–10 dB (about −10 to −12 LUFS-I at −2 dBTP, quieter than the range above) and a loudness range of 3–6 LU; fast drums need transient headroom to stay distinct."
+      "text": "Pop-punk and modern punk masters commonly land at −9 to −6 LUFS-I with true peak at −2 dBTP, because masters louder than −14 LUFS need that extra room to avoid codec distortion. Most streaming services normalize to about −14 LUFS, some to −16, so extreme loudness gains nothing and costs punch. For more punch, aim for a PLR (peak-to-loudness ratio) of roughly 8–10 dB (about −10 to −12 LUFS-I at −2 dBTP, quieter than the range above) and a loudness range of 3–6 LU; fast drums need transient headroom to stay distinct."
     }
   ],
   "liveStudio": {
     "rows": [
       {
         "area": "Guitars",
-        "live": "Stage amps often louder than PA in clubs; mix little guitar, fix tone with mic choice and amp placement",
+        "live": "Stage amps often louder than PA in clubs; put little guitar in the PA, and fix the tone with mic choice and amp placement",
         "studio": "Double- or quad-tracked, panned hard, interlocking parts, layered amp tones"
       },
       {
@@ -292,7 +292,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Crowd",
-        "live": "Plan for stage divers, mics knocked, quick changeovers",
+        "live": "Plan for stage divers, knocked mics and quick changeovers",
         "studio": "No crowd; can add gang vocals and claps for “live” energy"
       },
       {
@@ -305,7 +305,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "In clubs, ask the guitarists to angle amps across the stage or lift them off the floor rather than just “turn down”; get the vocal working first, then add only what the room needs.",
+      "text": "In clubs, ask the guitarists to angle amps across the stage or lift them off the floor rather than just telling them to “turn down”; get the vocal working first, then add only what the room needs.",
       "bullet": true
     },
     {
@@ -313,7 +313,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "At fast tempos, make the kick short and clicky enough to articulate doubles; long, low kicks blur.",
+      "text": "At fast tempos, make the kick short and clicky enough that fast double hits stay clear; long, low kicks blur.",
       "bullet": true
     },
     {
@@ -325,7 +325,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Warped-style festivals mean short changeovers: build a solid default scene and line-check fast.",
+      "text": "Festivals like the Warped Tour mean short changeovers: build a solid default scene and line-check fast.",
       "bullet": true
     }
   ],

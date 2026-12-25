@@ -5,6 +5,8 @@
  * decision is not required) fixes as you suggestted in the report." Every
  * block here pins one finding of docs/labs/novice_audit_2026_11_14 (G5,
  * G5b, G5c) and would have failed before its fix.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -475,7 +477,7 @@ describe('Phase 2 · end screens', () => {
     assert.match(read(`${SS}/pageMemory.ts`), /return `Left: \$\{shown\}/);
   });
   it('both end guides start with the state-neutral line', () => {
-    const line = "start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',";
+    const line = "start: 'Read WHERE TO START at the top: it tells you what to do next.',";
     assert.ok(read(`${SS}/soundsystemsScreenGuides.ts`).includes(line));
     assert.ok(read(`${DJ}/djScreenGuides.ts`).includes(line));
   });

@@ -43,7 +43,7 @@ const FRONT_Z: Omit<DocumentedZone, 'start'> = {
   aim: { maxOffAxis: 25, prov: ill('aimed at the middle of the instrument: within 25°') },
   requires: { micTypeIds: ['sdcCard'] },
   draw: draws(A.mid, FORWARD, 35, 600, 1200),
-  tendency: 'The whole instrument — the open holes and the upturned bell blending — with some of the room. Move in gradually if the room or the spill asks for it.',
+  tendency: 'The whole instrument — the open holes and the upturned bell blending — with some of the room. Move in gradually if you hear too much room or spill.',
   checks: ['The lowest note of the part, and the low C extension if the model has one', 'Room and spill at this distance', 'The stand clear of the peg, the chair and the feet'],
 };
 
@@ -57,7 +57,7 @@ function perModel(m: BassClarinetModel): { blend: Omit<DocumentedZone, 'start'>;
   return {
     blend: {
       id: `bcl.blend${sfx}`,
-      label: 'In front, a little to the side, at the lower body and bell',
+      label: 'In front, a little to the side, aimed at the lower body and bell',
       band: 'Try about 25–55 cm in front and a little to the side, aimed at the span from the lower body to the bell — not down the bell’s throat. Then move in or out by ear.',
       kind: 'trial',
       src: 'LESSON',
@@ -94,7 +94,7 @@ function perModel(m: BassClarinetModel): { blend: Omit<DocumentedZone, 'start'>;
     clip: {
       id: `bcl.clip${sfx}`,
       label: 'Miniature on the bell’s rim, between bell and keys',
-      band: 'On a clip made for this instrument on the bell’s rim, start with the capsule between the bell and the keywork, aimed at the lowest keys — then change the angle while the player plays the whole part.',
+      band: 'With a clip made for this instrument, fixed to the bell’s rim, start with the capsule between the bell and the keywork, aimed at the lowest keys — then change the angle while the player plays the whole part.',
       kind: 'sourced',
       src: 'DPA-MOUNT',
       quote: '4099S Clip Microphone for Saxophones, Bass Clarinet (the sax angle between bell and keys is a testable starting inference, L40)',
@@ -106,8 +106,8 @@ function perModel(m: BassClarinetModel): { blend: Omit<DocumentedZone, 'start'>;
       aim: { maxOffAxis: 40, prov: ill('aimed at the lowest keys: within 40°') },
       requires: { micTypeIds: ['wwMini'], variant: m },
       draw: draws(low, frameAt(L, lo.s1 - 40).n, 80, 60, 240),
-      tendency: 'A steady close view that moves with the instrument — isolation for a loud stage. Its selective view can exaggerate the bell or one hole region: re-test every register, and the low extension.',
-      checks: ['A clip confirmed for this bass clarinet, with the player’s agreement', 'Nothing on a rod, a pad, a tenon or a moving key; it cannot turn into the hands', 'The cable clear of the chair and the peg'],
+      tendency: 'A steady close view that moves with the instrument — isolation for a loud stage. Because the mic sits so close, it can exaggerate the bell or one group of holes: test every register again, and the low extension.',
+      checks: ['A clip confirmed for this bass clarinet, with the player’s agreement', 'Nothing on a rod, a pad, a tenon (joint end) or a moving key; the clip cannot turn into the hands', 'The cable clear of the chair and the peg'],
     },
   };
 }

@@ -103,27 +103,27 @@ export function canRoute(sourceId: string, dest: DestId, privateIds: readonly st
 /** Plain words for the commentary problems (learner-facing). */
 export function feedProblemWords(spec: FeedSpec, plan: RoutingPlan, p: FeedProblem, routeWords: (plan: RoutingPlan, p: RouteProblem) => string): string {
   const name = (id: string) => [...spec.commentators, spec.crowd, spec.producer, spec.official].find((q) => q?.id === id)?.label ?? id;
-  if (p.code === 'lateSelf') return `${name(p.source)} hears the whole program back — their own voice included, late, through the chain. Their return is the program MINUS their own voice; they hear themselves directly.`;
-  if (p.code === 'offAir') return `${name(p.source)} is held on TALKBACK: they reach the producer, not the program. Release the key before the next call.`;
+  if (p.code === 'lateSelf') return `${name(p.source)}: the talker hears the whole program back, with their own voice in it, arriving late. Their return should be the program MINUS their own voice: they already hear themselves directly in their headphones.`;
+  if (p.code === 'offAir') return `${name(p.source)} is held on TALKBACK: the voice reaches the producer, not the program. Release the key before the next call.`;
   return routeWords(plan, p);
 }
 
 /** What happens while a key is held, in words. */
 export const KEY_WORDS: Readonly<Record<MicKey, string>> = {
   onAir: 'ON AIR: the mic goes to the program and the recorder, and back into the commentator’s own headphones directly (the sidetone).',
-  cough: 'COUGH: while the key is held the mic is cut from everything — a cough, a sip, a word to a neighbor stays off the air.',
+  cough: 'COUGH: while the key is held the mic is cut from everything — a cough, a sip or a word to a neighbor stays off the air.',
   talkback: 'TALKBACK: while the key is held the mic goes to the producer only, off the program.',
 };
 
 /** The officials' private circuit, refused: the words the tool says. */
 export const PRIVATE_REFUSED =
-  'Refused: the officials’ private circuit stays on its own approved route. This tool will not open it into the program, the PA or the recorder — no one does that by assumption. A public announcement goes through the official’s announcement mic, opened on purpose and muted again.';
+  'Refused: the officials’ private circuit stays on its own approved route. This tool will not open it into the program, the PA or the recorder. Never assume that doing so is allowed. A public announcement goes through the official’s announcement mic, opened on purpose and muted again afterward.';
 
 /** A body-worn mic's chain to its approved destination, in order. */
 export const BODY_CHAIN: readonly { id: string; label: string; words: string }[] = [
-  { id: 'mic', label: 'MIC', words: 'The capsule where the approval says — clear of fabric, straps and protective gear.' },
-  { id: 'tx', label: 'TRANSMITTER', words: 'The bodypack in its approved place, its antenna straight, the cable with a strain-relief loop.' },
-  { id: 'rx', label: 'RECEIVER', words: 'On a frequency the venue’s radio coordinator assigned; watched for dropouts.' },
-  { id: 'ch', label: 'ITS OWN CHANNEL', words: 'Isolated and labeled: one person, one channel, muted when it must be.' },
-  { id: 'dest', label: 'THE APPROVED PATH', words: 'Only where permission says: live, delayed, recorded for review — or nowhere.' },
+  { id: 'mic', label: 'MIC', words: 'The capsule sits only where the approval allows, clear of fabric, straps and protective gear.' },
+  { id: 'tx', label: 'TRANSMITTER', words: 'The bodypack sits in its approved place, with its antenna straight and a strain-relief loop in the cable.' },
+  { id: 'rx', label: 'RECEIVER', words: 'It is set to the frequency the venue’s radio coordinator assigned, and someone watches it for dropouts.' },
+  { id: 'ch', label: 'ITS OWN CHANNEL', words: 'Each person has their own isolated, labeled channel, and it is muted when it must be.' },
+  { id: 'dest', label: 'THE APPROVED PATH', words: 'The sound goes only where permission allows: live, delayed, recorded for review — or nowhere.' },
 ];

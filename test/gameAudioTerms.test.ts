@@ -8,6 +8,8 @@
  * against the glossary fails here: check it live, then add it to VERIFIED
  * with the date. Pages get their terms through gaTerms(), whose argument type
  * is the key set, so a page cannot show a word that is not in this list.
+ *
+ * wording updated 2026-12-24, text audit
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -117,14 +119,14 @@ describe('audit 2 (2026-11-12): whose word, which are shown, no filler', () => {
   it('the Wwise words say they are Wwise’s, and Game Syncs agrees with page 20 (A1, L-01, decision 3)', () => {
     for (const k of ['Game Syncs', 'Real-Time Parameter Control (RTPC)', 'Switch group', 'State group', 'Switch container', 'Blend container'] as const) assert.match(GA_TERMS[k], /^Wwise’s name for /, k);
     assert.match(GA_TERMS['Game Syncs'], /Switches, States, Game Parameters \(linked by RTPCs\) and Triggers/);
-    assert.match(GA_TERMS['Game Syncs'], /A Wwise Trigger starts a music stinger\. A footstep is an Event\./);
+    assert.match(GA_TERMS['Game Syncs'], /In Wwise, a Trigger starts a music stinger, while a footstep sound is started by an Event\./);
     assert.ok(!/\b(trigger|foot)\b.*\bGame Syncs?\b/i.test(GA_TERMS['Audio trigger']), 'the lab’s own trigger is not called a Game Sync');
     // Owner's decision 5, 2026-11-14 (PHASE3_BRIEF): "Split a page that holds two lessons into two pages."
     // The tools page was page 20 of 22 and is page 22 of 24.
     assert.match(GA_TERMS['Layer container'], /No tool on page 22 uses this exact name/);
   });
   it('the three meanings the accuracy report corrected, and no filler (B7, L-27)', () => {
-    assert.match(GA_TERMS.FMOD, /^Another widely used/);
+    assert.match(GA_TERMS.FMOD, /^A widely used game audio tool \(middleware\) that does the same job as Wwise/);
     assert.ok(!/usually dips/.test(GA_TERMS['In-game voice chat']));
     for (const [term, def] of Object.entries(GA_TERMS)) {
       assert.ok(!/\b(powerful|simply|afterwards)\b/i.test(def), `${term}: no filler, US usage`);

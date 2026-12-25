@@ -21,17 +21,17 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
   num: 14,
   title: 'Emergency preparedness and incident response',
   purpose:
-    'In an emergency there is no time to look for the exit or the AED (automated external defibrillator, a portable device that talks a helper through aiding a person whose heart has stopped). This lesson practices finding every emergency resource before work starts, then responding when something goes wrong.',
+    'In an emergency there is no time to look for the exit or the AED (automated external defibrillator, a portable device that tells you, step by step, how to help a person whose heart has stopped). In this lesson you practice finding every emergency resource before work starts, then responding when something goes wrong.',
   points: [
     'Before work, learn the site address, how to call for help, the exits and an alternative route, the assembly area, the emergency lead, where the first-aid kit and AED are, the alarm point, and the plan for people who need help to evacuate.',
-    'Call your local emergency number (911 in the US, as one example) and follow the dispatcher’s and trained responders’ instructions. Calling for help, warning others and keeping the scene clear can happen at the same time.',
-    'Scene safety first: protect others from the continuing hazard without exposing yourself. Do not touch someone who may still be in contact with an energized source.',
-    'Do not move an injured person unless staying put puts them in immediate danger or responders tell you to. Stay clear of smoke, and never go back in until you are authorized.',
+    'Call your local emergency number (911 in the US, for example) and follow the dispatcher’s and trained responders’ instructions. Calling for help, warning others and keeping the scene clear can happen at the same time.',
+    'Scene safety first: protect others from the continuing hazard without putting yourself in danger. Do not touch someone who may still be in contact with an energized source.',
+    'Do not move an injured person unless staying where they are puts them in immediate danger or responders tell you to. Stay clear of smoke, and never go back in until you are authorized.',
     'Report the incident once the immediate danger is managed. First-aid courses teach CPR (chest compressions for a person whose heart has stopped) and AED use, and hands-on training is the best way to learn them. In an emergency, follow the dispatcher’s instructions: the dispatcher can guide you step by step, and an AED is built to guide an untrained helper with its own spoken instructions.',
   ],
   figure: {
     caption:
-      'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. Lettered markers show the exits, alternative route, assembly area, AED, first-aid kit, alarm point and where the emergency lead is based. Finding these places before work starts means no time is lost looking for them in an emergency.',
+      'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. A dashed line shows the alternative route. Markers show the exits, assembly area, AED, first-aid kit, alarm point and the place where the emergency lead is based. Finding these places before work starts means no time is lost looking for them in an emergency.',
     key: [
       'Exit (E1 lobby doors, E2 house-left side exit on the audience’s left, E3 stage door to the dock)',
       'Alternative route',
@@ -83,7 +83,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'a_dock',
             text: 'On the loading dock, close to the gear',
-            why: 'The dock is part of the building’s hazard area and blocks responders. Use the assembly area in the plan.',
+            why: 'The dock is part of the building’s hazard area, and people gathered there would block responders. Use the assembly area in the plan.',
           },
           {
             id: 'b_lot',
@@ -106,7 +106,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'b_truck',
             text: 'Both are in the production truck, where the crew keeps its own safety gear',
-            why: 'Not on this map. Find the venue’s own locations before work.',
+            why: 'There is no production truck on this map. Before work, find where the venue keeps its AED and first-aid kit.',
           },
           {
             id: 'c_ask_later',
@@ -124,7 +124,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
       {
         id: 's14_card_alarm_lead',
         title: 'Before work: the alarm point and the emergency lead',
-        details: ['Find how to raise the alarm and who leads in an emergency.'],
+        details: ['Find out how to raise the alarm and who leads in an emergency.'],
         choices: [
           {
             id: 'a_correct',
@@ -146,7 +146,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
       },
       {
         id: 's14_card_energized',
-        title: 'Emergency: unresponsive near energized equipment',
+        title: 'Emergency: an unresponsive person near energized equipment',
         critical: true,
         details: [
           'A technician is lying unresponsive against an amp rack in the equipment room.',
@@ -162,7 +162,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'b_call',
             text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means',
-            why: 'Right. Scene safety first: help reaches the person once the power is confirmed off. Follow the dispatcher.',
+            why: 'Right. Scene safety first: help reaches the person once the power is confirmed off. Follow the dispatcher’s instructions.',
           },
           {
             id: 'c_report',
@@ -177,14 +177,14 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         title: 'Emergency: a person collapses in the lobby',
         critical: true,
         details: [
-          'An audience member collapses in the lobby and does not respond.',
+          'An audience member collapses in the lobby. They do not respond, and they are not breathing normally.',
           'There is no hazard nearby.',
         ],
         choices: [
           {
             id: 'a_call',
             text: 'Call emergency services, send someone for the AED from beside the box office, and start chest compressions as the dispatcher talks you through them',
-            why: 'Right. Call, get the AED, and start chest compressions as the dispatcher guides you. These can happen at the same time with more than one person.',
+            why: 'Right. Call, get the AED, and start chest compressions as the dispatcher guides you. If more than one person is there to help, these can happen at the same time.',
           },
           {
             id: 'b_wait',
@@ -212,7 +212,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'b_alarm',
             text: 'Close the door, raise the alarm, alert others, evacuate by the planned route, and do not go back in',
-            why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire department says it is clear.',
+            why: 'Right. Raise the alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire department says it is clear.',
           },
           {
             id: 'a_laptop',
@@ -247,12 +247,12 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'c_continue',
             text: 'Carry on with the changeover (switching the stage between acts) and check on them after it is done, since the show schedule comes first',
-            why: 'A person hurt in a fall can get worse fast when left without help, and the open edge can drop someone else. A serious fall needs a call for help now, and the edge needs to be guarded so it does not happen again.',
+            why: 'A person hurt in a fall can get worse fast when left without help, and someone else could fall from the open edge. A serious fall needs a call for help now, and the edge needs to be guarded so it does not happen again.',
           },
           {
             id: 'b_secure',
-            text: 'Keep others clear of the edge, call emergency services, avoid moving them unless they are in immediate danger, and follow the dispatcher',
-            why: 'Right. Secure the scene, call for help, and let trained responders decide on movement.',
+            text: 'Keep others clear of the edge, call emergency services, avoid moving them unless they are in immediate danger, and do what the dispatcher tells you',
+            why: 'Right. Secure the scene, call for help, and let trained responders decide when and how to move the person.',
           },
         ],
         correctId: 'b_secure',
@@ -356,7 +356,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     },
     {
       id: 's14_q4',
-      prompt: 'When is the incident reported?',
+      prompt: 'When should you report an incident?',
       choices: [
         {
           id: 'b_after',
@@ -371,7 +371,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         {
           id: 'c_never',
           text: 'Only if someone was badly hurt',
-          why: 'Every incident and near miss is worth reporting so it can be prevented.',
+          why: 'Every incident and near miss is worth reporting, so the same thing does not happen again.',
         },
       ],
       correctId: 'b_after',
@@ -386,7 +386,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     {
       title: 'Training beyond this lesson',
       body: [
-        'First-aid courses from a qualified provider teach CPR, AED use and first aid with hands-on practice, and this lesson does not replace them. In an emergency, follow the dispatcher’s instructions: the dispatcher can guide you step by step. An AED is built to be used by a person without training, and it gives spoken instructions.',
+        'First-aid courses from a qualified provider teach CPR, AED use and other first-aid skills with hands-on practice. This lesson does not replace those courses. In an emergency, follow the dispatcher’s instructions: the dispatcher can guide you step by step. An AED is built to be used by a person without training, and it gives spoken instructions.',
       ],
     },
     {
@@ -400,7 +400,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     {
       id: 't_map',
       anchor: 'sa.14.map',
-      says: 'This is the fictional Juniper Street Theater. Lettered markers show each emergency resource.',
+      says: 'This is the fictional Juniper Street Theater. The markers show where to find each emergency resource.',
     },
     {
       id: 't_key',
@@ -451,7 +451,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     {
       id: 'open_energized',
       anchor: ['sa.14.emergencies', 'sa.14.stop_work'],
-      do: 'Open “Emergency: unresponsive near energized equipment”.',
+      do: 'Open “Emergency: an unresponsive person near energized equipment”.',
       notice: 'The card carries the stop-work symbol, and nobody can tell whether the rack is still energized.',
       why: 'Scene safety comes first. A helper who touches the person could be shocked as well.',
       target: { control: 'card', value: 's14_card_energized' },

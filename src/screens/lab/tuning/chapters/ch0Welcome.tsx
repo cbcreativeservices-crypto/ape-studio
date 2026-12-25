@@ -82,7 +82,7 @@ export function Ch0Welcome({ ctx }: ChapterProps) {
           { kind: 'action', id: 'stop', label: '■ STOP', onPress: stop, tint: colors.red },
         ],
       }}
-      caption="Press HEAR IT: the root sounds, then its octave, and the rail lights each one. Keep the volume low first."
+      caption="Set the volume low first. Then press HEAR IT: the root sounds, then its octave, and each one lights up on the pitch rail."
     >
       <Lead>An octave is simple: double the frequency. The difficult question is where to place every note in between.</Lead>
       <Body>Different tuning systems answer that question in different ways. Each preserves some relationships and compromises others.</Body>
@@ -91,7 +91,7 @@ export function Ch0Welcome({ ctx }: ChapterProps) {
         <Body>🔈 Keep the volume low before you press play. Headphones are suggested, not required — every relationship in this lab is also shown visually and numerically.</Body>
       </Card>
       <Row>
-        <Btn label={scope ? 'HIDE SCOPE' : 'SCOPE ⓘ'} onPress={() => setScope(!scope)} a11y={scope ? 'Hide the scope note' : 'Show what this lab does and does not cover'} />
+        <Btn label={scope ? 'HIDE NOTE' : 'ABOUT THIS LAB ⓘ'} onPress={() => setScope(!scope)} a11y={scope ? 'Hide the note about what this lab covers' : 'Show what this lab does and does not cover'} />
       </Row>
       {scope ? (
         <Card>
