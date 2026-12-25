@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMeta({
   path: "/ai",
   title: "How we use AI",
   description:
-    "How Pro Audio Training Academy uses artificial intelligence today: internal drafting only, human review before publish, and no learner personal information sent to generative AI systems.",
+    "How Pro Audio Training Academy uses artificial intelligence today: internal drafting with human review before publish, and AI moderation in the community forum.",
 });
 
 const EMAIL = "info@proaudiotrainingacademy.com";
