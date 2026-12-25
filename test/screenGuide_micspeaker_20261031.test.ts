@@ -150,13 +150,13 @@ describe('3. every TRY THIS number is what the screen prints', () => {
     return (s === '-0.0' ? '0.0' : s).replace('-', '−');
   };
   it('OFF-AXIS: 60° / 90° / 180° from viz.offAxisDb', () => {
-    assert.match(V, /const broadband = 20 \* Math\.log10\(Math\.max\(0\.07, polarGain\(0\.5, 0\.5, th\)\)\);/);
+    assert.match(V, /const broadband = 20 \* Math\.log10\(Math\.max\(0\.05, polarGain\(0\.5, 0\.5, th\)\)\);/);
     assert.match(V, /const hfCut = -\(angleDeg \/ 180\) \* 9;/);
     assert.match(V, /const hfMix = f <= 2000 \? 0 : Math\.min\(1, Math\.log2\(f \/ 2000\) \/ 3\);/);
     assert.match(M, /const OFF_ANGLES = \[0, 30, 60, 90, 180\];/);
     const off = (f: number, deg: number) => {
       const th = (deg * Math.PI) / 180;
-      const bb = 20 * Math.log10(Math.max(0.07, Math.abs(0.5 + 0.5 * Math.cos(th))));
+      const bb = 20 * Math.log10(Math.max(0.05, Math.abs(0.5 + 0.5 * Math.cos(th))));
       const mix = f <= 2000 ? 0 : Math.min(1, Math.log2(f / 2000) / 3);
       return bb - (deg / 180) * 9 * mix;
     };
@@ -165,6 +165,13 @@ describe('3. every TRY THIS number is what the screen prints', () => {
       assert.ok(t.includes(`${fmt1(off(100, deg))} dB`), `@100 Hz at ${deg}°: ${fmt1(off(100, deg))}`);
       assert.ok(t.includes(`${fmt1(off(8000, deg))} dB`), `@8 kHz at ${deg}°: ${fmt1(off(8000, deg))}`);
     }
+    // Lab text audit 2026-12-25: straight behind, OFF-AXIS lands on the level where
+    // POLAR prints NULL ≤−26 dB, and the graph reaches low enough to draw both ends.
+    assert.match(M, /g < 0\.05 \? 'NULL ≤−26 dB'/);
+    assert.equal(fmt1(off(100, 180)), '−26.0');
+    const floor = Number(M.match(/viz\.offAxisDb\(f, angle\)\}\s*floorDb=\{(-\d+)\}/)![1]);
+    assert.ok(off(8000, 180) > floor, `the graph's floor ${floor} dB is below ${off(8000, 180)} dB`);
+    assert.ok(MIC.offaxis.seeing.join(' ').includes(`−${-floor} to +6 dB`));
   });
   it('PROXIMITY: 1 in → +10 dB, 12 in → NONE, OMNI → FLAT', () => {
     assert.match(M, /const t = Math\.max\(0, Math\.min\(1, \(12 - inches\) \/ 11\)\);\s*return Math\.round\(10 \* Math\.pow\(t, 1\.4\) \* 10\) \/ 10;/);

@@ -7,7 +7,8 @@
  *
  *   the goal and the listener, the reference passage, the SEATING SKETCH
  *   (exported from the seating builder as words: rows from the front, each
- *   left to right as the conductor faces them), doubles and movement;
+ *   left to right as the conductor faces them, then a rhythm section that
+ *   stands to one side), doubles and movement;
  *   a TWO-POSITION COMPARISON — the same rows for position A and position B
  *   (what it covers, the mic type and pattern, distance and height, aim, the
  *   one variable changed, articulation and blend, spill and room, the peak
@@ -39,27 +40,40 @@ export const COMPARE_ROWS: readonly { id: string; label: string }[] = [
 ];
 
 /** The seating as words: rows from the front (downstage), each left to right
- *  as the conductor faces the players — the sketch the builder exports. */
+ *  as the conductor faces the players — the sketch the builder exports. A
+ *  section is one block, placed by its middle, so it is named once. The rhythm
+ *  section is one group: beside the rows it is said on its own ("on the left,
+ *  front to back"), never as a row of its own; otherwise it is one row. */
 export function seatingSketch(s: Seating): string {
-  const players = s.seats.filter((q) => q.kind !== 'conductor');
-  const byZ = [...players].sort((a, b) => b.p.z - a.p.z);
-  const rows: (typeof players)[] = [];
-  for (const q of byZ) {
+  type Block = { label: string; x: number; z: number; xs: number[] };
+  const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+  const blocksOf = (rhythm: boolean): Block[] =>
+    s.sections
+      .filter((c) => c.family !== 'conductor' && (c.family === 'rhythm') === rhythm)
+      .map((c) => ({ c, seats: s.seats.filter((q) => q.section === c.id && q.kind !== 'conductor') }))
+      .filter(({ seats }) => seats.length > 0)
+      .map(({ c, seats }) => ({ label: c.label, x: mean(seats.map((q) => q.p.x)), z: mean(seats.map((q) => q.p.z)), xs: seats.map((q) => q.p.x) }));
+  const rows: { z: number; blocks: Block[] }[] = [];
+  for (const b of blocksOf(false).sort((a, c) => c.z - a.z)) {
     const last = rows[rows.length - 1];
-    if (last && Math.abs(last[0].p.z - q.p.z) <= 700) last.push(q);
-    else rows.push([q]);
+    if (last && Math.abs(last.z - b.z) <= 700) last.blocks.push(b);
+    else rows.push({ z: b.z, blocks: [b] });
   }
-  const label = (sec: string) => s.sections.find((x) => x.id === sec)?.label ?? sec;
-  const words = rows.map((r) => {
-    const names: string[] = [];
-    for (const q of [...r].sort((a, b) => a.p.x - b.p.x)) {
-      const n = label(q.section);
-      if (names[names.length - 1] !== n) names.push(n);
-    }
-    return names.join(', ');
-  });
+  const rhythm = blocksOf(true);
+  let beside = '';
+  if (rhythm.length > 0) {
+    const others = rows.flatMap((r) => r.blocks.flatMap((b) => b.xs));
+    const own = rhythm.flatMap((b) => b.xs);
+    const left = others.length > 0 && Math.max(...own) < Math.min(...others);
+    const right = others.length > 0 && Math.min(...own) > Math.max(...others);
+    if (left || right) beside = `on the ${left ? 'left' : 'right'}, front to back: ${[...rhythm].sort((a, b) => b.z - a.z).map((b) => b.label).join(', ')}`;
+    else rows.push({ z: mean(rhythm.map((b) => b.z)), blocks: rhythm });
+  }
+  rows.sort((a, b) => b.z - a.z);
+  const words = rows.map((r) => [...r.blocks].sort((a, b) => a.x - b.x).map((b) => b.label).join(', '));
   const tag = (i: number) => (i === 0 ? 'front' : i === words.length - 1 ? 'back' : 'then');
-  return `${words.map((w, i) => `${words.length > 1 ? `${tag(i)}: ` : ''}${w}`).join(' · ')}`;
+  const said = words.map((w, i) => `${words.length > 1 ? `${tag(i)}: ` : ''}${w}`);
+  return [...said, ...(beside ? [beside] : [])].join(' · ');
 }
 
 /**

@@ -130,6 +130,15 @@ describe('D98 Miking (06-41 … 12-36)', async () => {
     assert.deepEqual(cell.byVariant?.paper, ['—', 'CRACKLE', 'DONE', 'SET DOWN']);
     assert.deepEqual(cell.byVariant?.chair, ['—', 'SCRAPE', 'DONE', 'SET DOWN']);
     assert.deepEqual(cell.at, ['—', 'SMALL CLICK', 'DONE', 'FINAL CONTACT']);
+    // Lab text audit 2026-12-25: in F05 the keys stay in the hand, so event 4 is the
+    // room alone: no final contact in the readouts or in the drawing.
+    const { F05_COPY } = await import('../src/screens/lab/miking/lessons/f05Perspective/copy.ts');
+    const f05 = (k: string) => F05_COPY.sound!.cells.find((c) => c.k === k)!.at;
+    assert.deepEqual(f05('HAND'), ['MOVES IT', 'HOLDS', 'HOLDS', 'HOLDS']);
+    assert.deepEqual(f05('CONTACT'), ['—', 'KEY ON KEY', 'DONE', 'DONE']);
+    assert.match(read('src/screens/lab/miking/lessons/f05Perspective/soundArt.tsx'), /<PropStrike \{\.\.\.p\} carried \/>/);
+    const prop = read('src/screens/lab/miking/lessons/f03Props/soundArt.tsx');
+    assert.ok(prop.includes("carried ? '④ THE ROOM SENDS IT BACK' : s.words[2]") && prop.includes('{carried ? null : <Burst c={s.final}'));
     // the renderer reads byVariant
     assert.match(read('src/screens/lab/miking/lessons/shared/smallperc/pages/SSound.tsx'), /const at = c\.byVariant\?\.\[variant\] \?\? c\.at;/);
   });

@@ -172,7 +172,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
       start: 'Open PRESET and tap 90°. Compare @100 Hz with @8 kHz, then tap 180° and watch the right end of the curve drop.',
     },
     seeing: [
-      'At the top, a talker and a mic you can turn away from them. At the bottom, the mic’s response curve, −26 to +6 dB across 40 Hz–16 kHz.',
+      'At the top, a talker and a mic you can turn away from them. At the bottom, the mic’s response curve, −36 to +6 dB across 40 Hz–16 kHz.',
       'ANGLE shows how far the mic is turned. @100 Hz (a low frequency) and @8 kHz (a high one) give each level in dB compared with aiming straight on.',
     ],
     control: [
@@ -194,7 +194,7 @@ export const MIC_SCREEN_GUIDES: Record<MicSectionId, ScreenGuide> = {
     tryThis: [
       'Tap PRESET 90°: @100 Hz reads −6.0 dB and @8 kHz reads −9.0 dB — the highs drop 3 dB more.',
       'Tap 60°: @100 Hz reads −2.5 dB and @8 kHz −4.5 dB. The right end of the curve tilts down.',
-      'Tap 180°: @100 Hz reads −23.1 dB and @8 kHz −29.1 dB — directly behind, deep in the null.',
+      'Tap 180°: @100 Hz reads −26.0 dB and @8 kHz −32.0 dB — directly behind, deep in the null.',
     ],
   },
 

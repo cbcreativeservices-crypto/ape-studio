@@ -1823,10 +1823,12 @@ export function ProximityApproachView({
 // ─────────────────────────────────────────────────────────────────────────────
 // 4 · Off-axis — the mic turned away from the source
 
-/** Illustrative off-axis response: broadband polar loss + growing HF rolloff. */
+/** Illustrative off-axis response: broadband polar loss + growing HF rolloff.
+ *  The loss stops at a gain of 0.05 (−26 dB), where POLAR's PICKUP reads
+ *  NULL ≤−26 dB, so the two screens agree straight behind the mic. */
 export function offAxisDb(f: number, angleDeg: number): number {
   const th = (angleDeg * Math.PI) / 180;
-  const broadband = 20 * Math.log10(Math.max(0.07, polarGain(0.5, 0.5, th)));
+  const broadband = 20 * Math.log10(Math.max(0.05, polarGain(0.5, 0.5, th)));
   const hfCut = -(angleDeg / 180) * 9; // extra HF loss, grows with angle
   const hfMix = f <= 2000 ? 0 : Math.min(1, Math.log2(f / 2000) / 3);
   return broadband + hfCut * hfMix;

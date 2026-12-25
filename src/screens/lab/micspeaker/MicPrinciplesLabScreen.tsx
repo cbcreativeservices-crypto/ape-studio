@@ -176,7 +176,7 @@ const OFF_ANGLES = [0, 30, 60, 90, 180];
 
 // Vertical level ramps for the response graphs (owner 2026-08-05). PROXIMITY
 // only boosts (0…+10 dB): green at unity → red at the top. OFF-AXIS spans a
-// loss range: MIDI blue at the −25 dB floor up through warm to red on top.
+// loss range: MIDI blue at −26 dB (the null) and below, up through warm to red on top.
 //
 // Colours DERIVED from the standard, not typed by hand: these were five
 // near-miss hexes (#37e05f where the ramp's green is #3fae52, #ff5a48 where its
@@ -987,7 +987,7 @@ function OffAxisSection({ viz, help, wellTop, wellBottom }: SectionProps) {
                   width={w}
                   height={h - micH}
                   dbAt={(f) => viz.offAxisDb(f, angle)}
-                  floorDb={-26}
+                  floorDb={-36} // room for 16 kHz straight behind (−35 dB)
                   ceilDb={6}
                   vStops={OFFAXIS_STOPS}
                 />

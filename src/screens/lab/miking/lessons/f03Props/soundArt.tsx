@@ -46,7 +46,9 @@ function TheProp({ variant, step }: { variant: VariantId; step: number }) {
   return <Chair view="side" lift={step >= 2 && step < 4 ? 0 : step === 1 ? 40 : 0} />;
 }
 
-export function PropStrike({ w, h, variant, shown, accessibilityLabel }: { w: number; h: number; variant: VariantId; reveal: SharedValue<number>; shown: number; accessibilityLabel: string }) {
+/** `carried` (F05): the prop stays in the hand, so event ④ is only the room
+ *  sending the sound back — no final contact. */
+export function PropStrike({ w, h, variant, shown, accessibilityLabel, carried = false }: { w: number; h: number; variant: VariantId; reveal: SharedValue<number>; shown: number; accessibilityLabel: string; carried?: boolean }) {
   const s = spotOf(variant);
   const b = s.box;
   const sc = (b.u1 - b.u0) / 840;
@@ -54,7 +56,7 @@ export function PropStrike({ w, h, variant, shown, accessibilityLabel }: { w: nu
   if (shown >= 1) labels.push({ id: 's1', text: '① THE HAND MOVES IT', short: '① HAND', u: b.u0 + 6 * sc, v: b.v0 + 14 * sc, align: 'left', tone: 'amber' });
   if (shown >= 2) labels.push({ id: 's2', text: s.words[0], short: '② CONTACT', u: b.u1 - 6 * sc, v: b.v0 + 14 * sc, align: 'right', tone: 'amber' });
   if (shown >= 3) labels.push({ id: 's3', text: s.words[1], short: '③ BODY', u: b.u1 - 6 * sc, v: b.v0 + 46 * sc, align: 'right', tone: 'amber' });
-  if (shown >= 4) labels.push({ id: 's4', text: s.words[2], short: '④ ROOM', u: b.u0 + 6 * sc, v: b.v1 - 14 * sc, align: 'left', tone: 'blue' });
+  if (shown >= 4) labels.push({ id: 's4', text: carried ? '④ THE ROOM SENDS IT BACK' : s.words[2], short: '④ ROOM', u: b.u0 + 6 * sc, v: b.v1 - 14 * sc, align: 'left', tone: 'blue' });
   return (
     <SoundCanvas w={w} h={h} box={b} label={accessibilityLabel} labels={labels}>
       <TheProp variant={variant} step={shown} />
@@ -68,7 +70,7 @@ export function PropStrike({ w, h, variant, shown, accessibilityLabel }: { w: nu
         <Radiate c={s.body} radii={[50 * sc, 80 * sc]} a0={-160} a1={-20} />
       </Group>
       <Group opacity={shown >= 4 ? 1 : 0}>
-        <Burst c={s.final} r0={12 * sc} r1={32 * sc} n={7} phase={0.4} />
+        {carried ? null : <Burst c={s.final} r0={12 * sc} r1={32 * sc} n={7} phase={0.4} />}
         <Radiate c={s.body} radii={[200 * sc, 260 * sc]} a0={-180} a1={0} color={AIR} />
       </Group>
     </SoundCanvas>

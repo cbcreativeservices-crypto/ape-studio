@@ -36,8 +36,8 @@ export const F05_COPY: Partial<LessonCopy> = foleyCopy({
     subject: 'The key ring drawn large, one action in four events',
     looking: { keys: 'The key ring, drawn large · one action', live: 'The key ring, drawn large · one action' },
     cells: [
-      { k: 'HAND', at: ['MOVES IT', 'HOLDS', 'HOLDS', 'LETS GO'], flex: 1 },
-      { k: 'CONTACT', at: ['—', 'KEY ON KEY', 'DONE', 'FINAL CONTACT'], flex: 1.1 },
+      { k: 'HAND', at: ['MOVES IT', 'HOLDS', 'HOLDS', 'HOLDS'], flex: 1 },
+      { k: 'CONTACT', at: ['—', 'KEY ON KEY', 'DONE', 'DONE'], flex: 1.1 },
       { k: 'BODY', at: ['—', '—', 'RING · KEYS', 'THE ROOM'], flex: 1 },
     ],
     reveal: 'The room mic hears the jingle later, because it is farther away. One jingle is several small events at one place — and that place MOVES as the keys are carried.',

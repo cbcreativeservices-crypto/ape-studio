@@ -253,6 +253,12 @@ describe('the Lab 5 worksheet (the big band’s observation sheet, shared)', () 
     assert.ok(t.indexOf('saxophones') < t.indexOf('trombones') && t.indexOf('trombones') < t.indexOf('trumpets'), t);
     assert.match(t, /^front: /);
     assert.match(seatingSketch(seatingOf('horns.line')), /trumpet, alto saxophone, trombone, bass trombone/);
+    // Lab text audit 2026-12-25: the trumpets are the back row, and the rhythm
+    // section is said to one side, not split over the rows by depth.
+    assert.equal(t, 'front: saxophones · then: trombones · back: trumpets · on the left, front to back: piano, double bass, guitar, drums');
+    assert.equal(seatingSketch(seatingOf('bb.horseshoe')), 'front: trumpets · then: saxophones, trombones · back: piano, drums, double bass, guitar');
+    assert.equal(seatingSketch(seatingOf('horns.line')), 'trumpet, alto saxophone, trombone, bass trombone');
+    assert.equal(seatingSketch(seatingOf('perc.trio')), 'congas, marimba, small percussion');
   });
   it('every sections lesson carries it', () => {
     for (const L of LESSONS) assert.ok(L.practice.fields.some((f) => f.id === 'a.target') && L.practice.fields.some((f) => f.id === 'sketch'), L.id);

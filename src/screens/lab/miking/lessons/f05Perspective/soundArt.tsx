@@ -2,7 +2,8 @@
  * F05 FOLEY PERSPECTIVE — MEET IT's pictures (LESSON_JOURNEY §6 stage 1):
  *
  *   StrikeSequence  the key ring's one action in four events — group 1's F03
- *                   PropStrike (the same keys), reused, not copied
+ *                   PropStrike (the same keys), reused, not copied; the keys
+ *                   stay in the hand, so event ④ is the room alone
  *   CoupledHeads    NEAR OR FAR (copy.sound.pair), from above: the keys on the
  *                   marked path, the close mic and the room mic; the straight
  *                   path to each and two reflections off the back wall and the
@@ -12,7 +13,7 @@
  *                   along the path. Where the sound goes, never its level.
  * Static (D8): the learner's finger moves SWING.
  */
-import { useMemo } from 'react';
+import { useMemo, type ComponentProps } from 'react';
 import { DashPathEffect, Group, Path, Skia } from '@shopify/react-native-skia';
 import type { VariantId } from '../../engine/model/types.ts';
 import type { StaticLabel } from '../../engine/scene/StaticLabels';
@@ -23,8 +24,12 @@ import { MikingMicArt, ShotgunMountMic } from '../../../../../features/lab/micDr
 import { PathMarks } from './art';
 import { HALF_PATH } from './geometry.ts';
 import { F05_ZONES } from './model.ts';
+import { PropStrike } from '../f03Props/soundArt';
 
-export { PropStrike as KeysStrike } from '../f03Props/soundArt';
+/** The keys are still being carried at event ④: nothing is set down or put in a lock. */
+export function KeysStrike(p: ComponentProps<typeof PropStrike>) {
+  return <PropStrike {...p} carried />;
+}
 
 const BOX = { u0: -2000, u1: 3500, v0: -2200, v1: 2200 };
 /** The walls the reflections come from (a drawing default, the stage room). */
