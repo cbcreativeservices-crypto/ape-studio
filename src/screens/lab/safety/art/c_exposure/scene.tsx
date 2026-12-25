@@ -21,7 +21,7 @@ import { colors, fonts } from '../../../../../theme/tokens';
 import { fitValue } from '../../../../../theme/legibility';
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
-import { stageSplit, type Rect as KR } from '../../../grounding/art/keyStripA/geometry';
+import { keyTextW, stageSplit, type Rect as KR } from '../../../grounding/art/keyStripA/geometry';
 import { KeyStripA } from '../../../grounding/art/keyStripA/scene';
 import { fmtDba, fmtPct, fmtTime, runningPct, MODEL_MIN_DBA, type DoseResult } from '../../engine/exposure';
 import { KEY_SYMBOLS, keyHere, type Plan } from './model';
@@ -51,7 +51,7 @@ export type ExposureStageState = {
 
 export function ExposureStage({ w, h, st }: { w: number; h: number; st: ExposureStageState }) {
   const ts = useStageTextScale();
-  const S = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, NEED_H * ts), [w, h, ts, st.keyItems]);
+  const S = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, NEED_H * ts, keyTextW, 3), [w, h, ts, st.keyItems]);
   return (
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
       <WalkAnchor id="sa.02.timeline" style={{ width: w, height: S.scene.h }}>

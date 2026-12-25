@@ -18,7 +18,7 @@ export const KEY_ROW = 15;
 export const KEY_HEAD = 17;
 export const KEY_SWATCH = { w: 24, h: 12 } as const;
 
-export type KeyCell = { i: number; x: number; y: number; w: number; swatch: Rect; textX: number; lines: 1 | 2 };
+export type KeyCell = { i: number; x: number; y: number; w: number; swatch: Rect; textX: number; lines: 1 | 2 | 3 };
 export type KeyLayout = { cols: number; height: number; cells: KeyCell[]; fs: number };
 
 /** A key line's printed width (pt), estimated on the safe side (Barlow
@@ -33,8 +33,10 @@ export type KeyMeasure = (text: string, fs: number) => number;
 /** The key's cells, in the lesson's order, down each column. Two columns on
  *  a phone glass; three where the strip is wide (a tablet, FULL SCREEN). A
  *  line too long for its column wraps onto a second line (never cut off):
- *  that row of the key is drawn two lines tall (browser check 2026-11-29). */
-export function keyLayout(w: number, ts: number, items: number, labels?: readonly string[], measure: KeyMeasure = keyTextW): KeyLayout {
+ *  that row of the key is drawn two lines tall (browser check 2026-11-29).
+ *  `maxLines` 3 is opt-in, per lab: the Safety drawings (Lessons 2 and 7) have
+ *  key lines two lines cannot hold on a phone ("…model, no…", 2026-12-25). */
+export function keyLayout(w: number, ts: number, items: number, labels?: readonly string[], measure: KeyMeasure = keyTextW, maxLines: 2 | 3 = 2): KeyLayout {
   const fs = KEY_FS * ts;
   const row = KEY_ROW * ts;
   const head = KEY_HEAD * ts;
@@ -42,7 +44,10 @@ export function keyLayout(w: number, ts: number, items: number, labels?: readonl
   const rows = Math.ceil(items / cols);
   const colW = (w - 12 * ts) / cols;
   const textW = colW - (2 + KEY_SWATCH.w + 6 + 2) * ts;
-  const linesOf = (i: number): 1 | 2 => (labels && labels[i] != null && measure(labels[i], fs) > textW ? 2 : 1);
+  const linesOf = (i: number): 1 | 2 | 3 => {
+    const need = labels && labels[i] != null ? measure(labels[i], fs) : 0;
+    return maxLines === 3 && need > 2 * textW ? 3 : need > textW ? 2 : 1;
+  };
   const rowLines: number[] = [];
   for (let i = 0; i < items; i++) {
     const r = i % rows;
@@ -62,7 +67,7 @@ export function keyLayout(w: number, ts: number, items: number, labels?: readonl
     const y = rowY[r];
     const rh = row * (rowLines[r] ?? 1);
     const sw = { x: x + 2 * ts, y: y + (rh - KEY_SWATCH.h * ts) / 2, w: KEY_SWATCH.w * ts, h: KEY_SWATCH.h * ts };
-    cells.push({ i, x, y, w: colW, swatch: sw, textX: sw.x + sw.w + 6 * ts, lines: linesOf(i) === 2 ? 2 : 1 });
+    cells.push({ i, x, y, w: colW, swatch: sw, textX: sw.x + sw.w + 6 * ts, lines: linesOf(i) });
   }
   return { cols, height: acc + 5 * ts, cells, fs };
 }
@@ -78,8 +83,8 @@ export type StageSplit = {
 /** The drawing keeps at least 55 % of the glass — and at least `minScene`
  *  (what the drawing itself needs) when the glass has room for it; the key
  *  scrolls if it must, never covering the drawing. */
-export function stageSplit(w: number, h: number, ts: number, items: number, labels?: readonly string[], minScene = 0, measure: KeyMeasure = keyTextW): StageSplit {
-  const layout = keyLayout(w, ts, items, labels, measure);
+export function stageSplit(w: number, h: number, ts: number, items: number, labels?: readonly string[], minScene = 0, measure: KeyMeasure = keyTextW, maxLines: 2 | 3 = 2): StageSplit {
+  const layout = keyLayout(w, ts, items, labels, measure, maxLines);
   const cap = Math.max(40, h * 0.45);
   const room = minScene > 0 ? Math.max(40, h - minScene) : cap;
   // Wrapped lines make the key longer, not the drawing smaller: unless the

@@ -25,7 +25,7 @@ import { colors, fonts } from '../../../../../theme/tokens';
 import { fitValue } from '../../../../../theme/legibility';
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
-import { stageSplit, type Rect as KR } from '../../../grounding/art/keyStripA/geometry';
+import { keyTextW, stageSplit, type Rect as KR } from '../../../grounding/art/keyStripA/geometry';
 import { KeyStripA } from '../../../grounding/art/keyStripA/scene';
 import { CONDITION_LABEL, PLACEMENT_LABEL, SCENES, fmtM, type StabilityResult } from '../../engine/stability';
 import { BODY, HAZARD_SCENES, KEY_SYMBOLS, TIP_DEG, bodyParts, keyHere, modelHoldWhy, responseOf, type MRect, type StabState } from './model';
@@ -69,7 +69,7 @@ export type StabilityStageState = {
 
 export function StabilityStage({ w, h, st }: { w: number; h: number; st: StabilityStageState }) {
   const ts = useStageTextScale();
-  const S = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, NEED_H * ts), [w, h, ts, st.keyItems]);
+  const S = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, NEED_H * ts, keyTextW, 3), [w, h, ts, st.keyItems]);
   return (
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
       <WalkAnchor id="sa.07.model" style={{ width: w, height: S.scene.h }}>

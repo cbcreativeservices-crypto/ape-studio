@@ -70,7 +70,7 @@ export function KeyStripA({
               </Text>
             ) : null}
             <View style={{ position: 'absolute', left: c.textX, top: c.y, width: Math.max(10, c.x + c.w - c.textX - 2 * ts), height: 15 * ts * c.lines, justifyContent: 'center' }}>
-              <Text {...(c.lines === 2 ? { numberOfLines: 2 } : fitValue(layout.fs))} style={{ color: PRINT, fontFamily: fonts.barlowMedium, fontSize: layout.fs, lineHeight: layout.fs * 1.3 }}>
+              <Text {...(c.lines > 1 ? { numberOfLines: c.lines } : fitValue(layout.fs))} style={{ color: PRINT, fontFamily: fonts.barlowMedium, fontSize: layout.fs, lineHeight: layout.fs * 1.3 }}>
                 {text}
               </Text>
             </View>
