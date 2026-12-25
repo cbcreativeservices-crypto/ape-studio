@@ -738,6 +738,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-24 18:51 · ccode · 22c6957a
+changed: Grounding + Safety labs: the owner's answers to HOLDs 1, 2 and 8 (2026-12-24) [MD:D89]
+affects other side: nothing for the backend (app JS only, inside the two hidden labs; no server rows; nothing published). Gate 31,595/0 on the exact tree.
+needs: nothing from A. Owner: the two critical-statement checklists, R1, section H on the Pixel (new H16), then the release go with OTA 23 [MD:D89] [MD:D91]
+
 ### 2026-12-24 · ccode · quiz rewrites session (620ca16a) closed: part 1 and the safety line confirmed on live
 changed: must-do D95 and the OTA 23 running-list note. Comp B's part 2 return checked: clean, and it still matches live (7,805 of 7,806 questions unchanged since the 12-20 files). Handoff Downloads/2026-12-24_SESSION_620ca16a_CLOSING_HANDOFF.md [MD:D95]
 affects other side: Comp A: 15 questions on the terms list must be quoted from live, not from the 12-20 files; the ids are in the handoff.
