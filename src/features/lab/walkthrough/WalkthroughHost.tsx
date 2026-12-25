@@ -29,7 +29,7 @@
  *     step, EXPLAIN THIS SCREEN); the big button on the page does the first.
  */
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View, findNodeHandle } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -1036,8 +1036,10 @@ export function WalkthroughHost({
   useEffect(() => {
     if (!shown || Platform.OS === 'web') return;
     const t = setTimeout(() => {
-      const h = cardRef.current ? findNodeHandle(cardRef.current) : null;
-      if (h) AccessibilityInfo.setAccessibilityFocus(h);
+      // By instance, never by number: the by-tag lookup (setAccessibilityFocus)
+      // can crash Android natively in RN 0.86 (Pixel, 2026-12-25).
+      const card = cardRef.current;
+      if (card) AccessibilityInfo.sendAccessibilityEvent(card, 'focus');
     }, 120);
     return () => clearTimeout(t);
   }, [shown, at, view?.kind]);

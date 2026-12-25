@@ -738,6 +738,17 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-25 · ccode · crash fix (this commit)
+changed: Lab guides: screen-reader focus by instance, not by view number, which crashed Android natively in RN 0.86 (Pixel, 2026-12-25) [MD:D91]
+affects other side: nothing for the backend (app JS only; nothing published). Gate 31,616/0. OTA 23 must carry it; the 1.0.1 copy gets it when OTA 23 is joined again.
+needs: nothing
+
+### 2026-12-25 09:35 · ccode · 21df28bd
+changed: Miking B06, B09, B10, B11: the "distances are rounded" note reads like the other lessons (owner 2026-12-25 "Yes, match them") [MD:D98]
+affects other side: nothing for the backend (app JS only; nothing published). Gate 31,615/0 on this tree. The 1.0.1 copy gets it when OTA 23 is joined with the 1.0.1 code again before publishing.
+needs: nothing
+
+
 ### 2026-12-25 08:22 · ccode · 39ec4f5e
 changed: Labs: long badge lines and three Safety KEY lines are no longer cut on a phone (owner 2026-12-25 "Commit and push it") [MD:D89] [MD:D98]
 affects other side: nothing for the backend (app JS only; nothing published). Gate 31,615/0 on this tree, 31,804/0 joined with the 1.0.1 code.
