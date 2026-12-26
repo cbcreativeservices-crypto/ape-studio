@@ -512,13 +512,13 @@ export function Nl4PlugRear({ x, y }: { x: number; y: number }) {
   );
 }
 
-/** An IEC C13 outlet on the PDU. */
+/** An IEC C13 outlet on the PDU: like the inlet, the two cut corners sit beside the middle (protective earth) slot (owner G-01). */
 function C13({ x, y }: { x: number; y: number }) {
   return (
     <G>
       <Rect x={x} y={y} width={15} height={11} rx={1.2} fill="#26282d" stroke="#0a0a0c" strokeWidth={0.45} />
-      <Path d={`M${x + 2.2} ${y + 2} H${x + 12.8} V${y + 6.6} L${x + 10.4} ${y + 9} H${x + 4.6} L${x + 2.2} ${y + 6.6} Z`} fill="#050506" stroke="#6e727a" strokeWidth={0.35} />
-      <Path d={`M${x + 4.6} ${y + 4.6} h1.8 M${x + 8.6} ${y + 4.6} h1.8 M${x + 6.6} ${y + 3} h1.8`} stroke="#8d8a80" strokeWidth={0.7} />
+      <Path d={`M${x + 4.6} ${y + 2} H${x + 10.4} L${x + 12.8} ${y + 4.4} V${y + 9} H${x + 2.2} V${y + 4.4} Z`} fill="#050506" stroke="#6e727a" strokeWidth={0.35} />
+      <Path d={`M${x + 4.7} ${y + 5.2} v2.2 M${x + 7.5} ${y + 3.6} v2.2 M${x + 10.3} ${y + 5.2} v2.2`} stroke="#8d8a80" strokeWidth={0.7} />
     </G>
   );
 }

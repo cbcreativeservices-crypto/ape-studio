@@ -209,6 +209,9 @@ test('R3-CI-06: the analog run lies on the floor through the ramp; the network r
 });
 
 test('R3-CI-07: the switch and the interface each have their own C13 cord; control lands on a control port', () => {
+  // The PDU's C13 outlets follow G-01 too: cut corners at the top, the earth slot nearest them (seen wrong on the Pixel, 2026-12-25).
+  assert.ok(RACK_ART.includes('`M${x + 4.6} ${y + 2} H${x + 10.4} L${x + 12.8} ${y + 4.4} V${y + 9} H${x + 2.2} V${y + 4.4} Z`'), 'C13 corners at the top');
+  assert.ok(RACK_ART.includes('M${x + 7.5} ${y + 3.6} v2.2'), 'C13 earth slot nearest the cut corners');
   assert.match(RACK_ART, /<IecInlet x=\{SWITCH\.iecX\} y=\{SWITCH\.iecY\} \/>/);
   assert.match(RACK_ART, /<IecInlet x=\{IFACE\.iecX\} y=\{IFACE\.jackY - 5\.5\} \/>/);
   for (const dev of ['SWITCH.iecX} y={SWITCH.iecY', 'DSP.iecX} y={DSP.y + 32', 'IFACE.iecX} y={IFACE.jackY - 5.5']) {

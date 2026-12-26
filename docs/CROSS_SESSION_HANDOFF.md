@@ -738,6 +738,12 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-25 · ccode · tile pictures, capsule part names, power outlets (this commit)
+changed: Lab and calculator menu tile pictures fill the tile; capsule drawing part names readable on a phone; outlet shape in Cable Dressing stage 6
+affects other side: nothing (app drawings only; nothing published). Gate 31,622/0
+needs: nothing
+
+
 ### 2026-12-25 12:00 · ccode · 15f54fbe
 changed: Labs: three mismatches from the text audit fixed (owner 2026-12-25 "Fix them", "Yes, into OTA 23") [MD:D98]
 affects other side: nothing (app text and drawings only)

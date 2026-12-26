@@ -159,7 +159,10 @@ export function GlassTile({
       <LinearGradient pointerEvents="none" colors={['rgba(255,255,255,0)', HUB_LIGHT.wall]} style={styles.cavityBottom} />
       <Animated.View style={[styles.glass, glassStyle, { transform: [{ translateY }] }]}>
         {backgroundImage ? (
-          <>
+          // The wrapper has no padding of its own: '100%' inside the padded
+          // glass is measured from the padded inner box, which left the
+          // picture short of the right and bottom edges (Pixel, 2026-12-25).
+          <View pointerEvents="none" style={styles.artFill}>
             <Image source={backgroundImage} resizeMode="cover" style={styles.art} accessible={false} />
             <LinearGradient
               pointerEvents="none"
@@ -169,7 +172,7 @@ export function GlassTile({
               end={{ x: 1, y: 0 }}
               style={styles.art}
             />
-          </>
+          </View>
         ) : null}
         {children}
         <GlassOverlay />
@@ -373,6 +376,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   // Tile art fills the glass, under the content (backgroundImage).
+  artFill: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   art: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
   glassTint: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(255,255,255,0.05)' },
   glassFacetTop: { position: 'absolute', top: 0, left: 0, right: 0, height: 1, backgroundColor: HUB_LIGHT.glassEdge },

@@ -81,13 +81,18 @@ svg = sub(svg, '#2a2218', '#232220', 1, 'clamp wedge');
 // (fact audit R3 c8aab4ba; owner-approved held lines D59 c32f34e7, 2026-11-11),
 // folded back here so a regeneration can never revert it.
 // Shared bits of the house label style.
-const TXT = 'fill="#a6a6ad" font-family="Oswald_500Medium" font-size="9.5" letter-spacing="0.6" font-weight="500" paint-order="stroke" stroke="#0c0c0c" stroke-width="2.6" stroke-opacity="0.7"';
+// Drawn twice, dark halo first and the letters over it: react-native-svg has no
+// paint-order, so one stroked text put the halo ON TOP of the letters and the
+// part names were nearly black on a phone (Pixel, 2026-12-25).
+const FACE = 'font-family="Oswald_500Medium" font-size="9.5" letter-spacing="0.6" font-weight="500"';
+const HALO = `fill="none" ${FACE} stroke="#0c0c0c" stroke-width="2.6" stroke-opacity="0.7"`;
+const TXT = `fill="#a6a6ad" ${FACE}`;
 const lead = (pts) =>
   `<polyline points="${pts}" fill="none" stroke="#0c0c0c" stroke-opacity="0.45" stroke-width="1.4" stroke-linejoin="round"/>\n` +
   `<polyline points="${pts}" fill="none" stroke="#8a8b93" stroke-opacity="0.7" stroke-width="0.6" stroke-linejoin="round"/>`;
 const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#a6a6ad" stroke="#0c0c0c" stroke-width="0.4" stroke-opacity="0.7"/>`;
 const lbl = (id, pts, dx, dy, tx, ty, anchor, text) =>
-  `<g id="${id}">\n${lead(pts)}\n${dot(dx, dy)}\n<text x="${tx}" y="${ty}" text-anchor="${anchor}" ${TXT}>${text}</text>\n</g>`;
+  `<g id="${id}">\n${lead(pts)}\n${dot(dx, dy)}\n<text x="${tx}" y="${ty}" text-anchor="${anchor}" ${HALO}>${text}</text>\n<text x="${tx}" y="${ty}" text-anchor="${anchor}" ${TXT}>${text}</text>\n</g>`;
 
 const labels = `<g id="labels" display="none">
 ${lbl('lbl_outputTerminals', '55,30 55,101.5', 55, 101.5, 55, 26, 'middle', 'OUTPUT LUGS')}
