@@ -738,6 +738,20 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-25 · ccode · records brought up to date for the night (this commit)
+changed: PROTOCOL_CHECK rules 35 to 41 are now on this branch (they existed only as an uncommitted edit in ape-studio); lessons of 2026-11-02 (Comp A) and 2026-12-25; must-do row D108 (US American English); Comp A's two notes of 2026-11-14 copied below. OTA 23 practice copies: 1.0.0 at 32a5e39e, 1.0.1 at bf0fd73c, all four fingerprints match
+affects other side: rule 41 (US American English only) applies to Comp A and Comp B text too
+needs: Comp B runs Downloads/2026-12-26_FOR_COMP_B_FULL_TEXT_CHECK.zip once the owner carries it over (D109). OTA 23 is not published; the owner's sound checks start in the morning [MD:D108] [MD:D109]
+
+### 2026-11-14 ~18:30 PT — Comp A: NEWTERMS2 + NEWLINKS returns QA'd; load package BUILT (owner to paste)
+- 527 new terms + 20 existing cards upgraded in place (owner ruling) + 3,690 questions + 33 other names + JDI alias removed from Radial J48 + research links for 430 trip-1 cards and the new terms. Dry-run green. Glossary 32,739 -> 33,266 when applied.
+- Folder Downloads\2026-11-14_NEWTERMS2_LOAD_SupabaseDB (README has paste order). Undo: https://claude.ai/artifact/ENGvhdSe2d8nCnmoF4FRUn ; doc claude/APE_NEWTERMS2_RETURN_QA_2026-11-14.md
+
+### 2026-11-14 ~18:00 PT — Comp A: Fix63 existing-entry fixes APPLIED (Supabase)
+- 82 glossary field edits / 73 rows (US English, links, 8 owner-approved fact fixes), AI -> "AI (Articulation Index)", 7 duplicate merges (10 retired cards, names in kept card also_called, 46 questions repointed, 48 links repointed).
+- Verified live, all checks 0. Undo: https://claude.ai/artifact/DAxdGuxcSNxUcut2qM997f ; doc claude/APE_FIX63_EXISTING_ENTRIES_APPLIED_2026-11-14.md
+- ccode note: also_called display lives in next-store-build-1.0.1 / forum-next-build, not audio-tools-engine src.
+
 ### 2026-12-25 · ccode · words on the drawings stay readable at large phone text (this commit)
 changed: words on the drawings in the Safety, Grounding and Electronics labs keep their normal size at large phone text; Grounding Lesson 3 strip ratings readable; Grounding Lesson 7 labels no longer cut
 affects other side: nothing (app drawings only; nothing published). Gate 31,628/0

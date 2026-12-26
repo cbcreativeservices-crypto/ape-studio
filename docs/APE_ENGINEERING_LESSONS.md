@@ -1046,3 +1046,22 @@ process is running.
 - **"It sounds mono" can be the settings, not the code.** Ping-pong at 500 ms on a 120 BPM click puts both sides on the beat. Check the numbers before touching the engine.
 - **A text change can trip a pin elsewhere.** Hint wording was pinned in two tests and a native option in a third; the full gate found all three.
 - **EAS build logs are brotli-compressed.** Read them with node `zlib.brotliDecompressSync`.
+
+## 2026-11-02 (Comp A: forum server, add-on 1, email tags)
+- **A file on HOLD is still a delivered file.** A40 sat in DO_NOT_RUN_NOW on disk but was never sent as an in-chat card, and the owner had to ask for it. Every file in a package goes out as a card AND on disk, with the hold condition written next to it.
+- **A step gated on a website change is checked against production, not the repo.** Before A40 ran, Comp A confirmed both that the fix commit (719a1bcb) was on the branch and that Vercel's current production deploy (9fcb467c, READY) carried it.
+- **Two-file edge deploys are typed from the read files, so verify versions first.** Before replacing a live function, compare its live version number with the version the BEFORE file was read from (v16/v17/v1 here). An unchanged version means unchanged code, so the BEFORE file is a true rollback.
+- **mailto cannot carry headers.** Feedback-email tags must live in the subject (`[APE-<CODE>] … (ref APE-XXXXXX)`) plus one body line (`APE-DATA v1 | …`). Gmail filters match only subject and body text, never custom headers such as X-APE-Category.
+- **A SQL-editor paste on Windows turns LF into CRLF inside dollar-quoted text** (2026-11-04, the Topic Foundations load: all 171 md5s were off). After any paste-loaded text, compare md5 against the manifest, and normalize with replace(text, chr(13)||chr(10), chr(10)) when only line endings differ.
+
+## 2026-12-25: OTA 23 preparation on the Pixel (phone text size, crash, practice copies)
+
+- **On Android `minimumFontScale` does nothing** (the floor is 4 dp), and `maxFontSizeMultiplier` still lets lineHeight grow. Words on a drawing or in a KEY need `allowFontScaling={false}`; only that holds the size and the line height.
+- **A `fitValue` text in a box shorter than its line height shrinks to about 4 dp even at normal text size.** Make the box at least the line height (Grounding Lesson 3 strip ratings).
+- **Check large phone text by looking at the drawings, not only the paragraphs.** The first pass called Safety fine; its drawings had overlapping words. Changing `font_scale` resets the test membership in APE Test.
+- **Screen-reader focus goes by the instance, never by a view number**, or RN 0.86 crashes natively on Android (15f54fbe and the crash fix before it).
+- **Never run the phone server and the full gate at the same time.** Too many open files: the server dies and adb hangs. Pause one.
+- **APE Test does not hot-reload.** Reopen it after an edit, or you are looking at old code.
+- **The three OTA copies have different code.** 1.0.0 is the branch commit itself; 1.0.1 is a merge with its own code. Refresh both, compare all four fingerprints and run the gate on both after every commit that rides the update.
+- **A rule saved only in ape-studio is not on GitHub.** Rules 35 to 41 sat as an uncommitted edit on the behind branch, final-lab. Add a new rule to ape-workbench in the same sitting.
+- **"mains" in this app means the main loudspeakers.** An American-English sweep reads the sentence before flagging it.
