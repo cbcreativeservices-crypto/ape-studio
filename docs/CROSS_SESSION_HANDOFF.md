@@ -738,6 +738,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-25 · ccode · KEY words stay readable at large phone text (this commit)
+changed: the KEY under the drawings in the Safety, Grounding and Electronics labs keeps its normal size at large phone text
+affects other side: nothing (app drawings only; nothing published). Gate 31,626/0
+needs: nothing
+
 ### 2026-12-25 · ccode · tile pictures, capsule part names, power outlets (this commit)
 changed: Lab and calculator menu tile pictures fill the tile; capsule drawing part names readable on a phone; outlet shape in Cable Dressing stage 6
 affects other side: nothing (app drawings only; nothing published). Gate 31,622/0

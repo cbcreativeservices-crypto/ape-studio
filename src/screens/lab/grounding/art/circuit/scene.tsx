@@ -738,6 +738,9 @@ function TracesScene({ w, h, ts, volts }: { w: number; h: number; ts: number; vo
 
 /* ── the KEY (always part of the drawing) ────────────────────────────────── */
 
+// The KEY is part of the drawing: its rows are laid out for this text size, so the phone's own text size
+// must not grow them (at Large the words shrank to about 4 pt on the Pixel, 2026-12-25). FULL SCREEN enlarges it.
+// allowFontScaling, not maxFontSizeMultiplier: on Android the multiplier leaves lineHeight growing, so the row overflows.
 function KeyStrip({ w, layout, shown, ts, view, items }: { w: number; layout: KeyLayout; shown: number; ts: number; view: ViewId; items: readonly string[] }) {
   const label = `Key: ${items.map((t) => t.replace(/\.$/, '')).join('; ')}.`;
   const body = (
@@ -756,8 +759,8 @@ function KeyStrip({ w, layout, shown, ts, view, items }: { w: number; layout: Ke
           );
         })}
       </Canvas>
-      <Text style={[styles.keyHead, { fontSize: 10 * ts, top: 3 * ts, left: 8 * ts }]}>KEY</Text>
-      <Text style={[styles.keyNote, { fontSize: 9.5 * ts, top: 3.5 * ts, right: 8 * ts }]}>{view === 'ac_dc' ? 'DIM LINES: CIRCUIT VIEW' : 'DIM LINES: AC / DC VIEW'}</Text>
+      <Text allowFontScaling={false} style={[styles.keyHead, { fontSize: 10 * ts, top: 3 * ts, left: 8 * ts }]}>KEY</Text>
+      <Text allowFontScaling={false} style={[styles.keyNote, { fontSize: 9.5 * ts, top: 3.5 * ts, right: 8 * ts }]}>{view === 'ac_dc' ? 'DIM LINES: CIRCUIT VIEW' : 'DIM LINES: AC / DC VIEW'}</Text>
       {layout.cells.map((c) => {
         const sym = KEY_SYMBOLS[c.i];
         const text = items[c.i];
@@ -767,12 +770,12 @@ function KeyStrip({ w, layout, shown, ts, view, items }: { w: number; layout: Ke
         return (
           <View key={c.i} style={[StyleSheet.absoluteFill, { opacity: here ? 1 : 0.55 }]}>
             {letter ? (
-              <Text style={{ position: 'absolute', left: c.swatch.x, top: c.swatch.y - 2 * ts, width: c.swatch.w, textAlign: 'center', color: INK.amber, fontFamily: fonts.mono, fontSize: 12 * ts, lineHeight: c.swatch.h + 4 * ts }}>
+              <Text allowFontScaling={false} style={{ position: 'absolute', left: c.swatch.x, top: c.swatch.y - 2 * ts, width: c.swatch.w, textAlign: 'center', color: INK.amber, fontFamily: fonts.mono, fontSize: 12 * ts, lineHeight: c.swatch.h + 4 * ts }}>
                 {letter}
               </Text>
             ) : null}
             <View style={{ position: 'absolute', left: c.textX, top: c.y, width: Math.max(10, c.x + c.w - c.textX - 2 * ts), height: 15 * ts * c.lines, justifyContent: 'center' }}>
-              <Text {...(c.lines === 2 ? { numberOfLines: 2 } : fitValue(layout.fs))} style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: layout.fs, lineHeight: layout.fs * 1.3 }}>
+              <Text allowFontScaling={false} {...(c.lines === 2 ? { numberOfLines: 2 } : fitValue(layout.fs))} style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: layout.fs, lineHeight: layout.fs * 1.3 }}>
                 {text}
               </Text>
             </View>
@@ -787,10 +790,10 @@ function KeyStrip({ w, layout, shown, ts, view, items }: { w: number; layout: Ke
       <View style={{ width: w, height: shown }} accessible accessibilityRole="text" accessibilityLabel={label}>
         <ScrollView style={{ width: w, height: shown }} nestedScrollEnabled showsVerticalScrollIndicator persistentScrollbar>
           {body}
-          <Text style={[styles.keyEnd, { fontSize: 9.5 * ts, paddingLeft: 8 * ts }]}>END OF THE KEY</Text>
+          <Text allowFontScaling={false} style={[styles.keyEnd, { fontSize: 9.5 * ts, paddingLeft: 8 * ts }]}>END OF THE KEY</Text>
         </ScrollView>
         <View pointerEvents="none" style={styles.moreTag}>
-          <Text style={[styles.moreText, { fontSize: 9.5 * ts }]}>▼ MORE</Text>
+          <Text allowFontScaling={false} style={[styles.moreText, { fontSize: 9.5 * ts }]}>▼ MORE</Text>
         </View>
       </View>
     );

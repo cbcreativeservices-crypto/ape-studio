@@ -640,7 +640,7 @@ describe('G-ART2-020 · Lesson 2: the locking connector’s PE letters clear the
 describe('G-ART2-022 · the key strip’s end row follows the full-screen text scale', () => {
   it('RATCHET: the shared key strip (Lessons 7, 8, 10) scales its end row’s left padding', () => {
     const s = code(`${GP}art/sharedB/parts.tsx`);
-    assert.match(s, /<Text style=\{\[styles\.keyEnd, \{ fontSize: 9\.5 \* ts, paddingLeft: 8 \* ts \}\]\}>END OF THE KEY<\/Text>/);
+    assert.match(s, /<Text allowFontScaling=\{false\} style=\{\[styles\.keyEnd, \{ fontSize: 9\.5 \* ts, paddingLeft: 8 \* ts \}\]\}>END OF THE KEY<\/Text>/);
   });
   it('inline (text scale 1) the row is exactly as it was: 8 pt', () => {
     assert.match(code(`${GP}art/sharedB/parts.tsx`), /keyEnd: \{ paddingLeft: 8, paddingVertical: 3,/);

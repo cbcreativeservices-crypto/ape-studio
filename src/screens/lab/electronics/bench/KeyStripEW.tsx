@@ -14,6 +14,9 @@ import { fitValue, MIN_DISPLAY_PT } from '../../../../theme/legibility';
 import { INK, type KeyCellSpec } from '../../grounding/art/sharedB/parts';
 import { LINE_H, type KeyLayoutEW } from './keyStrip';
 
+// The KEY is part of the drawing: its rows are laid out for this text size, so the phone's own text size
+// must not grow them (at Large the words shrank to about 4 pt on the Pixel, 2026-12-25). FULL SCREEN enlarges it.
+// allowFontScaling, not maxFontSizeMultiplier: on Android the multiplier leaves lineHeight growing, so the row overflows.
 export function KeyStripEW({
   w,
   layout,
@@ -52,7 +55,7 @@ export function KeyStripEW({
           );
         })}
       </Canvas>
-      <Text style={[styles.keyHead, { fontSize: 10 * ts, top: 3 * ts, left: 8 * ts }]}>KEY</Text>
+      <Text allowFontScaling={false} style={[styles.keyHead, { fontSize: 10 * ts, top: 3 * ts, left: 8 * ts }]}>KEY</Text>
       {layout.cells.map((c) => {
         const spec = cells[c.i];
         const text = items[c.i];
@@ -60,12 +63,12 @@ export function KeyStripEW({
         return (
           <View key={c.i} style={[StyleSheet.absoluteFill, { opacity: spec.here ? 1 : 0.55 }]}>
             {spec.letter ? (
-              <Text style={{ position: 'absolute', left: c.swatch.x, top: c.swatch.y - 2 * ts, width: c.swatch.w, textAlign: 'center', color: spec.letterColor ?? INK.amber, fontFamily: fonts.mono, fontSize: 11 * ts, lineHeight: c.swatch.h + 4 * ts }}>
+              <Text allowFontScaling={false} style={{ position: 'absolute', left: c.swatch.x, top: c.swatch.y - 2 * ts, width: c.swatch.w, textAlign: 'center', color: spec.letterColor ?? INK.amber, fontFamily: fonts.mono, fontSize: 11 * ts, lineHeight: c.swatch.h + 4 * ts }}>
                 {spec.letter}
               </Text>
             ) : null}
             <View style={{ position: 'absolute', left: c.textX, top: c.y, width: c.textW, height: c.h, justifyContent: 'center' }}>
-              <Text
+              <Text allowFontScaling={false}
                 {...(c.lines > 1 ? { numberOfLines: c.lines, adjustsFontSizeToFit: true, minimumFontScale: shrink } : fitValue(layout.fs))}
                 style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: layout.fs, lineHeight: layout.fs * LINE_H }}
               >
@@ -94,13 +97,13 @@ export function KeyStripEW({
           }}
         >
           {body}
-          <Text style={[styles.keyEnd, { fontSize: 9.5 * ts, paddingLeft: 8 * ts }]}>END OF THE KEY</Text>
+          <Text allowFontScaling={false} style={[styles.keyEnd, { fontSize: 9.5 * ts, paddingLeft: 8 * ts }]}>END OF THE KEY</Text>
         </ScrollView>
         {/* ▼ MORE says there is more key below. At the end of the key it would be false, so it goes (seen on screen
             2026-12-15: both "END OF THE KEY" and "▼ MORE" on one row). */}
         {atEnd ? null : (
           <View pointerEvents="none" style={styles.moreTag}>
-            <Text style={[styles.moreText, { fontSize: 9.5 * ts }]}>▼ MORE</Text>
+            <Text allowFontScaling={false} style={[styles.moreText, { fontSize: 9.5 * ts }]}>▼ MORE</Text>
           </View>
         )}
       </View>
