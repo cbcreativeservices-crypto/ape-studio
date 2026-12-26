@@ -263,18 +263,18 @@ export function StagePlanFigure({
           <View pointerEvents="none" accessibilityLiveRegion="polite" style={{ position: 'absolute', left: (RISK_BOX.x + 6) * k, top: (RISK_BOX.y + 4) * k, width: (RISK_BOX.w - 12) * k }}>
             {/* the first line stays on ONE line (pass-1 redo G-ART2-005: it wrapped on a 360 pt wide phone) */}
             {head != null ? (
-              <Text {...fitValue(figFont(9, k))} style={{ color: INK.muted, fontFamily: fonts.oswaldMedium, fontSize: figFont(9, k), lineHeight: figFont(9, k) * 1.2, letterSpacing: fit ? fit.headSpacing : 0.4 }}>
+              <Text allowFontScaling={false} {...fitValue(figFont(9, k))} style={{ color: INK.muted, fontFamily: fonts.oswaldMedium, fontSize: figFont(9, k), lineHeight: figFont(9, k) * 1.2, letterSpacing: fit ? fit.headSpacing : 0.4 }}>
                 {head}
               </Text>
             ) : null}
             {/* the risk words stay inside the box: fitted on one line, never under 9 pt (audit pass 2, G2-037); where one line
                 at 9 pt cannot hold them they take two lines at 9 pt, never cut (pass-1 redo G-ART2-021) */}
             {risk && fit && fit.wordLines === 2 ? (
-              <Text numberOfLines={2} style={{ color: risk.color, fontFamily: fonts.oswaldSemiBold, fontSize: 9, lineHeight: 9 * 1.2 }}>
+              <Text allowFontScaling={false} numberOfLines={2} style={{ color: risk.color, fontFamily: fonts.oswaldSemiBold, fontSize: 9, lineHeight: 9 * 1.2 }}>
                 {risk.word}
               </Text>
             ) : (
-              <Text {...(risk ? fitValue(figFont(11, k)) : null)} style={{ color: risk ? risk.color : INK.text, fontFamily: risk ? fonts.oswaldSemiBold : fonts.barlowMedium, fontSize: figFont(risk ? 11 : 9.5, k), lineHeight: figFont(risk ? 11 : 9.5, k) * 1.2 }}>{risk ? risk.word : hint}</Text>
+              <Text allowFontScaling={false} {...(risk ? fitValue(figFont(11, k)) : null)} style={{ color: risk ? risk.color : INK.text, fontFamily: risk ? fonts.oswaldSemiBold : fonts.barlowMedium, fontSize: figFont(risk ? 11 : 9.5, k), lineHeight: figFont(risk ? 11 : 9.5, k) * 1.2 }}>{risk ? risk.word : hint}</Text>
             )}
           </View>
           {Object.entries(SPOTS).map(([cardId, s]) => {
@@ -289,7 +289,7 @@ export function StagePlanFigure({
                   accessibilityLabel={`${s.name}: open its card`}
                   style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 22, borderWidth: !route && open ? 1.5 : 0, borderColor: INK.title }}
                 >
-                  {route ? <Text style={{ color: open ? '#1b1c20' : routeInk(route.letter), fontFamily: fonts.oswaldSemiBold, fontSize: figFont(10.5, k) }}>{route.letter}</Text> : null}
+                  {route ? <Text allowFontScaling={false} style={{ color: open ? '#1b1c20' : routeInk(route.letter), fontFamily: fonts.oswaldSemiBold, fontSize: figFont(10.5, k) }}>{route.letter}</Text> : null}
                 </Pressable>
               </WalkAnchor>
             );

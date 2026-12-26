@@ -164,7 +164,7 @@ export function MeterPanel({ w, h, ts, mode, display, sub, redJack, refused, bee
 
       {/* the reading: as large as the window allows, right-aligned on the LCD (fitValue: one line, never under 9 pt) */}
       {v.text ? (
-        <Text
+        <Text allowFontScaling={false}
           {...fitValue(vfs)}
           style={{
             position: 'absolute',

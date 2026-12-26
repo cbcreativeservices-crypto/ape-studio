@@ -42,11 +42,11 @@ function SymptomCard({ w, h, ts, card }: { w: number; h: number; ts: number; car
   const f = (n: number) => ({ fontSize: n * ts, lineHeight: n * ts * 1.3 });
   return (
     <View style={[styles.card, { width: w, height: h, padding: 6 * ts }, !card.active && styles.dim]} pointerEvents="none">
-      <Text style={[styles.head, f(10)]}>{card.head}</Text>
-      <Text style={[styles.text, f(11)]}>{card.text}</Text>
-      {card.evidenceLine ? <Text style={[styles.evidence, f(10)]}>{card.evidenceLine}</Text> : null}
-      {card.resultLine ? <Text style={[styles.result, f(10)]}>{card.resultLine}</Text> : null}
-      {card.againLine ? <Text style={[styles.text, f(10)]}>{card.againLine}</Text> : null}
+      <Text allowFontScaling={false} style={[styles.head, f(10)]}>{card.head}</Text>
+      <Text allowFontScaling={false} style={[styles.text, f(11)]}>{card.text}</Text>
+      {card.evidenceLine ? <Text allowFontScaling={false} style={[styles.evidence, f(10)]}>{card.evidenceLine}</Text> : null}
+      {card.resultLine ? <Text allowFontScaling={false} style={[styles.result, f(10)]}>{card.resultLine}</Text> : null}
+      {card.againLine ? <Text allowFontScaling={false} style={[styles.text, f(10)]}>{card.againLine}</Text> : null}
     </View>
   );
 }

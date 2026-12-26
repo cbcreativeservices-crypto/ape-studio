@@ -590,7 +590,7 @@ export function FigLabels({ labels, k }: { labels: readonly FigLabel[]; k: numbe
         const align = l.align ?? 'left';
         const left = align === 'left' ? l.x * k : align === 'center' ? l.x * k - w / 2 : l.x * k - w;
         return (
-          <Text
+          <Text allowFontScaling={false}
             key={i}
             pointerEvents="none"
             style={{
@@ -727,19 +727,19 @@ function Swatch({ s }: { s: KeySwatch }) {
     case 'box':
       return (
         <View style={[styles.swBox, { backgroundColor: s.fill, borderColor: s.stroke }]}>
-          {s.text ? <Text style={[styles.swBoxText, { color: s.textColor ?? colors.textPrimary }]}>{s.text}</Text> : null}
+          {s.text ? <Text allowFontScaling={false} style={[styles.swBoxText, { color: s.textColor ?? colors.textPrimary }]}>{s.text}</Text> : null}
         </View>
       );
     case 'letter':
       return (
         <View style={[styles.swLetter, { borderColor: s.color }]}>
-          <Text style={[styles.swLetterText, { color: s.color }]}>{s.text}</Text>
+          <Text allowFontScaling={false} style={[styles.swLetterText, { color: s.color }]}>{s.text}</Text>
         </View>
       );
     case 'chip':
       return (
         <View style={[styles.swChip, { borderColor: s.color }]}>
-          <Text style={[styles.swChipText, { color: s.color }]}>{s.text}</Text>
+          <Text allowFontScaling={false} style={[styles.swChipText, { color: s.color }]}>{s.text}</Text>
         </View>
       );
     case 'stop':

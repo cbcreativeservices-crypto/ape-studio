@@ -996,7 +996,7 @@ export function InspectSceneFigure({
                       justifyContent: 'center',
                     }}
                   >
-                    <Text style={{ color: look.text, fontFamily: fonts.oswaldSemiBold, fontSize: figFont(12, k), lineHeight: figFont(12, k) * 1.15 }}>{letter}</Text>
+                    <Text allowFontScaling={false} style={{ color: look.text, fontFamily: fonts.oswaldSemiBold, fontSize: figFont(12, k), lineHeight: figFont(12, k) * 1.15 }}>{letter}</Text>
                   </View>
                   {marked ? (
                     <View
@@ -1014,7 +1014,7 @@ export function InspectSceneFigure({
                         justifyContent: 'center',
                       }}
                     >
-                      <Text style={{ transform: [{ rotate: '-45deg' }], color: '#1b1c20', fontFamily: fonts.oswaldSemiBold, fontSize: 10, lineHeight: 12 }}>!</Text>
+                      <Text allowFontScaling={false} style={{ transform: [{ rotate: '-45deg' }], color: '#1b1c20', fontFamily: fonts.oswaldSemiBold, fontSize: 10, lineHeight: 12 }}>!</Text>
                     </View>
                   ) : null}
                 </Pressable>

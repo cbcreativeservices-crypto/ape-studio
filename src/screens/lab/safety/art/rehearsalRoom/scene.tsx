@@ -87,7 +87,7 @@ export const RehearsalRoomFigure = memo(function RehearsalRoomFigure({ keyItems,
         {steps.map((s, i) => (
           <View key={i} style={styles.step}>
             <View style={styles.num}>
-              <Text style={styles.numText}>{i + 1}</Text>
+              <Text allowFontScaling={false} style={styles.numText}>{i + 1}</Text>
             </View>
             <Text style={styles.stepText}>{s}</Text>
           </View>

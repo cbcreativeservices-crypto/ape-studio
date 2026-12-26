@@ -355,7 +355,7 @@ describe('G-ART2-004 · Lesson 3: the strip’s tag never covers the cord’s ta
     const s = code(`${GP}art/distribution/scene.tsx`);
     assert.match(s, /const T = laneTags\(L, box, \{/);
     assert.match(s, /<View style=\{\[styles\.abs, \{ left: T\.cord\.x, top: T\.cord\.y \}\]\}>/);
-    assert.match(s, /<View style=\{\[styles\.abs, styles\.center, \{ left: T\.stripArea\.x, top: T\.stripArea\.y, width: T\.stripArea\.w, height: T\.stripArea\.h \}\]\}>\s*<Tag text=\{T\.stripText\}/);
+    assert.match(s, /<View style=\{\[styles\.abs, styles\.center, \{ left: T\.stripArea\.x, top: T\.strip\.y - 1, width: T\.stripArea\.w, height: T\.strip\.h \+ 2 \}\]\}>\s*<Tag text=\{T\.stripText\}/);
     assert.doesNotMatch(s, /left: box\.strip\.x, top: box\.strip\.y - 1, width: box\.strip\.w/);
     // the tag the geometry counts is the tag the scene draws
     assert.match(s, /tag: \{ borderRadius: 3, borderWidth: 1, borderColor: 'transparent', paddingHorizontal: 3, flexShrink: 1 \}/);
@@ -462,8 +462,8 @@ describe('G-ART2-005 / -021 · Lesson 9: the RISK LABEL box', () => {
     const s = code(`${GP}art/stagePlan/scene.tsx`);
     assert.match(s, /const fit = risk \? riskLabelFit\(risk\.title, risk\.word, k\) : null;/);
     assert.match(s, /const head = fit \? fit\.head : 'RISK LABEL';/);
-    assert.match(s, /<Text \{\.\.\.fitValue\(figFont\(9, k\)\)\} style=\{\{ color: INK\.muted, fontFamily: fonts\.oswaldMedium, fontSize: figFont\(9, k\), lineHeight: figFont\(9, k\) \* 1\.2, letterSpacing: fit \? fit\.headSpacing : 0\.4 \}\}>/);
-    assert.match(s, /\{risk && fit && fit\.wordLines === 2 \? \(\s*<Text numberOfLines=\{2\} style=\{\{ color: risk\.color, fontFamily: fonts\.oswaldSemiBold, fontSize: 9, lineHeight: 9 \* 1\.2 \}\}>/);
+    assert.match(s, /<Text allowFontScaling=\{false\} \{\.\.\.fitValue\(figFont\(9, k\)\)\} style=\{\{ color: INK\.muted, fontFamily: fonts\.oswaldMedium, fontSize: figFont\(9, k\), lineHeight: figFont\(9, k\) \* 1\.2, letterSpacing: fit \? fit\.headSpacing : 0\.4 \}\}>/);
+    assert.match(s, /\{risk && fit && fit\.wordLines === 2 \? \(\s*<Text allowFontScaling=\{false\} numberOfLines=\{2\} style=\{\{ color: risk\.color, fontFamily: fonts\.oswaldSemiBold, fontSize: 9, lineHeight: 9 \* 1\.2 \}\}>/);
     assert.match(s, /\{risk \? risk\.word : hint\}<\/Text>/, 'the hint is still printed as it was (owner question F7)');
     assert.doesNotMatch(s, /\{risk \? `RISK LABEL · \$\{risk\.title\}` : 'RISK LABEL'\}/);
   });

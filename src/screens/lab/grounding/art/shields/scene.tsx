@@ -100,6 +100,8 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
   const fit = useMemo(() => fitBox(BOX, { x: 0, y: 0, w, h }, 6 * ts), [w, h, ts]);
   const P = (p: Pt) => toScreen(fit, p);
   const W = (du: number) => du * fit.s;
+  // A label's room never goes under its words: on a short glass the drawing shrinks and the words do not.
+  const Wt = (du: number) => du * Math.max(fit.s, ts);
   const fs = 9.5 * ts;
   const d = devices(view);
   const phantom = isPhantom(view);
@@ -133,7 +135,7 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
       <Lbl x={P(LABEL_AT.tag).x} y={P(LABEL_AT.tag).y} fs={10 * ts} color={INK.amber} value width={W(146)}>
         {tag}
       </Lbl>
-      <Lbl x={P(LABEL_AT.tag2).x} y={P(LABEL_AT.tag2).y} fs={fs} color={INK.print} value width={W(150)}>
+      <Lbl x={P(LABEL_AT.tag2).x} y={Math.max(P(LABEL_AT.tag2).y, P(LABEL_AT.faceText.L).y + 22 * ts)} fs={fs} color={INK.print} value width={W(150)}>
         {tag2}
       </Lbl>
 
@@ -154,13 +156,13 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
       <Lbl x={P(LABEL_AT.faceText.L).x} y={P(LABEL_AT.faceText.L).y} fs={fs} color={INK.dim} align="left" width={W(56)}>
         MALE
       </Lbl>
-      <Lbl x={P(LABEL_AT.faceText.L).x} y={P(LABEL_AT.faceText.L).y + 11 * ts} fs={9 * ts} color={INK.dim} align="left" width={W(60)}>
+      <Lbl x={P(LABEL_AT.faceText.L).x} y={P(LABEL_AT.faceText.L).y + 11 * ts} fs={9 * ts} color={INK.dim} align="left" width={Wt(60)}>
         MATING FACE
       </Lbl>
       <Lbl x={P(LABEL_AT.faceText.R).x} y={P(LABEL_AT.faceText.R).y} fs={fs} color={INK.dim} align="right" width={W(56)}>
         FEMALE
       </Lbl>
-      <Lbl x={P(LABEL_AT.faceText.R).x} y={P(LABEL_AT.faceText.R).y + 11 * ts} fs={9 * ts} color={INK.dim} align="right" width={W(60)}>
+      <Lbl x={P(LABEL_AT.faceText.R).x} y={P(LABEL_AT.faceText.R).y + 11 * ts} fs={9 * ts} color={INK.dim} align="right" width={Wt(60)}>
         MATING FACE
       </Lbl>
 
@@ -186,7 +188,7 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
       <Lbl x={P({ x: LABEL_AT.pinsL.x, y: 0 }).x} y={P({ x: 0, y: ROW[3] - 7 }).y} fs={fs} color={PAIR.p3} align="left" width={W(44)}>
         3 (−)
       </Lbl>
-      <Lbl x={P({ x: LABEL_AT.pinsL.x, y: 0 }).x} y={P({ x: 0, y: ROW[1] - 7 }).y} fs={fs} color={INK.shield} align="left" width={W(46)}>
+      <Lbl x={P({ x: LABEL_AT.pinsL.x, y: 0 }).x} y={P({ x: 0, y: ROW[1] - 7 }).y} fs={fs} color={INK.shield} align="left" width={Wt(46)}>
         1 · SHIELD
       </Lbl>
       {([2, 3, 1] as PinNo[]).map((n) => (
@@ -226,10 +228,10 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
           <Lbl x={P(LABEL_AT.status).x} y={P(LABEL_AT.status).y} fs={fs} color={powered ? INK.green : INK.red} width={W(48)} value>
             {powered ? 'POWERED' : 'NO POWER'}
           </Lbl>
-          <Lbl x={P(LABEL_AT.noCord).x} y={P(LABEL_AT.noCord).y} fs={fs} color={INK.dim} align="left" width={W(94)}>
+          <Lbl x={P(LABEL_AT.noCord).x} y={P(LABEL_AT.noCord).y} fs={fs} color={INK.dim} align="left" width={Wt(94)}>
             NO POWER CORD
           </Lbl>
-          <Lbl x={P(LABEL_AT.noCord).x} y={P(LABEL_AT.noCord).y + 12 * ts} fs={fs} color={INK.dim} align="left" width={W(94)}>
+          <Lbl x={P(LABEL_AT.noCord).x} y={P(LABEL_AT.noCord).y + 12 * ts} fs={fs} color={INK.dim} align="left" width={Wt(94)}>
             RUNS ON PHANTOM
           </Lbl>
         </>

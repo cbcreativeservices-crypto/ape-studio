@@ -93,26 +93,26 @@ function Record({ w, h, ts, s }: { w: number; h: number; ts: number; s: Scene07 
   return (
     <View style={[styles.record, { width: w, height: h, paddingHorizontal: r.pad, paddingVertical: r.pad }]} pointerEvents="none">
       <View style={styles.row}>
-        <Text style={[styles.head, t, styles.cTp]}>{RECORD_HEAD_07.tp}</Text>
-        <Text style={[styles.head, t, styles.cTool]}>{RECORD_HEAD_07.tool}</Text>
-        <Text style={[styles.head, t, styles.cNum]}>{RECORD_HEAD_07.predicted}</Text>
-        <Text style={[styles.head, t, styles.cNum]}>{RECORD_HEAD_07.read}</Text>
+        <Text allowFontScaling={false} style={[styles.head, t, styles.cTp]}>{RECORD_HEAD_07.tp}</Text>
+        <Text allowFontScaling={false} style={[styles.head, t, styles.cTool]}>{RECORD_HEAD_07.tool}</Text>
+        <Text allowFontScaling={false} style={[styles.head, t, styles.cNum]}>{RECORD_HEAD_07.predicted}</Text>
+        <Text allowFontScaling={false} style={[styles.head, t, styles.cNum]}>{RECORD_HEAD_07.read}</Text>
       </View>
       {r.lines.map((l) => (
         <View key={l.key} style={styles.row}>
-          <Text style={[styles.cell, t, styles.cTp]}>{l.tp}</Text>
-          <Text {...fitValue(r.fs)} style={[styles.cell, t, styles.cTool]}>
+          <Text allowFontScaling={false} style={[styles.cell, t, styles.cTp]}>{l.tp}</Text>
+          <Text allowFontScaling={false} {...fitValue(r.fs)} style={[styles.cell, t, styles.cTool]}>
             {l.tool}
           </Text>
-          <Text {...fitValue(r.fs)} style={[styles.num, t, styles.cNum]}>
+          <Text allowFontScaling={false} {...fitValue(r.fs)} style={[styles.num, t, styles.cNum]}>
             {l.predicted}
           </Text>
-          <Text {...fitValue(r.fs)} style={[styles.num, t, styles.cNum]}>
+          <Text allowFontScaling={false} {...fitValue(r.fs)} style={[styles.num, t, styles.cNum]}>
             {l.read}
           </Text>
         </View>
       ))}
-      {r.hidden ? <Text style={[styles.head, t]}>{r.hidden}</Text> : null}
+      {r.hidden ? <Text allowFontScaling={false} style={[styles.head, t]}>{r.hidden}</Text> : null}
     </View>
   );
 }

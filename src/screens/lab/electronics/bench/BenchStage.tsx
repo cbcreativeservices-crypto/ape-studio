@@ -173,7 +173,7 @@ function SceneBox({
       </ScrollView>
       {atEnd ? null : (
         <View pointerEvents="none" style={{ position: 'absolute', right: 6 * ts, bottom: 4 * ts, paddingHorizontal: 6 * ts, paddingVertical: 2 * ts, borderRadius: 4, backgroundColor: INK.keyBg }}>
-          <Text style={{ color: INK.amber, fontFamily: fonts.mono, fontSize: 10 * ts }}>▼ MORE</Text>
+          <Text allowFontScaling={false} style={{ color: INK.amber, fontFamily: fonts.mono, fontSize: 10 * ts }}>▼ MORE</Text>
         </View>
       )}
     </View>

@@ -540,7 +540,7 @@ describe('4. the pages and drawings', () => {
   it('G2-037: the risk word is held on one line (never below 9 pt), and the hint names every touch spot', () => {
     const s = code(`${GP}art/stagePlan/scene.tsx`);
     assert.match(s, /import \{ fitValue \} from '\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/theme\/legibility';/);
-    assert.match(s, /<Text \{\.\.\.\(risk \? fitValue\(figFont\(11, k\)\) : null\)\}/);
+    assert.match(s, /<Text allowFontScaling=\{false\} \{\.\.\.\(risk \? fitValue\(figFont\(11, k\)\) : null\)\}/);
     assert.match(page(9), /export const PLAN_HINT = 'Tap a route letter, the DI, the power tray or the reel\.';/);
     assert.doesNotMatch(page(9), /'Tap a route letter to open its card\.'/);
   });

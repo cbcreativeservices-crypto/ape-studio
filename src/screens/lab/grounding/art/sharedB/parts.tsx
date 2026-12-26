@@ -81,7 +81,7 @@ export function Lbl({
   const spacing = face === 'label' && !tight ? 0.5 : 0;
   const two = wrap && children.length * (size * 0.55 + spacing) > width;
   return (
-    <Text
+    <Text allowFontScaling={false}
       {...(two ? { numberOfLines: 2 } : value ? fitValue(size) : { numberOfLines: 1 })}
       style={{ position: 'absolute', left, top: y - size * 0.72 - (two ? size * 0.675 : 0), width, textAlign: align, color, fontFamily: family, fontSize: size, lineHeight: size * 1.35, letterSpacing: spacing }}
     >

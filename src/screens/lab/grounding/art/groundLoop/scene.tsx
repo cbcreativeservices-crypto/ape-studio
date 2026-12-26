@@ -170,7 +170,7 @@ function LoopScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: Loo
       <WalkAnchor id="ge.08.meter" style={{ position: 'absolute', left: meterAt.x, top: meterAt.y, width: W(METER.w), height: W(METER.h) }}>
         <View style={[styles.meter, { borderRadius: 6 * ts, paddingHorizontal: 5 * ts, paddingVertical: 2 * ts }]} accessibilityLiveRegion="polite">
           {/* tight line heights: head, bars and word fit the meter without touching */}
-          <Text {...fitValue(9.5 * ts)} style={[styles.meterHead, { fontSize: 9.5 * ts, lineHeight: 11 * ts }]}>
+          <Text allowFontScaling={false} {...fitValue(9.5 * ts)} style={[styles.meterHead, { fontSize: 9.5 * ts, lineHeight: 11 * ts }]}>
             MODELED NOISE
           </Text>
           <View style={[styles.barsRow, { gap: 2 * ts, height: 8 * ts }]}>
@@ -178,7 +178,7 @@ function LoopScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: Loo
               <View key={i} style={[styles.bar, { borderRadius: 1.5 * ts, backgroundColor: i < m.bars ? BAR_INK[i] : '#24262c' }]} />
             ))}
           </View>
-          <Text {...fitValue(9.5 * ts)} style={[styles.meterWord, { fontSize: 9.5 * ts, lineHeight: 11 * ts, color: m.kind === 'none' ? INK.green : m.kind === 'radio' ? INK.orange : INK.amber }]}>
+          <Text allowFontScaling={false} {...fitValue(9.5 * ts)} style={[styles.meterWord, { fontSize: 9.5 * ts, lineHeight: 11 * ts, color: m.kind === 'none' ? INK.green : m.kind === 'radio' ? INK.orange : INK.amber }]}>
             {m.word}
           </Text>
         </View>

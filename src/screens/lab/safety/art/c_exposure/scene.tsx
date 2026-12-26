@@ -318,7 +318,7 @@ function Hatch({ r, k, color }: { r: KR; k: number; color: string }) {
 function Cell({ L, x, w, y, text, color = INK.print, mono = false, big = false }: { L: ExpLayout; x: number; w: number; y: number; text: string; color?: string; mono?: boolean; big?: boolean }) {
   const fs = big ? L.fs.big : L.fs.cell;
   return (
-    <Text {...fitValue(fs)} style={[styles.cell, { left: x - 1, top: y, width: w + 2, height: L.rowH, fontSize: fs, lineHeight: L.rowH, color, fontFamily: mono ? fonts.mono : fonts.oswaldMedium }]}>
+    <Text allowFontScaling={false} {...fitValue(fs)} style={[styles.cell, { left: x - 1, top: y, width: w + 2, height: L.rowH, fontSize: fs, lineHeight: L.rowH, color, fontFamily: mono ? fonts.mono : fonts.oswaldMedium }]}>
       {text}
     </Text>
   );
@@ -327,14 +327,14 @@ function Cell({ L, x, w, y, text, color = INK.print, mono = false, big = false }
 function Words({ L, st }: { L: ExpLayout; st: ExposureStageState }): ReactNode {
   const d = st.dose;
   const axisLabel = (pct: number) => (
-    <Text key={pct} {...fitValue(L.fs.axis)} style={[styles.axis, { left: L.axis.x, top: yOf(L, pct) - L.fs.axis * 0.75, width: L.axis.w, fontSize: L.fs.axis, lineHeight: L.fs.axis * 1.5 }]}>
+    <Text allowFontScaling={false} key={pct} {...fitValue(L.fs.axis)} style={[styles.axis, { left: L.axis.x, top: yOf(L, pct) - L.fs.axis * 0.75, width: L.axis.w, fontSize: L.fs.axis, lineHeight: L.fs.axis * 1.5 }]}>
       {`${pct}%`}
     </Text>
   );
   return (
     <>
       <View style={[styles.spot, styles.center, { left: L.banner.x + 4 * L.ts, top: L.banner.y, width: L.banner.w - 8 * L.ts, height: L.banner.h }]}>
-        <Text numberOfLines={L.bannerLines} style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: L.fs.banner, lineHeight: L.fs.banner * 1.3, textAlign: 'center' }}>
+        <Text allowFontScaling={false} numberOfLines={L.bannerLines} style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: L.fs.banner, lineHeight: L.fs.banner * 1.3, textAlign: 'center' }}>
           {BANNER_TEXT}
         </Text>
       </View>
@@ -358,7 +358,7 @@ function Words({ L, st }: { L: ExpLayout; st: ExposureStageState }): ReactNode {
             <Cell L={L} x={c.x} w={c.w} y={L.rows.time} text={fitForm(timeForms(fmtTime(s.hours)), c.w)} color={INK.dim} mono />
             <Cell L={L} x={c.x} w={c.w} y={L.rows.share} text={share} color={r?.status === 'unmeasured' ? INK.unknown : INK.print} mono />
             {qm ? (
-              <Text style={[styles.qmark, { left: c.x, width: c.w, top: qm.markTop, height: qm.markH, lineHeight: qm.markH, fontSize: 13 * L.ts }]}>?</Text>
+              <Text allowFontScaling={false} style={[styles.qmark, { left: c.x, width: c.w, top: qm.markTop, height: qm.markH, lineHeight: qm.markH, fontSize: 13 * L.ts }]}>?</Text>
             ) : null}
           </View>
         );
@@ -371,11 +371,11 @@ function Words({ L, st }: { L: ExpLayout; st: ExposureStageState }): ReactNode {
 
       {!d.ok ? (
         <View style={[styles.spot, styles.center, { left: L.chart.x, top: L.chart.y, width: L.chart.w, height: L.chart.h }]}>
-          <Text numberOfLines={3} style={[styles.msg, { fontSize: 10 * L.ts, lineHeight: 13 * L.ts }]}>{`NO TOTAL · ${d.message}`}</Text>
+          <Text allowFontScaling={false} numberOfLines={3} style={[styles.msg, { fontSize: 10 * L.ts, lineHeight: 13 * L.ts }]}>{`NO TOTAL · ${d.message}`}</Text>
         </View>
       ) : st.plan.segs.length === 0 ? (
         <View style={[styles.spot, styles.center, { left: L.chart.x, top: L.chart.y, width: L.total.x - L.chart.x, height: L.chart.h }]}>
-          <Text numberOfLines={2} style={[styles.msg, { fontSize: 10 * L.ts, lineHeight: 13 * L.ts }]}>No segments yet. Tap SEGMENTS to add one.</Text>
+          <Text allowFontScaling={false} numberOfLines={2} style={[styles.msg, { fontSize: 10 * L.ts, lineHeight: 13 * L.ts }]}>No segments yet. Tap SEGMENTS to add one.</Text>
         </View>
       ) : null}
     </>

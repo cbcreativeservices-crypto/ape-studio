@@ -591,13 +591,13 @@ function Words({ L, st, w }: { L: StabLayout; st: StabilityStageState; w: number
   const s = st.s;
   const plateText = (r: R, pw: PlateWords) => (
     <View style={[styles.spot, styles.center, { left: r.x + 3 * L.ts, top: r.y, width: r.w - 6 * L.ts, height: r.h }]}>
-      <Text {...fitValue(L.fs.plate)} style={{ color: pw.ink, fontFamily: pw.strong ? fonts.oswaldSemiBold : fonts.oswaldMedium, fontSize: L.fs.plate, lineHeight: L.fs.plate * 1.3, letterSpacing: 0.5 }}>
+      <Text allowFontScaling={false} {...fitValue(L.fs.plate)} style={{ color: pw.ink, fontFamily: pw.strong ? fonts.oswaldSemiBold : fonts.oswaldMedium, fontSize: L.fs.plate, lineHeight: L.fs.plate * 1.3, letterSpacing: 0.5 }}>
         {pw.text}
       </Text>
     </View>
   );
   const rowText = (y: number, text: string, align: 'left' | 'right' | 'center', x: number, width: number, color: string) => (
-    <Text {...fitValue(L.fs.dim)} style={[styles.row, { left: x, top: y, width, height: L.rowH, lineHeight: L.rowH, fontSize: L.fs.dim, textAlign: align, color }]}>
+    <Text allowFontScaling={false} {...fitValue(L.fs.dim)} style={[styles.row, { left: x, top: y, width, height: L.rowH, lineHeight: L.rowH, fontSize: L.fs.dim, textAlign: align, color }]}>
       {text}
     </Text>
   );
@@ -609,7 +609,7 @@ function Words({ L, st, w }: { L: StabLayout; st: StabilityStageState; w: number
   return (
     <>
       <View style={[styles.spot, styles.center, { left: L.banner.x + 4 * L.ts, top: L.banner.y, width: L.banner.w - 8 * L.ts, height: L.banner.h }]}>
-        <Text {...fitValue(L.fs.banner)} style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: L.fs.banner, lineHeight: L.fs.banner * 1.3 }}>
+        <Text allowFontScaling={false} {...fitValue(L.fs.banner)} style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: L.fs.banner, lineHeight: L.fs.banner * 1.3 }}>
           {MODEL_BANNER}
         </Text>
       </View>
@@ -621,19 +621,19 @@ function Words({ L, st, w }: { L: StabLayout; st: StabilityStageState; w: number
           {rowText(L.rows.dimB, `b = ${fmtM(res.b)}`, 'right', 0, L.ox - 6 * L.ts, INK.edge)}
           {rowText(L.rows.dimX, `x = ${fmtM(Math.abs(res.x))}`, 'right', 0, L.ox - 6 * L.ts, INK.proj)}
           {axisLabelsFor(L).map((t) => (
-            <Text key={t} {...fitValue(L.fs.axis)} style={[styles.row, { left: px(L, t) - 18 * L.ts, top: L.rows.axis, width: 36 * L.ts, height: L.rowH, lineHeight: L.rowH, fontSize: L.fs.axis, textAlign: 'center', color: INK.dim, fontFamily: fonts.mono }]}>
+            <Text allowFontScaling={false} key={t} {...fitValue(L.fs.axis)} style={[styles.row, { left: px(L, t) - 18 * L.ts, top: L.rows.axis, width: 36 * L.ts, height: L.rowH, lineHeight: L.rowH, fontSize: L.fs.axis, textAlign: 'center', color: INK.dim, fontFamily: fonts.mono }]}>
               {t === 0 ? '0 m' : `${t > 0 ? '' : '−'}${Math.abs(t)}`}
             </Text>
           ))}
           {s.condition !== 'none' ? (
             <View style={[styles.spot, styles.tag, { right: Math.max(4 * L.ts, w - (px(L, parts.load.x) - 4 * L.ts)), top: py(L, parts.load.y + parts.load.h) }]}>
-              <Text {...fitValue(L.fs.axis)} style={{ color: colors.amber, fontFamily: fonts.oswaldSemiBold, fontSize: L.fs.axis, lineHeight: L.fs.axis * 1.3 }}>
+              <Text allowFontScaling={false} {...fitValue(L.fs.axis)} style={{ color: colors.amber, fontFamily: fonts.oswaldSemiBold, fontSize: L.fs.axis, lineHeight: L.fs.axis * 1.3 }}>
                 {CONDITION_LABEL[s.condition]}
               </Text>
             </View>
           ) : null}
           {pivot ? (
-            <Text {...fitValue(L.fs.axis)} style={[styles.row, pivot.backing ? styles.backed : null, { left: pivot.left, top: pivot.top, width: pivot.width, height: pivot.height, lineHeight: pivot.height, fontSize: L.fs.axis, color: INK.outside, textAlign: pivot.align }]}>
+            <Text allowFontScaling={false} {...fitValue(L.fs.axis)} style={[styles.row, pivot.backing ? styles.backed : null, { left: pivot.left, top: pivot.top, width: pivot.width, height: pivot.height, lineHeight: pivot.height, fontSize: L.fs.axis, color: INK.outside, textAlign: pivot.align }]}>
               {PIVOT_TEXT}
             </Text>
           ) : null}
@@ -643,7 +643,7 @@ function Words({ L, st, w }: { L: StabLayout; st: StabilityStageState; w: number
       {sceneW ? (
         <>
           {sceneW.tags.map((t) => (
-            <Text key={t.text} {...fitValue(L.fs.axis)} style={[styles.row, { left: px(L, t.x), top: py(L, t.y) - 6 * L.ts, width: Math.max(40, w - px(L, t.x) - 4 * L.ts), height: 12 * L.ts, lineHeight: 12 * L.ts, fontSize: L.fs.axis, color: INK.dim }]}>
+            <Text allowFontScaling={false} key={t.text} {...fitValue(L.fs.axis)} style={[styles.row, { left: px(L, t.x), top: py(L, t.y) - 6 * L.ts, width: Math.max(40, w - px(L, t.x) - 4 * L.ts), height: 12 * L.ts, lineHeight: 12 * L.ts, fontSize: L.fs.axis, color: INK.dim }]}>
               {t.text}
             </Text>
           ))}

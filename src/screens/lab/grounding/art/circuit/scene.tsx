@@ -146,7 +146,7 @@ function Lbl({ x, y, fs, color, children, face = 'label', align = 'center', widt
   const family = face === 'mono' ? fonts.mono : face === 'body' ? fonts.barlowMedium : fonts.oswaldMedium;
   const left = align === 'center' ? x - width / 2 : align === 'right' ? x - width : x;
   return (
-    <Text
+    <Text allowFontScaling={false}
       {...(value ? fitValue(fs) : { numberOfLines: 1 })}
       style={{ position: 'absolute', left, top: y - fs * 0.72, width, textAlign: align, color, fontFamily: family, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: face === 'label' ? 0.6 : 0 }}
     >
@@ -245,7 +245,7 @@ function CircuitScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: 
           accessibilityLiveRegion="assertive"
         >
           <WarnHead ts={ts} />
-          <Text style={[styles.bannerText, { fontSize: 10 * ts, lineHeight: 13.5 * ts }]}>{st.shortAlert}</Text>
+          <Text allowFontScaling={false} style={[styles.bannerText, { fontSize: 10 * ts, lineHeight: 13.5 * ts }]}>{st.shortAlert}</Text>
         </View>
       ) : null}
     </View>
@@ -268,8 +268,8 @@ function WarnHead({ ts }: { ts: number }) {
     return () => clearInterval(t);
   }, [decorative, focused]);
   return (
-    <Text style={[styles.bannerHead, { fontSize: 10 * ts, lineHeight: 13.5 * ts }]}>
-      <Text style={{ opacity: on ? 1 : 0.35 }}>⚠ </Text>
+    <Text allowFontScaling={false} style={[styles.bannerHead, { fontSize: 10 * ts, lineHeight: 13.5 * ts }]}>
+      <Text allowFontScaling={false} style={{ opacity: on ? 1 : 0.35 }}>⚠ </Text>
       SHORT CIRCUIT · WARNING ANIMATION
     </Text>
   );

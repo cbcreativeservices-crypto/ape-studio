@@ -311,7 +311,7 @@ function MeterArt({ box, r, unknown, k }: { box: LaneBox; r: CircuitResult | nul
 function Tag({ text, weakest, fs, style }: { text: string; weakest: boolean; fs: number; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.tag, weakest && styles.tagWeak, style]}>
-      <Text {...fitValue(fs)} style={{ color: weakest ? INK.amber : INK.print, fontFamily: fonts.oswaldMedium, fontSize: fs, lineHeight: fs * 1.25, letterSpacing: 0.4 }}>
+      <Text allowFontScaling={false} {...fitValue(fs)} style={{ color: weakest ? INK.amber : INK.print, fontFamily: fonts.oswaldMedium, fontSize: fs, lineHeight: fs * 1.25, letterSpacing: 0.4 }}>
         {text}
       </Text>
     </View>
@@ -353,7 +353,8 @@ function LaneWords({ c, box, L, st, picked = false }: { c: CircuitId; box: LaneB
       <View style={[styles.abs, { left: T.cord.x, top: T.cord.y }]}>
         <Tag text={`${cord.label} ${fmtA(cord.ratingA)}`} weakest={weak(cord.ratingA)} fs={fs.part} />
       </View>
-      <View style={[styles.abs, styles.center, { left: T.stripArea.x, top: T.stripArea.y, width: T.stripArea.w, height: T.stripArea.h }]}>
+      {/* as tall as the tag, not the strip: a shorter box made Android shrink the rating to about 4 pt */}
+      <View style={[styles.abs, styles.center, { left: T.stripArea.x, top: T.strip.y - 1, width: T.stripArea.w, height: T.strip.h + 2 }]}>
         <Tag text={T.stripText} weakest={weak(strip.ratingA)} fs={fs.part} style={styles.stripTag} />
       </View>
 
@@ -371,17 +372,17 @@ function LaneWords({ c, box, L, st, picked = false }: { c: CircuitId; box: LaneB
       })}
 
       {/* the meter */}
-      <Text {...fitValue(fs.meterTitle)} style={[styles.meterLine, { left: m.x, top: box.m.title - fs.meterTitle * 0.7, width: m.w, fontSize: fs.meterTitle, lineHeight: fs.meterTitle * 1.3, color: INK.dim, fontFamily: fonts.oswaldMedium }]}>
+      <Text allowFontScaling={false} {...fitValue(fs.meterTitle)} style={[styles.meterLine, { left: m.x, top: box.m.title - fs.meterTitle * 0.7, width: m.w, fontSize: fs.meterTitle, lineHeight: fs.meterTitle * 1.3, color: INK.dim, fontFamily: fonts.oswaldMedium }]}>
         {`METER ${c} · TOTAL`}
       </Text>
       {/* an unknown total is a dash; the verdict line below says NOT VERIFIED, once (owner answer R12, 2026-12-20) */}
-      <Text {...fitValue(r ? fs.total : fs.meterText * 1.15)} style={[styles.meterLine, r ? { left: m.x, top: box.m.total - fs.total * 0.7, width: m.w, fontSize: fs.total, lineHeight: fs.total * 1.3, color: verdictInk, fontFamily: fonts.mono } : { left: m.x, top: box.m.total - fs.meterText * 0.8, width: m.w, fontSize: fs.meterText * 1.15, lineHeight: fs.meterText * 1.5, color: INK.unknown, fontFamily: fonts.oswaldSemiBold }]}>
+      <Text allowFontScaling={false} {...fitValue(r ? fs.total : fs.meterText * 1.15)} style={[styles.meterLine, r ? { left: m.x, top: box.m.total - fs.total * 0.7, width: m.w, fontSize: fs.total, lineHeight: fs.total * 1.3, color: verdictInk, fontFamily: fonts.mono } : { left: m.x, top: box.m.total - fs.meterText * 0.8, width: m.w, fontSize: fs.meterText * 1.15, lineHeight: fs.meterText * 1.5, color: INK.unknown, fontFamily: fonts.oswaldSemiBold }]}>
         {r ? (r.totalA != null ? fmtA(r.totalA) : '—') : 'NO VALUE'}
       </Text>
-      <Text {...fitValue(fs.meterText)} style={[styles.meterLine, { left: m.x, top: box.m.limit - fs.meterText * 0.7, width: m.w, fontSize: fs.meterText, lineHeight: fs.meterText * 1.3, color: INK.print, fontFamily: fonts.oswaldMedium }]}>
+      <Text allowFontScaling={false} {...fitValue(fs.meterText)} style={[styles.meterLine, { left: m.x, top: box.m.limit - fs.meterText * 0.7, width: m.w, fontSize: fs.meterText, lineHeight: fs.meterText * 1.3, color: INK.print, fontFamily: fonts.oswaldMedium }]}>
         {`LIMIT ${fmtA(limit)} · ${r?.limitedBy === 'strip' ? 'STRIP' : 'CIRCUIT'}`}
       </Text>
-      <Text numberOfLines={2} style={[styles.meterLine, { left: m.x + 3 * L.k, top: box.m.verdictTop, width: m.w - 6 * L.k, fontSize: fs.meterText, lineHeight: fs.meterText * 1.25, color: verdictInk, fontFamily: fonts.oswaldSemiBold }]}>
+      <Text allowFontScaling={false} numberOfLines={2} style={[styles.meterLine, { left: m.x + 3 * L.k, top: box.m.verdictTop, width: m.w - 6 * L.k, fontSize: fs.meterText, lineHeight: fs.meterText * 1.25, color: verdictInk, fontFamily: fonts.oswaldSemiBold }]}>
         {verdict}
       </Text>
     </>
@@ -392,7 +393,7 @@ function CardText({ r, name, amps, fs, full, ink, plain = false }: { r: R; name:
   if (!full) {
     return (
       <View style={[styles.abs, styles.center, { left: r.x + 2, top: r.y, width: r.w - 4, height: r.h }]}>
-        <Text {...fitValue(fs.card)} style={{ color: ink, fontFamily: fonts.oswaldMedium, fontSize: fs.card, lineHeight: fs.card * 1.2 }}>
+        <Text allowFontScaling={false} {...fitValue(fs.card)} style={{ color: ink, fontFamily: fonts.oswaldMedium, fontSize: fs.card, lineHeight: fs.card * 1.2 }}>
           {`${name} ${amps}`.trim()}
         </Text>
       </View>
@@ -400,10 +401,10 @@ function CardText({ r, name, amps, fs, full, ink, plain = false }: { r: R; name:
   }
   return (
     <View style={[styles.abs, styles.center, { left: r.x + 2, top: r.y, width: r.w - 4, height: r.h }]}>
-      <Text {...fitValue(fs.card)} style={{ color: ink, fontFamily: fonts.oswaldMedium, fontSize: fs.card, lineHeight: fs.card * 1.18 }}>
+      <Text allowFontScaling={false} {...fitValue(fs.card)} style={{ color: ink, fontFamily: fonts.oswaldMedium, fontSize: fs.card, lineHeight: fs.card * 1.18 }}>
         {name}
       </Text>
-      <Text {...fitValue(fs.cardAmps)} style={{ color: plain ? ink : INK.amber, fontFamily: plain ? fonts.oswaldMedium : fonts.mono, fontSize: fs.cardAmps, lineHeight: fs.cardAmps * 1.18 }}>
+      <Text allowFontScaling={false} {...fitValue(fs.cardAmps)} style={{ color: plain ? ink : INK.amber, fontFamily: plain ? fonts.oswaldMedium : fonts.mono, fontSize: fs.cardAmps, lineHeight: fs.cardAmps * 1.18 }}>
         {amps}
       </Text>
     </View>

@@ -137,7 +137,7 @@ describe('Grounding pass 2 (second run), Lesson 7', () => {
   it('G2-B-004: the new label is no wider than the old one, and fits its 94-unit box at the scene\'s text size', () => {
     // scene.tsx: fs = 9.5 × text scale; a `label` face Lbl adds 0.5 pt of letter spacing.
     assert.match(scene, /const fs = 9\.5 \* ts;/);
-    assert.match(scene, /width=\{W\(94\)\}>\s*RUNS ON PHANTOM/);
+    assert.match(scene, /width=\{Wt\(94\)\}>\s*RUNS ON PHANTOM/);
     const now = oswaldWidth('RUNS ON PHANTOM', 9.5, 0.5);
     const was = oswaldWidth('PHANTOM-POWERED', 9.5, 0.5);
     assert.ok(now < was, `${now} is not under ${was}`);

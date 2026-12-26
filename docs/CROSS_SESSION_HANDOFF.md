@@ -738,6 +738,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-25 · ccode · words on the drawings stay readable at large phone text (this commit)
+changed: words on the drawings in the Safety, Grounding and Electronics labs keep their normal size at large phone text; Grounding Lesson 3 strip ratings readable; Grounding Lesson 7 labels no longer cut
+affects other side: nothing (app drawings only; nothing published). Gate 31,628/0
+needs: nothing
+
 ### 2026-12-25 · ccode · KEY words stay readable at large phone text (this commit)
 changed: the KEY under the drawings in the Safety, Grounding and Electronics labs keeps its normal size at large phone text
 affects other side: nothing (app drawings only; nothing published). Gate 31,626/0

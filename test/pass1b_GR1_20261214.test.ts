@@ -506,7 +506,7 @@ describe('G-ART1-010: the three panel titles wear a dark backing', () => {
     assert.match(src, /titleBack: \{ position: 'absolute', paddingHorizontal: 3, borderRadius: 3, backgroundColor: 'rgba\(11,12,15,0\.6\)' \}/);
     assert.match(src, /styles\.titleBack, \{ left: x - 3, top: y - fs \* 0\.72, maxWidth: width \+ 6 \}/);
     // The title keeps its 9 pt floor and its face.
-    assert.match(src, /function TitleLbl[\s\S]{0,400}<Text \{\.\.\.fitValue\(fs\)\} style=\{\{ color, fontFamily: fonts\.oswaldMedium, fontSize: fs, lineHeight: fs \* 1\.35, letterSpacing: 0\.5 \}\}>/);
+    assert.match(src, /function TitleLbl[\s\S]{0,400}<Text allowFontScaling=\{false\} \{\.\.\.fitValue\(fs\)\} style=\{\{ color, fontFamily: fonts\.oswaldMedium, fontSize: fs, lineHeight: fs \* 1\.35, letterSpacing: 0\.5 \}\}>/);
   });
 });
 
@@ -575,7 +575,7 @@ describe('G-ART1-002: the STOP WORK plate carries the chassis words it covers', 
     assert.ok(src.includes("const chassisWords = p.device === 'class1' ? (p.chassisLive ? `CHASSIS · ${p.chassisLive.word}` : 'CHASSIS (METAL)') : 'CLASS II · INSULATED';"));
     assert.ok(src.includes("const chassisOnPlate = p.stopWork && p.device === 'class1' && p.chassisLive != null;"));
     assert.match(src, /\{chassisOnPlate \? null : \(\s*<Lbl x=\{S\(LABEL_AT\.device\)\.x\}[^>]*wrap>\s*\{chassisWords\}\s*<\/Lbl>\s*\)\}/);
-    assert.match(src, /\{chassisOnPlate \? \(\s*<Text \{\.\.\.fitValue\(9\.5 \* ts\)\} style=\{\[styles\.plateChassis, \{ color: p\.chassisLive\?\.tint, fontSize: 9\.5 \* ts, lineHeight: 12 \* ts \}\]\}>\s*\{chassisWords\}\s*<\/Text>\s*\) : null\}\s*<StopHead/);
+    assert.match(src, /\{chassisOnPlate \? \(\s*<Text allowFontScaling=\{false\} \{\.\.\.fitValue\(9\.5 \* ts\)\} style=\{\[styles\.plateChassis, \{ color: p\.chassisLive\?\.tint, fontSize: 9\.5 \* ts, lineHeight: 12 \* ts \}\]\}>\s*\{chassisWords\}\s*<\/Text>\s*\) : null\}\s*<StopHead/);
     assert.equal(src.split('{chassisWords}').length - 1, 2, 'one set of words, drawn in one of two places');
   });
   it('no new wording: the line is the model’s own chassis word, in its own color', () => {

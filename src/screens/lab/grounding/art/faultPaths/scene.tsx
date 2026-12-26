@@ -141,7 +141,7 @@ function Lbl({ x, y, fs, color, children, face = 'label', align = 'center', widt
   const width = two ? width0 : Math.max(width0, need);
   const left = align === 'center' ? x - width / 2 : align === 'right' ? x - width : x;
   return (
-    <Text {...(two ? { numberOfLines: 2 } : fitValue(fs))} style={{ position: 'absolute', left, top: y - fs * 0.72 - (two ? fs * 1.35 : 0), width, textAlign: align, color, fontFamily: family, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: face === 'label' ? 0.5 : 0 }}>
+    <Text allowFontScaling={false} {...(two ? { numberOfLines: 2 } : fitValue(fs))} style={{ position: 'absolute', left, top: y - fs * 0.72 - (two ? fs * 1.35 : 0), width, textAlign: align, color, fontFamily: family, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: face === 'label' ? 0.5 : 0 }}>
       {children}
     </Text>
   );
@@ -263,12 +263,12 @@ function PathsScene({ w, h, ts, st, run }: { w: number; h: number; ts: number; s
         {p.stopWork ? (
           <View style={[styles.plate, { left: plTL.x - devTL.x, top: plTL.y - devTL.y, width: plW, minHeight: plH, padding: 3 * ts, borderRadius: 5 * ts }]} accessibilityLiveRegion="assertive">
             {chassisOnPlate ? (
-              <Text {...fitValue(9.5 * ts)} style={[styles.plateChassis, { color: p.chassisLive?.tint, fontSize: 9.5 * ts, lineHeight: 12 * ts }]}>
+              <Text allowFontScaling={false} {...fitValue(9.5 * ts)} style={[styles.plateChassis, { color: p.chassisLive?.tint, fontSize: 9.5 * ts, lineHeight: 12 * ts }]}>
                 {chassisWords}
               </Text>
             ) : null}
             <StopHead ts={ts} run={run} text={st.stopHead} />
-            <Text style={[styles.plateText, { fontSize: 9.5 * ts, lineHeight: 12 * ts }]}>{st.stopLine}</Text>
+            <Text allowFontScaling={false} style={[styles.plateText, { fontSize: 9.5 * ts, lineHeight: 12 * ts }]}>{st.stopLine}</Text>
           </View>
         ) : (
           <View />
@@ -292,8 +292,8 @@ function StopHead({ ts, run, text }: { ts: number; run: boolean; text: string })
     return () => clearInterval(t);
   }, [run]);
   return (
-    <Text {...fitValue(10.5 * ts)} style={[styles.plateHead, { fontSize: 10.5 * ts, lineHeight: 13 * ts }]}>
-      <Text style={{ opacity: on ? 1 : 0.35 }}>⚠ </Text>
+    <Text allowFontScaling={false} {...fitValue(10.5 * ts)} style={[styles.plateHead, { fontSize: 10.5 * ts, lineHeight: 13 * ts }]}>
+      <Text allowFontScaling={false} style={{ opacity: on ? 1 : 0.35 }}>⚠ </Text>
       {text}
     </Text>
   );

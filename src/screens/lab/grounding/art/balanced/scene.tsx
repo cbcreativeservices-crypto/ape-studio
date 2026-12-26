@@ -117,7 +117,7 @@ function Lbl({ x, y, fs, color, children, face = 'label', align = 'center', widt
   // `wrap`: a label too long for its room takes a second line BELOW (never cut off).
   const two = wrap && labelW(children, fs) > width;
   return (
-    <Text {...(two ? { numberOfLines: 2 } : fitValue(fs))} style={{ position: 'absolute', left, top: y - fs * 0.72, width, textAlign: align, color, fontFamily: family, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: face === 'label' ? 0.5 : 0 }}>
+    <Text allowFontScaling={false} {...(two ? { numberOfLines: 2 } : fitValue(fs))} style={{ position: 'absolute', left, top: y - fs * 0.72, width, textAlign: align, color, fontFamily: family, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: face === 'label' ? 0.5 : 0 }}>
       {children}
     </Text>
   );
@@ -148,7 +148,7 @@ const labelW = (text: string, fs: number): number => text.length * (fs * 0.45 + 
 function TitleLbl({ x, y, fs, color, width, children }: { x: number; y: number; fs: number; color: string; width: number; children: string }) {
   return (
     <View pointerEvents="none" style={[styles.titleBack, { left: x - 3, top: y - fs * 0.72, maxWidth: width + 6 }]}>
-      <Text {...fitValue(fs)} style={{ color, fontFamily: fonts.oswaldMedium, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: 0.5 }}>
+      <Text allowFontScaling={false} {...fitValue(fs)} style={{ color, fontFamily: fonts.oswaldMedium, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: 0.5 }}>
         {children}
       </Text>
     </View>
@@ -289,7 +289,7 @@ function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st:
       </Lbl>
       {!t ? (
         <View style={[styles.refused, { left: traceTL.x, top: traceTL.y }]}>
-          <Text style={[styles.refusedText, { fontSize: 10 * ts }]}>NO TRACE · these settings were refused</Text>
+          <Text allowFontScaling={false} style={[styles.refusedText, { fontSize: 10 * ts }]}>NO TRACE · these settings were refused</Text>
         </View>
       ) : null}
 
