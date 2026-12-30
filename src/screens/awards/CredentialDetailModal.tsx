@@ -39,9 +39,14 @@
  * a native horizontal ScrollView tracks the finger, so any sideways drift while
  * reading dragged the art sideways, and a slightly longer drift stepped to a
  * different credential. The pager is no longer used here — the popup shows ONE
- * credential and scrolls vertically only; sideways drags do nothing. To see
- * another credential, close and tap its row. (prev / next / onStep are still
- * accepted by the type so callers compile, and ignored.) Guarded by
+ * credential and scrolls vertically only.
+ *
+ * STEPPING IS BACK, THE MOVING PICTURE IS NOT (owner 2026-12-30: "allow user to
+ * scroll left and right to move through the list without having to close"):
+ * ‹ PREVIOUS / NEXT › above ENROLL, and a deliberate sideways swipe
+ * (swipeStep.ts: clearly more sideways than up or down) that steps ONE when it
+ * ends, with our swipe pagers' page slide (StepSlide.tsx; owner 2026-12-30: "it should have our swipe animation
+ * rather than a quick switch"). Nothing ever follows the finger. Guarded by
  * test/testflight32CredentialScenarioCopy.test.ts.
  *
  * SCROLL BUDGET (2026-09-15, twin of TopicDetailModal's fix): the ScrollView
@@ -49,8 +54,10 @@
  * ENROLL / VIEW PROGRESS / CLOSE footer — so every specialization topic
  * scrolls fully into view above the fixed footer, on small screens too.
  */
-import { useRef, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { STEP_SLIDE_MS, StepSlide } from './StepSlide';
+import { swipeStep } from './swipeStep';
+import { useEffect, useRef, useState } from 'react';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { Modal } from '../../components/DimModal';
 import { ALL_ORIENTATIONS } from '../../components/modalOrientations';
 import { CardArt } from '../../components/CardArt';
@@ -108,6 +115,9 @@ export function CredentialDetailModal({
   onClose,
   isEnrolled,
   enrollLocked,
+  prev = null,
+  next = null,
+  onStep,
 }: {
   credential: CredentialDetail | null;
   /** Amber for certificates, purple for programs. */
@@ -137,14 +147,79 @@ export function CredentialDetailModal({
    *  up front (owner 2026-10-11). The tap still goes to `onEnroll`, whose gate
    *  shows the members-only popup and changes nothing. */
   enrollLocked?: boolean;
-  /** IGNORED since TestFlight build 32 (owner report 2026-09-30) — the
-   *  horizontal swipe pager is gone from this popup; see "NO SIDEWAYS SWIPE"
-   *  in the header. Kept in the type so the callers still compile. */
+  /** The neighbors in the list this popup was opened from (null at an end), and the step handler. Left out
+   *  for a list of one: no PREVIOUS / NEXT then. See "STEPPING IS BACK" in the header. */
   prev?: CredentialDetail | null;
   next?: CredentialDetail | null;
   onStep?: (dir: 1 | -1) => void;
 }) {
   const { width, height } = useWindowDimensions();
+  // The swipe is read from the plain touches on the content, not a PanResponder: over the scroll view Android
+  // never handed that one the gesture (Pixel, 2026-12-30). ⛔ A REAL THUMB SLANTS OR CURVES (owner, same day:
+  // "in individual view scrolling does not work"): about 8 dp up or down and the vertical scroll takes the touch,
+  // so it ends as a CANCEL, not a lift. A cancel is therefore read too, by where the finger was heading.
+  // The content has no buttons, so a swipe can never press one; the footer's keys are outside it.
+  // One step = the neighbor becomes current AND the slot moves by one, in one update; StepSlide slides between them.
+  const [slot, setSlot] = useState(0);
+  const step = (dir: 1 | -1) => {
+    if (!onStep || !(dir > 0 ? next : prev)) return;
+    setSlot((n) => n + dir);
+    onStep(dir);
+    // Out of sight, the page that left goes back to its top, so coming back opens it there.
+    if (topTimer.current) clearTimeout(topTimer.current);
+    topTimer.current = setTimeout(() => {
+      scrollers.forEach((v, id) => {
+        if (id !== shownId.current) v.scrollTo({ y: 0, animated: false });
+      });
+    }, STEP_SLIDE_MS + 60);
+  };
+  const scrollers = useRef(new Map<string, ScrollView>()).current;
+  const topTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (topTimer.current) clearTimeout(topTimer.current);
+    },
+    [],
+  );
+  const shownId = useRef(credential?.id);
+  shownId.current = credential?.id;
+  // The page sliding out keeps its own color when the list mixes certificates and programs.
+  const accents = useRef(new Map<string, string>()).current;
+  if (credential) accents.set(credential.id, accent);
+  const landed = useRef<{ x: number; y: number } | null>(null);
+  const moved = useRef<{ dx: number; dy: number } | null>(null);
+  const pageBox = useRef<View>(null);
+  const boxAt = useRef({ x: 0, y: 0 });
+  const track = (e: GestureResponderEvent) => {
+    const from = landed.current;
+    if (from) moved.current = { dx: e.nativeEvent.pageX - from.x, dy: e.nativeEvent.pageY - from.y };
+  };
+  const finish = (e: GestureResponderEvent, taken: boolean) => {
+    const from = landed.current;
+    if (!from) return;
+    if (!taken) track(e);
+    // ⛔ Android gives a CANCEL's place measured from the scroll view's corner, not the screen's (seen on the
+    // Pixel), so it is used only for a flick too fast to have reported a move, with that corner added back.
+    else if (!moved.current && Platform.OS === 'android') {
+      moved.current = { dx: e.nativeEvent.pageX + boxAt.current.x - from.x, dy: e.nativeEvent.pageY + boxAt.current.y - from.y };
+    }
+    const { dx, dy } = moved.current ?? { dx: 0, dy: 0 };
+    landed.current = null;
+    const dir = swipeStep(dx, dy, taken);
+    if (dir !== 0) step(dir);
+  };
+  const swipe = {
+    onTouchStart: (e: GestureResponderEvent) => {
+      moved.current = null;
+      pageBox.current?.measureInWindow((x, y) => {
+        boxAt.current = { x, y };
+      });
+      landed.current = e.nativeEvent.touches.length > 1 ? null : { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY };
+    },
+    onTouchMove: track,
+    onTouchCancel: (e: GestureResponderEvent) => finish(e, true),
+    onTouchEnd: (e: GestureResponderEvent) => finish(e, false),
+  };
   const cardW = Math.min(width - SCRIM_PAD * 2, CARD_MAX_W);
   const pageW = cardW - CARD_BORDER * 2;
   // The card art is landscape-ish; cap the head at ~34% of the window so the
@@ -196,6 +271,7 @@ export function CredentialDetailModal({
   // One credential's content = art head + identity + readout + topic list, in
   // its own vertical ScrollView (nested inside the horizontal pager on Android).
   const renderPage = (c: CredentialDetail) => {
+    const tint = accents.get(c.id) ?? accent;
     const isCert = c.kind === 'certificate';
     const eyebrow = credentialEyebrow(c.kind);
     const copy = credentialCopy(c.slug);
@@ -205,6 +281,12 @@ export function CredentialDetailModal({
     const artFailed = artFailedSlugs.has(c.slug);
     return (
       <ScrollView
+        // A new credential opens at its top.
+        key={c.id}
+        ref={(v) => {
+          if (v) scrollers.set(c.id, v);
+          else scrollers.delete(c.id);
+        }}
         style={{ maxHeight: scrollMax }}
         showsVerticalScrollIndicator={false}
         nestedScrollEnabled
@@ -239,7 +321,7 @@ export function CredentialDetailModal({
 
         <View style={styles.body}>
           <View style={styles.identity}>
-            {eyebrow ? <Text style={[styles.eyebrow, { color: accent }]}>{eyebrow}</Text> : null}
+            {eyebrow ? <Text style={[styles.eyebrow, { color: tint }]}>{eyebrow}</Text> : null}
             <Text accessibilityRole="header" style={styles.title}>{c.name}</Text>
           </View>
 
@@ -261,19 +343,19 @@ export function CredentialDetailModal({
           </View>
 
           <View style={styles.list}>
-            <Text style={[styles.listHead, { color: accent }]}>{listHead}</Text>
+            <Text style={[styles.listHead, { color: tint }]}>{listHead}</Text>
             {c.topics.map((gs) => (
               <View key={gs} style={styles.topicRow}>
-                <Text style={[styles.bullet, { color: accent }]}>•</Text>
+                <Text style={[styles.bullet, { color: tint }]}>•</Text>
                 <Text style={styles.topicText}>{nameForGs(gs)}</Text>
               </View>
             ))}
             {c.electives.length ? (
               <>
-                <Text style={[styles.listHead, styles.listHeadGap, { color: accent }]}>ELECTIVE — CHOOSE ONE</Text>
+                <Text style={[styles.listHead, styles.listHeadGap, { color: tint }]}>ELECTIVE — CHOOSE ONE</Text>
                 {c.electives.map((gs) => (
                   <View key={gs} style={styles.topicRow}>
-                    <Text style={[styles.bullet, { color: accent }]}>○</Text>
+                    <Text style={[styles.bullet, { color: tint }]}>○</Text>
                     <Text style={styles.topicText}>{nameForGs(gs)}</Text>
                   </View>
                 ))}
@@ -283,7 +365,7 @@ export function CredentialDetailModal({
 
           {copy?.whereApplies.length ? (
             <View style={styles.metaBlock}>
-              <Text style={[styles.metaLabel, { color: accent }]}>WHERE THIS KNOWLEDGE APPLIES</Text>
+              <Text style={[styles.metaLabel, { color: tint }]}>WHERE THIS KNOWLEDGE APPLIES</Text>
               <View
                 style={styles.tags}
                 accessible
@@ -300,7 +382,7 @@ export function CredentialDetailModal({
 
           {copy?.careers.length ? (
             <View style={styles.metaBlock}>
-              <Text style={[styles.metaLabel, { color: accent }]}>WHERE THIS KNOWLEDGE IS USED AT WORK</Text>
+              <Text style={[styles.metaLabel, { color: tint }]}>WHERE THIS KNOWLEDGE IS USED AT WORK</Text>
               <View
                 style={styles.tags}
                 accessible
@@ -309,7 +391,7 @@ export function CredentialDetailModal({
                   .join(', ')}`}
               >
                 {copy.careers.map((r) => (
-                  <View key={r.name} style={[styles.tag, styles.careerTag, { borderColor: lighten(accent, 0.75) }]}>
+                  <View key={r.name} style={[styles.tag, styles.careerTag, { borderColor: lighten(tint, 0.75) }]}>
                     <Text style={styles.tagText}>{r.name}</Text>
                     {r.requires ? <Text style={styles.reqNote}>{REQUIRES_LABEL[r.requires]}</Text> : null}
                   </View>
@@ -341,12 +423,32 @@ export function CredentialDetailModal({
         <View style={[styles.card, { maxHeight: budget }]} accessibilityViewIsModal>
           {credential ? (
             <>
-              {/* NO SIDEWAYS SWIPE — one credential, vertical scroll only. */}
-              {renderPage(credential)}
+              {/* One credential, vertical scroll only: the page never follows the finger. A step slides it out. */}
+              <View ref={pageBox} collapsable={false} {...swipe}>
+                <StepSlide slot={slot} width={pageW} prev={onStep ? prev : null} current={credential} next={onStep ? next : null} renderPage={renderPage} />
+              </View>
 
               {/* Fixed, ACTIONABLE footer — outside the scroll. Measured so the
                   scroll budget above is exact. */}
               <View style={styles.footer} onLayout={(e) => setFooterH(Math.round(e.nativeEvent.layout.height))}>
+                {onStep && (prev || next) ? (
+                  <View style={styles.stepRow}>
+                    {([[-1, prev, '‹ PREVIOUS', 'Previous'], [1, next, 'NEXT ›', 'Next']] as const).map(([dir, to, label, word]) => (
+                      <Pressable
+                        key={label}
+                        style={({ pressed }) => [styles.stepBtn, { borderColor: lighten(accent, 0.75) }, !to && styles.stepBtnOff, pressed && styles.btnPressed]}
+                        onPress={() => step(dir)}
+                        disabled={!to}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: !to }}
+                        aria-disabled={!to}
+                        accessibilityLabel={to ? `${word}: ${to.name}` : `${word}, none`}
+                      >
+                        <Text style={[styles.stepBtnText, { color: accent }]}>{label}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                ) : null}
                 <Pressable
                   style={({ pressed }) => [styles.enrollBtn, enrolled && styles.enrollBtnDone, pressed && styles.btnPressed]}
                   onPress={() => {
@@ -526,6 +628,10 @@ const styles = StyleSheet.create({
   // Footer: actions + close. Same button colours as the retired inline cards
   // (green = "add these topics", amber = "the earn path for this award").
   footer: { borderTopWidth: 1, borderTopColor: colors.hairline, backgroundColor: '#111113', paddingHorizontal: 14, paddingTop: 12 },
+  stepRow: { flexDirection: 'row', gap: 10, marginBottom: 10 },
+  stepBtn: { flex: 1, minHeight: 44, borderWidth: 1.5, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
+  stepBtnOff: { opacity: 0.3 },
+  stepBtnText: { fontFamily: fonts.oswaldSemiBold, fontSize: 14, letterSpacing: 1 },
   enrollBtn: {
     borderWidth: 1.5,
     borderColor: 'rgba(55,224,95,.7)',

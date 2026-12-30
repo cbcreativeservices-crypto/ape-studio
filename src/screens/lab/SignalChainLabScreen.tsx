@@ -27,6 +27,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
+import { SoundOnReminder } from '../../features/lab/SoundOnReminder';
 import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, FX, FX_PARAM, EQ_BAND_TYPES, GEN_MODES, type GenParams } from '../../../modules/ape-dsp';
 import { GEN_STEREO_OFF } from './fxStereoNeutral';
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
@@ -572,6 +573,30 @@ export function SignalChainLabScreen() {
         },
         params: [
           {
+            kind: 'options',
+            id: 'source',
+            label: 'SOURCE',
+            valueLabel: SOURCES[sourceIdx].short,
+            options: SOURCES.map((s) => ({
+              id: s.srcKey,
+              label: s.label,
+              blurb: s.blurb,
+              // Source long-presses keep their OWN lesson book (SOURCE_LESSON).
+              onLongPress: () => openSourceHelp(s.srcKey),
+            })),
+            selectedId: SOURCES[sourceIdx].srcKey,
+            onSelect: (id) => {
+              const i = SOURCES.findIndex((s) => s.srcKey === id);
+              if (i < 0) return;
+              setSourceIdx(i);
+              if (running) {
+                ApeDsp.genSet({ levelDb: GEN_LEVEL_DB, ...SOURCES[i].gen });
+                noteAudioActivity();
+              }
+            },
+            sticky: true, // hear the SAME chain on click vs noise vs sine
+          },
+          {
             // Toggle each module live — was a tap on the module pills drawn on
             // the display (owner rule 2026-10-10: controls live in the dock).
             kind: 'group',
@@ -604,30 +629,6 @@ export function SignalChainLabScreen() {
             sticky: true, // A/B interactions while the chain re-lights — the lesson
             onReset: { label: 'CLEAR CHAIN', onPress: clearChain },
             helpKey: 'chain_order',
-          },
-          {
-            kind: 'options',
-            id: 'source',
-            label: 'SOURCE',
-            valueLabel: SOURCES[sourceIdx].short,
-            options: SOURCES.map((s) => ({
-              id: s.srcKey,
-              label: s.label,
-              blurb: s.blurb,
-              // Source long-presses keep their OWN lesson book (SOURCE_LESSON).
-              onLongPress: () => openSourceHelp(s.srcKey),
-            })),
-            selectedId: SOURCES[sourceIdx].srcKey,
-            onSelect: (id) => {
-              const i = SOURCES.findIndex((s) => s.srcKey === id);
-              if (i < 0) return;
-              setSourceIdx(i);
-              if (running) {
-                ApeDsp.genSet({ levelDb: GEN_LEVEL_DB, ...SOURCES[i].gen });
-                noteAudioActivity();
-              }
-            },
-            sticky: true, // hear the SAME chain on click vs noise vs sine
           },
         ],
       }}
@@ -718,6 +719,7 @@ export function SignalChainLabScreen() {
         controlKey={lessonKey}
         onClose={() => setLessonOpen(false)}
       />
+      <SoundOnReminder introKey="soundReminderChain" />
     </LabShell>
   );
 }

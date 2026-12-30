@@ -30,7 +30,7 @@ import { GlassButton } from '../../components/GlassButton';
 import { Toggle } from '../../components/Toggle';
 import { Section } from '../../components/Section';
 import { colors, fonts } from '../../theme/tokens';
-import { fetchProfile, type ProfileData } from '../../features/profile/api';
+import { fetchMyRegistryName, fetchProfile, fetchRegistryNameLock, type ProfileData } from '../../features/profile/api';
 import {
   EMPTY_PUBLIC_PROFILE,
   INTEREST_TOPICS,
@@ -40,7 +40,9 @@ import {
   type UnreadBaseline,
   isAdultConfirmed,
   isRegistryStateKnown,
+  onRegistryNameLocked,
   onRegistryNameRefused,
+  REGISTRY_NAME_LOCKED,
   REGISTRY_NAME_REFUSED,
   setRegistryVisible,
   type PublicProfile,
@@ -640,6 +642,36 @@ export function ProfileScreen() {
   // certificate name — it was NOT saved, so the certificate keeps the old one.
   const [nameRefused, setNameRefused] = useState(false);
   useEffect(() => onRegistryNameRefused(setNameRefused), []);
+  // The name locks with the first certificate (owner 2026-12-30). Asked on every visit; an unanswered question
+  // leaves the field as it was, and the server refuses a late edit: then the saved name is put back.
+  const [nameLocked, setNameLocked] = useState(false);
+  const [nameLockOn, setNameLockOn] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      void fetchRegistryNameLock().then((l) => {
+        if (!alive || !l) return;
+        setNameLockOn(true);
+        setNameLocked(l === 'locked');
+      });
+      return () => {
+        alive = false;
+      };
+    }, []),
+  );
+  useEffect(
+    () =>
+      onRegistryNameLocked(() => {
+        setNameLocked(true);
+        void fetchMyRegistryName().then(
+          (n) => {
+            if (n) setPub((p) => ({ ...p, registryName: n }));
+          },
+          () => undefined,
+        );
+      }),
+    [],
+  );
   const registryNameFits = useMemo(
     () => certificateNameFits(pub.registryName),
     [pub.registryName],
@@ -1388,7 +1420,7 @@ export function ProfileScreen() {
             ref={registryNameRef}
             style={styles.input}
             value={pub.registryName}
-            editable={hydrated}
+            editable={hydrated && !nameLocked}
             onChangeText={(t) => {
               setNameRefused(false);
               setPubKey('registryName', t);
@@ -1399,7 +1431,9 @@ export function ProfileScreen() {
             returnKeyType="done"
             accessibilityLabel="Name on your certificates"
           />
-          {nameRefused ? (
+          {nameLocked ? (
+            <Text style={styles.rowHint}>{REGISTRY_NAME_LOCKED}</Text>
+          ) : nameRefused ? (
             <Text style={styles.fieldError}>{REGISTRY_NAME_REFUSED}</Text>
           ) : pub.registryName.trim().length > 0 && !registryNameFits ? (
             <Text style={styles.fieldError}>
@@ -1409,7 +1443,7 @@ export function ProfileScreen() {
           ) : (
             <Text style={styles.rowHint}>
               Printed on every certificate you earn, and shown when someone scans your code.
-              Spell it the way you want it on paper.
+              Spell it the way you want it on paper.{nameLockOn ? ' It locks when you earn your first certificate.' : ''}
             </Text>
           )}
 

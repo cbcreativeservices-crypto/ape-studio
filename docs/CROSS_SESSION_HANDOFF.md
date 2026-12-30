@@ -738,6 +738,12 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-30 12:18 · ccode · ec60b0b7
+changed: Lab guides: a slider let go close to the asked value lands on it; the next task's own row opens in view (owner 2026-12-30 "Both pass ... commit and push the fix") [MD:D91] [MD:D103]
+affects other side: nothing
+needs: nothing
+
+
 ### 2026-12-25 · ccode · records brought up to date for the night (this commit)
 changed: PROTOCOL_CHECK rules 35 to 41 are now on this branch (they existed only as an uncommitted edit in ape-studio); lessons of 2026-11-02 (Comp A) and 2026-12-25; must-do row D108 (US American English); Comp A's two notes of 2026-11-14 copied below. OTA 23 practice copies: 1.0.0 at 32a5e39e, 1.0.1 at bf0fd73c, all four fingerprints match
 affects other side: rule 41 (US American English only) applies to Comp A and Comp B text too

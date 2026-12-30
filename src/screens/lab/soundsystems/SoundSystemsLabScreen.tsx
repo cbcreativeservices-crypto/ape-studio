@@ -15,6 +15,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { SoundOnReminder } from '../../../features/lab/SoundOnReminder';
 import { BACK_HIT_SLOP } from '../../../components/backHitSlop';
 import { AccuracyNote } from '../../../components/AccuracyNote';
 import { HelpKey } from '../../../components/HelpKey';
@@ -255,6 +256,7 @@ export function SoundSystemsLabScreen() {
         </Pressable>
       </ScrollView>
       </ScreenGuideHost>
+      <SoundOnReminder introKey="soundReminderSystems" />
     </View>
   );
 }

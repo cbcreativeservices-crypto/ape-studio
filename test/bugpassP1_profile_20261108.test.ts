@@ -196,7 +196,7 @@ test('CODE-1-02: no edit is taken before the stored profile is applied', () => {
     assert.ok(at > 0, field);
     assert.match(s.slice(at - 80, at), /editable=\{hydrated\}/, `${field} is editable before the load`);
   }
-  assert.match(between(s, 'value={pub.registryName}', "setPubKey('registryName', t)"), /editable=\{hydrated\}/);
+  assert.match(between(s, 'value={pub.registryName}', "setPubKey('registryName', t)"), /editable=\{hydrated && !nameLocked\}/);
 });
 
 /* --------------------------- CODE-1-03 / -25 ----------------------------- */

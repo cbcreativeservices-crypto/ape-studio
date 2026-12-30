@@ -470,7 +470,7 @@ describe('4. wiring: every mode and the hub carry the guide key', () => {
   it('the hub: a host with regions off, the hint anchor round the header, the key after the chip', () => {
     assert.match(HUB, /<ScreenGuideHost regions=\{false\}>\s*<ScreenGuideHintAnchor>\s*<View style=\{styles\.header\}>/);
     assert.match(HUB, /<AccuracyNote compact \/>\s*<ScreenGuideKey title="SOUND SYSTEMS LAB" guide=\{SS_HUB_GUIDE\} \/>\s*<\/View>\s*<\/ScreenGuideHintAnchor>/);
-    assert.match(HUB, /<\/ScrollView>\s*<\/ScreenGuideHost>\s*<\/View>/);
+    assert.match(HUB, /<\/ScrollView>\s*<\/ScreenGuideHost>\s*<SoundOnReminder introKey="soundReminderSystems" \/>\s*<\/View>/);
   });
 });
 

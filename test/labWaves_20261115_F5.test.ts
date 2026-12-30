@@ -187,9 +187,9 @@ describe('FO-01 / FO-02 · Module 7 after the guess', () => {
 describe('PG-02 · the SOURCE tray opens on the four shapes; one MORE CONTROLS fold holds the rest', () => {
   const src = code(`${F}FoundationsPlaygroundScreen.tsx`);
   const params = src.slice(src.indexOf('const params: DockParam[] = ['), src.indexOf('return (\n    <View style={[styles.root'));
-  it('the dock is FREQ, LEVEL, SOURCE (+ PLAY): no separate FX key', () => {
+  it('the dock is SOURCE first (owner 2026-12-30), FREQ, LEVEL (+ PLAY): no separate FX key', () => {
     const ids = [...params.matchAll(/\n {6}id: '(\w+)'/g)].map((m) => m[1]);
-    assert.deepEqual(ids.filter((i) => i !== 'play'), ['freq', 'level', 'source']);
+    assert.deepEqual(ids.filter((i) => i !== 'play'), ['source', 'freq', 'level']);
     assert.doesNotMatch(params, /id: 'fx'/);
   });
   it('WAVE comes first; noise, harmonics, phase and FX sit inside MORE CONTROLS', () => {

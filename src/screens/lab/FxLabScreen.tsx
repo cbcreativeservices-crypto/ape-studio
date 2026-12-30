@@ -1218,7 +1218,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       });
     }
   }
-  // SOURCE tray last — swapping the test signal while listening IS a lesson.
+  // SOURCE goes FIRST, far left (owner 2026-12-30: "You always start with your sound source"): unshift, not push.
+  // The lane still opens on the lab's own main fader (initialParam). Swapping the signal while listening IS a lesson.
   // A CLICK's blurb ends with how to set its tempo, this lab's range, that the
   // picture keeps step, and (Gate) why the range stops early.
   const sourceOptions = sources.map((s, i) => {
@@ -1246,7 +1247,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     // screen reader say "CLICK TEMPO 45 BPM".
     const range = clickTempoRange(clickPreset, config.clickTempoMax?.bpm);
     const bpm = clampClickBpm(sources[sourceIdx].gen.clickBpm, range);
-    dockParams.push({
+    dockParams.unshift({
       kind: 'fader',
       id: 'src',
       label: 'SOURCE',
@@ -1271,7 +1272,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       },
     });
   } else {
-    dockParams.push({
+    dockParams.unshift({
       kind: 'options',
       id: 'src',
       label: 'SOURCE',

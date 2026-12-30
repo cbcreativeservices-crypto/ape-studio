@@ -276,6 +276,55 @@ export function BinauralLabScreen() {
         },
         params: [
           {
+            kind: 'group',
+            id: 'src',
+            label: 'SRC',
+            valueLabel: `${typeLabel}${sel.type === BIN_SRC.sine ? ` ${sel.freq}` : ''}`,
+            helpKey: 'source_type',
+            render: () => (
+              <View style={{ gap: 10 }}>
+                <Text style={styles.sectionHead}>SOURCE TYPE</Text>
+                <View style={styles.chipRow}>
+                  {TYPES.map((t) => (
+                    <LabChip
+                      key={t.label}
+                      label={t.label}
+                      selected={sel.type === t.v}
+                      onPress={() => updateSource(selected, { type: t.v })}
+                      onLongPress={() => openLesson('source_type')}
+                    />
+                  ))}
+                </View>
+                {/* Standing tray-blurb pattern (2026-08-31): the lab's key
+                    discrimination — tone vs noise localizability — lived only
+                    in LEARN prose. NEW COPY — owner review. */}
+                <Text style={styles.caption}>
+                  {sel.type === BIN_SRC.sine
+                    ? sel.freq <= 440
+                      ? 'Your ears place a smooth low tone only VAGUELY over headphones — but not because the timing cue is weak. In real hearing, a tone this low bends around the head and leaves almost no shadow, so timing (ITD) does most of the work, and it does it well. This lab’s simplified model still applies its level drop (to −8 dB at the side) at every frequency, so here a low tone carries a level cue too. A steady sine has no sharp starts (onsets) and only one frequency, so it sits to the left or right but seems to stay inside your head, not out in the room.'
+                      : 'The head blocks more of a higher tone, so the far ear hears it quieter, and the level difference tells you more about where it is.'
+                    : 'Broadband noise feeds BOTH cues at once: timing at the low end, shadow at the top. That makes it the easiest source to place.'}
+                </Text>
+                {sel.type === BIN_SRC.sine ? (
+                  <>
+                    <Text style={styles.sectionHead}>TONE FREQUENCY (Hz)</Text>
+                    <View style={styles.chipRow}>
+                      {TONE_FREQS.map((f) => (
+                        <LabChip
+                          key={f}
+                          label={`${f}`}
+                          selected={sel.freq === f}
+                          onPress={() => updateSource(selected, { freq: f })}
+                          onLongPress={() => openLesson('tone_freq')}
+                        />
+                      ))}
+                    </View>
+                  </>
+                ) : null}
+              </View>
+            ),
+          },
+          {
             kind: 'fader',
             id: 'az',
             label: 'AZ',
@@ -347,55 +396,6 @@ export function BinauralLabScreen() {
                     onLongPress={() => openLesson('objects')}
                   />
                 </View>
-              </View>
-            ),
-          },
-          {
-            kind: 'group',
-            id: 'src',
-            label: 'SRC',
-            valueLabel: `${typeLabel}${sel.type === BIN_SRC.sine ? ` ${sel.freq}` : ''}`,
-            helpKey: 'source_type',
-            render: () => (
-              <View style={{ gap: 10 }}>
-                <Text style={styles.sectionHead}>SOURCE TYPE</Text>
-                <View style={styles.chipRow}>
-                  {TYPES.map((t) => (
-                    <LabChip
-                      key={t.label}
-                      label={t.label}
-                      selected={sel.type === t.v}
-                      onPress={() => updateSource(selected, { type: t.v })}
-                      onLongPress={() => openLesson('source_type')}
-                    />
-                  ))}
-                </View>
-                {/* Standing tray-blurb pattern (2026-08-31): the lab's key
-                    discrimination — tone vs noise localizability — lived only
-                    in LEARN prose. NEW COPY — owner review. */}
-                <Text style={styles.caption}>
-                  {sel.type === BIN_SRC.sine
-                    ? sel.freq <= 440
-                      ? 'Your ears place a smooth low tone only VAGUELY over headphones — but not because the timing cue is weak. In real hearing, a tone this low bends around the head and leaves almost no shadow, so timing (ITD) does most of the work, and it does it well. This lab’s simplified model still applies its level drop (to −8 dB at the side) at every frequency, so here a low tone carries a level cue too. A steady sine has no sharp starts (onsets) and only one frequency, so it sits to the left or right but seems to stay inside your head, not out in the room.'
-                      : 'The head blocks more of a higher tone, so the far ear hears it quieter, and the level difference tells you more about where it is.'
-                    : 'Broadband noise feeds BOTH cues at once: timing at the low end, shadow at the top. That makes it the easiest source to place.'}
-                </Text>
-                {sel.type === BIN_SRC.sine ? (
-                  <>
-                    <Text style={styles.sectionHead}>TONE FREQUENCY (Hz)</Text>
-                    <View style={styles.chipRow}>
-                      {TONE_FREQS.map((f) => (
-                        <LabChip
-                          key={f}
-                          label={`${f}`}
-                          selected={sel.freq === f}
-                          onPress={() => updateSource(selected, { freq: f })}
-                          onLongPress={() => openLesson('tone_freq')}
-                        />
-                      ))}
-                    </View>
-                  </>
-                ) : null}
               </View>
             ),
           },

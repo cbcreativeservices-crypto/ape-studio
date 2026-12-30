@@ -268,6 +268,15 @@ export function onRegistryNameRefused(cb: NameRefusedListener): () => void {
   return () => void nameRefusedListeners.delete(cb);
 }
 
+/** Told when the server refused a change because the name is locked (first certificate earned). */
+export const REGISTRY_NAME_LOCKED =
+  'This name locked when you earned your first certificate. To correct it, email info@proaudiotrainingacademy.com.';
+const nameLockedListeners = new Set<() => void>();
+export function onRegistryNameLocked(cb: () => void): () => void {
+  nameLockedListeners.add(cb);
+  return () => void nameLockedListeners.delete(cb);
+}
+
 function queueRegistryNameSync(name: string): void {
   const trimmed = name.trim();
   if (!trimmed || trimmed === lastSyncedRegistryName) return;
@@ -277,6 +286,7 @@ function queueRegistryNameSync(name: string): void {
     void saveMyRegistryName(trimmed).then((r) => {
       if (r.ok) lastSyncedRegistryName = r.name;
       if (r.ok || r.refused) nameRefusedListeners.forEach((cb) => cb(!r.ok));
+      if (!r.ok && r.locked) nameLockedListeners.forEach((cb) => cb());
     });
   }, REGISTRY_SYNC_IDLE_MS);
 }

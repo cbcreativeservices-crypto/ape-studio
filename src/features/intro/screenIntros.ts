@@ -26,6 +26,9 @@ export type IntroKey =
   | 'awards'
   | 'enrollments' // My Enrollments Dashboard — first open (owner 2026-10-15); also from its ? menu
   | 'mixingProNote' // Mixing family (Beginning/Advanced Mixing, Mastering, Mixing Guides) — first open
+  | 'soundReminderChain' // "First lesson in audio", once in each of three labs (owner 2026-12-30; SoundOnReminder)
+  | 'soundReminderGain'
+  | 'soundReminderSystems'
   | 'introVideo'; // onboarding video, first Academy menu visit (owner 2026-10-09) — never drawn as a sheet
 
 import { useSyncExternalStore } from 'react';
@@ -265,6 +268,14 @@ export function useLabTermIntroHeld(): boolean {
   return useSyncExternalStore(subscribeLabTerm, isLabTermIntroHeld, isLabTermIntroHeld);
 }
 
+/** The owner's pick, 2026-12-30: the title and the body read as one sentence. */
+const SOUND_REMINDER = {
+  placeholder: false,
+  title: 'First lesson in audio',
+  body: 'Never assume a system is ready, or that its sound is off. Check the levels and mutes first.',
+  button: 'Got it',
+};
+
 /** `placeholder` (default true) tags an entry whose copy is not final — the
  *  overlay shows a PLACEHOLDER badge for those. Finalized copy sets it false.
  *  `button` overrides the dismiss affordance label. */
@@ -429,6 +440,9 @@ export const SCREEN_INTROS: Record<
       'Tap any collection to see what you’ve earned and what’s still ahead.',
     button: 'Tap anywhere to continue',
   },
+  soundReminderChain: SOUND_REMINDER,
+  soundReminderGain: SOUND_REMINDER,
+  soundReminderSystems: SOUND_REMINDER,
   mixingProNote: {
     // The owner's own copy, word for word (owner 2026-10-07: chose "original,
     // unchanged"; the title was added). Rendered by ProNoteSheet

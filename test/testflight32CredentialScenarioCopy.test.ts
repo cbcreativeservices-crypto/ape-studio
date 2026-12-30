@@ -43,7 +43,7 @@ test('Credential popup: no horizontal swipe pager (one credential, vertical scro
   assert.doesNotMatch(s, /import \{ DetailPager \}/, 'the pager is not imported');
   assert.doesNotMatch(s, /<DetailPager/, 'the pager is not rendered');
   assert.doesNotMatch(s, /\bhorizontal\b\s*\n?\s*pagingEnabled/);
-  assert.match(s, /\{renderPage\(credential\)\}/);
+  assert.match(s, /<StepSlide slot=\{slot\}[^\n]*current=\{credential\}/);
 });
 
 // ── 2. scenarios mid-round progress ────────────────────────────────────────

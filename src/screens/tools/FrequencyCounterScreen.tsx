@@ -889,7 +889,8 @@ function LivePitchMode({
             {/* Square key, ADVANCED / TUNER on two lines (owner 2026-10-23). */}
             <GlassButton
               label={'ADVANCED\nTUNER'}
-              tint="green"
+              // Lit gold (owner 2026-12-30: "needs more visual attention and emphasis").
+              lit
               height={ADV_KEY}
               fontSize={12}
               onPress={() =>

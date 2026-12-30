@@ -377,6 +377,7 @@ export function WaveformModule(p: MeterModuleProps) {
   ];
 
   const params: DockParam[] = [
+    signalParam(signal, setSignal, WAVEFORM_SIGNALS, p.help, WAVEFORM_HELP, 'waveform_read'),
     {
       kind: 'fader',
       id: 'gain',
@@ -398,7 +399,6 @@ export function WaveformModule(p: MeterModuleProps) {
       format: () => `${dcOff >= 0 ? '+' : ''}${(dcOff * 100).toFixed(0)} %`,
       helpKey: 'dc_offset',
     },
-    signalParam(signal, setSignal, WAVEFORM_SIGNALS, p.help, WAVEFORM_HELP, 'waveform_read'),
     { kind: 'toggle', id: 'inv', label: 'Ø POL', value: invert, onToggle: () => setInvert(!invert), helpKey: 'waveform_read' },
     { kind: 'action', id: 'dc0', label: 'DC→0', onPress: () => setDcOff(0) },
   ];
@@ -547,6 +547,7 @@ export function PeakModule(p: MeterModuleProps) {
   ];
 
   const params: DockParam[] = [
+    signalParam(signal, setSignal, PEAK_SIGNALS, p.help, PEAK_HELP, 'peak_meter'),
     {
       kind: 'fader',
       id: 'gain',
@@ -559,7 +560,6 @@ export function PeakModule(p: MeterModuleProps) {
       tint: levelColor((gainDb + 12) / 30),
       helpKey: 'peak_hold',
     },
-    signalParam(signal, setSignal, PEAK_SIGNALS, p.help, PEAK_HELP, 'peak_meter'),
     // Reset the peak-hold latch (was a tap on the PK HOLD bezel cell — owner
     // rule 2026-10-10: the bezel is read-only; controls dock).
     { kind: 'action', id: 'pkreset', label: 'RESET HOLD', onPress: () => setPeakHold(rawPeakDb) },
@@ -693,6 +693,7 @@ export function VuModule(p: MeterModuleProps) {
   ];
 
   const params: DockParam[] = [
+    signalParam(signal, setSignal, VU_SIGNALS, p.help, VU_HELP, 'vu_meter'),
     {
       kind: 'fader',
       id: 'gain',
@@ -705,7 +706,6 @@ export function VuModule(p: MeterModuleProps) {
       tint: levelColor((gainDb + 12) / 24),
       helpKey: 'ballistics',
     },
-    signalParam(signal, setSignal, VU_SIGNALS, p.help, VU_HELP, 'vu_meter'),
   ];
 
   return (

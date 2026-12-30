@@ -86,8 +86,12 @@ export function GlassButton({
   fontSize = 16,
   maxFontSizeMultiplier,
   icon,
+  lit = false,
 }: {
   label: string;
+  /** The whole key is lit gold with dark lettering: the ONE key on a screen that must be found first (owner
+   *  2026-12-30: ADVANCED TUNER, and the SPL Meter's DIGITAL). `tint` is ignored. */
+  lit?: boolean;
   /** Optional mark drawn left of the label (onboarding landing, owner 2026-10-09). */
   icon?: ReactNode;
   onPress?: () => void;
@@ -131,6 +135,7 @@ export function GlassButton({
       <Animated.View
         style={[
           styles.rim,
+          lit && styles.rimLit,
           // minHeight, not height (2026-09-11 layout pass): the cap is a FIXED
           // size at the design text size, but `glass` clips (overflow:'hidden')
           // and the label has no numberOfLines — so at a large OS text size a
@@ -145,7 +150,11 @@ export function GlassButton({
         ]}
       >
         <LinearGradient
-          colors={pressed ? ['#232327', '#131316', '#0a0a0c'] : ['#3d3d44', '#1c1c21', '#0e0e11']}
+          colors={
+            lit
+              ? pressed ? ['#c98f1c', '#b57d10', '#8f6109'] : ['#ffd873', '#ffbe2e', '#e39a0c']
+              : pressed ? ['#232327', '#131316', '#0a0a0c'] : ['#3d3d44', '#1c1c21', '#0e0e11']
+          }
           locations={[0, 0.55, 1]}
           style={styles.glass}
         >
@@ -164,6 +173,7 @@ export function GlassButton({
                 textShadowColor: pressed ? t.pressedGlow : t.glow,
                 textShadowRadius: pressed ? 4 : 9,
               },
+              lit && styles.labelLit,
             ]}
           >
             {label}
@@ -200,6 +210,14 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
   },
+  rimLit: {
+    backgroundColor: '#ffe3a0',
+    shadowColor: '#ffb400',
+    shadowOpacity: 0.85,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  labelLit: { color: '#1a1206', textShadowColor: 'transparent', textShadowRadius: 0 },
   rimPressed: {
     // Depressed key sits lower in its seat — shorter drop shadow.
     shadowRadius: 1.5,

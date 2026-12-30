@@ -221,7 +221,7 @@ describe('7. the guide ends with a conclusion', () => {
     assert.equal(F.walkItemLabel({ kind: 'free' } as never), 'GUIDE COMPLETE');
   });
   it('it says where to go next, after the walk’s own closing line', () => {
-    assert.match(HOST, /<Text style=\{styles\.doText\}>\{freePlay\}<\/Text>\s*\{endNext \? <Text style=\{styles\.doText\}>\{endNext\}<\/Text> : null\}/);
+    assert.match(HOST, /\{skippedAny \? null : <Text style=\{styles\.doText\}>\{freePlay\}<\/Text>\}\s*\{endNext \? <Text style=\{styles\.doText\}>\{endNext\}<\/Text> : null\}/);
     assert.equal(walk.freePlay, 'You’ve tried every control. Play freely.', 'the owner’s line stays');
     assert.equal(walk.endNext, 'Next: the CHECK tab has four questions on what you learned.');
     assert.equal((LAB_LESSONS.compression.steps ?? []).length, 6);

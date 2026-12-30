@@ -261,7 +261,7 @@ describe('4. wiring', () => {
     assert.match(HOME, /import \{ GAIN_END_GUIDE, GAIN_HOME_GUIDE \} from '\.\/gainScreenGuides';/);
     assert.match(HOME, /<View style=\{\[styles\.root, \{ paddingTop: insets\.top \+ 10 \}\]\}>(\s*\{\})*\s*<ScreenGuideHost regions=\{false\} resetKey=\{ending \? 'end' : 'list'\}>/);
     assert.match(HOME, /<LabHeader[\s\S]*?guide=\{ending \? GAIN_END_GUIDE : GAIN_HOME_GUIDE\}/);
-    assert.match(HOME, /<\/ScreenGuideHost>\s*<\/View>\s*\);\s*\}/);
+    assert.match(HOME, /<\/ScreenGuideHost>\s*<SoundOnReminder introKey="soundReminderGain" \/>\s*<\/View>\s*\);\s*\}/);
   });
   it('module: the per-module guide by GainModuleId, inside a host with Rack Unit regions, reset per module', () => {
     assert.match(MOD, /import \{ GAIN_END_GUIDE, GAIN_SCREEN_GUIDES \} from '\.\/gainScreenGuides';/);

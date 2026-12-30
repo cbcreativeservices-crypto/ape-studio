@@ -1334,6 +1334,21 @@ export function WalkthroughHost({
     confirmDialog(WALK_TEXT.skipTitle, SCREEN_INTRO_WALK_NOTE, WALK_TEXT.skipYes, () => end('skipped'), { cancelText: WALK_TEXT.skipNo });
   };
 
+  // SKIP PASSES THIS CARD ONLY (owner 2026-12-30: "Skip only allows skip full guide, not just that task/step <- fix").
+  // ✕ is the way out of the whole guide, and it still asks. On a DONE card SKIP goes to the next task, as NEXT TASK ›
+  // does, so a step is never passed before its own card was seen. The opening card has no step: SKIP asks, as ✕ does.
+  const skipCard = () => {
+    const r = runnerRef.current;
+    if (!r || view.kind === 'intro' || view.kind === 'free') {
+      skip();
+      return;
+    }
+    if (view.kind === 'do') {
+      if (!r.dropNotice()) r.skipStep();
+    } else r.next();
+    bump();
+  };
+
   const body = (
     <WalkCard
       cardRef={cardRef}
@@ -1357,6 +1372,7 @@ export function WalkthroughHost({
       }}
       nextLocked={tourNextLocked}
       doneGreen={motionOk ? flashOn : true}
+      skippedAny={runnerRef.current?.skippedAny() ?? false}
       allDone={view.kind === 'free' && (view.notice ? view.notice.done : listenDoneRef.current)}
       showNext={showNext}
       compact={slot?.compact === true}
@@ -1373,6 +1389,7 @@ export function WalkthroughHost({
         bump();
       }}
       onSkip={skip}
+      onSkipCard={skipCard}
       onDone={() => end('done')}
       maxHeight={slot?.maxHeight}
       expanded={expanded}
@@ -1688,6 +1705,7 @@ function WalkCard({
   onNext,
   onBack,
   onSkip,
+  onSkipCard = onSkip,
   onDone,
   maxHeight,
   onHeight,
@@ -1702,7 +1720,8 @@ function WalkCard({
   onRevealNext,
   onDropNotice,
   doneGreen = false,
-  allDone: allDoneProp = false,
+  allDone: lastDone = false,
+  skippedAny = false,
   expanded = false,
   onToggleMore,
   noticeBeside = false,
@@ -1714,6 +1733,9 @@ function WalkCard({
   onToggleMore?: () => void;
   /** Free play reached with the last task done (segue.ts): "✓ ALL TASKS DONE". */
   allDone?: boolean;
+  /** A step was skipped (flow.ts): the end card claims neither "ALL TASKS DONE" nor its `freePlay` line, which
+   *  says every control was tried (owner 2026-12-30: "Leave the line out"). */
+  skippedAny?: boolean;
   /** DONE (segue.ts): the green border — a brief flash, or steady with motion off. */
   doneGreen?: boolean;
   /** The DO as it may be said now (requires.ts stepDoNow): preconditions and keep hints first. */
@@ -1754,11 +1776,15 @@ function WalkCard({
   onSkipStep: () => void;
   onNext: () => void;
   onBack: () => void;
+  /** Out of the whole guide (✕), after asking. */
   onSkip: () => void;
+  /** SKIP: past this card only. Without it (the opening card) SKIP does what ✕ does. */
+  onSkipCard?: () => void;
   onDone: () => void;
   maxHeight?: number;
   onHeight: (h: number, fixedH: number, compact: boolean) => void;
 }) {
+  const allDoneProp = lastDone && !skippedAny;
   const head =
     view.kind === 'intro'
       ? title
@@ -1768,7 +1794,7 @@ function WalkCard({
           ? allDoneProp
             ? SEGUE_TEXT.allDone
             : view.notice
-              ? walkStepLabel(view.notice.n, 'passed')
+              ? walkStepLabel(view.notice.n, view.notice.done ? 'done' : 'passed')
               : WALK_TEXT.freePlay
           : view.kind === 'listen'
             ? walkStepLabel(view.n, view.done ? 'done' : 'passed')
@@ -1977,7 +2003,7 @@ function WalkCard({
           {doNow?.lead.length ? `${doNow.lead.join(' ')} ` : ''}
           {doNow?.text ?? view.step.do}
         </Text>
-        <Pressable onPress={onSkip} hitSlop={10} style={styles.closeX} accessibilityRole="button" accessibilityLabel="Skip the guide">
+        <Pressable onPress={onSkip} hitSlop={10} style={styles.closeX} accessibilityRole="button" accessibilityLabel="Close the guide">
           <Text style={styles.closeXText}>✕</Text>
         </Pressable>
       </View>
@@ -1991,10 +2017,10 @@ function WalkCard({
           {head}
         </Text>
         {view.kind === 'listen' ? <Text style={styles.soundTag}>{WALK_TEXT.needsSound}</Text> : null}
-        {/* SKIP on every card (ends the guide, everything bright) and ✕, the
-            same: up here, so the card stays short on a small phone. */}
+        {/* SKIP on every card (past this card only, owner 2026-12-30) and ✕ (out
+            of the guide): up here, so the card stays short on a small phone. */}
         {view.kind === 'free' ? null : (
-          <Pressable onPress={onSkip} hitSlop={8} style={styles.skipBtn} accessibilityRole="button" accessibilityLabel="Skip the guide">
+          <Pressable onPress={onSkipCard} hitSlop={8} style={styles.skipBtn} accessibilityRole="button" accessibilityLabel={view.kind === 'intro' ? 'Skip the guide' : view.kind === 'tour' ? 'Skip this card' : 'Skip this step'}>
             <Text style={styles.skipText}>{WALK_TEXT.skip}</Text>
           </Pressable>
         )}
@@ -2116,7 +2142,7 @@ function WalkCard({
         {view.kind === 'free' ? (
           <View style={[styles.part, view.notice ? styles.nextDo : null]}>
             {view.notice || allDone ? <Text style={[styles.label, styles.labelDone]}>{SEGUE_TEXT.freePlay}</Text> : null}
-            <Text style={styles.doText}>{freePlay}</Text>
+            {skippedAny ? null : <Text style={styles.doText}>{freePlay}</Text>}
             {endNext ? <Text style={styles.doText}>{endNext}</Text> : null}
             {/* Names GUIDE ME (owner 2026-11-29): run it again from the big button or the ⓘ. */}
             <Text style={styles.note}>{SCREEN_INTRO_WALK_NOTE}</Text>

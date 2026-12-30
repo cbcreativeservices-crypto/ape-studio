@@ -29,15 +29,17 @@
  * ── THE COPY ─────────────────────────────────────────────────────────────────
  *
  * Every rule below is stated from the code that enforces it, not from memory:
- * the 602-second limit and the `focus_loss_count >= 2` void with a 15-minute
+ * the 902-second limit (the server's; 15 minutes since 2026-12-30) and the `focus_loss_count >= 2` void with a 15-minute
  * lockout are in `features/finalExam/api.ts`; the two-second grace and the
  * first-switch warning are in `FinalExamScreen`; the wipe-on-leave is
  * `confirmExit`. If one of those changes, this text is wrong and must change
  * with it.
  */
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { fetchMyRegistryName, fetchRegistryNameLock } from '../../features/profile/api';
 import { colors, fonts } from '../../theme/tokens';
 import { CERTIFICATE_REQUIRES_EXAM, readTenureState, type TenureState } from '../../features/finalExam/tenure';
 import { readingColumn } from '../../theme/readingColumn';
@@ -56,6 +58,23 @@ export function ExamBriefing({
   // so the screen is correct from its first frame and only ever gets MORE
   // specific. It never has to take a claim back.
   const [tenure, setTenure] = useState<TenureState>('unknown');
+  // CHECK YOUR NAME (owner 2026-12-30: "Lock, with a check first"). `name`: undefined = still reading,
+  // false = could not be read, null = none saved. The lock is mentioned only when the server says it has one.
+  const [name, setName] = useState<string | null | false | undefined>(undefined);
+  const [lock, setLock] = useState<'open' | 'locked' | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      void fetchMyRegistryName().then(
+        (n) => alive && setName(n),
+        () => alive && setName(false),
+      );
+      void fetchRegistryNameLock().then((l) => alive && setLock(l));
+      return () => {
+        alive = false;
+      };
+    }, []),
+  );
 
   useEffect(() => {
     /**
@@ -140,6 +159,28 @@ export function ExamBriefing({
           title="You need a connection to start."
           body="The exam cannot begin offline. If you lose your connection mid-exam your answers are kept and submitted when you reconnect, with your real finish time."
         />
+
+        <Text style={styles.h}>THE NAME ON YOUR CERTIFICATE</Text>
+        <View style={styles.tenureCard}>
+          {name ? <Text style={styles.certName}>{name}</Text> : null}
+          <Text style={styles.tenureBody}>
+            {name === undefined
+              ? 'Reading your saved name…'
+              : name === false
+                ? 'Your saved name could not be read just now. Check it in your Profile before you begin.'
+                : name === null
+                  ? 'You have not saved a name yet. Without one, your certificate says “Academy Member”.'
+                  : lock === 'locked'
+                    ? 'This is the name that prints on your certificate. It locked when you earned your first one. To correct it, email info@proaudiotrainingacademy.com.'
+                    : 'This is the name that will print on your certificate. Check the spelling.'}
+          </Text>
+          {name !== undefined && lock !== 'locked' ? (
+            <Text style={styles.tenureWarn}>
+              {lock === 'open' && name ? 'When you earn your first certificate, this name locks. After that, only we can change it. ' : ''}
+              {name ? 'To change it now' : 'To add or check your name'}, press NOT YET, then open Profile and PUBLIC PROFILE.
+            </Text>
+          ) : null}
+        </View>
 
         {/* ── When the certificate is issued ──────────────────────────────
             ⛔ THE HEADING IS INSIDE THE CONDITIONAL. It used to sit outside
@@ -287,6 +328,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,192,74,0.07)',
     gap: 8,
   },
+  certName: { fontFamily: fonts.oswaldSemiBold, fontSize: 19, lineHeight: 26, color: colors.textPrimary },
   tenureHead: { fontFamily: fonts.oswaldSemiBold, fontSize: 12, letterSpacing: 1, color: '#ffc04a' },
   tenureBody: { fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 20, color: colors.textSecondary },
   tenureWarn: { fontFamily: fonts.barlowMedium, fontSize: 13.5, lineHeight: 20, color: '#ffc04a' },

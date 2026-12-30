@@ -98,6 +98,15 @@ export function PTwoMic({ lesson, art, answers, onAnswered, onInteractive, inter
   }, [flips, moved, interactiveDone, onInteractive]);
 
   const params: DockParam[] = [
+    {
+      kind: 'options',
+      id: 'source',
+      label: 'SOURCE',
+      valueLabel: (regions.find((r) => r.id === srcId)?.label ?? '').replace(/^the /, '').toUpperCase().slice(0, 10),
+      selectedId: srcId,
+      onSelect: setSrcId,
+      options: regions.map((r) => ({ id: r.id, label: r.label, blurb: `${r.note} The paths are drawn as if all of this source’s sound came from one point.` })),
+    },
     ...placementParams({ rig, slot, posAxis, setPosAxis, aimAxis, setAimAxis }),
     { kind: 'toggle', id: 'mic', label: `EDIT MIC ${slot}`, labelLines: 2, value: slot === 'B', onToggle: () => setSlot((s) => (s === 'A' ? 'B' : 'A')) },
     // A value key, not a toggle: beside a toggle's LED this five-key dock has
@@ -123,15 +132,6 @@ export function PTwoMic({ lesson, art, answers, onAnswered, onInteractive, inter
         { id: 'normal', label: '+ NORMAL', blurb: 'Mic B’s signal passes through unchanged.' },
         { id: 'inverted', label: '− INVERTED', blurb: 'Mic B’s signal is turned upside down. Δt does not change.' },
       ],
-    },
-    {
-      kind: 'options',
-      id: 'source',
-      label: 'SOURCE',
-      valueLabel: (regions.find((r) => r.id === srcId)?.label ?? '').replace(/^the /, '').toUpperCase().slice(0, 10),
-      selectedId: srcId,
-      onSelect: setSrcId,
-      options: regions.map((r) => ({ id: r.id, label: r.label, blurb: `${r.note} The paths are drawn as if all of this source’s sound came from one point.` })),
     },
   ];
   // Δd and Δt are B MINUS A (twoMic.ts: Δd = |S − B| − |S − A|), signed, so

@@ -154,7 +154,7 @@ export function FinalExamScreen({ navigation, route }: Props) {
   const [startErrorCode, setStartErrorCode] = useState<ExamStartError | null>(null);
   const [startNonce, setStartNonce] = useState(0);
   const [qIdx, setQIdx] = useState(0);
-  const [msLeft, setMsLeft] = useState<number>(600_000);
+  const [msLeft, setMsLeft] = useState<number>(900_000);
   /** Latch so the one-minute warning is announced once, not every 250 ms tick. */
   const minuteWarnedRef = useRef(false);
   // Selection is tracked by OPTION INDEX, never by the value string (C1): two

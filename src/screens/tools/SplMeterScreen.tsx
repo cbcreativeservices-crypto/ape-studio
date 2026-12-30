@@ -102,6 +102,10 @@ const responseLabel = (r: ResponseMode) => (r === 'fast' ? 'FAST' : r === 'slow'
  *  refreshes every 2 s (owner 2026-08-17). */
 const AVG5_WINDOW_MS = 5000;
 const AVG5_REFRESH_MS = 2000;
+/** SLOW: the engine's reading is a true 1-second average, but printed 20 times a second its last digit never
+ *  rested, so SLOW looked like FAST (owner 2026-12-30: "not showing slow averaging"). The NUMBER now changes
+ *  once a second; the needle and the LED still move with every frame. */
+const SLOW_REFRESH_MS = 1000;
 /** No native frame for this long while "running" ⇒ the readouts are stale and
  *  must go dark rather than keep showing the last value (no-fake-meters). */
 const STALE_FRAME_MS = 750;
@@ -1139,6 +1143,8 @@ export function SplMeterScreen({ navigation }: Props) {
   const avg5Ref = useRef(NaN);
   const lastAvg5PushRef = useRef(0);
   const [avg5Db, setAvg5Db] = useState<number>(NaN);
+  const lastSlowPushRef = useRef(0);
+  const [slowDb, setSlowDb] = useState<number>(NaN);
   // The critical loop: while running, read the native meter frame DIRECTLY (a
   // synchronous JSI call — the native analysis thread refreshes it every ~50 ms)
   // every animation frame and push it straight into the SharedValues. This keeps
@@ -1221,6 +1227,10 @@ export function SplMeterScreen({ navigation }: Props) {
       // Feed the true 5 s ring with the current weighting's FAST power; drop
       // samples older than the window. The displayed average refreshes only
       // every 2 s (owner 2026-08-17) — no faster.
+      if (now - lastSlowPushRef.current >= SLOW_REFRESH_MS) {
+        lastSlowPushRef.current = now;
+        setSlowDb(selectedLevelDb(m, w, 'slow'));
+      }
       const wf = w === 'A' ? m.aFastDb : w === 'C' ? m.cFastDb : m.zFastDb;
       if (Number.isFinite(wf)) {
         const ring = avg5RingRef.current;
@@ -1255,6 +1265,8 @@ export function SplMeterScreen({ navigation }: Props) {
       avg5Ref.current = NaN;
       lastAvg5PushRef.current = 0;
       setAvg5Db(NaN);
+      lastSlowPushRef.current = 0;
+      setSlowDb(NaN);
       // Forget the last live frame's time (toddler pass 2026-09-30): kept
       // across STOP→START, the first not-yet-live frames of the NEXT session
       // measured their gap from the OLD session's last frame, so every
@@ -1275,6 +1287,9 @@ export function SplMeterScreen({ navigation }: Props) {
     avg5Ref.current = NaN;
     lastAvg5PushRef.current = 0;
     setAvg5Db(NaN);
+    // The other weighting's number must not stand under the new unit.
+    lastSlowPushRef.current = 0;
+    setSlowDb(NaN);
   }, [weighting]);
 
   // AUTO range recompute — reads the smoothed EMA a few times a second and parks
@@ -1336,6 +1351,7 @@ export function SplMeterScreen({ navigation }: Props) {
   const levelNow = (m: MeterFrame | null): number | null => {
     if (!m) return null;
     if (response === 'avg5') return Number.isFinite(avg5Db) ? avg5Db : null;
+    if (response === 'slow') return Number.isFinite(slowDb) ? slowDb : null;
     return selectedLevelDb(m, weighting, response);
   };
   // Live SPL number for the CENTER of the circle gauge — the ESTIMATED dB SPL
@@ -1893,14 +1909,10 @@ export function SplMeterScreen({ navigation }: Props) {
             </Pressable>
             <Text style={styles.vuModalTitle}>SPL METER HOME</Text>
             <View style={{ flex: 1 }} />
-            <Pressable
-              style={styles.homeNavBtn}
-              onPress={() => setView('digital')}
-              accessibilityRole="button"
-              accessibilityLabel="Open the digital readout"
-            >
-              <Text style={styles.homeNavText}>DIGITAL ›</Text>
-            </Pressable>
+            {/* Lit gold (owner 2026-12-30: "need more visual attention"). */}
+            <View style={styles.homeNavBtn}>
+              <GlassButton lit label="DIGITAL ›" height={44} fontSize={15} onPress={() => setView('digital')} />
+            </View>
           </View>
           <ScrollView contentContainerStyle={[styles.vuScroll, { paddingBottom: 40 + insets.bottom }]}>
             <EngineGate state={state} lastError={lastError} onRetry={start} noSignal={noSignal} />
@@ -2986,16 +2998,7 @@ const styles = StyleSheet.create({
   vuClose: { fontFamily: fonts.oswaldSemiBold, fontSize: 22, color: colors.textSecondary, padding: 4 },
   vuScroll: { padding: 16, paddingBottom: 40, gap: 14, alignItems: 'stretch' },
   // SPL Meter HOME nav buttons (→ digital readout, → full VU).
-  homeNavBtn: {
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#26262c',
-    backgroundColor: '#131316',
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    marginLeft: 8,
-  },
-  homeNavText: { fontFamily: fonts.oswaldSemiBold, fontSize: 11, letterSpacing: 0.8, color: colors.textSecondary },
+  homeNavBtn: { width: 112, marginLeft: 8 },
   // Full VU overlay — absolute-fill inside the home (not a second modal).
   ledFsRoot: {
     position: 'absolute',

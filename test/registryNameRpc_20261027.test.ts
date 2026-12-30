@@ -24,7 +24,7 @@ describe('R7 · certificate name goes through set_registry_name', () => {
 
   it('saved only when the server returns the stored name; community_rules = refused', () => {
     assert.match(body, /typeof data === 'string' && data \? \{ ok: true, name: data \}/);
-    assert.match(body, /refused: \(error\.message \?\? ''\)\.toLowerCase\(\)\.includes\('community_rules'\)/);
+    assert.match(body, /const m = \(error\.message \?\? ''\)\.toLowerCase\(\);\s*return \{ ok: false, refused: m\.includes\('community_rules'\)/);
   });
 
   it('the sync tells listeners about a refusal, and only a refusal or a save', () => {
@@ -36,7 +36,7 @@ describe('R7 · certificate name goes through set_registry_name', () => {
   it('Profile shows the refusal under the field and clears it on edit', () => {
     const s = code('src/screens/profile/ProfileScreen.tsx');
     assert.match(s, /useEffect\(\(\) => onRegistryNameRefused\(setNameRefused\), \[\]\);/);
-    assert.match(s, /\{nameRefused \? \(\s*<Text style=\{styles\.fieldError\}>\{REGISTRY_NAME_REFUSED\}<\/Text>/);
+    assert.match(s, /\) : nameRefused \? \(\s*<Text style=\{styles\.fieldError\}>\{REGISTRY_NAME_REFUSED\}<\/Text>/);
     assert.match(s, /setNameRefused\(false\);\s*setPubKey\('registryName', t\);/);
   });
 

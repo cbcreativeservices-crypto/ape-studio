@@ -413,7 +413,18 @@ export async function setRegistryListing(input: {
 /** What the server did with a certificate-name save. `refused` = the
  *  community-rules filter said no (retrying the same text fails the same way);
  *  `failed` = anything else (guest, offline, too long) — keep the local copy. */
-export type RegistryNameSave = { ok: true; name: string } | { ok: false; refused: boolean };
+export type RegistryNameSave = { ok: true; name: string } | { ok: false; refused: boolean; locked?: boolean };
+
+/** The certificate name locks with the first certificate (owner 2026-12-30). The SERVER decides (`set_registry_name`
+ *  refuses, this only asks): null = no answer (offline, guest, or a server without the lock), so claim nothing. */
+export async function fetchRegistryNameLock(): Promise<'open' | 'locked' | null> {
+  try {
+    const { data, error } = await supabase.rpc('my_registry_name_lock');
+    return !error && (data === 'open' || data === 'locked') ? data : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Persist the registry name to the server through `set_registry_name` (must-do
@@ -427,7 +438,10 @@ export type RegistryNameSave = { ok: true; name: string } | { ok: false; refused
 export async function saveMyRegistryName(name: string): Promise<RegistryNameSave> {
   try {
     const { data, error } = await supabase.rpc('set_registry_name', { p_name: name.trim() });
-    if (error) return { ok: false, refused: (error.message ?? '').toLowerCase().includes('community_rules') };
+    if (error) {
+      const m = (error.message ?? '').toLowerCase();
+      return { ok: false, refused: m.includes('community_rules'), ...(m.includes('registry_name_locked') ? { locked: true } : {}) };
+    }
     return typeof data === 'string' && data ? { ok: true, name: data } : { ok: false, refused: false };
   } catch {
     return { ok: false, refused: false };

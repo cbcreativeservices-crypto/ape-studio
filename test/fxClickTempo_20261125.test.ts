@@ -388,7 +388,7 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     assert.match(k, /home: clickTempoPos\(clickPreset, range\),/);
     assert.match(k, /steps: clickTempoSteps\(range\),/);
     assert.match(k, /chooser: \{\s*title: 'SOURCE',\s*options: sourceOptions,\s*selectedId: String\(sourceIdx\),\s*onSelect: \(id\) => pickSource\(Number\(id\)\),\s*sticky: true,/);
-    assert.match(k, /\} else \{\s*dockParams\.push\(\{\s*kind: 'options',\s*id: 'src',\s*label: 'SOURCE',\s*valueLabel: sources\[sourceIdx\]\.short \?\? sources\[sourceIdx\]\.label,/);
+    assert.match(k, /\} else \{\s*dockParams\.unshift\(\{\s*kind: 'options',\s*id: 'src',\s*label: 'SOURCE',\s*valueLabel: sources\[sourceIdx\]\.short \?\? sources\[sourceIdx\]\.label,/);
     assert.match(code('src/screens/lab/rack/RackUnit.tsx'), /if \(chooserTray\) setBoundId\(chooserTray\.id\);/);
     // Owner 2026-11-28: picking CLICK hands the lane to TEMPO at once — from
     // another source (the fader appears: autoBind) and on a re-pick (bindOnPick).

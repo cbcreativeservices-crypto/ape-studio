@@ -413,32 +413,6 @@ export function FoundationsPlaygroundScreen() {
 
   const params: DockParam[] = [
     {
-      kind: 'fader',
-      id: 'freq',
-      label: 'FREQ',
-      value: freq01,
-      onChange: setFreq01,
-      format: () => `${freq} Hz`,
-      // SH-64 (owner 2026-11-15, "build waves 1 thru 3", D62): noise and the sweeps
-      // ignore FREQ, so it greys out with its reason instead of looking live.
-      locked: source === 'wave' ? undefined : 'noise and sweeps have no single pitch: pick a wave shape',
-      helpKey: 'frequency',
-    },
-    {
-      kind: 'fader',
-      id: 'level',
-      label: 'LEVEL',
-      level: true,
-      value: lvl01,
-      onChange: setLvl01,
-      format: () => `${levelDb} dBFS`,
-      formatShort: () => `${levelDb} dB`,
-      // No frame tint: beside the genuinely BOUND key it read as a second
-      // selected state (design pass 2026-08-31). The amplitude ramp still
-      // carries the value on the bezel cell and the meter bar.
-      helpKey: 'amplitude',
-    },
-    {
       kind: 'group',
       id: 'source',
       label: 'SOURCE',
@@ -587,6 +561,32 @@ export function FoundationsPlaygroundScreen() {
           </CollapsibleSection>
         </View>
       ),
+    },
+    {
+      kind: 'fader',
+      id: 'freq',
+      label: 'FREQ',
+      value: freq01,
+      onChange: setFreq01,
+      format: () => `${freq} Hz`,
+      // SH-64 (owner 2026-11-15, "build waves 1 thru 3", D62): noise and the sweeps
+      // ignore FREQ, so it greys out with its reason instead of looking live.
+      locked: source === 'wave' ? undefined : 'noise and sweeps have no single pitch: pick a wave shape',
+      helpKey: 'frequency',
+    },
+    {
+      kind: 'fader',
+      id: 'level',
+      label: 'LEVEL',
+      level: true,
+      value: lvl01,
+      onChange: setLvl01,
+      format: () => `${levelDb} dBFS`,
+      formatShort: () => `${levelDb} dB`,
+      // No frame tint: beside the genuinely BOUND key it read as a second
+      // selected state (design pass 2026-08-31). The amplitude ramp still
+      // carries the value on the bezel cell and the meter bar.
+      helpKey: 'amplitude',
     },
     ...(engineReady
       ? [

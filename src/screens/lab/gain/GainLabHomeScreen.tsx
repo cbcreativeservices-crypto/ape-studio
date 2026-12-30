@@ -5,6 +5,7 @@
  * overloading one stage or starving the next. Mirrors the EQ Lab home.
  */
 import { useState } from 'react';
+import { SoundOnReminder } from '../../../features/lab/SoundOnReminder';
 import { useLabClearedUnits, useLabCompletionUnreadable } from '../../../features/lab/labCompletion';
 import { ProgressUnreadableNote } from '../kit/ProgressUnreadableNote';
 import { LabHeader } from '../kit/LabNavBar';
@@ -146,6 +147,7 @@ export function GainLabHomeScreen() {
       </ScrollView>
       )}
       </ScreenGuideHost>
+      <SoundOnReminder introKey="soundReminderGain" />
     </View>
   );
 }

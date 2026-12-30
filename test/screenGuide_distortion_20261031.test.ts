@@ -195,7 +195,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.match(DIST, /sources: \[srcSine\(220\), SRC_SINE_5K, SRC_PINK\],/);
     assert.deepEqual([...DIST.matchAll(/^\s{6}label: '([^']+)', (?:short: '[^']+', )?paramId:/gm)].map((m) => m[1]), ['DRIVE', 'TYPE', 'OVERSAMPLING', 'MIX']);
     assert.deepEqual([...DIST.matchAll(/\{ k: '([A-Z ]+)', paramId:/g)].map((m) => m[1]), ['TYPE', 'DRIVE', 'MIX']);
-    // the SOURCE key is the last dock key on every FX lab
+    // the SOURCE key is the first dock key on every FX lab (owner 2026-12-30)
     assert.match(FXSCREEN, /id: 'src',\s*label: 'SOURCE',/);
     // the flow display always draws a sine; the source only switches its IN
     // note (2026-10-31: the note had said "−20 dBFS sine" with PINK playing)

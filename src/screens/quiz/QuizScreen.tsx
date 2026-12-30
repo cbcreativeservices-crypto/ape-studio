@@ -119,7 +119,7 @@ export function QuizScreen({ navigation, route }: Props) {
   const [startErrorCode, setStartErrorCode] = useState<QuizStartError | null>(null);
   const [startNonce, setStartNonce] = useState(0);
   const [qIdx, setQIdx] = useState(0);
-  const [msLeft, setMsLeft] = useState<number>(600_000);
+  const [msLeft, setMsLeft] = useState<number>(900_000);
   // Selection is tracked by OPTION INDEX, never by the value string (C1): two
   // options with the same display text must remain independently selectable.
   const [selIdx, setSelIdx] = useState<number | null>(null); // mc/fill transient highlight

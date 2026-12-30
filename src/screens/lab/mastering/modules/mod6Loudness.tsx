@@ -171,9 +171,9 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
               { k: 'FACE', v: meterKind === 'peak' ? 'PEAK' : 'LUFS' },
             ],
             params: [
+              flipFader({ id: 'sig', label: 'SIGNAL', items: METER_SIGNALS, selectedId: signal, onSelect: (id) => setSignal(id as SignalKey), name: (s) => s.name, blurb: (s) => s.blurb, title: 'TEACHING SIGNAL', sticky: true }),
               faderParam({ id: 'gain', label: 'GAIN', value: meterGain, min: -12, max: 6, step: 0.5, format: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)} dB`, onChange: setMeterGain, home: 0, level: true }),
               optionsParam({ id: 'meter', label: 'FACE', value: meterKind, options: METER_KINDS.map((k) => ({ key: k.key, label: k.label, short: k.short, blurb: k.blurb })), onChange: setMeterKind }),
-              flipFader({ id: 'sig', label: 'SIGNAL', items: METER_SIGNALS, selectedId: signal, onSelect: (id) => setSignal(id as SignalKey), name: (s) => s.name, blurb: (s) => s.blurb, title: 'TEACHING SIGNAL', sticky: true }),
             ],
             initialParam: 'gain',
           },

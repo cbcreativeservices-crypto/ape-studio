@@ -63,6 +63,9 @@ export type WalkRunner = {
   back: () => void;
   /** "Skip this step ›" (H9): on to the next step's DO, nothing marked. */
   skipStep: () => void;
+  /** A step was skipped and never done after (owner 2026-12-30): the end card then leaves out "You’ve tried every
+   *  control", which would not be true. Going back and doing the step clears it. */
+  skippedAny: () => boolean;
   /** The Guide me list: start at this item. */
   jump: (at: number) => void;
   /** The item index reached (what the store saves). */
@@ -124,6 +127,9 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
   let pending = false;
   /** The DO showing was reached forward (a step done, NEXT): see doneOnArrival. */
   let forward = false;
+  /** Steps skipped, and steps passed the ordinary way (by item index): see skippedAny. */
+  const skipped = new Set<number>();
+  const taken = new Set<number>();
 
   const arm = () => {
     const it = items[at];
@@ -143,6 +149,7 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
   const done = (really = true) => {
     const it = stepAt(at);
     if (!it) return;
+    taken.add(at);
     noticeDone = really;
     if (it.step.needsSound) {
       noticeOf = at;
@@ -225,11 +232,15 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
     },
     skipStep: () => {
       if (items[at].kind !== 'step') return;
+      // `pending`: the step is done, its card just has not changed yet.
+      if (pending) taken.add(at);
+      skipped.add(at);
       noticeOf = null;
       listening = false;
       at = Math.min(items.length - 1, at + 1);
       arm();
     },
+    skippedAny: () => [...skipped].some((i) => !taken.has(i)),
     jump: (i) => {
       at = Math.max(0, Math.min(items.length - 1, i));
       noticeOf = null;
