@@ -197,8 +197,8 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const walkState = useWalkState({ volts, resistance: ohms, switch: sw, view, short, picks });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
-      volts: { set: (v) => typeof v === 'number' && (setShort(false), setVolts(stepAt(VOLT_STEPS, laneOf(VOLT_STEPS, v)))), slider: true },
-      resistance: { set: (v) => typeof v === 'number' && (setShort(false), setOhms(stepAt(OHM_STEPS, laneOf(OHM_STEPS, v)))), slider: true },
+      volts: { set: (v) => typeof v === 'number' && (setShort(false), setVolts(stepAt(VOLT_STEPS, laneOf(VOLT_STEPS, v)))), slider: true, pos: (v) => laneOf(VOLT_STEPS, v) },
+      resistance: { set: (v) => typeof v === 'number' && (setShort(false), setOhms(stepAt(OHM_STEPS, laneOf(OHM_STEPS, v)))), slider: true, pos: (v) => laneOf(OHM_STEPS, v) },
       switch: { set: (v) => (setShort(false), setSw(v === 'closed' ? 'closed' : 'open')) },
       view: { set: (v) => (setShort(false), setView(v === 'ac_dc' ? 'ac_dc' : 'circuit')) },
       // SHORT (DEMO) gets no setter: a hazard picture is always the learner's own tap.

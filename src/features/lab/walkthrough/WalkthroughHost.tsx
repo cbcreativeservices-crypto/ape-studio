@@ -58,6 +58,7 @@ import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from
 import { cardTapTargets, laneHintFor, ownTray, pulseTargets, usedName, type TapContext } from './tapTargets';
 import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
 import { cardAsks, leadAfterFirst, noticeRequires, noticeStepOf, stepBlockedReason, stepUnblockedHolds, unmetRequires } from './requires';
+import { sliderLanding } from './sliderLanding';
 import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, listenButton, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
 import { offPage, RevealCard, ScreenFrame, useWalkRevealAttach } from './pageReveal';
 import { tallerThanScreen, useWalkPageHeight } from './pageReveal';
@@ -66,7 +67,7 @@ import { createWalkRunner, rowWords, walkItems, type WalkRunner, type WalkView }
 import { inRackWell } from './wellAnchors';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, NO_FULL_CARD, noteFullCard, overlaps, padRect, placeCard, placeHeights, settleHeight, spotLeadsToTap, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
-import { getRackLane, onWalkStartRequest, onWalkUse, requestRackTrayClose, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
+import { getRackLane, onWalkStartRequest, onWalkUse, requestRackTrayClose, setRowUnderCard, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
 import { WALK_IDLE_MS, type AnchorId, type DoneRule, type WalkBinding, type WalkStep } from './types';
 import { laneForDone, laneOf, requestLane } from './laneRequest';
@@ -92,6 +93,8 @@ const NOTICE_KEEP_CHANGE_MS = 3000;
  * one tap too many at CENTER 5.0 ms hid Flanger's step 2 NOTICE unread).
  */
 const NOTICE_USE_LINK_MS = 1500;
+/** After a finger lifts from the slider, the wait before it lands on the asked value (sliderLanding.ts). */
+const SLIDER_LAND_MS = 60;
 /** "Show me": the pause between two moves, and a glide's length. */
 const SHOW_GAP_MS = 750;
 const SHOW_GLIDE_MS = 480;
@@ -580,6 +583,24 @@ export function WalkthroughHost({
     // `dragging`: the finger lifting is a change to judge.
   }, [state, dragging, arrival, poke, bump, lightTouch, noteUsed, walk, endBeat]);
 
+  // A SLIDER LET GO CLOSE TO THE ASKED VALUE LANDS ON IT (owner 2026-12-30; sliderLanding.ts). A moment after the
+  // finger lifts, so the page has reported the value it let go at. The move it makes is judged like any other.
+  const settersRef = useRef(setters);
+  settersRef.current = setters;
+  const wasDragging = useRef(false);
+  useEffect(() => {
+    const lifted = wasDragging.current && !dragging;
+    wasDragging.current = dragging;
+    if (!lifted) return undefined;
+    const t = setTimeout(() => {
+      const r = runnerRef.current;
+      if (!r || draggingRef.current || r.pending()) return;
+      const to = sliderLanding({ walk, view: r.view(), state: stateRef.current, lane: getRackLane(), passed: r.passed(), setters: settersRef.current });
+      if (to) settersRef.current[to.param]?.set(to.value);
+    }, SLIDER_LAND_MS);
+    return () => clearTimeout(t);
+  }, [dragging, walk]);
+
   // H9: idle on a DO step → "Skip this step ›" (+ "Show me").
   useEffect(() => {
     // The step changed (the beat's end, NEXT, skip, back, a jump): no beat left.
@@ -751,7 +772,36 @@ export function WalkthroughHost({
   // is on the card the tray is not the card's own (the give-up-first tier) and the card has room for the
   // whole NOTICE. NEXT TASK › folds the NOTICE away and the tray is clear again. (`noticeUp` is set above.)
   /** …and the same on the end card: nothing in a tray is needed once the guide is over. */
-  const trayGivesWay = noticeUp || view?.kind === 'free';
+  // …UNLESS THE STUDENT OPENED THE NEXT TASK'S OWN ROW (owner 2026-12-30, Compression "STEP 1 DONE", NEXT TASK
+  // "Tap SPEED": "speed menu does not open to select on first screen. on next screen it worked"). The row did open,
+  // under the card. Opening it starts the next task, so the NOTICE folds away, as with NEXT TASK ›. A row left open
+  // from the step before never does this, nor a key the next task does not name. A NOTICE waiting for its restore
+  // stays, and the row is kept clear of it.
+  const [openedRow, setOpenedRow] = useState<string | null>(null);
+  const lastRow = useRef(trayOpen);
+  useEffect(() => {
+    const opened = trayOpen !== lastRow.current ? trayOpen : null;
+    lastRow.current = trayOpen;
+    if (!noticeUp || !trayOpen) setOpenedRow(null);
+    else if (opened) setOpenedRow(opened);
+  }, [trayOpen, noticeUp]);
+  const nextRow =
+    noticeUp && trayOpen != null && ownTray(walk, view, trayOpen, [...tapList, ...keepNames.map((n) => `key:${n}` as AnchorId)], state) ? trayOpen : null;
+  const nextRowOpen = nextRow != null && openedRow === nextRow;
+  // A row left open from the step before, now under this card: a tap on its key brings it out (walkFocus.ts).
+  useEffect(() => {
+    if (!shown || !nextRow || nextRowOpen) return undefined;
+    setRowUnderCard({ name: nextRow, show: () => setOpenedRow(nextRow) });
+    return () => setRowUnderCard(null);
+  }, [shown, nextRow, nextRowOpen]);
+  useEffect(() => {
+    if (!nextRowOpen) return undefined;
+    const t = setTimeout(() => {
+      if (!noticeHeldRef.current && runnerRef.current?.dropNotice()) bump();
+    }, Math.max(0, NOTICE_KEEP_USE_MS - (Date.now() - flipAtRef.current)));
+    return () => clearTimeout(t);
+  }, [nextRowOpen, bump]);
+  const trayGivesWay = (noticeUp && !nextRowOpen) || view?.kind === 'free';
   const trayOwn = view && !trayGivesWay ? ownTray(walk, view, trayOpen, [...tapList, ...keepNames.map((n) => `key:${n}` as AnchorId)], state) : false;
   // A STEP SHOWS ONLY WHAT IT USES (owner 2026-12-08, Compression step 6): a row of settings left open that the
   // new step never names (its anchor, taps or keeps; a keep counts even when it already holds) is closed once,
@@ -1171,7 +1221,7 @@ export function WalkthroughHost({
         // THE END CARD IS NEVER SQUEEZED BY THE BUTTON IT NAMES (2026-12-04): its conclusion (GUIDE COMPLETE, the
         // closing line, what to do next) was scrolled out of sight at phone size because the card kept clear of
         // ▶ GUIDE ME STEP BY STEP in the reading area, which its last line only mentions.
-        taps: L.taps.filter((t) => !(noticeUp && t.key.startsWith('chip:')) && !(view.kind === 'free' && t.key === 'guideMe')).map((t) => t.rect),
+        taps: L.taps.filter((t) => !(noticeUp && !nextRowOpen && t.key.startsWith('chip:')) && !(view.kind === 'free' && t.key === 'guideMe')).map((t) => t.rect),
         // THE END CARD MAY COVER THE SLIDER (2026-12-04): the guide is over, nothing is left to drag, and at
         // phone size the room down to the slider was a line short, so the last NOTICE was cut. Only the dock
         // (the lowest block) is kept clear there.

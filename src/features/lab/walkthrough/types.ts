@@ -254,7 +254,13 @@ export type Walk = {
  *  the page's own setter, in real units. `slider` = a continuous control the
  *  engine may glide (when motion is allowed). Never for ▶, a quiz answer or a
  *  safety pick: those have no setter, so they get no "Show me". */
-export type WalkSetter = { set: (v: WalkValue) => void; slider?: boolean };
+export type WalkSetter = {
+  set: (v: WalkValue) => void;
+  slider?: boolean;
+  /** Where a value sits on its slider, 0 to 1. With it, letting go close to the
+   *  value the card asks for lands exactly on it (sliderLanding.ts). */
+  pos?: (v: number) => number;
+};
 export type WalkSetters = Readonly<Record<string, WalkSetter>>;
 
 /** What the page hands LabShell for its walk. `blocked`: a control that

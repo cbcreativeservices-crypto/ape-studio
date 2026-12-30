@@ -404,7 +404,7 @@ describe('11. intro wording (owner 2026-11-29)', () => {
 describe('4. H10 — Show me', () => {
   const screen = code('src/screens/lab/FxLabScreen.tsx');
   it('the page hands over a setter for every control and the source, and none for ▶', () => {
-    assert.match(screen, /for \(const p of config\.params\) \{\s*out\[fxWalkName\(p\)\] = \{ set: \(v\) => typeof v === 'number' && setParamRef\.current\(p\.paramId, v\), slider: !!p\.fader \};/);
+    assert.match(screen, /for \(const p of config\.params\) \{\s*out\[fxWalkName\(p\)\] = \{ set: \(v\) => typeof v === 'number' && setParamRef\.current\(p\.paramId, v\), slider: !!p\.fader, \.\.\.\(p\.fader \? \{ pos: \(v: number\) => faderPos\(p\.fader!, v\) \} : null\) \};/);
     assert.match(screen, /out\.source = \{/);
     assert.doesNotMatch(screen, /out\.playing\s*=/);
   });
@@ -721,7 +721,7 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
     assert.doesNotMatch(host.slice(kept, taps), /tapNow|turn\b/);
     // 2026-12-04: every measured tap target, less the next task's chips while a finished step's NOTICE is up and
     // the GUIDE ME button on the end card (the card may cover those; see walkthroughEngineGaps section 2026-12-04).
-    assert.match(host.slice(kept, placed), /taps: L\.taps\.filter\(\(t\) => !\(noticeUp && t\.key\.startsWith\('chip:'\)\) && !\(view\.kind === 'free' && t\.key === 'guideMe'\)\)\.map\(\(t\) => t\.rect\),/);
+    assert.match(host.slice(kept, placed), /taps: L\.taps\.filter\(\(t\) => !\(noticeUp && !nextRowOpen && t\.key\.startsWith\('chip:'\)\) && !\(view\.kind === 'free' && t\.key === 'guideMe'\)\)\.map\(\(t\) => t\.rect\),/);
     assert.match(host, /const holes = L \? \[\.\.\.litShown\.map\(\(l\) => l\.rect\), \.\.\.tapNow\.map\(\(t\) => t\.rect\), \.\.\.namedNow\.map\(\(t\) => t\.rect\)\] : \[\];/);
     assert.match(host, /return !!t && !\(cardBox && overlaps\(t\.rect, cardBox\)\);/, 'never under the card');
   });

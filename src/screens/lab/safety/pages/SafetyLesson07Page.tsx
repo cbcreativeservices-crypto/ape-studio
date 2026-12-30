@@ -231,8 +231,8 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
   });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
-      half_width: { set: (v) => typeof v === 'number' && setS((q) => setB(q, stepAt(B_STEPS, laneOf(B_STEPS, v)))), slider: true },
-      offset: { set: (v) => typeof v === 'number' && setS((q) => setX(q, stepAt(X_STEPS, laneOf(X_STEPS, v)))), slider: true },
+      half_width: { set: (v) => typeof v === 'number' && setS((q) => setB(q, stepAt(B_STEPS, laneOf(B_STEPS, v)))), slider: true, pos: (v) => laneOf(B_STEPS, v) },
+      offset: { set: (v) => typeof v === 'number' && setS((q) => setX(q, stepAt(X_STEPS, laneOf(X_STEPS, v)))), slider: true, pos: (v) => laneOf(X_STEPS, v) },
       condition: { set: (v) => setS((q) => setCondition(q, (CONDITIONS as readonly string[]).includes(String(v)) ? (v as Condition) : 'none')) },
       // SCENE and RESPONSE get no setter: inspecting a scene and the hold
       // decision are always the learner's own.

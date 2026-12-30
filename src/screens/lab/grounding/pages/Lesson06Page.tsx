@@ -185,8 +185,8 @@ export function Lesson06Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const walkState = useWalkState({ noise, mismatch, source, job: jobDone(job) ? job : undefined, picks });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
-      noise: { set: (v) => typeof v === 'number' && setNoise(stepAt(NOISE_STEPS, laneOf(NOISE_STEPS, v))), slider: true },
-      mismatch: { set: (v) => typeof v === 'number' && setMismatch(stepAt(MISMATCH_STEPS, laneOf(MISMATCH_STEPS, v))), slider: true },
+      noise: { set: (v) => typeof v === 'number' && setNoise(stepAt(NOISE_STEPS, laneOf(NOISE_STEPS, v))), slider: true, pos: (v) => laneOf(NOISE_STEPS, v) },
+      mismatch: { set: (v) => typeof v === 'number' && setMismatch(stepAt(MISMATCH_STEPS, laneOf(MISMATCH_STEPS, v))), slider: true, pos: (v) => laneOf(MISMATCH_STEPS, v) },
       source: { set: (v) => setSource(SOURCE_OPTIONS.find((o) => o.id === v)?.id ?? 'differential') },
       // The CABLE PICKER gets no setter: a choice with an answer is always
       // the learner's own (lesson06 showMe: false).

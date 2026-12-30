@@ -156,11 +156,11 @@ export function BenchLessonPage({ bench, ctx, walk, walkHost = false }: { bench:
   // ── the walkthrough's view of this page ────────────────────────────────
   const walkState = useWalkState({ ...(v as Record<string, WalkValue>), state: view.states[0] ?? '', refused: !!view.refused, picks });
   const walkSetters = useMemo<WalkSetters>(() => {
-    const out: Record<string, { set: (x: WalkValue) => void; slider?: boolean }> = {};
+    const out: Record<string, { set: (x: WalkValue) => void; slider?: boolean; pos?: (x: number) => number }> = {};
     for (const c of bench.controls) {
       if (c.kind === 'keys') out[c.id] = { set: (x) => guidedChange(c, String(x)) };
       else if (c.kind === 'steps') out[c.id] = { set: (x) => guidedChange(c, String(x)), slider: true };
-      else if (c.kind === 'slider') out[c.id] = { set: (x) => guidedChange(c, Number(x)), slider: true };
+      else if (c.kind === 'slider') out[c.id] = { set: (x) => guidedChange(c, Number(x)), slider: true, pos: (x) => toLane(c, x) };
     }
     return out;
   }, [bench, guidedChange]);

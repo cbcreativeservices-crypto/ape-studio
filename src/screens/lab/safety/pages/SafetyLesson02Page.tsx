@@ -263,8 +263,8 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
   });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
-      level: { set: (v) => typeof v === 'number' && setPlan((p) => setLevel(p, stepAt(LEVEL_STEPS, laneOf(LEVEL_STEPS, v)))), slider: true },
-      duration: { set: (v) => typeof v === 'number' && setPlan((p) => setHours(p, stepAt(DURATION_STEPS, laneOf(DURATION_STEPS, v)))), slider: true },
+      level: { set: (v) => typeof v === 'number' && setPlan((p) => setLevel(p, stepAt(LEVEL_STEPS, laneOf(LEVEL_STEPS, v)))), slider: true, pos: (v) => laneOf(LEVEL_STEPS, v) },
+      duration: { set: (v) => typeof v === 'number' && setPlan((p) => setHours(p, stepAt(DURATION_STEPS, laneOf(DURATION_STEPS, v)))), slider: true, pos: (v) => laneOf(DURATION_STEPS, v) },
       measured: { set: (v) => setPlan((p) => setMeasured(p, v !== 'unmeasured')) },
       // The named states (state rules) get no setter: building the day is the
       // learner's own work.

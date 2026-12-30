@@ -1065,3 +1065,9 @@ process is running.
 - **The three OTA copies have different code.** 1.0.0 is the branch commit itself; 1.0.1 is a merge with its own code. Refresh both, compare all four fingerprints and run the gate on both after every commit that rides the update.
 - **A rule saved only in ape-studio is not on GitHub.** Rules 35 to 41 sat as an uncommitted edit on the behind branch, final-lab. Add a new rule to ape-workbench in the same sitting.
 - **"mains" in this app means the main loudspeakers.** An American-English sweep reads the sentence before flagging it.
+
+## 2026-12-30: the owner's first sound pass of the Compression guide (D1)
+
+- **A step that needs an exact slider value must help the finger reach it.** THRESH let go at -39 left step 2 unfinishable and nothing said why. A slider let go within 5 % of its travel now lands on the value the card asks for (`src/features/lab/walkthrough/sliderLanding.ts`). A new lab's slider setter must supply `pos`.
+- **Whatever NEXT TASK names must work on that same screen.** The DONE card covered the SPEED row it told the student to open. Opening that row, or tapping its key when it was already open, now starts the next step.
+- **Walk a guide with a finger's error, not only with exact values.** The earlier walks set the exact value, so neither fault showed.

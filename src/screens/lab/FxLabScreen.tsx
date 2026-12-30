@@ -1323,7 +1323,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   const walkSetters = useMemo<WalkSetters>(() => {
     const out: Record<string, WalkSetters[string]> = {};
     for (const p of config.params) {
-      out[fxWalkName(p)] = { set: (v) => typeof v === 'number' && setParamRef.current(p.paramId, v), slider: !!p.fader };
+      out[fxWalkName(p)] = { set: (v) => typeof v === 'number' && setParamRef.current(p.paramId, v), slider: !!p.fader, ...(p.fader ? { pos: (v: number) => faderPos(p.fader!, v) } : null) };
     }
     // Show me matches the SAME key the walk state reads (`walkRaw.source`
     // above): a SOUND EVENT is a sine-mode generator carrying walkKey 'burst',

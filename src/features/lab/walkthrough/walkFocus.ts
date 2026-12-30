@@ -174,6 +174,21 @@ export function onRackTrayCloseRequest(l: TrayCloseListener): () => void {
   };
 }
 
+// ── A ROW UNDER THE CARD (dock → walk) ──────────────────────────────────────
+// Owner 2026-12-30 ("speed menu does not open"): on a DONE card the row the NEXT task names can already be open,
+// left from the step before and partly under the card. The task says "Tap SPEED"; that tap used to CLOSE the row.
+// Now it brings the row out: the walk folds its NOTICE away and the row stays open.
+let rowUnder: { name: string; show: () => void } | null = null;
+export function setRowUnderCard(r: { name: string; show: () => void } | null): void {
+  rowUnder = r;
+}
+/** The key of an open row was tapped. True = the walk brought the row out; do not close it. */
+export function showRowUnderCard(name: string): boolean {
+  if (!rowUnder || rowUnder.name !== name) return false;
+  rowUnder.show();
+  return true;
+}
+
 // ── START ────────────────────────────────────────────────────────────────────
 const starts = new Map<string, Set<Listener>>();
 /** The big GUIDE ME button: start this walk from the beginning. */

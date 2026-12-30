@@ -49,7 +49,7 @@ import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
 // key register as named spots; the rack tells the walk which key the lane is
 // bound to and whether FULL SCREEN is open; a walk card dims the keys it is
 // not explaining (a look only, never `locked`). Leaf module, React only.
-import { noteWalkUse, onRackTrayCloseRequest, reportRackDrag, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, useWalkUp, laneKeyLit, walkDims } from '../../../features/lab/walkthrough/walkFocus';
+import { noteWalkUse, onRackTrayCloseRequest, reportRackDrag, reportRackFull, reportRackLane, reportRackTray, showRowUnderCard, useWalkFocus, useWalkUp, laneKeyLit, walkDims } from '../../../features/lab/walkthrough/walkFocus';
 // …and the first-visit intro card never rises over a tray or a drag already
 // under way (held frame item 2, 2026-11-13): leaf context, nothing else.
 import { useScreenGuideWork } from '../../../features/lab/screenGuide/introHold';
@@ -726,6 +726,8 @@ export function RackUnit({
                     setLockedNoteId(null);
                     if (walkFocus.active) setTappedLane({ id: p.id, card: walkFocus.card });
                     if (hapticsEnabled()) Haptics.selectionAsync().catch(() => {});
+                    // A guide's card is over this open row: the tap brings it out (walkFocus showRowUnderCard).
+                    if (openTrayId === p.id && showRowUnderCard(p.anchor ?? p.id)) return;
                     if (p.chooser) setOpenTrayId((cur) => (cur === p.id ? null : p.id));
                     else setBoundId(p.id);
                   }}
@@ -788,6 +790,7 @@ export function RackUnit({
                   selected={openTrayId === p.id}
                   onPress={() => {
                     setLockedNoteId(null);
+                    if (openTrayId === p.id && showRowUnderCard(p.anchor ?? p.id)) return;
                     setOpenTrayId((cur) => (cur === p.id ? null : p.id));
                   }}
                   onLongPress={p.helpKey ? () => help?.(p.helpKey) : undefined}

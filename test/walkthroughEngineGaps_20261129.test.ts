@@ -422,7 +422,7 @@ describe('A. the card never covers a tap target or the tray it names — precond
     assert.match(host, /const trayOwn = view && !trayGivesWay \? ownTray\(walk, view, trayOpen, \[\.\.\.tapList, \.\.\.keepNames\.map/);
     assert.match(host, /if \(trayOpen && !trayGivesWay && \(trayOwn \|\| out\.some\(\(r\) => r\.touch && r\.keyName === trayOpen\)\)\) out\.push\(\{ key: 'tray', region: 'tray', hard: true \}\);/);
     assert.match(host, /trayNamed: trayOwn,/);
-    assert.match(host, /taps: L\.taps\.filter\(\(t\) => !\(noticeUp && t\.key\.startsWith\('chip:'\)\) && !\(view\.kind === 'free' && t\.key === 'guideMe'\)\)\.map\(\(t\) => t\.rect\),/, 'every measured tap target goes to the HARD tier (less the two a NOTICE or the end card may cover)');
+    assert.match(host, /taps: L\.taps\.filter\(\(t\) => !\(noticeUp && !nextRowOpen && t\.key\.startsWith\('chip:'\)\) && !\(view\.kind === 'free' && t\.key === 'guideMe'\)\)\.map\(\(t\) => t\.rect\),/, 'every measured tap target goes to the HARD tier (less the two a NOTICE or the end card may cover)');
     // A layout carries the card it was measured for; until then the card is laid out unseen.
     assert.match(host, /forKey: cardKey \};/);
     assert.match(host, /if \(a\.forKey !== b\.forKey\) return false;/);

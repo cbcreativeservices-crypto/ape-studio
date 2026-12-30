@@ -150,7 +150,7 @@ describe('4. a NOTICE is never cut off', () => {
   });
   it('while a finished step’s NOTICE (or the end card) is up, the open tray gives way, so the card has room for it', () => {
     assert.match(HOST, /const noticeUp = view\?\.kind === 'do' && view\.notice != null;/);
-    assert.match(HOST, /const trayGivesWay = noticeUp \|\| view\?\.kind === 'free';/);
+    assert.match(HOST, /const trayGivesWay = \(noticeUp && !nextRowOpen\) \|\| view\?\.kind === 'free';/);
   });
   it('NEXT TASK › stays while the NOTICE is up, and folds it away once the next task shows', () => {
     assert.match(HOST, /onDropNotice=\{\(\) => \{\s*if \(runnerRef\.current\?\.dropNotice\(\)\) bump\(\);\s*\}\}/);

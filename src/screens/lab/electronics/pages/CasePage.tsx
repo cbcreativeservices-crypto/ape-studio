@@ -243,11 +243,11 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
   const track = v.tool === 'meter_ohms' && v.probes !== 'pot_track' ? 'moved' : 'shown';
   const walkState = useWalkState({ ...(v as Record<string, WalkValue>), job: job.id, log: lastLog, state: stateIds[0] ?? '', stage, picks, track });
   const walkSetters = useMemo<WalkSetters>(() => {
-    const out: Record<string, { set: (x: WalkValue) => void; slider?: boolean }> = {};
+    const out: Record<string, { set: (x: WalkValue) => void; slider?: boolean; pos?: (x: number) => number }> = {};
     for (const c of bench.controls) {
       if (c.kind === 'keys') out[c.id] = { set: (x) => change(c.id, String(x)) };
       else if (c.kind === 'steps') out[c.id] = { set: (x) => change(c.id, String(x)), slider: true };
-      else if (c.kind === 'slider') out[c.id] = { set: (x) => change(c.id, Number(x)), slider: true };
+      else if (c.kind === 'slider') out[c.id] = { set: (x) => change(c.id, Number(x)), slider: true, pos: (x) => toLane(c, x) };
     }
     return out;
     // `change` only reads the bench
