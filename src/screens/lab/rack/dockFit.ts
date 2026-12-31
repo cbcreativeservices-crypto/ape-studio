@@ -111,6 +111,18 @@ export function dockLabelFit(base: number, today: number, avail: number, spaced 
   return fs2 == null ? asToday : { fs: fs2, tight: true, tracked: false };
 }
 
+/** On a phone each letter's width is rounded again at the shrunk size, so a long label can come out wider than the
+ *  scaled measure ("MONO CHECK ▸" read "MONO CHECK…" on a Pixel, 2026-12-30): a shrunk label keeps this much there. */
+export const LABEL_FIT_MARGIN_NATIVE_PX = 2.4;
+/** The key's label fit: with the phone's wider margin when a readable size allows it, else the usual rule, so no
+ *  label that fitted before is refused. A label at its authored size is never touched. */
+export function dockLabelFitFor(web: boolean, base: number, today: number, avail: number, spaced: number, spacedGlyph: number, trackPx: number): DockLabelFit {
+  const usual = dockLabelFit(base, today, avail, spaced, spacedGlyph, trackPx, LABEL_FIT_MARGIN_PX);
+  if (web || usual.fs === base) return usual;
+  const roomy = dockLabelFit(base, today, avail, spaced, spacedGlyph, trackPx, LABEL_FIT_MARGIN_NATIVE_PX);
+  return roomy.fs === base ? usual : roomy;
+}
+
 /** The gap between dock keys (RackUnit's strip); the tighter one is taken only
  *  when some key's words need the room. */
 export const DOCK_KEY_GAP = 6;

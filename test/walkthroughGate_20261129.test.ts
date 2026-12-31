@@ -1061,8 +1061,8 @@ describe('11. the display: one model draws the GR graph, the GR meter, GR PEAK a
     assert.match(FLOW, /const grReadout = `GR PEAK \$\{grPeakDb\.toFixed\(1\)\} dB`;/);
     assert.match(FLOW, /gateEventGrProfile\(thrG\.value, rngG\.value, holdG\.value, rlsG\.value, tapeMs\)/);
     // OUT is drawn with the same profile the GR graph shows.
-    assert.match(FLOW, /gateEventTape\(p, outX0, outX1, inLen, gateTripFront\(u, pathPx, sPx\), sPx, A, mid, evProf\.value\);/);
-    assert.match(FLOW, /gateEventTape\(p, inX0, inX1, 0, gateTripFront\(u, pathPx, sPx\), sPx, A, mid, null\);/);
+    assert.match(FLOW, /gateEventTape\(p, outX0, outX1, inLen, gateTripFront\(u, inLen, sPx\), sPx, A, mid, evProf\.value\);/);
+    assert.match(FLOW, /gateEventTape\(p, inX0, inX1, 0, gateTripFront\(u, inLen, sPx\), sPx, A, mid, null\);/);
   });
   it('rule 39: every line, scale and graph is named on the drawing, every label at least 9 pt', () => {
     for (const l of ['GR (GAIN REDUCTION)', 'MODEL, NOT MEASURED', '0 dB = GATE OPEN', 'HEIGHT = LEVEL IN dB']) assert.ok(FLOW.includes(l), l);

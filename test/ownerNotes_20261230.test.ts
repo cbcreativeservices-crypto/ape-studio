@@ -94,3 +94,45 @@ describe('the sound reminder', () => {
     }
   });
 });
+
+describe('a dock key keeps its ▸ after a shrunk label on a phone ("MONO CHECK…", Pixel, 2026-12-30)', () => {
+  it('the phone keeps more room; the web and a label that already fits are as before', async () => {
+    const { dockLabelFit, dockLabelFitFor, LABEL_FIT_MARGIN_PX } = await import('../src/screens/lab/rack/dockFit.ts');
+    const long = [12, 82, 64, 70.5, 81, 5.5] as const;
+    const usual = dockLabelFit(...long, LABEL_FIT_MARGIN_PX);
+    const phone = dockLabelFitFor(false, ...long);
+    assert.deepEqual(dockLabelFitFor(true, ...long), usual);
+    assert.ok(phone.fs < usual.fs && phone.fs >= 9, `${phone.fs} < ${usual.fs}`);
+    assert.equal(dockLabelFitFor(false, 12, 50, 64, 40, 50, 3).fs, 12);
+  });
+  it('a label only the usual rule can hold is still held', async () => {
+    const { dockLabelFitFor } = await import('../src/screens/lab/rack/dockFit.ts');
+    for (let avail = 40; avail < 80; avail += 0.5) {
+      const web = dockLabelFitFor(true, 12, 82, avail, 70.5, 81, 5.5);
+      const phone = dockLabelFitFor(false, 12, 82, avail, 70.5, 81, 5.5);
+      assert.ok(web.fs === 12 ? phone.fs === 12 : phone.fs < 12, `${avail}`);
+    }
+  });
+});
+
+describe('the reminder never shares the screen with the Sound Safety warning (Pixel, 2026-12-30)', () => {
+  it('a hold lasts until its own ask is over', async () => {
+    const { holdForArrivalAsk, isArrivalAskPending } = await import('../src/features/audio/arrivalAsk.ts');
+    const a = holdForArrivalAsk();
+    const b = holdForArrivalAsk();
+    a();
+    a();
+    assert.equal(isArrivalAskPending(), true);
+    b();
+    assert.equal(isArrivalAskPending(), false);
+  });
+  it('the lab holds from arrival to the ask, and the reminder waits for it', () => {
+    const shell = rd('src/screens/lab/LabShell.tsx');
+    assert.match(shell, /arrivalOver\.current = holdForArrivalAsk\(\);\s*return \(\) => arrivalOver\.current\(\);/);
+    assert.match(shell, /void requestAudioOutput\(\);\s*arrivalOver\.current\(\);/);
+    assert.match(shell, /if \(walkHold === true\) arrivalOver\.current\(\);/);
+    const rem = rd('src/features/lab/SoundOnReminder.tsx');
+    assert.match(rem, /!isArrivalAskPending\(\)/);
+    assert.match(rem, /if \(clear && clearRef\.current\) setUp\(true\);/);
+  });
+});

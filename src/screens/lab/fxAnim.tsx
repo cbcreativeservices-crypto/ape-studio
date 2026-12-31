@@ -4334,7 +4334,7 @@ function CompFlow({
     }
     if (ping) {
       // THE CLICK TRAVELS (owner 2026-12-04): in at IN's left edge, moving right.
-      compClickTape(p, inX0, inX1, 0, hitNowMs(clock.value, g), grMsPerPx, PING_PEAK, periodMs, A, mid);
+      compClickTape(p, inX0, inX1, 0, hitNowMs(clock.value, g) + inLen * grMsPerPx, grMsPerPx, PING_PEAK, periodMs, A, mid);
       return p;
     }
     compSweepHalf(p, inX0, inX1, hitNowMs(clock.value, g), grWinMs, PING_PEAK, sigKind, periodMs, A, mid, topLin, null, 0);
@@ -4352,7 +4352,7 @@ function CompFlow({
     }
     if (ping) {
       // …and on through OUT, each click as loud as it comes out (its settled peak, MAKEUP included).
-      compClickTape(p, outX0, outX1, inLen, hitNowMs(clock.value, g), grMsPerPx, outPk.value, periodMs, A, mid);
+      compClickTape(p, outX0, outX1, inLen, hitNowMs(clock.value, g) + inLen * grMsPerPx, grMsPerPx, outPk.value, periodMs, A, mid);
       return p;
     }
     compSweepHalf(p, outX0, outX1, hitNowMs(clock.value, g), grWinMs, outPk.value, sigKind, periodMs, A, mid, topLin, null, mkG.value);
@@ -4405,7 +4405,8 @@ function CompFlow({
     const bar = Skia.PathBuilder.Make();
     const g = grid.value;
     const periodMs = g[0];
-    const now = hitNowMs(clock.value, g);
+    // …and a click is AT COMP the moment it is heard (owner 2026-12-30), as on the wave box.
+    const now = hitNowMs(clock.value, g) + (ping ? inLen * grMsPerPx : 0);
     const cols = Math.max(2, Math.floor(gx1 - gx0));
     const cw = (gx1 - gx0) / cols;
     const dt = cw * grMsPerPx;
@@ -5985,7 +5986,8 @@ function PhaseFlow({
  *
  *  - THE SOUND EVENT (gateEventGr.ts: a note, then a quiet part) TRAVELS IN,
  *    through GATE and OUT, once every 3 s, in the level colors; the CLICK and
- *    the PINK NOISE travel the same way. Nothing stands still under a moving
+ *    the PINK NOISE travel the same way. In real time, and AT GATE the moment
+ *    it is heard. Nothing stands still under a moving
  *    sound: no NOW bars, no sweep (rule 65).
  *  - ONE dashed THRESH line across IN and OUT, at one level (rule 47).
  *  - The wave box is in dB (gateLevelFrac: −90 dBFS at the center line, 0 dBFS
@@ -6012,12 +6014,15 @@ const GATE_GR_STOPS = Array.from({ length: 9 }, (_, k) => ({ offset: k / 8, colo
 const GATE_GR_ZERO_COLOR = GATE_GR_STOPS[0].color;
 
 /** Where the travelling sound event's FRONT is, in px along the path IN then
- *  OUT (GATE's gap left out), u ms after it sounded. It takes the whole 3 s
- *  to cross and leave, so the next one comes in as this one's end goes out:
- *  the picture never stands empty or still. */
-function gateTripFront(u: number, pathPx: number, sPx: number): number {
+ *  OUT (GATE's gap left out), u ms after it sounded. WHAT YOU HEAR IS WHAT IS
+ *  AT GATE (owner 2026-12-30: the sound started "at display sound image
+ *  entrance rather than timed to the middle just as it passes the processing
+ *  stage"): the front is AT GATE (`inLen`) the moment the event sounds, and it
+ *  travels in REAL time (`sPx` px per ms), so every later part of the event is
+ *  heard as it crosses GATE too. */
+function gateTripFront(u: number, inLen: number, sPx: number): number {
   'worklet';
-  return (u / GATE_EVENT_PERIOD_MS) * (pathPx + GATE_EVENT_MS * sPx);
+  return inLen + u * sPx;
 }
 /** One half of the wave box for the travelling SOUND EVENT: a column per unit
  *  at path position seg0 + x; the event's time there is (front − position) ÷
@@ -6029,7 +6034,10 @@ function gateEventTape(p: SkPathT, x0: number, x1: number, seg0: number, front: 
   const cw = (x1 - x0) / cols;
   const msPerCol = cw / sPx;
   for (let c = 0; c < cols; c++) {
-    const u0 = (front - (seg0 + (c + 1) * cw)) / sPx;
+    // The events follow each other every GATE_EVENT_PERIOD_MS: before this one is the one ahead of it, after it the next.
+    let u0 = (front - (seg0 + (c + 1) * cw)) / sPx;
+    u0 -= Math.floor(u0 / GATE_EVENT_PERIOD_MS) * GATE_EVENT_PERIOD_MS;
+    if (u0 + msPerCol > GATE_EVENT_PERIOD_MS) u0 -= GATE_EVENT_PERIOD_MS;
     if (u0 + msPerCol <= 0 || u0 >= GATE_EVENT_MS) continue;
     const m0 = u0 < 0 ? 0 : Math.floor(u0);
     const m1 = u0 + msPerCol >= GATE_EVENT_MS ? GATE_EVENT_MS - 1 : Math.floor(u0 + msPerCol);
@@ -6146,15 +6154,17 @@ function GateFlow({
   const A = (hw - COMP_TOP_ROW - COMP_BOT_ROW) / 2;
   const inLen = inX1 - inX0;
   const outLen = outX1 - outX0;
-  const pathPx = inLen + outLen;
   /** The time OUT shows, and with it the scale of the whole path. */
   const winMs = event ? GATE_SPAN_MS : click ? COMP_GR_BEATS * periodMs : GATE_NOISE_SPAN_MS;
   const msPerPx = winMs / Math.max(1, outLen);
   /** px per ms of the sound event. */
   const sPx = outLen / GATE_SPAN_MS;
-  /** On the travelling picture the next event follows this far behind, in ms
-   *  of drawn time (gateEventGrProfile `periodMs`). */
-  const tapeMs = Math.round(pathPx / sPx + GATE_EVENT_MS);
+  /** The picture travels in real time, so the next event follows one period
+   *  behind (gateEventGrProfile `periodMs`). */
+  const tapeMs = GATE_EVENT_PERIOD_MS;
+  /** THE CLICK, HEARD AT GATE (owner 2026-12-30): the tape's clock runs ahead by
+   *  the time IN takes to cross, so a click is at GATE the moment it sounds. */
+  const leadMs = click ? inLen * msPerPx : 0;
   const divMs = compBurstDivMs(winMs);
   const gx0 = outX0;
   const gx1 = outX1;
@@ -6176,39 +6186,39 @@ function GateFlow({
    *  forward to the sound that is leaving GATE right now. */
   const noiseRun = useDerivedValue(() => {
     if (sigKind !== 2) return [0];
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     return gateNoiseGrRun(thrG.value, rngG.value, holdG.value, rlsG.value, now - inLen * msPerPx, outCols, (outLen / outCols) * msPerPx);
   }, [sigKind, clock, grid, thrG, rngG, holdG, rlsG, inLen, msPerPx, outCols, outLen]);
 
   /** IN: the sound as it arrives. */
   const inPath = useDerivedValue(() => {
     const p = Skia.Path.Make();
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     if (event) {
       const u = ((now % GATE_EVENT_PERIOD_MS) + GATE_EVENT_PERIOD_MS) % GATE_EVENT_PERIOD_MS;
-      gateEventTape(p, inX0, inX1, 0, gateTripFront(u, pathPx, sPx), sPx, A, mid, null);
+      gateEventTape(p, inX0, inX1, 0, gateTripFront(u, inLen, sPx), sPx, A, mid, null);
     } else if (click) {
       gateClickTape(p, inX0, inX1, 0, now, msPerPx, PING_PEAK, periodMs, A, mid);
     } else {
       gateNoiseTape(p, inX0, inX1, 0, now, msPerPx, A, mid, null);
     }
     return p;
-  }, [clock, grid, event, click, inX0, inX1, pathPx, sPx, msPerPx, periodMs, A, mid]);
+  }, [clock, grid, event, click, inX0, inX1, inLen, leadMs, sPx, msPerPx, periodMs, A, mid]);
 
   /** OUT: the same sound after the gate. */
   const outPath = useDerivedValue(() => {
     const p = Skia.Path.Make();
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     if (event) {
       const u = ((now % GATE_EVENT_PERIOD_MS) + GATE_EVENT_PERIOD_MS) % GATE_EVENT_PERIOD_MS;
-      gateEventTape(p, outX0, outX1, inLen, gateTripFront(u, pathPx, sPx), sPx, A, mid, evProf.value);
+      gateEventTape(p, outX0, outX1, inLen, gateTripFront(u, inLen, sPx), sPx, A, mid, evProf.value);
     } else if (click) {
       gateClickTape(p, outX0, outX1, inLen, now, msPerPx, gateClickOutPeak(clickProf.value), periodMs, A, mid);
     } else {
       gateNoiseTape(p, outX0, outX1, inLen, now, msPerPx, A, mid, noiseRun.value);
     }
     return p;
-  }, [clock, grid, event, click, outX0, outX1, inLen, pathPx, sPx, msPerPx, periodMs, A, mid, evProf, clickProf, noiseRun]);
+  }, [clock, grid, event, click, outX0, outX1, inLen, leadMs, sPx, msPerPx, periodMs, A, mid, evProf, clickProf, noiseRun]);
 
   /** The dashed THRESH line: ONE line across IN and OUT, at one level. */
   const guidePath = useDerivedValue(() => {
@@ -6236,14 +6246,14 @@ function GateFlow({
   // ── the GR graph: under OUT, moving with the sound above it ──
   const grPath = useDerivedValue(() => {
     const p = Skia.PathBuilder.Make();
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     const cw = (gx1 - gx0) / outCols;
     const colMs = cw * msPerPx;
     p.moveTo(gx0, COMP_GR_Y0);
     if (event) {
       const prof = evProf.value;
       const u = ((now % GATE_EVENT_PERIOD_MS) + GATE_EVENT_PERIOD_MS) % GATE_EVENT_PERIOD_MS;
-      const front = gateTripFront(u, pathPx, sPx);
+      const front = gateTripFront(u, inLen, sPx);
       for (let c = 0; c < outCols; c++) {
         // The event's time in this column; the gate at its most open there.
         const b0 = (front - (inLen + (c + 1) * cw)) / sPx;
@@ -6270,16 +6280,16 @@ function GateFlow({
     p.lineTo(gx1, COMP_GR_Y0);
     p.close();
     return p.build();
-  }, [clock, grid, event, click, evProf, clickProf, noiseRun, gx0, gx1, outCols, msPerPx, sPx, inLen, pathPx, periodMs, pxPerDb]);
+  }, [clock, grid, event, click, evProf, clickProf, noiseRun, gx0, gx1, outCols, msPerPx, sPx, inLen, leadMs, periodMs, pxPerDb]);
 
   /** THE GR AT GATE, NOW, for the GR meter beside the display: the GR on the
    *  sound that is crossing from GATE into OUT right now. At rest the gate is
    *  closed (the RANGE amount); it opens when the sound gets here. */
   const grAtGate = useDerivedValue(() => {
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     if (event) {
       const u = ((now % GATE_EVENT_PERIOD_MS) + GATE_EVENT_PERIOD_MS) % GATE_EVENT_PERIOD_MS;
-      return gateGrAt(evProf.value, (gateTripFront(u, pathPx, sPx) - inLen) / sPx);
+      return gateGrAt(evProf.value, (gateTripFront(u, inLen, sPx) - inLen) / sPx);
     }
     if (click) {
       const prof = clickProf.value;
@@ -6290,7 +6300,7 @@ function GateFlow({
     }
     const run = noiseRun.value;
     return run[run.length - 1];
-  }, [clock, grid, event, click, evProf, clickProf, noiseRun, pathPx, sPx, inLen, msPerPx, periodMs]);
+  }, [clock, grid, event, click, evProf, clickProf, noiseRun, leadMs, sPx, inLen, msPerPx, periodMs]);
   useAnimatedReaction(
     () => grAtGate.value,
     (v) => {
@@ -6470,11 +6480,15 @@ const LIMIT_GR_ZERO_COLOR = LIMIT_GR_STOPS[0].color;
 const LIMIT_PEAK_LIN = Math.pow(10, LIMIT_EVENT_PEAK_DB / 20);
 
 /** Where the travelling sound event's FRONT is, in px along the path IN then
- *  OUT (LIMIT's gap left out), u ms after it sounded. It takes the whole 3 s
- *  to cross and leave. */
-function limitTripFront(u: number, pathPx: number, sPx: number): number {
+ *  OUT (LIMIT's gap left out), u ms after it sounded. WHAT YOU HEAR IS WHAT IS
+ *  AT LIMIT (owner 2026-12-30: the sound started "at display sound image
+ *  entrance rather than timed to the middle just as it passes the processing
+ *  stage"): the front is AT LIMIT (`inLen`) the moment the event sounds, and it
+ *  travels in REAL time (`sPx` px per ms), so every later part of the event is
+ *  heard as it crosses LIMIT too. */
+function limitTripFront(u: number, inLen: number, sPx: number): number {
   'worklet';
-  return (u / LIMIT_EVENT_PERIOD_MS) * (pathPx + LIMIT_EVENT_MS * sPx);
+  return inLen + u * sPx;
 }
 /** One half of the wave box for the travelling SOUND EVENT: a column per unit
  *  at path position seg0 + x; the event's time there is (front − position) ÷
@@ -6486,7 +6500,10 @@ function limitEventTape(p: SkPathT, x0: number, x1: number, seg0: number, front:
   const cw = (x1 - x0) / cols;
   const msPerCol = cw / sPx;
   for (let c = 0; c < cols; c++) {
-    const u0 = (front - (seg0 + (c + 1) * cw)) / sPx;
+    // The events follow each other every LIMIT_EVENT_PERIOD_MS: before this one is the one ahead of it, after it the next.
+    let u0 = (front - (seg0 + (c + 1) * cw)) / sPx;
+    u0 -= Math.floor(u0 / LIMIT_EVENT_PERIOD_MS) * LIMIT_EVENT_PERIOD_MS;
+    if (u0 + msPerCol > LIMIT_EVENT_PERIOD_MS) u0 -= LIMIT_EVENT_PERIOD_MS;
     if (u0 + msPerCol <= 0 || u0 >= LIMIT_EVENT_MS) continue;
     const m0 = u0 < 0 ? 0 : Math.floor(u0);
     const m1 = u0 + msPerCol >= LIMIT_EVENT_MS ? LIMIT_EVENT_MS - 1 : Math.floor(u0 + msPerCol);
@@ -6610,15 +6627,17 @@ function LimitFlow({
   const A = (hw - COMP_TOP_ROW - COMP_BOT_ROW) / 2;
   const inLen = inX1 - inX0;
   const outLen = outX1 - outX0;
-  const pathPx = inLen + outLen;
   /** The time OUT shows, and with it the scale of the whole path. */
   const winMs = event ? LIMIT_SPAN_MS : click ? COMP_GR_BEATS * periodMs : LIMIT_NOISE_SPAN_MS;
   const msPerPx = winMs / Math.max(1, outLen);
   /** px per ms of the sound event. */
   const sPx = outLen / LIMIT_SPAN_MS;
-  /** On the travelling picture the next event follows this far behind, in ms
-   *  of drawn time (limitEventGrProfile `periodMs`). */
-  const tapeMs = Math.round(pathPx / sPx + LIMIT_EVENT_MS);
+  /** The picture travels in real time, so the next event follows one period
+   *  behind (limitEventGrProfile `periodMs`). */
+  const tapeMs = LIMIT_EVENT_PERIOD_MS;
+  /** THE CLICK, HEARD AT LIMIT (owner 2026-12-30): the tape's clock runs ahead by
+   *  the time IN takes to cross, so a click is at LIMIT the moment it sounds. */
+  const leadMs = click ? inLen * msPerPx : 0;
   const divMs = compBurstDivMs(winMs);
   const gx0 = outX0;
   const gx1 = outX1;
@@ -6634,17 +6653,17 @@ function LimitFlow({
    *  forward to the sound that is leaving LIMIT right now. */
   const noiseRun = useDerivedValue(() => {
     if (sigKind !== 2) return [0];
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     return limitNoiseGrRun(ceilG.value, rlsG.value, now - inLen * msPerPx, outCols, (outLen / outCols) * msPerPx);
   }, [sigKind, clock, grid, ceilG, rlsG, inLen, msPerPx, outCols, outLen]);
 
   /** IN: the sound as it arrives. */
   const inPath = useDerivedValue(() => {
     const p = Skia.Path.Make();
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     if (event) {
       const u = ((now % LIMIT_EVENT_PERIOD_MS) + LIMIT_EVENT_PERIOD_MS) % LIMIT_EVENT_PERIOD_MS;
-      limitEventTape(p, inX0, inX1, 0, limitTripFront(u, pathPx, sPx), sPx, A, mid, null);
+      limitEventTape(p, inX0, inX1, 0, limitTripFront(u, inLen, sPx), sPx, A, mid, null);
     } else if (click) {
       limitClickTape(p, inX0, inX1, 0, now, msPerPx, PING_PEAK, periodMs, A, mid);
     } else if (steady) {
@@ -6653,15 +6672,15 @@ function LimitFlow({
       limitNoiseTape(p, inX0, inX1, 0, now, msPerPx, A, mid, null);
     }
     return p;
-  }, [clock, grid, event, click, steady, inX0, inX1, pathPx, sPx, msPerPx, periodMs, A, mid]);
+  }, [clock, grid, event, click, steady, inX0, inX1, inLen, leadMs, sPx, msPerPx, periodMs, A, mid]);
 
   /** OUT: the same sound after the limiter. */
   const outPath = useDerivedValue(() => {
     const p = Skia.Path.Make();
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     if (event) {
       const u = ((now % LIMIT_EVENT_PERIOD_MS) + LIMIT_EVENT_PERIOD_MS) % LIMIT_EVENT_PERIOD_MS;
-      limitEventTape(p, outX0, outX1, inLen, limitTripFront(u, pathPx, sPx), sPx, A, mid, evProf.value);
+      limitEventTape(p, outX0, outX1, inLen, limitTripFront(u, inLen, sPx), sPx, A, mid, evProf.value);
     } else if (click) {
       limitClickTape(p, outX0, outX1, inLen, now, msPerPx, limitClickOutPeak(clickProf.value), periodMs, A, mid);
     } else if (steady) {
@@ -6670,7 +6689,7 @@ function LimitFlow({
       limitNoiseTape(p, outX0, outX1, inLen, now, msPerPx, A, mid, noiseRun.value);
     }
     return p;
-  }, [clock, grid, event, click, steady, outX0, outX1, inLen, pathPx, sPx, msPerPx, periodMs, A, mid, evProf, clickProf, noiseRun, ceilG]);
+  }, [clock, grid, event, click, steady, outX0, outX1, inLen, leadMs, sPx, msPerPx, periodMs, A, mid, evProf, clickProf, noiseRun, ceilG]);
 
   /** The dashed CEILING line: ONE line across IN and OUT, at one level. */
   const guidePath = useDerivedValue(() => {
@@ -6698,14 +6717,14 @@ function LimitFlow({
   // ── the GR graph: under OUT, moving with the sound above it ──
   const grPath = useDerivedValue(() => {
     const p = Skia.PathBuilder.Make();
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     const cw = (gx1 - gx0) / outCols;
     const colMs = cw * msPerPx;
     p.moveTo(gx0, COMP_GR_Y0);
     if (event) {
       const prof = evProf.value;
       const u = ((now % LIMIT_EVENT_PERIOD_MS) + LIMIT_EVENT_PERIOD_MS) % LIMIT_EVENT_PERIOD_MS;
-      const front = limitTripFront(u, pathPx, sPx);
+      const front = limitTripFront(u, inLen, sPx);
       for (let c = 0; c < outCols; c++) {
         // The event's time in this column; the GR at its deepest there.
         const b0 = (front - (inLen + (c + 1) * cw)) / sPx;
@@ -6736,16 +6755,16 @@ function LimitFlow({
     p.lineTo(gx1, COMP_GR_Y0);
     p.close();
     return p.build();
-  }, [clock, grid, event, click, steady, evProf, clickProf, noiseRun, ceilG, gx0, gx1, outCols, msPerPx, sPx, inLen, pathPx, periodMs, pxPerDb]);
+  }, [clock, grid, event, click, steady, evProf, clickProf, noiseRun, ceilG, gx0, gx1, outCols, msPerPx, sPx, inLen, leadMs, periodMs, pxPerDb]);
 
   /** THE GR AT LIMIT, NOW, for the GR meter beside the display: the GR on the
    *  sound that is crossing from LIMIT into OUT right now. At rest it is
    *  0 dB; it deepens when a sound over the ceiling gets here. */
   const grAtLimit = useDerivedValue(() => {
-    const now = hitNowMs(clock.value, grid.value);
+    const now = hitNowMs(clock.value, grid.value) + leadMs;
     if (event) {
       const u = ((now % LIMIT_EVENT_PERIOD_MS) + LIMIT_EVENT_PERIOD_MS) % LIMIT_EVENT_PERIOD_MS;
-      return limitGrAt(evProf.value, (limitTripFront(u, pathPx, sPx) - inLen) / sPx);
+      return limitGrAt(evProf.value, (limitTripFront(u, inLen, sPx) - inLen) / sPx);
     }
     if (click) {
       const prof = clickProf.value;
@@ -6757,7 +6776,7 @@ function LimitFlow({
     if (steady) return limitSteadyGrDb(ceilG.value);
     const run = noiseRun.value;
     return run[run.length - 1];
-  }, [clock, grid, event, click, steady, evProf, clickProf, noiseRun, ceilG, pathPx, sPx, inLen, msPerPx, periodMs]);
+  }, [clock, grid, event, click, steady, evProf, clickProf, noiseRun, ceilG, leadMs, sPx, inLen, msPerPx, periodMs]);
   useAnimatedReaction(
     () => grAtLimit.value,
     (v) => {

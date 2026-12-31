@@ -15,7 +15,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { fitValue } from '../../../theme/legibility';
-import { DOCK_KEY_PAD, LABEL_FIT_MARGIN_PX, dockKeyNeed, dockLabelFit, dockStripFit, dockValueFitSize } from './dockFit';
+import { DOCK_KEY_PAD, dockKeyNeed, dockLabelFitFor, dockStripFit, dockValueFitSize } from './dockFit';
 import * as Haptics from 'expo-haptics';
 import { colors, fonts } from '../../../theme/tokens';
 import { hapticsEnabled } from '../../../features/settings/store';
@@ -192,7 +192,7 @@ export function DockButton({
   const fitsLabel = !isKey || labelLines === 1;
   const hasGlyph = !isKey && !!glyph;
   const { fs: labelFs, tight, tracked } = fitsLabel
-    ? dockLabelFit(LABEL_FS, labelW, inner, hasGlyph ? spacedW : 0, hasGlyph ? spacedGlyphW : 0, (label.length + 1) * LABEL_SPACING, LABEL_FIT_MARGIN_PX)
+    ? dockLabelFitFor(WEB, LABEL_FS, labelW, inner, hasGlyph ? spacedW : 0, hasGlyph ? spacedGlyphW : 0, (label.length + 1) * LABEL_SPACING)
     : { fs: LABEL_FS, tight: false, tracked: true };
   // On the web a value keeps VALUE_FIT_MARGIN_PX inside the key, as authored
   // or shrunk (frame round 2: "FACE 9…", "UNRE…" fitted by the half-pixel

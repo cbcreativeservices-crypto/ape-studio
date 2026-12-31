@@ -1145,8 +1145,8 @@ describe('11. the display: one model draws the GR graph, the GR meter, GR PEAK a
     assert.match(FLOW, /const clickProf = useDerivedValue\(\(\) => \(click \? limitClickGrProfile\(ceilG\.value, rlsG\.value, periodMs\) : \[0, 0\]\)/);
     assert.match(FLOW, /return limitNoiseGrRun\(ceilG\.value, rlsG\.value, /);
     // OUT
-    assert.match(FLOW, /limitEventTape\(p, inX0, inX1, 0, limitTripFront\(u, pathPx, sPx\), sPx, A, mid, null\);/);
-    assert.match(FLOW, /limitEventTape\(p, outX0, outX1, inLen, limitTripFront\(u, pathPx, sPx\), sPx, A, mid, evProf\.value\);/);
+    assert.match(FLOW, /limitEventTape\(p, inX0, inX1, 0, limitTripFront\(u, inLen, sPx\), sPx, A, mid, null\);/);
+    assert.match(FLOW, /limitEventTape\(p, outX0, outX1, inLen, limitTripFront\(u, inLen, sPx\), sPx, A, mid, evProf\.value\);/);
     assert.match(FLOW, /limitClickTape\(p, outX0, outX1, inLen, now, msPerPx, limitClickOutPeak\(clickProf\.value\), periodMs, A, mid\);/);
     assert.match(FLOW, /limitSteadyTape\(p, outX0, outX1, LIMIT_PEAK_LIN \* Math\.pow\(10, -limitSteadyGrDb\(ceilG\.value\) \/ 20\), A, mid\);/);
     assert.match(FLOW, /limitNoiseTape\(p, outX0, outX1, inLen, now, msPerPx, A, mid, noiseRun\.value\);/);

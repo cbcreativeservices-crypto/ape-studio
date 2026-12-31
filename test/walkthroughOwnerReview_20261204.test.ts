@@ -54,8 +54,8 @@ describe('2. the CLICK travels: no static bars with a moving bar over them', () 
     assert.match(ANIM, /function compClickTape\(p: SkPathT, x0: number, x1: number, seg0: number, now: number, msPerPx: number, pk: number, periodMs: number, A: number, mid: number\): void \{/);
     // the time at a path position is now minus its distance: the newest sound is at the left, it moves right
     assert.match(ANIM, /const t = now - \(seg0 \+ \(c \+ 0\.5\) \* cw\) \* msPerPx;/);
-    assert.match(comp, /if \(ping\) \{\s*(?:\/\/[^\n]*\n\s*)*compClickTape\(p, inX0, inX1, 0, hitNowMs\(clock\.value, g\), grMsPerPx, PING_PEAK, periodMs, A, mid\);/);
-    assert.match(comp, /if \(ping\) \{\s*(?:\/\/[^\n]*\n\s*)*compClickTape\(p, outX0, outX1, inLen, hitNowMs\(clock\.value, g\), grMsPerPx, outPk\.value, periodMs, A, mid\);/);
+    assert.match(comp, /if \(ping\) \{\s*(?:\/\/[^\n]*\n\s*)*compClickTape\(p, inX0, inX1, 0, hitNowMs\(clock\.value, g\) \+ inLen \* grMsPerPx, grMsPerPx, PING_PEAK, periodMs, A, mid\);/);
+    assert.match(comp, /if \(ping\) \{\s*(?:\/\/[^\n]*\n\s*)*compClickTape\(p, outX0, outX1, inLen, hitNowMs\(clock\.value, g\) \+ inLen \* grMsPerPx, grMsPerPx, outPk\.value, periodMs, A, mid\);/);
   });
   it('no NOW bar sweeps over it, on the wave box or the GR graph; only the steady sources keep one', () => {
     assert.match(comp, /if \(burst \|\| ping\) return p(?:\.build\(\))?;/);

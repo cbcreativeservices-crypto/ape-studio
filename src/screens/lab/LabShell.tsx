@@ -22,6 +22,7 @@ import { Animated, Easing, LayoutAnimation, Platform, Pressable, ScrollView, Sty
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NavigationRouteContext, useNavigation } from '@react-navigation/native';
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
+import { holdForArrivalAsk } from '../../features/audio/arrivalAsk';
 import { markSoundAsk } from '../../features/audio/soundSafetyAck';
 import { rootModalHoldMs } from '../../components/DimModal';
 import { areOverlaysSuppressed } from '../../features/dev/popupSuppressStore';
@@ -703,6 +704,15 @@ export function LabShell({
   // any closing Modal's fade, rootModalHoldMs), so the sheet is up before the
   // page takes a tap — never 1.2 s later, on the learner's next tap.
   const waitedRef = useRef(false);
+  // Told to the "First lesson in audio" reminder, which waits until this ask is answered (arrivalAsk.ts).
+  const arrivalOver = useRef<() => void>(() => undefined);
+  useEffect(() => {
+    arrivalOver.current = holdForArrivalAsk();
+    return () => arrivalOver.current();
+  }, []);
+  useEffect(() => {
+    if (walkHold === true) arrivalOver.current(); // no arrival ask on a visit the guide owns
+  }, [walkHold]);
   // NEVER UNDER A FINGER (S1's SN7; checker K4: on Oscillators the first
   // EXPLORE tap raised the sheet and the tab stayed on LEARN). The fallback
   // timer can fire while a press is in flight; the sheet's Modal then lands
@@ -739,6 +749,7 @@ export function LabShell({
       entryAskedRef.current = true;
       markSoundAsk('auto'); // an ask nobody tapped for (owner 2026-11-14: once per session)
       void requestAudioOutput();
+      arrivalOver.current(); // from here its popup is an open Modal, which the reminder waits for too
     };
     // A first-open card just closed: ask NOW (after any closing Modal's fade).
     if (waitedRef.current) {
